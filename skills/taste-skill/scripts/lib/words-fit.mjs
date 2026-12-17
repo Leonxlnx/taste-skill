@@ -4,7 +4,7 @@ import { proofScript } from './lettering-ink.mjs';
 
 export const widths = [320,360,390,430,540,650,760,761,820,900,901,1024,1280,1440,1920];
 
-// The heading is literal text in the project fragment. Leave destinations
+// Insert literal text in the heading. Leave destinations
 // and controls to the builder, even when the editor has preview labels.
 export function openingWords(fragment,words) {
   const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -17,25 +17,26 @@ export function openingWords(fragment,words) {
   return result;
 }
 
-export function checkWords(input) {
+export function checkWords(input,type) {
   function text(value,n,multi=false) {
     if(typeof value==='string' && value.trim() && value.length<=n &&
       !/[\p{Cc}\p{Cs}]/u.test(multi?value.replace('\n',''):value) &&
       value.split('\n').every(v=>v.trim())) return value;
-    throw Error('Use plain labels. Give the title up to 140 characters with one optional line break.');
+    throw Error('Use plain text. Title limit is 140 characters and one line break.');
   }
   if(!input || typeof input!=='object' || Array.isArray(input) ||
     Object.keys(input).some(k=>!['title','context','action','menu','lang'].includes(k)))
     throw Error('Use a title and optional context, menu, action and lang in --words.');
   const result={title:text(input.title,140,true)};
+  if(type?.display?.role==='stacked' && /^\S{2,12} \S{2,12}$/u.test(result.title))result.title=result.title.replace(' ','\n');
   if(input.lang!==undefined){
     if(typeof input.lang!=='string'||!/^[a-z]{2,3}(?:-[a-z\d]{2,8}){0,3}$/i.test(input.lang))
-      throw Error('Use a short language tag such as de, en or en-GB.');
+      throw Error('Use a language tag like de or en-GB.');
     result.lang=input.lang;
   }
   if(input.menu!==undefined) {
     if(!Array.isArray(input.menu)||input.menu.length>7)
-      throw Error('Use an array of up to seven short menu labels.');
+      throw Error('Use up to seven menu labels in an array.');
     result.menu=input.menu.map(v=>text(v,64));
   }
   if(input.context!==undefined)result.context=text(input.context,240);
@@ -46,8 +47,8 @@ export function checkWords(input) {
 // Runs in a blank local frame, both in the editor and in a headless check.
 // The only markup and styles here come from frame-engine, never the copy file.
 export const makeProof=proofScript(render,routes);
-async function render(source, view, ink, fit, fold) {
-  const {id, desk, css, fontCSS, fragment} = source;
+async function render(source, view, ink, fit, fold, stack) {
+  const {id, desk, css, fontCSS, fragment, type, navigation, photos} = source;
   const frame = view || document.createElement('iframe');
   await new Promise(resolve=>{
     frame.onload=()=>{frame.onload=null;resolve()};
@@ -64,7 +65,7 @@ async function render(source, view, ink, fit, fold) {
   };
   style('html{scrollbar-width:none}.title>.line{display:block}img{height:auto}.action span,.actions span{display:inline-block;max-width:100%;padding:.75rem 1rem;border:1px solid;box-sizing:border-box}');
   if(fontCSS)style(fontCSS);
-  if(source.navigation)style(source.navigation);
+  if(navigation)style(navigation);
   const base = style(css), change = style('');
   doc.body.innerHTML = fragment;
   const root = doc.querySelector('section'), title = root.querySelector('.title');
@@ -88,7 +89,7 @@ async function render(source, view, ink, fit, fold) {
     if (menu) {
       menu.replaceChildren();
       for (const label of labels || []) add(menu,label);
-      if(view&&source.navigation)arrange=fold(menu,true);
+      if(view&&navigation)arrange=fold(menu,true);
     }
     if (info) info.textContent = context || '';
     if (action) {
@@ -102,7 +103,7 @@ async function render(source, view, ink, fit, fold) {
     for (const node of root.querySelectorAll('.work,.other,.detail')) {
       const work = node.className === 'work';
       const prints=source.prints||1;
-      const count=work?Math.min(prints,source.photos?.length||prints):1;
+      const count=work?Math.min(prints,photos?.length||prints):1;
       const group=work&&prints>1&&!['sampler','foldout'].includes(id);
       const current=id==='sampler'&&work?count-1:Number(group&&count>1);
       node.replaceChildren();
@@ -120,7 +121,7 @@ async function render(source, view, ink, fit, fold) {
         const img = doc.createElement('img');
         img.alt = '';
         const n=!work?prints:i===current?0:i<current?i+1:i;
-        img.src=(n===0?url:source.photos?.[n])||blank;
+        img.src=(n===0?url:photos?.[n])||blank;
         if(group) {
           const piece=add(node,'');
           if (i===current) piece.ariaCurrent='true';
@@ -200,20 +201,21 @@ async function render(source, view, ink, fit, fold) {
     const parts = /min\(([\d.]+)em,\s*([\d.]+vw)\)/.exec((narrow?small:wide)?.style.maxInlineSize || '');
     const sizeVW=Number(size.match(/([\d.]+)vw/)?.[1]);
     const limit=parts&&(narrow?parts[2]:'min('+parts[2]+',max(16rem,'+Math.round(Number(parts[1])*sizeVW)+'vw))');
-    const axis=source.type?.display?.width;
+    const axis=type?.display?.width;
     const rules=fit({title,inspect,resize,size,limit,stop,axis},data);
     return !rules.length?'':`@media ${screen(narrow)} {\n  ${selector} {\n    ${rules.join('\n    ')}\n  }\n}\n`;
   }
   // A compound word can be longer than the entire column at the reading
   // floor. Give it its own line without dropping or covering a neighbour.
+  const areas=()=>Array.from(map.gridTemplateAreas.matchAll(/"([^"]+)"/g),m=>m[1].split(' '));
   function openRow() {
-    const rows=Array.from(map.gridTemplateAreas.matchAll(/"([^"]+)"/g),m=>m[1].split(' '));
+    const rows=areas();
     const i=rows.findIndex(r=>r.includes('title'));
     if(i<0||rows.filter(r=>r.includes('title')).length>1)return;
     const adjacent=rows[i].filter(x=>x!=='.'&&x!=='title');
     const lost=adjacent.filter(x=>!rows.some((r,j)=>i!==j&&r.includes(x)));
     const pair=rows[i], full=x=>Array(pair.length).fill(x);
-    const rules=['grid-template-areas: '];
+    const part='.'+root.className;
     rows[i]=full('title');
     // Let an isolated paragraph follow the wider title.
     const next=rows[i+1]?.filter(k=>k!=='.');
@@ -221,18 +223,15 @@ async function render(source, view, ink, fit, fold) {
     const below=lost.length===1 && lost[0]==='work' && map.gridTemplateRows.split(' ').every(v=>v==='auto');
     if(below){
       rows.splice(i+1,0,pair.map(k=>k==='work'?k:'.'));
-      rules.push('grid-template-rows: auto '+map.gridTemplateRows+';');
     }else if(lost.length){
       if(lost.some(x=>x!=='menu') || i!==0)return;
       rows.unshift(full('menu'));
-      rules.push('grid-template-rows: auto '+map.gridTemplateRows+';');
     }
-    const areas=rows.map(row=>'"'+row.join(' ')+'"').join(' ');
-    if(!CSS.supports('grid-template-areas',areas))return;
-    rules[0]+=areas+';';
-    const part='.'+root.className;
+    const grid=rows.map(row=>'"'+row.join(' ')+'"').join(' ');
+    if(!CSS.supports('grid-template-areas',grid))return;
+    const extra=lost.length?' grid-template-rows: auto '+map.gridTemplateRows+';':'';
     return [
-      '  '+part+' { '+rules.join(' ')+' }',
+      '  '+part+' { grid-template-areas: '+grid+';'+extra+' }',
       ...(lost.includes('menu')?['  '+part+' > .menu { flex-direction: row; max-inline-size: 100%; }']:[]),
       '  '+selector+' { max-inline-size: 100%; inline-size: auto; box-sizing: border-box; }'
     ].join('\n');
@@ -240,7 +239,7 @@ async function render(source, view, ink, fit, fold) {
   // A full-width label only needs to move the tracks that touch it.
   // Keep the picture and unrelated rows in their original places.
   function separate(trouble) {
-    const rows=Array.from(map.gridTemplateAreas.matchAll(/"([^"]+)"/g),m=>m[1].split(' '));
+    const rows=areas();
     const sizes=map.gridTemplateRows.match(/\w+\([^)]*\)|\S+/g);
     if(!sizes||rows.length!==sizes.length)return;
     const touched=new Set(trouble.flatMap(r=>r.around));
@@ -313,31 +312,33 @@ async function render(source, view, ink, fit, fold) {
   }
   function test(widths,expose) {
     change.textContent='';
-    const before=widths.map(w=>review(w));
+    const measure=()=>widths.map(w=>review(w));
+    const before=measure();
     const turn=horizontal(before);
     change.textContent=turn;
-    const initial=turn?widths.map(w=>review(w)):before;
+    const initial=turn?measure():before;
     let patch=turn+solve(true,initial.filter(r=>r.width<=edge))+solve(false,initial.filter(r=>r.width>edge));
     change.textContent=patch;
-    let after=patch?widths.map(w=>review(w)):before;
+    let after=patch?measure():before;
     function update(extra) {
       if(!extra)return;
       patch+=extra;
       change.textContent=patch;
-      after=widths.map(w=>review(w));
+      after=measure();
     }
     update(fitTight(true,after.filter(r=>r.width<=edge))+fitTight(false,after.filter(r=>r.width>edge)));
-    if(!desk&&source.type)update(ink(title,after,resize,edge,screen,selector));
+    update(stack(source,title,selector,change,after,review));
+    if(!desk&&type)update(ink(title,after,resize,edge,screen,selector));
     if(title.querySelector('.line'))patch+=selector+' > .line { display: block; }\n';
     const shade=expose&&source.scene?expose({root,resize},source.scene):'';
     if(shade) {
       change.textContent=patch+shade;
-      after=widths.map(w=>review(w));
+      after=measure();
     }
     return {before,after,patch,shade};
   }
   supply(source.words);
-  await material(source.photos?.[0]);
+  await material(photos?.[0]);
   const face=win.getComputedStyle(title);
   if(fontCSS)await doc.fonts.load(face.fontWeight+' 52px '+face.fontFamily);
   await doc.fonts.ready;

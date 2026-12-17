@@ -7,6 +7,7 @@ const designs = {
   // Gaps in thousandths of an em. Check the contours, counters, spaces and
   // accents in tests/field/lettering.mjs. Use true width masters only.
   condensed: ['Anybody', [490,610,720], [-10,-5,0], 1.04, [75,78,79]],
+  stacked: ['Anybody', [480,595,730], [-18,-15,-12], 1.04],
   wide: ['Anybody', [390,515,700], [-40,-40,-30], 1.04, [129,123,116]],
   rounded: ['Bricolage Grotesque', [420,575,740], [-35,-30,-25], 1.02],
   poster: ['Anton', [400], [0], 1.1],
@@ -28,8 +29,9 @@ export function withDisplay(type, role) {
   if (!role) return type;
   const display = displayFace(role, type);
   const { family, weight, tracking, width } = display;
-  const note = family+' '+weight+(width?', width '+width+'%':'')+
-    (tracking?', '+tracking+'em':', native spacing')+'. Menu '+type.family+' '+type.menu+'.';
+  const trial=role==='stacked'?' base. Fit two words with --title or two lines with --words. Keep the fitted CSS.':
+    (width?', width '+width+'%':'')+(tracking?', '+tracking+'em':', native spacing')+'.';
+  const note=family+' '+weight+trial+' Menu '+type.family+' '+type.menu+'.';
   return { ...type, display, note };
 }
 
@@ -61,6 +63,7 @@ export function lettering(kind, facts, { type, media, display, title }) {
   const length = title?.trim().length;
   const longest = title ? Math.max(...title.split(/\s+/).map(w=>w.length)) : 0;
   const short = length ? length <= 22 && longest <= 10 : false;
+  const pair=length && length<=26 && /^(?:[\p{Letter}\p{Number}’-]{3,10} [\p{Letter}\p{Number}’-]{3,10}|.{3,14}\n.{3,14})$/u.test(title.normalize('NFC'));
   const long = length > 52;
   const dense = media === 'ui' || media === 'data';
 
@@ -83,6 +86,8 @@ export function lettering(kind, facts, { type, media, display, title }) {
     if (quiet) return pool.slice(1);
     if (urgent || print || (narrow && !refined) || longest >= 10) pool.push('condensed');
     if (short && broad && !(place && refined)) pool.push('wide');
+    if (pair && kind!=='software' && (['broadside','playbill','manifest'].includes(id) ||
+        ((urgent || studio) && ['cutout','register','stencil'].includes(id)))) pool.push('stacked');
     if (urgent || id === 'broadside' || id === 'playbill') pool.push('poster');
     if (playful || ['objects','index','signal'].includes(family)) pool.push('rounded');
     if (playful || urgent || refined || geometric) pool.shift();

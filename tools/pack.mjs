@@ -71,7 +71,7 @@ for (const file of [
   'scripts/cast.mjs', ...['shape','light','motion','source','board'].map(s => 'scripts/lib/cast-' + s + '.mjs'),
   'scripts/button.mjs', 'scripts/lib/button-source.mjs', 'scripts/lib/button-board.mjs',
   'scripts/lib/button-shapes.mjs', 'scripts/lib/button-fit.mjs',
-  'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs', 'scripts/lib/lettering-ink.mjs',
+  'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs', 'scripts/lib/lettering-ink.mjs', 'scripts/lib/lettering-stack.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
   'assets/paper/paper.css', 'assets/paper/paper.js', 'assets/fan/fan.js',
   'scripts/lib/navigation.mjs',

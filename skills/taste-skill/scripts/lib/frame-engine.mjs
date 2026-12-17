@@ -69,7 +69,7 @@ export function frame(id, position, type, button) {
   };
   const nav = position ? positions[position][1] : direction.nav;
   const fragment = [
-    ...(type?['<!-- Link font.css, keep OFL.txt. Use .ts-title for the same lettering in your own layout. -->']:[]),
+    ...(type?['<!-- Link font.css, keep OFL.txt. Keep the .title rules here. Use .ts-title for the base font elsewhere. -->']:[]),
     '<!-- '+cue+' -->',
     '<!-- '+menus[nav]+' -->',
     '<section class="'+root.slice(1)+'">',

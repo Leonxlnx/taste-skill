@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0;
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0;
   assert(bytes.length < 688600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -79,6 +79,8 @@ try {
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/lettering-stack.mjs')
+        stack += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^assets\/lettering\/(?:tenor-sans|jost)\//.test(filename.slice(prefix.length + 1)))
         faces += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -120,7 +122,8 @@ try {
   assert(paper > 0 && paper < 5600, 'linked prints and panorama, ' + paper + ' bytes');
   assert(aperture > 0 && aperture < 19000, 'optional photo masks and editor, ' + aperture + ' bytes');
   assert(faces > 0 && faces < 51000, 'Tenor Sans, Jost and notices, ' + faces + ' bytes');
-  assert(letters > faces && letters - faces < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces) + ' bytes');
+  assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
+  assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(bytes.length - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(buttons > 0 && buttons < 6000, 'button selection and interactions, ' + buttons + ' bytes');
   assert(press > 0 && press < 12000, 'standalone button editor, ' + press + ' bytes');

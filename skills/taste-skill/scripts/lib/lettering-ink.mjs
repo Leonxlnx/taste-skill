@@ -2,7 +2,7 @@
 // only needs more room when there is ink directly below it. Compare the
 // actual line breaks and horizontal positions in the proof with the ascent
 // and descent of the current glyphs. Export just a line height, without JS.
-import './help.mjs';
+import { stack } from './lettering-stack.mjs';
 
 function leading(title,rows,resize,edge,screen,selector) {
   if(!rows.some(r=>r.lines>1))return '';
@@ -104,5 +104,5 @@ function fit({title,inspect,resize,size,limit,stop,axis},rows) {
 
 // Both the offline editor and the command run this exact code in a blank tab.
 export function proofScript(render,fold) {
-  return `((draw,ink,fit,fold)=>(source,view)=>draw(source,view,ink,fit,fold))(${render},${leading},${fit},${fold})`;
+  return `((draw,ink,fit,fold,stack)=>(source,view)=>draw(source,view,ink,fit,fold,stack))(${render},${leading},${fit},${fold},${stack})`;
 }

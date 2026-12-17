@@ -55,12 +55,11 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     if(!result || styles.disabled)return;
     for(const pane of panes)look(pane);
     const rows=original.checked?result.before:result.after;
-    const wrong=rows.filter(r=>r.broken||r.around.length);
-    report.classList.toggle('warn',!!wrong.length);
-    if(wrong.length) {
-      const bad=wrong[0];
+    const bad=rows.find(r=>r.broken||r.around.length);
+    report.classList.toggle('warn',!!bad);
+    if(bad){
       report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a line break.';
-    }else report.textContent=(result.patch?'Words checked at ':'No size changes needed at ')+rows.length+' widths. Check the finished page too.';
+    }else report.textContent='Checked '+rows.length+' widths. Check your final page too.';
   }
   function apply() {
     clearTimeout(pending);
@@ -72,14 +71,14 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
         const value=get(field);
         if(value.trim())next[field]=field==='menu'?value.split('\n'):value;
       }
-      words=check(next);
+      words=check(next,data.type);
       if(action)css=action(data,panes,words.action,purpose);
       for(const pane of panes)pane.supply(words);
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
       item('photoNote').textContent=first?'This proof contains photos. Keep it private.':picture?
-        (result.shade?'Check text color on each crop.':'Your picture stays in the preview.'):
+        (result.shade?'Check each crop.':'Your picture stays in the preview.'):
         keep?'Load the original photo to see the saved colors.':
         data.scene?'Load the cover to fit text colors.':'Your picture stays in the preview.';
       links.disabled=styles.disabled=false;
@@ -176,10 +175,9 @@ export function proofBoard(data,notice) {
 body,h1,p,figure{margin:0}
 header,.row,.pair,figcaption,.toggle,label:has([type=checkbox]){display:flex;align-items:center;gap:12px}
 header,figcaption,.row{justify-content:space-between}
-header,.row{flex-wrap:wrap}
+header,.row,.pair{flex-wrap:wrap}
 header{padding:18px 26px;background:#fff;box-shadow:0 1px #ccd3d4;position:relative}
 h1{font-size:23px;letter-spacing:-.04em;font-weight:650}
-.pair{flex-wrap:wrap}
 button,input,textarea{font:inherit;color:inherit}
 button,[type=range],[type=checkbox],.toggle label,summary,.file{cursor:pointer}
 button,.file{padding:9px 14px;border:1px solid #bac2c2;border-radius:6px;background:white;font-weight:560}
@@ -258,7 +256,7 @@ figure p{font-size:14px;color:#425354}
 <div>
 <div class="row"><label class="file">Try a picture<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><button id="clear" hidden>Remove</button></div>
 <p id="photoNote">Your picture stays in the preview.</p></div>
-<p class="help">Add your controls and images to the exported files. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
+<p class="help">Add images and controls after export. ${license?'Link font.css and keep OFL.txt.':'Check again with your own font.'}</p>
 ${license?'<details><summary>Font license</summary><pre>'+license+'</pre></details>':''}
 </aside>
 <section aria-label="Compare sizes">

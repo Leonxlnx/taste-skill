@@ -9,7 +9,7 @@ import { frame } from '../skills/taste-skill/scripts/lib/frame-engine.mjs';
 import { fontFiles } from '../skills/taste-skill/scripts/lib/lettering-files.mjs';
 import { displays } from '../skills/taste-skill/scripts/lib/lettering.mjs';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
-import { makeProof, widths } from '../skills/taste-skill/scripts/lib/words-fit.mjs';
+import { makeProof, widths, checkWords, openingWords } from '../skills/taste-skill/scripts/lib/words-fit.mjs';
 
 const title='SÜD WEST', facts='Sommer festival';
 const opts={type:true,from:'broadside',title,seed:710};
@@ -43,10 +43,17 @@ function choices(){
     assert.notEqual(draw({seed,title:'Bilderbuchladen'}),'wide');
     assert.equal(draw({seed,display:'same'}),'same');
   }
-  assert.deepEqual(roles,new Set(['same','wide','condensed','poster']));
+  assert.deepEqual(roles,new Set(['same','wide','condensed','poster','stacked']));
   assert.deepEqual(friendly,new Set([undefined,'rounded']));
   assert.deepEqual(narrow,new Set([undefined,'contrast']));
   assert.deepEqual(gallery,new Set([undefined,'geometric','contrast']));
+  const block=pick({display:'stacked'}).type;
+  assert.equal(checkWords({title},block).title,'SÜD\nWEST');
+  assert.equal(checkWords({title}).title,title);
+  for(const t of ['A walk','Ride\nWith Us','Der blaue See','Auge','Musik und Tanz','SÜD  WEST'])
+    assert.equal(checkWords({title:t},block).title,t);
+  const two=checkWords({title:'Programm <b>'},block);
+  assert.match(openingWords(frame('manifest').fragment,two),/Programm <span class="line">&lt;b&gt;<\/span><\/h1>/);
   assert.throws(()=>pick({display:'contrast',title:'3½ Zimmer'}),/Latin/);
   assert.equal(draw({title:'3½ Zimmer',display:'geometric'}),'geometric');
   for(const display of ['','typo','constructor','__proto__','wide/../',true,1,{},null])
@@ -198,6 +205,8 @@ async function browser(){
           const {after}=proof.test(data.widths);
           for(const row of after)if(row.broken || row.around.length)errors.push([title,row.width,row.around]);
         }
+        proof.supply(data.words);
+        proof.test(data.widths);
         const title=root.querySelector('.title');
         const text=win.getComputedStyle(title);
         const body=win.getComputedStyle(root.querySelector('nav'));

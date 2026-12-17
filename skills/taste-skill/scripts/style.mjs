@@ -18,8 +18,8 @@
   --story saves a sequence and transition in .taste-skill/story/<id>/
     --gsap uses existing project globals
   --type suggests Latin fonts except with --media type
-    --display same|wide|condensed|poster|rounded|contrast|geometric|serif
-    Public pages, explicit requests. No automatic serif.
+    --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
+    Public pages. Serif by request. Stacked fits two words or two short lines.
 
   With --start and Chrome or Edge
   --title "Public heading" with --type fits 15 widths. Edit in proof.html.
@@ -361,7 +361,7 @@ export function printStyles(result) {
     p.gradient && 'For light behind the result, run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
     p.paint && (p.palette ? 'Sampled colors in opening.css. ' : 'For an open palette, ') +
       (p.palette ? roles[p.paint] : roles[p.paint][0].toLowerCase()+roles[p.paint].slice(1)),
-    p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. Use .ts-title. ' : 'Add --start for font files. ') + p.type.note :
+    p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
       p.type.title + ', ' + (p.type.tracking ? p.type.tracking+'em' : 'native spacing') + '). Menu ' + p.type.menu + ', native spacing.' :
       p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
