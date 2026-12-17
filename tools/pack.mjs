@@ -65,6 +65,7 @@ for (const file of [
   ...['source', 'words', 'fit', 'engine', 'page', 'studio'].map(s => 'scripts/lib/poster-' + s + '.mjs'),
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
+  'scripts/ink.mjs', ...['screen','source','board'].map(s => 'scripts/lib/ink-' + s + '.mjs'),
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   ...['source', 'optics', 'motion', 'css', 'layout', 'arrival'].map(s => 'scripts/lib/light-' + s + '.mjs'),
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',

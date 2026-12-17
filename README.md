@@ -343,6 +343,17 @@ The following layouts include optional code for the main interaction.
 - For `foldout`, link `paper.css` and defer `paper.js`. Wrap 2–12 image links in `<taste-paper>`. For a single panorama, use one image link in `<taste-paper panels="auto">`. Give every image its size and alternative text. Check the folds at phone width.
 - For `ledger-room`, give the scroll area an accessible name. Use table headers and a caption. If there are controls in the cells, defer `table.js` so they stay in view when you tab past the first column.
 
+**Try two inks on paper.** Make a web illustration from one photo or two drawings. Each drawing uses black for ink and white or transparent for paper. Give both the same pixel dimensions.
+
+```sh
+node "<skill>/scripts/ink.mjs" --image moth.jpg --inks 1731ba,ff4136 --alt "A moth on a window"
+node "<skill>/scripts/ink.mjs" --plate wings.png --plate spots.png --alt "A garden tiger moth" --motion
+```
+
+Open the new `index.html` locally. Choose a pattern, check each ink and zoom in. **Save PNG** keeps both inks. The ZIP also gives you separate layers. To change colors in CSS, link `ink.css` and put `ink.html` alone inside the `.work` slot in `register`. Set `--ts-ink-a`, `--ts-ink-b` or `--ts-stock` on the parent. The layers need no script.
+
+Use `--editor` to start with a blank sheet. Keep the editor private. It can contain your source image. Check a physical proof for a real print run.
+
 **Compare two periods.** More people can check in while attendance as a share of tickets falls. Use [rates.mjs](skills/taste-skill/scripts/rates.mjs) when both counts are available for the same groups. Each ticket must belong to one group. Use public totals only.
 
 ```sh

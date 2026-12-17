@@ -255,6 +255,17 @@ Beim Scrollen können sich die Formen zu einem Taktmuster oder zu den Farben ein
 
 Mit `--seed 17` lässt sich eine Ziehung bei gleichen Eingaben wiederholen. Für einen einzelnen Vorschlag ohne Dateien gibt es weiterhin `direct.mjs`. [Alle Werkzeuge und Beispiele auf Englisch](README.md#how-26-works)
 
+**Zwei Druckfarben ausprobieren.** Nimm ein Foto oder zwei Zeichnungen mit denselben Pixelmaßen. In den Zeichnungen steht Schwarz für Farbe. Wo das Papier zu sehen sein soll, bleibt die Fläche weiß oder transparent.
+
+```sh
+node "<skill>/scripts/ink.mjs" --image falter.jpg --inks 1731ba,ff4136 --alt "Ein Falter am Fenster"
+node "<skill>/scripts/ink.mjs" --plate fluegel.png --plate punkte.png --alt "Ein Brauner Bär mit ausgebreiteten Flügeln" --motion
+```
+
+Öffne die neue `index.html` lokal. Wähle ein Raster, blende die Farben einzeln ein und schau dir die Punkte in Originalgröße an. **Save PNG** speichert beide Farben zusammen. Das ZIP enthält auch die einzelnen Ebenen. Für das Layout `register` verlinkst du `ink.css` und setzt nur den Inhalt von `ink.html` in `.work`. Über `--ts-ink-a`, `--ts-ink-b` und `--ts-stock` am Elternelement kannst du die Farben ohne JavaScript ändern.
+
+Mit `--editor` startest du mit einem leeren Blatt. Behalte den Editor für dich. Er kann dein Ausgangsbild enthalten. Für eine echte Auflage prüfe einen Andruck auf Papier.
+
 Du möchtest zwei Zeiträume im Dashboard vergleichen? Mit [rates.mjs](skills/taste-skill/scripts/rates.mjs) kannst du sehen, wie die Besucherzahl steigt und die Auslastung trotzdem sinkt.
 
 ```sh

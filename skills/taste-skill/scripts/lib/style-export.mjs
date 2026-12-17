@@ -1,4 +1,4 @@
-// Local download for the editors. Small UTF-8 files and WebP artwork with fixed names.
+// Local download for the editors. Small UTF-8 files and WebP or PNG artwork with fixed names.
 // This is the stored method of ZIP. No external runtime or upload.
 import './help.mjs';
 
@@ -18,7 +18,7 @@ export function bundle(files) {
   let offset=0,len=0,count=0;
   for(const [key,value] of Object.entries(files)){
     if((key!=='OFL.txt'&&!/^[a-z0-9-]{1,60}\.[a-z0-9]{1,8}$/.test(key))||
-       (typeof value!=='string'&&!(value instanceof Uint8Array&&key.endsWith('.webp')))||value.length>8000000||count>=100)
+       (typeof value!=='string'&&!(value instanceof Uint8Array&&/\.(webp|png)$/.test(key)))||value.length>8000000||count>=100)
       throw Error('Unsupported file in export.');
     const name=encode(key),bytes=typeof value==='string'?encode(value):value;
     let crc=-1;

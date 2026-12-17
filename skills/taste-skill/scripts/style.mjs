@@ -110,7 +110,7 @@ const names={
   exploded:/\b(exploded view|explosionszeichnung)\b/,
   sampler:/\b(swatch(?:es)?|farbfächer|stoffmuster)\b/,
   section:/\b(cutaway|cross section|querschnitt)\b/,
-  register:/\b(overprint|überdruck)\b/,
+  register:/ (overprint(ing)?|überdruck|riso(graph(y|ie)?|grafie)?|siebdruck) /,
   track:/\b(playhead|waveform|wellenform)\b/,
   handover:/\bkanban\b/
 };

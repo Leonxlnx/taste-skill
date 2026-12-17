@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0;
-  assert(bytes.length < 754500, 'check the total installed download, '+bytes.length+' bytes');
+  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0;
+  assert(bytes.length < 769500, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -79,6 +79,8 @@ try {
         buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:rates|lib\/rates-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
         rates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:ink|lib\/ink-(?:screen|source|board))\.mjs$/.test(filename.slice(prefix.length + 1)))
+        ink += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:sign|lib\/sign-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
         signs += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/sign-(?:profile|ruler)\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -151,9 +153,9 @@ try {
   assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(curves > 0 && curves < 5500, 'opt-in lettering contour and ruler, ' + curves + ' bytes');
-  assert(bytes.length - curves < 749000, 'archive before the lettering contour');
+  assert(bytes.length - ink - curves < 749000, 'archive before the lettering contour');
   assert(arrival > 0 && arrival < 4500, 'optional scroll into a second graphic, ' + arrival + ' bytes');
-  assert(bytes.length - arrival - curves < 744500, 'archive before the second graphic');
+  assert(bytes.length - ink - arrival - curves < 744500, 'archive before the second graphic');
   assert(optics > 0 && optics < 8500, 'optional generated light studies, ' + optics + ' bytes');
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
   assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
@@ -161,15 +163,17 @@ try {
   assert(detail > 0 && detail < 1700, 'art-specific composition, ' + detail + ' bytes');
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
   assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
+  assert(ink > 0 && ink < 15000, 'optional two-ink screens and editor, ' + ink + ' bytes');
+  assert(bytes.length - ink < 754500, 'archive before two-ink artwork');
   assert(signBoard > 0 && signBoard < 7500, 'wordmark editor, ' + signBoard + ' bytes');
-  assert(bytes.length - arrival - curves - signBoard < 737000, 'archive before the wordmark editor');
+  assert(bytes.length - ink - arrival - curves - signBoard < 737000, 'archive before the wordmark editor');
   assert(signs > signBoard + curves && signs - signBoard - curves < 15500, 'three alphabets and responsive wordmarks, ' + (signs-signBoard-curves) + ' bytes');
-  assert(bytes.length - arrival - signs < 721500, 'archive before wordmarks');
+  assert(bytes.length - ink - arrival - signs < 721500, 'archive before wordmarks');
   assert(reflow > 0 && reflow < 3100, 'larger type check, ' + reflow + ' bytes');
-  assert(bytes.length - arrival - signs - reflow < 718400, 'archive before reflow review');
-  assert(bytes.length - arrival - signs - reflow - rates < 708400, 'archive before rates');
-  assert(bytes.length - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
-  const prior = bytes.length - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
+  assert(bytes.length - ink - arrival - signs - reflow < 718400, 'archive before reflow review');
+  assert(bytes.length - ink - arrival - signs - reflow - rates < 708400, 'archive before rates');
+  assert(bytes.length - ink - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
+  const prior = bytes.length - ink - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
   assert(prior < 688600, 'archive without light, comparison, phrases and action tools, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -262,6 +266,9 @@ try {
     assert.deepEqual(Buffer.from(face[1], 'base64'), fs.readFileSync(path.join(skill, 'assets/fonts/public-sans/latin.woff2')));
     assert.doesNotMatch(html, /<(?:link|script|img|iframe)\b[^>]*(?:href|src)\s*=/i);
   }
+  const inkStudio = JSON.parse(run(fn('ink'), '--editor', '--json'));
+  assert.equal(inkStudio.folder,'.taste-skill/ink/studio');
+  assert.match(fs.readFileSync(path.join(root,inkStudio.folder,'index.html'),'utf8'), /Two inks/);
   const sign = JSON.parse(run(fn('sign'), 'Haus August', '--cut', 'arch', '--motion', '--json'));
   assert.equal(sign.folder,'.taste-skill/sign/arch');
   for(const key of ['sign.css','sign.html','wide.svg','narrow.svg','proof.html','sign.js','index.html'])

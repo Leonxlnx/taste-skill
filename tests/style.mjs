@@ -98,6 +98,12 @@ for(let seed=1;seed<=24;seed++){
   }
   assert(!ask('A concertina book','film').includes('foldout'));
   assert(ask('Titelseite, Layout Register').includes('register'));
+  for(const name of ['Riso print','Risograph','Risografie','Überdruck','Siebdruck','Overprinting']){
+    const offer=style('portfolio',name+' on paper',{seed,media:'work',single:true});
+    assert(offer.mix.includes('register'),name);
+    assert(!ask(name,'film').includes('register'));
+  }
+  assert.deepEqual(ask('Autumn prints, no overprint'),ask('Autumn prints, no folding'));
   assert(!ask('Photographic diptych','photo').includes('diptych'));
   assert(ask('Panoramabild','photo').includes('panorama'));
   assert.deepEqual(ask('Autumn prints, no foldout'),ask('Autumn prints, no folding'));

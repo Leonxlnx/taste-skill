@@ -42,6 +42,7 @@ jobs:
           node tests/layout.mjs --no-browser
           node tests/gradient.mjs --no-browser
           node tests/paint.mjs --no-browser
+          node tests/ink.mjs --no-browser
           node tests/aperture.mjs --no-browser
           node tests/mascot.mjs --no-browser
           node tests/poster.mjs --no-browser

@@ -293,19 +293,20 @@ export const siteFrames = {
       'W :is(img,svg)':'max-block-size: 49svh;', C:middle, A:middle}
   },
   register:{
-    cue:'Show the change where the inks overlap. Keep text clear.',
+    cue:'Show the overlap. For plates try ink.mjs.',
     level:[8.6,13],order:'TCNWA',
     wide:['2fr 3fr 2fr','TTN/.CN/WWW/..A','auto auto 1fr auto'],
     narrow:['3fr 2fr','TT/CC/NN/WW/AA','auto auto auto 1fr auto'],
-    roles:{W:'Two shapes on separate layers. Check the mix on light paper.'},
+    roles:{W:'Two layers, or ink.html alone with ink.css.'},
     rules:{
       T:strong,N:down+' justify-content: end;',A:right,
       W:'display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; isolation: isolate;',
       'W > :first-child':'grid-area: 1 / 1 / 2 / 4; justify-self: end;',
       'W > :nth-child(2)':'grid-area: 1 / 3 / 2 / -1; mix-blend-mode: multiply;',
-      'W :is(img,svg)':hung('53svh')
+      'W > .ts-ink:only-child':'grid-column: 1 / -1; justify-self: center; inline-size: min(100%, 53svh * var(--ts-print-ratio,1));',
+      'W :is(img,svg):not(.ts-ink *)':hung('53svh')
     },
-    small:{N:'justify-content: start;',A:up,'W :is(img,svg)':hung('46svh')}
+    small:{N:'justify-content: start;',A:up,'W :is(img,svg):not(.ts-ink *)':hung('46svh')}
   },
   feature:{
     cue:'Match the inset to the page. Protect the subject.',
