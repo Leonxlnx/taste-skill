@@ -30,9 +30,9 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Keep about five fits. Drop conflicts with the task or material. Repeat **once** with `--from id,id,... --start --type`. Add `--story` for full pages. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Put `brand` outside `menu`. Repeat `--image file.jpg` for photos. Or use `--pool N` to pick from N allowed examples in brief order.
+Keep about five fits. Drop conflicts. Repeat **once** with `--from id,id,... --start --type`. Add `--story` for full pages. For equally valid examples add `--pool N` with their count in brief order. For photos repeat `--image file.jpg` instead. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Put `brand` outside `menu`.
 
-Build the first viable draw. Keep its subject, viewpoint, position, type, name treatment and action. Change only what fails the brief or a viewport. For requested alternatives use `--count 3 --sheet` with text. Photos need `--embed` for private copies.
+Build the first viable draw. Keep its example, viewpoint, position, type, name treatment and action. Change only what fails the brief or a viewport. For requested alternatives use `--count 3 --sheet` with text. Photos need `--embed` for private copies.
 
 Read the named guide. Remove empty slots. Recompose for phones. Without Node sketch both sizes. Fold crowded links with `menu.css` and deferred `menu.js`.
 
@@ -47,7 +47,7 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with e
 - **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text and no media. See `--help`.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile totals after filtering. For shares see `rates.mjs --help`. No section quota.
-- **Interaction.** Start with an example. Keep controls by results. For visual choices, preview the actual difference on each labeled button. Restore choices, focus and position. Carry a subject between sections. Animate the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
+- **Interaction.** Start with a working example. Keep controls by results. For visual choices, preview the actual difference on each labeled button. Restore choices, focus and position. Carry a subject between sections. Animate the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
 
 ## Finish
 

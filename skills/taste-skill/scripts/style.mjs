@@ -413,7 +413,15 @@ export function style(kind, facts, options = {}) {
       const row = !i || fixed ? order[0] : pair(order, history, picks, count - i);
       const { position } = row;
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
-      picks.push(assemble(task, row, position));
+      const item = assemble(task, row, position);
+      // A requested configurable sample is distinct from a price, specification, default or stock fact.
+      // Keep choices out of history and derive them solely from the replayable effective seed.
+      if (type && !pool && !media && !invent && !options.lightForm && ['site','product','software'].includes(kind) &&
+          /\b(custom(?!er)|personali[sz]|konfigur|configur|colou?rs\b|farb|gestalt)/i.test(facts)) {
+        const d=key(task.seed,'demo'), a=d%5;
+        item.demo=[a+1,(a+1+(d>>8&3))%5+1,10+(d>>>10)%81];
+      }
+      picks.push(item);
       history.push({ id:row.id, position, button:task.button, paint:task.paint, art:task.art,
         ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
         ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
@@ -436,6 +444,7 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
+    p.demo && 'For a configurator with no given defaults, try option '+p.demo[0]+' then '+p.demo[1]+' in brief order (wrap short lists), '+p.demo[2]+'% along an open range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'.',
     p.gradient && 'For light run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',

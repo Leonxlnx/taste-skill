@@ -8,7 +8,7 @@ description: >-
 
 # Taste Copywriting
 
-**Read the hero in three seconds.** Keep approved wording. Name the subject. If it needs explaining, use one short paragraph right by the title. Keep it big enough to read. A full sentence is easier than hunting for five labels. Drop slogans, setup questions and notes to the writer.
+**Read the hero in three seconds.** Keep approved wording. Name the subject. What can’t the picture tell you? Put that fact next to it. Use a single readable paragraph if needed. Cut slogans, setup questions and notes to the writer.
 
 **Move the detail.** Let one example carry the idea. Give the next action a clear name. Put prices with terms where people choose. Move measurements to the full demonstration. Keep required facts, credits and disclosures visible. In a working tool, keep labels by controls.
 
@@ -23,7 +23,7 @@ Use plain B2 English and familiar verbs. Localise German dates, times and prices
 * Check dates, counts and totals. Read summaries and copied text alone. Preserve who, when, where, price terms and what happens next.
 * State the main finding. Explain when counts and rates move apart. Check the denominator. Round once from available raw counts. Leave secondary figures in the chart.
 
-**Read aloud.** Keep names consistent. Give each section a fresh fact or decision. Cut repeats. Keep the meaning on phones.
+**Read aloud.** Give each section a fresh fact or decision. Cut repeats. Keep names and meaning on phones.
 
 Trace claims to a source, even in copied text. Give causes only when supplied. Check “as”, “so” and “wegen” for guesses. Label samples. Never invent outcomes, timings, commands, requirements, urgency or proof.
 

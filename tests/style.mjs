@@ -397,3 +397,25 @@ try {
 } finally {
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 5 });
 }
+
+// Open design controls only. Never persist or infer a customer's actual choices.
+{
+  const open=(text,opts={})=>style('product',text,{from:'stage',type:true,seed:1,...opts}).picks[0];
+  const text='Choose two colours and stitch a number';
+  const seen=new Set(), ranges=new Set();
+  for(let seed=0;seed<256;seed++){
+    const p=open(text,{seed});
+    const [a,b,x]=p.demo;
+    assert(a>0&&a<=5&&b>0&&b<=5&&a!==b&&x>=10&&x<=90);
+    seen.add(a*10+b);ranges.add(x);
+    assert.deepEqual(open(text,{seed:p.seed}).demo,p.demo);
+    assert.equal(printStyles({picks:[p]}).includes('option '+a+' then '+b),true);
+  }
+  assert.equal(seen.size,20);
+  assert(ranges.size>=70);
+  assert(open('Farben wählen und Vorschau ansehen').demo);
+  for(const p of [open('Customer support'),open('Cotton. No custom colours.'),
+    open(text,{type:false}),open(text,{pool:3})])assert(!p.demo);
+  assert(!style('dashboard','Configure a plan',{from:'worktop',seed:25,type:true}).picks[0].demo);
+  console.log('ok - open product examples vary, replay and respect pools and dashboards');
+}
