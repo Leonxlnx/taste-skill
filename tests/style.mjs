@@ -301,7 +301,11 @@ try {
   assert(!before.includes(secret) && !before.includes(sample) && !before.includes(root));
   assert.equal(JSON.parse(before).sites.length, 5);
   const history=JSON.parse(before).sites;
-  for(const item of history)assert([1,2,3].includes(item.weight));
+  for(const item of history){
+    assert([1,2,3].includes(item.weight));
+    if(item.art!==undefined)assert(Number.isInteger(item.art) && item.art>=0 && item.art<64);
+  }
+  assert(!before.includes('identity') && !before.includes('shot'));
   different(history.slice(0,3).map(i=>i.weight));
   for (const r of results) {
     const replay = run([...base, '--from', r.id, '--seed', String(r.seed), '--type', '--pool', '5', '--json',

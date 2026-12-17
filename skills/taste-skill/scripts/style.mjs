@@ -6,7 +6,7 @@
 
   site | product | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 leads outside dashboards    --all lists styles
+  --pool 2–100 choices outside dashboards    --all lists styles
   --invent only for an open product, neutral software demo or requested graphic study
   --count 1–8    --at low-left pins a full scene    --json
 
@@ -52,7 +52,7 @@ import { deskFrames } from './lib/frame-desk.mjs';
 const key = (seed, label) => hash(seed + '/' + label);
 const random = () => randomInt(2 ** 32);
 const fontId = item => item.type?.folder.split('/').at(-1);
-const valid = ({ id, font, weight, display, button, position, lead, paint, bin }, group) => {
+const valid = ({ id, font, weight, display, button, position, lead, paint, bin, art }, group) => {
   const row = index.get(id);
   return row && lane(row.kinds[0]) === group &&
     (!position || (typeof position === 'string' && canPlace(row) && Object.hasOwn(positions, position))) &&
@@ -60,6 +60,7 @@ const valid = ({ id, font, weight, display, button, position, lead, paint, bin }
     (bin === undefined || (lead && Number.isInteger(bin) && bin >= 1 && bin <= 251)) &&
     (paint === undefined || (group === 'sites' && typeof paint === 'string' && Object.hasOwn(roles, paint))) &&
     (display === undefined || (group === 'sites' && font && displays.includes(display))) &&
+    (art === undefined || (group === 'sites' && Number.isInteger(art) && art >= 0 && art < 64)) &&
     (button === undefined || buttonNames.includes(button)) &&
     (weight === undefined || [1,2,3].includes(weight)) &&
     (!font || (typeof font === 'string' && !!bundled('assets/fonts/' + font)));
@@ -250,6 +251,27 @@ function pair(order, history, batch, left) {
   return result;
 }
 
+// For an open identity, suggest one construction. A supplied identity always wins.
+// The two independent digits refer only to these fixed sets, never user content.
+const namesForPrint = [
+  'set it upright in the reading face',
+  'modify a single letter to echo the work',
+  'fit the words tightly on two lines if long enough',
+  'draw the initial from the main silhouette',
+  ...['arch','loop','block --upright','stamp'].map(c=>'try sign.mjs --cut '+c)
+];
+const shots = [
+  'Look straight down. Let one shadow show depth.',
+  'Catch it doing its job. Frame the point of contact.',
+  'Show the last step of making it. Keep the result clear.',
+  'Set it against one wall. Let side light catch the texture.',
+  'Get close to the part people touch. Show the whole next.',
+  'Give scale with one familiar object in the same light.',
+  'Cut the silhouette from two flat inks. Keep one telling detail.',
+  'Look along its longest edge. Let the near end fill a corner.'
+];
+const drawing = seed => key(seed,'art') % 64;
+
 // Replay the effective seed without history to keep artwork and type in sync.
 function subject(kind, plan, options, history, seed, initial, row, batch) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
@@ -274,6 +296,11 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
   // Stop as soon as the best possible cost for this pool is reached.
   const light=options.lightForm;
   const forms=light && batch.map(b=>light(b.id,b.seed));
+  const identity = !!headlines?.length && !headlines.includes('contrast') && !headlines.includes('serif');
+  const shot = !options.media && !options.invent && !options.lightForm && ['site','place','product'].includes(kind) &&
+    ['spectrum','sampler','feature','afterimage','showcase','broadside','cutout','pairing','light','tabletop','stage'].includes(row.id);
+  const old = history.filter(r => r.art !== undefined);
+  const marks = recent(old,4,r=>r.art % 8), angles = recent(old,4,r=>r.art >> 3);
   const costs = [0];
   for (let lead = 1; lead <= options.pool; lead++)
     costs.push((used.has(lead) ? 32 : 0) +
@@ -281,16 +308,22 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
       (ordinal && leads.has(lead) ? 8 : 0));
   const minimum = options.pool ? Math.min(...costs.slice(1)) : 0;
   let best, paint, display, button, penalty = Infinity;
-  for (let i = 0; i < (colors.length > 1 ? 1024 : 256); i++) {
+  // By the fourth site, the last free lead, menu, face, weight and action
+  // may only coincide in a small fraction of trials. Stop at the first clean draw.
+  const limit = (identity || shot) && old.length >= 2 ? 3072 : colors.length > 1 ? 1024 : 256;
+  for (let i = 0; i < limit; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
     const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
-    const cost = (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
+    const art = identity || shot ? drawing(trySeed) : 0;
+    const cost = (identity && marks.has(art % 8) ? 1.125 : 0) +
+      (shot && angles.has(art >> 3) ? .875 : 0) +
+      (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
       // Prefer a new color role to a fresh weight on the same font.
       (colors.length > 1 && recentPaint.has(role) ? 3 : 0) +
-      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .5 : 0) +
-      (control && lastControls.has(control) ? .25 : 0);
+      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .75 : 0) +
+      (control && lastControls.has(control) ? 1 : 0);
     if (cost + minimum >= penalty) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
@@ -301,7 +334,9 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
     if (penalty === minimum) break;
   }
   const chosen = best === seed && initial ? initial : plan.draw(best);
-  return { ...chosen, ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint, button };
+  const art = identity || shot ? drawing(best) : undefined;
+  return { ...chosen, art, identity:identity && namesForPrint[art % 8], shot:shot && shots[art >> 3],
+    ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint, button };
 }
 
 // An unsupported visual guess is fine for a sketch. It must not turn a
@@ -321,6 +356,7 @@ function assemble(task, row, position) {
     ...(task.cues.length || task.kind === 'dashboard' ? { aim: task.idea, test: task.test } : {}),
     ...(task.link?.text && { link: task.link.text }), ...(task.lead && { lead: task.lead }),
     ...(task.button && { button: task.button }), ...(task.paint && { paint: task.paint }), ...(task.type && { type: task.type }), ...(task.prompt && { prompt: task.prompt }),
+    ...(task.identity && { identity:task.identity }), ...(task.shot && { shot:task.shot }),
     ...(task.material && { material: task.material })
   };
 }
@@ -378,7 +414,7 @@ export function style(kind, facts, options = {}) {
       const { position } = row;
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
       picks.push(assemble(task, row, position));
-      history.push({ id:row.id, position, button:task.button, paint:task.paint,
+      history.push({ id:row.id, position, button:task.button, paint:task.paint, art:task.art,
         ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
         ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
       if (history.length > 10) history.shift();
@@ -390,7 +426,7 @@ export function style(kind, facts, options = {}) {
 export function printStyles(result) {
   if (result.options) return [
     ...result.options.map(r => r.id + '   ' + r.hint + (r.multiple ? ' (several works)' : '')),
-    result.mix ? 'Check --from '+result.mix.join(',')+' --start. Drop weak fits.' :
+    result.mix ? 'Try --from '+result.mix.join(',')+' --start. Drop only conflicts. Keep about five.' :
       'Keep about five fits. Use --from id,id,... --start'
   ].join('\n');
   return result.picks.map(p => [
@@ -400,6 +436,8 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
+    p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
+    p.identity && 'For a new wordmark, '+p.identity+'.',
     p.gradient && 'For light run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
     p.paint && (p.palette ? 'Colors in opening.css. ' : '') + roles[p.paint],
     p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :

@@ -30,11 +30,11 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Drop weak fits. Repeat **once** with `--from id,id,... --start`. Add `--story` for full pages and `--type` for fonts. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. For a separate name use `brand` outside `menu`. For photos repeat `--image file.jpg` for color or rotate leads with `--pool N`.
+Keep about five fits. Drop conflicts with the task or material. Repeat **once** with `--from id,id,... --start --type`. Add `--story` for full pages. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Put `brand` outside `menu`. Repeat `--image file.jpg` for photos. Or use `--pool N` to pick from N allowed examples in brief order.
 
-For three fits add `--count 3 --sheet` with text. In `sheet.jpg` keep the clearest at both sizes. Photos need `--embed` for private copies. See `--help`.
+Build the first viable draw. Keep its subject, viewpoint, position, type, name treatment and action. Change only what fails the brief or a viewport. For requested alternatives use `--count 3 --sheet` with text. Photos need `--embed` for private copies.
 
-Follow the named guide and positions. Remove empty slots. Without Node sketch both sizes. Recompose for phones. Fold crowded links with `menu.css` and deferred `menu.js`.
+Read the named guide. Remove empty slots. Recompose for phones. Without Node sketch both sizes. Fold crowded links with `menu.css` and deferred `menu.js`.
 
 Use `.ts-button` where offered. For one control run `node "<skill>/scripts/button.mjs" "Label"`. Add `--href` for links.
 
@@ -51,7 +51,7 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with e
 
 ## Finish
 
-Link `font.css` and keep `OFL.txt`. Set real words. Adjust width and breaks before tightening. Check accents and gaps. Menu near 16px at native spacing. For a new logotype try `sign.mjs --help`.
+Link `font.css` and keep `OFL.txt`. Set real words. Adjust width and breaks before tightening. Check accents and gaps. Menu near 16px at native spacing. See `sign.mjs --help` for drawn names.
 
 Use space. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 

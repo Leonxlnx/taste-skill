@@ -1,5 +1,5 @@
 // Optional, local and bounded. A fresh copy of the skill can still avoid the
-// previous project's direction. Keep only style, position, lead, size bucket, color role, font, weight, display and button IDs.
+// previous project's direction. Keep only style, position, lead, size bucket, color role, font, weight, display, button and art IDs.
 import './help.mjs';
 import { lstatSync, readFileSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,8 +21,8 @@ function load(file, valid) {
   for (const key of ['sites', 'dashboards']) {
     if (!Array.isArray(data[key])) throw Error();
     result[key] = data[key].slice(-10).filter(item => item && valid(item, key))
-      .map(({ id, font, weight, display, button, position, lead, paint, bin }) =>
-        ({ id, font, weight, display, button, position, lead, paint, bin }));
+      .map(({ id, font, weight, display, button, position, lead, paint, bin, art }) =>
+        ({ id, font, weight, display, button, position, lead, paint, bin, art }));
   }
   return result;
 }

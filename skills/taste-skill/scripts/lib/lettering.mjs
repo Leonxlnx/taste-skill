@@ -53,7 +53,7 @@ export function lettering(kind, facts, { type, media, display, title }) {
   if (display) return () => [display];
 
   const subject = facts.normalize('NFC').toLowerCase();
-  const urgent = /\b(?:race|racing|sport\w*|cycle|cycling|bikes?|running|marathon|skate\w*|streetwear|sneakers?|shoes?|footwear|festival\w*|posters?|concerts?|gig|band|album|tour dates|theatre|theater|konzert\w*|lauf|plakat\w*|radrennen|fahrrad\w*|schuhe?)\b/u.test(subject);
+  const urgent = /\b(?:race|racing|sport\w*|football|soccer|basketball|baseball|rugby|tennis|hockey|fu(?:ß|ss)ball\w*|cycle|cycling|bikes?|running|marathon|skate\w*|streetwear|sneakers?|shoes?|footwear|festival\w*|posters?|concerts?|gig|band|album|tour dates|theatre|theater|konzert\w*|lauf|plakat\w*|radrennen|fahrrad\w*|schuhe?)\b/u.test(subject);
   const friendly = /\b(?:toys?|playful|bakery|bread|coffee|cooking|kitchen|recipes?|children|kids|games?|illustrat\w*|friendly|cartoon\w*|pastry|cafe|lernen|schule|kaffee|brot|spiel\w*|kinder\w*|kochen|rezepte?)\b/u.test(subject);
   const formal = /\b(?:formal|lawyer\w*|legal|medical|insurance|hospital|clinic|clinical|accounting|praxis|klinik|kanzlei)\b/u.test(subject);
   const quiet = /\b(?:quiet|calm|restrained|ruhig\w*|schlicht\w*)\b/u.test(subject);

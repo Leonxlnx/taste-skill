@@ -6,6 +6,10 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ## 2.6.0 - unreleased
 
+- Try one direction for a new name and one viewpoint for an original product image. Draw from allowed samples with `--pool`. Check [how much repeated](tests/field/subjects.md) with the same brief.
+- Prepare two inks from a picture or two plates with `ink.mjs`. Set the paper, check the overlap and export a PNG or the layers for the web. `--editor` opens the same controls offline.
+- Read swatch names even when a transparent radio sits over its own label. A different control or an opaque cover still blocks the check.
+
 - Inspect 320px layouts with larger browser fonts. `look.mjs` now points to a local screenshot when a number breaks, a label clips or the document grows wider.
 
 - Compare counts and rates in a dashboard with `rates.mjs`. Leave a group out of both periods, recalculate the totals and restore it. Includes English and German controls, a local example and a table that reflows with its container.
@@ -20,7 +24,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 - Give a public page name its own type with `brand` in `--words`. Keep short navigation visible on phones and fold crowded rows into a native popover. A last link marked `data-ts-keep` stays out when space permits. Public starts include optional `menu.css` and `menu.js`. The title still fits against the static links.
 
-- Draw a new wordmark with `sign.mjs`. Compare three original alphabets, fit the spacing to the outlines and let the name break differently on a phone. Draw a top edge with the mouse, touch or arrow keys, or give `--profile` two to nine heights. Use `--upright` to straighten Block. Edit the name, breaks and colors offline, then save the selected version as a ZIP. Keep the original text for assistive technology and narrow spaces. Pointer movement is optional.
+- Draw a new wordmark with `sign.mjs`. Compare four original alphabets including mixed-case Stamp, fit the spacing to the outlines and let the name break differently on a phone. Draw a top edge with the mouse, touch or arrow keys, or give `--profile` two to nine heights. Use `--upright` to straighten Block. Edit the name, breaks and colors offline, then save the selected version as a ZIP. Keep the original text for assistive technology and narrow spaces. Pointer movement is optional.
 
 - Make lettering for a short public name with `cast.mjs`. Get a transparent WebP in chrome, lacquer, glass or wool. The first three can follow light from a pointer.
 

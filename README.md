@@ -254,7 +254,7 @@ Open `.taste-skill/gradient/study/index.html`. Edit the colors, drag the light o
 
 Use `--at` only for text. The tool reserves a flat area at each size and reports the [contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) of black or white against that area. Keep the letters inside its bounds. Check the real type and any overlapping content on both screens. The sample text and guides stay out of the images.
 
-**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It gives priority to forms the brief names, such as a foldout, and samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. The last line proposes up to five IDs (`mix` in JSON). It considers the task, material, desktop layout, phone reading order, navigation and motion. Check the real content before drawing. For instance, drop a diptych if the two shots don't line up. Replace any ID or use a shorter list.
+**Choose one direction that fits.** The [style selector](skills/taste-skill/scripts/style.mjs) starts with the task and material. It gives priority to forms the brief names, such as a foldout, and samples up to twelve compatible ideas from [56 site and 20 dashboard directions](skills/taste-skill/library/styles.json). Use `--all` for the whole matching set or `--single` for one supplied work. The last line proposes up to five IDs (`mix` in JSON). It considers the task, material, desktop layout, phone reading order, navigation and motion. Check the real content before drawing. For instance, drop a diptych if the two shots don't line up. Keep roughly five when they fit.
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine editors" --media photo
@@ -262,6 +262,8 @@ node "<skill>/scripts/style.mjs" portfolio "Alpine photo essays for magazine edi
 ```
 
 The second command draws one of your picks. Order is irrelevant. On a fresh site draw, related arrangements share a chance. For example, four variations on a spread and a single stepped layout give each of those two compositions an even chance. Later draws favor less recent layouts, menu positions, subjects and type. Read the one guide it names. For a single site, draw once. Use `--count 5` only when making five alternatives. For five ways to set type in one wide scene, try `--from horizon --count 5`. Each suggests a different title and menu position. Pin one with `--from horizon --at low-left`. Check where the words land on the actual subject at both sizes.
+
+**Give one idea a fair trial.** Build the first draw that works at both sizes. For five allowed sample colors, add `--pool 5` and count from one in the original order. Keep the chosen sample consistent between the opening and its controls. A draw can suggest a viewpoint for original artwork and a way to set a new name. Respect existing images and marks. [See how much repeated across 512 draws of five](tests/field/subjects.md).
 
 **Start with real material.** `--start` writes `opening.html` and `opening.css` to a new folder under `.taste-skill/start/` for each draw. Open both as source. The HTML comments identify the slots to fill. With `--type`, link `font.css` alongside `opening.css` and keep `OFL.txt`. The font file includes the selected fonts and a `.ts-title` class for custom layouts. The opening stylesheet applies the same weights and spacing directly. Move the fragment and styles into your stack, keep the heading, subject and navigation in the suggested relationship, then try the narrow view. Remove any slot the brief does not need and adjust the grid with it. Supply the actual words, colors, images and behavior. A dashboard gets a task surface, with space for the controls and evidence that belong together.
 
@@ -377,7 +379,7 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
-The local draw keeps up to ten sets of style, position, lead, size bucket, color role, reading font, weight and headline style IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+The local draw keeps up to ten sets of style, position, lead, size bucket, color role, button, drawing, reading font, weight and headline style IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 

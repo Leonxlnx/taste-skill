@@ -188,13 +188,15 @@ node "<skill>/scripts/look.mjs" --assets images
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data
 ```
 
-Falls du Bildmaterial hast, sieh es dir zuerst in `.taste-skill/look/sources.jpg` an. Für `style.mjs` reichen die wichtigsten Fakten auf Deutsch oder Englisch. Lass private Angaben weg. Am Ende der Liste steht eine mögliche Auswahl mit bis zu fünf IDs. Sie berücksichtigt Aufgabe, Bildmaterial und Unterschiede bei Seitenaufbau, Lesereihenfolge am Handy, Menü und Bewegung. Prüf die Vorschläge am echten Material. Streiche zum Beispiel das Bilderpaar, wenn du nur ein Bild hast. Du kannst jede ID austauschen. Mit `--json` findest du die Auswahl unter `mix`. Bei einem Belegungsplan mit echten Daten könntest du so fortfahren.
+Falls du Bildmaterial hast, sieh es dir zuerst in `.taste-skill/look/sources.jpg` an. Für `style.mjs` reichen die wichtigsten Fakten auf Deutsch oder Englisch. Lass private Angaben weg. Am Ende der Liste steht eine mögliche Auswahl mit bis zu fünf IDs. Sie berücksichtigt Aufgabe, Bildmaterial und Unterschiede bei Seitenaufbau, Lesereihenfolge am Handy, Menü und Bewegung. Prüf die Vorschläge am echten Material. Streiche zum Beispiel das Bilderpaar, wenn du nur ein Bild hast. Lass möglichst fünf passende Ideen stehen. Mit `--json` findest du die Auswahl unter `mix`. Bei einem Belegungsplan mit echten Daten könntest du so fortfahren.
 
 ```bash
 node "<skill>/scripts/style.mjs" dashboard "Studio room bookings and schedule conflicts" --media data --from roster,agenda,proof,inline,directory --start --type --story
 ```
 
 `--from` zieht einmal aus deiner Auswahl. Die Reihenfolge spielt dabei keine Rolle. Lies den genannten Leitfaden. Übernimm aus `.taste-skill/start/` die HTML-Struktur und die passenden CSS-Dateien. Setze die Steuerung und die Ergebnisse im Projekt um. Unter `.taste-skill/story/` findest du einen Ablauf mit Zuständen für das Dashboard. Für eine ganze Website sind es mindestens acht Abschnitte mit jeweils eigener Aufgabe.
+
+Nimm den ersten Entwurf, der auf Desktop und Handy funktioniert. Gibt es zum Beispiel fünf zulässige Stofffarben, zieht `--pool 5` eine davon. Zähle ab eins in der ursprünglichen Reihenfolge. Zeige dieselbe Auswahl im Einstieg und im Konfigurator. Wenn du das Bild oder den Schriftzug frei gestalten kannst, gibt es je nach Layout einen Vorschlag dafür. [Der Test mit 512 Durchläufen](tests/field/subjects.md) zeigt, wie oft sich Entscheidungen wiederholen.
 
 Auf einer statischen Website kannst du die Links direkt ins vorbereitete `nav` setzen. Binde `menu.css` und `menu.js` mit `defer` am Skript ein. Mit `rel="home"` bleibt der erste Link sichtbar. Den Text am Menüknopf kannst du im `nav` mit `data-ts-menu="Menü"` ändern.
 
