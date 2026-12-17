@@ -1,4 +1,5 @@
 // node tests/layout.mjs [--no-browser]. Use an original small test pattern.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -27,7 +28,7 @@ const malicious = '</script><img src=x onerror=alert(1)>';
 function safe(html) {
   assert(!html.includes(malicious) && !html.includes(sentinel) && !html.includes(root));
   assert.equal(html.split('</script>').length, 2);
-  const source = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source = inlineProgram(html);
   new Script(source);
   const hash = createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-" + hash + "'"));

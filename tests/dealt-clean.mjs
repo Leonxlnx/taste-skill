@@ -4,6 +4,7 @@
 // --reuse points at saved kit-clean tables for an already measured shipped page.
 // The complete page findings are retained, including a demo's surrounding scaffold.
 process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
+import { withoutComments } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -58,7 +59,7 @@ const pic=(classes='')=>{
   const i=imageCount++%photos.length;
   return '<img class="'+classes+'" src="assets/layout/img/'+photos[i].file+'" alt="'+photos[i].alt.replaceAll('"','&quot;')+'" loading="lazy">';
 };
-const strip=s=>s.replace(/<!--[\s\S]*?-->/g,'');
+const strip=s=>withoutComments(s);
 function template(name) {
   const body=starter.match(new RegExp('<template data-part="'+name+'">([\\s\\S]*?)</template>'))?.[1];
   if (!body) throw Error('Missing starter template '+name);

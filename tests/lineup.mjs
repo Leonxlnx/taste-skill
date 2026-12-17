@@ -1,4 +1,5 @@
 // node tests/lineup.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -221,7 +222,7 @@ try {
   assert.deepEqual(page.reports[0][0].shape.menu, shape.menu);
   assert.equal(page.pairs.filter(p => p.inspect).length, 1);
   assert.deepEqual(page.reports[2][0].shape, { heading: null, action: null, media: [4, 8, 24, 36] });
-  new Script(html.match(/<script>([\s\S]+?)<\/script>/)[1]);
+  new Script(inlineProgram(html));
   save('one-size.json', [view(740, 670, {})]);
   save('bad.json', [sample[0], sample[0]]);
   fs.writeFileSync(path.join(root, 'too-big.json'), ' '.repeat(2000001));

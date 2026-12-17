@@ -1,5 +1,6 @@
 // Compare one draw without giving the browser the user's project or other files.
 // node tests/sheet.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { join } from 'node:path';
@@ -30,9 +31,8 @@ const command=async(args,code=0)=>{
 };
 
 function inspect(html,n){
-  const scripts=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
-  assert.equal(scripts.length,1);
-  assert(html.includes('sha256-'+createHash('sha256').update(scripts[0][1]).digest('base64')));
+  const program = inlineProgram(html);
+  assert(html.includes('sha256-'+createHash('sha256').update(program).digest('base64')));
   assert.match(html,/default-src 'none'; img-src data:/);
   assert.doesNotMatch(html,/https?:|script src|localStorage|fetch\(|\.innerHTML/);
   assert.equal((html.match(/<article>/g)||[]).length,n);

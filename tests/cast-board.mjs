@@ -1,4 +1,5 @@
 // node tests/cast-board.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { crc32 } from 'node:zlib';
@@ -36,11 +37,10 @@ async function safe() {
     assert.throws(()=>bundle({[name]:binary}));
   const config=tools.recipe('A </script>"$& <b>');
   const text=castBoard(config,{w:1,h:1,still:'AA=='});
-  const scripts=[...text.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length,1);
+  const program = inlineProgram(text);
   assert.equal(text.match(/<\/script>/g).length,1);
   assert(!text.includes(config.title));
-  const hash=createHash('sha256').update(scripts[0][1]).digest('base64');
+  const hash=createHash('sha256').update(program).digest('base64');
   assert(text.includes("script-src 'sha256-"+hash+"'"));
   assert.equal((text.match(/SIL OPEN FONT LICENSE/gi)||[]).length>=3,true);
   console.log('ok - binary and text ZIP, literal closing tag, hash and font notices');

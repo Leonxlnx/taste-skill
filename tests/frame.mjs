@@ -1,5 +1,6 @@
 // node tests/frame.mjs [--no-browser]. Validate the vocabulary first. Then
 // render every exported layout, including all title anchors, in isolation.
+import { withoutComments, textOnly } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -64,7 +65,7 @@ function catalogue() {
       assert.equal((css.match(/grid-template-areas:/g)||[]).length,plan.short?3:2);
       assert.equal((fragment.match(/class="/g)||[]).length,size+1);
       assert.equal((fragment.match(/<h1 /g)||[]).length,1);
-      assert.equal(fragment.replace(/<!--.*?-->|<[^>]+>|\s/g,''),'','no placeholder copy');
+      assert.equal(textOnly(withoutComments(fragment)).trim(), '', 'no placeholder copy');
       assert(!/undefined|NaN|https?:|@import|!important/.test(css+fragment),id);
       assert(!/<!--.*--.*-->/.test(fragment),id);
       assert.match(fragment,new RegExp('<section class="ts-'+id+'">'));

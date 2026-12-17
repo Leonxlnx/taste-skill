@@ -1,4 +1,5 @@
 // node tests/sign-board.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { alphabet } from '../skills/taste-skill/scripts/lib/sign-glyphs.mjs';
@@ -15,10 +16,9 @@ const initial={name:'Haus August',cut:'arch',motion:true};
 function inspect(options){
   const html=signBoard(options);
   assert.equal(html,signBoard(options));
-  const scripts=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
-  assert.equal(scripts.length,1);
+  const program = inlineProgram(html);
   assert.equal((html.match(/<script/g)||[]).length,1);
-  const digest=createHash('sha256').update(scripts[0][1]).digest('base64');
+  const digest=createHash('sha256').update(program).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+digest+"'"));
   assert.doesNotMatch(html,/<script src|@import|<iframe|onload=|fetch\(|new Function|eval\(/i);
   assert.equal((html.match(/name="cut"/g)||[]).length,tools.cuts.length);

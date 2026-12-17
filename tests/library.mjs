@@ -2,6 +2,7 @@
 // The reference library (library/sites.json, patterns.json, norms.json), library.mjs and the plan's deal from it.
 //   node tests/library.mjs   (set TASTE_SKILL_TMP for the plan runs' folders)
 process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
+import { withoutCode } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -311,7 +312,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   const words = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
   const kitIssues = (id, html, entry) => {
     const out = [];
-    const sec = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, '');
+  const sec = withoutCode(html);
     const open = sec.match(new RegExp(`<section\\b[^>]*data-pattern="${id}"[^>]*>`));
     if (!open) return ['no <section data-pattern="' + id + '">'];
     const body = sec.slice(sec.indexOf(open[0]));

@@ -109,7 +109,7 @@ await pictureLab(async tab=>{
   let fits=0;
   for(const [i,type] of trials.entries()){
     const list=labels(type);
-    const wanted=names.map(t=>t.replace('\n',' '));
+    const wanted=names.map(t=>t.replaceAll('\n',' '));
     for(const id of kinds){
       const page=data(id,type,list);
       const measured=await tab.evaluate(sample,{...page,zoom});
@@ -149,6 +149,6 @@ await pictureLab(async tab=>{
   const words=['Open','A much longer title about a summer evening','I\nMOTORSPORT','Kurz\nEin sehr langer Satz für einen langen Tag.'].map(title=>checkWords({title},trials[0]));
   const fallback=await tab.evaluate(sample,data('manifest',trials[0],words));
   for(const {patch,title} of fallback)assert(!patch.includes('text-indent'),title);
-  assert.deepEqual(fallback.map(r=>r.title),words.map(w=>w.title.replace('\n',' ')));
+  assert.deepEqual(fallback.map(r=>r.title),words.map(w=>w.title.replaceAll('\n',' ')));
   console.log('ok - length mismatch, single word, long phrase and long second line stay in the base cut');
 });

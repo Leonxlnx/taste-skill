@@ -1,5 +1,6 @@
 // node tests/mascot.mjs [--no-browser]. Optional TASTE_TEST_GSAP points
 // to the dist folder of a trusted local GSAP installation.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
@@ -35,7 +36,7 @@ const compile=art=>webFiles(art,signature(sampleScript(art)));
 function safe(html){
   assert(!html.includes(root));
   assert.equal(html.split('</script>').length,2);
-  const source=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source=inlineProgram(html);
   new Script(source);
   const hash=createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+hash+"'"));

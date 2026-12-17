@@ -1,4 +1,5 @@
 // node tests/aperture.mjs [--no-browser]. Generate every image from scratch.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -70,7 +71,7 @@ function inspect(html){
   assert(!html.includes(sentinel)&&!html.includes(alt)&&!html.includes(root));
   assert.equal(html.split('</script>').length,2);
   assert(!html.includes('innerHTML'));
-  const code=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const code=inlineProgram(html);
   new Script(code);
   const digest=createHash('sha256').update(code).digest('base64');
   assert(html.includes("script-src 'sha256-"+digest+"'"));

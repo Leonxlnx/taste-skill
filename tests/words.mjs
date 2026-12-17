@@ -1,5 +1,6 @@
 // Optional proof with real text. The fit itself only needs HTML and CSS.
 // node tests/words.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -49,7 +50,7 @@ async function plain(){
   const sample=frame('steps');
   const tricky=checkWords({title:literal+'\nSecond line',brand:'A & B $& <svg>',lang:'de-AT',context:'Nice <svg>&#60;'});
   const fragment=openingWords(sample.fragment,tricky);
-  assert.doesNotMatch(fragment,/<(?:b>|svg|script)/);
+  assert.doesNotMatch(fragment,/<(?:b\b|svg|script)/i);
   assert.ok(fragment.includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
   assert.ok(fragment.includes('lang="de-AT"'));
   assert.ok(fragment.includes(' <span class="line">Second line</span>'));
@@ -58,7 +59,7 @@ async function plain(){
   const proof=proofBoard({...sample,words:tricky},'OFL <body>');
   assert.equal(proof.match(/<\/script>/gi).length,1);
   assert.ok(!proof.includes(literal));
-  const js=proof.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const js=inlineProgram(proof);
   assert.ok(proof.includes("'sha256-"+createHash('sha256').update(js).digest('base64')+"'"));
   assert.match(proof,/default-src 'none'/);
   assert.match(proof,/OFL &lt;body&gt;/);
@@ -222,7 +223,7 @@ async function editor(tab,read) {
   assert.equal(out.unsafe,false);
   assert.equal(out.restored,words.title);
   assert.match(out.files[0],/&lt;\/script&gt;/);
-  assert.doesNotMatch(out.files[0],/<script|<b>/);
+  assert.doesNotMatch(out.files[0],/<script|<b\b/i);
   assert.match(out.files[1],/\.ts-portrait/);
 }
 

@@ -1,4 +1,5 @@
 // node tests/button-board.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -37,10 +38,9 @@ function basic(){
   assert.match(sources.files['button.html'],/class="ts-button-detail" href="\/exhibitions\?sound=1&amp;mode=two"/);
   assert(!sources.files['button.html'].includes('<b>'));
   const board=pressBoard(other,true);
-  const scripts=Array.from(board.matchAll(/<script>([\s\S]*?)<\/script>/g));
-  assert.equal(scripts.length,1);
+  const program = inlineProgram(board);
   assert(!board.includes(other.label));
-  assert(board.includes("script-src 'sha256-"+createHash('sha256').update(scripts[0][1]).digest('base64')+"'"));
+  assert(board.includes("script-src 'sha256-"+createHash('sha256').update(program).digest('base64')+"'"));
   const colors=['000000','ffffff','cc7722','cc77cc','1d7155','777777','444444','5e222b',
     '8b4175','ff2958','fffed5','1badf7','3522ef','cabbbb','b82fff','0099ff','ff9c00','f001ff','707070'];
   const contrast=(a,b)=>{

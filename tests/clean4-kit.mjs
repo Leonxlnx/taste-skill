@@ -11,6 +11,7 @@
 //     band's ink with the brand colour as its label;
 //   - a .footer--statement with a dealt data-ground is no sand slab (r22 Tracewell).
 //   TASTE_SKILL_TMP=<dir> node tests/clean4-kit.mjs
+import { callPage } from '../skills/taste-skill/scripts/lib/page-call.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -59,7 +60,12 @@ try {
   const open = async (f) => { await S('Page.navigate', { url: pathToFileURL(path.join(TMP, f)).href }); for (let i = 0; i < 80; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; } await sleep(700); };
   const at = async (y) => { await ev(`scrollTo({ top: ${y}, behavior: 'instant' }); 1`); await sleep(450); };
   const navState = () => ev(`(() => { const n = document.querySelector('.nav'), c = getComputedStyle(n); return { bg: c.backgroundColor, color: c.color, aside: n.hasAttribute('data-aside'), solid: n.hasAttribute('data-solid'), hidden: c.visibility === 'hidden' }; })()`);
-  const rgb = (s) => ev(`(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = ${JSON.stringify(s)}; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(); })()`);
+  const rgb = color => callPage(S, value => {
+    const c = document.createElement('canvas').getContext('2d');
+    c.fillStyle = value;
+    c.fillRect(0, 0, 1, 1);
+    return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].join();
+  }, color);
 
   await open('bleed.html');
   // the header over the hero

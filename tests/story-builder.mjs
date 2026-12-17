@@ -1,5 +1,6 @@
 // node tests/story-builder.mjs [--no-browser]. Optional local test with
 // TASTE_TEST_GSAP pointing at a trusted, already installed gsap/dist folder.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { unpack } from './stored-zip.mjs';
@@ -152,7 +153,7 @@ function catalogue(){
 function checkHTML(html){
   assert.doesNotMatch(html,/<script[^>]+src=/);
   assert.equal(html.split('</script>').length,3);
-  const script=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const script=inlineProgram(html);
   new Script(script);
   assert(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
   assert(!html.includes(unsafe));

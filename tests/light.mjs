@@ -125,7 +125,7 @@ async function editor(tab,read,id){
   assert.equal(got.css,got.restored,id+' restore');
   assert.match(got.changed,/&lt;\/script&gt;/);
   assert.match(got.changed,/src="light\.webp"/);
-  assert.doesNotMatch(got.changed+got.recut,/data:image|<script>/);
+  assert.doesNotMatch(got.changed+got.recut,/data:image|<script/i);
   if(['instrument','viewport','spectrum'].includes(id)){
     assert.equal(got.phone[0],864);
     if(id==='viewport')assert.equal(got.wide[0],1536);

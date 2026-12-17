@@ -264,7 +264,10 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
     const vars = [...t.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*[\w$.[\]()?]*\.(?:textContent|innerText|nodeValue)\b/g)].map((m) => m[1]);
     for (const m of t.matchAll(SINK)) {
       const rhs = m[1];
-      if (/\.(?:textContent|innerText|nodeValue)\b/.test(rhs) || vars.some((v) => new RegExp(`(?<![\\w$.])${v.replace(/\$/g, '\\$')}(?![\\w$])`).test(rhs))) bad.push(`${rel(f)}:${lineOf(t, m.index)}: ${m[0].trim().slice(0, 90)}`);
+      const names = rhs.match(/(?<![\w$.])[A-Za-z_$][\w$]*/g) || [];
+      if (/\.(?:textContent|innerText|nodeValue)\b/.test(rhs) || names.some(name => vars.includes(name))) {
+        bad.push(`${rel(f)}:${lineOf(t, m.index)}: ${m[0].trim().slice(0, 90)}`);
+      }
     }
   }
   check(runtime.length > 50 && !bad.length, `the kit's runtime never sets HTML from text it read from the page (${runtime.length} files)`, bad.join('\n'));
