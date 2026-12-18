@@ -309,6 +309,7 @@ function cut({tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,dra
 // Keep one set of real buttons as the rail flattens into a contact sheet.
 function wall({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,drag}) {
   const n=photos.length;
+  view.setAttribute('aria-label',host.dataset.group||'Choose a picture');
   const row=make('div',tray,'rail');
   const back=make('button',row,'back',host.dataset.prev||'Previous');
   const title=make('output',row,'caption');
@@ -320,11 +321,13 @@ function wall({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,st
     const card=make('button',view,'print');
     card.setAttribute('aria-label',img.alt&&img.alt!==labels[i]?labels[i]+', '+img.alt:labels[i]);
     picture(card,i,img.alt);
-    on(card,'click',()=>show(i));
+    on(card,'click',()=>!open&&i===chosen?toggle.click():show(i));
     on(card,'keydown',e=>{
       const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:n-1}[e.key];
       if(to==null)return;
-      e.preventDefault();show(to);cards[chosen].focus({preventScroll:true});
+      e.preventDefault();
+      if(open)cards[(to+n)%n].focus();
+      else show(to);
     });
     return card;
   });
@@ -357,11 +360,14 @@ function wall({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,st
   }
   function mark(to){
     chosen=(to%n+n)%n;
+    view.setAttribute('role',open?'group':'toolbar');
+    toggle.setAttribute('aria-expanded',String(open));
     dest=to;
     cards.forEach((c,i)=>{
       c.tabIndex=open||i===chosen?0:-1;
       c.setAttribute('aria-pressed',String(i===chosen));
     });
+    if(!open&&view.contains(document.activeElement))cards[chosen].focus({preventScroll:true});
     title.textContent=labels[chosen];
     toggle.textContent=open?host.dataset.one||'View one':host.dataset.all||'View all';
   }

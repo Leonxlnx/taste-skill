@@ -289,6 +289,35 @@ async function water(b,graphics){
   await tab.close();
 }
 
+async function keys(b){
+  const files=sceneFiles('wall');
+  const source=files['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+files['scene.css']+'</style>')
+    .replace('<script defer src="scene.js"></script>',()=>'<script>'+files['scene.js']+'</script>');
+  const tab=await page(b,source,1040);
+  await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await tab.evaluate(async()=>{
+    await Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode()));
+    document.querySelector('.ts-print').focus();
+  });
+  const press=async(key,code)=>{
+    for(const type of ['keyDown','keyUp'])await tab.call('Input.dispatchKeyEvent',{type,key,code,
+      windowsVirtualKeyCode:code==='Enter'?13:0,text:code==='Enter'&&type==='keyDown'?'\r':''});
+    return tab.evaluate(()=>{
+      const view=document.querySelector('.ts-stage'),cards=[...view.children];
+      return [view.getAttribute('role'),cards.indexOf(document.activeElement),
+        cards.findIndex(c=>c.getAttribute('aria-pressed')==='true'),cards.filter(c=>c.tabIndex===0).length];
+    });
+  };
+  assert.deepEqual(await press('ArrowRight','ArrowRight'),['toolbar',1,1,1]);
+  assert.deepEqual(await press('End','End'),['toolbar',7,7,1]);
+  assert.deepEqual(await press('Enter','Enter'),['group',7,7,8]);
+  assert.deepEqual(await press('Home','Home'),['group',0,7,8]);
+  assert.deepEqual(await press('Enter','Enter'),['toolbar',0,0,1]);
+  assert.deepEqual(await press('ArrowLeft','ArrowLeft'),['toolbar',7,7,1]);
+  await tab.close();
+}
+
 async function roundTrip(b){
   const files=sceneFiles('cut');
   const book=plan('portfolio','horizon',{seed:81,scene:'cut'});
@@ -321,6 +350,7 @@ if(!process.argv.includes('--no-browser')){
     await responsive(b);
     await water(b,false);
     if(graphics)await water(b,true);
+    await keys(b);
     await roundTrip(b);
   }finally{await b.close();}
 }
