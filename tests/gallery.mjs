@@ -71,10 +71,17 @@ async function build(layout){
 async function check(browser,layout,folder){
   const {evaluate:ev,call,close}=await openTab(browser);
   const paint=()=>ev(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));
-  const media=reduce=>call('Emulation.setEmulatedMedia',{features:[
-    {name:'prefers-color-scheme',value:'dark'},
-    {name:'prefers-reduced-motion',value:reduce?'reduce':'no-preference'}
-  ]});
+  const media=async reduce=>{
+    await call('Emulation.setEmulatedMedia',{features:[
+      {name:'prefers-color-scheme',value:'dark'},
+      {name:'prefers-reduced-motion',value:reduce?'reduce':'no-preference'}
+    ]});
+    for(let i=0;i<8;i++){
+      if(await ev(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)===reduce)return;
+      await paint();
+    }
+    assert.fail('browser did not switch motion preference');
+  };
   const size=width=>call('Emulation.setDeviceMetricsOverride',{width,height:820,mobile:width<600,deviceScaleFactor:1});
   async function visit(name,staticMode=false){
     const url=pathToFileURL(join(folder,name)).href;
@@ -201,8 +208,14 @@ async function check(browser,layout,folder){
   await ev(()=>document.querySelector('.ts-open').focus());
   await key('ArrowLeft');await expect(2);
   await key('Home');await expect(0);
-  assert(await ev(prefix=>document.querySelector('.ts-pane').getAnimations().some(a=>
-    a.effect.getKeyframes().some(k=>k.clipPath?.startsWith(prefix))),layout==='through'?'inset(':'polygon('));
+  if(layout==='through'){
+    assert(await ev(()=>[...document.querySelectorAll('.ts-pane')].every(pane=>
+      pane.querySelector('img')?.getAttribute('src')==='work-1.webp' &&
+      pane.querySelector('.ts-previous')?.getAttribute('src')==='work-3.webp' &&
+      pane.querySelector('.ts-previous').getAnimations().some(a=>
+        a.effect.getKeyframes().some(k=>k.clipPath?.startsWith('inset('))))),'retain the outgoing photo under the moving cut');
+  }else assert(await ev(()=>document.querySelector('.ts-pane').getAnimations().some(a=>
+    a.effect.getKeyframes().some(k=>k.clipPath?.startsWith('polygon(')))));
   await click('.ts-open');
   assert.equal(await ev(()=>document.querySelector('dialog').open),true);
   assert.equal(await ev(()=>document.querySelector('dialog img').alt),alt);
@@ -218,7 +231,8 @@ async function check(browser,layout,folder){
   await click('.ts-toggle');
   await media(true);await paint();
   await click('.ts-cover [data-step="1"]');await expect(0);
-  assert.equal(await ev(()=>document.getAnimations().length),0);
+  assert.deepEqual(await ev(()=>document.getAnimations().map(a=>[a.effect.target.className,a.playState])),[],layout+' reduced motion');
+  assert(!await ev(()=>!!document.querySelector('.ts-previous')));
   // A real pointer gesture, an aborted one, then rapid reversals.
   const drag=async end=>{
     const pos=await ev(()=>{window.scrollTo(0,0);const r=document.querySelector('.ts-canvas').getBoundingClientRect();
@@ -237,6 +251,11 @@ async function check(browser,layout,folder){
     for(let i=0;i<8;i++){next.click();prev.click();}
   });
   await expect(0);
+  if(layout==='through'){
+    assert(await ev(()=>document.querySelectorAll('.ts-canvas img').length<=4),'only one outgoing image per pane');
+    await ev(async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});
+    await paint();
+  }
   assert.equal(await ev(()=>document.querySelectorAll('.ts-canvas img').length),['corners','through'].includes(layout)?2:1);
   await media(true);
   await size(390);await paint();

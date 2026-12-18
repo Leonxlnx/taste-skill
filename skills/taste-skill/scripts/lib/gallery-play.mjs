@@ -63,10 +63,15 @@ export function play(through){
       const a=old.animate([{clipPath:cut(progress*100)},{clipPath:cut(100)}],{duration:480*(1-progress),easing});
       a.oncancel=a.onfinish=()=>old.remove();
     }
+    function stopMotion(){
+      for(const a of album.getAnimations({subtree:true}))a.cancel();
+      all('.ts-previous').forEach(el=>el.remove());
+    }
     function select(i,dir=1,animate=true){
       const progress=slide?.layers.length?slide.amount*1.7:0;
       cancel();
-      all('.ts-previous').forEach(el=>el.remove());
+      if(motion.matches)stopMotion();
+      else all('.ts-previous').forEach(el=>el.remove());
       current=index(i);
       const link=links[current], name=one('b',link).textContent;
       links.forEach((a,j)=>j===current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
@@ -77,9 +82,9 @@ export function play(through){
       open.setAttribute('aria-label','Open full photo, '+name);
       sheets.forEach((pane,j)=>{
         const img=one('img',pane);
-        if(progress)peel(img,dir,progress);
+        if(progress || (dive && animate && !dialog.open))peel(img,dir,progress);
         fill(img,shot(j));
-        if(animate && !dialog.open)reveal(pane,dir);
+        if(!dive && animate && !dialog.open)reveal(pane,dir);
       });
       if(!works.hidden){
         const img=one('img',print);
@@ -105,7 +110,7 @@ export function play(through){
       select(current,1,false);
       if(!list){
         fit();
-        sheets.forEach(node=>reveal(node,1));
+        if(!dive)sheets.forEach(node=>reveal(node,1));
       }else reveal(one('img',print),1);
       if(restore)scrollBy({top:offset()-(!list && !motion.matches && album.hasAttribute('data-through')?position:0),behavior:'instant'});
     }
@@ -207,8 +212,8 @@ export function play(through){
     });
     motion.onchange=()=>{
       cancel();
+      stopMotion();
       if(dive)fit();
-      for(const a of album.getAnimations({subtree:true}))a.cancel();
       canvas.style.removeProperty('--dx');canvas.style.removeProperty('--dy');
     };
     show(album.dataset.layout==='index');
