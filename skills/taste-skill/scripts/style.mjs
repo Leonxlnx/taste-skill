@@ -11,7 +11,7 @@
   With --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --gsap uses existing globals
-  --scene auto|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
+  --scene auto|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.

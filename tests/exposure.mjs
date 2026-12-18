@@ -187,7 +187,7 @@ async function embedded() {
   assert(!r.stdout.includes(words.title));
   const {picks}=JSON.parse(r.stdout);
   assert.equal(new Set(picks.map(p=>p.lead)).size,sources.length);
-  assert.deepEqual(new Set(picks.map(p=>p.story.scene)),new Set(['fold','cut','wall']));
+  assert.deepEqual(new Set(picks.map(p=>p.story.scene)),new Set(['expand','panes','loupe','cut','wall']));
   assert(!r.stdout.includes('data:image/'));
   await pictureLab(async tab=>{
     for(const {id,start,lead,story} of picks) {
@@ -213,6 +213,7 @@ async function embedded() {
         const pictures=[...html.matchAll(/data:image\/webp;base64,([a-zA-Z0-9+/=]+)/g)].map(m=>m[1]);
         assert.equal(pictures[0],embedded[0][1],'same selected lead');
         for(const b64 of pictures)assert(!Buffer.from(b64,'base64').includes(sentinel));
+        const series=['wall','cut'].includes(story.scene);
         const dims=await tab.evaluate(async data=>Promise.all(data.map(async raw=>{
           const image=new Image();
           image.src='data:image/webp;base64,'+raw;
@@ -220,9 +221,9 @@ async function embedded() {
           return image.naturalWidth;
         })),pictures);
         const order=[sources[lead-1],...sources.filter((_,i)=>i!==lead-1)];
-        assert.deepEqual(dims,order.slice(0,story.scene==='fold'?1:4),story.scene+' order');
+        assert.deepEqual(dims,order.slice(0,series?4:1),story.scene+' order');
         // A four-photo preview must not truncate an eight-photo template.
-        if(story.scene!=='fold'){
+        if(series){
           const blanks=fs.readFileSync(join(dir,'scene-template.html'),'utf8');
           assert.equal(blanks.match(/<figure>/g).length,sources.length);
         }

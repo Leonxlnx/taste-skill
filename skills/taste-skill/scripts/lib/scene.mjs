@@ -1,59 +1,7 @@
 import './help.mjs';
-import { hash } from './style-random.mjs';
+export { chooseScene, sceneStep } from './scene-plan.mjs';
 import { ripple } from './refraction.mjs';
-
-// Scope spontaneous suggestions to known visual material and editorial tasks.
-// Keep this independent of style history and of the opening's random draws.
-export function chooseScene(kind,{scene,story,media,single,pool,image}){
-  if(scene!==undefined && (!story || !['auto','off','fold','cut','wall','ripple'].includes(scene)))
-    throw Error('Use --scene auto, fold, cut, wall, ripple or off with --story.');
-  const active=['portfolio','place','product','site'].includes(kind)&&(!media||['photo','work'].includes(media));
-  if(scene==='off'||scene===undefined&&(!active||!story))return ()=>undefined;
-  if(!active)throw Error('Use a scene with artwork or stills on a portfolio, place, product or general site.');
-  if(scene==='ripple')return ()=>scene;
-  const n=single?1:image?.length??pool;
-  const fits=['fold'];
-  if(n===undefined||n>=2)fits.push('cut');
-  if(n===undefined||n>=3)fits.push('wall');
-  if(scene && scene!=='auto'){
-    if(!fits.includes(scene))throw Error('Cut needs two pictures and wall needs at least three.');
-    return ()=>scene;
-  }
-  const offered=new Set();
-  return ({task,id,seed})=>{
-    if(!scene&&(!media||!n||!['commission','built','sequence','distance','contact-sheet','archive','specimen',
-      'publication','output','scale','collection-index','invitation','reel','collection'].includes(task)))return;
-    const roll=hash('scene/'+id+'/'+seed);
-    if(!scene && (roll&3))return;
-    const choices=fits.filter(f=>!offered.has(f) &&
-      (f!=='fold'||scene||media==='work'&&['publication','output','invitation','specimen','sequence'].includes(task)));
-    if(!choices.length){
-      if(!scene)return;
-      offered.clear();
-      choices.push(...fits);
-    }
-    const pick=choices[(roll>>>2)%choices.length];
-    offered.add(pick);
-    return pick;
-  };
-}
-
-
-// Keep a gallery with the work. Never substitute it for contact or checkout.
-export function sceneStep(kind,steps,options){
-  const scene=chooseScene(kind,{scene:options.scene,story:true})(options);
-  if(!scene)return;
-  if(options.carry)throw Error('Pick one of --scene or --carry.');
-  const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:['shelf','wide','spread','pair','edge','detail'];
-  for(const part of order){
-    const target=steps.findIndex(s=>s.part===part);
-    if(target===-1)continue;
-    const pattern={fold:'gutter',cut:'plate',wall:'sweep',ripple:'strand'}[scene];
-    Object.assign(steps[target],{pattern,part:scene==='fold'?'spread':'wide'});
-    return {scene,target};
-  }
-  return {scene,target:0};
-}
+import { still } from './picture-motion.mjs';
 
 // Each export includes only the selected layout and its common lifecycle.
 // Read plain local figures. Leave the source markup intact as a fallback.
@@ -524,7 +472,8 @@ function gallery(mode,pool,stills){
 export function sceneFiles(mode,pool,stills){
   if(stills&&(stills.length>4||stills.length<({cut:2,wall:3}[mode]||1)||
     stills.some(src=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(src))))throw Error('Check the WebP previews.');
-  const {css,markup,script,hint}=mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
+  const camera=['expand','panes','loupe'].includes(mode);
+  const {css,markup,script,hint}=camera?still(mode,stills?.[0]??print(2,true)):mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
   const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${mode} study</title>
@@ -533,6 +482,8 @@ export function sceneFiles(mode,pool,stills){
 body { margin: 0 }
 main { background: #f3f2ef; color: #141412; font: 1.125rem/1.3 system-ui; padding: 4vw; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; }
 [data-taste-scene=fold] { width: min(94%, 68svh); margin: auto; }
+${camera?'figure { width: min(100%, 98svh); justify-self: center; }':''}
+${camera&&mode!=='loupe'?'main { padding-block: 57svh 20svh; }':''}
 [data-taste-scene=ripple] { width: min(94%, 87svh); margin: auto; }
 p { max-width: 46ch; margin: 1rem auto; }
 </style>

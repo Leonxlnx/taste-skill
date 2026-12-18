@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let refraction = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 818000, 'check the total installed download, '+bytes.length+' bytes');
+  let refraction = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  assert(bytes.length < 824000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -75,6 +75,8 @@ try {
         kinetic += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/screen.mjs')
         screens += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/(?:scene-plan|picture-motion)\.mjs$/.test(filename.slice(prefix.length + 1)))
+        cameras += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/scene.mjs')
         scenes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -154,20 +156,23 @@ try {
     return entries;
   }
   const entries = extract(bytes, name);
+  assert(cameras > 0 && cameras < 6000, 'single-picture studies and selection, ' + cameras + ' bytes');
+  const beforeCameras = bytes.length - cameras;
+  assert(beforeCameras < 818000, 'archive before single-picture studies, '+beforeCameras+' bytes');
   assert(scenes > 0 && scenes < 8500, 'interactive stills, ' + scenes + ' bytes');
   assert(refraction > 0 && refraction < 4500, 'opt-in water surface, ' + refraction + ' bytes');
   assert(gallery > 0 && gallery < 10000, 'photo gallery, ' + gallery + ' bytes');
   assert(through > 0 && through < 2800, 'scroll through type, ' + through + ' bytes');
   assert(kinetic > 0 && kinetic < 7000, 'kinetic posters, ' + kinetic + ' bytes');
-  assert(bytes.length - through - kinetic < 811000, 'archive before kinetic posters');
+  assert(beforeCameras - through - kinetic < 811000, 'archive before kinetic posters');
   assert(shelves > 0 && shelves < 5500, 'product selection, ' + shelves + ' bytes');
-  assert(bytes.length - through - kinetic - shelves < 805500, 'archive before the product selection');
+  assert(beforeCameras - through - kinetic - shelves < 805500, 'archive before the product selection');
   assert(wraps > 0 && wraps < 8000, 'interactive packaging, ' + wraps + ' bytes');
-  assert(bytes.length - through - kinetic - shelves - wraps < 797500, 'archive before interactive packaging');
+  assert(beforeCameras - through - kinetic - shelves - wraps < 797500, 'archive before interactive packaging');
   assert(screens > 0 && screens < 5000, 'fitted app screenshot, ' + screens + ' bytes');
-  assert(bytes.length - through - kinetic - shelves - wraps - screens < 792500, 'archive before screenshot placement');
-  assert(bytes.length - through - kinetic - shelves - wraps - screens - gallery < 782500, 'archive before the gallery');
-  const previous = bytes.length - through - kinetic - shelves - wraps - scenes - refraction - gallery - screens;
+  assert(beforeCameras - through - kinetic - shelves - wraps - screens < 792500, 'archive before screenshot placement');
+  assert(beforeCameras - through - kinetic - shelves - wraps - screens - gallery < 782500, 'archive before the gallery');
+  const previous = beforeCameras - through - kinetic - shelves - wraps - scenes - refraction - gallery - screens;
   assert(previous < 769500, 'archive before interactive stills, ' + previous + ' bytes');
   assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');

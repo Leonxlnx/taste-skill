@@ -489,10 +489,15 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 
 | Use | When | What visitors can do |
 | --- | --- | --- |
+| `--scene expand` | A view that explains where the subject sits | Scroll from a close crop to the full landscape. |
+| `--scene panes` | One still with a strong line through it | Bring three offset pieces together as one photograph. |
+| `--scene loupe` | A label, print or fine detail | Tap, hover or use the arrow keys to inspect the picture. Escape closes the lens. |
 | `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
 | `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
 | `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
 | `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |
+
+With a single photograph, `--scene auto` can draw three different studies in one batch. Use `data-focus="36 50"` on the figure to put the subject 36% across and halfway down. The exact crop can change with `--crop` and `--position`. For the loupe, translate `data-label` into the language of the page. A normal photograph stays whole when animation is off.
 
 The water effect is by request only. It needs WebGL and a same-origin image. Preview on localhost or embed the image for an offline file. The still remains available when motion is reduced or the image cannot be used as a texture.
 

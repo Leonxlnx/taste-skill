@@ -5,6 +5,7 @@
     node <skill>/scripts/story.mjs dashboard inline --task triage
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
+  --scene expand|panes|loupe  Reveal one picture or inspect a detail.
   --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water.
   --carry  Link two sections on scroll. Automatic on some styles.
     Try carry.html. Fill carry-template.html.
