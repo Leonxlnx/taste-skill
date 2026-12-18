@@ -427,7 +427,7 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 
 With `--story`, the style tool occasionally suggests one for a matching visual brief with a known image count. Use `--scene auto` to request one, or `--scene off` to skip these layouts. Check the fit before using it. Keep booking, forms and checkout separate.
 
-Try `scene.html`. Use `scene-template.html` in the suggested section of `body.html`. Fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
+Try `scene.html`. Use `scene-template.html` in the suggested section of `body.html`. Fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Swap a wide poster for a tall one with a `<picture>` and a media query. To start a print partly folded in the first screen, set `data-crease="0.5"` on the fold container. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
 
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
 

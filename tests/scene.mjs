@@ -195,6 +195,41 @@ async function example(b,mode,width){
   await tab.close();
 }
 
+async function responsive(b){
+  const fold=sceneFiles('fold'),cut=sceneFiles('cut');
+  const [,mobile]=cut['scene.html'].match(/<img alt="Pitch study" src="([^"]+)"/);
+  // Matching CSS breakpoints often change both intrinsic dimensions.
+  const source=fold['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+fold['scene.css']+'</style>')
+    .replace('<div data-taste-scene="fold"','<div data-taste-scene="fold" data-crease=".52"')
+    .replace('<figure><img','<figure><picture><source media="(max-width: 500px)" srcset="'+mobile+'"><img')
+    .replace('></figure>','></picture></figure>');
+  const tab=await page(b,source.replace('<script defer src="scene.js"></script>',()=>'<script>'+fold['scene.js']+'</script>'),1100);
+  for(const width of [1100,375,790]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height:800,mobile:width<600,deviceScaleFactor:1});
+    const result=await tab.evaluate(async narrow=>{
+      const image=document.querySelector('figure img');
+      for(let i=0;i<60;i++){
+        await new Promise(requestAnimationFrame);
+        if(!image.complete||!image.naturalWidth)continue;
+        const leaves=[...document.querySelectorAll('.ts-leaf img')];
+        if(leaves.length===8 && leaves.every(n=>n.currentSrc===image.currentSrc) &&
+          (image.naturalWidth>image.naturalHeight)===narrow){
+          const stage=document.querySelector('.ts-stage');
+          return [true,Math.abs(stage.offsetWidth/stage.offsetHeight-image.naturalWidth/image.naturalHeight)<.02,
+            Number(stage.style.getPropertyValue('--crease'))>0];
+        }
+      }
+      return [];
+    },width<500);
+    assert.deepEqual(result,[true,true,true],'keep every fold on the current picture source');
+  }
+  await tab.close();
+  const fallback=await page(b,source,390);
+  assert(await fallback.evaluate(()=>document.querySelector('figure img').clientWidth>200));
+  await fallback.close();
+}
+
 async function roundTrip(b){
   const files=sceneFiles('cut');
   const book=plan('portfolio','horizon',{seed:81,scene:'cut'});
@@ -223,6 +258,7 @@ if(!process.argv.includes('--no-browser')){
   try {
     await b.ready;
     for(const mode of modes)for(const w of [1200,320])await example(b,mode,w);
+    await responsive(b);
     await roundTrip(b);
   }finally{await b.close();}
 }
