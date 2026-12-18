@@ -5,14 +5,14 @@ description: Use for type directions in Taste Skill and pages led by lettering.
 
 # Typography as structure
 
-Compare a sentence at three sizes. Try placing the example where line one ends.
+For posters try `--words labels.json --kinetic RRGGBB,RRGGBB,RRGGBB` (paper, ink, accent). Defer `kinetic.js`. For supplied type add `--media type` and refit.
 
-For a new logotype run `node "<skill>/scripts/sign.mjs" "Name"`. Match one letter to the subject. Check `proof.html` wide and narrow. Keep the text in `sign.html` with `sign.css`. Preserve supplied marks.
+Keep existing logos. For new ones run `sign.mjs "Name"`. Match a letter to the subject. Check both proofs. Pair `sign.html` with `sign.css`.
 
-For short names try `--display stacked` with `--title` or a break in `--words`. Check `proof.html`. Keep both fitted lines in `opening.css`.
+Try `--display stacked` for two short words or a break. Keep both lines in `opening.css`.
 
-Fit Latin type around a cutout with `node "<skill>/scripts/poster.mjs" "Title" --image object.webp --alt "description"`. See `use.txt`.
+Fit live text around a cutout with `poster.mjs "Title" --image object.webp --alt "description"`.
 
-If a material defines the name, try `node "<skill>/scripts/cast.mjs" "Name" --material wool`. Chrome, lacquer and glass also take `--motion`. Keep the HTML text. Skip accent fonts.
+Try `cast.mjs "Name" --material wool`. Chrome, lacquer and glass take `--motion`. Keep HTML text.
 
-At 320px and high zoom test translations, prices, accents and menu labels. Remove indents before shrinking type.
+At 320px and high zoom check prices, translations, accents and links. Drop indents before shrinking text.

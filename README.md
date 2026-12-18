@@ -237,6 +237,18 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
 
+**Make a moving poster from a headline.** Try this for a concert, print fair or type specimen without photos. The three colors set the paper, lettering and accent. The title stays selectable.
+
+```bash
+node "<skill>/scripts/style.mjs" site "Live percussion in Bristol" --start --type --title "Night Shift" --kinetic 161529,fffbef,ff482c --count 5 --sheet
+```
+
+Open the sheet in `.taste-skill/start/` and choose a layout. To try just one, use `--from playbill` and omit `--count 5 --sheet`. Try `broadside` for folded paper, `register` for overlapping lines, `specimen` for an initial or `manifest` to move the print behind the words. Rerun after changing the initial.
+
+The sheet and proofs are stills. Use `opening.html` with its CSS and fonts, keep `OFL.txt` and defer `kinetic.js` on your page. Keep `kinetic.webp` beside it when present. Wire up your own links and action. The artwork reacts to pointer movement, focus and native scrolling. With reduced motion or scripts off you get the still.
+
+For a control that changes the print, dispatch a `taste:kinetic` event on the section with `detail: { x, y }`. Both values range from −1 to 1. Send zero on both axes at rest.
+
 **Turn a photo series into a working opening.** Use the [gallery](skills/taste-skill/scripts/gallery.mjs) when browsing the work is the main action. Keep booking, checkout or a software demo in front if that's what people came to do.
 
 Save `captions.json` with a short title, one name and an image description per photo. The optional focus point is a percentage from the left and top of the original.

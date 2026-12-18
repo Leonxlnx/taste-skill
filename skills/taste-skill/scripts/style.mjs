@@ -1,36 +1,35 @@
 #!/usr/bin/env node
 /*
-  Offline, Node 22+. Public English or German facts. No shell syntax.
+  Offline, Node 22+. Public English or German facts, no shell syntax.
     node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
     Repeat with --from salon,horizon,portrait --start --type
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 outside dashboards   --all lists styles
+  --pool 2–100 outside dashboards   --all   --json   --count 1–8   --at low-left
   --invent only for open products, neutral software demos or requested studies
-  --count 1–8    --at low-left pins a full scene    --json
 
   With --from id,id,...
-  --start writes opening.html and opening.css to .taste-skill/start/<id>/
-  --story adds .taste-skill/story/<id>/   --gsap uses existing globals
+  --start HTML + CSS under .taste-skill/start
+  --story under .taste-skill/story   --gsap uses existing globals
   --scene auto|fold|cut|wall|ripple|off with --story for stills
-  --type Latin fonts unless --media type
-    --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
+  --type Latin fonts unless --media type (supplied)
+  --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
 
-  With --start and Chrome or Edge
-  --title "Heading" with --type fits 15 widths. Edit proof.html.
-  --words labels.json replaces --title. One title break allowed.
+  With --start --type and Chrome or Edge
+  --title "Heading" or --words labels.json. Edit proof.html. Compare with --sheet.
     {"title":"Drei Zimmer","brand":"Haus August","lang":"de",
      "context":"In Bad Aussee.","menu":["Anreise"],"action":"Anfragen"}
-  --image hill.jpg 1–24 photos or works. --sheet compares fitted starts.
-    Add --embed with photos (up to four per proof). Keep private.
-  software --media ui --image screen.webp --embed saves a private copy.
-    Optional --image phone.webp. Fit text. Use window,showcase,instrument,viewport,measure.
-  --light RRGGBB,RRGGBB 2–6 colors, paper first. Fit text alone or with UI.
+  --image hill.jpg 1–24 photos or works. Keep --embed private (up to four).
+  software --media ui --image screen.webp --embed [--image phone.webp]
+    window,showcase,instrument,viewport,measure
+  --kinetic RRGGBB,RRGGBB,RRGGBB paper, text, accent. No image.
+    Optional --from playbill,broadside,register,specimen,manifest
+  --light RRGGBB,RRGGBB 2–6 colors, paper first. Alone or with UI.
     Alone use instrument,track,window,viewport,showcase,afterimage,spectrum.
 
-  --seed 0–4294967295 skips history. Replay the same brief, flags, ID and position.
-  --fresh or TASTE_SKILL_RECENT=off ignores recent IDs in temp or TASTE_SKILL_TMP.
+  --seed 0–4294967295 skips history. Replay same input, flags, ID and position.
+  --fresh or TASTE_SKILL_RECENT=off skips history in temp or TASTE_SKILL_TMP.
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
@@ -469,7 +468,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'scene'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'kinetic', 'scene'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -481,7 +480,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       if (!/^\d+$/.test(values[k])) throw Error('Use an integer for --' + k + '.');
       values[k] = Number(values[k]);
     }
-    if ((values.start||values.story) && values.from===undefined) throw Error('Use --from with --start or --story.');
+    if ((values.start||values.story) && values.from===undefined && !values.kinetic) throw Error('Use --from with --start or --story.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, art, lang;
@@ -501,7 +500,9 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       refine = (p,f,tab,images,photos) => proofStarts(p,f,words,tab,images,photos,sheet?.take);
     }
     if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and --title or --words.');
-    if (ui) {
+    if (values.kinetic!==undefined) {
+      art=(await import('./lib/kinetic.mjs')).kinetic(values,positionals[0],title);
+    } else if (ui) {
       art=(await import('./lib/screen.mjs')).screens(values,lang);
     } else if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');

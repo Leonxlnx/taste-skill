@@ -17,7 +17,7 @@ export function openingWords(fragment,words) {
     '<span data-ts-keep>'+escape(words.action)+'</span></nav>');
   if(words.context)result=result.replace(/(<(?:p class="context"|div class="scope")>)<!--.*?-->/,
     (_,start)=>start+escape(words.context));
-  if(words.lang && /^[a-z\d-]+$/i.test(words.lang))result=result.replace(/(<section class="ts-[a-z-]+")>/,(_,start)=>start+' lang="'+words.lang+'">');
+  if(words.lang && /^[a-z\d-]+$/i.test(words.lang))result=result.replace(/<section class="ts-[a-z-]+"/,start=>start+' lang="'+words.lang+'"');
   return result;
 }
 
