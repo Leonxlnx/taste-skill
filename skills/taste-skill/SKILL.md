@@ -67,4 +67,4 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Trusted local HTML or loopback only. Add `--full` for sites. Check `.taste-skill/look/` at 25% for grouping, 100% for type, crops and wording. Compare the weakest view to a peer and fix it.
 
-Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report results and gaps.
+Test the main action and keyboard return. For trusted offline HTML use `--task steps.json --full`. Check the last choice and its result. Skip submissions, external links and downloads. Report gaps.

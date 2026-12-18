@@ -16,6 +16,7 @@
   --task steps.json at 1440 and 390 or --at. Up to three flows, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Max 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
+  --full checks colors below the viewport after see. --motion task skips color rechecks.
   ["scroll","#total"] into view. ["reopen"] once in a new tab resets sessionStorage only.
   ["tap","#map",20,70] or ["drag","#map",80,50,20,50] in whole % from top left.
   ["type","sample"] into focused text or search, ["type","245.5"] into numbers.
@@ -277,7 +278,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
           frames.push({ width, height, step, failed, data });
           // Check changed states after capturing them. Leave a timed task alone.
           if (!failed && options.motion !== 'task') {
-            for (const f of await run(inspectPage, { width, checkpoint: true })) {
+            for (const f of await run(inspectPage, { width, checkpoint: true, full: !!options.full })) {
               if (view.findings.some(g => g.code === f.code && g.what === f.what)) continue;
               f.where = 'step ' + step + ' ' + f.where;
               view.findings.push(f);
