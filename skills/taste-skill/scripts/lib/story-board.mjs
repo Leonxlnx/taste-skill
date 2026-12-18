@@ -11,6 +11,7 @@ import { bundle } from './style-export.mjs';
 
 function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
   const snapshot=document.documentElement.cloneNode(true);
+  if(layout?.['surface.png'])layout['surface.png']=Uint8Array.from(atob(layout['surface.png']),c=>c.charCodeAt(0));
   const el=id=>document.getElementById(id);
   const make=(tag,cls,text)=>{
     const node=document.createElement(tag);
@@ -533,6 +534,7 @@ ol{list-style:none;padding:0;margin-block:16px}
 `;
 
 export function storyboard(book,layout){
+  if(Buffer.isBuffer(layout?.['surface.png']))layout={...layout,'surface.png':layout['surface.png'].toString('base64')};
   const desk=book.kind==='dashboard';
   const picture=key=>'data:image/svg+xml;base64,'+Buffer.from(coast(key)).toString('base64');
   const art=Object.fromEntries(['day','night','base','beam'].map(k=>[k,picture(k)]));
@@ -617,6 +619,7 @@ book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path
 <summary>Use the files</summary>
 <p>Use facts you can show. Download ZIP saves your edits. Reopen index.html to continue.</p>
 <p>Try a PNG, JPEG or WebP under 12 MiB. For layers, select both at the same ratio, bottom first. The ZIP omits your images.</p>
+${book.surface?'<a href="surface.html" style="color:var(--active)">Preview the light</a> ':''}
 ${book.chapter?'<a href="chapter.html" style="color:var(--active)">Preview the '+book.chapter+' chapter</a>':''}
 <p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
 <p>Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.</p>

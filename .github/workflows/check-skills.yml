@@ -58,6 +58,7 @@ jobs:
           node tests/scene.mjs
           node tests/picture-motion.mjs
           node tests/chapters.mjs
+          node tests/surfaces.mjs
           node tests/gallery.mjs
           node tests/screen.mjs
           node tests/kinetic.mjs

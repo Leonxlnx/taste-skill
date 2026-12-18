@@ -96,6 +96,7 @@ export function pageFiles(book,patterns) {
     book.scene?'Use the '+book.scene+' in “'+steps[book.target].label+'”. Preview scene.html. Use your own work.':
     book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
     'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
+  if(book.light)words.push(book.light,'');
   const group=steps.filter(s=>s.linked);
   if(book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,

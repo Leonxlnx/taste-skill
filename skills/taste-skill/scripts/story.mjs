@@ -5,6 +5,7 @@
     node <skill>/scripts/story.mjs dashboard inline --task triage
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
+  --surface canopy|window|beam|pool|off   See surface.html.
   --chapter reel|prints|drift|track|off  Link sections. Adapt chapter-template.html outside .ts-flow.
   --scene expand|panes|loupe  Reveal one picture or inspect a detail.
   --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water.
@@ -37,6 +38,7 @@ import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
 import { sceneStep, sceneFiles } from './lib/scene.mjs';
 import { pairChapters, chapterFiles } from './lib/chapter.mjs';
+import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
 
 export function notes(file) {
@@ -83,14 +85,14 @@ export function plan(kind,id,options={}) {
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,turn:row.turn,target,carry,...scene};
-  return Object.assign(book,pairChapters(book,options));
+  return Object.assign(book,pairChapters(book,options),lightPlan(book,options));
 }
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
   const body=pageFiles(book,patterns),shift=motionFiles(book,drivers);
   const layout={...(book.scene&&sceneFiles(book.scene,options.pool)),
-    ...(book.chapter&&chapterFiles(book.chapter))};
+    ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const data={
     ...layout,
     'sequence.txt':body.text,
@@ -107,9 +109,9 @@ export function buildStory(kind,id,options={}) {
   return {
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.scene&&{scene:book.scene}),
-    ...(book.chapter&&{chapter:book.chapter}),
+    ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:(book.chapter?'Join '+book.steps.flatMap((p,i)=>p.linked?['piece-'+(i+1)]:[]).join(' + ')+' in chapter-template.html ('+book.chapter+'). '+book.thread+' ':'')+
-      (kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
+      (book.light?book.light+' ':'')+(kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
       (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.'):
       book.carry?' Use carry-template.html, carry.css and carry.js.':
       ' '+moves[book.move][2]+' See transition.html.')
@@ -119,7 +121,7 @@ export function buildStory(kind,id,options={}) {
 if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url)))){
   try{
     const flags=['json','gsap','carry'];
-    const strings=['notes','focus','seed','task','move','scene','chapter'];
+    const strings=['notes','focus','seed','task','move','scene','chapter','surface'];
     const {positionals,values}=parseArgs({
       allowPositionals:true,options:Object.fromEntries([...flags,...strings].map(k=>[k,{type:flags.includes(k)?'boolean':'string'}]))
     });
