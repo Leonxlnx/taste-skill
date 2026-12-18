@@ -1,13 +1,14 @@
 // A single opening picture is not evidence that the site is about paper.
 // Treat an explicit request separately from incidental suggestions.
 import './help.mjs';
+import { subject } from './journey.mjs';
 import { hash } from './style-random.mjs';
 
 const print=new Set(['publication','output','invitation','specimen','sequence']);
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
-const choices=['expand','panes','loupe','fold','cut','wall','ripple'];
+const choices=['arch','curtain','expand','panes','loupe','fold','cut','wall','ripple'];
 
-export function chooseScene(kind,{scene,story,media,single,pool,image}){
+export function chooseScene(kind,{scene,story,media,single,pool,image,summary}){
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
     throw Error('Choose a scene from --help with --story.');
   const active=['portfolio','place','product','site'].includes(kind)&&(!media||['photo','work'].includes(media));
@@ -19,9 +20,16 @@ export function chooseScene(kind,{scene,story,media,single,pool,image}){
       throw Error('Cut needs two pictures and wall needs at least three.');
     return ()=>scene;
   }
+  const topic=subject(kind,summary);
+  const close=topic==='programme'?'curtain':['room','journey'].includes(topic)?'arch':null;
   const offered=new Set();
   return ({task,id,seed})=>{
     const roll=hash('scene/'+id+'/'+seed);
+    if(close&&!offered.has(close)&&(scene||media&&n)&&
+       (hash('end/'+id+'/'+seed)%100)<(scene?44:23)){
+      offered.add(close);
+      return close;
+    }
     const paper=media==='work'&&print.has(task);
     const series=n<2?[]:n<3?['cut']:['cut','wall'];
     // Keep unsolicited motion occasional. Explicit auto can draw from
@@ -47,6 +55,12 @@ export function sceneStep(kind,steps,options){
   const scene=chooseScene(kind,{...options,story:true})(options);
   if(!scene)return;
   if(options.carry)throw Error('Pick one of --scene or --carry.');
+  if(scene==='arch'||scene==='curtain'){
+    if(steps.length<2)throw Error('Use an ending with at least two sections.');
+    return {scene,target:steps.length-1,closing:scene==='arch'?
+      'Open onto the view. Take its color into the footer.':
+      'Part the curtain. Connect the chosen title to its action.'};
+  }
   const wide=['wide','edge','spread','detail','pair'];
   const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:
     scene==='loupe'?['detail','edge',...wide]:

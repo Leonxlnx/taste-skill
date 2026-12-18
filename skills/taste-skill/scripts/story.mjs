@@ -7,6 +7,7 @@
     Stored in index.html and sequence.txt. Keep private.
   --surface canopy|window|beam|pool|off   See surface.html.
   --chapter reel|prints|drift|track|off  Link sections. Adapt chapter-template.html outside .ts-flow.
+  --scene arch|curtain  End at a view or performance.
   --scene expand|panes|loupe  Reveal one picture or inspect a detail.
   --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water.
   --carry  Link two sections on scroll. Automatic on some styles.
@@ -83,7 +84,7 @@ export function plan(kind,id,options={}) {
   const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));
-  const scene=options.scene!==undefined&&sceneStep(kind,steps,{...options,id,task,seed});
+  const scene=options.scene!==undefined&&sceneStep(kind,steps,{...options,id,task,seed,summary});
   const carry=options.carry??(!scene&&!options.move&&kind!=='dashboard'&&
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
@@ -94,7 +95,7 @@ export function plan(kind,id,options={}) {
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
   const body=pageFiles(book,patterns),shift=motionFiles(book,drivers);
-  const layout={...(book.scene&&sceneFiles(book.scene,options.pool)),
+  const layout={...(book.scene&&sceneFiles(book.scene,options.pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const data={
     ...layout,
@@ -106,7 +107,7 @@ export function buildStory(kind,id,options={}) {
   };
   // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
   if(book.scene&&options.stills)
-    data['scene.html']=sceneFiles(book.scene,options.pool,options.stills)['scene.html'];
+    data['scene.html']=sceneFiles(book.scene,options.pool,options.stills,book.seed)['scene.html'];
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
@@ -116,6 +117,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:(book.chapter?'Join '+book.steps.flatMap((p,i)=>p.linked?['piece-'+(i+1)]:[]).join(' + ')+' in chapter-template.html ('+book.chapter+'). '+book.thread+' ':'')+
       (book.light?book.light+' ':'')+(kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
+      (book.closing?' '+book.closing+' Replace the last grid outside .ts-flow.':'')+
       (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.'):
       book.carry?' Use carry-template.html, carry.css and carry.js.':
       ' '+moves[book.move][2]+' See transition.html.')

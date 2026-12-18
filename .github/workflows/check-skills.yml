@@ -60,6 +60,7 @@ jobs:
           node tests/chapters.mjs
           node tests/surfaces.mjs
           node tests/journeys.mjs
+          node tests/closing.mjs
           node tests/gallery.mjs
           node tests/screen.mjs
           node tests/kinetic.mjs

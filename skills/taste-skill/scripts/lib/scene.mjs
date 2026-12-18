@@ -1,6 +1,7 @@
 import './help.mjs';
 export { chooseScene, sceneStep } from './scene-plan.mjs';
 import { ripple } from './refraction.mjs';
+import { ending } from './closing.mjs';
 import { still } from './picture-motion.mjs';
 
 // Each export includes only the selected layout and its common lifecycle.
@@ -469,9 +470,10 @@ function gallery(mode,pool,stills){
   return {css,markup,script,hint:'Try a horizontal drag or the controls.'};
 }
 
-export function sceneFiles(mode,pool,stills){
+export function sceneFiles(mode,pool,stills,seed){
   if(stills&&(stills.length>4||stills.length<({cut:2,wall:3}[mode]||1)||
     stills.some(src=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(src))))throw Error('Check the WebP previews.');
+  if(mode==='arch'||mode==='curtain')return ending(mode,pool,stills,seed);
   const camera=['expand','panes','loupe'].includes(mode);
   const {css,markup,script,hint}=camera?still(mode,stills?.[0]??print(2,true)):mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
   const page=`<!doctype html>

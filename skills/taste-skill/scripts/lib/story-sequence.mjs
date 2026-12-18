@@ -148,7 +148,9 @@ export function pageFiles(book,patterns) {
       continue;
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
-    const [part,advice,grid,small]=patterns[step.pattern];
+    const [part,guide,grid,small]=patterns[step.pattern];
+    const end=book.closing&&i===book.target;
+    const advice=end?book.closing+' Replace this grid with scene-template.html outside .ts-flow.':guide;
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
     words.push(step.label+' ('+cls+')',step.proof,advice,'');
@@ -157,7 +159,7 @@ export function pageFiles(book,patterns) {
     body.push('  <!-- '+advice+' -->','  <'+tag+' class="'+cls+'">');
     for(const slot of order) {
       const [name,element,hint]=slots[slot];
-      const note=book.scene&&i===book.target&&slot==='W'?'Insert scene-template.html':hint;
+      const note=!end&&book.scene&&i===book.target&&slot==='W'?'Insert scene-template.html':hint;
       body.push('    <'+element+' class="'+name+'"><!-- '+note+' --></'+element+'>');
     }
     body.push('  </'+tag+'>','');

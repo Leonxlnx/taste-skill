@@ -17,7 +17,7 @@ export function subject(kind,text){
     return;
   }
   if(!['place','site'].includes(kind))return;
-  if(/ (software|directory|platform|listings|lessons?|magazines?|blog|reviews?|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
+  if(/ (software|directory|platform|job listings|lessons?|magazines?|blog|reviews?|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
   if(/ (cinemas?|movie theat\w*|playhouse|concert hall|film screenings?|film festivals?|kinos?|kino\w*programm|filmfest\w*|aufführungen?) /.test(s)||
     / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm) /.test(s))return 'programme';
   if(/ (hikes?|hiking|walking holidays?|trek(?:s|king)?|guided (walks?|tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&

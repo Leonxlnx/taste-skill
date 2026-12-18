@@ -90,6 +90,7 @@ for (const file of [
   'scripts/lib/kinetic.mjs', 'scripts/lib/screen.mjs', 'scripts/gallery.mjs', 'scripts/lib/gallery-page.mjs', 'scripts/lib/gallery-play.mjs', 'scripts/lib/gallery-through.mjs',
   'scripts/story.mjs', 'scripts/lib/story-sequence.mjs', 'scripts/lib/story-shift.mjs',
   'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
+  'scripts/lib/closing.mjs', 'scripts/lib/closing-art.mjs', 'scripts/lib/closing-style.mjs',
   'scripts/lib/journey.mjs', 'scripts/lib/surface.mjs', 'scripts/lib/surface-water.mjs',
   'scripts/lib/chapter.mjs', 'scripts/lib/chapter-art.mjs', 'scripts/lib/chapter-stage.mjs',
   'scripts/lib/scene-plan.mjs', 'scripts/lib/picture-motion.mjs', 'scripts/lib/refraction.mjs',
