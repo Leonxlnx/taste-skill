@@ -1,14 +1,16 @@
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { ripple } from './refraction.mjs';
 
 // Scope spontaneous suggestions to known visual material and editorial tasks.
 // Keep this independent of style history and of the opening's random draws.
 export function chooseScene(kind,{scene,story,media,single,pool,image}){
-  if(scene!==undefined && (!story || !['auto','off','fold','cut','wall'].includes(scene)))
-    throw Error('Use --scene auto, fold, cut, wall or off with --story.');
+  if(scene!==undefined && (!story || !['auto','off','fold','cut','wall','ripple'].includes(scene)))
+    throw Error('Use --scene auto, fold, cut, wall, ripple or off with --story.');
   const active=['portfolio','place','product','site'].includes(kind)&&(!media||['photo','work'].includes(media));
   if(scene==='off'||scene===undefined&&(!active||!story))return ()=>undefined;
   if(!active)throw Error('Use a scene with artwork or stills on a portfolio, place, product or general site.');
+  if(scene==='ripple')return ()=>scene;
   const n=single?1:image?.length??pool;
   const fits=['fold'];
   if(n===undefined||n>=2)fits.push('cut');
@@ -42,11 +44,11 @@ export function sceneStep(kind,steps,options){
   const scene=chooseScene(kind,{scene:options.scene,story:true})(options);
   if(!scene)return;
   if(options.carry)throw Error('Pick one of --scene or --carry.');
-  const order=scene==='fold'?['spread','detail','wide','edge','pair']:['shelf','wide','spread','pair','edge','detail'];
+  const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:['shelf','wide','spread','pair','edge','detail'];
   for(const part of order){
     const target=steps.findIndex(s=>s.part===part);
     if(target===-1)continue;
-    const pattern={fold:'gutter',cut:'plate',wall:'sweep'}[scene];
+    const pattern={fold:'gutter',cut:'plate',wall:'sweep',ripple:'strand'}[scene];
     Object.assign(steps[target],{pattern,part:scene==='fold'?'spread':'wide'});
     return {scene,target};
   }
@@ -492,8 +494,8 @@ function print(i,wide){
   return 'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64');
 }
 
-export function sceneFiles(mode,pool){
-  if(!['fold','cut','wall'].includes(mode))throw Error('Choose fold, cut or wall.');
+function gallery(mode,pool){
+  if(!['fold','cut','wall'].includes(mode))throw Error('Choose fold, cut, wall or ripple.');
   const fx={fold,cut,wall}[mode];
   const count={fold:1,cut:3,wall:8}[mode];
   const slots=mode==='fold'||!pool?count:Math.max(mode==='wall'?3:2,Math.min(12,pool));
@@ -503,6 +505,11 @@ export function sceneFiles(mode,pool){
   const markup=sample=>'<div data-taste-scene="'+mode+'">\n'+Array.from({length:sample?count:slots},(_,i)=>
     '  <figure><img alt="'+(sample?samples[i]+' study':'')+'" src="'+(sample?print(i,mode==='cut'):'art-'+(i+1)+'.jpg')+'">'+
       (mode==='fold'?'':'<figcaption>'+(sample?samples[i]:'<!-- Work name -->')+'</figcaption>')+'</figure>\n').join('')+'</div>\n';
+  return {css,markup,script,hint:'Try a horizontal drag or the controls.'};
+}
+
+export function sceneFiles(mode,pool){
+  const {css,markup,script,hint}=mode==='ripple'?ripple(print(3,true)):gallery(mode,pool);
   const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${mode} study</title>
@@ -511,11 +518,12 @@ export function sceneFiles(mode,pool){
 body { margin: 0 }
 main { background: #f3f2ef; color: #141412; font: 1.125rem/1.3 system-ui; padding: 4vw; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; }
 [data-taste-scene=fold] { width: min(94%, 68svh); margin: auto; }
+[data-taste-scene=ripple] { width: min(94%, 87svh); margin: auto; }
 p { max-width: 46ch; margin: 1rem auto; }
 </style>
 <main>
 ${markup(true)}
-<p>Try a horizontal drag or the controls. Replace the studies with your work in scene-template.html. Load scene.css and defer scene.js.</p>
+<p>${hint} Replace the studies with your work in scene-template.html. Load scene.css and defer scene.js.</p>
 </main><script defer src="scene.js"></script></html>
 `;
   return {'scene.html':page,'scene-template.html':markup(false),'scene.js':script,'scene.css':css};

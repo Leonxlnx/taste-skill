@@ -424,6 +424,9 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 | `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
 | `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
 | `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
+| `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |
+
+The water effect is by request only. It needs WebGL and a same-origin image. Preview on localhost or embed the image for an offline file. The still remains available when motion is reduced or the image cannot be used as a texture.
 
 With `--story`, the style tool occasionally suggests one for a matching visual brief with a known image count. Use `--scene auto` to request one, or `--scene off` to skip these layouts. Check the fit before using it. Keep booking, forms and checkout separate.
 

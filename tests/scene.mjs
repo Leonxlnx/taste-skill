@@ -1,6 +1,6 @@
 // Run locally with Node 22+ and Chrome. No site or network access.
 import assert from 'node:assert/strict';
-import { startChrome,openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { startChrome,openTab,CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { chooseScene,sceneFiles } from '../skills/taste-skill/scripts/lib/scene.mjs';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { storyboard } from '../skills/taste-skill/scripts/lib/story-board.mjs';
@@ -29,6 +29,8 @@ assert.equal(sceneFiles('cut',2)['scene-template.html'].match(/<figure>/g).lengt
 assert.throws(()=>pick({image:['test.jpg'],scene:'cut'}));
 assert.equal(pick({scene:'auto',single:true})(fixture),'fold');
 assert.equal(pick({scene:'off'})(fixture),undefined);
+assert.equal(pick({scene:'ripple',single:true})(fixture),'ripple');
+assert.equal(plan('portfolio','horizon',{scene:'ripple'}).scene,'ripple');
 const many=pick({scene:'auto',pool:6});
 assert.deepEqual(new Set([many(fixture),many(fixture),many(fixture)]),new Set(modes));
 let offered=0;
@@ -230,6 +232,63 @@ async function responsive(b){
   await fallback.close();
 }
 
+async function water(b,graphics){
+  const files=sceneFiles('ripple');
+  const source=files['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+files['scene.css']+'</style>')
+    .replace('<script defer src="scene.js"></script>',()=>clock+`<script>
+      const makeContext=HTMLCanvasElement.prototype.getContext;
+      window.pixels=[];
+      HTMLCanvasElement.prototype.getContext=function(key,...args){
+        if(key==='webgl'&&!${graphics})return null;
+        const gl=makeContext.call(this,key,...args);
+        if(gl&&key==='webgl'){
+          const draw=gl.drawArrays.bind(gl);
+          gl.drawArrays=(...v)=>{
+            draw(...v);
+            const bytes=new Uint8Array(64*64*4);
+            gl.readPixels(Math.round(gl.drawingBufferWidth*.52)-32,Math.round(gl.drawingBufferHeight*.51)-32,64,64,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+            pixels.push(bytes.reduce((a,x)=>Math.imul(x^a,16777619)>>>0,2166136261));
+          }
+        }
+        return gl;
+      };
+    </script><script>`+files['scene.js']+'</script>');
+  const tab=await page(b,source,390);
+  const ev=tab.evaluate;
+  await ev(async()=>{
+    await document.querySelector('img').decode();
+    await framesDone();await framesDone();
+  });
+  const result=await ev(()=>{
+    advance(50);advance(40);
+    return {visible:!document.querySelector('[data-wave-toggle]').hidden,
+      loaded:!!document.querySelector('img').naturalWidth,pixels};
+  });
+  assert.equal(result.loaded,true);
+  assert.equal(result.visible,graphics);
+  if(graphics){
+    assert.equal(result.pixels.length,2);
+    assert.notEqual(result.pixels[0],result.pixels[1],'the surface must visibly change');
+    assert(await ev(()=>{
+      const toggle=document.querySelector('[data-wave-toggle]');
+      toggle.click();
+      return document.querySelector('canvas').hidden&&advance(40)===0&&toggle.getAttribute('aria-pressed')==='false';
+    }));
+    await ev(()=>document.querySelector('[data-wave-toggle]').click());
+    await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    assert(await ev(async()=>{
+      await framesDone();
+      return document.querySelector('canvas').hidden&&document.querySelector('[data-wave-toggle]').hidden&&advance(40)===0;
+    }));
+  }
+  assert(await ev(()=>{
+    document.querySelector('[data-taste-scene]').dispatchEvent(new Event('taste:detach'));
+    return !document.querySelector('canvas')&&document.querySelector('img').clientWidth>100;
+  }));
+  await tab.close();
+}
+
 async function roundTrip(b){
   const files=sceneFiles('cut');
   const book=plan('portfolio','horizon',{seed:81,scene:'cut'});
@@ -254,12 +313,15 @@ async function roundTrip(b){
 }
 
 if(!process.argv.includes('--no-browser')){
-  const b=startChrome({args:['--disable-background-networking'],startMs:30000});
+  const graphics=process.argv.includes('--webgl');
+  const b=startChrome({args:['--disable-background-networking',...(graphics?CPU_GL:[])],startMs:30000});
   try {
     await b.ready;
     for(const mode of modes)for(const w of [1200,320])await example(b,mode,w);
     await responsive(b);
+    await water(b,false);
+    if(graphics)await water(b,true);
     await roundTrip(b);
   }finally{await b.close();}
 }
-console.log('ok - fold, cut and wall, '+offered+'/512 eligible draws, independent selection and exports');
+console.log('ok - fold, cut, wall and opt-in refraction, '+offered+'/512 eligible draws, independent selection and exports');

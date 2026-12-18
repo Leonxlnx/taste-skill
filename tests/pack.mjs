@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 778000, 'check the total installed download, '+bytes.length+' bytes');
+  let refraction = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  assert(bytes.length < 782500, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -61,6 +61,8 @@ try {
         gradients += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/frame-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         frames += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/refraction.mjs')
+        refraction += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/scene.mjs')
         scenes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -141,7 +143,8 @@ try {
   }
   const entries = extract(bytes, name);
   assert(scenes > 0 && scenes < 8500, 'interactive stills, ' + scenes + ' bytes');
-  const previous = bytes.length - scenes;
+  assert(refraction > 0 && refraction < 4500, 'opt-in water surface, ' + refraction + ' bytes');
+  const previous = bytes.length - scenes - refraction;
   assert(previous < 769500, 'archive before interactive stills, ' + previous + ' bytes');
   assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');
@@ -382,6 +385,9 @@ try {
     '--seed', '18', '--from', 'horizon', '--story', '--scene', 'cut', '--json')).picks[0].story;
   assert.equal(scene.scene, 'cut');
   for (const ext of ['css', 'js', 'html']) assert(fs.existsSync(path.join(root, scene.folder, 'scene.' + ext)));
+  const water = JSON.parse(run(fn('story'), 'site', 'sentence', '--scene', 'ripple', '--json'));
+  assert.equal(water.scene, 'ripple');
+  assert.match(fs.readFileSync(path.join(root,water.folder,'scene.js'),'utf8'), /function refraction/);
   const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));

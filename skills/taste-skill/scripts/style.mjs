@@ -12,7 +12,7 @@
   With --from id,id,...
   --start writes opening.html and opening.css to .taste-skill/start/<id>/
   --story adds .taste-skill/story/<id>/   --gsap uses existing globals
-  --scene auto|fold|cut|wall|off with --story for stills
+  --scene auto|fold|cut|wall|ripple|off with --story for stills
   --type Latin fonts unless --media type
     --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two words or short lines.
