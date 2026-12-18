@@ -523,6 +523,13 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const stories=values.story && result.picks.map(p=>({
       task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool
     }));
+    const build = stories && (await import('./story.mjs')).buildStory;
+    function assemble(files) {
+      result.picks.forEach((p,i)=>{
+        if (files) p.start=files[i];
+        if (stories) p.story=build(p.kind,p.id,stories[i]);
+      });
+    }
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {
@@ -544,18 +551,14 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           if (art) await art.draw(p,f,tab,read);
           await refine(p,f,tab,images,photos);
         }),art?.layout);
-        result.picks.forEach((p,i) => { p.start = files[i]; });
+        assemble(files);
         if (sheet) result.sheet = await sheet.save(tab,result.picks);
       }
       if (refine || values.image) {
         const { pictureLab } = await import('./lib/style-picture.mjs');
         await pictureLab(start);
       } else await start();
-    }
-    if (values.story) {
-      const { buildStory } = await import('./story.mjs');
-      result.picks.forEach((p,i)=>{ p.story=buildStory(p.kind,p.id,stories[i]); });
-    }
+    } else if (stories) assemble();
     console.log(values.json ? JSON.stringify(result) : printStyles(result));
   } catch (error) {
     console.error(error.code?.startsWith('ERR_PARSE_ARGS') ? 'Check style.mjs --help for supported flags.' : error.message);

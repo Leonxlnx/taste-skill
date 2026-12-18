@@ -170,7 +170,7 @@ export function proofBoard(data,notice,effects=[]) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Type proof</title><style>
 *{box-sizing:border-box}
-:root{color:#172223;background:#e4e9e9;font:15px/1.35 system-ui,sans-serif;--ink:#193fbd;accent-color:var(--ink)}
+:root,header,main{color:#172223;background:#e4e9e9;font:15px/1.35 system-ui,sans-serif;--ink:#193fbd;accent-color:var(--ink)}
 body,h1,p,figure{margin:0}
 header,.row,.pair,figcaption,.toggle,label:has([type=checkbox]){display:flex;align-items:center;gap:12px}
 header,figcaption,.row{justify-content:space-between}

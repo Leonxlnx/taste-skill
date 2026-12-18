@@ -1,6 +1,7 @@
 // Optional proof with real text. The fit itself only needs HTML and CSS.
 // node tests/words.mjs [--no-browser]
 import { inlineProgram } from './lib/inline-program.mjs';
+import { exposedLabels } from './lib/preview-surfaces.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -174,6 +175,7 @@ async function editor(tab,read) {
     return document.getElementById('report').textContent;
   });
   assert.equal(ready,true);
+  assert.deepEqual(await tab.evaluate(exposedLabels,['header h1','aside label','label:has(#actual)','#wideNote','figcaption','#report']),[]);
   assert(await tab.evaluate(()=>!document.querySelector('label input[type=range]')));
   const out=await tab.evaluate(async text=>{
     const get=id=>document.getElementById(id);
