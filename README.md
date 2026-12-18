@@ -243,9 +243,11 @@ Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit th
 node "<skill>/scripts/style.mjs" site "Live percussion in Bristol" --start --type --title "Night Shift" --kinetic 161529,fffbef,ff482c --count 5 --sheet
 ```
 
-Open the sheet in `.taste-skill/start/` and choose a layout. To try just one, use `--from playbill` and omit `--count 5 --sheet`. Try `broadside` for folded paper, `register` for overlapping lines, `specimen` for an initial or `manifest` to move the print behind the words. Rerun after changing the initial.
+To try just one layout, use `--from playbill` and omit `--count 5 --sheet`. Try `broadside` for folded paper, `register` for overlapping lines, `specimen` for an initial or `manifest` to move the print behind the words.
 
-The sheet and proofs are stills. Use `opening.html` with its CSS and fonts, keep `OFL.txt` and defer `kinetic.js` on your page. Keep `kinetic.webp` beside it when present. Wire up your own links and action. The artwork reacts to pointer movement, focus and native scrolling. With reduced motion or scripts off you get the still.
+For all five, open the comparison sheet in `.taste-skill/start/`, choose **Edit words** and try **Move the poster**. The slider drives the desktop and phone layouts together. You can also move the pointer over either one. In `specimen`, draw again to change the initial.
+
+Use `opening.html` with its CSS and fonts, keep `OFL.txt` and defer `kinetic.js` on your page. Keep `kinetic.webp` beside it when present. Wire up your own links and action. The artwork reacts to pointer movement, focus and native scrolling. With reduced motion or scripts off you get the still.
 
 For a control that changes the print, dispatch a `taste:kinetic` event on the section with `detail: { x, y }`. Both values range from −1 to 1. Send zero on both axes at rest.
 

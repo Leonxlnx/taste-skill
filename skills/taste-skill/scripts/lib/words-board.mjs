@@ -1,5 +1,4 @@
-// An offline pair of real viewports. Run the same measurement after edits.
-// Only HTML and CSS go in the project. Test the final art and controls there.
+// Measure both viewports after editing. Only save the fitted HTML and CSS.
 import './help.mjs';
 import { createHash } from 'node:crypto';
 import { makeProof, openingWords, checkWords } from './words-fit.mjs';
@@ -8,9 +7,10 @@ import { proofShapes } from './button-shapes.mjs';
 import { proofAction, purpose } from './button-fit.mjs';
 import { expose } from './paint-contrast.mjs';
 
-async function edit(data, make, check, opening, isStill, decode, expose, action, purpose) {
+async function edit(data, make, check, opening, isStill, decode, expose, action, purpose, preview, run, draw) {
   const item=id=>document.getElementById(id);
-  const fields=['title','context','action','menu','brand'];
+  const slots={brand:'nav.menu',menu:'.menu,.tools',action:'.action,.actions,nav.menu',context:'.context,.scope'};
+  const fields=['title',...Object.keys(slots)];
   const panes=await Promise.all(['wide','phone'].map(id=>make(data,item(id))));
   const root=panes[0].root;
   const report=item('report'), load=item('file'), original=item('original'), note=item('photoNote');
@@ -26,19 +26,20 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
   let words=data.words, css=data.css, result, picture=first||data.art, pending, shade;
   const values=()=>fields.map(get).join('\u0000');
   let initial;
-  for(const [field,selector] of [['brand','nav.menu'],['menu','.menu,.tools'],['action','.action,.actions,nav.menu'],['context','.context,.scope']]){
+  for(const [field,selector] of Object.entries(slots)){
     if(!root.querySelector(selector))item(field).parentElement.hidden=true;
   }
   const face=data.type?.display||data.type;
   item('font').textContent=face?face.family+' '+(face.weight || face.title):'System font preview';
   item('layout').textContent=[data.id,data.position].filter(Boolean).join(' · ').replaceAll('-',' ');
+  const issues=(broken,around)=>broken?['title',...around]:around;
   function look(pane) {
     const {frame}=pane, {id}=frame;
     const slot=frame.parentElement;
     const w=Number(get(id+'Size')), h=id==='wide'?900:844;
     pane.change.textContent=original.checked?'':result.patch+result.shade;
     const {lines,broken,around,size:font}=pane.review(w,h,true);
-    const trouble=[...(broken?['title']:[]),...around];
+    const trouble=issues(broken,around);
     const used=Math.min(h,pane.root.offsetHeight);
     const size=item('actual').checked?1:Math.min(1,slot.clientWidth/w,slot.clientHeight/used);
     frame.style.transform='scale('+size+')';
@@ -58,15 +59,15 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     const bad=rows.find(r=>r.broken||r.around.length);
     report.classList.toggle('warn',!!bad);
     if(bad){
-      report.textContent='Check '+[...(bad.broken?['the title']:[]),...bad.around].join(', ')+' at '+bad.width+' px. Try a line break.';
-    }else report.textContent='Checked '+rows.length+' widths. Check the final page.';
+      report.textContent='Check '+issues(bad.broken,bad.around).join(', ')+' at '+bad.width+' px. Try a line break.';
+    }else report.textContent='Checked '+rows.length+' widths. Check your page.';
   }
   function apply() {
     clearTimeout(pending);
     clearSaved();
     try {
-      const next={title:get('title'),lang:words.lang};
-      for(const field of fields.slice(1)) {
+      const next={lang:words.lang};
+      for(const field of fields){
         const value=get(field);
         if(value.trim())next[field]=field==='menu'?value.split('\n'):value;
       }
@@ -76,7 +77,7 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
       result=panes[0].test(data.widths,picture&&expose);
       const keep=!picture && data.shade && values()===initial;
       shade=keep?data.shade:result.shade;
-      note.textContent=first?'Keep embedded photos private.':
+      note.textContent=first?'Keep photos private.':
         keep?'Load the same cover for saved colors.':data.scene?(picture?'Check each crop.':'Load a cover to fit colors.'):'Preview only.';
       links.disabled=styles.disabled=false;
       show();
@@ -145,12 +146,13 @@ async function edit(data, make, check, opening, isStill, decode, expose, action,
     }finally{load.disabled=false}
   };
   populate();
+  preview?.(data.plot,panes,run,draw);
 }
 
-export function proofBoard(data,notice) {
+export function proofBoard(data,notice,effects=[]) {
   if(data.button&&data.button===purpose(data.words.action))data={...data,pair:proofShapes(data.id,data.button)};
   const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
-  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null',...(data.pair?[proofAction,purpose]:[])].join(',')+
+  const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null',...(data.pair?[proofAction,purpose]:['null','null']),...effects].join(',')+
     ').catch(()=>document.getElementById("report").textContent="Try Chrome or Edge.");').replaceAll('\r\n','\n');
   const hash=createHash('sha256').update(js).digest('base64');
   const license=notice?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -184,10 +186,6 @@ button,.file{padding:9px 14px;border:1px solid #bac2c2;border-radius:6px;backgro
 }
 button:disabled,.file:has(:disabled){opacity:.55;cursor:default}
 header button:enabled:active{opacity:.82}
-@media(prefers-reduced-motion:no-preference){
-  header button{transition:transform .16s ease-out}
-  header button:enabled:active:not(:focus-visible){transform:scale(.97)}
-}
 #saved{position:fixed;inset:auto 16px 16px auto;pointer-events:none;z-index:2}
 #saved:not(:empty){background:#172223;color:white;padding:10px 16px;border-radius:6px;max-width:calc(100vw - 32px)}
 @media(forced-colors:active){#saved:not(:empty){border:1px solid CanvasText}}

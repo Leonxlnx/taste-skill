@@ -174,6 +174,7 @@ async function editor(tab,read) {
     return document.getElementById('report').textContent;
   });
   assert.equal(ready,true);
+  assert(await tab.evaluate(()=>!document.querySelector('label input[type=range]')));
   const out=await tab.evaluate(async text=>{
     const get=id=>document.getElementById(id);
     const heading=id=>get(id).contentDocument.querySelector('h1');

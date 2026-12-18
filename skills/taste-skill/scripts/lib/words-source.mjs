@@ -45,7 +45,7 @@ export async function proofStarts(picks,files,labels,tab,images,photos,take) {
     if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Photos inside. Keep private.':' Use --embed to see photos.';
     if(!type)file.cue+=' System font preview.';
     if(shade)file.cue+=' Check final crop.';
-    file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);
+    file.assets['proof.html']=proofBoard({...data,shade,button,plot:file.plot},file.assets['OFL.txt'],file.preview);
     await take?.(tab,data,patch+shade);
     file.css+=patch+shade;
     file.fragment=openingWords(data.fragment,words);

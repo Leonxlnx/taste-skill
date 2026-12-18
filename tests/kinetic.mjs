@@ -73,8 +73,9 @@ async function build(){
 }
 
 // A changed class or a new canvas is insufficient if the graphic is blank.
-function imprint(){
-  const c=document.querySelector('canvas'),title=document.querySelector('h1');
+function imprint(id){
+  const doc=id?document.getElementById(id).contentDocument:document;
+  const c=doc.querySelector('canvas'),title=doc.querySelector('h1');
   if(!c)return getComputedStyle(title).textShadow;
   if(c.width<5||c.height<5)return '';
   const temp=document.createElement('canvas'),ctx=temp.getContext('2d');
@@ -102,11 +103,70 @@ async function verify(rows){
     const frames=()=>ev(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));
     const reduced=on=>call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:on?'reduce':'no-preference'}]});
     const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
+    async function until(fn,arg,description){
+      for(let i=0;i<150;i++){
+        if(await ev(fn,arg))return;
+        await new Promise(r=>setTimeout(r,40));
+      }
+      assert.fail(description);
+    }
+    async function preview(dir,id,drawn){
+      const url=pathToFileURL(join(dir,'proof.html')).href;
+      await reduced(false);
+      await size(1440,900);
+      await call('Page.navigate',{url});
+      await until(href=>location.href===href&&document.querySelector('label input[type=range]')&&
+        ['wide','phone'].every(id=>document.getElementById(id).contentDocument?.querySelector('[data-ts-animated]'))&&
+        !document.getElementById('css').disabled,url,id+' preview');
+      await frames();
+      const names=['wide','phone'];
+      const read=()=>Promise.all(names.map(f=>ev(imprint,f)));
+      const start=await read();
+      assert(start.every(v=>v&&v!=='none'),id+' shows both posters');
+      await ev(()=>document.querySelector('label input[type=range]').focus());
+      for(const [key,code,value] of [['End',35,'100'],['Home',36,'0']]){
+        for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code});
+        await frames();
+        assert.equal(await ev(()=>document.activeElement.value),value,id+' accessible movement');
+        const result=await read();
+        assert(result.every((v,i)=>v&&v!==start[i]),id+' moving preview '+key);
+      }
+      await ev(()=>{
+        const field=document.getElementById('title');
+        field.value='Night <b>';
+        field.dispatchEvent(new Event('input'));
+      });
+      await until(()=>!document.getElementById('css').disabled&&['wide','phone'].every(id=>{
+        const title=document.getElementById(id).contentDocument.querySelector('h1');
+        return title.textContent==='Night <b>'&&!title.querySelector('b');
+      }),null,id+' edits stay literal');
+      const files=await ev(async()=>{
+        const saved=[];
+        const create=URL.createObjectURL;
+        URL.createObjectURL=blob=>{saved.push(blob);return create(blob)};
+        HTMLAnchorElement.prototype.click=()=>{};
+        for(const type of ['html','css'])document.getElementById(type).click();
+        return Promise.all(saved.map(blob=>blob.text()));
+      });
+      assert.equal(files.length,2);
+      assert.match(files[0],/Night (?:<span class="line">)?&lt;b&gt;/);
+      assert.doesNotMatch(files.join(''),/<script|<canvas|data-ts-animated|data:image|taste:kinetic|Move the poster/i);
+      await reduced(true);
+      await until(draw=>document.querySelector('label input[type=range]').parentNode.hidden&&
+        ['wide','phone'].every(id=>{
+          const el=document.getElementById(id).contentDocument.querySelector('[data-ts-plot]');
+          return draw?!el.classList.contains('ts-live'):!el.style.getPropertyValue('--ts-x');
+        }),drawn,id+' stop while moving');
+      await reduced(false);
+      await until(()=>document.querySelector('label input[type=range]').offsetWidth>0&&
+        document.querySelector('label input[type=range]').value==='50',null,id+' return to neutral');
+    }
     for(const {dir,id,drawn,initial} of rows){
+      await call('Page.setFontSizes',{fontSizes:{standard:16,fixed:16}});
+      await preview(dir,id,drawn);
       const url=pathToFileURL(join(dir,'live.html')).href;
       await reduced(false);
       await size(1280,720);
-      await call('Page.setFontSizes',{fontSizes:{standard:16,fixed:16}});
       await call('Page.navigate',{url});
       for(let tick=0;tick<150;tick++){
         if(await ev(t=>location.href===t&&document.readyState==='complete'&&document.fonts.status==='loaded'&&
@@ -161,5 +221,5 @@ async function verify(rows){
 try{
   const outputs=await build();
   await verify(outputs);
-  console.log('ok - five kinetic posters, one supplied face, pixel changes, stills, labels, 84 layout checks and seed replay');
+  console.log('ok - five kinetic posters, six editable pairs, keyboard input, one supplied face, pixel changes, stills, labels, 84 layout checks and seed replay');
 }finally{rmSync(root,{recursive:true,force:true})}

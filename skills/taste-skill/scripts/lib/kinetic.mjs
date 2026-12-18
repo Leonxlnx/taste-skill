@@ -1,15 +1,14 @@
-// Public posters only. The artwork lives beside the words, never behind
-// controls. Switching the layout also changes the composition on a phone.
+// Recompose for phones. Keep the artwork clear of the controls.
 import './help.mjs';
 import { index } from './style-catalogue.mjs';
 import { paintTools } from './paint-engine.mjs';
 
 const formats={
-  playbill:[spool,1000,1000,'Turn the stack of discs around its axis.'],
-  broadside:[pleat,1600,688,'Open the folds across the page.'],
-  register:[interference,1500,840,'Pass two sets of printed lines through one another.'],
-  specimen:[sorts,1000,1000,'Turn the pieces of the first letter.'],
-  manifest:[null,0,0,'Pull a layer of ink out from the live title.']
+  playbill:[spool,1000,1000,'Turn the stack of discs.','75svh','min(48svh,93vw)'],
+  broadside:[pleat,1600,688,'Unfold the print.','52svh','min(42svh,57vw)'],
+  register:[interference,1500,840,'Slide two prints together.','50svh','min(43svh,67vw)'],
+  specimen:[sorts,1000,1000,'Turn the initial in pieces.','81svh','min(60svh,104vw)'],
+  manifest:[null,0,0,'Lift the title off the paper.']
 };
 const one='minmax(0,1fr)';
 const end='justify-self: end; text-align: end;';
@@ -58,14 +57,8 @@ function layout(id){
   }};
 }
 
-const presentation={
-  playbill:['75svh','min(48svh,93vw)'],
-  broadside:['52svh','min(42svh,57vw)'],
-  register:['50svh','min(43svh,67vw)'],
-  specimen:['81svh','min(60svh,104vw)']
-};
-function plate(root,id){
-  const [big,small]=presentation[id],tag=root+' [data-ts-plot]';
+function plate(root,big,small){
+  const tag=root+' [data-ts-plot]';
   return `
 ${tag} { display: grid; width: 100%; isolation: isolate; position: relative; }
 ${tag} > img {
@@ -102,7 +95,7 @@ export function kinetic(opts,kind,title){
   if(!opts.start||!title||kind==='dashboard'||opts.media&&opts.media!=='type'||
      ['image','light','pool','invent'].some(k=>opts[k]!==undefined)||opts.scene&&opts.scene!=='off'||
      !opts.from||opts.from.split(',').some(id=>!ids.includes(id.trim())))
-    throw Error('Use --kinetic on public pages with --start --type and --words or --title. Available layouts: '+ids.join(', ')+'.');
+    throw Error('--kinetic needs a public page, --start --type and --words or --title. Try '+ids.join(', ')+'.');
   const colors=opts.kinetic.split(',').map(s=>s.trim().replace(/^#/,'').toLowerCase());
   if(colors.length!==3||new Set(colors).size!==3||colors.some(c=>!/^[0-9a-f]{6}$/.test(c)))
     throw Error('Use --kinetic RRGGBB,RRGGBB,RRGGBB for paper, text and accent.');
@@ -110,13 +103,13 @@ export function kinetic(opts,kind,title){
   const {contrast}=paintTools();
   if(contrast(paper,ink)<4.5)throw Error('Use at least 4.5 to 1 contrast for paper and text.');
   if(contrast(paper,accent)<1.25||contrast(ink,accent)<1.25)
-    throw Error('Use an accent that stands apart from paper and text.');
+    throw Error('Increase accent contrast.');
   const label=title.normalize('NFC').match(/[\p{L}\p{N}]/u)?.[0];
   return {layout,draw:async(picks,files,tab)=>{
     await tab.call('Runtime.evaluate',{expression:'globalThis.cells='+cells});
-    for(const [i,p]of picks.entries()){
+    for(const [i,p] of picks.entries()){
       const file=files[i],root='.ts-'+p.id;
-      const [draw,w,h,note]=formats[p.id];
+      const [draw,w,h,note,big,small]=formats[p.id];
       const spec={w,h,paper,ink,accent,seed:p.seed,key:p.id+'-'+p.seed};
       const attr='data-ts-plot="'+spec.key+'"';
       let cue='For movement defer kinetic.js once.';
@@ -127,7 +120,7 @@ export function kinetic(opts,kind,title){
       if(draw){
         if(p.id==='specimen'){
           const points=label&&await tab.evaluate(value=>globalThis.cells(value),label);
-          if(!points?.length)throw Error('Specimen needs an initial letter or digit with a visible shape.');
+          if(!points?.length)throw Error('Specimen needs a visible initial or digit.');
           spec.points=points;
           cue+=' Regenerate to change the initial.';
         }
@@ -142,7 +135,7 @@ export function kinetic(opts,kind,title){
         },spec);
         if(!data.startsWith('data:image/webp;base64,'))throw Error('Check WebP support.');
         file.assets['kinetic.webp']=Buffer.from(data.split(',')[1],'base64');
-        file.css+=plate(root,p.id);
+        file.css+=plate(root,big,small);
         const piece='<div '+attr+' aria-hidden="true"><img src="kinetic.webp" alt="" width="'+w+'" height="'+h+'"></div>';
         file.fragment=file.fragment.replace(/(<div class="work">)<!--.*?-->/,'$1'+piece);
         file.art=file.fragment.replace('"kinetic.webp"','"'+data+'"');
@@ -151,24 +144,24 @@ export function kinetic(opts,kind,title){
         file.css+=echo(root,accent);
         file.fragment=file.fragment.replace('<section class="ts-manifest"','<section class="ts-manifest" '+attr);
       }
+      file.plot=spec;
+      file.preview=[proof,respond,draw||'null'];
       file.assets['kinetic.js']='('+respond+')('+JSON.stringify(spec)+','+draw+');\n';
       file.cue+=' '+cue;
       file.fragment='<!-- '+cue+' -->\n'+file.fragment;
       p.opening=note;
-      p.phone='Keep the title readable with the still. Leave touch scrolling native.';
-      p.turn='Use the visitor’s choice to move the print. Keep other sections still while it moves.';
+      p.phone='Keep the title clear and scrolling native.';
+      p.turn='Move the print with one choice. Keep its surroundings still.';
       for(const field of ['gradient','identity','shot','demo','paint','material'])delete p[field];
     }
   }};
 }
 
-// Sample one character into a coarse grid. Only cell coordinates go to the
-// runtime. A title edit cannot add scripts, markup or page text to the drawing.
+// Bake the initial into grid coordinates. No user text enters the drawing code.
 function cells(letter){
   const node=document.createElement('canvas'),c=node.getContext('2d',{willReadFrequently:true});
   node.width=node.height=370;
   c.font='900 252px Arial, sans-serif';
-  c.textAlign='left';c.textBaseline='alphabetic';
   const m=c.measureText(letter);
   const a=m.actualBoundingBoxLeft,b=m.actualBoundingBoxRight;
   const h=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
@@ -183,8 +176,7 @@ function cells(letter){
   return out;
 }
 
-// An accent colour, one drawing and a fixed seed are enough to rebuild a
-// frame. x and y are bounded inputs, not time. Site motion can settle.
+// Rebuild from the seed and two bounded inputs. Motion settles at rest.
 function spool(c,{paper,ink,accent,seed},x,y){
   const n=168+16*(seed%3), list=[];
   const {sin,cos,hypot,PI}=Math;
@@ -251,7 +243,7 @@ function pleat(c,{paper,ink,accent,seed},x,y){
   }
 }
 
-function interference(c,{paper,ink,accent,seed},x,y){
+function interference(c,{ink,accent,seed},x,y){
   const {PI,cos,sin}=Math;
   const n=88+(seed%3)*12;
   c.translate(735,418);
@@ -266,13 +258,13 @@ function interference(c,{paper,ink,accent,seed},x,y){
       const r=139+52*cos(t*2*PI+x*3+sign*.2);
       c.beginPath();
       c.ellipse(cx,cy,225+16*sin(2*a+y),r,a*.81+.29*y,0,2*PI);
-      c.lineWidth=2.4+1*(1+sin(11*t+sign*x*4+seed%9));
+      c.lineWidth=3.4+sin(11*t+sign*x*4+seed%9);
       c.stroke();
     }
   }
 }
 
-function sorts(c,{paper,ink,accent,points},x,y){
+function sorts(c,{ink,accent,points},x,y){
   const {PI,sin,cos,hypot}=Math;
   const step=1000/37;
   const dx=500+420*x,dy=500+420*y;
@@ -294,16 +286,34 @@ function sorts(c,{paper,ink,accent,points},x,y){
   }
 }
 
-// The still remains in the layout. Draw only while input or a spring moves.
-// The local axes are shared by touch, pointer, focus and explicit controls.
-function respond(spec,draw){
+function proof(spec,panes,run,draw){
+  const label=document.createElement('label'),slider=document.createElement('input');
+  label.textContent='Move the poster';
+  if(spec.points)document.querySelector('.help').append(' Regenerate to change the initial.');
+  slider.type='range';
+  label.append(slider);
+  label.style.width='max(10rem,32%)';
+  slider.style.margin='0';
+  document.getElementById('actual').parentNode.before(label);
+  const reduce=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
+  reduce.onchange=()=>{label.hidden=reduce.matches;slider.value=50;};
+  reduce.onchange();
+  for(const pane of panes)run(spec,draw,pane.frame.contentDocument);
+  slider.oninput=()=>{
+    const x=slider.value/50-1;
+    for(const {root} of panes)root.dispatchEvent(new CustomEvent('taste:kinetic',{detail:{x,y:-x*.7}}));
+  };
+}
+
+// Keep the still in flow. All inputs share the same two spring axes.
+function respond(spec,draw,doc=document){
   if(!window.matchMedia||!window.ResizeObserver||!window.IntersectionObserver)return;
   const reduce=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
   const clamp=k=>Math.min(1,Math.max(-1,k));
-  for(const node of document.querySelectorAll('[data-ts-plot="'+spec.key+'"]')){
+  for(const node of doc.querySelectorAll('[data-ts-plot="'+spec.key+'"]')){
     const root=node.closest('section');
-    if(!root||root.hasAttribute('data-ts-animated'))continue;
-    const canvas=draw&&document.createElement('canvas'),c=canvas&&canvas.getContext('2d');
+    if(!root||'tsAnimated' in root.dataset)continue;
+    const canvas=draw&&doc.createElement('canvas'),c=canvas&&canvas.getContext('2d');
     if(draw&&!c)continue;
     const {w,h}=spec;
     let still=reduce.matches,x=0,y=0,u=0,v=0,dx=0,dy=0,entered=false,inside=false;
@@ -322,7 +332,7 @@ function respond(spec,draw){
       c.resetTransform();c.clearRect(0,0,canvas.width,canvas.height);
       c.save();c.scale(canvas.width/w,canvas.height/h);
       draw(c,spec,x,y);c.restore();
-      if(!node.classList.contains('ts-live'))node.classList.add('ts-live');
+      node.classList.add('ts-live');
     };
     function tick(now){
       frame=0;
@@ -369,14 +379,14 @@ function respond(spec,draw){
         }
       }else track();
     }
-    if(canvas){canvas.setAttribute('aria-hidden','true');node.append(canvas)}
+    if(canvas)node.append(canvas);
     else{
       const title=root.querySelector('.title');
       if(title)new ResizeObserver(()=>{
         title.classList.toggle('ts-flat',parseFloat(getComputedStyle(title).fontSize)<42);
       }).observe(title);
     }
-    root.setAttribute('data-ts-animated','');
+    root.dataset.tsAnimated='';
     root.addEventListener('pointermove',point,{passive:true});
     root.addEventListener('pointerdown',point,{passive:true});
     root.addEventListener('pointercancel',release);
