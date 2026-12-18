@@ -237,6 +237,28 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
 
+**Turn a photo series into a working opening.** Use the [gallery](skills/taste-skill/scripts/gallery.mjs) when browsing the work is the main action. Keep booking, checkout or a software demo in front if that's what people came to do.
+
+Save `captions.json` with a short title, one name and an image description per photo. The optional focus point is a percentage from the left and top of the original.
+
+```json
+{
+  "title": "Swimming pools",
+  "images": [
+    { "name": "Outside", "alt": "Blue tiles in the sun", "focus": [30, 45] },
+    { "name": "Inside", "alt": "A diver at the deep end" }
+  ]
+}
+```
+
+```bash
+node "<skill>/scripts/gallery.mjs" captions.json outside.jpg inside.jpg --layout corners
+```
+
+Pass 2 to 12 trusted local photos in the same order. Add `"credit"` to individual entries. Use `corners` for two contrasting views, `slash` for a centered subject or `index` to choose work by name. The cut in the cover turns the letters white over the photo. It moves with the image as you change shots. Open the full photo to check the crop. Try dragging, arrow keys and Escape on desktop, then check the vertical scroll on a phone.
+
+Open `.taste-skill/gallery/index.html`. Each run makes a new folder. The standalone page and `gallery.html` share `gallery.js`, `gallery.css`, `font.css` and the numbered WebP files. Keep `OFL.txt` with the fonts. Keep the output private until the photos and text are cleared for publication. The list also works with scripts disabled.
+
 **Reveal a room through its windows.** The [aperture editor](skills/taste-skill/scripts/aperture.mjs) can pick out a strong silhouette or bright panes in one photograph. Use a still you trust with a clear difference between the subject and its surroundings.
 
 ```sh
