@@ -173,7 +173,6 @@ function fold({host,tray,view,photos,make,picture,on,media,clamp,tween,stop,drag
   const panels=Array.from({length:leaves},(_,i)=>{
     const face=make('div',view,'leaf');
     const ink=picture(face,0);
-    ink.style.width=(100*leaves)+'%';
     ink.style.left=(-100*i)+'%';
     return [face,make('div',face,'shade')];
   });
@@ -194,7 +193,10 @@ function fold({host,tray,view,photos,make,picture,on,media,clamp,tween,stop,drag
     panels.forEach(([face,shade],i)=>{
       const side=i%2?1:-1;
       const x=(w-leaves*dx)/2+i*dx;
-      face.style.width=(piece+.32)+'px';
+      // A single image at rest avoids subpixel joins between the panels.
+      face.hidden=!amount&&i>0;
+      face.firstChild.style.width=100*(amount?leaves:1)+'%';
+      face.style.width=(amount?piece+.32:w)+'px';
       face.style.transform='translate3d('+x+'px,0,'+(side*dz/2)+'px) rotateY('+(side*angle)+'rad)';
       shade.style.opacity=amount*(side>0?.38:.12);
     });
@@ -487,8 +489,8 @@ const rules={
 
 const samples=['Current','Pitch','Stereo','Arc','Radiant','Loop','Stream','Interval'];
 function print(i,wide){
-  const [ink,paper]=['132caf.f4f574','fc4f2e.44110f','ffe1f5.5500c4','121211.bffcb6',
-    'de1927.ffead3','fff5e3.001dac','003b22.f2ccec','c5b4ff.141310'][i].split('.');
+  const [ink,paper]=['13b.ff7','f53.411','fef.50c','111.cfb',
+    'd12.fed','ffe.02a','032.fce','cbf.111'][i].split('.');
   let bands='';
   for(let j=0;j<20;j++){
     const a=18*j, radius=130+70*Math.sin((i+1)*j*.32);
@@ -505,14 +507,17 @@ function gallery(mode,pool,stills){
   if(!['fold','cut','wall'].includes(mode))throw Error('Choose fold, cut, wall or ripple.');
   const fx={fold,cut,wall}[mode];
   const count=stills?.length??{fold:1,cut:3,wall:8}[mode];
-  const label=i=>stills?'Picture '+(i+1):samples[i];
   const slots=mode==='fold'||!pool?count:Math.max(mode==='wall'?3:2,Math.min(12,pool));
   const css=base+(mode==='fold'?'':'[data-taste-scene="'+mode+'"][data-ts-enhanced] > figure { display: none; }\n')+rules[mode];
   const script="(()=>{\n'use strict';\n"+mount+'\n'+fx+'\n'+
     'for(const host of document.querySelectorAll(\'[data-taste-scene="'+mode+'"]\')) mount(host,'+mode+');\n})();\n';
-  const markup=sample=>'<div data-taste-scene="'+mode+'">\n'+Array.from({length:sample?count:slots},(_,i)=>
-    '  <figure><img alt="'+(sample?stills?label(i):samples[i]+' study':'')+'" src="'+(sample?stills?.[i]??print(i,mode==='cut'):'art-'+(i+1)+'.jpg')+'">'+
-      (mode==='fold'?'':'<figcaption>'+(sample?label(i):'<!-- Work name -->')+'</figcaption>')+'</figure>\n').join('')+'</div>\n';
+  const markup=sample=>'<div data-taste-scene="'+mode+'">\n'+Array.from({length:sample?count:slots},(_,i)=>{
+    const label=sample?(stills?'Picture '+(i+1):samples[i]):'';
+    const alt=sample&&!stills?label+' study':label;
+    const src=sample?stills?.[i]??print(i,mode==='cut'):'art-'+(i+1)+'.jpg';
+    return '  <figure><img alt="'+alt+'" src="'+src+'">'+
+      (mode==='fold'?'':'<figcaption>'+(label||'<!-- Work name -->')+'</figcaption>')+'</figure>\n';
+  }).join('')+'</div>\n';
   return {css,markup,script,hint:'Try a horizontal drag or the controls.'};
 }
 

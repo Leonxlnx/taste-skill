@@ -152,10 +152,17 @@ async function example(b,mode,width){
   if(mode==='fold'){
     assert.notEqual(halfway.transform,before.transform);
     assert.notEqual(halfway.transform,end.transform);
+    const panels=()=>ev(()=>[...document.querySelectorAll('.ts-leaf')].filter(el=>el.clientWidth).length);
     assert.equal(end.button,'Open flat');
+    assert.equal(await panels(),8);
     await click(start);
     await tick(850);
     assert.equal((await state()).transform,before.transform);
+    assert.equal(await panels(),1,'one unbroken print when the folds are flat');
+    assert(await ev(()=>{
+      const view=document.querySelector('.ts-stage'),img=view.querySelector('.ts-leaf img');
+      return Math.abs(view.getBoundingClientRect().width-img.getBoundingClientRect().width)<1;
+    }));
   }else if(mode==='cut'){
     assert.match(halfway.cut,/polygon/);
     assert.equal(end.cut,'hidden');
