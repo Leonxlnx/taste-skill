@@ -376,6 +376,16 @@ Open `index.html`. Drag to turn it, inspect the seam and use **View label** to u
 
 Use `wrap.html`, `wrap.css` and deferred `wrap.js` with the two WebP files. Describe the product and keep important information in page text. Without scripts, the viewer shows a still and a link to the artwork. For a configurator, pass a canvas to update the design as someone types. See the example in `use.txt`. Keep the original file for printing.
 
+**Let someone choose a product.** Supply two to four flat labels and one name for each. The first file sets the opening. Use a short heading.
+
+```sh
+node "<skill>/scripts/wrap.mjs" mint.png rose.png --form tin --shelf "Tea for two" --name Mint --name Rose
+```
+
+Open `index.html`. Scroll down to choose a design, then inspect it from all sides or open the flat print. Try another choice and scroll back up. The moving product leaves room for the name and the other products. When there is too little space or reduced motion is on, both views stay still.
+
+Use `shelf.html` with its local files and font notices. Each product links to its flat label when scripts are off. Keep the labels and names private until cleared. This builds the opening and selection for a larger page.
+
 **Show the app at work.** For a software page, use a real screenshot and a title that says what someone can do. Redact private data first. Use one or more of these five layouts.
 
 ```sh

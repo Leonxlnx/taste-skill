@@ -7,6 +7,10 @@
   or --json for the output path. Use one trusted JPEG, PNG, WebP or AVIF image
   up to 12 MiB and 50 MP. Runs offline. The new .taste-skill/wrap folder
   contains a WebP copy up to 2000 px. Keep private. Open index.html and use.txt.
+
+  For a collection use 2 to 4 labels, a heading and one name per file in order.
+    node <skill>/scripts/wrap.mjs a.png b.png --form tin --shelf "Tea for two" --name Mint --name Rose
+  The opening, selection and viewer include every product and name. Keep private.
 */
 import './lib/help.mjs';
 import { parseArgs } from 'node:util';
@@ -121,23 +125,29 @@ Present personalized text in the page too. Update the fallback if you change the
   };
 }
 
+async function addLabel(result,tab,still,form,suffix=''){
+  const {src,original:[w,h]}=still;
+  if(w<1.2*h||w>4.5*h)throw Error('Use a flat label with a width of 1.2 to 4.5 times its height.');
+  const front=await tab.evaluate(poster,{src,form});
+  for(const [name,url] of [['label',src],['front',front]]){
+    if(!url?.startsWith('data:image/webp;base64,'))throw Error('Check image and browser support.');
+    result[name+suffix+'.webp']=Buffer.from(url.split(',')[1],'base64');
+  }
+}
+
 async function run(){
-  const {values:{form,lang,json},positionals:files}=parseArgs({allowPositionals:true,options:{
-    json:{type:'boolean'},form:{type:'string'},lang:{type:'string',default:'en'}
+  const {values:{form,lang,json,shelf,name=[]},positionals:files}=parseArgs({allowPositionals:true,options:{
+    json:{type:'boolean'},shelf:{type:'string'},name:{type:'string',multiple:true},form:{type:'string'},lang:{type:'string',default:'en'}
   }});
-  if(files.length!==1||!['can','tin'].includes(form)||!['en','de'].includes(lang))
-    throw Error('Use one label with --form can or tin. See --help.');
-  const { file }=picture(files[0]);
-  const result=output(form,lang==='de');
+  if(!['can','tin'].includes(form)||!['en','de'].includes(lang)||
+    (shelf===undefined?(files.length!==1||name.length):files.length<2||files.length>4||name.length!==files.length))
+    throw Error('Use one label or a named collection, with --form can or tin. See --help.');
+  const paths=files.map(f=>picture(f).file),result=output(form,lang==='de');
+  const set=shelf===undefined?null:(await import('./lib/shelf.mjs')).prepare(shelf,name,paths);
   await pictureLab(async(tab,read)=>{
-    const {src,original:[w,h]}=await read(file);
-    if(w<1.2*h||w>4.5*h)throw Error('Use a flat label with a width of 1.2 to 4.5 times its height.');
     await tab.call('Runtime.evaluate',{expression:'globalThis.projectLabel='+projectLabel});
-    const front=await tab.evaluate(poster,{src,form});
-    for(const [name,url] of [['label.webp',src],['front.webp',front]]){
-      if(!url?.startsWith('data:image/webp;base64,'))throw Error('Check image and browser support.');
-      result[name]=Buffer.from(url.split(',')[1],'base64');
-    }
+    if(!set)return addLabel(result,tab,await read(paths[0]),form);
+    await set(tab,read,result,lang,form,addLabel);
   });
   const folder=reserve('.taste-skill/wrap');
   for(const [name,data]of Object.entries(result))writeNew(folder+'/'+name,data);
