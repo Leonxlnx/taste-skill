@@ -156,6 +156,9 @@ nav[data-ts-menu] :where([data-ts-keep],a:is(:hover, :focus-visible, [aria-curre
   line-height: 1.06;
 }
 @media (width > 760px) {
+  .ts-courtyard > nav[data-ts-menu] > :is([rel~=home],[data-ts-home]) {
+    flex-basis: 100%; justify-content: center; text-align: center;
+  }
   :where(.ts-portrait, .ts-horizon, .ts-spectrum) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
     margin-inline-end: auto;
   }
