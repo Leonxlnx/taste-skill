@@ -90,6 +90,7 @@ for (const file of [
   'scripts/lib/kinetic.mjs', 'scripts/lib/screen.mjs', 'scripts/gallery.mjs', 'scripts/lib/gallery-page.mjs', 'scripts/lib/gallery-play.mjs', 'scripts/lib/gallery-through.mjs',
   'scripts/story.mjs', 'scripts/lib/story-sequence.mjs', 'scripts/lib/story-shift.mjs',
   'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
+  'scripts/lib/chapter.mjs', 'scripts/lib/chapter-art.mjs', 'scripts/lib/chapter-stage.mjs',
   'scripts/lib/scene-plan.mjs', 'scripts/lib/picture-motion.mjs', 'scripts/lib/refraction.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {

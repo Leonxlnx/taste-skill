@@ -1,0 +1,183 @@
+// Run node tests/chapters.mjs [--no-browser] with the same Chrome as look.mjs.
+import assert from 'node:assert/strict';
+import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { chapterFiles, pairChapters } from '../skills/taste-skill/scripts/lib/chapter.mjs';
+import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
+import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { storyboard } from '../skills/taste-skill/scripts/lib/story-board.mjs';
+import { unpack } from './stored-zip.mjs';
+
+const modes=['reel','drift','prints','track'];
+const counts={reel:0,drift:0,prints:0};
+for(const [kind,id,task] of [['place','horizon','stay'],['site','horizon','live-date'],
+  ['product','horizon','consequence'],['portfolio','horizon','sequence'],['software','diptych','handoff']]){
+  for(let seed=0;seed<256;seed++){
+    const options={task,seed,scene:kind==='software'?undefined:seed%2?'panes':'loupe'};
+    const book=plan(kind,id,options);
+    assert.deepEqual(book,plan(kind,id,options));
+    assert(modes.includes(book.chapter));
+    if(kind==='place')counts[book.chapter]++;
+    if(kind==='software')assert.equal(book.chapter,'track');
+    const which=book.steps.flatMap((s,i)=>s.linked?[i]:[]);
+    assert(which.length>=2&&which.length<=3);
+    assert.equal(which.at(-1)-which[0],which.length-1);
+    for(const i of which){
+      assert(!['open','rows','work','finish'].includes(book.steps[i].part));
+      if(book.scene)assert.notEqual(i,book.target);
+    }
+    const body=pageFiles(book,patterns);
+    assert.match(body.text,/chapter-template\.html/);
+    assert(!body.html.includes(book.thread));
+  }
+}
+assert(Object.values(counts).every(n=>n>50&&n<115));
+const drawn=new Set();
+for(let i=0;i<3;i++)plan('place','horizon',{seed:45,drawn});
+assert.equal(drawn.size,3);
+assert(!plan('dashboard','proof',{task:'triage'}).chapter);
+assert(!plan('place','horizon',{chapter:'off'}).chapter);
+assert(!plan('place','horizon',{scene:'off'}).chapter);
+assert.throws(()=>plan('dashboard','proof',{chapter:'track'}));
+assert.throws(()=>plan('place','horizon',{chapter:'__proto__'}));
+assert.throws(()=>chapterFiles('<script>'));
+assert.equal(pairChapters({kind:'site',steps:[]}),undefined);
+for(const mode of modes){
+  const files=chapterFiles(mode);
+  assert.deepEqual(files,chapterFiles(mode));
+  assert.equal(Object.keys(files).length,4);
+  for(const name of ['chapter.js','chapter.css','chapter-template.html']){
+    assert.doesNotMatch(files[name],/https?:|data:image|<script|innerHTML|eval\(|<style|\r/);
+    assert(!files[name].includes('Cross on foot'));
+  }
+  assert(!files['chapter.js'].includes('wheel'));
+  assert(files['chapter.html'].includes('data:image/svg+xml;base64,'));
+  assert.equal(files['chapter.html'].split('<section>').length,4);
+  assert(!files['chapter-template.html'].includes('src="'));
+  for(const other of modes.filter(k=>k!==mode))assert(!files['chapter.js'].includes('function '+other+'('));
+}
+
+const dimensions=width=>({width,height:800,mobile:width<600,deviceScaleFactor:1});
+async function display(b,html,width){
+  const tab=await openTab(b);
+  await tab.call('Network.enable');
+  await tab.call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
+  const {frameTree}=await tab.call('Page.getFrameTree');
+  await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+  return tab;
+}
+
+
+function sample(mode,options={}){
+  const f=chapterFiles(mode);
+  let page=f['chapter.html'].replace('<link rel="stylesheet" href="chapter.css">',
+    '<style>'+f['chapter.css']+'[data-taste-chapter]{--tc-top:48px}body{padding-block:900px}</style>');
+  page=page.replace(/<img [^>]+>/g,row=>'<picture>'+row+'</picture>');
+  if(options.interactive)page=page.replace('<picture>','<button>Choose</button><picture>');
+  if(options.long)page=page.replace('<p>At low tide','<p>'+'Please check the tides before you go. '.repeat(64)+'At low tide');
+  if(options.tall)page=page.replace('<picture>','<pre id="large" style="height:920px">Sample record</pre><picture>');
+  const script=options.static?'':'<script>'+f['chapter.js']+'</script>';
+  return page.replace('<script defer src="chapter.js"></script>','').replace('</body>',script+'</body>');
+}
+
+async function settle(tab,t){
+  return tab.evaluate(async t=>{
+    const wait=async n=>{while(n-->0)await new Promise(r=>requestAnimationFrame(r))};
+    const root=document.querySelector('[data-taste-chapter]'),head=48;
+    await Promise.all([...document.images].map(im=>im.decode()));
+    await wait(2);
+    const start=root.getBoundingClientRect().y+scrollY-head;
+    scrollTo(0,start+(root.offsetHeight-(innerHeight-head))*t);
+    await wait(4);
+    const q=s=>[...root.querySelectorAll(s)];
+    const rect=e=>e.getBoundingClientRect();
+    const art=q('.tc-art'),words=q('h2,p'),img=q('img');
+    const valid=e=>rect(e).width>0&&rect(e).height>0;
+    return {
+      active:root.hasAttribute('data-tc-run'),mounted:root.hasAttribute('data-tc-mounted'),
+      height:root.offsetHeight,overflow:document.documentElement.scrollWidth>innerWidth,
+      mark:art.map(a=>[a.style.cssText,getComputedStyle(a.querySelector('img')).transform]),
+      top:art.map(a=>Math.round(rect(a).top)),
+      collision:words.some((w,j)=>words.slice(0,j).some(prev=>{
+        const a=rect(w),b=rect(prev);
+        return Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1;
+      })),
+      images:img.filter(e=>valid(e)&&e.naturalWidth>0).length,
+      words:words.filter(valid).length
+    };
+  },t);
+}
+
+async function run(b,mode,width){
+  const tab=await display(b,sample(mode),width);
+  const mid=await settle(tab,.38);
+  assert(!mid.overflow&&!mid.collision,mode+' at '+width);
+  assert.equal(mid.words,6);assert.equal(mid.images,3);
+  assert.equal(mid.active,mode!=='drift'&&(width>800||mode==='reel'));
+  if(mid.active)assert.deepEqual(mid.top,[48,48,48]);
+  const start=await settle(tab,0);
+  const end=await settle(tab,1);
+  assert.notDeepEqual(start.mark,end.mark,mode+' '+width);
+  assert.deepEqual(await settle(tab,.38),mid,mode+' reversible '+width);
+  for(const name of ['prefers-reduced-motion','forced-colors']){
+    await tab.call('Emulation.setEmulatedMedia',{features:[{name,value:name==='forced-colors'?'active':'reduce'}]});
+    const still=await settle(tab,.38);
+    assert(!still.active&&!still.collision&&!still.overflow);
+    assert.equal(still.images,3);assert.equal(still.words,6);
+    assert.deepEqual((await settle(tab,.78)).mark,still.mark);
+    await tab.call('Emulation.setEmulatedMedia',{features:[]});
+    assert.deepEqual(await settle(tab,.38),mid);
+  }
+  await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width>800?320:1300));
+  const other=await settle(tab,.25);
+  assert(!other.collision&&!other.overflow);
+  await tab.evaluate(()=>document.querySelector('[data-taste-chapter]').dispatchEvent(new Event('taste:detach')));
+  const clean=await settle(tab,.5);
+  assert(!clean.mounted&&!clean.active);
+  assert.deepEqual(clean.mark,(await settle(tab,.25)).mark);
+  await tab.close();
+}
+
+async function download(b,mode){
+  const files=chapterFiles(mode);
+  const book=plan('portfolio','horizon',{chapter:mode,seed:353});
+  const tab=await display(b,storyboard(book,files),1270);
+  const data=await tab.evaluate(async()=>{
+    let file;
+    URL.createObjectURL=f=>{file=f;return 'blob:null/test'};
+    HTMLAnchorElement.prototype.click=()=>{};
+    document.getElementById('download').click();
+    const reader=new FileReader();
+    return new Promise(r=>{reader.onload=()=>r(reader.result.split(',')[1]);reader.readAsDataURL(file)});
+  });
+  const result=unpack(Buffer.from(data,'base64'));
+  for(const name of Object.keys(files))assert.equal(result[name],files[name]);
+  await tab.close();
+}
+
+
+if(!process.argv.includes('--no-browser')){
+  const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
+  try{
+    await browser.ready;
+    for(const mode of modes){
+      for(const width of [1220,390])await run(browser,mode,width);
+      const plain=await display(browser,sample(mode,{static:true}),320);
+      const result=await settle(plain,.4);
+      assert(!result.overflow&&!result.collision&&!result.active);
+      assert.equal(result.words,6);assert.equal(result.images,3);
+      await plain.close();
+      await download(browser,mode);
+    }
+    const long=await display(browser,sample('reel',{long:true}),320);
+    const para=await settle(long,.4);
+    assert(!para.overflow&&!para.collision&&para.height>3*800);
+    await long.close();
+    for(const test of [{tall:true},{interactive:true}]){
+      const tab=await display(browser,sample('track',test),1100);
+      assert(!(await settle(tab,.3)).active);
+      await tab.close();
+    }
+  }finally{await browser.close();}
+}
+console.log('ok - linked sections, responsive views, reversal, preferences, safe fallback and export',counts);

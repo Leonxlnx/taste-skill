@@ -617,6 +617,7 @@ book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path
 <summary>Use the files</summary>
 <p>Use facts you can show. Download ZIP saves your edits. Reopen index.html to continue.</p>
 <p>Try a PNG, JPEG or WebP under 12 MiB. For layers, select both at the same ratio, bottom first. The ZIP omits your images.</p>
+${book.chapter?'<a href="chapter.html" style="color:var(--active)">Preview the '+book.chapter+' chapter</a>':''}
 <p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
 <p>Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.</p>
 <label class="check"><input id="gsap" type="checkbox"> Use GSAP${desk?'':' and ScrollTrigger'} when available</label>

@@ -10,7 +10,8 @@
 
   With --from id,id,...
   --start HTML + CSS under .taste-skill/start
-  --story under .taste-skill/story   --gsap uses existing globals
+  --story under .taste-skill/story   --chapter reel|prints|drift|track|off
+  --gsap uses existing globals
   --scene auto|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
@@ -468,7 +469,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'kinetic', 'scene'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -481,6 +482,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined && !values.kinetic) throw Error('Use --from with --start or --story.');
+    if (values.chapter!==undefined&&!values.story) throw Error('Use --chapter with --story.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, art, lang;
@@ -520,8 +522,10 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const pickScene=(values.story||values.scene!==undefined) &&
       (await import('./lib/scene.mjs')).chooseScene(positionals[0],values);
     const result = style(...positionals, { ...values, title, action, lightForm:art?.pick });
+    const drawn=new Set();
     const stories=values.story && result.picks.map(p=>({
-      task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool
+      task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool,
+      drawn, media:values.media, chapter:values.chapter??(values.scene==='off'?'off':undefined)
     }));
     const build = stories && (await import('./story.mjs')).buildStory;
     function assemble(files) {

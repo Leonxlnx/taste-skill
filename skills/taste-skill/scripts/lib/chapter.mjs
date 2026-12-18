@@ -1,0 +1,76 @@
+// Link related evidence across two or three sections. Leave transactions in flow.
+import './help.mjs';
+import { hash } from './style-random.mjs';
+import { chapterStyle, chapterScript } from './chapter-stage.mjs';
+import { chapterSample } from './chapter-art.mjs';
+
+const modes={
+  reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
+  prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
+  drift:'Let a detail enter the margin of the wide shot. Follow its edge into the next view.',
+  track:'Keep one example in place as it changes. Align the part people need to compare.'
+};
+
+// Start near the change of scale or a result. A choice, form or table
+// still works as a separate unit. Only use media the brief can support.
+export function pairChapters(book,options={}){
+  const {kind,id,task,seed,steps}=book;
+  const {chapter,media,notes}=options;
+  const requested=chapter!==undefined&&chapter!=='auto';
+  if(chapter==='off')return;
+  if(requested&&(typeof chapter!=='string'||!Object.hasOwn(modes,chapter)))
+    throw Error('Choose a chapter from --help.');
+  if(kind==='dashboard'||steps.length<4){
+    if(requested)throw Error('Use a chapter on a page with two body sections.');
+    return;
+  }
+  if(!requested&&(notes||options.carry||options.scene==='off'))return;
+  const scene=book.scene?book.target:-1;
+  const runs=[];
+  for(let i=1;i<steps.length-2;i++){
+    for(let n=2;n<=3&&i+n<steps.length;n++){
+      const group=steps.slice(i,i+n);
+      if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish'].includes(s.part)))continue;
+      const score=(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
+      runs.push({group,score});
+    }
+  }
+  const run=runs.sort((a,b)=>b.score-a.score)[0];
+  if(!run){
+    if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
+    return;
+  }
+  const picks=kind==='software'||['ui','data','model','type'].includes(media)?['track']:
+    media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
+    ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
+    ['reel','prints','drift'];
+  const fresh=picks.filter(k=>!options.drawn?.has(k));
+  const fits=fresh.length?fresh:picks;
+  const mode=requested?chapter:fits[hash([kind,task,id,seed].join('/'))%fits.length];
+  options.drawn?.add(mode);
+  for(const part of run.group)part.linked=true;
+  return {chapter:mode,thread:modes[mode]};
+}
+
+export function chapterFiles(mode){
+  if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
+  const item=(art,copy)=>
+    '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
+  const template=mode==='track'?'<!-- A non-interactive result or screenshot -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
+  const lines='<h2><!-- Point --></h2><p><!-- One passage --></p>';
+  const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
+  const sample=chapterSample(mode);
+  return {
+    'chapter-template.html':'<!-- Use on its own outside .ts-flow. Link chapter.css and defer chapter.js once.\n'+
+      '  Keep 2–5 sections in reading order. Give each a real view. Keep controls in the text, off the art.\n'+
+      '  Set --tc-top to the fixed header height. Dispatch taste:detach on the group before removing. -->\n'+
+      group([[template,lines],[template,lines]]),
+    'chapter.css':chapterStyle(mode),
+    'chapter.js':chapterScript(mode),
+    'chapter.html':'<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+      '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
+      'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+
+      '<link rel="stylesheet" href="chapter.css"><script defer src="chapter.js"></script>\n'+
+      '<body><main><p>'+sample.intro+'</p>\n'+group(sample.rows)+'<p>'+sample.close+'</p></main></body></html>\n'
+  };
+}
