@@ -57,6 +57,7 @@ jobs:
           node tests/scene.mjs
           node tests/gallery.mjs
           node tests/screen.mjs
+          node tests/wrap.mjs
           node tests/look-task.mjs --no-browser
           node tests/look-motion.mjs --no-browser
           node tests/lineup.mjs --no-browser

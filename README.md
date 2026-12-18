@@ -366,6 +366,16 @@ Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the
 
 **Compare fitted openings.** If three ideas fit, add `--count 3 --sheet` with `--title` or `--words`. The command prints a new folder. Look at `sheet.jpg` to judge what reads first at both sizes. Open `index.html` to put any two choices side by side, inspect the type at 100% or edit one set of words. These are stills from the original draw. They show up to 900 px at desktop width and 844 px on the phone. For photos add `--embed` and keep the entire folder private. Skip `--sheet` for a faster single draw.
 
+**Turn a flat label into a product preview.** For a cylindrical tin or a drink can, start with the actual wrap artwork. Put the front in the center. Use an opaque print between 1.2 and 4.5 times as wide as it is tall, without crop marks.
+
+```sh
+node "<skill>/scripts/wrap.mjs" label.png --form tin
+```
+
+Open `index.html`. Drag to turn it, inspect the seam and use **View label** to unroll the whole print. For a drink can, use `--form can`. Add `--lang de` for German controls. The shape follows the aspect ratio of the label. Compare the proportions, appearance and text with the real product before publishing.
+
+Use `wrap.html`, `wrap.css` and deferred `wrap.js` with the two WebP files. Describe the product and keep important information in page text. Without scripts, the viewer shows a still and a link to the artwork. For a configurator, pass a canvas to update the design as someone types. See the example in `use.txt`. Keep the original file for printing.
+
 **Show the app at work.** For a software page, use a real screenshot and a title that says what someone can do. Redact private data first. Use one or more of these five layouts.
 
 ```sh

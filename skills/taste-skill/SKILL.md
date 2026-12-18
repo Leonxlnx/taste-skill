@@ -42,6 +42,7 @@ Build the first viable draw. Follow its guide, viewpoint, position, type, name a
 
 Adapt `sequence.txt`, `body.html` and `body.css`. Explain on first scroll. Prove a new point each time. Change scale midway. Answer questions where people decide. Skip routine FAQs. End with the next step.
 
+- **Cans or tins.** For a flat label see `wrap.mjs --help`.
 - **Software.** Lead with one outcome. Group details below. For a real capture fit `--media ui --image screen.webp --embed` (private, see `--help`). For abstract art fit `--light RRGGBB,RRGGBB` without media.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. For 2–12 cleared photos try `gallery.mjs --help`. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile filtered totals. For shares see `rates.mjs --help`. No section quota.
