@@ -32,7 +32,7 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired acti
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). For supplied material add `--media photo|work|film|ui|model|data|type` and `--single` for one subject.
 
-Keep about five fits. Drop conflicts. Repeat **once** with `--from id,id,... --start --type`. Add `--story` for full pages. For equally valid examples add `--pool N` with their count in brief order. For photos repeat `--image file.jpg` instead. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Put `brand` outside `menu`.
+Keep about five fits. Drop conflicts. Repeat **once** with `--from id,id,... --start --type`. Add `--story` for full pages. For N equal fits in brief order add `--pool N`. For photos repeat `--image file.jpg` instead. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Put `brand` outside `menu`.
 
 Build the first viable draw. Keep its example, viewpoint, position, type, name treatment and action unless the brief or a viewport rules it out. For alternatives use `--count 3 --sheet` with text. Photos need `--embed` for private copies.
 
@@ -46,7 +46,7 @@ Use `.ts-button` where offered. For one control run `node "<skill>/scripts/butto
 
 Adapt `sequence.txt`, `body.html` and `body.css`. Explain the offer on first scroll. Prove a new point each time. Change scale midway. Put answers beside decisions. End with the next step. Skip routine FAQs.
 
-- **Software marketing.** Show one outcome. Put the live demo, labels and chart together below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text and no media. See `--help`.
+- **Software marketing.** Show one outcome. Group demo, labels and chart below. For abstract art try `--light RRGGBB,RRGGBB` with fitted text and no media. See `--help`.
 - **Portfolio.** Show role, work, credits and contact. Browse visually or by name. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Group labels, values and units at reading size. Explain blocks. Reconcile totals after filtering. For shares see `rates.mjs --help`. No section quota.
 - **Interaction.** Start with a working example. Keep controls by results. For visual choices, preview the actual difference on each labeled button. Restore choices, focus and position. Carry a subject between sections. Animate the affected object. Check halfway and reverse. Keep native scroll, keys and touch. Reduced motion goes straight to the result.
@@ -54,6 +54,8 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Explain the offer on first scr
 ## Finish
 
 Link `font.css` and keep `OFL.txt`. Set real words. Adjust width and breaks before tightening. Check accents and gaps. Menu near 16px at native spacing. See `sign.mjs --help` for drawn names.
+
+Set text and background colors together on a wrapper inside `body`. Check light and dark previews below the fold.
 
 Use space. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 
@@ -63,6 +65,6 @@ Use original or licensed assets. Take color from material or light. Reserve crea
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. Add `--full` for complete sites. Inspect `.taste-skill/look/`. Regroup scattered text at quarter size. Check type, crops and wording at full size. Compare the weakest view to a peer and fix it.
+Trusted local HTML or loopback only. Use `--full` for full sites. In `.taste-skill/look/` check text groups at 25%, type, crops and wording at 100%. Compare the weakest view to a peer and fix it.
 
 Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report results and gaps.

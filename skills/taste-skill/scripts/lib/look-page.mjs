@@ -147,7 +147,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   // A sibling photograph can sit between the text and the first solid CSS color.
   // Collect just the initial visible line boxes. The isolated renderer will read
   // the existing screenshot instead. Never pass the words themselves.
-  const swatches = [];
+  const swatches = [], exposed = new Set();
   const layers = media.slice(0, 240).map(el => [el, rect(el)]).filter(([, r]) =>
     r.width > 40 && r.height > 32 && r.bottom > 0 && r.top < height);
   const contrast = (el, nodes) => {
@@ -187,11 +187,21 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         return true;
       }
     }
+    const ratio = b => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const actual = background && ratio(luminance(background));
+    if (actual && actual < minimum)
+      review('contrast', el, 'Contrast ' + actual.toFixed(2) + ':1 on solid color. Check pixels for ' + minimum + ':1.');
+    // A file host may paint html/body. Compare #111 and white without
+    // changing page styles, firing observers or triggering transitions.
+    if (opening && (!surface || background && surface.matches('html,body')) &&
+        Math.min(ratio(.0056), ratio(1)) < minimum) {
+      const area = el.closest('section,header,nav,footer,main') || document.body;
+      if (!exposed.has(area)) {
+        exposed.add(area);
+        review('preview-contrast', area, 'Previews can recolor the page. Pair text and background colors inside the body.');
+      }
+    }
     if (!background) return;
-    const b = luminance(background);
-    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    if (ratio < minimum)
-      review('contrast', el, 'Computed colors give ' + ratio.toFixed(2) + ':1 against the nearest solid surface. Inspect actual pixels, aim for ' + minimum + ':1.');
     return true;
   };
   const copy = document.createRange();
@@ -489,7 +499,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (el.matches('p') && s.length > 47 && rect(el).width < typeSize(el) * 9.5 &&
           !el.querySelector('br') && css(el).writingMode === 'horizontal-tb' &&
           !display.includes(el) && lineCount(el) >= 6)
-        review('thin-column', el, 'Very narrow paragraph. Give it more width or move the copy below the pair.');
+        review('thin-column', el, 'Widen this paragraph or move it below the pair.');
       if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
         review('ordinal', el, 'Drop decorative section numbers.');
       if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|^where \w+ meets \w+|reimagine (?:what|your)|game[ -]changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
@@ -504,7 +514,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (!group.every(el => visible(el) && el.querySelector('h2,h3,h4') && el.querySelector('p') && !el.querySelector('img,video,canvas'))) continue;
       const first = rect(group[0]);
       if (group.every(el => Math.abs(rect(el).width - first.width) < 4 && Math.abs(rect(el).height - first.height) < 12))
-        review('triplet', wrap, 'Three equal blocks. Could the work or a comparison explain this better?');
+        review('triplet', wrap, 'Three equal blocks. Show the work or compare.');
     }
   } else {
     const scopes = rendered('table,[role="table"],[role="grid"],[role="listbox"]');
@@ -610,13 +620,13 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         const trio = pairs.slice(i, i + 3);
         const span = key => Math.max(...trio.map(t => t[key])) - Math.min(...trio.map(t => t[key]));
         if (trio.length === 3 && span('w') <= .10 * width && span('size') <= .19 * height && span('top') <= 4 * height) {
-          review('repeated-split', p.h, 'Three similar text and image rows. Try a close-up midway. Swapping sides still repeats the layout.');
+          review('repeated-split', p.h, 'Three repeated splits. Try a close-up instead of swapping sides.');
           break;
         }
       }
     }
     if (bands.length < 8)
-      review('depth', null, 'Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?');
+      review('depth', null, 'Under eight sections? Exclude credits. Count each form, gallery or comparison once.');
   }
 
   const nav = performance.getEntriesByType('navigation')[0];
@@ -630,7 +640,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (!offline || !seen.has(key)) bytes += size;
     if (offline) seen.add(key);
   }
-  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB measured. Defer secondary media. Use srcset and open originals on demand.');
+  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB. Defer extra media. Use srcset. Open originals on demand.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const prominent = el => Math.min(inkSize(el), height - rect(el).top, rect(el).bottom);
   const visibleTitles = display.filter(el => firstView(el) && el.checkVisibility({ opacityProperty: true }));
@@ -708,7 +718,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (lines.some(a => nearby.some(b =>
       Math.max(a.left - b.right, b.left - a.right) < 8 &&
       Math.min(a.bottom - a.height * .12, b.bottom) - Math.max(a.top + a.height * .12, b.top) > .3 * b.height)))
-      review('heading-gap', title, 'Text nearly touches the heading. Increase the gap or stack the two.');
+      review('heading-gap', title, 'Narrow heading gap. Widen it or stack.');
     const ink = [...parts];
     const fill = el => {
       for (let at = el; at; at = at.parentElement) {
@@ -739,7 +749,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (local.length >= 10 && small > .6 * local.length) tiny = { el, small, total: local.length };
     }
     if (frame) review('framed-split', frame, 'Rounded inset beside title. Align type with an edge in the work. Preserve real devices.');
-    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts. Make details easy to inspect.');
+    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts and check details.');
     else if (desk && (ink.length > 32 || (kind === 'software' && ink.length >= 16)))
       review('busy-opening', null, ink.length + ' visible text groups up front. Group the offer. Move controls to the demo.');
     else if (total >= 9 && small >= 5 && right - left > width / 4 && bottom - top > height / 4)

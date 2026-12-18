@@ -6,7 +6,7 @@
   .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
   Views 1440, 390, 1024, 768, 320 (reduced motion and larger type). --quick takes the first two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges checks CSS breakpoints. --full adds --strip, section checks and page.jpg.
+  --edges checks CSS breakpoints. --full adds --strip, section and preview contrast checks, page.jpg.
   --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
   --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
   Add --cover 1:15,10,75,90 for cover.jpg and cover.json. Image number then left,top,right,bottom in %.
