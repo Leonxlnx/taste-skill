@@ -46,7 +46,7 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Explain on first scroll. Prove
 
 - **Cans or tins.** Turn 1–4 flat labels with `wrap.mjs --help`.
 - **Software.** Lead with one outcome. Group details below. Fit a screenshot with `--media ui --image screen.webp --embed`. For abstract art use `--light RRGGBB,RRGGBB` alone.
-- **Portfolio.** Show role, work, credits and contact. Browse visually or by name. For 2–12 cleared photos try `gallery.mjs --help`. Change distance on project two.
+- **Portfolio.** Show role, work, credits and contact. Browse visually or by name. For 2–12 cleared photos try `gallery.mjs --help`. For an immersive short title use `--layout through`. Change distance on project two.
 - **Dashboard.** Start inside the task. Pair answers with evidence, edits with effects. Keep labels, values and units together and legible. Explain blocks. Reconcile filtered totals. For shares see `rates.mjs --help`. No section quota.
 - **Interaction.** Put controls by results. Preview choices on labeled buttons. Restore state, focus and position. Animate the affected object. Try `scene.html` when offered. Check overlaps mid-scroll both ways after a switch. Keep native scroll, keys and touch. Reduced motion shows the result.
 

@@ -11,6 +11,7 @@
   Use a short title. Optional focus is x,y in percent from the top left.
   --layout slash   A cut through the title. Choose a centered subject.
            corners Two views in opposite corners. Try a detail and a wide shot.
+           through Scroll through a short title into the full photo. By request.
            index   Browse by name with a moving preview. Use distinct names.
   Use --serif only when requested or supplied with the identity.
   Default picks by the first aspect ratio. --json prints the output folder and layout.
@@ -56,7 +57,7 @@ async function run(){
     json:{type:'boolean'},serif:{type:'boolean'},layout:{type:'string'}
   }});
   if(files.length<2 || files.length>12)throw Error('Supply captions.json and two to twelve local stills. See --help.');
-  if(values.layout!==undefined && !['slash','corners','index'].includes(values.layout))throw Error('Choose slash, corners or index.');
+  if(values.layout!==undefined && !['slash','corners','index','through'].includes(values.layout))throw Error('Choose slash, corners, index or through.');
   const copy=captions(path,files.length);
   const paths=files.map(f=>realpathSync(picture(f).file));
   if(new Set(paths).size!==files.length)throw Error('Use different pictures.');

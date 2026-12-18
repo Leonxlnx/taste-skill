@@ -57,6 +57,7 @@ async function build(layout){
     for(const word of [sentinel,...files,root])assert(!bytes.includes(word));
     if(f.endsWith('.webp'))assert.equal(bytes.toString('ascii',8,12),'WEBP');
   }
+  assert.equal(String(read('gallery.js')).includes('getImageData'),layout==='through');
   const html=String(read('index.html'));
   assert(html.includes('Rose &amp; Reed &lt;work&gt;') && !html.includes(alt));
   assert.equal(html.split('<script').length,2);
@@ -104,6 +105,7 @@ async function check(browser,layout,folder){
   const expect=async i=>{
     const {name}=captions.images[i],file='work-'+(i+1)+'.webp';
     assert.deepEqual(await selected(),[name,name,name,file,file],layout+' picture '+i);
+    if(layout==='through')assert.equal(await ev(()=>document.querySelector('.ts-crop img').getAttribute('src')),file);
   };
   await call('Network.enable');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
@@ -121,11 +123,86 @@ async function check(browser,layout,folder){
   assert.equal(await ev(()=>document.querySelector('.ts-album').dataset.show),layout==='index'?'index':'cover');
   if(layout==='index')await click('.ts-toggle');
   await expect(0);
+  if(layout==='through'){
+    const mask=async at=>{
+      await ev(p=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*p),at);
+      await paint();
+      return ev(()=>{
+        const album=document.querySelector('.ts-album'),source=album.querySelector('canvas');
+        if(!album.hasAttribute('data-through'))return null;
+        const el=document.createElement('canvas'),ctx=el.getContext('2d');
+        el.width=80;el.height=48;
+        ctx.drawImage(source,0,0,80,48);
+        const pixels=ctx.getImageData(0,0,80,48).data;
+        let light=0,ink=0,key=0;
+        for(let i=3;i<pixels.length;i+=4){
+          if(pixels[i]===255)light++;
+          else if(pixels[i]>0)ink++;
+          key+=pixels[i]*i;
+        }
+        const rect=s=>album.querySelector(s).getBoundingClientRect();
+        return {key,light,ink,scroll:scrollY,top:rect('.ts-cover').top,menu:rect('.ts-toggle').top,
+          end:rect('.ts-open').bottom,opacity:Number(source.style.opacity)};
+      });
+    };
+    for(const width of [1280,390]){
+      await size(width);
+      await paint();
+      const start=await mask(0);
+      assert(start && start.ink>25 && start.light>80 && start.light+start.ink<3200,'see the photo inside and outside the letters');
+      assert(await ev(()=>{
+        const img=document.querySelector('.ts-crop img'),box=document.querySelector('.ts-canvas');
+        return img.offsetWidth>0 && img.offsetHeight>0 && (img.offsetWidth<box.clientWidth*.85 || img.offsetHeight<box.clientHeight*.85);
+      }),'size the first crop to its visible space');
+      const middle=await mask(.42);
+      assert.notEqual(start.key,middle.key);
+      assert(middle.scroll>100 && Math.abs(middle.top)<1 && middle.menu>0 && middle.end<=820);
+      await click('.ts-toggle');await paint();
+      assert.equal(await ev(()=>scrollY),0);
+      await click('.ts-toggle');await paint();
+      assert.equal(await ev(()=>scrollY),middle.scroll);
+      const end=await mask(1);
+      assert.equal(end.opacity,0);
+      assert.equal((await mask(0)).key,start.key,'scroll back to the same letter cut');
+      await mask(.55);await media(true);await paint();
+      const still=await mask(1);
+      assert.equal(still.key,start.key,'the same cover when motion is reduced');
+      assert.equal(still.scroll,0,'no empty scroll distance');
+      assert(await ev(()=>document.querySelector('.ts-crop').offsetWidth>0 && !document.getAnimations().length));
+      await media(false);await paint();
+    }
+    await size(1280);await paint();
+    // A counter in the middle must not send the camera into blank paper.
+    await ev(()=>{
+      for(const node of document.querySelectorAll('.ts-title'))node.textContent='O';
+      const toggle=document.querySelector('.ts-toggle');toggle.click();toggle.click();
+    });
+    const ring=await mask(0);
+    assert(ring && ring.ink>50 && ring.key>0);
+    const inside=await mask(.81);
+    assert(inside.light<40,'the stroke fills the frame before the mask leaves');
+    await mask(0);
+    // Browsers that refuse canvas reads should still show the title and viewer.
+    assert(await ev(()=>{
+      const canvas=CanvasRenderingContext2D.prototype,read=canvas.getImageData;
+      const toggle=document.querySelector('.ts-toggle');
+      try{
+        canvas.getImageData=()=>{throw new Error('denied');};
+        toggle.click();toggle.click();
+        return !document.querySelector('[data-through]') && document.querySelector('.ts-mask').hidden;
+      }finally{
+        canvas.getImageData=read;
+        toggle.click();toggle.click();
+      }
+    }));
+  }else{
+    assert(await ev(()=>!document.querySelector('.ts-mask')));
+  }
   await ev(()=>document.querySelector('.ts-open').focus());
   await key('ArrowLeft');await expect(2);
   await key('Home');await expect(0);
-  assert(await ev(()=>document.querySelector('.ts-pane').getAnimations().some(a=>
-    a.effect.getKeyframes().some(k=>k.clipPath?.startsWith('polygon(')))));
+  assert(await ev(prefix=>document.querySelector('.ts-pane').getAnimations().some(a=>
+    a.effect.getKeyframes().some(k=>k.clipPath?.startsWith(prefix))),layout==='through'?'inset(':'polygon('));
   await click('.ts-open');
   assert.equal(await ev(()=>document.querySelector('dialog').open),true);
   assert.equal(await ev(()=>document.querySelector('dialog img').alt),alt);
@@ -160,7 +237,7 @@ async function check(browser,layout,folder){
     for(let i=0;i<8;i++){next.click();prev.click();}
   });
   await expect(0);
-  assert.equal(await ev(()=>document.querySelectorAll('.ts-canvas img').length),layout==='corners'?2:1);
+  assert.equal(await ev(()=>document.querySelectorAll('.ts-canvas img').length),['corners','through'].includes(layout)?2:1);
   await media(true);
   await size(390);await paint();
   // Start on the image itself. Chrome initially gives the child touch capture.
@@ -208,12 +285,12 @@ async function check(browser,layout,folder){
 try{
   await input();
   const variants=new Map();
-  for(const layout of ['slash','corners','index'])variants.set(layout,await build(layout));
-  assert.equal(new Set(variants.values()).size,3);
+  for(const layout of ['slash','corners','index','through'])variants.set(layout,await build(layout));
+  assert.equal(new Set(variants.values()).size,4);
   const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
   try{
     await browser.ready;
     for(const [layout,path] of variants)await check(browser,layout,path);
   }finally{await browser.close();}
-  console.log('ok - local photo exports, text and metadata boundaries, 3 layouts, 60 views, drag, keys, no script and reduced motion');
+  console.log('ok - local photo exports, text and metadata boundaries, 4 layouts, 80 views, scroll through type, drag, keys, no script and reduced motion');
 }finally{rmSync(root,{recursive:true,force:true});}

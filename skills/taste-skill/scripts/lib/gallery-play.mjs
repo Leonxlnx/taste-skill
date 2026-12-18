@@ -1,7 +1,7 @@
 // The generated player is offline. Keep the first view and list usable without motion.
 import './help.mjs';
 
-export function play(){
+export function play(through){
   for(const album of document.querySelectorAll('.ts-album:not([data-show])')){
     if(!window.ResizeObserver || !window.HTMLDialogElement || !CSS.supports('container-type:inline-size'))continue;
     const one=(s,root=album)=>root.querySelector(s);
@@ -11,9 +11,11 @@ export function play(){
     const print=one('.ts-print'), open=one('.ts-open'), toggle=one('.ts-toggle');
     const dialog=one('dialog'), full=one('dialog > img');
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const dive=album.dataset.layout==='through'?through?.(album,canvas,cover,words,motion):null;
     const index=n=>(n+links.length)%links.length;
     const easing='cubic-bezier(.2,.8,.2,1)';
     let current=0, slide, swallow=false, viewing=false;
+    const shot=j=>current+(dive?0:j);
     const still=i=>one('img',links[index(i)]);
     function fill(img,i){
       const src=still(i);
@@ -21,7 +23,7 @@ export function play(){
       img.style.objectPosition=src.style.objectPosition;
     }
     function fit(){
-      if(cover.hidden || !canvas.clientWidth)return;
+      if(cover.hidden || !canvas.clientWidth || dive?.fit())return;
       const w=canvas.clientWidth,h=canvas.clientHeight,range=document.createRange();
       range.selectNodeContents(words);
       let lo=Math.min(32,parseFloat(getComputedStyle(album).fontSize)*1.3);
@@ -70,12 +72,13 @@ export function play(){
       links.forEach((a,j)=>j===current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
       album.style.setProperty('--sheet',link.dataset.paper);
       album.style.setProperty('--type',link.dataset.ink);
+      dive?.queue();
       one('span',open).textContent=name;
       open.setAttribute('aria-label','Open full photo, '+name);
       sheets.forEach((pane,j)=>{
         const img=one('img',pane);
         if(progress)peel(img,dir,progress);
-        fill(img,current+j);
+        fill(img,shot(j));
         if(animate && !dialog.open)reveal(pane,dir);
       });
       if(!works.hidden){
@@ -89,7 +92,12 @@ export function play(){
       one('small',dialog).textContent=one('small',link)?.textContent||'';
       if(animate && dialog.open)reveal(full,dir);
     }
-    function show(list){
+    let position=0;
+    function show(list,changing=false){
+      const offset=()=>album.getBoundingClientRect().top;
+      const restore=changing && dive && offset()<=0;
+      if(list)position=restore?offset():0;
+      album.removeAttribute('data-through');
       album.dataset.show=list?'index':'cover';
       cover.hidden=list; works.hidden=!list;
       toggle.hidden=print.hidden=false;
@@ -99,6 +107,7 @@ export function play(){
         fit();
         sheets.forEach(node=>reveal(node,1));
       }else reveal(one('img',print),1);
+      if(restore)scrollBy({top:offset()-(!list && !motion.matches && album.hasAttribute('data-through')?position:0),behavior:'instant'});
     }
     function zoom(i){
       if(current!==i)select(i,1,false);
@@ -144,7 +153,7 @@ export function play(){
         slide.dir=x>0?1:-1;
         slide.amount=Math.min(1,Math.abs(x)/box.width);
         slide.layers.forEach((layer,j)=>{
-          fill(layer,current+j+slide.dir);
+          fill(layer,shot(j)+slide.dir);
           const edge=(1-Math.min(1,slide.amount*1.7))*100+'%';
           layer.style.clipPath=x>0?'inset(0 0 0 '+edge+')':'inset(0 '+edge+' 0 0)';
         });
@@ -166,11 +175,11 @@ export function play(){
     drag(canvas);drag(full);
     canvas.onclick=e=>{
       if(swallow){swallow=false;return;}
-      if(e.target.closest('.ts-pane')===sheets[1])select(current+1);
+      if(!dive && e.target.closest('.ts-pane')===sheets[1])select(current+1);
       else {open.focus({preventScroll:true});zoom(current);}
     };
     open.onclick=()=>zoom(current);
-    toggle.onclick=()=>show(works.hidden);
+    toggle.onclick=()=>show(works.hidden,true);
     one('.ts-close').onclick=()=>dialog.close();
     dialog.onclose=()=>{
       viewing=false;
@@ -198,6 +207,7 @@ export function play(){
     });
     motion.onchange=()=>{
       cancel();
+      if(dive)fit();
       for(const a of album.getAnimations({subtree:true}))a.cancel();
       canvas.style.removeProperty('--dx');canvas.style.removeProperty('--dy');
     };

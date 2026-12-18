@@ -3,6 +3,7 @@
 import './help.mjs';
 import { fontFiles } from './lettering-files.mjs';
 import { withDisplay } from './lettering.mjs';
+import { through, throughCss } from './gallery-through.mjs';
 import { play } from './gallery-play.mjs';
 
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -11,9 +12,10 @@ const arrows='<button type="button" aria-label="Previous photo" data-step="-1">'
   '</button><button type="button" aria-label="Next photo" data-step="1">'+icon('M9 5l7 7-7 7')+'</button>';
 
 export function gallery(copy,layout,serif){
+  const dive=layout==='through';
   const {colors}=copy.images[0];
   const title=escape(copy.title);
-  const type={family:'Instrument Sans',folder:'assets/fonts/instrument-sans',tracking:-.03,title:layout==='corners'?440:680,menu:530};
+  const type={family:'Instrument Sans',folder:'assets/fonts/instrument-sans',tracking:-.03,title:layout==='corners'?440:dive?700:680,menu:530};
   const face=withDisplay(type,serif?'serif':layout==='slash'?'wide':null);
   const links=copy.images.map(({name,alt,credit,focus=[50,50],colors:{paper,ink}},i)=>{
     const file='work-'+(i+1)+'.webp';
@@ -29,7 +31,7 @@ export function gallery(copy,layout,serif){
   </div>
   <div class="ts-cover" hidden>
     <div class="ts-canvas" aria-hidden="true">
-      ${letters}${pane}${layout==='corners'?pane:''}
+      ${letters}${pane}${layout==='corners'?pane:dive?'<div class="ts-crop"><div class="ts-pane"><img alt=""></div></div>':''}
     </div>
     <div class="ts-actions">
       <button type="button" class="ts-open">${icon('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')}<span aria-live="polite"></span></button>
@@ -53,15 +55,15 @@ export function gallery(copy,layout,serif){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <link rel="stylesheet" href="font.css"><link rel="stylesheet" href="gallery.css">
-<style>body{margin:0;background:${colors.paper};color:${colors.ink}}</style>
+<style>${dive?'html{scrollbar-gutter:stable}':''}body{margin:0;background:${colors.paper};color:${colors.ink}}</style>
 <script defer src="gallery.js"></script>
 </head><body><main>
 ${fragment}
 </main></body></html>\n`;
   const fonts=fontFiles(face);
   fonts['font.css']=fonts['font.css'].replace(':root','.ts-album').replace('.ts-title','.ts-album .ts-title');
-  return {...fonts,'index.html':page,'gallery.html':fragment+'\n','gallery.css':css,
-    'gallery.js':'('+play.toString()+')();\n'};
+  return {...fonts,'index.html':page,'gallery.html':fragment+'\n','gallery.css':css+(dive?throughCss:''),
+    'gallery.js':'('+play.toString()+')('+(dive?through.toString():'')+');\n'};
 }
 
 const css=`/* Keep this section fluid. The photo list also works without the script. */

@@ -269,6 +269,8 @@ node "<skill>/scripts/gallery.mjs" captions.json outside.jpg inside.jpg --layout
 
 Pass 2 to 12 trusted local photos in the same order. Add `"credit"` to individual entries. Use `corners` for two contrasting views, `slash` for a centered subject or `index` to choose work by name. The cut in the cover turns the letters white over the photo. It moves with the image as you change shots. Open the full photo to check the crop. Try dragging, arrow keys and Escape on desktop, then check the vertical scroll on a phone.
 
+If a short project name is part of the art direction, try `--layout through`. As you scroll, the letters grow until you see the whole photo. The opening uses the first photo’s `focus` coordinates to decide which side of the title to leave clear. Use percentages from the left and top. Check the crop on a phone. Reduced motion keeps the opening still and removes the extra scroll distance. Short windows and long titles can switch to standard text over the photo.
+
 Open `.taste-skill/gallery/index.html`. Each run makes a new folder. The standalone page and `gallery.html` share `gallery.js`, `gallery.css`, `font.css` and the numbered WebP files. Keep `OFL.txt` with the fonts. Keep the output private until the photos and text are cleared for publication. The list also works with scripts disabled.
 
 **Reveal a room through its windows.** The [aperture editor](skills/taste-skill/scripts/aperture.mjs) can pick out a strong silhouette or bright panes in one photograph. Use a still you trust with a clear difference between the subject and its surroundings.
