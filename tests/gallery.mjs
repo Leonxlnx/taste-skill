@@ -64,7 +64,6 @@ async function build(layout){
   assert(!html.includes('http:')&&!html.includes('https:'));
   assert.doesNotMatch(String(read('gallery.js')),/innerHTML|eval\(|fetch\(|localStorage|https?:/);
   assert(String(read('OFL.txt')).includes('SIL OPEN FONT LICENSE'));
-  save(join(info.folder,'static.html'),html.replace(/<script[^>]*><\/script>/,''));
   return dir;
 }
 
@@ -76,11 +75,12 @@ async function check(browser,layout,folder){
     {name:'prefers-reduced-motion',value:reduce?'reduce':'no-preference'}
   ]});
   const size=width=>call('Emulation.setDeviceMetricsOverride',{width,height:820,mobile:width<600,deviceScaleFactor:1});
-  async function visit(name){
+  async function visit(name,staticMode=false){
     const url=pathToFileURL(join(folder,name)).href;
     await call('Page.navigate',{url});
     for(let i=0;i<120;i++){
       if(await ev(t=>location.href===t && document.readyState==='complete',url)){
+        if(staticMode)return;
         await ev(async()=>{await document.fonts.ready;});
         await paint();
         return;
@@ -108,10 +108,14 @@ async function check(browser,layout,folder){
   await call('Network.enable');
   await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await size(1280);
-  await visit('static.html');
+  await call('Emulation.setScriptExecutionDisabled',{value:true});
+  await visit('index.html',true);
+  assert(!await ev(()=>document.querySelector('[data-show]')!==null));
   assert.deepEqual(await ev(()=>[document.querySelectorAll('a').length,document.querySelectorAll('button:not([hidden])').length>0 &&
     [...document.querySelectorAll('button')].every(b=>!b.offsetWidth),document.querySelector('a img').alt,
     document.querySelector('a img').naturalWidth]),[3,true,alt,240]);
+  await call('Page.navigate',{url:'about:blank'});
+  await call('Emulation.setScriptExecutionDisabled',{value:false});
   await visit('index.html');
   assert.equal(await ev(()=>document.querySelector('h1').textContent),text);
   assert.equal(await ev(()=>document.querySelector('.ts-album').dataset.show),layout==='index'?'index':'cover');
