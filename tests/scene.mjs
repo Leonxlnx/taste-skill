@@ -20,6 +20,17 @@ assert.throws(()=>pick({scene:'wall',pool:2}));
 assert.throws(()=>pick({scene:'off',story:false}));
 assert.throws(()=>pick({scene:'constructor'}));
 assert.throws(()=>sceneFiles('__proto__'));
+const image='data:image/webp;base64,UklGRg==';
+for(const mode of [...modes,'ripple']){
+  const count=mode==='wall'?3:mode==='cut'?2:1;
+  const stills=Array(count).fill(image);
+  assert.throws(()=>sceneFiles(mode,4,stills.slice(1)),/WebP/);
+  assert.throws(()=>sceneFiles(mode,4,[image+'" onerror="bad',...stills.slice(1)]),/WebP/);
+  assert.throws(()=>sceneFiles(mode,5,Array(5).fill(image)),/WebP/);
+  const study=sceneFiles(mode,4,stills);
+  assert.equal(study['scene.html'].split(image).length-1,count);
+  for(const [name,content] of Object.entries(sceneFiles(mode,4)))if(name!=='scene.html')assert.equal(study[name],content);
+}
 assert.throws(()=>plan('portfolio','horizon',{scene:'fold',carry:true}));
 assert.equal(plan('portfolio','horizon',{scene:'fold'}).carry,false);
 const hotel=plan('place','horizon',{scene:'wall',task:'stay'});
@@ -95,6 +106,8 @@ async function swipe(tab){
   await tab.call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   await point('touchStart',0);
   await point('touchMove',-.14);
+  assert(await tab.evaluate(()=>[...document.querySelectorAll('.ts-cut')].every(p=>p.hidden)),
+    'leave the outgoing picture intact until release with reduced motion');
   await point('touchMove',-.37);
   await point('touchMove',-.52);
   await point('touchEnd',0);

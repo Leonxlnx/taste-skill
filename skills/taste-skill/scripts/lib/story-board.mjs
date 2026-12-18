@@ -615,12 +615,12 @@ book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path
 <p id="notice" class="muted"></p>
 <details class="extras">
 <summary>Use the files</summary>
-<p>Edit the sequence. Replace guesses with things you can actually show. Click Download ZIP to keep a copy of your work. Open its index.html to edit again.</p>
-<p>Select a PNG, JPEG or WebP under 12 MiB. For two layers, select both files together. The first is underneath. Use equal proportions. The pictures stay in memory while this page is open.</p>
-<p>${desk?'Keep the task in the same workspace. Use these states to test what happens.':'Place body.html after your opening. Fill the marked areas with real content. Customize body.css and remove unused slots.'}</p>
-<p>Put your own art in transition.html and check the ratio in transition.css. Include transition.js once. ${desk?'Switch data-state between before and after when the edit takes effect.':'Keep the section in normal page flow with enough room to scroll before and after it.'} Keep meaningful text and controls outside the moving layers. Test the still view and reduced motion.</p>
+<p>Use facts you can show. Download ZIP saves your edits. Reopen index.html to continue.</p>
+<p>Try a PNG, JPEG or WebP under 12 MiB. For layers, select both at the same ratio, bottom first. The ZIP omits your images.</p>
+<p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
+<p>Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.</p>
 <label class="check"><input id="gsap" type="checkbox"> Use GSAP${desk?'':' and ScrollTrigger'} when available</label>
-<p>No library is included. The code can run on its own.</p>
+<p>Works without a library.</p>
 </details>
 </div>
 </article>

@@ -200,7 +200,7 @@ export function surfaceScript(paint=print){
     '\nfor(const el of document.querySelectorAll(\'[data-taste-scene="ripple"]\'))refraction(el,'+paint+');\n})();\n';
 }
 
-export function ripple(art){
+export function ripple(art,photo){
   const css=`[data-taste-scene="ripple"] [data-water] {
   position: relative; background: Canvas; touch-action: pan-y pinch-zoom;
 }
@@ -219,9 +219,9 @@ export function ripple(art){
 }
 `;
   const markup=sample=>`<div data-taste-scene="ripple">
-  <div data-water><img src="${sample?art:'art-1.jpg'}" alt="${sample?'An abstract print':''}" draggable="false"></div>
+  <div data-water><img src="${sample?art:'art-1.jpg'}" alt="${sample?photo?'Picture 1':'An abstract print':''}" draggable="false"></div>
   <button type="button" data-wave-toggle aria-pressed="true" hidden>Water ripples</button>
 </div>
 `;
-  return {css,markup,script:surfaceScript(),hint:'Move across the print. Enable WebGL and use a same-origin image on localhost or an embedded still. Other views keep the photo.'};
+  return {css,markup,script:surfaceScript(),hint:photo?'Move across the picture. Ripples need WebGL.':'Move across the print. Enable WebGL and use a same-origin image on localhost or an embedded still. Other views keep the photo.'};
 }

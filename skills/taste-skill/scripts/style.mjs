@@ -11,7 +11,7 @@
   With --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --gsap uses existing globals
-  --scene auto|fold|cut|wall|ripple|off with --story for stills
+  --scene auto|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
@@ -520,6 +520,9 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const pickScene=(values.story||values.scene!==undefined) &&
       (await import('./lib/scene.mjs')).chooseScene(positionals[0],values);
     const result = style(...positionals, { ...values, title, action, lightForm:art?.pick });
+    const stories=values.story && result.picks.map(p=>({
+      task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool
+    }));
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {
@@ -530,6 +533,10 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           if (values.embed) {
             const { proofPhotos } = await import('./lib/style-picture.mjs');
             photos = proofPhotos(result.picks,images,values.image,read);
+            // Extra files enter a motion preview only with both opt-ins.
+            if (values.scene && stories) for (const [i,s] of stories.entries()) {
+              if (s.scene) s.stills=await photos(result.picks[i],null,['cut','wall'].includes(s.scene)?4:1);
+            }
           }
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });
         }
@@ -547,8 +554,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     }
     if (values.story) {
       const { buildStory } = await import('./story.mjs');
-      for (const p of result.picks)
-        p.story = buildStory(p.kind, p.id, { task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool });
+      result.picks.forEach((p,i)=>{ p.story=buildStory(p.kind,p.id,stories[i]); });
     }
     console.log(values.json ? JSON.stringify(result) : printStyles(result));
   } catch (error) {

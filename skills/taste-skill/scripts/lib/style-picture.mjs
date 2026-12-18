@@ -57,10 +57,10 @@ export const printCount = id => ({proofs:4,'shelf-life':4,catalogue:4,sampler:4,
 
 export function proofPhotos(picks, images, files, read) {
   const known = new Map(picks.map(({lead=1}, i) => [lead, images[i].still]));
-  return async ({id, lead=1}, fragment) => {
-    if (!fragment.includes('class="work"')) return;
-    const n = ['pinboard','edition'].includes(id) ? 4 : id==='dispatch' ? 3 :
-      Math.min(4, printCount(id) + Number(fragment.includes('class="other"') && id!=='sampler'));
+  return async ({id, lead=1}, fragment, limit) => {
+    if (!limit && !fragment.includes('class="work"')) return;
+    const n = limit ?? (['pinboard','edition'].includes(id) ? 4 : id==='dispatch' ? 3 :
+      Math.min(4, printCount(id) + Number(fragment.includes('class="other"') && id!=='sampler')));
     const order = [lead,...files.map((_,i)=>i+1).filter(i=>i!==lead)].slice(0,n);
     const photos = [];
     for (const i of order) {

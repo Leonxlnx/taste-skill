@@ -271,6 +271,7 @@ function cut({tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,dra
   }
   function stage(to){
     next=(to+count)%count;
+    if(media.matches)return;
     sign=to<origin?-1:1;
     for(const [part,ink] of panels){
       if(ink.src!==photos[next].currentSrc)ink.src=photos[next].currentSrc;
@@ -500,22 +501,25 @@ function print(i,wide){
   return 'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64');
 }
 
-function gallery(mode,pool){
+function gallery(mode,pool,stills){
   if(!['fold','cut','wall'].includes(mode))throw Error('Choose fold, cut, wall or ripple.');
   const fx={fold,cut,wall}[mode];
-  const count={fold:1,cut:3,wall:8}[mode];
+  const count=stills?.length??{fold:1,cut:3,wall:8}[mode];
+  const label=i=>stills?'Picture '+(i+1):samples[i];
   const slots=mode==='fold'||!pool?count:Math.max(mode==='wall'?3:2,Math.min(12,pool));
   const css=base+(mode==='fold'?'':'[data-taste-scene="'+mode+'"][data-ts-enhanced] > figure { display: none; }\n')+rules[mode];
   const script="(()=>{\n'use strict';\n"+mount+'\n'+fx+'\n'+
     'for(const host of document.querySelectorAll(\'[data-taste-scene="'+mode+'"]\')) mount(host,'+mode+');\n})();\n';
   const markup=sample=>'<div data-taste-scene="'+mode+'">\n'+Array.from({length:sample?count:slots},(_,i)=>
-    '  <figure><img alt="'+(sample?samples[i]+' study':'')+'" src="'+(sample?print(i,mode==='cut'):'art-'+(i+1)+'.jpg')+'">'+
-      (mode==='fold'?'':'<figcaption>'+(sample?samples[i]:'<!-- Work name -->')+'</figcaption>')+'</figure>\n').join('')+'</div>\n';
+    '  <figure><img alt="'+(sample?stills?label(i):samples[i]+' study':'')+'" src="'+(sample?stills?.[i]??print(i,mode==='cut'):'art-'+(i+1)+'.jpg')+'">'+
+      (mode==='fold'?'':'<figcaption>'+(sample?label(i):'<!-- Work name -->')+'</figcaption>')+'</figure>\n').join('')+'</div>\n';
   return {css,markup,script,hint:'Try a horizontal drag or the controls.'};
 }
 
-export function sceneFiles(mode,pool){
-  const {css,markup,script,hint}=mode==='ripple'?ripple(print(3,true)):gallery(mode,pool);
+export function sceneFiles(mode,pool,stills){
+  if(stills&&(stills.length>4||stills.length<({cut:2,wall:3}[mode]||1)||
+    stills.some(src=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(src))))throw Error('Check the WebP previews.');
+  const {css,markup,script,hint}=mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
   const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${mode} study</title>
@@ -529,7 +533,7 @@ p { max-width: 46ch; margin: 1rem auto; }
 </style>
 <main>
 ${markup(true)}
-<p>${hint} Replace the studies with your work in scene-template.html. Load scene.css and defer scene.js.</p>
+<p>${hint} ${stills?'Private preview. ':''}Put your work in scene-template.html. Load scene.css and defer scene.js.</p>
 </main><script defer src="scene.js"></script></html>
 `;
   return {'scene.html':page,'scene-template.html':markup(false),'scene.js':script,'scene.css':css};

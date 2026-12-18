@@ -5,7 +5,7 @@
     node <skill>/scripts/story.mjs dashboard inline --task triage
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
-  --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water. See scene.html.
+  --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water.
   --carry  Link two sections on scroll. Automatic on some styles.
     Try carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
@@ -13,10 +13,10 @@
   --gsap  Reuse host GSAP and ScrollTrigger or fall back to native.
   --seed 0–4294967295 repeats. --json for paths.
 
-  Edit .taste-skill/story/<id>/index.html. ZIP excludes preview images.
+  Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
   Fill body.html and body.css after the opening. Dashboards get state notes.
   Set art and --shift-ratio in transition.html. Load its CSS and JS once.
-  Keep equivalent content outside. Send taste:detach to data-taste-shift on removal.
+  Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
 import './lib/help.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
@@ -94,14 +94,17 @@ export function buildStory(kind,id,options={}) {
     ...(book.carry&&{...sample,'carry.js':carryScript(book.gsap,code)}),
     'index.html':storyboard(book,layout)
   };
+  // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
+  if(book.scene&&options.stills)
+    data['scene.html']=sceneFiles(book.scene,options.pool,options.stills)['scene.html'];
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.scene&&{scene:book.scene}),
-    cue:(kind==='dashboard'?'Check the task states.':'Adapt body.html and body.css.')+
-      (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+' in scene.html.':
-      book.carry?' Move the subject into the next example. Use carry-template.html, carry.css and carry.js.':
+    cue:(kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
+      (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.'):
+      book.carry?' Use carry-template.html, carry.css and carry.js.':
       ' '+moves[book.move][2]+' See transition.html.')
   };
 }
