@@ -1,33 +1,32 @@
 #!/usr/bin/env node
 /*
   Offline, Node 22+. Public English or German facts. No shell syntax.
-  node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
-  Repeat with --from salon,horizon,portrait --start --type
-
-  site | product | portfolio | place | software (marketing) | dashboard (tool)
+    node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
+    Repeat with --from salon,horizon,portrait --start --type
+  product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 choices outside dashboards    --all lists styles
-  --invent only for an open product, neutral software demo or requested graphic study
+  --pool 2–100 options outside dashboards    --all lists styles
+  --invent only for open products, neutral software demos or requested studies
   --count 1–8    --at low-left pins a full scene    --json
 
   With --from id,id,...
-  --start writes opening.html and opening.css in .taste-skill/start/<id>/
-  --story adds .taste-skill/story/<id>/    --gsap uses existing globals
+  --start writes opening.html and opening.css to .taste-skill/start/<id>/
+  --story adds .taste-skill/story/<id>/   --gsap uses existing globals
+  --scene auto|fold|cut|wall|off with --story for stills
   --type Latin fonts unless --media type
     --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two words or short lines.
 
   With --start and Chrome or Edge
-  --title "Heading" with --type fits 15 widths. Edit in proof.html.
+  --title "Heading" with --type fits 15 widths. Edit proof.html.
   --words labels.json replaces --title. One title break allowed.
     {"title":"Drei Zimmer","brand":"Haus August","lang":"de",
      "context":"In Bad Aussee.","menu":["Anreise"],"action":"Anfragen"}
-  --image hill.jpg for photo or work outside dashboards. Repeat for 1–24
-    local stills. With text, check 20 crops on full photos.
-  --sheet compares fitted openings. With photos, add --embed to save
-    up to four images per proof. Keep private.
-  --light RRGGBB,RRGGBB with fitted text without media. 2–6 colors,
-    paper first. Use instrument,track,window,viewport,showcase,afterimage,spectrum.
+  --image hill.jpg 1–24 photos or works outside dashboards. Fits 20 crops
+    for full photos with text. --sheet compares fitted openings.
+    Add --embed with photos (up to four per proof). Keep private.
+  --light RRGGBB,RRGGBB 2–6 colors, paper first. Fitted text, no media.
+    Use instrument,track,window,viewport,showcase,afterimage,spectrum.
 
   --seed 0–4294967295 skips history. Replay the same brief, flags, ID and position.
   --fresh or TASTE_SKILL_RECENT=off skips the last ten choices per list
@@ -470,7 +469,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'scene'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -513,6 +512,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.bins = files.map(item=>item.bin);
       }
     }
+    const pickScene=(values.story||values.scene!==undefined) &&
+      (await import('./lib/scene.mjs')).chooseScene(positionals[0],values);
     const result = style(...positionals, { ...values, title, action, lightForm:light?.pick });
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
@@ -542,7 +543,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     if (values.story) {
       const { buildStory } = await import('./story.mjs');
       for (const p of result.picks)
-        p.story = buildStory(p.kind, p.id, { task:p.task, seed:p.seed, gsap:!!values.gsap });
+        p.story = buildStory(p.kind, p.id, { task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.pool });
     }
     console.log(values.json ? JSON.stringify(result) : printStyles(result));
   } catch (error) {

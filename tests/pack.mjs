@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 769500, 'check the total installed download, '+bytes.length+' bytes');
+  let scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  assert(bytes.length < 778000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -61,6 +61,8 @@ try {
         gradients += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/frame-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         frames += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/scene.mjs')
+        scenes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         stories += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?paint(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -138,6 +140,9 @@ try {
     return entries;
   }
   const entries = extract(bytes, name);
+  assert(scenes > 0 && scenes < 8500, 'interactive stills, ' + scenes + ' bytes');
+  const previous = bytes.length - scenes;
+  assert(previous < 769500, 'archive before interactive stills, ' + previous + ' bytes');
   assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');
   assert(gradients > 0 && gradients < 14000, 'offline gradient tool, ' + gradients + ' bytes');
@@ -155,9 +160,9 @@ try {
   assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(curves > 0 && curves < 5500, 'opt-in lettering contour and ruler, ' + curves + ' bytes');
-  assert(bytes.length - ink - stamp - curves < 749000, 'archive before the lettering contour');
+  assert(previous - ink - stamp - curves < 749000, 'archive before the lettering contour');
   assert(arrival > 0 && arrival < 4500, 'optional scroll into a second graphic, ' + arrival + ' bytes');
-  assert(bytes.length - ink - stamp - arrival - curves < 744500, 'archive before the second graphic');
+  assert(previous - ink - stamp - arrival - curves < 744500, 'archive before the second graphic');
   assert(optics > 0 && optics < 8500, 'optional generated light studies, ' + optics + ' bytes');
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
   assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
@@ -166,17 +171,17 @@ try {
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
   assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
   assert(ink > 0 && ink < 15000, 'optional two-ink screens and editor, ' + ink + ' bytes');
-  assert(bytes.length - ink - stamp < 754500, 'archive before two-ink artwork');
+  assert(previous - ink - stamp < 754500, 'archive before two-ink artwork');
   assert(signBoard > 0 && signBoard < 7500, 'wordmark editor, ' + signBoard + ' bytes');
   assert(stamp > 0 && stamp < 4400, 'hand-drawn mixed-case paths, ' + stamp + ' bytes');
-  assert(bytes.length - ink - arrival - stamp - curves - signBoard < 737000, 'archive before the wordmark editor');
+  assert(previous - ink - arrival - stamp - curves - signBoard < 737000, 'archive before the wordmark editor');
   assert(signs > signBoard + curves + stamp && signs - signBoard - curves - stamp < 15500, 'three capital alphabets and responsive wordmarks, ' + (signs-signBoard-curves-stamp) + ' bytes');
-  assert(bytes.length - ink - arrival - signs < 721500, 'archive before wordmarks');
+  assert(previous - ink - arrival - signs < 721500, 'archive before wordmarks');
   assert(reflow > 0 && reflow < 3100, 'larger type check, ' + reflow + ' bytes');
-  assert(bytes.length - ink - arrival - signs - reflow < 718400, 'archive before reflow review');
-  assert(bytes.length - ink - arrival - signs - reflow - rates < 708400, 'archive before rates');
-  assert(bytes.length - ink - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
-  const prior = bytes.length - ink - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
+  assert(previous - ink - arrival - signs - reflow < 718400, 'archive before reflow review');
+  assert(previous - ink - arrival - signs - reflow - rates < 708400, 'archive before rates');
+  assert(previous - ink - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
+  const prior = previous - ink - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
   assert(prior < 688600, 'archive without light, comparison, phrases and action tools, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -373,6 +378,10 @@ try {
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
   for (const name of ['layout', 'lib/layout-engine', 'lib/layout-board']) assert(fs.existsSync(fn(name)));
+  const scene = JSON.parse(run(fn('style'), 'portfolio', 'photography for print', '--media', 'photo',
+    '--seed', '18', '--from', 'horizon', '--story', '--scene', 'cut', '--json')).picks[0].story;
+  assert.equal(scene.scene, 'cut');
+  for (const ext of ['css', 'js', 'html']) assert(fs.existsSync(path.join(root, scene.folder, 'scene.' + ext)));
   const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));

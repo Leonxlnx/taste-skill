@@ -1,0 +1,229 @@
+// Run locally with Node 22+ and Chrome. No site or network access.
+import assert from 'node:assert/strict';
+import { startChrome,openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { chooseScene,sceneFiles } from '../skills/taste-skill/scripts/lib/scene.mjs';
+import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { storyboard } from '../skills/taste-skill/scripts/lib/story-board.mjs';
+import { unpack } from './stored-zip.mjs';
+
+const modes=['fold','cut','wall'];
+const pick=(options,kind='portfolio')=>chooseScene(kind,{story:true,media:'work',...options});
+const fixture={task:'sequence',id:'horizon',seed:42};
+for(const kind of ['software','dashboard']){
+  assert.equal(pick({pool:5},kind)(fixture),undefined);
+  assert.throws(()=>pick({scene:'wall'},kind),/portfolio/);
+  assert.equal(pick({scene:'off'},kind)(fixture),undefined);
+}
+for(const media of ['film','ui','data','model','type'])assert.throws(()=>pick({media,scene:'cut'}));
+for(const scene of ['cut','wall'])assert.throws(()=>pick({scene,single:true}));
+assert.throws(()=>pick({scene:'wall',pool:2}));
+assert.throws(()=>pick({scene:'off',story:false}));
+assert.throws(()=>pick({scene:'constructor'}));
+assert.throws(()=>sceneFiles('__proto__'));
+assert.throws(()=>plan('portfolio','horizon',{scene:'fold',carry:true}));
+assert.equal(plan('portfolio','horizon',{scene:'fold'}).carry,false);
+const hotel=plan('place','horizon',{scene:'wall',task:'stay'});
+assert.equal(hotel.steps[hotel.target].label,'Choice');
+assert.equal(hotel.steps[hotel.target].pattern,'sweep');
+assert.equal(sceneFiles('cut',2)['scene-template.html'].match(/<figure>/g).length,2);
+assert.throws(()=>pick({image:['test.jpg'],scene:'cut'}));
+assert.equal(pick({scene:'auto',single:true})(fixture),'fold');
+assert.equal(pick({scene:'off'})(fixture),undefined);
+const many=pick({scene:'auto',pool:6});
+assert.deepEqual(new Set([many(fixture),many(fixture),many(fixture)]),new Set(modes));
+let offered=0;
+for(let seed=0;seed<512;seed++){
+  const p={...fixture,seed};
+  const get=()=>pick({pool:4})(p);
+  const a=get();
+  assert.equal(a,get());
+  assert.equal(pick({single:true,media:'photo'})(p),undefined);
+  assert.equal(pick({pool:4})({...p,task:'service'}),undefined);
+  assert.equal(pick({})(p),undefined);
+  if(a){assert(modes.includes(a));offered++;}
+}
+assert(offered>80&&offered<175,'limit spontaneous layouts to a minority of eligible briefs');
+for(const scene of modes){
+  const files=sceneFiles(scene);
+  for(const name of ['scene.js','scene.css','scene-template.html']){
+    assert(files[name]);
+    assert.doesNotMatch(files[name],/data:image|https?:|Pitch|<script|innerHTML|eval\(/);
+  }
+  for(const other of modes.filter(m=>m!==scene))
+    assert(!files['scene.js'].includes('function '+other+'('));
+}
+
+// Virtual time for precise halfway and cancellation checks. Let the browser
+// do real layout, focus, image decoding and ResizeObserver delivery.
+const clock=`<script>
+  window.framesDone=()=>new Promise(r=>native(()=>native(()=>r(true))));
+  const native=requestAnimationFrame.bind(window);
+  const pending=new Map();
+  let time=0,id=0;
+  performance.now=()=>time;
+  window.requestAnimationFrame=fn=>{pending.set(++id,fn);return id;};
+  window.cancelAnimationFrame=key=>pending.delete(key);
+  window.advance=ms=>{
+    time+=ms;
+    const callbacks=[...pending.values()];
+    pending.clear();
+    for(const fn of callbacks)fn(time);
+    return pending.size;
+  };
+</script>`;
+
+async function page(b,html,width){
+  const tab=await openTab(b);
+  await tab.call('Network.enable');
+  await tab.call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await tab.call('Emulation.setDeviceMetricsOverride',{width,height:800,mobile:width<600,deviceScaleFactor:1});
+  const {frameTree}=await tab.call('Page.getFrameTree');
+  await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+  return tab;
+}
+
+async function swipe(tab){
+  const [x,y,w]=await tab.evaluate(()=>{
+    const r=document.querySelector('.ts-stage').getBoundingClientRect();
+    return [r.left+r.width*.76,r.top+r.height*.46,r.width];
+  });
+  const point=(type,dx)=>tab.call('Input.dispatchTouchEvent',{
+    type,touchPoints:type==='touchEnd'?[]:[{x:Math.round(x+w*dx),y:Math.round(y),id:7}]
+  });
+  await tab.call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+  await point('touchStart',0);
+  await point('touchMove',-.14);
+  await point('touchMove',-.37);
+  await point('touchMove',-.52);
+  await point('touchEnd',0);
+  await tab.evaluate(()=>framesDone());
+}
+
+async function example(b,mode,width){
+  const files=sceneFiles(mode);
+  const source=files['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+files['scene.css']+'</style>')
+    .replace('<script defer src="scene.js"></script>',()=>clock+'<script>'+files['scene.js']+'</script>');
+  const tab=await page(b,source,width);
+  const ev=tab.evaluate;
+  const tick=ms=>ev(ms=>advance(ms),ms);
+  const render=()=>ev(()=>framesDone());
+  const state=()=>ev(()=>{
+    const one=q=>document.querySelector(q);
+    const stage=one('.ts-stage');
+    const card=one('.ts-print,.ts-leaf,.ts-cut');
+    const button=one('.ts-toggle');
+    return {active:!!one('[data-ts-enhanced]'),button:button?.textContent,
+      height:stage?.clientHeight,transform:card?.style.transform,
+      cut:card?.hidden?'hidden':card?.style.clipPath,visible:one('.ts-stage>img')?.alt,
+      selected:one('.ts-caption')?.textContent||one('[aria-pressed=true]')?.textContent,
+      focus:document.activeElement?.textContent?.slice(0,20),
+      overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  const click=selector=>ev(sel=>document.querySelector(sel).click(),selector);
+  const start=mode==='cut'?'.ts-work:nth-child(2)':'.ts-toggle';
+  await ev(async()=>{await Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode()));});
+  await render();
+  const before=await state();
+  assert(before.active&&!before.overflow);
+  await click(start);
+  assert.equal(await tick(120),1);
+  await render();
+  const halfway=await state();
+  assert.equal(await tick(1100),0);
+  await render();
+  const end=await state();
+  assert(!halfway.overflow&&!end.overflow);
+  if(mode==='fold'){
+    assert.notEqual(halfway.transform,before.transform);
+    assert.notEqual(halfway.transform,end.transform);
+    assert.equal(end.button,'Open flat');
+    await click(start);
+    await tick(850);
+    assert.equal((await state()).transform,before.transform);
+  }else if(mode==='cut'){
+    assert.match(halfway.cut,/polygon/);
+    assert.equal(end.cut,'hidden');
+    assert.equal(end.visible,'Pitch study');
+    await ev(()=>{
+      const k=document.querySelector('[aria-pressed=true]');
+      k.focus();k.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
+    });
+    assert.equal((await state()).focus,'Stereo');
+    await tick(850);
+    assert.equal((await state()).visible,'Stereo study');
+  }else{
+    assert(halfway.height>before.height&&halfway.height<end.height,
+      'resize observation must not cancel the gallery halfway');
+    await click('.ts-print:nth-child(3)');
+    await tick(850);
+    await render();
+    assert.equal((await state()).height,before.height);
+    assert.equal((await state()).selected,'Stereo');
+    await click('.ts-next');
+    await tick(130);
+    await click('.ts-back');
+    await tick(850);
+    assert.equal((await state()).selected,'Stereo');
+  }
+  await click(start);
+  await tick(100);
+  await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await render();
+  assert.equal(await tick(0),0);
+  if(mode==='fold'){
+    assert(await ev(()=>document.querySelector('.ts-toggle').hidden));
+    assert.equal((await state()).transform,before.transform);
+  }else{
+    await click(mode==='cut'?'.ts-work':'.ts-next');
+    assert.equal(await tick(0),0);
+    assert.equal((await state()).selected,mode==='cut'?'Current':'Arc');
+  }
+  if(width===320&&mode!=='fold'){
+    const current=(await state()).selected;
+    await swipe(tab);
+    assert.notEqual((await state()).selected,current,'touch also changes the image with reduced motion');
+  }
+  const done=await ev(()=>{
+    const host=document.querySelector('[data-taste-scene]');
+    host.dispatchEvent(new Event('taste:detach'));
+    const img=host.querySelector('figure img');
+    return !host.querySelector('.ts-tray')&&img.clientWidth>50&&img.isConnected;
+  });
+  assert(done);
+  assert.equal(await tick(1000),0);
+  await tab.close();
+}
+
+async function roundTrip(b){
+  const files=sceneFiles('cut');
+  const book=plan('portfolio','horizon',{seed:81,scene:'cut'});
+  const tab=await page(b,storyboard(book,files),1200);
+  const blob=await tab.evaluate(async()=>{
+    if(!document.querySelector('a[href="scene.html"]'))return;
+    let zip;
+    URL.createObjectURL=b=>{zip=b;return 'blob:null/test'};
+    HTMLAnchorElement.prototype.click=()=>{};
+    document.getElementById('download').click();
+    return new Promise(r=>{
+      const reader=new FileReader();
+      reader.onload=()=>r(reader.result.split(',')[1]);reader.readAsDataURL(zip);
+    });
+  });
+  assert(blob);
+  const saved=unpack(Buffer.from(blob,'base64'));
+  for(const [name,data] of Object.entries(files))assert.equal(saved[name],data,name);
+  assert.match(saved['sequence.txt'],/scene.html/);
+  assert.match(saved['body.html'],/scene-template.html/);
+  await tab.close();
+}
+
+if(!process.argv.includes('--no-browser')){
+  const b=startChrome({args:['--disable-background-networking'],startMs:30000});
+  try {
+    await b.ready;
+    for(const mode of modes)for(const w of [1200,320])await example(b,mode,w);
+    await roundTrip(b);
+  }finally{await b.close();}
+}
+console.log('ok - fold, cut and wall, '+offered+'/512 eligible draws, independent selection and exports');

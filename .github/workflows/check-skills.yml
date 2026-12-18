@@ -54,6 +54,7 @@ jobs:
           node tests/poster.mjs --no-browser
           node tests/look.mjs --no-browser
           node tests/preview-contrast.mjs
+          node tests/scene.mjs
           node tests/look-task.mjs --no-browser
           node tests/look-motion.mjs --no-browser
           node tests/lineup.mjs --no-browser

@@ -93,6 +93,7 @@ export function pageFiles(book,patterns) {
     'Check these states on the same task surface. Keep controls and focus in context.':
     'Use these as editing notes. Replace unsupported steps with real evidence. Keep these notes off the page.';
   const words=[intro,'',book.turn,
+    book.scene?'Use the '+book.scene+' layout in “'+steps[book.target].label+'”. See scene.html. Replace its example with your figures. Use one effect.':
     book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
     'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
   const slots={
@@ -149,7 +150,8 @@ export function pageFiles(book,patterns) {
     const tag=order.includes('T')?'section':'div';
     body.push('  <!-- '+advice+' -->','  <'+tag+' class="'+cls+'">');
     for(const slot of order) {
-      const [name,element,note]=slots[slot];
+      const [name,element,hint]=slots[slot];
+      const note=book.scene&&i===book.target&&slot==='W'?'Insert scene-template.html':hint;
       body.push('    <'+element+' class="'+name+'"><!-- '+note+' --></'+element+'>');
     }
     body.push('  </'+tag+'>','');

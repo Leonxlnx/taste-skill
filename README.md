@@ -412,6 +412,23 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 - To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
 
+**Let the work change shape.** Try one of these layouts on a portfolio, product, place or general site.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "photography for print" --media photo --pool 8 --from horizon --story --scene auto --seed 18
+node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
+```
+
+| Use | When | What visitors can do |
+| --- | --- | --- |
+| `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
+| `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
+| `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
+
+With `--story`, the style tool occasionally suggests one for a matching visual brief with a known image count. Use `--scene auto` to request one, or `--scene off` to skip these layouts. Check the fit before using it. Keep booking, forms and checkout separate.
+
+Try `scene.html`. Use `scene-template.html` in the suggested section of `body.html`. Fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
+
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
 
 ```bash

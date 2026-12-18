@@ -9,7 +9,7 @@ import { carryScript, code } from './carry.mjs';
 import { sample } from './carry-sample.mjs';
 import { bundle } from './style-export.mjs';
 
-function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
+function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
   const snapshot=document.documentElement.cloneNode(true);
   const el=id=>document.getElementById(id);
   const make=(tag,cls,text)=>{
@@ -415,6 +415,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
     const shift=motionFiles(book,drivers,poses);
     snapshot.querySelector('#project').textContent=JSON.stringify(book).replaceAll('<','\\u003c');
     const blob=bundle({
+      ...layout,
       'index.html':'<!doctype html>\n'+snapshot.outerHTML,
       'sequence.txt':body.text,
       ...(!dash&&{'body.html':body.html,'body.css':body.css}),
@@ -531,7 +532,7 @@ ol{list-style:none;padding:0;margin-block:16px}
 @media(max-width:375px){.brand svg{display:none}header{padding-inline:11px}h1{font-size:19px}#download{padding-inline:10px}.edit{padding-inline:8px}.edit .tools{gap:5px}}
 `;
 
-export function storyboard(book){
+export function storyboard(book,layout){
   const desk=book.kind==='dashboard';
   const picture=key=>'data:image/svg+xml;base64,'+Buffer.from(coast(key)).toString('base64');
   const art=Object.fromEntries(['day','night','base','beam'].map(k=>[k,picture(k)]));
@@ -541,7 +542,7 @@ export function storyboard(book){
   const start=[
     "'use strict';",bundle,position,pageFiles,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
-    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,extra:book.carry?{code,sample}:null})+'});'
+    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
   const hash=createHash('sha256').update(start).digest('base64');
 
@@ -562,7 +563,8 @@ export function storyboard(book){
 <span>${book.kind[0].toUpperCase()+book.kind.slice(1)} · ${book.id}</span>
 </div>
 <p role="status" id="status"></p>
-${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
+${book.scene?'<a href="scene.html" style="color:var(--active)">Try the '+book.scene+' layout</a>':
+book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
 <button id="download" title="Save the edited storyboard, notes and code">Download ZIP</button>
 </header>
 <noscript>Open sequence.txt and the transition files in this folder. Enable JavaScript here for the editor.</noscript>

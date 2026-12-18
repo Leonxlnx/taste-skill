@@ -87,7 +87,7 @@ for (const file of [
   'scripts/lib/style-folders.mjs', 'scripts/lib/style-export.mjs',
   'scripts/lib/carry.mjs', 'scripts/lib/carry-route.mjs', 'scripts/lib/carry-sample.mjs',
   'scripts/story.mjs', 'scripts/lib/story-sequence.mjs', 'scripts/lib/story-shift.mjs',
-  'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs',
+  'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
   ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);

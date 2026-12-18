@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 /*
-  Local, read-only exercise. Node 22+.
+  Read-only, Node 22+.
     node <skill>/scripts/direct.mjs <kind> "<summary>" [--media photo | --invent] [--json]
-  Summarize in English or German. Omit names, private text and shell syntax.
-  kind: product, software (marketing), portfolio, place, site, dashboard (the tool).
-  --media for supplied photo, film, work, model, ui, data or type.
-  --invent only without assets for an open product shape, industry-neutral software demo
-    or requested graphic study.
-  --pool 2–100 strong subjects in source order. Number from 1. Skip dashboards.
+  Public English or German facts. No names or shell syntax.
+  product | software (marketing) | portfolio | place | site | dashboard (tool)
+  --media photo|film|work|model|ui|data|type
+  --invent only without assets for open products, neutral software demos or requested studies.
+  --pool 2–100 good subjects in order from 1. Skip dashboards.
     With --invent, portfolio studies get up to three techniques.
-  --type suggests a Latin font unless media is type. Keep OFL.txt, link font.css
-    and set font-family with fallbacks for your language.
+  --type Latin face unless --media type. Link font.css, keep OFL.txt and set fallbacks.
   --series N rotates sibling projects from 1.
   --against report.json varies a 1440px look. Skip dashboards.
   --variant N tries another view. --seed 0–4294967295 repeats it across folders.
