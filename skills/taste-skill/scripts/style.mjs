@@ -397,10 +397,10 @@ export function style(kind, facts, options = {}) {
       // Label drafts are often written before the second command. Give one angle
       // now. Never rewrite a supplied line or turn the angle into a claim.
       const copy=mix && kind==='product' && [
-        'what the maker does to one part',
+        'a choice the maker makes',
         'one choice and where it appears',
         'what visitors can try and keep',
-        'how two parts fit together',
+        'what changes with the size',
         'who uses it and where it comes from'
       ][key(seed,'copy')%5];
       return {
@@ -451,7 +451,7 @@ export function printStyles(result) {
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
-    p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
+    p.opening, p.placement, p.navigation, p.story?.through??p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
     p.demo && 'Without defaults, try option '+p.demo[0]+' then '+p.demo[1]+' (wrap), '+p.demo[2]+'% on a range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),

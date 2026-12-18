@@ -30,7 +30,8 @@ import { fileURLToPath } from 'node:url';
 import { writeNew } from './lib/files.mjs';
 import { index } from './lib/style-catalogue.mjs';
 import { reserve } from './lib/style-folders.mjs';
-import { directions } from './direct.mjs';
+import { directions, intent } from './direct.mjs';
+import { reading } from './lib/journey.mjs';
 import { route } from './lib/story-routes.mjs';
 import { composition, patterns, pageFiles } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
@@ -77,15 +78,17 @@ export function plan(kind,id,options={}) {
       (parts[i]&&parts[i].part!=='finish'?parts[i].part:filler);
     return {part,label,proof};
   }):parts;
-  const steps=composition(draft,id,seed);
+  const summary=intent(options.summary??'');
+  const path=!own&&reading(kind,summary,seed,options.drawn);
+  const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));
   const scene=options.scene!==undefined&&sceneStep(kind,steps,{...options,id,task,seed});
   const carry=options.carry??(!scene&&!options.move&&kind!=='dashboard'&&
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
-  const book={kind,id,task,seed,move,focus,gsap,steps,turn:row.turn,target,carry,...scene};
-  return Object.assign(book,pairChapters(book,options),lightPlan(book,options));
+  const book={kind,id,task,seed,move,focus,gsap,steps,turn:path?.turn??row.turn,target,carry,...scene};
+  return Object.assign(book,pairChapters(book,options),lightPlan(book,{...options,summary}));
 }
 
 export function buildStory(kind,id,options={}) {
@@ -107,6 +110,7 @@ export function buildStory(kind,id,options={}) {
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
+    ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),

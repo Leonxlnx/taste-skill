@@ -51,9 +51,12 @@ export function sceneStep(kind,steps,options){
   const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:
     scene==='loupe'?['detail','edge',...wide]:
     scene==='expand'||scene==='panes'?wide:['shelf','wide','spread','pair','edge','detail'];
-  for(const part of order){
-    const target=steps.findIndex(s=>s.part===part);
-    if(target===-1)continue;
+  // Keep a connected run for the rest of the story whenever one fits.
+  const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
+  const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','finish'].includes(steps[i].part);
+  const target=(options.chapter!=='off'&&!options.notes?
+    possible.find(at=>steps.some((_,i)=>free(i,at)&&free(i+1,at))):undefined)??possible[0];
+  if(target!==undefined){
     const pattern={fold:'gutter',cut:'plate',wall:'sweep',ripple:'strand',panes:'plate',expand:'sweep',loupe:'centerfold'}[scene];
     Object.assign(steps[target],{pattern,part:scene==='fold'?'spread':scene==='loupe'?'detail':'wide'});
     return {scene,target};

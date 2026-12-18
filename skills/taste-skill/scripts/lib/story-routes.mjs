@@ -45,9 +45,9 @@ const arcs = {
   use: [
     'open|Object|Name the product. Show it in use with price and terms.',
     'wide|Use|Frame the point of contact at a familiar scale.',
-    'edge|Movement|Follow the moving part from rest to result.',
-    'detail|Construction|Find the joint that explains it.',
-    'work|Fit|Try a real size. Show where it stops fitting.',
+    'edge|Movement|Follow one action from start to result.',
+    'detail|Construction|Inspect what makes the result possible.',
+    'work|Fit|Check an option in its intended use.',
     'spread|Context|Pull back to the surroundings.',
     'rows|Contents|Separate included items from extras.',
     'finish|Order|Carry size, terms and availability into the order.'
