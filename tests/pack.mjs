@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let refraction = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 836000, 'check the total installed download, '+bytes.length+' bytes');
+  let refraction = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  assert(bytes.length < 838000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -75,6 +75,8 @@ try {
         kinetic += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/screen.mjs')
         screens += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/look-flow.mjs')
+        flow += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/chapter(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         chapters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/(?:scene-plan|picture-motion)\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -160,7 +162,9 @@ try {
   const entries = extract(bytes, name);
   assert(cameras > 0 && cameras < 6000, 'single-picture studies and selection, ' + cameras + ' bytes');
   assert(chapters > 0 && chapters < 12000, 'linked sections and artwork, '+chapters+' bytes');
-  const beforeChapters = bytes.length - chapters;
+  assert(flow > 0 && flow < 2000, 'page surface review, '+flow+' bytes');
+  assert(bytes.length - flow < 836000, 'archive before page surface review');
+  const beforeChapters = bytes.length - flow - chapters;
   assert(beforeChapters < 824000, 'archive before linked sections, '+beforeChapters+' bytes');
   const beforeCameras = beforeChapters - cameras;
   assert(beforeCameras < 818000, 'archive before single-picture studies, '+beforeCameras+' bytes');

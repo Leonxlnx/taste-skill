@@ -2,28 +2,27 @@
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
   Trusted builds only. Node 22+, Chrome/Edge/Chromium. Serves the file's folder or --root dist
-  on 127.0.0.1:5460–5479. Page scripts can use the network. A loopback URL also works.
-  .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
-  Views 1440, 390, 1024, 768, 320 (reduced motion and larger type). --quick takes two.
+  on 127.0.0.1:5460–5479. Page scripts can use the network. Accepts loopback URLs.
+  .taste-skill/look[/name]/ has overview.jpg, story.jpg and report.json (--json).
+  1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges checks CSS breakpoints. --full adds --strip, section and preview contrast checks, page.jpg.
+  --edges CSS breakpoints. --full adds --strip, page.jpg, rhythm and contrast checks.
   --against report.json compares layouts. --wait 800 adds ms per view (0–5000).
-  --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
-  --cover 1:15,10,75,90 for cover.jpg and cover.json. Image then left,top,right,bottom %.
+  --assets folder for sources.jpg, fonts.json and films.json. Up to 24 files, 4 MP4/WebM,
+  12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
 
   Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
   --motion 0:1600 (up to three screens) or --motion task for one flow without reopen.
-  --task steps.json at 1440 and 390 or --at. Up to three flows, fresh contexts.
+  --task steps.json at 1440 and 390 or --at. Three flows max, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Max 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
-  --full checks colors below the viewport after see. --motion task skips color rechecks.
-  ["scroll","#total"] into view. ["reopen"] once in a new tab resets sessionStorage only.
+  --full rechecks colors after see, except with --motion task.
+  ["scroll","#total"] into view. ["reopen"] once resets sessionStorage only.
   ["tap","#map",20,70] or ["drag","#map",80,50,20,50] in whole % from top left.
   ["type","sample"] into focused text or search, ["type","245.5"] into numbers.
   Tab, Shift+Tab, Enter, Escape, Space, Home, End or arrows (ArrowRight etc.).
-  Drag sliders on touch. Tab to focus for key tests.
-  See story.jpg, task-N.jpg and motion.jpg. --strip takes scroll stills.
-  Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
+  Drag sliders on touch. Tab to focus. Check task-N.jpg and motion.jpg.
+  Exit 1 for breakage or a failed step, 2 if incomplete, otherwise 0.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
@@ -484,6 +483,8 @@ async function run(options) {
         photos.motion = Buffer.from(jpeg, 'base64');
       }
     }
+    if (contact.page && options.kind !== 'dashboard')
+      await (await import('./lib/look-flow.mjs')).checkFlow(empty, views, contact);
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);

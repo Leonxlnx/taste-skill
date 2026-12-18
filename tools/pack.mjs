@@ -92,7 +92,7 @@ for (const file of [
   'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
   'scripts/lib/chapter.mjs', 'scripts/lib/chapter-art.mjs', 'scripts/lib/chapter-stage.mjs',
   'scripts/lib/scene-plan.mjs', 'scripts/lib/picture-motion.mjs', 'scripts/lib/refraction.mjs',
-  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
+  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-flow', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
   if (file.endsWith('.mjs')) source = portableSource(source);

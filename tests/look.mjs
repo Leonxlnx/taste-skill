@@ -1259,6 +1259,37 @@ try {
     const copy = '<p>A workshop for families choosing when to visit the centre.</p>';
     const part = (n) => '<section><h2>Session ' + n + '</h2>' + copy + '</section>';
     const band = '<section><h1>Study visits</h1>' + copy + '</section>';
+    // A linked chapter can keep real sections in reading order with display:contents.
+    // Count their visible copy. A single shared surface, even with generous spacing,
+    // should not trigger the same hint as changing the background at every join.
+    const areas = ['#fff', '#9c3014', '#eee', '#213549', '#fff', '#9c3014', '#eee', '#213549'];
+    const build = (paint, tall = false) => '<main>' + areas.map((fill, i) =>
+      '<section><div style="background:' + (paint ? fill : '#fff') + ';color:' + (paint && i % 2 ? '#fff' : '#171717') +
+      ';padding:10vh 6vw;box-sizing:border-box;min-height:' + (tall ? 325 : 76) + 'vh">' +
+      (i ? '<h2>Session ' + i + '</h2>' : '<h1>Study visits</h1>') + copy + '</div></section>').join('') +
+      '</main><style>main>section{display:contents}h2{margin:0}</style>';
+    write('surfaces.html', build(true));
+    const surface = await run(['surfaces.html', '--full', '--quick', '--name', 'surfaces'], 0);
+    assert.match(surface, /REVIEW color-bands 1440 scroll/);
+    const [large, small] = read('surfaces').views;
+    for (const v of [large, small]) {
+      assert.equal(v.shape.bands.length, 8);
+      assert(!v.findings.some(f => f.code === 'depth'));
+    }
+    assert.equal(large.counts['color-bands'], 1);
+    assert(!small.counts['color-bands']);
+    assert(!JSON.stringify(large).includes('Session'));
+    for (const [file, kind, html] of [
+      ['quiet', 'portfolio', build(false)],
+      ['controls', 'dashboard', build(true)],
+      ['incomplete', 'place', build(true, true)]
+    ]) {
+      write(file + '.html', html);
+      await run([file + '.html', '--full', '--kind', kind, '--at', '1440', '--name', file], 0);
+      assert(!read(file).views[0].findings.some(f => f.code === 'color-bands'), file);
+    }
+    console.log('ok - shared grids count, desktop color joins, quiet surfaces and incomplete strips');
+
     write('depth.html', '<nav>' + part(1) + '</nav><main>' + band +
       '<form>' + [1, 2, 3].map(part).join('') + '</form>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr">' + [4, 5].map(part).join('') + '</div>' +

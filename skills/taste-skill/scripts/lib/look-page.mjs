@@ -580,7 +580,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (!owner && el.matches('h1,h2,[role="heading"]')) {
         if (el.closest('details, summary, table, [role="tablist"]')) continue;
         if (!text(el)) continue;
-        if (!region || region.querySelector(scope + ',form')) {
+        if (!region || css(region).display === 'contents' || region.querySelector(scope + ',form')) {
           const parent = el.parentElement;
           block = parent && !parent.matches('main,body,[role="main"]') && parent.querySelectorAll('h1,h2').length === 1 ? parent : el;
         }
