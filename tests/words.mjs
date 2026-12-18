@@ -56,6 +56,15 @@ async function plain(){
   assert.ok(fragment.includes(' <span class="line">Second line</span>'));
   assert.match(fragment,/<span data-ts-home>A &amp; B \$&amp; &lt;svg&gt;<\/span>/);
   assert.match(fragment,/&lt;svg&gt;&amp;#60;/);
+  const link=checkWords({title:'Open water',action:'Fish & <svg> $&'});
+  for(const id of ['salon','proofs','diptych','dispatch','catalogue','edition','pinboard','calendar','mosaic','field']){
+    const source=frame(id).fragment;
+    const out=openingWords(source,link);
+    assert.match(out,/<span data-ts-keep>Fish &amp; &lt;svg&gt; \$&amp;<\/span><\/nav>/);
+    assert.doesNotMatch(out,/<(?:a |svg|button|script)/i);
+    assert(!openingWords(source,{title:'Sea'}).includes('<span data-ts-keep>'));
+  }
+  assert(!openingWords(sample.fragment,link).includes('<span data-ts-keep>'));
   const proof=proofBoard({...sample,words:tricky},'OFL <body>');
   assert.equal(proof.match(/<\/script>/gi).length,1);
   assert.ok(!proof.includes(literal));
@@ -273,6 +282,47 @@ async function changedAction(){
   console.log('ok - changed command retires a door in both previews and the exported CSS, undo restores it');
 }
 
+async function priorityLink(tab,read){
+  await setPage(tab,read('proof.html'));
+  const result=await tab.evaluate(async()=>{
+    const el=id=>document.getElementById(id);
+    const ready=async()=>{
+      for(let i=0;i<120;i++){
+        if(!el('css').disabled)return;
+        await new Promise(resolve=>setTimeout(resolve,35));
+      }
+      throw Error(el('report').textContent);
+    };
+    await ready();
+    const label=el('action');
+    const visible=!!label.offsetWidth;
+    const preview=()=>['wide','phone'].map(id=>{
+      const menu=el(id).contentDocument.querySelector('.menu');
+      return [...menu.querySelectorAll('span')].filter(s=>s.textContent===label.value)
+        .map(s=>[s.hasAttribute('data-ts-keep'),s.offsetWidth>0]);
+    });
+    const first=preview();
+    el('menu').value='Info\nSave';
+    label.value='Save';
+    label.dispatchEvent(new Event('input'));
+    await ready();
+    const changed=preview();
+    let output;
+    URL.createObjectURL=blob=>{output=blob;return 'blob:null/test'};
+    HTMLAnchorElement.prototype.click=()=>{};
+    el('html').click();
+    label.value='';
+    label.dispatchEvent(new Event('input'));
+    await ready();
+    return {visible,first,changed,html:await output.text(),cleared:!el('phone').contentDocument.querySelector('[data-ts-keep]')};
+  });
+  assert(result.visible);
+  assert.deepEqual(result.first,[[[true,true]],[[true,true]]]);
+  assert.deepEqual(result.changed,result.first);
+  assert.match(result.html,/<span data-ts-keep>Save<\/span><\/nav>/);
+  assert(result.cleared);
+}
+
 async function browser() {
   const {picks}=JSON.parse(await run([...args,'--from','salon,portrait,light,threshold,window,imprint',
     '--count','6','--words','valid.json','--json']));
@@ -289,6 +339,9 @@ async function browser() {
     const pick=picks.find(p=>p.id==='portrait');
     await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));
   });
+  // Each exported editor has its own script hash and file-download mocks.
+  const gallery=picks.find(p=>p.id==='salon');
+  await pictureLab(tab=>priorityLink(tab,f=>fs.readFileSync(join(root,gallery.start.folder,f),'utf8')));
   // A single vertical word can fit at portrait height, then split between
   // letters when the user turns the phone without crossing the breakpoint.
   const short={title:'Palmenhaus',context:'Offen bis 18 Uhr.',menu:['Park','Anfahrt'],action:'Eintritt'};

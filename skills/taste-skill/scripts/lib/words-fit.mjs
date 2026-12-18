@@ -12,6 +12,9 @@ export function openingWords(fragment,words) {
   const title=first+(second?' <span class="line">'+second+'</span>':'');
   let result=fragment.replace(/(<h1 class="title">)<!--.*?-->/,(_,start)=>start+title);
   if(words.brand)result=result.replace(/<nav [^>]+>/,tag=>tag+'<span data-ts-home>'+escape(words.brand)+'</span>');
+  // A gallery can use the last navigation link instead of a separate button.
+  if(words.action && !fragment.includes('class="action"'))result=result.replace('</nav>',()=>
+    '<span data-ts-keep>'+escape(words.action)+'</span></nav>');
   if(words.context)result=result.replace(/(<(?:p class="context"|div class="scope")>)<!--.*?-->/,
     (_,start)=>start+escape(words.context));
   if(words.lang && /^[a-z\d-]+$/i.test(words.lang))result=result.replace(/(<section class="ts-[a-z-]+")>/,(_,start)=>start+' lang="'+words.lang+'">');
@@ -87,7 +90,9 @@ async function render(source, view, ink, fit, fold, stack) {
     if (menu) {
       menu.replaceChildren();
       if(brand&&!desk)add(menu,brand).dataset.tsHome='';
-      for (const label of labels || []) add(menu,label);
+      const keep=!action&&!desk&&next;
+      for(const label of labels||[])if(label!==keep)add(menu,label);
+      if(keep)add(menu,keep).dataset.tsKeep='';
       if(view&&navigation)arrange=fold(menu,true);
     }
     if (info) info.textContent = context || '';

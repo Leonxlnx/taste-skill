@@ -91,14 +91,14 @@ export const siteFrames = {
   },
   cameo: {
     cue:'Align the name and action to opposite ends of the miniature.',
-    level:[3.1,7.8], order:'NTCWA',
+    level:[5.6,10.6], order:'NTCWA',
     wide:['1fr fit-content(43vw) 1fr','NNN/.T./.C./.W./.A.','auto 1fr auto auto 1fr'],
     narrow:[single,'N/T/C/W/A','auto 1fr auto auto 1fr'],
     rules:{
-      page:'row-gap: 1rem;',T:quiet+down,W:middle+fill,'W img':hung('44svh'),
+      page:'row-gap: 1rem;',T:quiet+down,W:middle+fill,'W img':hung('min(56svh,48vw)'),
       N:spread+up, A:up+right,C:'max-inline-size: 32ch;'
     },
-    small:{page:'min-block-size: 90svh;', C:middle}
+    small:{page:'min-block-size: 90svh;', C:middle,'W img':hung('50svh')}
   },
   portrait:{
     cue:'Set the name at eye level. Bleed one edge.',
@@ -254,10 +254,10 @@ export const siteFrames = {
     roles:{W:'Crop with full view link',S:'Related detail or second piece'},
     rules:{
       page:'gap: 0; padding: 0;',T:middle+strong+' padding: 1.25vw var(--space);',
-      C:up+' padding: var(--space);',N:right+up+' padding: var(--space);',
+      C:up+' padding: var(--space);',N:right+up+' padding: var(--space); flex-direction: column; align-items: end;',
       W:bleed,S:bleed,'W :is(img,video)':cover,'S :is(img,video)':cover
     },
-    small:{T:'padding: var(--space);',C:middle+' padding-top: 0;',N:'justify-self: stretch;'+spread,W:'min-block-size: 0; margin-right: 14vw;',S:'min-block-size: 0; margin-left: 21vw;'}
+    small:{T:'padding: var(--space);',C:middle+' padding-top: 0;',N:'justify-self: stretch; flex-direction: row; align-items: center;'+spread,W:'min-block-size: 0; margin-right: 14vw;',S:'min-block-size: 0; margin-left: 21vw;'}
   },
   broadside:{
     cue:'Align the menu to the edge of the silhouette.',

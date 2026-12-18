@@ -19,7 +19,7 @@ const siteParts = {
   C:['context','p','Optional paragraph by the title'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
-  N:['menu','nav','Direct links. Link menu.css and defer menu.js. Home first with rel=home. Keep a last link with data-ts-keep.'],
+  N:['menu','nav','Direct links. Link menu.css and defer menu.js. Home first with rel=home. Wire data-ts-keep as the last link.'],
   A:['action','div','One next step']
 };
 
