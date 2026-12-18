@@ -438,7 +438,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
 
 const sheet=`
 
-:root{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root,header,main,noscript{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}
 body,h1,h2,p,ol,figure{margin:0}
 [hidden]{display:none!important}

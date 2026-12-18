@@ -1,5 +1,5 @@
 // An embedded preview can replace either of the two outer backgrounds.
-// Read the first opaque surface under actual text, not the body declaration.
+// Only probe text over solid surfaces in these generated editors.
 export function exposedLabels(selectors) {
   const issues=[];
   const hosts=[document.documentElement,document.body];
@@ -15,6 +15,20 @@ export function exposedLabels(selectors) {
     return color+'/transparent';
   };
   const expected=selectors.map(painted);
+  const luminance=color=>{
+    const rgb=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(color);
+    if(!rgb)return NaN;
+    const [r,g,b]=rgb.slice(1).map(channel=>{
+      const c=channel/255;
+      return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+    });
+    return .2126*r+.7152*g+.0722*b;
+  };
+  for(const [i,pair] of expected.entries()){
+    const [a,b]=pair.split('/').map(luminance);
+    const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    if(!Number.isFinite(ratio)||ratio<4.5)issues.push([selectors[i],pair,ratio]);
+  }
   try{
     for(const text of ['','#fff','#111']){
       for(const node of hosts){

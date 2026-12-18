@@ -188,9 +188,9 @@ export function studio(data,options,rows,key,order) {
 <title>Poster press</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#172220;background:#f1f3f1;font:16px/1.4 Arial,sans-serif}
-body{margin:0 auto;width:min(100%,1650px);padding:0 clamp(16px,3vw,54px) 2rem}
-h1,h2,p{margin:0}
+:root,.board{color:#172220;background:#f1f3f1;font:16px/1.4 Arial,sans-serif}
+.board{min-height:100svh;margin:0 auto;width:min(100%,1650px);padding:0 clamp(16px,3vw,54px) 2rem}
+body,h1,h2,p{margin:0}
 button,input{font:inherit;color:inherit;max-width:100%}
 button{border:0;border-radius:6px;min-height:44px;background:transparent;cursor:pointer;padding:.5rem .85rem}
 button:disabled{opacity:.52;cursor:default}
@@ -257,7 +257,7 @@ small,#status{font-size:15px;color:#425650}
   #status{min-height:0}
 }
 </style><style id="face"></style><style id="layout"></style></head>
-<body><header><h1>Poster press</h1>
+<body><div class="board"><header><h1>Poster press</h1>
 <div id="sizes" role="group" aria-label="Page width"><button value="0">Desktop</button><button value="1">Tablet</button><button value="2">Phone</button></div>
 <button id="save">Download ZIP</button></header>
 <main id="canvas">
@@ -277,5 +277,5 @@ small,#status{font-size:15px;color:#425650}
 <label><input id="paper" type="color">Paper<span id="paper-hex"></span></label></fieldset>
 <small class="row">Contrast <span id="ratio"></span></small>
 <p role="status" id="status"></p></form>
-</main><script>${js}</script></body></html>`;
+</main></div><script>${js}</script></body></html>`;
 }

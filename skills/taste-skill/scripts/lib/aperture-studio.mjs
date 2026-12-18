@@ -23,9 +23,9 @@ const isStill=${isStill.toString()};
 <style>
 ${style}
 *{box-sizing:border-box}
-:root{font:450 16px/1.36 system-ui,sans-serif;background:#f3f4f4;color:#172125;--a:#16574c;--gap:clamp(20px,3vw,74px)}
+:root,.board{font:450 16px/1.36 system-ui,sans-serif;background:#f3f4f4;color:#172125;--a:#16574c;--gap:clamp(20px,3vw,74px)}
 body,h1,p,fieldset{margin:0}
-body{max-width:1980px;margin:auto;padding:0 var(--gap) 4rem}
+.board{min-height:100svh;max-width:1980px;margin:auto;padding:0 var(--gap) 4rem}
 header,.pair,.switch,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{padding-block:27px}
 header div{display:flex;align-items:center;gap:1.55rem}
@@ -100,7 +100,7 @@ label[for=alt]{display:block;margin-bottom:8px}
  button{min-height:44px}
 }
 </style></head>
-<body>
+<body><div class="board">
 <header><h1>Cut from light</h1>
 <div><button id="open" type="button">Open photo</button><input id="file" type="file" hidden accept="image/webp,image/png,image/jpeg,image/avif">
 <button class="primary" id="save" type="button" disabled>Save scene</button></div></header>
@@ -149,7 +149,7 @@ label[for=alt]{display:block;margin-bottom:8px}
  </div><button id="apply" type="button">Use coordinates</button></details>
  <p class="note">The scene is an HTML file with a copy of the photo. Use images you may share. Keep credits with your site.</p>
 </aside>
-</main><script>${runner}</script></body></html>`;
+</main></div><script>${runner}</script></body></html>`;
 }
 
 function operate(data){

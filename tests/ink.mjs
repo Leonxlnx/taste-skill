@@ -35,6 +35,7 @@ function safe(){
     assert.throws(()=>tools.options(entry));
   const html=inkBoard([],spec);
   const program = inlineProgram(html);
+  assert.equal(inlineProgram('<script>one\r\ntwo\rthree</script>'),'one\ntwo\nthree');
   assert(html.includes('sha256-'+createHash('sha256').update(program).digest('base64')));
   assert.doesNotMatch(html,/<script>1<\/script>|<script src=/i);
   assert.match(html,/OPEN FONT LICENSE/i);

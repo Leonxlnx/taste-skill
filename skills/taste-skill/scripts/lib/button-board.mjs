@@ -245,9 +245,9 @@ export function pressBoard(config,explicit){
 <title>Button press</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#1d2123;background:#fff;font:16px/1.36 system-ui,sans-serif;--line:#d5d9db;--deep:#202426;--muted:#525b62;--acid:#fe5e2c}
+:root,.board{color:#1d2123;background:#fff;font:16px/1.36 system-ui,sans-serif;--line:#d5d9db;--deep:#202426;--muted:#525b62;--acid:#fe5e2c}
 body,h1,p,fieldset{margin:0}
-body{max-width:1840px;margin:auto;padding:0 clamp(16px,3.8vw,72px)}
+.board{min-height:100svh;max-width:1840px;margin:auto;padding:0 clamp(16px,3.8vw,72px)}
 [hidden],p:empty{display:none!important}
 :focus-visible{outline:3px solid #166cca;outline-offset:3px}
 header,.pair,.bar,.flow,.rail,footer,.caps{display:flex;align-items:center}
@@ -330,7 +330,7 @@ small{display:block;margin-top:9px}
  .tool{padding-inline:13px}
 }
 @media(max-width:930px){
- body{max-width:760px;padding-bottom:38px}
+ .board{max-width:760px;padding-bottom:38px}
  main{grid-template-columns:minmax(0,1fr);gap:26px}
  #display{min-height:0}
  #stage{min-height:clamp(220px,32vh,410px)}
@@ -340,7 +340,7 @@ small{display:block;margin-top:9px}
  #fields>.tabs{align-self:end}
 }
 @media(max-width:640px){
- body{padding-inline:15px}
+ .board{padding-inline:15px}
  header{height:78px;gap:8px}
  .pair{gap:9px}
  h1{font-size:23px}
@@ -381,7 +381,7 @@ small{display:block;margin-top:9px}
  #swatch{border:1px solid}
 }
 </style><style id="style"></style></head>
-<body>
+<body><div class="board">
 <header>
  <div class="pair">
  <svg width="48" height="42" viewBox="0 0 48 42" aria-hidden="true">
@@ -453,7 +453,7 @@ small{display:block;margin-top:9px}
     </details>
  </div>
 </main>
-<script>${script}</script>
+</div><script>${script}</script>
 </body></html>
 `;
 }

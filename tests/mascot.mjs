@@ -456,6 +456,7 @@ async function editor(tab,scene){
   assert.deepEqual(unpack(app),project(art));
   assert.deepEqual(unpack(toggle),project(art,true));
   const files=unpack(web);
+  assert.doesNotMatch(files['character.js'],/\r/);
   assert.deepEqual(files,compile(art));
   safe(files['example.html']);
   save('changed.html',files['example.html']);

@@ -8,5 +8,6 @@ export function inlineProgram(html) {
   assert.equal(programs.length, 1, 'expected exactly one inline program');
   const source = programs[0][2];
   assert(source.trim(), 'the program cannot be empty');
-  return source;
+  // The HTML parser normalizes line endings before the browser checks the hash.
+  return source.replace(/\r\n?/g,'\n');
 }
