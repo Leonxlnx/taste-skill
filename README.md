@@ -366,6 +366,16 @@ Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the
 
 **Compare fitted openings.** If three ideas fit, add `--count 3 --sheet` with `--title` or `--words`. The command prints a new folder. Look at `sheet.jpg` to judge what reads first at both sizes. Open `index.html` to put any two choices side by side, inspect the type at 100% or edit one set of words. These are stills from the original draw. They show up to 900 px at desktop width and 844 px on the phone. For photos add `--embed` and keep the entire folder private. Skip `--sheet` for a faster single draw.
 
+**Show the app at work.** For a software page, use a real screenshot and a title that says what someone can do. Redact private data first. Use one or more of these five layouts.
+
+```sh
+node "<skill>/scripts/style.mjs" software "Edit audio loops" --media ui --image editor.webp --embed --from window,instrument,showcase,measure,viewport --start --type --title "Cut a loop by ear" --count 5 --sheet
+```
+
+Add a second `--image phone.webp` for narrow screens. Use `--words labels.json` in place of `--title` for the whole message. The layout samples colors from the first shot. To use brand colors, add `--light fbfcfd,ce401c,ff926e,e2e8ed,13191e`. The gradient sits behind the full screenshot and leaves controls visible.
+
+In `opening.html`, connect the menu and action, describe the screenshot and keep the link to the larger image. Load `screen.js` with `defer` for zoom, keyboard controls and Escape. Check the real page on both screens. Keep the output private. It contains copies of the captures.
+
 **Draw with two to six colors.** For an abstract idea such as the rhythm of a loop, try a light study. The first color is the page background. Supply public words, leave media flags off and use an opening that fits the idea.
 
 ```sh

@@ -152,7 +152,9 @@ async function render(source, view, ink, fit, fold, stack) {
     const rules=Array.from(rule.cssRules);
     if(bp[1])wide=rules.find(item=>item.selectorText===selector);
     else {
-      map=rules.find(item=>item.selectorText==='.'+root.className).style;
+      const grid=rules.find(item=>item.selectorText==='.'+root.className);
+      if(!grid?.style.gridTemplateAreas)continue;
+      map=grid.style;
       edge=Number(bp[2]);
       small=rules.find(item=>item.selectorText===selector&&item.style.fontSize);
     }

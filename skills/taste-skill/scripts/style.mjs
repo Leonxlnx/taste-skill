@@ -5,7 +5,7 @@
     Repeat with --from salon,horizon,portrait --start --type
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 options outside dashboards    --all lists styles
+  --pool 2–100 outside dashboards   --all lists styles
   --invent only for open products, neutral software demos or requested studies
   --count 1–8    --at low-left pins a full scene    --json
 
@@ -15,22 +15,22 @@
   --scene auto|fold|cut|wall|ripple|off with --story for stills
   --type Latin fonts unless --media type
     --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
-    Public pages. Request serif explicitly. Stack two words or short lines.
+    Public pages. Request serif explicitly. Stack two short lines.
 
   With --start and Chrome or Edge
   --title "Heading" with --type fits 15 widths. Edit proof.html.
   --words labels.json replaces --title. One title break allowed.
     {"title":"Drei Zimmer","brand":"Haus August","lang":"de",
      "context":"In Bad Aussee.","menu":["Anreise"],"action":"Anfragen"}
-  --image hill.jpg 1–24 photos or works outside dashboards. Fits 20 crops
-    for full photos with text. --sheet compares fitted openings.
+  --image hill.jpg 1–24 photos or works. --sheet compares fitted starts.
     Add --embed with photos (up to four per proof). Keep private.
-  --light RRGGBB,RRGGBB 2–6 colors, paper first. Fitted text, no media.
-    Use instrument,track,window,viewport,showcase,afterimage,spectrum.
+  software --media ui --image screen.webp --embed saves a private copy.
+    Optional --image phone.webp. Fit text. Use window,showcase,instrument,viewport,measure.
+  --light RRGGBB,RRGGBB 2–6 colors, paper first. Fit text alone or with UI.
+    Alone use instrument,track,window,viewport,showcase,afterimage,spectrum.
 
   --seed 0–4294967295 skips history. Replay the same brief, flags, ID and position.
-  --fresh or TASTE_SKILL_RECENT=off skips the last ten choices per list
-    (layout, type, color, button and lead IDs, size bucket in temp or TASTE_SKILL_TMP).
+  --fresh or TASTE_SKILL_RECENT=off ignores recent IDs in temp or TASTE_SKILL_TMP.
 */
 import './lib/help.mjs';
 import { randomInt } from 'node:crypto';
@@ -384,9 +384,9 @@ export function style(kind, facts, options = {}) {
   const ids = typeof from === 'string' ? from.split(',').map(s => s.trim()) : [];
   const rows = ids.map(id => index.get(id));
   if (pick && (!ids.length || new Set(ids).size < ids.length || rows.some(row => !list.includes(row))))
-    throw Error('Choose different IDs from --all.');
+    throw Error('Choose distinct IDs from --all.');
   const fixed = rows.length === 1 && canPlace(rows[0]);
-  if (pick && count > rows.length && !fixed) throw Error('Use one ID per draw or one full scene.');
+  if (pick && count > rows.length && !fixed) throw Error('Use one ID per draw or one scene.');
   if (at !== undefined && (!fixed || count !== 1 || typeof at !== 'string' || !Object.hasOwn(positions, at)))
     throw Error('Use --at with one full scene and a position from ' + Object.keys(positions).join(', ') + '.');
 
@@ -453,10 +453,10 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
-    p.demo && 'For a configurator with no given defaults, try option '+p.demo[0]+' then '+p.demo[1]+' in brief order (wrap short lists), '+p.demo[2]+'% along an open range. Skip conflicts.',
+    p.demo && 'Without defaults, try option '+p.demo[0]+' then '+p.demo[1]+' (wrap), '+p.demo[2]+'% on a range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'.',
-    p.gradient && 'For light run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
+    p.gradient && 'Run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
     p.paint && (p.palette ? 'Colors in opening.css. ' : '') + roles[p.paint],
     p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :
     p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
@@ -478,16 +478,17 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     });
     if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
     for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
-      if (!/^\d+$/.test(values[k])) throw Error('Pass a whole number to --' + k + '.');
+      if (!/^\d+$/.test(values[k])) throw Error('Use an integer for --' + k + '.');
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined) throw Error('Use --from with --start or --story.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
-    let refine, title, action, light;
-    if (values.light!==undefined) {
+    let refine, title, action, art, lang;
+    const ui=values.image && values.media==='ui' && positionals[0]==='software';
+    if (!ui && values.light!==undefined) {
       const { lighting } = await import('./lib/light-source.mjs');
-      light=lighting(values,positionals[0],intent(positionals[1]));
+      art=lighting(values,positionals[0],intent(positionals[1]));
     }
     if (values.title !== undefined || values.words !== undefined) {
       if (!values.start || (!values.type && values.media !== 'type') || (values.title !== undefined && values.words !== undefined))
@@ -496,14 +497,17 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       const words = readWords(values.words,values.title);
       title = words.title;
       action = words.action;
+      lang = words.lang;
       refine = (p,f,tab,images,photos) => proofStarts(p,f,words,tab,images,photos,sheet?.take);
     }
     if (values.embed && !(values.image && refine)) throw Error('Use --embed with --image and --title or --words.');
-    if (values.image) {
+    if (ui) {
+      art=(await import('./lib/screen.mjs')).screens(values,lang);
+    } else if (values.image) {
       if (positionals[0]==='dashboard') throw Error('On dashboards keep --media. Skip --image and --pool.');
       if (!values.start || !['work','photo'].includes(values.media) ||
           values.image.length>24 || (values.pool !== undefined && values.pool!==values.image.length))
-        throw Error('Use --image 1–24 times with --start --media photo or work. Skip --pool.');
+        throw Error('Use --start --media photo or work and 1–24 --image files. Skip --pool.');
       const { picture } = await import('./lib/style-picture.mjs');
       const files = values.image.map(picture);
       if (new Set(files.map(item=>item.file)).size!==files.length) throw Error('Use distinct pictures.');
@@ -514,12 +518,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     }
     const pickScene=(values.story||values.scene!==undefined) &&
       (await import('./lib/scene.mjs')).chooseScene(positionals[0],values);
-    const result = style(...positionals, { ...values, title, action, lightForm:light?.pick });
+    const result = style(...positionals, { ...values, title, action, lightForm:art?.pick });
     if (values.start) {
       const { startFrames } = await import('./lib/frame-engine.mjs');
       async function start(tab,read) {
         let images, photos;
-        if (values.image) {
+        if (values.image && !ui) {
           const { paintDraws } = await import('./lib/paint-source.mjs');
           images = await paintDraws(result.picks,values.image,tab,read);
           if (values.embed) {
@@ -529,9 +533,9 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });
         }
         const files = await startFrames(result.picks,refine && (async (p,f)=>{
-          if (light) await light.draw(p,f,tab);
+          if (art) await art.draw(p,f,tab,read);
           await refine(p,f,tab,images,photos);
-        }),light?.layout);
+        }),art?.layout);
         result.picks.forEach((p,i) => { p.start = files[i]; });
         if (sheet) result.sheet = await sheet.save(tab,result.picks);
       }
