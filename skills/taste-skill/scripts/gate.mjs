@@ -653,7 +653,7 @@ function creditChecks(page, html) {
 // cake, an espresso is coffee). WARN only: photos.md, Every product on the fact sheet gets its picture.
 const SAME = { coffee: 'espresso|latte|cappuccino|flat white|cortado|filter|pour-over|cup|beans|roast', cake: 'slice|tart|torte|gateau|pastry|pastries|bake|baking|sponge|cheesecake', bread: 'loaf|loaves|sourdough|baguette|roll|crust',
   room: 'bedroom|bed|suite', bike: 'bicycle|cycle', bicycle: 'bike|cycle', flower: 'bouquet|rose|tulip|bloom|stems', bouquet: 'flower|rose|tulip|bloom', tea: 'teapot|cup', breakfast: 'bread|egg|jam|table', pizza: 'pie|oven', beer: 'glass|tap|pint', wine: 'glass|bottle' };
-// The signature move (SKILL.md step 3): the one thing a visitor will remember from this page, written as one line in
+// The signature move (kit.md step 3): the one thing a visitor will remember from this page, written as one line in
 // the copy notes (a "Signature:" line in .taste-skill/copy.md, which the fingerprint covers, with no <placeholder> left)
 // and marked on the page (data-signature on its section). FAIL signature-notes and signature-unmarked.
 function signatureChecks(html, dot) {
@@ -664,7 +664,7 @@ function signatureChecks(html, dot) {
     const m = t.match(/^[ \t>*-]*\**Signature\**[ \t]*:[ \t]*(.+)$/im);
     if (m && m[1].trim().length >= 20 && !/<[^>]{2,}>/.test(m[1])) line = { file: 'copy.md', text: m[1].trim() };
   } catch { /* no notes: copy-lint tells that */ }
-  if (!line) out.push({ check: 'signature-notes', where: '.taste-skill/copy.md', msg: 'the notes name no signature move: the one thing a visitor will remember from this page, and how it is made', fix: 'write one line in .taste-skill/copy.md: Signature: #<section id> | <what a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes> (SKILL.md step 3)' });
+  if (!line) out.push({ check: 'signature-notes', where: '.taste-skill/copy.md', msg: 'the notes name no signature move: the one thing a visitor will remember from this page, and how it is made', fix: 'write one line in .taste-skill/copy.md: Signature: #<section id> | <what a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes> (kit.md step 3)' });
   const marked = /<[a-z][\w-]*\b[^>]*\sdata-signature(?:[\s=>])/i.test(String(html || '').replace(/<!--[\s\S]*?-->/g, ''));
   const named = line && (line.text.match(/#([A-Za-z][\w-]*)/) || [])[1];
   if (!marked) out.push({ check: 'signature-unmarked', where: named ? '#' + named : 'the page', msg: `no section is marked data-signature${named ? `; the notes name #${named}` : ''}`, fix: `put data-signature (and data-own) on the section that carries the signature move${named ? `, #${named}` : ''}` });
@@ -1774,5 +1774,5 @@ print(rule);
 // the close look before the last round (r8: a build that ended OPEN never reached the polish step, which the gate reads
 // only once every other check passes): with one round left and no polish round recorded, run it now
 if (k === MAX - 1 && !/^## Round \d+/m.test((() => { try { return fs.readFileSync(path.join(dot, 'polish.md'), 'utf8'); } catch { return ''; } })()))
-  print(`The next round is the last. Before it, take the close look: node "${path.join(here, 'inspect.mjs')}" <page> --round, open its sheets and write under **Changed** what you fix (SKILL.md step 6), so the polish step is not lost if the rounds run out.`);
+  print(`The next round is the last. Before it, take the close look: node "${path.join(here, 'inspect.mjs')}" <page> --round, open its sheets and write under **Changed** what you fix (kit.md step 6), so the polish step is not lost if the rounds run out.`);
 console.log(`GATE: FAIL ${n} (round ${k} of ${MAX})`); process.exit(1);
