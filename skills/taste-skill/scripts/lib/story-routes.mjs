@@ -1,9 +1,7 @@
-// Editor's questions, never suggested page copy. A route is a set of
-// decisions in order. Change any unsupported step to a real one.
+// Editing prompts only. Replace unsupported steps.
 import './help.mjs';
 
-// The task matcher already knows the visitor's intent. Changing visual styles
-// should not turn an exhibition into a venue or an application into its ad.
+// The visit determines the arc across styles.
 const paths = {
   product: {
     use: 'consequence cut fit opening environment objection outline',
@@ -39,8 +37,7 @@ const paths = {
   }
 };
 
-// Independent editors can use the lines directly. Each key before a line
-// selects a spatial arrangement for that evidence, not a component theme.
+// Each line gives the space, the subject and the decision.
 const arcs = {
   use: [
     'open|Object|Name the product. Show it in use with price and terms.',
@@ -87,17 +84,17 @@ const arcs = {
     'detail|Source|Follow one field from the input.',
     'rows|Requirements|List accepted inputs and access terms.',
     'work|Trial|Change a labelled example safely.',
-    'pair|Transfer|Line up the sent and received records.',
+    'pair|Transfer|Align sent and received records.',
     'aside|Failure|Retry a blocked step. Keep valid work.',
-    'spread|Destination|Use that field in the receiving app.',
-    'finish|Next step|Say what remains and who acts next.'
+    'spread|Destination|Use that field in the next app.',
+    'finish|Next step|Show who acts next.'
   ],
   decide: [
     'open|Decision|Show the decision with its numbers.',
     'aside|Scope|Name the group and period.',
     'work|Try it|Change a filter. Recompute.',
     'rows|Evidence|Trace results to records and units.',
-    'detail|Exception|Inspect a record that could tip the balance.',
+    'detail|Exception|Find a record that changes the answer.',
     'pair|Alternative|Compare at the same scale.',
     'wide|Consequence|Use the result. State remaining limits.',
     'finish|Continue|Preserve the chosen scope.'
@@ -105,23 +102,23 @@ const arcs = {
   projects: [
     'open|Practice|Show the work. Name the role.',
     'wide|First project|Give one project the full screen.',
-    'aside|Assignment|Pair a requirement with its effect. Credit collaborators.',
-    'detail|Decision|Zoom into a choice and explain why.',
+    'aside|Assignment|Show how a constraint shaped the work. Credit the team.',
+    'detail|Decision|Trace one change at full size.',
     'spread|Second project|Change scale and medium. Credit each role.',
     'shelf|Range|Browse by sight and by name.',
     'rows|Availability|Say what you take on and how to start.',
-    'finish|Contact|Draft a note with the project and intended use.'
+    'finish|Contact|Draft an enquiry with title and use.'
   ],
   editRoom: [
-    'open|Selection|Show what holds the works together.',
-    'shelf|Sequence|Keep the full run in order.',
+    'open|Selection|Connect the works.',
+    'shelf|Sequence|Keep the order.',
     'pair|Choice|Fix one work in place. Swap its neighbour.',
     'detail|Crop|Locate the crop on the original.',
     'wide|New context|Break pace with a different scale.',
     'rows|Index|Link by title. Credit the source.',
     'aside|Role|Name the role. Label proposals.',
     'work|Shortlist|Edit a shortlist if useful.',
-    'finish|Enquiry|Keep titles and credits through contact.'
+    'finish|Enquiry|Include titles and credits.'
   ],
   time: [
     'open|Work|Name maker and piece. Lead with a passage.',
@@ -134,18 +131,18 @@ const arcs = {
     'finish|Commission|Include work and time in a draft when useful.'
   ],
   visit: [
-    'open|Place|Name the place, location and reason to visit.',
+    'open|Place|Show where and why to visit.',
     'wide|Arrival|Show the first landmark.',
-    'edge|Activity|Continue inside to an activity.',
+    'edge|Activity|Step inside.',
     'shelf|Choice|Compare options by name or picture.',
     'aside|Access|Explain a constraint where it applies.',
     'rows|Timing|Group dates, hours and costs.',
     'spread|Getting there|Trace a route to the door.',
-    'finish|Visit|Keep time and address at hand.'
+    'finish|Visit|Keep time and address.'
   ],
   stay: [
     'open|Stay|Locate the stay. Show what the rate covers.',
-    'spread|Room|Step back to show the beds. State capacity.',
+    'spread|Room|Show beds and capacity.',
     'shelf|Choice|Compare the same detail across rooms.',
     'rows|Rates|Price by guests and nights. State conditions.',
     'wide|Surroundings|Look out of the window, then go there.',
@@ -154,11 +151,11 @@ const arcs = {
     'finish|Enquiry|Repeat room, dates, party, price and pending details.'
   ],
   event: [
-    'open|Occasion|Name the event, date, place and entry terms.',
+    'open|Occasion|Name event, date, place and entry terms.',
     'wide|Experience|Open on the moment worth coming for.',
     'rows|Programme|Show order and duration.',
     'detail|Highlight|Linger on one act. Give credit.',
-    'pair|Participation|Describe what visitors do and receive.',
+    'pair|Participation|What does entry include?',
     'aside|Access|Explain how to get in.',
     'work|Selection|Check the date and remaining terms.',
     'finish|Attend|Carry time, place, count and terms forward.'
@@ -167,7 +164,7 @@ const arcs = {
     'open|Offer|Name the service, audience and next step.',
     'pair|Example|Compare a starting point and a result.',
     'wide|Delivery|Show the actual work in use.',
-    'aside|Limits|Explain when to try another route.',
+    'aside|Limits|Who needs another service?',
     'rows|Scope|Say who supplies what.',
     'detail|Method|Show one choice and who makes it.',
     'work|Brief|Ask only what the reply needs.',
@@ -175,14 +172,14 @@ const arcs = {
   ],
   exhibition: [
     'open|Exhibition|Name maker and subject. Show the connection.',
-    'detail|Observation|Find a detail that changes the whole.',
-    'spread|Context|Step back to the full work and credit.',
+    'detail|Observation|Find a telling detail.',
+    'spread|Context|Reveal the work and credit.',
     'pair|Counterpoint|Show a second answer to the same problem.',
     'wide|New reading|Shift the eye across another work.',
     'shelf|Collection|Find any work and return.',
-    'work|Comparison|Inspect a pair without losing the selection.',
+    'work|Comparison|Compare a pair. Keep the selection.',
     'rows|Connections|Link works through a visible detail.',
-    'finish|Return|Restore titles and sources on return.'
+    'finish|Return|Restore titles and sources.'
   ],
   learn: [
     'open|Outcome|Show the skill in use.',
@@ -207,12 +204,12 @@ const arcs = {
   make: [
     'open|Result|Show the finished work in use.',
     'detail|Trace|Find the mark of the tool.',
-    'wide|Material|Return to the raw material at scale.',
+    'wide|Material|Show the raw material at scale.',
     'edge|Tool|Follow the tool into contact.',
     'pair|Choice|Compare two outcomes.',
     'aside|Check|Show how the maker decides.',
     'spread|Range|Change scale or use.',
-    'finish|Next|Take the work to its destination.'
+    'finish|Next|Show where the work ends up.'
   ],
   explore: [
     'open|Purpose|Name the subject. Show the result.',

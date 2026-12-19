@@ -4,9 +4,9 @@ import { ripple } from './refraction.mjs';
 import { pairing } from './pairing.mjs';
 import { ending } from './closing.mjs';
 import { still } from './picture-motion.mjs';
+import { press } from './halftone.mjs';
 
-// Each export includes only the selected layout and its common lifecycle.
-// Read plain local figures. Leave the source markup intact as a fallback.
+// Keep the source figures as a fallback.
 function mount(host, arrange) {
   if(host.hasAttribute('data-ts-mounted') || !window.ResizeObserver ||
      !getComputedStyle(host).getPropertyValue('--ts-scenes')) return;
@@ -476,8 +476,9 @@ export function sceneFiles(mode,pool,stills,seed){
     stills.some(src=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(src))))throw Error('Check the WebP previews.');
   if(mode==='pairing')return pairing(pool,stills,seed);
   if(mode==='arch'||mode==='curtain')return ending(mode,pool,stills,seed);
-  const camera=['expand','panes','loupe'].includes(mode);
-  const {css,markup,script,hint}=camera?still(mode,stills?.[0]??print(2,true)):mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
+  const camera=['expand','panes','loupe','halftone'].includes(mode);
+  const {css,markup,script,hint}=mode==='halftone'?press(stills?.[0]??print(2,true),seed):
+    camera?still(mode,stills?.[0]??print(2,true)):mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
   const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${mode} study</title>
@@ -486,7 +487,7 @@ export function sceneFiles(mode,pool,stills,seed){
 body { margin: 0 }
 main { background: #f3f2ef; color: #141412; font: 1.125rem/1.3 system-ui; padding: 4vw; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; }
 [data-taste-scene=fold] { width: min(94%, 68svh); margin: auto; }
-${camera?'figure { width: min(100%, 98svh); justify-self: center; }':''}
+${camera?'figure,[data-taste-scene] { width: min(100%, 98svh); justify-self: center; }':''}
 ${camera&&mode!=='loupe'?'main { padding-block: 57svh 20svh; }':''}
 [data-taste-scene=ripple] { width: min(94%, 87svh); margin: auto; }
 p { max-width: 46ch; margin: 1rem auto; }

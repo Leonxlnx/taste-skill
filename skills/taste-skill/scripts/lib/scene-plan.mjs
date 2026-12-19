@@ -1,12 +1,11 @@
-// A single opening picture is not evidence that the site is about paper.
-// Treat an explicit request separately from incidental suggestions.
 import './help.mjs';
 import { subject } from './journey.mjs';
+import { pressFit } from './halftone.mjs';
 import { hash } from './style-random.mjs';
 
 const print=new Set(['publication','output','invitation','specimen','sequence']);
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
-const choices=['pairing','arch','curtain','expand','panes','loupe','fold','cut','wall','ripple'];
+const choices=['pairing','arch','curtain','expand','panes','loupe','halftone','fold','cut','wall','ripple'];
 
 export function chooseScene(kind,{scene,story,media,single,pool,image,views,summary}){
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
@@ -34,11 +33,12 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
     }
     const paper=topic!=='edition'&&media==='work'&&print.has(task);
     const series=n<2?[]:n<3?['cut']:['cut','wall'];
-    // Keep unsolicited motion occasional. Explicit auto can draw from
-    // different camera moves even when given only one local subject.
+    // Keep unsolicited motion occasional.
     if(!scene&&(!media||!n||!acts.has(task)||(roll&3)||n===1&&!paper))return;
     if(paper)series.push('fold');
-    const one=paper?['expand','fold','panes','loupe']:['expand','panes','loupe'];
+    const one=['expand','panes','loupe'];
+    if(paper)one.splice(1,0,'fold');
+    if(scene&&!paper&&pressFit(summary))one.push('halftone');
     const fits=!scene||paper&&n>1?series:n===1?one:[...series,...one];
     let remaining=fits.filter(f=>!offered.has(f));
     if(!remaining.length){
@@ -52,7 +52,6 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
   };
 }
 
-// A visual sequence never takes the place of a booking form or checkout.
 export function sceneStep(kind,steps,options){
   const scene=chooseScene(kind,{...options,story:true})(options);
   if(!scene)return;
@@ -72,16 +71,17 @@ export function sceneStep(kind,steps,options){
   const wide=['wide','edge','spread','detail','pair'];
   const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:
     scene==='loupe'?['detail','edge',...wide]:
-    scene==='expand'||scene==='panes'?wide:['shelf','wide','spread','pair','edge','detail'];
+    ['expand','panes','halftone'].includes(scene)?wide:['shelf','wide','spread','pair','edge','detail'];
   // Keep a connected run for the rest of the story whenever one fits.
   const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
   const protect=i=>['Spread','Page','Highlight','Moment'].includes(steps[i].label);
-  if(options.chapter!=='off'&&!options.notes)possible.sort((a,b)=>protect(a)-protect(b));
+  const connect=options.chapter!=='off'&&!options.notes;
+  if(connect)possible.sort((a,b)=>protect(a)-protect(b));
   const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','finish'].includes(steps[i].part);
-  const target=(options.chapter!=='off'&&!options.notes?
+  const target=(connect?
     possible.find(at=>steps.some((_,i)=>free(i,at)&&free(i+1,at))):undefined)??possible[0];
   if(target!==undefined){
-    const pattern={fold:'gutter',cut:'plate',wall:'sweep',ripple:'strand',panes:'plate',expand:'sweep',loupe:'centerfold'}[scene];
+    const pattern={fold:'gutter',cut:'plate',wall:'sweep',ripple:'strand',panes:'plate',halftone:'sweep',expand:'sweep',loupe:'centerfold'}[scene];
     Object.assign(steps[target],{pattern,part:scene==='fold'?'spread':scene==='loupe'?'detail':'wide'});
     return {scene,target};
   }
