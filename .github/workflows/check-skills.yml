@@ -59,6 +59,7 @@ jobs:
           node tests/scene.mjs
           node tests/picture-motion.mjs
           node tests/chapters.mjs
+          node tests/transfer.mjs
           node tests/surfaces.mjs
           node tests/journeys.mjs
           node tests/closing.mjs

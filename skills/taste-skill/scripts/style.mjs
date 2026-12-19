@@ -10,7 +10,7 @@
 
   With --from auto (five fits) or --from id,id,...
   --start HTML + CSS under .taste-skill/start
-  --story under .taste-skill/story   --chapter reel|prints|drift|track|off
+  --story under .taste-skill/story   --chapter reel|prints|drift|track|transfer|off
   --surface canopy|window|beam|pool|off   --gsap uses existing globals
   --scene auto|pairing|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)

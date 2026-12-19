@@ -15,9 +15,9 @@ for(const [kind,id,task] of [['place','horizon','stay'],['site','horizon','live-
     const options={task,seed,scene:kind==='software'?undefined:seed%2?'panes':'loupe'};
     const book=plan(kind,id,options);
     assert.deepEqual(book,plan(kind,id,options));
-    assert(modes.includes(book.chapter));
+    assert(modes.includes(book.chapter)||kind==='software'&&book.chapter==='transfer');
     if(kind==='place')counts[book.chapter]++;
-    if(kind==='software')assert.equal(book.chapter,'track');
+    if(kind==='software')assert(['track','transfer'].includes(book.chapter));
     const which=book.steps.flatMap((s,i)=>s.linked?[i]:[]);
     assert(which.length>=2&&which.length<=3);
     assert.equal(which.at(-1)-which[0],which.length-1);
@@ -169,6 +169,7 @@ if(!process.argv.includes('--no-browser')){
       await plain.close();
       await download(browser,mode);
     }
+    await download(browser,'transfer');
     const long=await display(browser,sample('reel',{long:true}),320);
     const para=await settle(long,.4);
     assert(!para.overflow&&!para.collision&&para.height>3*800);

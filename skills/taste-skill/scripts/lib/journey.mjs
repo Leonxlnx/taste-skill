@@ -106,7 +106,7 @@ const paths={
   ],
   exchange:[
     'Use one request throughout. Carry a recognisable value into the receiving app and the bill.',
-    ['123456','312456','451236'],
+    ['132456','213456','451326'],
     'open|Result|Name the job and who uses the result. Give a way to try it.',
     'pair|Example|Match one field across request and response.',
     'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',

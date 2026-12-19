@@ -2,9 +2,11 @@
 import './help.mjs';
 import { hash } from './style-random.mjs';
 import { chapterStyle, chapterScript } from './chapter-stage.mjs';
+import { transferFiles } from './transfer.mjs';
 import { chapterSample } from './chapter-art.mjs';
 
 const modes={
+  transfer:'Mark the same short value with data-tc-key in the source and result. Show what it means in each.',
   reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
   prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
   drift:'Let a detail enter the margin of the wide shot. Follow its edge into the next view.',
@@ -35,18 +37,24 @@ export function pairChapters(book,options={}){
       runs.push({group,score});
     }
   }
-  const run=runs.sort((a,b)=>b.score-a.score)[0];
+  let run=runs.sort((a,b)=>b.score-a.score)[0];
   if(!run){
     if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
     return;
   }
-  const picks=kind==='software'||['ui','data','model','type'].includes(media)?['track']:
+  const picks=kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
+    kind==='software'||['ui','data','model','type'].includes(media)?['track']:
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
   const mode=requested?chapter:fits[hash([kind,task,id,seed].join('/'))%fits.length];
+  if(mode==='transfer'){
+    // Prefer a concrete pair, including the receiving app when available.
+    const pairs=runs.filter(r=>r.group.length===2);
+    run=pairs.find(r=>r.group[0].label==='Example'&&r.group[1].label==='Use')??pairs[0];
+  }
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};
@@ -54,6 +62,7 @@ export function pairChapters(book,options={}){
 
 export function chapterFiles(mode){
   if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
+  if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
   const template=mode==='track'?'<!-- A non-interactive result or screenshot -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
