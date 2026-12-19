@@ -538,11 +538,18 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 | `--scene halftone` | Concert poster or film still | Roll the print off a photograph to see it in color. |
 | `--scene pairing` | An ingredient and a dish | Change the meal and see which pack to use. |
 | `--scene arch` | A place to visit | Look through an opening onto the final view. |
+| `--scene mapfold` | Arrival or meeting details | Fold a panorama beside the chosen visit. On phones the picture opens above the details. |
 | `--scene curtain` | A performance | Part the curtain and carry the selected show into the last action. |
 | `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
 | `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
 | `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
 | `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |
+
+For `mapfold`, choose a wide image with the subject on one half. Put it on the left or add `data-right` to the section for the right half. Check the folded crop and adjust `--tm-crop`. Keep the actual time, place and action in `.tm-notes`. Tab to the action during the fold to check its focus. A page with little room to scroll keeps the final layout.
+
+```sh
+node "<skill>/scripts/style.mjs" place "Guided hikes with departures from the harbour" --media photo --views 6 --from horizon --story --scene mapfold --seed 8
+```
 
 For `halftone`, set `--ts-ink`, `--ts-paper` and `--ts-crop` on the wrapper. Add `data-left` to reverse the roll.
 

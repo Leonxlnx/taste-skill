@@ -110,6 +110,14 @@ async function check(browser,width,seed){
     assert.equal(mid.original,width>760);
     assert.notDeepEqual(mid.tx,before.tx);
     assert.equal(mid.h,before.h);
+    // At a half screen the last action should already be available
+    // even on wide displays. Let the brief text transition settle.
+    if(width>760){
+      await view(tab,.5);
+      await new Promise(resolve=>setTimeout(resolve,220));
+      const half=await view(tab,.5);
+      assert(half.action,JSON.stringify(half));
+    }
     const after=await view(tab,0);
     assert(!after.visible&&after.original&&after.seen&&after.action&&!after.over,JSON.stringify(after));
     assert.equal(after.h,before.h);

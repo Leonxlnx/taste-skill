@@ -55,7 +55,7 @@ function mount(host){
     const narrow=shot.clientWidth>w*.75;
     const right=host.hasAttribute('data-right');
     const tail=document.documentElement.scrollHeight-scrollY-r.top;
-    const start=innerHeight*.9,finish=Math.max(innerHeight*.28,innerHeight-tail+32);
+    const start=innerHeight*.9,finish=Math.max(innerHeight*(narrow ? .28 : .42),innerHeight-tail+32);
     if(w<260||h<84||start-finish<innerHeight*.25)return hide();
     const t=Math.max(0,Math.min(1,(start-r.top)/(start-finish)));
     const u=t*t*(3-2*t);

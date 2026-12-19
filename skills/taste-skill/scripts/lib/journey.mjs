@@ -134,16 +134,16 @@ const paths={
     'finish|Visit|Review time, cost and address. Distinguish a request from confirmation.'
   ],
   exchange:[
-    'Follow one request to its destination and cost. End with the actual output and one next step.',
+    'Follow one request through to the person who uses the result. Show the cost.',
     ['132456','213456','451326'], '13',
     'open|Result|Name the job and who uses the result. Give a way to try it.',
     'pair|Example|Show what goes in and what comes back.',
     'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',
-    'wide|Use|Put the returned values to work where the reader needs them.',
-    'detail|Exception|Isolate one invalid or missing value and the smallest correction.',
-    'aside|Integration|Show what access requires. Use verified syntax only.',
+    'wide|Use|Leave the code view. Show the result where someone uses it. Change one input and update both views.',
+    'detail|Exception|Find a missing value in the same example. Fix it in place.',
+    'aside|Integration|Place setup by the working request. State what real access requires. Use verified syntax only. Skip the pitch.',
     'rows|Usage|Calculate one run at the stated unit. Keep limits and extras by the cost.',
-    'finish|Start|Continue with the tested input. Explain the next real step.'
+    'finish|Start|Keep the selected result.'
   ]
 };
 
@@ -168,7 +168,7 @@ export function reading(kind,summary,seed,drawn){
   if(key==='exchange')steps.at(-1).proof=[
     'Price the chosen volume. Keep the next action by the amount.',
     'Offer the example in its selected format. Let the control name it. Omit the heading.',
-    'Resume in the receiving app. State what live data requires.'
+    'Show where the result will appear. Preserve the selection.'
   ][orders.indexOf(order)];
   return {steps,turn};
 }

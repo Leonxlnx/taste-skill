@@ -9,6 +9,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 - Start from one draw with `--from auto`. Give the opening its own image pool and count the usable photos across the whole page with `--views`.
 - Build around a real decision after the first screen. The story editor now joins the selected layouts, artwork and light in `body.html`. Follow the same room, meal or document into the final action. Dashboards stay in the task.
 - Try a concert print that rolls back to reveal the photograph, a book that opens on a spread or an example that lifts matching fields into a result. Use the finished view with motion reduced.
+- Keep the evidence together when a separate scene needs a picture. A hiking page can show a day and its terrain together, then fold a panorama beside the meeting time with `--scene mapfold`.
 - Generate a listening study from a recording with `score.mjs`, draw terrain from local heights with `relief.mjs` or turn a suitable round bottle with `aperture.mjs`.
 - Check contrast below the opening, including in a dark preview. Read the actual paragraphs, options and changed states together. The standalone writing skill and the guide inside the design package share the same text.
 
