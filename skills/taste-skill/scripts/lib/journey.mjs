@@ -63,7 +63,7 @@ const paths={
     'wide|Destination|Show a point on the route visitors can recognise when they get there.',
     'rows|Options|Compare duration, effort and price in the same units.',
     'spread|Day out|Trace one day from departure to return.',
-    'detail|Terrain|Get close to the hardest stretch. Describe the effort in familiar terms.',
+    'detail|Terrain|Show the hardest part. With local heights try relief.mjs area.json for 2–4 places. Replace competing sticky scenes.',
     'aside|Preparation|Distinguish what the host supplies from what visitors need to bring.',
     'work|Places|Check departure, party and price together.',
     'finish|Departure|Keep trip, date, meeting point and next step together.'

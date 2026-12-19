@@ -67,6 +67,7 @@ for (const file of [
   'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/ink.mjs', ...['screen','source','board'].map(s => 'scripts/lib/ink-' + s + '.mjs'),
   'scripts/lib/transfer.mjs', 'scripts/lib/style-offer.mjs',
+  'scripts/relief.mjs', 'scripts/lib/relief-view.mjs',
   'scripts/score.mjs', 'scripts/lib/score-read.mjs', 'scripts/lib/score-player.mjs',
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   ...['source', 'optics', 'motion', 'css', 'layout', 'arrival'].map(s => 'scripts/lib/light-' + s + '.mjs'),

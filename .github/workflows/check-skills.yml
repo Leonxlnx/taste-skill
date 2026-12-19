@@ -65,6 +65,7 @@ jobs:
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs
+          node tests/relief.mjs
           node tests/gallery.mjs
           node tests/screen.mjs
           node tests/kinetic.mjs
