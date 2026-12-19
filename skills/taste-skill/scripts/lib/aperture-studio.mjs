@@ -125,7 +125,7 @@ label[for=alt]{display:block;margin-bottom:8px}
  </div>
  <div class="tools">
   <div class="trip">
-   <label>Keep<select id="mode"><option value="light">Light</option><option value="dark">Dark</option><option value="sample">Colour</option></select></label>
+   <label>Keep<select id="mode"><option value="light">Light</option><option value="dark">Dark</option><option value="studio">Studio</option><option value="sample">Colour</option></select></label>
    <label>Edges<select id="fill"><option value="holes">Fill holes</option><option value="hull">Straighten</option><option value="none">Keep gaps</option></select></label>
   </div>
   <div><div class="pair"><label for="level"><span id="what">Light level</span> <output id="value" for="level"></output></label><button type="button" id="auto">Auto level</button></div>
@@ -185,7 +185,7 @@ function operate(data){
     one('largest').checked=report.largest;
     one('paper').value=data.paper;showPaper();
     one('value').value=report.level;
-    one('what').textContent=report.sample?'Tolerance':'Light level';
+    one('what').textContent=report.sample?'Tolerance':report.mode==='studio'?'Separation':'Light level';
     fields('coord').forEach((el,i)=>el.value=report.box[i]);
     fields('sample').forEach((el,i)=>el.value=report.sample?.[i]??'');
     point.hidden=!report.sample;
@@ -267,7 +267,7 @@ function operate(data){
   };
   one('mode').onchange=e=>{
     if(e.target.value==='sample'){changeTool('pick');action({sample:options.sample||[50,50],level:48,mode:undefined,omit:[]})}
-    else action({sample:undefined,mode:e.target.value,level:options.sample?undefined:options.level,omit:[]});
+    else action({sample:undefined,mode:e.target.value,level:options.sample||e.target.value==='studio'||options.mode==='studio'?undefined:options.level,omit:[]});
   };
   one('auto').onclick=()=>action({level:undefined});
   let before=null;

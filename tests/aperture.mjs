@@ -35,6 +35,21 @@ function masks(){
   const blank=canvas(400,200,()=>0);
   assert.equal(cut(blank).report.bounds,null);
   assert.equal(cut(canvas(5,5,()=>[255,255,255,0])).report.bounds,null);
+  // A light paper label crosses the dark glass. Its luminance alone
+  // would split the bottle into two pieces. Ignore a neutral cast shadow.
+  const bottle=canvas(180,240,(x,y)=>x>44&&x<131&&y>35&&y<220?
+    y>90&&y<180?[242,184,30,255]:20:y>=210&&y<220&&x>55&&x<169?184:246);
+  const clipped=cut(bottle,{mode:'studio',largest:true});
+  assert.equal(clipped.report.mode,'studio');
+  assert.equal(clipped.report.parts,1);
+  assert.equal(clipped.mask[180*125+65],255);
+  assert.equal(clipped.mask[180*215+143],0);
+  assert(clipped.report.bounds[1]<.16&&clipped.report.bounds[3]>.9);
+  const dark=canvas(80,60,(x,y)=>x>21&&x<59&&y>4&&y<55?223:18);
+  assert.equal(cut(dark,{mode:'studio'}).mask[30*80+39],255);
+  for(const sample of [blank,canvas(3,1,()=>[70,80,74,0]),canvas(1,1,()=>252)])
+    assert.equal(cut(sample,{mode:'studio'}).report.bounds,null);
+  assert.equal(cut(bottle,{mode:'studio',box:[51,51,51.0001,51.0001]}).report.bounds,null);
   const lights=canvas(400,200,(x,y)=>x>=60&&x<340&&y>=22&&y<180&&x%60<40&&y%64<48?244:14);
   const basic=cut(lights);
   assert.equal(basic.report.mode,'light');
@@ -88,9 +103,15 @@ function generated(){
   assert(!html.includes(alt));
   assert.equal(html.split('</script>').length,2);
   new Script(files['aperture.js']);
+  assert(!files['cutout.html'].includes(alt));
+  assert.equal(files['mask.css'].split(data.mask).length,2,'shared mask');
+  for(const report of [{bounds:null,percent:0},{bounds:[0,0,1,1],percent:100}]){
+    const plain=plateFiles({...data,report},plateCSS,js);
+    assert(!plain.files['cutout.html']&&!plain.files['mask.css']);
+  }
   inspect(editor(data,plateCSS,js));
 }
-async function browserTest(html){
+async function browserTest(html,sample,box){
   const b=startChrome({args:['--disable-gpu','--disable-webgl','--disable-extensions','--disable-background-networking']});
   try {
     await b.ready;
@@ -146,6 +167,10 @@ async function browserTest(html){
     const saved=await tab.evaluate(async()=>{
       const el=id=>document.getElementById(id);
       const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      el('mode').value='studio';el('mode').dispatchEvent(new Event('change'));
+      await frame();
+      if(!el('flags').textContent.includes('--mode studio')||el('what').textContent!=='Separation')return 'studio selector';
+      el('undo').click();await frame();
       el('largest').click();await frame();
       if(!el('count').textContent.startsWith('1 piece '))return 'largest';
       el('undo').click();await frame();
@@ -190,16 +215,33 @@ async function browserTest(html){
       return {plain:!el.hasAttribute('data-ts-open'),pinned:el.closest('main').hasAttribute('data-ts-pin')};
     });
     assert.deepEqual(result,{plain:true,pinned:false});
+    const cut=await openTab(b);
+    await cut.call('Page.setDocumentContent',{frameId:(await cut.call('Page.getFrameTree')).frameTree.frame.id,html:sample});
+    for(const width of [1440,390,320]){
+      await resize(cut,width);
+      const placed=await cut.evaluate(async()=>{
+        const photo=document.querySelector('.ts-cut > img');
+        await photo.decode();
+        const a=photo.getBoundingClientRect(),p=photo.parentNode.getBoundingClientRect();
+        return {alt:photo.alt,ratio:a.width/a.height,over:document.documentElement.scrollWidth>innerWidth,
+          box:[(p.left-a.left)/a.width,(p.top-a.top)/a.height,(p.right-a.left)/a.width,(p.bottom-a.top)/a.height],
+          mask:getComputedStyle(photo).maskImage.startsWith('url("data:image/png;')};
+      });
+      assert.deepEqual(placed.alt,alt);
+      assert(Math.abs(placed.ratio-640/420)<.0008&&placed.mask&&!placed.over);
+      assert(box.every((v,i)=>Math.abs(v-placed.box[i])<.0005),JSON.stringify(placed.box));
+    }
     assert.deepEqual(errs,[]);
   } finally {await b.close()}
 }
 try{
   masks();generated();
   const help=await run(['--help']);
+  assert.match(help,/--mode studio/);
   assert.match(help,/--sample/);assert.match(help,/--box/);
   const file='fixture.png';
   for(const flags of [
-    ['--mode','cold'],['--level','256'],['--box','1,0,0,5'],['--box','0,3,-2,7'],
+    ['--sample','12,13','--mode','studio'],['--mode','cold'],['--level','256'],['--box','1,0,0,5'],['--box','0,3,-2,7'],
     ['--sample','12,13','--mode','dark'],['--name','..'],['--omit','3,x'],['--paper','ffeezz'],
     ['--min','0'],['--fill','other'],['--name','LPT2'],['--alt','bad\nname']
   ])assert.match(await run([file,...flags],1),/^aperture: /);
@@ -213,10 +255,18 @@ try{
     const read=n=>readFileSync(join(path,n),'utf8');
     assert(!read('work.html').includes(alt));
     assert(read('work.html').includes('&quot;'));
-    assert.equal(result.files.length,8);
+    assert.equal(result.files.length,9);
+    assert(result.files.includes('cutout.html'));
     assert(!Buffer.from(read('index.html').split('data:image/webp;base64,')[1].split('"')[0],'base64').includes(Buffer.from(sentinel)));
     inspect(read('index.html'));
-    await browserTest(read('index.html'));
+    const url='data:image/webp;base64,'+readFileSync(join(path,'photo.webp')).toString('base64');
+    const sample='<!doctype html><style>img{max-width:100%;height:auto}'+read('mask.css')+
+      '</style>'+read('cutout.html').replace('src="photo.webp"','src="'+url+'"');
+    await browserTest(read('index.html'),sample,result.settings.bounds);
+    const still=JSON.parse(await run([file,'--name','pack','--json','--mode','studio','--largest']));
+    assert.equal(still.settings.mode,'studio');
+    assert.equal(still.settings.parts,1);
+    assert(still.files.includes('cutout.html'));
   }
   console.log('ok - aperture, connected light, shadow and colour, masks and offline scene'+(process.argv.includes('--no-browser')?' (static)':' in Chrome'));
 }finally{

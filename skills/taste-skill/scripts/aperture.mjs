@@ -1,26 +1,19 @@
 #!/usr/bin/env node
 /*
-  Cut details out of one photograph, then pull back to reveal the room.
+  Reveal a room from its windows or cut out a product.
     node <skill>/scripts/aperture.mjs room.webp --box 25,32,79,69 --mode light --fill hull
-    node <skill>/scripts/aperture.mjs chair.jpg --mode dark --largest --alt "Black chair"
-    node <skill>/scripts/aperture.mjs field.png --sample 54,72 --level 45
-
-  Use high contrast, not a busy scene. This selects tones, not objects.
-  Node 22+ with Chrome, Edge or Chromium. Trusted JPEG, PNG, WebP or AVIF up to 12 MiB.
-  --box left,top,right,bottom as percentages of the photo. The box limits the mask.
-  --mode light or dark. Default uses the picture edges.
-  --sample x,y matches a colour instead. Give coordinates in percent.
-  --level 1–255 splits light from dark, or sets colour tolerance (default 48).
-  --min 0.01–40 ignores pieces below this percent of the box (default .07).
-  --fill holes (default), hull for flat panes, or none to keep gaps.
-  --omit x,y drops the piece at a point in percent. Repeat up to 64 times.
-  --largest keeps only the biggest remaining piece.
-  --alt short description. Leave empty for decoration. --paper six hex digits.
-  --name short run name. --json prints measurements, without image data.
-
-  Use images you may share. Keep sensitive data off the command line.
-  Open .taste-skill/aperture/<name>/index.html to edit. Scroll example.html.
-  These files include a preview. Read use.txt before adapting the work.
+    node <skill>/scripts/aperture.mjs pack.jpg --mode studio --largest --alt "Bottle"
+  Node 22+ and Chrome, Edge or Chromium. Trusted JPEG, PNG, WebP or AVIF up to 12 MiB.
+  --box left,top,right,bottom limits the mask. All coordinates in %.
+  --mode light or dark (auto from edges). --mode studio for plain backgrounds.
+  --sample x,y matches a colour instead. --level 1–255 adjusts the threshold.
+  --min 0.01–40 ignores parts below this % of the box (default .07).
+  --fill holes (default), hull for flat panes, none to keep gaps.
+  --omit x,y drops a piece. Repeat up to 64 times. --largest keeps one.
+  --alt short description   --paper six hex digits   --name short run name
+  --json prints measurements without the preview. Keep private data off the command line.
+  Edit .taste-skill/aperture/<name>/index.html. Scroll example.html.
+  Check edges. Use cutout.html with mask.css for a still. See use.txt for rights and setup.
 */
 import './lib/help.mjs';
 import { parseArgs } from 'node:util';
@@ -44,7 +37,7 @@ function settings(args) {
   if(alt.length>500||/[\0-\x1f\x7f]/.test(alt))throw Error('Use a short --alt on one line.');
   if(v.paper!==undefined&&!/^#?[\da-f]{6}$/i.test(v.paper))throw Error('Use six hex digits for --paper.');
   if(!['holes','none','hull'].includes(fill))throw Error('Use holes, none or hull for --fill.');
-  if(mode!==undefined&&(!['light','dark'].includes(mode)||v.sample!==undefined))throw Error('Use light, dark or a sample.');
+  if(mode!==undefined&&(!['light','dark','studio'].includes(mode)||v.sample!==undefined))throw Error('Use light, dark, studio or a sample.');
   if(v.level!==undefined&&(!/^\d+$/.test(v.level)||+v.level<1||+v.level>255))throw Error('Use a whole --level from 1 to 255.');
   const decimal=str=>/^(?:\d+|\d*\.\d+)$/.test(str)?Number(str):NaN;
   const min=decimal(v.min??'.07');
@@ -82,6 +75,7 @@ async function run(){
   if(json)return console.log(JSON.stringify(info));
   console.log(`${data.report.parts} pieces, ${data.report.percent}% visible. Edit ${folder}/index.html.`);
   console.log('Scroll example.html. See use.txt for the files and phone settings.');
+  if(files['cutout.html'])console.log('For a static cutout, paste cutout.html and link mask.css.');
   for(const note of data.report.review)console.log(note);
 }
 
