@@ -200,6 +200,19 @@ Already have the skill? Run the install command again; the install name did not 
 
 [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
 
+**Build the middle first.** A guest looking at a room wants to know what they can see from the window. Take them through the door, then let them choose that room. A developer deciding whether to use an API can follow the same three values from an email to a JSON response. Let them change the email and copy the new result.
+
+Try either brief from a project folder. Replace `<skill>` with your local skill path. These commands create files in `.taste-skill/`. You can preview the motion with the included artwork before adding your own.
+
+```sh
+node "<skill>/scripts/style.mjs" place "Small hotel with room bookings, a garden and a lake" --from auto --media photo --views 8 --pool 2 --start --type --story --scene auto --seed 31
+node "<skill>/scripts/style.mjs" software "API for developers extracting fields as JSON" --from auto --media ui --start --type --story --seed 16
+```
+
+Open `chapter.html` in the story folder the command prints. Scroll slowly in both directions. The first example moves through two views of a place. The second picks up matching fields and leaves behind the rest of the message. Drop `--seed` for a new draw.
+
+`--from auto` draws from up to five compatible directions. Use `--views 8` when you have eight usable pictures on the whole page. Here just two could lead, so `--pool 2` keeps the opening choice between them. To supply the two candidates, replace `--pool 2` with two `--image` flags.
+
 <details>
 <summary>Commands, design tools and browser checks</summary>
 
@@ -480,6 +493,36 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 - To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
 
+**Join sections.** A chapter keeps one subject in view while its purpose changes. The story builder leaves forms and checkout outside the moving artwork. Open `chapter.html` to see the example. In the page, use the markup already in `body.html` once. The comment at the top lists the CSS and scripts it needs. Replace empty image slots, labels and example data. The separate templates are for adapting one part on its own.
+
+| What visitors follow | Chapter | What to supply |
+| --- | --- | --- |
+| The view through a doorway | `passage` | One photo per section. Set `data-focal="55 40"` to aim at a point 55% across and 40% down. |
+| A shoot or collection | `field`, `reel`, `drift`, `prints` | Give every crop a different job. In a field, group up to three related pictures around a main view. |
+| A performance or a book | `arc`, `album` | Put the stills or spreads in reading order. Keep credits with the work. |
+| A result or a source | `track`, `drawer` | Use a real example. Let someone check the original behind the answer. |
+| An extracted value or set of fields | `transfer`, `planes` | Mark the same short text at both ends. Use `data-tc-key` for one value or `data-tc-value` for two to four. |
+
+Use `--chapter off` to keep sections independent. For a shared background, `--surface window` or `canopy` casts light on a pale page. Try `beam` or `pool` on a dark one. The `ridge` option draws a fictional landscape in layers. Check the moving light behind live text in `surface.html` and again on the page. Use `--surface off` to skip it.
+
+```sh
+node "<skill>/scripts/story.mjs" place horizon --chapter passage --surface window --seed 20
+node "<skill>/scripts/style.mjs" portfolio "Concert photography for a festival" --media photo --from horizon --views 6 --story --scene halftone --chapter field --seed 16
+```
+
+**Use the original material.** Keep credits, instructions and essential facts in readable text.
+
+- A round bottle on a plain background can turn a little as you scroll. Run `aperture.mjs bottle.jpg --mode studio --largest`. If the outline fits, inspect `turn.html`. Check the label edges. A front photo only shows one side. Use `turn-template.html` with `mask.css`, `turn.css`, `photo.webp` and deferred `turn.js`.
+- For music, [score.mjs](skills/taste-skill/scripts/score.mjs) measures an excerpt and draws a form that follows the recording. Keep the player and a text alternative. Regenerate after editing the sound.
+- For places, [relief.mjs](skills/taste-skill/scripts/relief.mjs) draws a view of two to four stops. The example uses an invented island. For a real one, pass a local area file with coordinates and heights as described in `--help`. Credit the source and explain that the height is exaggerated. Never use this illustration for navigation.
+
+```sh
+node "<skill>/scripts/score.mjs" chimes.wav --title "Train chime" --shape shell --tint ffa667
+node "<skill>/scripts/relief.mjs" --example
+```
+
+For sound and terrain, open the new `index.html`. Use `section.html` and the setup in `use.txt` for your own site. Check playback or the last stop on a phone, with keys and with reduced motion.
+
 **Let the work change shape.** Try one of these layouts on a portfolio, product, place or general site.
 
 ```bash
@@ -492,24 +535,30 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 | `--scene expand` | A view that explains where the subject sits | Scroll from a close crop to the full landscape. |
 | `--scene panes` | One still with a strong line through it | Bring three offset pieces together as one photograph. |
 | `--scene loupe` | A label, print or fine detail | Tap, hover or use the arrow keys to inspect the picture. Escape closes the lens. |
+| `--scene halftone` | Concert poster or film still | Roll the print off a photograph to see it in color. |
+| `--scene pairing` | An ingredient and a dish | Change the meal and see which pack to use. |
+| `--scene arch` | A place to visit | Look through an opening onto the final view. |
+| `--scene curtain` | A performance | Part the curtain and carry the selected show into the last action. |
 | `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
 | `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
 | `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
 | `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |
 
-With a single photograph, `--scene auto` can draw three different studies in one batch. Use `data-focus="36 50"` on the figure to put the subject 36% across and halfway down. The exact crop can change with `--crop` and `--position`. For the loupe, translate `data-label` into the language of the page. A normal photograph stays whole when animation is off.
+For `halftone`, set `--ts-ink`, `--ts-paper` and `--ts-crop` on the wrapper. Add `data-left` to reverse the roll.
+
+For `expand`, `panes` and `loupe`, start with one still. Use `data-focus="36 50"` on the figure to put the subject 36% across and halfway down. The exact crop can change with `--crop` and `--position`. For the loupe, translate `data-label` into the language of the page. A normal photograph stays whole when animation is off.
 
 The water effect is by request only. It needs WebGL and a same-origin image. Preview on localhost or embed the image for an offline file. The still remains available when motion is reduced or the image cannot be used as a texture.
 
 With `--story`, the style tool occasionally suggests one for a matching visual brief with a known image count. Use `--scene auto` to request one, or `--scene off` to skip these layouts. Check the fit before using it. Keep booking, forms and checkout separate.
 
-**Try your pictures in motion.** Supply images and use both `--embed` and `--scene` with `--story`. The private `scene.html` shows the chosen lead. Cut and wall add up to three more photos in input order. The storyboard ZIP keeps the sample art. The separate template has empty slots for your own files.
+**Try your pictures in motion.** Add `--image`, `--title` or `--words` for the text, and `--embed` to a `--start --type --story` draw with an explicit `--scene` choice. The private `scene.html` can show the chosen lead. Cut, wall, curtain and pairing can use up to three additional images. If you supply too few, the preview keeps the sample art. The storyboard ZIP omits your pictures.
 
 ```bash
 node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo --image beach.webp --image cliff.webp --image port.webp --from horizon --start --type --title "Atlantic coast" --story --scene cut --embed
 ```
 
-Try `scene.html`. Use `scene-template.html` in the suggested section of `body.html`. Fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Swap a wide poster for a tall one with a `<picture>` and a media query. To start a print partly folded in the first screen, set `data-crease="0.5"` on the fold container. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
+Try `scene.html`. Look for `data-taste-scene` in `body.html`. If the sequence assigns it to the opening, put `scene-template.html` there. For cut and wall, fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Swap a wide poster for a tall one with a `<picture>` and a media query. To start a print partly folded in the first screen, set `data-crease="0.5"` on the fold container. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
 
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
 
