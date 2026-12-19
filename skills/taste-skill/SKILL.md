@@ -14,7 +14,7 @@ hooks:
 
 # Taste Skill 2.6
 
-Keep the brief, language, identity, stack, accessibility and behavior. Scope edits. Critique the main issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Respect the brief, language, brand, stack, accessibility and behavior. Scope edits. Critique the main issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Direction
 
@@ -40,12 +40,12 @@ Build the first viable draw. Follow its guide, viewpoint, type, placement and ac
 
 **Full websites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count each tool or gallery once. Exclude navigation, breaks, notes, credits, dialogs and footer.
 
-**Build the strongest moment below the fold first.** Read `sequence.txt` as decisions. Change the scale or use of one subject across two screens. Move it through the change on scroll. Animate a choice changing the actual result. Keep the selection through the last action and footer.
+**Build the strongest moment below the fold first.** Read `sequence.txt` as decisions. On scroll, carry one subject across two screens and change its scale or purpose. Animate a choice changing the result. Keep it through the last action and footer.
 
-Adapt the assembled `body.html` and `body.css`. Link the listed CSS and JS. Replace samples and empty slots. Let light, crop or texture cross a boundary. Skip repeated splits, stripes and generic closing banners. Put answers by the choice. No routine FAQ or accordion.
+Adapt `body.html` and `body.css`. Link the listed CSS and JS. Replace samples and empty slots. Let light, crop or texture cross a boundary. Avoid repeated splits, color bands and generic closing banners. Put answers by the choice. No routine FAQ or accordion.
 
 - **Products.** Try `aperture.mjs pack.jpg --mode studio --largest` on plain ground. Turn labels with `wrap.mjs`.
-- **Software.** Show one outcome. Fit `--media ui --image screen.webp --embed`. For abstract art use `--light RRGGBB,RRGGBB` alone.
+- **Software.** Draw the actual data changing. Skip generic waves, meshes and name puns. Fit `--media ui --image screen.webp --embed`. For abstract briefs try `--light RRGGBB,RRGGBB`.
 - **Portfolio.** Role, work, credits, contact. Change scale on project two. Try `gallery.mjs` for photos, `score.mjs clip.mp3 --title Name` for music.
 - **Dashboard.** Start in the task. Pair answers with evidence, edits with effects. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 - **Interaction.** Keep controls by results. Restore state, focus and position. Keep native scroll, keys and touch. Reduced motion shows the result.
