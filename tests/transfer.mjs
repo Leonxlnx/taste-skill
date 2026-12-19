@@ -4,12 +4,16 @@ import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { chapterFiles } from '../skills/taste-skill/scripts/lib/chapter.mjs';
 import { startChrome,openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 const description='API for developers. Extract events from emails as JSON. Private marker.';
-const counts={};
+const counts={}, unfiltered={};
 for(let seed=0;seed<256;seed++){
   const opts={seed,media:'ui',summary:description};
   const book=plan('software','window',opts);
   const name=book.chapter;
-  counts[name]=(counts[name]||0)+1;
+  unfiltered[name]=(unfiltered[name]||0)+1;
+  // Same brief after a folded slip was already drawn. Keep the two-way
+  // balance test, and independently exercise all three fresh options.
+  const next=plan('software','window',{...opts,drawn:new Set(['planes'])}).chapter;
+  counts[next]=(counts[next]||0)+1;
   assert.equal(plan('software','window',opts).chapter,name);
   const second=plan('software','window',{...opts,drawn:new Set([name])});
   assert.notEqual(name,second.chapter);
@@ -21,7 +25,10 @@ for(let seed=0;seed<256;seed++){
   }
   assert(!JSON.stringify(book).includes('Private marker.'));
 }
+assert.deepEqual(Object.keys(counts).sort(),['track','transfer']);
 assert(counts.transfer>90&&counts.track>90);
+assert.deepEqual(Object.keys(unfiltered).sort(),['planes','track','transfer']);
+for(const count of Object.values(unfiltered))assert(count>60&&count<112);
 assert.throws(()=>plan('dashboard','proof',{chapter:'transfer'}));
 assert.equal(plan('site','manifest',{chapter:'transfer'}).steps.filter(s=>s.linked).length,2);
 const files=chapterFiles('transfer');
