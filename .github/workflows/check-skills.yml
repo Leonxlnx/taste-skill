@@ -73,6 +73,8 @@ jobs:
         run: node tests/copy-lint-inline.mjs
       - name: copy-lint reads sentences and headings in any script
         run: node tests/copy-lint-unicode.mjs
+      - name: copy-lint reads letters written as named references
+        run: node tests/copy-lint-entities.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)

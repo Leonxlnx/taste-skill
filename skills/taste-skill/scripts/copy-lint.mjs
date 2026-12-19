@@ -89,10 +89,29 @@ if (!files.length) die('usage: copy-lint.mjs <page.html | folder | .md | .txt> [
 
 // ---------------------------------------------------------------- reading the copy
 const ENT = { nbsp: ' ', amp: '&', mdash: '—', ndash: '–', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', bdquo: '"', middot: '·', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', times: '×', deg: '°', euro: '€', pound: '£', copy: '©', shy: '', thinsp: ' ', ensp: ' ', emsp: ' ', bull: '•', rarr: '→', larr: '←', trade: '™', reg: '®', hairsp: '', zwj: '', zwnj: '' };
+// a letter written as a name, as HTML names it: a Latin letter and its mark (&uuml;, &Eacute;, &scaron;, &aogon;, &odblac;) or
+// a letter with a name of its own (&szlig;, &oslash;, &lstrok;). Each mark lists the letters HTML gives it, so &sdot; (⋅) and
+// names HTML lacks, such as &Xuml;, are not letters. Letter names are case-sensitive, as in HTML: &Uuml; is Ü and &uuml; is ü
+const MARK = { grave: ['\u0300', 'AEIOUaeiou'], acute: ['\u0301', 'ACEILNORSUYZacegilnorsuyz'], circ: ['\u0302', 'ACEGHIJOSUWYaceghijosuwy'],
+  tilde: ['\u0303', 'AINOUainou'], macr: ['\u0304', 'AEIOUaeiou'], breve: ['\u0306', 'AGUagu'], dot: ['\u0307', 'CEGIZcegz'],
+  uml: ['\u0308', 'AEIOUYaeiouy'], ring: ['\u030a', 'AUau'], dblac: ['\u030b', 'OUou'], caron: ['\u030c', 'CDELNRSTZcdelnrstz'],
+  cedil: ['\u0327', 'CGKLNRSTcklnrst'], ogon: ['\u0328', 'AEIUaeiu'] };
+const LETTER = { szlig: 'ß', aelig: 'æ', AElig: 'Æ', oslash: 'ø', Oslash: 'Ø', oelig: 'œ', OElig: 'Œ', eth: 'ð', ETH: 'Ð', thorn: 'þ', THORN: 'Þ',
+  lstrok: 'ł', Lstrok: 'Ł', dstrok: 'đ', Dstrok: 'Đ', hstrok: 'ħ', Hstrok: 'Ħ', tstrok: 'ŧ', Tstrok: 'Ŧ', eng: 'ŋ', ENG: 'Ŋ', ijlig: 'ĳ', IJlig: 'Ĳ',
+  lmidot: 'ŀ', Lmidot: 'Ŀ', inodot: 'ı', imath: 'ı', kgreen: 'ĸ', napos: 'ŉ', angst: 'Å' };
+const MARKED = new RegExp(`^([A-Za-z])(${Object.keys(MARK).join('|')})$`);
+// a table's own names only, so &constructor; and &toString; are not names
+const lookup = (table, name) => (Object.hasOwn(table, name) ? table[name] : undefined);
+const letter = (n) => {
+  const m = MARKED.exec(n);
+  if (!m) return lookup(LETTER, n);
+  const [mark, letters] = MARK[m[2]];
+  return letters.includes(m[1]) ? (m[1] + mark).normalize('NFC') : undefined;
+};
 const decode = (s) => s
   .replace(/&#(\d+);/g, (_, n) => { try { return String.fromCodePoint(+n); } catch { return ' '; } })
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => { try { return String.fromCodePoint(parseInt(n, 16)); } catch { return ' '; } })
-  .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? ' ');
+  .replace(/&([a-z]+);/gi, (m, n) => lookup(ENT, n.toLowerCase()) ?? letter(n) ?? ' ');
 // curly quotes and odd spaces read as their plain forms, so one rule matches both
 const tidy = (s) => s.replace(/[‘’ʼ′]/g, "'").replace(/[“”„″]/g, '"').replace(/[    ]/g, ' ');
 const squash = (s) => s.replace(/\s+/g, ' ').trim();
