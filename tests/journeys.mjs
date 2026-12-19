@@ -72,7 +72,20 @@ const other=[
 for(const [kind,text] of other)assert.equal(subject(kind,text),undefined,text);
 for(const [kind,text,key] of examples)assert.equal(subject(kind,text),key,text);
 const endings={edition:'Order',lookup:'Workspace',taste:'Bag',room:'Arrival',journey:'Departure',programme:'Visit',exchange:'Start',table:'Visit',slot:'Visit'};
-const variants=new Map();
+// The camera can take a separate subject, but it must leave the right
+// material for the reader. A pair of convenient neighbours is not enough.
+const evidence={
+  room:['View/Outside','Room/Difference'],
+  taste:['Serving/Flavour','Source/Method'],
+  programme:['Highlight/Moment','Venue/Access'],
+  journey:['Day out/Terrain'],
+  slot:['Example/Work','Work/People'],
+  table:['Dish/Kitchen','Room/Service'],
+  exchange:['Example/Use'],
+  lookup:['Record/Passage'],
+  edition:['Spread/Page']
+};
+const variants=new Map(),seen=new Map();
 for(const [kind,summary,key,id] of examples){
   const endingsSeen=new Set(),drawn=new Set();
   for(let i=0;i<3;i++)endingsSeen.add(reading(kind,summary,92,drawn).steps.map(s=>s.label).join('/'));
@@ -90,6 +103,11 @@ for(const [kind,summary,key,id] of examples){
     assert(book.chapter,summary+' at '+seed);
     if(book.scene)assert(!steps[book.target].linked);
     for(const s of steps.filter(p=>p.linked))assert(!['rows','work','finish'].includes(s.part));
+    const linked=steps.filter(s=>s.linked).map(s=>s.label).join('/');
+    const pair=evidence[key].find(value=>linked.includes(value));
+    assert(pair,summary+' at '+seed+' linked '+linked);
+    if(!seen.has(key))seen.set(key,new Set());
+    seen.get(key).add(pair);
     const {text}=pageFiles(book,patterns);
     assert(!text.includes(summary));
     if(!variants.has(key))variants.set(key,new Set());
@@ -97,6 +115,7 @@ for(const [kind,summary,key,id] of examples){
   }
 }
 assert.equal(variants.size,9);
+for(const [key,pairs] of seen)assert.deepEqual(pairs,new Set(evidence[key]),key);
 for(const orders of variants.values())assert.equal(orders.size,3);
 
 for(const [kind,id,summary,style,start,end] of [

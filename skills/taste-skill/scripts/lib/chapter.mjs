@@ -46,7 +46,7 @@ export function pairChapters(book,options={}){
       if(!requested&&options.views===2&&n>2)continue;
       const group=steps.slice(i,i+n);
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish'].includes(s.part)))continue;
-      const score=(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
+      const score=(group[0].bond?2:0)+(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
       runs.push({group,score});
     }
   }
@@ -55,8 +55,9 @@ export function pairChapters(book,options={}){
     if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
     return;
   }
-  const catalog=steps.some(s=>s.label==='Record')&&steps.some(s=>s.label==='Passage');
-  const pages=steps.some(s=>s.label==='Spread')&&steps.some(s=>s.label==='Page');
+  const has=name=>steps.some(s=>s.label===name);
+  const catalog=has('Record')&&has('Passage');
+  const pages=has('Spread')&&has('Page');
   const picks=kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
     kind==='software'||['ui','data','model','type'].includes(media)?['track']:
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
@@ -81,7 +82,7 @@ export function pairChapters(book,options={}){
   if(series)picks.push('field');
   // Reserve loose prints for paper or occasional photo sets.
   if(options.views>=2&&photos&&picks.includes('prints')&&picks.includes('reel')&&
-    ['Room','Day out','Kitchen','Method','Venue'].some(label=>steps.some(s=>s.label===label))&&
+    ['Room','Day out','Kitchen','Method','Venue'].some(has)&&
     hash('paper/'+id+'/'+seed)%5!==0)picks.splice(picks.indexOf('prints'),1);
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
@@ -92,16 +93,8 @@ export function pairChapters(book,options={}){
   const mode=requested?chapter:chosen?preferred:fits[hash([kind,task,id,seed].join('/'))%fits.length];
   if(mode==='passage')run=runs.find(r=>r.group.length===2&&
     r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
-  const anchor=catalog?'Record':pages?'Spread':mode==='drawer'?'Example':mode==='arc'?'Highlight':null;
-  if(anchor){
-    const paired={Record:'Passage',Example:'Use',Spread:'Page',Highlight:'Moment'};
-    run=runs.find(r=>r.group[0].label===anchor&&r.group[1].label===paired[anchor]&&
-      (['Example','Highlight'].includes(anchor)||r.group.length===2))??run;
-  }
-  if((mode==='planes'||mode==='transfer')&&!catalog){
-    const pairs=runs.filter(r=>r.group.length===2);
-    run=pairs.find(r=>r.group[0].label==='Example'&&r.group[1].label==='Use')??pairs[0];
-  }
+  if(mode==='arc')run=runs.find(r=>r.group[0].label==='Highlight'&&r.group[1].label==='Moment')??run;
+  if(pages||catalog||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};

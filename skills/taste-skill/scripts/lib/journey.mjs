@@ -39,7 +39,7 @@ export function subject(kind,text){
 const paths={
   edition:[
     'Open the book at a spread that makes sense of the next one. Return to the object in the shop.',
-    ['123456','312456','451236'],
+    ['123456','312456','451236'], '12',
     'open|Edition|Show the publication. Name the maker and give the price per copy.',
     'wide|Spread|Start at a real opening. Keep subjects clear of the fold.',
     'detail|Page|Turn to the next view. Connect it to a detail on the previous page.',
@@ -51,7 +51,7 @@ const paths={
   ],
   lookup:[
     'Follow a question back to a source. Carry the passage and its address to the person who needs it.',
-    ['123456','312456','451236'],
+    ['123456','312456','451236'], '12',
     'open|Question|Say who can search what. Let people try a known question.',
     'wide|Record|Choose a source by name. Keep the date or version when available.',
     'detail|Passage|Bring the words that answer the question out of the original. Keep a link back.',
@@ -63,7 +63,7 @@ const paths={
   ],
   taste:[
     'Bring the product from its source to the table. Follow one ingredient through the choice.',
-    ['123456','345126','512346'],
+    ['123456','345126','512346'], '12 34',
     'open|Offer|Name the food or drink. Show the unit and buying action.',
     'wide|Serving|Show what someone would actually serve.',
     'pair|Flavour|Describe a familiar taste. Connect the difference to when to use it.',
@@ -75,7 +75,7 @@ const paths={
   ],
   programme:[
     'Follow a single performance from choosing a time to getting to the right seat.',
-    ['123456','234516','452316'],
+    ['123456','234516','452316'], '23 45',
     'open|Bill|Name the venue, place and run. Make the schedule easy to reach.',
     'rows|Times|Group showings by day. Expose relevant access options with the time.',
     'wide|Highlight|Give one title the screen. Say what makes this showing different.',
@@ -87,7 +87,7 @@ const paths={
   ],
   journey:[
     'Follow one real route. Show its reward and what it takes to get there.',
-    ['123456','412356','134256'],
+    ['123456','341256','134256'], '34',
     'open|Trip|Name the destination, activity and who leads it.',
     'wide|Destination|Show a point on the route visitors can recognise when they get there.',
     'rows|Options|Compare duration, effort and price in the same units.',
@@ -99,7 +99,7 @@ const paths={
   ],
   room:[
     'Show what the room looks out on, then take the guest there. Keep their dates.',
-    ['123456','345126','512346'],
+    ['123456','345126','512346'], '12 34',
     'open|Stay|Name the accommodation and location. Give a direct way to check dates.',
     'wide|View|Find the view from a guest’s position.',
     'edge|Outside|Step into it. Give one reason to go and the way back.',
@@ -111,7 +111,7 @@ const paths={
   ],
   table:[
     'Follow a dish to a seat. Keep the menu and the way to visit within reach.',
-    ['123456','451236','312456'],
+    ['123456','451236','312456'], '23 45',
     'open|House|Name the place, food and neighbourhood. Give a way in.',
     'rows|Menu|Group dishes by how people order. Keep prices and dietary details close.',
     'wide|Dish|Show one dish at table scale. Describe something you cannot see.',
@@ -123,19 +123,19 @@ const paths={
   ],
   slot:[
     'Show what the appointment involves. Carry one service through to the visit.',
-    ['123456','412356','341256'],
+    ['123456','412356','341256'], '23 34',
     'open|Service|Say what people can book and where.',
     'rows|Prices|Compare services by result, duration and price. Identify estimates.',
     'wide|Example|Show someone’s actual request and result with permission.',
     'detail|Work|Explain one choice that changes the result.',
     'spread|People|Put the person doing the work next to an example.',
-    'aside|Beforehand|Say what to bring or decide in person.',
+    'rows|Beforehand|Separate what to bring from what you can decide in person.',
     'work|Time|Keep service and person through a date change. Show remaining choices.',
     'finish|Visit|Review time, cost and address. Distinguish a request from confirmation.'
   ],
   exchange:[
     'Follow one request to its destination and cost. End with the actual output and one next step.',
-    ['132456','213456','451326'],
+    ['132456','213456','451326'], '13',
     'open|Result|Name the job and who uses the result. Give a way to try it.',
     'pair|Example|Show what goes in and what comes back.',
     'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',
@@ -150,7 +150,7 @@ const paths={
 export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
   if(!key)return;
-  const [turn,orders,opening,...body]=paths[key];
+  const [turn,orders,pairs,opening,...body]=paths[key];
   const rest=orders.filter(order=>!drawn?.has(key+'/'+order));
   const options=rest.length?rest:orders;
   const order=options[hash(key+'/'+seed)%options.length];
@@ -159,6 +159,12 @@ export function reading(kind,summary,seed,drawn){
     const [part,label,proof]=line.split('|');
     return {part,label,proof};
   });
+  // Links use the original order. Give the first pair priority when
+  // finding room for a separate camera.
+  for(const pair of pairs.split(' ')){
+    const i=order.indexOf(pair)+1;
+    if(i)steps[i].bond=pairs.startsWith(pair)?2:1;
+  }
   if(key==='exchange')steps.at(-1).proof=[
     'Price the chosen volume. Keep the next action by the amount.',
     'Offer the example in its selected format. Let the control name it. Omit the heading.',

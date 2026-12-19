@@ -74,7 +74,7 @@ export function sceneStep(kind,steps,options){
     ['expand','panes','halftone'].includes(scene)?wide:['shelf','wide','spread','pair','edge','detail'];
   // Keep a connected run for the rest of the story whenever one fits.
   const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
-  const protect=i=>['Spread','Page','Highlight','Moment'].includes(steps[i].label);
+  const protect=i=>(steps[i].bond||0)+(steps[i-1]?.bond||0);
   const connect=options.chapter!=='off'&&!options.notes;
   if(connect)possible.sort((a,b)=>protect(a)-protect(b));
   const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','finish'].includes(steps[i].part);

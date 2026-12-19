@@ -79,34 +79,41 @@ for(const book of [plan('dashboard','proof',{task:'triage'}),plan('site','horizo
   assert.deepEqual(assemble(book,patterns),pageFiles(book,patterns));
 
 // The editor may insert another step between the two or remove one.
-const example={summary:'hotel stay',media:'photo',seed:1450440933,scene:'expand',chapter:'drift',surface:'canopy'};
-const book=plan('place','threshold',example);
-const linked=book.steps.findIndex(s=>s.linked);
-const layout=library(book);
-const edit=structuredClone(book);
-edit.steps.splice(linked+1,1);
-assert.equal(assemble(edit,patterns,layout).html.split('class="tc-art"').length-1,2);
-edit.steps.splice(linked+1,0,{label:'Extra',part:'rows',pattern:'ledger',proof:privateNote});
-const split=assemble(edit,patterns,layout);
-assert(!split.html.includes('data-taste-chapter')&&!split.text.includes('Join Outside'));
-assert.equal(split.html.split('piece-').length-1,edit.steps.length-1);
-const overlap=assemble({...book,target:linked},patterns,layout);
-assert(!overlap.html.includes('data-taste-chapter')&&overlap.html.includes('data-taste-scene'));
-console.log('ok -',count,'page plans with one place for each step,',variants.size,'effects, safe notes and changed orders');
+// On the same hotel brief the wide shot needs the room, while the
+// magnifier uses the detail. Check both edits and both editor exports.
+const cases=[];
+for(const [scene,length] of [['expand',2],['loupe',3]]){
+  const example={summary:'hotel stay',media:'photo',seed:1450440933,scene,chapter:'drift',surface:'canopy'};
+  const book=plan('place','threshold',example);
+  assert.deepEqual(book.steps.filter(s=>s.linked).map(s=>s.label),['View','Outside','Room'].slice(0,length));
+  const linked=book.steps.findIndex(s=>s.linked);
+  const layout=library(book);
+  const edit=structuredClone(book);
+  edit.steps.splice(linked+1,1);
+  assert.equal(assemble(edit,patterns,layout).html.split('class="tc-art"').length-1,length===3?2:0);
+  edit.steps.splice(linked+1,0,{label:'Extra',part:'rows',pattern:'ledger',proof:privateNote});
+  const split=assemble(edit,patterns,layout);
+  assert(!split.html.includes('data-taste-chapter')&&!split.text.includes('Join Outside'));
+  assert.equal(split.html.split('piece-').length-1,edit.steps.length-1);
+  const overlap=assemble({...book,target:linked},patterns,layout);
+  assert(!overlap.html.includes('data-taste-chapter')&&overlap.html.includes('data-taste-scene'));
+  console.log('ok -',count,'page plans with one place for each step,',variants.size,'effects, safe notes and changed orders with',scene);
 
-const cwd=process.cwd();
-const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-assembly-'));
-let files;
-try{
-  process.chdir(root);
-  const {folder}=buildStory('place','threshold',example);
-  files=Object.fromEntries(['index.html','chapter-template.html','chapter.css','chapter.js','scene.css','scene.js',
-    'surface.css','body.html','body.css','sequence.txt'].map(f=>[f,readFileSync(join(folder,f),'utf8')]));
-  assert.equal(files['chapter-template.html'].split('<section>').length-1,3);
-  assert.equal(files['body.html'].split('class="tc-art"').length-1,3);
-}finally{
-  process.chdir(cwd);
-  rmSync(root,{recursive:true,force:true,maxRetries:3});
+  const cwd=process.cwd();
+  const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-assembly-'));
+  let files;
+  try{
+    process.chdir(root);
+    const {folder}=buildStory('place','threshold',example);
+    files=Object.fromEntries(['index.html','chapter-template.html','chapter.css','chapter.js','scene.css','scene.js',
+      'surface.css','body.html','body.css','sequence.txt'].map(f=>[f,readFileSync(join(folder,f),'utf8')]));
+    assert.equal(files['chapter-template.html'].split('<section>').length-1,length);
+    assert.equal(files['body.html'].split('class="tc-art"').length-1,length);
+    cases.push({files,length});
+  }finally{
+    process.chdir(cwd);
+    rmSync(root,{recursive:true,force:true,maxRetries:3});
+  }
 }
 
 const dimensions=width=>({width,height:800,mobile:width<600,deviceScaleFactor:1});
@@ -122,7 +129,7 @@ async function display(b,html,width){
 
 
 
-async function browser(b){
+async function browser(b,{files,length}){
   const before=await display(b,files['index.html'],1320);
   const zipped=await before.evaluate(async()=>{
     let archive;
@@ -150,13 +157,13 @@ async function browser(b){
     await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
     for(const reduce of [false,true]){
       await tab.call('Emulation.setEmulatedMedia',{features:reduce?[{name:'prefers-reduced-motion',value:'reduce'}]:[]});
-      const result=await tab.evaluate(async()=>{
+      const result=await tab.evaluate(async size=>{
         const chapter=document.querySelector('[data-taste-chapter]'),scene=document.querySelector('[data-taste-scene]');
-        const btn=document.querySelector('button');
+        const btn=document.querySelector('.action button');
         const wait=async()=>{for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r))};
         await Promise.all([...document.images].map(img=>img.decode()));
         await wait();
-        if(chapter.closest('.ts-flow')||!scene.closest('.work')||chapter.children.length!==3||!btn.closest('[data-taste-surface]'))return 'structure';
+        if(chapter.closest('.ts-flow')||!scene.closest('.work')||chapter.children.length!==size||!btn.closest('[data-taste-surface]'))return 'structure';
         for(const target of [scene,...chapter.children,btn,chapter,scene]){
           target.scrollIntoView({block:'center'});
           await wait();
@@ -168,10 +175,10 @@ async function browser(b){
           }
         }
         if(!chapter.hasAttribute('data-tc-mounted'))return 'script';
-        if([...document.images].filter(el=>el.clientWidth&&el.clientHeight&&el.naturalWidth).length!==4)return 'images';
+        if([...document.images].filter(el=>el.clientWidth&&el.clientHeight&&el.naturalWidth&&el.ariaHidden!=='true').length!==size+1)return 'images';
         if(matchMedia('(prefers-reduced-motion: reduce)').matches&&chapter.hasAttribute('data-tc-run'))return 'motion';
         return 'ok';
-      });
+      },length);
       assert.equal(result,'ok',width+' reduce '+reduce+' '+result);
     }
   }
@@ -181,5 +188,5 @@ async function browser(b){
 
 if(!process.argv.includes('--no-browser')){
   const b=startChrome({args:['--disable-background-networking'],startMs:33000});
-  try{await b.ready;await browser(b)}finally{await b.close()}
+  try{await b.ready;for(const sample of cases)await browser(b,sample)}finally{await b.close()}
 }
