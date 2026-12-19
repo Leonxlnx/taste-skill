@@ -1246,6 +1246,31 @@ try {
     // can still split the offer into small notes only at the other widths.
     const corners = Array.from({length:5}, (_,i) =>
       '<span style="position:absolute;left:' + (i % 2 ? 56 : 5) + '%;top:' + (40 + 10*i) + 'svh">Private</span>').join('');
+    // A real comparison can use two columns. Only flag the long, unpaired
+    // controls, and repeated introductions that send the eye across the page.
+    const lists = '<div class="pricing"><label>Monthly runs <input type="range"></label>' +
+      '<dl><dt>Plan</dt><dd>Private trial data</dd></dl></div>';
+    const headings = '<section><div class="apart"><h2>Which pages count?</h2>' +
+      '<p>Only completed pages count towards the monthly total.</p></div></section>';
+    const balancePage = '<style>.apart{display:grid;grid-template-columns:45% 45%;justify-content:space-between;align-items:center}' +
+      '.pricing{height:420px;width:62%;margin-left:auto}.pair{display:flex}.pair h2{flex:1;margin:0}</style>' +
+      '<main><section><h1>Page usage</h1></section>' + headings;
+    const one = '<section><h2>Pricing</h2>' + lists + '</section>';
+    write('balance.html', balancePage + headings + one + '</main>');
+    await run(['balance.html', '--full', '--at', '1440', '--name', 'balance'], 0);
+    const columnNotes = name => read(name).views[0].findings.filter(f => ['offset-list','split-intros'].includes(f.code));
+    const checks = columnNotes('balance');
+    assert.deepEqual(checks.map(f => f.code).sort(), ['offset-list','split-intros']);
+    assert(checks.every(f => f.level === 'review' && /^scroll \d+px$/.test(f.where)));
+    assert(!JSON.stringify(checks).includes('Private'));
+    // Keep an intentional split and a populated second column.
+    write('balanced.html', balancePage + '<section class="pair"><h2>Pricing</h2>' + lists + '</section></main>');
+    await run(['balanced.html', '--full', '--at', '1440', '--name', 'balanced'], 0);
+    assert.deepEqual(columnNotes('balanced'), []);
+    await run(['balance.html', '--full', '--at', '1440', '--kind', 'dashboard', '--name', 'app-balance'], 0);
+    assert.deepEqual(columnNotes('app-balance'), []);
+    console.log('ok - inspect empty columns and repeated splits without blocking intentional grids or apps');
+
     write('corners.html', '<main><section><h1>Choose a room</h1><p>Three double rooms</p>' +
       '<strong>Day</strong> <strong>Night</strong>' + corners + '</section></main>' +
       '<style>@media(min-width:1100px),(min-width:360px) and (max-width:680px){span{display:none}}</style>');
