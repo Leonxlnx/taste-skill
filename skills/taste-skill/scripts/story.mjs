@@ -1,27 +1,25 @@
 #!/usr/bin/env node
 /*
-  Plan a page or a task, with one optional transition. Node 22+, offline.
+  Node 22+, offline. Use style.mjs --story or pass IDs from its --json.
     node <skill>/scripts/story.mjs portfolio horizon --task built --seed 17
     node <skill>/scripts/story.mjs dashboard inline --task triage
-  Supply the kind, style ID and optional task ID from style.mjs --json.
-  Or add --story to a style.mjs draw to use the chosen task and seed.
-
-  --notes file.txt  Replace the suggested sections with 1–18 local UTF-8 lines.
-    Start with the opening. Use one short name | visible evidence per line.
-    Keep the output private. These editing notes appear in the board and sequence.txt.
+  --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
+    Stored in index.html and sequence.txt. Keep private.
+  --surface canopy|window|beam|pool|ridge|off   See surface.html.
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
+  --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
+    Supply 2–12 stills for cut, 3–12 for wall.
+  --carry  Link two sections on scroll. Automatic on some styles.
+    Try carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
-  --carry  Add a scroll path between two site sections. Automatic for a few
-    styles, e.g. sentence. See carry.html and use carry-template.html.
-  --focus 63,22  Horizontal,vertical percentages from the top left of your art.
-  --gsap  Reuse GSAP and ScrollTrigger if loaded by the host. Native fallback.
-  --seed 0–4294967295 repeats the combinations. --json for a short record.
+  --focus 63,22  x,y percentages from top left.
+  --gsap  Reuse host GSAP and ScrollTrigger or fall back to native.
+  --seed 0–4294967295 repeats. --json for paths.
 
-  Open the new .taste-skill/story/<id>/index.html locally. Edit and download
-  a fresh ZIP. Images selected in the editor are previews only.
-  Fill body.html and body.css after your opening. A dashboard has state notes
-  instead. Add your art to transition.html. Set --shift-ratio for its proportions.
-  Load transition.css and transition.js once. Keep the equivalent content outside.
-  To unmount, send a taste:detach event to the data-taste-shift element.
+  Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
+  Fill body.html and body.css after the opening. Dashboards get state notes.
+  Set art and --shift-ratio in transition.html. Load its CSS and JS once.
+  Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
 import './lib/help.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
@@ -32,12 +30,17 @@ import { fileURLToPath } from 'node:url';
 import { writeNew } from './lib/files.mjs';
 import { index } from './lib/style-catalogue.mjs';
 import { reserve } from './lib/style-folders.mjs';
-import { directions } from './direct.mjs';
+import { directions, intent } from './direct.mjs';
+import { reading } from './lib/journey.mjs';
 import { route } from './lib/story-routes.mjs';
-import { composition, patterns, pageFiles } from './lib/story-sequence.mjs';
+import { assemble } from './lib/assembly.mjs';
+import { composition, patterns } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
 import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
+import { sceneStep, sceneFiles } from './lib/scene.mjs';
+import { pairChapters, chapterFiles } from './lib/chapter.mjs';
+import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
 
 export function notes(file) {
@@ -76,39 +79,59 @@ export function plan(kind,id,options={}) {
       (parts[i]&&parts[i].part!=='finish'?parts[i].part:filler);
     return {part,label,proof};
   }):parts;
-  const steps=composition(draft,id,seed);
+  const summary=intent(options.summary??'');
+  const path=!own&&reading(kind,summary,seed,options.drawn);
+  const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));
-  const carry=options.carry??(!options.move&&kind!=='dashboard'&&
+  const scene=options.scene!==undefined&&sceneStep(kind,steps,{...options,id,task,seed,summary});
+  const carry=options.carry??(!scene&&!options.move&&kind!=='dashboard'&&
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
-  return {kind,id,task,seed,move,focus,gsap,steps,turn:row.turn,target,carry};
+  const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
+  return Object.assign(book,pairChapters(book,{...options,summary}),lightPlan(book,{...options,summary}));
 }
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
-  const body=pageFiles(book,patterns),shift=motionFiles(book,drivers);
+  const shift=motionFiles(book,drivers);
+  const pool=options.views??options.pool;
+  const layout={...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
+    ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
+  const body=assemble(book,patterns,layout);
+  Object.assign(layout,body.updated);
   const data={
+    ...layout,
     'sequence.txt':body.text,
     ...(kind!=='dashboard'&&{'body.html':body.html,'body.css':body.css}),
     'transition.html':shift.html,'transition.css':shift.css,'transition.js':shift.js,
     ...(book.carry&&{...sample,'carry.js':carryScript(book.gsap,code)}),
-    'index.html':storyboard(book)
+    'index.html':storyboard(book,layout)
   };
+  // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
+  if(book.scene&&options.stills)
+    data['scene.html']=sceneFiles(book.scene,pool,options.stills,book.seed)['scene.html'];
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
+    ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
-    cue:(kind==='dashboard'?'Check the task states.':'Adapt body.html and body.css.')+
-      (book.carry?' Move the subject into the next example. Use carry-template.html, carry.css and carry.js.':
-      ' '+moves[book.move][2]+' See transition.html.')
+    ...(book.scene&&{scene:book.scene}),
+    ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
+    cue:kind==='dashboard'?'Test the states.':
+      'Adapt body.html and body.css once. '+(book.chapter?book.thread+' ':'')+
+      (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
+      (book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
+      (book.target?'':' Add scene-template.html at the opening.'):
+      book.carry?'Use carry-template.html, carry.css and carry.js.':
+      moves[book.move][2]+' See transition.html.')
   };
 }
 
 if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url)))){
   try{
     const flags=['json','gsap','carry'];
-    const strings=['notes','focus','seed','task','move'];
+    const strings=['notes','focus','seed','task','move','scene','chapter','surface'];
     const {positionals,values}=parseArgs({
       allowPositionals:true,options:Object.fromEntries([...flags,...strings].map(k=>[k,{type:flags.includes(k)?'boolean':'string'}]))
     });

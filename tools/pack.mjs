@@ -66,6 +66,18 @@ for (const file of [
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/ink.mjs', ...['screen','source','board'].map(s => 'scripts/lib/ink-' + s + '.mjs'),
+  'scripts/lib/page-finish.mjs', 'scripts/lib/mapfold.mjs',
+  'scripts/lib/halftone.mjs',
+  'scripts/lib/planes.mjs',
+  'scripts/lib/ridge.mjs',
+  'scripts/lib/passage.mjs',
+  'scripts/lib/lathe.mjs',
+  'scripts/lib/field.mjs',
+  'scripts/lib/arc.mjs',
+  'scripts/lib/drawer.mjs',
+  'scripts/lib/album.mjs', 'scripts/lib/assembly.mjs', 'scripts/lib/transfer.mjs', 'scripts/lib/style-offer.mjs',
+  'scripts/relief.mjs', 'scripts/lib/relief-view.mjs',
+  'scripts/score.mjs', 'scripts/lib/score-read.mjs', 'scripts/lib/score-player.mjs',
   'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   ...['source', 'optics', 'motion', 'css', 'layout', 'arrival'].map(s => 'scripts/lib/light-' + s + '.mjs'),
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
@@ -86,9 +98,16 @@ for (const file of [
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   'scripts/lib/style-folders.mjs', 'scripts/lib/style-export.mjs',
   'scripts/lib/carry.mjs', 'scripts/lib/carry-route.mjs', 'scripts/lib/carry-sample.mjs',
+  'scripts/wrap.mjs', 'scripts/lib/cylinder.mjs', 'scripts/lib/shelf.mjs',
+  'scripts/lib/kinetic.mjs', 'scripts/lib/screen.mjs', 'scripts/gallery.mjs', 'scripts/lib/gallery-page.mjs', 'scripts/lib/gallery-play.mjs', 'scripts/lib/gallery-through.mjs',
   'scripts/story.mjs', 'scripts/lib/story-sequence.mjs', 'scripts/lib/story-shift.mjs',
-  'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs',
-  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
+  'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
+  'scripts/lib/pairing.mjs', 'scripts/lib/pairing-art.mjs', 'scripts/lib/pairing-style.mjs',
+  'scripts/lib/closing.mjs', 'scripts/lib/closing-art.mjs', 'scripts/lib/closing-style.mjs',
+  'scripts/lib/journey.mjs', 'scripts/lib/surface.mjs', 'scripts/lib/surface-water.mjs',
+  'scripts/lib/chapter.mjs', 'scripts/lib/chapter-art.mjs', 'scripts/lib/chapter-stage.mjs',
+  'scripts/lib/scene-plan.mjs', 'scripts/lib/picture-motion.mjs', 'scripts/lib/refraction.mjs',
+  ...['browser', 'deadline', 'files', 'help', 'look-assets', 'look-balance', 'look-flow', 'look-motion', 'look-page', 'look-report', 'look-reflow', 'look-task', 'proc', 'serve'].map(s => 'scripts/lib/' + s + '.mjs')
 ]) {
   let source = skill(file);
   if (file.endsWith('.mjs')) source = portableSource(source);

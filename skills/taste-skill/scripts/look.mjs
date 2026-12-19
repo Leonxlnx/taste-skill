@@ -2,29 +2,27 @@
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
   Trusted builds only. Node 22+, Chrome/Edge/Chromium. Serves the file's folder or --root dist
-  on 127.0.0.1:5460–5479. Page scripts can use the network. A loopback URL also works.
-  .taste-skill/look[/name]/ holds overview.jpg, story.jpg and report.json. --json prints it.
-  Views 1440, 390, 1024, 768, 320 (reduced motion and larger type). --quick takes the first two.
+  on 127.0.0.1:5460–5479. Page scripts can use the network. Accepts loopback URLs.
+  .taste-skill/look[/name]/ has overview.jpg, story.jpg and report.json (--json).
+  1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges checks CSS breakpoints. --full adds --strip, section checks and page.jpg.
-  --against path/to/report.json compares layouts across jobs. --wait 800 adds ms per view (0–5000).
-  --assets folder for sources.jpg, fonts.json, films.json. Max 24 files (4 MP4/WebM), 12 MiB each, 48 total.
-  Add --cover 1:15,10,75,90 for cover.jpg and cover.json. Image number then left,top,right,bottom in %.
+  --edges CSS breakpoints. --full adds --strip, page.jpg, rhythm, column and contrast checks.
+  --against report.json compares layouts. --wait 800 adds ms per view (0–5000).
+  --assets folder for sources.jpg, fonts.json and films.json. Up to 24 files, 4 MP4/WebM,
+  12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
 
-  Trusted offline HTML files only, no live actions or private data
+  Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
   --motion 0:1600 (up to three screens) or --motion task for one flow without reopen.
-  --task steps.json at 1440 and 390 or --at. Up to three flows, fresh contexts.
+  --task steps.json at 1440 and 390 or --at. Three flows max, fresh contexts.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
-  Up to 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
-  ["scroll","#total"] brings one target into view.
-  ["reopen"] once opens a new tab. Keeps localStorage. Resets sessionStorage.
-  ["tap","#map",20,70] and ["drag","#map",80,50,20,50] use integer percentages from top left.
-  ["type","sample"] for focused text or search fields. ["type","245.5"] for numbers.
-  Keys include Tab, Shift+Tab, Enter, Escape, Space, Home, End
-  or arrows (ArrowRight etc.). Avoid submissions, downloads, passwords and links beyond #anchors.
-  Drag sliders on touch. Tab to focus for key tests.
-  See story.jpg, task-N.jpg and motion.jpg. --strip takes scroll stills.
-  Exit 1 for breakage or a failed step, 2 for an incomplete run, 0 otherwise. No taste score.
+  Max 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
+  --full rechecks colors after see, except with --motion task.
+  ["scroll","#total"] into view. ["reopen"] once resets sessionStorage only.
+  ["tap","#map",20,70] or ["drag","#map",80,50,20,50] in whole % from top left.
+  ["type","sample"] into focused text or search, ["type","245.5"] into numbers.
+  Tab, Shift+Tab, Enter, Escape, Space, Home, End or arrows (ArrowRight etc.).
+  Drag sliders on touch. Tab to focus. Check task-N.jpg and motion.jpg.
+  Exit 1 for breakage or a failed step, 2 if incomplete, otherwise 0.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
@@ -37,6 +35,7 @@ import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
+import { checkBalance } from './lib/look-balance.mjs';
 import { reflow } from './lib/look-reflow.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
@@ -263,6 +262,12 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const opening = !!options.full && !task;
     const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion),
       opening, full: opening && shots });
+    if(opening && shots && width>=960 && options.kind!=='dashboard'){
+      for(const finding of await run(checkBalance)){
+        view.findings.push(finding);
+        view.counts[finding.code]=1;
+      }
+    }
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
@@ -279,7 +284,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
           frames.push({ width, height, step, failed, data });
           // Check changed states after capturing them. Leave a timed task alone.
           if (!failed && options.motion !== 'task') {
-            for (const f of await run(inspectPage, { width, checkpoint: true })) {
+            for (const f of await run(inspectPage, { width, checkpoint: true, full: !!options.full })) {
               if (view.findings.some(g => g.code === f.code && g.what === f.what)) continue;
               f.where = 'step ' + step + ' ' + f.where;
               view.findings.push(f);
@@ -485,6 +490,8 @@ async function run(options) {
         photos.motion = Buffer.from(jpeg, 'base64');
       }
     }
+    if (contact.page && options.kind !== 'dashboard')
+      await (await import('./lib/look-flow.mjs')).checkFlow(empty, views, contact);
     if (contact.opening) Object.assign(views[0].shape, lightPattern(Buffer.from(contact.opening, 'base64')));
     for (const view of views) {
       const samples = contact.samples.filter(f => f.width === view.width);

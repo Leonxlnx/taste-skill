@@ -1,4 +1,5 @@
 // node tests/ink.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -33,9 +34,9 @@ function safe(){
     {size:2001},{size:159},{seed:2**32},{alt:'a\nb'},{alt:'a'.repeat(501)}])
     assert.throws(()=>tools.options(entry));
   const html=inkBoard([],spec);
-  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length,1);
-  assert(html.includes('sha256-'+createHash('sha256').update(scripts[0][1]).digest('base64')));
+  const program = inlineProgram(html);
+  assert.equal(inlineProgram('<script>one\r\ntwo\rthree</script>'),'one\ntwo\nthree');
+  assert(html.includes('sha256-'+createHash('sha256').update(program).digest('base64')));
   assert.doesNotMatch(html,/<script>1<\/script>|<script src=/i);
   assert.match(html,/OPEN FONT LICENSE/i);
   const mock='data:image/png;base64,ZWZm';

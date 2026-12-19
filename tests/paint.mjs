@@ -1,4 +1,5 @@
 // node tests/paint.mjs [--no-browser]. Original, locally generated input only.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
@@ -30,7 +31,7 @@ const cli=async(name,args,status=0)=>{
 function safe(html){
   assert(!html.includes(malicious)&&!html.includes(sentinel)&&!html.includes(root));
   assert.equal(html.split('</script>').length,2);
-  const source=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source=inlineProgram(html);
   new Script(source);
   const hash=createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+hash+"'"));

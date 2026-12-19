@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 /*
-  Local, read-only exercise. Node 22+.
+  Read-only, Node 22+.
     node <skill>/scripts/direct.mjs <kind> "<summary>" [--media photo | --invent] [--json]
-  Summarize in English or German. Omit names, private text and shell syntax.
-  kind: product, software (marketing), portfolio, place, site, dashboard (the tool).
-  --media for supplied photo, film, work, model, ui, data or type.
-  --invent only without assets for an open product shape, industry-neutral software demo
-    or requested graphic study.
-  --pool 2–100 strong subjects in source order. Number from 1. Skip dashboards.
+  Public English or German facts. No names or shell syntax.
+  product | software (marketing) | portfolio | place | site | dashboard (tool)
+  --media photo|film|work|model|ui|data|type
+  --invent only without assets for open products, neutral software demos or requested studies.
+  --pool 2–100 good subjects in order from 1. Skip dashboards.
     With --invent, portfolio studies get up to three techniques.
-  --type suggests a Latin font unless media is type. Keep OFL.txt, link font.css
-    and set font-family with fallbacks for your language.
+  --type Latin face unless --media type. Link font.css, keep OFL.txt and set fallbacks.
   --series N rotates sibling projects from 1.
   --against report.json varies a 1440px look. Skip dashboards.
   --variant N tries another view. --seed 0–4294967295 repeats it across folders.
@@ -66,21 +64,21 @@ const studies = {
   ],
   software: [
     framing('Fill the top with a detail. Title low. Pull back to the full result.',
-      'Use one color.'),
+      'Extend its light.'),
     framing('Edit a central input. Show its effect out to both edges.',
-      'Use its color.'),
+      'Sample the input.'),
     framing('Carry a result across a seam. Fit type to the changed edge.',
-      'Match colors.'),
+      'Continue its surface.'),
     framing('Widen a title gap around the result. Rejoin it on phones.',
-      'Use one ink.'),
+      'Pick up its ink.'),
     framing('Run output edge to edge. Edit in place. Keep words together.',
-      'Keep its color.'),
+      'Carry its tint.'),
     framing('Run the finished work off the left. Trace a detail to its source.',
-      'Keep its paper.'),
+      'Show its grain.'),
     framing('Center the result between offer and action. Pull back for context.',
-      'Use one vivid ink.'),
+      'Let a shadow move.'),
     framing('Line samples along one edge. Open the choice across the rest.',
-      'Match its color.'),
+      'Extend the crop.'),
     {
       scene: 'Move from top left to low right. End the title where the result changes.',
       surface: 'Accent the change.',
@@ -354,24 +352,24 @@ const sources = {
     'Two thin ellipses touching off center. Try one warm and one cool reflection from the room.'
   ],
   software: [
-    'a subtitler fitting the last line to the last frame of a black and white film',
-    'a passenger chasing a delayed connection on a yellow departure board',
-    'a fabric buyer checking a cobalt swatch against a new dye lot',
-    'a guide saving a contour map with a red route before losing signal',
-    'a teacher correcting a pencilled music score in green ink',
-    'a family finding seats together in a dark auditorium',
-    'a cyclist checking battery range against a painted green route',
-    'a designer testing variable type on a street poster',
-    'a team recovering a revision from a faded blueprint',
-    'a photographer locating a negative on a contact sheet',
-    'an engineer aligning two takes by the missing beat',
-    'a broadcaster cueing a replay at a court line',
-    'a technician loading a forecast of the coastal wind',
-    'a curator matching faded letters with a transcription',
-    'a dispatcher rerouting a green crate between bays',
-    'a reader reserving the last copy of a red clothbound book',
-    'a studio showing a polished steel object from another angle',
-    'a baker scaling a bread recipe by rows of loaves'
+    'fitting subtitles to the last frame',
+    'finding a connection after a delay',
+    'checking a dye lot against a swatch',
+    'saving a trail map before losing signal',
+    'correcting a score in green pencil',
+    'finding adjacent theatre seats',
+    'checking battery range along a cycle route',
+    'testing variable type on a street poster',
+    'recovering a blueprint revision',
+    'finding a negative on a contact sheet',
+    'syncing takes at a missing beat',
+    'cueing a replay at the touchline',
+    'checking wind before setting sail',
+    'matching a transcription to faded letters',
+    'rerouting a crate between bays',
+    'reserving the last copy of a book',
+    'turning a polished steel part',
+    'scaling a recipe to fill a bread oven'
   ]
 };
 

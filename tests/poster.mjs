@@ -1,5 +1,6 @@
 // node tests/poster.mjs [--no-browser]. Use an offline browser for real glyph
 // metrics, custom cutouts, editor changes and pixel checks of exported HTML.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
@@ -30,7 +31,7 @@ const cli=async(args,status=0)=>{
 const safe=html=>{
   assert(!html.includes(root));
   assert.equal(html.split('</script>').length,2);
-  const source=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source=inlineProgram(html);
   new Script(source);
   const hash=createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+hash+"'"));

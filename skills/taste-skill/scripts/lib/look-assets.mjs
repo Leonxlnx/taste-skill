@@ -63,7 +63,7 @@ async function draw({ i, type, label }) {
   const { columns, w, h, g } = window.proof;
   const left = (i % columns) * w, top = Math.floor(i / columns) * (h + 48);
   const img = new Image();
-  const url = window.assetURL('image/' + type);
+  const url = URL.createObjectURL(window.assetBlob('image/' + type));
   img.src = url;
   let dims = 'Unreadable', ok = false;
   try {
@@ -115,7 +115,7 @@ async function drawFilm({ i, name, type }) {
   const result = { name, ok: false };
   let url;
   try {
-    url = window.assetURL('video/' + type);
+    url = URL.createObjectURL(window.assetBlob('video/' + type));
     const loaded = wait('loadeddata');
     video.src = url;
     await loaded;
@@ -199,7 +199,7 @@ async function drawFilm({ i, name, type }) {
 // decodes this format, checks the file and reports supported variation axes.
 // Blob URLs keep font bytes out of the protocol's font metadata.
 async function loadFace({ family, type }) {
-  const url = window.assetURL('font/' + type);
+  const url = URL.createObjectURL(window.assetBlob('font/' + type));
   try {
     const face = new FontFace(family, 'url("' + url + '")');
     document.fonts.add(face);
@@ -316,7 +316,7 @@ async function proofFonts(tab, browser, fonts, out, select) {
 // in the original, in percent. Compare centered cover with CSS that keeps it in
 // frame. If no offset works, reduce one frame dimension and show the free space.
 async function studyCover({ name, type, keep, sizes }) {
-  const img = new Image(), url = window.assetURL('image/' + type);
+  const img = new Image(), url = URL.createObjectURL(window.assetBlob('image/' + type));
   img.src = url;
   try { await img.decode(); } finally { URL.revokeObjectURL(url); }
   const iw = img.naturalWidth, ih = img.naturalHeight;
@@ -478,9 +478,9 @@ export async function proofAssets(tab, { images, films, fonts, omitted, cover },
     input.type = 'file';
     input.hidden = true;
     document.body.append(input);
-    window.assetURL = type => {
+    window.assetBlob = type => {
       const file = input.files[0];
-      return URL.createObjectURL(file.slice(0, file.size, type));
+      return file.slice(0, file.size, type);
     };
   });
   const { root } = await tab.call('DOM.getDocument', { depth: 0 });

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Real starter shell, CSS and browser checks. The gate flow test supplies an isolated
 // browser report separately so an unrelated fixture-copy finding cannot mask drift.
+import { withoutComments } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -70,7 +71,7 @@ function fixture(bad) {
   if (!bad) for (const i of [2,6]) parts[i]=parts[i].replace('class="section ','class="section ground-surface ');
   // Keep the timer in the single own section on the bad page.
   if (bad) parts[3] = parts[3].replace('</section>','<div data-auto-advance></div></section>');
-  const html = starter.replace(/<!--[\s\S]*?-->/g,'').replace(/<html[^>]*>/i,'<html lang="en" data-type="place" data-density="regular">').replace(/<head>[\s\S]*?<\/head>/i,head).replace(/<body[^>]*>[\s\S]*?<\/body>/i,'<body><header><aside class="service-notice" data-source="brief">Saturday opening changes.'+(bad?'':'<button type="button" data-dismiss-notice>Dismiss notice</button>')+'</aside></header><main>'+hero+parts.join('')+'</main><footer><nav aria-label="Footer"><div><h3>Visit</h3><a href="#a">Hours</a>'+ (bad?'':'<a href="#b">Rates</a><a href="#c">Directions</a>')+'</div><div><h3>Workshop</h3><a href="#d">Hours</a><a href="#e">Enquiries</a><a href="#f">Rates</a></div></nav></footer><script>'+tabScript+';const [first,second]=document.querySelectorAll("[role=tab]");second.click();if(document.getElementById("mill").hidden || !document.getElementById("weir").hidden)console.error("Room tab failed");first.click();document.getElementById("observed").textContent="16";document.querySelector(".gone").style.opacity=1</script></body>').replace('document.querySelector(".gone").style.opacity=1','document.querySelector(".gone")?.style.setProperty("opacity","1")');
+  const html = withoutComments(starter).replace(/<html[^>]*>/i,'<html lang="en" data-type="place" data-density="regular">').replace(/<head>[\s\S]*?<\/head>/i,head).replace(/<body[^>]*>[\s\S]*?<\/body>/i,'<body><header><aside class="service-notice" data-source="brief">Saturday opening changes.'+(bad?'':'<button type="button" data-dismiss-notice>Dismiss notice</button>')+'</aside></header><main>'+hero+parts.join('')+'</main><footer><nav aria-label="Footer"><div><h3>Visit</h3><a href="#a">Hours</a>'+ (bad?'':'<a href="#b">Rates</a><a href="#c">Directions</a>')+'</div><div><h3>Workshop</h3><a href="#d">Hours</a><a href="#e">Enquiries</a><a href="#f">Rates</a></div></nav></footer><script>'+tabScript+';const [first,second]=document.querySelectorAll("[role=tab]");second.click();if(document.getElementById("mill").hidden || !document.getElementById("weir").hidden)console.error("Room tab failed");first.click();document.getElementById("observed").textContent="16";document.querySelector(".gone").style.opacity=1</script></body>').replace('document.querySelector(".gone").style.opacity=1','document.querySelector(".gone")?.style.setProperty("opacity","1")');
   fs.writeFileSync(file,html);
   return file;
 }

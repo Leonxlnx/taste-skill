@@ -226,7 +226,7 @@ function bench(original,initial,inkScreen,inkSource,isStill,preview,bundle){
 
 export function inkBoard(images,spec){
   const encode=item=>JSON.stringify(item).replaceAll('<','\\u003c');
-  const js='('+bench+')('+[encode(images),encode(spec),inkScreen,inkSource,isStill,preview,bundle].join(',')+');';
+  const js=('('+bench+')('+[encode(images),encode(spec),inkScreen,inkSource,isStill,preview,bundle].join(',')+');').replace(/\r\n?/g,'\n');
   const hash=createHash('sha256').update(js).digest('base64');
   const {font,notice}=castFonts([1])[1];
   const hex=(k,label)=>`<div class="hex"><label for="${k}">${label}</label>
@@ -246,7 +246,8 @@ ${inkSource().styles}
 :root{font:1rem/1.3 Bench,system-ui,sans-serif;--ui:#151617;--quiet:#56575a;--edge:#d0d0ce;--accent:#1845dc;--white:#fff;--gap:clamp(1rem,2.4vw,2.6rem)}
 *{box-sizing:border-box}
 body,h1,p,fieldset{margin:0}
-body{container:editor / inline-size;background:var(--white);color:var(--ui);overflow-wrap:anywhere;--ts-ink-a:#193da0;--ts-ink-b:#ff4c34;--ts-stock:#fffbef}
+body,header,main{background:var(--white);color:var(--ui)}
+body{container:editor / inline-size;overflow-wrap:anywhere;--ts-ink-a:#193da0;--ts-ink-b:#ff4c34;--ts-stock:#fffbef}
 button,input{font:inherit;color:inherit;max-width:100%;margin:0;min-width:0;accent-color:var(--accent)}
 button,.file{display:inline-flex;align-items:center;justify-content:center;gap:.56em;padding:.6em 1em;min-height:2.9rem;font-weight:595;cursor:pointer;background:var(--white);border:1px solid var(--edge);border-radius:.5rem;line-height:1.15}
 button:disabled,fieldset:disabled,.file:has(:disabled){opacity:.5;cursor:default}
@@ -364,7 +365,7 @@ pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
 <main>
 <div id="stage" class="empty">
  <div id="well">
-   <p id="blank">Choose one picture to split it into two inks. You can also load a pair of greyscale plates.</p>
+   <p id="blank">Choose one picture to split into two inks, or two grayscale plates.</p>
    <div id="proof" role="img" aria-label="Ink preview" class="ts-ink" hidden><span></span><span></span></div>
  </div>
  <div class="nav">
@@ -395,7 +396,7 @@ ${hex('first','Ink A')}${hex('second','Ink B')}${hex('paper','Paper')}
 <button id="reset">Reset settings</button>
 <details><summary>Font license</summary><pre>${notice.replaceAll('&','&amp;').replaceAll('<','&lt;')}</pre></details>
 </div>
-<p>This is a web preview. Check a printed proof for accurate color.</p>
+<p>Check colors on a printed proof.</p>
 </aside>
 </main>
 <script>${js}</script>

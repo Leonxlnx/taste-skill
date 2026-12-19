@@ -1,6 +1,7 @@
 // lib/story-motion.mjs: the page's motion against its story (references/story.md, The turn). The gate imports it from
 // lib/ (a copied skill carries lib/ whole); scripts/story-motion.mjs is its command line. A skill without the manifest
 // or stories.json reads them as empty and WARNs nothing it cannot know.
+import { withoutTemplates } from './source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +18,7 @@ function bigKits() {
 
 // the big moments a page holds: every distinct scene (data-big-scene) and every section built from a big kit section
 export function bigMoments(html, kits = bigKits()) {
-  const src = String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<template\b[\s\S]*?<\/template>/gi, '');
+  const src = withoutTemplates(html);
   const out = [];
   for (const m of src.matchAll(/<[a-z][\w-]*\b[^>]*\sdata-big-scene\s*=\s*["']([^"']+)["'][^>]*>/gi)) out.push({ kind: 'scene', id: m[1] });
   for (const m of src.matchAll(/<section\b[^>]*\sdata-pattern\s*=\s*["']([^"']+)["'][^>]*>/gi)) if (kits.has(m[1])) out.push({ kind: 'kit', id: m[1] });

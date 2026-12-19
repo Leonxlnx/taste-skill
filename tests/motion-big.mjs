@@ -11,6 +11,7 @@
 //   node tests/motion-big.mjs [--no-browser] [--scenes] [--r10 <folder of r10 pages>]
 //   (scratch in $TASTE_SKILL_TMP when set; one headless Chrome at a time, WebGL on the CPU)
 process.env.TASTE_SKILL_PLAN ||= 'verbose';   // (clean-1 item 4: the plan prints the short form by default; these checks read the long one)
+import { callPage } from '../skills/taste-skill/scripts/lib/page-call.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -225,7 +226,11 @@ async function measure(files) {
       await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
       await S('Page.navigate', { url: srv.url(path.join(SKILL, file)) });
       for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await tab.eval('document.readyState === "complete"')) break; }
-      if (entry.css) await tab.eval(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(entry.css)}; document.head.appendChild(s); })()`);
+      if (entry.css) await callPage(S, css => {
+        const s = document.createElement('style');
+        s.textContent = css;
+        document.head.appendChild(s);
+      }, entry.css);
       await new Promise((r) => setTimeout(r, 1500));
       const m = await bigMoments(tab, { max: 4 });
       out.set(key, [...m.stages].sort((x, y) => y.share - x.share)[0] || null);

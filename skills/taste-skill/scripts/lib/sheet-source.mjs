@@ -7,8 +7,8 @@ import { writeNew } from './files.mjs';
 import { board } from './sheet-board.mjs';
 
 export function sheet({title,words,image,embed}) {
-  if(!title&&!words)throw Error('Use --sheet with --title or --words.');
-  if(image&&!embed)throw Error('Add --embed to include private photos in --sheet or leave out --image.');
+  if(!title&&!words)throw Error('--sheet needs --title or --words.');
+  if(image&&!embed)throw Error('Use --embed with --image and --sheet. Keep private.');
   const rows=[];
   async function take(tab,data,css){
     if(!rows.length)await tab.call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,mobile:false,deviceScaleFactor:1});
@@ -16,49 +16,48 @@ export function sheet({title,words,image,embed}) {
       const frame=document.createElement('iframe');
       frame.style.cssText='display:block;border:0;position:fixed;top:0;left:0;background:white';
       document.body.replaceChildren(frame);
-      const proof=await globalThis.makeProof(data,frame);
-      proof.change.textContent=css;
-      globalThis.proof=proof;
+      globalThis.proof=await globalThis.makeProof(data,frame);
+      globalThis.proof.change.textContent=css;
     },{data,css});
     async function view(width,height){
       const size=await tab.evaluate(async ([w,h])=>{
         const {review,root}=globalThis.proof;
         review(w,h,true);
-        const doc=root.ownerDocument;
+        const {fonts,images}=root.ownerDocument;
         // Let responsive sources change before asking the image to decode.
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-        await doc.fonts.ready;
-        await Promise.all([...doc.images].map(img=>img.decode()));
+        await fonts.ready;
+        await Promise.all(Array.from(images,img=>img.decode()));
         const report=review(w,h,true);
         const height=Math.ceil(root.getBoundingClientRect().height);
         return {height:Math.min(height,h),size:Math.round(report.size),check:report.broken||!!report.around.length};
       },[width,height]);
       const clip={x:0,y:0,width,height:size.height,scale:1};
       const {data:bytes}=await tab.call('Page.captureScreenshot',{format:'webp',quality:94,fromSurface:true,clip});
-      return {...size,width,limit:height,src:'data:image/webp;base64,'+bytes};
+      return {...size,width,src:'data:image/webp;base64,'+bytes};
     }
-    const wide=await view(1440,900);
-    const phone=await view(390,844);
+    rows.push({wide:await view(1440,900),phone:await view(390,844)});
     await tab.evaluate(()=>{globalThis.proof.frame.remove();delete globalThis.proof});
-    rows.push({wide,phone});
   }
   async function save(tab,picks) {
-    for(const [i,p]of picks.entries()){
-      const match=/^\.taste-skill\/start\/([a-z0-9-]+)$/.exec(p.start.folder);
-      if(!match)throw Error('Check the opening folder.');
+    function slug(item){
+      const path=/^\.taste-skill\/(?:start|story)\/([a-z0-9-]+)$/.exec(item.folder);
+      if(!path)throw Error('Check the output folder.');
+      return path[1];
+    }
+    for(const [i,p] of picks.entries()){
       const label=[p.id,p.position].filter(Boolean).join(' ').replaceAll('-',' ');
-      const face=p.type?.display||p.type;
       Object.assign(rows[i],{
         letter:'ABCDEFGH'[i],label:label[0].toUpperCase()+label.slice(1),
-        family:face?.family||'System',href:'../'+match[1]+'/proof.html'
+        family:(p.type?.display||p.type)?.family||'System',href:'../'+slug(p.start)+'/proof.html',
+        scene:p.story?.scene&&'../../story/'+slug(p.story)+'/scene.html'
       });
     }
     const jpeg=await tab.evaluate(contact,rows);
-    if(!jpeg.startsWith('data:image/jpeg;base64,'))throw Error('Could not render the comparison.');
-    const html=board(rows);
+    if(!jpeg.startsWith('data:image/jpeg;base64,'))throw Error('Check JPEG support.');
     const path=reserve(join('.taste-skill','start','sheet'));
-    writeNew(join(path,'index.html'),html);
-    writeNew(join(path,'sheet.jpg'),Buffer.from(jpeg.slice(jpeg.indexOf(',')+1),'base64'));
+    writeNew(join(path,'index.html'),board(rows));
+    writeNew(join(path,'sheet.jpg'),Buffer.from(jpeg.split(',')[1],'base64'));
     const folder=path.replaceAll('\\','/');
     picks[0].start.cue+=' Compare '+folder+'/index.html or sheet.jpg. Keep private.';
     return {folder};

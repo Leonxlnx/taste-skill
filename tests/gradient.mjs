@@ -1,5 +1,6 @@
 // node tests/gradient.mjs [--no-browser]. Verify the pixels we ship, including
 // the edge of every reserved rectangle, independently of the editor display.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { crc32, inflateSync } from 'node:zlib';
@@ -264,7 +265,7 @@ try {
   assert.deepEqual(report,JSON.parse(get('gradient.json')));
   decode('wide',report);decode('phone',report);
   const html=get('index.html').toString('utf8');
-  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const script=inlineProgram(html);
   new Script(script);
   assert(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
   assert.equal(get('surface.css').toString('utf8'),surfaceCSS(settings));

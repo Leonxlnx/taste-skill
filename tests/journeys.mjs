@@ -1,0 +1,184 @@
+// English and German inputs in their trade. Keep the buyer's decision
+// independent of the chosen visual direction.
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runCheck } from './run-check.mjs';
+import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { subject, reading } from '../skills/taste-skill/scripts/lib/journey.mjs';
+import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
+
+const examples=[
+  ['product','Sell a photobook, compare two covers and order copies','edition','cinema'],
+  ['site','Bildband, Doppelseiten ansehen und bestellen','edition','horizon'],
+  ['software','Search through articles and manuals, copy an answer','lookup','instrument'],
+  ['software','Dokumente durchsuchen und die Antwort kopieren','lookup','instrument'],
+  ["product","Small olive oil maker, four harvests, sizes and checkout","taste","feature"],
+  ["product","Winery, compare wines and send to the basket","taste","horizon"],
+  ["product","Coffee beans, single origin, online shop","taste","horizon"],
+  ["product","Kaffee aus der Rösterei, Mahlgrad und Menge wählen","taste","horizon"],
+  ["product","Schokolade und Honig bestellen","taste","horizon"],
+  ["product","Sparkling beverages by case, share ingredients","taste","horizon"],
+  ["place","Cinema, tickets and screening times","programme","proofs"],
+  ["place","Theatre, choose seats and buy tickets","programme","horizon"],
+  ["site","Kinoprogramm und Sitzplätze, Filme diese Woche","programme","horizon"],
+  ["site","Live music, five performances, ticket sales","programme","horizon"],
+  ["place","Hiking, compare day hikes, three guided departures","journey","sightline"],
+  ["place","Guided tours on foot, weekly dates, sell tickets","journey","horizon"],
+  ["site","Wanderungen und Radreisen buchen","journey","horizon"],
+  ["place","Lake hotel, rooms and booking with rates","room","threshold"],
+  ["site","Pension und Ferienzimmer, Übernachtungen anfragen","room","horizon"],
+  ["place","Guesthouse on a lake with walking trails, book rooms","room","horizon"],
+  ["place","Bakery with a café, see menu and opening times","table","horizon"],
+  ["site","Restaurant am Markt mit Speisekarte und Tischreservierung","table","horizon"],
+  ["place","Barber shop, prices, book your haircut","slot","horizon"],
+  ["site","Friseur, freie Termine buchen","slot","horizon"],
+  ["site","Bike repair shop, visit and request a slot","slot","horizon"],
+  ["software","Web data API, developers extract fields and JSON","exchange","instrument"],
+  ["software","Schnittstelle für Lieferdaten, Anfragen testen","exchange","instrument"],
+  ["software","Event API for developers with typed payloads","exchange","instrument"]
+];
+const other=[
+  ['product','Design your own personalised photo album. Order copies'],
+  ['software','Search for a flight'],
+  ['place','Book a reading at the book shop'],
+  ['portfolio','Photobook edition and order of works'],
+  ["product","Coffee grinder for espresso beans"],
+  ["product","Pour over coffee maker with glass cups"],
+  ["product","Olive oil dispenser"],
+  ["product","Wine glasses, set of four"],
+  ["product","Espresso machine for a coffee bar"],
+  ["product","Tea cups for home use"],
+  ["product","Kaffeemaschine und Tassen in zwei Farben"],
+  ["product","Cookbook for baking with honey"],
+  ["product","Print shop, paper and coffee table books"],
+  ["place","Gallery exhibit of film posters"],
+  ["place","Production studio for cinema hire"],
+  ["place","Hotel conference rooms for hire"],
+  ["place","Barbering lessons and training"],
+  ["site","Restaurant reviews magazine"],
+  ["site","Bakery directory and listing reviews"],
+  ["place","Camping and hiking equipment retail"],
+  ["place","A hotel lounge with a view"],
+  ["portfolio","Barbershop and casino photography, book a shoot"],
+  ["dashboard","Booking calendar for a theatre with tickets"],
+  ["software","Analytics dashboard reports API usage"],
+  ["software","Billing software, tiers and pricing"],
+  ["portfolio","Restaurant and hotel stills, book commissions"]
+];
+for(const [kind,text] of other)assert.equal(subject(kind,text),undefined,text);
+for(const [kind,text,key] of examples)assert.equal(subject(kind,text),key,text);
+const endings={edition:'Order',lookup:'Workspace',taste:'Bag',room:'Arrival',journey:'Departure',programme:'Visit',exchange:'Start',table:'Visit',slot:'Visit'};
+// The camera can take a separate subject, but it must leave the right
+// material for the reader. A pair of convenient neighbours is not enough.
+const evidence={
+  room:['View/Outside','Room/Difference'],
+  taste:['Serving/Flavour','Source/Method'],
+  programme:['Highlight/Moment','Venue/Access'],
+  journey:['Day out/Terrain'],
+  slot:['Example/Work','Work/People'],
+  table:['Dish/Kitchen','Room/Service'],
+  exchange:['Example/Use'],
+  lookup:['Record/Passage'],
+  edition:['Spread/Page']
+};
+const variants=new Map(),seen=new Map();
+for(const [kind,summary,key,id] of examples){
+  const endingsSeen=new Set(),drawn=new Set();
+  for(let i=0;i<3;i++)endingsSeen.add(reading(kind,summary,92,drawn).steps.map(s=>s.label).join('/'));
+  assert.equal(endingsSeen.size,3,summary);
+  for(let seed=0;seed<32;seed++){
+    const options={summary,seed,...(kind==='software'?{media:'ui'}:{pool:5,media:'photo',scene:'auto'})};
+    const book=plan(kind,id,options),steps=book.steps;
+    assert.deepEqual(book,plan(kind,id,options));
+    assert.equal(steps.length,8);
+    assert.equal(steps.at(-1).label,endings[key],summary);
+    assert.equal(steps.at(-1).part,'finish');
+    assert.equal(steps[0].part,'open');
+    assert.equal(new Set(steps.map(s=>s.label)).size,8);
+    for(const s of steps.slice(1))assert.equal(patterns[s.pattern][0],s.part);
+    assert(book.chapter,summary+' at '+seed);
+    if(book.scene)assert(!steps[book.target].linked);
+    for(const s of steps.filter(p=>p.linked))assert(!['rows','work','finish'].includes(s.part));
+    const linked=steps.filter(s=>s.linked).map(s=>s.label).join('/');
+    const pair=evidence[key].find(value=>linked.includes(value));
+    assert(pair,summary+' at '+seed+' linked '+linked);
+    if(!seen.has(key))seen.set(key,new Set());
+    seen.get(key).add(pair);
+    const {text}=pageFiles(book,patterns);
+    assert(!text.includes(summary));
+    if(!variants.has(key))variants.set(key,new Set());
+    variants.get(key).add(steps.map(s=>s.label).join('/'));
+  }
+}
+assert.equal(variants.size,9);
+for(const [key,pairs] of seen)assert.deepEqual(pairs,new Set(evidence[key]),key);
+for(const orders of variants.values())assert.equal(orders.size,3);
+
+for(const [kind,id,summary,style,start,end] of [
+  ['product','cinema','Photobook in two covers, look through spreads, order a copy','album','Spread','Page'],
+  ['software','viewport','Search product help articles, extract a passage','drawer','Record','Passage']
+]){
+  let count=0;
+  for(let seed=0;seed<256;seed++){
+    const options={summary,seed,...(kind==='software'?{media:'ui'}:{pool:6,media:'work',scene:'auto'})};
+    const b=plan(kind,id,options);
+    assert.notEqual(b.scene,'fold');
+    if(style==='album'){
+      assert.equal(plan(kind,id,{...options,summary:summary+', turn the pages'}).chapter,'album');
+      assert.equal(plan(kind,id,{...options,summary:summary+', no page turns'}).chapter,b.chapter);
+    }
+    assert.deepEqual(b.steps.filter(s=>s.linked).map(s=>s.label),[start,end]);
+    if(b.chapter===style)count++;
+    const custom=plan(kind,id,{...options,chapter:style});
+    assert.deepEqual(custom.steps.filter(s=>s.linked).map(s=>s.label),[start,end]);
+    assert(!plan(kind,id,{...options,chapter:'off'}).chapter);
+    const drawn=new Set();
+    const group=Array.from({length:3},()=>plan(kind,id,{...options,drawn}).chapter);
+    assert.equal(new Set(group).size,3);
+  }
+  assert(count>128&&count<218,style+' matches '+count);
+}
+const closing=new Set();
+for(let seed=0;seed<100;seed++)closing.add(reading('software','API for developers',seed).steps.at(-1).proof);
+assert.equal(closing.size,3);
+
+// A negative clause must not supply a topic or spill words into the files.
+const base={seed:79,task:'built'};
+assert.deepEqual(plan('portfolio','horizon',base),plan('portfolio','horizon',{...base,summary:'Café posters, no pool or garden'}));
+for(const [kind,id,summary] of [['place','horizon','Venue, no cinema, no projection'],['product','feature','Carafe, without wine or olive oil'],['software','instrument','App, no API or JSON']]){
+  assert.deepEqual(plan(kind,id,{seed:82,summary}),plan(kind,id,{seed:82}));
+}
+assert.equal(plan('place','horizon',{seed:1,summary:'Hotel bookings. No water, no music and no garden.',surface:'auto'}).surface,'window');
+assert.equal(plan('place','horizon',{seed:1,summary:'Climbing wall. No water, window or hotel.',surface:'auto'}).surface,undefined);
+const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-journeys-'));
+try{
+  const path=join(temp,'edit.txt');
+  writeFileSync(path,'Site | Owner defines the opening\nStep | Owner chooses the step\nEnd | Owner defines the last screen\n');
+  const custom=plan('place','horizon',{notes:path,seed:1,summary:'cinema tickets'});
+  assert.deepEqual(custom.steps.map(p=>p.label),['Site','Step','End']);
+  const script=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
+  for (const [kind,id,summary,label] of [
+    ['product','feature','olive oil shop, taste, pick a size','Flavour'],
+    ['product','cinema','Two photobook covers, order copies','Spread'],
+    ['software','viewport','Search documents and help articles','Passage'],
+    ['place','horizon','concert hall tickets and seats','Times'],
+    ['software','instrument','API for developers, JSON response','Example']
+  ]){
+    const args=[script,kind,summary+', SampleWording912','--media',kind==='software'?'ui':'photo','--from',id,'--seed','813','--story','--json'];
+    const r=await runCheck(args,temp,20000);
+    assert.equal(r.status,0,r.stderr);
+    const json=JSON.parse(r.stdout);
+    const {folder,through}=json.picks[0].story;
+    assert(through&&printStyles(json).includes(through));
+    for(const name of ['sequence.txt','index.html','body.html']){
+      const s=readFileSync(join(temp,folder,name),'utf8');
+      if(name==='sequence.txt')assert(s.includes(label)&&s.includes(through));
+      assert(!s.includes('SampleWording912'));
+    }
+  }
+}finally{rmSync(temp,{recursive:true,force:true})}
+console.log('ok -',examples.length*32,'seeded native paths,',other.length,'adjacent subjects, negatives, explicit notes and private inputs');

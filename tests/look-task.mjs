@@ -224,7 +224,14 @@ try {
       ['task 1 step 2 p:nth-of-type(1) > a:nth-of-type(1)']);
     assert(tinted.findings.some(f => f.code === 'overflow' && f.where.startsWith('task 2 step 2 ')));
     assert.doesNotMatch(themeResult.stdout, /secretExample|Unpublished author/);
-    console.log('ok - changed states catch new contrast and overflow issues at the first visible checkpoint');
+    // A choice above the fold can also recolor copy in a distant section.
+    // Keep the regular quick check scoped to the current viewport.
+    const allColors = await test(['tint.html','--at','320','--full',...color,'--json'], 0);
+    const allIssues = JSON.parse(allColors.stdout).views[0].findings;
+    assert.deepEqual(allIssues.filter(f => f.code === 'contrast').map(f => f.where),
+      ['step 2 p:nth-of-type(1) > a:nth-of-type(1)', 'step 2 footer:nth-of-type(1) > p:nth-of-type(1)']);
+    assert.doesNotMatch(allColors.stdout, /secretExample|Unpublished author|Offscreen/);
+    console.log('ok - checkpoints catch changed colors, including lower sections with --full, and new overflow');
 
     const later = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<button id="first">Start</button><div style="height:130vh"></div>' +

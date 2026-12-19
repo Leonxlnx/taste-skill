@@ -4,13 +4,16 @@ import './help.mjs';
 import { createHash } from 'node:crypto';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
+import { pageFinish } from './page-finish.mjs';
+import { assemble } from './assembly.mjs';
 import { patterns, pageFiles } from './story-sequence.mjs';
 import { carryScript, code } from './carry.mjs';
 import { sample } from './carry-sample.mjs';
 import { bundle } from './style-export.mjs';
 
-function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
+function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
   const snapshot=document.documentElement.cloneNode(true);
+  if(layout?.['surface.png'])layout['surface.png']=Uint8Array.from(atob(layout['surface.png']),c=>c.charCodeAt(0));
   const el=id=>document.getElementById(id);
   const make=(tag,cls,text)=>{
     const node=document.createElement(tag);
@@ -411,10 +414,11 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
       el('point').focus();
       return;
     }
-    const body=pageFiles(book,patterns);
+    const body=assemble(book,patterns,layout);
     const shift=motionFiles(book,drivers,poses);
     snapshot.querySelector('#project').textContent=JSON.stringify(book).replaceAll('<','\\u003c');
     const blob=bundle({
+      ...layout,
       'index.html':'<!doctype html>\n'+snapshot.outerHTML,
       'sequence.txt':body.text,
       ...(!dash&&{'body.html':body.html,'body.css':body.css}),
@@ -437,7 +441,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
 
 const sheet=`
 
-:root{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root,header,main,noscript{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}
 body,h1,h2,p,ol,figure{margin:0}
 [hidden]{display:none!important}
@@ -531,7 +535,8 @@ ol{list-style:none;padding:0;margin-block:16px}
 @media(max-width:375px){.brand svg{display:none}header{padding-inline:11px}h1{font-size:19px}#download{padding-inline:10px}.edit{padding-inline:8px}.edit .tools{gap:5px}}
 `;
 
-export function storyboard(book){
+export function storyboard(book,layout){
+  if(Buffer.isBuffer(layout?.['surface.png']))layout={...layout,'surface.png':layout['surface.png'].toString('base64')};
   const desk=book.kind==='dashboard';
   const picture=key=>'data:image/svg+xml;base64,'+Buffer.from(coast(key)).toString('base64');
   const art=Object.fromEntries(['day','night','base','beam'].map(k=>[k,picture(k)]));
@@ -539,9 +544,9 @@ export function storyboard(book){
   const options=Object.entries(moves).map(([id,[label]])=>'<option value="'+id+'">'+label+'</option>').join('');
   const functions=Object.entries(poses).map(([id,fn])=>id+':'+String(fn)).join(',\n');
   const start=[
-    "'use strict';",bundle,position,pageFiles,motionFiles,carryScript,editor,
+    "'use strict';",bundle,position,pageFinish,pageFiles,assemble,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
-    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,extra:book.carry?{code,sample}:null})+'});'
+    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
   const hash=createHash('sha256').update(start).digest('base64');
 
@@ -562,7 +567,8 @@ export function storyboard(book){
 <span>${book.kind[0].toUpperCase()+book.kind.slice(1)} · ${book.id}</span>
 </div>
 <p role="status" id="status"></p>
-${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
+${book.scene?'<a href="scene.html" style="color:var(--active)">Try the '+book.scene+' layout</a>':
+book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
 <button id="download" title="Save the edited storyboard, notes and code">Download ZIP</button>
 </header>
 <noscript>Open sequence.txt and the transition files in this folder. Enable JavaScript here for the editor.</noscript>
@@ -613,12 +619,14 @@ ${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll pa
 <p id="notice" class="muted"></p>
 <details class="extras">
 <summary>Use the files</summary>
-<p>Edit the sequence. Replace guesses with things you can actually show. Click Download ZIP to keep a copy of your work. Open its index.html to edit again.</p>
-<p>Select a PNG, JPEG or WebP under 12 MiB. For two layers, select both files together. The first is underneath. Use equal proportions. The pictures stay in memory while this page is open.</p>
-<p>${desk?'Keep the task in the same workspace. Use these states to test what happens.':'Place body.html after your opening. Fill the marked areas with real content. Customize body.css and remove unused slots.'}</p>
-<p>Put your own art in transition.html and check the ratio in transition.css. Include transition.js once. ${desk?'Switch data-state between before and after when the edit takes effect.':'Keep the section in normal page flow with enough room to scroll before and after it.'} Keep meaningful text and controls outside the moving layers. Test the still view and reduced motion.</p>
+<p>Use facts you can show. Download ZIP saves your edits. Reopen index.html to continue.</p>
+<p>Try a PNG, JPEG or WebP under 12 MiB. For layers, select both at the same ratio, bottom first. The ZIP omits your images.</p>
+${book.surface?'<a href="surface.html" style="color:var(--active)">Preview the light</a> ':''}
+${book.chapter?'<a href="chapter.html" style="color:var(--active)">Preview the '+book.chapter+' chapter</a>':''}
+<p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
+<p>Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.</p>
 <label class="check"><input id="gsap" type="checkbox"> Use GSAP${desk?'':' and ScrollTrigger'} when available</label>
-<p>No library is included. The code can run on its own.</p>
+<p>Works without a library.</p>
 </details>
 </div>
 </article>

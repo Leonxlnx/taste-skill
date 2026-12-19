@@ -127,7 +127,7 @@ export async function sheet(frames) {
       const scale = Math.min((phone ? 225 : 516) / width, 1640 / (y + height));
       const w = Math.round(width * scale);
       for (const [f, top, trim] of cuts) f.cut = { top, trim, left, w, scale };
-      strips.push({ left, width });
+      strips.push({ left, width, w, top: gap + label, depth: Math.ceil((y + height) * scale), scale });
       left += w + gap;
       depth = Math.max(depth, Math.ceil((y + height) * scale));
     }
@@ -197,7 +197,7 @@ export async function sheet(frames) {
       g.fillText(frame.width + 'px     ' + caption, x, row.top + 16);
     }
   }
-  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples, opening, page: depth ? page.toDataURL('image/jpeg', 0.9).split(',')[1] : null };
+  return { jpeg: canvas.toDataURL('image/jpeg', 0.9).split(',')[1], samples, opening, strips, page: depth ? page.toDataURL('image/jpeg', 0.9).split(',')[1] : null };
 }
 
 const alike = (a, b, delta, min = 4) => Array.isArray(a) && Array.isArray(b) &&
@@ -436,19 +436,19 @@ export function summarize(report, out) {
       const t = v.tasks ? v.tasks[i] : v.task;
       return t ? [v.width + 'px ' + t.completed + '/' + t.steps] : [];
     });
-    return 'Task ' + (i + 1) + ' — ' + counts.join(', ') + '. Review ' + file + '.';
+    return 'Task ' + (i + 1) + ' · ' + counts.join(', ') + '. Review ' + file + '.';
   });
   const first = report.overview || report.views[0]?.image || 'story.jpg';
   const story = report.views.some(v => v.frames?.length > 1) && !report.taskSheets?.includes('story.jpg');
   const message = [
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
       's. Open ' + out.replaceAll('\\', '/') + '/' + first + (story && first !== 'story.jpg' ? ' and story.jpg.' : '.'),
-    report.page && 'Open page.jpg for the scroll layout. Check repeated splits and controls.',
+    report.page && 'Open page.jpg. Cover the hero and check the rest.',
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
       'Watch ' + m.file + ' (' + (m.range === 'task' ? 'task' : m.start + ' to ' + m.end + 'px') + '). Timed samples in ' + report.motionSheet + '.'),
-    ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' — ' + f.what),
-    lines.length > 8 && 'Also in report.json — ' + lines.slice(8).map(f => f.code).join(', ') + '.',
+    ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' · ' + f.what),
+    lines.length > 8 && 'Also in report.json · ' + lines.slice(8).map(f => f.code).join(', ') + '.',
     report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',
     !lines.length && !tasks.length && !report.similarity?.inspect && 'No findings in these samples. Inspect the work and try the main action.'
   ].filter(Boolean).join('\n');

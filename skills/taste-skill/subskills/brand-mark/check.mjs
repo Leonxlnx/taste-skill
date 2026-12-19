@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // node check.mjs <page-folder>: checks both SVGs, single paint in the master, local references, the favicon link and the linked marks in nav and footer (no folder: the example).
 import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { withoutComments } from '../../scripts/lib/source-markup.mjs';
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +52,7 @@ const inks = new Set([...mark.matchAll(/(?:\s(?:fill|stroke)\s*=\s*["']([^"']+)|
   .map(match => (match[1] || match[2]).trim().toLowerCase()).filter(value => value !== 'none'));
 if (inks.size > 1) problems.push('mark.svg uses more than one paint');
 if (!/<link\b[^>]*\brel=["']icon["'][^>]*>/i.test(page)) problems.push('Link the favicon in the page head');
-const markup = page.replace(/<!--[\s\S]*?-->/g, '');
+const markup = withoutComments(page);
 const nav = markup.match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || markup.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/i)?.[0];
 const footer = markup.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
 for (const [part, area] of [['nav', nav], ['footer', footer]]) {

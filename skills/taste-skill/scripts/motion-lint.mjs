@@ -25,6 +25,7 @@
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { scriptBlocks, textOnly } from './lib/source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -135,7 +136,12 @@ function selNorm(s) {
     let d = 0, j = i + m[0].length - 1;
     for (; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) break; }
     const inner = s.slice(i + m[0].length, j);
-    if (!(m[1] === 'not' || m[1] === 'has' || /^(\s*:(hover|focus-visible|focus-within|focus|active)\s*,?)+$/.test(inner))) out += s.slice(i, j + 1);
+    // State groups are short lists. Read each member once, including chained states.
+    const states = inner.split(',');
+    if (states.at(-1)?.trim() === '') states.pop();
+    const onlyStates = states.length && states.every(part =>
+      /^(?::(?:hover|focus-visible|focus-within|focus|active)\s*)+$/.test(part.trim()));
+    if (m[1] !== 'not' && m[1] !== 'has' && !onlyStates) out += s.slice(i, j + 1);
     i = j + 1;
   }
   return out.replace(/:(?:hover|focus-visible|focus-within|focus|active)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -399,7 +405,7 @@ function lint(file) {
     ctx.kind = KIND || ((html.match(/<html\b[^>]*\bdata-type="([a-z]+)"/i) || [])[1] || '').toLowerCase();
     for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) lintCss(m[1], where, lineAt(html, m.index), F, ctx);
     for (const m of html.matchAll(/\sstyle\s*=\s*("([^"]*)"|'([^']*)')/gi)) lintCss(`x{${m[2] ?? m[3]}}`, where, lineAt(html, m.index), F, ctx);
-    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    for (const m of scriptBlocks(html)) {
       if (/\bsrc\s*=/.test(m[1]) || /type\s*=\s*["']?(application\/(ld\+)?json|importmap|text\/template)/i.test(m[1])) continue;
       lintJs(m[2], where, lineAt(html, m.index), F, ctx);
     }
@@ -420,7 +426,7 @@ function lint(file) {
       if (/\bdata-moment\s*=\s*["']?word-rotate\b|\bdata-(?:rotating-words?|word-rotate)\b/i.test(p[0])) F('motion-rotate-paragraph', where + ':' + lineAt(markup, p.index), clip(p[0]));
     }
     for (const tag of markup.matchAll(/<([a-z][\w-]*)\b([^>]*(?:\bdata-(?:m-count|count(?:-to|-up)?|counter(?:-end)?)\b|class\s*=\s*["'][^"']*\b(?:counter|count-up)\b)[^>]*)>/gi)) {
-      const body = markup.slice(tag.index + tag[0].length).split(new RegExp('</' + tag[1] + '\\s*>', 'i'), 1)[0].replace(/<[^>]*>/g, '');
+      const body = textOnly(markup.slice(tag.index + tag[0].length).split(new RegExp('</' + tag[1] + '\\s*>', 'i'), 1)[0]);
       const first = body.match(/[-+]?\d[\d,.]*/)?.[0];
       const target = tag[2].match(/\bdata-(?:m-count|count-to|counter-end|target|count|counter)\s*=\s*["']?([-+\d.,]+)/i)?.[1];
       if (first && /^[-+]?0+[,.0]*$/.test(first) && !(target && Number(target) === 0))

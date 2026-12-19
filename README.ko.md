@@ -20,8 +20,10 @@
 **Taste Skill 2.6**은 코딩 에이전트가 웹사이트, 포트폴리오, 대시보드를 설계하고 구현하도록 돕습니다. 원하는 내용과 이미지를 주면 에이전트가 레이아웃을 정하고 문구를 쓴 뒤 브라우저에서 결과를 확인합니다.
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+디자인과 글쓰기 가이드가 필요하면 `design-taste-frontend`를, 글쓰기만 필요하면 `taste-copywriting`을 선택하세요.
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="느린 요청에 대한 질문과 접힌 유리 모양을 배치한 Tracewell" />

@@ -18,6 +18,7 @@
 //           section whose words light as they are read on one, and the figures-in-a-sentence section shows its words at
 //           full contrast
 //   TASTE_SKILL_TMP=<dir> node tests/clean10-a.mjs [--only 1,2,3]
+import { withoutComments } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -125,7 +126,7 @@ try {
     for (const [id] of PIECES) {
       const p = index.find((x) => x.id === id);
       assert.ok(p && JSON.stringify(p.forms) === '["type","ui"]' && p.demoUi && fs.existsSync(path.join(moves, p.demoUi)), id + ': index.json names both forms and the ui demo: ' + JSON.stringify(p && { forms: p.forms, demoUi: p.demoUi }));
-      const sk = read(path.join(moves, p.file)), bare = sk.replace(/<!--[\s\S]*?-->/g, '');
+      const sk = read(path.join(moves, p.file)), bare = withoutComments(sk);
       assert.match(bare, /<section class="mv"[^>]*data-mv-form="\[type\]"/, p.file + ': the skeleton names its form (data-mv-form="[type]")');
       assert.doesNotMatch(bare, /mv-race__track|mv-conv__scale|type="range"|mv-years__plot|mv-years__axis|mv-route__map/, p.file + ': the type skeleton draws an instrument outside its comments');
       assert.match(sk, /ui form/, p.file + ': the skeleton says what the ui form adds');

@@ -31,8 +31,8 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 769500, 'check the total installed download, '+bytes.length+' bytes');
+  let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  assert(bytes.length < 952300, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -53,7 +53,9 @@ try {
       assert.match(filename.slice(prefix.length), /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
       assert(!entries.has(filename));
       entries.add(filename);
-      if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+      if (prefix === name && filename===name+'/scripts/lib/style-offer.mjs')
+        shortlist += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      else if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         styles += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?layout(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         layouts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
@@ -61,6 +63,68 @@ try {
         gradients += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/lib\/frame-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
         frames += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && [name + '/scripts/wrap.mjs', name + '/scripts/lib/cylinder.mjs'].includes(filename))
+        wraps += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/shelf.mjs')
+        shelves += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/refraction.mjs')
+        refraction += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:lib\/)?gallery(?:-page|-play)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        gallery += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/gallery-through.mjs')
+        through += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/kinetic.mjs')
+        kinetic += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/screen.mjs')
+        screens += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/surface(?:-water)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        surfaces += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/closing(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        endings += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/(?:lib\/)?score(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        scores += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/pairing(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        plates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && ['/scripts/relief.mjs','/scripts/lib/relief-view.mjs'].includes(filename.slice(name.length)))
+        relief += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/look-balance.mjs')
+        balance += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/page-finish.mjs')
+        finish += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/mapfold.mjs')
+        mapfold += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/halftone.mjs')
+        halftone += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/planes.mjs')
+        planes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/ridge.mjs')
+        ridge += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/passage.mjs')
+        passage += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/lathe.mjs')
+        lathe += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/field.mjs')
+        field += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/arc.mjs')
+        arc += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/drawer.mjs')
+        drawer += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/album.mjs')
+        album += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/assembly.mjs')
+        assembly += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/transfer.mjs')
+        transfer += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/journey.mjs')
+        journeys += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/look-flow.mjs')
+        flow += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/chapter(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
+        chapters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && /^scripts\/lib\/(?:scene-plan|picture-motion)\.mjs$/.test(filename.slice(prefix.length + 1)))
+        cameras += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/scene.mjs')
+        scenes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         stories += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?paint(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
@@ -138,7 +202,85 @@ try {
     return entries;
   }
   const entries = extract(bytes, name);
-  assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
+  assert(cameras > 0 && cameras < 6000, 'single-picture studies and selection, ' + cameras + ' bytes');
+  assert(chapters > 0 && chapters < 12000, 'linked sections and artwork, '+chapters+' bytes');
+  assert(flow > 0 && flow < 2000, 'page surface review, '+flow+' bytes');
+  assert(surfaces > 0 && surfaces < 7000, 'light and shadow studies, '+surfaces+' bytes');
+  assert(journeys > 0 && journeys < 6000, 'subject-specific paths, '+journeys+' bytes');
+  assert(endings > 0 && endings < 9000, 'page endings, '+endings+' bytes');
+  assert(plates > 0 && plates < 9000, 'serving study, '+plates+' bytes');
+  assert(scores > 0 && scores < 11000, 'sound sculpture and analysis, '+scores+' bytes');
+  assert(shortlist > 0 && shortlist < 2600, 'evidence for the layout draw, '+shortlist+' bytes');
+  assert(transfer>0 && transfer<5500,'linked values, '+transfer+' bytes');
+  assert(relief>0 && relief<13000,'terrain with local samples, '+relief+' bytes');
+  assert(assembly>0 && assembly<2500,'connected sections, '+assembly+' bytes');
+  assert(album>0 && album<7500,'printed spread, '+album+' bytes');
+  assert(drawer>0 && drawer<9000,'index drawer, '+drawer+' bytes');
+  assert(arc>0 && arc<5300,'curved screen, '+arc+' bytes');
+  assert(field>0 && field<5200,'photo field, '+field+' bytes');
+  assert(lathe>0 && lathe<9000,'bottle turn, '+lathe+' bytes');
+  assert(passage>0 && passage<6000,'room passage, '+passage+' bytes');
+  assert(ridge>0 && ridge<5200,'mountain illustration, '+ridge+' bytes');
+  assert(planes>0 && planes<6200,'field extraction, '+planes+' bytes');
+  assert(halftone>0 && halftone<3900,'halftone camera, '+halftone+' bytes');
+  assert(mapfold>0 && mapfold<3900,'folding the panorama, '+mapfold+' bytes');
+  assert(finish>0 && finish<3000,'footer and page guidance, '+finish+' bytes');
+  assert(balance>0 && balance<2000,'column review, '+balance+' bytes');
+  const beforeMapfold=bytes.length-finish-balance-mapfold;
+  assert(beforeMapfold<948400,'archive before folding the panorama');
+  const beforeHalftone=beforeMapfold-halftone;
+  assert(beforeHalftone<948400,'archive before halftone camera');
+  const beforePlanes=beforeHalftone-planes;
+  assert(beforePlanes<942200,'archive before field extraction');
+  const beforeRidge=beforePlanes-ridge;
+  assert(beforeRidge<937000,'archive before mountain illustration');
+  const beforePassage=beforeRidge-passage;
+  assert(beforePassage<931000,'archive before room passage');
+  const beforeLathe=beforePassage-lathe;
+  assert(beforeLathe<922000,'archive before bottle turn');
+  const beforeField=beforeLathe-field;
+  assert(beforeField<916800,'archive before photo field');
+  const beforeArc=beforeField-arc;
+  assert(beforeArc<911500,'archive before curved screen');
+  const beforeDrawer=beforeArc-drawer;
+  assert(beforeDrawer<902500,'archive before index drawer');
+  const beforeAlbum=beforeDrawer-album;
+  assert(beforeAlbum<895000,'archive before printed spread');
+  const beforeAssembly=beforeAlbum-assembly;
+  assert(beforeAssembly<892500,'archive before connected sections');
+  const beforeRelief=beforeAssembly-relief;
+  assert(beforeRelief<879500,'archive before terrain');
+  const beforeTransfer=beforeRelief-transfer;
+  assert(beforeTransfer<874000,'archive before linked values');
+  const beforeAudio = beforeTransfer - scores - shortlist;
+  assert(beforeAudio < 863000, 'archive before sound');
+  const beforeTable = beforeAudio - plates;
+  assert(beforeTable < 854000, 'archive before serving study');
+  const beforeEndings = beforeTable - endings;
+  assert(beforeEndings < 845000, 'archive before page endings');
+  const beforeJourneys = beforeEndings - journeys;
+  assert(beforeJourneys - surfaces < 838000, 'archive before light and shadow studies');
+  assert(beforeJourneys - surfaces - flow < 836000, 'archive before page surface review');
+  const beforeChapters = beforeJourneys - surfaces - flow - chapters;
+  assert(beforeChapters < 824000, 'archive before linked sections, '+beforeChapters+' bytes');
+  const beforeCameras = beforeChapters - cameras;
+  assert(beforeCameras < 818000, 'archive before single-picture studies, '+beforeCameras+' bytes');
+  assert(scenes > 0 && scenes < 8500, 'interactive stills, ' + scenes + ' bytes');
+  assert(refraction > 0 && refraction < 4500, 'opt-in water surface, ' + refraction + ' bytes');
+  assert(gallery > 0 && gallery < 10000, 'photo gallery, ' + gallery + ' bytes');
+  assert(through > 0 && through < 2800, 'scroll through type, ' + through + ' bytes');
+  assert(kinetic > 0 && kinetic < 7000, 'kinetic posters, ' + kinetic + ' bytes');
+  assert(beforeCameras - through - kinetic < 811000, 'archive before kinetic posters');
+  assert(shelves > 0 && shelves < 5500, 'product selection, ' + shelves + ' bytes');
+  assert(beforeCameras - through - kinetic - shelves < 805500, 'archive before the product selection');
+  assert(wraps > 0 && wraps < 8000, 'interactive packaging, ' + wraps + ' bytes');
+  assert(beforeCameras - through - kinetic - shelves - wraps < 797500, 'archive before interactive packaging');
+  assert(screens > 0 && screens < 5000, 'fitted app screenshot, ' + screens + ' bytes');
+  assert(beforeCameras - through - kinetic - shelves - wraps - screens < 792500, 'archive before screenshot placement');
+  assert(beforeCameras - through - kinetic - shelves - wraps - screens - gallery < 782500, 'archive before the gallery');
+  const previous = beforeCameras - through - kinetic - shelves - wraps - scenes - refraction - gallery - screens;
+  assert(previous < 769500, 'archive before interactive stills, ' + previous + ' bytes');
+  assert(styles > 0 && styles+shortlist < 40000, 'style selector, library and ten guides');
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');
   assert(gradients > 0 && gradients < 14000, 'offline gradient tool, ' + gradients + ' bytes');
   assert(frames > 0 && frames < 20000, 'responsive starts, ' + frames + ' bytes');
@@ -155,9 +297,9 @@ try {
   assert(stack > 0 && stack < 2150, 'fitting a two-line title, ' + stack + ' bytes');
   assert(letters > faces + stack && letters - faces - stack < 96000, 'other headline fonts, licenses and styles, ' + (letters-faces-stack) + ' bytes');
   assert(curves > 0 && curves < 5500, 'opt-in lettering contour and ruler, ' + curves + ' bytes');
-  assert(bytes.length - ink - stamp - curves < 749000, 'archive before the lettering contour');
+  assert(previous - ink - stamp - curves < 749000, 'archive before the lettering contour');
   assert(arrival > 0 && arrival < 4500, 'optional scroll into a second graphic, ' + arrival + ' bytes');
-  assert(bytes.length - ink - stamp - arrival - curves < 744500, 'archive before the second graphic');
+  assert(previous - ink - stamp - arrival - curves < 744500, 'archive before the second graphic');
   assert(optics > 0 && optics < 8500, 'optional generated light studies, ' + optics + ' bytes');
   assert(sheet > 0 && sheet < 6500, 'optional opening comparison, ' + sheet + ' bytes');
   assert(phrases > 0 && phrases < 2050, 'short phrase trials, ' + phrases + ' bytes');
@@ -166,17 +308,17 @@ try {
   assert(gestures > 0 && gestures + buttons < 7900, 'button selection and all gestures, ' + (buttons+gestures) + ' bytes');
   assert(rates > 0 && rates < 10000, 'optional comparison of rates, ' + rates + ' bytes');
   assert(ink > 0 && ink < 15000, 'optional two-ink screens and editor, ' + ink + ' bytes');
-  assert(bytes.length - ink - stamp < 754500, 'archive before two-ink artwork');
+  assert(previous - ink - stamp < 754500, 'archive before two-ink artwork');
   assert(signBoard > 0 && signBoard < 7500, 'wordmark editor, ' + signBoard + ' bytes');
   assert(stamp > 0 && stamp < 4400, 'hand-drawn mixed-case paths, ' + stamp + ' bytes');
-  assert(bytes.length - ink - arrival - stamp - curves - signBoard < 737000, 'archive before the wordmark editor');
+  assert(previous - ink - arrival - stamp - curves - signBoard < 737000, 'archive before the wordmark editor');
   assert(signs > signBoard + curves + stamp && signs - signBoard - curves - stamp < 15500, 'three capital alphabets and responsive wordmarks, ' + (signs-signBoard-curves-stamp) + ' bytes');
-  assert(bytes.length - ink - arrival - signs < 721500, 'archive before wordmarks');
+  assert(previous - ink - arrival - signs < 721500, 'archive before wordmarks');
   assert(reflow > 0 && reflow < 3100, 'larger type check, ' + reflow + ' bytes');
-  assert(bytes.length - ink - arrival - signs - reflow < 718400, 'archive before reflow review');
-  assert(bytes.length - ink - arrival - signs - reflow - rates < 708400, 'archive before rates');
-  assert(bytes.length - ink - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
-  const prior = bytes.length - ink - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
+  assert(previous - ink - arrival - signs - reflow < 718400, 'archive before reflow review');
+  assert(previous - ink - arrival - signs - reflow - rates < 708400, 'archive before rates');
+  assert(previous - ink - arrival - signs - reflow - rates - detail - gestures < 704800, 'archive before art-specific composition');
+  const prior = previous - ink - arrival - signs - reflow - rates - optics - sheet - phrases - fit - detail - gestures;
   assert(prior < 688600, 'archive without light, comparison, phrases and action tools, '+prior+' bytes');
   assert(prior - faces < 637600, 'archive without Tenor Sans and Jost');
   assert(swaps > 0 && swaps < 1350, 'paired button backgrounds, ' + swaps + ' bytes');
@@ -373,6 +515,16 @@ try {
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
   for (const name of ['layout', 'lib/layout-engine', 'lib/layout-board']) assert(fs.existsSync(fn(name)));
+  assert.match(run(fn('wrap'), '--help'), /--form tin[\s\S]*--shelf/);
+  assert(entries.has(name + '/scripts/lib/shelf.mjs'));
+  assert.match(run(fn('gallery'), '--help'), /captions.json/);
+  const scene = JSON.parse(run(fn('style'), 'portfolio', 'photography for print', '--media', 'photo',
+    '--seed', '18', '--from', 'horizon', '--story', '--scene', 'cut', '--json')).picks[0].story;
+  assert.equal(scene.scene, 'cut');
+  for (const ext of ['css', 'js', 'html']) assert(fs.existsSync(path.join(root, scene.folder, 'scene.' + ext)));
+  const water = JSON.parse(run(fn('story'), 'site', 'sentence', '--scene', 'ripple', '--json'));
+  assert.equal(water.scene, 'ripple');
+  assert.match(fs.readFileSync(path.join(root,water.folder,'scene.js'),'utf8'), /function refraction/);
   const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));

@@ -1,10 +1,13 @@
 // node tests/cast-board.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { crc32 } from 'node:zlib';
 import { setTimeout as pause } from 'node:timers/promises';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 import { bundle } from '../skills/taste-skill/scripts/lib/style-export.mjs';
+import { surface } from '../skills/taste-skill/scripts/lib/cast-shape.mjs';
+import { lightScript,expose,lamp,mount } from '../skills/taste-skill/scripts/lib/cast-motion.mjs';
 import { castBoard } from '../skills/taste-skill/scripts/lib/cast-board.mjs';
 import { printTools,printHTML } from '../skills/taste-skill/scripts/lib/cast-source.mjs';
 import { renderCast } from '../skills/taste-skill/scripts/cast.mjs';
@@ -29,6 +32,8 @@ function unzip(data) {
 }
 
 async function safe() {
+  const script=sep=>lightScript('cast-1',{},...[surface,expose,lamp,mount].map(fn=>String(fn).replace(/\r?\n/g,sep)));
+  assert.equal(script('\r\n'),script('\n'),'Windows and LF sources produce the same script');
   const binary=Uint8Array.of(0,255,1,128,64,100,77);
   const items={'font.webp':binary,'mark.html':'Öl'};
   assert.deepEqual(unzip(Buffer.from(await bundle(items).arrayBuffer())),items);
@@ -36,11 +41,10 @@ async function safe() {
     assert.throws(()=>bundle({[name]:binary}));
   const config=tools.recipe('A </script>"$& <b>');
   const text=castBoard(config,{w:1,h:1,still:'AA=='});
-  const scripts=[...text.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length,1);
+  const program = inlineProgram(text);
   assert.equal(text.match(/<\/script>/g).length,1);
   assert(!text.includes(config.title));
-  const hash=createHash('sha256').update(scripts[0][1]).digest('base64');
+  const hash=createHash('sha256').update(program).digest('base64');
   assert(text.includes("script-src 'sha256-"+hash+"'"));
   assert.equal((text.match(/SIL OPEN FONT LICENSE/gi)||[]).length>=3,true);
   console.log('ok - binary and text ZIP, literal closing tag, hash and font notices');

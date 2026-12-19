@@ -1,48 +1,49 @@
 // Layouts for the middle and end of a page. An opening belongs to --start.
 // No generated public text. Each row says how a piece of evidence is viewed.
 import './help.mjs';
+import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
-  offset:['wide','Step the title in from one edge.','.TTT../.WWWWW','.TTT/WWWW'],
-  sweep:['wide','Carry the scene to both edges. Inset the caption.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
-  plate:['wide','Show all four edges.','.WWWW.','W'],
-  strand:['wide','Let the name extend beyond the image.','WWWWW./...TTT','WWW./TTTT'],
-  inlay:['edge','Place a study beside the result it explains.','TT..DD/WWWWDD','TTT/WWW/.DD'],
-  margin:['edge','Place a note at the edge of the result.','..TTTT/CCWWWW','T/W/C'],
-  diagonal:['edge','Start small. Bring the answer across the page.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
-  match:['edge','Keep the two views in contact.','WWDDD./CCDDD.','WWDD/CCCC'],
-  facing:['pair','Compare at one scale under a shared heading.','.TTTT./WWWDDD','TT/WD'],
-  hinge:['pair','Give both views a caption near the seam.','WWWDDD/.CCEE.','W/C/D/E'],
-  proof:['pair','Hold the two views on one axis.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
-  interval:['pair','Separate two equal views.','WW..DD/CC..EE','WWW./CCC./.DDD/.EEE'],
-  lens:['detail','Keep the whole nearby for scale.','WWWWDD/WWWWCC','WWWW/DDD./CCCC'],
-  specimen:['detail','Let the detail and its caption share an edge.','..WWW./..CCC.','WWW./CCC.'],
-  footnote:['detail','Enlarge one detail under its source.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
-  centerfold:['detail','Bring the detail to reading size. Set the fact beneath.','.WWWW./..CCCC','W/C'],
-  marginNote:['aside','Start one short answer deep inside the page.','..TTT./..CCC.','TTTT/CCC.'],
-  aside:['aside','Pair one answer with a small example.','WW.CCC','CCC/.WW'],
-  contrast:['aside','Pair one fact with a short heading.','TTT.CC','T/C'],
-  voice:['aside','Offset the answer under a long heading.','TTTTT./...CCC','TTTT/.CCC'],
-  surface:['work','Hold the control under the result.','.WWWW./.AAA..','W/A'],
-  inspector:['work','Move the action from beside to below the preview.','WWW.TT/WWW.AA','T/W/A'],
-  bench:['work','Use the full width. Pull the action in.','TTT.../WWWWWW/...AAA','TTTT/WWWW/.AAA'],
-  console:['work','Put title and action below the result.','WWWWW./TTT.AA','W/T/A'],
-  gutter:['spread','Face the work with a short account of it.','TT.WWW/CC.WWW','T/W/C'],
-  facingPage:['spread','Set the smaller print low beside the larger.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
-  step:['spread','Move from one corner to the opposite edge.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
-  rise:['spread','Stagger the prints. Caption the larger one.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
-  contents:['rows','Line up the facts. Leave the heading outside the list.','TT.LLL','T/L'],
-  ledger:['rows','Compare across the page under a short heading.','.TTT../LLLLLL','TTT./LLLL'],
-  reading:['rows','Keep names close to facts in a reading column.','.LLLL.','L'],
-  entries:['rows','Start the list below the end of the heading.','TTTT../..LLLL','TTTT/LLLL'],
-  shelf:['shelf','Follow the full set with the selection.','LLLLLL/..WWWW','L/W'],
-  index:['shelf','Keep the names by the selection.','WWWWLL','W/L'],
-  strip:['shelf','Align the set on one edge. Identify the selection below.','LLLLLL/CCC...','L/C'],
-  stack:['shelf','Preview one item above the full set.','.WWCCC/LLLLLL','WW./CCC/LLL'],
-  close:['finish','Keep the terms beside the action.','CCC.AA','C/A'],
-  receipt:['finish','Keep review and action in one column.','TT.LLL/...AAA','T/L/A'],
-  return:['finish','Bring back the chosen item next to the final step.','WW.CCC/WW.AAA','WW./CCC/AAA'],
-  signature:['finish','Give the last heading room. Keep the action close.','.TTTTT/.CCC../.AAA..','T/C/A']
+  offset:['wide','Start on the same edge.','.TTTT./.WWWWW','.TTT/WWWW'],
+  sweep:['wide','Full bleed with inset caption.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  plate:['wide','Fit the example.','WWWWWW','W'],
+  strand:['wide','Let the name overhang.','WWWWW./...TTT','WWW./TTTT'],
+  inlay:['edge','Place a study beside its result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
+  margin:['edge','Put the note at the edge.','..TTTT/CCWWWW','T/W/C'],
+  diagonal:['edge','Cross the page from small to large.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
+  match:['edge','Let the views touch.','WWDDD./CCDDD.','WWDD/CCCC'],
+  facing:['pair','Use one scale and heading.','.TTTT./WWWDDD','TT/WD'],
+  hinge:['pair','Caption each side at the seam.','WWWDDD/.CCEE.','W/C/D/E'],
+  proof:['pair','Compare on one axis.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
+  interval:['pair','Space two equal views apart.','WW..DD/CC..EE','WWW./CCC./.DDD/.EEE'],
+  lens:['detail','Show a different detail.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
+  specimen:['detail','Line up detail and caption.','..WWW./..CCC.','WWW./CCC.'],
+  footnote:['detail','Enlarge a detail below its source.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
+  centerfold:['detail','Keep the fact below.','.WWWW./.CCCC.','W/C'],
+  marginNote:['aside','Keep the answer close.','.TTTT./.CCCC.','T/C'],
+  aside:['aside','Show a small example.','WW.CCC','CCC/.WW'],
+  contrast:['aside','One point in one column.','TTTT../CCCC..','TTTT/CCC.'],
+  voice:['aside','Lead with the answer.','.CCC../.TTTT.','C/T'],
+  surface:['work','Group control and result.','.WWWW./.AAAA.','W/A'],
+  inspector:['work','Move the action below on mobile.','WWW.TT/WWW.AA','T/W/A'],
+  bench:['work','Use full width.','TTTT../WWWWWW/AAAAAA','T/W/A'],
+  console:['work','Lead with the result.','WWWWWW/TTTAAA','W/T/A'],
+  gutter:['spread','Face the work with its story.','TT.WWW/CC.WWW','T/W/C'],
+  facingPage:['spread','Align the bottom edges.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
+  step:['spread','Move from corner to corner.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  rise:['spread','Stagger prints. Caption the larger.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
+  contents:['rows','Use the full row.','TTTTTT/LLLLLL','T/L'],
+  ledger:['rows','Align units.','TTTT../LLLLLL','TTT./LLLL'],
+  reading:['rows','Keep names and facts together.','.LLLL.','L'],
+  entries:['rows','Keep one measure.','.TTTT./.LLLL.','TTTT/LLLL'],
+  shelf:['shelf','Show the set, then the choice.','LLLLLL/..WWWW','L/W'],
+  index:['shelf','Keep names by the selection.','WWWWLL','W/L'],
+  strip:['shelf','Name the selection below.','LLLLLL/CCC...','L/C'],
+  stack:['shelf','Preview a choice above the set.','.WWCCC/LLLLLL','WW./CCC/LLL'],
+  close:['finish','Keep terms by the action.','CCC.AA','C/A'],
+  receipt:['finish','Group the total and next step.','.TTTT./.LLLL./.AAAA.','T/L/A'],
+  return:['finish','Keep the chosen item in view.','WW.CCC/WW.AAA','WW./CCC/AAA'],
+  signature:['finish','Keep the action close.','TTTT../CCCC../AAAA..','T/C/A']
 };
 
 // Draw whole pages. Compare the image span and neighbors at both sizes.
@@ -78,7 +79,7 @@ export function composition(parts,source,seed=0) {
         if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?5:1);
       }
       third=second;second=last;last=pick;
-      return {...p,pattern:pick.id,mirror:next()>.5};
+      return {...p,pattern:pick.id,mirror:next()>.5&&!['rows','aside','finish'].includes(p.part)};
     });
     if(cost<score){score=cost;best=run;}
   }
@@ -87,26 +88,37 @@ export function composition(parts,source,seed=0) {
 
 // Serialized into the editor too. Notes are only written to plain text.
 // HTML and CSS are built entirely from the library's named patterns.
-export function pageFiles(book,patterns) {
+export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
-    'Check these states on the same task surface. Keep controls and focus in context.':
-    'Use these as editing notes. Replace unsupported steps with real evidence. Keep these notes off the page.';
+    'Same task. Keep controls and focus in place.':
+    'Private. Replace unsupported steps.';
   const words=[intro,'',book.turn,
-    book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
-    'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
+    book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
+    book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
+    'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
+  if(joined){
+    words.push('Use the assembled body.html once. '+joined.head,'');
+    if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
+      'pieces '+(joined.light+1)+' and '+(joined.to+1))+'. '+book.light.split(' Use surface-')[0]+' Check contrast.','');
+  }else if(book.light)words.push(book.light,'');
+  const group=steps.filter(s=>s.linked);
+  if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
+    words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,
+      joined?.group?'Linked. See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
+  }
   const slots={
-    T:['heading','h2','Name this part in ordinary words if it needs a heading'],
-    C:['context','p','One useful fact or a caption'],
-    E:['second','p','Matching caption for the second view'],
+    T:['heading','h2','Only if needed'],
+    C:['context','p','One useful fact'],
+    E:['second','p','Second caption'],
     W:['work','div','The real example or result'],
-    D:['other','div','The second example or full view'],
-    L:['records','div','Actual series, list or table in reading order'],
+    D:['other','div','New evidence, never a repeated crop'],
+    L:['records','div','List or table in reading order'],
     A:['action','div','The control or next step and any conditions']
   };
   const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Remove unused slots and adjust the areas to fit.';
   const body=['<!-- '+page+' -->'];
-  const styles=[];
+  const styles=[],pieces=[];
   const root='.ts-flow';
   const narrow=[],tight=[];
   if(kind!=='dashboard') {
@@ -128,7 +140,7 @@ export function pageFiles(book,patterns) {
 :where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
 .ts-flow > * > :is(.context, .second) { max-inline-size: 45ch; line-height: 1.45; }
 .ts-flow > * > .heading {
-  font-size: clamp(1.5rem, 3.2vw, 4rem);
+  font-size: clamp(1.5rem, 2.85vw, 3.6rem);
   line-height: 1.05;
   text-wrap: balance;
 }`);
@@ -141,20 +153,27 @@ export function pageFiles(book,patterns) {
       continue;
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
-    const [part,advice,grid,small]=patterns[step.pattern];
+    const [part,guide,grid,small]=patterns[step.pattern];
+    const end=!joined&&i===book.target&&(book.closing||book.inset);
+    const advice=end?end+' Replace this grid with scene-template.html outside .ts-flow.':guide;
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
-    words.push(step.label+' ('+cls+')',step.proof,advice,'');
+    const placement=joined?.use[i];
+    words.push(step.label+' ('+cls+')',step.proof,placement||advice,'');
+    if(placement)continue;
+    const start=body.length;
     const order=[...new Set(small.replace(/[./]/g,''))];
     const tag=order.includes('T')?'section':'div';
     body.push('  <!-- '+advice+' -->','  <'+tag+' class="'+cls+'">');
     for(const slot of order) {
-      const [name,element,note]=slots[slot];
+      const [name,element,hint]=slots[slot];
+      const note=!end&&book.scene&&i===book.target&&slot==='W'?'Insert scene-template.html':hint;
       body.push('    <'+element+' class="'+name+'"><!-- '+note+' --></'+element+'>');
     }
     body.push('  </'+tag+'>','');
-    const space=part==='aside'||part==='finish'?'clamp(4rem, 11vw, 13rem)':
-      part==='detail'||part==='rows'?'clamp(2rem, 4vw, 5rem)':'clamp(3rem, 7vw, 8rem)';
+    if(joined)pieces[i]=body.slice(start,-1).join('\n');
+    const space=part==='aside'||part==='finish'?'clamp(3rem, 6vw, 7rem)':
+      part==='detail'||part==='rows'?'clamp(2rem, 4vw, 5rem)':'clamp(2.5rem, 5vw, 7rem)';
     const extras=step.pattern==='sweep'?'\n  padding-inline: 0;':
       step.pattern==='facingPage'?'\n  align-items: end;':
       part==='rows'||part==='work'?'\n  align-items: start;':'';
@@ -168,10 +187,12 @@ export function pageFiles(book,patterns) {
     const cols=small.split('/')[0].length;
     narrow.push('  '+root+' > .'+cls+' { grid-template-columns: repeat('+cols+', minmax(0, 1fr)); grid-template-areas: '+areas(small)+'; }');
   }
+  const end=pageFinish(book);
   if(kind!=='dashboard') {
     body.push('</div>');
+    if(end){body.push(end.tail);styles.push(end.css);words.push(end.guide)}
     if(tight.length)styles.push('@media (width > 760px) {',...tight,'}');
     styles.push('@media (max-width: 760px) {',...narrow,'}');
   }
-  return {text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
+  return {...(joined&&{pieces,tail:end?.tail}),text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
 }

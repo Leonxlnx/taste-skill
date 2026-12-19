@@ -84,10 +84,7 @@ function run(input,roles,paintTools,colorCSS,isStill,preview,measure) {
     el('source').textContent=source;
     el('use').textContent=roles[mode];
     el('color').textContent=colors.paper;
-    el('ink').textContent=colors.ink;
-    el('mark').textContent=colors.mark;
-    el('next').textContent=colors.next;
-    el('other').textContent=colors.other;
+    for(const id of ['ink','mark','next','other'])el(id).textContent=colors[id];
     const ratio=n=>n.toFixed(2)+'∶1';
     el('normal').textContent=ratio(ratios[0]);
     el('accent').textContent=ratio(ratios[1]);
@@ -104,7 +101,7 @@ function run(input,roles,paintTools,colorCSS,isStill,preview,measure) {
     const a=cap(x,data.width),b=cap(y,data.height);
     const pixel=ctx.getImageData(a,b,1,1).data;
     if(pixel[3]<216){
-      el('live').textContent=el('tip').textContent='That spot is transparent. Try another part.';
+      el('live').textContent=el('tip').textContent='Pick an opaque spot.';
       return;
     }
     at={x:(a+.5)/data.width,y:(b+.5)/data.height};
@@ -173,7 +170,7 @@ function run(input,roles,paintTools,colorCSS,isStill,preview,measure) {
       const points=collect(pixels,w,h);
       if(request!==number)return;
       setImage(still.src,points);
-      message.textContent='Using your image in this tab. Reset brings the first one back.';
+      message.textContent='Image stays in this tab. Reset restores the first one.';
     }catch(error){
       if(request===number)message.textContent=error.message;
     }
@@ -223,7 +220,7 @@ export function paintBoard(input) {
 <title>Pigment · Page colors</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#141512;background:white;font:16px/1.35 Arial,Helvetica,sans-serif}
+body,header,main{margin:0;color:#141512;background:white;font:16px/1.35 Arial,Helvetica,sans-serif}
 button,a,input,textarea{font:inherit;color:inherit}
 button,a,summary,label:has([type=radio]){cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;padding:0}

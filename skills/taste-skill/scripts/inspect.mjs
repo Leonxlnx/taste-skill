@@ -50,6 +50,7 @@
   Exit 0 when written, 1 on an error or a --round of the page unchanged since the last round (nothing written).
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { visibleMarkup, withoutComments } from './lib/source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -79,7 +80,7 @@ const EMPTY_ITEM = /^(nothing|none|no changes?|n\/?a|tbd|todo|-+|<)/i;
 export function readPolish(file) {
   let text = '';
   try { text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''); } catch { return { text: '', rounds: [] }; }
-  const clean = text.replace(/<!--[\s\S]*?-->/g, '');
+  const clean = withoutComments(text);
   const rounds = [];
   for (const part of clean.split(/^##[ \t]+Round[ \t]+/m).slice(1)) {
     const n = parseInt(part, 10);
@@ -94,7 +95,7 @@ export function readPolish(file) {
 
 // the section list of the page's source, in order: section and footer tags by id, else data-own, else position
 export function sectionIds(html) {
-  const t = String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|template|style)\b[\s\S]*?<\/\1>/gi, '');
+  const t = visibleMarkup(html);
   return [...t.matchAll(/<(section|footer)\b([^>]*)>/gi)].map((m, i) => {
     const id = (m[2].match(/\bid\s*=\s*["']?([^"'\s>]+)/i) || [])[1], own = (m[2].match(/\bdata-own\s*=\s*["']([^"']*)["']/i) || [])[1];
     return m[1].toLowerCase() + (id ? '#' + id : own ? `[${own}]` : `:${i + 1}`);
