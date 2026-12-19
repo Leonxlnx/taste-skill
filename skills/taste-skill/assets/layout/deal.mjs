@@ -19,7 +19,7 @@
          [--kind tech]                         hardware or a tech device (page type product, kind tech): the grounds, moments
                                                print as for software; without it a product, service or
                                                place prints none (kind other is flat)
-         [--kind gaming]                       a game: page type software, kind gaming (SKILL.md step 1).
+         [--kind gaming]                       a game: page type software, kind gaming (references/kit.md step 1).
                                                It deals the game's world or actual product window;
                                                --type gaming means the same. Also read as a game:
                                                --type software with film, photo or setting in --has and no ui
@@ -247,7 +247,7 @@ function dealOnce(recentHeroes, projectHeroes = []) {
 const PLACE_FORMS = [
   { id: 'foot', how: 'the photograph needs a calm lower left for the heading, one line and action. Fall back to bleed when the crop has none. data-form="foot"' },
   { id: 'band', how: 'the photograph under the header down to the words; the words end on the fold. data-form="band"' },
-  { id: 'bleed', often: true, how: 'the photograph over the whole first screen; the h1, the line and the button set straight on the photograph’s calm lower left area over a soft scrim from that edge, class sc-caption, type only, no panel, box or radius (data-corner="end" when the calm side is right). data-form="bleed"' },
+  { id: 'bleed', often: true, how: 'the photograph over the whole first screen; the h1, the line and the button set straight on the photographâ€™s calm lower left area over a soft scrim from that edge, class sc-caption, type only, no panel, box or radius (data-corner="end" when the calm side is right). data-form="bleed"' },
   { id: 'split', how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];

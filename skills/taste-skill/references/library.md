@@ -8,7 +8,7 @@ Three files in `library/`:
 - `patterns.json`: the shared vocabulary in seven families: 86 heroes, 484 sections, 313 motion moves, 79 navs, 64 footers, 187 cards and 77 type systems. Each pattern has what it is, a blueprint at 1440 (the text and its numbers) and at 390, its motion with durations and eases where they were measured, what it fits (kinds and the content it needs), how many sites use it and up to three of them. `leaveOut` names details the house rules drop (an eyebrow, hairlines, mono labels): build the pattern without them.
 - `norms.json`: the measured norms by kind, below.
 
-Three more, for an idea of your own (SKILL.md step 3, `idea-check.mjs`):
+Three more, for an idea of your own (references/kit.md step 3, `idea-check.mjs`):
 
 - `studied-moves.json`: moves read on studied professional sites, in our own words: the area (big motion, text animation, reveal, story, layout, card, picture, interaction ...), how bold it is, what it fits and needs, what a visitor sees, why it works, the mechanics measured (durations, eases, sizes) and how to rebuild the principle with this kit. Learn the craft from them; never rebuild a site's signature effect.
 - `generic.json`: the forms that were ordinary on the studied sites (a footer of link columns, rows of news cards, a carousel with arrows, three cards in a row, a closing band), each with its share of the sites and the moves or kit sections to take instead.

@@ -653,7 +653,7 @@ function creditChecks(page, html) {
 // cake, an espresso is coffee). WARN only: photos.md, Every product on the fact sheet gets its picture.
 const SAME = { coffee: 'espresso|latte|cappuccino|flat white|cortado|filter|pour-over|cup|beans|roast', cake: 'slice|tart|torte|gateau|pastry|pastries|bake|baking|sponge|cheesecake', bread: 'loaf|loaves|sourdough|baguette|roll|crust',
   room: 'bedroom|bed|suite', bike: 'bicycle|cycle', bicycle: 'bike|cycle', flower: 'bouquet|rose|tulip|bloom|stems', bouquet: 'flower|rose|tulip|bloom', tea: 'teapot|cup', breakfast: 'bread|egg|jam|table', pizza: 'pie|oven', beer: 'glass|tap|pint', wine: 'glass|bottle' };
-// The signature move (SKILL.md step 3): the one thing a visitor will remember from this page, written as one line in
+// The signature move (references/kit.md step 3): the one thing a visitor will remember from this page, written as one line in
 // the copy notes (a "Signature:" line in .taste-skill/copy.md, which the fingerprint covers, with no <placeholder> left)
 // and marked on the page (data-signature on its section). FAIL signature-notes and signature-unmarked.
 function signatureChecks(html, dot) {
@@ -664,7 +664,7 @@ function signatureChecks(html, dot) {
     const m = t.match(/^[ \t>*-]*\**Signature\**[ \t]*:[ \t]*(.+)$/im);
     if (m && m[1].trim().length >= 20 && !/<[^>]{2,}>/.test(m[1])) line = { file: 'copy.md', text: m[1].trim() };
   } catch { /* no notes: copy-lint tells that */ }
-  if (!line) out.push({ check: 'signature-notes', where: '.taste-skill/copy.md', msg: 'the notes name no signature move: the one thing a visitor will remember from this page, and how it is made', fix: 'write one line in .taste-skill/copy.md: Signature: #<section id> | <what a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes> (SKILL.md step 3)' });
+  if (!line) out.push({ check: 'signature-notes', where: '.taste-skill/copy.md', msg: 'the notes name no signature move: the one thing a visitor will remember from this page, and how it is made', fix: 'write one line in .taste-skill/copy.md: Signature: #<section id> | <what a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes> (references/kit.md step 3)' });
   const marked = /<[a-z][\w-]*\b[^>]*\sdata-signature(?:[\s=>])/i.test(String(html || '').replace(/<!--[\s\S]*?-->/g, ''));
   const named = line && (line.text.match(/#([A-Za-z][\w-]*)/) || [])[1];
   if (!marked) out.push({ check: 'signature-unmarked', where: named ? '#' + named : 'the page', msg: `no section is marked data-signature${named ? `; the notes name #${named}` : ''}`, fix: `put data-signature (and data-own) on the section that carries the signature move${named ? `, #${named}` : ''}` });
@@ -686,7 +686,7 @@ function productChecks(html, dot) {
   const stem = w => w.toLowerCase().replace(/ies$/, 'y').replace(/(s|x|sh|ch)es$/, '$1').replace(/([^s])s$/, '$1');
   // a noun is letters (an apostrophe or a hyphen inside), escaped all the same: nothing from the notes is read as pattern
   const nouns = [...new Set(phrases.map(p => (p.replace(/[.!?]/g, ' ').trim().split(/\s+/).pop() || '').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''))
-    .filter(w => w.length > 2 && /^\p{L}[\p{L}'’-]*$/u.test(w)).map(stem))];
+    .filter(w => w.length > 2 && /^\p{L}[\p{L}'â€™-]*$/u.test(w)).map(stem))];
   if (!nouns.length) return W;
   // the u flag takes no "\-": escape the syntax characters only
   const esc = s => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
@@ -743,8 +743,8 @@ const COMP_MARK = {
   'close-form': [/\bclose--form\b|\bclose__form\b/,'the <template data-part="close-form"> of <skill>/assets/starter.html as the close'],
 };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
-// the plan's words for one part (its moments): from the part's name at the start of a line or after a "·"
-// to the next "·" or the next line that starts another part. Asides in brackets, and the words from "instead of",
+// the plan's words for one part (its moments): from the part's name at the start of a line or after a "Â·"
+// to the next "Â·" or the next line that starts another part. Asides in brackets, and the words from "instead of",
 // "replaces", "re-dealt for", "not" to the next comma, are blanked first (to spaces, so every offset still points at
 // its line of the page). Returns [{ words, at }], at: where the words start in text.
 const PLAN_KEYS = 'kind|plan|type|story|copy|palette|hero|entrance|nav|close|footer|buttons|mark|rhythm|bands|grounds|density|align|pictures|ideas|sub|own|compositions?|photos|reveals|moments?|scenes?|effects?|hover|then';
@@ -753,11 +753,11 @@ function planPart(text, key) {
   let t = text, o;
   do { o = t; t = t.replace(/\([^()]*\)/g, blankOut); } while (t !== o);
   t = t.replace(/\([^)]*$/, blankOut)
-    .replace(/\b(?:re-?dealt (?:for|from)|dealt away|instead of|in place of|rather than|replac(?:es|ed|ing)|swapped for|not|no longer|without)\b[^,;·\n]*/gi, blankOut);
+    .replace(/\b(?:re-?dealt (?:for|from)|dealt away|instead of|in place of|rather than|replac(?:es|ed|ing)|swapped for|not|no longer|without)\b[^,;Â·\n]*/gi, blankOut);
   const out = [];
-  for (const m of t.matchAll(new RegExp(`(?:^|\\n|·)[ \\t]*(?:${key})(?![\\w-])`, 'gi'))) {
+  for (const m of t.matchAll(new RegExp(`(?:^|\\n|Â·)[ \\t]*(?:${key})(?![\\w-])`, 'gi'))) {
     const from = m.index + m[0].length, rest = t.slice(from);
-    const end = rest.search(new RegExp(`·|\\n[ \\t]*(?:${PLAN_KEYS})(?![\\w-])`, 'i'));
+    const end = rest.search(new RegExp(`Â·|\\n[ \\t]*(?:${PLAN_KEYS})(?![\\w-])`, 'i'));
     out.push({ words: end < 0 ? rest : rest.slice(0, end), at: from });
   }
   return out;
@@ -846,7 +846,7 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       const old = history.findLastIndex(m=>m.id===oldId);
       return old < 0 || history.slice(old+1).some(m=>m.id===newId);
     };
-    for (const c of sources) for (const line of c[1].split(/[\n·]/).filter(t => /^\s*moments?\b/i.test(t))) {
+    for (const c of sources) for (const line of c[1].split(/[\nÂ·]/).filter(t => /^\s*moments?\b/i.test(t))) {
       for (const m of line.matchAll(/([\w-]+)\s*\(\s*re-dealt for ([\w-]+)\s*\)/gi)) {
         if (!used.has(m[1]) && !replacements.has(m[2]) && (machine.moments || []).includes(m[2]) && recordedLater(m[2],m[1]) && !(machine.moments || []).includes(m[1]) && momentIds.includes(m[1]) && has('data-moment',m[1])) { replacements.set(m[2],m[1]); used.add(m[1]); }
       }
@@ -1774,5 +1774,5 @@ print(rule);
 // the close look before the last round (r8: a build that ended OPEN never reached the polish step, which the gate reads
 // only once every other check passes): with one round left and no polish round recorded, run it now
 if (k === MAX - 1 && !/^## Round \d+/m.test((() => { try { return fs.readFileSync(path.join(dot, 'polish.md'), 'utf8'); } catch { return ''; } })()))
-  print(`The next round is the last. Before it, take the close look: node "${path.join(here, 'inspect.mjs')}" <page> --round, open its sheets and write under **Changed** what you fix (SKILL.md step 6), so the polish step is not lost if the rounds run out.`);
+  print(`The next round is the last. Before it, take the close look: node "${path.join(here, 'inspect.mjs')}" <page> --round, open its sheets and write under **Changed** what you fix (references/kit.md step 6), so the polish step is not lost if the rounds run out.`);
 console.log(`GATE: FAIL ${n} (round ${k} of ${MAX})`); process.exit(1);
