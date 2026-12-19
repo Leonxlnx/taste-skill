@@ -45,7 +45,7 @@ function check(book){
   assert(text.includes(privateNote));
   const order=[...html.matchAll(/piece-(\d+)/g)].map(m=>Number(m[1]));
   assert.deepEqual(order,book.steps.slice(1).map((_,i)=>i+2),book.task);
-  assert.doesNotMatch(html,/\bsrc=|undefined|<script|Insert scene-template|<!-- Content -->/);
+  assert.doesNotMatch(html,/\bsrc\s*=|undefined|<script|Insert scene-template|<!-- Content -->/i);
   assert.equal((html.match(/data-taste-chapter=/g)||[]).length,Number(!!n));
   assert.equal((html.match(/data-taste-scene=/g)||[]).length,Number(!!book.scene));
   assert.equal((html.match(/data-taste-surface=/g)||[]).length,Number(!!book.surface));
