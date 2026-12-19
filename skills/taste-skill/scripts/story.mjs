@@ -6,7 +6,7 @@
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
   --surface canopy|window|beam|pool|off   See surface.html.
-  --chapter reel|prints|drift|track|transfer|album|drawer|off  Link sections. Adapt chapter-template.html outside .ts-flow.
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|off  Link sections. Adapt chapter-template.html outside .ts-flow.
   --scene pairing  Choose a dish with its product and link.
   --scene arch|curtain  End at a view or performance.
   --scene expand|panes|loupe  Reveal one picture or inspect a detail.
