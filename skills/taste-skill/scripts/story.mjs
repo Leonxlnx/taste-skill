@@ -7,6 +7,7 @@
     Stored in index.html and sequence.txt. Keep private.
   --surface canopy|window|beam|pool|off   See surface.html.
   --chapter reel|prints|drift|track|off  Link sections. Adapt chapter-template.html outside .ts-flow.
+  --scene pairing  Choose a dish with its product and link.
   --scene arch|curtain  End at a view or performance.
   --scene expand|panes|loupe  Reveal one picture or inspect a detail.
   --scene fold|cut|wall|ripple  One print, 2–12 stills, 3–12 works or water.
@@ -117,6 +118,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:(book.chapter?'Join '+book.steps.flatMap((p,i)=>p.linked?['piece-'+(i+1)]:[]).join(' + ')+' in chapter-template.html ('+book.chapter+'). '+book.thread+' ':'')+
       (book.light?book.light+' ':'')+(kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
+      (book.inset?' '+book.inset:'')+
       (book.closing?' '+book.closing+' Replace the last grid outside .ts-flow.':'')+
       (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.'):
       book.carry?' Use carry-template.html, carry.css and carry.js.':

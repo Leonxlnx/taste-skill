@@ -142,7 +142,7 @@ export function plateFiles({report,w,h,mask,src,alt,paper},css,js) {
       sel+'{display:block;width:100%}\n'+
       sel+' > img{display:block;width:100%;height:auto;margin:0}\n'+
       '@supports (aspect-ratio:1) and ((mask-size:cover) or (-webkit-mask-size:cover)){\n'+
-      sel+'{position:relative;overflow:hidden;aspect-ratio:'+ +(w*W).toFixed(5)+' / '+ +(h*H).toFixed(5)+'}\n'+
+      sel+'{position:relative;overflow:hidden;--ts-cut-ratio:'+ +(w*W/(h*H)).toFixed(8)+';aspect-ratio:var(--ts-cut-ratio)}\n'+
       sel+' > img{position:absolute;inset:auto;top:'+pct(-y/H)+';left:'+pct(-x/W)+';max-width:none;max-height:none;'+
         'width:'+pct(1/W)+';height:'+pct(1/H)+';object-fit:fill;'+
         '-webkit-mask:var(--ts-mask) 0 0/100% 100% no-repeat;mask:var(--ts-mask) 0 0/100% 100% no-repeat}\n}\n';

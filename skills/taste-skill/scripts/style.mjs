@@ -12,7 +12,7 @@
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --chapter reel|prints|drift|track|off
   --surface canopy|window|beam|pool|off   --gsap uses existing globals
-  --scene auto|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
+  --scene auto|pairing|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
@@ -547,7 +547,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
             photos = proofPhotos(result.picks,images,values.image,read);
             // Extra files enter a motion preview only with both opt-ins.
             if (values.scene && stories) for (const [i,s] of stories.entries()) {
-              if (s.scene) s.stills=await photos(result.picks[i],null,['cut','wall','curtain'].includes(s.scene)?4:1);
+              if (s.scene) s.stills=await photos(result.picks[i],null,['cut','wall','curtain','pairing'].includes(s.scene)?4:1);
             }
           }
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });

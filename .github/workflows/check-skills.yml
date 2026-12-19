@@ -61,6 +61,7 @@ jobs:
           node tests/surfaces.mjs
           node tests/journeys.mjs
           node tests/closing.mjs
+          node tests/pairing.mjs
           node tests/gallery.mjs
           node tests/screen.mjs
           node tests/kinetic.mjs

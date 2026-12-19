@@ -6,7 +6,7 @@ import { hash } from './style-random.mjs';
 
 const print=new Set(['publication','output','invitation','specimen','sequence']);
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
-const choices=['arch','curtain','expand','panes','loupe','fold','cut','wall','ripple'];
+const choices=['pairing','arch','curtain','expand','panes','loupe','fold','cut','wall','ripple'];
 
 export function chooseScene(kind,{scene,story,media,single,pool,image,summary}){
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
@@ -21,7 +21,9 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,summary}){
     return ()=>scene;
   }
   const topic=subject(kind,summary);
-  const close=topic==='programme'?'curtain':['room','journey'].includes(topic)?'arch':null;
+  const servings=media!=='work'&&n!==1&&['table','taste'].includes(topic)&&
+    /\b(dish(?:es)?|food|table|supper|flavou?rs?|meals?|serve|recipes?|lunch|pairings?|olive oil|pasta|sauces?|dining|bistro|ingredients?|speisen?|gerichte?|zutaten?|olivenöl\w*|rezepte?)\b/i.test(summary);
+  const close=servings?'pairing':topic==='programme'?'curtain':['room','journey'].includes(topic)?'arch':null;
   const offered=new Set();
   return ({task,id,seed})=>{
     const roll=hash('scene/'+id+'/'+seed);
@@ -55,6 +57,12 @@ export function sceneStep(kind,steps,options){
   const scene=chooseScene(kind,{...options,story:true})(options);
   if(!scene)return;
   if(options.carry)throw Error('Pick one of --scene or --carry.');
+  if(scene==='pairing'){
+    const target=steps.findIndex(s=>['Serving','Dish'].includes(s.label)&&s.part==='wide');
+    const at=target<0?steps.findIndex(s=>['wide','pair','spread','detail','edge'].includes(s.part)):target;
+    if(at<0)throw Error('Use a serving suggestion on a page with space for a photo.');
+    return {scene,target:at,inset:'Match the pack to a dish. Switch both with the shopping link.'};
+  }
   if(scene==='arch'||scene==='curtain'){
     if(steps.length<2)throw Error('Use an ending with at least two sections.');
     return {scene,target:steps.length-1,closing:scene==='arch'?

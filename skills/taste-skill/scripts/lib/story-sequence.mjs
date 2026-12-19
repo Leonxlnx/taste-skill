@@ -149,8 +149,8 @@ export function pageFiles(book,patterns) {
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
     const [part,guide,grid,small]=patterns[step.pattern];
-    const end=book.closing&&i===book.target;
-    const advice=end?book.closing+' Replace this grid with scene-template.html outside .ts-flow.':guide;
+    const end=i===book.target&&(book.closing||book.inset);
+    const advice=end?end+' Replace this grid with scene-template.html outside .ts-flow.':guide;
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
     words.push(step.label+' ('+cls+')',step.proof,advice,'');
