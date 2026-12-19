@@ -44,7 +44,7 @@ Build the strongest moment below the fold first. Read `sequence.txt` as decision
 
 Adapt `body.html` and `body.css`. Link listed files. Replace samples and empty slots. Let light, crop or texture cross a boundary. Avoid repeated splits and color bands. No routine FAQ, accordion or closing banner.
 
-- **Product.** On plain ground try `aperture.mjs pack.jpg --mode studio --largest`. Turn labels with `wrap.mjs`.
+- **Product.** For plain backdrops try `aperture.mjs pack.jpg --mode studio --largest`. Check `turn.html` for round bottles. Wrap labels with `wrap.mjs`.
 - **Software.** Show actual data changing. Skip generic waves, meshes and name puns. Try `--media ui --image screen.webp --embed` or abstract light with `--light RRGGBB,RRGGBB`.
 - **Portfolio.** Role, work, credits, contact. Change scale on project two. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
 - **Dashboard.** Start in the task. Pair answers with evidence, edits with effects. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.

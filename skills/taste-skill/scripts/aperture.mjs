@@ -3,6 +3,7 @@
   Reveal a room from its windows or cut out a product.
     node <skill>/scripts/aperture.mjs room.webp --box 25,32,79,69 --mode light --fill hull
     node <skill>/scripts/aperture.mjs pack.jpg --mode studio --largest --alt "Bottle"
+  For a round bottle, check turn.html if generated.
   Node 22+ and Chrome, Edge or Chromium. Trusted JPEG, PNG, WebP or AVIF up to 12 MiB.
   --box left,top,right,bottom limits the mask. All coordinates in %.
   --mode light or dark (auto from edges). --mode studio for plain backgrounds.
@@ -22,6 +23,7 @@ import { reserve } from './lib/style-folders.mjs';
 import { picture, pictureLab } from './lib/style-picture.mjs';
 import { aperture } from './lib/aperture-mask.mjs';
 import { expose, plateCSS, plateFiles } from './lib/aperture-plate.mjs';
+import { bottle, turnFiles } from './lib/lathe.mjs';
 import { editor } from './lib/aperture-studio.mjs';
 
 function settings(args) {
@@ -63,11 +65,12 @@ async function run(){
     const {src}=await read(source);
     if(!src.startsWith('data:image/webp;base64,'))throw Error('Use a browser with WebP output.');
     const out=await tab.evaluate(aperture,{src,options});
-    return {...out,src,alt,paper:paper??out.report.paper};
+    return {...out,src,alt,paper:paper??out.report.paper,shape:await bottle(tab,out)};
   });
   const js='('+expose.toString()+')();\n';
   const {files}=plateFiles(data,plateCSS,js);
   files['index.html']=editor(data,plateCSS,js);
+  turnFiles(data,files);
   files['photo.webp']=Buffer.from(data.src.split(',')[1],'base64');
   const folder=reserve('.taste-skill/aperture/'+name);
   for(const [file,body] of Object.entries(files))writeNew(folder+'/'+file,body);
@@ -76,6 +79,7 @@ async function run(){
   console.log(`${data.report.parts} pieces, ${data.report.percent}% visible. Edit ${folder}/index.html.`);
   console.log('Scroll example.html. See use.txt for the files and phone settings.');
   if(files['cutout.html'])console.log('For a static cutout, paste cutout.html and link mask.css.');
+  if(files['turn.html'])console.log('Round bottle? Inspect the 3D turn in turn.html.');
   for(const note of data.report.review)console.log(note);
 }
 
