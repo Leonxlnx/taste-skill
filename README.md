@@ -600,6 +600,10 @@ Open **Type and color** to compare heading size, weight, line height, letter spa
 
 For a side-by-side preview add `--screens` before the report paths. Keep each original set of JPEGs next to its report. The output now contains reduced screenshots, so keep it private. Switch between the photos and measured boxes or use Reveal to slide one opening over the other. The tool also compares color and detail inside the measured pictures. It can catch one photograph that moved across the page. A different crop can escape this check. Review the pictures yourself, especially when several openings use the same material.
 
+To compare the rest of the site, use `--pages` in place of `--screens`. Each report needs its original `--full` set including `page.jpg`. Open **Below the opening** and try the same pair halfway down and at the end. You can also see both full lengths. The joined screenshots are for judging composition. A pinned item can appear twice and missing stretches leave gaps. Check the original sites for motion and small type.
+
+Look for a repeated arrangement of light and dark areas below the first screen, even on opposite sides. Either screenshot option can flag recurring fine diagonal textures across several desktop openings. A photo of water or fabric may trigger this. Check whether the designs really repeat before changing them.
+
 An `image-text` hint points to a line that may be hard to read over a picture or gradient. The check compares the text color with small patches of the first screenshot at each size. Open that image and look for the letters crossing a busy or similarly colored edge. Shadows, transparency, clipped text and later scroll positions can need a separate check. This hint gives no measured contrast ratio.
 
 A `tracking` hint means two large Latin letters may overlap. The checker draws a sample of tightly spaced pairs using the font on the page and the measured distance between letters. Look at the full-size word before changing it. An intentional join in a logo can be fine. A `word-gap` hint concerns the space between words.
