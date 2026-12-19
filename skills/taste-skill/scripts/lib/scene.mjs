@@ -2,6 +2,7 @@ import './help.mjs';
 export { chooseScene, sceneStep } from './scene-plan.mjs';
 import { ripple } from './refraction.mjs';
 import { pairing } from './pairing.mjs';
+import { mapfold } from './mapfold.mjs';
 import { ending } from './closing.mjs';
 import { still } from './picture-motion.mjs';
 import { press } from './halftone.mjs';
@@ -474,6 +475,7 @@ function gallery(mode,pool,stills){
 export function sceneFiles(mode,pool,stills,seed){
   if(stills&&(stills.length>4||stills.length<({cut:2,wall:3}[mode]||1)||
     stills.some(src=>!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(src))))throw Error('Check the WebP previews.');
+  if(mode==='mapfold')return mapfold(stills,seed);
   if(mode==='pairing')return pairing(pool,stills,seed);
   if(mode==='arch'||mode==='curtain')return ending(mode,pool,stills,seed);
   const camera=['expand','panes','loupe','halftone'].includes(mode);

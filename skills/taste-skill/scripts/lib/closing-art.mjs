@@ -1,7 +1,7 @@
 // Original drawings in the local preview. The template contains no stock art.
 import './help.mjs';
 
-export function preview(day,i){
+export function preview(day,i,side=0){
   const [sky,light,hill,land,sea,shade,ink]=day?
     ['427eb2','ffe8ba','839899','1a4c55','5599a5','0b4950','142938']:
     [['171935','ed755b','573345','232033','292136','212236','0b1124'],
@@ -21,9 +21,9 @@ export function preview(day,i){
   if(day||i%2===1){
     for(let n=0;n<200;n++)art+=rect(r(1600),627+r(370),r(100)+4,1+r(4),n%3?'ffffff40':ink+'55');
     for(let n=0;n<41;n++)art+=rect(892+r(80),627+r(262),r(93)+5,1+r(6),'ffeebd88');
-    if(day)art+=path('M780 390L781 671H835Z M772 435L767 671H708Z','fffee9')+
+    if(day)art+=(side?'<g transform="translate('+(side>0?370:-345)+')">':'')+path('M780 390L781 671H835Z M772 435L767 671H708Z','fffee9')+
       path('M691 679H842L827 692H715Z M775 383H779V682H775Z',ink)+
-      path('M705 695H830L821 706H727ZM722 711H814L762 715Z',shade);
+      path('M705 695H830L821 706H727ZM722 711H814L762 715Z',shade)+(side?'</g>':'');
     else art+=path('M435 689H1046L998 743H520Z M523 603H964V690H523Z M601 567H919V620H601Z M710 493H741V602H710Z',ink)+
       Array.from({length:11},(_,n)=>rect(572+n*32,626,23,19,n===4?light:'ffe5b1')).join('')+
       Array.from({length:15},(_,n)=>rect(505+r(425),748+r(150),55+r(115),2+r(8),ink+'92')).join('');

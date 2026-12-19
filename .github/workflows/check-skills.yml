@@ -72,6 +72,7 @@ jobs:
           node tests/ridge.mjs --no-browser
           node tests/planes.mjs --no-browser
           node tests/halftone.mjs --no-browser
+          node tests/mapfold.mjs --no-browser
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs

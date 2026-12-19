@@ -1,11 +1,12 @@
 import './help.mjs';
 import { subject } from './journey.mjs';
+import { closing } from './closing.mjs';
 import { pressFit } from './halftone.mjs';
 import { hash } from './style-random.mjs';
 
 const print=new Set(['publication','output','invitation','specimen','sequence']);
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
-const choices=['pairing','arch','curtain','expand','panes','loupe','halftone','fold','cut','wall','ripple'];
+const choices=['pairing',...Object.keys(closing),'expand','panes','loupe','halftone','fold','cut','wall','ripple'];
 
 export function chooseScene(kind,{scene,story,media,single,pool,image,views,summary}){
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
@@ -26,10 +27,11 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
   const offered=new Set();
   return ({task,id,seed})=>{
     const roll=hash('scene/'+id+'/'+seed);
-    if(close&&!offered.has(close)&&(scene||media&&n)&&
+    const end=close==='arch'&&views>=4&&(roll&1)?'mapfold':close;
+    if(end&&!offered.has(end)&&(scene||media&&n)&&
        (hash('end/'+id+'/'+seed)%100)<(scene?44:23)){
-      offered.add(close);
-      return close;
+      offered.add(end);
+      return end;
     }
     const paper=topic!=='edition'&&media==='work'&&print.has(task);
     const series=n<2?[]:n<3?['cut']:['cut','wall'];
@@ -62,17 +64,14 @@ export function sceneStep(kind,steps,options){
     if(at<0)throw Error('Use a serving suggestion on a page with space for a photo.');
     return {scene,target:at,inset:'Match the pack to a dish. Switch both with the shopping link.'};
   }
-  if(scene==='arch'||scene==='curtain'){
+  if(Object.hasOwn(closing,scene)){
     if(steps.length<2)throw Error('Use an ending with at least two sections.');
-    return {scene,target:steps.length-1,closing:scene==='arch'?
-      'Open onto the view. Take its color into the footer.':
-      'Part the curtain. Connect the chosen title to its action.'};
+    return {scene,target:steps.length-1,closing:closing[scene]};
   }
   const wide=['wide','edge','spread','detail','pair'];
   const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:
     scene==='loupe'?['detail','edge',...wide]:
     ['expand','panes','halftone'].includes(scene)?wide:['shelf','wide','spread','pair','edge','detail'];
-  // Keep a connected run for the rest of the story whenever one fits.
   const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
   const protect=i=>(steps[i].bond||0)+(steps[i-1]?.bond||0);
   const connect=options.chapter!=='off'&&!options.notes;

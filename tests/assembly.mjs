@@ -71,7 +71,7 @@ for(const [kind,id,summary] of pages){
     check(plan(kind,id,{...options,summary,seed}));
   }
 }
-for(const scene of ['pairing','halftone','cut','wall','loupe','panes','expand','arch','curtain','ripple','fold'])
+for(const scene of ['pairing','halftone','cut','wall','loupe','panes','expand','arch','mapfold','curtain','ripple','fold'])
   check(plan('portfolio','horizon',{seed:98,scene,surface:'pool'}));
 assert(sizes.has(2)&&sizes.has(3));
 for(const key of ['transfer','track','drift','prints','reel','pairing','arch','curtain'])assert(variants.has(key),key);

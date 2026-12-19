@@ -4,6 +4,12 @@ import './help.mjs';
 import { endStyles } from './closing-style.mjs';
 import { preview } from './closing-art.mjs';
 
+export const closing={
+  arch:'Open onto the view. Take its color into the footer.',
+  mapfold:'Fold one panorama to show the chosen visit beside it. Keep the subject on one half.',
+  curtain:'Part the curtain. Connect the chosen title to its action.'
+};
+
 function enter(host){
   if(host.hasAttribute('data-te-ready')||!window.ResizeObserver||
     !getComputedStyle(host).getPropertyValue('--te-layout'))return;

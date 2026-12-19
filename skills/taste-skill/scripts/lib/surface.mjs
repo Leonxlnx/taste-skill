@@ -33,7 +33,7 @@ export function lightPlan({kind,seed,scene},{surface,drawn,summary='',notes:cust
     if(custom||request==='off')return;
     const roll=hash('light/'+kind+'/'+seed);
     const fits=Object.keys(cast).filter(k=>!(scene==='ripple'&&k==='pool')&&
-      (k!=='ridge'||scene!=='arch'&&['place','site'].includes(kind))&&
+      (k!=='ridge'||!['arch','mapfold'].includes(scene)&&['place','site'].includes(kind))&&
       !drawn?.has('light/'+k)&&cast[k].test(summary));
     if(!fits.length||surface===undefined&&(roll&3)<(fits.length>1?1:2))return;
     surface=fits[(roll>>>2)%fits.length];

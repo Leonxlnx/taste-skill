@@ -76,7 +76,7 @@ export function pairChapters(book,options={}){
   const count=options.views??options.pool;
   const photos=kind!=='software'&&['photo','work'].includes(media)&&!['wall','fold'].includes(book.scene)&&
     !picks.includes('album')&&!picks.includes('arc');
-  const building=photos&&kind!=='product'&&book.scene!=='arch'&&count>=2&&passageMatch(options.summary);
+  const building=photos&&kind!=='product'&&!['arch','mapfold'].includes(book.scene)&&count>=2&&passageMatch(options.summary);
   if(building)picks.push('passage');
   const series=photos&&count>=4&&(kind!=='product'||fieldMatch(options.summary));
   if(series)picks.push('field');

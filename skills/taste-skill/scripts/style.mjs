@@ -13,7 +13,7 @@
   --story under .taste-skill/story   --views N usable pictures on the page
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
   --surface canopy|window|beam|pool|ridge|off   --gsap uses existing globals
-  --scene auto|pairing|arch|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
+  --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
