@@ -6,7 +6,7 @@
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
   --surface canopy|window|beam|pool|off   See surface.html.
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|off  Link sections. Adapt chapter-template.html outside .ts-flow.
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|off  Link sections. Adapt chapter-template.html outside .ts-flow.
   --scene pairing  Choose a dish with its product and link.
   --scene arch|curtain  End at a view or performance.
   --scene expand|panes|loupe  Reveal one picture or inspect a detail.
@@ -97,7 +97,8 @@ export function plan(kind,id,options={}) {
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
   const shift=motionFiles(book,drivers);
-  const layout={...(book.scene&&sceneFiles(book.scene,options.pool,undefined,book.seed)),
+  const pool=options.views??options.pool;
+  const layout={...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const body=assemble(book,patterns,layout);
   Object.assign(layout,body.updated);
@@ -111,7 +112,7 @@ export function buildStory(kind,id,options={}) {
   };
   // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
   if(book.scene&&options.stills)
-    data['scene.html']=sceneFiles(book.scene,options.pool,options.stills,book.seed)['scene.html'];
+    data['scene.html']=sceneFiles(book.scene,pool,options.stills,book.seed)['scene.html'];
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {

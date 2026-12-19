@@ -3,6 +3,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { chapterStyle, chapterScript } from './chapter-stage.mjs';
 import { transferFiles } from './transfer.mjs';
+import { passageMatch, passageCue, passageScript, passageStyle } from './passage.mjs';
 import { fieldMatch, fieldCue, fieldScript, fieldStyle } from './field.mjs';
 import { arcMatch, arcCue, arcScript, arcStyle } from './arc.mjs';
 import { drawerMatch, drawerCue, drawerFiles } from './drawer.mjs';
@@ -10,6 +11,7 @@ import { albumMatch, albumCue, albumScript, albumStyle } from './album.mjs';
 import { chapterSample } from './chapter-art.mjs';
 
 const modes={
+  passage:passageCue,
   field:fieldCue,
   arc:arcCue,
   drawer:drawerCue,
@@ -35,10 +37,12 @@ export function pairChapters(book,options={}){
     return;
   }
   if(!requested&&(notes||options.carry||options.scene==='off'))return;
+  if(!requested&&options.views===1&&['photo','work'].includes(media)&&kind!=='software')return;
   const scene=book.scene?book.target:-1;
   const runs=[];
   for(let i=1;i<steps.length-2;i++){
     for(let n=2;n<=3&&i+n<steps.length;n++){
+      if(!requested&&options.views===2&&n>2)continue;
       const group=steps.slice(i,i+n);
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish'].includes(s.part)))continue;
       const score=(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
@@ -66,18 +70,29 @@ export function pairChapters(book,options={}){
   if(kind!=='software'&&picks.includes('reel')&&
     (media==='film'||arcMatch(options.summary)))
     picks.push('arc');
-  const series=kind!=='software'&&['photo','work'].includes(media)&&!['wall','fold'].includes(book.scene)&&
-    !picks.includes('album')&&!picks.includes('arc')&&options.pool>=4&&
-    (kind!=='product'||fieldMatch(options.summary));
+  const count=options.views??options.pool;
+  const photos=kind!=='software'&&['photo','work'].includes(media)&&!['wall','fold'].includes(book.scene)&&
+    !picks.includes('album')&&!picks.includes('arc');
+  const building=photos&&kind!=='product'&&book.scene!=='arch'&&count>=2&&passageMatch(options.summary);
+  if(building)picks.push('passage');
+  const series=photos&&count>=4&&(kind!=='product'||fieldMatch(options.summary));
   if(series)picks.push('field');
+  // A set of rooms or trail stops is not by itself a set of paper prints.
+  if(options.views>=2&&photos&&picks.includes('prints')&&picks.includes('reel')&&
+    ['Room','Day out','Kitchen','Method','Venue'].some(label=>steps.some(s=>s.label===label))&&
+    hash('paper/'+id+'/'+seed)%5!==0)picks.splice(picks.indexOf('prints'),1);
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
   // A concrete task is stronger evidence than a word in the summary.
   // Reserve some seeds for another treatment. Never override an explicit draw.
-  const preferred=pages?'album':catalog?'drawer':series?'field':null;
+  const preferred=pages?'album':catalog?'drawer':building?'passage':series?'field':null;
   const flip=pages&&/\b(?:(?:turn(?:ing)?|flip(?:ping)?) (?:the )?pages?|page[ -]?turn\w*|blättern|durchblättern|umblättern)\b/i.test(options.summary);
   const chosen=fits.includes(preferred)&&(flip||hash('match/'+id+'/'+seed)%5<(series?1:3));
   const mode=requested?chapter:chosen?preferred:fits[hash([kind,task,id,seed].join('/'))%fits.length];
+  if(mode==='passage'){
+    const view=runs.filter(r=>r.group.length===2&&r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)));
+    run=view[0]??run;
+  }
   const anchor=catalog?'Record':pages?'Spread':mode==='drawer'?'Example':mode==='arc'?'Highlight':null;
   if(anchor){
     const paired={Record:'Passage',Example:'Use',Spread:'Page',Highlight:'Moment'};
@@ -100,20 +115,21 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='field'?'<img alt="" fetchpriority="low"><!-- Main view. Add up to two related img elements. -->':mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- A non-interactive result or screenshot -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'?'<img alt="" fetchpriority="low"><!-- Main view. Add up to two related img elements. -->':mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- A non-interactive result or screenshot -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
   const lines='<h2><!-- Point --></h2><p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
   return {
     'chapter-template.html':'<!-- Use on its own outside .ts-flow. Link chapter.css and defer chapter.js once.\n'+
       '  Keep 2–5 sections in reading order. Give each a real view. Keep controls in the text, off the art.\n'+
+      (mode==='passage'?'  Use one photo per section. Set --tp-stone to the wall color. Check the crop halfway through.\n':'')+
       (mode==='field'?'  Use 1–3 images per section. The first fills the screen. Set object-position. In the last set the second picture closes the sequence.\n':'')+
       (mode==='arc'?'  Use one still per section. Set object-position in %. Put extra copy and controls in a div after h2.\n':'')+
       (mode==='album'?'  Images only. Optional data-border on .tc-art. Set object-position in %. Localize data-prev and data-next on the group.\n':'')+
       '  Set --tc-top to the fixed header height. Dispatch taste:detach on the group before removing. -->\n'+
       group([[template,lines],[template,lines]]),
-    'chapter.css':mode==='field'?fieldStyle:mode==='arc'?arcStyle:mode==='album'?albumStyle:chapterStyle(mode),
-    'chapter.js':mode==='field'?fieldScript():mode==='arc'?arcScript():mode==='album'?albumScript():chapterScript(mode),
+    'chapter.css':mode==='passage'?passageStyle:mode==='field'?fieldStyle:mode==='arc'?arcStyle:mode==='album'?albumStyle:chapterStyle(mode),
+    'chapter.js':mode==='passage'?passageScript():mode==='field'?fieldScript():mode==='arc'?arcScript():mode==='album'?albumScript():chapterScript(mode),
     'chapter.html':'<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
       '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
       'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+

@@ -10,7 +10,8 @@
 
   With --from auto (five fits) or --from id,id,...
   --start HTML + CSS under .taste-skill/start
-  --story under .taste-skill/story   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|off
+  --story under .taste-skill/story   --views N usable pictures on the page
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|off
   --surface canopy|window|beam|pool|off   --gsap uses existing globals
   --scene auto|pairing|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
@@ -445,7 +446,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -453,12 +454,15 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       }
     });
     if (positionals.length !== 2) throw Error('Run style.mjs <kind> "<short factual summary>". See --help.');
-    for (const k of ['seed', 'count', 'pool']) if (values[k] !== undefined) {
+    for (const k of ['seed', 'count', 'pool', 'views']) if (values[k] !== undefined) {
       if (!/^\d+$/.test(values[k])) throw Error('Use an integer for --' + k + '.');
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined && !values.kinetic) throw Error('Use --from with --start or --story.');
     if ((values.chapter??values.surface)!==undefined&&!values.story) throw Error('Use --chapter or --surface with --story.');
+    if (values.views!==undefined&&(!values.story||!['photo','work'].includes(values.media)||
+      positionals[0]==='dashboard'||!Number.isSafeInteger(values.views)||values.views<Math.max(1,values.pool??0,values.image?.length??0)))
+      throw Error('Count all photos or works with --views N. Include opening options. Use --story and --media photo or work on a page.');
     if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, art, lang;
@@ -503,7 +507,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const stories=values.story && result.picks.map(p=>({
       task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.single?1:values.image?.length??values.pool,
       summary:positionals[1], surface:values.surface??(values.scene==='off'?'off':undefined),
-      drawn, media:values.media, chapter:values.chapter??(values.scene==='off'?'off':undefined)
+      drawn, media:values.media, views:values.views, chapter:values.chapter??(values.scene==='off'?'off':undefined)
     }));
     const build = stories && (await import('./story.mjs')).buildStory;
     function assemble(files) {
@@ -524,7 +528,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
             photos = proofPhotos(result.picks,images,values.image,read);
             // Extra files enter a motion preview only with both opt-ins.
             if (values.scene && stories) for (const [i,s] of stories.entries()) {
-              if (s.scene) s.stills=await photos(result.picks[i],null,['cut','wall','curtain','pairing'].includes(s.scene)?4:1);
+              if (s.scene&&values.image.length>=({wall:3,cut:2,pairing:2}[s.scene]||1))
+                s.stills=await photos(result.picks[i],null,['cut','wall','curtain','pairing'].includes(s.scene)?4:1);
             }
           }
           result.picks.forEach((p,i)=>{ p.palette = images[i].palette; });

@@ -8,13 +8,13 @@ const print=new Set(['publication','output','invitation','specimen','sequence'])
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
 const choices=['pairing','arch','curtain','expand','panes','loupe','fold','cut','wall','ripple'];
 
-export function chooseScene(kind,{scene,story,media,single,pool,image,summary}){
+export function chooseScene(kind,{scene,story,media,single,pool,image,views,summary}){
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
     throw Error('Choose a scene from --help with --story.');
   const active=['portfolio','place','product','site'].includes(kind)&&(!media||['photo','work'].includes(media));
   if(scene==='off'||scene===undefined&&(!active||!story))return ()=>undefined;
   if(!active)throw Error('Use a scene with artwork or stills on a portfolio, place, product or general site.');
-  const n=single?1:image?.length??pool??0;
+  const n=views??(single?1:image?.length??pool??0);
   if(scene && scene!=='auto'){
     if(n && (scene==='cut'&&n<2 ||scene==='wall'&&n<3))
       throw Error('Cut needs two pictures and wall needs at least three.');

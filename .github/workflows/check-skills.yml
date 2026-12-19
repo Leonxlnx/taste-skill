@@ -68,6 +68,7 @@ jobs:
           node tests/arc.mjs --no-browser
           node tests/field.mjs --no-browser
           node tests/lathe.mjs --no-browser
+          node tests/passage.mjs --no-browser
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs

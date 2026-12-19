@@ -238,20 +238,20 @@ const arcs = {
 
 // These are states in the same tool. Keep them on the same surface.
 const changes = {
-  triage: ['Pending queue and active case','Inspect the reason and current owner','Assign with only the owner field changing','Verify queue membership and recover a failed assignment'],
-  investigate: ['Finding with its time range and units','Open the contributing rows','Narrow scope and recalculate counts and rates','Restore the original filters and row position'],
-  resource: ['Current time and resource availability','Inspect a conflict at the affected time','Preview another slot with owner, date and capacity','Commit only when valid and show the new opening'],
-  allocation: ['Available and assigned quantities','Choose a source and destination','Preview both balances and block excess','Reconcile totals after commit and undo'],
-  reconcile: ['Two sources at the same scope','Inspect one mismatch in context','Preview only the chosen correction','Recount unresolved records and retain both originals'],
-  map: ['Selected place in a field and list','Inspect the neighboring record without moving the field','Change the active area and show affected records','Return with the previous selection and extent restored'],
-  live: ['Current signal, unit and last update','Hold a reading for inspection','Distinguish paused, stale and missing values','Resume without moving the selected record unexpectedly'],
-  board: ['Stage counts and the item waiting','Name the condition blocking the next move','Choose a valid destination by button','Find the moved item and update both stage counts'],
-  review: ['Named version and its status','Inspect the relevant detail and comments','Record the decision for that version only','Confirm the visible outcome and preserve the draft on error'],
-  relationships: ['Selected object with its nearest connections','Follow one relationship in the field or list','Check affected neighbors after a change','Return to the first selection and zoom'],
-  preferences: ['Effective choice and source','Inspect its inherited value','Preview a local exception with explicit scope','Verify the saved value or restore inheritance'],
-  scope: ['Active scope and effective value','Name what a change would affect','Preview the exception in one narrower scope','Switch back and verify the original scope'],
-  repeat: ['Current item and progress','Apply one valid local action','Advance to the next eligible item and preserve focus','Recover the previous item or retry a failed update once'],
-  detail: ['Current selection in context','Open its most useful evidence','Preview one change on the selected item','Close with focus, position and filters restored']
+  triage: ['Queue and active case','Check reason and owner','Change only the owner','Check both queues. Recover on failure'],
+  investigate: ['Finding, period and units','Open source rows','Filter and recalculate counts and rates','Restore filters and row position'],
+  resource: ['Time and availability','Inspect a conflict','Preview owner, date and capacity for another slot','Validate, save and show the opening'],
+  allocation: ['Available and assigned amounts','Choose source and destination','Preview both balances. Block excess','Check totals after save and undo'],
+  reconcile: ['Two sources at one scope','Inspect a mismatch','Preview one correction','Keep both originals. Recount mismatches'],
+  map: ['Place on map and list','Inspect a neighbor without panning','Show records in a new area','Restore selection and extent'],
+  live: ['Signal, unit and last update','Hold a reading','Distinguish paused, stale and missing','Resume with the same record in view'],
+  board: ['Stage counts and waiting item','Explain what blocks it','Offer valid moves by button','Locate the item. Update both counts'],
+  review: ['Version and status','Inspect detail and comments','Decide for that version only','Show the outcome. Keep the draft on error'],
+  relationships: ['Selection and neighbors','Follow a link in context or in a list','Check which neighbors changed','Restore selection and zoom'],
+  preferences: ['Effective choice and source','Inspect inheritance','Preview a local exception','Verify the saved value or restore inheritance'],
+  scope: ['Scope and value','Show who a change affects','Preview a narrower exception','Switch back and check the original value'],
+  repeat: ['Current item and progress','Apply a valid action','Advance without losing focus','Return or retry a failed update once'],
+  detail: ['Selection in context','Show the key evidence','Preview one edit','Restore focus, position and filters']
 };
 
 export function route(kind,task) {
