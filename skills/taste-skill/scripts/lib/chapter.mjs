@@ -3,9 +3,11 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { chapterStyle, chapterScript } from './chapter-stage.mjs';
 import { transferFiles } from './transfer.mjs';
+import { albumScript, albumStyle } from './album.mjs';
 import { chapterSample } from './chapter-art.mjs';
 
 const modes={
+  album:'Turn a spread. Use one landscape or two portraits per step. Keep faces clear of the seam.',
   transfer:'Mark the same short value with data-tc-key in the source and result. Show what it means in each.',
   reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
   prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
@@ -47,6 +49,9 @@ export function pairChapters(book,options={}){
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
+  if(kind!=='software'&&(!media||['photo','work'].includes(media))&&
+    /\b(?:photo[ -]?(?:book|album)|picture book|printed (?:zine|publication)|look[ -]?book|scrapbook|travel journal|artist(?:['’]s)? book|fotoalbum|fotobuch|bilderbuch|bildband|reisealbum|reisetagebuch|druckausgabe)s?\b/i.test(options.summary))
+    picks.push('album');
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
   const mode=requested?chapter:fits[hash([kind,task,id,seed].join('/'))%fits.length];
@@ -72,10 +77,11 @@ export function chapterFiles(mode){
   return {
     'chapter-template.html':'<!-- Use on its own outside .ts-flow. Link chapter.css and defer chapter.js once.\n'+
       '  Keep 2–5 sections in reading order. Give each a real view. Keep controls in the text, off the art.\n'+
+      (mode==='album'?'  Images only. Optional data-border on .tc-art. Set object-position in %. Localize data-prev and data-next on the group.\n':'')+
       '  Set --tc-top to the fixed header height. Dispatch taste:detach on the group before removing. -->\n'+
       group([[template,lines],[template,lines]]),
-    'chapter.css':chapterStyle(mode),
-    'chapter.js':chapterScript(mode),
+    'chapter.css':mode==='album'?albumStyle:chapterStyle(mode),
+    'chapter.js':mode==='album'?albumScript():chapterScript(mode),
     'chapter.html':'<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
       '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
       'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+
