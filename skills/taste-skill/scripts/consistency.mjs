@@ -16,7 +16,7 @@
 // .taste-skill/chrome-consistency.
 // The copy flags take comma lists. Without --category the terms come from a <title> written as the starter has it,
 // "Name: what it is for whom" ("Larkmoor: electric kettles for small offices"); with neither, the headline check warns.
-// --page (or --type) is the page's kind (SKILL.md step 1); without it the kind is read from what the page declares: the
+// --page (or --type) is the page's kind (kit.md step 1); without it the kind is read from what the page declares: the
 // starter and the layouts write <html data-type>, <meta name="page-type"> (the same value), <meta name="site-kind"> and, on a
 // place, <meta name="page-kind" content="place"> (read in that order); a <meta name="taste-kind" content="tech|gaming|software|
 // product|place|service"> is only a last alias, read after those and before the title (then the category or the title);
@@ -4609,7 +4609,7 @@ const modOff = (M) => MOD_FLAGS.get(M.id).skip || (quick && M.quick === false);
 // the copy checks' terms (from a study of fifteen sites): what is sold, for whom, where, the product names, the main action
 const CATEGORY = opt('category', ''), AUDIENCE = opt('audience', ''), PLACE = opt('place', ''), PRODUCTS = opt('products', ''), PRIMARY = opt('primary', '');
 const KNOWN = has('known-brand');
-// the page's type (SKILL.md step 1): software, product, place or service; without --type, read from --category or the title
+// the page's type (kit.md step 1): software, product, place or service; without --type, read from --category or the title
 // (--page is its documented name, CK-03; --type is kept)
 const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE_FLAG || TYPE_ONLY;
 const target = argv[0];
