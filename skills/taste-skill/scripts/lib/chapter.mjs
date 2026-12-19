@@ -1,7 +1,7 @@
-// Link related evidence across two or three sections. Leave transactions in flow.
 import './help.mjs';
 import { hash } from './style-random.mjs';
 import { chapterStyle, chapterScript } from './chapter-stage.mjs';
+import { planesMatch, planesCue, planesFiles } from './planes.mjs';
 import { transferFiles } from './transfer.mjs';
 import { passageMatch, passageCue, passageScript, passageStyle } from './passage.mjs';
 import { fieldMatch, fieldCue, fieldScript, fieldStyle } from './field.mjs';
@@ -11,6 +11,7 @@ import { albumMatch, albumCue, albumScript, albumStyle } from './album.mjs';
 import { chapterSample } from './chapter-art.mjs';
 
 const modes={
+  planes:planesCue,
   passage:passageCue,
   field:fieldCue,
   arc:arcCue,
@@ -67,6 +68,7 @@ export function pairChapters(book,options={}){
   if(kind==='software'&&picks.includes('transfer')&&
     (catalog||drawerMatch(options.summary)))
     picks.push('drawer');
+  if(!catalog&&picks.includes('transfer')&&planesMatch(options.summary))picks.push('planes');
   if(kind!=='software'&&picks.includes('reel')&&
     (media==='film'||arcMatch(options.summary)))
     picks.push('arc');
@@ -77,30 +79,26 @@ export function pairChapters(book,options={}){
   if(building)picks.push('passage');
   const series=photos&&count>=4&&(kind!=='product'||fieldMatch(options.summary));
   if(series)picks.push('field');
-  // A set of rooms or trail stops is not by itself a set of paper prints.
+  // Reserve loose prints for paper or occasional photo sets.
   if(options.views>=2&&photos&&picks.includes('prints')&&picks.includes('reel')&&
     ['Room','Day out','Kitchen','Method','Venue'].some(label=>steps.some(s=>s.label===label))&&
     hash('paper/'+id+'/'+seed)%5!==0)picks.splice(picks.indexOf('prints'),1);
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
-  // A concrete task is stronger evidence than a word in the summary.
-  // Reserve some seeds for another treatment. Never override an explicit draw.
+  // Prefer known tasks over keywords.
   const preferred=pages?'album':catalog?'drawer':building?'passage':series?'field':null;
   const flip=pages&&/\b(?:(?:turn(?:ing)?|flip(?:ping)?) (?:the )?pages?|page[ -]?turn\w*|blättern|durchblättern|umblättern)\b/i.test(options.summary);
   const chosen=fits.includes(preferred)&&(flip||hash('match/'+id+'/'+seed)%5<(series?1:3));
   const mode=requested?chapter:chosen?preferred:fits[hash([kind,task,id,seed].join('/'))%fits.length];
-  if(mode==='passage'){
-    const view=runs.filter(r=>r.group.length===2&&r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)));
-    run=view[0]??run;
-  }
+  if(mode==='passage')run=runs.find(r=>r.group.length===2&&
+    r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
   const anchor=catalog?'Record':pages?'Spread':mode==='drawer'?'Example':mode==='arc'?'Highlight':null;
   if(anchor){
     const paired={Record:'Passage',Example:'Use',Spread:'Page',Highlight:'Moment'};
     run=runs.find(r=>r.group[0].label===anchor&&r.group[1].label===paired[anchor]&&
       (['Example','Highlight'].includes(anchor)||r.group.length===2))??run;
   }
-  if(mode==='transfer'&&!catalog){
-    // Prefer a concrete pair, including the receiving app when available.
+  if((mode==='planes'||mode==='transfer')&&!catalog){
     const pairs=runs.filter(r=>r.group.length===2);
     run=pairs.find(r=>r.group[0].label==='Example'&&r.group[1].label==='Use')??pairs[0];
   }
@@ -111,6 +109,7 @@ export function pairChapters(book,options={}){
 
 export function chapterFiles(mode){
   if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
+  if(mode==='planes')return planesFiles();
   if(mode==='drawer')return drawerFiles();
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>

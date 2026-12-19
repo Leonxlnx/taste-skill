@@ -70,6 +70,7 @@ jobs:
           node tests/lathe.mjs --no-browser
           node tests/passage.mjs --no-browser
           node tests/ridge.mjs --no-browser
+          node tests/planes.mjs --no-browser
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs

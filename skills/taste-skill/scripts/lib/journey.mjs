@@ -134,12 +134,12 @@ const paths={
     'finish|Visit|Review time, cost and address. Distinguish a request from confirmation.'
   ],
   exchange:[
-    'Use one request throughout. Carry a recognisable value into the receiving app and the bill.',
+    'Follow one request to its destination and cost. End with the actual output and one next step.',
     ['132456','213456','451326'],
     'open|Result|Name the job and who uses the result. Give a way to try it.',
-    'pair|Example|Match one field across request and response.',
+    'pair|Example|Show what goes in and what comes back.',
     'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',
-    'wide|Use|Take the actual returned value into its destination.',
+    'wide|Use|Put the returned values to work where the reader needs them.',
     'detail|Exception|Isolate one invalid or missing value and the smallest correction.',
     'aside|Integration|Show what access requires. Use verified syntax only.',
     'rows|Usage|Calculate one run at the stated unit. Keep limits and extras by the cost.',
@@ -160,9 +160,9 @@ export function reading(kind,summary,seed,drawn){
     return {part,label,proof};
   });
   if(key==='exchange')steps.at(-1).proof=[
-    'Show what the example would cost at the chosen volume. Link straight to the next step.',
-    'Leave the selected format ready to use. Put the action next to it. Skip the closing pitch.',
-    'Let someone resume in the receiving tool. State what they still need for live data.'
+    'Price the chosen volume. Keep the next action by the amount.',
+    'Offer the example in its selected format. Let the control name it. Omit the heading.',
+    'Resume in the receiving app. State what live data requires.'
   ][orders.indexOf(order)];
   return {steps,turn};
 }

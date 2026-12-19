@@ -11,7 +11,7 @@
   With --from auto (five fits) or --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --views N usable pictures on the page
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
   --surface canopy|window|beam|pool|ridge|off   --gsap uses existing globals
   --scene auto|pairing|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
