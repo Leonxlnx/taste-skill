@@ -38,12 +38,13 @@ assert.equal(hotel.steps[hotel.target].label,'Choice');
 assert.equal(hotel.steps[hotel.target].pattern,'sweep');
 assert.equal(sceneFiles('cut',2)['scene-template.html'].match(/<figure>/g).length,2);
 assert.throws(()=>pick({image:['test.jpg'],scene:'cut'}));
-assert.equal(pick({scene:'auto',single:true})(fixture),'fold');
+assert.equal(pick({scene:'fold',single:true})(fixture),'fold');
+assert(['panes','expand','loupe'].includes(pick({scene:'auto',single:true})(fixture)));
 assert.equal(pick({scene:'off'})(fixture),undefined);
 assert.equal(pick({scene:'ripple',single:true})(fixture),'ripple');
 assert.equal(plan('portfolio','horizon',{scene:'ripple'}).scene,'ripple');
 const many=pick({scene:'auto',pool:6});
-assert.deepEqual(new Set([many(fixture),many(fixture),many(fixture)]),new Set(modes));
+assert.deepEqual(new Set(Array.from({length:5},()=>many(fixture))),new Set(['cut','wall','expand','loupe','panes']));
 let offered=0;
 for(let seed=0;seed<512;seed++){
   const p={...fixture,seed};
@@ -51,6 +52,12 @@ for(let seed=0;seed<512;seed++){
   const a=get();
   assert.equal(a,get());
   assert.equal(pick({single:true,media:'photo'})(p),undefined);
+  assert.notEqual(a,'fold');
+  for(const n of [1,2,4]){
+    const get=pick({scene:'auto',views:n,summary:'Printed concert posters for a film festival'});
+    for(const task of ['sequence','invitation','publication','output','specimen'])
+      assert.notEqual(get({...p,task}),'fold');
+  }
   assert.equal(pick({pool:4})({...p,task:'service'}),undefined);
   assert.equal(pick({})(p),undefined);
   if(a){assert(modes.includes(a));offered++;}

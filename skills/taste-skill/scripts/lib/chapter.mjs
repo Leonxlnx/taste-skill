@@ -21,7 +21,7 @@ const modes={
   reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
   prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
   drift:'Let a detail enter the margin of the wide shot. Follow its edge into the next view.',
-  track:'Keep one example in place as it changes. Align the part people need to compare.'
+  track:'Align changing results. Mark one changed value with data-tc-focus. Keep code in the working example.'
 };
 
 // Start near the change of scale or a result. A choice, form or table
@@ -94,7 +94,7 @@ export function pairChapters(book,options={}){
   if(mode==='passage')run=runs.find(r=>r.group.length===2&&
     r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
   if(mode==='arc')run=runs.find(r=>r.group[0].label==='Highlight'&&r.group[1].label==='Moment')??run;
-  if(pages||catalog||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
+  if(pages||catalog||has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};
@@ -107,7 +107,7 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'?'<img alt="" fetchpriority="low"><!-- Main view. Add up to two related img elements. -->':mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- A non-interactive result or screenshot -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'?'<img alt="" fetchpriority="low"><!-- Main view. Add up to two related img elements. -->':mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- The result, with data-tc-focus on the value that changed -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
   const lines='<h2><!-- Point --></h2><p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);

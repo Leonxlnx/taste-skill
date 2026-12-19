@@ -174,6 +174,21 @@ if(!process.argv.includes('--no-browser')){
     const para=await settle(long,.4);
     assert(!para.overflow&&!para.collision&&para.height>3*800);
     await long.close();
+    // Inspect the seam itself, not just the first and last scroll positions.
+    const panels=await display(browser,sample('track'),1210);
+    for(const fraction of [0,.16,.23,.25,.32,.5,.68,.75,.9,1]){
+      await settle(panels,fraction);
+      const whole=await panels.evaluate(()=>[...document.querySelectorAll('.tc-art')].map(el=>{
+        const s=getComputedStyle(el);
+        return [s.opacity,s.clipPath,s.pointerEvents];
+      }));
+      assert.equal(whole.filter(([o])=>o==='1').length,1);
+      assert(whole.every(([o,c,p])=>c==='none'&&(o==='1'?p==='auto':o==='0'&&p==='none')));
+    }
+    await panels.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await settle(panels,.5);
+    assert(await panels.evaluate(()=>[...document.querySelectorAll('.tc-art')].every(el=>getComputedStyle(el).opacity==='1')));
+    await panels.close();
     for(const test of [{tall:true},{interactive:true}]){
       const tab=await display(browser,sample('track',test),1100);
       assert(!(await settle(tab,.3)).active);

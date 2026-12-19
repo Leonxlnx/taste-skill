@@ -121,7 +121,27 @@ export function chapterStyle(mode){
 }
 &[data-tc-run] .tc-copy { grid-row: var(--tc-row); ${reel?'min-height: var(--tc-h);':'min-height: max(27rem, calc(var(--tc-h) * .82)); display: grid; align-content: center; justify-items: start;'} }
 `;
-  const extra=reel?film:mode==='drift'?drift:column+(mode==='prints'?prints:'');
+  const track=`
+& .tc-art {
+  opacity: var(--tc-live,1);
+  pointer-events: var(--tc-hit,auto);
+}
+& .tc-art > :not(picture), & .tc-art > picture > img {
+  translate: 0 var(--tc-lift,0px);
+  scale: var(--tc-size,1);
+}
+& .tc-copy h2 { font-size: clamp(1.75rem, 3.3vw, 4.25rem); }
+& .tc-art pre { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+& [data-tc-focus] {
+  background: linear-gradient(color-mix(in srgb,currentColor 14%,transparent) 0 0)
+    no-repeat 0 100% / var(--tc-fill,100%) .82em;
+  box-decoration-break: clone;
+}
+@media (max-width: 800px) {
+  & > section { padding-block: 1.5rem; }
+  & .tc-copy { grid-row: 1; padding-block: 1.2rem; }
+}`;
+  const extra=reel?film:mode==='drift'?drift:column+(mode==='prints'?prints:track);
   return (base+extra+(mode==='drift'?'':pin)).trim().replaceAll('&',key)+'\n';
 }
 
@@ -147,7 +167,7 @@ function mount(mode,paint){
       root.removeAttribute('data-tc-run');
       root.style.removeProperty('--tc-count');
       art.forEach((a,i)=>{
-        for(const key of ['x','y','size','tilt','scale'])a.style.removeProperty('--tc-'+key);
+        for(const key of ['x','y','size','tilt','scale','live','hit','lift','fill'])a.style.removeProperty('--tc-'+key);
         [a.style.clipPath,a.style.zIndex]=saved[i];
         parts[i].style.removeProperty('--tc-row');
       });
@@ -238,14 +258,19 @@ function prints(a,i,n,row,box,left,pinned,clamp){
   set('size',String(1-.07*waiting));
 }
 
-function track(a,i,n,row,box,left,pinned){
-  if(!pinned){
-    const t=Math.max(0,Math.min(1,(box.top-innerHeight*.56)/(innerHeight*.44)));
-    a.style.clipPath='inset(0 '+(72*t*t)+'% 0 0)';
-    return;
-  }
-  const enter=i?100*(1-left[i-1]):0;
-  a.style.clipPath='inset(0 '+(100*left[i])+'% 0 '+enter+'%)';
+function track(a,i,n,row,box,left,pinned,clamp){
+  // One complete result at every offset. A wipe bisects code, and
+  // translucent layers make two different values appear to agree.
+  const before=i?1-left[i-1]:0,after=left[i];
+  const live=!pinned||before<=.5&&after<.5;
+  const phase=pinned?before-after:clamp((box.top-innerHeight*.39)/(innerHeight*.58))*.5;
+  const close=clamp(Math.abs(phase)*2);
+  const set=(k,v)=>a.style.setProperty('--tc-'+k,v);
+  set('live',live?1:0);
+  set('hit',live?'auto':'none');
+  set('lift',Math.round(phase*28)+'px');
+  set('size',1-close*close*.04);
+  set('fill',100*(1-clamp(phase*2))+'%');
 }
 
 function drift(a,i,n,row,box,left,pinned,clamp){

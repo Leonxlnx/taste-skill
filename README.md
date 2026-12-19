@@ -540,7 +540,7 @@ node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
 | `--scene arch` | A place to visit | Look through an opening onto the final view. |
 | `--scene mapfold` | Arrival or meeting details | Fold a panorama beside the chosen visit. On phones the picture opens above the details. |
 | `--scene curtain` | A performance | Part the curtain and carry the selected show into the last action. |
-| `--scene fold` | One print or map | Scroll to unfold it, drag a crease or open it flat. |
+| `--scene fold` | Explicit requests for a paper fold only | Never selected automatically. |
 | `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
 | `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
 | `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |

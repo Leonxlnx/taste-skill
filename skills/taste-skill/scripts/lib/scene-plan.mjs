@@ -33,15 +33,12 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
       offered.add(end);
       return end;
     }
-    const paper=topic!=='edition'&&media==='work'&&print.has(task);
     const series=n<2?[]:n<3?['cut']:['cut','wall'];
     // Keep unsolicited motion occasional.
-    if(!scene&&(!media||!n||!acts.has(task)||(roll&3)||n===1&&!paper))return;
-    if(paper)series.push('fold');
+    if(!scene&&(!media||!n||!acts.has(task)||(roll&3)||n===1))return;
     const one=['expand','panes','loupe'];
-    if(paper)one.splice(1,0,'fold');
-    if(scene&&!paper&&pressFit(summary))one.push('halftone');
-    const fits=!scene||paper&&n>1?series:n===1?one:[...series,...one];
+    if(scene&&pressFit(summary))one.push('halftone');
+    const fits=!scene?series:n===1?one:[...series,...one];
     let remaining=fits.filter(f=>!offered.has(f));
     if(!remaining.length){
       if(!scene)return;
