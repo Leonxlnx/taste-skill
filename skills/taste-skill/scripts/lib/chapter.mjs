@@ -48,28 +48,37 @@ export function pairChapters(book,options={}){
     if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
     return;
   }
+  const catalog=steps.some(s=>s.label==='Record')&&steps.some(s=>s.label==='Passage');
+  const pages=steps.some(s=>s.label==='Spread')&&steps.some(s=>s.label==='Page');
   const picks=kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
     kind==='software'||['ui','data','model','type'].includes(media)?['track']:
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
   if(kind!=='software'&&(!media||['photo','work'].includes(media))&&
-    /\b(?:photo[ -]?(?:book|album)|picture book|printed (?:zine|publication)|look[ -]?book|scrapbook|travel journal|artist(?:['’]s)? book|fotoalbum|fotobuch|bilderbuch|bildband|reisealbum|reisetagebuch|druckausgabe)s?\b/i.test(options.summary))
+    (pages||/\b(?:photo[ -]?(?:book|album)|picture book|printed (?:zine|publication)|look[ -]?book|scrapbook|travel journal|artist(?:['’]s)? book|fotoalbum|fotobuch|bilderbuch|bildband|reisealbum|reisetagebuch|druckausgabe)s?\b/i.test(options.summary)))
     picks.push('album');
   if(kind==='software'&&picks.includes('transfer')&&
-    /\b(?:archives?|records?|documents?|help (?:pages?|cent(?:er|re))|web pages|sites|web data|indexing|knowledge base|search|catalog(?:ue)?s?|dokumente?|webseiten?|suche|einträge?|kataloge?)\b/i.test(options.summary))
+    (catalog||/\b(?:archives?|records?|documents?|help (?:pages?|cent(?:er|re))|web pages|sites|web data|indexing|knowledge base|search|catalog(?:ue)?s?|dokumente?|webseiten?|suche|einträge?|kataloge?)\b/i.test(options.summary)))
     picks.push('drawer');
   if(kind!=='software'&&picks.includes('reel')&&
     (media==='film'||/\b(?:film|cinema|screenings?|movie|theatre|stage|trailer|reel|sound design|composer|exhibition|photograph(?:y|er)|gallery|museum|kino|filme?|galerie|ausstellung|fotograf\w*)s?\b/i.test(options.summary)))
     picks.push('arc');
   const fresh=picks.filter(k=>!options.drawn?.has(k));
   const fits=fresh.length?fresh:picks;
-  const mode=requested?chapter:fits[hash([kind,task,id,seed].join('/'))%fits.length];
-  if(mode==='drawer'){
-    const match=runs.filter(r=>r.group[0].label==='Example'&&r.group[1].label==='Use');
-    run=match[0]??run;
+  // A concrete task is stronger evidence than a word in the summary.
+  // Reserve some seeds for another treatment. Never override an explicit draw.
+  const preferred=pages?'album':catalog?'drawer':null;
+  const flip=pages&&/\b(?:(?:turn(?:ing)?|flip(?:ping)?) (?:the )?pages?|page[ -]?turn\w*|blättern|durchblättern|umblättern)\b/i.test(options.summary);
+  const chosen=fits.includes(preferred)&&(flip||hash('match/'+id+'/'+seed)%5<3);
+  const mode=requested?chapter:chosen?preferred:fits[hash([kind,task,id,seed].join('/'))%fits.length];
+  const anchor=catalog?'Record':pages?'Spread':mode==='drawer'?'Example':mode==='arc'?'Highlight':null;
+  if(anchor){
+    const paired={Record:'Passage',Example:'Use',Spread:'Page',Highlight:'Moment'};
+    run=runs.find(r=>r.group[0].label===anchor&&r.group[1].label===paired[anchor]&&
+      (['Example','Highlight'].includes(anchor)||r.group.length===2))??run;
   }
-  if(mode==='transfer'){
+  if(mode==='transfer'&&!catalog){
     // Prefer a concrete pair, including the receiving app when available.
     const pairs=runs.filter(r=>r.group.length===2);
     run=pairs.find(r=>r.group[0].label==='Example'&&r.group[1].label==='Use')??pairs[0];

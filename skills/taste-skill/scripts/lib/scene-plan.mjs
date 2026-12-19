@@ -32,7 +32,7 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,summary}){
       offered.add(close);
       return close;
     }
-    const paper=media==='work'&&print.has(task);
+    const paper=topic!=='edition'&&media==='work'&&print.has(task);
     const series=n<2?[]:n<3?['cut']:['cut','wall'];
     // Keep unsolicited motion occasional. Explicit auto can draw from
     // different camera moves even when given only one local subject.
@@ -75,6 +75,8 @@ export function sceneStep(kind,steps,options){
     scene==='expand'||scene==='panes'?wide:['shelf','wide','spread','pair','edge','detail'];
   // Keep a connected run for the rest of the story whenever one fits.
   const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
+  const protect=i=>['Spread','Page','Highlight','Moment'].includes(steps[i].label);
+  if(options.chapter!=='off'&&!options.notes)possible.sort((a,b)=>protect(a)-protect(b));
   const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','finish'].includes(steps[i].part);
   const target=(options.chapter!=='off'&&!options.notes?
     possible.find(at=>steps.some((_,i)=>free(i,at)&&free(i+1,at))):undefined)??possible[0];

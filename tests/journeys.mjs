@@ -12,6 +12,10 @@ import { subject, reading } from '../skills/taste-skill/scripts/lib/journey.mjs'
 import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 
 const examples=[
+  ['product','Sell a photobook, compare two covers and order copies','edition','cinema'],
+  ['site','Bildband, Doppelseiten ansehen und bestellen','edition','horizon'],
+  ['software','Search through articles and manuals, copy an answer','lookup','instrument'],
+  ['software','Dokumente durchsuchen und die Antwort kopieren','lookup','instrument'],
   ["product","Small olive oil maker, four harvests, sizes and checkout","taste","feature"],
   ["product","Winery, compare wines and send to the basket","taste","horizon"],
   ["product","Coffee beans, single origin, online shop","taste","horizon"],
@@ -38,6 +42,10 @@ const examples=[
   ["software","Event API for developers with typed payloads","exchange","instrument"]
 ];
 const other=[
+  ['product','Design your own personalised photo album. Order copies'],
+  ['software','Search for a flight'],
+  ['place','Book a reading at the book shop'],
+  ['portfolio','Photobook edition and order of works'],
   ["product","Coffee grinder for espresso beans"],
   ["product","Pour over coffee maker with glass cups"],
   ["product","Olive oil dispenser"],
@@ -63,7 +71,7 @@ const other=[
 ];
 for(const [kind,text] of other)assert.equal(subject(kind,text),undefined,text);
 for(const [kind,text,key] of examples)assert.equal(subject(kind,text),key,text);
-const endings={taste:'Bag',room:'Arrival',journey:'Departure',programme:'Visit',exchange:'Start',table:'Visit',slot:'Visit'};
+const endings={edition:'Order',lookup:'Workspace',taste:'Bag',room:'Arrival',journey:'Departure',programme:'Visit',exchange:'Start',table:'Visit',slot:'Visit'};
 const variants=new Map();
 for(const [kind,summary,key,id] of examples){
   const endingsSeen=new Set(),drawn=new Set();
@@ -88,8 +96,36 @@ for(const [kind,summary,key,id] of examples){
     variants.get(key).add(steps.map(s=>s.label).join('/'));
   }
 }
-assert.equal(variants.size,7);
+assert.equal(variants.size,9);
 for(const orders of variants.values())assert.equal(orders.size,3);
+
+for(const [kind,id,summary,style,start,end] of [
+  ['product','cinema','Photobook in two covers, look through spreads, order a copy','album','Spread','Page'],
+  ['software','viewport','Search product help articles, extract a passage','drawer','Record','Passage']
+]){
+  let count=0;
+  for(let seed=0;seed<256;seed++){
+    const options={summary,seed,...(kind==='software'?{media:'ui'}:{pool:6,media:'work',scene:'auto'})};
+    const b=plan(kind,id,options);
+    assert.notEqual(b.scene,'fold');
+    if(style==='album'){
+      assert.equal(plan(kind,id,{...options,summary:summary+', turn the pages'}).chapter,'album');
+      assert.equal(plan(kind,id,{...options,summary:summary+', no page turns'}).chapter,b.chapter);
+    }
+    assert.deepEqual(b.steps.filter(s=>s.linked).map(s=>s.label),[start,end]);
+    if(b.chapter===style)count++;
+    const custom=plan(kind,id,{...options,chapter:style});
+    assert.deepEqual(custom.steps.filter(s=>s.linked).map(s=>s.label),[start,end]);
+    assert(!plan(kind,id,{...options,chapter:'off'}).chapter);
+    const drawn=new Set();
+    const group=Array.from({length:3},()=>plan(kind,id,{...options,drawn}).chapter);
+    assert.equal(new Set(group).size,3);
+  }
+  assert(count>128&&count<218,style+' matches '+count);
+}
+const closing=new Set();
+for(let seed=0;seed<100;seed++)closing.add(reading('software','API for developers',seed).steps.at(-1).proof);
+assert.equal(closing.size,3);
 
 // A negative clause must not supply a topic or spill words into the files.
 const base={seed:79,task:'built'};
@@ -108,6 +144,8 @@ try{
   const script=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
   for (const [kind,id,summary,label] of [
     ['product','feature','olive oil shop, taste, pick a size','Flavour'],
+    ['product','cinema','Two photobook covers, order copies','Spread'],
+    ['software','viewport','Search documents and help articles','Passage'],
     ['place','horizon','concert hall tickets and seats','Times'],
     ['software','instrument','API for developers, JSON response','Example']
   ]){

@@ -9,8 +9,13 @@ export function subject(kind,text){
   if(kind==='software'){
     if(/ (apis?|webhooks?|sdk|rest api|schnittstellen?) /.test(s)&&
       / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|json|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
+    if(/ (search\w*|look ?up|find\w*|suchen?|durchsuchen|finden) /.test(s)&&
+      / (records?|documents?|archives?|articles?|pdfs?|help pages?|knowledge base|manuals?|dokument\w*|artikel\w*|archiv\w*|handbücher) /.test(s))return 'lookup';
     return;
   }
+  if(['product','site'].includes(kind)&&/ (photo ?books?|picture books?|printed zines?|photo ?albums?|fotobücher|fotobuch|fotoalben|bildband|bildbände) /.test(s)&&
+    / (buy\w*|order\w*|sell\w*|shop|checkout|copies|editions?|spreads?|binding|clothbound|bestell\w*|kauf\w*|verkauf\w*|ausgabe\w*|doppelseiten?) /.test(s)&&
+    !/ (print shop|design service|printing service|custom|personalised|personalized|templates?|erstellen|gestalten|personalisier\w*) /.test(s))return 'edition';
   if(kind==='product'){
     if(/ (coffee makers?|tea makers?|espresso makers?|machines?|cookware|cups?|glasses|mugs?|pots?|kettles?|grinders?|extractors?|tools?|dispensers?|books?|cookbooks?|tableware|lamps?|french press|coffee presses|flasks?|tumblers?|porcelain|appliances?|maschinen?|tassen?|mühlen?|pressen?|kochbuch|kaffeemaschine\w*|weingläser|tablets?) /.test(s))return;
     if(/ (pantry|roasters?|roastery|roasteries|roasts?|coffee|teas?|olive oils?|chocolates?|spices?|sauces?|wines?|winery|beers?|brewery|brews?|spirits|sodas?|beverages?|juices?|snacks?|honey|granola|pasta|biscuits?|condiments?|cheeses?|vinegar|canned fish|jams?|smoothies?|bakery|kaffee(?:s|bohnen|rösterei|sorten)?|tee|olivenöl\w*|gewürze?|schokolade|honig|getränke?|weine?|weingut|biere?|brot|bäckerei|käse) /.test(s))return 'taste';
@@ -32,6 +37,30 @@ export function subject(kind,text){
 // Keep dependencies intact. Vary where people enter a choice, its story
 // and its supporting evidence, including across comparison sheets.
 const paths={
+  edition:[
+    'Open the book at a spread that makes sense of the next one. Return to the object in the shop.',
+    ['123456','312456','451236'],
+    'open|Edition|Show the publication. Name the maker and give the price per copy.',
+    'wide|Spread|Start at a real opening. Keep subjects clear of the fold.',
+    'detail|Page|Turn to the next view. Connect it to a detail on the previous page.',
+    'aside|Project|Locate the work. Credit the people who made it.',
+    'spread|Object|Show the closed book at scale. Keep size and page count together.',
+    'pair|Binding|Come close to the material. Distinguish the editions if they differ.',
+    'work|Copies|Keep cover, quantity and delivery in the running total.',
+    'finish|Order|Show the selected edition and full cost. Keep a way to edit.'
+  ],
+  lookup:[
+    'Follow a question back to a source. Carry the passage and its address to the person who needs it.',
+    ['123456','312456','451236'],
+    'open|Question|Say who can search what. Let people try a known question.',
+    'wide|Record|Choose a source by name. Keep the date or version when available.',
+    'detail|Passage|Bring the words that answer the question out of the original. Keep a link back.',
+    'work|Query|Change the question. Distinguish a match from a related result.',
+    'pair|Coverage|Show which material is in scope. Check permissions before sharing.',
+    'aside|Missing|Show what to do when no passage supports the answer.',
+    'rows|Usage|Calculate the cost for one team. Show the unit and limits.',
+    'finish|Workspace|Start with the first source. Explain what happens to the example.'
+  ],
   taste:[
     'Bring the product from its source to the table. Follow one ingredient through the choice.',
     ['123456','345126','512346'],
@@ -46,7 +75,7 @@ const paths={
   ],
   programme:[
     'Follow a single performance from choosing a time to getting to the right seat.',
-    ['123456','312456','451236'],
+    ['123456','234516','452316'],
     'open|Bill|Name the venue, place and run. Make the schedule easy to reach.',
     'rows|Times|Group showings by day. Expose relevant access options with the time.',
     'wide|Highlight|Give one title the screen. Say what makes this showing different.',
@@ -130,5 +159,10 @@ export function reading(kind,summary,seed,drawn){
     const [part,label,proof]=line.split('|');
     return {part,label,proof};
   });
+  if(key==='exchange')steps.at(-1).proof=[
+    'Show what the example would cost at the chosen volume. Link straight to the next step.',
+    'Leave the selected format ready to use. Put the action next to it. Skip the closing pitch.',
+    'Let someone resume in the receiving tool. State what they still need for live data.'
+  ][orders.indexOf(order)];
   return {steps,turn};
 }
