@@ -110,6 +110,21 @@ async function browserTest(section,css,js){
       });
       assert.deepEqual(result,[mode!=='reduce',3.2,true,true,true]);
     }
+    const rapid=await t.evaluate(async()=>{
+      const buttons=[...document.querySelectorAll('button')];
+      const audio=[...document.querySelectorAll('audio')];
+      for(const i of [1,0,1,0,1,0])buttons[i].click();
+      await new Promise(r=>setTimeout(r,140));
+      const picked=audio.map(a=>a.paused);
+      audio[0].pause();
+      for(const i of [1,0,1,0,1]){
+        audio[1-i].pause();
+        audio[i].play().catch(()=>{});
+      }
+      await new Promise(r=>setTimeout(r,140));
+      return [picked,audio.map(a=>a.paused)];
+    });
+    assert.deepEqual(rapid,[[false,true],[true,false]]);
     await t.call('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]});
     const fallback=await t.evaluate(()=>{
       const el=document.querySelector('figure'),a=el.querySelector('audio');

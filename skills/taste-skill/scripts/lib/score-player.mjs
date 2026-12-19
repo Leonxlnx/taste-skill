@@ -219,15 +219,20 @@ function listen(draw){
     on(reduced,'change',resize);on(contrast,'change',resize);
     on(el,'taste:detach',()=>{audio.pause();reset()});
     on(document,'taste:playing',e=>{if(e.detail!==audio&&!audio.paused)audio.pause()});
-    on(audio,'play',()=>{document.dispatchEvent(new CustomEvent('taste:playing',{detail:audio}));controls()});
-    on(audio,'playing',()=>{playing=true;update()});
+    // A queued play event can arrive after this player has already given
+    // way to another one. Only the live source can take over.
+    const announce=()=>document.dispatchEvent(new CustomEvent('taste:playing',{detail:audio}));
+    on(audio,'play',()=>{if(!audio.paused)announce();controls()});
+    on(audio,'playing',()=>{playing=!audio.paused;update()});
     for(const name of ['pause','waiting','ended','emptied'])on(audio,name,()=>{playing=false;update()});
     for(const name of ['seeked','seeking','timeupdate','durationchange','loadedmetadata'])on(audio,name,update);
     on(audio,'error',reset);
     on(seek,'input',()=>{if(!seek.disabled)audio.currentTime=+seek.value;update()});
     on(play,'click',()=>{
-      if(audio.paused)audio.play().catch(e=>{if(e.name!=='AbortError'&&!events.signal.aborted)reset()});
-      else audio.pause();
+      if(audio.paused){
+        announce();
+        audio.play().catch(e=>{if(e.name!=='AbortError'&&!events.signal.aborted)reset()});
+      }else audio.pause();
     });
     if(audio.error){reset();return}
     audio.controls=false;
