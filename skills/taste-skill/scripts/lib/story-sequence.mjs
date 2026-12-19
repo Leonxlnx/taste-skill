@@ -90,12 +90,12 @@ export function composition(parts,source,seed=0) {
 export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
-    'Check these states on the same task surface. Keep controls and focus in context.':
-    'Use these as editing notes. Replace unsupported steps with real evidence. Keep these notes off the page.';
+    'Same task. Keep controls and focus in place.':
+    'Private notes. Replace unsupported steps.';
   const words=[intro,'',book.turn,
-    book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. Preview scene.html. Use your own work.':
-    book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
-    'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
+    book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
+    book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
+    'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   if(joined){
     words.push('Use the assembled body.html once. '+joined.head,'');
     if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
@@ -104,15 +104,15 @@ export function pageFiles(book,patterns,joined) {
   const group=steps.filter(s=>s.linked);
   if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,
-      joined?.group?'Preview chapter.html. The sections are already linked.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
+      joined?.group?'Linked. See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
   }
   const slots={
-    T:['heading','h2','Name this part in ordinary words if it needs a heading'],
-    C:['context','p','One useful fact or a caption'],
-    E:['second','p','Matching caption for the second view'],
+    T:['heading','h2','Plain heading if needed'],
+    C:['context','p','Fact or caption'],
+    E:['second','p','Second caption'],
     W:['work','div','The real example or result'],
-    D:['other','div','The second example or full view'],
-    L:['records','div','Actual series, list or table in reading order'],
+    D:['other','div','Second example or full view'],
+    L:['records','div','List or table in reading order'],
     A:['action','div','The control or next step and any conditions']
   };
   const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Remove unused slots and adjust the areas to fit.';

@@ -12,7 +12,7 @@
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --views N usable pictures on the page
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|off
-  --surface canopy|window|beam|pool|off   --gsap uses existing globals
+  --surface canopy|window|beam|pool|ridge|off   --gsap uses existing globals
   --scene auto|pairing|arch|curtain|expand|panes|loupe|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif

@@ -47,22 +47,27 @@ export function water(seed){
     }
     prev=row;
   }
-  // A small indexed PNG, white at 32 levels of opacity.
-  const u32=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b};
-  const chunk=(type,body)=>{
-    const data=Buffer.concat([Buffer.from(type),body]);
-    return Buffer.concat([u32(body.length),data,u32(crc32(data))]);
-  };
   const pixels=Buffer.alloc((W+1)*H);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const v=Math.max(0,buffer[y*W+x]-4)/39;
     pixels[(W+1)*y+x+1]=Math.min(31,Math.round(31*v**.86));
   }
+  return indexedAlpha(W,H,pixels);
+}
+
+// 32 entries. The water uses white at 32 opacities. A landscape has 31 opaque inks.
+export function indexedAlpha(W,H,pixels,inks){
+  if(pixels.length!==(W+1)*H)throw Error('Check alpha size.');
+  const u32=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b};
+  const chunk=(type,body)=>{
+    const data=Buffer.concat([Buffer.from(type),body]);
+    return Buffer.concat([u32(body.length),data,u32(crc32(data))]);
+  };
   return Buffer.concat([
     Buffer.from('89504e470d0a1a0a','hex'),
     chunk('IHDR',Buffer.concat([u32(W),u32(H),Buffer.from([8,3,0,0,0])])),
-    chunk('PLTE',Buffer.alloc(32*3,255)),
-    chunk('tRNS',Buffer.from(Array.from({length:32},(_,i)=>Math.round(i*255/31)))),
+    chunk('PLTE',inks?Buffer.from(inks.flat()):Buffer.alloc(32*3,255)),
+    chunk('tRNS',Buffer.from(Array.from({length:32},(_,i)=>inks&&i?255:Math.round(i*255/31)))),
     chunk('IDAT',deflateSync(pixels)),
     chunk('IEND',Buffer.alloc(0))
   ]);
