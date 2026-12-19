@@ -46,7 +46,7 @@ Adapt `chapter-template.html`, `scene-template.html` and `surface-template.html`
 
 - **Products.** Try `aperture.mjs pack.jpg --mode studio --largest` on plain ground. Turn labels with `wrap.mjs`.
 - **Software.** Show one outcome. Fit `--media ui --image screen.webp --embed`. For abstract art use `--light RRGGBB,RRGGBB` alone.
-- **Portfolio.** Show role, work, credits and contact. For 2–12 photos see `gallery.mjs`. Change distance on project two.
+- **Portfolio.** Role, work, credits, contact. Change scale on project two. Try `gallery.mjs` for photos, `score.mjs clip.mp3 --title Name` for music.
 - **Dashboard.** Start in the task. Pair answers with evidence, edits with effects. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 - **Interaction.** Keep controls by results. Restore state, focus and position. Keep native scroll, keys and touch. Reduced motion shows the result.
 
@@ -58,7 +58,7 @@ Pair ink and background inside `body`. Check light and dark previews below the f
 
 Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 
-Use original or licensed assets. Take color from material or light. Cream only for visible surfaces. Avoid preset purple and neon. Match photo lighting. Separate illustration. Label samples.
+Use original or licensed assets. Sample material or light. Cream only for visible surfaces. Avoid preset purple and neon. Match photo lighting. Separate illustration. Label samples.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind>

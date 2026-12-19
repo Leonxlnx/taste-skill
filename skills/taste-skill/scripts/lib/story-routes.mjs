@@ -125,7 +125,7 @@ const arcs = {
   ],
   time: [
     'open|Work|Name maker and piece. Lead with a passage.',
-    'work|Playback|Start on request. Include a text alternative.',
+    'work|Playback|Start on request. Include a text alternative. For music try score.mjs clip.mp3 --title Name. Adapt section.html around the player.',
     'detail|Moment|Freeze the instant a choice matters.',
     'rows|Structure|Jump to a passage by name.',
     'pair|Revision|Compare at a matching instant.',
@@ -196,7 +196,7 @@ const arcs = {
   ],
   listen: [
     'open|Piece|Name the piece. Start silent.',
-    'work|Listen|Play on request. Keep pause and position.',
+    'work|Listen|Play on request. Keep pause and position. For music try score.mjs clip.mp3 --title Name. Supply a listening note and text alternative.',
     'detail|Cue|Find a sound at its real time.',
     'rows|Order|Jump to another moment.',
     'pair|Contrast|Match volume to compare passages.',
