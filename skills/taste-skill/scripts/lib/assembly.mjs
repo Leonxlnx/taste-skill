@@ -81,5 +81,5 @@ export function assemble(book,patterns,layout={}){
     if(i===to){close();html.push(patch[1].trim())}
   }
   close();
-  return {...body,html:html.join('\n')+'\n',updated};
+  return {...body,html:html.join('\n')+'\n'+(body.tail||''),updated};
 }

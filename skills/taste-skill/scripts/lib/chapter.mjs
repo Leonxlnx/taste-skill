@@ -94,7 +94,7 @@ export function pairChapters(book,options={}){
   if(mode==='passage')run=runs.find(r=>r.group.length===2&&
     r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
   if(mode==='arc')run=runs.find(r=>r.group[0].label==='Highlight'&&r.group[1].label==='Moment')??run;
-  if(pages||catalog||has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
+  if(pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};

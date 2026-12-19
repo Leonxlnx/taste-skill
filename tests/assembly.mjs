@@ -42,6 +42,7 @@ function check(book){
   for(const s of book.steps)s.proof=privateNote;
   const {html,css,text,updated}=assemble(book,patterns,layout);
   assert(!html.includes(privateNote)&&!css.includes(privateNote));
+  assert.equal((html.match(/<footer /g)||[]).length,Number(book.steps.length>=8&&book.steps.at(-1).part==='finish'));
   assert(text.includes(privateNote));
   const order=[...html.matchAll(/piece-(\d+)/g)].map(m=>Number(m[1]));
   assert.deepEqual(order,book.steps.slice(1).map((_,i)=>i+2),book.task);
@@ -129,6 +130,76 @@ async function display(b,html,width){
 
 
 
+// A full public page has a separate footer. It never counts towards the
+// eight sections, leaks private input or inserts itself in custom notes.
+const ends=new Map();
+for(const seed of [0,1,2]){
+  const book=plan('place','threshold',{seed,summary:'hotel stay',media:'photo',scene:'off'});
+  const full=pageFiles(book,patterns);
+  assert.equal((full.html.match(/<footer /g)||[]).length,1);
+  assert(full.html.trimEnd().endsWith('</footer>'));
+  const tail=full.html.slice(full.html.indexOf('<footer'));
+  assert.doesNotMatch(tail,/href=|<h[12]|<a[ >]/);
+  ends.set(tail,full.css);
+  for(const sample of [{...book,custom:true},{...book,steps:book.steps.slice(1)},plan('dashboard','proof',{seed,task:'triage'})]){
+    const files=pageFiles(sample,patterns);
+    assert(!files.html.includes('<footer')&&!files.css.includes('.ts-end'));
+  }
+}
+assert.equal(ends.size,3);
+for(const [part,,shape] of Object.values(patterns)){
+  if(part==='rows'||part==='aside'){
+    for(const row of shape.split('/'))assert(!(/T/.test(row)&&/[CL]/.test(row)),shape);
+  }
+  if(part==='rows'&&shape.includes('T')){
+    const [head,list]=shape.split('/');
+    assert.equal(head.indexOf('T'),list.indexOf('L'),shape);
+  }
+}
+
+async function footers(b){
+  for(const [tail,css] of ends){
+    const tab=await display(b,'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">'+
+      '<style>body{margin:0;font:1rem/1.5 system-ui}'+css+'</style>'+tail.repeat(4),1440);
+    const sizes=await tab.evaluate(()=>{
+      const all=[...document.querySelectorAll('.ts-end')];
+      const titles=['Haus August','Zimmer und Verfügbarkeit','reservierung@beispielgaestehaus.invalid','Datenschutz und Bedingungen'];
+      for(const [i,el] of all.entries()){
+        if(!i)continue;
+        for(const [j,slot] of [...el.children].entries()){
+          if(j===1&&i===2)continue;
+          if(j===2&&i===3){slot.remove();continue}
+          const a=document.createElement('a');
+          a.href='#main';a.textContent=titles[j];slot.append(a);
+        }
+      }
+      return all.map(f=>f.querySelectorAll('a').length);
+    });
+    assert.deepEqual(sizes,[0,4,3,3]);
+    for(const width of [1440,801,800,390,320]){
+      await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
+      const result=await tab.evaluate(()=>{
+        const [empty,...ends]=document.querySelectorAll('footer');
+        if(empty.offsetHeight||document.documentElement.scrollWidth>innerWidth)return 'empty or overflow';
+        for(const end of ends){
+          const visible=[...end.children].filter(x=>x.offsetHeight);
+          if(visible.length!==end.querySelectorAll('a').length)return 'unused';
+          const rects=visible.map(el=>el.getBoundingClientRect());
+          for(const [i,r] of rects.entries()){
+            if(!r.width||r.left<0||r.right>innerWidth+.01)return 'outside';
+            if(rects.slice(i+1).some(q=>r.right>q.left&&r.left<q.right&&r.bottom>q.top&&r.top<q.bottom))return 'collision';
+            if(innerWidth<=800&&i&&r.top<rects[i-1].bottom)return 'mobile reading order';
+          }
+        }
+        return 'ok';
+      });
+      assert.equal(result,'ok','footer at '+width+'px, '+result);
+    }
+    await tab.close();
+  }
+  console.log('ok - three distinct endings at five widths with full, removed, partial and unfilled slots');
+}
+
 async function browser(b,{files,length}){
   const before=await display(b,files['index.html'],1320);
   const zipped=await before.evaluate(async()=>{
@@ -188,5 +259,5 @@ async function browser(b,{files,length}){
 
 if(!process.argv.includes('--no-browser')){
   const b=startChrome({args:['--disable-background-networking'],startMs:33000});
-  try{await b.ready;for(const sample of cases)await browser(b,sample)}finally{await b.close()}
+  try{await b.ready;await footers(b);for(const sample of cases)await browser(b,sample)}finally{await b.close()}
 }

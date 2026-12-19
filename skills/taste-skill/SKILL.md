@@ -49,14 +49,14 @@ Carry one subject across two screens. Match edges, scale and light. Animate a ch
 
 ## Finish
 
-Link `font.css`. Keep `OFL.txt`. Fit real words before tightening. Check accents. Menu near 16px at native spacing. Use `menu.css`, deferred `menu.js` and `.ts-button` where useful. Label icon controls.
+Link `font.css`. Keep `OFL.txt`. Fit real words before tightening. Check accents. Menu near 16px at native spacing. Use `menu.css`, deferred `menu.js` and `.ts-button` where useful. For galleries use familiar icons with accessible names and visible focus. Use words for unfamiliar actions.
 
-Pair ink and background inside `body`. Use licensed or original assets and alt text. Carry one material or light across boundaries. Let the product own its strongest color. Avoid unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
+Pair ink and background inside `body`. Use licensed or original assets and alt text. Check backgrounds against actual photos and packaging. Carry one material or light across boundaries. Let the product own its strongest color. Avoid unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind>
 ```
 
-Trusted local HTML or loopback only. Add `--full` for sites. Hide the hero. Check middle and footer at 25% and 100%, light and dark. Scroll both ways. Test cold swaps, reversals, last choice, result and keyboard return. Rebuild the weakest screen against a peer.
+Trusted local HTML or loopback only. Add `--full` for sites. Hide the hero. Check middle and footer at 25% and 100%, light and dark. Scroll both ways. Test cold swaps, reversals, last choice, result and keyboard return. Rebuild the weakest screen against a peer. Check adjacent screens for a stranded half, scattered labels and repeated layouts.
 
 Trusted offline HTML can use `--task steps.json --full`. Skip submissions, external links and downloads. Report gaps.

@@ -88,7 +88,7 @@ export function plan(kind,id,options={}) {
   const carry=options.carry??(!scene&&!options.move&&kind!=='dashboard'&&
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
-  const book={kind,id,task,seed,move,focus,gsap,steps,turn:path?.turn??row.turn,target,carry,...scene};
+  const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
   return Object.assign(book,pairChapters(book,{...options,summary}),lightPlan(book,{...options,summary}));
 }
 
