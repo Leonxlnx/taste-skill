@@ -35,7 +35,8 @@ import { reserve } from './lib/style-folders.mjs';
 import { directions, intent } from './direct.mjs';
 import { reading } from './lib/journey.mjs';
 import { route } from './lib/story-routes.mjs';
-import { composition, patterns, pageFiles } from './lib/story-sequence.mjs';
+import { assemble } from './lib/assembly.mjs';
+import { composition, patterns } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
 import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
@@ -95,9 +96,11 @@ export function plan(kind,id,options={}) {
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
-  const body=pageFiles(book,patterns),shift=motionFiles(book,drivers);
+  const shift=motionFiles(book,drivers);
   const layout={...(book.scene&&sceneFiles(book.scene,options.pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
+  const body=assemble(book,patterns,layout);
+  Object.assign(layout,body.updated);
   const data={
     ...layout,
     'sequence.txt':body.text,
@@ -116,13 +119,13 @@ export function buildStory(kind,id,options={}) {
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
-    cue:(book.chapter?'Join '+book.steps.flatMap((p,i)=>p.linked?['piece-'+(i+1)]:[]).join(' + ')+' in chapter-template.html ('+book.chapter+'). '+book.thread+' ':'')+
-      (book.light?book.light+' ':'')+(kind==='dashboard'?'Test the states.':'Adapt body.html and body.css.')+
-      (book.inset?' '+book.inset:'')+
-      (book.closing?' '+book.closing+' Replace the last grid outside .ts-flow.':'')+
-      (book.scene?' Use scene-template.html, scene.css and scene.js. Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.'):
-      book.carry?' Use carry-template.html, carry.css and carry.js.':
-      ' '+moves[book.move][2]+' See transition.html.')
+    cue:kind==='dashboard'?'Test the states.':
+      'Adapt body.html and body.css once. '+(book.chapter?book.thread+' ':'')+
+      (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
+      (book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
+      (book.target?'':' Add scene-template.html at the opening.'):
+      book.carry?'Use carry-template.html, carry.css and carry.js.':
+      moves[book.move][2]+' See transition.html.')
   };
 }
 

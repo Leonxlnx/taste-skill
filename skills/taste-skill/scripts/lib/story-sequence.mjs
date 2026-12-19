@@ -87,20 +87,24 @@ export function composition(parts,source,seed=0) {
 
 // Serialized into the editor too. Notes are only written to plain text.
 // HTML and CSS are built entirely from the library's named patterns.
-export function pageFiles(book,patterns) {
+export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
     'Check these states on the same task surface. Keep controls and focus in context.':
     'Use these as editing notes. Replace unsupported steps with real evidence. Keep these notes off the page.';
   const words=[intro,'',book.turn,
-    book.scene?'Use the '+book.scene+' in “'+steps[book.target].label+'”. Preview scene.html. Use your own work.':
+    book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. Preview scene.html. Use your own work.':
     book.carry?'Move one picture between sections. See carry.html. Fill carry-template.html with your own art. Mark text and actions with data-carry-keep. If space runs out, keep the stills.':
     'Try the '+book.move+' transition in “'+book.steps[book.target].label+'”. Set the pivot on the subject and keep a complete still.',''];
-  if(book.light)words.push(book.light,'');
+  if(joined){
+    words.push('Use the assembled body.html once. '+joined.head,'');
+    if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
+      'pieces '+(joined.light+1)+' and '+(joined.to+1))+'. '+book.light.split(' Use surface-')[0]+' Check contrast.','');
+  }else if(book.light)words.push(book.light,'');
   const group=steps.filter(s=>s.linked);
-  if(book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
+  if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,
-      'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
+      joined?.group?'Preview chapter.html. The sections are already linked.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
   }
   const slots={
     T:['heading','h2','Name this part in ordinary words if it needs a heading'],
@@ -113,7 +117,7 @@ export function pageFiles(book,patterns) {
   };
   const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Remove unused slots and adjust the areas to fit.';
   const body=['<!-- '+page+' -->'];
-  const styles=[];
+  const styles=[],pieces=[];
   const root='.ts-flow';
   const narrow=[],tight=[];
   if(kind!=='dashboard') {
@@ -149,11 +153,14 @@ export function pageFiles(book,patterns) {
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
     const [part,guide,grid,small]=patterns[step.pattern];
-    const end=i===book.target&&(book.closing||book.inset);
+    const end=!joined&&i===book.target&&(book.closing||book.inset);
     const advice=end?end+' Replace this grid with scene-template.html outside .ts-flow.':guide;
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
-    words.push(step.label+' ('+cls+')',step.proof,advice,'');
+    const placement=joined?.use[i];
+    words.push(step.label+' ('+cls+')',step.proof,placement||advice,'');
+    if(placement)continue;
+    const start=body.length;
     const order=[...new Set(small.replace(/[./]/g,''))];
     const tag=order.includes('T')?'section':'div';
     body.push('  <!-- '+advice+' -->','  <'+tag+' class="'+cls+'">');
@@ -163,6 +170,7 @@ export function pageFiles(book,patterns) {
       body.push('    <'+element+' class="'+name+'"><!-- '+note+' --></'+element+'>');
     }
     body.push('  </'+tag+'>','');
+    if(joined)pieces[i]=body.slice(start,-1).join('\n');
     const space=part==='aside'||part==='finish'?'clamp(4rem, 11vw, 13rem)':
       part==='detail'||part==='rows'?'clamp(2rem, 4vw, 5rem)':'clamp(3rem, 7vw, 8rem)';
     const extras=step.pattern==='sweep'?'\n  padding-inline: 0;':
@@ -183,5 +191,5 @@ export function pageFiles(book,patterns) {
     if(tight.length)styles.push('@media (width > 760px) {',...tight,'}');
     styles.push('@media (max-width: 760px) {',...narrow,'}');
   }
-  return {text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
+  return {...(joined&&{pieces}),text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
 }

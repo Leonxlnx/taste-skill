@@ -62,6 +62,7 @@ jobs:
           node tests/transfer.mjs
           node tests/surfaces.mjs
           node tests/journeys.mjs
+          node tests/assembly.mjs --no-browser
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs
