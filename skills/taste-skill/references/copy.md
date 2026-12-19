@@ -90,7 +90,7 @@ Five lines from round 20, flat and rewritten (same facts, nothing invented):
   "Book a table by email", "Email the order" (a contact form: "Write to the studio"). No line under it.
   A label says what goes in ("Arrival", "Guests"); an error names the field and what to type ("Write the
   day you want to come"); the sent line names what was sent in the button's words ("Your table request
-  is in. We reply within a day."). The rest: `system.md`, Forms. Newsletter: once, in or just above the
+  is in."; a reply time only when the brief gives one). The rest: `system.md`, Forms. Newsletter: once, in or just above the
   footer, an email field only, never in a modal.
 
 ## The copy notes
