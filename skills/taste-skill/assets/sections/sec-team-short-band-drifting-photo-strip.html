@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-short-band-drifting-photo-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-short-band-drifting-photo-strip: a short dark band that names the crew and sends on to their page.
+   Columns 1-6 hold the h2, one sentence that names everyone and one button, centred against the picture; columns
+   8-12 hold a tall window (about 520px) onto a strip of three photographs of the room's work, one above the other.
+   The strip is taller than its window and drifts upward inside it as the band crosses the screen (a CSS
+   scroll-driven animation, linear, about half the page's speed), so the window shows the first photograph on the
+   way in and the last on the way out. Where scroll-driven animation is missing, with reduced motion or with motion
+   off, the strip stands still on its first photograph. On a phone the window is a 4:3 photograph under the text. */
+[data-pattern="sec-team-short-band-drifting-photo-strip"] {
+  --win: clamp(420px, 36vw, 520px);
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .text { grid-column: 1 / span 6; display: grid; gap: var(--s-5); justify-items: start; }
+  & .text h2 { margin: 0; }
+  & .text p { margin: 0; color: var(--muted); max-width: 38ch; }
+  & .window { grid-column: 8 / span 5; margin: 0; height: var(--win); overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .strip { display: grid; gap: var(--s-2); }
+  & .strip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+}
+@keyframes sec-team-strip-drift { from { translate: 0 0; } to { translate: 0 calc(var(--win) - 100%); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    html:not([data-motion="off"]) [data-pattern="sec-team-short-band-drifting-photo-strip"] .strip { animation: sec-team-strip-drift linear both; animation-timeline: view(); animation-range: entry 20% exit 80%; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-team-short-band-drifting-photo-strip"] {
+    & .split { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & .text, & .window { grid-column: 1; }
+    & .window { height: auto; }
+    & .strip img:not(:first-child) { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="workroom" data-pattern="sec-team-short-band-drifting-photo-strip" class="brand-service ground-inverse">
+<div class="wrap">
+  <div class="split">
+    <div class="text">
+      <h2 data-reveal="lines">Five of us at four machines</h2>
+      <p data-reveal="up">Ilse, Noor, Pieter, Sam and Wen cut, sew and mend in the room behind the shop.</p>
+      <a class="btn btn--secondary" href="#workroom" data-reveal="up">See the workroom</a>
+    </div>
+    <figure class="window" data-reveal="clip">
+      <div class="strip">
+        <img src="../photos/img/m58901462-1200.webp" alt="An old black sewing machine on a wooden table">
+        <img src="../photos/img/m61847014-1200.webp" alt="Wooden spools of coloured thread heaped together">
+        <img src="../photos/img/m61846416-1200.webp" alt="An embroidery hoop on patterned fabric">
+      </div>
+    </figure>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+:root {
+  --p-bg: #f4efdf;
+  --p-ink: #2c423b;
+  --p-accent: #9b4831;
+  --p-surface: #e8dfbd;
+  --p-muted: #51665e;
+  --p-inv-bg: #2c423b;
+  --p-inv-ink: #f4efdf;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-text: 'Segoe UI', Arial, sans-serif;
+  --t-h1: clamp(42px, 3.24vw + 25.4px, 72px);
+  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
+  --t-lead: 18px;
+  --t-small: 14px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --gut: clamp(24px, 5.6vw, 80px);
+  --r-sm: 4px;
+  --r-md: 8px;
+  --dur: 180ms;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 16px/1.5 var(--font-text);
+}
+
+h1, h2, p, figure, fieldset {
+  margin: 0;
+}
+
+h1, h2, .word {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+h1 {
+  font-size: var(--t-h1);
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--t-h2);
+  letter-spacing: -.047em;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 43ch;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: var(--gut);
+}
+
+nav, .footerline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 72px;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.word {
+  font-size: 25px;
+  letter-spacing: -.045em;
+}
+
+nav>a:last-child:not(.home), .footerline>a:last-child:not(.home) {
+  font-size: var(--t-small);
+  text-underline-offset: 4px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  margin-top: var(--s-5);
+}
+
+footer {
+  border-top: 1px solid currentColor;
+  font-size: var(--t-small);
+}
+
+@media(max-width:650px) {
+  nav, .footerline {
+    min-height: 60px;
+  }
+
+  .word {
+    font-size: 22px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .footerline {
+    align-items: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+}
+
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
+body {
+  --sky-top: #cfe0d4;
+  --sky: #f3e4ba;
+  --sun: #fbd98f;
+  --haze: #fff3d6;
+  --far: #b3c1a6;
+  --mid: #7f9c8e;
+  --mid-l: #a6bca6;
+  --sea-l: #aecbbd;
+  --sea: #6f9d98;
+  --sea-d: #487b7d;
+  --rock-l: #8f9c88;
+  --rock: #55675a;
+  --rock-d: #33443c;
+  --grass-l: #c9c983;
+  --grass: #9aa862;
+  --grass-d: #6c8250;
+  --pine-l: #527459;
+  --pine: #2c463b;
+  --wall-l: #fff6dc;
+  --wall: #eadcb2;
+  --wall-d: #bfae86;
+  --red-l: #cc6a4d;
+  --red: #a34b35;
+  --red-d: #6f2e1e;
+  --lamp: #ffe2a0;
+  --foam: #e9f1e3;
+}
+
+/* After dark the same forms take the night's tones, and the lantern lights the channel (--beam). */
+body:has(#night:checked) {
+  --after-dark: 1;
+  --beam: .42;
+  --sky-top: #14212c;
+  --sky: #2a3c49;
+  --sun: #f1ead2;
+  --haze: #5c747c;
+  --far: #3a4c55;
+  --mid: #44585c;
+  --mid-l: #5c7274;
+  --sea-l: #4c6872;
+  --sea: #2f4955;
+  --sea-d: #1c303b;
+  --rock-l: #4c626a;
+  --rock: #2a3f47;
+  --rock-d: #15252d;
+  --grass-l: #7f9084;
+  --grass: #566b63;
+  --grass-d: #3a504c;
+  --pine-l: #35555a;
+  --pine: #1c3236;
+  --wall-l: #dcd6c0;
+  --wall: #a8a590;
+  --wall-d: #6c756f;
+  --red-l: #c47a58;
+  --red: #8f4f3c;
+  --red-d: #572d27;
+  --lamp: #ffe9ae;
+  --foam: #8ba7a8;
+}
+
+header {
+  border-bottom: 1px solid #b6beb0;
+}
+
+.light-icon {
+  width: 20px;
+  height: 33px;
+}
+
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding-block: var(--s-7) var(--s-6);
+}
+
+.intro h1 {
+  max-width: 13ch;
+}
+
+.intro p {
+  max-width: 33ch;
+  margin: 0;
+}
+
+.world {
+  width: 100%;
+  background: var(--sky);
+}
+
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: var(--s-3);
+  font-size: var(--t-small);
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+  display: flex;
+  gap: 4px;
+}
+
+legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+}
+
+.choice:has(:checked) span {
+  background: var(--p-ink);
+  color: var(--p-bg);
+}
+
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 2px;
+}
+
+.feature {
+  margin-top: var(--s-7);
+  background: var(--p-ink);
+  color: var(--p-bg);
+}
+
+.feature .wrap {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-7);
+  padding-block: var(--s-6);
+}
+
+/* the section crop: the same part, large enough to read (a third of the band, not a thumbnail) */
+.skiff {
+  background: linear-gradient(var(--sea-l), var(--sea-d));
+  width: 320px;
+  flex: none;
+  border-bottom: 5px solid var(--mid);
+}
+
+.feature h2 {
+  font-size: clamp(27px,3vw,40px);
+}
+
+.feature p {
+  margin-top: 8px;
+}
+
+@media(max-width:650px) {
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .world {
+    aspect-ratio: 1.34;
+    object-fit: cover;
+  }
+
+  .feature {
+    margin-top: 24px;
+  }
+
+  .feature .wrap {
+    gap: 16px;
+    min-height: 155px;
+  }
+
+  .skiff {
+    width: 132px;
+  }
+
+  figcaption {
+    align-items: center;
+  }
+
+  .choice span {
+    padding: 8px 10px;
+  }
+}
+
+@media(max-width:650px) {
+  .world {
+    aspect-ratio: 1.48;
+  }
+}
+
+.light-icon {
+  --beam: 0;
+}

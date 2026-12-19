@@ -1,0 +1,563 @@
+{
+ "note": "Credits for the kit photographs the sec-9 sections show that credits.json lacks; folded into credits.json with the manifests.",
+ "photos": [
+  {
+   "file": "../photos/img/m62217851-1800.webp",
+   "by": "Alexandr Podvalny",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62217851-1200.webp",
+   "by": "Alexandr Podvalny",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m71418747-1800.webp",
+   "by": "Tommy Rau",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61638395-1800.webp",
+   "by": "Raphael Schaller",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62229696-1800.webp",
+   "by": "Dawid Zawiła",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61491388-1200.webp",
+   "by": "Iva Balk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61491388-1800.webp",
+   "by": "Iva Balk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61681665-1800.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61682828-1800.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61879446-1800.webp",
+   "by": "Kari Shea",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62050585-1800.webp",
+   "by": "Naomi Hébert",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61754292-1800.webp",
+   "by": "Erick Lee Hodge",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61803613-1200.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61803613-1800.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61845505-1200.webp",
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61845505-1800.webp",
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62118191-1200.webp",
+   "by": "David van Dijk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62118191-1800.webp",
+   "by": "David van Dijk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61802737-1200.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61802737-1800.webp",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61664694-1800.webp",
+   "by": "Kate Remmer",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m126382736-1800.webp",
+   "by": "markusspiske",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61660046-1800.webp",
+   "by": "Olia Gozha",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m197751618-1200.webp",
+   "by": "Salgo60",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m197751618-1800.webp",
+   "by": "Salgo60",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m60548536-1200.webp",
+   "by": "W.carter",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m60548536-1800.webp",
+   "by": "W.carter",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61759627-1200.webp",
+   "by": "Jennifer Burk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61759627-1800.webp",
+   "by": "Jennifer Burk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61806629-1800.webp",
+   "by": "Annie Spratt",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61805384-1200.webp",
+   "by": "Alisa Anton",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61805384-1800.webp",
+   "by": "Alisa Anton",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61710013-1200.webp",
+   "by": "Math",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61710013-1800.webp",
+   "by": "Math",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61664165-1800.webp",
+   "by": "Ben Garratt",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61664789-1800.webp",
+   "by": "Toa Heftiba",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61660584-1800.webp",
+   "by": "Brooke Cagle",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m64480682-1800.webp",
+   "by": "Lum3n.com",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61663184-1800.webp",
+   "by": "Mink Mingle",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m106905779-1800.webp",
+   "by": "Jason Goh",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61715499-1200.webp",
+   "by": "Zachary Newton",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61715499-1800.webp",
+   "by": "Zachary Newton",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62084632-1800.webp",
+   "by": "Jessica Ruscello",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61820493-1800.webp",
+   "by": "Jazmin Quaynor",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62278645-1800.webp",
+   "by": "Trang Nguyen",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62097789-1800.webp",
+   "by": "Philip Estrada",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62280241-1200.webp",
+   "by": "Azrul Aziz",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62280241-1800.webp",
+   "by": "Azrul Aziz",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61847014-1200.webp",
+   "by": "Terri Bleeker",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61847014-1800.webp",
+   "by": "Terri Bleeker",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61756891-1200.webp",
+   "by": "Dawid Sobolewski",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61756891-1800.webp",
+   "by": "Dawid Sobolewski",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61881972-1200.webp",
+   "by": "Paul Gilmore",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61881972-1800.webp",
+   "by": "Paul Gilmore",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m43752960-1800.webp",
+   "by": "majdharma",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m33718655-1200.webp",
+   "by": "erge",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m33718655-1800.webp",
+   "by": "erge",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61843796-1200.webp",
+   "by": "James Harris",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61843796-1800.webp",
+   "by": "James Harris",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61853786-1200.webp",
+   "by": "wu yi",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61853786-1800.webp",
+   "by": "wu yi",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61902966-1800.webp",
+   "by": "Joel Aguilar",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61732695-1200.webp",
+   "by": "henry fournier",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61732695-1800.webp",
+   "by": "henry fournier",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62052193-1200.webp",
+   "by": "Clem Onojeghuo",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62052193-1800.webp",
+   "by": "Clem Onojeghuo",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61806738-1800.webp",
+   "by": "Sarah Dorweiler",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58812107-1200.webp",
+   "by": "Sarah Dorweiler",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58812107-1800.webp",
+   "by": "Sarah Dorweiler",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61819083-1200.webp",
+   "by": "Jazmin Quaynor",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61819083-1800.webp",
+   "by": "Jazmin Quaynor",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61805714-1800.webp",
+   "by": "Helena Hertz",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61714376-1800.webp",
+   "by": "Nathan Fertig",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61845603-1800.webp",
+   "by": "Nirzar Pangarkar",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61804803-1200.webp",
+   "by": "Atilla Taskiran",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61804803-1800.webp",
+   "by": "Atilla Taskiran",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61666260-1800.webp",
+   "by": "Jez Timms",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62054126-1200.webp",
+   "by": "Alexander Maasch",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62054126-1800.webp",
+   "by": "Alexander Maasch",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58799075-1800.webp",
+   "by": "Karl Fredrickson",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61713130-1800.webp",
+   "by": "Nathan Dumlao",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61716997-1200.webp",
+   "by": "Athena Lam",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61716997-1800.webp",
+   "by": "Athena Lam",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61713885-1200.webp",
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61713885-1800.webp",
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m99398571-1200.webp",
+   "by": "Chevanon Photography",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62122968-1200.webp",
+   "by": "rawpixel.com",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62122968-1800.webp",
+   "by": "rawpixel.com",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61681452-1800.webp",
+   "by": "fireskystudios.com",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58793387-1200.webp",
+   "by": "Todd Quackenbush",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58793387-1800.webp",
+   "by": "Todd Quackenbush",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m58811588-1800.webp",
+   "by": "Jeff Sheldon",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m130857602-1800.webp",
+   "by": "Kleseus",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

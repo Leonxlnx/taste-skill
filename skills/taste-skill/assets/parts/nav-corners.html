@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-corners</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-corners: two corners of text on the page's left and right lines, fixed, in the ink of
+   whatever section lies under them: the script reads the section at the bar's height and sets data-over="dark" over
+   an inverse ground or a photograph (a section with .ground-inverse or data-tone="dark"), where a soft shade keeps the
+   words readable; without script they keep the first screen's tone and scroll away. Once the page has moved
+   (data-scrolled) the corners stand on a solid band of the ground under them; data-band="none" keeps them bare. The
+   overlay is a fixed sheet on the inverse ground under the corners. */
+:root:has([data-part="nav-corners"]) { --nav: 0px; }
+[data-part="nav-corners"] {
+  position: static; height: auto; background: none;
+  & .cn { position: fixed; inset: 0 0 auto 0; z-index: 52; height: 72px; color: var(--p-ink); pointer-events: none; transition: color var(--m-state) var(--m-ease); }
+  & .cn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 50%, transparent), transparent); opacity: 0; transition: opacity var(--m-state) var(--m-ease); }
+  &[data-over="dark"] .cn, &[data-menu-open] .cn { color: var(--p-inv-ink); }
+  &[data-over="dark"]:not([data-menu-open]) .cn::before { opacity: 1; }
+  /* once the page has moved, a solid band in the ground under it (the page's, the inverse, or the scene layer's live
+     ground), so no line of the page shows half under the corners (the gate's nav-covers; r18 Halde). data-band="none"
+     keeps the bare corners, for a page whose sections leave the top 72px empty */
+  &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { background: var(--p-bg); }
+  &[data-scrolled][data-over="dark"]:not([data-menu-open], [data-band="none"]) .cn { background: var(--p-inv-bg); }
+  html.scn-ground &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { background: var(--ground); color: var(--sc-on-light, var(--p-ink)); }
+  html.scn-ground[data-ground-tone="dark"] &[data-scrolled]:not([data-menu-open], [data-band="none"]) .cn { color: var(--sc-on-dark, var(--p-inv-ink)); }
+  &[data-scrolled]:not([data-band="none"]) .cn::before { opacity: 0; }
+  & .cn__in { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  & .cn__in > * { pointer-events: auto; }
+  & .cn__name { display: inline-flex; align-items: center; min-height: 44px; font: 500 22px/1 var(--font-display); letter-spacing: -.02em; }
+  & .cn__words { display: flex; gap: var(--s-6); }
+  & .cn__words :is(a, button) { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 16px/1 var(--font-text); cursor: pointer; }
+  & .cn__words :is(a, button)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .cn__words :is(a, button):is(:hover, :focus-visible)::after, & .cn__words button[aria-expanded="true"]::after { transform: scaleX(1); }
+  & .cn :focus-visible { outline-color: currentColor; }
+  & .cn__panel { position: fixed; inset: 0; z-index: 51; display: grid; align-content: end; padding: 120px 0 var(--s-8); background: var(--bg); color: var(--ink); overflow-y: auto; }
+  & .cn__panel:not([data-open]) { display: none; }
+  & .cn__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  & .cn__panel nav { grid-column: 1 / span 7; display: grid; }
+  & .cn__panel nav a { width: fit-content; font: var(--display-weight) clamp(40px, 5.4vw, 80px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .cn__panel nav a:hover { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
+  & .cn__panel address { grid-column: 9 / -1; font-style: normal; color: var(--muted); line-height: 1.6; }
+  & .cn__panel address a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+}
+@media (max-width: 767px) {
+  [data-part="nav-corners"] { & .cn { height: 60px; } & .cn__words { gap: var(--s-5); } & .cn__grid { row-gap: var(--s-7); } & .cn__panel nav, & .cn__panel address { grid-column: 1 / -1; } & .cn__panel { padding-bottom: var(--s-7); } }
+}
+@media (max-width: 359px) { [data-part="nav-corners"] { & .cn__name { font-size: 19px; } & .cn__words { gap: var(--s-4); } & .cn__words :is(a, button) { font-size: 15px; } } }
+/* no script: the overlay cannot open; Menu goes, Contact stays, the footer carries the destinations */
+@media (scripting: none) { [data-part="nav-corners"] .cn__words button { display: none; } [data-part="nav-corners"] .cn { position: absolute; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-service ground-base">
+<header class="nav" data-part="nav-corners" data-over="dark">
+  <div class="cn" data-nav>
+    <div class="wrap cn__in">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="cn__name nav__logo" href="#top">Holm Arkitekter</a>
+      <div class="cn__words">
+        <button type="button" data-menu-button aria-expanded="false" aria-controls="cn-panel" aria-label="Menu" data-close-label="Close menu">Menu</button>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="cn__panel ground-inverse" id="cn-panel" data-menu-panel>
+    <div class="wrap cn__grid">
+      <nav aria-label="Main">
+        <a href="#housing">Housing</a>
+        <a href="#schools">Schools</a>
+        <a href="#office">The office</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <address>Holm Arkitekter<br>Sankt Olavs gate, Oslo<br><a href="mailto:post@holm.example">post@holm.example</a></address>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m58833482-2400.webp" alt="Long white living room with two grey sofas, a patterned rug and factory windows" fetchpriority="high"><div class="wrap"><h1>Housing people stay in for decades</h1><p>Forty homes in a former sail loft, finished in 2025.</p></div></section>
+  <section class="demo-next" id="housing"><div class="wrap"><h2>Eleven housing projects, all still lived in</h2><p>From four flats over a bakery to two hundred on the harbour.</p></div></section>
+  <section class="demo-next ground-inverse" id="schools"><div class="wrap"><h2>Schools built around their yards</h2><p>Six schools where every classroom opens to the outside.</p></div></section>
+</main>
+<!-- its behaviour (the menu, the scroll states and its own extras): assets/parts/nav.js, which the starter loads; nothing to copy -->
+<script src="../parts/nav.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

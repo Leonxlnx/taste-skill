@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-photo-plan-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-photo-plan-cards: three subscriptions you can see. The heading and one line in a row (the heading on
+   seven columns, the line from column 8, both top-aligned); three cards, 4 columns each, on the surface fill with radius 16: each opens with a photograph of
+   exactly what arrives (4:3, flush to the card's top and sides), then the plan's name in the display face, one
+   line, three points, and at the foot the price beside a button, on one line across the row (the cards are a
+   subgrid, so names, lines and prices align). The photograph grows 4% under the pointer. On a phone the cards
+   stack, each photograph at 3:2. Fits a florist, a bakery, a roaster, a farm box, a wine club: three or more
+   plans that are things. */
+[data-pattern="sec-pricing-photo-plan-cards"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 8 / -1; margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+  & .plans { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; column-gap: var(--s-5); }
+  & .plan { --in: var(--s-6); grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 0 var(--in) var(--in); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & figure { margin: 0 calc(-1 * var(--in)); aspect-ratio: 4 / 3; overflow: hidden; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & h3 { padding-top: var(--s-6); font-size: clamp(26px, 2.2vw, 32px); line-height: 1.1; letter-spacing: var(--display-tracking); font-weight: var(--display-weight); }
+  & .plan > p { margin: var(--s-2) 0 0; color: var(--muted); }
+  & ul { display: grid; gap: var(--s-2); align-content: start; margin: var(--s-5) 0 0; }
+  & li { display: flex; gap: var(--s-3); }
+  & li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: calc(.775em - 2.5px); border-radius: 50%; background: currentColor; }
+  & .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-6); }
+  & .buy p { margin: 0; display: grid; }
+  & .buy b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 32px; line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums; }
+  & .buy span { margin-top: var(--s-1); font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-pricing-photo-plan-cards"] .buy { flex-direction: column; align-items: stretch; }
+  [data-pattern="sec-pricing-photo-plan-cards"] .buy .btn { width: 100%; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-pricing-photo-plan-cards"] .head h2, [data-pattern="sec-pricing-photo-plan-cards"] .head p { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-photo-plan-cards"] .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--s-4); }
+  [data-pattern="sec-pricing-photo-plan-cards"] .plan { grid-row: auto; grid-template-rows: none; }
+  [data-pattern="sec-pricing-photo-plan-cards"] figure { aspect-ratio: 3 / 2; }
+  [data-pattern="sec-pricing-photo-plan-cards"] .plan { --in: var(--s-5); }
+  [data-pattern="sec-pricing-photo-plan-cards"] h3 { padding-top: var(--s-5); }
+  [data-pattern="sec-pricing-photo-plan-cards"] .buy { flex-direction: row; align-items: center; }
+  [data-pattern="sec-pricing-photo-plan-cards"] .buy .btn { width: auto; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-photo-plan-cards" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Flowers on a schedule</h2>
+      <p data-reveal="up">Cut on Thursday, at your door on Friday. Skip or pause any week.</p>
+    </div>
+    <div class="plans" data-reveal="stagger">
+      <article class="plan m-zoom">
+        <figure><img src="../photos/img/m61805714-1200.webp" alt="A bunch of eucalyptus in a paper wrap" loading="lazy"></figure>
+        <h3>Weekly stems</h3>
+        <p>One kind of stem, whatever is best that week.</p>
+        <ul><li>About 15 stems</li><li>Wrapped in paper</li><li>A care card</li></ul>
+        <div class="buy"><p><b>€18</b><span>a week</span></p><a class="btn btn--secondary" href="#stems">Choose stems</a></div>
+      </article>
+      <article class="plan m-zoom">
+        <figure><img src="../photos/img/m61807491-1200.webp" alt="Hands holding a bunch of pink and white tulips" loading="lazy"></figure>
+        <h3>A bouquet a fortnight</h3>
+        <p>Tied by hand from three or four flowers.</p>
+        <ul><li>Every other Friday</li><li>Seasonal, never dyed</li><li>Sent with a note if it is a gift</li></ul>
+        <div class="buy"><p><b>€32</b><span>a fortnight</span></p><a class="btn btn--primary" href="#bouquet">Choose bouquets</a></div>
+      </article>
+      <article class="plan m-zoom">
+        <figure><img src="../photos/img/m61805384-1200.webp" alt="Pink and white peonies in a vase on a green checked cloth" loading="lazy"></figure>
+        <h3>The monthly vase</h3>
+        <p>A full arrangement, delivered in a vase.</p>
+        <ul><li>First Friday of the month</li><li>We swap the vase each time</li><li>For homes, shops and desks</li></ul>
+        <div class="buy"><p><b>€45</b><span>a month</span></p><a class="btn btn--secondary" href="#vase">Choose the vase</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

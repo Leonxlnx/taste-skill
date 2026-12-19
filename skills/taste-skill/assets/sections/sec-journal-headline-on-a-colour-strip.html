@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-headline-on-a-colour-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-headline-on-a-colour-strip: three columns that touch. In each the headline stands at the foot of a strip
+   of flat colour (its reading time at the strip's top), and the photograph sits straight under the strip, the same
+   width, no gap between the two: the colour is the headline's ground and the picture its proof. The three strips take
+   three grounds of the palette (the accent, the inverse, the surface). A column is one link; under the pointer its
+   photograph grows a little inside its frame. On a phone the columns stack, each strip shorter over a 3:2 crop. */
+[data-pattern="sec-journal-headline-on-a-colour-strip"] {
+  & .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: var(--head-gap) 0 0; padding: 0; border-radius: var(--r-lg); overflow: clip; }
+  & article { position: relative; display: grid; grid-template-rows: 1fr auto; height: 100%; }
+  & .strip { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); min-height: 216px; padding: var(--s-5) var(--s-6) var(--s-6); background: var(--bg); color: var(--ink); }
+  & .s-accent { --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: var(--p-accent-ink); }
+  & .mins { font-size: var(--t-small); font-weight: 500; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 1.5vw + 14px, 36px); line-height: 1.1; max-width: 14ch; text-wrap: balance; }
+  & h3 a { color: inherit; text-decoration: none; }
+  & h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  & h3 a:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  & article:has(a:focus-visible) { outline: 2px solid var(--p-ink); outline-offset: -4px; }
+  & .pic { margin: 0; aspect-ratio: 4 / 3; overflow: clip; border-radius: 0; background: var(--surface); }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--m-soft-ease); }
+  & article:hover .pic img { transform: scale(1.04); }
+  & .foot { margin-top: var(--s-6); }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-journal-headline-on-a-colour-strip"] .pic img { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-headline-on-a-colour-strip"] .strip { min-height: 200px; padding: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-headline-on-a-colour-strip"] {
+    & .cols { grid-template-columns: 1fr; }
+    & .strip { min-height: 0; gap: var(--s-6); padding: var(--s-5); }
+    & h3 { max-width: 18ch; }
+    & .pic { aspect-ratio: 3 / 2; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-headline-on-a-colour-strip" class="brand-product ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">From the bakehouse</h2>
+  <ul class="cols" data-reveal="clip">
+    <li><article>
+      <div class="strip s-accent">
+        <span class="mins">6 min read</span>
+        <h3><a href="#rye-starter">Our rye starter turns thirty</a></h3>
+      </div>
+      <figure class="pic"><img src="../photos/img/m61664694-1200.webp" srcset="../photos/img/m61664694-1200.webp 1200w, ../photos/img/m61664694-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="A baker's hands holding a round loaf in a linen cloth" loading="lazy"></figure>
+    </article></li>
+    <li><article>
+      <div class="strip ground-inverse">
+        <span class="mins">4 min read</span>
+        <h3><a href="#butter">Why we changed the butter</a></h3>
+      </div>
+      <figure class="pic"><img src="../photos/img/m126382736-1200.webp" srcset="../photos/img/m126382736-1200.webp 1200w, ../photos/img/m126382736-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="Cubes of butter on a heap of flour on a worktop" loading="lazy"></figure>
+    </article></li>
+    <li><article>
+      <div class="strip ground-surface">
+        <span class="mins">3 min read</span>
+        <h3><a href="#first-tray">The first tray leaves at five</a></h3>
+      </div>
+      <figure class="pic"><img src="../photos/img/m61660046-1200.webp" srcset="../photos/img/m61660046-1200.webp 1200w, ../photos/img/m61660046-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="Croissants on a baking tray just out of the oven" loading="lazy"></figure>
+    </article></li>
+  </ul>
+  <p class="foot" data-reveal="up"><a class="link" href="#journal">All 48 notes</a></p>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

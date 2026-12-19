@@ -1,0 +1,19 @@
+[
+  ["tap", "#topBlue"],
+  ["see", "#inkError", "Blue is on the other fish"],
+  ["tap", "#topYellow"],
+  ["see", "#topName", "Sunflower yellow"],
+  ["tap", "#align"],
+  ["see", "#distance", "In line"],
+  ["tap", "#showMix"],
+  ["see", "#showMix[aria-pressed='true']"],
+  ["tap", "#right"],
+  ["see", "#measure", "1 mm right"],
+  ["tap", "#reset"],
+  ["tap", "#afternoon"],
+  ["tap", "#pair"],
+  ["scroll", "#summary"],
+  ["see", "#summary", "Sunflower yellow and blue"],
+  ["see", "#summary", "2 to 4 pm"],
+  ["see", "#summary", "Two places together in the same session — £56 total"]
+]

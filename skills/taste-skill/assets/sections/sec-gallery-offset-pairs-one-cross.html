@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-offset-pairs-one-cross</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-offset-pairs-one-cross: four pieces in two uneven pairs. The h2 on the left line; then two rows on the
+   12 columns: a large piece (7 columns) beside a small one (5), and under them the sides swapped (5 beside 7), every
+   photograph one height. One thin rule stands in the seam of each pair and one lies between the rows: a stepped
+   cross, the only rules in the section; everything else is parted by space. Under each photograph the place, the
+   name in the display face and one fact. On a phone the pieces stand one under the other and only the rule between
+   the two pairs stays. */
+[data-pattern="sec-gallery-offset-pairs-one-cross"] {
+  & h2 { margin: 0 0 var(--head-gap); max-width: 16ch; }
+  & .pairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: calc(var(--gutter) * 2); }
+  & .pairs li { position: relative; }
+  & .piece:is(:nth-child(1), :nth-child(5)) { grid-column: span 7; }
+  & .piece:is(:nth-child(2), :nth-child(4)) { grid-column: span 5; }
+  & .piece:is(:nth-child(2), :nth-child(5))::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) * -1); width: 1px; background: var(--line); }
+  & .rule { grid-column: 1 / -1; height: 1px; margin: var(--s-7) 0; background: var(--line); }
+  & .pairs a { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; }
+  & .ph { display: block; margin: 0 0 var(--s-4); height: clamp(260px, 28vw, 400px); overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease); }
+  & a:is(:hover, :focus-visible) img { scale: 1.03; }
+  & .where, & .what { color: var(--muted); font-size: var(--t-small); }
+  & h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 2vw, 28px); line-height: 1.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-gallery-offset-pairs-one-cross"] a:is(:hover, :focus-visible) img { scale: none; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-gallery-offset-pairs-one-cross"] {
+    & .pairs { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: var(--s-7); }
+    & .pairs .piece { grid-column: 1; }
+    & .pairs .piece::before { content: none; }
+    & .rule { grid-column: 1; margin: 0; }
+    & .ph { height: auto; aspect-ratio: 3 / 2; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="routes" data-pattern="sec-gallery-offset-pairs-one-cross" class="brand-service ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">Four routes we walked and mapped</h2>
+  <ul class="pairs" role="list" data-reveal="stagger">
+    <li class="piece">
+      <a href="#routes"><span class="ph"><img src="../photos/img/m108358720-2400.webp" srcset="../photos/img/m108358720-1200.webp 1200w, ../photos/img/m108358720-2400.webp 2400w" sizes="(max-width: 767px) 150vw, 60vw" alt="A gravel road cut into a moss-covered basalt slope with yellow edge posts" loading="lazy"></span>
+      <span class="where">Westfjords</span><h3>The basalt road</h3><span class="what">Six days, hut to hut, 94 km</span></a>
+    </li>
+    <li class="piece">
+      <a href="#routes"><span class="ph"><img src="../photos/img/m62104435-1200.webp" sizes="(max-width: 767px) 150vw, 40vw" alt="A gravel path through a misty moor" loading="lazy"></span>
+      <span class="where">North moor</span><h3>The path in the mist</h3><span class="what">Two days, 31 km</span></a>
+    </li>
+    <li class="rule" role="presentation" aria-hidden="true"></li>
+    <li class="piece">
+      <a href="#routes"><span class="ph"><img src="../photos/img/m61649168-1200.webp" sizes="(max-width: 767px) 150vw, 40vw" alt="A leaf-strewn path into green woodland" loading="lazy"></span>
+      <span class="where">Lowland woods</span><h3>Under the beeches</h3><span class="what">One day, 14 km</span></a>
+    </li>
+    <li class="piece">
+      <a href="#routes"><span class="ph"><img src="../photos/img/m62070952-1800.webp" srcset="../photos/img/m62070952-1200.webp 1200w, ../photos/img/m62070952-1800.webp 1800w" sizes="(max-width: 767px) 150vw, 60vw" alt="A wooden boardwalk across a dry plain toward snowy mountains" loading="lazy"></span>
+      <span class="where">High plain</span><h3>The long boardwalk</h3><span class="what">Four days, 62 km</span></a>
+    </li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

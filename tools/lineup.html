@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>Compare layouts · Taste</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;background:#eff1f2;color:#151a20;--muted:#4e5864;--a:#1646bd;--b:#bb380d;--space:clamp(16px,3vw,54px);accent-color:#172335}
+body,h1,h2,p,figure,fieldset{margin:0}
+body{max-width:1700px;margin:auto;padding:var(--space)}
+h1,h2{letter-spacing:-.037em;line-height:1.04;font-weight:650}
+h1{font-size:clamp(32px,3.8vw,60px)}
+h2{font-size:clamp(21px,1.9vw,30px)}
+p{max-width:54ch;text-wrap:pretty}
+button,select{background:white;color:inherit;border:0;border-radius:6px;max-width:100%;padding:10px 14px;min-height:44px;font:inherit;font-weight:550;cursor:pointer}
+button:hover,select:hover{background:#e2e8ec}
+:focus-visible{outline:3px solid #172335;outline-offset:3px}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+button[aria-pressed=true],button.strong{background:#162433;color:white}
+button.strong:hover{background:#30404f}
+[hidden]{display:none!important}
+header,#format,.actions,.selects,.options,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:clamp(22px,3.5vh,52px)}
+header p{color:var(--muted);margin-top:8px}
+code{font-size:.92em;overflow-wrap:anywhere}
+#format,#mode{gap:6px;display:flex;flex-wrap:wrap}
+#mode{margin-bottom:14px}
+#reader[data-side]{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,36px)}
+#reader[data-side] :is(#frame,.actions,.options){display:none}
+#reader[data-side] #panel{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#duo{display:flex;align-items:start;gap:clamp(10px,1.8vw,26px);justify-content:center}
+#duo button{background:none;min-width:0;padding:0;border-radius:0;text-align:left;flex:0 1 50%;max-width:calc(65svh * var(--ratio))}
+#duo img{width:100%;height:auto;display:block;margin-bottom:8px}
+#duo button:hover img{outline:2px solid currentColor;outline-offset:2px}
+#duo button span{font-size:.94rem}
+#reader[data-pictures] .options label,#reader[data-pictures] #symbols{display:none}
+#reader[data-pictures] #hint{margin-top:0}
+#reader[data-pictures] #showA,#reader[data-pictures] #showB{color:inherit}
+#reader{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,27vw,400px);gap:var(--space);align-items:start}
+#comparison,#panel{min-width:0}
+#frame{height:clamp(325px,56vh,720px);display:grid;place-items:center;background:#dce1e4;padding:clamp(10px,1.25vw,24px)}
+#screen{position:relative;width:100%;height:100%;min-height:0}
+canvas{display:block}
+#blank{position:absolute;inset:0;display:grid;place-items:center;max-width:none;text-align:center;padding:12px;background:#fff}
+#screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.actions{margin-top:12px;gap:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+#mix{width:100%;min-width:0;height:44px;margin:0;cursor:ew-resize}
+.left{color:var(--a)}
+.right{color:var(--b)}
+#showA,#showB{font-weight:730;font-size:18px;padding:8px;min-width:44px}
+.options{margin-top:14px;gap:8px}
+.options label{display:flex;align-items:center;min-height:42px;gap:6px;cursor:pointer;padding-inline:5px}
+.options input{margin:0;width:18px;height:18px}
+#panel{display:grid;gap:24px}
+#panel p{margin-top:10px}
+#panel select{margin-top:6px;width:100%}
+.selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.selects label{font-weight:660}
+.selects select{font-size:20px;line-height:1.15}
+#why{font-size:clamp(17px,1.34vw,21px);line-height:1.38}
+#facts,#hint,footer{color:var(--muted)}
+#hint{margin-top:12px}
+#lettering summary{cursor:pointer;font-weight:600;min-height:32px}
+#lettering dl{display:grid;grid-template-columns:1fr auto auto;gap:.45rem 1rem;margin:6px 0 0;font-variant-numeric:tabular-nums}
+#lettering dd{margin:0;text-align:right}
+#lettering b{display:inline-block;width:2.6rem;height:.85rem;outline:1px solid #878d92;outline-offset:1px}
+#lettering p{color:var(--muted);font-size:.92em}
+#symbols{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:8px;align-items:center}
+#symbols span{display:inline-flex;align-items:center;gap:7px}
+#symbols i{display:block;width:24px;height:16px;background:#303e4d}
+#symbols .media{background:repeating-linear-gradient(130deg,transparent 0 3px,#303e4d 3px 4px);border:1px solid}
+#symbols .action{border:2px solid #303e4d;background:none;border-radius:12px;height:13px}
+#collection{margin:clamp(32px,7vh,84px) 0}
+#collection p{color:var(--muted);margin:9px 0 22px}
+#recurring{margin:0 0 22px;max-width:65ch}
+#recurring p{color:inherit;margin:10px 0;max-width:none}
+#recurring strong{display:block;font-weight:650}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:clamp(14px,2vw,32px)}
+#grid button{font-size:17px;text-align:left;background:none;padding:0;border-radius:0;font-weight:680;min-width:0}
+#grid :is(canvas,img){display:block;width:100%;height:auto;max-height:215px;object-fit:contain;background:#dce1e4;margin:0 0 8px}
+#grid button:hover :is(canvas,img),#grid button[aria-current] :is(canvas,img){outline:3px solid currentColor;outline-offset:2px}
+#grid button:disabled{cursor:default}
+#grid button:disabled:not([aria-current]){opacity:.6}
+footer{padding:10px 0 26px;align-items:start;gap:var(--space)}
+footer p{flex:1 1 270px}
+@media(min-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){
+ #reader{grid-template-columns:auto;gap:24px}
+ #reader[data-side] #panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #frame{height:min(58vh,530px)}
+ #frame[data-landscape]{height:auto;aspect-ratio:var(--aspect)}
+ #panel{gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #legend{grid-column:1/-1}
+}
+@media(max-width:580px){
+ header{gap:18px}
+ #reader[data-side] #panel{display:flex}
+ #duo[data-wide]{flex-direction:column}
+ #duo[data-wide] button{max-width:100%}
+ #format button,.options button{padding-inline:10px}
+ #panel{display:flex;flex-direction:column}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #choice{order:1}
+ #legend{order:2}
+ .options{gap:10px}
+ .options label{padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Compare layouts</h1><p id="count"></p></div>
+ <div id="format" role="group" aria-label="Screen size"></div>
+</header>
+<p id="setup">From the repository, run <code>node tools/lineup.mjs first/report.json second/report.json</code> with your own look reports. Open <code>.taste-skill/lineup.html</code>.</p>
+<main hidden>
+ <div id="mode" role="group" aria-label="Compare by" hidden>
+  <button id="side" aria-pressed="true">Side by side</button>
+  <button id="shots" aria-pressed="false">Reveal</button>
+  <button id="boxes" aria-pressed="false">Measured boxes</button>
+ </div>
+ <section id="reader" aria-label="Compare two layouts">
+  <figure id="comparison">
+   <div id="duo" hidden></div>
+   <div id="frame"><div id="screen"><canvas id="drawing" width="1440" height="900" role="img"></canvas><p id="blank" hidden>Turn on a layer below to see the layout.</p></div></div>
+   <div class="actions">
+    <button id="showA" class="left">A</button>
+    <input type="range" min="0" max="100" step="1" value="50" id="mix" aria-label="Blend layouts">
+    <button id="showB" class="right">B</button>
+   </div>
+   <figcaption class="options">
+    <button id="both" class="strong">Overlay</button>
+    <button id="flip">Alternate</button>
+    <label><input id="light" type="checkbox"> Light</label>
+    <label><input id="art" type="checkbox" checked> Image</label>
+    <label><input id="words" type="checkbox" checked> Title</label>
+    <label><input id="target" type="checkbox" checked> Action</label>
+    <label><input id="menu" type="checkbox" checked> Menu</label>
+   </figcaption>
+  </figure>
+  <div id="panel">
+   <div id="choice">
+    <div class="selects">
+     <label class="left"><span id="one">Blue</span><select id="a"></select></label>
+     <label class="right"><span id="two">Orange</span><select id="b"></select></label>
+    </div>
+    <p id="review"><label>Suggested pairs<select id="pairs"></select></label></p>
+   </div>
+   <div aria-live="polite">
+    <h2 id="heading"></h2>
+    <p id="why"></p><p id="facts"></p>
+   </div>
+   <details id="lettering" hidden>
+    <summary>Type and color</summary>
+    <dl></dl>
+    <p>Approximate CSS values for the main heading and the largest short, solid control outside navigation.</p>
+   </details>
+   <div id="legend">
+    <div id="symbols"><span><i></i> Title</span><span><i class="media"></i> Image</span><span><i class="action"></i> Action</span></div>
+    <p id="hint">Drag the slider to isolate either layout. At the center, overlapping titles turn dark. Use Light to see the balance of light and dark areas.</p>
+   </div>
+  </div>
+ </section>
+ <section id="collection" aria-labelledby="all">
+  <h2 id="all">All openings</h2>
+  <p>Pick a page to compare with the first selection. Letters follow the order of the reports.</p>
+  <div id="recurring" aria-live="polite"></div>
+  <div id="grid"></div>
+ </section>
+ <footer>
+  <p id="method">These are measurements of your pages. Hatching marks the picture. A solid block marks the title. A short stroke marks a menu item. An outline marks an action.</p>
+  <p>When layouts repeat, try moving the subject relative to the title. Check what happens on the phone. A shared layout can be useful for related pages.</p>
+ </footer>
+</main>
+<script type="application/json" id="measurements"><!--measurements--></script>
+<script>
+'use strict';
+const data=document.getElementById('measurements').textContent.trim();
+if(data.startsWith('{')) start(JSON.parse(data));
+function start({reports,pairs,patterns=[]}){
+ const $=q=>document.querySelector(q);
+ const name=n=>String.fromCharCode(65+n);
+ const key=v=>v.width+'×'+v.height;
+ const viewAt=(i,size)=>reports[i].find(v=>key(v)===size);
+ const layer=(i,size)=>viewAt(i,size)?.shape;
+ const allowPictures=reports.every(rows=>rows.every(v=>v.shot));
+ let showing=allowPictures,side=allowPictures;
+ const cache=new WeakMap();
+ function photo(view) {
+  if(!cache.has(view)){
+   const image=new Image();
+   cache.set(view,image);
+   image.onload=()=>{if(showing)draw()};
+   image.src='data:image/jpeg;base64,'+view.shot;
+  }
+  return cache.get(view);
+ }
+ const available=(i,j)=>pairs.find(p=>p.i===Math.min(i,j)&&p.j===Math.max(i,j));
+ const colors=['#1549bd','#e34a10'];
+ const labels={heading:'title',media:'image',action:'action',rhythm:'section heights'};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const layout=$('#drawing');
+ const mix=$('#mix');
+ let i=pairs[0].i,j=pairs[0].j,size,time;
+ $('#mode').hidden=!allowPictures;
+ $('#side').onclick=()=>{showing=true;side=true;pick(i,j)};
+ $('#shots').onclick=()=>{showing=true;side=false;pick(i,j)};
+ $('#boxes').onclick=()=>{showing=side=false;pick(i,j)};
+ $('#count').textContent=reports.length+' layouts, '+pairs.length+' comparable '+(pairs.length===1?'pair':'pairs');
+ $('#setup').hidden=true;
+ $('main').hidden=false;
+ if(allowPictures)$('#method').textContent='This file includes reduced screenshots and may contain private information. Keep it local. Similar pictures can be intentional.';
+
+ function paint(canvas,first,second,amount){
+  const c=canvas.getContext('2d'), w=canvas.width,h=canvas.height;
+  const line=Math.max(2,Math.min(w,h)/240);
+  c.save();
+  c.fillStyle='#fff';
+  c.fillRect(0,0,w,h);
+  const x=v=>w*v/100,y=v=>h*v/100;
+  const layers=second?[[first,1-amount,colors[0]],[second,amount,colors[1]]]:[[first,1,'#243b5a']];
+  if(second&&$('#light').checked){
+   c.fillStyle='#151a20';
+   for(const [shape,t] of layers)shape.tones?.forEach((value,k)=>{
+    c.globalAlpha=t*.48*(1-value/32);
+    c.fillRect(w*(k%6)/6,h*Math.floor(k/6)/4,w/6,h/4);
+   });
+  }
+  c.globalCompositeOperation='multiply';
+  for(const [s,t,ink] of layers){
+   if(!t)continue;
+   c.fillStyle=c.strokeStyle=ink;
+   c.globalAlpha=Math.min(1,t*1.72);
+   c.lineWidth=line;
+   if(!second||$('#art').checked){
+    for(const [a,b,d,e] of s.spread||[s.media].filter(Boolean)){
+     const X=x(a),Y=y(b),W=x(d),H=y(e);
+     c.strokeRect(X,Y,W,H);
+     c.save();
+     c.beginPath(); c.rect(X,Y,W,H); c.clip();
+     c.beginPath();
+     // Bound the loop by the canvas, including partly offscreen images.
+     for(let r=0;r<w+h;r+=line*6){
+      if(ink===colors[1]){c.moveTo(w-r,0);c.lineTo(w-r+h,h)}
+      else{c.moveTo(r,0);c.lineTo(r-h,h)}
+     }
+     c.lineWidth=line*.56;c.stroke();c.restore();
+    }
+   }
+   if(s.menu&&(!second||$('#menu').checked)){
+    for(const [a,b,d,e] of s.menu){
+     const bar=Math.min(line*2,y(e));
+     c.fillRect(x(a),y(b+e/2)-bar/2,x(d),bar);
+    }
+   }
+   if(s.heading&&(!second||$('#words').checked)){
+    const [a,b,d,e]=s.heading;
+    c.fillRect(x(a),y(b),x(d),y(e));
+   }
+   if(s.action&&(!second||$('#target').checked)){
+    const [a,b,d,e]=s.action;
+    c.lineWidth=Math.min(line*2,y(e)/3);
+    c.beginPath();
+    c.roundRect(x(a),y(b),x(d),y(e),Math.min(y(e)/2,line*6));
+    c.stroke();
+   }
+  }
+  c.restore();
+ }
+ function draw(){
+  if(side)return;
+  const ratio=+mix.value/100;
+  const desc=(100-mix.value)+'% '+name(i)+', '+mix.value+'% '+name(j);
+  mix.setAttribute('aria-valuetext',desc);
+  layout.setAttribute('aria-label',(showing?'Screenshots':'Measured boxes')+' at '+size+'. '+desc);
+  if(showing){
+   $('#blank').hidden=true;
+   const a=photo(viewAt(i,size)),b=photo(viewAt(j,size));
+   const c=layout.getContext('2d'), w=layout.width,h=layout.height;
+   c.clearRect(0,0,w,h);
+   if(!a.naturalWidth||!b.naturalWidth)return;
+   const cut=Math.round((1-ratio)*w);
+   c.drawImage(a,0,0,w,h);
+   c.save();
+   c.beginPath();c.rect(cut,0,w-cut,h);c.clip();
+   c.drawImage(b,0,0,w,h);
+   c.restore();
+   if(cut>0&&cut<w){
+    const stroke=Math.max(2,Math.round(w/405));
+    c.fillStyle='#0a0a0a';c.fillRect(cut-stroke,0,stroke,h);
+    c.fillStyle='#fff';c.fillRect(cut,0,stroke,h);
+   }
+   return;
+  }
+  paint(layout,layer(i,size),layer(j,size),+mix.value/100);
+  $('#blank').hidden=[i,j].some((r,n)=>{
+   const s=layer(r,size);
+   if(n?+mix.value===0:+mix.value===100)return false;
+   return (s.menu&&$('#menu').checked)||(s.tones&&$('#light').checked)||((s.media||s.spread)&&$('#art').checked)||(s.heading&&$('#words').checked)||(s.action&&$('#target').checked);
+  });
+ }
+ function stop(){
+  clearInterval(time);time=undefined;$('#flip').textContent='Alternate';
+ }
+ function setAmount(n){mix.value=n;draw()}
+ function change(n){stop();setAmount(n)}
+ $('#showA').onclick=()=>change(0);
+ $('#showB').onclick=()=>change(100);
+ $('#both').onclick=()=>change(50);
+ mix.oninput=()=>change(mix.value);
+ $('#flip').onclick=()=>{
+  if(time!==undefined)return stop();
+  const next=()=>setAmount(mix.value<50?100:0);
+  next();
+  if(reduced.matches)return;
+  $('#flip').textContent='Pause';
+  time=setInterval(next,1300);
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ window.addEventListener('pagehide',stop);
+ reduced.addEventListener('change',stop);
+
+ function pick(a,b){
+  stop();
+  const p=available(a,b);
+  if(!p)return;
+  i=a;j=b;
+  const views=reports[i].filter(v=>layer(j,key(v)));
+  const selected=views.find(v=>key(v)===size)||views[0];
+  size=key(selected);
+  layout.width=selected.width;layout.height=selected.height;
+  $('#frame').toggleAttribute('data-landscape',selected.width>=selected.height);
+  $('#frame').style.setProperty('--aspect',selected.width+'/'+selected.height);
+  $('#format').replaceChildren(...views.map(v=>{
+   const btn=document.createElement('button');
+   btn.textContent=v.width+'px';
+   btn.title=key(v);
+   btn.setAttribute('aria-label',key(v));
+   btn.setAttribute('aria-pressed',String(key(v)===size));
+   btn.onclick=()=>{size=key(v);pick(i,j);$('#format [aria-pressed=true]').focus({preventScroll:true})};
+   return btn;
+  }));
+  $('#a').value=i;$('#b').value=j;
+  for(const op of $('#b').options)op.disabled=!available(i,+op.value);
+  $('#showA').textContent=name(i);$('#showB').textContent=name(j);
+  const pair=name(p.i)+' and '+name(p.j);
+  $('#pairs').value=p.inspect?pair:'';
+  $('#heading').textContent=p.inspect?'Check this pair':'Compare '+pair;
+  const shared=patterns.find(g=>g.size===size&&g.pages.includes(i)&&g.pages.includes(j));
+  $('#why').textContent=p.reason||(p.inspect?'Several elements line up. Check whether the projects call for the same opening.':
+    shared?'Shared across '+shared.pages.length+' pages at this size. '+shared.what:
+    'Check how the title, subject and first action relate at both sizes.');
+  const m=p.matches.find(m=>m.width===selected.width);
+  const facts=m?'Similar at '+size+' · '+m.features.map(k=>labels[k]).join(', ')+'.':'';
+  const empty=[i,j].filter(r=>{const s=layer(r,size);return !s.menu&&!s.action&&!s.media&&!s.heading&&!s.spread});
+  $('#facts').textContent=empty.length?'No measured boxes for '+empty.map(name).join(' and ')+' at this size.':facts;
+  const meta=$('#lettering dl'),clues=[layer(i,size),layer(j,size)];
+  $('#lettering').hidden=!clues.some(s=>s.type||s.fill);
+  meta.replaceChildren();
+  const line=(label,read)=>{
+   const term=document.createElement('dt');term.textContent=label;meta.append(term);
+   clues.forEach((s,n)=>{
+    const value=document.createElement('dd'),v=read(s,n);
+    value.append(v??'–');meta.append(value);
+   });
+  };
+  if(!$('#lettering').hidden){
+   line('Page',(_,n)=>name([i,j][n]));
+   if(clues.some(s=>s.type)){
+    line('Title',s=>s.type&&s.type[0]+' px');
+    line('Weight',s=>s.type?.[1]);
+    line('Line height',s=>s.type&&(s.type[2]?s.type[2]+'%':'Normal'));
+    line('Spacing',s=>s.type&&s.type[3]/1000+' em');
+   }
+   if(clues.some(s=>s.fill))line('Control',s=>{
+    if(!s.fill)return;
+    const swatch=document.createElement('b');
+    const hex='#'+s.fill.map(c=>c.toString(16).padStart(2,'0')).join('');
+    swatch.title=hex;swatch.style.backgroundColor=hex;swatch.setAttribute('role','img');swatch.setAttribute('aria-label',hex);
+    return swatch;
+   });
+  }
+  $('#menu').disabled=![i,j].some(r=>layer(r,size).menu);
+  $('#menu').parentElement.hidden=$('#menu').disabled;
+  $('#light').disabled=![i,j].some(r=>layer(r,size).tones);
+  $('#light').parentElement.hidden=$('#light').disabled;
+  $('#reader').toggleAttribute('data-pictures',showing);
+  $('#reader').toggleAttribute('data-side',side);
+  $('#side').setAttribute('aria-pressed',String(side));
+  $('#duo').hidden=!side;
+  if(side){
+   const duo=$('#duo');
+   duo.style.setProperty('--ratio',String(selected.width/selected.height));
+   duo.toggleAttribute('data-wide',selected.width>=selected.height);
+   duo.replaceChildren(...[i,j].map((id,n)=>{
+    const preview=document.createElement('button'),img=new Image(selected.width,selected.height),caption=document.createElement('span');
+    img.src='data:image/jpeg;base64,'+viewAt(id,size).shot;
+    img.alt='';caption.textContent='Inspect '+name(id);
+    preview.append(img,caption);
+    preview.onclick=()=>{side=false;pick(i,j);change(100*n);$('#mix').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
+    return preview;
+   }));
+  }
+  $('#shots').setAttribute('aria-pressed',String(showing&&!side));
+  $('#boxes').setAttribute('aria-pressed',String(!showing));
+  $('#one').textContent=showing?'First':'Blue';
+  $('#two').textContent=showing?'Second':'Orange';
+  $('#both').textContent=showing?'Split':'Overlay';
+  $('#mix').setAttribute('aria-label',showing?'Reveal second screenshot':'Blend layouts');
+  $('#hint').textContent=side?'Choose a screenshot to inspect it. Use Reveal to move between the two pages. Measured boxes show how the title, picture and navigation line up.':showing?'Move the slider to reveal the other page. Choose either letter for the complete opening. Switch to measured boxes to check the alignment.':'Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
+  change(50);grid();
+ }
+ function grid(){
+  const repeats=patterns.filter(p=>p.size===size);
+  $('#recurring').hidden=!repeats.length;
+  $('#recurring').replaceChildren(...repeats.map(p=>{
+   const note=document.createElement('p'),pages=document.createElement('strong');
+   pages.textContent=p.pages.map(name).join(', ');
+   note.append(pages,p.what);
+   return note;
+  }));
+  $('#grid').replaceChildren(...reports.map((rows,k)=>{
+   const view=rows.find(v=>key(v)===size)||rows[0];
+   const btn=document.createElement('button'),c=document.createElement('canvas');
+   const scale=Math.min(1,640/Math.max(view.width,view.height));
+   c.width=Math.round(view.width*scale);c.height=Math.round(view.height*scale);
+   if(!showing) paint(c,view.shape);
+   btn.disabled=k===i||!available(i,k);
+   const detail=k===i?(showing?' · First':' · Blue'):k===j?(showing?' · Second':' · Orange'):!available(i,k)?' · No shared size':key(view)!==size?' · '+key(view):'';
+   if(k===i||k===j){
+    btn.setAttribute('aria-current','true');
+    btn.className=k===i?'left':'right';
+   }
+   if(showing){
+    const img=new Image(c.width,c.height);
+    img.alt='';img.src='data:image/jpeg;base64,'+view.shot;
+    btn.append(img);
+   }else btn.append(c);
+   btn.append(name(k)+detail);
+   btn.onclick=()=>{pick(i,k);$(side?'#duo button:last-child':'#showB').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})};
+   return btn;
+  }));
+ }
+ for(const s of ['#a','#b'])reports.forEach((v,k)=>$(s).add(new Option(name(k),k)));
+ $('#a').onchange=()=>{
+  const a=+$('#a').value;
+  const p=pairs.find(p=>p.i===a||p.j===a);
+  pick(a,available(a,j)?j:available(a,i)?i:p.i===a?p.j:p.i);
+ };
+ $('#b').onchange=()=>pick(i,+$('#b').value);
+ const suggested=pairs.filter(p=>p.inspect);
+ $('#review').hidden=!suggested.length;
+ $('#pairs').add(new Option('Other pair',''));
+ $('#pairs').options[0].disabled=true;
+ for(const p of suggested)$('#pairs').add(new Option(name(p.i)+' and '+name(p.j)));
+ $('#pairs').onchange=()=>{const p=suggested[$('#pairs').selectedIndex-1];if(p)pick(p.i,p.j)};
+ for(const input of document.querySelectorAll('.options input'))input.onchange=()=>{draw();grid()};
+ pick(i,j);
+}
+</script>
+</body>
+</html>

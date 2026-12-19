@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-letter-beside-tall-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-letter-beside-tall-photo: the owner's short letter in a narrow column beside one tall photograph. The
+   letter at columns 1-6 (the text on the left, as every split of the kit has it), the photograph at columns 8-12,
+   4:5, drifting a little slower than the page (data-scroll="parallax"), top-aligned with the letter. The letter: the h2 in two lines, three short paragraphs at the lead size
+   in a measure of about 34 characters, then the name in the display face's italic and the role under it in grey. The
+   letter is the whole text of the section (about 45 words), so it stays a letter and not a page. On a phone the
+   photograph comes first at 4:5 across the width and the letter follows. */
+[data-pattern="sec-about-letter-beside-tall-photo"] {
+  & .letter-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & figure { grid-column: 8 / span 5; grid-row: 1; margin: 0; aspect-ratio: 4 / 5; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .letter { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-5); }
+  & .letter h2 { max-width: 12ch; margin-bottom: var(--s-4); }
+  & .letter p { color: var(--ink); font-size: var(--t-lead); line-height: 1.6; max-width: 34ch; }
+  & .sign { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
+  & .sign .name { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -.01em; }
+  & .sign .role { color: var(--muted); font-size: var(--t-body); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-about-letter-beside-tall-photo"] {
+    & figure { grid-column: 7 / span 6; }
+    & .letter { grid-column: 1 / span 5; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-letter-beside-tall-photo"] {
+    & .letter-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & :is(figure, .letter) { grid-column: 1; grid-row: auto; }
+    & .letter { gap: var(--s-4); }
+    & .letter p { font-size: var(--t-body); }
+    & .sign .name { font-size: 28px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-about-letter-beside-tall-photo" class="brand-place ground-base">
+<div class="wrap">
+  <div class="letter-grid">
+    <figure data-scroll="parallax"><img src="../photos/img/m61716739-1800.webp" srcset="../photos/img/m61716739-1200.webp 1200w, ../photos/img/m61716739-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 40vw" alt="A timber-lined room with armchairs facing tall windows on the woods" loading="lazy"></figure>
+    <div class="letter">
+      <h2 data-reveal="lines">Twelve rooms, on purpose</h2>
+      <p data-reveal="up">My grandfather built this house in 1931 for travellers crossing the pass.</p>
+      <p data-reveal="up">We could have added a wing. We kept twelve rooms, so I still know every guest by name at breakfast.</p>
+      <p data-reveal="up">Come in winter, when the fjord is quiet.</p>
+      <div class="sign" data-reveal="up"><span class="name">Ines Aasen</span><span class="role">Owner since 2009</span></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

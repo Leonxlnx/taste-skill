@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-colour-panel-with-divided-cells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-colour-panel-with-divided-cells: the whole section is a band in a tint of the brand colour and holds one offer. On top the
+   heading and the link to the shop; under them four product cells in one row, parted only by thin vertical lines
+   in the band's own ink (the lines are the grid: no cards, no tiles). Each product is a photograph shot on white,
+   set on the band with mix-blend-mode: multiply so its white ground takes the band's colour and the object sits
+   directly on it; under it the name and the price. On a phone the cells are two by two, a line between the columns
+   and between the rows. */
+[data-pattern="sec-shop-colour-panel-with-divided-cells"] {
+  --bg: color-mix(in oklab, var(--p-accent) 20%, var(--p-bg)); --surface: color-mix(in oklab, var(--p-accent) 28%, var(--p-bg)); --line: color-mix(in oklab, var(--p-ink) 22%, transparent); background: var(--bg);
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .cells { --g: var(--s-7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); list-style: none; margin: 0; padding: 0; }
+  & .cells > li { position: relative; }
+  & .cells > li + li::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--g) / -2); width: 1px; background: var(--line); }
+  & article { position: relative; display: grid; gap: var(--s-1); }
+  & figure.pic { position: relative; margin: 0 0 var(--s-4); aspect-ratio: 1; overflow: clip; border-radius: 0; background: var(--bg); }
+  & .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50%) 50%; mix-blend-mode: multiply; filter: brightness(1.08) contrast(1.06); transition: transform 600ms var(--m-soft-ease); }
+  & article:hover .pic img { transform: scale(1.04); }
+  & h3 { font-family: var(--font-text); font-size: var(--t-h3); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  & h3 a { color: inherit; text-decoration: none; }
+  & h3 a::after { content: ""; position: absolute; inset: 0; }
+  & article:hover h3 a, & h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .price { font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-shop-colour-panel-with-divided-cells"] .pic img { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-shop-colour-panel-with-divided-cells"] .cells { --g: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-colour-panel-with-divided-cells"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .cells { --g: var(--s-6); grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--g); }
+    & .cells > li:nth-child(odd)::before { display: none; }
+    & .cells > li:nth-child(n + 3)::after { content: ""; position: absolute; inset: calc(var(--g) / -2) 0 auto; height: 1px; background: var(--line); }
+    & .cells > li:nth-child(4)::after { inset-inline-start: calc(var(--g) * -1); }
+    & h3 { font-size: var(--t-body); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-colour-panel-with-divided-cells" class="brand-service ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Stems for one vase</h2>
+      <a class="link" href="#stems" data-reveal="up">All single stems</a>
+    </div>
+    <ul class="cells" data-reveal="stagger">
+      <li><article>
+        <figure class="pic" style="--pos: 0%"><img src="../photos/img/m61806738-1200.webp" srcset="../photos/img/m61806738-1200.webp 1200w, ../photos/img/m61806738-1800.webp 1800w" sizes="(max-width: 639px) 70vw, 36vw" alt="A single monstera leaf in a clear glass vase on white" loading="lazy"></figure>
+        <h3><a href="#monstera">Monstera leaf</a></h3>
+        <span class="price">€9</span>
+      </article></li>
+      <li><article>
+        <figure class="pic" style="--pos: 0%"><img src="../photos/img/m58812107-1200.webp" srcset="../photos/img/m58812107-1200.webp 1200w, ../photos/img/m58812107-1800.webp 1800w" sizes="(max-width: 639px) 70vw, 36vw" alt="A heart-shaped leaf in a small glass vase on white" loading="lazy"></figure>
+        <h3><a href="#anthurium">Anthurium leaf</a></h3>
+        <span class="price">€7</span>
+      </article></li>
+      <li><article>
+        <figure class="pic" style="--pos: 12%"><img src="../photos/img/m61819083-1200.webp" srcset="../photos/img/m61819083-1200.webp 1200w, ../photos/img/m61819083-1800.webp 1800w" sizes="(max-width: 639px) 70vw, 36vw" alt="Eucalyptus stems in a glass bottle on a white table" loading="lazy"></figure>
+        <h3><a href="#eucalyptus">Eucalyptus, three stems</a></h3>
+        <span class="price">€12</span>
+      </article></li>
+      <li><article>
+        <figure class="pic"><img src="../photos/img/m61805714-1200.webp" srcset="../photos/img/m61805714-1200.webp 1200w, ../photos/img/m61805714-1800.webp 1800w" sizes="(max-width: 639px) 70vw, 36vw" alt="A bunch of eucalyptus in a paper wrap on white" loading="lazy"></figure>
+        <h3><a href="#bunch">Eucalyptus, wrapped bunch</a></h3>
+        <span class="price">€22</span>
+      </article></li>
+    </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

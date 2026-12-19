@@ -1,0 +1,64 @@
+name: Bug report
+description: Tell us what went wrong and how to reproduce it.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security reports, use [private reporting](https://github.com/Leonxlnx/taste-skill/security/advisories/new).
+        This form is public. Remove secrets, customer data, private URLs and local usernames from all fields and screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Taste Skill version and install method
+      description: "For example, 2.6.0 compact ZIP, skills CLI, or plugin. Include the commit if known."
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      description: Where the skill ran.
+      options:
+        - Claude Code
+        - Codex
+        - Antigravity
+        - Another agent (say which below)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: "e.g. macOS 15.1, Ubuntu 24.04, Windows 11 (Git Bash)"
+    validations:
+      required: true
+  - type: textarea
+    id: what-ran
+    attributes:
+      label: Exact command or page
+      description: The script command with its flags, the brief, or the page the problem appears on.
+      placeholder: node <skill>/scripts/photos.mjs fetch 326 --out .
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What happened
+      description: Describe what you saw. If there was an error, paste just the relevant lines with private details removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should have happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Optional. A cropped screenshot or a small example helps us reproduce it.
+    validations:
+      required: false

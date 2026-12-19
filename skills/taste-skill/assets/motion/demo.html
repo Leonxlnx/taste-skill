@@ -1,10 +1,12 @@
 <!doctype html>
 <!-- taste-skill motion demo: every micro-interaction of assets/motion on one company page, light and dark.
      Open it served from the skill folder (http://localhost:<port>/assets/motion/demo.html).
-     ?theme=dark starts dark; ?live keeps the number tick in a headless screenshot. -->
-<html lang="en" data-radius="soft" data-ground="sky" data-motion>
+     ?theme=dark starts dark; ?live enables motion in a headless capture. -->
+<html lang="en" data-type="software" data-action="ink" data-buttons="solid" data-radius="soft" data-ground="sky" data-motion>
 <head>
 <meta charset="utf-8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stackline: plan and ship product work, for small software teams</title>
 <meta name="description" content="The taste-skill motion layer on one page: buttons, links, nav, tabs, cards, loops, photographs, numbers, fields, FAQ.">
@@ -21,14 +23,15 @@
 <link rel="stylesheet" href="../system.css">
 <link rel="stylesheet" href="../ui/cards.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="../layout/layout.css">
 <style>
   :root {
-    --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #0e0e0e; --p-muted: #63635f;
+    --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #0e0e0e; --p-muted: #50514e;
     --p-accent: #2457d6; --p-accent-ink: #ffffff; --p-action: #0e0e0e; --p-action-ink: #ffffff;
     --p-inv-bg: #0e0e0e; --p-inv-surface: #1a1a1a; --p-inv-ink: #f3f3f1; --p-inv-muted: #a2a29d;
     --p-inv-accent: #ffffff; --p-inv-accent-ink: #0e0e0e; --p-inv-action: #ffffff; --p-inv-action-ink: #0e0e0e;
     --font-display: "Geist", system-ui, sans-serif; --font-text: "Geist", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
-    --display-weight: 500; --display-tracking: -0.035em;
+    --display-weight: 500; --display-tracking: -0.012em;
     color-scheme: light;
   }
   html[data-theme="dark"] {
@@ -39,22 +42,19 @@
   }
   html[data-theme="dark"] .card { --card: #121214; }
 
-  /* the lit ground of a panel, drawn in CSS for this demo (pages use assets/effects): two soft lights
-     and a fine grain */
+  /* the lit ground of a panel, drawn in CSS for this demo (pages use assets/effects): one even light across it and a
+     fine grain (the soft radial lights behind the product views read as a glow: mockup-glow; flat, the panel read as no
+     visual at all: no-visual) */
   .gr { background-color: var(--ground-bg);
-        background-image:
-          radial-gradient(70% 90% at 18% 8%, color-mix(in oklab, var(--ground-surface) 85%, #fff), transparent 62%),
-          radial-gradient(60% 70% at 92% 100%, color-mix(in oklab, var(--ground-accent) 55%, var(--ground-bg)), transparent 70%),
-          radial-gradient(50% 60% at 60% 40%, color-mix(in oklab, var(--ground-bg) 70%, #fff), transparent 70%); }
-  .gr--b { background-image:
-          radial-gradient(80% 80% at 85% 0%, color-mix(in oklab, var(--ground-surface) 85%, #fff), transparent 60%),
-          radial-gradient(70% 80% at 0% 100%, color-mix(in oklab, var(--ground-accent) 50%, var(--ground-bg)), transparent 72%); }
+        background-image: linear-gradient(160deg, color-mix(in oklab, var(--ground-surface) 70%, var(--ground-bg)), var(--ground-bg) 75%); }
+  @media (max-width: 639px) { #stories .grid > .tile.span-4 { grid-column: 1 / -1; } }   /* one a row: two-up on the 12px phone gutter read as cramped cards */
+  #views .stack-5 > .tabs { margin-top: calc(var(--s-5) + var(--s-4)); }   /* the tabs 40px under the heading block (cramped) */
   .gr::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   html[data-theme="dark"] .gr::after { opacity: .3; }
 
   /* a small UI surface on a ground (the demo's own fragments) */
-  .mini { --m-bg: oklch(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) c h);
+  .mini { --m-bg: oklab(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) a b);   /* OKLab: a cream card stays cream */
           position: absolute; background: var(--m-bg); color: var(--ink); border-radius: 12px; font-size: 13px; line-height: 1.4;
           box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 12px 32px -14px rgb(0 0 0 / .35); }
   .mini__head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 500; }
@@ -119,7 +119,7 @@
          box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 2px 6px -3px rgb(0 0 0 / .2); }
   .iss__meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .iss__meta .ava { margin-left: auto; width: 20px; height: 20px; }
-  .board { --mbg: oklch(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) c h); }
+  .board { --mbg: oklab(from var(--card, #fff) clamp(calc(l + 0.06), calc((l - 0.5) * 1000), 1) a b); }
   .mover { position: absolute; z-index: 2; width: calc((100% - 24px) / 3 - 20px); left: calc((100% - 24px) / 3 + 12px + 10px); top: 48px;
            animation: move-card var(--m-cycle) var(--m-ease-io) infinite; }
   @keyframes move-card { 0%, 22% { transform: none; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 2px 6px -3px rgb(0 0 0 / .2); }
@@ -135,10 +135,8 @@
   .screen { position: relative; min-height: 360px; border-radius: var(--r-lg); overflow: clip; }
   .screen .mini { left: 40px; right: 40px; top: 40px; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border-top: 1px solid var(--line); padding-top: var(--s-6); }
-  .stats p { margin-top: var(--s-3); color: var(--muted); font-size: var(--t-small); }
-  @media (max-width: 639px) { .stats { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }
-
+  .delivery-chart { margin-block-start: var(--head-gap); }
+  .delivery-chart svg { width: 100%; }
   .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
   .switch-row span:first-child { display: grid; gap: 2px; }
   .switch-row small { color: var(--muted); font-size: var(--t-small); }
@@ -147,12 +145,29 @@
 
   @media (max-width: 1023px) { .board { inset: 24px 24px auto; grid-template-columns: repeat(2, minmax(0, 1fr)); } .board .col:nth-child(3), .board .mover, .board .ptr { display: none; } }
   @media (max-width: 639px) { .board { grid-template-columns: minmax(0, 1fr); } .board .col:nth-child(2) { display: none; } .hero-panel { --p-h: 340px; } .screen .mini { left: 20px; right: 20px; top: 20px; } }
+  @media (max-width: 639px) {
+    .switch-row .m-switch {
+      box-sizing: border-box;
+      width: 44px;
+      height: 44px;
+      border: solid transparent;
+      border-width: 10px 2px;
+    }
+    .switch-row .m-switch, .switch-row .m-switch:hover, .switch-row .m-switch[aria-checked="true"] {
+      background-clip: padding-box;
+    }
+  }
+  .demo-progress { width: min(100%, 360px); height: 3px; background: var(--line); margin-block: var(--s-5); }
+  .demo-progress::after { content: ""; display: block; height: 100%; background: var(--action); transform-origin: left; transform: scaleX(var(--p, 1)); }
+  #delivery svg { display: block; max-width: 100%; height: auto; margin-block: var(--s-5); }
 </style>
+<style>#faq .reading-column { width:min(100%, 680px); margin-inline:auto; }</style>
 </head>
 <body>
 
 <header class="nav">
-  <div class="container nav__bar">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor"/><rect x="3" y="10" width="12" height="4" rx="2" fill="currentColor" opacity=".6"/><rect x="3" y="16" width="7" height="4" rx="2" fill="currentColor" opacity=".35"/></svg>
       Stackline
@@ -161,7 +176,7 @@
       <div class="nav__item">
         <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
-          <div class="container grid">
+          <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Plan</p>
               <a href="#product">Issues<span>Track every bug and task</span></a>
@@ -175,7 +190,7 @@
               <a href="#product">Figma<span>Designs next to the work</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#stories">
-              <div class="panel"><img class="frame__img" src="https://picsum.photos/id/1081/720/405" alt="A stepped white building against a pale sky" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="../layout/img/photo-1081.jpg" alt="A stepped white building against a pale sky" loading="lazy"></div>
               <span class="t-card">Stackline 3.0</span>
               <span class="t-small muted">Cycles, triage and a faster board</span>
             </a>
@@ -185,7 +200,7 @@
       <div class="nav__item">
         <a class="nav__link" href="#stories">Customers <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
-          <div class="container grid">
+          <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">By team</p>
               <a href="#stories">Startups<span>Five to fifty people</span></a>
@@ -199,12 +214,12 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#numbers" aria-current="page">Pricing</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#numbers">Weekly report</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
       <label class="theme-sw">Dark <button class="m-switch" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"></button></label>
-      <a class="btn btn--secondary btn--sm" href="#try">Log in</a>
+      <a class="btn btn--secondary btn--sm" href="#views">Views</a>
       <a class="btn btn--primary btn--sm" href="#try">Start free</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -214,20 +229,17 @@
 </header>
 
 <main id="top">
-  <section class="section section--hero" id="hero">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <a class="pill" href="#stories">Stackline 3.0 is here <span class="muted">Read the post</span>
-          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        <h1>Plan and ship product work in one place</h1>
-        <p>Issues, cycles and a roadmap for software teams of five to fifty. Free for three people.</p>
+  <section class="hero hero--centred hero--peek" data-enter="still" id="hero">
+    <div class="wrap">
+      <div class="hero-text"><div class="hero__c">
+        <h1>Plan and ship work in one place</h1>
+        <p class="hero__lead">Issues, cycles and a roadmap for software teams of five to fifty. Free for three people.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#try">Start free
-            <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#try">Book a demo</a>
+          <a class="btn btn--primary" href="#try">Start free</a>
+          <a class="btn btn--secondary" href="#views">Explore the board</a>
         </div>
       </div>
-      <div class="panel gr hero-panel" data-m-loop style="--m-cycle: 4s; --m-still: 0.8">
+      <div class="hero__window panel gr hero-panel" data-media-frame data-m-loop role="group" aria-label="Project issue board" style="--m-cycle: 4s; --m-still: 0.8">
         <div class="board" aria-hidden="true">
           <div class="col"><div class="col__h"><span class="dot" style="color:#9a9a96"></span>To do <span class="muted">4</span></div>
             <div class="iss"><span class="mono-id">STK-214</span><div>Export a cycle as CSV</div><div class="iss__meta"><span class="chip">Data</span><span class="ava">LB</span></div></div>
@@ -244,18 +256,18 @@
           <div class="iss mover"><span class="mono-id">STK-211</span><div>Fix sign-in on Safari 18</div><div class="iss__meta"><span class="chip">Auth</span><span class="ava">MK</span></div></div>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="section" id="product">
-    <div class="container">
+    <div class="wrap">
       <div class="section-head">
-        <h2>Everything a sprint needs. <span class="muted">Assign, track and close work without a status meeting.</span></h2>
+        <h2>Everything a sprint needs. <span class="muted">No status meeting.</span></h2>
       </div>
       <div class="grid">
         <article class="card card--row span-6">
           <h3>Assign in one click</h3>
-          <p>Pick an owner from the issue itself. They get a note in Slack with a link back.</p>
+          <p>Pick an owner on the issue; they get a Slack note.</p>
           <div class="panel gr" data-m-loop style="--m-still: 0.9">
             <div class="stage stage--fade-b">
               <div class="mini l-assign" style="left:32px; top:40px; width:min(360px, calc(100% - 64px))" aria-hidden="true">
@@ -270,7 +282,7 @@
         </article>
         <article class="card card--row span-6">
           <h3>See what is late</h3>
-          <p>Issues past their date turn orange and the owner hears about it, not the whole team.</p>
+          <p>Late issues turn orange, and only the owner hears.</p>
           <div class="panel gr gr--b" data-m-loop>
             <div class="stage stage--fade-b">
               <div class="mini l-late" style="left:32px; top:40px; width:min(380px, calc(100% - 64px))" aria-hidden="true">
@@ -285,15 +297,15 @@
         </article>
         <article class="card card--row span-6">
           <h3>Cycles that close themselves</h3>
-          <p>Unfinished work moves to the next cycle on Friday night, with a short summary.</p>
+          <p>Unfinished work moves on Friday night, with a summary.</p>
           <div class="panel gr gr--b" data-m-loop>
             <div class="stage stage--fade-b">
-              <div class="mini l-cycle" style="left:32px; top:40px; width:min(340px, calc(100% - 64px)); padding:14px" aria-hidden="true">
+              <div class="mini l-cycle" style="left:32px; top:88px; width:min(340px, calc(100% - 64px)); padding:14px" aria-hidden="true">
                 <div style="display:flex; justify-content:space-between; font-weight:500; margin-bottom:10px">Cycle 14 <span class="pct"><span class="pct-a">62%</span><span class="pct-b">100%</span></span></div>
                 <div class="bar"><i></i></div>
                 <div style="display:flex; gap:8px; margin-top:12px; color:var(--muted)"><span>18 issues</span><span>3 moved on</span></div>
               </div>
-              <div class="mini l-cycle done" style="left:32px; top:168px; padding:10px 12px; display:flex; gap:8px; align-items:center" aria-hidden="true">
+              <div class="mini l-cycle done" style="left:32px; top:216px; padding:10px 12px; display:flex; gap:8px; align-items:center" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#2f9e5b"/><path d="m4.8 8.2 2.1 2 4.3-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 Cycle 14 closed. Summary sent to #product.
               </div>
@@ -302,7 +314,7 @@
         </article>
         <article class="card card--row span-6">
           <h3>You choose what it may do</h3>
-          <p>Automations run only where you switch them on, team by team.</p>
+          <p>Automations run only where you switch them on.</p>
           <div class="panel gr">
             <div class="stage">
               <div class="at-right" style="--ax:32px; --ay:32px" data-ui-loop>
@@ -329,10 +341,10 @@
   </section>
 
   <section class="section ground-surface" id="views">
-    <div class="container">
+    <div class="wrap">
       <div class="grid grid--middle">
         <div class="span-5 stack-5">
-          <h2>One project, four ways to look at it</h2>
+          <h2>Four ways to see one project</h2>
           <p class="t-lead">Switch between a board, a list, a timeline and your own inbox. Filters stay where you left them.</p>
           <div class="tabs" role="tablist" aria-label="Views">
             <button class="tab" role="tab" aria-selected="true" aria-controls="v-board" id="t-board">Board</button>
@@ -373,24 +385,24 @@
   </section>
 
   <section class="section" id="stories">
-    <div class="container">
+    <div class="wrap">
       <div class="section-head section-head--row">
         <div><h2>How teams run on Stackline</h2></div>
         <a class="link" href="#stories">All stories</a>
       </div>
       <div class="grid">
         <a class="tile span-4" href="#stories">
-          <div class="tile__media"><img src="https://picsum.photos/id/1081/960/720" alt="A stepped white building against a pale blue sky" loading="lazy"></div>
+          <div class="tile__media"><img src="../layout/img/photo-1081.jpg" alt="A stepped white building against a pale blue sky" loading="lazy"></div>
           <div class="tile__head"><h3>Northfield ships every week</h3></div>
           <p>A 14-person team dropped its daily standup.</p>
         </a>
         <a class="tile span-4" href="#stories">
-          <div class="tile__media"><img src="https://picsum.photos/id/954/960/720" alt="A white staircase seen through a narrow opening in a white wall" loading="lazy"></div>
+          <div class="tile__media"><img src="../layout/img/photo-954.jpg" alt="A white staircase seen through a narrow opening in a white wall" loading="lazy"></div>
           <div class="tile__head"><h3>Paperhouse went from three tools to one</h3></div>
           <p>Issues, docs and the roadmap in one place.</p>
         </a>
         <a class="tile span-4" href="#stories">
-          <div class="tile__media"><img src="https://picsum.photos/id/743/960/720" alt="A narrow building corner against a teal sky" loading="lazy"></div>
+          <div class="tile__media"><img src="../layout/img/photo-887.jpg" alt="White apartment balconies and windows" loading="lazy"></div>
           <div class="tile__head"><h3>Oro moved 40,000 issues in a day</h3></div>
           <p>The import kept every comment and link.</p>
         </a>
@@ -398,43 +410,25 @@
     </div>
   </section>
 
-  <section class="section" id="numbers">
-    <div class="container">
-      <div class="section-head"><h2>What changes in the first month</h2></div>
-      <div class="stats">
-        <div><div class="t-stat" data-m-count>8,402</div><p>teams on Stackline</p></div>
-        <div><div class="t-stat" data-m-count>4.5 h</div><p>saved per person each week</p></div>
-        <div><div class="t-stat" data-m-count>64%</div><p>fewer status meetings</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="try">
-    <div class="container">
-      <div class="grid">
-        <div class="span-5 stack-5">
-          <h2>Start with your team</h2>
-          <p class="t-lead">Free for three people. Bring your issues from GitHub or Jira in a few minutes, as our <a href="#faq">import guide</a> shows.</p>
-        </div>
-        <form class="form span-6 start-7" onsubmit="return false">
-          <label class="field">Work email <input type="email" placeholder="you@company.com" autocomplete="off"></label>
-          <label class="field">Team size <select><option>2 to 5</option><option>6 to 20</option><option>21 to 50</option></select></label>
-          <div class="field--full">
-            <div class="switch-row"><span>Import from GitHub<small>Issues, labels and comments</small></span><button class="m-switch" type="button" role="switch" aria-checked="true" aria-label="Import from GitHub"></button></div>
-            <div class="switch-row"><span>Weekly summary by email<small>Friday at 18:00</small></span><button class="m-switch" type="button" role="switch" aria-checked="false" aria-label="Weekly summary by email"></button></div>
-          </div>
-          <label class="check-row field--full"><input class="m-check" type="checkbox" checked> Send me the product changelog once a month</label>
-          <div class="btn-row"><button class="btn btn--primary btn--arrow" type="submit">Create workspace</button></div>
-        </form>
+  <section class="section own" data-own="delivery" id="delivery">
+    <div class="wrap">
+      <h2>Issues closed this week</h2>
+      <div class="delivery-chart" id="numbers">
+        <p>Monday, 12 issues. Friday, <span data-m-count>28</span>.</p>
+        <svg viewBox="0 0 640 120" role="img" aria-label="Completed issues rose from 12 on Monday to 28 on Friday">
+          <polyline data-m-draw points="4,108 162,87 320,71 478,48 636,8" fill="none" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <button class="btn btn--secondary" type="button">Trace the week</button>
+        <div class="demo-progress" data-m-progress aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
   <section class="section" id="faq">
-    <div class="container">
-      <div class="grid">
-        <div class="span-4"><h2>Questions</h2></div>
-        <div class="span-8 faq">
+    <div class="wrap">
+      <div class="reading-column">
+        <div class="section-head"><h2>Questions about your workspace</h2></div>
+        <div class="faq faq--fold">
           <details><summary>Is it free for small teams?</summary><p>Yes. Up to three people use every feature for free, with no time limit.</p></details>
           <details><summary>Can we import from Jira?</summary><p>Yes. The import keeps issues, comments, labels and links, and takes a few minutes for most projects.</p></details>
           <details><summary>Where is our data stored?</summary><p>In Frankfurt, on servers we run with an EU provider. You can export everything at any time.</p></details>
@@ -442,25 +436,49 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="try">
+    <div class="wrap">
+      <div>
+        <div class="section-head">
+          <h2>Start with your team</h2>
+          <p class="t-lead">Free for three people. Bring your issues from GitHub or Jira in minutes, as the <a href="#faq">import guide</a> shows.</p>
+        </div>
+        <form class="form" action="mailto:workspace@stackline.example" method="post" enctype="text/plain">
+          <label class="field">Work email <input type="email" placeholder="you@company.com" autocomplete="email" name="email" required></label>
+          <label class="field">Team size <select name="size"><option>2 to 5</option><option>6 to 20</option><option>21 to 50</option></select></label>
+          <div class="field--full">
+            <div class="switch-row"><span>Import from GitHub<small>Issues, labels and comments</small></span><button class="m-switch" type="button" role="switch" aria-checked="true" aria-label="Import from GitHub"></button></div>
+            <div class="switch-row"><span>Weekly summary by email<small>Friday at 18:00</small></span><button class="m-switch" type="button" role="switch" aria-checked="false" aria-label="Weekly summary by email"></button></div>
+          </div>
+          <label class="check-row field--full"><input class="m-check" type="checkbox" checked> Send me the product changelog once a month</label>
+          <div class="field--full"><button class="btn btn--primary" type="submit">Open email draft</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="grid">
-      <div class="span-4 stack-4">
-        <a class="nav__logo" href="#top">Stackline</a>
-        <p class="t-small measure">Issues, cycles and a roadmap for software teams.</p>
+<footer class="footer closing">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top">Stackline</a>
+          <p class="t-small measure">Issues, cycles and a roadmap for software teams.</p>
+        </div>
+        <div class="span-2 footer__col"><h4>Product</h4><ul><li><a href="#product">Issues</a></li><li><a href="#product">Cycles</a></li><li><a href="#product">Roadmap</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Company</h4><ul><li><a href="#stories">Customers</a></li><li><a href="#numbers">Weekly report</a></li><li><a href="#try">Contact</a></li></ul></div>
+        <div class="span-2 footer__col"><h4>Help</h4><ul><li><a href="#faq">Questions</a></li><li><a href="#faq">Import</a></li></ul></div>
       </div>
-      <div class="span-2 footer__col"><h4>Product</h4><ul><li><a href="#product">Issues</a></li><li><a href="#product">Cycles</a></li><li><a href="#product">Roadmap</a></li></ul></div>
-      <div class="span-2 footer__col"><h4>Company</h4><ul><li><a href="#stories">Customers</a></li><li><a href="#numbers">Pricing</a></li><li><a href="#try">Contact</a></li></ul></div>
-      <div class="span-2 footer__col"><h4>Help</h4><ul><li><a href="#faq">Docs</a></li><li><a href="#faq">Import</a></li></ul></div>
+      <div class="footer__legal"><span>Stackline is a demo company.</span><span>Photographs: Julien Moreau, Todd Quackenbush, Roman Kraft (Unsplash License).</span></div>
     </div>
-    <div class="footer__legal"><span>Stackline is a demo company.</span><span>Photographs: Julien Moreau, Todd Quackenbush, Anthony Delanoix (Unsplash License).</span></div>
   </div>
 </footer>
 
 <script type="module" src="../system.js"></script>
 <script type="module" src="motion.js"></script>
+<script type="module" src="../layout/layout.js"></script>
 <script>
   const sw = document.getElementById('theme'), h = document.documentElement;
   sw.setAttribute('aria-checked', String(h.dataset.theme === 'dark'));

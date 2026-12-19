@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-timeline-in-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-timeline-in-card: an onboarding plan held in one dark card. The card spans columns 2 to 11 on the surface
+   ground, padded 64px, and splits in two: on the left the h2, two lines and one text link; on the right a vertical
+   timeline of three numbered circles joined by one 2px line (the line carries the order), each with a title, its week at the right and
+   one line. Nothing else on the ground. The heading rises by line, the stops one after another, and the line draws
+   down from the first circle as they arrive. On a phone the card takes the full width, the heading over the timeline. */
+[data-pattern="sec-steps-timeline-in-card"] {
+  & .board { width: calc((100% + var(--gutter)) * 10 / 12 - var(--gutter)); margin-inline: auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter);
+    padding: var(--s-9) 0; border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .intro { grid-column: 2 / span 4; align-self: start; }
+  & .intro h2 { color: inherit; }
+  & .intro p { margin-top: var(--s-5); max-width: 32ch; color: var(--p-inv-muted); font-size: var(--t-lead); }
+  & .intro a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; margin-top: var(--s-6); color: var(--p-inv-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .intro a:hover { text-decoration-thickness: 2px; }
+  & .intro a:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 4px; border-radius: 2px; }
+  & .line { grid-column: 6 / span 4; position: relative; display: grid; gap: var(--s-8); margin: 0; padding: 0; list-style: none; }
+  & .line::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: color-mix(in oklab, var(--p-inv-ink) 22%, transparent); }
+  & .line li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-5); }
+  & .nr { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--p-inv-surface); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-inv-ink) 28%, transparent); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .line li:first-child .nr { background: var(--p-inv-accent); color: var(--p-inv-accent-ink); box-shadow: none; }
+  & .line li > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: baseline; }
+  & .line li:last-child::after { content: ""; position: absolute; left: 0; top: 40px; bottom: 0; width: 40px; background: var(--p-inv-bg); }
+  & .when { font-size: var(--t-small); color: var(--p-inv-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  & h3 { margin-top: var(--s-1); font-size: var(--t-card); font-weight: 500; color: inherit; }
+  & .line li p:last-child { grid-column: 1 / -1; margin-top: var(--s-2); max-width: 34ch; color: var(--p-inv-muted); }
+}
+html.m-live [data-pattern="sec-steps-timeline-in-card"] .line::before { transform-origin: 50% 0; scale: 1 0; transition: scale 1400ms var(--m-out-ease) 200ms; }
+html.m-live [data-pattern="sec-steps-timeline-in-card"] .line.is-in::before { scale: 1 1; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-steps-timeline-in-card"] .board { width: 100%; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  [data-pattern="sec-steps-timeline-in-card"] .intro { grid-column: 2 / span 5; }
+  [data-pattern="sec-steps-timeline-in-card"] .line { grid-column: 7 / span 5; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-steps-timeline-in-card"] .board { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); padding: var(--s-7) var(--s-5); }
+  [data-pattern="sec-steps-timeline-in-card"] :is(.intro, .line) { grid-column: 1; }
+  [data-pattern="sec-steps-timeline-in-card"] .line { gap: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-timeline-in-card" class="brand-sw ground-surface">
+<div class="wrap">
+    <div class="board">
+      <div class="intro">
+        <h2 data-reveal="lines">Live in three weeks</h2>
+        <p data-reveal="up">One person from our side sits with your team until the first close is done.</p>
+        <a href="#onboarding" data-reveal="up">Read the onboarding plan</a>
+      </div>
+      <ol class="line" data-reveal="stagger">
+        <li><span class="nr">1</span><div><h3>Connect the banks</h3><p class="when">Week one</p><p>Every account syncs, and last month&rsquo;s lines come in to learn from.</p></div></li>
+        <li><span class="nr">2</span><div><h3>A close side by side</h3><p class="when">Week two</p><p>You close as usual while Ledgerline runs next to it. We compare.</p></div></li>
+        <li><span class="nr">3</span><div><h3>Your first close</h3><p class="when">Week three</p><p>The team signs off in Ledgerline, with us on call.</p></div></li>
+      </ol>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

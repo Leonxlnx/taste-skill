@@ -3,9 +3,14 @@
   "name": "Prism light",
   "family": "light",
   "look": "A soft white beam crosses a dark room, breaks into a widening fan of colour and lands as a glowing spectrum on the far wall.",
+  "kinds": ["software", "tech", "gaming"],
   "bestOn": ["hero", "band", "card"],
   "motion": "slow",
   "cost": "low",
   "palettes": ["dark"],
-  "focal": true
+  "focal": true,
+  "tones": ["tech", "playful", "product"],
+  "intensity": "bold",
+  "webgl": 1,
+  "treatment": false
 }

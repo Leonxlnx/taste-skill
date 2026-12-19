@@ -8,7 +8,6 @@
 /* the answer lands on the page's own ground: the picture is dimmed to the ground over the whole middle (where the words are)
    and only shows at the edges; the dim is at full strength, the picture itself at 30% under it */
 [data-big-scene="letter-physics"] .lp__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 78% 64% at 50% 50%, var(--bg) 0%, var(--bg) 52%, color-mix(in oklab, var(--bg) 82%, transparent) 76%, color-mix(in oklab, var(--bg) 58%, transparent) 100%); }
-[data-big-scene="letter-physics"] .lp__label { position: absolute; z-index: 2; left: var(--pad); top: calc(var(--nav-h, 0px) + var(--s-6)); font-size: var(--t-small); color: var(--muted); }
 [data-big-scene="letter-physics"] .lp__a {
   position: relative; z-index: 2; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
   font-size: clamp(40px, 7.4vw, 124px); line-height: 1; text-wrap: balance; max-width: 13ch;
@@ -40,7 +39,6 @@
 }
 
 /* ---------- finished composition in the page rhythm: the label above the claim, the claim large */
-[data-big-scene="letter-physics"]:not(.is-live) .lp__label { position: static; }
 [data-big-scene="letter-physics"]:not(.is-live) > .sc__stage { gap: var(--s-7); align-content: start; }
 [data-big-scene="letter-physics"]:not(.is-live) .lp__a { font-size: clamp(56px, 11vw, 172px); }
 [data-big-scene="letter-physics"]:not(.is-live) .lp__b { font-size: clamp(32px, 5vw, 80px); }

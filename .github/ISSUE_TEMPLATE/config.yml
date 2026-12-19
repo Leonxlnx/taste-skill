@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/Leonxlnx/taste-skill/security/advisories/new
+    description: Only the maintainers and invited collaborators can see your report.
+  - name: Question or idea
+    url: https://github.com/Leonxlnx/taste-skill/discussions
+    description: Ask how the skill works or propose a change before filing a bug.

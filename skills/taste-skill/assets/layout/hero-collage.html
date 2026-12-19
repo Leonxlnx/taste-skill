@@ -12,15 +12,20 @@
 <link rel="stylesheet" href="../system.css">
 <link rel="stylesheet" href="../ui/cards.css">
 <link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<!-- the hero's entrance (motion.js: the headline rises by line, then the lead, the buttons, the note, the window):
+     armed before the first paint. The fonts' stylesheet holds the page's scripts until it arrives, so the 700ms
+     fallback counts from DOMContentLoaded (after motion.js has run), and only a motion.js that failed waits for it. -->
+<script>document.documentElement.classList.add('m-enter');addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700),{once:true})</script>
 <link rel="stylesheet" href="demo.css">
 <style>
 :root {
-  --p-bg: #fbfbf9; --p-surface: #f0f1ed; --p-ink: #10140f; --p-muted: #575e55;
+  --p-bg: #fbfbf9; --p-surface: #f0f1ed; --p-ink: #10140f; --p-muted: #484848;
   --p-accent: #1f7a4d; --p-accent-ink: #ffffff; --p-action: #10140f; --p-action-ink: #fbfbf9;
   --p-inv-bg: #10140f; --p-inv-surface: #1a1f19; --p-inv-ink: #f3f5f1; --p-inv-muted: #a5ada2;
   --p-inv-accent: #6fcf9a; --p-inv-accent-ink: #10140f; --p-inv-action: #f3f5f1; --p-inv-action-ink: #10140f;
   --font-display: "Funnel Display", system-ui, sans-serif; --font-text: "Funnel Sans", system-ui, sans-serif;
-  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -0.04em; --ly-scale: .98;
+  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -.012em; --ly-scale: .98;
 }
 /* the lit ground of the art: the page's sage with one soft light and a fine grain */
 .hero__art { background:
@@ -29,7 +34,7 @@
     var(--ground-bg); }
 .hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hero__art > .ly-piece--note { left: calc(var(--s-8) + var(--s-5)); bottom: var(--s-6); width: 300px; z-index: 2; }   /* a toast inside the window's frame, part of the screen: never a card stuck on its corner (the owner, 6 Dec) */
 .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
 .d-note__line:first-of-type { border-top: 0; }
 .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
@@ -50,10 +55,10 @@
 .d-receipt { display: grid; gap: 2px; font: 400 13px/1.35 var(--font-text); }
 .d-receipt .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .06); color: #3d4247; }
 .d-receipt .ln b { font-weight: 500; color: #16181a; } .d-receipt .ln em { font-style: normal; color: #a3271b; } .d-receipt .ln span:last-child { color: #7b8086; text-align: right; }
-@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: calc(var(--s-6) + var(--s-4)); bottom: var(--s-4); width: 270px; } }
 /* three cards across from 1024 (their fragments are made to fit a 220px panel, so the kit's 1024-1279
    two-up rule for span-4 panels is not needed: these cards carry no span class); text beside the panel
-   from 640 to 1023; stacked with a 148px panel on a phone: the section stays one screen (1.3 at most) */
+   from 640 to 1023; stacked with a 148px panel on a phone, so three cards stay a short read */
 .open-cards > .card { grid-column: 1 / -1; }
 @media (min-width: 1024px) { .open-cards > .card { grid-column: auto / span 4; } }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -64,6 +69,20 @@
 @media (max-width: 639px) { .open-cards .panel { --p-h: 148px; } .stage > .at-rise { --ay-sm: 20px; } .open-cards > .card > .panel { margin-top: var(--s-5); } }
 /* a phone's 148px panel holds the receipt's first two sales */
 @media (max-width: 639px) { .d-receipt .ln:nth-of-type(n+4) { display: none; } }
+@media (max-width: 639px) {
+  .hero[data-work-window]:not(.hero--peek) .d-rows > :nth-child(n+3) { display: none; }
+}
+/* two scroll moments (data-scroll="scrub": motion.js sets --m-p from 0 to 1 over the block's range): the window sinks
+   96px into its frame as the hero leaves (data-range="exit": it stands where it is laid out until the frame is past the
+   screen's middle; the frame's bottom edge cuts it, as it always does; about 80px is the least a visitor sees as a move,
+   motion-missing), the middle card's stage drifts against its panel; still under reduced motion */
+.hero__art[data-scroll] > .ly-piece--main { translate: 0 calc(var(--m-p, 0) * 96px); }
+.open-cards .panel[data-scroll] .stage { translate: 0 calc((0.5 - var(--m-p, 0.5)) * 32px); }
+@media (prefers-reduced-motion: reduce) { .hero__art[data-scroll] > .ly-piece--main, .open-cards .panel[data-scroll] .stage { translate: none; } }
+@media (min-width: 640px) {
+  .hero[data-work-window] .d-main { padding-right: min(32%, 340px); }
+  .hero[data-work-window] .ly-piece--note { left: auto; right: var(--s-6); bottom: var(--s-6); width: min(25%, 280px); }
+}
 </style>
 </head>
 <body>
@@ -93,16 +112,17 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <!-- Add hero--peek to let the product view in .hero__art continue below the fold. -->
+  <section class="hero hero--collage" data-work-window data-enter="stagger" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Stock and orders for independent grocers</h1>
-        <p class="hero__lead">Pickwell counts what sold at the till, tells you what runs low before Friday and sends the order to your wholesalers. Set up in an afternoon, €49 a month per shop.</p>
+      <div class="hero__text span-7">
+        <h1 id="hero-h">Stock and orders for grocers</h1>
+        <p class="hero__lead">See what sold today and send Friday’s order to your wholesaler. €49 a month per shop.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#how">Start free for 30 days</a><a class="btn btn--secondary" href="#how">Book a demo</a></div>
         <p class="hero__proof">Reads sales from Square, SumUp and Zettle.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+      <div class="hero__art span-5 start-8" data-scroll="scrub" data-range="exit" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
+        <div class="ly-piece ly-piece--main d-win" data-ui aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Pickwell · Corner Shop, Stockbridge</span></div>
           <div class="d-win__body">
             <div class="d-side">
@@ -136,12 +156,12 @@
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="how-h">From the till to the wholesaler. <span class="muted">Three things Pickwell does every night.</span></h2>
+        <h2 id="how-h" data-reveal="lines">From the till to the wholesaler</h2>
       </div>
-      <div class="grid open-cards">
+      <div class="grid open-cards" data-reveal="stagger">
         <article class="card card--row">
           <h3>Counts every sale</h3>
-          <p>Each sale at the till comes off the count. Deliveries go in from your phone.</p>
+          <p>Each sale comes off the count. Deliveries go in from your phone.</p>
           <div class="panel panel--inset" role="img" aria-label="Three till sales taken off Pickwell's shelf count">
             <div class="stage"><div class="at-rise fit"><div class="d-card d-receipt" aria-hidden="true">
               <div class="d-card__row"><h5>Till sales</h5><span class="d-chip">Live</span></div>
@@ -154,7 +174,7 @@
         <article class="card card--row">
           <h3>Warns before you run out</h3>
           <p>It learns each line's weekday sales, so oat milk is flagged on Wednesday.</p>
-          <div class="panel panel--inset" role="img" aria-label="Oat milk flagged on Wednesday: six left, it sells nine on a Friday">
+          <div class="panel panel--inset" data-scroll="scrub" role="img" aria-label="Oat milk flagged on Wednesday: six left, it sells nine on a Friday">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Oat milk</h5><span class="d-chip d-chip--low">Low by Fri</span></div>
               <p>6 left, sells 9 on a Friday</p>
@@ -178,19 +198,20 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Start free for 30 days</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#how">Start free for 30 days<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="section-head"><h2 id="close-h" data-reveal="lines">Start free for 30 days</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#how" data-reveal="up">Start free for 30 days</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Pickwell</a>
-          <p class="footer__lede">Stock and orders for independent grocers.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#how">Pricing</a></li><li><a href="#how">Integrations</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="#how">About</a></li><li><a href="#how">Help centre</a></li></ul></div>
@@ -204,5 +225,6 @@
 </footer>
 <script type="module" src="../system.js"></script>
 <script type="module" src="layout.js"></script>
+<script type="module" src="../motion/motion.js"></script>
 </body>
 </html>

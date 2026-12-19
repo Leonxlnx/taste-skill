@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-temper="lively" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-fold-column-on-brand-band</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-fold-column-on-brand-band: the questions as a band of the brand's own colour. The whole section on the
+   brand ground; one column on columns 3 to 10 holds the heading and six questions in the display face, each with a
+   plus, apart by space alone: no rule between them. An open question sits on a quiet fill one step darker than the
+   band (the same hue), its answer in the band's ink under it. Rows rise in a stagger; an answer opens by its height
+   in 180ms. On a phone the column takes the full width. The band shows the brand colour on a lively or loud page;
+   on a quiet page the kit turns .ground-brand to the palette's second field, and the fill still reads one step darker. */
+[data-pattern="sec-faq-fold-column-on-brand-band"] {
+  interpolate-size: allow-keywords;
+  --fill: color-mix(in oklab, var(--bg) 86%, #000);
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .col { grid-column: 3 / span 8; }
+  & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
+  & .rows { display: grid; gap: var(--s-1); margin-inline: calc(-1 * var(--s-5)); }
+  & details { border-radius: var(--r-md); transition: background-color var(--m-state) var(--m-ease); }
+  & details[open] { background: var(--fill); }
+  & summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 64px; padding: var(--s-3) var(--s-5); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, .8vw + 17px, 28px); line-height: 1.25; letter-spacing: -.01em; cursor: pointer; border-radius: inherit; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate var(--m-state) var(--m-ease); }
+  & details[open] > summary::after { rotate: 45deg; }
+  & summary:hover { background: color-mix(in oklab, var(--bg) 93%, #000); }
+  & details[open] summary:hover { background: none; }
+  & summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  & details::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete; }
+  & details[open]::details-content { block-size: auto; }
+  & details p { max-width: 52ch; padding: 0 var(--s-5) var(--s-5); font-size: var(--t-lead); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-fold-column-on-brand-band"] .col { grid-column: 2 / span 10; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-fold-column-on-brand-band"] {
+    & .col { grid-column: 1 / -1; }
+    & .rows { margin-inline: calc(-1 * var(--s-3)); }
+    & summary { padding: var(--s-3); min-height: 56px; }
+    & details p { padding: 0 var(--s-3) var(--s-4); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-fold-column-on-brand-band"] :is(details, details::details-content, summary::after) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-fold-column-on-brand-band" class="brand-place ground-brand">
+  <div class="wrap"><div class="cols"><div class="col">
+    <h2 data-reveal="lines">Questions about the cabins</h2>
+    <div class="rows" data-list data-reveal="stagger">
+      <details data-faq-item open><summary>How many can sleep in one?</summary><p>Four, in two rooms. The cabin by the water sleeps six, with a sofa bed under the window.</p></details>
+      <details data-faq-item><summary>Is there power and water?</summary><p>Both, and a wood stove with a basket of birch. The wifi reaches the first three cabins only.</p></details>
+      <details data-faq-item><summary>Do we bring bedding?</summary><p>No. The beds are made and the towels wait on the bench.</p></details>
+      <details data-faq-item><summary>Can the dog come?</summary><p>To cabins four and five, for NOK 200 a stay.</p></details>
+      <details data-faq-item><summary>Where do we park?</summary><p>By the barn, three minutes on a lit path. In winter we carry the bags down for you.</p></details>
+      <details data-faq-item><summary>When can we arrive?</summary><p>From three. The key is in the box by the door; the code comes by text that morning.</p></details>
+    </div>
+  </div></div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

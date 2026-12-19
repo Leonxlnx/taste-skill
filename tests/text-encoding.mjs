@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TEXT = new Set(['.md', '.json', '.js', '.mjs', '.cjs', '.css', '.html', '.yml', '.yaml', '.txt', '.sh', '.svg']);
-const SKIP = new Set(['.git', 'node_modules']);
+// Local previews and captured pages are untracked inputs, sometimes many GB.
+const SKIP = new Set(['.git', 'node_modules', '.taste-skill']);
 // UTF-8 bytes of common characters read as Latin-1 / Windows-1252, and the replacement character
 const MOJIBAKE = /\u00C3[\u0080-\u00BF]|\u00C2[\u0080-\u00BF]|\u00E2\u20AC|\uFFFD/;
 const bad = [];

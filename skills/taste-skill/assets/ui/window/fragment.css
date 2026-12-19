@@ -19,6 +19,8 @@
 }
 .ui-win__nav .ui-icon { width: 14px; height: 14px; }
 .ui-win__nav em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--u-soft); }
+/* on the selected item's fill the count takes the text tier, so it reads 4.5:1 on a dark window too (ui-text) */
+.ui-win__nav.is-on em { color: var(--u-text-2); }
 .ui-win__nav.is-on { background: var(--u-fill-2); color: var(--u-ink); font-weight: 500; }
 .ui-win__nav.is-on em { color: var(--u-muted); }
 .ui-win__label { margin: 12px 8px 4px; font-size: 13px; line-height: 16px; color: var(--u-soft); }

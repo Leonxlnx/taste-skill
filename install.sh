@@ -11,6 +11,7 @@
 #   ./install.sh design-taste-frontend    # link only these (by install name)
 #   ./install.sh --list                   # show install name -> folder
 #   ./install.sh --uninstall              # remove links pointing at this repo
+#   ./install.sh --uninstall taste-copywriting  # remove just the named link
 #
 # Requires bash (arrays, [[ ]]). No other dependencies.
 
@@ -70,6 +71,7 @@ owned_by_repo() {
 # install_name <SKILL.md> -- frontmatter `name:`, falling back to folder name
 install_name() {
   awk '
+    { sub(/\r$/, "") }
     NR==1 && $0!="---" { exit }
     NR>1 && /^---[[:space:]]*$/ { exit }
     NR>1 && /^name:/ { sub(/^name:[[:space:]]*/,""); gsub(/^["'\'']|["'\'']$/,""); print; exit }
@@ -86,7 +88,8 @@ wants() {
 # allowed; fails (non-zero) rather than leaving a copy behind
 make_link() {
   if ln -s "$1" "$2" 2>/dev/null && [[ -L $2 ]]; then return 0; fi
-  [[ -e $2 && ! -L $2 ]] && rm -rf "$2"   # a copy left by a non-strict ln
+  # A non-strict ln can leave a copy. Never delete a directory to retry.
+  if [[ -e $2 || -L $2 ]]; then return 1; fi
   if [[ $WINDOWS -eq 1 ]] && command -v cygpath >/dev/null 2>&1; then
     cmd //c mklink //J "$(cygpath -w "$2")" "$(cygpath -w "$1")" >/dev/null 2>&1 && [[ -L $2 || -d $2 ]] && return 0
   fi
@@ -95,11 +98,41 @@ make_link() {
 
 # remove_link <link> -- a symlink or a Windows junction, never the folder it points at
 remove_link() {
-  if [[ $WINDOWS -eq 1 ]] && command -v cygpath >/dev/null 2>&1; then
-    cmd //c rmdir "$(cygpath -w "$1")" >/dev/null 2>&1 && return 0
-  fi
-  rm "$1"
+  unlink "$1"
 }
+
+# Validate the complete selection before changing even the first link.
+all_names=()
+all_dirs=()
+known_name() {
+  local n
+  for n in "${all_names[@]:-}"; do [[ $n == "$1" ]] && return 0; done
+  return 1
+}
+for dir in "$SKILLS_DIR"/*/; do
+  dir="${dir%/}"
+  md="$dir/SKILL.md"
+  [[ -f $md ]] || continue
+  name="$(install_name "$md")"
+  [[ -n $name ]] || name="$(basename "$dir")"
+  if [[ ! $name =~ ^[a-z0-9][a-z0-9-]*$ ]] || known_name "$name"; then
+    echo "invalid or duplicate install name in $md" >&2
+    exit 1
+  fi
+  all_names+=("$name")
+  all_dirs+=("$dir")
+done
+[[ ${#all_names[@]} -gt 0 ]] || { echo "no skills in $SKILLS_DIR" >&2; exit 1; }
+if [[ ${#wanted[@]} -gt 0 ]]; then
+  for w in "${wanted[@]}"; do
+    if ! known_name "$w"; then
+      echo "error: no skill named '$w'" >&2
+      echo "valid install names:" >&2
+      printf '  %s\n' "${all_names[@]}" >&2
+      exit 1
+    fi
+  done
+fi
 
 problems=0
 
@@ -107,11 +140,12 @@ if [[ $mode == uninstall ]]; then
   for target in "${targets[@]}"; do
     [[ -d $target ]] || continue
     for link in "$target"/*; do
+      wants "${link##*/}" || continue
       if [[ -L $link ]]; then
         if owned_by_repo "$link"; then
           remove_link "$link"; echo "removed  $link"
         fi
-      elif [[ -d $link && -f $link/SKILL.md ]] && grep -q "$(basename "$link")" <(for d in "$SKILLS_DIR"/*/; do install_name "$d/SKILL.md"; done) 2>/dev/null; then
+      elif [[ -d $link && -f $link/SKILL.md ]] && known_name "${link##*/}"; then
         echo "left     $link (a copy, not a link -- delete it by hand)" >&2
         problems=$((problems + 1))
       fi
@@ -120,20 +154,10 @@ if [[ $mode == uninstall ]]; then
   exit $(( problems > 0 ? 1 : 0 ))
 fi
 
-found=0
-all_names=()
-matched=()
-for dir in "$SKILLS_DIR"/*/; do
-  dir="${dir%/}"
-  md="$dir/SKILL.md"
-  [[ -f $md ]] || continue
-
-  name="$(install_name "$md")"
-  [[ -n $name ]] || name="$(basename "$dir")"
-  all_names+=("$name")
+for i in "${!all_names[@]}"; do
+  name="${all_names[i]}"
+  dir="${all_dirs[i]}"
   wants "$name" || continue
-  matched+=("$name")
-  found=$((found + 1))
 
   if [[ $mode == list ]]; then
     printf '%-28s %s\n' "$name" "skills/$(basename "$dir")"
@@ -164,16 +188,6 @@ for dir in "$SKILLS_DIR"/*/; do
     fi
   done
 done
-
-if [[ ${#wanted[@]} -gt 0 && $found -ne ${#wanted[@]} ]]; then
-  for w in "${wanted[@]}"; do
-    for m in "${matched[@]:-}"; do [[ $w == "$m" ]] && continue 2; done
-    echo "error: no skill named '$w'" >&2
-  done
-  echo "valid install names:" >&2
-  printf '  %s\n' "${all_names[@]}" >&2
-  exit 1
-fi
 
 if [[ $problems -gt 0 ]]; then
   echo "$problems install(s) not done: see the lines above" >&2

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rundlauf: delivery rounds planned in a minute · move demo</title>
+<meta name="description" content="Demo of the route-inset move piece in its UI form on a software page: one van&#39;s morning round drawn stop to stop on the product&#39;s map, the distance and the stop in the readout.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f5f4f1; --p-surface: #e6e4de; --p-ink: #191815; --p-muted: #4f4c45; --p-accent: #b5521b; --p-accent-ink: #ffffff; --p-action: #191815; --p-action-ink: #f5f4f1;
+          --font-display: "Inter Tight", system-ui, sans-serif; --font-text: "Inter Tight", system-ui, sans-serif; --font-mono: ui-monospace, "SF Mono", Consolas, monospace; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the hero's window: the product's own list in HTML */
+  .dm-win { display: grid; align-content: start; background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); gap: var(--s-4); font-variant-numeric: tabular-nums; }
+  .dm-win__bar { display: flex; justify-content: space-between; gap: var(--s-4); }
+  .dm-win__bar span { color: var(--muted); }
+  .dm-win table { border-collapse: collapse; width: 100%; text-align: left; }
+  .dm-win th, .dm-win td { padding: var(--s-3) var(--s-2); }
+  .dm-win thead th { color: var(--muted); font-weight: 400; }
+  .dm-win tbody tr + tr { border-top: 1px solid var(--line); }
+  .dm-win td:last-child, .dm-win th:last-child { text-align: right; }
+  .dm-code { align-self: stretch; align-content: start; }
+  .dm-code pre { margin: 0; padding: var(--s-5); background: var(--bg); border-radius: var(--r-md); font: 15px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Rundlauf</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#round">A round</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Setup</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#start">Try it free</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split hero--peek" data-work-window data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h">Rounds planned in a minute</h1>
+        <p class="hero__lead">Route planning for bakeries and grocers with one to ten vans. From €29 a van a month.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start">Try it free</a><a class="btn btn--secondary" href="#round">Follow one round</a></div>
+      </div>
+      <div class="hero__media" data-ui><div class="app-frame ui dm-win" role="img" aria-label="Rundlauf&#39;s list of tomorrow&#39;s rounds, each van with its stops and distance">
+        <div class="dm-win__bar"><strong>Tomorrow</strong><span>Four vans</span></div>
+        <table>
+          <thead><tr><th>Van</th><th>Stops</th><th>Distance</th></tr></thead>
+          <tbody>
+            <tr><td>Van 1</td><td>4</td><td>23 km</td></tr>
+            <tr><td>Van 2</td><td>6</td><td>31 km</td></tr>
+            <tr><td>Van 3</td><td>5</td><td>18 km</td></tr>
+            <tr><td>Van 4</td><td>3</td><td>12 km</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="round" data-own="route-inset" data-mv="route" data-mv-form="ui" data-ar-track style="--mv-step: calc(var(--ar-vh) * .85)" aria-labelledby="round-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="round-h">One van, four stops</h2></div>
+        <div class="mv__view mv-route">
+          <div class="mv__win" data-ui>
+            <div class="mv__win-top"><strong>Van 1 · Tuesday</strong><span>Leaves 5:30</span></div>
+            <div class="mv-route__foot">
+              <figure class="mv-route__map">
+                <svg viewBox="0 0 320 240" role="img" aria-label="A map of van 1&#39;s round: the depot, Kornhaus, Café Ost and the market hall, from the west to the north-east">
+                  <path class="mv-route__way" d="M40 176 C76 160 96 118 128 112 S196 150 222 128 S256 70 280 56"/>
+                  <path class="mv-route__line" data-mv-route pathLength="1" d="M40 176 C76 160 96 118 128 112 S196 150 222 128 S256 70 280 56"/>
+                  <g class="mv-route__stop is-on" data-mv-stop="0" data-mv-name="Depot"><circle cx="40" cy="176" r="5"/><text x="30" y="204">Depot</text></g>
+                  <g class="mv-route__stop is-on" data-mv-stop="1" data-mv-name="Kornhaus"><circle cx="128" cy="112" r="5"/><text x="92" y="94">Kornhaus</text></g>
+                  <g class="mv-route__stop is-on" data-mv-stop="2" data-mv-name="Café Ost"><circle cx="222" cy="128" r="5"/><text x="186" y="160">Café Ost</text></g>
+                  <g class="mv-route__stop is-on" data-mv-stop="3" data-mv-name="Markthalle"><circle cx="280" cy="56" r="5"/><text x="214" y="38">Markthalle</text></g>
+                  <circle class="mv-route__head" data-mv-head r="6" cx="280" cy="56"/>
+                  <path class="mv-route__scale" d="M244 222 h40"/><text class="mv-route__scale-label" x="284" y="214" text-anchor="end">5 km</text>
+                </svg>
+              </figure>
+              <p class="mv__read" data-readout><span><span class="mv__big" data-mv-out="km" data-final="23">23</span><span class="mv__unit"> km</span></span><span class="mv__label" data-mv-out="stop">Markthalle</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-stop="0" data-mv-km="0"><div class="mv__card"><h3>The depot, 5:30</h3><p>Forty crates loaded in the order of the round.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-stop="1" data-mv-km="6"><div class="mv__card"><h3>Kornhaus, 6 km</h3><p>Bread for the morning counter.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-stop="2" data-mv-km="14"><div class="mv__card"><h3>Café Ost, 14 km</h3><p>The van parks in the yard, not the street.</p></div></article>
+      <article class="mv__beat" data-ar-step="3" data-mv-stop="3" data-mv-km="23"><div class="mv__card"><h3>Markthalle, 23 km</h3><p>The last stop, and back at the depot by nine.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="more-h" data-reveal="heading">What a plan takes</h2><p>The stops, the crates and the hour each shop opens.</p></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Vans<small>One to ten, each with its own round</small></span><span class="rows__value">10</span></li>
+          <li><span class="rows__name">Stops<small>Imported from your order list</small></span><span class="rows__value">any</span></li>
+          <li><span class="rows__name">Price<small>A van a month</small></span><span class="rows__value">€29</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 app-frame ui dm-win dm-code" data-ui data-reveal="up">
+        <div class="dm-win__bar"><strong>orders.csv</strong><span>The one file it needs</span></div>
+        <pre><code>shop,street,crates,opens
+Kornhaus,Mühlenweg 4,12,6:30</code></pre>
+        <p>The rounds are planned a minute after the upload.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="start" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Plan tomorrow&#39;s rounds tonight</h2><p>Free for a month, then €29 a van.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:start@rundlauf.example">Try it free</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Rundlauf</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#round">A round</a></li><li><a href="#more">Setup</a></li><li><a href="#start">Try it free</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Company</h4><ul><li>Kassel</li><li><a href="mailto:hello@rundlauf.example">Write to us</a></li><li><a href="#top">Status</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Rundlauf · demo of the move piece route-inset in its UI form</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

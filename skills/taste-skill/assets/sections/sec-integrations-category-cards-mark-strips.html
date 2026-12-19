@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-category-cards-mark-strips</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-category-cards-mark-strips: a heading and one line, then six cards in three columns, one per kind of tool:
+   a strip of four partner marks, each on a square tile in the page's ground, then the kind in the heading size and
+   its count as a link. The marks are the picture; no card holds a sentence. Under the cards one line says how long
+   the first connection takes, with the section's one button. On a phone the cards stack and keep their four tiles.
+   For a product with many connections where the kinds matter more than any one name. */
+[data-pattern="sec-integrations-category-cards-mark-strips"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin: 0 0 var(--s-7); padding: 0; list-style: none; }
+  & .kinds > li { display: grid; gap: var(--s-6); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  & .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  & .strip span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-md); background: var(--bg); }
+  & .strip svg { width: 36%; height: 36%; fill: currentColor; }
+  & .what { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); padding-inline: var(--s-2); }
+  & h3 { font-size: var(--t-h3); }
+  & .what a { color: var(--muted); font-size: var(--t-small); white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); transition: color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .what a:hover { color: var(--ink); }
+  & .start { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+  & .start p { font-size: var(--t-lead); max-width: 40ch; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-category-cards-mark-strips"] .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-category-cards-mark-strips"] .kinds { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-integrations-category-cards-mark-strips"] .kinds > li { gap: var(--s-5); padding: var(--s-4); }
+  [data-pattern="sec-integrations-category-cards-mark-strips"] .start { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="connections" data-pattern="sec-integrations-category-cards-mark-strips" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s10-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="s10-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="s10-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="s10-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="s10-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="s10-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="s10-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="s10-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+    <symbol id="s10-pair" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6"/><circle cx="17" cy="12" r="5"/></symbol>
+    <symbol id="s10-cross" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z"/></symbol>
+    <symbol id="s10-arch" viewBox="0 0 24 24"><path d="M3 21v-9a9 9 0 0 1 18 0v9h-6v-9a3 3 0 0 0-6 0v9Z"/></symbol>
+    <symbol id="s10-steps" viewBox="0 0 24 24"><path d="M2 21v-6h6V9h6V3h8v18Z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Plugs into the tools you keep</h2>
+      <p data-reveal="up">Ninety connections across six kinds of work.</p>
+    </div>
+    <ul class="kinds" data-reveal="stagger">
+      <li><div class="strip" role="img" aria-label="Norden Bank, Kestrel, Halden, Mint Quay"><span><svg aria-hidden="true"><use href="#s10-ring"/></svg></span><span><svg aria-hidden="true"><use href="#s10-arch"/></svg></span><span><svg aria-hidden="true"><use href="#s10-diamond"/></svg></span><span><svg aria-hidden="true"><use href="#s10-pair"/></svg></span></div><div class="what"><h3>Banks</h3><a href="#connections" aria-label="All 18 Banks connections">All 18</a></div></li>
+      <li><div class="strip" role="img" aria-label="Payloop, Fennel HR, Tallyhouse, Rosterly"><span><svg aria-hidden="true"><use href="#s10-bars"/></svg></span><span><svg aria-hidden="true"><use href="#s10-square"/></svg></span><span><svg aria-hidden="true"><use href="#s10-steps"/></svg></span><span><svg aria-hidden="true"><use href="#s10-disc"/></svg></span></div><div class="what"><h3>Payroll</h3><a href="#connections" aria-label="All 9 Payroll connections">All 9</a></div></li>
+      <li><div class="strip" role="img" aria-label="Harbor, Tabbard, Coinmill, Osprey Pay"><span><svg aria-hidden="true"><use href="#s10-quarter"/></svg></span><span><svg aria-hidden="true"><use href="#s10-cross"/></svg></span><span><svg aria-hidden="true"><use href="#s10-tri"/></svg></span><span><svg aria-hidden="true"><use href="#s10-half"/></svg></span></div><div class="what"><h3>Billing</h3><a href="#connections" aria-label="All 14 Billing connections">All 14</a></div></li>
+      <li><div class="strip" role="img" aria-label="Gridwell, Sheetfold, Lumen Board, Plotmark"><span><svg aria-hidden="true"><use href="#s10-steps"/></svg></span><span><svg aria-hidden="true"><use href="#s10-diamond"/></svg></span><span><svg aria-hidden="true"><use href="#s10-bars"/></svg></span><span><svg aria-hidden="true"><use href="#s10-ring"/></svg></span></div><div class="what"><h3>Reporting</h3><a href="#connections" aria-label="All 12 Reporting connections">All 12</a></div></li>
+      <li><div class="strip" role="img" aria-label="Driftbox, Folio North, Vaultline, Kiln Files"><span><svg aria-hidden="true"><use href="#s10-pair"/></svg></span><span><svg aria-hidden="true"><use href="#s10-half"/></svg></span><span><svg aria-hidden="true"><use href="#s10-square"/></svg></span><span><svg aria-hidden="true"><use href="#s10-arch"/></svg></span></div><div class="what"><h3>Storage</h3><a href="#connections" aria-label="All 11 Storage connections">All 11</a></div></li>
+      <li><div class="strip" role="img" aria-label="Taxgate, Duty Desk, Levyline, Returnly"><span><svg aria-hidden="true"><use href="#s10-tri"/></svg></span><span><svg aria-hidden="true"><use href="#s10-disc"/></svg></span><span><svg aria-hidden="true"><use href="#s10-quarter"/></svg></span><span><svg aria-hidden="true"><use href="#s10-cross"/></svg></span></div><div class="what"><h3>Tax</h3><a href="#connections" aria-label="All 26 Tax connections">All 26</a></div></li>
+    </ul>
+    <div class="start" data-reveal="up">
+      <p>The first connection takes about four minutes.</p>
+      <a class="btn btn--primary" href="#connections">Connect a tool</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

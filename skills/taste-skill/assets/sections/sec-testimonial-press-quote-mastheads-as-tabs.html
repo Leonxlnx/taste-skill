@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-press-quote-mastheads-as-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-press-quote-mastheads-as-tabs: one press sentence at display size, centred, over the row of five publication
+   names in their own lettering, spread from one edge of the wrap to the other. The names are the tabs (a radio group, so arrows move between them and no script is
+   needed): the quoted one stands in full ink with a short bar under it, the others step back, and choosing a name
+   swaps the sentence with a short cross-fade. All five sentences share one grid cell, so the section never changes
+   height. The sentence rises (data-reveal="up"), the names follow (data-reveal="stagger"). Under 640px the names wrap
+   to two rows. The client's real press logos go where the lettered names are. */
+[data-pattern="sec-testimonial-press-quote-mastheads-as-tabs"] {
+  & .press { display: grid; justify-items: center; text-align: center; width: 100%; max-width: none; margin-bottom: 0; gap: 0; }
+  & .quotes { display: grid; width: 100%; list-style: none; margin: 0; padding: 0; }
+  & .quotes li { grid-area: 1 / 1; display: grid; }
+  & blockquote { margin: 0 auto; max-width: 640px; display: grid; align-content: center; justify-items: center; gap: var(--s-5); opacity: 0; visibility: hidden; transition: opacity 400ms var(--m-ease), visibility 0s 400ms; }
+  & blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 3.3vw, 46px); line-height: 1.14; max-width: 640px; text-wrap: balance; }
+  & blockquote footer { color: var(--muted); font-size: var(--t-small); }
+  & .press:has(label:nth-of-type(1) input:checked) li:nth-child(1) blockquote,
+  & .press:has(label:nth-of-type(2) input:checked) li:nth-child(2) blockquote,
+  & .press:has(label:nth-of-type(3) input:checked) li:nth-child(3) blockquote,
+  & .press:has(label:nth-of-type(4) input:checked) li:nth-child(4) blockquote,
+  & .press:has(label:nth-of-type(5) input:checked) li:nth-child(5) blockquote { opacity: 1; visibility: visible; transition: opacity 500ms var(--m-ease) 120ms, visibility 0s; }
+  & fieldset { border: 0; padding: 0; margin: var(--s-9) 0 0; min-width: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4) var(--s-8); }
+  & label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 0; cursor: pointer; color: color-mix(in oklab, var(--ink) 62%, var(--bg)); font-size: 26px; line-height: 1; white-space: nowrap; transition: color var(--m-state) var(--m-ease); }
+  & label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); scale: 0 1; transition: scale 300ms var(--m-out-ease); }
+  & label:hover, & label:has(input:checked) { color: var(--ink); }
+  & label:has(input:checked)::after { scale: 1 1; }
+  & input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  & input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 2px; background: none; box-shadow: none; cursor: pointer; }
+  & label > span { display: block; padding-block: 4px; }
+  & .m1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .m2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
+  & .m3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 31px; }
+  & .m4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; }
+  & .m5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: 19px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-testimonial-press-quote-mastheads-as-tabs"] { & fieldset { margin-top: var(--s-7); gap: var(--s-2) var(--s-6); justify-content: center; } & label { font-size: 21px; } & .m3 { font-size: 25px; } & .m5 { font-size: 16px; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-press-quote-mastheads-as-tabs" data-align="centre" class="brand-place ground-surface">
+  <div class="wrap"><div class="press section-head--center">
+    <h2 class="sr-only">In the press</h2>
+    <ul class="quotes" data-reveal="up">
+      <li><blockquote><p>“Twelve rooms, one long table, and a fjord that does the rest.”</p><footer>Nordkant, March 2026</footer></blockquote></li>
+      <li><blockquote><p>“The quietest hotel breakfast we have eaten in ten years.”</p><footer>Atlas Weekly, the winter issue</footer></blockquote></li>
+      <li><blockquote><p>“You come for the view and stay for the bread.”</p><footer>The Slow Road, January 2026</footer></blockquote></li>
+      <li><blockquote><p>“A sauna on the water’s edge, lit by one small window.”</p><footer>Kyst, autumn 2025</footer></blockquote></li>
+      <li><blockquote><p>“Nothing here asks for your attention, and all of it earns it.”</p><footer>Meridian, the hotel list 2026</footer></blockquote></li>
+    </ul>
+    <fieldset data-reveal="stagger"><legend class="sr-only">Choose a publication</legend>
+      <label class="m1"><input type="radio" name="press-fjellhus" checked><span role="img" aria-label="Nordkant">Nordkant</span></label>
+      <label class="m2"><input type="radio" name="press-fjellhus"><span role="img" aria-label="Atlas Weekly">Atlas Weekly</span></label>
+      <label class="m3"><input type="radio" name="press-fjellhus"><span role="img" aria-label="The Slow Road">The Slow Road</span></label>
+      <label class="m4"><input type="radio" name="press-fjellhus"><span role="img" aria-label="Kyst">Kyst</span></label>
+      <label class="m5"><input type="radio" name="press-fjellhus"><span role="img" aria-label="Meridian">Meridian</span></label>
+    </fieldset>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

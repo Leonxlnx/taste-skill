@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-tall-photo-routes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-tall-photo-routes: the three questions a maker hears, each answered by a way to get help. The heading and
+   one line under it, then three tall photographs as one strip from line to line (2px apart, the outer corners rounded). Each
+   panel's name runs up its left edge in the display face; at its foot, over a dark fade, the question, one line and a
+   button to that route. A hovered or focused panel widens by a quarter (400ms, ease-out) while the others give way.
+   Each name sits on a soft dark fade at the top, so it reads over any photograph. On a phone the panels stack square, the names upright, and nothing widens. */
+[data-pattern="sec-faq-tall-photo-routes"] {
+  & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 16ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .strip { display: flex; gap: 2px; height: min(600px, calc(100vh - 200px)); min-height: 480px; border-radius: var(--r-md); overflow: hidden; }
+  & .route { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow 400ms var(--m-out-ease); }
+  & .route:is(:hover, :focus-within) { flex-grow: 1.25; }
+  & .route img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--m-out-ease); }
+  & .route:hover img { scale: 1.03; }
+  & .route::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(to top, rgb(14 12 10 / .9), rgb(14 12 10 / .72) 45%, rgb(14 12 10 / 0)); pointer-events: none; }
+  & .route::before { content: ""; position: absolute; z-index: 1; inset: 0 0 55%; background: linear-gradient(to bottom, rgb(14 12 10 / .66), rgb(14 12 10 / .3) 50%, rgb(14 12 10 / 0)); pointer-events: none; }
+  & .name { position: absolute; z-index: 2; left: var(--s-5); top: var(--s-6); margin: 0; writing-mode: vertical-rl; rotate: 180deg; color: #fff; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 1vw + 20px, 36px); line-height: 1; letter-spacing: -.01em; text-shadow: 0 1px 12px rgb(0 0 0 / .35); }
+  & .foot { position: absolute; z-index: 1; left: var(--s-5); right: var(--s-5); bottom: var(--s-5); display: grid; gap: var(--s-2); justify-items: start; min-width: 240px; color: #fff; }
+  & .foot h3 { font-size: clamp(22px, .5vw + 17px, 26px); font-weight: 500; line-height: 1.2; }
+  & .foot p { color: rgb(255 255 255 / .86); max-width: 30ch; }
+  & .foot .btn { margin-top: var(--s-3); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-tall-photo-routes"] {
+    & .strip { height: 520px; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-faq-tall-photo-routes"] {
+    & .strip { flex-direction: column; height: auto; min-height: 0; gap: var(--s-4); border-radius: 0; overflow: visible; }
+    & .route { aspect-ratio: 1; flex: none; border-radius: var(--r-md); }
+    & .route:is(:hover, :focus-within) { flex-grow: 0; }
+    & .name { writing-mode: horizontal-tb; rotate: none; top: var(--s-4); left: var(--s-4); font-size: 28px; }
+    & .route::after { inset: 15% 0 0; background: linear-gradient(to top, rgb(14 12 10 / .92), rgb(14 12 10 / .82) 55%, rgb(14 12 10 / 0)); }
+    & .foot { left: var(--s-4); right: var(--s-4); bottom: var(--s-4); min-width: 0; }
+    & .foot .btn { width: 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-tall-photo-routes"] :is(.route, .route img) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-tall-photo-routes" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Help before and after the ride</h2>
+      <p data-reveal="up">Three questions reach the workshop every day. Each has its own way in.</p>
+    </div>
+    <div class="strip" data-reveal="stagger">
+      <article class="route ground-inverse" data-faq-item>
+        <img src="../photos/img/m117663639-1200.webp" alt="A worn chain wrapped on a seven-speed cassette, a brick wall behind" loading="lazy">
+        <p class="name" aria-hidden="true">Service</p>
+        <div class="foot"><h3>Does my bike need a check?</h3><p>Every 2,000 km or once a year, about an hour.</p><a class="btn btn--secondary" href="#service">Book a service</a></div>
+      </article>
+      <article class="route ground-inverse" data-faq-item>
+        <img src="../photos/img/m61735297-1200.webp" alt="A drop handlebar wrapped in brown tape" loading="lazy">
+        <p class="name" aria-hidden="true">Test ride</p>
+        <div class="foot"><h3>Which frame size fits me?</h3><p>Ride two sizes round the park for an hour, free.</p><a class="btn btn--secondary" href="#test-ride">Book a test ride</a></div>
+      </article>
+      <article class="route ground-inverse" data-faq-item>
+        <img src="../photos/img/m61737233-1200.webp" alt="A brown leather saddle on weathered wood" loading="lazy">
+        <p class="name" aria-hidden="true">Support</p>
+        <div class="foot"><h3>Something rattles?</h3><p>Send a short video; a mechanic answers within a day.</p><a class="btn btn--secondary" href="#support">Ask a mechanic</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

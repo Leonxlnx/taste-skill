@@ -15,34 +15,6 @@
    ]
   },
   {
-   "file": "photo-c393.jpg",
-   "id": "c393",
-   "alt": "White farmhouse with red roofs on a green fjord shore, dark mountains and golden evening cloud behind",
-   "where": "Lyngen, Norway",
-   "by": "Ximonic (Simo Räsänen)",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Sp%C3%A5kenes_at_Lyngen_fjord_in_Nordreisa,_Troms_og_Finnmark,_Norway,_2022_August.jpg",
-   "source": "Wikimedia Commons",
-   "usedBy": [
-    "descend-through-weather"
-   ]
-  },
-  {
-   "file": "photo-c391.jpg",
-   "id": "c391",
-   "alt": "Lofoten harbour bay with red fishing cabins on stilts below snowy peaks under brooding storm cloud",
-   "where": "Lofoten, Norway",
-   "by": "Ximonic (Simo Räsänen)",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:View_over_Reinev%C3%A5gen_towards_north,_Moskenes,_Nordland,_Norway,_2017_April.jpg",
-   "source": "Wikimedia Commons",
-   "usedBy": [
-    "fly-into-the-shape"
-   ]
-  },
-  {
    "file": "photo-507.jpg",
    "id": "507",
    "alt": "Long fjord between steep green-grey walls seen from a high rocky edge under big white cumulus cloud",
@@ -67,6 +39,32 @@
    "source": "Unsplash, via Lorem Picsum (copied from assets/objects/photo-kit)",
    "usedBy": [
     "letter-physics"
+   ]
+  },
+  {
+   "file": "photo-461.jpg",
+   "id": "461",
+   "alt": "Steep mountain coast falling into a calm grey sea under low cloud",
+   "by": "Joren Frielink",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/qgfiux6vEmc",
+   "source": "Unsplash",
+   "usedBy": [
+    "fly-into-the-shape"
+   ]
+  },
+  {
+   "file": "photo-450.jpg",
+   "id": "450",
+   "alt": "Turquoise lake in a forested valley between snow-dusted mountains",
+   "by": "Tanvi Malik",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/OeC1wIsKNpk",
+   "source": "Unsplash",
+   "usedBy": [
+    "descend-through-weather"
    ]
   }
  ],

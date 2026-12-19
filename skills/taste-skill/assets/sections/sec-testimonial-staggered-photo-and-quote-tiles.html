@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-staggered-photo-and-quote-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-staggered-photo-and-quote-tiles: a heading, then four columns of two tiles each, 24px apart, the second and
+   fourth column starting 96px lower so the row steps (the step is the column's own top padding, so the four columns
+   share one top and one bottom line; their tiles keep their own heights). Photograph tiles (3:4) and quote tiles take turns down and across; one quote
+   tile is the dark ink, and one tile carries the rating as a single large figure on the accent with its source under
+   it. A quote tile is a quiet fill with the sentence at 20px and the name at its foot. The columns arrive in turn
+   (data-reveal="stagger"); pictures grow a little under the pointer. Under 900px the tiles regroup into a two-column
+   mosaic: two photographs side by side, a quote across, the rating beside a photograph, the ink quote across; the
+   fourth column's pair steps out. */
+[data-pattern="sec-testimonial-staggered-photo-and-quote-tiles"] {
+  & .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  & .cols > li { display: grid; gap: var(--gutter); align-content: start; }
+  & .cols > li:nth-child(even) { padding-top: var(--s-9); }
+  & figure { margin: 0; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: clip; position: relative; }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .say { padding: var(--s-6); border-radius: var(--r-md); background: var(--surface); display: flex; min-height: 232px; }
+  & .say blockquote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+  & .say p { font-size: 20px; line-height: 1.38; text-wrap: pretty; }
+  & .say footer { font-size: var(--t-small); color: var(--muted); }
+  & .say.dark { background: var(--ink); color: var(--bg); }
+  & .say.dark footer { color: color-mix(in oklab, var(--bg) 72%, var(--ink)); }
+  & .rate { padding: var(--s-6); border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); min-height: 232px; }
+  & .rate b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 104px; line-height: .8; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  & .rate span { font-size: var(--t-small); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-testimonial-staggered-photo-and-quote-tiles"] {
+    & .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+    & .cols > li { display: contents; }
+    & .t1 { order: 1; } & .t4 { order: 2; } & .t2 { order: 3; grid-column: 1 / -1; } & .t6 { order: 4; } & .t5 { order: 5; } & .t3 { order: 6; grid-column: 1 / -1; }
+    & :is(.t7, .t8) { display: none; }
+    & :is(.say, .rate) { padding: var(--s-5); min-height: 0; }
+    & .rate { aspect-ratio: 3 / 4; }
+    & .rate b { font-size: 72px; }
+    & .say p { font-size: 18px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-staggered-photo-and-quote-tiles" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="section-head"><h2 data-reveal="lines">Said across the counter</h2></div>
+    <ul class="cols" data-reveal="stagger">
+      <li>
+        <figure class="t1 m-zoom"><img src="../photos/img/m61714241-1200.webp" alt="Round wooden café tables and a leather banquette under a brick wall"></figure>
+        <div class="t2 say"><blockquote><p>The only bar where they ask how you brew at home before they sell you beans.</p><footer>Mette Aas</footer></blockquote></div>
+      </li>
+      <li>
+        <div class="t3 say dark"><blockquote><p>I walk ten minutes past two other cafés to get here.</p><footer>Jonas Berg</footer></blockquote></div>
+        <figure class="t4 m-zoom"><img src="../layout/img/photo-c8.jpg" alt="Milk poured into a cup of latte art held in one hand"></figure>
+      </li>
+      <li>
+        <figure class="t5 m-zoom"><img src="../photos/img/m61713347-1200.webp" alt="Espresso pouring into a cup under the group head"></figure>
+        <div class="t6 rate"><b data-reveal="count">4.8</b><span>from 612 reviews on Google</span></div>
+      </li>
+      <li>
+        <div class="t7 say"><blockquote><p>A flat white that tastes the same on a Monday as on a Saturday.</p><footer>Ingrid Moe</footer></blockquote></div>
+        <figure class="t8 m-zoom"><img src="../photos/img/m61717699-1200.webp" alt="A window bar with a stool and a small plant in a green-framed café"></figure>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

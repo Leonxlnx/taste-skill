@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- architecture: long-read (references/architecture.md). The page is one piece of writing by the makers: a single column, notes in the margin beside the line they belong to, a thin line that shows how far the reader is.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="long-read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+
+  <!-- THE LONG READ: for a brief with someone who signs (a founder, an owner, a small team) and a reason to write
+       (why it exists, what changed). 250 to 450 words in the column, in the makers' own voice; each note is a fact,
+       a figure or a price that would break the sentence (25 words at most). The action sits in a note beside the
+       paragraph that earns it and again at the end. No letter without a name from the brief. -->
+  <article class="ar-read" data-ar-track aria-labelledby="hero-h">
+    <div class="ar-read__line" aria-hidden="true"></div>
+    <div class="ar-read__body">
+      <h1 id="hero-h">[The claim the piece argues]</h1>
+      <p class="t-lead">[The opening: what happened, or what was wrong, in the makers' words.]</p>
+      <aside class="ar-note"><div><strong>[A fact]</strong>[What it means, in a line.]</div></aside>
+      <p>[Second paragraph: what they did about it.]</p>
+      <figure class="ar-plate" data-wide>[picture: the thing itself, on a table or in a hand]</figure>
+      <h2 id="[beat id]">[The second heading: how it works]</h2>
+      <aside class="ar-note"><div><strong>[A figure]</strong>[Its source or its unit.]</div></aside>
+      <p>[How it works, concretely.]</p>
+      <p>[One limit, said plainly.]</p>
+      <h2 id="[beat id]">[The third heading: what it costs and what you get]</h2>
+      <aside class="ar-note"><div><strong>[The price]</strong>[What it includes.] <a href="#close">[Main action]</a></div></aside>
+      <p>[The offer, in a sentence or two.]</p>
+      <p class="ar-read__sign"><strong>[Name from the brief]</strong><span class="muted">[Role, place]</span></p>
+    </div>
+  </article>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

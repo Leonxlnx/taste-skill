@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-sticky-heading-tall-photos-right</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-sticky-heading-tall-photos-right: the heading waits while the work passes. Columns 1-5 hold the h2, one
+   line and a link, and hold still (CSS sticky, 120px from the top) for the whole run; columns 7-12 hold three tall
+   photographs (5:6) one under the other, 64px apart, each with its name and one fact under it. Column 6 stays open. No script: sticky needs none, so reduced motion and no-script show the same section. On a phone the
+   heading is a normal heading and the photographs run the full width as squares. */
+[data-pattern="sec-gallery-sticky-heading-tall-photos-right"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .label { grid-column: 1 / span 5; position: sticky; top: 120px; display: grid; gap: var(--s-4); justify-items: start; }
+  & .label h2 { margin: 0; }
+  & .label p { margin: 0; color: var(--muted); max-width: 30ch; }
+  & .label a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; }
+  & .run { grid-column: 7 / span 6; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
+  & .run figure { position: relative; margin: 0; aspect-ratio: 5 / 6; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .run img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .run p { margin: var(--s-4) 0 0; display: flex; justify-content: space-between; gap: var(--s-4); align-items: baseline; }
+  & .run b { font-weight: 500; }
+  & .run span { color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-gallery-sticky-heading-tall-photos-right"] {
+    & .split { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & .label { grid-column: 1; position: static; }
+    & .run { grid-column: 1; gap: var(--s-7); }
+    & .run figure { aspect-ratio: 1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="finished" data-pattern="sec-gallery-sticky-heading-tall-photos-right" class="brand-studio ground-base">
+<div class="wrap">
+  <div class="split">
+    <div class="label">
+      <h2 data-reveal="lines">Three rooms finished this year</h2>
+      <p data-reveal="up">Each one drawn, built and handed over by the same four people.</p>
+      <a class="m-line" href="#finished" data-reveal="up">All projects</a>
+    </div>
+    <ul class="run" role="list">
+    <li data-reveal="up">
+      <figure><img src="../photos/img/m58833482-1800.webp" srcset="../photos/img/m58833482-1200.webp 1200w, ../photos/img/m58833482-1800.webp 1800w" sizes="(max-width: 899px) 150vw, 75vw" alt="A long white living room with two grey sofas, a patterned rug and factory windows" loading="lazy"></figure>
+      <p><b>Mill loft</b><span>Ghent, 240 m²</span></p>
+    </li>
+    <li data-reveal="up">
+      <figure><img src="../photos/img/m62050585-1800.webp" srcset="../photos/img/m62050585-1200.webp 1200w, ../photos/img/m62050585-1800.webp 1800w" sizes="(max-width: 899px) 150vw, 75vw" alt="A white kitchen with black pendant lamps and two stools at the counter" loading="lazy"></figure>
+      <p><b>Harbour kitchen</b><span>Antwerp, 38 m²</span></p>
+    </li>
+    <li data-reveal="up">
+      <figure><img src="../photos/img/m61804909-1800.webp" srcset="../photos/img/m61804909-1200.webp 1200w, ../photos/img/m61804909-1800.webp 1800w" sizes="(max-width: 899px) 150vw, 75vw" alt="A café room with arched green windows and a leather banquette" loading="lazy"></figure>
+      <p><b>Café Verdant</b><span>Leuven, 60 seats</span></p>
+    </li>
+    </ul>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

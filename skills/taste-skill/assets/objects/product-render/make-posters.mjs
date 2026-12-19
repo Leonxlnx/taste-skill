@@ -30,12 +30,14 @@
   written as soon as it is made, so a run cut short by --timeout (minutes, default 30) keeps the ones done.
   --quiet leaves out the file lines.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import http from 'node:http';
-import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, findBrowser, CPU_GL } from '../../../scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../../../scripts/lib/serve.mjs';
+import { writeFile } from '../../../scripts/lib/files.mjs';
 import { build } from './build.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -71,53 +73,29 @@ for (const s of specs) {
 if (bad || opt('check')) process.exit(bad ? 1 : 0);
 
 // 2. the posters and stills, in a headless Chrome
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.css': 'text/css' };
-const server = http.createServer((req, res) => {
-  const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' });
-  fs.createReadStream(p).pipe(res);
-});
-let port = +opt('port', 5905);
-for (let i = 0; ; i++) {
-  if (port === 3000) port++;
-  const ok = await new Promise(r => { server.once('error', () => r(false)); server.listen(port, '127.0.0.1', () => r(true)); });
-  if (ok) break;
-  if (i >= 4) { console.error('no free port'); process.exit(1); }
-  port++;
-}
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside assets/objects (links and junctions followed first)
+const server = createStaticServer(root);
+const port = await listenLocal(server, +opt('port', 5905), +opt('port', 5905) + 4).catch(() => { console.error('no free port'); process.exit(1); });
 function findChrome() {
-  const local = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe') : null;
-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', local,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
-  const f = c.find(p => p && fs.existsSync(p));
+  const f = findBrowser();
   if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
   return f;
 }
+const inside = (dir, f) => { const r = path.relative(dir, f); return !!r && !r.startsWith('..') && !path.isAbsolute(r); };
 // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
 const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'posters-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-posters-' + process.pid);
 const profile = path.resolve(opt('profile', defaultProfile()));
-fs.mkdirSync(profile, { recursive: true });
-const portFile = path.join(profile, 'DevToolsActivePort');
-try { fs.rmSync(portFile); } catch { /* none */ }
-const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
-  '--disable-extensions', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--window-size=900,900', 'about:blank'], { stdio: 'ignore', windowsHide: true });
-console.log(`chrome pid ${child.pid}, port ${port}`);
-const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* gone */ } } };
+// a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+const chrome = startChrome({ exe: findChrome(), base: profile, args: ['--disable-extensions', '--mute-audio', ...CPU_GL, '--window-size=900,900'] });
+console.log(`chrome pid ${chrome.pid}, port ${port}`);
+const kill = () => chrome.kill();
 process.on('SIGINT', () => { kill(); process.exit(130); });
 process.on('SIGTERM', () => { kill(); process.exit(143); });
 const guard = setTimeout(() => { console.error('make-posters: timed out'); kill(); process.exit(2); }, (+opt('timeout', 30) + 0.5) * 60 * 1000);
 let code = 0;
 try {
-  let dp = null;
-  for (let i = 0; i < 150 && !dp; i++) { await sleep(100); try { dp = parseInt(fs.readFileSync(portFile, 'utf8'), 10) || null; } catch { /* not yet */ } }
-  if (!dp) throw new Error('Chrome did not start');
-  const ver = await (await fetch(`http://127.0.0.1:${dp}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.addEventListener('open', r, { once: true }); ws.addEventListener('error', j, { once: true }); });
-  let id = 0; const pend = new Map();
-  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } });
-  const send = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  await chrome.ready;
+  const send = chrome.send;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }, sessionId); return r.result?.result?.value; };
@@ -141,8 +119,8 @@ try {
       for (const name of (await ev('Object.keys(window.__files)')) || []) {
         const data = await ev(`window.__files[${JSON.stringify(name)}]`);
         const file = path.join(dir, name);
-        fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, Buffer.from(data.split(',')[1], 'base64'));
+        if (!inside(dir, file)) { console.log(`  skipped ${name}: not a file beside the spec`); continue; }
+        writeFile(file, Buffer.from(data.split(',')[1], 'base64'), { roots: [dir] });
         if (!opt('quiet')) console.log(`  wrote ${name} (${Math.round(fs.statSync(file).size / 1024)} kB)`);
       }
       // the manifest: what was made, merged with the earlier runs' (each variant keeps the size it was made at: a
@@ -155,7 +133,7 @@ try {
         const keep = Object.fromEntries(Object.entries(prev && prev.variants ? prev.variants : {}).filter(([, v]) => !spec.supports || spec.supports.includes(v.view) || /^detail[:-]/.test(v.view)));
         for (const v of Object.values(made.variants)) v.px = made.px;
         const merged = { ...made, variants: { ...keep, ...made.variants } };
-        fs.writeFileSync(mf, JSON.stringify(merged, null, 1) + '\n');
+        writeFile(mf, JSON.stringify(merged, null, 1) + '\n', { roots: [dir] });
         console.log(`  wrote ${path.relative(dir, mf)} (${Object.keys(merged.variants).length} variants)`);
       }
       for (const r of (await ev('window.__report')) || []) console.log(`  ${r.key} (${r.ground}): ${r.frame.join('x')} frame, product measured/predicted ${r.measuredVsPredicted.join(' / ')}, off centre ${r.centrePx.join(', ')} px, ${Math.round(r.ms / 1000)} s`);
@@ -164,6 +142,6 @@ try {
   }
 } catch (e) { code = 1; console.error(e.message); }
 clearTimeout(guard);
-kill();
+await chrome.close();
 server.close();
 process.exit(code);

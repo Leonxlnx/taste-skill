@@ -1,0 +1,223 @@
+// node tests/aperture.mjs [--no-browser]. Generate every image from scratch.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
+import { runCheck } from './run-check.mjs';
+import { picture, sentinel } from './fixture-picture.mjs';
+import { aperture } from '../skills/taste-skill/scripts/lib/aperture-mask.mjs';
+import { plateFiles, plateCSS, expose } from '../skills/taste-skill/scripts/lib/aperture-plate.mjs';
+import { editor } from '../skills/taste-skill/scripts/lib/aperture-studio.mjs';
+import { openTab, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';
+
+const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-aperture-'));
+const script=fileURLToPath(new URL('../skills/taste-skill/scripts/aperture.mjs',import.meta.url));
+const alt='"><b>Fenster</b></script><img src=x onerror=alert(1)> & 枠';
+async function run(args,status=0){
+  const r=await runCheck([script,...args],root,60000);
+  assert.equal(r.status,status,[...args,r.error,r.stderr].join(' '));
+  return status===0?r.stdout:r.stderr;
+}
+const { cut }=aperture();
+function canvas(w,h,fn){
+  const data=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const c=fn(x,y);
+    data.set(Array.isArray(c)?c:[c,c,c,255],4*(y*w+x));
+  }
+  return {width:w,height:h,data};
+}
+function masks(){
+  const blank=canvas(400,200,()=>0);
+  assert.equal(cut(blank).report.bounds,null);
+  assert.equal(cut(canvas(5,5,()=>[255,255,255,0])).report.bounds,null);
+  const lights=canvas(400,200,(x,y)=>x>=60&&x<340&&y>=22&&y<180&&x%60<40&&y%64<48?244:14);
+  const basic=cut(lights);
+  assert.equal(basic.report.mode,'light');
+  assert.equal(basic.report.parts,15);
+  assert.deepEqual(basic.report.bounds,[.15,.11,.85,.88]);
+  assert.equal(cut(lights,{omit:[[20,19],[63,39]]}).report.parts,13);
+  assert.equal(cut(lights,{largest:true}).report.parts,1);
+  assert.equal(cut(lights,{box:[0,0,45,95]}).report.parts,6);
+  assert.equal(cut(lights,{sample:[21,14],level:10}).report.parts,15);
+  const ring=canvas(160,160,(x,y)=>{
+    const d=Math.hypot(x-80,y-80);
+    return d<64&&d>36?0:255;
+  });
+  assert.equal(cut(ring,{fill:'none'}).mask[80*161],0);
+  assert.equal(cut(ring,{fill:'holes'}).mask[80*161],255);
+  const U=canvas(100,100,(x,y)=>x>=16&&x<84&&y>=16&&y<84&&(y>70||x>70||x<30)?230:10);
+  assert.equal(cut(U).mask[5050],0);
+  const closed=cut(U,{fill:'hull'});
+  assert.equal(closed.mask[5050],255);
+  assert.equal(closed.mask[1515],0);
+  assert.equal(closed.mask[8383],255);
+  const test=canvas(100,100,(x,y)=>x<20?[241,30,85,255]:y<50?[118,160,29,255]:[90,176,120,255]);
+  const match=cut(test,{sample:[12,12],level:35});
+  assert.equal(match.report.mode,'sample');assert.equal(match.report.parts,1);
+  assert.equal(match.mask[5050],0);assert.equal(match.mask[5010],255);
+  // No bleed across scan rows. Preserve empty space outside the chosen box.
+  for(let n=1;n<40;n++){
+    const box=[n,40,64,78];
+    const c=cut(canvas(173,96,(x,y)=>(x*9+y*73+n*3)%256),{box,fill:['holes','hull','none'][n%3],level:n*5});
+    assert(c.mask.every((v,i)=>!v||v===255&&i%173>=Math.floor(1.73*n)&&i%173<111&&i>=38*173&&i<75*173));
+  }
+}
+function inspect(html){
+  assert(!html.includes(sentinel)&&!html.includes(alt)&&!html.includes(root));
+  assert.equal(html.split('</script>').length,2);
+  assert(!html.includes('innerHTML'));
+  const code=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  new Script(code);
+  const digest=createHash('sha256').update(code).digest('base64');
+  assert(html.includes("script-src 'sha256-"+digest+"'"));
+  assert(html.includes("form-action 'none'"));
+}
+function generated(){
+  const src='data:image/webp;base64,QQ==';
+  const data={w:4,h:3,alt,mask:'data:image/png;base64,QQ==',src,paper:'#123456',report:{bounds:[0,0,.7,1],percent:55}};
+  const js='('+expose.toString()+')();\n';
+  const {standalone,files}=plateFiles(data,plateCSS,js);
+  const html=standalone();
+  assert(html.includes(src));
+  assert(html.includes('&lt;/script&gt;'));
+  assert(!html.includes(alt));
+  assert.equal(html.split('</script>').length,2);
+  new Script(files['aperture.js']);
+  inspect(editor(data,plateCSS,js));
+}
+async function browserTest(html){
+  const b=startChrome({args:['--disable-gpu','--disable-webgl','--disable-extensions','--disable-background-networking']});
+  try {
+    await b.ready;
+    const errs=[];
+    b.on(({method,params})=>{
+      if(method==='Runtime.exceptionThrown')errs.push(params.exceptionDetails);
+      if(method==='Network.requestWillBeSent'&&/^https?:/.test(params.request.url))errs.push(params.request.url);
+    });
+    async function open(html){
+      const tab=await openTab(b);
+      await tab.call('Runtime.enable');
+      await tab.call('Network.enable');
+      await tab.call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+      const {frameTree}=await tab.call('Page.getFrameTree');
+      await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+      const ready=await tab.evaluate(async()=>{
+        for(let i=0;i<80;i++){
+          await new Promise(r=>requestAnimationFrame(r));
+          if(document.querySelector('taste-aperture[data-ts-open]'))return true;
+        }
+        return false;
+      });
+      assert(ready,'no picture '+JSON.stringify(errs).slice(0,320));
+      return tab;
+    }
+    const tab=await open(html);
+    const resize=(t,width,height=900)=>t.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+    for(const width of [1440,1060,895,890,550,390,320]){
+      await resize(tab,width);
+      const result=await tab.evaluate(async()=>{
+        const el=id=>document.getElementById(id);
+        const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        const issues=[];
+        for(const layout of ['wide','tall']){
+          el(layout).click();await frame();
+          if(document.documentElement.scrollWidth>innerWidth+2)issues.push('horizontal overflow');
+          if(el('save').disabled||!el('count').textContent.startsWith('12 pieces'))issues.push(el('count').textContent);
+          for(const k of [0,280,500,980,1000,320,0]){
+            el('progress').value=k;el('progress').dispatchEvent(new Event('input'));
+            await frame();
+            const p=el('image'),m=p.nextElementSibling;
+            const a=p.getBoundingClientRect(),b=m.getBoundingClientRect();
+            if(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.width-b.width)>.1)issues.push('edges');
+            if(Math.abs(a.width/a.height-p.naturalWidth/p.naturalHeight)>.002)issues.push('stretched');
+            if(k===0&&getComputedStyle(p).opacity!=='0'||k===1000&&getComputedStyle(p).opacity!=='1')issues.push('end state');
+            if(!getComputedStyle(m).maskImage.startsWith('url("data:image/png;'))issues.push('mask');
+          }
+        }
+        return issues;
+      });
+      assert.deepEqual(result,[],width+'px');
+    }
+    const saved=await tab.evaluate(async()=>{
+      const el=id=>document.getElementById(id);
+      const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      el('largest').click();await frame();
+      if(!el('count').textContent.startsWith('1 piece '))return 'largest';
+      el('undo').click();await frame();
+      if(!el('count').textContent.startsWith('12 pieces '))return 'undo';
+      el('fill').value='hull';el('fill').dispatchEvent(new Event('change'));
+      await frame();
+      const f=el('flags').textContent;
+      if(!f.includes('--fill hull'))return 'flags';
+      const original=URL.createObjectURL;
+      let file;
+      URL.createObjectURL=item=>{file=item;return original.call(URL,item)};
+      document.addEventListener('click',e=>{if(e.target.closest('[download]'))e.preventDefault()},true);
+      el('save').click();
+      return file?.text();
+    });
+    assert(saved?.startsWith('<!doctype'),saved?.slice(0,70));
+    assert(!saved.includes(alt));
+    assert.equal(saved.split('</script>').length,2);
+    const scene=await open(saved);
+    for(const [w,h] of [[1440,900],[390,844],[720,320]]){
+      await resize(scene,w,h);
+      const view=await scene.evaluate(async()=>{
+        const wait=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        await wait();
+        const pic=document.querySelector('img'),values=[];
+        for(const t of [0,.5,1,.5,0]){
+          scrollTo(0,t*(document.documentElement.scrollHeight-innerHeight));await wait();
+          const b=pic.getBoundingClientRect();
+          values.push([+getComputedStyle(pic).opacity,b.x,b.y,b.width,b.height]);
+        }
+        return {alt:pic.alt,values};
+      });
+      assert.equal(view.alt,alt);
+      const [a,c,d,e,f]=view.values;
+      assert.equal(a[0],0);assert.equal(d[0],1);assert(c[0]>0&&c[0]<1);
+      assert.deepEqual(a,f);assert.deepEqual(c,e);
+    }
+    await scene.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const result=await scene.evaluate(async()=>{
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const el=document.querySelector('taste-aperture');
+      return {plain:!el.hasAttribute('data-ts-open'),pinned:el.closest('main').hasAttribute('data-ts-pin')};
+    });
+    assert.deepEqual(result,{plain:true,pinned:false});
+    assert.deepEqual(errs,[]);
+  } finally {await b.close()}
+}
+try{
+  masks();generated();
+  const help=await run(['--help']);
+  assert.match(help,/--sample/);assert.match(help,/--box/);
+  const file='fixture.png';
+  for(const flags of [
+    ['--mode','cold'],['--level','256'],['--box','1,0,0,5'],['--box','0,3,-2,7'],
+    ['--sample','12,13','--mode','dark'],['--name','..'],['--omit','3,x'],['--paper','ffeezz'],
+    ['--min','0'],['--fill','other'],['--name','LPT2'],['--alt','bad\nname']
+  ])assert.match(await run([file,...flags],1),/^aperture: /);
+  assert.deepEqual(readdirSync(root),[]);
+  if(!process.argv.includes('--no-browser')){
+    const fixture=picture(640,420,(x,y)=>x%160>=28&&x%160<132&&y%140>=24&&y%140<116?0xe0ece8:0x263344);
+    writeFileSync(join(root,file),fixture);
+    const result=JSON.parse(await run([file,'--json','--alt',alt]));
+    assert.equal(result.settings.parts,12);
+    const path=join(root,result.folder);
+    const read=n=>readFileSync(join(path,n),'utf8');
+    assert(!read('work.html').includes(alt));
+    assert(read('work.html').includes('&quot;'));
+    assert.equal(result.files.length,8);
+    assert(!Buffer.from(read('index.html').split('data:image/webp;base64,')[1].split('"')[0],'base64').includes(Buffer.from(sentinel)));
+    inspect(read('index.html'));
+    await browserTest(read('index.html'));
+  }
+  console.log('ok - aperture, connected light, shadow and colour, masks and offline scene'+(process.argv.includes('--no-browser')?' (static)':' in Chrome'));
+}finally{
+  rmSync(root,{recursive:true,force:true,maxRetries:3});
+}

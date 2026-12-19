@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-stepped-edge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-stepped-edge: the stair is the footer's own clip-path, six steps of 16px (four of 12px on a phone), so
+   whatever ground is above shows through it and no extra element is drawn. The top padding is the stair's height
+   plus the footer's air, measured from the lowest step. */
+[data-part="footer-stepped-edge"] {
+  --step: 16px;
+  padding-block: calc(var(--step) * 5 + 96px) var(--s-5); background: var(--bg); color: var(--ink);
+  clip-path: polygon(
+    0 calc(var(--step) * 5), 16.667% calc(var(--step) * 5), 16.667% calc(var(--step) * 4), 33.333% calc(var(--step) * 4),
+    33.333% calc(var(--step) * 3), 50% calc(var(--step) * 3), 50% calc(var(--step) * 2), 66.667% calc(var(--step) * 2),
+    66.667% var(--step), 83.333% var(--step), 83.333% 0, 100% 0, 100% 100%, 0 100%);
+  & .se { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .se__id { grid-column: 1 / span 5; display: grid; justify-items: start; gap: var(--s-3); }
+  & .se__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .se__say { max-width: 30ch; color: var(--muted); }
+  & .se__links { display: grid; justify-items: start; font-size: 15px; font-weight: 500; }
+  & .se__links--a { grid-column: 8 / span 2; }
+  & .se__links--b { grid-column: 11 / -1; }
+  & .se__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .se__links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .se__legal { grid-column: 1 / -1; margin-top: 88px; font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-stepped-edge"] {
+    padding-top: calc(var(--step) * 5 + 64px);
+    & .se__id { grid-column: 1 / -1; }
+    & .se__links { margin-top: 48px; }
+    & .se__links--a { grid-column: 1 / span 6; }
+    & .se__links--b { grid-column: 7 / -1; }
+    & .se__legal { margin-top: 56px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-stepped-edge"] {
+    --step: 12px;
+    padding-top: calc(var(--step) * 3 + 48px);
+    clip-path: polygon(0 calc(var(--step) * 3), 25% calc(var(--step) * 3), 25% calc(var(--step) * 2), 50% calc(var(--step) * 2),
+      50% var(--step), 75% var(--step), 75% 0, 100% 0, 100% 100%, 0 100%);
+    & .se__name { font-size: 36px; }
+    & .se__links { margin-top: 40px; }
+    & .se__legal { margin-top: 40px; }
+  }
+}
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-game ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Season four starts in March</h2><p>Sixteen teams, eight weekends, one final in the old tram depot.</p></div></section>
+</main>
+<footer data-part="footer-stepped-edge" class="ground-inverse">
+  <div class="wrap se">
+    <div class="se__id">
+      <a class="se__name" href="#top">Depot Cup</a>
+      <p class="se__say">An open league for five-a-side teams, played indoors all winter.</p>
+    </div>
+    <nav class="se__links se__links--a" aria-label="League" data-reveal="stagger">
+      <span><a href="#fixtures">Fixtures</a></span>
+      <span><a href="#table">Table</a></span>
+      <span><a href="#teams">Teams</a></span>
+      <span><a href="#enter">Enter a team</a></span>
+    </nav>
+    <nav class="se__links se__links--b" aria-label="About" data-reveal="stagger">
+      <span><a href="#rules">Rules</a></span>
+      <span><a href="#venue">Venue</a></span>
+      <span><a href="#contact">Contact</a></span>
+      <span><a href="#privacy">Privacy</a></span>
+    </nav>
+    <p class="se__legal">© 2026 Depot Cup e.V.</p>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

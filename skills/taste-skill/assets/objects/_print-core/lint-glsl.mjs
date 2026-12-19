@@ -12,10 +12,12 @@
   Exit code 1 when a problem is found. print3d.js runs the same check before every compile and
   shows the poster instead of building a shader that fails it.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { glslProblems } from './print3d.js';
+import { shaderTemplates } from '../../../scripts/lib/shader-templates.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const files = process.argv.slice(2);
@@ -43,15 +45,13 @@ if (!files.length) {
   }
 } else {
   // every template literal in a file that reads as GLSL; an interpolation counts as a blank
-  const tpl = /`((?:\\[\s\S]|\$\{(?:[^{}`]|\{[^{}]*\})*\}|[^`\\])*)`/g;
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8');
     let n = 0;
-    for (const m of src.matchAll(tpl)) {
-      const body = m[1].replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, ' ');
+    for (const { text: body, start } of shaderTemplates(src)) {
       // code, not a list of words: a constructor call, a main(), a built-in variable or a precision line
       if (!/\bvec[234]\s*\(|\bvoid\s+main\s*\(|\bgl_(FragCoord|Position|FragColor)\b|\bprecision\s+\w+p\s+float\b/.test(body)) continue;
-      const line = src.slice(0, m.index).split('\n').length;
+      const line = src.slice(0, start).split('\n').length;
       report(`${f}:${line} (shader ${++n})`, glslProblems(body).map(p => p.replace(/^line (\d+)/, (_, l) => `line ${line + +l - 1}`)));
     }
   }

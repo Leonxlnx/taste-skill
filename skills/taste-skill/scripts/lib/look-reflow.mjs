@@ -1,0 +1,106 @@
+// A 320px tab with larger browser fonts. Leave CSS, tab size and
+// page controls alone. Keep the report free of copy, data and selectors.
+import './help.mjs';
+import {setTimeout as wait} from 'node:timers/promises';
+
+function largeType(){
+  const page=document.scrollingElement||document.documentElement;
+  const width=page.clientWidth, extra=Math.max(0,page.scrollWidth-width);
+  const rtl=getComputedStyle(page).direction==='rtl';
+  const root=Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize)*100)/100;
+  const figures=document.createRange(),text=document.createRange();
+  const walk=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT);
+  const sections=[...document.querySelectorAll('section')];
+  let budget=2300,numbers=500;
+  let split,across,clipped;
+  function location(el,r){
+    const tag=el.localName;
+    const name=/^(h[1-6]|a|button|label|td|th|output|p|div|span|li|strong)$/.test(tag)?tag:'text';
+    const group=sections.indexOf(el.closest('section'));
+    const y=Math.max(0,Math.round(r.top+scrollY));
+    return {where:(group<0?'':'section '+(group+1)+', ')+name+' near '+y+'px',y};
+  }
+  for(let n;budget-->0&&(n=walk.nextNode());){
+    const el=n.parentElement;
+    if(!el||el.closest('script,style,noscript,svg,option,pre,textarea,[hidden],[inert],[aria-hidden=true]')||!n.data.trim())continue;
+    text.selectNodeContents(n);
+    const box=text.getBoundingClientRect();
+    if(box.width<2||box.height<8||box.bottom+scrollY<0)continue;
+    const out=rtl?box.left+scrollX < -3:box.right+scrollX > width+3;
+    const numeric=!split&&numbers>0&&/\d.*\d/u.test(n.data.slice(0,1000));
+    const control=el.closest('button,a,td,th,output,summary,label,[role=button]')||el;
+    const local=!clipped&&control.scrollWidth>control.clientWidth+3&&control.clientWidth>8;
+    if(!numeric&&!out&&!local)continue;
+    let skip=false,masked=false;
+    for(let p=el;p&&p!==document.body;p=p.parentElement){
+      const s=getComputedStyle(p);
+      if(out&&/hidden|clip/.test(s.overflowX)){
+        const bounds=p.getBoundingClientRect();
+        if(rtl?bounds.left+scrollX>=-3:bounds.right+scrollX<=width+3)masked=true;
+      }
+      if(s.visibility==='hidden'||s.clip!=='auto'||s.clipPath!=='none'||+s.opacity<.65||
+         s.textOverflow==='ellipsis'||(/auto|scroll/.test(s.overflowX)&&p.scrollWidth>p.clientWidth+2)){
+        skip=true;break;
+      }
+    }
+    if(skip)continue;
+    if(extra>2&&out&&!masked&&!across)across=location(el,box);
+    if(local&&/hidden|clip/.test(getComputedStyle(control).overflowX)){
+      const rect=control.getBoundingClientRect();
+      if(box.left<rect.left-3||box.right>rect.right+3)clipped=location(control,box);
+    }
+    if(numeric)for(const m of n.data.slice(0,1000).matchAll(/\d(?:[\d.,’'\u202f\u00a0]*\d)?/gu)){
+      if(m[0].length<4||!/^\d+(?:[.,’'\u202f\u00a0]\d+)*$/u.test(m[0]))continue;
+      if(--numbers<0)break;
+      figures.setStart(n,m.index);
+      figures.setEnd(n,m.index+m[0].length);
+      const pieces=figures.getClientRects();
+      if([...pieces].some(r=>r.height>0&&r.top>pieces[0].top+pieces[0].height*.6)){
+        split=location(el,pieces[0]);break;
+      }
+    }
+    if(across&&clipped&&split)break;
+  }
+  return {root,extra,across,clipped,split};
+}
+
+export async function reflow(call,run,view,photos){
+  const checks=[];
+  const set=standard=>call('Page.setFontSizes',{fontSizes:{standard,fixed:Math.round(13*standard/16)}});
+  let changed=false;
+  try{
+    for(const standard of [16,20,32]){
+      if(standard!==16){
+        try{
+          await set(standard);
+        }catch(error){
+          if(!/wasn't found|not found|unsupported|not implemented/i.test(error.message))throw error;
+          break;
+        }
+        changed=true;
+        await wait(85);
+      }
+      const sample={standard,...await run(largeType)};
+      checks.push(sample);
+      const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
+      const spot=(overflow&&sample.across)||sample.clipped||sample.split;
+      if(!spot&&!overflow)continue;
+      const name='reflow-'+standard;
+      const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
+      const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:true,clip});
+      photos[name]=Buffer.from(data,'base64');
+      sample.image=name+'.jpg';
+    }
+  }finally{
+    if(changed)await set(16);
+  }
+  view.reflow=checks;
+  const issue=checks.find(c=>c.image);
+  if(!issue)return;
+  const wide=issue.extra>Math.max(2,checks[0].extra+2);
+  const spot=(wide&&issue.across)||issue.clipped||issue.split;
+  const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text may be clipped':'a number wraps inside the digits';
+  view.counts.reflow=checks.filter(c=>c.image).length;
+  view.findings.push({level:'review',code:'reflow',where:spot?.where||'page',
+    what:'With '+issue.standard+'px default type, '+why+'. Open '+issue.image+'. Wrap the group before shrinking text.'});
+}

@@ -53,7 +53,10 @@
     window.__plates[`${id}/${name}`] = url;
     const a = document.createElement('a');
     a.href = url; a.download = `${id}-${name}`;
-    a.innerHTML = `<img src="${url}" alt=""> ${id}/${name}`;
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    a.append(img, ` ${id}/${name}`);
     out.appendChild(a);
   }
   try {

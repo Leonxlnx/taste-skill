@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-claim-overlapping-photo-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-claim-overlapping-photo-panel: one claim, set large, laid over the top of one photograph, on the dark
+   ground. A centred two-line h2 in the display face at about 88px, and a photograph the width of the wrap (2:1)
+   whose top runs up under the h2's second line, darkened at the top so the type reads; the picture drifts inside its
+   frame as the section passes (kit parallax). Under the photograph one sentence on the left line and a link on the
+   right line. On a phone the claim is 40px and sits above the photograph (4:5), no overlap. */
+[data-pattern="sec-about-claim-overlapping-photo-panel"] {
+  --claim: clamp(44px, 6.2vw, 92px);
+  & .stack { display: grid; }
+  & h2 { grid-row: 1; position: relative; z-index: 1; justify-self: center; max-width: 18ch; margin: 0; text-align: center; text-wrap: balance; color: inherit; font-size: var(--claim); line-height: 1; }
+  & .pic { grid-row: 2; position: relative; margin: calc(var(--claim) * -.55) 0 0; aspect-ratio: 2 / 1; overflow: clip; border-radius: var(--r-md); background: var(--surface); --depth: 80px; }
+  & .pic::after { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(rgb(14 11 9 / .82), rgb(14 11 9 / .45) 45%, transparent); pointer-events: none; }
+  & .foot { grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: var(--s-6); }
+  & .foot p { margin: 0; max-width: 46ch; color: var(--muted); }
+  & .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-about-claim-overlapping-photo-panel"] {
+    --claim: 40px;
+    & h2 { line-height: 1.05; }
+    & .pic { margin-top: var(--head-gap); aspect-ratio: 4 / 5; --depth: 48px; }
+    & .pic::after { display: none; }
+    & .foot { flex-direction: column; align-items: flex-start; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="fire" data-pattern="sec-about-claim-overlapping-photo-panel" data-align="centre" class="brand-place ground-inverse">
+<div class="wrap">
+  <div class="stack">
+    <h2 data-reveal="lines">Everything here is cooked over one fire</h2>
+    <figure class="pic" data-scroll="parallax">
+      <img src="../photos/img/m62311875-1800.webp" srcset="../photos/img/m62311875-1200.webp 1200w, ../photos/img/m62311875-1800.webp 1800w, ../photos/img/m62311875-2400.webp 2400w" sizes="(max-width: 767px) 170vw, 90vw" alt="A wood-fired oven with a fire burning inside, the cook working behind it" loading="lazy">
+    </figure>
+    <div class="foot" data-reveal="up">
+      <p>A wood oven, a grill and an open hearth, lit at four each afternoon.</p>
+      <a class="m-line" href="#fire">See the evening menu</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

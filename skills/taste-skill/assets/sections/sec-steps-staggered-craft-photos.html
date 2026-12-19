@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-staggered-craft-photos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-staggered-craft-photos: a process told by three photographs. Under the h2, three portrait photographs (3:4)
+   in columns 1 to 4, 5 to 8 and 9 to 12, their tops at three heights (0, 160 and 64px down), each with a time and one
+   short caption under it; no numbers, no icons, no boxes. The pictures must show one sequence in order (the raw
+   material, the hands at work, the finished thing). With motion on the middle and right photographs drift at their own
+   speed as the row crosses the screen (rising 120 and 64px into place, data-scroll="scrub"), each drawn open as it arrives. On a
+   phone the row becomes a sideways slider with snap, one photograph and a peek of the next, all tops level. */
+[data-pattern="sec-steps-staggered-craft-photos"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 9 / -1; max-width: 32ch; color: var(--muted); }
+  & .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: start; margin: 0; padding: 0 0 160px; list-style: none; }
+  & .shot { translate: 0 calc(var(--y) + (1 - var(--m-p, 1)) * var(--d)); }
+  & .shot:nth-child(1) { --y: 0px; --d: 0px; }
+  & .shot:nth-child(2) { --y: 160px; --d: 120px; }
+  & .shot:nth-child(3) { --y: 64px; --d: 64px; }
+  & figure { position: relative; margin: 0; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: clip; background: var(--surface); }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .cap { display: flex; gap: var(--s-4); margin-top: var(--s-5); }
+  & .cap time { flex: none; min-width: 52px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .cap span { color: var(--muted); max-width: 30ch; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-steps-staggered-craft-photos"] .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-steps-staggered-craft-photos"] :is(h2, .head p) { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-steps-staggered-craft-photos"] {
+    & .row { display: flex; gap: var(--s-4); margin-inline: calc(-1 * var(--gut)); padding: 0 var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+    & .row::-webkit-scrollbar { display: none; }
+    & .shot { flex: none; width: 74vw; scroll-snap-align: start; translate: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-staggered-craft-photos" class="brand-product ground-surface">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Two days in every croissant</h2>
+      <p data-reveal="up">Three people, one oven, and butter from a farm twelve kilometres away.</p>
+    </div>
+    <ol class="row" data-scroll="scrub" data-range="enter">
+      <li class="shot"><figure data-reveal="clip"><img src="../photos/img/m126382736-1200.webp" alt="Cubes of butter on a heap of flour on a worktop" loading="lazy"></figure>
+        <p class="cap"><time>Day 1</time><span>Butter is folded into the dough, then rests overnight.</span></p></li>
+      <li class="shot"><figure data-reveal="clip"><img src="../photos/img/m61666549-1200.webp" alt="Hands laying shaped pastries on a baking tray" loading="lazy"></figure>
+        <p class="cap"><time>04:00</time><span>Rolled, cut and shaped by hand before it is light.</span></p></li>
+      <li class="shot"><figure data-reveal="clip"><img src="../photos/img/m61660046-1200.webp" alt="Croissants on a baking tray just out of the oven" loading="lazy"></figure>
+        <p class="cap"><time>06:30</time><span>Out of the oven and on the counter when we open.</span></p></li>
+    </ol>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

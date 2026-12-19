@@ -1,0 +1,229 @@
+/* Valsbu - own.css. The page's whole look: type, grounds, scenes. Kit parts beside it: ../../architecture/architecture.js
+   (the ar-on mode, the sideways scroller, the smooth wheel). Everything pinned or scrubbed is under .ar-on, so the page
+   without script, on a phone and with reduced motion is a plain stack with every picture and word in place. */
+@font-face { font-family: Fraunces; src: url(fonts/fraunces.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(fonts/hanken.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --ground: #e7e9e4;          /* written by the script as the day passes */
+  --ink: #1b1d1a;
+  --ink-soft: #4a4f49;
+  --paper: #f3f1ea;
+  --ember: #c4532b;           /* the one accent: the stove's fire */
+  --night: #0e1320;
+  --gut: clamp(20px, 5vw, 72px);
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --grade: saturate(.8) contrast(1.05) sepia(.07);
+  --p: 0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; filter: var(--grade); }
+h1, h2, h3, p, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 8px 14px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* ---- type roles ---- */
+.display { font-family: var(--display); font-weight: 340; font-variation-settings: "opsz" 144, "SOFT" 40; line-height: .92; letter-spacing: -.035em; }
+.statement { font-family: var(--display); font-weight: 360; font-variation-settings: "opsz" 120, "SOFT" 40; font-size: clamp(38px, 5.2vw, 92px); line-height: 1; letter-spacing: -.028em; text-wrap: balance; }
+.quiet { font-family: var(--display); font-weight: 380; font-variation-settings: "opsz" 60, "SOFT" 30; font-size: clamp(26px, 2.7vw, 44px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.lead { font-size: clamp(17px, 1.3vw, 21px); line-height: 1.5; max-width: 34ch; }
+
+/* a heading's lines rise out of a mask as the scene arrives */
+.rise { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.rise > span { display: block; }
+.js.motion .rise > span { transform: translateY(112%); transition: transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js.motion .in .rise > span, .js.motion .rise.in > span { transform: none; }
+
+/* the hero's line and button follow the heading in */
+.js.motion .hero__copy > :is(.lead, .btn) { transition: opacity .8s var(--ease) .25s, transform .9s var(--ease) .25s; }
+.js.motion .hero__copy:not(.in) > :is(.lead, .btn) { opacity: 0; transform: translateY(18px); }
+
+/* ---- small parts ---- */
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 16px/1 var(--text); text-decoration: none; overflow: hidden; border: 0; cursor: pointer; }
+.btn > span { display: block; position: relative; transition: transform .45s var(--ease); }
+.btn > span::after { content: attr(data-label); position: absolute; left: 0; top: 300%; }
+.btn:hover > span, .btn:focus-visible > span { transform: translateY(-300%); }
+.btn--ember { background: var(--ember); color: #fff; }
+.btn--light { background: var(--paper); color: var(--ink); }
+.link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size .4s var(--ease); }
+.link:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 26px var(--gut); }
+.nav__logo { font-family: var(--display); font-size: 28px; font-weight: 420; letter-spacing: -.02em; text-decoration: none; font-variation-settings: "opsz" 40, "SOFT" 40; }
+.nav__links { display: flex; align-items: center; gap: 34px; font-size: 16px; }
+.nav__links a:not(.btn) { text-decoration: none; }
+.nav__links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* the hour of the day, kept in the corner while the page runs */
+.clock { position: fixed; left: var(--gut); bottom: 22px; z-index: 30; font: 420 20px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 0; color: #fff; mix-blend-mode: difference; pointer-events: none; display: none; }
+.ar-on .clock { display: block; }
+
+/* ---- 1. hero: the view through the window ---- */
+.hero { position: relative; }
+.hero__pin { position: relative; display: grid; gap: 28px; padding: 120px var(--gut) 0; }
+.hero__copy { display: grid; gap: 26px; justify-items: start; }
+.hero h1 { font-size: clamp(46px, 7.1vw, 128px); }
+.hero__pic { position: relative; margin-inline: calc(-1 * var(--gut)); height: 78vh; overflow: hidden; }
+.hero__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; }
+.hero__bars { display: none; }
+.hero__in { padding: 44px 0 20px; max-width: 20ch; }
+
+.ar-on .hero { height: 230vh; }
+.ar-on .hero__pin { position: sticky; top: 0; height: 100vh; display: block; padding: 0; overflow: clip;
+  --e: clamp(0, var(--p) / .58, 1); --k: calc(1 - var(--e)); --t: clamp(0, (var(--p) - .6) / .2, 1); }
+.ar-on .hero__copy { position: absolute; left: var(--gut); top: 50%; width: 52vw; z-index: 3; transform: translate3d(0, calc(-46% - var(--p) * 26vh), 0); opacity: clamp(0, 1 - var(--p) * 5.5, 1); }
+.ar-on .hero__pic { position: absolute; inset: 0; margin: 0; height: auto; z-index: 1;
+  clip-path: inset(calc(var(--k) * 15vh) calc(var(--k) * var(--gut)) calc(var(--k) * 11vh) calc(var(--k) * 57vw)); }
+.ar-on .hero__pic img { transform: scale(calc(1 + var(--k) * .2)); transform-origin: 78% 55%; will-change: transform; }
+.ar-on .hero__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(8 12 18 / .72), rgb(8 12 18 / 0) 58%); opacity: var(--t); }
+/* the window's cross: two bars in the ground's colour that are gone once the view opens */
+.ar-on .hero__bars { display: block; position: absolute; z-index: 2; left: 57vw; right: var(--gut); top: 15vh; bottom: 11vh; opacity: clamp(0, 1 - var(--p) * 9, 1); pointer-events: none; }
+.ar-on .hero__bars::before, .ar-on .hero__bars::after { content: ""; position: absolute; background: var(--ground); }
+.ar-on .hero__bars::before { left: calc(50% - 6px); width: 12px; top: 0; bottom: 0; }
+.ar-on .hero__bars::after { top: calc(36% - 6px); height: 12px; left: 1px; right: 0; }
+.ar-on .hero__in { position: absolute; z-index: 3; left: var(--gut); bottom: 12vh; padding: 0; max-width: none; width: min(78vw, 1100px); color: #fff; opacity: var(--t); transform: translate3d(0, calc((1 - var(--t)) * 40px), 0); }
+.js.motion.ar-on .hero__pic .settle { animation: settle 1.4s var(--ease) both; }
+.hero__pic .settle { width: 100%; height: 100%; }
+@keyframes settle { from { transform: scale(1.1); } to { transform: none; } }
+
+/* one grade that moves with the day: cool and pale in the morning, warm by the fire and at the table */
+.hero img, .rooms img { filter: saturate(.7) contrast(1.04) brightness(1.04) hue-rotate(-5deg); }
+.sauna .bleed__pic img, .dinner img { filter: saturate(.92) contrast(1.06) sepia(.22); }
+
+/* ---- 2. morning: a quiet spread ---- */
+.morning { padding: clamp(90px, 17vh, 200px) var(--gut) clamp(60px, 10vh, 120px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
+.morning__text { grid-column: 2 / span 9; display: grid; gap: 28px; padding-bottom: 4vh; }
+.morning__pic { grid-column: 8 / span 5; margin-right: calc(-1 * var(--gut)); aspect-ratio: 5 / 4; overflow: hidden; }
+.morning__pic img { width: 100%; height: 116%; object-fit: cover; transform: translate3d(0, calc(var(--p) * -13%), 0); }
+
+/* ---- 3. the rooms pass sideways (kit: data-ar-track="sideways") ---- */
+.rooms__head { padding: 0 var(--gut); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 26px; }
+.rooms__row { display: grid; gap: 14px; padding: 0 var(--gut); }
+.rooms__row figure { overflow: hidden; }
+.rooms__row img { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .rooms { height: calc(100vh + var(--ar-len, 0px)); }
+.ar-on .rooms__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
+.ar-on .rooms__row { display: flex; gap: 1.6vw; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: none; }
+.ar-on .rooms__row::-webkit-scrollbar { display: none; }
+.ar-on .rooms__row { align-items: flex-end; gap: 4vw; padding-right: 10vw; }
+.ar-on .rooms__row figure { flex: none; height: 76vh; aspect-ratio: var(--r, 1.5); }
+.ar-on .rooms__row .room--s { flex: none; align-self: center; display: grid; gap: 22px; width: 24vw; }
+.ar-on .rooms__row .room--s figure { height: auto; width: 100%; }
+.ar-on .rooms__row .room--m { height: 54vh; }
+.room--s { display: grid; gap: 14px; align-content: start; }
+.rooms { padding-bottom: 0; }
+
+/* ---- 4. the walk: one line as wide as the page ---- */
+.height { padding: clamp(80px, 15vh, 180px) 0 clamp(90px, 17vh, 200px); overflow: clip; }
+.height__line { font-size: 27.5vw; white-space: nowrap; text-align: center; color: #33402f; transform: translate3d(calc((.5 - var(--p)) * 7vw), 0, 0); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .height__line { background: #33402f url(img/photo-m62197902-1200.webp) 50% 46% / cover; filter: var(--grade) brightness(.82); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+}
+.height__row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 4vh var(--gut) 0; align-items: start; }
+.height__text { grid-column: 2 / span 6; }
+.height__pic { grid-column: 7 / span 6; margin-right: calc(-1 * var(--gut)); aspect-ratio: 16 / 10; overflow: hidden; }
+.height__pic img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 100%; transform: translate3d(0, calc(var(--p) * -14%), 0); }
+
+/* ---- 5. the sauna: the picture opens from a window to the whole screen ---- */
+.bleed { position: relative; color: #fff; }
+.bleed__pic { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.bleed__pic > img { width: 100%; height: 100%; object-fit: cover; }
+.bleed__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 8 8 / .78), rgb(10 8 8 / .05) 62%); }
+.bleed__words { position: absolute; left: var(--gut); right: var(--gut); bottom: 11vh; z-index: 2; display: grid; gap: 22px; }
+.sauna__stones { position: absolute; z-index: 2; right: var(--gut); top: 12vh; width: min(24vw, 340px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.sauna__stones img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.ar-on .sauna { height: 170vh; }
+.ar-on .sauna .bleed__pin { position: sticky; top: 0; height: 100vh; overflow: clip; --e: clamp(0, var(--p) / .5, 1); --k: calc(1 - var(--e)); --t: clamp(0, (var(--p) - .46) / .2, 1); }
+.ar-on .sauna .bleed__pic { clip-path: inset(calc(var(--k) * 9vh) calc(var(--k) * 13vw) calc(var(--k) * 9vh) calc(var(--k) * 13vw)); }
+.ar-on .sauna .bleed__pic > img { transform: scale(calc(1 + var(--k) * .14)); will-change: transform; }
+.ar-on .sauna .bleed__pic::after { opacity: var(--t); }
+.ar-on .sauna .bleed__words { opacity: var(--t); transform: translate3d(0, calc((1 - var(--t)) * 40px), 0); }
+.ar-on .sauna__stones { opacity: clamp(0, (var(--p) - .58) / .16, 1); transform: translate3d(0, calc((1 - var(--p)) * 22vh), 0) scale(calc(.86 + var(--t) * .14)); }
+
+/* ---- 6. dinner at 19:00 ---- */
+.dinner .bleed__pic::after { background: linear-gradient(rgb(22 28 48 / .5), rgb(14 18 32 / .72)); }
+.dinner__hour { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; font-size: 27vw; font-variant-numeric: lining-nums; pointer-events: none; }
+.dinner .bleed__words { bottom: 9vh; grid-template-columns: 1fr auto; align-items: end; }
+.ar-on .dinner { height: 160vh; }
+.ar-on .dinner .bleed__pin { position: sticky; top: 0; height: 100vh; overflow: clip; }
+.ar-on .dinner .bleed__pic > img { transform: scale(calc(1.2 - var(--p) * .2)); will-change: transform; }
+.ar-on .dinner__hour { transform: scale(calc(.72 + var(--p) * .28)); opacity: clamp(0, .25 + var(--p) * 3, 1); will-change: transform; }
+.ar-on .dinner .bleed__words { opacity: clamp(0, (var(--p) - .45) / .2, 1); transform: translate3d(0, calc(clamp(0, 1 - (var(--p) - .45) / .2, 1) * 36px), 0); }
+
+/* ---- 7. night ---- */
+.night { color: #e9ebf2; padding: clamp(90px, 18vh, 210px) var(--gut); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
+.night__pic { grid-column: 1 / span 5; margin-left: calc(-1 * var(--gut)); aspect-ratio: 3 / 2; overflow: hidden; }
+.night__pic img { width: 100%; height: 116%; object-fit: cover; filter: saturate(.85) contrast(1.05); transform: translate3d(0, calc(var(--p) * -13%), 0); }
+.night__text { grid-column: 7 / span 6; display: grid; gap: 24px; }
+.night__text h2 { font-size: clamp(30px, 3.5vw, 62px); line-height: 1.04; max-width: 24ch; }
+
+/* ---- 8. booking: the one practical scene ---- */
+.book { color: #e9ebf2; padding: clamp(60px, 10vh, 130px) var(--gut) clamp(90px, 14vh, 170px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
+.book__text { grid-column: 1 / span 5; display: grid; gap: 34px; }
+.book__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: #b9bfd0; max-width: 30ch; }
+.book__form { grid-column: 7 / span 6; background: var(--paper); color: var(--ink); border-radius: 6px; padding: clamp(24px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+.field { display: grid; gap: 7px; }
+.field--wide { grid-column: 1 / -1; }
+.field label { font-size: 15px; color: var(--ink-soft); }
+.field :is(input, select) { height: 54px; width: 100%; padding: 0 14px; border: 1px solid #b7b5ab; border-radius: 4px; background: #fff; color: var(--ink); font: 400 17px/1 var(--text); appearance: none; -webkit-appearance: none; }
+.field select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b1d1a' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center no-repeat; }
+.field :is(input, select):focus-visible { outline: 2px solid var(--ember); outline-offset: 1px; border-color: var(--ember); }
+.book__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 6px; }
+.book__price { font-size: 16px; color: var(--ink-soft); }
+.book__price b { font: 420 26px/1 var(--display); color: var(--ink); letter-spacing: -.01em; }
+.book__done { grid-column: 1 / -1; font-size: 16px; color: var(--ink-soft); min-height: 1.5em; }
+
+/* ---- footer ---- */
+.foot { color: #e9ebf2; padding: 6vw var(--gut) 34px; overflow: clip; }
+.foot__mark { font-size: 30vw; line-height: .86; margin-left: -.05em; color: #1d2538; white-space: nowrap; }
+.foot__row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 15px; color: #9aa1b5; padding-top: 34px; }
+
+/* without script the ground cannot follow the day: the dark scenes carry their own */
+html:not(.js) :is(.night, .book, .foot) { background: var(--night); }
+html:not(.js) .sauna, html:not(.js) .dinner { background: #14100e; }
+/* the stack on a wide screen (reduced motion, no script): the rooms as a grid, the first one across */
+@media (min-width: 768px) { html:not(.ar-on) .rooms { padding-bottom: 8vh; } html:not(.ar-on) .rooms__row { grid-template-columns: 1fr 2fr; align-items: end; } html:not(.ar-on) .rooms__row > figure { aspect-ratio: 3 / 2; } html:not(.ar-on) .rooms__row > figure:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; } }
+.clock { transition: opacity .3s; } .clock[data-off] { opacity: 0; }
+
+/* ---- narrower ---- */
+@media (max-width: 1023px) {
+  .height__text { grid-column: 1 / span 5; }
+  .book__text { grid-column: 1 / -1; margin-bottom: 44px; } .book__form { grid-column: 1 / -1; }
+  .nav__links { gap: 22px; }
+}
+/* the phone is its own composition: a stack, the rooms a swipe row, each bleed one screen */
+@media (max-width: 767px) {
+  body { font-size: 17px; }
+  .nav { padding: 18px var(--gut); } .nav__links a:not(.btn) { display: none; } .nav .btn { height: 44px; padding: 0 18px; font-size: 15px; }
+  .hero__pin { padding-top: 104px; gap: 30px; }
+  .hero h1 { font-size: 13.2vw; }
+  .hero__pic { height: 62svh; }
+  .hero__in { padding: 40px 0 0; }
+  .morning { display: block; padding-top: 70px; padding-bottom: 60px; }
+  .rooms__head { display: grid; gap: 14px; }
+  .rooms__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 10px; }
+  .rooms__row::-webkit-scrollbar { display: none; }
+  .rooms__row > * { flex: none; width: 82vw; scroll-snap-align: center; }
+  .rooms__row > figure { height: 60svh; }
+  .rooms__row .room--s figure { height: 46svh; }
+  .height { padding-top: 90px; }
+  .height__line { font-size: 26vw; }
+  .height__row { display: block; }
+  .sauna__stones { width: 34vw; top: 9vh; }
+  .dinner .bleed__words { grid-template-columns: 1fr; }
+  .night { display: block; padding-block: 90px; }
+  .night__pic { margin-right: 10vw; }
+  .night__text { margin-top: 44px; }
+  .book { display: block; padding-top: 30px; }
+  .book__form { grid-template-columns: 1fr; margin-top: 44px; padding: 22px; }
+  .foot__row { display: grid; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn > span, .link { transition: none; }
+}

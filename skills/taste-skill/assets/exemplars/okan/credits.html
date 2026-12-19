@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okan, architecture studio in Rotterdam: photograph credits</title>
+<meta name="description" content="The photographers, licences and source pages of the photographs on the Okan, architecture studio in Rotterdam website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23111210%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%274%27 fill=%27none%27 stroke=%27%23eeede8%27 stroke-width=%272.4%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="own.css">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<main id="main">
+  <p><a class="link" href="index.html">Okan, architecture studio in Rotterdam</a></p>
+  <section class="credits-list" id="credits" aria-labelledby="credits-h">
+    <h1 id="credits-h">Photograph credits</h1>
+    <ul>
+      <li>Carl Nenzen Loven on Unsplash</li>
+      <li>David Di Veroli on Unsplash</li>
+      <li>Roman Kraft on Unsplash</li>
+      <li>Sérgio Rola on Unsplash</li>
+      <li>Rodion Kutsaev on Unsplash</li>
+      <li>Julien Moreau on Unsplash</li>
+      <li>Todd Quackenbush on Unsplash</li>
+      <li>Liam Andrew on Unsplash</li>
+      <li>Len  dela Cruz on Unsplash</li>
+      <li>Sérgio Rola on Unsplash</li>
+      <li>Michael Browning, CC0 1.0, via Wikimedia Commons</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__mark display" aria-hidden="true">Okan</p>
+  <div class="foot__row">
+    <p>Okan, architecture studio, Rotterdam</p>
+    <p><a class="link" href="mailto:studio@okan.example">Write to the studio</a></p>
+    <p><a class="credits link" href="credits.html">Photographs via Unsplash and Wikimedia Commons</a></p>
+  </div>
+</footer>
+
+<script src="../../architecture/architecture.js" defer></script>
+<script id="own-motion">
+/* Okan's own motion, beside the kit's architecture.js (html.ar-on, the sideways rows, the smooth wheel).
+   --p on [data-scrub]: "cover" 0 to 1 while a section crosses the screen,
+   "leave" 0 to 1 while the section after it slides over a held one. One read per frame, then custom properties only.
+   The index: the row nearest the middle of the screen is on, or the row under the pointer; its picture shows, and on
+   a fine pointer the picture follows the pointer with a lag. */
+(() => {
+  const d = document.documentElement;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const scrubs = [...document.querySelectorAll('[data-scrub]')].map((el) => ({ el, kind: el.getAttribute('data-scrub'), cur: -1, want: 0 }));
+  const index = document.querySelector('[data-index]');
+  const rows = index ? [...index.querySelectorAll('[data-row]')] : [];
+  const pic = index && index.querySelector('[data-index-pic]');
+  const pics = pic ? [...pic.querySelectorAll('[data-pic]')] : [];
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let raf = 0, at = 0, hover = -1, px = 0, py = 0, tx = 0, ty = 0, cx = 0, cy = 0, inside = false;
+
+  const setRow = (i) => {
+    if (i === at) return; at = i;
+    rows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    pics.forEach((p, k) => p.classList.toggle('is-on', k === i));
+  };
+
+  function frame() {
+    raf = 0;
+    const vh = innerHeight, on = d.classList.contains('ar-on');
+    for (const s of scrubs) {
+      const r = s.kind === 'leave' ? s.el.nextElementSibling.getBoundingClientRect() : s.el.getBoundingClientRect();
+      s.want = !on ? 0 : s.kind === 'pin' ? clamp(-r.top / Math.max(1, r.height - vh)) : s.kind === 'leave' ? clamp(1 - r.top / vh) : clamp((vh - r.top) / (vh + r.height));
+    }
+    let near = at, rest = null;
+    if (rows.length) {
+      const ir = index.getBoundingClientRect();
+      if (ir.bottom > 0 && ir.top < vh) {
+        const mid = pic && !on ? pic.getBoundingClientRect().bottom + 60 : vh / 2; let best = Infinity;
+        rows.forEach((r, k) => { const q = r.getBoundingClientRect(); const dist = Math.abs(q.top + q.height / 2 - mid); if (dist < best) { best = dist; near = k; } });
+        if (pic && on && fine.matches) { const q = pic.getBoundingClientRect(); rest = [q.left - cx + q.width / 2, q.top - cy + q.height / 2]; }
+      }
+    }
+    let moving = false;
+    for (const s of scrubs) {
+      const next = s.cur < 0 ? s.want : s.cur + (s.want - s.cur) * .22;
+      const v = Math.abs(next - s.want) < .0006 ? s.want : next;
+      if (v !== s.cur) { s.cur = v; s.el.style.setProperty('--p', v.toFixed(4)); if (v !== s.want) moving = true; }
+    }
+    if (rows.length) setRow(hover >= 0 ? hover : near);
+    if (pic) {
+      if (rest && inside) { tx = px - rest[0] + 30; ty = py - rest[1]; tx = Math.min(tx, 0); } else { tx = 0; ty = 0; }
+      const nx = cx + (tx - cx) * .14, ny = cy + (ty - cy) * .14;
+      if (Math.abs(nx - cx) > .1 || Math.abs(ny - cy) > .1) { cx = nx; cy = ny; pic.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)'; moving = true; }
+    }
+    if (moving) ask();
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', () => { hover = -1; ask(); }, { passive: true });
+  addEventListener('resize', ask); addEventListener('load', ask);
+  new MutationObserver(ask).observe(d, { attributes: true, attributeFilter: ['class'] });
+  if (index) {
+    const list = index.querySelector('.index__list');
+    list.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; inside = true; px = e.clientX; py = e.clientY; const r = e.target.closest('[data-row]'); if (r) hover = +r.getAttribute('data-row'); ask(); });
+    list.addEventListener('pointerleave', () => { inside = false; hover = -1; ask(); });
+    list.addEventListener('focusin', (e) => { const r = e.target.closest('[data-row]'); if (r) { hover = +r.getAttribute('data-row'); ask(); } });
+  }
+  ask();
+
+  const rise = [...document.querySelectorAll('[data-rise]')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+    rise.forEach((el) => io.observe(el));
+  } else rise.forEach((el) => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>

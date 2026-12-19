@@ -3,8 +3,13 @@
   "name": "Line engraving",
   "family": "dither",
   "look": "Fine parallel lines that swell in the shadows and bend over rolling hills or around a big sphere, like the engraving on a banknote.",
+  "kinds": ["gaming"],
   "bestOn": ["hero", "card", "band"],
   "motion": "still",
   "cost": "low",
-  "palettes": ["light", "dark", "colour"]
+  "palettes": ["light", "dark", "colour"],
+  "tones": ["editorial", "product", "tech"],
+  "intensity": "quiet",
+  "webgl": 1,
+  "treatment": true
 }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-wordless-full-bleed-parallax-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-wordless-full-bleed-parallax-photo: one photograph edge to edge, a little taller than the screen, no words but a
+   small place chip in the corner; the picture moves more slowly than the page inside its frame (data-scroll="parallax") */
+main > section[data-pattern="sec-wordless-full-bleed-parallax-photo"] { padding: 0; }
+[data-pattern="sec-wordless-full-bleed-parallax-photo"] {
+  & .pic { position: relative; height: min(calc(var(--vh100, 100svh) * 1.2), 1240px); --depth: 160px; }
+  & .chip { position: absolute; left: var(--gut); bottom: 32px; z-index: 1; padding: 8px 14px; border-radius: 999px; background: color-mix(in oklab, var(--bg) 88%, transparent); color: var(--ink); font-size: var(--t-small); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-wordless-full-bleed-parallax-photo"] .pic { height: calc(var(--vh100, 100svh) * .8); --depth: 80px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-wordless-full-bleed-parallax-photo" class="brand-place ground-base">
+  <div class="pic" data-scroll="parallax">
+    <img src="../moments/_demo/photo-702-tall.jpg" alt="A steep green mountainside falling to a white sand bay with turquoise surf" loading="lazy">
+    <p class="chip" data-reveal="up">Sandvik bay, 20 minutes on foot</p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

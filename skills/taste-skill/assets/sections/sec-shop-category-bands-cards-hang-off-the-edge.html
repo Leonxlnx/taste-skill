@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-category-bands-cards-hang-off-the-edge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-category-bands-cards-hang-off-the-edge: the shop by category. Each category gets a band in its own flat
+   colour (the accent, the inverse) that carries only its name in the display face and the link to all of it; a row of
+   three product cards, as wide as the band, starts inside it and hangs 140px past its lower edge onto the page, so the goods read as
+   set down on the colour. A card is a paper card: a square photograph, the name with its price, one line. Bands 64px
+   apart. On a phone the cards turn into three short rows (a square thumbnail, the name, the price) and the last
+   one hangs off the band. */
+[data-pattern="sec-shop-category-bands-cards-hang-off-the-edge"] {
+  --hang: 140px;
+  & .bands { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); margin-top: var(--head-gap); }
+  & .band { position: relative; padding: var(--s-7) 0 0; background: none; }
+  & .band::before { content: ""; position: absolute; inset: 0 0 var(--hang); border-radius: var(--r-lg); background: var(--bg); }
+  & .b-accent { --bg: var(--p-accent); --ink: var(--p-accent-ink); --muted: var(--p-accent-ink); color: var(--ink); }
+  & .band-head { position: relative; padding-inline: var(--s-7); display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); margin-bottom: var(--s-7); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 1.7vw + 19px, 44px); line-height: 1; }
+  & .b-accent .link:focus-visible { outline: 4px solid var(--p-ink) !important; outline-offset: 0; background: var(--p-ink); color: var(--p-bg); }
+  & .band .link { color: var(--ink); }
+  & .goods { position: relative; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; padding: 0; }
+  & article { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--p-surface); color: var(--p-ink); border-radius: var(--r-md); overflow: clip; }
+  & figure.pic { margin: 0; aspect-ratio: 1; overflow: clip; border-radius: 0; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .body { display: grid; gap: var(--s-1); padding: var(--s-4) var(--s-5) var(--s-5); }
+  & .name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+  & h4 { font-family: var(--font-text); font-size: var(--t-h3); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  & h4 a { color: inherit; text-decoration: none; }
+  & h4 a::after { content: ""; position: absolute; inset: 0; }
+  & article:hover h4 a, & h4 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .price { font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .what { color: var(--p-muted); font-size: var(--t-small); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-shop-category-bands-cards-hang-off-the-edge"] { --hang: 110px; }
+  [data-pattern="sec-shop-category-bands-cards-hang-off-the-edge"] .band { padding-top: var(--s-6); }
+  [data-pattern="sec-shop-category-bands-cards-hang-off-the-edge"] .band-head { padding-inline: var(--s-5); margin-bottom: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-category-bands-cards-hang-off-the-edge"] {
+    --hang: 64px;
+    & .bands { gap: var(--s-7); }
+    & .band { padding-top: var(--s-5); }
+    & .band-head { padding-inline: var(--s-4); margin-bottom: var(--s-5); align-items: center; }
+    & .goods { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+    & article { display: grid; grid-template-columns: 112px minmax(0, 1fr); height: auto; }
+    & .body { align-content: center; padding: var(--s-3) var(--s-4); }
+    & h4 { font-size: var(--t-body); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-category-bands-cards-hang-off-the-edge" class="brand-product ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">Baked this morning</h2>
+  <div class="bands">
+    <div class="band b-accent" data-reveal="up">
+      <div class="band-head">
+        <h3>Bread</h3>
+        <a class="link" href="#bread">All 9 loaves</a>
+      </div>
+      <ul class="goods">
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61664165-1200.webp" srcset="../photos/img/m61664165-1200.webp 1200w, ../photos/img/m61664165-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="A scored sourdough loaf on a wooden board from above" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#country">Country sourdough</a></h4><span class="price">€7.50</span></div>
+            <p class="what">900 g, wheat and rye</p>
+          </div>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61664789-1200.webp" srcset="../photos/img/m61664789-1200.webp 1200w, ../photos/img/m61664789-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="Halved rye loaves on a floured board from above" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#rye">Dark rye</a></h4><span class="price">€6.80</span></div>
+            <p class="what">750 g, baked in the tin</p>
+          </div>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61660584-1200.webp" srcset="../photos/img/m61660584-1200.webp 1200w, ../photos/img/m61660584-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="A white loaf on baking paper with butter behind" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#white">Milk loaf</a></h4><span class="price">€5.20</span></div>
+            <p class="what">600 g, soft crust</p>
+          </div>
+        </article></li>
+      </ul>
+    </div>
+    <div class="band ground-inverse" data-reveal="up">
+      <div class="band-head">
+        <h3>Pastry</h3>
+        <a class="link" href="#pastry">All 12 pastries</a>
+      </div>
+      <ul class="goods">
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m64480682-1200.webp" srcset="../photos/img/m64480682-1200.webp 1200w, ../photos/img/m64480682-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="Cinnamon buns piled on a plate on a wooden table" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#buns">Cinnamon bun</a></h4><span class="price">€3.40</span></div>
+            <p class="what">Cardamom dough, pearl sugar</p>
+          </div>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m61663184-1200.webp" srcset="../photos/img/m61663184-1200.webp 1200w, ../photos/img/m61663184-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="Rows of pains au chocolat on bakery trays" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#pain">Pain au chocolat</a></h4><span class="price">€3.10</span></div>
+            <p class="what">Two bars, 27 layers</p>
+          </div>
+        </article></li>
+        <li><article>
+          <figure class="pic m-zoom"><img src="../photos/img/m106905779-1200.webp" srcset="../photos/img/m106905779-1200.webp 1200w, ../photos/img/m106905779-1800.webp 1800w" sizes="(max-width: 639px) 45vw, 40vw" alt="Custard tarts cooling on a wire rack" loading="lazy"></figure>
+          <div class="body">
+            <div class="name"><h4><a href="#tart">Custard tart</a></h4><span class="price">€2.80</span></div>
+            <p class="what">Baked hot, eaten warm</p>
+          </div>
+        </article></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

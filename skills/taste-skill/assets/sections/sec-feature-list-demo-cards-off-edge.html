@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-demo-cards-off-edge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-demo-cards-off-edge: features a visitor can try. The heading and one line sit at the left margin with
+   two round arrows on the right of that row; under them one row of five cards starts at the margin and runs past the
+   right edge of the screen. Each card is a small working control of the product (a switch, a segmented choice, a
+   checklist that counts itself), all CSS (:has and counters, no script of its own), with its name and one line under
+   the card. On a desktop with motion the row is pinned and the page scroll carries it sideways (data-scroll="pan");
+   elsewhere it scrolls by touch with snap, one card and a peek on a phone. Cards answer hover by lifting 4px. */
+main > section[data-pattern="sec-feature-list-demo-cards-off-edge"] { padding-block: 0; }
+[data-pattern="sec-feature-list-demo-cards-off-edge"] {
+  --card-w: clamp(280px, 26vw, 352px);
+  & [data-pan-stage] { padding-block: var(--padt) var(--padb); }
+  & .m-pan-on [data-pan-stage] { padding-block: 64px; }
+  & .wrap { position: relative; z-index: 1; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .arrows { display: flex; gap: var(--s-3); }
+  & .arrows button { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: inherit; cursor: pointer; display: grid; place-items: center; transition: background-color var(--m-out) var(--m-ease); }
+  & .arrows button:hover { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
+  & .arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  & [data-pan-track] { gap: var(--s-5); padding-inline: max(var(--gut), (100vw - var(--container)) / 2); scroll-padding-inline: max(var(--gut), (100vw - var(--container)) / 2); margin: 0; list-style: none; }
+  & .demo { width: var(--card-w); display: grid; gap: var(--s-5); align-content: start; }
+  & .dcard { display: grid; align-content: center; gap: var(--s-3); aspect-ratio: 10 / 11; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface);
+    font-size: 14px; font-variant-numeric: tabular-nums; transition: translate var(--m-out) var(--m-ease); }
+  & .dcard:hover { translate: 0 -4px; }
+  & .demo h3 { font-size: var(--t-card); font-weight: 500; }
+  & .demo > div > p { margin-top: var(--s-2); color: var(--muted); max-width: 30ch; }
+  & .dui { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-md); background: var(--bg); }
+  & .dui .row { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); min-height: 32px; }
+  & .dui .dim { color: var(--muted); }
+  /* the switch */
+  & .switch { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--bg); cursor: pointer; font-weight: 500; }
+  & .switch input { appearance: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: 99px; background: color-mix(in oklab, var(--ink) 22%, var(--bg)); cursor: pointer; transition: background-color var(--m-state) var(--m-ease); }
+  & .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); transition: translate var(--m-state) var(--m-ease); }
+  & .switch input:checked { background: var(--accent); }
+  & .switch input:checked::after { translate: 16px 0; }
+  & .tag { padding: 2px 10px; border-radius: 99px; font-size: 13px; background: color-mix(in oklab, var(--ink) 10%, var(--bg)); color: var(--muted); }
+  & .tag.on { display: none; background: color-mix(in oklab, var(--accent) 20%, var(--bg)); color: var(--ink); }
+  & .dcard:has(.switch input:checked) .tag.off { display: none; }
+  & .dcard:has(.switch input:checked) .tag.on { display: inline-block; }
+  /* segmented choices */
+  & .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: var(--r-md); background: var(--bg); }
+  & .seg label { position: relative; display: grid; place-items: center; min-height: 40px; border-radius: calc(var(--r-md) - 4px); cursor: pointer; color: var(--muted); font-weight: 500; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .seg label:hover { color: var(--ink); }
+  & .seg input, & .days input { appearance: none; position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; border-radius: inherit; background: none; cursor: pointer; }
+  & .seg label:has(input:checked) { background: var(--surface); color: var(--ink); }
+  & .seg input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .show > * { display: none; }
+  & .dcard:has([value="a"]:checked) .show > .v1, & .dcard:has([value="b"]:checked) .show > .v2, & .dcard:has([value="c"]:checked) .show > .v3,
+    & .dcard:has([value="d"]:checked) .show > .v4, & .dcard:has([value="e"]:checked) .show > .v5 { display: block; }
+  & .note { padding-inline: var(--s-1); }
+  & .big { font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
+  /* the checklist that counts */
+  & .people { counter-reset: picked; }
+  & .people label { display: flex; align-items: center; gap: var(--s-3); min-height: 40px; cursor: pointer; }
+  & .people input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  & .people input:checked { counter-increment: picked; }
+  & .count::before { content: counter(picked); font-weight: 500; }
+  & .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-2); }
+  & .days label { position: relative; display: grid; place-items: center; height: 44px; border-radius: var(--r-sm); background: var(--bg); cursor: pointer; font-weight: 500; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .days label:has(input:checked) { background: var(--accent); color: var(--accent-ink); }
+  & .days input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--bg); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-demo-cards-off-edge"] {
+    --card-w: 80vw;
+    & .arrows { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-demo-cards-off-edge" class="brand-sw ground-inverse">
+  <div data-scroll="pan">
+    <div data-pan-stage>
+      <div class="wrap"><div class="head">
+        <div>
+          <h2 data-reveal="lines">Try the close before you buy</h2>
+          <p data-reveal="up">Five small parts of Ledgerline. Each one works.</p>
+        </div>
+        <div class="arrows"><button type="button" data-pan-prev aria-label="Previous card"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-pan-next aria-label="Next card"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
+      </div></div>
+      <ul data-pan-track data-reveal="stagger">
+        <li class="demo">
+          <div class="dcard">
+            <label class="switch"><span>Match bank lines</span><input type="checkbox" checked></label>
+            <div class="dui"><p class="row"><span>Nordbank 4471</span><span class="tag off">Open</span><span class="tag on">Matched</span></p><p class="row"><span>Card 0912</span><span class="tag off">Open</span><span class="tag on">Matched</span></p><p class="row"><span>Nordbank 4475</span><span class="tag off">Open</span><span class="tag on">Matched</span></p></div>
+          </div>
+          <div><h3>Matching</h3><p>Lines meet their invoices as they arrive.</p></div>
+        </li>
+        <li class="demo">
+          <div class="dcard">
+            <div class="seg" role="radiogroup" aria-label="Approval limit"><label><input type="radio" name="limit" value="a">&euro;500</label><label><input type="radio" name="limit" value="b" checked>&euro;2,000</label><label><input type="radio" name="limit" value="c">&euro;10,000</label></div>
+            <div class="dui show"><p class="v1">Ana approves bills up to &euro;500. Above that, Mira signs.</p><p class="v2">Ana approves bills up to &euro;2,000. Above that, Mira signs.</p><p class="v3">Ana approves bills up to &euro;10,000. Above that, Mira signs.</p></div>
+          </div>
+          <div><h3>Approval limits</h3><p>One rule per person, set in a click.</p></div>
+        </li>
+        <li class="demo">
+          <div class="dcard">
+            <div class="seg" role="radiogroup" aria-label="Report currency"><label><input type="radio" name="cur" value="a" checked>EUR</label><label><input type="radio" name="cur" value="b">USD</label><label><input type="radio" name="cur" value="c">GBP</label></div>
+            <div class="dui"><p class="dim">Net result, March</p><div class="show big"><p class="v1">&euro;184,320.57</p><p class="v2">$199,067.22</p><p class="v3">&pound;157,594.09</p></div><p class="dim">Rates of 31 March, 17:00</p></div>
+          </div>
+          <div><h3>Group currency</h3><p>Every entity reports in yours.</p></div>
+        </li>
+        <li class="demo">
+          <div class="dcard">
+            <div class="dui people"><label><input type="checkbox" checked>Ana Lindqvist</label><label><input type="checkbox" checked>Jonas Brandt</label><label><input type="checkbox">Mira Kovac</label></div>
+            <p class="row note"><span><span class="count"></span> people get a reminder on day 3</span></p>
+          </div>
+          <div><h3>Reminders</h3><p>Who still owes a task hears about it once.</p></div>
+        </li>
+        <li class="demo">
+          <div class="dcard">
+            <p class="dim note">February locks on working day</p>
+            <div class="days" role="radiogroup" aria-label="Working day the books lock"><label><input type="radio" name="day" value="a">2</label><label><input type="radio" name="day" value="b">3</label><label><input type="radio" name="day" value="c" checked>4</label><label><input type="radio" name="day" value="d">5</label><label><input type="radio" name="day" value="e">6</label></div>
+            <div class="dui"><p class="row"><span>Books lock</span><span class="show"><span class="v1">Tue 3 Mar</span><span class="v2">Wed 4 Mar</span><span class="v3">Thu 5 Mar</span><span class="v4">Fri 6 Mar</span><span class="v5">Mon 9 Mar</span></span></p></div>
+          </div>
+          <div><h3>Close calendar</h3><p>Pick the day, and the tasks plan back from it.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

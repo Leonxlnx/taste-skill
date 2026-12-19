@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-curve="out" data-heading-reveal="fade" data-ar-smooth>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loglot: logs from every service, 50 GB free each month · move demo</title>
+<meta name="description" content="Demo of the converter move piece in its UI form on a software page: 50 GB of logs counted out in days of the reader&#39;s own volume, a block a day, a slider for their gigabytes a day.">
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../../motion/motion.css">
+<link rel="stylesheet" href="../../layout/layout.css">
+<link rel="stylesheet" href="../../architecture/architecture.css">
+<link rel="stylesheet" href="../moves.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --p-bg: #f6f5f2; --p-surface: #e8e6e0; --p-ink: #181714; --p-muted: #514e47; --p-accent: #1f6f5c; --p-accent-ink: #ffffff; --p-action: #181714; --p-action-ink: #f6f5f2;
+          --font-display: "Inter Tight", system-ui, sans-serif; --font-text: "Inter Tight", system-ui, sans-serif; --font-mono: ui-monospace, "SF Mono", Consolas, monospace; --display-weight: 400; --display-tracking: -0.02em; }
+  /* the hero's window: the product's own list in HTML */
+  .dm-win { display: grid; align-content: start; background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); gap: var(--s-4); font-variant-numeric: tabular-nums; }
+  .dm-win__bar { display: flex; justify-content: space-between; gap: var(--s-4); }
+  .dm-win__bar span { color: var(--muted); }
+  .dm-win table { border-collapse: collapse; width: 100%; text-align: left; }
+  .dm-win th, .dm-win td { padding: var(--s-3) var(--s-2); }
+  .dm-win thead th { color: var(--muted); font-weight: 400; }
+  .dm-win tbody tr + tr { border-top: 1px solid var(--line); }
+  .dm-win td:last-child, .dm-win th:last-child { text-align: right; }
+  .dm-code { align-self: stretch; align-content: start; }
+  .dm-code pre { margin: 0; padding: var(--s-5); background: var(--bg); border-radius: var(--r-md); font: 15px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Loglot</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#volume">Your volume</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Search</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#start">Start free</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split hero--peek" data-work-window data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h">Every log, one search</h1>
+        <p class="hero__lead">Logs from every service in one place, searched in under a second. 50 GB free each month.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start">Start free</a><a class="btn btn--secondary" href="#volume">Count your logs</a></div>
+      </div>
+      <div class="hero__media" data-ui><div class="app-frame ui dm-win" role="img" aria-label="Loglot&#39;s list of the services sending logs, with each service&#39;s volume today">
+        <div class="dm-win__bar"><strong>shop · today</strong><span>Volume by service</span></div>
+        <table>
+          <thead><tr><th>Service</th><th>Lines</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr><td>checkout</td><td>4.1 M</td><td>0.9 GB</td></tr>
+            <tr><td>search</td><td>2.8 M</td><td>0.6 GB</td></tr>
+            <tr><td>cart</td><td>1.9 M</td><td>0.3 GB</td></tr>
+            <tr><td>auth</td><td>0.7 M</td><td>0.2 GB</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div></div>
+  </section>
+
+  <section class="mv" id="volume" data-own="converter" data-mv="converter" data-mv-form="ui" data-mv-figure="50" data-mv-per="1" data-ar-track aria-labelledby="volume-h">
+    <div class="mv__stage">
+      <div class="wrap mv__grid">
+        <div class="mv__head"><h2 id="volume-h">How long is 50 GB?</h2></div>
+        <div class="mv__view mv-conv">
+          <div class="mv__win" data-ui>
+            <div class="mv__win-top"><strong>Free volume</strong><span>Each month</span></div>
+            <p class="mv__read" data-readout>
+              <span><span class="mv__big" data-mv-out="count" data-final="50">50</span><span class="mv__unit"> GB</span></span>
+              <span><span class="mv__big" data-mv-out="years" data-final="25">25</span><span class="mv__unit" data-mv-out="unit" data-one=" day of your logs" data-many=" days of your logs"> days of your logs</span></span>
+            </p>
+            <div class="mv-conv__scale" style="--n: 7" data-mv-cols="7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <label class="mv-conv__set"><span>Your logs</span><input type="range" min="1" max="10" step="1" value="2" data-mv-rate><output><span data-mv-out="rate" data-final="2">2</span> GB a day</output></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mv__beats">
+      <article class="mv__beat" data-ar-step="0" data-mv-p="0"><div class="mv__card"><h3>50 GB free each month</h3><p>Logs from any service, kept and searchable.</p></div></article>
+      <article class="mv__beat" data-ar-step="1" data-mv-p="1"><div class="mv__card"><h3>25 days of your logs</h3><p>At 2 GB a day, a small team&#39;s volume.</p></div></article>
+      <article class="mv__beat" data-ar-step="2" data-mv-p="1"><div class="mv__card"><h3>Set your own volume</h3><p>Move the slider; the days follow.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="more-h" data-reveal="heading">What a search finds</h2><p>Every line of every service, in under a second.</p></div>
+        <ul class="rows" data-reveal="stagger">
+          <li><span class="rows__name">Retention<small>Free plan, searchable</small></span><span class="rows__value">30 days</span></li>
+          <li><span class="rows__name">Sources<small>Docker, systemd, any HTTP client</small></span><span class="rows__value">all</span></li>
+          <li><span class="rows__name">Price<small>After the free 50 GB</small></span><span class="rows__value">€0.40 a GB</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 app-frame ui dm-win dm-code" data-ui data-reveal="up">
+        <div class="dm-win__bar"><strong>docker-compose.yml</strong><span>The one line of setup</span></div>
+        <pre><code>logging:
+  driver: loglot</code></pre>
+        <p>The first lines show in a minute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" data-family="closing-action" id="start" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head"><h2 id="close-h">Send your first log today</h2><p>50 GB free each month, no card.</p></div>
+        <a class="btn btn--primary btn--xl" href="mailto:start@loglot.example">Start free</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Loglot</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#volume">Your volume</a></li><li><a href="#more">Search</a></li><li><a href="#start">Start free</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Company</h4><ul><li>Leipzig</li><li><a href="mailto:hello@loglot.example">Write to us</a></li><li><a href="#top">Status</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Loglot · demo of the move piece converter in its UI form</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../../system.js"></script>
+<script type="module" src="../../motion/motion.js"></script>
+<script type="module" src="../../layout/layout.js"></script>
+<script defer src="../../architecture/architecture.js"></script>
+<script defer src="../moves.js"></script>
+</body>
+</html>

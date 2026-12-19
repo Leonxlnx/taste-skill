@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-ready="true">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lantern Sound</title>
+    <meta name="description" content="A small fishing game about learning an island by its tides.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" aria-hidden="true" focusable="false" class="defs">
+      <defs>
+        <!-- Parts, each drawn once in its own coordinates (origin at its foot). Light from the upper left: lit, base, dark. -->
+        <g id="pine">
+          <path fill="var(--rock-d)" d="M-2 0V-14H2V0Z"/>
+          <path fill="var(--pine)" d="M0-47L9-26H6L13-10H-12L-6-25H-9Z"/>
+          <path fill="var(--pine-l)" d="M0-47L-9-25H-6L-12-10H-4L-1-25H-3Z"/>
+        </g>
+        <g id="hut">
+          <path fill="var(--rock-d)" opacity=".35" d="M24 0H56L48 4H2Z"/>
+          <path fill="var(--wall-l)" d="M0 0V-15L12-25L24-15V0Z"/>
+          <path fill="var(--wall-d)" d="M24-14H43V0H24Z"/>
+          <path fill="var(--red)" d="M-3-14L11-27H32L46-14H22L11-22L3-14Z"/>
+          <path fill="var(--red-l)" d="M11-27H32L34-25H12Z"/><path fill="var(--red-d)" d="M22-14H46L44-12H23Z"/>
+          <path fill="var(--rock-d)" d="M8 0V-9H14V0Z"/><path fill="var(--lamp)" d="M30-9H36V-4H30Z"/>
+        </g>
+        <g id="light">
+          <path fill="var(--rock-d)" opacity=".35" d="M15 0H74L64 5H0Z"/>
+          <path fill="var(--wall)" d="M-14 0L-8-65H8L15 0Z"/>
+          <path fill="var(--wall-l)" d="M-14 0L-8-65H-3L-7 0Z"/><path fill="var(--wall-d)" d="M8 0L4-65H8L15 0Z"/>
+          <path fill="var(--red)" d="M-11-42H10L12-25H-12Z"/><path fill="var(--red-l)" d="M-11-42H-4.500L-6-25H-12Z"/><path fill="var(--red-d)" d="M5.500-42H10L12-25H6.500Z"/>
+          <path fill="var(--rock-d)" d="M-13-63H13V-68H-13ZM-4 0V-12H2V0ZM-2-55H2V-48H-2Z"/><path fill="var(--rock-l)" d="M-13-68H13V-66.500H-13Z"/>
+          <circle r="15" cy="-76" fill="var(--lamp)" style="opacity:calc(.22 + var(--beam,0) * .9)"/>
+          <path fill="var(--lamp)" d="M-8-84H8V-68H-8Z"/><path fill="#fff" opacity=".7" d="M-2-82H2V-70H-2Z"/>
+          <path fill="var(--rock-d)" d="M-10-86H10V-82H-10ZM-9-82H-6V-68H-9ZM6-82H9V-68H6Z"/>
+          <path fill="var(--red)" d="M-10-86L0-94L11-86Z"/><path fill="var(--red-d)" d="M0-94L11-86H2Z"/>
+          <!-- after dark the lantern throws its beam down the channel, onto the water where the skiff lies -->
+          <path fill="var(--lamp)" opacity="var(--beam,0)" d="M-8-80L-216 46L-236 92L-8-72Z"/>
+        </g>
+        <g id="skiff">
+          <path fill="var(--rock-d)" d="M-49-9L-30-2H36L53-15L39 5Q-14 17-40 1Z"/>
+          <path fill="var(--wall-d)" d="M-46-6L-27 0H36L47-10L37-4H-27Z"/>
+          <path fill="var(--wall-l)" d="M-48-10L-27-6H32L53-15L37-4H-27Z"/>
+          <path fill="var(--rock)" d="M-27-6H32L30-4H-25Z"/>
+          <path fill="var(--red)" d="M-15-6L-13-22Q-8-28-2-23L5-14L15-15L16-11L2-9L-5-13L-4-6Z"/><path fill="var(--red-d)" d="M-8-6L-7-24Q-4-25-2-23L5-14L2-9L-5-13L-4-6Z"/>
+          <circle fill="var(--wall-l)" cx="-7" cy="-29" r="5"/><path fill="var(--wall-d)" d="M-6-34A5 5 0 0 1 -6-24A7 7 0 0 0 -6-34Z"/>
+          <path fill="var(--rock-d)" d="M-16-30L-13-34L-9-37L-3-35L-1-30Z"/>
+          <path fill="none" stroke="var(--rock-d)" stroke-width="2" stroke-linecap="round" d="M10-13Q42-50 65-36"/>
+          <path fill="none" stroke="var(--rock-d)" stroke-width=".7" d="M65-36Q72-10 72 5"/>
+          <path fill="var(--red)" d="M69 4H75L73 11H71Z"/><path fill="var(--wall-l)" d="M69 4H75L74.500 6H69.500Z"/>
+        </g>
+        <linearGradient id="so-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top)"/><stop offset=".75" style="stop-color:var(--sky)"/></linearGradient>
+        <linearGradient id="so-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea-l)"/><stop offset=".3" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea-d)"/></linearGradient>
+        <linearGradient id="so-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--haze);stop-opacity:0"/><stop offset="1" style="stop-color:var(--haze);stop-opacity:.7"/></linearGradient>
+        <radialGradient id="so-halo"><stop offset="0" style="stop-color:var(--sun);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/></radialGradient>
+        <g id="sound">
+          <!-- 1. sky, sun with a halo; after dark a moon and stars -->
+          <rect width="800" height="400" fill="url(#so-sky)"/>
+          <circle cx="150" cy="96" r="96" fill="url(#so-halo)" style="opacity:calc(1 - var(--after-dark,0) * .65)"/><circle cx="150" cy="96" r="27" fill="var(--sun)"/>
+          <g opacity="var(--after-dark,0)">
+            <circle cx="162" cy="86" r="26" fill="var(--sky-top)"/>
+            <path d="M56 45h3v3h-3zM305 63h2v2h-2zM390 30h3v3h-3zM489 80h2v2h-2zM541 45h2v2h-2zM600 99h3v2h-3zM252 118h2v2h-2zM738 60h2v2h-2z" fill="var(--lamp)"/>
+          </g>
+          <!-- 2. far hills, paler toward the horizon (haze over their feet) -->
+          <path fill="var(--far)" d="M0 157C34 152 61 127 86 130L112 136Q148 123 176 111Q194 105 218 120L235 127Q281 131 308 122Q337 125 373 149L394 154Q431 149 458 132L498 138Q530 122 562 107Q581 100 601 118L638 137L676 124Q701 120 740 142L800 149V201H0Z"/>
+          <rect y="118" width="800" height="60" fill="url(#so-haze)"/>
+          <!-- 3. the sea: light at the horizon, deep toward us; the sun's path on it -->
+          <rect y="176" width="800" height="224" fill="url(#so-sea)"/><rect y="176" width="800" height="2" fill="var(--haze)" opacity=".7"/>
+          <g fill="var(--sun)" opacity=".6"><path d="M138 184h24v2h-24zM130 191h40v2h-40zM142 199h30v2h-30zM122 208h46v2.500h-46zM136 218h44v2.500h-44zM116 230h52v3h-52zM138 243h50v3h-50zM108 258h46v3h-46zM140 274h40v3.500h-40z"/></g>
+          <path fill="var(--mid)" d="M0 180V151L33 154L67 145L125 158L156 169L213 173L228 180L158 184L108 190L26 193Z"/>
+          <path fill="none" stroke="var(--mid-l)" stroke-width="2" d="M0 152L33 155L67 146L125 159L156 170L213 174"/>
+          <!-- 4. the island: larger than the frame on the right. Rock in three tones, grass on top, a path up to the light. -->
+          <g opacity=".3" fill="var(--rock-d)"><path d="M404 268L470 284L560 290L650 296L740 292L800 286V336L748 326L660 340L604 322L520 328L466 306Z"/></g>
+          <g fill="var(--wall)" opacity=".3"><path d="M671 298h22l-1 16h-20zM673 320h18l-1 14h-16zM675 340h14l-1 12h-12z"/></g>
+          <path fill="var(--rock)" d="M398 262L430 240L470 232L520 214L600 206L690 204L760 196L800 190V280L740 286L650 290L560 284L470 278Z"/>
+          <path fill="var(--rock-l)" d="M398 262L430 240L470 232L452 264ZM500 250L520 228L566 224L546 262ZM610 262L632 236L668 232L650 268Z"/>
+          <path fill="var(--rock-d)" d="M470 278L500 250L546 262L572 246L610 262L650 268L668 252L712 262L742 244L800 252V280L740 286L650 290L560 284Z"/>
+          <path fill="var(--grass)" d="M430 240L470 226L530 206L600 190L680 182L760 172L800 166V214L760 222L690 226L600 230L520 240L470 248Z"/>
+          <path fill="var(--grass-l)" d="M430 240L470 226L530 206L600 190L652 184L566 208L500 228Z"/>
+          <path fill="var(--grass-d)" d="M470 248L520 240L600 230L690 226L760 222L800 214V223L760 231L690 236L600 242L520 252Z"/>
+          <path fill="var(--wall)" d="M462 250Q522 232 562 222T668 190L678 193Q612 214 584 228T476 256Z"/>
+          <path fill="var(--rock-d)" d="M436 254L480 247L482 252L440 260ZM440 256h3v10h-3zM472 252h3v10h-3z"/>
+          <use href="#pine" transform="translate(514 226) scale(1.1)"/><use href="#pine" transform="translate(536 219) scale(1.55)"/><use href="#pine" transform="translate(557 216) scale(1)"/>
+          <use href="#hut" transform="translate(578 216) scale(1.3)"/><use href="#hut" transform="translate(628 203) scale(.85)"/>
+          <use href="#pine" transform="translate(736 190) scale(1.4)"/><use href="#pine" transform="translate(764 185) scale(2)"/><use href="#pine" transform="translate(790 188) scale(1.3)"/>
+          <use href="#light" transform="translate(684 188) scale(1.78)"/>
+          <!-- foam where the rock meets the water, and nowhere else on this side -->
+          <path fill="none" stroke="var(--foam)" stroke-width="1.600" stroke-linecap="round" stroke-dasharray="14 9 5 16 28 11 3 8" opacity=".85" d="M398 264L470 280L560 286L650 292L740 288L800 282"/>
+          <!-- 5. the skiff, near us: its shadow on the water first, then the boat, then rings around the float -->
+          <ellipse cx="330" cy="304" rx="210" ry="40" fill="var(--lamp)" style="opacity:calc(var(--beam,0) * .42)"/>
+          <ellipse cx="292" cy="336" rx="98" ry="8" fill="var(--sea-d)" opacity=".75"/>
+          <g fill="var(--foam)" opacity=".8"><path d="M176 330q22-3 38 0q-19 4-38 2ZM160 344q30-3 50 0q-25 4-50 2ZM198 356q36-3 60 0q-30 4-60 2ZM300 352q30-3 52 0q-26 4-52 2ZM366 346q22-3 36 0q-18 4-36 2Z"/></g>
+          <use href="#skiff" transform="translate(292 322) scale(1.9)"/>
+          <g fill="none" stroke="var(--foam)" stroke-width="1.500"><ellipse cx="429" cy="338" rx="12" ry="3"/><ellipse cx="429" cy="338" rx="24" ry="6" opacity=".55"/></g>
+          <path d="M620 330q20-3 34 0q-17 4-34 2ZM560 352q26-3 44 0q-22 4-44 2Z" fill="var(--foam)" opacity=".6"/>
+          <g fill="var(--pine)"><path d="M250 78q7-6 13 1q5-9 15-6q-10 1-14 11q-6-7-14-6ZM288 58q5-4 9 0q4-6 10-4q-6 1-9 8q-5-5-10-4Z"/></g>
+          <!-- 6. nearest: rock and two pines in the lower left corner, dark, cut by the frame -->
+          <path fill="var(--rock-d)" d="M0 330L26 322L44 308L70 310L92 322L98 338L130 346L150 362L190 372L214 400H0ZM724 400L738 392L758 388L765 381L782 379L800 362V400Z"/>
+          <path fill="var(--rock)" d="M26 322L44 308L70 310L54 332ZM98 338L130 346L112 368Z"/>
+          <use href="#pine" transform="translate(30 328) scale(2)"/><use href="#pine" transform="translate(68 320) scale(1.35)"/>
+        </g>
+      </defs>
+    </svg>
+    <header>
+      <nav class="wrap">
+        <a href="#top" class="home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-19 -97 38 100" aria-hidden="true" class="light-icon">
+            <use href="#light" />
+          </svg>
+          <span class="word">Lantern Sound</span>
+        </a>
+        <a href="#the-skiff">The skiff</a>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap">
+        <div class="intro">
+          <h1>Gone with the tide.</h1>
+          <p class="lead">A small fishing game about learning an island by its tides. Cast beneath the lantern, then row home before dusk.</p>
+        </div>
+        <figure>
+          <svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="A fisher casts from a skiff in the sheltered channel below a striped island lighthouse." class="world">
+            <use href="#sound" />
+          </svg>
+          <figcaption>
+            <span>Lantern Island · East channel</span>
+            <fieldset>
+              <legend>Time of day</legend>
+              <label class="choice">
+                <input name="time" type="radio" id="day" checked>
+                <span>Day</span>
+              </label>
+              <label class="choice">
+                <input name="time" type="radio" id="night" >
+                <span>Night</span>
+              </label>
+            </fieldset>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="feature" id="the-skiff">
+        <div class="wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-57 -50 147 80" aria-hidden="true" class="skiff">
+            <use href="#skiff" />
+          </svg>
+          <div>
+            <h2>Out in the skiff</h2>
+            <p>Drop your line where the tide breaks around the point.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footerline">
+        <span>Lantern Sound</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

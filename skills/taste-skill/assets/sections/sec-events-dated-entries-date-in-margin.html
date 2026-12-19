@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-dated-entries-date-in-margin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-dated-entries-date-in-margin: a short journal of what is coming. The heading on the left; then entries
+   one under the other, each with its date set large in the display face in the left margin (columns 1 to 3) and, on
+   columns 4 to 12, a wide rounded photograph, the title, one paragraph, the hours and a link. The date stays in view
+   beside its entry while the entry passes (sticky from 900). 96px between entries, no rules. On a phone the date
+   stands over its photograph. */
+[data-pattern="sec-events-dated-entries-date-in-margin"] {
+  & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
+  & .entry { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .entry + .entry { margin-top: var(--s-9); }
+  & time { grid-column: 1 / span 3; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 2.8vw, 40px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  & .body { grid-column: 4 / -1; display: grid; gap: var(--s-3); justify-items: start; }
+  & figure { margin: 0 0 var(--s-4); width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: clip; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & h3 { font-size: clamp(22px, 2vw, 28px); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.15; }
+  & .body p { color: var(--muted); max-width: 52ch; }
+  & .body .hrs { color: var(--ink); }
+}
+@media (min-width: 900px) { [data-pattern="sec-events-dated-entries-date-in-margin"] time { position: sticky; top: var(--s-9); } }
+@media (max-width: 899px) {
+  [data-pattern="sec-events-dated-entries-date-in-margin"] .entry { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-events-dated-entries-date-in-margin"] time, [data-pattern="sec-events-dated-entries-date-in-margin"] .body { grid-column: 1; }
+  [data-pattern="sec-events-dated-entries-date-in-margin"] .entry + .entry { margin-top: var(--s-8); }
+}
+@media (max-width: 639px) { [data-pattern="sec-events-dated-entries-date-in-margin"] figure { aspect-ratio: 4 / 3; } }
+</style>
+</head>
+<body>
+<main>
+<section id="dates" data-pattern="sec-events-dated-entries-date-in-margin" class="brand-sw ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">At the bench this spring</h2>
+    <article class="entry" data-reveal="up">
+      <time datetime="2027-03-12">12 Mar</time>
+      <div class="body">
+        <figure><img src="../photos/img/m61684273-1800.webp" srcset="../photos/img/m61684273-1200.webp 1200w, ../photos/img/m61684273-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 75vw" alt="Timber workshop with benches and bent wooden hoops hanging" loading="lazy"></figure>
+        <h3>Open workshop: steam bending</h3>
+        <p>Three hours at the bench with the bending irons. Twelve places, tools provided.</p>
+        <p class="hrs">Saturday, ten to one</p>
+        <a class="link" href="#dates">Book a place</a>
+      </div>
+    </article>
+    <article class="entry" data-reveal="up">
+      <time datetime="2027-04-02">2 Apr</time>
+      <div class="body">
+        <figure><img src="../photos/img/m61681532-1800.webp" srcset="../photos/img/m61681532-1200.webp 1200w, ../photos/img/m61681532-1800.webp 1800w" sizes="(max-width: 899px) 100vw, 75vw" alt="Hands marking a board on the workshop floor" loading="lazy"></figure>
+        <h3>Evening class: marking and measuring</h3>
+        <p>The first of four evenings for people who have never cut a joint.</p>
+        <p class="hrs">Thursdays, six to nine</p>
+        <a class="link" href="#dates">Book a place</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
