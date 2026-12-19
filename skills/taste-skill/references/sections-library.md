@@ -738,7 +738,7 @@ see, each error under its field, the type and autocomplete each field needs. Tex
 **At 390.** Text first, the form full width, one field a row.
 
 **Copy.** Labels say what goes in ("Arrival", "Guests"); the button is the main action word for
-word; a line says when the reply comes ("We reply within a day").
+word; a line says when the reply comes only when the brief gives the time.
 
 **Mistakes.** A form that sends nowhere; more than six fields; a success message with no send
 behind it; a placeholder as the only label; an error shown only in red or only at the top; a modal.
@@ -928,7 +928,7 @@ photograph on the other six, both down to the links. **At 390.** The panel, then
 
 ```html
 <div class="closing__cta close--form">
-  <div class="section-head"><h2 id="close-h">Book a room</h2><p>We reply within a day.</p></div>
+  <div class="section-head"><h2 id="close-h">Book a room</h2></div>
   <form class="form close__form" ..> the booking-form fields (starter.html, booking-form) </form>
 </div>
 ```
