@@ -1,6 +1,9 @@
 // Scroll along a circular projection wall. Local stills only.
 import './help.mjs';
 
+export const arcCue='Project the stills along one curved wall. Keep faces in view on both sizes.';
+export const arcMatch=summary=>/\b(?:film|cinema|screenings?|movie|theatre|stage|trailer|reel|sound design|composer|exhibition|photograph(?:y|er)|gallery|museum|kino|filme?|galerie|ausstellung|fotograf\w*)s?\b/i.test(summary);
+
 export const arcStyle=`[data-taste-chapter=arc]{
   --tz-h:calc(100svh - var(--tc-top,0px));
   --tz-edge:clamp(1.35rem,6.1vw,8rem);

@@ -66,6 +66,7 @@ jobs:
           node tests/album.mjs --no-browser
           node tests/drawer.mjs --no-browser
           node tests/arc.mjs --no-browser
+          node tests/field.mjs --no-browser
           node tests/closing.mjs
           node tests/pairing.mjs
           node tests/score.mjs

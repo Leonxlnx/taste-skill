@@ -1,6 +1,9 @@
 // A photo story. Only the faces of the sheets are drawn.
 import './help.mjs';
 
+export const albumCue='Turn a spread. Use one landscape or two portraits per step. Keep faces clear of the seam.';
+export const albumMatch=summary=>/\b(?:photo[ -]?(?:book|album)|picture book|printed (?:zine|publication)|look[ -]?book|scrapbook|travel journal|artist(?:['’]s)? book|fotoalbum|fotobuch|bilderbuch|bildband|reisealbum|reisetagebuch|druckausgabe)s?\b/i.test(summary);
+
 export const albumStyle=`& {
   --ta-h: max(16rem, calc(100svh - var(--tc-top,0px)));
   --ta-pad: clamp(1.25rem, 5vw, 8rem);

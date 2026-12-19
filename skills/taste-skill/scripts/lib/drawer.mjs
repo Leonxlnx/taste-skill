@@ -1,6 +1,9 @@
 // A small physical index for pages where searching a collection matters.
 import './help.mjs';
 
+export const drawerCue='Select one record. Lift its excerpt from the index. Show the resulting data. Use brand colors on the drawer.';
+export const drawerMatch=summary=>/\b(?:archives?|records?|documents?|help (?:pages?|cent(?:er|re))|web pages|sites|web data|indexing|knowledge base|search|catalog(?:ue)?s?|dokumente?|webseiten?|suche|einträge?|kataloge?)\b/i.test(summary);
+
 const style=`[data-taste-chapter=drawer]{
  --td-ink:#30363d;--td-paper:#fcfaf5;--td-bits:#c4cbd3;--td-copy:#111b23;
  --td-height:calc(100svh - var(--tc-top,0px));
