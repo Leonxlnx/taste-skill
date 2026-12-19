@@ -2,13 +2,13 @@
 /*
   Offline, Node 22+. Public English or German facts, no shell syntax.
     node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
-    Repeat with --from salon,horizon,portrait --start --type
+    Add --from auto --start --type, or choose IDs from the list.
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
   --pool 2–100 outside dashboards   --all   --json   --count 1–8   --at low-left
   --invent only for open products, neutral software demos or requested studies
 
-  With --from id,id,...
+  With --from auto (five fits) or --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --chapter reel|prints|drift|track|off
   --surface canopy|window|beam|pool|off   --gsap uses existing globals
@@ -44,6 +44,7 @@ import { buttonFit, buttonNames } from './lib/button-fit.mjs';
 import { lettering, displays, withDisplay } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
+import { relevance } from './lib/style-offer.mjs';
 import { withHistory } from './lib/style-history.mjs';
 import { siteFrames, scene } from './lib/frame-sites.mjs';
 import { deskFrames } from './lib/frame-desk.mjs';
@@ -102,64 +103,36 @@ export function compatible(task, { media, single = false } = {}) {
     (!row.tasks || (task.cues.length && row.tasks.includes(task.id))));
 }
 
-// Boost clear requests only within compatible tasks and media.
-const names={
-  foldout:/\b(fold ?outs?|concertina|accordion (?:book|print)|facing pages|leporellos?|faltbuch|faltblatt|faltbogen)\b/,
-  proofs:/\b(contact sheet|kontaktbogen)\b/,diptych:/\b(diptych|diptychon)\b/,
-  panorama:/\b(panorama|panoramic|panoramabild)\b/,
-  exploded:/\b(exploded view|explosionszeichnung)\b/,
-  sampler:/\b(swatch(?:es)?|farbfächer|stoffmuster)\b/,
-  section:/\b(cutaway|cross section|querschnitt)\b/,
-  register:/ (overprint(ing)?|überdruck|riso(graph(y|ie)?|grafie)?|siebdruck) /,
-  track:/\b(playhead|waveform|wellenform)\b/,
-  handover:/\bkanban\b/
-};
-function requested(facts) {
-  const wants=facts.normalize('NFKC').toLowerCase().split(/[.!?;,\n]/)
-    .map(x=>' '+x.replace(/[^\p{L}\d]+/gu,' ').trim()+' ').join('|');
-  return r=>names[r.id]?.test(wants)||wants.includes(' layout '+r.id.replaceAll('-',' ')+' ');
-}
-
 // Mix matches with alternatives. Draw independently of list order.
 function propose(pool, task, options, history, seed, facts) {
   if (options.all) return { shown: pool };
-  const named = new Set(pool.filter(requested(facts)));
+  const {named,score:scores,matches,desk}=relevance(pool,facts,task,options.media);
   const seen = recent(history, 10, byId);
   const old = recent(history, 4, shape);
   const selected = [], families = new Set(), shapes = new Set();
   const phones = new Set(), menus = new Set(), moves = new Set();
-  const matches = r => r.tasks || (task.cues.length && r.when?.includes(task.id));
-  // Once a good match has been used, keep its peers ahead of unrelated
-  // openings. Otherwise the fifth site may be fresh but miss the task.
-  const match = pool.some(r => matches(r) && seen.has(r.id)) ? 30 : 12;
-  function fit(r) {
-    const job = matches(r);
-    const related = task.link && r.when?.includes(task.link.id);
-    // A dedicated picture layout can make more of a supplied image.
-    const material = r.media && options.media ? (r.media.includes('none') ? 1 : 3) : 0;
-    return (job ? match : related ? 4 : 0) + material;
-  }
-  const scores = new Map(pool.map(r => [r, fit(r)]));
   const size = Math.min(12, pool.length);
   for (let i = 0; i < size; i++) {
     // Favor different grids, reading orders, menus and motion first.
     // Shuffle the whole menu, including the editable starting set.
-    const mix = i < 5, range = 5;
+    const mix = i < 5, range = mix && !desk ? 11 : 5;
     const ranks = new Map();
     let best = -Infinity;
     for (const r of pool) {
       if (selected.includes(r)) continue;
       const score = (named.has(r) && i < 3 ? 128 : 0)
-        + (mix ? scores.get(r) : i < 7 && scores.get(r) >= match ? 4 : 0)
+        + (mix ? scores.get(r) : i < 7 && matches(r) ? 4 : 0)
         - (seen.has(r.id) ? 32 : 0) - (old.has(r.shape) ? 2 : 0)
-        - (shapes.has(r.shape) ? (mix ? 22 : 8) : 0) - (families.has(r.family) ? 2 : 0)
-        - (phones.has(phone(r)) ? (mix ? 14 : 2) : 0)
+        - (shapes.has(r.shape) ? (mix ? 28 : 8) : 0) - (families.has(r.family) ? 2 : 0)
+        - (phones.has(phone(r)) ? (mix ? 18 : 2) : 0)
         - (mix && menus.has(r.nav) ? 4 : 0) - (mix && moves.has(r.motion) ? 5 : 0);
       best = Math.max(best, score);
       if (score > best - range) ranks.set(r, score);
     }
     const choices = [...ranks.keys()].filter(r => ranks.get(r) > best - range);
-    const [item] = ordered(choices, seed + '/offer/' + i, r => ranks.get(r) / range, shape);
+    // Once a public layout clears the bar, let close alternatives win too.
+    const scale = mix && !desk ? 33 : range;
+    const [item] = ordered(choices, seed + '/offer/' + i, r => ranks.get(r) / scale, shape);
     selected.push(item);
     families.add(item.family);
     shapes.add(item.shape);
@@ -169,7 +142,7 @@ function propose(pool, task, options, history, seed, facts) {
   }
   const shown = ordered(selected, seed + '/show', () => 0);
   const five = selected.slice(0, 5);
-  return { shown, mix: shown.filter(r => five.includes(r)).map(byId) };
+  return { shown, mix: shown.filter(r => five.includes(r)).map(byId), selected };
 }
 
 // Choose an unused ID first. On a short list prefer the least recent of the last four.
@@ -381,12 +354,13 @@ export function style(kind, facts, options = {}) {
   const pick = from !== undefined;
   if (!pick && (options.count !== undefined || at !== undefined)) throw Error('Give the vetted set with --from first.');
   if (pick && all) throw Error('Use --all to browse or --from to draw.');
-  const ids = typeof from === 'string' ? from.split(',').map(s => s.trim()) : [];
-  const rows = ids.map(id => index.get(id));
-  if (pick && (!ids.length || new Set(ids).size < ids.length || rows.some(row => !list.includes(row))))
+  const auto = from === 'auto';
+  const ids = typeof from === 'string' && !auto ? from.split(',').map(s => s.trim()) : [];
+  const explicit = ids.map(id => index.get(id));
+  if (pick && !auto && (!ids.length || new Set(ids).size < ids.length || explicit.some(row => !list.includes(row))))
     throw Error('Choose distinct IDs from --all.');
-  const fixed = rows.length === 1 && canPlace(rows[0]);
-  if (pick && count > rows.length && !fixed) throw Error('Use one ID per draw or one scene.');
+  const fixed = explicit.length === 1 && canPlace(explicit[0]);
+  if (pick && count > (auto ? list : explicit).length && !fixed) throw Error('Use one ID per draw or one scene.');
   if (at !== undefined && (!fixed || count !== 1 || typeof at !== 'string' || !Object.hasOwn(positions, at)))
     throw Error('Use --at with one full scene and a position from ' + Object.keys(positions).join(', ') + '.');
 
@@ -408,10 +382,12 @@ export function style(kind, facts, options = {}) {
         options: shown.map(({ id, family, hint, multiple }) => ({ id, family, hint, ...(multiple && { multiple }) }))
       };
     }
+    const rows = auto ? propose(list, brief, options, history, seed, facts).selected.slice(0, Math.max(5,count)) : explicit;
     const picks = [];
     for (let i = 0; i < count; i++) {
       const nonce = i ? key(seed, 'draw/' + i) : seed;
-      const available = rows.filter(r => !picks.some(p => r.id === p.id));
+      const choices = auto && !i ? rows.slice(0,5) : rows;
+      const available = choices.filter(r => !picks.some(p => r.id === p.id));
       const other = available.filter(r => !picks.some(p => r.shape === p.shape));
       const ranked = fixed ? rows : priority(other.length ? other : available, history, nonce);
       // Keep the first draw identical to a single draw with the same seed.
@@ -488,7 +464,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     let refine, title, action, art, lang;
     const ui=values.image && values.media==='ui' && positionals[0]==='software';
     if (!ui && values.light!==undefined) {
-      const { lighting } = await import('./lib/light-source.mjs');
+      const { lighting, formats } = await import('./lib/light-source.mjs');
+      if(values.from==='auto')values.from=Object.keys(formats).filter(id=>index.get(id).kinds.includes(positionals[0])).join(',');
       art=lighting(values,positionals[0],intent(positionals[1]));
     }
     if (values.title !== undefined || values.words !== undefined) {

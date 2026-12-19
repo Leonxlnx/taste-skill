@@ -25,14 +25,14 @@ Study three strong peers below the fold. Trace one change from the middle to the
 New layout, Node 22+ from the project. `<skill>` is this folder. Public English or German facts only. No names or shell syntax.
 
 ```sh
-node "<skill>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"
+node "<skill>/scripts/style.mjs" <kind> "<trade, visuals, distinctive facts, action>" --from auto --start --type
 ```
 
 Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). Add `--media photo|work|film|ui|model|data|type`, `--single` for one subject.
 
-Keep about five fits. Rerun **once** with `--from id,id,... --start --type`. For pages add `--story`. With photos or artwork include `--scene auto`. Use `--pool N` for equal leads in brief order or repeat `--image file.jpg`. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Keep `brand` outside `menu`. Compare with `--count 3 --sheet`. Keep `--embed` outputs private.
+For pages add `--story`. With photos or artwork include `--scene auto`. Use `--pool N` for equal leads in brief order or repeat `--image file.jpg`. In Chrome or Edge fit `--title "Heading"` or `--words labels.json`. Keep `brand` outside `menu`. Compare with `--count 3 --sheet`. Keep `--embed` outputs private.
 
-Poster without photos? Swap `--from` for [kinetic type](subskills/type/SKILL.md).
+Auto draws from five fits. For specific constraints browse instead by omitting `--from` and output flags. Drop conflicts. Use `--from id,id,...`. For posters try [kinetic type](subskills/type/SKILL.md).
 
 Build the first viable draw. Follow its guide, viewpoint, type, placement and action. Recompose for phones. Without Node sketch both sizes. For crowded links use `menu.css` and deferred `menu.js`. Use `.ts-button` or `button.mjs "Label"` (`--href` for links).
 

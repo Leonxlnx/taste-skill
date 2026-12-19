@@ -91,7 +91,7 @@ function echo(root,accent){
 
 export function kinetic(opts,kind,title){
   const ids=Object.keys(formats).filter(id=>index.get(id).kinds.includes(kind));
-  opts.from??=ids.join(',');
+  if(opts.from===undefined||opts.from==='auto')opts.from=ids.join(',');
   if(!opts.start||!title||kind==='dashboard'||opts.media&&opts.media!=='type'||
      ['image','light','pool','invent'].some(k=>opts[k]!==undefined)||opts.scene&&opts.scene!=='off'||
      !opts.from||opts.from.split(',').some(id=>!ids.includes(id.trim())))

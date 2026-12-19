@@ -30,6 +30,7 @@ function layout(id,base){
 }
 
 export function screens(args,lang){
+  if(args.from==='auto')args.from=options.join(',');
   if(!args.embed || !args.start || !args.from || args.image.length>2 || args.pool!==undefined ||
      args.from.split(',').some(v=>!options.includes(v.trim())))
     throw Error('Use one screenshot, optionally a phone version, with software --media ui --embed --from '+options.join(', ')+'. Skip --pool.');

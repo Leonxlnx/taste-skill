@@ -26,6 +26,7 @@ jobs:
         run: |
           node tests/direct.mjs
           node tests/style.mjs
+          node tests/shortlist.mjs
           node tests/field/subjects.mjs
           node tests/lettering.mjs --no-browser
           node tests/rates.mjs --no-browser

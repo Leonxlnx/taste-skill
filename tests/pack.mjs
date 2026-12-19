@@ -31,7 +31,7 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
-  let refraction = 0, scores = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
+  let refraction = 0, scores = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
   assert(bytes.length < 874000, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
@@ -53,7 +53,9 @@ try {
       assert.match(filename.slice(prefix.length), /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
       assert(!entries.has(filename));
       entries.add(filename);
-      if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
+      if (prefix === name && filename===name+'/scripts/lib/style-offer.mjs')
+        shortlist += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      else if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
         styles += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && /^scripts\/(?:lib\/)?layout(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
         layouts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
@@ -178,7 +180,8 @@ try {
   assert(endings > 0 && endings < 9000, 'page endings, '+endings+' bytes');
   assert(plates > 0 && plates < 9000, 'serving study, '+plates+' bytes');
   assert(scores > 0 && scores < 11000, 'sound sculpture and analysis, '+scores+' bytes');
-  const beforeAudio = bytes.length - scores;
+  assert(shortlist > 0 && shortlist < 2600, 'evidence for the layout draw, '+shortlist+' bytes');
+  const beforeAudio = bytes.length - scores - shortlist;
   assert(beforeAudio < 863000, 'archive before sound');
   const beforeTable = beforeAudio - plates;
   assert(beforeTable < 854000, 'archive before serving study');
@@ -206,7 +209,7 @@ try {
   assert(beforeCameras - through - kinetic - shelves - wraps - screens - gallery < 782500, 'archive before the gallery');
   const previous = beforeCameras - through - kinetic - shelves - wraps - scenes - refraction - gallery - screens;
   assert(previous < 769500, 'archive before interactive stills, ' + previous + ' bytes');
-  assert(styles > 0 && styles < 40000, 'style selector, library and ten guides');
+  assert(styles > 0 && styles+shortlist < 40000, 'style selector, library and ten guides');
   assert(layouts > 0 && layouts < 18000, 'offline photo layout workbench, ' + layouts + ' bytes');
   assert(gradients > 0 && gradients < 14000, 'offline gradient tool, ' + gradients + ' bytes');
   assert(frames > 0 && frames < 20000, 'responsive starts, ' + frames + ' bytes');

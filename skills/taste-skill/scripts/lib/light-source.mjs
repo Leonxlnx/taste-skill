@@ -9,7 +9,7 @@ import { artCSS } from './light-css.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { swatches, paint, forms, reserve, shading, focusPoint } from './gradient-engine.mjs';
 
-const formats = {
+export const formats = {
   instrument:[1672,562,'comb turn bridge'],
   track:[1080,754,'turn bridge comb'],
   window:[1024,1060,'iris stack fan'],
