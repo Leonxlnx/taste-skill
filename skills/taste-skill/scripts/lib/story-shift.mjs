@@ -1,5 +1,6 @@
 // Effects are pure poses. They touch wrapper variables only. They never
 // change app data, set a focus target or depend on receiving every frame.
+import { ride } from './trail.mjs';
 import './help.mjs';
 
 export const moves = {
@@ -9,7 +10,7 @@ export const moves = {
   dock:['Set in place','Let the view settle into a smaller space with one reference point fixed.','A detail and the place it belongs in.'],
   stack:['Lift','Take the top sheet by a corner to reveal the work underneath.','Two separate pieces with distinct edges.'],
   hinge:['Hinge','Turn a flat piece around its working edge. Reveal its interior.','One front leaf and one inside view.'],
-  draw:['Trace','Start at a real point and follow a measured path.','An SVG path over the actual work.'],
+  draw:['Trace','Follow a path through the work.','Carry the moving part on an SVG route.'],
   orbit:['Pivot','Bring one independent part into contact around its real pivot.','An anchored view and one moving part with a transparent surround.']
 };
 
@@ -52,10 +53,10 @@ export const poses = {
   }
 };
 
-export function position(scene,pose,progress,x,y) {
+export function position(scene,pose,progress,x,y,ride) {
   const t=Math.max(0,Math.min(1,progress));
   const eased=t*t*(3-2*t);
-  for(const [key,value] of Object.entries(pose(eased,x,y)))
+  for(const [key,value] of Object.entries(pose(ride?ride(eased):eased,x,y)))
     scene.style.setProperty('--shift-'+key,value);
 }
 
@@ -149,7 +150,7 @@ export function animateState(root,render,gsap) {
 }
 
 // Serialized as ordinary site code. mount() returns cleanup for route changes.
-export function mount(root,pose,x,y,useGSAP,driver) {
+export function mount(root,pose,x,y,useGSAP,driver,follow) {
   const scene=root.querySelector('.ts-scene');
   if(!scene||root.hasAttribute('data-mounted'))return ()=>{};
   root.setAttribute('data-mounted','');
@@ -158,11 +159,14 @@ export function mount(root,pose,x,y,useGSAP,driver) {
   const state=!!driver.state;
   const gsap=useGSAP&&window.gsap;
   const trigger=useGSAP&&window.ScrollTrigger;
-  const render=t=>position(scene,pose,t,x,y);
+  let rider;
+  const render=t=>position(scene,pose,t,x,y,rider);
   let stop=()=>{};
   function reset(){
     stop();
     stop=()=>{};
+    rider?.dispose();
+    rider=null;
     root.removeAttribute('data-running');
     for(const key of ['origin','base','top','mask','shade','shadow','offset'])
       scene.style.removeProperty('--shift-'+key);
@@ -171,6 +175,7 @@ export function mount(root,pose,x,y,useGSAP,driver) {
     reset();
     if(!state&&(reduced.matches||narrow.matches))return;
     root.setAttribute('data-running','');
+    rider=follow?.(scene);
     if(state&&reduced.matches){
       const sync=()=>render(root.dataset.state==='before'?0:1);
       const observer=new MutationObserver(sync);
@@ -221,9 +226,10 @@ export function motionFiles(book,drivers,source=poses) {
     '  <div class="ts-scene">',
     '    <div class="ts-base"><!-- '+(ink?'The surface or drawing behind the path':move==='reveal'?'The initial state':both?'The result or the surface underneath':'One complete view')+' --></div>',
     ...(ink?[
-      '    <!-- Draw the real route in the coordinates of the underlying view. -->',
+      '    <!-- Use a simple route in the view’s coordinates. Hide the guide with stroke="none". -->',
       '    <svg class="ts-trail" viewBox="0 0 1200 800" preserveAspectRatio="none">',
       '      <path'+track+' pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />',
+      !mode?'      <!-- Optional <g data-ride="0"> here. Draw facing right at 0,0. Set a still transform. Followers trail by SVG units. -->':'',
       '    </svg>'
     ]:both?[
       '    <div class="ts-top"><!-- '+(move==='orbit'?'Moving part on a transparent ground':move==='dock'?'Item in its final proportion':move==='reveal'?'The result to reveal':'The initial view or cover')+' --></div>'
@@ -270,7 +276,7 @@ ${selector}[data-running][data-hold] .ts-scene {
   position: sticky;
   inset-block-start: calc((100svh - min(100cqi / var(--shift-ratio), 82svh)) / 2);
 }`,
-    ink&&`${selector} .ts-trail path {
+    ink&&`${selector} .ts-trail > path:first-of-type {
   stroke-dasharray: 1;
   stroke-dashoffset: var(--shift-offset, 0);
 }`,
@@ -295,14 +301,14 @@ ${Object.entries(source[move](0,x,y)).map(([key,value])=>'  --shift-'+key+': '+v
     gsap&&('// Use the project’s GSAP'+(mode?'':' and ScrollTrigger')+' if loaded. Otherwise use the native driver.'),
     '(() => {',
     "'use strict';",drivers.pose[move],drivers.position,
-    !mode&&drivers.travel,
+    ink&&!mode&&drivers.ride,!mode&&drivers.travel,
     mode?drivers.state:drivers.native,
     gsap&&!mode&&drivers.gsap,
     drivers.mount,
     'const driver = '+(mode?'{state:animateState}':gsap?'{native:animateNative, scroll:animateGSAP}':'{native:animateNative}')+';',
     'for (const root of document.querySelectorAll(\''+selector+'\')) {',
     '  if (root.hasAttribute("data-mounted")) continue;',
-    '  const dispose = mount(root, '+move+', '+x+', '+y+', '+gsap+', driver);',
+    '  const dispose = mount(root, '+move+', '+x+', '+y+', '+gsap+', driver'+(ink&&!mode?',ride':'')+');',
     '  root.addEventListener("taste:detach", dispose, {once:true});',
     '}',
     '})();'
@@ -311,7 +317,7 @@ ${Object.entries(source[move](0,x,y)).map(([key,value])=>'  --shift-'+key+': '+v
 }
 
 export const drivers={
-  travel:travel.toString(),position:position.toString(),native:animateNative.toString(),gsap:animateGSAP.toString(),
+  ride:ride.toString(),travel:travel.toString(),position:position.toString(),native:animateNative.toString(),gsap:animateGSAP.toString(),
   state:animateState.toString(),mount:mount.toString(),
   pose:Object.fromEntries(Object.entries(poses).map(([k,pose])=>[k,String(pose)]))
 };

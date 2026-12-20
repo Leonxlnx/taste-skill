@@ -159,6 +159,7 @@ function catalogue(){
         assert.equal(sample.js.includes('registerPlugin'),kind==='site'&&gsap);
         assert.equal(sample.css.includes('sticky'),kind==='site');
         assert.equal(sample.html.includes('data-state='),kind==='dashboard');
+        assert.equal(sample.js.includes('function ride('),kind==='site'&&move==='draw');
       }
     }
   }
@@ -523,6 +524,12 @@ async function movement(browser,kind,gsap,pluginRoot){
   const demos=Object.keys(moves).map(move=>motionFiles({
     kind,move,gsap,points:[[15,15],[40,85]],focus:[63,22]
   },drivers));
+  if(!desk){
+    const draw=demos.find(o=>o.html.includes('data-taste-shift="draw"'));
+    draw.html=draw.html.replace(/ d="M[^"]+"/,' d="M60 680 C400 140 520 580 1120 100" transform="rotate(5 600 400)"')
+      .replace('</svg>','<g data-ride="0" transform="translate(1120 100)"><path d="M0 0h24"/></g>'+
+        '<g data-ride="70"/><g data-ride="invalid"/></svg>');
+  }
   const html='<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
     'body{margin:0;padding:100vh 0;width:74vw} .ts-base{background:blue}.ts-top{background:red}'+
     demos.map(r=>r.css).join('\n')+'</style>'+demos.map(r=>r.html).join('\n');
@@ -642,6 +649,22 @@ async function movement(browser,kind,gsap,pluginRoot){
         assert(middle.top<early.top&&later.top<middle.top);
         assert.equal(new Set([early.layers,middle.layers,later.layers]).size,3,middle.title);
         assert.equal(back.layers,middle.layers);
+        if(middle.title==='draw'){
+          const errors=await tab.evaluate(()=>{
+            const svg=document.querySelector('svg.ts-trail');
+            const route=svg.firstElementChild;
+            const lead=(1-parseFloat(getComputedStyle(route).strokeDashoffset))*route.getTotalLength();
+            return [...svg.querySelectorAll('[data-ride]')].map(el=>{
+              const gap=Number(el.dataset.ride);
+              if(!Number.isFinite(gap))return el.hasAttribute('transform');
+              const expect=route.getPointAtLength(lead-gap).matrixTransform(route.getScreenCTM());
+              const m=el.getScreenCTM();
+              return Math.hypot(m.e-expect.x,m.f-expect.y);
+            });
+          });
+          assert(errors[0]<.5&&errors[1]<.5&&errors[2]===false,'moving parts track their path '+errors);
+          assert.equal(await tab.evaluate(()=>getComputedStyle(document.querySelector('[data-ride] path')).strokeDasharray),'none');
+        }
       }
     }
     // The opt-in holds retain the original timing, cleanup and GSAP scope.
@@ -682,6 +705,8 @@ async function movement(browser,kind,gsap,pluginRoot){
     const simple=await tab.evaluate(sample);
     assert(simple.every(x=>!x.running&&x.mounted));
     assert.deepEqual(simple.map(s=>s.layers),phoneStill.map(s=>s.layers));
+    assert.deepEqual(await tab.evaluate(()=>[...document.querySelectorAll('.ts-trail > g')].map(g=>g.getAttribute('transform'))),
+      ['translate(1120 100)',null,null],'restore the authored picture and remove measurement nodes');
     assert.equal(await n(),0);
     await reduce(false);
     assert((await tab.evaluate(sample)).every(x=>x.running));
