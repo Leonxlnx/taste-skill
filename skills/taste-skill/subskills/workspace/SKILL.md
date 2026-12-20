@@ -5,10 +5,10 @@ description: Use with workspace directions in Taste Skill for editors, settings,
 
 # Everyday workspaces
 
-Open on work in progress. Name the selection, scope and editable parts. Respect existing components, shortcuts and permissions.
+Open the current task. Show scope, selection and editable parts. Respect existing components, shortcuts and permissions.
 
-Keep evidence and frequent tools visible. Put a short inspector beside the selection. Give long forms their own view and a way back. Distinguish draft, preview and saved result. For comparisons hold one reference steady. Label exclusions.
+Keep evidence and tools in view. Put short settings beside the selection and give long forms a return path. Show what is a draft, a preview or already saved. Hold the reference still in comparisons. Label exclusions.
 
-Try a long name, an empty result, a rejected save and the last item in a filter. Preserve drafts after errors. Prevent duplicate writes. Check tab order and return focus to the initiating control or nearest valid successor.
+Try a long name, no results and the last filtered item. Prevent duplicate saves and keep the draft after errors. Tab through scrollers and restore focus to the trigger or nearest valid item.
 
-On phones keep the item identifiable and the preview usable with the keyboard open. Offer click and key alternatives to dragging. Skip decorative metrics.
+Check the phone preview and selection with the keyboard open. Support click and keys for drag actions. Cut decorative metrics.

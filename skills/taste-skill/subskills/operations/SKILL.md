@@ -5,12 +5,12 @@ description: Use with Taste Skill operations directions for scheduling, reconcil
 
 # Operations and analysis
 
-A move frees one slot and fills another. Show both effects. Name the scope, period, units, source and update time where relevant.
+Show the slot a move frees and the one it fills. Keep scope, period, units, source and update time near the finding where relevant.
 
-Keep work visible during refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before commitment. Respect permissions. Commit once, update affected totals, retain drafts on failure. Offer undo where supported.
+Keep work visible on refresh. Distinguish pending, stale, unavailable and zero. Show conflicts before saving. Respect permissions, commit once and update totals. Preserve drafts after errors and offer undo where supported.
 
-Try adjacent appointments and a one-minute overlap, the last unit or a zero denominator. Test a rapid second action and a delayed response.
+Test back-to-back bookings and a one-minute overlap, the last unit or a zero denominator. Try a second action during a slow response.
 
-Put evidence beside the finding. Pin row keys and scope. Keep each number intact at text zoom. On phones preserve exact values, selection, recovery and keyboard access.
+Pin scope and row keys. Keep numbers intact at zoom. Preserve values, selection, recovery and key access on phones.
 
-Recompute rates from filtered counts before rounding. Exclude a fast-growing group from both periods. Name the exclusion and allow return. For two periods with public counts in disjoint groups try `node "<skill>/scripts/rates.mjs" --help`. Label samples. A change after filtering does not establish a cause.
+Filter counts before calculating and rounding rates. Exclude a fast-growing group from both periods. Name the exclusion and let people undo it. A shift alone does not establish a cause. For public counts in disjoint groups over two periods see `rates.mjs --help`. Label samples.
