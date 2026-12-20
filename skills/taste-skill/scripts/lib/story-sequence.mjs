@@ -100,6 +100,7 @@ export function pageFiles(book,patterns,joined) {
   if(book.views)words.push(book.views+' total views including the opening. Use results or drawings elsewhere.','');
   if(joined){
     words.push('Use the assembled body.html once. '+joined.head,'');
+    if(book.seam)words.push(book.light,'');
     if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
       'pieces '+(joined.light+1)+' and '+(joined.to+1))+'. '+book.light.split(' Use surface-')[0]+' Check contrast.','');
   }else if(book.light)words.push(book.light,'');

@@ -36,7 +36,8 @@ export function assemble(book,patterns,layout={}){
   const connected=new Set(Object.keys(use).map(Number));
   const free=i=>i>0&&!connected.has(i)&&(!hasScene||i!==target);
   let light=-1,to=-1;
-  if(surface){
+  const seam=book.seam&&surface;
+  if(surface&&!seam){
     // Keep a single patch of light on a decision and its terms. Avoid
     // drawing it across an unrelated full image or behind another stage.
     const options=steps.flatMap((s,i)=>free(i)?[i]:[]);
@@ -51,7 +52,7 @@ export function assemble(book,patterns,layout={}){
       else if(joins(light-1))light--;
     }
   }
-  const picked=['body',...(group?['chapter']:[]),...(hasScene?['scene']:[]),...(light>0?['surface']:[])];
+  const picked=['body',...(group?['chapter']:[]),...(hasScene?['scene']:[]),...(light>0||seam?['surface']:[])];
   const head='Link '+picked.map(k=>k+'.css').join(', ')+'.'+
     (group||hasScene?' Defer '+picked.filter(k=>layout[k+'.js']).map(k=>k+'.js').join(', ')+'.':'');
   const body=pageFiles(book,patterns,{use,head,light,to,group});
@@ -81,5 +82,6 @@ export function assemble(book,patterns,layout={}){
     if(i===to){close();html.push(patch[1].trim())}
   }
   close();
+  if(seam)html.push(patch.join(''));
   return {...body,html:html.join('\n')+'\n'+(body.tail||''),updated};
 }

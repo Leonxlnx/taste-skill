@@ -506,6 +506,8 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 
 Use `--chapter off` to keep sections independent. For a shared background, `--surface window` or `canopy` casts light on a pale page. Try `beam` or `pool` on a dark one. The `ridge` option draws a fictional landscape in layers. Check the moving light behind live text in `surface.html` and again on the page. Use `--surface off` to skip it.
 
+For a real ferry trip try `--surface crossing`. On an open coast, `--surface shore` follows a sailboat. The drawing sits between the last action and the footer. Copy `surface-art.css` beside `surface.css`. Set `--wake-sky`, `--wake-ink` and `--wake-base` to the page, text and footer colors. For a sunny sky the optional `--wake-sun` takes an existing accent. Check the join at phone size and with motion off. These decorative masks use local SVG data URLs. If your site blocks them, leave out the drawing. Keep real directions in text.
+
 ```sh
 node "<skill>/scripts/story.mjs" place horizon --chapter passage --surface window --seed 20
 node "<skill>/scripts/style.mjs" portfolio "Concert photography for a festival" --media photo --from horizon --views 6 --story --scene halftone --chapter field --seed 16

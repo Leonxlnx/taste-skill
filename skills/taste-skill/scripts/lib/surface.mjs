@@ -4,8 +4,10 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { water } from './surface-water.mjs';
 import { ridgeMatch, ridgeNote, landscape } from './ridge.mjs';
+import { sea, offshore, approach, crossing } from './crossing.mjs';
 
 const cast={
+  ...sea,
   ridge:ridgeMatch,
   canopy:/\b(olives?|olive oils?|olive trees?|groves?|vineyards?|orchards?|gardens?|nursery|plants?|trees?|woods?|forest|botanical|tea|oliven\w*|wald|garten|pflanzen\w*|weinberg|blumen\w*)\b/i,
   window:/\b(hotel|rooms?|interiors?|villa|apartments?|lodg(?:e|ing)|guesthouse|furniture|inn|cottages?|cabins?|fenster|hotelzimmer|zimmer|ferienwohnung|pension|unterkunft|innenarchitektur)\b/i,
@@ -33,12 +35,14 @@ export function lightPlan({kind,seed,scene},{surface,drawn,summary='',notes:cust
     if(custom||request==='off')return;
     const roll=hash('light/'+kind+'/'+seed);
     const fits=Object.keys(cast).filter(k=>!(scene==='ripple'&&k==='pool')&&
+      (!sea[k]||offshore(kind,scene,roll,surface,summary))&&
       (k!=='ridge'||!['arch','mapfold'].includes(scene)&&['place','site'].includes(kind))&&
       !drawn?.has('light/'+k)&&cast[k].test(summary));
     if(!fits.length||surface===undefined&&(roll&3)<(fits.length>1?1:2))return;
     surface=fits[(roll>>>2)%fits.length];
   }
   drawn?.add('light/'+surface);
+  if(sea[surface])return approach(surface);
   return {surface,light:notes[surface]+' Use surface-template.html once near the decision. Check ink in motion.'};
 }
 
@@ -131,6 +135,7 @@ function layer(mode,seed,soft){
 }
 export function surfaceFiles(mode,seed){
   if(typeof mode!=='string'||!Object.hasOwn(cast,mode)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('Check the surface and seed.');
+  if(sea[mode])return crossing(seed,mode);
   if(mode==='ridge')return landscape(seed);
   const selector='[data-taste-surface="'+mode+'"]',pool=mode==='pool',dark=mode==='beam'||pool;
   const css=`

@@ -6,6 +6,7 @@ import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { lightPlan, surfaceFiles } from '../skills/taste-skill/scripts/lib/surface.mjs';
 import { display, dimensions } from './lib/chapter.mjs';
 import { verifyPng, download } from './lib/surface.mjs';
+import { waterChecks } from './crossing.mjs';
 
 const modes=['canopy','window','pool','beam'];
 const book={kind:'site',seed:8356105};
@@ -89,6 +90,7 @@ if(!process.argv.includes('--no-browser')){
       await render(browser,mode,files);
       await download(browser,mode,files);
     }
+    await waterChecks(browser);
   }finally{await browser.close();}
 }
 console.log('ok - cast light, refracted rays, offline editor export, preferences and responsive layers');

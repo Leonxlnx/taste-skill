@@ -34,7 +34,7 @@ export function selectEnding(book,{summary,media,drawn}={}){
   // Give routes specific to the material more chances than a general
   // index. Draw without replacement within a sheet. The effective seed
   // still reproduces the first result on its own.
-  const pool=[...local,...common,...local];
+  const pool=book.seam?['directory',...local.concat(common).filter(k=>['date','address','next'].includes(k))]:[...local,...common,...local];
   const fresh=pool.filter(key=>!drawn?.has('end/'+key));
   const options=fresh.length?fresh:pool;
   const pick=options[(hash('end/'+id+'/'+book.task)+((seed^seed>>>16)>>>0))%options.length];
