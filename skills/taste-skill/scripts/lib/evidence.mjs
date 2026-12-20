@@ -208,7 +208,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
         add('Second project','wide','Distance','Take a visitor past a real decision point. Check the sign at reading distance.');
     }else if(kind==='portfolio'&&find('Playback')){
-      if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
+      if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|trailers|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
         add('Contribution','shelf','Films','Match or contrast frames. Link each to its moment in the film.');
       if(/ (?:audio|sound|mixes|scores?|music|klang\w*|ton\w*|musik\w*) /.test(s))
         add('Moment','wide','Listening','Locate the change on the real recording. Let listeners replay a short passage.');

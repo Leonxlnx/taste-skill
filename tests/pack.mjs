@@ -40,10 +40,10 @@ try {
   let artBrief = 0;
   let illustrated = 0;
   let photoLink = 0;
-  let setPrint = 0, grounds = 0;
+  let setPrint = 0, grounds = 0, contexts = 0;
   let evidence = 0, continuation = 0, layoutsEnd = 0;
   let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 1001980, 'check the total installed download, '+bytes.length+' bytes');
+  assert(bytes.length < 1005180, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -124,6 +124,8 @@ try {
         illustrated += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/photo-link.mjs')
         photoLink += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/contexts.mjs')
+        contexts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/grounds.mjs')
         grounds += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/set-print.mjs')
@@ -284,7 +286,10 @@ try {
   assert(photoLink>0 && photoLink<2000,'linked photos, '+photoLink+' bytes');
   assert(setPrint>0 && setPrint<4100,'timetable artwork, '+setPrint+' bytes');
   assert(grounds>0&&grounds<1650,'color across a page, '+grounds+' bytes');
-  const beforeSetPrint=bytes.length-grounds-setPrint;
+  assert(contexts>0&&contexts<3200,'subject context, '+contexts+' bytes');
+  const beforeContexts=bytes.length-contexts;
+  assert(beforeContexts<1001980,'archive before subject context');
+  const beforeSetPrint=beforeContexts-grounds-setPrint;
   assert(beforeSetPrint<997880,'archive before timetable artwork');
   const beforePhotoLink=beforeSetPrint-photoLink;
   assert(beforePhotoLink<995880,'archive before linked photos');

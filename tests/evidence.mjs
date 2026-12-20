@@ -1,5 +1,6 @@
 // Check what a reader can reach after the opening, including when a camera,
 // chapter and independent choice compete for the same space.
+import './contexts.mjs';
 import assert from 'node:assert/strict';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { patterns,pageFiles } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';

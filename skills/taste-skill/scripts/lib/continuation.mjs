@@ -1,6 +1,7 @@
 // A visual direction can suit several different jobs. The verbs and materials
 // in the brief can call for a different route through the same opening.
 import './help.mjs';
+import { setting, context } from './contexts.mjs';
 import { route } from './story-routes.mjs';
 import { hash } from './style-random.mjs';
 
@@ -13,7 +14,7 @@ export function redirect(kind,s,draft){
     steps[0]={part:'open',label:'Selection',proof:'Show what the collection contains. Open one entry directly.'};
     return steps;
   }
-  return draft;
+  return setting(kind,s,draft);
 }
 
 // A new section earns space with a different visitor question and its
@@ -47,7 +48,7 @@ export function extend(kind,s,seed,steps,add,views){
   }else if(kind==='portfolio'){
     if(!known('Shortlist')&&has(/ (?:commissions?|hire|clients?|contact|enquir\w*|licen[cs]\w*|collabor\w*|anfragen?|zusammenarbeit|kontakt) /))
       offer(last,'work','Reference','Take a title or time into the enquiry.');
-    if(has(/ (?:film\w*|(?:kurz|dokumentar)filme|footage|documentar\w*|cinema|motion|animation|video\w*|schnitt\w*) /))
+    if(has(/ (?:trailers?|film\w*|(?:kurz|dokumentar)filme|footage|documentar\w*|cinema|motion|animation|video\w*|schnitt\w*) /))
       offer('Second work/Second project/New context','spread','Cut','Match frame to sequence. Credit the cut. Play on request.');
     if(has(/ (?:kits?|downloads?|sources?|data|research|studies|studien|quellen?|daten) /))
       offer('Decision/Choice/Revision','wide','Source','Pair source and work to show the contribution.');
@@ -62,7 +63,7 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Setting/Context','pair','Compatibility','Test the closest fitting options against one known measure. Show the limit.');
     if(has(/ (?:colors?|colours?|finish(?:es)?|materials?|fabrics?|variations?|farben?|oberflächen|materialien) /))
       offer('Setting/Construction','shelf','Samples','Compare the available finishes in the same light. Update the object in view.');
-    if(has(/ (?:kits?|starter sets?|parts?|components?|pockets?|assembly|accessories|teile|bausatz|zubehör) /))
+    if(has(/ (?:kits?|starter sets?|parts?|components?|pockets?|assembly|accessories|teile|bausatz|zubehör) /)&&!has(/ (?:replacement|spare|ersatz) (?:parts?|teile) /))
       offer('Comparison/Construction','wide','Assembly','Lay out the real parts around the assembled object. Show how they fit.');
     if(has(/ (?:subscriptions?|weekly|monthly|intervals?|deliveries|monatlich\w*|abos?|liefertermine?) /))
       offer('Contents/Configuration','work','Delivery','Show when the order arrives. Use the real schedule and costs.');
@@ -100,4 +101,5 @@ export function extend(kind,s,seed,steps,add,views){
     picked.add(at);
     add(at,part,label,proof);
   }
+  if(steps.length===8)context(kind,s,steps,add);
 }

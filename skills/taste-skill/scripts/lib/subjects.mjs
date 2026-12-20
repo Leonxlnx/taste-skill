@@ -1,9 +1,11 @@
 // Public projects have more than one way in. Let a reader, visitor or
 // participant arrive through the work, the index or the place it leads to.
 import './help.mjs';
+import { membership } from './contexts.mjs';
 import { arrange } from './journey.mjs';
 
 export function publicStory(kind,s,seed,drawn){
+  if(kind==='product')return membership(s,seed,drawn);
   if(!['place','site'].includes(kind))return;
   const has=re=>re.test(s);
   if(has(/ (?:software|platform|app|directory|listings|for hire|for rent|weddings?|photographers?|tickets? agency|design (?:agency|studio)|jobs?|store|shop|ticketing|verzeichnis|agentur|vermietung|jobsuche|hochzeit\w*) /))return;

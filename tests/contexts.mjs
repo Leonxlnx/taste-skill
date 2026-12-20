@@ -1,0 +1,76 @@
+// Content can overrule a direction's stock subject. Keep an existing
+// comparison, avoid a second copy of it and do not assume absent facts.
+import assert from 'node:assert/strict';
+import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { context, membership, setting } from '../skills/taste-skill/scripts/lib/contexts.mjs';
+import { route } from '../skills/taste-skill/scripts/lib/story-routes.mjs';
+
+const examples=[
+  ['product','output','studio headphones, order replacement parts','Object','Replacement'],
+  ['product','outline','printed comic, pay what you want','Edition','Amount'],
+  ['product','outline','field guide, browse an inside sample','Edition','Sample'],
+  ['portfolio','credit','watch an editor’s three trailers','Work','Films'],
+  ['portfolio','credit','radio interviews to listen to','Work','Excerpt'],
+  ['portfolio','built','stage design, original sketches, costumes','Practice','Study'],
+  ['portfolio','built','architectural renovation, see what came before','Practice','Earlier state'],
+  ['site','friction','vergleich der pendelzeiten zwischen orten','Subject','Range'],
+  ['site','friction','open proposals and public feedback','Purpose','Feedback'],
+  ['site','friction','movie, trailer and cast','Purpose','People'],
+  ['site','service','landschaftsgestaltung für öffentliche gärten','Offer','Site'],
+  ['place','local','coworking with desks and meeting rooms','Place','Space'],
+  ['place','local','tattoo studio consultation. gallery with pieces','Service','Work samples'],
+  ['place','stay','yoga retreat, stay in a private room','Stay','A day'],
+  ['software','alternative','lokale meetingnotizen aus einem gespräch','Handoff','Attribution'],
+  ['software','decision','budgeting with categories','Decision','Allocation'],
+  ['software','command','git hook. install command','Handoff','Check'],
+  ['software','first-result','scheduling assistant with reminders','Result','Invitation'],
+  ['software','first-result','whiteboard. start with templates','Result','Starting point'],
+  ['software','first-result','compression API. quality vs size for developers','Result','Fidelity'],
+  ['software','first-result','daily rates API with a history for developers','Result','Period']
+];
+for(const [kind,task,summary,first,part] of examples){
+  const media=kind==='software'?'ui':kind==='portfolio'?'film':'type';
+  for(let seed=0;seed<12;seed++){
+    const options={summary,task,media,seed};
+    const id=kind==='software'?'instrument':kind==='product'?'feature':'horizon';
+    const book=plan(kind,id,options);
+    const list=book.steps.map(s=>s.label);
+    assert.deepEqual(book,plan(kind,id,options));
+    assert.equal(list[0],first,summary);
+    assert.equal(list.filter(l=>l===part).length,1,summary+' '+list);
+    assert.equal(new Set(list).size,list.length);
+    assert(list.length<=11);
+  }
+}
+for(const text of ['access to films with an online only membership','annual pass for streaming shows','museum admission tickets','gym membership','museum shop gift card','fan club membership with shows'])
+  assert(!membership(' '+text+' ',53),text);
+for(const summary of ['annual pass to museum exhibitions','jahreskarte für den eintritt ins theater']){
+  const paths=new Set(),drawn=new Set();
+  for(let i=0;i<3;i++){
+    const book=plan('product','feature',{seed:45,summary,drawn});
+    const names=book.steps.map(t=>t.label);
+    assert.equal(names[0],'Pass');
+    assert.equal(names.at(-1),'Join');
+    assert.equal(new Set(names).size,9);
+    assert(names.includes('Guests')&&names.includes('Terms'));
+    paths.add(names.join(','));
+  }
+  assert.equal(paths.size,3);
+}
+// A camera book is still a book. A poster for a trailer stays on paper.
+for(const [kind,task,summary] of [
+  ['product','publication','printed manual for speakers and headphones'],
+  ['product','collection','compare wireless speakers'],
+  ['portfolio','built','typography on posters for films and trailers. watch the trailer'],
+  ['software','decision','a daily budget in minutes'],
+  ['site','service','a musician with several recordings']
+]){
+  const original=route(kind,task);
+  assert.equal(setting(kind,' '+summary+' ',original),original,summary);
+}
+for(const summary of [' online consultations ',' planned dates ',' see the work ',' poster in the style of a comic ']){
+  for(const kind of ['product','site','software','portfolio','place']){
+    context(kind,summary,route('site','friction'),()=>assert.fail(summary));
+  }
+}
+console.log('ok - situational follow-ups, access terms and adjacent products');
