@@ -4103,7 +4103,7 @@ function pageProbe() {
       const r = el.getBoundingClientRect(); if (r.width && r.width < 4 && r.height < 4) continue;
       if (!el.hasAttribute('alt')) out.alts.push({ sev: 'FAIL', sel: sel(el), src: /^data:/.test(el.getAttribute('src') || '') ? 'a data: picture' : (el.currentSrc || el.getAttribute('src') || '').split('/').pop().slice(0, 50), why: 'has no alt', doc: doc(el) });
       else if (/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(el.alt.trim()) || /^(image|photo|picture|img|bild|foto)\s*\d*$/i.test(el.alt.trim())) out.alts.push({ sev: 'WARN', sel: sel(el), src: (el.getAttribute('src') || '').split('/').pop().slice(0, 50), why: 'has alt "' + el.alt.trim().slice(0, 40) + '", a file name or a bare word, not what it shows', doc: doc(el) });
-    } else if ((held = [...el.querySelectorAll(CTL + ', input, select, textarea')].find((c) => c.getClientRects().length))) {
+    } else if ((held = [...el.querySelectorAll(CTL + ', input, select, textarea')].find((c) => c.checkVisibility({ visibilityProperty: true }) && !c.closest('[inert]')))) {
       out.alts.push({ check: 'img-control', sev: 'FAIL', sel: sel(el), src: '', why: 'is a role="img" that holds a ' + held.tagName.toLowerCase() + (nameOf(held) ? ' "' + nameOf(held).slice(0, 40) + '"' : '') + ': a screen reader never reaches a control inside a picture', doc: doc(el) });
     } else if (!squash(el.getAttribute('aria-label')) && !squash(el.getAttribute('aria-labelledby') && nameOf(el)) && !el.querySelector(':scope > title') && el.getClientRects().length) {
       out.alts.push({ sev: 'FAIL', sel: sel(el), src: '', why: 'is a role="img" picture with no aria-label', doc: doc(el) });
@@ -4388,7 +4388,8 @@ async function run(ctx) {
   const P = await ctx.safe('basics', () => tab.eval(call(pageProbe), 60000));
   if (P) {
     for (const x of P.names.slice(0, 6)) F.push(put({ check: 'a11y-name', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `a ${x.what} with no accessible name: a screen reader says only "link" or "button"${P.names.length > 6 ? ` (${P.names.length} like it)` : ''}` }, x.doc));
-    for (const x of P.alts.slice(0, 6)) F.push(put({ check: x.check || 'img-alt', sev: x.sev, id: 0, sel: x.sel, text: x.src, msg: `a picture${x.src ? ' (' + x.src + ')' : ''} ${x.why}` }, x.doc));
+    // each check keeps its own six, so alt warnings never crowd out an img-control FAIL
+    for (const k of ['img-alt', 'img-control']) for (const x of P.alts.filter((a) => (a.check || 'img-alt') === k).slice(0, 6)) F.push(put({ check: k, sev: x.sev, id: 0, sel: x.sel, text: x.src, msg: `a picture${x.src ? ' (' + x.src + ')' : ''} ${x.why}` }, x.doc));
     for (const x of P.labels.slice(0, 6)) F.push(put({ check: 'field-label', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `a ${x.what} without a label you can see: ${x.why}` }, x.doc));
     for (const x of P.heads.slice(0, 4)) F.push(put({ check: 'heading-order', sev: x.sev, id: 0, sel: x.sel, text: x.text, msg: `"${x.text}" is an h${x.to} after an h${x.from}: a level is skipped${x.sev === 'WARN' ? ' (in the header or footer)' : ''}` }, x.doc));
     for (const x of P.tabidx.slice(0, 4)) F.push(put({ check: 'tabindex', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `tabindex="${x.n}" puts this first in the Tab order, ahead of the page's reading order` }, x.doc));
