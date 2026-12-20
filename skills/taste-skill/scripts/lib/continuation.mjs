@@ -85,7 +85,7 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Implication/Connections/Scope/Range/Choice/Path/Timing/Selection','work','Take part','Match an actual way to participate with the time and requirements it needs.');
     if(!known('Triage')&&has(/ (?:classes|courses|lessons|curriculum|\w*kurse|unterricht|seminare) /)&&
       !has(/ (?:directory|platform|listings|software|apps?|verzeichnis|jobs) /))
-      offer('Variation/Materials/Delivery','shelf','Next session','Link a real follow-up. Say what learners need first.');
+      offer('Variation/Materials/Delivery','shelf','Next session','Group dates for this class. Keep level and duration close.');
     if(has(/ (?:estimate|pricing|prices|quote|request|repair\w*|reparatur\w*|kosten|angebot|anfrage\w*) /)&&!known('Triage'))
       offer('Method/Choice/Check','work','Estimate','Use confirmed rates or prepare the details needed for a quote. Keep the request editable.');
     if(has(/ (?:ink|letterpress|paper|binding|buchdruck|papier) /))

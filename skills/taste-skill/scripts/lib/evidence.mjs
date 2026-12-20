@@ -4,7 +4,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { timetable } from './art-brief.mjs';
 import { redirect, extend } from './continuation.mjs';
-import { arrange, reading, workshop, packageStory } from './journey.mjs';
+import { arrange, reading, workshop, storyWords, prepares } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
 
@@ -23,7 +23,7 @@ function series(s,seed,drawn){
       'shelf|Lessons|Compare actual classes by outcome, level and price.',
       'spread|Session|Show one participant at work.',
       'detail|Materials|Bring tools or ingredients close to the work. Mark what is supplied.',
-      'work|Places|Keep the group size. Show which techniques and dates fit.',
+      'work|Places|Fit the full group. Keep its size when switching dates.',
       'finish|Join|Review date, head count, price and location. State what comes next.'
     ],seed,drawn);
   }
@@ -45,7 +45,7 @@ function series(s,seed,drawn){
 
 export function develop(kind,summary,seed,drawn,draft,views){
   if(kind==='dashboard')return;
-  const s=' '+summary.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
+  const s=storyWords(summary);
   let path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
     publicStory(kind,s,seed,drawn);
   if(!path){
@@ -96,13 +96,15 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Page','shelf','Preview','Let a reader enter a sample by sight and return to the same position.');
     break;
   case 'taste':
-    packageStory(s,path,change,add);
+    if(prepares.test(s)&&!find('Preparation'))change('Serving','Match the preparation to the choice. Use verified settings.');
+    if(/ (?:gift (?:sets?|box(?:es)?|packs?)|geschenk(?:e|set\w*|box\w*)?) /.test(s))
+      add('Method','wide','Gift','Open a real set. Show contents and price.');
     if(/ (?:recipes?|rezepte?) /.test(s))
       add('Flavour','spread','Recipe','Show one step and quantity. Link to the recipe.');
     if(choice||multiple&&/ (?:bottles|flavours?|flavors?|choices|oils|sorten|flaschen|weine|öle) /.test(s)){
-      change('Flavour','Compare stated tastes side by side. Skip quizzes.');
+      change('Flavour','Compare stated flavours. Skip quizzes.');
       if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare known prices for equal amounts.');
-      else add('Flavour','spread','In use','Show one way to prepare each option.');
+      else add('Flavour','spread','In use','Pair each choice with a different meal.');
       change('Pack','Price the chosen items together. Keep units.');
     }
     if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))

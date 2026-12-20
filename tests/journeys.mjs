@@ -22,6 +22,8 @@ const examples=[
   ["product","Small olive oil maker, four harvests, sizes and checkout","taste","feature"],
   ["product","Winery, compare wines and send to the basket","taste","horizon"],
   ["product","Coffee beans, single origin, online shop","taste","horizon"],
+  ["product","Teas by the bag, steeping time and a shop","taste","horizon"],
+  ["product","Kaffee, Mahlgrad und Menge wählen, Sorten vergleichen","taste","horizon"],
   ["product","Kaffee aus der Rösterei, Mahlgrad und Menge wählen","taste","horizon"],
   ["product","Schokolade und Honig bestellen","taste","horizon"],
   ["product","Sparkling beverages by case, share ingredients","taste","horizon"],
@@ -80,7 +82,7 @@ const endings={edition:'Order',lookup:'Workspace',taste:'Bag',room:'Arrival',jou
 // material for the reader. A pair of convenient neighbours is not enough.
 const evidence={
   room:['View/Outside','Room/Difference'],
-  taste:['Serving/Flavour','Source/Method'],
+  taste:['Serving/Flavour','Source/Method','Tasting/Method','Ingredients/Method','Preparation/Method'],
   programme:['Highlight/Moment','Venue/Access'],
   journey:['Day out/Terrain'],
   slot:['Example/Work','Work/People'],
@@ -119,11 +121,14 @@ for(const [kind,summary,key,id] of examples){
     seen.get(key).add(pair);
     const {text}=pageFiles(book,patterns);
     assert(!text.includes(summary));
-    if(!variants.has(key))variants.set(key,new Set());
-    variants.get(key).add(kept.join('/'));
+    // Each type of material still supports three entrances.
+    const group=key==='taste'?base[base.indexOf('Method')-1]:key;
+    assert(group,summary);
+    if(!variants.has(group))variants.set(group,new Set());
+    variants.get(group).add(kept.join('/'));
   }
 }
-assert.equal(variants.size,9);
+assert.equal(variants.size,12);
 for(const [key,pairs] of seen)assert.deepEqual(pairs,new Set(evidence[key]),key);
 for(const orders of variants.values())assert.equal(orders.size,3);
 

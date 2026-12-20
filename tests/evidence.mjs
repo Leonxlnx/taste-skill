@@ -109,7 +109,9 @@ for(const seed of [0,5,19,261,741]){
   assert(!pages('Bicycle repair workshop and delivery. Service prices.').steps.some(s=>s.label==='Next session'));
   for(const job of ['Bike workshop, check and choose a time','Workshop directory with classes by date','A service practice for translators'])
     assert(!pages(job).steps.some(s=>s.label==='Next session'),job);
-  assert(pages('Cooking classes with dates to book').steps.some(s=>s.label==='Next session'));
+  const timetable=pages('Cooking classes with dates to book').steps.find(s=>s.label==='Next session');
+  assert.match(timetable.proof,/dates/);
+  assert.doesNotMatch(timetable.proof,/follow-up/);
   assert(!pages('Festival, live acts on one stage, personal timetable').steps.some(s=>s.label==='Conflict'));
   const hand=pages('Weekend class, technique, workshop timetable and class availability');
   assert.match(hand.motif,/^art\/class\//);
@@ -123,8 +125,11 @@ for(let seed=0;seed<32;seed++){
   assert.match(proof('Amount'),/remainder/);
   assert.match(proof('Contents'),/threshold/);
   assert.match(proof('Method'),/label/);
+  assert.match(proof('Tasting'),/aroma|texture/);
+  assert(!oils.steps.some(s=>s.label==='Source'));
   assert.doesNotMatch(oils.turn,/source/);
   const names=oils.steps.map(s=>s.label);
+  assert.equal(names.indexOf('Tasting')+1,names.indexOf('Method'));
   assert(!names.includes('Match')&&!names.includes('Side by side'));
   assert.notEqual(Math.abs(names.indexOf('Pack')-names.indexOf('Amount')),1);
   const alt=names.filter(s=>['In use','Value'].includes(s));
@@ -135,6 +140,9 @@ assert.equal(served.size,2);
 const grocery=s=>get('product',s,6).steps;
 assert.match(grocery('Olivenöl, Zutaten und Mengen').find(x=>x.label==='Method').proof,/ingredient/);
 assert.match(grocery('Coffee from a single farm').find(x=>x.label==='Source').proof,/origin/);
+assert(grocery('Olivenöl, Zutaten und Mengen').some(x=>x.label==='Ingredients'));
+assert(grocery('Kaffee, Mahlgrad und Menge').some(x=>x.label==='Preparation'));
+assert.match(grocery('Kaffee aus der Rösterei, Mahlgrad').find(x=>x.label==='Serving').proof,/verified/);
 assert(!grocery('Tea with a gift card').some(x=>x.label==='Gift'));
 assert(!grocery('Coffee grinder, 250g hopper, compare two settings').some(x=>x.label==='Amount'));
 assert.deepEqual(get('place','Booking a hotel. No breakfast or walking trails.',92),

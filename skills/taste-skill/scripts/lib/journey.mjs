@@ -12,9 +12,12 @@ export function workshop(s){
     return s.match(/ ((?:safety|bicycle|bike|car) checks?|tune ups?|servicing|maintenance|mechanics?|(?:bike|bicycle|car|annual) service|inspektion|wartung|uhrenservice) /)?.[1];
 }
 
+export const prepares=/ (?:brew(?:ing)?|grind\w*|steeping|mahlgrad|zubereitung) /;
+export const storyWords=text=>' '+text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
+
 export function subject(kind,text){
   if(!text||kind==='dashboard'||kind==='portfolio')return;
-  const s=' '+text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
+  const s=storyWords(text);
   if(kind==='software'){
     if(/ (apis?|webhooks?|sdk|rest api|schnittstellen?) /.test(s)&&
       / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|json|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
@@ -81,9 +84,9 @@ const paths={
     'pair|Flavour|Link a familiar taste to a use.',
     'spread|Source|Show the documented origin or producer.',
     'detail|Method|Show a verified step. Support flavour claims.',
-    'work|Pack|Compare amounts and prices in the same unit. Update the selection.',
+    'work|Pack|Compare unit prices. Update the selection.',
     'rows|Contents|Explain what arrives. Keep short conditions with the price.',
-    'finish|Bag|Keep one editable bag with the current total.'
+    'finish|Bag|Keep one editable bag and total.'
   ],
   programme:[
     'Follow one performance from time to seat.',
@@ -159,23 +162,24 @@ const paths={
   ]
 };
 
-// A label can prove a variety or size. It cannot supply a farm story.
-export function packageStory(s,path,change,add){
-  if(/ (?:gift (?:sets?|box(?:es)?|packs?)|geschenk(?:e|set\w*|box\w*)?) /.test(s))
-    add('Method','wide','Gift','Open a real set. Show contents and price.');
-  if(/ (?:brew(?:ing)?|grind\w*|steeping|mahlgrad|zubereitung) /.test(s))
-    change('Serving','Match the preparation to the choice. Use verified settings.');
-  if(/ (?:sources?|origins?|farms?|groves?|producers?|growers?|harvest\w*|mills?|roasters?|vineyards?|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s))return;
-  path.turn='Take the chosen product to the table.';
-  change('Source','Spot a variant by a real mark on its pack.');
-  change('Method',/ (?:ingredients?|zutaten) /.test(s)?
-    'Highlight a real ingredient on the label.':
-    'Open the right product from its label. Skip unverified origins.');
-}
-
 export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
-  if(key)return arrange(key,paths[key],seed,drawn);
+  if(!key)return;
+  const path=arrange(key,paths[key],seed,drawn);
+  if(key!=='taste')return path;
+  // A label alone cannot establish provenance.
+  const s=storyWords(summary);
+  if(/ (?:sources?|origins?|farms?|groves?|producers?|growers?|harvest\w*|mills?|roasters?|vineyards?|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s))return path;
+  path.turn='Take the chosen product to the table.';
+  const get=label=>path.steps.find(p=>p.label===label);
+  const item=get('Source');
+  [item.label,item.proof,get('Method').proof]=
+    / (?:ingredients?|zutaten) /.test(s)?
+      ['Ingredients','Show one ingredient up close.','Locate that ingredient on the full label.']:
+    prepares.test(s)?
+      ['Preparation','Show the tools at work.','Match verified settings to the product.']:
+      ['Tasting','Show how to compare aroma or texture.','Link the taste to a product. Use its label if supplied.'];
+  return path;
 }
 
 export function arrange(key,lines,seed,drawn){
