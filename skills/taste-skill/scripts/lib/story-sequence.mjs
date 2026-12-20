@@ -6,7 +6,7 @@ import { pageFinish } from './page-finish.mjs';
 export const patterns = {
   offset:['wide','Inset title over a wider view. Align one edge.','.TTTT./.WWWWW','.TTT/WWWW'],
   sweep:['wide','Bleed to both edges. Inset the note below.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
-  plate:['wide','Give one result the whole width.','WWWWWW','W'],
+  plate:['wide','Full width result.','WWWWWW','W'],
   strand:['wide','Hang the name past the outer edge.','WWWWW./...TTT','WWW./TTTT'],
   inlay:['edge','Tall detail beside title and result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
   margin:['edge','Run a margin note beside the work.','..TTTT/CCWWWW','T/W/C'],
@@ -14,28 +14,28 @@ export const patterns = {
   match:['edge','Join two views of different sizes.','WWDDD./CCDDD.','WWDD/CCCC'],
   facing:['pair','One title over two equal views.','.TTTT./WWWDDD','TT/WD'],
   hinge:['pair','Join views over one short note.','WWWDDD/..CC..','W/D/C'],
-  proof:['pair','Stack views on one axis beside the text.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
+  proof:['pair','Stack views beside text.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
   interval:['pair','Center a close pair at one scale.','.WWDD.','WW./.DD'],
   lens:['detail','Set a detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
-  specimen:['detail','Inset one close view with the note below.','..WWW./..CCC.','WWW./CCC.'],
+  specimen:['detail','Inset detail, note below.','..WWW./..CCC.','WWW./CCC.'],
   footnote:['detail','Small detail above a full spread.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
   centerfold:['detail','Center the work. Match the note below.','.WWWW./.CCCC.','W/C'],
   marginNote:['aside','Indent the note under the work.','WWWW../..CCCC','W/C'],
-  aside:['aside','Small sample beside a short passage.','WW.CCC','CCC/.WW'],
-  contrast:['aside','Balance one result with one passage.','WWWCCC','WWWW/.CCC'],
+  aside:['aside','Small sample beside text.','WW.CCC','CCC/.WW'],
+  contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
   voice:['aside','Offset the note below the work.','..WWWW/.CC...','C/W'],
   surface:['work','Center the result over its control.','.WWWW./.AAAA.','W/A'],
   inspector:['work','Group title and action beside the work.','WWW.TT/WWW.AA','T/W/A'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face one view with one passage.','TT.WWW/CC.WWW','T/W/C'],
-  facingPage:['spread','Set the detail low beside the work.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
+  facingPage:['spread','Low detail beside the work.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
   step:['spread','Step down from a detail to a large view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
   rise:['spread','Stagger views. Drop the detail lower.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
   contents:['rows','Title and list span the page.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Short title above full rows. Align units.','TTTT../LLLLLL','TTT./LLLL'],
   reading:['rows','One inset list of related facts.','.LLLL.','L'],
-  entries:['rows','Title and rows share a narrow measure.','.TTTT./.LLLL.','TTTT/LLLL'],
+  entries:['rows','Inset title and rows.','.TTTT./.LLLL.','TTTT/LLLL'],
   shelf:['shelf','Full list above one large selection.','LLLLLL/..WWWW','L/W'],
   index:['shelf','Fit names beside one large view.','WWWWLL','W/L'],
   strip:['shelf','One wide row. Name the choice below.','LLLLLL/CCC...','L/C'],
@@ -91,8 +91,8 @@ export function composition(parts,source,seed=0) {
 export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
-    'Same task. Keep controls and focus in place.':
-    'Private. Keep the changes of scale. Group terms with choices. Skip filler.';
+    'Keep controls and focus in place.':
+    'Private. Keep scale changes. Group terms with choices.';
   const words=[intro,'',book.turn,
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
@@ -100,7 +100,7 @@ export function pageFiles(book,patterns,joined) {
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   if(book.views)words.push(book.views+' total views including the opening. Use results or drawings elsewhere.','');
   if(joined){
-    words.push('Use the assembled body.html once. '+joined.head,'');
+    words.push('Use body.html once. '+joined.head,'');
     if(book.seam)words.push(book.light,'');
     if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
       'pieces '+(joined.light+1)+' and '+(joined.to+1))+'. '+book.light.split(' Use surface-')[0]+' Check contrast.','');
@@ -112,15 +112,16 @@ export function pageFiles(book,patterns,joined) {
   }
   const slots={
     T:['heading','h2','Only if needed'],
-    C:['context','p','Only what the work cannot show'],
+    C:['context','p','Only facts the work cannot show'],
     W:['work','div','Working example or result'],
     D:['other','div','Only a real difference'],
     L:['records','div','List or table in reading order'],
     A:['action','div','The control or next step and any conditions']
   };
-  const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Remove unused slots and adjust the areas to fit.';
+  const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Cut unused slots. Adjust the grid.';
   const body=['<!-- '+page+' -->'];
   const styles=[],pieces=[];
+  if(book.ground){styles.push(book.ground.css);words.push(book.ground.hint,'')}
   const root='.ts-flow';
   const narrow=[],tight=[];
   if(kind!=='dashboard') {

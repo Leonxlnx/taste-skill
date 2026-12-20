@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /*
-  Offline, Node 22+. Public English or German facts, no shell syntax.
+  Offline. Node 22+. Public English or German facts. No shell syntax.
     node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
     Add --from auto --start --type.
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 outside dashboards   --all   --json   --count 1–8   --at low-left
+  --pool 2–100 except dashboards   --all   --json   --count 1–8   --at low-left
   --invent only for open products, neutral software demos or requested studies
 
   With --from auto or --from id,id,...
   --start HTML + CSS under .taste-skill/start
-  --story under .taste-skill/story   --views N existing pictures, including the opening
+  --story under .taste-skill/story   --views N pictures including lead
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|register|frieze|cutaway|off
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   --gsap uses existing globals
-  --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
+  --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story.
   --type Latin fonts unless --media type (supplied)
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
@@ -22,7 +22,7 @@
   --title "Heading" or --words labels.json. Edit proof.html. Compare with --sheet.
     {"title":"Drei Zimmer","brand":"Haus August","lang":"de",
      "context":"In Bad Aussee.","menu":["Anreise"],"action":"Anfragen"}
-  --image hill.jpg 1–24 photos or works. Keep --embed private (up to four).
+  --image hill.jpg 1–24 photos or works. Keep --embed previews private (up to four).
   software --media ui --image screen.webp --embed [--image phone.webp]
     window,showcase,instrument,viewport,measure
   --kinetic RRGGBB,RRGGBB,RRGGBB paper, text, accent. No image.
@@ -30,7 +30,7 @@
   --light RRGGBB,RRGGBB 2–6 colors, paper first. Alone or with UI.
     Alone use instrument,track,window,viewport,showcase,afterimage,spectrum.
 
-  --seed 0–4294967295 skips history. Replay same input, flags, ID and position.
+  --seed 0–4294967295 skips history. Replay inputs, flags, ID and position.
   --fresh or TASTE_SKILL_RECENT=off skips history in temp or TASTE_SKILL_TMP.
 */
 import './lib/help.mjs';
@@ -254,7 +254,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   const ranks = bins?.map(bin=>last.lastIndexOf(bin));
   const first = ranks ? Math.min(...ranks) : -1;
   const ordinal = !bins || new Set(bins).size < bins.length;
-  const colors = colorChoices(row,options.media);
+  const colors = colorChoices(row,options.tonal?'work':options.media);
   const recentPaint = recent(history, Math.min(4, Math.max(0,colors.length-1)), x => x.paint);
   // Some photo pools cannot avoid both an ordinal and a size repeat.
   // Stop as soon as the best possible cost for this pool is reached.
@@ -341,7 +341,8 @@ export function style(kind, facts, options = {}) {
   if (bins !== undefined && (!Array.isArray(bins) || bins.length!==pool || pool>24 ||
       !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
     throw Error('Check the local picture choices.');
-  const input = { media, invent, type, pool, bins, lightForm:options.lightForm };
+  const input = { media, invent, type, pool, bins, lightForm:options.lightForm,
+    tonal:options.story&&kind!=='dashboard'&&!options.lightForm&&!options.image&&!options.kinetic&&!invent&&options.scene!=='off' };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
   facts = intent(facts);
@@ -435,9 +436,9 @@ export function printStyles(result) {
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'.',
     p.gradient && 'Run gradient.mjs with your comma-separated hex colors and --at '+p.gradient.at+' --seed '+p.gradient.seed+'. Check both crops.',
-    p.paint && (p.palette ? 'Colors in opening.css. ' : '') + roles[p.paint],
-    p.type?.display ? (p.start ? 'Link font.css and keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :
-    p.type && (p.start ? p.type.family + '. Link font.css and keep OFL.txt. Use .ts-title (' +
+    p.story ? p.story.ground : p.paint && (p.palette ? 'Colors in opening.css. ' : '') + roles[p.paint],
+    p.type?.display ? (p.start ? 'Link font.css. Keep OFL.txt. '+(p.type.display.role==='stacked'?'Use .title and .line. ':'Use .ts-title. ') : 'Add --start for font files. ') + p.type.note :
+    p.type && (p.start ? p.type.family + '. Link font.css. Keep OFL.txt. Use .ts-title (' +
       p.type.title + ', ' + (p.type.tracking ? p.type.tracking+'em' : 'native spacing') + '). Menu ' + p.type.menu + ', native spacing.' :
       p.type.family + ' in ' + p.type.folder + '. ' + p.type.note),
     p.test
@@ -503,7 +504,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     function assemble(files) {
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];
-        if (stories) p.story=story.build(p.kind,p.id,stories[i]);
+        if (stories) p.story=story.build(p.kind,p.id,{...stories[i],paint:p.paint,palette:p.palette});
         if (p.story?.motif) delete p.shot;
       });
     }

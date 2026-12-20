@@ -110,11 +110,12 @@ for(const [scene,length] of [['expand',2],['loupe',3]]){
   let files;
   try{
     process.chdir(root);
-    const {folder}=buildStory('place','threshold',example);
+    const {folder}=buildStory('place','threshold',{...example,...(length===2&&{paint:'reverse'})});
     files=Object.fromEntries(['index.html','chapter-template.html','chapter.css','chapter.js','scene.css','scene.js',
       'surface.css','via.css','via.js','body.html','body.css','sequence.txt'].map(f=>[f,readFileSync(join(folder,f),'utf8')]));
     assert.equal(files['chapter-template.html'].split('<section>').length-1,length);
     assert.equal(files['body.html'].split('class="tc-art"').length-1,length);
+    assert.equal(files['body.css'].includes('data-ts-ground'),length===2);
     cases.push({files,length});
   }finally{
     process.chdir(cwd);

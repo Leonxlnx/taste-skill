@@ -70,6 +70,7 @@ for (const file of [
   'scripts/lib/halftone.mjs',
   'scripts/lib/planes.mjs',
   'scripts/lib/ridge.mjs', 'scripts/lib/crossing.mjs', 'scripts/lib/art-brief.mjs', 'scripts/lib/set-print.mjs',
+  'scripts/lib/grounds.mjs',
   'scripts/lib/passage.mjs',
   'scripts/lib/lathe.mjs',
   'scripts/lib/field.mjs',

@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /*
-  Offline, Node 22+. Or use style.mjs --story.
+  Node 22+. Also via style.mjs --story.
     node <skill>/scripts/story.mjs portfolio horizon --task built --seed 17
     node <skill>/scripts/story.mjs dashboard inline --task triage
-  --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
-    Stored in index.html and sequence.txt. Keep private.
+  --notes file.txt 1–18 UTF-8 lines, name | evidence, opening first.
+    Keep index.html and sequence.txt private.
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   See surface.html.
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|register|frieze|cutaway|off
   --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
-    Supply 2–12 stills for cut, 3–12 for wall.
-  --carry  Join on scroll. See carry.html. Fill carry-template.html.
+    2–12 stills for cut, 3–12 for wall.
+  --carry  See carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
-  --focus 63,22  x,y percentages from top left.
+  --focus 63,22  x,y % from top left.
   --gsap  Use existing GSAP and ScrollTrigger.
   --seed 0–4294967295 repeats. --json for paths.
 
   Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
-  Fill body.html and body.css after the opening. Dashboards get state notes.
+  Fill body.html and body.css. Dashboards get state notes.
   Set art and --shift-ratio in transition.html. Load its CSS and JS once.
   Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
@@ -44,6 +44,7 @@ import { pairChapters, chapterFiles } from './lib/chapter.mjs';
 import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
 import { setPrint } from './lib/set-print.mjs';
+import { ground } from './lib/grounds.mjs';
 import { detailFiles } from './lib/photo-link.mjs';
 
 export function notes(file) {
@@ -63,7 +64,7 @@ export function notes(file) {
 
 export function plan(kind,id,options={}) {
   const row=index.get(id);
-  if(!row||!row.kinds.includes(kind)) throw Error('Choose a compatible kind and style ID from style.mjs.');
+  if(!row||!row.kinds.includes(kind)) throw Error('Check kind and ID in style.mjs.');
   const ids=directions[kind].map(d=>d.id);
   if(kind==='place')ids.push('scale');
   const fit=ids.filter(key=>!row.tasks||row.tasks.includes(key));
@@ -102,6 +103,7 @@ export function plan(kind,id,options={}) {
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
+  book.ground=ground(options,kind);
   const shift=motionFiles(book,drivers);
   const pool=book.sceneViews??options.views??options.pool;
   const detail=detailFiles(kind,options);
@@ -126,6 +128,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.motif&&{motif:book.motif}),
+    ...(book.ground&&{ground:book.ground.hint}),
     ...(book.ending&&{ending:book.ending}),
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
