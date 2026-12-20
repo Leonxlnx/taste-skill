@@ -26,7 +26,8 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { patternAlign } from './lib/pattern-check.mjs';
 import { placesFit } from './lib/parts.mjs';
 
@@ -685,4 +686,4 @@ function cli(argv) {
     if (cmd) process.exit(2);
   }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) cli(process.argv.slice(2));
+if (isMain(import.meta.url)) cli(process.argv.slice(2));

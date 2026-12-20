@@ -33,6 +33,7 @@ import './lib/help.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { wordBudget } from './lib/study-measure.mjs';
 import { carries } from './lib/hero-carry.mjs';
 import { calmTemper } from './lib/calm-colour.mjs';
@@ -486,7 +487,7 @@ export function studyLines({ budget, scale, wordmark, name = '<client name>', pa
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const argv = process.argv.slice(2), cmd = argv[0];
   const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
   if (cmd !== 'deal') { console.error('usage: node scripts/picture-idea.mjs deal --page <kind> --brief "<words>" [--has photo,ui] [--sections n] [--seed n] [--dark] [--accent #hex] [--json]'); process.exit(2); }

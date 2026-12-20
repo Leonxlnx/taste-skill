@@ -125,6 +125,39 @@ try {
   assert.deepEqual(readdirSync(agents[1]), []);
   assert(!existsSync(join(home, '.codex', 'extra')));
   console.log('ok - leave real folders and foreign links alone and reject paths as install names');
+
+  // Run the real scripts through the installed link, including a usage error that needs no browser.
+  const env = { ...process.env, HOME: home, TASTE_SKILL_RECENT: 'off' };
+  execFileSync(bash, [join(root, 'install.sh'), '--codex', designName], { env });
+  assert.ok(lstatSync(join(agents[1], designName)).isSymbolicLink());
+  const scripts = join(agents[1], designName, 'scripts');
+  writeFileSync(join(home, 'page.html'), '<section data-big-scene="one"></section><section data-big-scene="two"></section>');
+  const commands = [
+    ['library', 'search', '--limit', '1'],
+    ['architecture', 'list', '--json'],
+    ['openings', 'list', '--json'],
+    ['move-deal', 'facts', '--brief', 'demo', '--json'],
+    ['picture-idea', 'deal', '--page', 'product', '--brief', 'demo', '--seed', '1', '--json'],
+    ['story-motion', 'page.html', '--json'],
+    ['inspect'],
+  ];
+  const options = { cwd: home, env, encoding: 'utf8', timeout: 30000 };
+  for (const [name, ...args] of commands) {
+    const runCli = dir => spawnSync(process.execPath, [join(dir, name + '.mjs'), ...args], options);
+    const direct = runCli(join(root, 'skills', 'taste-skill', 'scripts'));
+    const linked = runCli(scripts);
+    assert.equal(direct.status, name === 'inspect' ? 1 : 0, name + ': ' + direct.stderr);
+    assert.ok(name === 'inspect' ? direct.stderr.includes('usage:') : direct.stdout.length, name);
+    assert.equal(linked.status, direct.status, name + ': ' + linked.stderr);
+    assert.equal(linked.stdout, direct.stdout, name + ' stdout');
+    assert.equal(linked.stderr, direct.stderr, name + ' stderr');
+  }
+  console.log('ok - installed scripts match direct output and exit status');
+
+  const imports = commands.map(([name]) => `import './.codex/skills/${designName}/scripts/${name}.mjs';`);
+  writeFileSync(join(home, 'imports.mjs'), [...imports, "console.log('loaded');"].join('\n'));
+  assert.equal(execFileSync(process.execPath, ['imports.mjs'], options).trim(), 'loaded');
+  console.log('ok - importing the installed scripts leaves their commands idle');
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }
