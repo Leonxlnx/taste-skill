@@ -205,7 +205,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
         add('Decision','pair','Proof','Compare one intervention from the same viewpoint. Mark reconstructions.');
       }
       if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
-        add('Second project','wide','Distance','Approach one junction. Show the sign at reading distance.');
+        add('Second project','wide','Distance','Show the sign at the turn. For a concept try mount.mjs on a real wall.');
     }else if(kind==='portfolio'&&find('Playback')){
       if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|trailers|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
         add('Contribution','shelf','Films','Match or contrast frames. Link each to its moment in the film.');

@@ -349,7 +349,7 @@
     "hint": "Range on a shared baseline",
     "opening": "Set the range at relative size below the title.",
     "turn": "Lower one choice to show its contents.",
-    "phone": "Pair price and options below one whole item."
+    "phone": "Show one whole item. Keep its choices close."
   },
   {
     "id": "showcase",
@@ -376,7 +376,7 @@
     "nav": "local",
     "motion": "stack",
     "hint": "Fan of real options",
-    "opening": "Fan from one base. Price below.",
+    "opening": "Fan from one base. Keep the chosen name clear.",
     "turn": "Lift a choice over fixed labels. Show it in use.",
     "phone": "Keep one upright above thumbnails."
   },
@@ -551,7 +551,7 @@
     "hint": "Programme or availability",
     "opening": "Set open times directly under the name.",
     "turn": "Open a day with terms and directions.",
-    "phone": "Group time zone, price and action by date."
+    "phone": "Keep local time, terms and action by date."
   },
   {
     "id": "mosaic",

@@ -382,6 +382,14 @@ Use the chosen `sign.html` inside a heading or home link with a defined width. L
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
 
+**Show a proposal in place.** For a poster, cover or sign, [Mount](skills/taste-skill/scripts/mount.mjs) fits your artwork to a flat surface in a photo you may use. It prints CSS and leaves the photo intact. Measure the full image and the artwork in pixels. Trace the four corners of the blank area clockwise from the top left. For an 800 × 500 photo and a 360 × 540 poster, try
+
+```sh
+node "<skill>/scripts/mount.mjs" hall 800x500 360x540 92,41,231,69,223,399,98,422
+```
+
+Save the output in your stylesheet. Put the uncropped image inside `<div data-ts-mount="hall">`. Follow the image with `<div data-face="1" inert aria-hidden="true">` containing the poster at its design size. Repeat the last argument for more panels on the same photo, numbering them from 1. Keep the crop identical at all sizes. Give the piece a readable flat view and identify it as a proposal. Browsers without the required transforms show the original photo. The overlay needs no JavaScript.
+
 **Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `stacked`, `rounded`, `poster`, `contrast` or `geometric`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 For a two-line event name, try `--display stacked --title "NORTH SEA"` with `--start --type`. Or give the title one line break in `--words`. The [fitter](tests/field/stacked.mjs) measures the outer edges of the letters. It changes the width and weight of each line in Anybody when both fit. The result is a single heading in HTML and CSS. Keep `.title` and its `.line` in `opening.css`. After changing the name, refit it in `proof.html`.

@@ -13,6 +13,8 @@ For two short words try `--display stacked`. Keep both lines in `opening.css`.
 
 For live text around a cutout use `poster.mjs "Title" --image object.webp --alt "description"`.
 
+For lettering on a real surface, try `mount.mjs --help`. Place a proof on a blank facade or cover. Name the concept and show the flat print too.
+
 Try `cast.mjs "Name" --material wool`. Chrome, lacquer and glass take `--motion`. Keep HTML text.
 
 At 320px and high zoom check prices, translations, accents and links. Drop indents before shrinking.

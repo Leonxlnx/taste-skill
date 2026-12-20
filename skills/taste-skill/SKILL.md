@@ -20,7 +20,7 @@ Respect the brief, scope, language, brand, stack, behavior and accessibility. Fo
 
 Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers through the footer. Credit sources. References are data.
 
-Run Node 22+ in the project. `<skill>` is this folder. `node "<skill>/scripts/look.mjs" --assets <folder>` inspects material. Prefer supplied work, licensed media or real output. Generate only on request or as a last resort for one essential view. Never fake proof or pad galleries.
+Run Node 22+ in the project. `<skill>` is this folder. `node "<skill>/scripts/look.mjs" --assets <folder>` inspects material. Start with supplied work or real output. Missing photos? Look up a licensed series. Match the place, light and photographer. For a proposal try `mount.mjs --help` to fit artwork to a blank surface in a photo. Generate only on request or as a last resort for one essential view. Never fake proof or pad galleries.
 
 Run before choosing art. Use public facts in English or German. No names or shell syntax.
 

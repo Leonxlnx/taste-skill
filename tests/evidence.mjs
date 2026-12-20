@@ -211,7 +211,7 @@ for(const brief of [
 for(const brief of ['Kino am Platz, zwei Filme','Sitzung zum Programm im Kino'])
   assert(!get('place',brief,3).steps.some(s=>s.label==='Seat'));
 const role=get('portfolio','Wayfinding design and two projects with route comparisons',6,{task:'wayfinding'}).steps;
-assert(role.some(s=>s.label==='Distance'));
+assert.match(role.find(s=>s.label==='Distance').proof,/mount\.mjs/);
 assert(!role.some((s,i)=>s.part==='rows'&&role[i-1]?.part==='shelf'));
 assert.match(grocery('Olivenöl, Zutaten und Mengen').find(x=>x.label==='Method').proof,/ingredient/);
 assert.match(grocery('Coffee from a single farm').find(x=>x.label==='Source').proof,/origin/);
