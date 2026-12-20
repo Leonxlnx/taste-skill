@@ -707,7 +707,7 @@ try {
         const expression = '(' + inspectPage.toString() + ')({width:390})';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        return reply.result.value.findings.filter(f => ['covered','touch','tracking'].includes(f.code)).map(f => [f.code, f.where]);
+        return reply.result.value.findings.filter(f => ['covered','touch','tracking','keyboard'].includes(f.code)).map(f => [f.code, f.where]);
       };
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
@@ -718,6 +718,15 @@ try {
       assert.deepEqual(await targets('<input id="hit"><label for="hit" id="art">Name</label>'), []);
       assert.deepEqual(await targets('<button id="hit" class="small">Edit</button>'), [['touch', '#hit']]);
       assert.deepEqual(await targets('<button id="hit" class="small big">Edit</button>'), []);
+      const row = '<a id="album" href="work.html" style="display:contents"><span>Listen</span></a>';
+      assert.deepEqual(await targets(row), [['keyboard', '#album']]);
+      assert.deepEqual(await targets('<a id="name" href="work.html" style="display:contents">Open</a>'),
+        [['keyboard', '#name']]);
+      for (const hidden of ['inert', 'hidden', 'aria-hidden="true"', 'style="visibility:hidden"'])
+        assert.deepEqual(await targets('<div ' + hidden + '>' + row + '</div>'), []);
+      assert.deepEqual(await targets(row.replace('display:contents','display:grid')), []);
+      assert.deepEqual(await targets('<div style="display:contents"><a href="x.html">Details</a></div>'), []);
+      console.log('ok - flag links without their own box even when children take clicks');
       console.log('ok - find blocked controls and count working touch padding outside the border');
       const solid = '<div role="img" aria-label="Print"><div id="press" style="font:800 62px Arial;letter-spacing:-.20em">HH</div></div>';
       assert.deepEqual(await targets(solid), [['tracking', '#press']]);

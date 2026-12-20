@@ -675,6 +675,8 @@ A `tracking` hint means two large Latin letters may overlap. The checker draws a
 
 A `covered` hint means a different layer received hit tests at five points on a visible control. Check stacking and positioning, then try the control on a phone. An open dialog or a custom gesture may need separate testing.
 
+A `keyboard` hint can flag a link with `display: contents`. Its children can register a tap even when Tab skips the link. Keep a box on the control. Try a subgrid to align its contents with adjacent rows. Check the focus outline and press Enter at phone width.
+
 The full check also saves the opening at each remaining size as `1024x768.jpg`, `768x1024.jpg` and `320x720.jpg`. Use the filenames in `views[].image` from the current report. To inspect just one size and run any tasks there, replace `--quick` with `--at 320` or specify an exact size like `--at 820x1180`. Use a preset width listed above or a width of 280–1920 and a height of 320–1440. Widths under 600 use touch input. A width of 320 also requests reduced motion.
 
 At 320px an ordinary run also tries larger [browser font settings](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-setFontSizes) after saving the opening. Use `--at 320` to repeat. Check `views[].reflow` and open any `reflow-*.jpg` named there. A price may split between digits even if the page fits. Wrap the row or move a control before reducing type. Keep long tables in their own scroll region. The samples use 16, 20 and 32px default type when supported. Fixed pixel sizes may stay unchanged. These samples skip task and motion runs. Also [check browser zoom](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and try the controls.

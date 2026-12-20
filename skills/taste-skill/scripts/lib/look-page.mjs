@@ -42,7 +42,8 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   const list = (sel, node = document) => Array.from(node.querySelectorAll(sel));
   const rendered = (sel) => list(sel).filter(visible);
   const interactive = 'button,a[href],input:not([type="hidden"]),textarea,select,summary,[role="button"],[role="link"],[role="switch"],[role="tab"]';
-  const actions = checkpoint ? [] : rendered(interactive);
+  const items = checkpoint ? [] : list(interactive);
+  const actions = items.filter(visible);
   const headings = checkpoint ? [] : rendered('h1,h2,[role="heading"]');
   const media = rendered('img,video,canvas,svg,picture,iframe,[role="img"]');
   const controls = 'button,input,textarea,select,summary,[role="button"],[role="switch"]';
@@ -63,12 +64,12 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       }
       return true;
     });
-    fail('overflow', over, 'Document is ' + (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the offending box before clipping the page.');
+    fail('overflow', over, (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the box before clipping.');
   }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
-      review('empty', null, 'Empty view? Check first paint.');
-    if (!document.title.trim()) review('title', null, 'Add a descriptive page title.');
+      review('empty', null, 'Check the empty page.');
+    if (!document.title.trim()) review('title', null, 'Name the page.');
     if (!document.documentElement.lang) review('language', null, 'Set the page language.');
     for (const img of rendered('img')) {
       if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
@@ -93,15 +94,25 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
             arrow.test(getComputedStyle(a, p).content.replace(/["'\s]/g, '')))) {
             const n = (decorated.get(group) || 0) + 1;
             decorated.set(group, n);
-            if (n === 2) review('menu-arrows', group, 'Remove decorative menu arrows.');
+            if (n === 2) review('menu-arrows', group, 'Drop decorative menu arrows.');
           }
         }
         let target = href.slice(1);
         try { target = decodeURIComponent(target); } catch { /* malformed fragment */ }
         if (!ids.has(target) && !document.getElementsByName(target).length)
-          review('fragment', a, 'Check the missing link target.');
+          review('fragment', a, 'Check the link target.');
       } else if (href === '#' || !href || /^javascript:/i.test(href))
         review('placeholder', a, 'Use a button for local actions.');
+    }
+    // A link with display:contents is clickable through its children,
+    // yet Chrome can skip it entirely when tabbing.
+    for (const el of items.slice(0, 800)) {
+      if (visible(el) || css(el).display !== 'contents' || css(el).visibility !== 'visible' ||
+          el.closest('[inert],[aria-hidden=true],:disabled,[aria-disabled=true]')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      if (range.getBoundingClientRect().width > 1)
+        review('keyboard', el, 'Remove display:contents from the control. Try subgrid and check Tab.');
     }
     // A positioned illustration can cover the entire menu even when every box
     // fits. Probe only controls in full view. A label can also receive the tap.
@@ -436,7 +447,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         range.selectNodeContents(el);
         range.setStart(node, at);
         if (wraps())
-          review('unit', el, 'Keep number and unit together with a nonbreaking space.');
+          review('unit', el, 'Use a nonbreaking space before the unit.');
       }
       at -= node.length;
       if (!node.data.trim()) continue;
@@ -450,7 +461,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
           range.setStart(node, m.index);
           range.setEnd(node, m.index + m[0].length);
           if (wraps()) {
-            review('split-word', el, 'Fit the whole word or add a soft hyphen at a natural break.');
+            review('split-word', el, 'Fit the word or use a soft hyphen.');
             break;
           }
         }
