@@ -121,6 +121,7 @@ function drawer(){
     const limits=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
     const ease=x=>{x=limits(x);return x*x*(3-2*x)};
     let active=0,frame=0,near=false,live=false,ended=false,levels=[],failed=false;
+    let click=0,from=[];
     const draw=()=>{if(!frame&&!ended&&!failed&&near)frame=requestAnimationFrame(render)};
     function off(){
       if(!live)return;
@@ -196,7 +197,7 @@ function drawer(){
         dirty=false;
       }
       if(!live){
-        levels=[];live=true;
+        levels=[];click=0;live=true;
         words.forEach((s,i)=>set(s,'row',i+1));
         set(root,'n',parts.length);
         root.setAttribute('data-td-run','');
@@ -245,12 +246,12 @@ function drawer(){
       rest.style.display=g>.999?'none':'';
       const n=arr.length;
       const zoom=1+(width/(364*size)-1)*close;
+      const remaining=click&&t<=.25?limits(1-(performance.now()-click)/180)**3:0;
+      if(!remaining)click=0;
       let moving=false;
       for(const [i,d] of cards.entries()){
         const a=i===active?1:0;
-        const level=levels[i]??a;
-        const next=a*.14+level*.86;
-        const w=levels[i]=Math.abs(next-a)<.001||t>.25?a:next;
+        const w=levels[i]=a+((from[i]??a)-a)*remaining;
         if(w!==a)moving=true;
         const z=161-i*314/(n-1);
         const angle=(5.4-12.4*i/(n-1))*(1-w);
@@ -286,6 +287,12 @@ function drawer(){
     for(const p of art.slice(1)){size.observe(p);size.observe(p.firstElementChild)}
     const edit=new MutationObserver(reset);
     for(const p of art)edit.observe(p,{subtree:true,attributes:true,attributeFilter:['data-current','data-title','tabindex','contenteditable'],childList:true,characterData:true});
+    // Only a pointer click lifts a choice. On a new click resume at its current height.
+    root.addEventListener('click',e=>{
+      click=live&&e.detail>0?performance.now():0;
+      from=levels.slice();
+    },{...opts,capture:true});
+    root.addEventListener('keydown',()=>{click=0},opts);
     document.addEventListener('scroll',draw,{...opts,capture:true});
     window.addEventListener('resize',reset,opts);
     window.addEventListener('beforeprint',off,opts);

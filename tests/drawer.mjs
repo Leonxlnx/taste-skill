@@ -163,6 +163,7 @@ async function check(browser,width){
     page.toggleAttribute('data-current',true);
   });
   const changed=await settle(tab,0);
+  assert.equal((await settle(tab,0)).z,changed.z,'a programmatic choice settles on its first frame');
   assert.equal(changed.name,'<b>Delivery</b>');
   assert(await tab.evaluate(()=>!document.querySelector('.td-cover b')));
   for(const name of ['prefers-reduced-motion','forced-colors']){
@@ -207,6 +208,27 @@ async function keyboard(browser,width){
       visible:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===a};
   });
   assert(result.focused&&result.visible&&result.above>=18&&result.below>=0,JSON.stringify(result));
+  // A fast keyboard choice replaces any remaining pointer travel.
+  const instant=await tab.evaluate(async()=>{
+    const root=document.querySelector('[data-taste-chapter=drawer]');
+    root.scrollIntoView();
+    const [a,,c]=root.querySelectorAll('li');
+    const cycle=async e=>{
+      const button=document.activeElement;
+      button.dispatchEvent(e);
+      root.querySelector('[data-current]').removeAttribute('data-current');
+      (e.type==='click'?c:a).toggleAttribute('data-current',true);
+      for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));
+    };
+    await cycle(new MouseEvent('click',{bubbles:true,detail:1}));
+    await cycle(new KeyboardEvent('keydown',{bubbles:true,key:'ArrowLeft'}));
+    const transforms=()=>[...root.querySelectorAll('.td-card')].map(e=>e.style.transform);
+    const begin=transforms();
+    for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));
+    return {begin,end:transforms(),changed:root.querySelector('.td-card[data-hit]')?.textContent===a.textContent};
+  });
+  assert(instant.changed&&instant.begin.length);
+  assert.deepEqual(instant.begin,instant.end);
   await tab.close();
 }
 
