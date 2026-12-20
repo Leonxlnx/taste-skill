@@ -35,24 +35,27 @@ export function pageDraw(kind, summary, flags) {
     flags.seed === undefined && !flags.fresh && process.env.TASTE_SKILL_RECENT !== 'off';
   function judge(id, task, history) {
     const prior = history.filter(p => p.page).slice(-4).reverse();
-    const seen = new Map();
+    const seen = new Map(), motifs = new Set();
     function record(seed) {
       if (!seen.has(seed)) {
         const chosen = makePicker()({id,task,seed});
         const book = plan(kind,id,{...preset,task,seed,scene:chosen});
+        if (book.motif) motifs.add(seed);
         seen.set(seed, signature(book));
       }
       return seen.get(seed);
     }
     function choose(candidates) {
-      const weights = [9,4,4,2,2,2];
+      // Keep artwork and endings in mind for the whole run. A repeat of
+      // a smaller layout or effect matters most on consecutive pages.
       let best, low = Infinity;
       for (const candidate of candidates) {
         const next = record(candidate[0]);
+        const weights = [9,5,6,motifs.has(candidate[0]) ? 9 : 2,4,4];
         let cost = 0;
         for (const [age,row] of prior.entries()) {
           for (let i=0; i<next.length; i++) {
-            if (next[i] === row.page[i]) cost += weights[i] / (age+1);
+            if (next[i] === row.page[i]) cost += weights[i] / (age+1)**(i===0 || i===3 ? 1 : 2);
           }
         }
         if (cost < low) { best = candidate; low = cost; }

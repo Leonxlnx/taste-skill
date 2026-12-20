@@ -271,7 +271,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
       (ranks && ranks[lead-1]>first ? 16 : 0) +
       (ordinal && leads.has(lead) ? 8 : 0));
   const minimum = options.pool ? Math.min(...costs.slice(1)) : 0;
-  const ties = choose && [], cap = 8;
+  const ties = choose && [], cap = 14;
   let best, paint, display, button, penalty = Infinity;
   // Compare tied openings. After a clean one, try at most 512 more seeds.
   let limit = (identity || shot) && old.length >= 2 ? 3072 : colors.length > 1 ? 1024 : 256;

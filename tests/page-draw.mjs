@@ -24,6 +24,18 @@ export function verifyPageDraws({run,base,root,cache,read,secret}){
     assert.notEqual(seed,114);
     assert.notEqual(second.record(seed)[0],previous[0]);
     assert.deepEqual(second.choose(picks),[seed]);
+
+    // Given equally good openings, prefer a repeated small layout to
+    // using the exact same festival poster concept twice in a row.
+    const music=pageDraw('site','Independent festival with two stages and a personal timetable',{story:true});
+    const judge=prior=>music.judge('horizon','live-date',prior);
+    const group=judge([]);
+    const poster=picks.map(([n])=>group.record(n));
+    const a=poster[0],k=poster.findIndex(p=>p[3]!==a[3]&&p[4]!==a[4]&&p[4]);
+    assert(k>0);
+    const previousPoster=[0,0,0,a[3],poster[k][4],0];
+    const next=judge([{page:previousPoster}]);
+    assert.deepEqual(next.choose([picks[0],picks[k]]),picks[k]);
   }finally{
     if(mode===undefined)delete process.env.TASTE_SKILL_RECENT;
     else process.env.TASTE_SKILL_RECENT=mode;
