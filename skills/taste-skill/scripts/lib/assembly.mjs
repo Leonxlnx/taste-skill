@@ -56,7 +56,7 @@ export function assemble(book,patterns,layout={}){
   const head='Link '+picked.map(k=>k+'.css').join(', ')+'.'+
     (group||hasScene?' Defer '+picked.filter(k=>layout[k+'.js']).map(k=>k+'.js').join(', ')+'.':'');
   const body=pageFiles(book,patterns,{use,head,light,to,group});
-  const html=['<!-- After the opening. '+head+' Fill real content, src and alt. Remove unused slots. -->'];
+  const html=['<!-- After the opening. '+head+' Fill real content, src, width, height and alt. Remove unused slots. -->'];
   const clip=s=>s.replace(/ src="(?:art|view|dish)-\d+\.(?:jpg|webp)"/g,'');
   const patch=surface?.split('<!-- Content -->');
   let open=false;

@@ -85,27 +85,32 @@ export function chapterStyle(mode){
 `;
   const drift=`
 & > section { grid-template-columns: repeat(12,minmax(0,1fr)); align-items: center; }
-& .tc-art { grid-column: 1/12; aspect-ratio: 1.14; overflow: clip; }
-& .tc-art > img, & .tc-art > picture > img {
-  position: absolute; inset: -6% 0;
-  height: 112%; transform: translateY(var(--tc-y,0%));
+& .tc-art { grid-column: 1/12; overflow: clip; max-width: 100%; }
+& .tc-art :is(img,picture img) {
+  max-height: max(16rem,calc(var(--tc-h) * .88)); object-fit: contain;
+  transform: translateY(var(--tc-y,0%)) scale(var(--tc-scale,1));
 }
 & .tc-copy { grid-column: 1/-1; }
-& > section:nth-child(3n+2) .tc-art { grid-column: 4/13; aspect-ratio: 4/5; }
-& > section:nth-child(3n) .tc-art { grid-column: 1/-1; aspect-ratio: 1.4; }
+& > section:nth-child(3n+2) .tc-art { grid-column: 3/-1; }
+& > section:nth-child(3n) .tc-art { grid-column: 1/-1; }
 @media (min-width: 801px) {
-  & .tc-art { grid-column: 1/9; aspect-ratio: 1.3; }
-  & .tc-copy { grid-column: 9/-1; padding: 4vw 4vw 15vw 3vw; }
+  & .tc-art { grid-column: 1/9; }
+  & .tc-copy { grid-column: 9/-1; padding: 3vw 4vw 11vw 3vw; }
   & .tc-copy h2 { font-size: clamp(2rem, 3.55vw, 6.5rem); }
-  & > section:nth-child(3n+2) .tc-art { grid-column: 7/12; grid-row: 1; margin-top: -12vw; }
-  & > section:nth-child(3n+2) .tc-copy { grid-column: 2/7; grid-row: 1; padding: 5vw 6vw 5vw 0; }
-  & > section:nth-child(3n+2) { margin-bottom: 6vw; }
-  & > section:nth-child(3n) .tc-art { aspect-ratio: 2.25; }
-  & > section:nth-child(3n) .tc-copy {
-    grid-column: 1/-1; display: flex; gap: 5vw; justify-content: space-between;
-    padding: 3vw var(--tc-edge) 5vw;
+  & > section:nth-child(3n+2) {
+    display: flex; flex-flow: row-reverse wrap; justify-content: center;
+    margin-bottom: 5vw; padding-inline: var(--tc-edge);
   }
-  & > section:nth-child(3n) .tc-copy p { margin: 0; }
+  & > section:nth-child(3n+2) .tc-art { min-width: 40%; }
+  & > section:focus-within { z-index: 1; }
+  @media screen and (min-height:420px) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    &[data-tc-mounted] > section:nth-child(3n+2) .tc-art { margin-top: max(-8vw,-10svh); }
+    & > section:nth-child(3n+2) .tc-art:not(:focus-within) { clip-path: inset(0 0 0 var(--tc-x,0%)); }
+  }
+  & > section:nth-child(3n+2) .tc-art img { width: auto; max-width: 100%; min-width:100%; }
+  & > section:nth-child(3n+2) .tc-copy { flex: 1 1 38%; max-width: 36rem; padding: 4vw 3vw 1vw 0; }
+  & > section:nth-child(3n) .tc-copy { grid-column: 3/11; padding: 3vw 0 5vw; text-align:center; }
+  & > section:nth-child(3n) .tc-copy :is(p,h2) { margin-inline:auto; max-width:42ch; }
 }
 `;
   const pin=`
@@ -275,7 +280,14 @@ function track(a,i,n,row,box,left,pinned,clamp){
 
 function drift(a,i,n,row,box,left,pinned,clamp){
   const t=clamp((innerHeight-box.top)/(innerHeight+box.height));
-  a.style.setProperty('--tc-y',(i%2?1:-1)*(5-t*10)+'%');
+  // Hold the uncropped image around the middle. Move the edges on the way in and out.
+  if(i%3===1){
+    const c=clamp((.44-t)*3.3);
+    a.style.setProperty('--tc-x',82*c*c*(3-2*c)+'%');
+  }
+  const pan=Math.max(0,Math.abs(2*t-1)-.2)**2;
+  a.style.setProperty('--tc-scale',1+.36*pan);
+  a.style.setProperty('--tc-y',(i%2?1:-1)*(t>.5?17:-17)*pan+'%');
 }
 
 export function chapterScript(mode){

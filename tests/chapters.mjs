@@ -139,6 +139,42 @@ async function run(b,mode,width){
   await tab.close();
 }
 
+async function fullSpread(b){
+  // Test intrinsically sized art (viewBox only) and a portrait following a wide shot.
+  const tab=await display(b,sample('drift'),1440);
+  for(const width of [1440,801,390]){
+    await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
+    for(const ratio of [1.5,.8]){
+      const visible=await tab.evaluate(async ratio=>{
+        const art=[...document.querySelectorAll('.tc-art')];
+        const imgs=art.map(a=>a.querySelector('img'));
+        const second=imgs[1];
+        second.removeAttribute('width');
+        second.removeAttribute('height');
+        second.src='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+ratio*1000+' 1000"><rect width="100%" height="100%"/></svg>');
+        await Promise.all(imgs.map(im=>im.decode()));
+        const wait=async n=>{while(n-->0)await new Promise(r=>requestAnimationFrame(r))};
+        await wait(2);
+        const checks=[];
+        for(const [i,img] of imgs.entries()){
+          const a=art[i].getBoundingClientRect();
+          scrollBy(0,a.top+a.height/2-innerHeight/2);
+          await wait(4);
+          const r=img.getBoundingClientRect(),aspect=img.naturalWidth/img.naturalHeight;
+          const fit=getComputedStyle(img).objectFit==='contain'?Math.min:Math.max;
+          const x=fit(r.width,r.height*aspect)/2-2,y=x/aspect;
+          const points=[-1,1].flatMap(dx=>[-1,1].map(dy=>
+            document.elementFromPoint(r.x+r.width/2+dx*x,r.y+r.height/2+dy*y)===img));
+          checks.push(x>40&&y>40&&points.every(Boolean));
+        }
+        return checks;
+      },ratio);
+      assert.deepEqual(visible,[true,true,true],'whole pictures at '+width+' with ratio '+ratio);
+    }
+  }
+  await tab.close();
+}
+
 async function download(b,mode){
   const files=chapterFiles(mode);
   const book=plan('portfolio','horizon',{chapter:mode,seed:353});
@@ -161,6 +197,7 @@ if(!process.argv.includes('--no-browser')){
   const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
   try{
     await browser.ready;
+    await fullSpread(browser);
     for(const mode of modes){
       for(const width of [1220,390])await run(browser,mode,width);
       const plain=await display(browser,sample(mode,{static:true}),320);

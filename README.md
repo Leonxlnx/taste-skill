@@ -510,7 +510,8 @@ Link `print.css` and defer `print.js` once. Keep the empty `data-ts-print` slot 
 | What visitors follow | Chapter | What to supply |
 | --- | --- | --- |
 | The view through a doorway | `passage` | One photo per section. Set `data-focal="55 40"` to aim at a point 55% across and 40% down. |
-| A shoot or collection | `field`, `reel`, `drift`, `prints` | Give every crop a different job. In a field, group up to three related pictures around a main view. |
+| A shoot or collection | `field`, `reel`, `prints` | Give every crop a different job. In a field, group up to three related pictures around a main view. |
+| A sequence of uncropped pictures | `drift` | Set each image’s real width and height. The next picture can enter over the first. Each settles into full view in turn. |
 | A performance or a book | `arc`, `album` | Put the stills or spreads in reading order. Keep credits with the work. |
 | A result or a source | `track`, `drawer` | Use a real example. Let someone check the original behind the answer. |
 | Two inks in a print | `register` | Use two transparent SVG layers with one shared viewBox. At rest they form one image. |

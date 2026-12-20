@@ -22,7 +22,7 @@ const modes={
   transfer:'Mark the same short value with data-tc-key in the source and result. Show what it means in each.',
   reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
   prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
-  drift:'Let a detail enter the margin of the wide shot. Follow its edge into the next view.',
+  drift:'Let the next shot enter over the first. Keep both full frames legible in turn.',
   track:'Align the views. Mark the change with data-tc-focus.'
 };
 
@@ -143,7 +143,7 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';
   const lines=mode==='track'?'<h2><!-- Point --></h2><p><!-- One passage --></p>':'<p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
