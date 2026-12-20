@@ -343,6 +343,14 @@ The links stay visible when they fit. On phones a crowded group opens beside the
 
 On a public page, leave one main link or button in `.action`. [The available width](tests/field/action-placement.md) sets the padding. A narrow slot drops a decorative icon to make room for the label. Check the actual words with text enlarged.
 
+**Choose icons for controls.** Use the project's set first. [Glyph](skills/taste-skill/scripts/glyph.mjs) includes 72 outlines from [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) by Tailwind Labs. It works offline. Run it without names for the list, then give it all the names you need in one call.
+
+```bash
+node "<skill>/scripts/glyph.mjs" play pause speaker-wave speaker-x-mark
+```
+
+In `.taste-skill/glyphs/` choose `inline.html` for a local page, `Glyph.tsx` for React or `glyphs.svg` for a same-origin sprite. Keep the [notice](skills/taste-skill/assets/glyphs/LICENSE.txt) with the artwork. The icons inherit text color. Give the button its own name, such as `aria-label="Pause"`, and change it with the player state. Keep unfamiliar actions in words. For brand marks check the actual integration and the brand's guidelines.
+
 **Try one control on its own.** Use [Button press](skills/taste-skill/scripts/button.mjs) to test a label at several widths or pause the movement. Pass public text and six-digit colors. Omit `--href` for a command.
 
 ```sh

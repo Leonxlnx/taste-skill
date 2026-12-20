@@ -28,6 +28,8 @@ The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-s
 
 `rates.mjs` reads a local UTF-8 JSON file up to 16 KiB or uses its example. All supplied labels and counts remain in the new files under `.taste-skill/rates` or a numbered sibling. Filtering changes what the report shows. The original counts are still in the page. Use public data only. The generated view makes no network requests.
 
+`glyph.mjs` lists the bundled Heroicons outlines offline. Selecting names rewrites `inline.html`, `glyphs.svg` and `Glyph.tsx` in `.taste-skill/glyphs/`. It accepts only names in the shipped set. It reads no project files and installs no packages.
+
 `button.mjs` writes a local preview, CSS and an HTML fragment under `.taste-skill/button/`. Use public labels and destinations only. They appear in the files and may appear in shell history. The editor makes no requests, leaves the preview link local and can download the edited fragment and stylesheet together. The exported link uses the actual destination you specify. Verify it before use.
 
 Adding `--title` or `--words` opens a blank offline browser tab to measure text. `--words` reads a local UTF-8 JSON file up to 8 KiB. The generated `proof.html` includes JavaScript and all supplied labels. The HTML fragment and its download include the title and any context that fits a slot. Use public text only or keep these files private. By default a proof remembers the lead photo’s dimensions. Load it in the tab to check the crop. With `--embed`, `proof.html` itself contains up to four re-encoded pictures from `--image`. It can show parts outside the visible crop. Keep it private. Changing the lead in the editor affects only the open tab. HTML and CSS downloads omit the photos.

@@ -57,6 +57,7 @@ for (const family of [
 }
 for (const file of [
   'library/directions.json', 'library/styles.json',
+  'scripts/glyph.mjs', 'assets/glyphs/heroicons.json', 'assets/glyphs/LICENSE.txt',
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs',
   'subskills/character/drawing.md', 'scripts/mascot.mjs',
   ...['source', 'rig', 'svg', 'player', 'stage', 'studio', 'rive', 'routes',

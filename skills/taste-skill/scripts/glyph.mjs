@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+/*
+  node <skill>/scripts/glyph.mjs
+    List the local Heroicons 24px outlines. Prefer a project's existing set.
+  node <skill>/scripts/glyph.mjs play pause speaker-wave speaker-x-mark
+    Give all names in one call. Rewrites three files in .taste-skill/glyphs/.
+    Use one output. Keep its notice. Name the control around the icon.
+    inline.html works in local HTML, Glyph.tsx in React. Serve glyphs.svg
+    from the same origin for a sprite. Inherit color from the button.
+*/
+import './lib/help.mjs';
+import { readFileSync } from 'node:fs';
+import { writeFile } from './lib/files.mjs';
+
+const source = name => readFileSync(new URL('../assets/glyphs/' + name, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const groups = JSON.parse(source('heroicons.json'));
+const icons = Object.fromEntries(Object.values(groups).flatMap(group => Object.entries(group)));
+const names = [...new Set(process.argv.slice(2))];
+
+function exportIcons() {
+  const selected = Object.fromEntries(names.map(name => [name, icons[name]]));
+  for (const shapes of Object.values(selected)) {
+    if (!Array.isArray(shapes) || !shapes.length ||
+        shapes.some(d => typeof d !== 'string' || !/^[Mm][AaCcHhLlMmQqSsTtVvZz0-9., -]+$/.test(d)))
+      throw Error('Check the local path data.');
+  }
+  const notice = source('LICENSE.txt').trim();
+  if (/--|\*\//.test(notice)) throw Error('Check the icon notice.');
+  const headers = '<!--\n' + notice + '\n-->\n';
+  const box = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+  const attrs = 'aria-hidden="true" focusable="false" width="24" height="24"';
+  const paths = name => selected[name].map(d => '<path d="' + d + '"/>').join('');
+  const join = format => names.map(format).join('\n') + '\n';
+  const folder = '.taste-skill/glyphs/';
+  writeFile(folder + 'inline.html', headers +
+    join(name => '<svg data-glyph="' + name + '" ' + attrs + ' ' + box + '>' + paths(name) + '</svg>'));
+  writeFile(folder + 'glyphs.svg', headers + '<svg xmlns="http://www.w3.org/2000/svg">\n' +
+    join(name => '<symbol id="' + name + '" ' + box + '>' + paths(name) + '</symbol>') + '</svg>\n');
+  writeFile(folder + 'Glyph.tsx', '/*!\n' + notice + '\n*/\n' +
+    'const paths = ' + JSON.stringify(selected, null, 2) + ' as const;\n\n' +
+    'type Props = { name: keyof typeof paths; size?: number; className?: string };\n' +
+    'export function Glyph({ name, size = 24, className }: Props) {\n' +
+    '  return <svg aria-hidden="true" focusable="false" className={className} width={size} height={size}\n' +
+    '    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">\n' +
+    '    {paths[name].map((d, i) => <path key={i} d={d} />)}\n' +
+    '  </svg>;\n}\n');
+  console.log(folder + 'inline.html, Glyph.tsx, glyphs.svg. Keep the notice and label the surrounding control.');
+  console.log('<Glyph name="' + names[0] + '" /> or <svg ' + attrs + '><use href="glyphs.svg#' + names[0] + '"/></svg>');
+}
+
+if (!names.length || names.length === 1 && names[0] === '--list') {
+  for (const [group, set] of Object.entries(groups)) console.log(group, Object.keys(set).join(' '));
+} else if (names.some(name => !/^[a-z][a-z0-9-]*$/.test(name) || !Object.hasOwn(icons, name))) {
+  console.error('Unknown icon. Run glyph.mjs without names for the available set.');
+  process.exitCode = 2;
+} else exportIcons();

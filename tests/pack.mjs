@@ -7,6 +7,7 @@ import os from 'node:os';
 import { inflateRawSync, crc32 } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-portable-'));
 const run = (script, ...args) => {
@@ -47,7 +48,10 @@ try {
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
     ['scripts/lib/look-crop.mjs', 1600],
-    ['scripts/lib/look-divisions.mjs', 2400]
+    ['scripts/lib/look-divisions.mjs', 2400],
+    ['assets/glyphs/heroicons.json', 6500],
+    ['assets/glyphs/LICENSE.txt', 1100],
+    ['scripts/glyph.mjs', 2100]
   ]);
   const sizes = new Map();
   const total = [...optional.values()].reduce((sum, size) => sum + size, 1005180);
@@ -304,7 +308,7 @@ try {
     assert(size>0 && size<limit, file+' installed size '+size);
     original-=size;
   }
-  assert(original<1005180,'archive before optional checks');
+  assert(original<1005180,'archive before optional checks and icons');
   const beforeContexts=original-contexts;
   assert(beforeContexts<1001980,'archive before subject context');
   const beforeSetPrint=beforeContexts-grounds-setPrint;
@@ -462,6 +466,49 @@ try {
   const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
   assert(sourceFor('SKILL.md').includes('](references/writing.md)'));
   assert.equal(writing, sourceFor('references/writing.md'));
+  {
+    // Reconstruct the exact selected SVG files in group order from
+    // heroicons@2.2.0, package/24/outline/. No network or npm install.
+    const groups = JSON.parse(fs.readFileSync(path.join(skill, 'assets/glyphs/heroicons.json'), 'utf8'));
+    const hash = createHash('sha256');
+    const names = new Set();
+    for (const set of Object.values(groups)) for (const [id, paths] of Object.entries(set)) {
+      assert.match(id, /^[a-z][a-z0-9-]*$/);
+      assert(!names.has(id));
+      names.add(id);
+      hash.update('<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">\n');
+      for (const d of paths) hash.update('  <path stroke-linecap="round" stroke-linejoin="round" d="' + d + '"/>\n');
+      hash.update('</svg>\n');
+    }
+    assert.equal(names.size, 72);
+    assert.equal(hash.digest('hex'), '79be3b17b6cabf166645ec59dcc2fe7b6541a4ebc9d3847e01405ac5ee91c45b');
+    const notice = fs.readFileSync(path.join(skill, 'assets/glyphs/LICENSE.txt'), 'utf8');
+    assert.equal(createHash('sha256').update(notice.slice(notice.indexOf('MIT License'))).digest('hex'),
+      '60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985');
+    const dir = path.join(root,'.taste-skill','glyphs');
+    const listing = run(fn('glyph'));
+    assert([...names].every(id => listing.split(/\s+/).includes(id)));
+    assert(!fs.existsSync(dir));
+    for (const bad of ['../foo', 'constructor', 'x">', '--all']) {
+      const call = spawnSync(process.execPath,[fn('glyph'),'play',bad],{cwd:root,windowsHide:true,timeout:10000});
+      assert.equal(call.status,2);
+      assert(!fs.existsSync(dir));
+    }
+    run(fn('glyph'), ...names);
+    const read = f => fs.readFileSync(path.join(dir,f),'utf8');
+    assert.equal(read('glyphs.svg').split('<symbol ').length-1,names.size);
+    run(fn('glyph'), 'ticket','pause','ticket');
+    for (const leaf of ['glyphs.svg','inline.html','Glyph.tsx']) {
+      const markup = read(leaf);
+      assert(markup.includes(notice.trim()) && markup.includes('currentColor'));
+      assert(markup.includes('"pause"') && markup.includes('"ticket"'));
+      assert(!markup.includes('"play"'));
+      assert.doesNotMatch(markup, /<script|href=|onload=|dangerouslySetInnerHTML/i);
+    }
+    assert.equal(read('inline.html').split('aria-hidden="true"').length-1,2);
+    assert.equal(read('glyphs.svg').split('<symbol ').length-1,2);
+    assert.match(read('Glyph.tsx'),/name: keyof typeof paths/);
+  }
   assert(entries.has(name + '/LICENSE'));
   // The size budget must never silently change executable code or strip CLI help.
   for (const entry of entries) {
@@ -614,7 +661,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'button', 'cast', 'sign', 'rates', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'button', 'glyph', 'cast', 'sign', 'rates', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

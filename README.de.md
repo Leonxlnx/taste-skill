@@ -210,6 +210,14 @@ Wenn das Layout einen Bereich für die Hauptaktion hat, bekommt der Link oder Bu
 
 Auf einer öffentlichen Seite sollte in `.action` nur der wichtigste Link oder Button stehen. Bei [wenig Platz](tests/field/action-placement.md) wird der Innenabstand kleiner. Ein dekoratives Symbol entfällt, damit der Text Platz hat. Prüfe die Beschriftung auch mit vergrößerter Schrift.
 
+Nutze die Icons des Projekts. Wenn sie fehlen, listet [Glyph](skills/taste-skill/scripts/glyph.mjs) ohne Argumente 72 Symbole aus [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) von Tailwind Labs auf. Gib alle benötigten Namen zusammen an.
+
+```bash
+node "<skill>/scripts/glyph.mjs" play pause speaker-wave speaker-x-mark
+```
+
+Unter `.taste-skill/glyphs/` findest du `inline.html` für lokale Seiten, `Glyph.tsx` für React und `glyphs.svg` als Sprite für dieselbe Domain. Behalte den [Lizenzhinweis](skills/taste-skill/assets/glyphs/LICENSE.txt) bei. Die Icons übernehmen die Textfarbe. Gib dem Button selbst einen Namen, der zum Zustand passt. Bei ungewohnten Aktionen sollte er sichtbar sein.
+
 Eine einzelne Aktion lässt sich mit [Button press](skills/taste-skill/scripts/button.mjs) testen.
 
 ```sh

@@ -51,7 +51,9 @@ Carry a subject across screens. Match edges and light. Animate a choice and keep
 
 Would you recognize the last screen without its logo? Keep a full-size lead or compact links under a strong close. Keep a way back.
 
-Link `font.css`. Keep `OFL.txt`. Fit accents and fallback fonts. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Name icons. Show focus. Label unfamiliar controls visibly.
+Link `font.css`. Keep `OFL.txt`. Fit accents and fallback fonts. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
+
+Use the project’s icons or run `glyph.mjs` to list offline Heroicons. Pass names together for HTML, SVG or TSX. Keep the notice. Name controls. Label unfamiliar actions visibly. Use official marks only for real integrations.
 
 Pair ink and ground on `body`. Carry color from the work across pages. Write useful alt text. Match photos to packaging. Avoid default cream, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 
