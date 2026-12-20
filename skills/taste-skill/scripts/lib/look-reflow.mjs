@@ -1,6 +1,7 @@
 // A 320px tab with larger browser fonts. Leave CSS, tab size and
 // page controls alone. Keep the report free of copy, data and selectors.
 import './help.mjs';
+import {reviewDock} from './look-dock.mjs';
 import {setTimeout as wait} from 'node:timers/promises';
 
 function largeType(){
@@ -102,12 +103,14 @@ export async function reflow(call,run,view,photos,index){
       checks.push(sample);
       const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
       const spot=(overflow&&sample.across)||sample.clipped||sample.split||sample.word;
-      if(!spot&&!overflow)continue;
-      const name=(index?'task-'+index+'-':'')+'reflow-'+standard;
-      const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
-      const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:true,clip});
-      photos[name]=Buffer.from(data,'base64');
-      sample.image=name+'.jpg';
+      if(spot||overflow){
+        const name=(index?'task-'+index+'-':'')+'reflow-'+standard;
+        const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
+        const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:true,clip});
+        photos[name]=Buffer.from(data,'base64');
+        sample.image=name+'.jpg';
+      }
+      if(view.task&&!checks.some(c=>c.dock))await reviewDock(run,view,sample,photos,index,call);
     }
   }finally{
     if(changed)await set(16);

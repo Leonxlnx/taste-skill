@@ -204,6 +204,39 @@ try {
     assert(fs.statSync(path.join(root,'.taste-skill','look','task-1-reflow-32.jpg')).size>500);
     assert(!seats.stdout.includes('Regular or reduced'));
     console.log('ok - larger text on the final task state, isolated from other flows and their captures');
+    // A sticky selection only appears after a tap. At 2x, the focused
+    // slot is behind its lower bar. A normal summary and a menu are fine.
+    fs.writeFileSync(path.join(root, 'times.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}main{padding-top:26rem;padding-bottom:1020px}
+        aside{position:sticky;bottom:0;height:14rem;background:#fff}
+        aside.flow{position:static}button{padding:10px}</style>
+      <main><button id="hold">Reserve</button><button id="flow">Show</button><button id="menu">Menu</button></main>
+      <aside hidden><button>private-booking-details</button></aside>
+      <script>
+        document.addEventListener('click',e=>{
+          const panel=document.querySelector('aside');
+          panel.className=e.target.id;
+          if(e.target.id==='menu')panel.setAttribute('role','navigation');
+          panel.hidden=false;
+        });
+      </script>`);
+    const times = await test(['times.html','--at','320','--json',
+      ...another('hold', [['tap','#hold'],['see','#hold']]),
+      ...another('flow', [['tap','#flow'],['see','#flow']]),
+      ...another('menu', [['tap','#menu'],['see','#menu']])
+    ],0);
+    const results = JSON.parse(times.stdout).views[0];
+    assert.deepEqual(results.tasks.map(t=>t.reflow.map(c=>!!c.dock)), [[false,false,true],[false,false,false],[false,false,false]]);
+    const [bar] = results.findings.filter(f=>f.code==='covered-action');
+    assert.equal(bar.level,'review');
+    assert.equal(bar.where,'task 1 step 2');
+    assert.match(bar.what,/bottom bar takes 448 of 720px.*focused control.*task-1-dock-32\.jpg/);
+    const cover = results.tasks[0].reflow[2].dock;
+    assert.deepEqual(cover,{edge:'bottom',depth:448,screen:720,focus:true,image:'task-1-dock-32.jpg'});
+    assert(fs.statSync(path.join(root,'.taste-skill','look',cover.image)).size>500);
+    assert(!times.stdout.includes('private-booking-details'));
+    console.log('ok - sticky summary covers an action only after selection with larger text');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +

@@ -72,6 +72,7 @@ for (const file of [
   'scripts/lib/planes.mjs',
   'scripts/lib/ridge.mjs', 'scripts/lib/crossing.mjs', 'scripts/lib/art-brief.mjs', 'scripts/lib/set-print.mjs',
   'scripts/lib/grounds.mjs', 'scripts/lib/contexts.mjs', 'scripts/lib/look-crop.mjs', 'scripts/lib/look-divisions.mjs',
+  'scripts/lib/look-dock.mjs',
   'scripts/lib/passage.mjs',
   'scripts/lib/lathe.mjs',
   'scripts/lib/field.mjs',
