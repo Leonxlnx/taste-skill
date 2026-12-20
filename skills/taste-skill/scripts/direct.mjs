@@ -170,16 +170,16 @@ const studies = {
 
 // A visitor enters a physical size to get a price.
 const measures = [
-  'Edit size above a full-width sample and price.',
-  'Pull both ends apart. Put size and price in the gap.',
-  'Grow from the center. Keep size and cost together.',
-  'Edit the full piece. Fix price to its lower edge.',
-  'Add real units. Show the cost of one more.',
-  'Align input and price at a seam. Keep them close.',
-  'Frame one field and its price with the work.',
-  'Cut to length. Show what fits below.',
-  'Anchor the top. Move size and price with the base.',
-  'Build from the floor. Keep cost at the top.'
+  'Edit the size above a full-width sample.',
+  'Set price between moving edges.',
+  'Expand from the center as size changes.',
+  'Pin price to the lower edge.',
+  'Price one more unit.',
+  'Align size and price at a seam.',
+  'Frame the field in the sample.',
+  'Cut to length. Show what fits.',
+  'Move size and price with the base.',
+  'Build from the floor. Keep price above it.'
 ];
 
 function dimension(kind, facts) {
@@ -193,72 +193,72 @@ function dimension(kind, facts) {
 
 // A public event with no pictures. Show the activity through its own timing.
 const sessions = [
-  'Fit the name to a pause. Resume on input.',
-  'Move the activity through large start-time digits.',
-  'Run the visit across the page. Slow at the highlight.',
-  'Fit a playable moment into the title.',
-  'Let visitors rebuild the result above the title.',
-  'Connect opposite moments with the title.',
-  'Let visitors set the pace of the name.',
-  'Fill the frame with an instant. Pull back to its time.',
-  'Expand a working strip below the title.',
-  'Arrange parts around the name. Let visitors play one.'
+  'Leave a gap in the name for the act.',
+  'Frame the act inside its start time.',
+  'Follow one highlight to its time.',
+  'Play a sample in the title.',
+  'Let each visitor add one mark.',
+  'Meet at the midpoint of the bill.',
+  'Set type to the pace of the act.',
+  'Start with a frame. Reveal its time.',
+  'Unroll the bill from one name.',
+  'Build a full scene from one gesture.'
 ];
 
 // Show the curatorial idea in the work.
 const exhibits = [
-  'Title between two details. Pull back.',
-  'Follow a line from the title into a second work.',
-  'Nest the whole in a detail. Match one point.',
-  'Tuck the heading behind a near edge. Offer the whole.',
-  'Match two crops in scale. Show both originals below.',
-  'Center a tall work. Align its name with a discovery.',
-  'Fit type to an edge. Expand the work past it.',
-  'Align fragments. Replace one with the title.',
-  'Enlarge within resolution. Keep the whole in reach.',
-  'Hang a work from one letter. Extend one color.'
+  'Rejoin two details across the title.',
+  'Follow a line into the next work.',
+  'Hold one point across scales.',
+  'Set the title along a near edge.',
+  'Compare two crops at one scale.',
+  'Center a tall work between two details.',
+  'Grow the work past the type.',
+  'Replace a fragment with the title.',
+  'Zoom up to full resolution.',
+  'Align a work under one letter.'
 ];
 
 // Services without supplied pictures.
 const services = [
-  'Fit a sentence to the outline. Pull back.',
-  'Input above, result below. Pause at the change.',
-  'Follow a detail through a gap in the heading.',
-  'Meet two surfaces. Reveal the change along the join.',
-  'Let two inputs change an answer below the offer.',
-  'Slide the work left to meet a key word.',
-  'Open a central detail sideways.',
-  'Carry one word of the offer into a close-up.',
-  'Open a sample between a tool and its effect.',
-  'Frame the offer with matching parts. Join on scroll.'
+  'Trace a working edge. Pull back.',
+  'Stack request over result.',
+  'Cut from tool to detail at one scale.',
+  'Link the two ends of the job.',
+  'Let one choice change the scope.',
+  'Hold the work still. Move its title.',
+  'Open a detail sideways.',
+  'Match a detail before and after.',
+  'Open one step at working size.',
+  'Fit both halves at a join.'
 ];
 const themes = ['tension', 'echoes', 'heat', 'the edge of water', 'metal', 'a seam', 'rhythm', 'traces of wear', 'weight', 'a change of scale', 'transparency', 'a reflection'];
 
 const schedules = [
-  'Fit the day to a shared axis. Keep the old slot visible while moving.',
-  'Show both bookings over the exact minutes they share.',
-  'Size gaps by duration. Preview the selected job inside a real gap.',
-  'Keep times still. Align a proposed move with the current booking.',
-  'Start on the clash. Preview alternatives beside it. Show why each fits or fails.',
-  'Follow one resource across its bookings. Mark travel gaps if known.',
-  'Show blocks by duration. Read both times at the proposed position.',
-  'Fit the full interval above a close view of the affected minutes.',
-  'Mark shared gaps across resources. Explain the nearest miss.',
-  'Hold a preview still. Shift time below it to test new slots.'
+  'Move work along one day. Keep its old time.',
+  'Shade only the overlapping minutes.',
+  'Preview the full job in a real gap.',
+  'Align old and proposed bookings.',
+  'Open on a clash. Compare options.',
+  'Track one resource, including known travel.',
+  'Align both times to the proposed position.',
+  'Open the affected minutes below the day.',
+  'Explain why the nearest gap is too short.',
+  'Move time under a fixed preview.'
 ];
 
 // A shared supply can run out.
 const allocations = [
-  'One balance per supply, claims in order. Mark the first shortfall.',
-  'Open on one shortage. Show its balance and numbered claims in the full order.',
-  'Align queues by priority. Link a changed balance to displaced claims.',
-  'Run the balance down the queue. Mark the last claim that fits.',
-  'Divide a strip per supply into shares. Open one below it.',
-  'Cross demand with destinations. Show fit and reason at each crossing.',
-  'Move one claim. Compare balances and name any displaced claims.',
-  'Cut each claim out of the remaining stock in its own row. Preview new cuts against old. Start in the queue.',
-  'Match a horizontal queue to balances below. Keep names with amounts.',
-  'Group blocked work by priority. Show the smallest fix per block.'
+  'Line up claims against one balance.',
+  'Start on the first shortage. Reveal the queue.',
+  'Show who loses a place on a priority change.',
+  'Mark the last claim that fits the balance.',
+  'Divide each supply into shares.',
+  'Align each destination with its demand.',
+  'Move a claim. Show the displaced work.',
+  'Cut remaining stock by row. Preview each claim.',
+  'Align a queue above the balance.',
+  'Group by priority. Show the smallest fix.'
 ];
 
 // Match the layout to the comparison.
@@ -277,43 +277,43 @@ const readings = [
 
 // Settings may apply at several levels.
 const rules = [
-  'Pair a control with a live example. List other affected cases.',
-  'Read across from rule to exception to result. Preserve order on phones.',
-  'Set the default above exceptions. Link each to its control.',
-  'Align the local and wider rules. Mark differences where edited.',
-  'Trace an affected item to its rule. Return to that item.',
-  'Edit rules around a fixed example. Update it on each change.',
-  'Align related choices. Label exceptions by group and effect.',
-  'Group by recipient. Keep global choices in reach during local edits.',
-  'Pair similar rules with one case they treat differently.',
-  'Navigate by exception. Show effects and how to restore defaults.'
+  'Preview one example beside the control.',
+  'Read across from rule to exception to result.',
+  'Pin the default above its exceptions.',
+  'Compare local and shared values inline.',
+  'Visit the rule from an item and return.',
+  'Edit around a fixed live example.',
+  'Group by effect. Explain exceptions in place.',
+  'Edit by recipient. Keep defaults in reach.',
+  'Find a case the two rules treat differently.',
+  'Open on exceptions. Offer a reset preview.'
 ];
 
 const crops = [
-  'Light the selected part of the full source. Set format below.',
-  'Edit inside the real page. Keep other formats in the margin.',
-  'Fit formats side by side at equal height. Edit each in place.',
-  'Edit at full width. Keep settings and outputs directly below.',
-  'Line up sources by a dark work area. Fit tools to the active corner.',
-  'Draw each crop on the source above the results. Stress the active one.',
-  'Align wide and narrow crops at one focal point. Place tools where they meet.',
-  'Edit one output at reading size. Return to the group with the edit intact.',
-  'Edit on a light desk. Extend the original past the mask during adjustment.',
-  'Expand one output in reading order. Keep tools and size beside it.'
+  'Light the selected part. Switch format below.',
+  'Edit on the page. Store other crops beside it.',
+  'Compare at one height. Edit either in place.',
+  'Edit full width above both results.',
+  'Align tools to the active corner.',
+  'Mark both crops over one source. Highlight one.',
+  'Join tall and wide crops at the focal point.',
+  'Edit at reading size. Keep it on return.',
+  'Show the original outside the moving mask.',
+  'Expand a crop beside its size and tools.'
 ];
 
 // A single approval need not have revisions.
 const revisions = [
-  'List changes with pairs of equal-scale details. Open the work in place.',
-  'Fill the view with one detail. Navigate on the whole. Match points on switch.',
-  'Slide a divider across the change. Offer each version alone by key or tap.',
-  'Put notes between versions. Point to both details. Link zoom and pan.',
-  'Fill the width with current work. Offer a hold and a toggle for the last.',
-  'Trace one detail across all revisions. Mark the current decision.',
-  'Fit feedback beside stacked versions. Lock point and scale.',
-  'Place the pair above a detail. Link selections both ways.',
-  'Annotate in the nearest margin. Restore the old detail under each note.',
-  'Expand a marked region into a comparison. Keep it visible. Label versions.'
+  'List equal-scale pairs. Inspect in place.',
+  'Navigate the full image above a linked detail.',
+  'Slide a divider or swap by key or tap.',
+  'Place notes between versions. Sync pan and zoom.',
+  'Toggle the old view over the current one.',
+  'Track a point through all revisions.',
+  'Stack versions at one scale beside notes.',
+  'Select in the pair or in the detail below.',
+  'Open the old crop under each note.',
+  'Expand one marked region across versions.'
 ];
 
 // Invent only what the brief leaves open.
