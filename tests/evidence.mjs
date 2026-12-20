@@ -171,6 +171,29 @@ for(let seed=0;seed<32;seed++){
 }
 assert.equal(served.size,2);
 const grocery=s=>get('product',s,6).steps;
+for(const brief of ['Compare two coffees, ground or whole bean','Small-batch honeys with labels']){
+  const steps=grocery(brief);
+  assert(steps.some(s=>s.label==='Flavour'),brief);
+  assert(!steps.some(s=>s.label==='Source'||/different meal/.test(s.proof)),brief);
+}
+for(const brief of [
+  'Cinema, choose film, day and two seats',
+  'Kino, zwei Spieltage, drei Filme. Zwei Sitzplätze wählen und den Preis prüfen.',
+  'Stadtteilkino mit Saalplan. Sitzplatz buchen.',
+  'Programmkino, Platzwahl für mehrere Vorstellungen'
+]){
+  for(let seed=0;seed<32;seed++){
+    const steps=get('place',brief,seed).steps.map(s=>s.label);
+    assert(steps.indexOf('Seat')>steps.indexOf('Times'),brief);
+    assert(steps.indexOf('Seat')<steps.indexOf('Tickets'),brief);
+    assert.equal(steps.filter(s=>s==='Times').length,1);
+  }
+}
+for(const brief of ['Kino am Platz, zwei Filme','Sitzung zum Programm im Kino'])
+  assert(!get('place',brief,3).steps.some(s=>s.label==='Seat'));
+const role=get('portfolio','Wayfinding design and two projects with route comparisons',6,{task:'wayfinding'}).steps;
+assert(role.some(s=>s.label==='Distance'));
+assert(!role.some((s,i)=>s.part==='rows'&&role[i-1]?.part==='shelf'));
 assert.match(grocery('Olivenöl, Zutaten und Mengen').find(x=>x.label==='Method').proof,/ingredient/);
 assert.match(grocery('Coffee from a single farm').find(x=>x.label==='Source').proof,/origin/);
 assert(grocery('Olivenöl, Zutaten und Mengen').some(x=>x.label==='Ingredients'));

@@ -103,11 +103,11 @@ const arcs = {
     'open|Practice|Show the work. Name the role.',
     'wide|First project|Fill the screen with one project.',
     'spread|Assignment|Show a constraint in context. Credit the team.',
-    'detail|Decision|Trace one change at full size.',
-    'spread|Second project|Change scale and medium. Credit each role.',
-    'shelf|Range|Browse by sight and by name.',
-    'rows|Availability|Match commissions to work. Verify availability.',
-    'finish|Contact|Draft an enquiry with title and use.'
+    'detail|Decision|Show what changed at working size. Use measured claims only with evidence.',
+    'spread|Second project|Show the same skill at another scale. Credit each role.',
+    'shelf|Range|Link projects through a detail and title.',
+    'aside|Availability|Match a commission to actual work. Skip unverified openings.',
+    'finish|Contact|Carry the chosen work into contact.'
   ],
   editRoom: [
     'open|Selection|Connect the works.',

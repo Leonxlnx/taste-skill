@@ -15,30 +15,30 @@ function series(s,seed,drawn){
     / workshops? /.test(s)&&/ (?:techniques?|materials?) /.test(s)&&/ (?:class|classes) /.test(s))&&
     / (?:dates?|book(?:ing\w*)?|seats?|tickets?|availability|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
     return arrange('class',[
-      'Follow a finished piece to the class and its dates.',
+      'Follow a piece back to the class.',
       ['123456','312456','451236'],'12 45',
       'open|Class|Name the activity, place and next date if known.',
       'wide|Outcome|Let the finished piece show what people learn.',
-      'detail|Technique|Look closely at one step that changes the result.',
-      'shelf|Lessons|Compare actual classes by outcome, level and price.',
-      'spread|Session|Show a participant at work.',
-      'detail|Materials|Show tools or ingredients in use. Mark what is supplied.',
+      'detail|Technique|Isolate the deciding step.',
+      'shelf|Lessons|Compare outcomes, levels and prices.',
+      'spread|Session|Show a student at work.',
+      'detail|Materials|Show what to bring and what is supplied.',
       'work|Places|Keep the group size when switching dates.',
       'finish|Join|Review date, group size, price, location and next step.'
     ],seed,drawn);
   }
   if(bill){
     return arrange('lineup',[
-      'Follow a name on the bill into the visitor’s own day.',
+      'Build an evening around one name.',
       ['123456','312456','451236'],'12 45',
       'open|Event|Name the event, place and dates. Link to times.',
       'wide|Bill|Feature one performer or speaker.',
       'detail|Set|Show an actual extract or topic.',
       'rows|Timetable|Align start and end times. Show overlaps if any.',
       'spread|Venue|Map the named stages or rooms.',
-      'detail|Crossing|Trace a move between slots. Include any known gap.',
+      'detail|Crossing|Show the gap between sets if known.',
       'work|Choices|Choose sets or talks. Keep alternatives close.',
-      'finish|Day|Include dates and places on the take-home plan.'
+      'finish|Day|Keep dates and places on the saved plan.'
     ],seed,drawn);
   }
 }
@@ -102,28 +102,30 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:recipes?|rezepte?) /.test(s))
       add('Flavour','spread','Recipe','Link one measured step to its recipe.');
     if(choice||multiple&&/ (?:bottles|flavours?|flavors?|choices|oils|sorten|flaschen|weine|öle) /.test(s)){
-      change('Flavour','Compare stated flavours. Skip quizzes.');
-      if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare known prices for equal amounts.');
-      else add('Flavour','spread','In use','Pair each choice with a different meal.');
-      change('Pack','Price the chosen items together. Keep units.');
+      change('Flavour','Put the actual taste difference by the choice.');
+      if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare prices for equal amounts.');
+      else add('Flavour','spread','In use','Show one use where the choice matters.');
+      change('Pack','Price the selection together. Keep units.');
     }
     if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
-      add('Serving','work','Amount','Divide real pack size by the chosen portion. Show full uses and remainder.');
+      add('Serving','work','Amount','Show total weight or volume. For portions show uses and remainder.');
     if(/ (?:shipping|postage|delivery|versand\w*|lieferkosten) /.test(s))
-      change('Contents','Price both sides of a delivery threshold. Keep flat rates by the total.');
+      change('Contents','Include delivery in totals. Check any threshold on both sides.');
     break;
   case 'programme':
     if(/ (?:workshops?|masterclasses|werkstätten) /.test(s))
       add('Times','shelf','Workshop','Pair session and showing. Give times and who can join.');
     if(/ (?:passes|festival pass|pässe|festivalpässe) /.test(s))
       add('Access','pair','Pass','Compare which events the pass covers on one day.');
-    if(/ (?:seats?|seating|sitz\w*|plätze\w*) /.test(s))
-      add('Access','work','Seat','Locate seats. Give a list beside any plan.');
-    if(/ (?:days|tonight|tomorrow|weekend|tage\w*|heute|morgen|wochenende) /.test(s))
-      add('Moment','shelf','Another showing','Keep the day. Change scale for other titles.');
+    // The bill can open with the house or the film. Hold seat selection
+    // until the last view before pricing, whichever order was drawn.
+    if(/ (?:seats?|seating|sitzpl[aä]tz\w*|plätzen?|platzwahl|sitze?|saalplan) /.test(s))
+      add(steps.at(-3).label,'work','Seat','Locate seats for the chosen time. Pair plan with list.');
+    if(/ (?:days|tonight|tomorrow|weekend|(?:spiel)?tage\w*|heute|morgen|wochenende) /.test(s))
+      add('Moment','shelf','Another showing','Link a related title. Keep the day.');
     else if(views!==1&&/ (?:screenings|films|double bill|filmen?|vorstellungen|doppelprogramm) /.test(s)&&
       !/ (?:one|single|same|ein\w*) (?:film|title|movie|titel) /.test(s))
-      add('Moment','spread','Other title','If the bill allows, cut to another film on a shared gesture or a contrast. Link both.');
+      add('Moment','spread','Other title','Match a gesture between two films if possible. Link both.');
     break;
   case 'journey':
     if(/ (?:departures|dates|termine|abfahrten) /.test(s)&&(choice||multiple)){
@@ -206,7 +208,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
         add('Decision','pair','Proof','Compare one intervention from the same viewpoint. Mark reconstructions.');
       }
       if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
-        add('Second project','wide','Distance','Take a visitor past a real decision point. Check the sign at reading distance.');
+        add('Second project','wide','Distance','Approach one junction. Show the sign at reading distance.');
     }else if(kind==='portfolio'&&find('Playback')){
       if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|trailers|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
         add('Contribution','shelf','Films','Match or contrast frames. Link each to its moment in the film.');

@@ -25,11 +25,11 @@ Run the same study file with the modules from `edb7d289` and the current checkou
 
 | What the reader encounters | Earlier draw | With the new checks |
 | --- | ---: | ---: |
-| Two neighbors in the same phone reading order | 1,690 | 44 |
+| Two neighbors in the same phone reading order | 1,690 | 25 |
 | More than one full-width list on desktop | 534 | 0 |
 | Three side-by-side layouts in a row | 0 | 0 |
 
-The least varied task produced 225 different phone layouts in 256 draws, down from 228. All 40 patterns still appeared. The checks trade a little variation **between** pages for fewer near repeats **within** a page. An edited order or a different task can still repeat.
+The least varied task produced 230 different phone layouts in 256 draws, up from 228. All 40 patterns still appeared. Both the project path and the selection rules changed. An edited order or a different task can still repeat.
 
 ## Check the result with material in place
 
@@ -38,5 +38,5 @@ The least varied task produced 225 different phone layouts in 256 draws, down fr
 - Read the last line of one section and the first line of the next. Can you tell what each image belongs to?
 - Try a high portrait where the drawing had a short landscape. The action should stay with its label.
 - In a comparison, preserve the common scale or point of reference, even if that means repeating a layout.
-- Put three prices under two date headings in a native table. Follow a row with your eyes. Check the first heading against the first entry. Try a much wider table at 320 pixels. The final price must remain reachable without scrolling the whole page sideways.
+- Compare day and weekend prices for three age groups in a native table. Follow a row with your eyes. Check the first heading against the first entry. Try a much wider table at 320 pixels. The final price must remain reachable without scrolling the whole page sideways.
 - Put a control before its answer on a phone. Keep its label, focus and last selection visible when a longer answer arrives.

@@ -30,7 +30,7 @@ export function subject(kind,text){
     !/ (print shop|design service|printing service|custom|personalised|personalized|templates?|erstellen|gestalten|personalisier\w*) /.test(s))return 'edition';
   if(kind==='product'){
     if(/ (coffee makers?|tea makers?|espresso makers?|machines?|cookware|cups?|glasses|mugs?|pots?|kettles?|grinders?|extractors?|tools?|dispensers?|books?|cookbooks?|tableware|lamps?|french press|coffee presses|flasks?|tumblers?|porcelain|appliances?|maschinen?|tassen?|mühlen?|pressen?|kochbuch|kaffeemaschine\w*|weingläser|tablets?) /.test(s))return;
-    if(/ (pantry|roasters?|roastery|roasteries|roasts?|coffee|teas?|olive oils?|chocolates?|spices?|sauces?|wines?|winery|beers?|brewery|brews?|spirits|sodas?|beverages?|juices?|snacks?|honey|granola|pasta|biscuits?|condiments?|cheeses?|vinegar|canned fish|jams?|smoothies?|bakery|kaffee(?:s|bohnen|rösterei|sorten)?|tee|olivenöl\w*|gewürze?|schokolade|honig|getränke?|weine?|weingut|biere?|brot|bäckerei|käse) /.test(s))return 'taste';
+    if(/ (pantry|roasters?|roastery|roasteries|roasts?|coffees?|teas?|olive oils?|chocolates?|spices?|sauces?|wines?|winery|beers?|brewery|brews?|spirits|sodas?|beverages?|juices?|snacks?|honeys?|granola|pasta|biscuits?|condiments?|cheeses?|vinegar|canned fish|jams?|smoothies?|bakery|kaffee(?:s|bohnen|rösterei|sorten)?|tee|olivenöl\w*|gewürze?|schokolade|honig|getränke?|weine?|weingut|biere?|brot|bäckerei|käse) /.test(s))return 'taste';
     return;
   }
   if(!['place','site'].includes(kind))return;
@@ -80,8 +80,8 @@ const paths={
     'Follow one ingredient from source to table.',
     ['123456','345126','512346'], '12 34',
     'open|Offer|Show the product and unit price. Test headline against label.',
-    'wide|Serving|Show one serving in use.',
-    'pair|Flavour|Link a familiar taste to a use.',
+    'wide|Serving|Show texture at serving scale. Skip recipe filler.',
+    'pair|Flavour|Show what distinguishes the stated taste.',
     'spread|Source|Show the documented origin or producer.',
     'detail|Method|Show a verified step. Support flavour claims.',
     'work|Pack|Compare unit prices. Update the selection.',
@@ -92,12 +92,12 @@ const paths={
     'Follow one performance from time to seat.',
     ['123456','234516','452316'], '23 45',
     'open|Bill|Venue, location and dates. Link to times.',
-    'rows|Times|Group times by title and day. Keep alternatives visible.',
+    'rows|Times|One schedule. Group by day. Pair each time with title and access.',
     'wide|Highlight|Give a title the screen. Distinguish this showing.',
     'detail|Moment|Show a key scene or sound.',
-    'spread|Venue|Walk from the door to the audience view.',
-    'spread|Access|Map the way to this showing. Keep access notes with it.',
-    'work|Tickets|Plan a visit. If selling seats, show fees, total and end time.',
+    'spread|Venue|Show the view from the audience.',
+    'spread|Access|Show the entrance. Verify step-free routes.',
+    'work|Tickets|Price this showing. Keep edits, fees and total in view.',
     'finish|Visit|Keep title, time and location through review and return.'
   ],
   journey:[
@@ -170,7 +170,7 @@ export function reading(kind,summary,seed,drawn){
   // A label alone cannot establish provenance.
   const s=storyWords(summary);
   if(/ (?:sources?|origins?|farms?|groves?|producers?|growers?|harvest\w*|mills?|roasters?|vineyards?|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s))return path;
-  path.turn='Take the chosen product to the table.';
+  path.turn='Follow the same pack from label to bag.';
   const get=label=>path.steps.find(p=>p.label===label);
   const item=get('Source');
   [item.label,item.proof,get('Method').proof]=
@@ -178,7 +178,7 @@ export function reading(kind,summary,seed,drawn){
       ['Ingredients','Show one ingredient up close.','Locate that ingredient on the full label.']:
     prepares.test(s)?
       ['Preparation','Show the tools at work.','Match verified settings to the product.']:
-      ['Tasting','Show how to compare aroma or texture.','Link the taste to a product. Use its label if supplied.'];
+      ['Tasting','Demonstrate how to judge aroma or texture. Invent no notes.','Find the chosen variant by its label. Keep the pack legible.'];
   return path;
 }
 
