@@ -131,7 +131,7 @@ export function frame(id, position, type, button, layout) {
     ...(tall?[
       '@media not all and '+portrait+' {\n  '+view('tall','wide')+' { display: none; }\n}',
       '@media '+portrait+' {\n  '+view('wide','tall')+' { display: none; }\n  '+
-      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}'
+      view('tall','wide')+' { inline-size: 100%; block-size: auto; max-block-size: min('+tall+'svh,155vw); object-fit: contain; }\n}'
     ]:[]),
     ...(type?typeCSS(root,parts,type,block):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''

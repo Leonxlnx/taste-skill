@@ -458,6 +458,17 @@ async function turnViews(tab){
       first=false;
     }
   }
+  // A near-square artboard used to reserve 60svh even when the actual
+  // drawing was much shorter. Keep the spare height available for text.
+  await tab.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,mobile:false,deviceScaleFactor:1});
+  const excess=await tab.evaluate(()=>{
+    const root=document.querySelector('[data-key="section"]').shadowRoot;
+    const drawing=root.querySelector('[data-ts-tall]');
+    drawing.setAttribute('viewBox','1000 148 560 553');
+    const r=drawing.getBoundingClientRect();
+    return r.height-r.width*553/560;
+  });
+  assert(Math.abs(excess)<1,'portrait drawing added '+excess+'px of unused space');
   console.log('ok - shared state and one drawing across rotation, including either drawing alone');
 }
 

@@ -367,8 +367,8 @@ export const siteFrames = {
     }
   },
   section:{
-    cue:'Keep the name close to the floor of the drawing.',
-    tall:60,level:[6.75,13.5],order:'NWTCA',
+    cue:'Fit the name under the drawing. Save detailed labels for the closer view.',
+    tall:60,heightLimit:9.5,level:[6.75,13.5],order:'NWTCA',
     wide:['1fr 4fr 2fr','NWW/TTT/CCA','1fr auto auto'],
     narrow:['3fr 2fr','WW/TT/CN/AA','auto auto auto auto'],
     roles:{W:'Wide section or elevation, with the full outline intact'},
