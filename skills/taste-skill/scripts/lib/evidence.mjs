@@ -4,7 +4,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { timetable } from './art-brief.mjs';
 import { redirect, extend } from './continuation.mjs';
-import { arrange, reading, workshop } from './journey.mjs';
+import { arrange, reading, workshop, packageStory } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
 
@@ -96,19 +96,19 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Page','shelf','Preview','Let a reader enter a sample by sight and return to the same position.');
     break;
   case 'taste':
-    if(!/ (?:sources?|origin\w*|farms?|groves?|producers?|grow\w*|harvest\w*|mills?|roasters?|vineyards?|ingredients?|zutaten|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s)){
-      change('Source','Start with the intact pack. Compare its distinguishing marks. Skip unsupported origins.');
-      change('Method','Zoom in on one real label. Explain only a difference that changes what to buy.');
-    }
+    packageStory(s,path,change,add);
+    if(/ (?:recipes?|rezepte?) /.test(s))
+      add('Flavour','spread','Recipe','Show one step and quantity. Link to the recipe.');
     if(choice||multiple&&/ (?:bottles|flavours?|flavors?|choices|oils|sorten|flaschen|weine|öle) /.test(s)){
-      change('Flavour','Keep the stated taste next to a use. Skip invented scores.');
-      if(flip('taste'))add('Method','shelf','Match','Find the product that fits a dish or preference using verified differences.');
-      else add('Flavour','pair','Side by side','Let someone compare two choices at the same scale before picking a pack.');
+      change('Flavour','Compare stated tastes side by side. Skip quizzes.');
+      if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare known prices for equal amounts.');
+      else add('Flavour','spread','In use','Show one way to prepare each option.');
+      change('Pack','Price the chosen items together. Keep units.');
     }
-    if(/ (?:quantit\w*|sizes|packs|bottles|cases|menge\w*|größen|flaschen|packungen) /.test(s)){
-      change('Pack','Change quantities. Show the resulting order and cost together.');
-      add('Pack','wide','Amount','Show what fits in the order at a glance. Use real units and quantities.');
-    }
+    if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
+      add('Serving','work','Amount','Divide real pack size by the chosen portion. Show full uses and remainder.');
+    if(/ (?:shipping|postage|delivery|versand\w*|lieferkosten) /.test(s))
+      change('Contents','Compare totals across a known delivery threshold. Keep flat rates by the total.');
     break;
   case 'programme':
     if(/ (?:workshops?|masterclasses|werkstätten) /.test(s))

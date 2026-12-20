@@ -28,6 +28,9 @@ const cases=[
   ['site','Festival, two music stages, pottery classes, choose a timetable','Event','Choices Crossing',8],
   ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
   ['product','Illustrated book of ocean photographs printed in two inks. Read a sample and choose an edition.','Edition','Preview Impression',10],
+  ['product','Original olive oil labels, 500 ml each, two bottles, compare flavour, quantity and a delivery threshold','Offer','Amount Pack Bag',10],
+  ['product','Loose tea, 200g per bag, steeping time, recipes and gift sets','Offer','Gift Recipe Amount',11],
+  ['product','Mildes und kräftiges Olivenöl, Flaschen mit 500ml, Versand und Zutaten vergleichen','Offer','Amount',10],
   ['product','Compare coffee sizes, choose roast and quantity','Offer','Amount',10],
   ['product','Monthly coffee subscription with delivery dates','Offer','Delivery',9],
   ['place','Local bakery with pickup orders and service hours','House','Pairing',9],
@@ -111,6 +114,29 @@ for(const seed of [0,5,19,261,741]){
   const hand=pages('Weekend class, technique, workshop timetable and class availability');
   assert.match(hand.motif,/^art\/class\//);
 }
+// The same stock should support a use, a real measure and one bag.
+// An ingredient list or an original label does not establish a producer.
+const served=new Set();
+for(let seed=0;seed<32;seed++){
+  const oils=get('product','Original olive oil labels. Compare two bottles, quantity and shipping costs.',seed);
+  const proof=k=>oils.steps.find(s=>s.label===k).proof;
+  assert.match(proof('Amount'),/remainder/);
+  assert.match(proof('Contents'),/threshold/);
+  assert.match(proof('Method'),/label/);
+  assert.doesNotMatch(oils.turn,/source/);
+  const names=oils.steps.map(s=>s.label);
+  assert(!names.includes('Match')&&!names.includes('Side by side'));
+  assert.notEqual(Math.abs(names.indexOf('Pack')-names.indexOf('Amount')),1);
+  const alt=names.filter(s=>['In use','Value'].includes(s));
+  assert.equal(alt.length,1);
+  served.add(alt[0]);
+}
+assert.equal(served.size,2);
+const grocery=s=>get('product',s,6).steps;
+assert.match(grocery('Olivenöl, Zutaten und Mengen').find(x=>x.label==='Method').proof,/ingredient/);
+assert.match(grocery('Coffee from a single farm').find(x=>x.label==='Source').proof,/origin/);
+assert(!grocery('Tea with a gift card').some(x=>x.label==='Gift'));
+assert(!grocery('Coffee grinder, 250g hopper, compare two settings').some(x=>x.label==='Amount'));
 assert.deepEqual(get('place','Booking a hotel. No breakfast or walking trails.',92),
   get('place','Booking a hotel.',92));
 const work=plan('dashboard','proof',{summary:'Book a guesthouse with three rooms and breakfast. Walking trails.',seed:3});

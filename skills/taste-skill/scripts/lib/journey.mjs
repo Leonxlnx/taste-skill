@@ -77,13 +77,13 @@ const paths={
     'Follow one ingredient from source to table.',
     ['123456','345126','512346'], '12 34',
     'open|Offer|Show the product and unit price. Test headline against label.',
-    'wide|Serving|Show a real serving.',
+    'wide|Serving|Show one serving in use.',
     'pair|Flavour|Link a familiar taste to a use.',
-    'spread|Source|Trace one ingredient to its source.',
-    'detail|Method|Show how it’s made. Support flavour claims.',
+    'spread|Source|Show the documented origin or producer.',
+    'detail|Method|Show a verified step. Support flavour claims.',
     'work|Pack|Compare amounts and prices in the same unit. Update the selection.',
-    'rows|Contents|Group ingredients, delivery and limits.',
-    'finish|Bag|Carry pack and total into the bag. Allow edits.'
+    'rows|Contents|Explain what arrives. Keep short conditions with the price.',
+    'finish|Bag|Keep one editable bag with the current total.'
   ],
   programme:[
     'Follow one performance from time to seat.',
@@ -158,6 +158,20 @@ const paths={
     'finish|Start|Keep the selected result.'
   ]
 };
+
+// A label can prove a variety or size. It cannot supply a farm story.
+export function packageStory(s,path,change,add){
+  if(/ (?:gift (?:sets?|box(?:es)?|packs?)|geschenk(?:e|set\w*|box\w*)?) /.test(s))
+    add('Method','wide','Gift','Open a real set. Show contents and price.');
+  if(/ (?:brew(?:ing)?|grind\w*|steeping|mahlgrad|zubereitung) /.test(s))
+    change('Serving','Match the preparation to the choice. Use verified settings.');
+  if(/ (?:sources?|origins?|farms?|groves?|producers?|growers?|harvest\w*|mills?|roasters?|vineyards?|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s))return;
+  path.turn='Take the chosen product to the table.';
+  change('Source','Spot a variant by a real mark on its pack.');
+  change('Method',/ (?:ingredients?|zutaten) /.test(s)?
+    'Highlight a real ingredient on the label.':
+    'Open the right product from its label. Skip unverified origins.');
+}
 
 export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
