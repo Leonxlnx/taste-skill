@@ -100,9 +100,9 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
   .ts-end > [data-end] { align-self: stretch; }
 }${movement}`;
   const guide=kind==='software'?
-    'Keep one editor. Use native code spacing. Put copy by the active command and render the output at its destination. Align calculator and plans.':
-    kind==='place'?'Align prices or times. Keep the chosen option through review, return and keyboard edits.':
-    kind==='product'?'Match label, type and color at actual size. Keep distinctive lettering on the pack.':
-    kind==='portfolio'?'Credit roles in context. Take the project into the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Carry the last surface through. Keep the leading element at full scale. Use existing art. Check contrast and links.'};
+    'One editor. Native code spacing. Put Copy by the command. Render output at its destination. Align calculator and plans.':
+    kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
+    kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
+    kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';
+  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Carry the last surface through. One full-size lead. Reuse art. Check contrast and links.'};
 }

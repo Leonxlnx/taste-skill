@@ -4,19 +4,19 @@ import './help.mjs';
 import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
-  offset:['wide','Inset title over a wider view. Align one edge.','.TTTT./.WWWWW','.TTT/WWWW'],
-  sweep:['wide','Bleed to both edges. Inset the note below.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  offset:['wide','Title over wider view. Align an edge.','.TTTT./.WWWWW','.TTT/WWWW'],
+  sweep:['wide','Full bleed. Inset note below.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
   plate:['wide','Full width result.','WWWWWW','W'],
-  strand:['wide','Hang the name past the outer edge.','WWWWW./...TTT','WWW./TTTT'],
+  strand:['wide','Extend name past the edge.','WWWWW./...TTT','WWW./TTTT'],
   inlay:['edge','Tall detail beside title and result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
-  margin:['edge','Run a margin note beside the work.','..TTTT/CCWWWW','T/W/C'],
+  margin:['edge','Note in the margin.','..TTTT/CCWWWW','T/W/C'],
   diagonal:['edge','Small detail high, broad view below.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
-  match:['edge','Join two views of different sizes.','WWDDD./CCDDD.','WWDD/CCCC'],
-  facing:['pair','One title over two equal views.','.TTTT./WWWDDD','TT/WD'],
-  hinge:['pair','Join views over one short note.','WWWDDD/..CC..','W/D/C'],
+  match:['edge','Join unequal views.','WWDDD./CCDDD.','WWDD/CCCC'],
+  facing:['pair','Title over equal views.','.TTTT./WWWDDD','TT/WD'],
+  hinge:['pair','One note under both views.','WWWDDD/..CC..','W/D/C'],
   proof:['pair','Stack views beside text.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
-  interval:['pair','Center a close pair at one scale.','.WWDD.','WW./.DD'],
-  lens:['detail','Set a detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
+  interval:['pair','Center a pair at one scale.','.WWDD.','WW./.DD'],
+  lens:['detail','Detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
   specimen:['detail','Inset detail, note below.','..WWW./..CCC.','WWW./CCC.'],
   footnote:['detail','Small detail above a full spread.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
   centerfold:['detail','Center the work. Match the note below.','.WWWW./.CCCC.','W/C'],
@@ -24,13 +24,13 @@ export const patterns = {
   aside:['aside','Small sample beside text.','WW.CCC','CCC/.WW'],
   contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
   voice:['aside','Offset the note below the work.','..WWWW/.CC...','C/W'],
-  surface:['work','Center the result over its control.','.WWWW./.AAAA.','W/A'],
-  inspector:['work','Group title and action beside the work.','WWW.TT/WWW.AA','T/W/A'],
+  surface:['work','Center result above control.','.WWWW./.AAAA.','W/A'],
+  inspector:['work','Group title and action beside work.','WWW.TT/WWW.AA','T/W/A'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face one view with one passage.','TT.WWW/CC.WWW','T/W/C'],
   facingPage:['spread','Low detail beside the work.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
-  step:['spread','Step down from a detail to a large view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  step:['spread','Step from detail to wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
   rise:['spread','Stagger views. Drop the detail lower.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
   contents:['rows','Title and list span the page.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Short title above full rows. Align units.','TTTT../LLLLLL','TTT./LLLL'],
@@ -42,7 +42,7 @@ export const patterns = {
   stack:['shelf','Preview above the full list.','.WWCCC/LLLLLL','WW./CCC/LLL'],
   close:['finish','Center terms beside the action.','.CCAA.','C/A'],
   receipt:['finish','Stack title, total and action.','.TTTT./.LLLL./.AAAA.','T/L/A'],
-  return:['finish','Keep the choice beside the next step.','WW.CCC/WW.AAA','WW./CCC/AAA'],
+  return:['finish','Choice beside next step.','WW.CCC/WW.AAA','WW./CCC/AAA'],
   signature:['finish','Action below one short passage.','TTTT../CCCC../AAAA..','T/C/A']
 };
 
@@ -95,10 +95,10 @@ export function pageFiles(book,patterns,joined) {
     'Private. Keep scale changes. Group terms with choices.';
   const words=[intro,'',book.turn,
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
-    book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
-    book.ink?'Use the drawing for motion.':
+    book.carry?'See carry.html. In carry-template.html mark text and actions with data-carry-keep. Keep a still.':
+    book.ink?'Animate the drawing.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
-  if(book.views)words.push(book.views+' total views including the opening. Use results or drawings elsewhere.','');
+  if(book.views)words.push(book.views+' views including the opening. Use results or drawings elsewhere.','');
   if(joined){
     words.push('Use body.html once. '+joined.head,'');
     if(book.seam)words.push(book.light,'');
@@ -107,8 +107,10 @@ export function pageFiles(book,patterns,joined) {
   }else if(book.light)words.push(book.light,'');
   const group=steps.filter(s=>s.linked);
   if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
+    const count=steps.length-group.length+1;
+    if(!book.custom&&count<8)words.push(count+' sections with this sequence. For eight, answer open questions from the brief or separate these views. Skip filler.','');
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,
-      joined?.group?'Linked. See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
+      joined?.group?'See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
   }
   const slots={
     T:['heading','h2','Only if needed'],
@@ -118,7 +120,7 @@ export function pageFiles(book,patterns,joined) {
     L:['records','div','List or table in reading order'],
     A:['action','div','The control or next step and any conditions']
   };
-  const page=kind==='dashboard'?'One working surface. Change the state in place.':'After the opening. Cut unused slots. Adjust the grid.';
+  const page=kind==='dashboard'?'Update one surface in place.':'After opening. Trim slots and grid.';
   const body=['<!-- '+page+' -->'];
   const styles=[],pieces=[];
   if(book.ground){styles.push(book.ground.css);words.push(book.ground.hint,'')}

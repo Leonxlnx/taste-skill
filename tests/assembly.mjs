@@ -136,6 +136,29 @@ async function display(b,html,width){
 
 
 
+// A sequence counts once. Keep the guidance out of the site and out
+// of custom storyboards. Recalculate after each user edit.
+for(const [kind,id,task,mode] of [['software','instrument','decision','track'],['portfolio','horizon','built','drift']]){
+  const layout=chapterFiles(mode);
+  const hits=new Set();
+  for(let seed=0;seed<48;seed++){
+    const book=plan(kind,id,{task,seed,chapter:mode});
+    const group=book.steps.filter(p=>p.linked);
+    const count=book.steps.length-group.length+1;
+    hits.add(count);
+    const warning=count+' sections with this sequence.';
+    const built=assemble(book,patterns,layout);
+    assert(built.text.includes(warning));
+    assert(!built.html.includes(warning));
+    assert(!built.css.includes(warning));
+    assert(!assemble({...book,custom:true},patterns,layout).text.includes(warning));
+    assert(pageFiles(book,patterns).text.includes(warning));
+    while(book.steps.length-group.length+1<8)book.steps.splice(-1,0,
+      {part:'rows',label:'Terms',proof:'Show terms',pattern:'ledger'});
+    assert(!assemble(book,patterns,layout).text.includes('sections with this sequence.'));
+  }
+  assert(hits.has(7));
+}
 // A full public page has a separate footer. It never counts towards the
 // eight sections, leaks private input or inserts itself in custom notes.
 const ends=new Map();
