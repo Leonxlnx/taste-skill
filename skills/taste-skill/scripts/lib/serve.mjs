@@ -79,7 +79,9 @@ export function servedFolder(root, { page = null, extraRoots = [] } = {}) {
   // the folders on the page's own path, in order: a hidden name is served only there (a page in sub/.env/ never opens the
   // project's own .env, nor one in x/.ssh/ any other .ssh)
   const pageDirs = page ? path.relative(lex, path.dirname(path.resolve(page))).split(path.sep).filter(Boolean) : [];
-  return { lex, real, roots, dots, pageDirs };
+  const realPage = page ? realOf(path.dirname(path.resolve(page))) : null;
+  const realPageDirs = realPage && inside(realPage, real) ? path.relative(real, realPage).split(path.sep).filter(Boolean) : [];
+  return { lex, real, roots, dots, pageDirs, realPageDirs };
 }
 const sameName = (a, b) => (WIN ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
 
@@ -97,11 +99,19 @@ export function locate(folder, urlPath) {
   let real = realOf(lexical);
   if (!real) return { status: 404 };
   if (!folder.roots.some((r) => inside(real, r))) return { status: 403 };
+  const matchedRoot = folder.roots.find((r) => inside(real, r));
+  const rsegs = matchedRoot ? path.relative(matchedRoot, real).split(path.sep).filter(Boolean) : [];
+  const realDirs = matchedRoot === folder.real ? (folder.realPageDirs || []) : [];
+  if (rsegs.some((s, i) => s.startsWith('.') && s !== '.well-known' && !rsegs.slice(0, i + 1).every((x, j) => sameName(x, realDirs[j])))) return { status: 404 };
   let st; try { st = fs.statSync(real); } catch { return { status: 404 }; }
   if (st.isDirectory()) {
     real = realOf(path.join(real, 'index.html'));
     if (!real) return { status: 404 };
     if (!folder.roots.some((r) => inside(real, r))) return { status: 403 };
+  const matchedRoot = folder.roots.find((r) => inside(real, r));
+  const rsegs = matchedRoot ? path.relative(matchedRoot, real).split(path.sep).filter(Boolean) : [];
+  const realDirs = matchedRoot === folder.real ? (folder.realPageDirs || []) : [];
+  if (rsegs.some((s, i) => s.startsWith('.') && s !== '.well-known' && !rsegs.slice(0, i + 1).every((x, j) => sameName(x, realDirs[j])))) return { status: 404 };
   }
   return { file: real };
 }
