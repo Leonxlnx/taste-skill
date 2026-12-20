@@ -50,6 +50,14 @@ language a page.
 
 ## Live search (stand-ins for what the library lacks)
 
+In the full kit, if you already found a specific photo on Wikimedia Commons, use its public JPEG title.
+
+~~~sh
+node "<skill>/scripts/photos.mjs" search --file "File:Example.jpg" --out .
+~~~
+
+Paste the title from the file page. Leave out the URL and search terms. The command checks the file metadata directly. A busy search service is reported separately from a search with no suitable photos. With JSON, check `failed` before interpreting an empty list. A direct lookup allows a photo of a sign as the subject of a study. The same source, rights, resolution and subject checks still apply. Inspect the picture and the source page before using its ID. Credit the photographer and distinguish a proposal from commissioned work.
+
 A living maker (handmade goods, a studio, a workshop) gets today's pieces in use: on a table, in hands, on the wheel, in the kiln room, a shelf of the range. Museum catalogue shots (museum, dynasty, period, accession, century or an old year in the file's title, categories or credit) are left out unless the brief is a museum or antiques; a bleed or stage picture is 1600 px or more on its long side.
 Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece: the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
 

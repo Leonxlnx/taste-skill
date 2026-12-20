@@ -11,6 +11,7 @@
                                     [--band low,warm | day,neutral]   (the plan's one light: frames outside it are left out)
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
+    node <skill>/scripts/photos.mjs search --file "File:Example.jpg" [--out .]   check a public Commons JPEG title directly
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs pair "Toppila brewery Oulu" [--out .]   a before-after's pair: searches Commons for the building (as
@@ -877,8 +878,17 @@ export const wholeQuery = (q) => (WHOLE_WORDS.test(q) ? q : q + ' building');
 export const partOnly = (title) => PART_ONLY.test(title) && !BUILDING_KIND.test(title) && !/\bbuilding\b/i.test(title);
 const DRAWN = `rather than a photograph of the wrong room, build the section type-led (or around the product's UI) and list the photograph to shoot under Client must supply; never a drawing in a photograph's place (house rule 6)`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// Accept one public file title. The only endpoint remains the Commons API.
+function commonsTitle(value, words) {
+  const title = typeof value === 'string' && value.trim().replace(/^file:/i, '').replace(/[_ ]+/g, ' ').trim();
+  if (!title || words || argv.indexOf('--file') !== argv.lastIndexOf('--file') || Buffer.byteLength(title) > 240 ||
+      !/^[\p{L}\d][\p{L}\p{M}\d ,.'()’_+–-]*\.jpe?g$/iu.test(title))
+    die('Use --file with one public Commons JPEG title, e.g. "File:Example.jpg". No URLs or search terms.');
+  return 'File:' + title;
+}
 async function searchCmd() {
   const words = positional().join(' ').trim();
+  const file = opt('file') === undefined ? null : commonsTitle(opt('file'), words);
   const tradeWord = typeof opt('trade') === 'string' ? opt('trade') : '';
   const out = typeof opt('out') === 'string' ? opt('out') : '.';
   // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
@@ -891,7 +901,7 @@ async function searchCmd() {
   // a yoga studio, a cafe or a hotel room keeps its words)
   const named = namedItems(brief), forProject = (q) => (!!opt('whole') || named.some((it) => itemsIn(q, [it]).length > 0)) && !partOnly(q);
   let parts = 0;
-  const queries = words ? [words] : termsFor(trade);
+  const queries = file ? [file] : words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
   const per = Math.max(3, Math.ceil(count / queries.length));
@@ -902,9 +912,9 @@ async function searchCmd() {
   let offRooms = 0;
   for (const [qi, q] of queries.entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
-      action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
-      // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker),
+      action: 'query', format: 'json', formatversion: '2',
+      ...(file ? { titles: file } : { generator: 'search', gsrnamespace: '6', gsrlimit: '50',
+        gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker) }),
       prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories|DateTimeOriginal|Credit',
     });
     let data = null, err = '';
@@ -914,19 +924,35 @@ async function searchCmd() {
         if (r.status === 429 || r.status >= 500) { err = 'HTTP ' + r.status; await sleep(2000 * 2 ** attempt); continue; }
         if (!r.ok) { err = 'HTTP ' + r.status; break; }
         const text = await r.text();
-        try { data = JSON.parse(text); } catch { err = 'busy (' + text.slice(0, 40).trim() + ')'; await sleep(2000 * 2 ** attempt); }
+        try { data = JSON.parse(text); } catch { err = 'invalid Commons response'; await sleep(2000 * 2 ** attempt); }
       } catch (e) { err = e.message; await sleep(1500); }
     }
     if (!data) { failed.push(`"${q}": ${err}`); continue; }
-    const pages = ((data.query || {}).pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+    // MediaWiki can return an API error with HTTP 200. Never describe
+    // a service failure as a lack of suitable material or echo remote text.
+    if (data.error || data.errors?.length || (data.query?.pages !== undefined && !Array.isArray(data.query.pages))) {
+      const code = data.error?.code ?? data.errors?.[0]?.code;
+      const busy = ['cirrussearch-too-busy-error', 'maxlag', 'ratelimited'].includes(code);
+      failed.push('"' + q + '": ' + (busy ? 'Commons busy. Try again later.' : 'Commons lookup failed.'));
+      continue;
+    }
+    const pages = (data.query?.pages || []).filter(Boolean).sort((a, b) => (a.index || 0) - (b.index || 0));
     const mine = [];
     for (const pg of pages) {
+      if (file && (typeof pg.title !== 'string' || pg.title.normalize('NFC').toLowerCase() !== file.normalize('NFC').toLowerCase())) continue;
       const ii = (pg.imageinfo || [])[0]; if (!ii) continue;
       const md = ii.extmetadata || {}, val = (k) => stripHtml((md[k] || {}).value);
       const id = 'f' + pg.pageid, title = String(pg.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
       const licence = val('LicenseShortName');
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
-      if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
+      // Signs can be the subject of a specific documentary photograph.
+      // Keep generic searches clear of signboards and retain the rights filters.
+      if (/personality|trademark|insignia/i.test(val('Restrictions')) ||
+          NOT_A_PHOTO.test(file ? title.replace(/\bsign(?:age|board)?\b/ig, '') : title)) continue;
+      if (file && (!Number.isSafeInteger(pg.pageid) || pg.pageid < 1 ||
+          !Number.isInteger(ii.width) || !Number.isInteger(ii.height) || ii.height < 1 ||
+          !okUrl(ii.url, ['upload.wikimedia.org'], true) || !okUrl(ii.descriptionurl, LINK_HOSTS.commons.page, true) ||
+          !/^\/wikipedia\/commons\/\w\/\w\w\/[^/]+\.jpe?g$/i.test(new URL(ii.url).pathname))) continue;
       if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
       if (forProject(q) && partOnly(title + ' ' + val('ObjectName'))) { parts++; continue; }
       // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
@@ -966,7 +992,24 @@ async function searchCmd() {
     writeJson(file, store);
   }
   const rooms = queries.some((q) => homeRoom(q, trade));
-  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length ? { drawn: DRAWN } : {}) }, null, 1)); return; }
+  const unavailable = failed.length === queries.length;
+  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length && !unavailable ? { drawn: DRAWN } : {}) }, null, 1)); return; }
+  if (unavailable) {
+    console.log('not searched: ' + failed.join(', '));
+    if (!file) console.log('Already found a public Commons JPEG? Verify it with photos.mjs search --file "File:Example.jpg".');
+    return;
+  }
+  if (file && !keep.length) {
+    console.log('No suitable photograph at that title. Check the exact file name, rights, resolution and subject on Commons.');
+    return;
+  }
+  if (file) {
+    const p = keep[0];
+    console.log(p.id + ' ' + p.width + ' × ' + p.height + ' ' + p.licence + ' ' + p.by + '\n' + p.page);
+    console.log('Inspect the photograph, permissions and credit. Label proposals. Never imply a client relationship.');
+    console.log('node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' fetch ' + p.id + ' --out ' + (out === '.' ? '.' : cmdPath(out)));
+    return;
+  }
   console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0 or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
   for (const p of keep) {
     console.log(`${p.id.padEnd(11)} ${String(p.width + 'x' + p.height).padEnd(10)} ${p.orientation.padEnd(9)} ${p.licence.padEnd(13)} ${p.by.slice(0, 40)}${recent.has(p.id) ? '  [another build used it lately]' : ''}`);

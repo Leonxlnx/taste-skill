@@ -43,8 +43,12 @@ const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(),
 const STUB = path.join(tmp, 'stub.mjs');
 fs.writeFileSync(STUB, `import fs from 'node:fs';
 const pages = JSON.parse(fs.readFileSync(process.env.STUB_PAGES, 'utf8'));
-globalThis.fetch = async (u) => { fs.appendFileSync(process.env.STUB_LOG, new URL(u).searchParams.get('gsrsearch') + '\\n');
-  return new Response(JSON.stringify({ query: { pages } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
+globalThis.fetch = async (u) => {
+  const url = new URL(u), params = url.searchParams;
+  const title=params.get('titles');
+  if(url.hostname!=='commons.wikimedia.org' || url.pathname!=='/w/api.php' || (title && params.has('generator'))) throw Error('unexpected lookup');
+  fs.appendFileSync(process.env.STUB_LOG, (title||params.get('gsrsearch')) + '\\n');
+  return new Response(JSON.stringify(Array.isArray(pages) ? { query: { pages } } : pages), { status: 200, headers: { 'content-type': 'application/json' } }); };
 `);
 let id = 1000;
 const page = (title, cats = '', licence = 'CC0') => ({ pageid: ++id, index: id, title: 'File:' + title + '.jpg', imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/F${id}.jpg`,
@@ -73,5 +77,40 @@ assert.doesNotMatch(r.out, /type-led/, 'a fitting room: no type-led line\n' + r.
 // 5. the licence: the same room under CC BY or CC BY-SA is not kept
 r = search([page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana', 'CC BY 4.0'), page('Kitchen of 1940s apartment at Nordiska museet', 'Kitchens', 'CC BY-SA 4.0')], ['living room interior']);
 assert(!r.found && !/Mid-City|Nordiska/.test(r.out), 'a CC BY or CC BY-SA file is never kept\n' + r.out);
+// No candidate and no search are different outcomes. In particular,
+// a 200 response can still mean the search service is overloaded.
+const busy={error:{code:'cirrussearch-too-busy-error',info:'Untrusted body'}};
+r=search(busy,['ferry at night']);
+assert.match(r.out,/not searched: .*Commons busy/);
+assert.match(r.out,/search --file/);
+assert.doesNotMatch(r.out,/nothing fits|Untrusted body/i);
+assert(!r.found);
+for(const reply of [busy,{errors:[{code:'unrecognised',text:'Untrusted body'}]},{query:{pages:'invalid'}}]){
+  const json=JSON.parse(search(reply,['living room interior','--json']).out);
+  assert.equal(json.failed.length,1);
+  assert(!json.drawn && !json.photos.length && !JSON.stringify(json).includes('Untrusted body'));
+}
+assert.deepEqual(JSON.parse(search({batchcomplete:true},['ferry','--json']).out).failed,[]);
+const sign=page('Old station sign, east side');
+r=search([sign],['--file','File:Old_station_sign,_east_side.jpg','--json']);
+assert.deepEqual(r.log,[sign.title]);
+assert.equal(JSON.parse(r.out).photos[0].id,'f'+sign.pageid);
+assert(r.found && !search([sign],['station']).found);
+assert.match(search([sign],['--file',sign.title]).out,new RegExp('fetch f'+sign.pageid+' --out'));
+for(const other of ['photo.jpg','Old station sign, west side.jpg'])
+  assert(!search([sign],['--file',other]).found);
+for(const rejected of ['../other.jpg','File:Other.jpg|File:Second.jpg','https://commons.wikimedia.org/wiki/File:Other.jpg','Other.png','File:Other.jpg?x','A'.repeat(241)+'.jpg']){
+  r=search([sign],['--file',rejected]);
+  assert(!r.found && !r.log.length && /public Commons JPEG title/.test(r.out));
+}
+for(const rejected of [page('Shop logo'),page('Article','', 'CC BY 4.0'),page('Poster sign'),page('Map')])
+  assert(!search([rejected],['--file',rejected.title]).found);
+for(const change of [{mime:'image/svg+xml'},{width:100},{height:null},{url:'https://example.com/other.jpg'},
+    {url:'https://upload.wikimedia.org/other.jpg'},
+    {descriptionurl:'https://example.com'},{extmetadata:{...sign.imageinfo[0].extmetadata,Restrictions:{value:'trademark'}}}]){
+  const altered={...sign,imageinfo:[{...sign.imageinfo[0],...change}]};
+  assert(!search([altered],['--file',altered.title]).found);
+}
 fs.rmSync(tmp, { recursive: true, force: true });
+console.log('ok - direct Commons JPEG titles, rights and subject checks, API failures distinct from empty results');
 console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, keeps CC0 and public-domain files only, and names a type-led section when nothing fits');

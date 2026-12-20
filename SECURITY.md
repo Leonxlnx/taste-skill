@@ -110,7 +110,7 @@ Only on an explicit command; never from the Stop hook.
 
 | Host | What and when |
 |---|---|
-| `commons.wikimedia.org` | `photos.mjs search`: the Wikimedia Commons search API (the search words are sent) |
+| `commons.wikimedia.org` | `photos.mjs search` sends search words to the Wikimedia Commons API. `--file` sends one public JPEG title for a metadata lookup. |
 | `upload.wikimedia.org` | `photos.mjs fetch`: a Commons photograph the build chose |
 | `picsum.photos` | `photos.mjs fetch`: a photograph of the skill's library (Unsplash photographs served by Lorem Picsum) |
 | `fastly.picsum.photos` | the same, where `picsum.photos` redirects |
