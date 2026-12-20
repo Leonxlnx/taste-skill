@@ -121,3 +121,19 @@ Read just the headings. Try to find the point that would change your choice. Now
 Can the reader find the climb, permission or pickup point? Keep a place name when it orients the visitor. A label for the view alone can hide a constraint. Check that the edit keeps both routes, available actions and any condition that affects this reader. Avoid adding a separate heading for each fact.
 
 Repeat the test with the interface in view. A fare calculator already shows two adults at £14 each, £28 in total and a button to review the trip. The fare covers the return journey. Only the outbound time is fixed. Ask for the text that belongs next to the calculator. Then display both conditions inside the calculator and repeat the exercise. Allow no additional paragraph if the reader already has the answer. Check that the edit keeps both conditions visible.
+
+## What survives a longer brief?
+
+Try a whole page with the same writer settings in fresh contexts. Give the writer just the commission and one version of the guide. Have another reader compare the results without seeing the versions, swapping the order between commissions. Record ties and check facts even in a preferred draft.
+
+**Repairs, UK English.** I restore wooden dinghies and rowing boats up to five metres long in Hull. The workshop opened in 2006. I do small repairs too. I leave engines to someone else. The owner of a boat thought the whole rail needed replacing. I cut out 60 cm at the stern and fitted new ash. I left the bow alone. Photos show the split and the repair. Customers can attach a photo to their enquiry. I can only give a written estimate when I see the boat here. Write the opening, the recent job, the estimate and the button that opens the enquiry form.
+
+**Druckwerkstatt, Deutsch.** Wir sind sieben Leute aus der Nachbarschaft und betreiben eine offene Druckwerkstatt in Bonn. Der Titel „Samstag in der Druckwerkstatt“ ist freigegeben. Am 6. März 2027 gibt es von 10 bis 12 Uhr einen Einsteigerkurs für 28 Euro pro Person inklusive Material. Von 14 bis 17 Uhr kostet die freie Werkstatt 12 Euro pro Person plus 2 Euro je verwendeter Druckplatte. Beide Termine schließen Papier ein. Für die freie Werkstatt braucht jede Person unsere Einweisung. Bezahlt wird vor Ort nach dem Termin. Schreibe den Einstieg, die Auswahl, die verbindliche Buchung für zwei Personen am Nachmittag und den Fehlerfall, wenn bei der Buchung nur noch ein Platz frei ist. Niemand ist gebucht. Man kann eine Person wählen oder andere Termine ansehen. Das Linkziel fehlt noch.
+
+Check the whole trip through each page.
+
+* Can the owner recognise the work and find out what a photo can and cannot settle? Does the repair explain why most of the rail stayed? Does the reader need the history of the workshop or the condition of the bow at that point?
+* Does the approved title survive? Can a first-time visitor tell which session they can attend? Could a single line cover both offers where a term is identical?
+* Do two people see €24 **plus** the variable charge? Can they tell whether any place was booked? Does editing the number commit them to a booking? Keep a missing destination out of public links.
+
+In a trial with longer versions of these briefs, both drafts kept the untouched bow. Asking for the decision and its effect helped one writer drop that detail. Paper still appeared repeatedly. A shorter answer can also lose a condition, so check the price and the right to attend at the final step.
