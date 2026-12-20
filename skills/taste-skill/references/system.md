@@ -220,7 +220,9 @@ The page works by keyboard and screen reader as it ships; consistency.mjs FAILs 
 - **Every control has a name:** a link, a button, a field, a tab, a toggle; an icon-only button gets
   `aria-label` in the page's language [a11y-name].
 - **Pictures:** a content photograph has `alt` saying what it shows; a decorative one `alt=""`;
-  a drawn mock `role="img"` with an `aria-label` [img-alt].
+  a drawn mock `role="img"` with an `aria-label` [img-alt]. Put `role="img"` on the drawing inside a
+  box, never on the box itself: the kit puts its pause button in the box, and a control inside a picture
+  never reaches a screen reader [img-control].
 - **Headings step down one level at a time** in `main` (h1, h2, h3); a footer's column heads are
   `h3` [heading-order].
 - **Tab order is the reading order:** no `tabindex` above 0 [tabindex].
