@@ -99,6 +99,7 @@ function sample(settings={}){
     const from=html.lastIndexOf('  <section>');
     html=html.slice(0,from)+html.slice(html.indexOf('</section>',from)+10);
   }
+  if(settings.couple)html=html.replace(/<ol>[\s\S]*?<\/ol>/,'<ol><li>Delivery</li><li data-current>Returns</li></ol>');
   if(settings.one)html=html.replace(/<ol>[\s\S]*?<\/ol>/,'<ol><li data-current>Returns</li></ol>');
   if(settings.missing)html=html.replace(' data-current','');
   if(settings.double)html=html.replace('<li>Delivery','<li data-current>Delivery');
@@ -125,6 +126,8 @@ async function settle(tab,t=0){
     const card=root.querySelector('.td-card[data-hit]');
     return {
       active:!!desk,mounted:root.hasAttribute('data-tc-mounted'),name:card?.textContent,
+      margin:desk?Math.round(innerHeight-Math.max(...all('.td-wall,.td-cap,.td-floor').map(e=>rect(e).bottom))):null,
+      top:desk?Math.round(rect(card.firstElementChild).top-rect(desk).top):null,
       count:all('.td-card').length,height:root.offsetHeight,overflow:document.documentElement.scrollWidth>innerWidth,
       lower:all('.tc-art').every(n=>rect(n).width>100&&n.clientHeight>10),
       readable:plates.map(n=>n.hasAttribute('data-td-focus')),opacity:plates.map(n=>Number(getComputedStyle(n).opacity)),
@@ -141,6 +144,7 @@ async function check(browser,width){
   const tab=await display(browser,sample(),width);
   const a=await settle(tab,0);
   assert(a.active&&a.mounted&&a.copy===3&&a.heads===1&&!a.overflow,JSON.stringify(a));
+  if(width>800)assert(a.margin>=8&&a.top>=8,'tray cropped at the opening question '+JSON.stringify(a));
   if(width>800)assert(a.height<800*2.7,'leave room for the rest of the story');
   assert.equal(a.name,'Returns');assert.equal(a.count,12);
   const lift=await settle(tab,.38);
@@ -248,6 +252,24 @@ if(!process.argv.includes('--no-browser')){
     assert(data.active&&!data.overflow&&data.heads===1&&data.copy===2);
     assert.deepEqual(data.readable,[true]);
     await pair.close();
+    // Two actual documents must not need a third throwaway label.
+    for(const width of [320,1440]){
+      const tab=await display(browser,sample({couple:true,two:width<600}),width);
+      const current=await settle(tab,0);
+      assert(current.active&&!current.overflow&&current.count===2&&current.name==='Returns','two titles at '+width);
+      const excerpt=await settle(tab,1);
+      assert(excerpt.readable[0]&&!excerpt.overflow);
+      await tab.evaluate(()=>{
+        const [a,b]=document.querySelectorAll('ol li');
+        b.removeAttribute('data-current');
+        a.setAttribute('data-current','');
+      });
+      const first=await settle(tab,0);
+      assert.equal(first.name,'Delivery');
+      assert.notEqual(first.z,current.z);
+      assert(!first.overflow);
+      await tab.close();
+    }
     const long=await display(browser,sample({headings:true}),1024);
     const stress=await settle(long,1);
     assert(stress.active&&!stress.overflow&&stress.heads===3);

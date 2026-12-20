@@ -109,7 +109,7 @@ function drawer(){
     if(!art[0].firstElementChild.matches('ol')||
        art.slice(1).some(a=>!a.firstElementChild.matches('article,pre')))continue;
     const arr=q(art[0],':scope > ol > li');
-    if(arr.length<3||arr.length>32||arr.some(a=>a.children.length))continue;
+    if(arr.length<2||arr.length>32||arr.some(a=>a.children.length))continue;
     const reduce=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print, (max-height: 530px)');
     const narrow=matchMedia('(max-width: 800px)');
     const actions=new AbortController(),opts={passive:true,signal:actions.signal};
@@ -241,7 +241,7 @@ function drawer(){
       set(desk,'unit',size);
       if(phone)words.forEach((w,i)=>set(w,'clip',Math.max(0,rect.bottom-bounds[i].top)+'px'));
       const turn=ease((t-.14)/.454);
-      rig.style.transform='translate3d('+((1-turn)*4)+'px,'+(-24*(1-turn))+'px,0) rotateX('+(-25*(1-turn))+'deg) rotateY('+(-29*(1-turn))+'deg)';
+      rig.style.transform='translate3d('+((1-turn)*4)+'px,'+((-24-(phone?0:56)*(1-g))*(1-turn))+'px,0) rotateX('+(-25*(1-turn))+'deg) rotateY('+(-29*(1-turn))+'deg)';
       rest.style.transform='translate3d('+(-65*g)+'px,'+890*g+'px,'+(-450*g)+'px) rotateX('+(-12*g)+'deg)';
       rest.style.display=g>.999?'none':'';
       const n=arr.length;
@@ -317,7 +317,7 @@ const group=rows=>'<div '+key+'>\n'+rows.map(([art,copy])=>
 
 export function drawerFiles(){
   const blank=group([
-    [' data-title=""><ol><li></li><li data-current></li><li></li></ol>','<h2><!-- Actual question --></h2>'],
+    [' data-title=""><ol><li></li><li data-current></li></ol>','<h2><!-- Actual question --></h2>'],
     ['><article><h3></h3><p></p></article>','<p><!-- What depends on the excerpt? --></p>'],
     ['><pre></pre>','<p><!-- Answer in context --></p>']
   ]);
@@ -332,8 +332,8 @@ export function drawerFiles(){
   ]);
   return {
     'chapter-template.html':'<!-- Link chapter.css and defer chapter.js once. Use two or three steps.\n'+
-      '  Give the first .tc-art a short data-title and 3–32 real titles. Mark one li with data-current.\n'+
-      '  Use the next article for the matching excerpt. Put a short result in the optional pre. Keep controls in .tc-copy.\n'+
+      '  Give the first .tc-art a short data-title and 2–32 real titles. Mark one li with data-current.\n'+
+      '  Use the next article for the excerpt. Put a short answer in the optional pre. Keep controls in .tc-copy.\n'+
       '  On a choice update data-current, article and result together. Use textContent. Set the first four colors in chapter.css.\n'+
       '  Keep the outer group full width. Set --tc-top for a fixed header. Send taste:detach to the group before removal. -->\n'+blank,
     'chapter.css':style,
