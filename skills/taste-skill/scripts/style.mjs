@@ -246,7 +246,7 @@ const shots = [
 const drawing = seed => key(seed,'art') % 64;
 
 // Replay the effective seed without history to keep artwork and type in sync.
-function subject(kind, plan, options, history, seed, initial, row, batch) {
+function subject(kind, plan, options, history, seed, initial, row, batch, choose) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
@@ -280,10 +280,10 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
       (ranks && ranks[lead-1]>first ? 16 : 0) +
       (ordinal && leads.has(lead) ? 8 : 0));
   const minimum = options.pool ? Math.min(...costs.slice(1)) : 0;
+  const ties = choose && [], cap = 8;
   let best, paint, display, button, penalty = Infinity;
-  // By the fourth site, the last free lead, menu, face, weight and action
-  // may only coincide in a small fraction of trials. Stop at the first clean draw.
-  const limit = (identity || shot) && old.length >= 2 ? 3072 : colors.length > 1 ? 1024 : 256;
+  // Compare tied openings. After a clean one, try at most 512 more seeds.
+  let limit = (identity || shot) && old.length >= 2 ? 3072 : colors.length > 1 ? 1024 : 256;
   for (let i = 0; i < limit; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
@@ -297,15 +297,24 @@ function subject(kind, plan, options, history, seed, initial, row, batch) {
       (colors.length > 1 && recentPaint.has(role) ? 3 : 0) +
       (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .75 : 0) +
       (control && lastControls.has(control) ? 1 : 0);
-    if (cost + minimum >= penalty) continue;
+    const full = !ties || ties.length === cap;
+    if (cost + minimum > penalty || (full && cost + minimum === penalty)) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
     const repeated = costs[task.lead || 0] +
       (task.type && fonts.has(fontId(task)) ? 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
-    if (repeated < penalty) { best = trySeed; paint = role; display = candidate; button = control; penalty = repeated; }
-    if (penalty === minimum) break;
+    if (repeated < penalty) {
+      if (ties) ties.length = 0;
+      best = trySeed; paint = role; display = candidate; button = control; penalty = repeated;
+    }
+    if (ties && repeated === penalty && ties.length < cap) ties.push([trySeed,role,candidate,control]);
+    if (penalty === minimum) {
+      if (!ties || ties.length === cap) break;
+      limit = Math.min(limit, i + 513);
+    }
   }
+  if (ties?.length > 1) [best,paint,display,button] = choose(ties);
   const chosen = best === seed && initial ? initial : plan.draw(best);
   const art = identity || shot ? drawing(best) : undefined;
   return { ...chosen, art, identity:identity && namesForPrint[art % 8], shot:shot && shots[art >> 3],
@@ -397,7 +406,8 @@ export function style(kind, facts, options = {}) {
         .flatMap(row => placements(row, at, history, picks, nonce, required));
       const row = !i || fixed ? order[0] : pair(order, history, picks, count - i);
       const { position } = row;
-      const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks);
+      const page = options.judge?.(row.id,taskId(brief),history);
+      const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks, page?.choose);
       const item = assemble(task, row, position);
       // A requested configurable sample is distinct from a price, specification, default or stock fact.
       // Keep choices out of history and derive them solely from the replayable effective seed.
@@ -407,7 +417,7 @@ export function style(kind, facts, options = {}) {
         item.demo=[a+1,(a+1+(d>>8&3))%5+1,10+(d>>>10)%81];
       }
       picks.push(item);
-      history.push({ id:row.id, position, button:task.button, paint:task.paint, art:task.art,
+      history.push({ id:row.id, position, page:page?.record(task.seed), button:task.button, paint:task.paint, art:task.art,
         ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
         ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
       if (history.length > 10) history.shift();
@@ -459,11 +469,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined && !values.kinetic) throw Error('Use --from with --start or --story.');
-    if ((values.chapter??values.surface)!==undefined&&!values.story) throw Error('Use --chapter or --surface with --story.');
-    if (values.views!==undefined&&(!values.story||!['photo','work'].includes(values.media)||
-      positionals[0]==='dashboard'||!Number.isSafeInteger(values.views)||values.views<Math.max(1,values.pool??0,values.image?.length??0)))
-      throw Error('Count all photos or works with --views N. Include opening options. Use --story and --media photo or work on a page.');
-    if (values.gsap && !values.story) throw Error('Use --gsap with --story.');
+    const story = (values.story || ['chapter','surface','scene','views','gsap'].some(k=>values[k]!==undefined)) &&
+      (await import('./lib/page-draw.mjs')).pageDraw(...positionals,values);
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, art, lang;
     const ui=values.image && values.media==='ui' && positionals[0]==='software';
@@ -500,21 +507,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.bins = files.map(item=>item.bin);
       }
     }
-    const pickScene=(values.story||values.scene!==undefined) &&
-      (await import('./lib/scene.mjs')).chooseScene(positionals[0],{...values,summary:intent(positionals[1])});
-    const result = style(...positionals, { ...values, title, action, lightForm:art?.pick });
-    const drawn=new Set();
-    const stories=values.story && result.picks.map(p=>({
-      task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.single?1:values.image?.length??values.pool,
-      summary:positionals[1], surface:values.surface??(values.scene==='off'?'off':undefined),
-      autoScene:!values.scene||values.scene==='auto', drawn, media:values.media,
-      views:values.views??(values.single?1:undefined), chapter:values.chapter??(values.scene==='off'?'off':undefined)
-    }));
-    const build = stories && (await import('./story.mjs')).buildStory;
+    const result = style(...positionals, { ...values, title, action, lightForm:art?.pick, judge:story?.judge });
+    const stories = story && result.picks.map(story.options);
     function assemble(files) {
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];
-        if (stories) p.story=build(p.kind,p.id,stories[i]);
+        if (stories) p.story=story.build(p.kind,p.id,stories[i]);
       });
     }
     if (values.start) {

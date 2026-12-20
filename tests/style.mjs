@@ -1,5 +1,6 @@
 // node tests/style.mjs. No browser, no network or access to a user's history.
 import assert from 'node:assert/strict';
+import {verifyPageDraws} from './page-draw.mjs';
 import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -379,6 +380,7 @@ try {
     if(priorRecent===undefined)delete process.env.TASTE_SKILL_RECENT;else process.env.TASTE_SKILL_RECENT=priorRecent;
   }
   console.log('ok - changed image order, shorter lists, ties, replay and bounded metadata');
+  verifyPageDraws({run,base,root,cache,read,secret});
   const lock = path.join(dir, 'draw.lock');
   fs.mkdirSync(lock);
   fs.utimesSync(lock, new Date(0), new Date(0));

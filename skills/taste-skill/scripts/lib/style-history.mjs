@@ -1,5 +1,4 @@
-// Optional, local and bounded. A fresh copy of the skill can still avoid the
-// previous project's direction. Keep only style, position, lead, size bucket, color role, font, weight, display, button and art IDs.
+// Last ten sets of design IDs per lane. No project names, text or paths.
 import './help.mjs';
 import { lstatSync, readFileSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,8 +20,10 @@ function load(file, valid) {
   for (const key of ['sites', 'dashboards']) {
     if (!Array.isArray(data[key])) throw Error();
     result[key] = data[key].slice(-10).filter(item => item && valid(item, key))
-      .map(({ id, font, weight, display, button, position, lead, paint, bin, art }) =>
-        ({ id, font, weight, display, button, position, lead, paint, bin, art }));
+      .map(({ id, font, weight, display, button, position, lead, paint, bin, art, page }) =>
+        ({ id, font, weight, display, button, position, lead, paint, bin, art,
+          page: key === 'sites' && Array.isArray(page) && page.length === 6 &&
+            page.every(n => Number.isInteger(n) && n >= 0 && n <= 65535) ? page : undefined }));
   }
   return result;
 }

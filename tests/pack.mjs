@@ -31,9 +31,10 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
+  let pageDraw = 0;
   let evidence = 0, continuation = 0, layoutsEnd = 0;
   let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 966300, 'check the total installed download, '+bytes.length+' bytes');
+  assert(bytes.length < 968100, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -94,6 +95,8 @@ try {
         continuation += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/evidence.mjs')
         evidence += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/page-draw.mjs')
+        pageDraw += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/end-layout.mjs')
         layoutsEnd += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/page-finish.mjs')
@@ -236,7 +239,10 @@ try {
   assert(evidence>0 && evidence<6000,'story edits from the brief, '+evidence+' bytes');
   assert(continuation>0 && continuation<3800,'additional questions, '+continuation+' bytes');
   assert(layoutsEnd>0 && layoutsEnd<4200,'footer compositions, '+layoutsEnd+' bytes');
-  const beforeLayoutsEnd=bytes.length-layoutsEnd;
+  assert(pageDraw>0 && pageDraw<1800,'page comparisons, '+pageDraw+' bytes');
+  const beforePageDraw=bytes.length-pageDraw;
+  assert(beforePageDraw<966300,'archive before page comparisons');
+  const beforeLayoutsEnd=beforePageDraw-layoutsEnd;
   assert(beforeLayoutsEnd<962100,'archive before footer compositions');
   const beforeEvidence=beforeLayoutsEnd-evidence-continuation;
   assert(beforeEvidence<952300,'archive before story edits');

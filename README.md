@@ -475,7 +475,7 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
-The local draw keeps up to ten sets of style, position, lead, size bucket, color role, button, drawing, reading font, weight and headline style IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+The draw remembers up to ten sets of [design choices](SECURITY.md) for sites and ten for dashboards on this device. When several openings fit equally well, a single `--story` draw can use the rest of the page to break the tie. It checks recent sections, motion and footers. Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. To repeat a result, keep the same facts, material and flags and use the printed ID, seed and position.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
@@ -488,6 +488,7 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 
 - Read `sequence.txt` as a plan. Replace guesses with things the visitor can actually see or use. Write the public copy separately.
 - For a site, adapt `body.html` and `body.css` after the opening. The builder draws from 40 layouts. It [compares picture sizes on wide screens and reading order on phones](tests/field/sequence.md). Use `sequence.txt` to check what each section shows. Full sites start with at least eight sections. A dashboard gets four states to test on the same screen. A custom notes file sets its own length.
+- Plan the last screen with the footer. The [builder](skills/taste-skill/scripts/lib/end-layout.mjs) can pair a festival date with its venue, bring a selected product back into view or use finished work as navigation. Reuse your material. Keep the links that help someone continue and remove empty slots. The footer is separate from the eight sections.
 - For motion, try the preview with one or two local images. Set a pivot or draw a route. The pictures stay in the tab. Put your own art in `transition.html`, set the aspect ratio in `transition.css` and load `transition.js` once with `defer`. Keep text, controls and essential information outside the moving layers.
 - A site follows native scroll. A dashboard follows `data-state="before"` or `"after"` on the illustrated result. Reduced motion shows the current result immediately. For a route change, dispatch a `taste:detach` event on the section before unmounting it.
 - To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
