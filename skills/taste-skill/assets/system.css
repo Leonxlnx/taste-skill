@@ -1159,7 +1159,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement:no
 .tab:hover { color: var(--ink); border-color: var(--line-strong); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 /* the panel shown at load is there on the first frame (MO-62); system.js fades a chosen one in */
-[role="tabpanel"][hidden]:not(.m-tab-stack > [role="tabpanel"]) { display: none !important; }
+[role="tabpanel"][hidden] { display: none; }
 
 /* ---------------------------------------------------------------- pricing */
 .price { display: flex; align-items: baseline; gap: var(--s-2); }
@@ -1608,7 +1608,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .form { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
 .field :is(input, select, textarea)[aria-invalid="true"] { border: 2px solid var(--error); }
 .field__error { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--error); }
-.field__error[hidden]:not(.m-tab-stack > [role="tabpanel"]) { display: none !important; }
+.field__error[hidden] { display: none; }
 .field__error::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: var(--s-2);
   border-radius: 50%; background: var(--error); color: var(--bg); font-size: 12px; line-height: 1; vertical-align: -2px; }
 /* the status line under the button (role="status"): sending, sent or not sent, in words */
@@ -1766,7 +1766,7 @@ main > section.own > .wrap > h2 + .t-lead { margin-top: var(--head-lead); }
 .ground-surface .form :is(input:not([type=checkbox],[type=radio]),select,textarea) { background: var(--bg); border: 1px solid color-mix(in srgb,var(--ink) 45%,var(--bg)); color: var(--ink); }
 
 .service-notice { display: flex; align-items: center; justify-content: center; gap: var(--s-4); padding-inline: var(--gut); background: var(--surface); color: var(--ink); font-size: var(--t-body); }
-.service-notice[hidden]:not(.m-tab-stack > [role="tabpanel"]) { display: none !important; }
+.service-notice[hidden] { display: none; }
 .service-notice button { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
 :root:has(.service-notice:not([hidden])) { --nav: calc(72px + var(--notice-height,44px)); }
 @media (max-width: 639px) { :root:has(.service-notice:not([hidden])) { --nav: calc(56px + var(--notice-height,44px)); } }
