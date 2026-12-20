@@ -29,7 +29,7 @@ const studies={
     'Cast shadows from venue names. Where two sets coincide, let the inks mix.',
     'Give every set as much space as it takes in time. Collect the chosen shapes into one print.',
     'Look across the stage wings. Bring the chosen name from the back into the light.',
-    'Draw one continuous line through the acts. Break it at actual gaps.'
+    'Light each stage with one beam. Cross the beams only while sets overlap.'
   ],
   programme:[
     'Project the title onto a wall in perspective. Square it up beside the time.',
