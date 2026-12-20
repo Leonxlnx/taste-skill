@@ -56,7 +56,7 @@ export function endLayout(name){
     postcard:[
       'picture address routes credits',
       '1.1fr 1fr','"picture address" "picture routes" "picture credits"',
-      'Pair the person or a detail of the place with a direct route there. Reuse an existing picture.',
+      'Pair a close view of the place or person with a direct route there.',
       `& [data-end=picture] { align-self: stretch; }
 & [data-end=picture] :is(img,svg) { width: 100%; height: clamp(18rem,36vw,41rem); object-fit: cover; object-position: var(--focus,center); }
 & [data-end=address] { align-self: end; }
@@ -82,7 +82,7 @@ export function endLayout(name){
     object:[
       'object support routes credits',
       '1fr 1.25fr 1fr','"support object routes" "credits credits credits"',
-      'Return to the selected product. Use a matching background or try aperture.mjs --mode studio and the static cutout with mask.css.',
+      'Return to the selected product. Match its ground or try aperture.mjs with mask.css.',
       `& [data-end=object] { --size: clamp(17rem,34vw,36rem); align-self: center; text-align: center; }
 & [data-end=object] > :is(img,svg) { width: 100%; height: var(--size); object-fit: contain; }
 & [data-end=object] > .ts-cut { width: min(100%,calc(var(--size) * var(--ts-cut-ratio,.8))); margin: auto; }
@@ -102,23 +102,26 @@ export function endLayout(name){
       'where','rotate(-24deg) scale(.8)'
     ],
     visit:[
-      'address hours routes credits',
-      '1fr 1.4fr','"credits address" "credits hours" "credits routes"',
-      'Put arrival and hours at reading size. Bring those details here once. Pair them with an existing sign or mark.',
+      'address hours landmark routes credits',
+      '1.2fr 1.25fr','"landmark address" "landmark hours" "landmark routes" "credits credits"',
+      'Show an arrival detail at the scale of a sign. Place directions and times beside it once.',
       `& [data-end=hours] { font-size: clamp(1.125rem,1.8vw,2rem); font-variant-numeric: tabular-nums; }
 & [data-end=hours] dl { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45em 1em; }
 & [data-end=hours] dd { margin: 0; }
 & [data-end=routes] { flex-direction: row; }
-& [data-end=credits] { align-self: center; }
-& [data-end=credits] :is(svg,img) { width: 100%; max-height: 21rem; object-fit: contain; }`
+& [data-end=landmark] { align-self: center; }
+& [data-end=landmark] :is(svg,img) { width: 100%; max-height: min(60svh,32rem); object-fit: contain; }
+& [data-end=credits] { justify-content: flex-end; }`,
+      'landmark','translateX(-4%) scale(.96)'
     ],
     address:[
       'contact identity routes credits',
       '1.5fr 1fr 1fr','"contact contact contact" "identity routes credits"',
-      'Use a direct contact as the signature. Put the studio or project reference with it.',
+      'Make contact the signature. Let the studio mark or a detail of the chosen work sit at its other end.',
       `& [data-end=contact] { font-size: clamp(2.3rem,6.6vw,7.5rem); line-height: 1.06; text-wrap: balance; }
 & [data-end=contact] a { text-decoration-thickness: .045em; text-underline-offset: .12em; }
-& [data-end=identity] { display: flex; align-items: center; gap: .25em; font-size: clamp(1.3rem,2vw,2.5rem); }`
+& [data-end=identity] { display: flex; align-items: center; gap: .5em; font-size: clamp(1.3rem,2vw,2.5rem); }
+& [data-end=identity] :is(img,svg) { max-height: 2.8em; max-width: 38%; object-fit: contain; }`
     ],
     return:[
       'review result routes credits',
@@ -149,17 +152,21 @@ export function endLayout(name){
     guide:[
       'guide routes credits',
       '1.4fr 1fr','"guide routes" "credits routes"',
-      'Put the working example within reach of its next real destinations. Keep code in the example.',
+      'Use the working result as the way back in. Bring a piece of the tool here at full size. Keep code in the example.',
       `& [data-end=guide] { font-size: clamp(1.6rem,3.5vw,4.1rem); line-height: 1.1; text-wrap: balance; }
 & [data-end=routes] { font-size: clamp(1.15rem,1.9vw,2rem); line-height: 1.25; gap: .6em; }
-& [data-end=credits] { align-self: end; }`
+& [data-end=guide] :is(img,svg) { width: 100%; height: clamp(7rem,14vw,15rem); object-fit: contain; object-position: left; margin-bottom: .65em; }
+& [data-end=credits] { align-self: end; }`,
+      'guide','translateY(7%)'
     ],
     directory:[
       'routes identity credits',
       '2fr 1fr','"routes identity" "routes credits"',
-      'Make useful destinations the final composition. Group links by task. No list of every section.',
+      'Give the main destinations the scale of a title. Group links by task. Skip the section index.',
       `& [data-end=routes] { font-size: clamp(1.6rem,4vw,4.5rem); line-height: 1.1; gap: .35em; }
 & [data-end=identity] { font-size: clamp(1.4rem,2.5vw,3rem); }
+& [data-end=identity] :is(img,svg) { max-height: clamp(6rem,14vw,12rem); margin-bottom: .35em; }
+& [data-end=routes] a:is(:hover,:focus-visible) { text-decoration-thickness: .045em; text-underline-offset: .11em; }
 & [data-end=credits] { align-self: end; }`
     ]
   };

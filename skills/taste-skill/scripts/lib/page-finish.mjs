@@ -18,24 +18,29 @@ export function pageFinish({kind,steps,custom,ending}){
     support:'Current product name in strong and its price, or order help',
     routes:'Working return paths. Label this nav in the page language',
     works:'Two to five real links with existing images and names. Label this nav',
-    credits:ending==='visit'?'Existing sign, required links and credits':'Required links and real credits',
-    identity:'Existing mark or signature',
+    landmark:'Lead with an existing drawing, sign or view of the approach. Let it fill this side',
+    credits:'Required links and real credits',
+    identity:'A work detail, mark or signature',
     review:'Reflect the current choice. Use its picture, data or working output',
     result:'Name the selection and let people resume or edit it',
     next:'One link with a real title and an optional existing image inside',
     mark:'Reuse the drawing, trace or motif from this page',
-    guide:'The example someone tried or where to get help'
+    guide:'Reuse a detail of the tool. Link back to the current result or to help'
   };
   const names=order.split(' ');
   const block=name=>{
     const tag=['routes','works'].includes(name)?'nav':name==='address'?'address':'div';
     return `  <${tag} data-end="${name}"><!-- ${fields[name]} --></${tag}>`;
   };
-  const tail='<!-- Place outside main. Reuse your footer if present. Omit unsupported slots. -->\n'+
+  const tail='<!-- Outside main. Compose with the last action. Preserve the lead element or design a stronger ending. Omit unsupported slots. -->\n'+
     '<footer class="ts-end">\n'+names.map(block).join('\n')+'\n</footer>\n';
   const scope='.ts-end',slot=key=>scope+' > [data-end='+key+']';
   const assigned=names.map(k=>slot(k)+' { grid-area: '+k+'; }').join('\n');
-  const short=scope+':is(:has(> :empty),:not(:has(> :nth-child('+names.length+'))))';
+  // Missing small print must not turn a full composition into columns.
+  // Remove its row when the other cells span it. Otherwise expand routes.
+  const brief=areas.match(/"[^"]+"/g).filter(row=>!row.includes('credits')||
+    row.match(/[a-z]+/g).some(k=>k!=='credits'&&!areas.replace(row,'').includes(k))).join(' ').replace('credits','routes');
+  const short=scope+':is('+names.filter(k=>k!=='credits').map(k=>':not(:has(> [data-end='+k+']:not(:empty)))').join(',')+')';
   const movement=!art?'':`
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -64,7 +69,7 @@ export function pageFinish({kind,steps,custom,ending}){
 }
 .ts-end > * { min-width: 0; margin: 0; font-style: normal; }
 .ts-end > [data-end=routes], .ts-end > [data-end=credits] { display: flex; flex-wrap: wrap; align-items: start; gap: .45rem 1.4rem; }
-.ts-end > [data-end=routes] { flex-direction: column; font-size: clamp(1.05rem,1.45vw,1.5rem); line-height: 1.35; }
+.ts-end > [data-end=routes] { flex-direction: column; font-size: clamp(1.1rem,1.5vw,1.6rem); line-height: 1.35; }
 .ts-end > [data-end=routes] a { min-height: 1.5rem; }
 .ts-end > [data-end] > * { min-width: 0; max-width: 100%; }
 .ts-end :where(img,svg) { display: block; max-width: 100%; height: auto; }
@@ -80,6 +85,7 @@ export function pageFinish({kind,steps,custom,ending}){
 .ts-end a:focus-visible { outline: 2px solid currentColor; outline-offset: .18em; }
 ${assigned}
 ${detail.replaceAll('&',scope)}
+${scope}:where(:not(:has(> [data-end=credits]:not(:empty)))) { grid-template-areas: ${brief}; }
 ${short} { grid-template-areas: none; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
 ${short} > [data-end] { grid-area: auto; margin: 0; }
 .ts-end > [data-end]:empty, .ts-end:not(:has(> :not(:empty))) { display: none; }
@@ -92,5 +98,5 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
     kind==='place'?'Align prices or times. Keep the chosen option through review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep distinctive lettering on the pack.':
     kind==='portfolio'?'Credit roles in context. Take the project into the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+cue+' Carry the last surface through. Check mark contrast. Reuse art. Omit unsupported slots, repeats and empty links.'};
+  return {tail,css,guide:guide+'\n\nFooter\n'+cue+' Carry the last surface through. Keep the leading element at full scale. Use existing art. Check contrast and links.'};
 }

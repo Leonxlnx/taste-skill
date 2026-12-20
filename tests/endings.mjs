@@ -57,6 +57,7 @@ for(const [name,book] of choices){
   assert(css.includes(':focus-visible'));
   assert(guide.includes('Footer'));
   if(css.includes('@keyframes'))assert(css.includes('prefers-reduced-motion: no-preference'));
+  if(name==='visit')assert(tail.includes('data-end="landmark"'));
   variants.push({name,tail,css});
 }
 assert.equal(new Set(variants.map(v=>v.tail)).size,variants.length);
@@ -75,13 +76,13 @@ export async function inspectEndings(b,display,dimensions){
         const ready=new Promise(resolve=>frame.onload=resolve);
         frame.name=name;
         const doc='<!doctype html><style>body{margin:0;font:1rem/1.5 system-ui}'+css+'</style>';
-        frame.srcdoc=doc+tail.repeat(3);
+        frame.srcdoc=doc+tail.repeat(5);
         document.querySelector('main').append(frame);
         await ready;
         const root=frame.contentDocument;
         const content={
           works:('<a href="#work">'+photo+'First project</a>').repeat(3),
-          object:photo, review:photo, picture:photo, view:photo, mark:image,
+          object:photo, review:photo, picture:photo, view:photo, mark:image,landmark:image,guide:photo+link,
           next:'<a href="#next">'+photo+'Field notebook</a>',
           hours:'<dl><dt>Sonntag</dt><dd>12 bis 18 Uhr</dd></dl>',
           credits:image+'<a href="#privacy">Legal</a>',
@@ -91,6 +92,8 @@ export async function inspectEndings(b,display,dimensions){
           if(!i)continue;
           for(const el of f.children)el.innerHTML=content[el.dataset.end]||'<a href="#top">'+label+'</a>';
           if(i===2)f.querySelector('[data-end=routes]').remove();
+          if(i===3)f.querySelector('[data-end=credits]').remove();
+          if(i===4)f.querySelector('[data-end=credits]').innerHTML='<!-- no credit line -->';
         }
         await Promise.all([...root.images].map(img=>img.decode()));
       }));
@@ -103,8 +106,16 @@ export async function inspectEndings(b,display,dimensions){
           const d=frame.contentDocument,w=frame.contentWindow;
           const [empty,...ends]=d.querySelectorAll('footer');
           if(empty.offsetHeight||d.documentElement.scrollWidth>w.innerWidth)errors.push(frame.name+' overflow');
-          for(const end of ends){
-            const rects=[...end.children].map(c=>c.getBoundingClientRect());
+          for(const [sample,end] of ends.entries()){
+            const pieces=[...end.children].filter(c=>c.offsetHeight);
+            if(sample>=2){
+              if(pieces.some(c=>c.dataset.end==='credits'))errors.push(frame.name+' empty credit');
+              const areas=w.getComputedStyle(end).gridTemplateAreas;
+              if(!areas.includes('routes')||areas.includes('credits')||
+                pieces.some(c=>!areas.includes(c.dataset.end)||w.getComputedStyle(c).gridArea==='auto'))
+                errors.push(frame.name+' lost layout');
+            }
+            const rects=pieces.map(c=>c.getBoundingClientRect());
             for(const [i,r] of rects.entries()){
               if(!r.width||!r.height||r.left<-.01||r.right>w.innerWidth+.01)errors.push(frame.name+' outside');
               if(rects.slice(i+1).some(q=>r.right>q.left+.01&&r.left<q.right-.01&&r.bottom>q.top+.01&&r.top<q.bottom-.01))errors.push(frame.name+' collision');
@@ -122,6 +133,6 @@ export async function inspectEndings(b,display,dimensions){
       return w.matchMedia('(prefers-reduced-motion: reduce)').matches&&[...d.querySelectorAll('img,svg')].every(e=>w.getComputedStyle(e).animationName==='none');
     }));
     assert(still,'every footer works without motion');
-    console.log('ok - responsive full and partial footers with art, long links and reduced motion');
+    console.log('ok - responsive full and partial footers with art, optional credits, long links and reduced motion');
   }finally{await tab.close()}
 }

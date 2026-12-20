@@ -166,7 +166,7 @@ async function footers(b){
       '<style>body{margin:0;font:1rem/1.5 system-ui}'+css+'</style>'+tail.repeat(4),1440);
     const sizes=await tab.evaluate(()=>{
       const all=[...document.querySelectorAll('.ts-end')];
-      const titles=['Haus August','Zimmer und Verfügbarkeit','reservierung@beispielgaestehaus.invalid','Datenschutz und Bedingungen'];
+      const titles=['Haus August','Zimmer und Verfügbarkeit','reservierung@beispielgaestehaus.invalid','Datenschutz und Bedingungen','Bildnachweis'];
       for(const [i,el] of all.entries()){
         if(!i)continue;
         for(const [j,slot] of [...el.children].entries()){
@@ -178,7 +178,8 @@ async function footers(b){
       }
       return all.map(f=>f.querySelectorAll('a').length);
     });
-    assert.deepEqual(sizes,[0,4,3,3]);
+    const n=tail.includes('data-end="landmark"')?5:4;
+    assert.deepEqual(sizes,[0,n,n-1,n-1]);
     for(const width of [1440,801,800,390,320]){
       await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
       const result=await tab.evaluate(()=>{

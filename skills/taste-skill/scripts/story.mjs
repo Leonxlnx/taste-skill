@@ -38,7 +38,7 @@ import { composition, patterns } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
 import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
-import { selectEnding } from './lib/end-layout.mjs';
+import { selectEnding, endLayout } from './lib/end-layout.mjs';
 import { sceneStep, sceneFiles } from './lib/scene.mjs';
 import { pairChapters, chapterFiles } from './lib/chapter.mjs';
 import { lightPlan, surfaceFiles } from './lib/surface.mjs';
@@ -129,7 +129,8 @@ export function buildStory(kind,id,options={}) {
       (book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
-      moves[book.move][2]+' See transition.html.')
+      moves[book.move][2]+' See transition.html.')+
+      (book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')
   };
 }
 
