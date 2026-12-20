@@ -76,7 +76,7 @@ export async function inspectEndings(b,display,dimensions){
         const ready=new Promise(resolve=>frame.onload=resolve);
         frame.name=name;
         const doc='<!doctype html><style>body{margin:0;font:1rem/1.5 system-ui}'+css+'</style>';
-        frame.srcdoc=doc+tail.repeat(5);
+        frame.srcdoc=doc+tail.repeat(6);
         document.querySelector('main').append(frame);
         await ready;
         const root=frame.contentDocument;
@@ -94,6 +94,7 @@ export async function inspectEndings(b,display,dimensions){
           if(i===2)f.querySelector('[data-end=routes]').remove();
           if(i===3)f.querySelector('[data-end=credits]').remove();
           if(i===4)f.querySelector('[data-end=credits]').innerHTML='<!-- no credit line -->';
+          if(i===5)f.querySelector('[data-end=credits]').hidden=true;
         }
         await Promise.all([...root.images].map(img=>img.decode()));
       }));
@@ -106,6 +107,17 @@ export async function inspectEndings(b,display,dimensions){
           const d=frame.contentDocument,w=frame.contentWindow;
           const [empty,...ends]=d.querySelectorAll('footer');
           if(empty.offsetHeight||d.documentElement.scrollWidth>w.innerWidth)errors.push(frame.name+' overflow');
+          const full=ends[0],parts=[...full.children];
+          full.hidden=true;
+          if(full.offsetHeight)errors.push(frame.name+' hidden footer');
+          full.hidden=false;
+          for(const part of parts){
+            part.hidden=true;
+            if(part.offsetHeight)errors.push(frame.name+' hidden '+part.dataset.end);
+          }
+          if(full.offsetHeight)errors.push(frame.name+' empty gap');
+          for(const part of parts)part.hidden=false;
+          if(parts.some(p=>!p.offsetHeight))errors.push(frame.name+' restore');
           for(const [sample,end] of ends.entries()){
             const pieces=[...end.children].filter(c=>c.offsetHeight);
             if(sample>=2){

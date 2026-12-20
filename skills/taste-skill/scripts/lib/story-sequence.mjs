@@ -129,6 +129,7 @@ export function pageFiles(book,patterns,joined) {
   --side: clamp(1.25rem, 4vw, 6rem);
   --gap: clamp(1rem, 1.8vw, 2.25rem);
 }
+:is(.ts-flow, .ts-flow *)[hidden]:not([hidden="until-found" i]) { display: none !important; }
 .ts-flow > * {
   box-sizing: border-box;
   display: grid;

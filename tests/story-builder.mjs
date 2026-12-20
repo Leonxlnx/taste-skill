@@ -437,6 +437,17 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       await Promise.all([...document.images].map(img=>img.decode()));
     });
     await fit(section,false);
+    assert(await section.evaluate(()=>{
+      const photo=document.querySelector('.ts-flow img');
+      const part=photo.closest('.ts-flow > *');
+      for(const node of [photo,part]){
+        node.hidden=true;
+        if(node.offsetHeight)return false;
+        node.hidden=false;
+        if(!node.offsetHeight)return false;
+      }
+      return true;
+    }),'a hidden choice must stay hidden until selected');
     await section.close();
   }
   console.log('ok - all motion previews, ordered steps, edits, photos, trace points, ZIP round trip and nine widths');
