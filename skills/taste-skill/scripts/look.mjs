@@ -15,6 +15,8 @@
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
   --at 320 also checks the final state with larger text outside motion capture.
+  --also detail.html checks another page at 320px with larger text. Up to five
+  paths relative to the first HTML file. Separate storage. No automatic clicks.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Up to 24 steps, 8 checks. End with see. Visible CSS targets or radio labels.
   --full checks colors after see unless --motion task.
@@ -41,6 +43,7 @@ import { checkDivisions } from './lib/look-divisions.mjs';
 import { checkFinish } from './lib/look-finish.mjs';
 import { checkProse } from './lib/look-prose.mjs';
 import { reflow } from './lib/look-reflow.mjs';
+import { pageFiles, inspectPages } from './lib/look-pages.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
 
@@ -55,11 +58,14 @@ function options() {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     edges: { type: 'boolean' }, quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
     at: { type: 'string' }, cover: { type: 'string' }, motion: { type: 'string' },
+    also: { type: 'string', multiple: true },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (values.full) values.strip = true;
+  if (values.also && (values.assets !== undefined || /^[a-z][\w+.-]*:\/\//i.test(positionals[0])))
+    throw Error('Use --also with local HTML files.');
   if (values.assets !== undefined) {
     if (!values.assets || values.edges || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
@@ -105,7 +111,7 @@ function options() {
   return { ...values, wait: Number(values.wait), target: positionals[0], previous };
 }
 
-async function serve({ target, root }) {
+async function serve({ target, root, also }) {
   if (/^[a-z][\w+.-]*:\/\//i.test(target)) {
     const url = new URL(target);
     if (!local(url) || root !== undefined) throw Error('Use a localhost or loopback URL without --root.');
@@ -124,8 +130,9 @@ async function serve({ target, root }) {
   if (!/\.html?$/i.test(file) || !statSync(file).isFile()) throw Error('Give a built .html file or local URL.');
   if (!inside(dir, file) || !inside(realpathSync(dir), realpathSync(file)) || realpathSync(dir) === path.parse(realpathSync(dir)).root)
     throw Error('Serve the build folder containing the page. A drive root or a link outside the folder is not allowed.');
+  const pages = also && pageFiles(file, also);
   const server = await serveFolder(dir, { from: 5460, to: 5479, page: file });
-  return { url: server.url(file) + suffix, close: server.close };
+  return { url: server.url(file) + suffix, pages: pages?.map(server.url), close: server.close };
 }
 
 function observe(browser, tab) {
@@ -223,6 +230,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
   const started = Date.now();
   const [width, height] = size;
   const mobile = width < 600;
+  const offline = !!(options.task || options.motion || options.also);
   const shots = sequence(options, width);
   const image = shots && !options.at ? (mobile ? 'phone' : 'desktop') : width + 'x' + height;
   clock.step(width + 'px load');
@@ -234,7 +242,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const events = observe(browser, tab);
     const visit = { events };
     visits.push(visit);
-    if (options.task || options.motion) visit.requests = await localRequests(browser, tab, url);
+    if (offline) visit.requests = await localRequests(browser, tab, url);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
       call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
@@ -264,7 +272,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     // Intermediate widths get a still. Check the opening there too, without
     // building a section inventory or replaying the scroll at each width.
     const opening = !!options.full && !task;
-    const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion),
+    const view = await run(inspectPage, { width, kind: options.kind, offline,
       opening, full: opening && shots });
     const review = async fn => {
       if (!opening || !shots || options.kind === 'dashboard' || (width < 960 && fn !== checkDivisions)) return;
@@ -381,7 +389,7 @@ async function run(options) {
   recording.clips = [];
   recording.timed = [];
   passes.forEach((pass, i) => { pass.name = i ? 'task-' + pass.index : 'story'; });
-  let browser, readyMs, sampledMs;
+  let browser, readyMs, sampledMs, pages;
   const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
   try {
     browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
@@ -399,7 +407,7 @@ async function run(options) {
       return tab;
     };
     // A repeat fragment navigation can keep the previous document.
-    const shared = options.task || options.edges || options.motion || service.url.includes('#') ? null : await tabFor();
+    const shared = options.task || options.edges || options.motion || options.also || service.url.includes('#') ? null : await tabFor();
     const batch = options.task && !options.motion && availableParallelism() >= 4 ? 2 : 1;
     readyMs = Date.now() - start;
     for (const size of options.at ? [options.at] : options.quick ? sizes.slice(0, 2) : sizes) {
@@ -455,6 +463,7 @@ async function run(options) {
       }
       views.push(view);
     }
+    if (service.pages) pages = await inspectPages(browser, tabFor, measure, service.pages, clock, photos, options);
     sampledMs = Date.now() - start;
     if (shared) await shared.close();
     // Render outside the inspected project.
@@ -528,6 +537,7 @@ async function run(options) {
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
   if (photos.page) report.page = 'page.jpg';
+  if (pages) report.pages = pages;
   if (photos.overview) report.overview = 'overview.jpg';
   if (playback.size) report.motionSheet = photos.motion ? 'motion.jpg' : 'story.jpg';
   if (options.task) report.taskSheets = passes.filter(p => p.task).map(p => p.name + '.jpg');

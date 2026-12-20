@@ -277,7 +277,7 @@ try {
   const usage = await run(['--help'], 0);
   assert.match(usage, /look\.mjs/);
   assert(usage.length < 2200, 'keep default help brief');
-  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','at','quick','wait','json'])
+  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','also','at','quick','wait','json'])
     assert(usage.includes('--' + flag), flag + ' missing from help');
   assert.match(usage, /offline HTML.*no live actions/);
   assert.match(usage, /Page scripts can use the network/);
@@ -293,6 +293,12 @@ try {
     ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
     ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
     ['demo.html', '--kind', 'missing'], ['demo.html', 'extra'],
+    ['demo.html','--also','demo.html'], ['demo.html','--also','..\\demo.html'],
+    ['demo.html','--also','../demo.html'], ['demo.html','--also','/demo.html'],
+    ['demo.html','--also','example.json'], ['demo.html','--also','fake.htm'],
+    ['demo.html','--also','http://localhost/page.html'], ['--assets','art','--also','demo.html'],
+    ['http://localhost/','--also','detail.html'], ['demo.html','--also','%2e%2e/x.html'],
+    ['demo.html',...Array(6).fill(['--also','a.html']).flat()],
     ['demo.html', '--at', '390', '--edges'], ['--assets', 'art', '--edges'],
     ['demo.html', '--at', '1280'], ['demo.html', '--at', '390', '--quick'],
     ['demo.html', '--at', '300x900/..'], ['demo.html', '--at', '0123x800'],
@@ -1610,6 +1616,29 @@ try {
     assert(good.views.every(v => !v.shape.bands));
     assert.equal(good.overview, 'overview.jpg');
     images('good', ['desktop','phone','overview']);
+    fs.mkdirSync(path.join(root,'cases'));
+    const isolated='<script>if(localStorage.getItem("test"))throw Error("shared tab");localStorage.setItem("test","x")</script>';
+    write('cases/Étude 1.html',isolated+'<h1 style="min-width:12rem;font:2rem Arial">Specimens</h1>');
+    write('cases/fits.htm',isolated+'<h1>Tickets</h1><p>Choose an evening to see the available seats.</p>');
+    write('cases/wide.html','<h1 style="min-width:540px">Compare</h1>');
+    write('.private.html','<h1>Out of scope</h1>');
+    await run(['good.html','--also','.private.html'],2);
+    await run(['good.html','--also','cases/fits.htm','--also','cases/fits.htm'],2);
+    const more=await run(['good.html','--quick','--name','siblings','--also','cases/Étude 1.html','--also','cases/fits.htm'],0);
+    const siblings=read('siblings');
+    assert(!good.pages);
+    assert.deepEqual(siblings.views.map(v=>v.width),[1440,390]);
+    assert.deepEqual(siblings.pages.map(v=>v.width),[320,320]);
+    assert.match(more,/also-1\.jpg, also-2\.jpg/);
+    const [clipped,fits]=siblings.pages;
+    assert.deepEqual(clipped.reflow.map(r=>r.standard),[16,20,32]);
+    assert.equal(clipped.reflow[2].image,'also-1-reflow-32.jpg');
+    assert(clipped.findings.some(f=>f.code==='reflow'&&f.what.includes(clipped.reflow[2].image)));
+    assert(!fits.findings.some(f=>f.code==='reflow'));
+    assert(!JSON.stringify(siblings.pages).includes('Étude 1'));
+    images('siblings',['also-1','also-2','also-1-reflow-32']);
+    const widePage=await run(['good.html','--at','320','--name','wide-page','--also','cases/wide.html'],1);
+    assert.match(widePage,/FIX overflow 320 also-1/);
     await run([...args, '--strip', '--against', path.join(base, 'good/report.json')], 0);
     const revised = read('good');
     assert(revised.similarity.inspect);

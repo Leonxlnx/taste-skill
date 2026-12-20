@@ -419,9 +419,9 @@ export function compareLayouts(views, previous) {
 
 export function summarize(report, out) {
   const byCode = new Map();
-  for (const { width, findings, edges } of report.views) {
+  for (const { width, findings, edges } of report.views.concat(report.pages || [])) {
     for (const f of findings) {
-      const key = f.level + ' ' + f.code + (['task', 'hold', 'ink', 'motion'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
+      const key = f.level + ' ' + f.code + (f.where.startsWith('also-') || ['task', 'hold', 'ink', 'motion'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
       const set = byCode.get(key).widths;
       if (f.code === 'resize' && edges) {
@@ -444,6 +444,7 @@ export function summarize(report, out) {
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
       's. Open ' + out.replaceAll('\\', '/') + '/' + first + (story && first !== 'story.jpg' ? ' and story.jpg.' : '.'),
     report.page && 'Open page.jpg. Cover the hero and check the rest.',
+    report.pages && 'At 320px in argument order · ' + report.pages.map(p => p.image).join(', '),
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>
       'Watch ' + m.file + ' (' + (m.range === 'task' ? 'task' : m.start + ' to ' + m.end + 'px') + '). Timed samples in ' + report.motionSheet + '.'),
