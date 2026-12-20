@@ -36,7 +36,11 @@ function read({ id, position }) {
   const key = id + (position || '');
   if (!orders.has(key)) {
     const { css } = frame(id, position);
-    const grid = css.split(/@media\s*\(max-width:/)[1].split('grid-template-areas:')[1].split(';')[0];
+    // A tall tablet can share the phone grid in a grouped media query.
+    // Read the grid inside that query, never a later, unrelated rule.
+    const phone = css.match(/@media\s*\(\(?max-width:[^{]+\{\s*[^{}]+\{([^{}]*)\}/);
+    const grid = phone?.[1].match(/grid-template-areas:\s*([^;]+)/)?.[1];
+    assert(grid, 'No phone grid in the opening CSS for ' + key);
     const rows = [];
     const desk = index.get(id).kinds.includes('dashboard');
     for (const [, line] of grid.matchAll(/"([^"]+)"/g)) {

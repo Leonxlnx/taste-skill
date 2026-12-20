@@ -25,7 +25,7 @@ export const patterns = {
   contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
   voice:['aside','Offset the note below the work.','..WWWW/.CC...','C/W'],
   surface:['work','Center result above control.','.WWWW./.AAAA.','W/A'],
-  inspector:['work','Group title and action beside work.','WWWWTT/WWWWAA','T/W/A'],
+  inspector:['work','Keep the control just before its result.','WWWWTT/WWWWAA','T/A/W'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face one view with one passage.','TT.WWW/CC.WWW','T/W/C'],
@@ -33,7 +33,7 @@ export const patterns = {
   step:['spread','Step from detail to wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
   rise:['spread','Stagger views. Drop the detail lower.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
   contents:['rows','Group by day or kind. Separate with space.','TTTTTT/LLLLLL','T/L'],
-  ledger:['rows','Inset together. Align prices or times.','.TTTT./.LLLL.','T/L'],
+  ledger:['rows','Inset together. Align prices or times.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
   reading:['rows','Bring related facts close together.','.LLLL.','L'],
   entries:['rows','Align the heading with the first entry.','TTTTT./LLLLL.','T/L'],
   shelf:['shelf','Let a small choice change the whole view.','.LLLL./WWWWWW','L/W'],
@@ -72,17 +72,17 @@ export function composition(parts,source,seed=0) {
       // Check the seam between sections even if their first rows differ.
       if(seen.has(pick.id))cost+=3;
       seen.add(pick.id);
-      if(full&&pick.full)cost+=6;
+      if(full&&pick.full)cost+=24;
       full||=pick.full;
-      if(last?.rhythm===pick.rhythm)cost+=4;
+      if(last?.rhythm===pick.rhythm)cost+=6;
       if(last?.id===pick.id)cost+=6;
       if(last?.order===pick.order)cost+=24;
-      if(/[TLC]/.test(pick.order[0])&&last?.order.endsWith(pick.order[0]))cost+=4;
-      if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=2;
+      if(/[TLC]/.test(pick.order[0])&&last?.order.endsWith(pick.order[0]))cost+=pick.order[0]==='T'?24:4;
+      if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=6;
       if(second){
-        if(pick.side&&last.side&&second.side)cost+=10;
-        if(pick.scale===last.scale&&pick.scale===second.scale)cost+=3;
-        if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?5:1);
+        if(pick.side&&last.side&&second.side)cost+=24;
+        if(pick.scale===last.scale&&pick.scale===second.scale)cost+=9;
+        if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?12:1);
       }
       third=second;second=last;last=pick;
       return {...p,pattern:pick.id,mirror:next()>.5&&!['rows','aside','finish'].includes(p.part)};

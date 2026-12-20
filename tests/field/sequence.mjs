@@ -20,12 +20,16 @@ function profile([,,wide,phone]){
   const side=lines.some(r=>/[WD]/.test(r)&&/[TCEAL]/.test(r));
   const span=s=>Math.max(...lines.map(r=>[...r].filter(c=>c===s).length));
   const size=order.includes('W')?Math.max(span('W'),span('D')):order.includes('L')?'list':'text';
-  return {wide,phone,start,side,size,order};
+  // Two phone layouts can read the same with different slot names.
+  // Count a picture and its detail as one view, and either kind of prose as text.
+  const reading=order.replace(/[DW]+/g,'W').replace(/[TC]/g,'T');
+  return {wide,phone,start,side,size,order,reading};
 }
 const shapes=Object.fromEntries(Object.entries(patterns).map(([k,v])=>[k,profile(v)]));
 const used=new Set();
 let plans=0,leastWide=256,leastPhone=256;
 const counts={sideBySide3:0,phoneStart4:0,size3:0,phoneTwins:0,headingSeam:0};
+let sameReading=0,largeLists=0;
 for(const [kind,tasks] of Object.entries(paths)){
   for(const [name,task] of Object.entries(tasks)){
     const parts=route(kind,task);
@@ -45,16 +49,19 @@ for(const [kind,tasks] of Object.entries(paths)){
       if(streak(4,'start'))counts.phoneStart4++;
       if(streak(3,'size'))counts.size3++;
       if(streak(2,'phone'))counts.phoneTwins++;
+      if(streak(2,'reading'))sameReading++;
+      if(rows.filter(r=>r.wide.includes('LLLLLL')).length>1)largeLists++;
       if(rows.some((r,i)=>i&&r.order.startsWith('T')&&rows[i-1].order.endsWith('T')))counts.headingSeam++;
     }
     leastWide=Math.min(leastWide,wide.size);
     leastPhone=Math.min(leastPhone,phone.size);
   }
 }
-console.table({plans,layouts:used.size,leastWide,leastPhone,...counts});
+console.table({plans,layouts:used.size,leastWide,leastPhone,...counts,sameReading,largeLists});
 if(process.argv.includes('--check')){
   // Leave headroom for new shapes and intentional repeats.
   assert(leastWide>=200&&leastPhone>=200,'Too few distinct page plans for one task');
   assert.deepEqual(used,new Set(Object.keys(patterns)));
   for(const [k,n] of Object.entries(counts))assert(n<plans/100,k+' repeats across '+n+' plans');
+  assert(sameReading<plans/16&&largeLists<plans/100,'Repeated phone order or full-width lists');
 }
