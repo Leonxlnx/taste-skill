@@ -473,6 +473,21 @@ try {
       '<main><h1>By district</h1><div class="wide"><span>Compare many places</span></div></main>');
     await run(['reflow-safe.html','--at','320','--name','reflow-safe'],0);
     assert(!read('reflow-safe').views[0].reflow.some(s=>s.image));
+    // At 32px the page still fits but a heading word breaks across lines.
+    // A soft hyphen, separate words and normal CJK line breaks are valid.
+    write('display.html','<style>h2{font:1.55rem Arial;margin:0;overflow-wrap:anywhere;hyphens:auto}</style>'+
+      '<main><h1>Summer</h1><h2>Brushworkletters</h2></main>');
+    write('compound.html','<style>h2{font:1.55rem Arial;margin:0;overflow-wrap:anywhere}</style>'+
+      '<main><h1>Summer</h1><h2>Brush&shy;work</h2><h2>Short words</h2><h2 hidden>LettersWithoutSpaces</h2>'+
+      '<h2 lang="ja">私たちの展示を見に来てください</h2></main>');
+    const report=await run(['display.html','--at','320','--also','compound.html','--name','display'],0);
+    const scanned=read('display');
+    const states=scanned.views[0].reflow;
+    assert(!states[0].word&&!states[1].word&&states[2].word?.where.startsWith('h2 '));
+    assert.equal(states[2].extra,0);
+    assert(!JSON.stringify(states).includes('Brush'));
+    assert.match(report,/a heading breaks inside a word/);
+    assert(!scanned.pages[0].reflow.some(r=>r.word||r.image));
 
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
