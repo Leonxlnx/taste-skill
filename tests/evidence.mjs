@@ -24,6 +24,10 @@ const cases=[
   ['site','Weekend class, technique, workshop timetable and class availability','Class','Technique Lessons Places',8],
   ['site','Book two pottery classes by date','Class','Technique Places',8],
   ['place','Städtische Kochschule. Kochkurse, Zutaten, Termine und Plätze wählen.','Class','Materials Ingredients Places',9],
+  ['site','Two-day screen printing workshop with a gallery. Book a place.','Class','Gallery Technique Places',9],
+  ['place','Siebdruckkurs buchen. Galerie mit Arbeiten.','Class','Gallery Technique Places',9],
+  ['site','Music festival. Six live acts on two stages. Save a timetable.','Event','Discovery Choices Set',9],
+  ['place','Musikfestival. Sechs Bands auf zwei Bühnen. Eigener Zeitplan.','Event','Discovery Choices Set',9],
   ['site','A conference with parallel talks at two stages. Save a personal timetable.','Event','Timetable Conflict',9],
   ['site','Festival, two music stages, pottery classes, choose a timetable','Event','Choices Crossing',8],
   ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
@@ -113,6 +117,19 @@ for(const seed of [0,5,19,261,741]){
   assert.match(timetable.proof,/dates/);
   assert.doesNotMatch(timetable.proof,/follow-up/);
   assert(!pages('Festival, live acts on one stage, personal timetable').steps.some(s=>s.label==='Conflict'));
+  for(const [brief,match,other] of [
+    ['Festival with bands on two stages and a personal timetable','Discovery','Conflict'],
+    ['Screen printing workshop. Choose a date and browse the gallery.','Gallery','Next session']
+  ]){
+    const {steps}=pages(brief);
+    assert(steps.some(s=>s.label===match),brief);
+    assert(!steps.some(s=>s.label===other),brief);
+    const linked=steps.filter(s=>s.linked);
+    assert(steps.length-linked.length+Number(!!linked.length)>=8,brief);
+  }
+  for(const brief of ['Time management conference, two stages for talks','Festival with live acts on one stage'])
+    assert(!pages(brief).steps.some(s=>s.label==='Discovery'),brief);
+  assert(!pages('Choose a pottery class by date. No gallery.').steps.some(s=>s.label==='Gallery'));
   const hand=pages('Weekend class, technique, workshop timetable and class availability');
   assert.match(hand.motif,/^art\/class\//);
 }

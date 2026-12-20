@@ -11,34 +11,34 @@ import { approach } from './approach.mjs';
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
   const bill=timetable(s);
-  if(!bill&&(workshop(s)==='class'||/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)||
+  if(!bill&&(workshop(s)==='class'||/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|\w*druckkurse?|malkurse?|fotokurse?) /.test(s)||
     / workshops? /.test(s)&&/ (?:techniques?|materials?) /.test(s)&&/ (?:class|classes) /.test(s))&&
     / (?:dates?|book(?:ing\w*)?|seats?|tickets?|availability|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
     return arrange('class',[
-      'Show what a participant makes. Follow the chosen class into the calendar.',
+      'Follow a finished piece to the class and its dates.',
       ['123456','312456','451236'],'12 45',
       'open|Class|Name the activity, place and next date if known.',
       'wide|Outcome|Let the finished piece show what people learn.',
       'detail|Technique|Look closely at one step that changes the result.',
       'shelf|Lessons|Compare actual classes by outcome, level and price.',
-      'spread|Session|Show one participant at work.',
-      'detail|Materials|Bring tools or ingredients close to the work. Mark what is supplied.',
-      'work|Places|Fit the full group. Keep its size when switching dates.',
-      'finish|Join|Review date, head count, price and location. State what comes next.'
+      'spread|Session|Show a participant at work.',
+      'detail|Materials|Show tools or ingredients in use. Mark what is supplied.',
+      'work|Places|Keep the group size when switching dates.',
+      'finish|Join|Review date, group size, price, location and next step.'
     ],seed,drawn);
   }
   if(bill){
     return arrange('lineup',[
       'Follow a name on the bill into the visitor’s own day.',
       ['123456','312456','451236'],'12 45',
-      'open|Event|Name the event. Give place, dates and direct access to times.',
-      'wide|Bill|Bring one performer or speaker forward from the lineup.',
-      'detail|Set|Let a real extract or a specific topic show why to attend.',
+      'open|Event|Name the event, place and dates. Link to times.',
+      'wide|Bill|Feature one performer or speaker.',
+      'detail|Set|Show an actual extract or topic.',
       'rows|Timetable|Align start and end times. Show overlaps if any.',
-      'spread|Venue|Locate the stages or rooms. Keep their names consistent.',
-      'detail|Crossing|Follow the change between two slots, including any known gap.',
-      'work|Choices|Fit the selected sessions into a day. Keep alternatives close.',
-      'finish|Day|Keep dates and places with the plan. Let people take it along.'
+      'spread|Venue|Map the named stages or rooms.',
+      'detail|Crossing|Trace a move between slots. Include any known gap.',
+      'work|Choices|Choose sets or talks. Keep alternatives close.',
+      'finish|Day|Include dates and places on the take-home plan.'
     ],seed,drawn);
   }
 }
@@ -177,14 +177,18 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Passage','spread','Citation','Use the answer in a real destination. Carry the exact address into the citation.');
     break;
   case 'class':
+    if(/ (?:galler(?:y|ies)|galerien?) /.test(s))
+      add('Technique','shelf','Gallery','Compare work made with this technique. Credit the makers.');
     if(/ (?:ingredients?|diet\w*|vegetarian|allerg\w*|zutaten|vegan\w*|vegetar\w*) /.test(s)){
       change('Materials','Trace one technique through the tools participants handle.');
       add('Lessons','rows','Ingredients','Check ingredients by course. Mark unknowns. Never infer safety.');
     }
     break;
   case 'lineup':
+    if(/ (?:acts|bands|artists|musiker|künstler) /.test(s)&&/ (?:stages|bühnen|line ?up|spielplan) /.test(s))
+      add('Set','pair','Discovery','Follow an instrument or a contrasting sound to another act. Link both.');
     if(/ (?:save|personal|planner|clash\w*|speicher\w*|persönlich\w*|merkliste) /.test(s)){
-      change('Choices','Build an editable schedule. Keep the full timetable within reach.');
+      change('Choices','Edit a personal schedule beside the full timetable.');
       if(/ (?:overlap\w*|parallel|conflicts?|clash\w*|überschneid\w*|gleichzeitig) /.test(s))
         add('Choices','pair','Conflict','If times clash, compare on one axis. Keep alternatives.');
     }
