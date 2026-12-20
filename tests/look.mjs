@@ -10,6 +10,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { checkBalance } from '../skills/taste-skill/scripts/lib/look-balance.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
@@ -664,6 +665,33 @@ try {
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         return reply.result.value;
       };
+
+      // A three-quarter detail and a landscape view can still sit beside
+      // identical text columns. A gallery or a spread in between breaks the run.
+      const photoRow = (w, height, reverse = false) =>
+        '<section style="display:flex;align-items:center;justify-content:space-between;min-height:0;padding:24px;' +
+        (reverse ? 'flex-direction:row-reverse' : '') + '"><h2 style="width:36vw;font:28px Arial">Choose a repair</h2>' +
+        '<svg width="' + w + 'vw" height="' + height + '"><rect width="100%" height="100%"/></svg></section>';
+      const mixedRows = [photoRow(24, 305), photoRow(42, 350, true), photoRow(26, 198)];
+      const checkRows = async (rows, width = 1440) => {
+        await readOpening(rows, { width });
+        const reply = await call('Runtime.evaluate', { expression: '(' + checkBalance.toString() + ')()', returnByValue: true });
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'repeated-split');
+      };
+      const oneHint = await checkRows(mixedRows.join(''));
+      assert.equal(oneHint.length, 1);
+      assert.equal(oneHint[0].level, 'review');
+      assert(!JSON.stringify(oneHint).includes('repair'));
+      assert.deepEqual(await checkRows(mixedRows.join(''), 960), []);
+      for (const stop of ['<figure><svg width="86vw" height="340"></svg></figure>',
+        '<section><h2>All appointments</h2><table><tr><td>June</td></tr></table></section>']) {
+        assert.deepEqual(await checkRows(mixedRows[0] + stop + mixedRows.slice(1).join('')), []);
+      }
+      assert.deepEqual(await checkRows('<div role="list">' + mixedRows.join('') + '</div>'), []);
+      assert.deepEqual(await checkRows(mixedRows.join('').replace('width="42vw"', 'width="55vw"')), []);
+      console.log('ok - a mirrored run can change image size, with a break at an independent spread, table or list');
+
       const narrowText = async (label, kind = 'site') =>
         (await readOpening(label, { kind, width: 320 })).findings.filter(f => f.code === 'thin-column');
       const caption = '<p id="note" style="font:16px/1.35 Arial;width:8.5em">The crane points to the figure at the edge of the field. Its beak is longer than the person is tall.</p>';

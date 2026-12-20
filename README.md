@@ -714,6 +714,8 @@ For a complete website, landing page or portfolio, add `--full` to the browser c
 
 Open `page.jpg` first to compare the scroll on desktop and phone. Look for an identical split repeated down the page or a choice that visitors keep having to make. Check whether each return to the subject changes what they know. This contact sheet reuses the scroll frames. A dark gap separates areas with missing coverage. A sticky header, moving image or late layout change can show up twice at a join. Use `story.jpg` to verify the individual views.
 
+On a desktop `repeated-split` asks about three consecutive picture and text rows. Mirroring a row or cropping its picture can leave the same composition. Try a different scale or connect two steps through one object. Keep a consistent grid when people need it to compare items. The check looks at headings and media boxes, so inspect layered or moving work in the browser.
+
 On public pages `--full` flags small text groups spread across the opening, including on phones. Inspect a `scattered-copy` finding at full size. Try one readable paragraph beside the heading, then put the detailed example where visitors can use it. Look inside artwork and diagrams too. The counter reads page text.
 
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
