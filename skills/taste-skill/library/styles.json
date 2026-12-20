@@ -785,9 +785,9 @@
     "nav": "toolbar",
     "motion": "reveal",
     "hint": "Edits beside their effect",
-    "opening": "Align the first field in a contrasting side panel with the detail it edits.",
-    "turn": "Show the effect by a fixed source. Flag drafts. Group apply, undo and field errors.",
-    "phone": "Shrink the preview above the tool on edit. Return focus to the change."
+    "opening": "Align the side panel with the detail it edits. Mark drafts.",
+    "turn": "Keep the source still. Group field errors, apply and undo.",
+    "phone": "Keep a preview above the edit. Return focus to the field."
   },
   {
     "id": "directory",
@@ -798,9 +798,9 @@
     "nav": "side",
     "motion": "dock",
     "hint": "Index beside a record",
-    "opening": "Align record title and index rows. Mark selection in text and color.",
-    "turn": "Switch in place. Keep search and scroll. On removal focus the next record. Offer undo.",
-    "phone": "Separate list and detail. On return restore filter, scroll, choice and focus."
+    "opening": "Align the list with the open record. Mark selection in words and color.",
+    "turn": "Keep search and scroll. After removal focus a neighbor. Offer undo.",
+    "phone": "Switch views. Restore filters, scroll, choice and focus."
   },
   {
     "id": "inline",
@@ -811,9 +811,9 @@
     "nav": "bar",
     "motion": "slide",
     "hint": "Answer under its source",
-    "opening": "Name rows clearly. Give each one action. Open a shallow editor in the row.",
-    "turn": "Hold the trigger still. Keep source and draft. Flag the exact field in error.",
-    "phone": "Group name, status and value. Expand below. Restore focus on collapse."
+    "opening": "One action per named row. Open the editor under it.",
+    "turn": "Hold the trigger still. Keep source and draft. Flag errors by field.",
+    "phone": "Stack below name, status and value. Return focus on close."
   },
   {
     "id": "folio",
@@ -824,9 +824,9 @@
     "nav": "within",
     "motion": "draw",
     "hint": "Document with aligned facts",
-    "opening": "Inset one broad document. Align result with source and action.",
-    "turn": "Briefly highlight changed sources. Pair open issues and fixes with the result.",
-    "phone": "Cut margins first. Wrap values with units. Follow evidence with action."
+    "opening": "Inset one broad document. Align evidence, result and action.",
+    "turn": "Highlight changed lines. Put the fix by the issue.",
+    "phone": "Trim margins first. Keep units attached and action close."
   },
   {
     "id": "switchboard",
@@ -837,9 +837,9 @@
     "nav": "tabs",
     "motion": "stack",
     "hint": "Shared scope over changing views",
-    "opening": "Set scope and status over a full-width task. Use tabs for distinct views.",
-    "turn": "Hold scope steady. Keep scroll, sort and filters per view. Announce loading and stale data.",
-    "phone": "Wrap context. Name the view. Collapse long lists to one selector."
+    "opening": "Set scope and status over the full-width task. Use tabs for views.",
+    "turn": "Keep sort, filter and scroll per tab. Announce loading and stale data.",
+    "phone": "Keep scope. Use a named picker for many views."
   },
   {
     "id": "spotlight",
@@ -850,9 +850,9 @@
     "nav": "within",
     "motion": "reframe",
     "hint": "One decision at a time",
-    "opening": "Enlarge the choice by its evidence. Mute edges. Give one action strong color.",
-    "turn": "Preview impact. Keep progress and a way back. Advance on confirmation. Offer retry.",
-    "phone": "Order by decision, evidence, edit and action. Keep draft and back link."
+    "opening": "Enlarge one choice beside the evidence. Accent its action.",
+    "turn": "Preview impact. Confirm to advance. Keep progress, back and retry.",
+    "phone": "Show evidence before edits. Keep draft and way back."
   },
   {
     "id": "ledger-room",
@@ -862,10 +862,10 @@
     "shape": "matrix",
     "nav": "bar",
     "motion": "dock",
-    "hint": "Dense comparison with a stable key",
-    "opening": "Darken row names. Align units and values. Tint selection. Filter by heading.",
-    "turn": "Pin names. Update rows and totals together. Show denominators. Separate zero from missing.",
-    "phone": "Lead with the key pair. Keep names visible and the full table available."
+    "hint": "Table with fixed names",
+    "opening": "Pin row names. Align digits and units. Tint selection.",
+    "turn": "Filter by heading. Update totals. Show denominators. Distinguish zero and missing.",
+    "phone": "Lead with the key pair. Keep names and full table in reach."
   },
   {
     "id": "worktop",
@@ -876,9 +876,9 @@
     "nav": "toolbar",
     "motion": "hinge",
     "hint": "Tools at the working edge",
-    "opening": "Fill the screen with the work. Align tools left. Mark selection in place and in text.",
-    "turn": "Open tools at the selection. Hold work still. Preview with undo. Return focus on close.",
-    "phone": "Keep preview over tools. Offer buttons for gestures. Allow for the keyboard."
+    "opening": "Fill the canvas. Set tools along one edge. Name and mark the selection.",
+    "turn": "Preview at the selection. Hold it still. Offer undo. Restore focus.",
+    "phone": "Preview above tools. Allow for the keyboard. Pair gestures with buttons."
   },
   {
     "id": "inbox",
@@ -889,9 +889,9 @@
     "nav": "within",
     "motion": "dock",
     "hint": "One request and its next step",
-    "opening": "Pair evidence and decision in a full column. Show the next request at the edge.",
-    "turn": "Advance to the next valid case on confirmation. Explain errors and keep the draft.",
-    "phone": "Group request and evidence above the action. Show progress and a way back."
+    "opening": "Pair evidence and decision in a column. Let the next case just enter view.",
+    "turn": "Advance on confirmation. Explain errors and keep the draft.",
+    "phone": "Request and evidence first. Keep progress and way back."
   },
   {
     "id": "inspector",
@@ -901,10 +901,10 @@
     "shape": "focus",
     "nav": "toolbar",
     "motion": "slide",
-    "hint": "Temporary tool beside selection",
-    "opening": "Lead with the active property beside the item. Compare source and value at full size.",
-    "turn": "Preview on that item only. Pin the tool if it moves. Escape restores values and focus.",
-    "phone": "Open below the preview. Keep apply and cancel above the keyboard."
+    "hint": "Edit at the selection",
+    "opening": "Set the active property beside the item at full size.",
+    "turn": "Preview on that item only. Escape restores value and focus.",
+    "phone": "Keep preview above editor and actions above keyboard."
   },
   {
     "id": "triage-desk",
@@ -915,9 +915,9 @@
     "nav": "side",
     "motion": "slide",
     "hint": "Queue by next decision",
-    "opening": "Group by reason beside one open case. Show known owner and age. Reserve warmth for exceptions.",
-    "turn": "Show destination. Hold the next case at eye level. Retries must act only once.",
-    "phone": "Short queue by one case. Return to the next row. Allow taps."
+    "opening": "Group by reason beside one case. Align owner and age. Accent exceptions.",
+    "turn": "Name the destination. Hold the next row steady. Prevent duplicate moves on retry.",
+    "phone": "Short queue and one case. Return to the next row."
   },
   {
     "id": "audit",
@@ -927,10 +927,10 @@
     "shape": "bench",
     "nav": "bar",
     "motion": "reveal",
-    "hint": "Verify a change against its source",
-    "opening": "Align old and new per field. Mark changes by shape and one accent.",
-    "turn": "Apply only the choice. Update open counts and totals. Offer original and undo.",
-    "phone": "Stack pairs by field. Filter to changes. Keep position on choice."
+    "hint": "Compare with the source",
+    "opening": "Align old and new per field. Mark changes by shape and color.",
+    "turn": "Apply to selection. Update counts and totals. Offer undo.",
+    "phone": "Stack by field. Filter to changes. Keep position."
   },
   {
     "id": "roster",
@@ -941,9 +941,9 @@
     "nav": "toolbar",
     "motion": "slide",
     "hint": "Resources by time or capacity",
-    "opening": "Pin resources beside a pale grid. Map time or capacity to position. Mark conflicts by texture and text.",
-    "turn": "Preview displaced work and free space before commit. Restore both on cancel.",
-    "phone": "List times and capacity by day or group. Show conflicts before confirming a move."
+    "opening": "Pin names. Map time or capacity to space. Label and hatch conflicts.",
+    "turn": "Preview moves and gaps. Cancel restores both.",
+    "phone": "Group by day. Show conflicts before confirming a move."
   },
   {
     "id": "telemetry",
@@ -954,9 +954,9 @@
     "nav": "bar",
     "motion": "draw",
     "hint": "Signal above exact readings",
-    "opening": "Plot one signal over its readings. Label unit and interval. Keep the baseline faint.",
-    "turn": "Link points and values. Separate gaps and zero. Freeze on pause. Date updates.",
-    "phone": "Lead with value, period and status. Step by key or tap. Offer an accessible table."
+    "opening": "Plot one signal above its readings. Label units and interval. Mute the baseline.",
+    "turn": "Link points and values. Date updates. Allow pause. Leave gaps for missing data.",
+    "phone": "Value, time and status first. Step by key or tap. Keep a table."
   },
   {
     "id": "surveyor",
@@ -967,9 +967,9 @@
     "nav": "side",
     "motion": "reframe",
     "hint": "Map with a linked list",
-    "opening": "Pair the map with search results. Outline selections. Describe spatial links in the list.",
-    "turn": "Select from either side. Fit on request. Keep filters and choice across views.",
-    "phone": "Name the view switch. Save choice and extent. Give text directions."
+    "opening": "Outline the map selection. Put distances in the matching list.",
+    "turn": "Select from either view. Fit on request. Keep filters and choice.",
+    "phone": "Name views. Keep map bounds. Give text directions."
   },
   {
     "id": "editions",
@@ -980,9 +980,9 @@
     "nav": "tabs",
     "motion": "reveal",
     "hint": "Revisions at equal scale",
-    "opening": "Compare from one origin on neutral ground. Set version, owner and decision outside.",
-    "turn": "Share zoom and position. Link notes to revisions. Flag stale reviews before action.",
-    "phone": "Switch by version name above. List notes below. Keep actions off the work."
+    "opening": "Compare at one scale. Keep version, owner and decision outside.",
+    "turn": "Link zoom and position. Tie notes to versions. Flag stale reviews.",
+    "phone": "Switch versions by name. Keep notes and actions below."
   },
   {
     "id": "layers",
@@ -993,9 +993,9 @@
     "nav": "side",
     "motion": "stack",
     "hint": "Inherited and local settings",
-    "opening": "Emphasize the effective value over its source. Group local exceptions by exact scope.",
-    "turn": "Preview people affected, exceptions and reset. Keep failed edits. Refresh both values together.",
-    "phone": "Lead with scope. Expand sources. Compare local and inherited values on edit."
+    "opening": "Lead with the active value. Group overrides by scope.",
+    "turn": "Show who a reset affects. Sync both values. Keep failed edits.",
+    "phone": "Name scope. Expand to compare local and inherited values."
   },
   {
     "id": "distribution",
@@ -1006,9 +1006,9 @@
     "nav": "within",
     "motion": "dock",
     "hint": "Claims on a shared amount",
-    "opening": "Set remaining capacity in a solid margin. Contrast claims beside it. Include units per row.",
-    "turn": "Preview both sides. Name conflicts. Restore the last valid value on cancel.",
-    "phone": "Hold one total above the claim. Group destination, quantity and effect."
+    "opening": "Anchor remaining capacity beside claims. Keep units in each row.",
+    "turn": "Preview both sides. Name conflicts. Cancel restores the last valid value.",
+    "phone": "Keep total over destination, amount and effect."
   },
   {
     "id": "agenda",
@@ -1018,10 +1018,10 @@
     "shape": "calendar",
     "nav": "tabs",
     "motion": "dock",
-    "hint": "Bookings with conflicts in context",
-    "opening": "Align times by a wide booking lane. Size by known duration only. Mark conflicting entries.",
-    "turn": "Keep time fixed across resources and days. Preview gaps and affected neighbors before save.",
-    "phone": "Show a day and next gap. Group names, times and conflicts. Restore position."
+    "hint": "Bookings and conflicts",
+    "opening": "Align start times. Size by known duration. Flag conflicts.",
+    "turn": "Hold time steady across days and resources. Preview gaps and affected bookings.",
+    "phone": "One day and next gap. Keep names and times together. Restore position."
   },
   {
     "id": "handover",
@@ -1032,8 +1032,8 @@
     "nav": "bar",
     "motion": "slide",
     "hint": "Work stages with a handover",
-    "opening": "Give each stage a column and total. Widen the bottleneck for cause and next step.",
-    "turn": "Move by named action. Update both counts. Roll back on failure. Say who acts next.",
-    "phone": "Show one stage and adjacent counts. Move by button. Keep completed work in reach."
+    "opening": "One column and total per stage. Widen the queue that needs attention.",
+    "turn": "Name moves. Update both counts. Roll back failures. Say who acts next.",
+    "phone": "One stage with adjacent counts. Move by button. Keep completed work in reach."
   }
 ]
