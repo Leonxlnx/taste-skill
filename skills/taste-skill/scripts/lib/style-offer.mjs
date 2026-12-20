@@ -21,17 +21,19 @@ function requested(facts) {
 
 // An event layout needs an event. A real pivot needs a joint. Treat an
 // absent clue as weak evidence, never as a veto on an explicit layout.
-const stage=/\b(ticket|cinema|screening|kino|concert|festival|konzert|gala|theat|event|programm|spielplan|tour|museum|venue|lineup|gig|recital|workshop|seminar|vernissage|ausstellung|premiere|konferenz|showtime|performance)/;
+const stage=/\b(screening|concert|festival|konzert|gala\b|theat|event|programm(?:e|s)?\b|spielplan|lineup|gigs?\b|recital|workshop|seminar|vernissage|ausstellung|premiere|konferenz|showtime|performance)/;
 const joint=/\b(pivot|hinge|handle|moving|joint|lever|folding|klapp|hebel|gelenk|scharnier|griff|dreh|wippe)/;
 const face=/\b(portrait|face|people|person|headshot|team|staff|model|maker|gesicht|porträt|menschen|mitarbeit|gründer)/;
 const timing=/\b(availab|timetable|bookings|calendar|agenda|schedule|dates|events|hotel|season|spielplan|kalender|termin|verfüg|saison)/;
-const amount=/\d|\b(cost|measure|mins?|seconds?|hours?|price|fees?|distance|length|weight|speed|hourly|meter|maße|preis|höhe|dauer|gewicht|kosten|strecke|stunde|minute|sekunde)\b/;
+// Years, version numbers and counts of pages are poor reasons to
+// lead with a scale. Look for an amount tied to a unit or decision.
+const amount=/(?:[$€£]|\b(?:eur|usd|gbp))\s*\d|\d\s*(?:[%$€£]|(?:ms|s|h|mins?|[cmk]?m|m[l2]|k?g|lbs?|gb|mb|seats?|plätzen?|euros?|usd|gbp|eur)\b)|\b(costs?|measure|mins?|seconds?|hours?|prices?|fees?|distance|length|weight|speed|hourly|meters?|metres?|maße|preise?|höhe|dauer|gewicht|kosten|strecke|stunden?|minuten?|sekunden?)\b/;
 const paper=/\b(books|booklet|zine|print|paper|pages?|spread|album|edition|fold|leaflet|magazine|buch\b|heft|druck|papier|katalog|seite|falt)/;
 const visible={
   balance:s=>joint.test(s),
   portrait:s=>face.test(s),
-  calendar:s=>stage.test(s)||timing.test(s),
-  playbill:s=>stage.test(s),
+  calendar:(s,live)=>live||timing.test(s),
+  playbill:(s,live)=>live,
   measure:s=>amount.test(s),
   foldout:s=>paper.test(s),
   dispatch:s=>/\b(news|journal|press|article|blog|magazin|zeitung|nachricht)/.test(s),
@@ -51,7 +53,10 @@ export function relevance(pool,facts,task,media){
   const words=facts.normalize('NFKC').toLowerCase();
   const named=new Set(pool.filter(requested(words)));
   const desk=task.kind==='dashboard';
-  const also=second[subject(task.kind,words)];
+  const topic=subject(task.kind,words);
+  const also=second[topic];
+  const live=topic==='programme'||stage.test(words)||
+    (task.kind==='place'||task.kind==='site')&&/\b(tickets?|tours?|museums?|venues?)\b/.test(words);
   const character=/\b(character|mascot|puppet|figure|illustrat|cartoon|playful|kinder|figur|maskottchen|puppe|verspielt)/.test(words);
   const picture=media==='photo'||media==='work'||media==='film';
   const matches=r=>!!(r.tasks||(task.cues.length && r.when?.includes(task.id)));
@@ -62,7 +67,7 @@ export function relevance(pool,facts,task,media){
     // One word can dominate the task detector. Give a suitable medium
     // and another cue a chance too, even on a fresh machine.
     const real=visible[r.id];
-    const prop=r.family==='character'?(character?4:-16):real?(real(words)?1:-16):0;
+    const prop=r.family==='character'?(character?4:-16):real?(real(words,live)?1:-16):0;
     const material=r.media&&media?(r.media.includes('none')?2:3):0;
     const native=picture&&r.media?.includes('photo')||media==='ui'&&r.when?.some(w=>['canvas','output','command','first-result','before-after','search'].includes(w));
     const fit=also?.some(key=>r.when?.includes(key));

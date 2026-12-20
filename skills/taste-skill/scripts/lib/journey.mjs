@@ -35,7 +35,7 @@ export function subject(kind,text){
   }
   if(!['place','site'].includes(kind))return;
   if(/ (software|directory|platform|job listings|lessons?|magazines?|blog|reviews|review (?:of|site|column)|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
-  if(/ (cinemas?|movie theat\w*|playhouse|concert hall|film screenings?|film festivals?|kinos?|kino\w*programm|filmfest\w*|aufführungen?) /.test(s)||
+  if(/ (cinemas?|movie theat\w*|playhouse|concert hall|film screenings?|film festivals?|(?:stadtteil|programm|freiluft|sommer|openair|kommunal|kinder|auto|lichtspiel)?kinos?|kino\w*programm|lichtspielhaus|filmfest\w*|aufführungen?) /.test(s)||
     / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|passes|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm) /.test(s))return 'programme';
   const stay=/ (?:book (?:a |the )?(?:stay|rooms?)|nightly|overnight stay|zimmer buchen|übernachten) /.test(s);
   if(!stay&&/ (hikes?|hiking|walking (?:holidays?|days?|trips?|tours?)|guided (?:\w+ )?walks?|trek(?:s|king)?|guided (tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&

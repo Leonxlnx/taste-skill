@@ -10,6 +10,21 @@ import { index } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 import { kinetic } from '../skills/taste-skill/scripts/lib/kinetic.mjs';
 import { screens } from '../skills/taste-skill/scripts/lib/screen.mjs';
 import { formats } from '../skills/taste-skill/scripts/lib/light-source.mjs';
+import { relevance } from '../skills/taste-skill/scripts/lib/style-offer.mjs';
+
+// Weigh a time or amount on its own merits. The name and age of a
+// designer's client should not turn their portfolio into an event site.
+for(const [kind,id,yes,no] of [
+  ['portfolio','playbill',['Summer showtimes and programme'],['Wayfinding for a museum','Commission transport ticket designs']],
+  ['place','playbill',['Freiluftkino','Drei Vorstellungen im Stadtteilkino'],['Souvenir shop']],
+  ['site','measure',['24h delivery','Cover 30 km','2.3 m2','60 Plätze','€ 25','20 GBP','EUR 10','120ms','weekly cost'],['2 pages','edition 2027','API v3','Route 7','Studio 54']]
+]){
+  const row=index.get(id), task={kind,cues:[]};
+  const score=s=>relevance([row],s,task).score.get(row);
+  for(const s of yes)assert(score(s)>0,s);
+  for(const s of no)assert(score(s)<0,s);
+}
+assert.equal(style('site','Studio 54',{from:'measure',seed:1}).picks[0].id,'measure');
 
 const trials=[
   ['product','single estate olive oil, two varieties, choose size and order online','photo'],
