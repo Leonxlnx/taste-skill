@@ -203,10 +203,12 @@ export const fontsReady = (ms = 900) => Promise.race([document.fonts ? document.
                        in whole. Returns { list, measure, set, release }:
     list      [{ el, l, t, r, b }] with the box of each block in root's own coordinates (set by measure)
     measure() reads the boxes again (call when the root's size changes or the fonts arrive)
-    set(fn)   fn(block) -> opacity 0-1 for every block; 1 puts the element's own inline opacity back
+    set(fn)   fn(block) -> opacity 0-1 for every block; 1 puts the element's own inline opacity back. A block at 0
+              that is or holds a link, button or field is inert, so the keyboard cannot reach a control it cannot see
     release() every block as it was
   skip: elements (the moment's own layers) that are never a block.
 */
+const FOCUS = 'a[href],button,input,select,textarea,summary,[tabindex],[contenteditable]';
 const BLOCK = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,a,button,img,picture,video,canvas,svg,table,figure,.frame,.dw,[data-moment-block]';
 export function blocks(root, skip = []) {
   const list = [];
@@ -214,7 +216,7 @@ export function blocks(root, skip = []) {
     for (const c of el.children) {
       if (skip.includes(c) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(c.tagName)) continue;
       const own = [...c.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-      if (c.matches(BLOCK) || own) list.push({ el: c, was: c.style.opacity, l: 0, t: 0, r: 0, b: 0 });
+      if (c.matches(BLOCK) || own) list.push({ el: c, was: c.style.opacity, inert: c.inert, focus: c.matches(FOCUS) || !!c.querySelector(FOCUS), l: 0, t: 0, r: 0, b: 0 });
       else walk(c);
     }
   };
@@ -227,7 +229,7 @@ export function blocks(root, skip = []) {
     }
   };
   measure();
-  const set = fn => { for (const b of list) { const o = fn(b); b.el.style.opacity = o >= 0.999 ? b.was : (o <= 0 ? '0' : o.toFixed(3)); } };
-  const release = () => { for (const b of list) b.el.style.opacity = b.was; };
+  const set = fn => { for (const b of list) { const o = fn(b); b.el.style.opacity = o >= 0.999 ? b.was : (o <= 0 ? '0' : o.toFixed(3)); if (b.focus) b.el.inert = b.inert || o <= 0; } };
+  const release = () => { for (const b of list) { b.el.style.opacity = b.was; if (b.focus) b.el.inert = b.inert; } };
   return { list, measure, set, release };
 }
