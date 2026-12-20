@@ -96,6 +96,7 @@ export function pageFiles(book,patterns,joined) {
   const words=[intro,'',book.turn,
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
+    book.ink?'Use the drawing for motion.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   if(book.views)words.push(book.views+' total views including the opening. Use results or drawings elsewhere.','');
   if(joined){

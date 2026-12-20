@@ -105,7 +105,7 @@ const studies={
 
 export function artBrief(book,key,{artSet,media,views,pool,drawn,scene}){
   if(artSet||views||pool||book.scene||book.seam||book.custom||scene==='off'||
-     (book.chapter&&book.chapter!=='track')||
+     (book.chapter&&!book.ink&&book.chapter!=='track')||
      media&&media!=='type'&&!(media==='ui'&&book.kind==='software'))return;
   if(key==='slot'&&book.steps.some(s=>s.label==='Triage'))key='repair';
   if(!Object.hasOwn(studies,key))return;

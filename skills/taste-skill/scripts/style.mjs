@@ -2,16 +2,16 @@
 /*
   Offline, Node 22+. Public English or German facts, no shell syntax.
     node "<skill>/scripts/style.mjs" portfolio "Alpine essays" --media photo
-    Add --from auto --start --type, or choose IDs from the list.
+    Add --from auto --start --type.
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
   --pool 2–100 outside dashboards   --all   --json   --count 1–8   --at low-left
   --invent only for open products, neutral software demos or requested studies
 
-  With --from auto (five fits) or --from id,id,...
+  With --from auto or --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --views N existing pictures, including the opening
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|register|frieze|cutaway|off
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   --gsap uses existing globals
   --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
   --type Latin fonts unless --media type (supplied)

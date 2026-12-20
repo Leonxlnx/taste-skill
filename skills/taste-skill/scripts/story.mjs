@@ -1,19 +1,18 @@
 #!/usr/bin/env node
 /*
-  Node 22+, offline. Use style.mjs --story or pass IDs from its --json.
+  Offline, Node 22+. Or use style.mjs --story.
     node <skill>/scripts/story.mjs portfolio horizon --task built --seed 17
     node <skill>/scripts/story.mjs dashboard inline --task triage
   --notes file.txt 1–18 UTF-8 lines of name | evidence, opening first.
     Stored in index.html and sequence.txt. Keep private.
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   See surface.html.
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|register|frieze|cutaway|off
   --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
     Supply 2–12 stills for cut, 3–12 for wall.
-  --carry  Link two sections on scroll. Automatic on some styles.
-    Try carry.html. Fill carry-template.html.
+  --carry  Join on scroll. See carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
   --focus 63,22  x,y percentages from top left.
-  --gsap  Reuse host GSAP and ScrollTrigger or fall back to native.
+  --gsap  Use existing GSAP and ScrollTrigger.
   --seed 0–4294967295 repeats. --json for paths.
 
   Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
@@ -92,6 +91,7 @@ export function plan(kind,id,options={}) {
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
   Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
+  if(book.ink&&options.carry===undefined)book.carry=false;
   Object.assign(book,artBrief(book,path?.key,options));
   const ending=selectEnding(book,{...options,summary});
   if(ending)book.ending=ending;
@@ -132,7 +132,7 @@ export function buildStory(kind,id,options={}) {
       (book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
-      moves[book.move][2]+' See transition.html.')+
+      book.ink?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
       (book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')
   };
 }

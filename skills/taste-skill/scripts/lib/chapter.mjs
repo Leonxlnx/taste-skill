@@ -8,9 +8,11 @@ import { fieldMatch, fieldCue, fieldScript, fieldStyle } from './field.mjs';
 import { arcMatch, arcCue, arcScript, arcStyle } from './arc.mjs';
 import { drawerMatch, drawerCue, drawerFiles } from './drawer.mjs';
 import { albumMatch, albumCue, albumScript, albumStyle } from './album.mjs';
+import { illustrated, inkPair, drawingFiles } from './illustrated.mjs';
 import { chapterSample } from './chapter-art.mjs';
 
 const modes={
+  ...illustrated,
   planes:planesCue,
   passage:passageCue,
   field:fieldCue,
@@ -21,7 +23,7 @@ const modes={
   reel:'Cut between full views on the same sight line. Leave room for the words in each crop.',
   prints:'Turn the work over like loose prints on one surface. Give each a different reason to look.',
   drift:'Let a detail enter the margin of the wide shot. Follow its edge into the next view.',
-  track:'Align changing results. Mark one changed value with data-tc-focus. Keep code in the working example.'
+  track:'Align the views. Mark the change with data-tc-focus.'
 };
 
 // --pool describes opening candidates. --views counts existing pictures
@@ -77,6 +79,8 @@ function pair(book,options){
     if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
     return;
   }
+  const drawing=inkPair(book,options,runs);
+  if(drawing!==null)return drawing;
   const has=name=>steps.some(s=>s.label===name);
   const catalog=has('Record')&&has('Passage');
   const pages=has('Spread')&&has('Page');
@@ -120,13 +124,20 @@ function pair(book,options){
   if(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
-  const thread=mode==='track'&&kind!=='software'&&media!=='data'&&media!=='ui'?
-    'Hold the subject in place. Change one detail between views.':modes[mode];
-  return {chapter:mode,thread};
+  return {chapter:mode,thread:modes[mode]};
+}
+
+function preview(mode,sample,content){
+  return '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+      '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
+      'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+
+      '<link rel="stylesheet" href="chapter.css"><script defer src="chapter.js"></script>\n'+
+      '<body><main><p>'+sample.intro+'</p>\n'+content+'<p>'+sample.close+'</p></main></body></html>\n';
 }
 
 export function chapterFiles(mode){
   if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
+  if(Object.hasOwn(illustrated,mode))return drawingFiles(mode,preview);
   if(mode==='planes')return planesFiles();
   if(mode==='drawer')return drawerFiles();
   if(mode==='transfer')return transferFiles();
@@ -137,20 +148,16 @@ export function chapterFiles(mode){
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
   return {
-    'chapter-template.html':'<!-- Use on its own outside .ts-flow. Link chapter.css and defer chapter.js once.\n'+
-      '  Keep 2–5 sections in reading order. Give each a real change. Keep controls off the art. Omit obvious captions.\n'+
-      (mode==='passage'?'  Use one photo per section. Set --tp-stone to the wall color. Check the crop halfway through.\n':'')+
-      (mode==='field'?'  Use 1–3 images per section. The first fills the screen. Set object-position. In the last set the second picture closes the sequence.\n':'')+
-      (mode==='arc'?'  Use one still per section. Set object-position in %. Put extra copy and controls in a div after h2.\n':'')+
+    'chapter-template.html':'<!-- Outside .ts-flow. Link chapter.css and defer chapter.js.\n'+
+      '  2–5 changes in order. Keep controls off the art. Skip captions.\n'+
+      (mode==='passage'?'  One photo each. Match --tp-stone to the wall. Check the crop halfway.\n':'')+
+      (mode==='field'?'  1–3 images each. First fills the screen. Set object-position. End on picture two of the last set.\n':'')+
+      (mode==='arc'?'  One still each. Set object-position in %. Keep controls in a div after h2.\n':'')+
       (mode==='album'?'  Images only. Optional data-border on .tc-art. Set object-position in %. Localize data-prev and data-next on the group.\n':'')+
-      '  Set --tc-top to the fixed header height. Dispatch taste:detach on the group before removing. -->\n'+
+      '  Fixed header height in --tc-top. Send taste:detach before removal. -->\n'+
       group([[template,lines],[template,lines]]),
     'chapter.css':mode==='passage'?passageStyle:mode==='field'?fieldStyle:mode==='arc'?arcStyle:mode==='album'?albumStyle:chapterStyle(mode),
     'chapter.js':mode==='passage'?passageScript():mode==='field'?fieldScript():mode==='arc'?arcScript():mode==='album'?albumScript():chapterScript(mode),
-    'chapter.html':'<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
-      '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
-      'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+
-      '<link rel="stylesheet" href="chapter.css"><script defer src="chapter.js"></script>\n'+
-      '<body><main><p>'+sample.intro+'</p>\n'+group(sample.rows)+'<p>'+sample.close+'</p></main></body></html>\n'
+    'chapter.html':preview(mode,sample,group(sample.rows))
   };
 }

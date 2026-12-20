@@ -5,6 +5,7 @@ import { chapterFiles, pairChapters } from '../skills/taste-skill/scripts/lib/ch
 import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { storyboard } from '../skills/taste-skill/scripts/lib/story-board.mjs';
+import { illustratedChecks } from './illustrated.mjs';
 import { unpack } from './stored-zip.mjs';
 
 const modes=['reel','drift','prints','track'];
@@ -170,6 +171,7 @@ if(!process.argv.includes('--no-browser')){
       await download(browser,mode);
     }
     await download(browser,'transfer');
+    await illustratedChecks(browser);
     const long=await display(browser,sample('reel',{long:true}),320);
     const para=await settle(long,.4);
     assert(!para.overflow&&!para.collision&&para.height>3*800);

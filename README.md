@@ -503,7 +503,12 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 | A shoot or collection | `field`, `reel`, `drift`, `prints` | Give every crop a different job. In a field, group up to three related pictures around a main view. |
 | A performance or a book | `arc`, `album` | Put the stills or spreads in reading order. Keep credits with the work. |
 | A result or a source | `track`, `drawer` | Use a real example. Let someone check the original behind the answer. |
+| Two inks in a print | `register` | Use two transparent SVG layers with one shared viewBox. At rest they form one image. |
+| A route or process | `frieze` | Draw each half as a complete view. Join their edges at desktop width. Mark one stroke per SVG with `pathLength="1" data-tc-line`. |
+| The inside of an object | `cutaway` | Draw the outside and a section through the same silhouette. Make the second layer opaque. Show both states separately when motion is reduced. |
 | An extracted value or set of fields | `transfer`, `planes` | Mark the same short text at both ends. Use `data-tc-key` for one value or `data-tc-value` for two to four. |
+
+The three drawing modes use two consecutive sections. The sample print, route and watch appear only in the preview. Fill the empty art slots with your own work. Keep controls and descriptions outside the moving parts. To sync a detail, `--ti-out` on each `.tc-art` falls from 1 to 0 as the view settles. Default to 0 for the still. Send `taste:detach` to the group before removing it.
 
 Use `--chapter off` to keep sections independent. For a shared background, `--surface window` or `canopy` casts light on a pale page. Try `beam` or `pool` on a dark one. The `ridge` option draws a fictional landscape in layers. Check the moving light behind live text in `surface.html` and again on the page. Use `--surface off` to skip it.
 
