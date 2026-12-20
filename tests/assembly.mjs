@@ -1,6 +1,7 @@
 // node tests/assembly.mjs [--no-browser]
 import assert from 'node:assert/strict';
 import './stock.mjs';
+import './photo-link.mjs';
 import {inspectEndings} from './endings.mjs';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -110,7 +111,7 @@ for(const [scene,length] of [['expand',2],['loupe',3]]){
     process.chdir(root);
     const {folder}=buildStory('place','threshold',example);
     files=Object.fromEntries(['index.html','chapter-template.html','chapter.css','chapter.js','scene.css','scene.js',
-      'surface.css','body.html','body.css','sequence.txt'].map(f=>[f,readFileSync(join(folder,f),'utf8')]));
+      'surface.css','via.css','via.js','body.html','body.css','sequence.txt'].map(f=>[f,readFileSync(join(folder,f),'utf8')]));
     assert.equal(files['chapter-template.html'].split('<section>').length-1,length);
     assert.equal(files['body.html'].split('class="tc-art"').length-1,length);
     cases.push({files,length});
@@ -215,7 +216,7 @@ async function browser(b,{files,length}){
     return new Promise(r=>{reader.onload=()=>r(reader.result.split(',')[1]);reader.readAsDataURL(archive)});
   });
   const result=unpack(Buffer.from(zipped,'base64'));
-  for(const name of ['body.html','body.css','sequence.txt','chapter-template.html'])assert.equal(result[name],files[name],name);
+  for(const name of ['body.html','body.css','sequence.txt','chapter-template.html','via.css','via.js'])assert.equal(result[name],files[name],name);
   await before.close();
 
   const img='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="#123"/></svg>';

@@ -576,6 +576,17 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 Try `scene.html`. Look for `data-taste-scene` in `body.html`. If the sequence assigns it to the opening, put `scene-template.html` there. For cut and wall, fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Swap a wide poster for a tall one with a `<picture>` and a media query. To start a print partly folded in the first screen, set `data-crease="0.5"` on the fold container. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
 
+**Keep a photo in view when opening a project.** A `--story` draw for photos, work or linked detail pages can include `via.css` and `via.js`. Use these only for separate HTML pages on the same origin. On both pages put this in the head, before the first paint.
+
+```html
+<link rel="stylesheet" href="/via.css">
+<script src="/via.js"></script>
+```
+
+Keep the normal link to the project. Give its thumbnail and the large image the same `data-ts-via="lake"` on the two `img` elements. Use a short lowercase slug per work. Set dimensions and load the destination photo eagerly. Choose one opaque `--ts-via-paper` on `:root` if either page has a transparent body or a busy background.
+
+Check the link with Enter and the browser’s Back button on a phone. A matching image travels while the rest of the page changes. Navigation still works with reduced motion, late images, missing keys or no support. Skip this effect if the site already handles page transitions.
+
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
 
 ```bash
