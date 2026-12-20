@@ -50,6 +50,8 @@ const js=`// Optional on linked pages. In both heads link via.css and load via.j
   function change({viewTransition:vt,type}){
     release?.();
     if(!vt)return;
+    // A skip before capture rejects ready, including on the outgoing page.
+    vt.ready.catch(()=>{});
     const root=document.documentElement;
     if(!document.body||!matchMedia('(prefers-reduced-motion:no-preference)').matches)
       return vt.skipTransition();

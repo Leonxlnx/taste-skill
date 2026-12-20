@@ -45,6 +45,20 @@ for(pictures of [[],[element(),element()],[element('/img')],[element('x'.repeat(
   assert(fire().skipped);
   clear();
 }
+// A skipped transition rejects ready even on pageswap, before the
+// incoming page prepares any pictures. Do not leak a rejected promise.
+for (const type of ['pageswap', 'pagereveal']) {
+  pictures=[];
+  const {promise, reject}=Promise.withResolvers();
+  let called=false;
+  events[type]({type,viewTransition:{
+    ready:promise,finished:Promise.resolve(),
+    skipTransition(){called=true;reject(Error('transition skipped'))}
+  }});
+  assert(called);
+  await new Promise(resolve=>setImmediate(resolve));
+  clear();
+}
 pictures=[element()];
 display.matches=false;
 assert(fire().skipped);
