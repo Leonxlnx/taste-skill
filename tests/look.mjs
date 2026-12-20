@@ -732,6 +732,18 @@ try {
       assert(!(await readOpening(letters.replace('#aa3322', 'transparent'))).shape.fill);
       assert(!(await readOpening(letters.replace('#aa3322','linear-gradient(red,blue) #aa3322'))).shape.fill);
       console.log('ok - numeric display treatment, nested type, separate navigation and solid action colors');
+      // Color mixes and relative colors can stay in their own color space
+      // in computed styles. Check low contrast on both sides of the pair.
+      const modern = await readOpening(
+        '<p id="dark" style="color:color(srgb .11 .11 .11);background:#111">Dark on dark</p>'+
+        '<p id="mix" style="color:white;background:color-mix(in srgb, white 90%, blue)">White on light</p>'+
+        '<p id="ink" style="color:oklch(.95 .01 40);background:white">Pale on white</p>'+
+        '<p id="ok" style="background:oklch(.2 .03 120);color:white">Light on dark</p>'+
+        '<p id="alpha" style="color:oklab(.96 0 0 / .6)">Translucent ink</p>');
+      assert.deepEqual(modern.findings.filter(f=>f.code==='contrast').map(f=>f.where),['#dark','#mix','#ink']);
+      assert.deepEqual((await readOpening(letters.replace('#aa3322','color(srgb 1 0 0)'))).shape.fill,[255,0,0]);
+      assert(!(await readOpening(letters.replace('#aa3322','color(srgb 1 0 0 / 80%)'))).shape.fill);
+      console.log('ok - solid sRGB, color mixes and Oklch converted for contrast and color comparisons');
       const opening = async (content, options) => {
         const view = await readOpening(content, options);
         const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'scattered-copy', 'heading-gap'].includes(f.code));

@@ -288,8 +288,8 @@ function opening(a, b) {
     return alike(a.heading.slice(0, 3), [flipped ? 100 - x - w : x, y, w], 11, 3);
   };
   if (a.question === true && b.question === true && sameTitle(false)) {
-    if (a.numbered === true && b.numbered === true) return 'Both openings ask a numerical question in the same position.';
-    if (sameAccent) return 'Similar headline question, position and accent color.';
+    if (a.numbered === true && b.numbered === true) return 'Same placement for a numerical question.';
+    if (sameAccent) return 'Similar question, placement and accent.';
   }
   // A photograph or drawing can occupy the same plane even when the title
   // has been cut in half. Here the tones, title origin and frame must agree.
@@ -297,16 +297,16 @@ function opening(a, b) {
       s.media[1] <= 15 && s.media[1] + s.media[3] >= 75 && s.heading[3] >= 6) &&
       alike(a.media, b.media, 9) && alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 8, 2) &&
       sameLight(a.tones, b.tones, false, false, .78))
-    return 'Both titles start at the same point over large scenes with a similar pattern of light.';
+    return 'Same title position and pattern of light.';
   if (!sameAccent) return;
   // Copy length can move the far edge while the opening stays on the same grid.
   if (alike(a.heading.slice(0, 2), b.heading.slice(0, 2), 4, 2) &&
       Math.abs(a.heading[3] - b.heading[3]) <= 4 && alike(a.media, b.media, 7) && alike(a.rhythm, b.rhythm, 12, 3))
-    return 'Similar title alignment, main visual, accent and section rhythm.';
+    return 'Similar title alignment, picture, accent and pacing.';
   for (const flip of [false, true]) {
     if (!sameTitle(flip)) continue;
     if (flip && sameTitle(false)) continue;
-    if (sameLight(a.tones, b.tones, flip)) return (flip ? 'Mirrored' : 'Similar') + ' title placement, light distribution and accent color.';
+    if (sameLight(a.tones, b.tones, flip)) return (flip ? 'Mirrored' : 'Similar') + ' title placement, lighting and accent.';
   }
 }
 
@@ -327,7 +327,7 @@ function responsiveOpening([a, b], [c, d]) {
   const anchor = ({ heading: [x, y, , h] }) => [x, y, h];
   if (shapes.every(row) && alike(anchor(a), anchor(b), 5, 3) && alike(anchor(c), anchor(d), 5, 3) &&
       alike(a.action.slice(0, 2), b.action.slice(0, 2), 9, 2))
-    return 'Same large title above a wide control at both sizes. Compare what people see before they interact.';
+    return 'Title above a wide control in both layouts. Check both sizes.';
   // A gradient drawing has no image rectangle. Tall headings and the action
   // below them can still describe the same placement at both breakpoints.
   if (shapes.some(s => s.media === null) && shapes.every((s, i) => valid(s.action) &&
@@ -336,7 +336,7 @@ function responsiveOpening([a, b], [c, d]) {
       s.action[2] >= (i < 2 ? 9 : 26) && s.action[3] >= 4 && s.action[3] <= 12) &&
       alike(a.heading, b.heading, 6) && alike(c.heading, d.heading, 5) &&
       alike(a.action, b.action, 4) && alike(c.action, d.action, 5))
-    return 'Same large title and action underneath at both sizes. For a different opening, put the result between the two.';
+    return 'Both place the action underneath the title. Try the result between them.';
   if (!shapes.every(s => valid(s.media))) return;
   // A full-size drawing can contain a lot of empty space next to its subject. Use
   // the actual light distribution under the title when the outer boxes disagree.
@@ -344,7 +344,7 @@ function responsiveOpening([a, b], [c, d]) {
       shapes.every(s => s.media[2] >= 45 && s.media[3] >= 25 && s.media[1] < 55 && s.media[1] + s.media[3] >= 45) &&
       Math.min(a.heading[3], b.heading[3]) >= 20 && Math.min(c.heading[3], d.heading[3]) >= 10 &&
       alike(a.heading, b.heading, 6) && alike(anchor(c), anchor(d), 4, 3) && sameLight(a.tones, b.tones, false, true))
-    return 'Same large title placement at both sizes and similar light across the center. Check the composition inside the frame.';
+    return 'Similar title placement and light. Check inside the frame.';
   const center = ([x, y, w, h]) => [x + w / 2, y + h / 2];
   // A wide title split around a narrow exhibit can sit higher or lower on
   // the same composition. The phone then puts both parts above the work.
@@ -354,7 +354,7 @@ function responsiveOpening([a, b], [c, d]) {
   if (across(a) && across(b) && alike(a.media, b.media, 9) && [c, d].every(({ heading: h, media: m }) =>
       h[2] >= 60 && m[2] >= 60 && m[3] >= 26 && m[1] >= h[1] + h[3]) &&
       alike(c.heading, d.heading, 8) && alike(c.media, d.media, 10))
-    return 'A title spans a central work on both desktops and sits above the same large frame on both phones.';
+    return 'Both titles cross a central work on desktop and sit above it on phones.';
   // A central picture and its neighbors can stay in place while the title
   // moves into a corner. Require the same lead on a phone as well.
   const panelRow = r => Array.isArray(r) && r.length >= 2 && r.length <= 5 && r.every(valid);
@@ -364,7 +364,7 @@ function responsiveOpening([a, b], [c, d]) {
         return alike(box.slice(2), peer.slice(2), 8, 2) && Math.abs(box[0] - peer[0]) <= 5 && Math.abs(box[1] - peer[1]) <= 15;
       }) && Math.min(c.media[2], d.media[2]) >= 70 && Math.min(c.media[3], d.media[3]) >= 25 &&
       alike(center(c.media), center(d.media), 6, 2) && Math.abs(c.media[3] - d.media[3]) <= 8)
-    return 'Same large visuals in a row on desktop and a single lead in the same place on a phone. Compare the sequence before changing the type.';
+    return 'Both show visuals in a row, then one on phones. Check their order.';
   // A tighter crop can move the phone picture off-center. Keep the two
   // title boxes and the top edges of both pictures as independent anchors.
   const split = ({ heading: [x, , w, h], media: [left, top, width, height] }) =>
@@ -376,7 +376,7 @@ function responsiveOpening([a, b], [c, d]) {
       alike(a.heading, b.heading, 5) && alike(c.heading, d.heading, 5) &&
       alike(a.media.slice(0, 3), b.media.slice(0, 3), 5, 3) && Math.abs(a.media[3] - b.media[3]) <= 16 &&
       Math.abs(c.media[1] - d.media[1]) <= 5 && Math.abs(c.media[3] - d.media[3]) <= 10)
-    return 'Same large title and picture side by side, then stacked on the phone. Inspect the layout before adjusting the crop.';
+    return 'Both put type and picture side by side, then stacked on phones.';
   const stacked = ({ heading: [, y, , h], media: [left, top, width, height] }) =>
     left <= 10 && left + width >= 90 && height >= 16 && top >= y + h - 2;
   if (!stacked(c) || !stacked(d) || !alike(center(c.media), center(d.media), 6, 2) ||
@@ -385,10 +385,10 @@ function responsiveOpening([a, b], [c, d]) {
     x + w <= left + 2 ? 'left' : left + width <= x + 2 ? 'right' : null;
   if (side(a) && side(a) === side(b) && Math.min(a.media[2], b.media[2]) >= 40 &&
       alike(a.media, b.media, 7) && alike(center(a.heading), center(b.heading), 6, 2))
-    return 'Same title and visual split on desktop, with the picture in the same position on a phone.';
+    return 'Same desktop split and phone picture position.';
   if (stacked(a) && stacked(b) && Math.min(a.heading[2], b.heading[2]) >= 60 && alike(a.heading, b.heading, 8) &&
       Math.abs(a.media[3] - b.media[3]) < 10 && Math.abs(a.media[1] - b.media[1]) < 18)
-    return 'A large title over a wide visual recurs at both sizes. Compare how the scene unfolds.';
+    return 'Both place a title above a wide visual at both sizes.';
 }
 
 // Compare observable relationships. Never count two missing observations as evidence of similarity.
@@ -449,8 +449,8 @@ export function summarize(report, out) {
       'Watch ' + m.file + ' (' + (m.range === 'task' ? 'task' : m.start + ' to ' + m.end + 'px') + '). Timed samples in ' + report.motionSheet + '.'),
     ...lines.slice(0, 8).map(f => f.level.toUpperCase() + ' ' + f.code + ' ' + [...f.widths].join('/') + ' ' + f.where + ' · ' + f.what),
     lines.length > 8 && 'Also in report.json · ' + lines.slice(8).map(f => f.code).join(', ') + '.',
-    report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare both sheets. Does this job justify the same composition?',
-    !lines.length && !tasks.length && !report.similarity?.inspect && 'No findings in these samples. Inspect the work and try the main action.'
+    report.similarity?.inspect && 'REVIEW ' + (report.similarity.reason || 'Similar opening or rhythm.') + ' Compare sheets. Does this layout fit both jobs?',
+    !lines.length && !tasks.length && !report.similarity?.inspect && 'No findings in this sample. Test the main action.'
   ].filter(Boolean).join('\n');
   return { message, broken };
 }

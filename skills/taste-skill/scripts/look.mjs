@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
-  Trusted builds only. Node 22+, Chrome/Edge/Chromium. Serves the file's folder or --root dist
-  on 127.0.0.1:5460–5479. Page scripts can use the network. Accepts loopback URLs.
-  .taste-skill/look[/name]/ has overview.jpg, story.jpg and report.json (--json).
+  Trusted builds only. Node 22+, Chrome/Edge/Chromium. File folder or --root dist
+  on 127.0.0.1:5460–5479. Page scripts can use the network. Loopback URLs only.
+  .taste-skill/look[/name]/ overview.jpg, story.jpg, report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges CSS breakpoints. --full adds --strip, page.jpg, rhythm, column, ending and contrast checks.
-  --against report.json compares layouts. --wait 800 adds ms per view (0–5000).
-  --assets folder for sources.jpg, fonts.json and films.json. Up to 24 files, 4 MP4/WebM,
+  --edges breakpoints. --full adds --strip, page.jpg, structure and contrast.
+  Compare with --against report.json. --wait 800 ms/view (0–5000).
+  --assets folder writes sources.jpg, fonts.json, films.json. Max 24 files, 4 MP4/WebM,
   12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
 
   Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
-  --motion 0:1600 (up to three screens) or --motion task for one flow without reopen.
-  --task steps.json at 1440 and 390 or --at. Three flows max, fresh contexts.
+  --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
+  --task steps.json at 1440 and 390 or --at. Max three fresh flows.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
-  Max 24 steps, 8 checks. End with see. Use visible CSS targets or radio labels.
-  --full rechecks colors after see, except with --motion task.
+  Up to 24 steps, 8 checks. End with see. Visible CSS targets or radio labels.
+  --full checks colors after see unless --motion task.
   ["scroll","#total"] into view. ["reopen"] once resets sessionStorage only.
   ["tap","#map",20,70] or ["drag","#map",80,50,20,50] in whole % from top left.
   ["type","sample"] into focused text or search, ["type","245.5"] into numbers.

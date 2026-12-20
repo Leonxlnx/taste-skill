@@ -163,7 +163,25 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     }
   }
 
-  const rgb = (raw) => /^rgb\(\d+, \d+, \d+\)$/.test(raw) ? raw.match(/\d+/g).map(Number) : null;
+  // Computed color-mix and relative colors can stay in a modern color
+  // space. Convert solid paints to the same sRGB bytes as the screenshot.
+  let pixel;
+  const colors = new Map();
+  const rgb = raw => {
+    if (/^rgb\(\d+, \d+, \d+\)$/.test(raw)) return raw.match(/\d+/g).map(Number);
+    if (!/^(?:color|(?:ok)?l(?:ab|ch))\(/.test(raw) || raw.includes('/')) return null;
+    if (colors.has(raw)) return colors.get(raw);
+    const c = pixel ??= new OffscreenCanvas(1,1).getContext('2d',{willReadFrequently:true});
+    if (!c) return null;
+    c.clearRect(0,0,1,1);
+    c.fillStyle = 'transparent';
+    c.fillStyle = raw;
+    c.fillRect(0,0,1,1);
+    const [r,g,b,a] = c.getImageData(0,0,1,1).data;
+    const value = a === 255 ? [r,g,b] : null;
+    colors.set(raw,value);
+    return value;
+  };
   const luminance = (c) => c.reduce((sum, val, i) => {
     const s = val / 255;
     return sum + [0.2126, 0.7152, 0.0722][i] * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
