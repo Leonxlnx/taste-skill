@@ -1,7 +1,7 @@
 // Offline color editor. The only image is a re-encoded preview.
 // Run the very same palette function for manual picks, automatic picks and CSS.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { colorCSS } from './paint-css.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { isStill, preview } from './style-picture.mjs';
@@ -212,11 +212,7 @@ export function paintBoard(input) {
   const clean=obj=>JSON.stringify(obj).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
     .replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
   const js=`(${run})(${clean(input)},${clean(roles)},${paintTools},${colorCSS},${isStill},${preview},${measure});`.replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(js).digest('base64');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${editorHead(js,{image:true})}
 <title>Pigment · Page colors</title>
 <style>
 *{box-sizing:border-box}

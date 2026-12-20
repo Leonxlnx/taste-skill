@@ -1,6 +1,6 @@
 // An offline workbench. Use textContent for every user label, including text
 // typed after the page opens. The subject coordinates are always source space.
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 
 async function workbench(make, data) {
   const item = id => document.getElementById(id);
@@ -194,13 +194,9 @@ export function board(makeStudy, config, notice) {
   const values = JSON.stringify(config).replaceAll('<', '\\u003c').replaceAll('&', '\\u0026');
   const js = ('(' + workbench.toString() + ')(' + makeStudy.toString() + ',' + values +
     ').catch(()=>document.getElementById("current").textContent="Open pairs.jpg to see the study.");').replaceAll('\r\n', '\n');
-  const hash = createHash('sha256').update(js).digest('base64');
   const licence = notice ? '<details><summary>Font license</summary><pre>' +
     notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre></details>' : '';
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${editorHead(js,{font:true,image:true})}
 <title>Photo layout</title>
 <style>
 *{box-sizing:border-box}

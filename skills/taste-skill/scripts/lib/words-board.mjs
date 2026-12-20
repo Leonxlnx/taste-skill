@@ -1,6 +1,6 @@
 // Measure both viewports after editing. Only save the fitted HTML and CSS.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { makeProof, openingWords, checkWords } from './words-fit.mjs';
 import { isStill, preview } from './style-picture.mjs';
 import { proofShapes } from './button-shapes.mjs';
@@ -154,7 +154,6 @@ export function proofBoard(data,notice,effects=[]) {
   const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('&','\\u0026');
   const js=('('+edit+')('+[json,makeProof,checkWords,openingWords,isStill,preview,data.scene?expose:'null',...(data.pair?[proofAction,purpose]:['null','null']),...effects].join(',')+
     ').catch(()=>document.getElementById("report").textContent="Try Chrome or Edge.");').replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(js).digest('base64');
   const license=notice?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function pane(id,label,min,max,width) {
     return `<figure>
@@ -164,10 +163,7 @@ export function proofBoard(data,notice,effects=[]) {
       <p id="${id}Note"></p>
     </figure>`;
   }
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(js,{image:'blob',font:true,frame:true})}
 <title>Type proof</title><style>
 *{box-sizing:border-box}
 :root,header,main{color:#172223;background:#e4e9e9;font:15px/1.35 system-ui,sans-serif;--ink:#193fbd;accent-color:var(--ink)}

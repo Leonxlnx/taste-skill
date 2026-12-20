@@ -1,7 +1,7 @@
 // An offline bench. Source previews stay in this document.
 // Every exported file is derived from the chosen screens.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { castFonts } from './cast-source.mjs';
 import { bundle } from './style-export.mjs';
 import { isStill,preview } from './style-picture.mjs';
@@ -227,7 +227,6 @@ function bench(original,initial,inkScreen,inkSource,isStill,preview,bundle){
 export function inkBoard(images,spec){
   const encode=item=>JSON.stringify(item).replaceAll('<','\\u003c');
   const js=('('+bench+')('+[encode(images),encode(spec),inkScreen,inkSource,isStill,preview,bundle].join(',')+');').replace(/\r\n?/g,'\n');
-  const hash=createHash('sha256').update(js).digest('base64');
   const {font,notice}=castFonts([1])[1];
   const hex=(k,label)=>`<div class="hex"><label for="${k}">${label}</label>
     <input id="${k}-well" aria-label="Choose ${label.toLowerCase()}" type="color">
@@ -235,10 +234,7 @@ export function inkBoard(images,spec){
   const samples=['Dots','Lines','Grain','Flat'].map(name=>
     `<label><input type="radio" name="surface" value="${name.toLowerCase()}"><canvas width="112" height="112" aria-hidden="true"></canvas><span>${name}</span></label>`
   ).join('');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(js,{font:true,image:'blob'})}
 <title>Two inks · Taste Skill</title>
 <style>
 @font-face{font-family:Bench;src:url(data:font/woff2;base64,${font});font-weight:200 800;font-display:swap}

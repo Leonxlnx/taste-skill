@@ -1,13 +1,12 @@
 // Compare one draw without giving the browser the user's project or other files.
 // node tests/sheet.mjs [--no-browser]
-import { inlineProgram } from './lib/inline-program.mjs';
+import { checkEditorPolicy } from './lib/inline-program.mjs';
 import { exposedLabels } from './lib/preview-surfaces.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 import { runCheck } from './run-check.mjs';
 import { picture,sentinel } from './fixture-picture.mjs';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
@@ -32,9 +31,7 @@ const command=async(args,code=0)=>{
 };
 
 function inspect(html,n){
-  const program = inlineProgram(html);
-  assert(html.includes('sha256-'+createHash('sha256').update(program).digest('base64')));
-  assert.match(html,/default-src 'none'; img-src data:/);
+  checkEditorPolicy(html,['img-src data:'],'comparison sheet');
   assert.doesNotMatch(html,/https?:|script src|localStorage|fetch\(|\.innerHTML/);
   assert.equal((html.match(/<article>/g)||[]).length,n);
   assert.equal((html.match(/src="data:image\/webp/g)||[]).length,2*n);

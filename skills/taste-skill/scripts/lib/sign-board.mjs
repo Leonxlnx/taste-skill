@@ -2,7 +2,7 @@
 import './help.mjs';
 import { signProfile } from './sign-profile.mjs';
 import { ruler, rulerCSS, rulerHTML } from './sign-ruler.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { alphabet } from './sign-glyphs.mjs';
 import { stamp } from './sign-stamp.mjs';
 import { signMaker } from './sign-draw.mjs';
@@ -198,7 +198,6 @@ export function signBoard(initial){
     '(()=>{const stamp='+stamp+';const signProfile='+signProfile+';const ruler='+ruler+';const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
     '('+workbench+')('+first+',('+signTools+')(maker,('+paintTools+')(),move),move,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
-  const key=createHash('sha256').update(script).digest('base64');
   const {css,cuts}=signTools(signMaker(alphabet),paintTools(),signMotion);
   const tile=id=>'<label class="choice"><input type="radio" name="cut" value="'+id+'"><span>'+id[0].toUpperCase()+id.slice(1)+'</span>'+
     '<span class="sample" id="tile-'+id+'" aria-hidden="true"></span></label>';
@@ -206,10 +205,7 @@ export function signBoard(initial){
     '<svg width="26" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h22M'+small+' 11h14M2 19h22"/></svg></label>';
   const color=(id,word)=>'<div class="color"><input type="color" aria-label="Choose '+id+'" id="'+id+'">'+
     '<label>'+word+'<input id="'+id+'Hex" class="hex" required pattern="#?[a-fA-F0-9]{6}" autocapitalize="off" spellcheck="false" aria-describedby="colorIssue"></label></div>';
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${key}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script)}
 <title>Lettering</title>
 <style>
 ${css}

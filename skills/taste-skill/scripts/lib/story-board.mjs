@@ -1,7 +1,7 @@
 // An offline editing view, never part of site output. The preview runs
 // the same pose and easing functions as the selected site export.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
 import { endLayout } from './end-layout.mjs';
@@ -549,14 +549,8 @@ export function storyboard(book,layout){
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
     'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
-  const hash=createHash('sha256').update(start).digest('base64');
 
-  return `<!doctype html>
-<html lang="en" data-drawn>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  return `${editorHead(start,{image:'blob',drawn:true})}
 <title>Storyboard</title>
 <style>${sheet}</style>
 </head>

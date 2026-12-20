@@ -1,7 +1,7 @@
 // Compare the native control in context, then seek through the browser's
 // transitions. Only the small fragment and its CSS leave the workbench.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { actionPress } from './button-actions.mjs';
 import { inkPress } from './button-ink.mjs';
 import { buttonKit } from './button-shapes.mjs';
@@ -237,11 +237,7 @@ export function pressBoard(config,explicit){
     '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')('+inkPress+','+actionPress+');\n'+
     '('+workbench+')('+json+','+!!explicit+',('+pressTools+')(kit,('+paintTools+')()),'+buttonFit+',purpose,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(script).digest('base64');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script)}
 <title>Button press</title>
 <style>
 *{box-sizing:border-box}

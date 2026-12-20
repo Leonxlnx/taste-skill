@@ -1,7 +1,7 @@
 // Static stills and sibling links work without a project server.
 // Keep the two columns independent when replacing one candidate.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 
 function compare(){
   const el=id=>document.getElementById(id);
@@ -81,7 +81,6 @@ function compare(){
 
 export function board(rows){
   const script=('('+compare+')();').replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(script).digest('base64');
   const multi=rows.length>1;
   const group=(title,name,options)=>'<div role="group" aria-label="'+title+'">'+
     Object.entries(options).map(([id,text],i)=>`<label><input id="${id}" type="radio" name="${name}" value="${id}"${i?'':' checked'}><span>${text}</span></label>`).join('')+'</div>';
@@ -99,10 +98,7 @@ export function board(rows){
 </article>`;
   }
   const slot=(id,label)=>`<div class="slot"><div><select id="${id}" aria-label="${label}"></select></div><div></div></div>`;
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script,{image:true})}
 <title>Openings</title>
 <style>
 ${css}

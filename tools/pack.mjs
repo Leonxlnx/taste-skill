@@ -101,6 +101,7 @@ for (const file of [
   'scripts/lib/style-random.mjs', 'scripts/lib/style-type.mjs', 'scripts/lib/style-picture.mjs',
   'scripts/lib/style-catalogue.mjs', 'scripts/lib/style-history.mjs',
   'scripts/lib/style-folders.mjs', 'scripts/lib/style-export.mjs',
+  'scripts/lib/editor-head.mjs',
   'scripts/lib/carry.mjs', 'scripts/lib/carry-route.mjs', 'scripts/lib/carry-sample.mjs',
   'scripts/wrap.mjs', 'scripts/lib/cylinder.mjs', 'scripts/lib/shelf.mjs',
   'scripts/lib/kinetic.mjs', 'scripts/lib/screen.mjs', 'scripts/gallery.mjs', 'scripts/lib/gallery-page.mjs', 'scripts/lib/gallery-play.mjs', 'scripts/lib/gallery-through.mjs',

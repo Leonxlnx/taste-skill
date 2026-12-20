@@ -1,6 +1,6 @@
 // Render in the tab without network, clipboard or project access. On export
 // regenerate the exact field at its target size. Preview labels stay in HTML.
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 
 function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
   const el = id => document.getElementById(id);
@@ -201,12 +201,7 @@ export function editor(engine,recipe,sizes,positions) {
   const js = (['swatches','reserve','shading','paint','focusPoint','surfaceCSS']
     .map(name=>engine[name].toString()).join('\n') +
     '\n(' + run.toString() + ')(...' + values + ',paint,focusPoint,surfaceCSS);').replace(/\r\n?/g,'\n');
-  const hash = createHash('sha256').update(js).digest('base64');
-  return `<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${editorHead(js)}
 <title>Gradient editor</title>
 <style>
 *{box-sizing:border-box}

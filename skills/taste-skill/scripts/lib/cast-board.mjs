@@ -1,7 +1,7 @@
 // A single-file lettering bench. Form controls stay on the main thread.
 // The renderer works on the newest complete request and skips stale ones.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { castEngine,castFonts,printHTML } from './cast-source.mjs';
 import { bundle } from './style-export.mjs';
 
@@ -214,7 +214,6 @@ export function castBoard(config,proof) {
   const source='('+bench+')('+[encode(config),encode(proof),encode(fonts.map(f=>f.font)),
     'function engine(){return '+castEngine()+';}',artist,bundle,printHTML].join(',\n')+');';
   const script=source.replaceAll('\r\n','\n').replace(/<\/script/gi,'<\\/script');
-  const hash=createHash('sha256').update(script).digest('base64');
   const notices=fonts.map(f=>f.notice).join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;');
   function slider(id,name,min,max) {
     return `<label class="row"><span>${name}</span><input id="${id}" type="range" min="${min}" max="${max}" aria-label="${name}"><span id="${id}-number" aria-hidden="true"></span></label>`;
@@ -228,10 +227,7 @@ export function castBoard(config,proof) {
     const v=m.toLowerCase();
     return `<label><input type="radio" name="finish" value="${v}"><img width="66" height="56" alt="" id="sample-${v}"><span>${m}</span></label>`;
   }).join('\n');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src data:; worker-src blob:; img-src data:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script,{font:true,image:true,worker:true})}
 <title>Cast · Material lettering</title>
 <style>
 @font-face{font-family:Bench;src:url(data:font/woff2;base64,${fonts[1].font});font-weight:200 800;font-display:swap}

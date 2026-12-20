@@ -1,6 +1,7 @@
 // Load only pages generated from this test's fixture in a temporary folder.
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { checkEditorPolicy } from './lib/inline-program.mjs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -27,6 +28,20 @@ const cases={
     '--kinetic','161529,fffbef,ff482c','--sheet']
 };
 
+// Check what each emitted page actually grants before opening it.
+// Each editor has one inline program. Keep the image, font, worker
+// and iframe exceptions local to the tools that need them.
+function checkPolicy(path,html){
+  const [tool,kind]=path.split('/');
+  const image='img-src data:', blob=image+' blob:', font='font-src data:';
+  const resources={
+    aperture:[blob], button:[], cast:[image,font,'worker-src blob:'], gradient:[],
+    ink:[blob,font], layout:[image,font], mascot:[], paint:[image], poster:[image,font],
+    sign:[], story:[blob], start:kind==='sheet'?[image]:[blob,font,"frame-src 'self'"]
+  };
+  checkEditorPolicy(html,resources[tool],path);
+}
+
 async function build(){
   writeFileSync(join(root,image),picture(480,350));
   for(const [name,args] of Object.entries(cases)){
@@ -41,6 +56,7 @@ async function build(){
     if(name!=='style')assert(pages.some(s=>s.startsWith(name+'/')),name);
   }
   assert(pages.includes('start/sheet/index.html')&&pages.includes('start/register/proof.html'));
+  for(const path of pages)checkPolicy(path,readFileSync(join(out,path),'utf8').replace(/\r\n?/g,'\n'));
   return pages.map(path=>({path,url:pathToFileURL(join(out,path)).href}));
 }
 
