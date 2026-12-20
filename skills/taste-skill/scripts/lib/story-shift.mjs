@@ -59,18 +59,29 @@ export function position(scene,pose,progress,x,y) {
     scene.style.setProperty('--shift-'+key,value);
 }
 
+// A passing graphic plays around the centre of the viewport. Only a
+// deliberate data-hold borrows scroll distance from the surrounding page.
+export function travel(root,pin) {
+  if(root.hasAttribute('data-hold'))
+    return [parseFloat(getComputedStyle(pin).top)||0,Math.max(1,root.offsetHeight-pin.offsetHeight)];
+  const middle=(innerHeight-pin.offsetHeight)/2;
+  const half=Math.max(.15*innerHeight,.62*middle);
+  return [middle+half,2*half];
+}
+
 // Used only when a project supplies GSAP and explicitly asks for it. Scope
 // and dispose our own timeline without touching other scroll triggers.
 export function animateGSAP(root,render,gsap,ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const state={progress:0};
   const pin=root.querySelector('.ts-scene');
+  render(0);
   const ctx=gsap.context(()=>{
     const timeline=gsap.timeline({
       scrollTrigger:{
-        trigger:root,scrub:true,invalidateOnRefresh:true,
-        start:()=>'top '+getComputedStyle(pin).top,
-        end:()=>'+='+Math.max(1,root.offsetHeight-pin.offsetHeight)
+        trigger:root.hasAttribute('data-hold')?root:pin,scrub:true,invalidateOnRefresh:true,
+        start:()=>'top '+travel(root,pin)[0]+'px',
+        end:()=>'+='+travel(root,pin)[1]
       }
     });
     timeline.to(state,{duration:1,progress:1,ease:'none',onUpdate:()=>render(state.progress)});
@@ -80,13 +91,15 @@ export function animateGSAP(root,render,gsap,ScrollTrigger) {
 
 export function animateNative(root,render) {
   const pin=root.querySelector('.ts-scene');
-  let frame=0;
+  let frame=0,last;
   const sync=()=>{
     frame=0;
-    const rect=root.getBoundingClientRect();
-    const top=parseFloat(getComputedStyle(pin).top)||0;
-    const length=rect.height-pin.offsetHeight;
-    render(length>1?(top-rect.top)/length:1);
+    const rect=(root.hasAttribute('data-hold')?root:pin).getBoundingClientRect();
+    const [top,length]=travel(root,pin);
+    const t=Math.max(0,Math.min(1,(top-rect.top)/length));
+    if(last===t)return;
+    last=t;
+    render(t);
   };
   const request=()=>{if(!frame)frame=requestAnimationFrame(sync)};
   const resize=typeof ResizeObserver==='function'?new ResizeObserver(request):null;
@@ -114,7 +127,7 @@ export function animateState(root,render,gsap) {
   const update=()=>{
     stop();
     const from=state.progress,to=root.dataset.state==='before'?0:1;
-    const duration=.46*Math.abs(to-from);
+    const duration=.24*Math.abs(to-from);
     if(!duration)return render(to);
     if(gsap) {
       tween=gsap.to(state,{duration,progress:to,ease:'none',onUpdate:()=>render(state.progress)});
@@ -203,7 +216,7 @@ export function motionFiles(book,drivers,source=poses) {
   const html=[
     '<!-- Add a separate text equivalent. Keep links and controls outside this graphic. -->',
     mode?'<!-- Update data-state to before or after when the real edit changes. -->':
-      '<!-- Keep this in normal scroll flow. Avoid a parent with overflow hidden or auto. -->',
+      '<!-- Use normal flow. For a second event in a large view, add data-hold outside .ts-scene. -->',
     '<div data-taste-shift="'+move+'"'+(mode?' data-state="before"':'')+' aria-hidden="true">',
     '  <div class="ts-scene">',
     '    <div class="ts-base"><!-- '+(ink?'The surface or drawing behind the path':move==='reveal'?'The initial state':both?'The result or the surface underneath':'One complete view')+' --></div>',
@@ -248,12 +261,12 @@ ${selector} .ts-scene :is(img, video, svg) {
   block-size: 100%;
   object-fit: contain;
 }`,
-    !mode&&`${selector}[data-running]::after {
+    !mode&&`${selector}[data-running][data-hold]::after {
   content: "";
   display: block;
   block-size: clamp(16svh, 100cqi / var(--shift-ratio), 52svh);
 }
-${selector}[data-running] .ts-scene {
+${selector}[data-running][data-hold] .ts-scene {
   position: sticky;
   inset-block-start: calc((100svh - min(100cqi / var(--shift-ratio), 82svh)) / 2);
 }`,
@@ -282,6 +295,7 @@ ${Object.entries(source[move](0,x,y)).map(([key,value])=>'  --shift-'+key+': '+v
     gsap&&('// Use the project’s GSAP'+(mode?'':' and ScrollTrigger')+' if loaded. Otherwise use the native driver.'),
     '(() => {',
     "'use strict';",drivers.pose[move],drivers.position,
+    !mode&&drivers.travel,
     mode?drivers.state:drivers.native,
     gsap&&!mode&&drivers.gsap,
     drivers.mount,
@@ -297,7 +311,7 @@ ${Object.entries(source[move](0,x,y)).map(([key,value])=>'  --shift-'+key+': '+v
 }
 
 export const drivers={
-  position:position.toString(),native:animateNative.toString(),gsap:animateGSAP.toString(),
+  travel:travel.toString(),position:position.toString(),native:animateNative.toString(),gsap:animateGSAP.toString(),
   state:animateState.toString(),mount:mount.toString(),
   pose:Object.fromEntries(Object.entries(poses).map(([k,pose])=>[k,String(pose)]))
 };

@@ -584,7 +584,7 @@ async function movement(browser,kind,gsap,pluginRoot){
   };
   const n=()=>tab.evaluate(()=>window.ScrollTrigger?.getAll().length||0);
   await install();
-  const first=await tab.evaluate(sample);
+  let first=await tab.evaluate(sample);
   assert(first.every(x=>x.running&&x.mounted));
   if(pluginRoot&&!desk)assert.equal(await n(),demos.length);
   const toggle=async (state,ms)=>{
@@ -620,6 +620,42 @@ async function movement(browser,kind,gsap,pluginRoot){
     assert.deepEqual((await tab.evaluate(sample)).map(s=>s.layers),first.map(s=>s.layers));
     await reduce(false);
   }else{
+    // The exported example should pass through the page, including on a
+    // tall phone. It follows native scroll without creating empty space.
+    for(const [w,h] of [[1280,920],[390,844]]){
+      await tab.resize(w,h);
+      await tab.evaluate(settle,350);
+      const gaps=await tab.evaluate(()=>[...document.querySelectorAll('[data-taste-shift]')].map(root=>
+        root.offsetHeight-root.firstElementChild.offsetHeight));
+      assert(gaps.every(n=>Math.abs(n)<2),'an ordinary picture has no extra runway');
+      const pass=async(i,t)=>{
+        await tab.evaluate(({i,t})=>{
+          const el=document.querySelectorAll('.ts-scene')[i];
+          const r=el.getBoundingClientRect();
+          scrollTo(0,scrollY+r.top-(innerHeight-r.height)/2+t*innerHeight);
+        },{i,t});
+        await tab.evaluate(settle);
+        return (await tab.evaluate(sample))[i];
+      };
+      for(const i of [0,3,6]){
+        const early=await pass(i,-.14),middle=await pass(i,0),later=await pass(i,.14),back=await pass(i,0);
+        assert(middle.top<early.top&&later.top<middle.top);
+        assert.equal(new Set([early.layers,middle.layers,later.layers]).size,3,middle.title);
+        assert.equal(back.layers,middle.layers);
+      }
+    }
+    // The opt-in holds retain the original timing, cleanup and GSAP scope.
+    await tab.evaluate(()=>{
+      for(const root of document.querySelectorAll('[data-taste-shift]')){
+        root.dispatchEvent(new Event('taste:detach'));
+        root.setAttribute('data-hold','');
+      }
+      scrollTo(0,0);
+    });
+    await tab.resize(1280,920);
+    await install();
+    first=await tab.evaluate(sample);
+    assert(first.every(x=>x.running&&x.mounted));
     for(const [i,item] of first.entries()){
       const middle=await checkFrame(i,.5);
       const end=await checkFrame(i,.98);
