@@ -9,6 +9,6 @@ Give the figure one verb from the task. Hide it. Can the control and label still
 
 Sketch rest, contact and arrival in silhouette at actual size. Plant the foot or hinge. Eyes lead, loose parts follow. Settle once. Skip idle bouncing.
 
-Run `node "<skill>/scripts/mascot.mjs"` to browse actions. Draw once with `--from id,id` using suitable IDs. Edit poses, color and timing in `index.html`. Use `--drawing art.json` for original paths. See [drawing and Rive export](drawing.md). For a title against a figure try `node "<skill>/scripts/poster.mjs" "your title" --drawing art.json`.
+Browse `mascot.mjs`. Pass suitable IDs to `--from id,id` for one draw. Edit poses, color and timing in `index.html`. Use `--drawing art.json` for original paths. See [drawing and Rive export](drawing.md). Fit type with `poster.mjs "Title" --drawing art.json`.
 
-Bind motion to a real state change. Interrupt from the current pose. Undo returns the prop. Show failure separately. On phones check all poses for overlap with text, focus and controls. Skip travel outside the view. Reduced motion shows the result directly.
+Tie poses to real state. Interrupt in place. Undo returns the prop. Show failure separately. On phones check every pose against text, focus and controls. Stop offscreen. With reduced motion show the result directly.

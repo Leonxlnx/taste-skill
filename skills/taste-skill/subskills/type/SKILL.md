@@ -5,14 +5,14 @@ description: Use for type directions in Taste Skill and pages led by lettering.
 
 # Typography as structure
 
-For posters try `--words labels.json --kinetic RRGGBB,RRGGBB,RRGGBB` (paper, ink, accent). Defer `kinetic.js`. For supplied type add `--media type` and refit.
+For posters try `--words labels.json --kinetic RRGGBB,RRGGBB,RRGGBB` (paper, ink, accent). Defer `kinetic.js`. Refit supplied type with `--media type`.
 
-Keep existing logos. For new ones run `sign.mjs "Name"`. Match a letter to the subject. Check both proofs. Pair `sign.html` with `sign.css`.
+Keep existing marks. For new ones try `sign.mjs "Name"`. Shape one letter around the subject. Check both proofs. Use `sign.html` and `sign.css`.
 
-Try `--display stacked` for two short words or a break. Keep both lines in `opening.css`.
+For two short words try `--display stacked`. Keep both lines in `opening.css`.
 
-Fit live text around a cutout with `poster.mjs "Title" --image object.webp --alt "description"`.
+For live text around a cutout use `poster.mjs "Title" --image object.webp --alt "description"`.
 
 Try `cast.mjs "Name" --material wool`. Chrome, lacquer and glass take `--motion`. Keep HTML text.
 
-At 320px and high zoom check prices, translations, accents and links. Drop indents before shrinking text.
+At 320px and high zoom check prices, translations, accents and links. Drop indents before shrinking.

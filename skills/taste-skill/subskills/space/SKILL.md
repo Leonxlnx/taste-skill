@@ -5,8 +5,8 @@ description: Frame architecture, venues and routes in Taste Skill.
 
 # Architecture and place
 
-Open on a real view, plan or drawing. Move rates, room lists and map labels below. Keep the chosen room through booking. Label concepts. Respect scale and eye level.
+Lead with a real view, plan or drawing. Label concepts. Respect scale and eye level. Keep type off detail. Keep rates and access with the rooms. Keep the chosen room through booking.
 
-For backlit windows try `node "<skill>/scripts/aperture.mjs" room.webp --mode light --fill hull`. Set the area and scroll the result.
+Try `aperture.mjs room.webp --mode light --fill hull` for backlit windows. Set the area and scroll.
 
-Keep type off detail. Hold an edge between shots. Pair an entrance with a wide view on phones. Explain directions and access limits.
+Match an edge across shots. Pair wide and close views on phones. Trace the last turn to the entrance.

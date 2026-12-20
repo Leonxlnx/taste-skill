@@ -5,10 +5,8 @@ description: Use with signal directions in Taste Skill for software marketing, s
 
 # Software, sound and data
 
-Show one result. Label samples. Keep timeline, controls and notes in the demo.
+Show a choice changing the result. Keep controls and notes in the demo. Label samples. Sync picture and playhead. Wait for a gesture before sound. Offer pause, reset and a still. Test gaps, long names, invalid input and keys.
 
-Sync picture and playhead. Wait for input before sound. Offer pause, reset and a still result. Test gaps, long names, invalid input and keys.
+For rhythm or light add `--light` with `--start --type --words labels.json` and no media flags. Use 2–6 hex colors, paper first. `spectrum` fills the ground. `instrument` spreads a sequence. `track` follows a detail. Keep WebPs and defer `light.js`. For `viewport` and `instrument` see `data-ts-landing` in opening.html. Carry a control into the working example.
 
-To show rhythm or changing light use `--light` with `--start --type --words labels.json` and no media flags. Give 2–6 hex colors, paper first. `spectrum` fills the background. `instrument` spreads out a sequence. `track` follows a detail in close-up. Keep WebPs and defer `light.js`. For `viewport` and `instrument`, see `data-ts-landing` in opening.html. Show the task below.
-
-For a separate background run `node "<skill>/scripts/gradient.mjs" <hex,hex,hex> --shape prism --at mid-left`. Check both crops and contrast.
+For a separate background try `gradient.mjs <hex,hex,hex> --shape prism --at mid-left`. Check contrast on both crops.
