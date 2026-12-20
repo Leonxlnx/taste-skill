@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import './stock.mjs';
 import './photo-link.mjs';
+import {inspectPrint} from './set-print.mjs';
 import {inspectEndings} from './endings.mjs';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -205,7 +206,7 @@ async function footers(b){
   console.log('ok - three distinct endings at five widths with full, removed, partial and unfilled slots');
 }
 
-async function browser(b,{files,length}){
+async function checkZip(b,files,extra){
   const before=await display(b,files['index.html'],1320);
   const zipped=await before.evaluate(async()=>{
     let archive;
@@ -216,9 +217,12 @@ async function browser(b,{files,length}){
     return new Promise(r=>{reader.onload=()=>r(reader.result.split(',')[1]);reader.readAsDataURL(archive)});
   });
   const result=unpack(Buffer.from(zipped,'base64'));
-  for(const name of ['body.html','body.css','sequence.txt','chapter-template.html','via.css','via.js'])assert.equal(result[name],files[name],name);
+  for(const name of ['body.html','body.css','sequence.txt',...extra])assert.equal(result[name],files[name],name);
   await before.close();
+}
 
+async function browser(b,{files,length}){
+  await checkZip(b,files,['chapter-template.html','via.css','via.js']);
   const img='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="#123"/></svg>';
   const content=files['body.html'].replaceAll('<img ','<img src="data:image/svg+xml;base64,'+Buffer.from(img).toString('base64')+'" ')
     .replaceAll('loading="lazy"','loading="eager"').replaceAll('<!-- Point -->','The room')
@@ -268,6 +272,7 @@ if(!process.argv.includes('--no-browser')){
     await b.ready;
     await footers(b);
     await inspectEndings(b,display,dimensions);
+    await inspectPrint(b,display,dimensions,checkZip);
     for(const sample of cases)await browser(b,sample);
   }finally{await b.close()}
 }

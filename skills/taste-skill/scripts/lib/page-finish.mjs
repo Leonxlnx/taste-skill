@@ -2,9 +2,10 @@
 import './help.mjs';
 import { endLayout } from './end-layout.mjs';
 
-export function pageFinish({kind,steps,custom,ending}){
+export function pageFinish({kind,steps,custom,ending,motif}){
   if(custom||kind==='dashboard'||steps.length<8||steps.at(-1)?.part!=='finish')return;
   const [order,cols,areas,cue,detail,art,from]=endLayout(ending);
+  const print=motif==='art/lineup/5'&&ending==='imprint';
   const fields={
     destination:'One real place, project or destination. Lead with the name',
     contact:'A direct way to reach the person behind the work',
@@ -30,6 +31,7 @@ export function pageFinish({kind,steps,custom,ending}){
   const names=order.split(' ');
   const block=name=>{
     const tag=['routes','works'].includes(name)?'nav':name==='address'?'address':'div';
+    if(print&&name==='mark')return '  <div data-end="mark" data-ts-print><!-- For existing set controls only. See print.js --></div>';
     return `  <${tag} data-end="${name}"><!-- ${fields[name]} --></${tag}>`;
   };
   const tail='<!-- Outside main. Compose with the last action. Preserve the lead element or design a stronger ending. Omit unsupported slots. -->\n'+
@@ -42,11 +44,11 @@ export function pageFinish({kind,steps,custom,ending}){
     row.match(/[a-z]+/g).some(k=>k!=='credits'&&!areas.replace(row,'').includes(k))).join(' ').replace('credits','routes');
   const short=scope+':is('+names.filter(k=>k!=='credits').map(k=>':not(:has(> [data-end='+k+']:not(:empty)))').join(',')+')';
   const movement=!art?'':`
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view(0px)) {
   @media screen and (prefers-reduced-motion: no-preference) {
     ${slot(art)} > ${art==='works'?'a > img':':is(img,svg,.ts-cut)'} {
       animation: ts-arrive linear both;
-      animation-timeline: view();
+      animation-timeline: view(0px);
       animation-range: entry 0% entry 94%;
     }
     @keyframes ts-arrive { from { transform: ${from}; } to { transform: none; } }
@@ -98,5 +100,5 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
     kind==='place'?'Align prices or times. Keep the chosen option through review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep distinctive lettering on the pack.':
     kind==='portfolio'?'Credit roles in context. Take the project into the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+cue+' Carry the last surface through. Keep the leading element at full scale. Use existing art. Check contrast and links.'};
+  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Carry the last surface through. Keep the leading element at full scale. Use existing art. Check contrast and links.'};
 }

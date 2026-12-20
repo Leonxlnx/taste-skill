@@ -495,6 +495,16 @@ Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a diff
 - To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
 
+**Let the timetable draw the closing artwork.** Try this draw for a festival that already lets people save sets.
+
+```sh
+node "<skill>/scripts/style.mjs" site "Music festival, two stages and a personal timetable" --from auto --story --seed 7
+```
+
+Open `print.html` in the story folder. Pick two acts and watch the marks change. Each set occupies its own time on the page. A longer set gets a wider mark. Overlapping sets share the paper.
+
+Link `print.css` and defer `print.js` once. Keep the empty `data-ts-print` slot in the footer. For each set, tag one existing checkbox or one button that uses `aria-pressed`. For example, `data-ts-set="1 1110 1150"` means stage 1 from 18:30 to 19:10 in minutes after midnight. Use a fixed bill of 2 to 32 sets on up to four stages. Times after midnight can continue past 1440. A checkbox needs a `change` event when updated in code. Keep the schedule, choices and conflict warnings usable without the drawing. To match the page, set `--ts-print-ink` and `--ts-print-accent` or inherit the text colour.
+
 **Join sections.** A chapter keeps one subject in view while its purpose changes. The story builder leaves forms and checkout outside the moving artwork. Open `chapter.html` to see the example. In the page, use the markup already in `body.html` once. The comment at the top lists the CSS and scripts it needs. Replace empty image slots, labels and example data. The separate templates are for adapting one part on its own.
 
 | What visitors follow | Chapter | What to supply |

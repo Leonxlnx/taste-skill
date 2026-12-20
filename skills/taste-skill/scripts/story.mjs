@@ -43,6 +43,7 @@ import { sceneStep, sceneFiles } from './lib/scene.mjs';
 import { pairChapters, chapterFiles } from './lib/chapter.mjs';
 import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
+import { setPrint } from './lib/set-print.mjs';
 import { detailFiles } from './lib/photo-link.mjs';
 
 export function notes(file) {
@@ -104,7 +105,7 @@ export function buildStory(kind,id,options={}) {
   const shift=motionFiles(book,drivers);
   const pool=book.sceneViews??options.views??options.pool;
   const detail=detailFiles(kind,options);
-  const layout={...detail,...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
+  const layout={...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const body=assemble(book,patterns,layout);
   Object.assign(layout,body.updated);
@@ -135,7 +136,8 @@ export function buildStory(kind,id,options={}) {
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
       book.ink?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
-      (book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')+
+      (layout['print.js']?' Try your own lineup in print.html.':
+        book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')+
       (detail?' For linked photos see via.js.':'')
   };
 }

@@ -37,7 +37,8 @@ export function selectEnding(book,{summary,media,drawn}={}){
   const pool=book.seam?['directory',...local.concat(common).filter(k=>['date','address','next'].includes(k))]:[...local,...common,...local];
   const fresh=pool.filter(key=>!drawn?.has('end/'+key));
   const options=fresh.length?fresh:pool;
-  const pick=options[(hash('end/'+id+'/'+book.task)+((seed^seed>>>16)>>>0))%options.length];
+  const pick=book.motif==='art/lineup/5'&&!drawn?.has('end/imprint')?'imprint':
+    options[(hash('end/'+id+'/'+book.task)+((seed^seed>>>16)>>>0))%options.length];
   if(summary)drawn?.add('end/'+pick);
   return pick;
 }

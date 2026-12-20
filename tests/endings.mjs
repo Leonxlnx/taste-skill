@@ -127,6 +127,17 @@ export async function inspectEndings(b,display,dimensions){
       });
       assert.deepEqual(problems,[],'footer check at '+width+'px '+problems.join(', '));
     }
+    const rested=await tab.evaluate(async()=>{
+      const f=document.querySelector('iframe[name=panorama]');
+      const d=f.contentDocument,w=f.contentWindow;
+      d.documentElement.style.scrollPaddingBottom='128px';
+      w.scrollTo(0,d.documentElement.scrollHeight);
+      for(let i=0;i<5;i++)await new Promise(r=>requestAnimationFrame(r));
+      const el=[...d.querySelectorAll('[data-end=view] img')].at(-1);
+      const m=new DOMMatrix(w.getComputedStyle(el).transform);
+      return el.getBoundingClientRect().bottom<=w.innerHeight+1&&m.isIdentity;
+    });
+    assert(rested,'reserved space for a toolbar must not leave the panorama zoomed in');
     await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const still=await tab.evaluate(()=>[...document.querySelectorAll('iframe')].every(f=>{
       const d=f.contentDocument,w=f.contentWindow;
