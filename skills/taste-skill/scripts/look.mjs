@@ -14,6 +14,7 @@
   Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
+  --at 320 also checks the final state with larger text outside motion capture.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Up to 24 steps, 8 checks. End with see. Visible CSS targets or radio labels.
   --full checks colors after see unless --motion task.
@@ -332,7 +333,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     }
     await review(checkFinish);
     await review(checkProse);
-    if (width === 320 && !options.task && !options.motion) await reflow(call, run, view, photos);
+    if (width === 320 && !options.motion && (!task || view.task?.completed === task.length))
+      await reflow(call, run, view, photos, pass.index);
     if (options.edges && width === 1440 && !task) {
       clock.step('responsive widths');
       view.edges = [];

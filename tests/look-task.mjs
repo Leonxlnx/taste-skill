@@ -176,6 +176,34 @@ try {
     }
     assert(!crop.stdout.includes('private-subject'));
     console.log('ok - outgoing picture snap, stable exit crop, intentional pan and uncropped phone view');
+    // At rest every size fits. A price switch appears only after choosing
+    // a seat. The second flow in the same run wraps that switch instead.
+    fs.writeFileSync(path.join(root, 'seats.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}output{width:13rem}output:not([hidden]){display:block}
+        output.wrap{max-width:100%}button{padding:10px}</style>
+      <button id="fixed">Select</button><button id="wrap">Select and wrap</button>
+      <output hidden>Regular or reduced</output>
+      <script>
+        document.addEventListener('click',e=>{
+          const label=document.querySelector('output');
+          label.className=e.target.id;
+          label.hidden=false;
+        });
+      </script>`);
+    const seats = await test(['seats.html','--at','320','--json',
+      ...another('fixed', [['tap','#fixed'],['see','output','reduced']]),
+      ...another('wrap', [['tap','#wrap'],['see','output','reduced']])
+    ],0);
+    const final = JSON.parse(seats.stdout).views[0];
+    assert.deepEqual(final.tasks.map(t => [t.completed,t.reflow.map(c=>c.extra)]), [[2,[0,0,96]],[2,[0,0,0]]]);
+    const resize = final.findings.filter(f => f.code==='reflow');
+    assert.equal(resize.length,1);
+    assert.match(resize[0].where,/^task 1 step 2 /);
+    assert.match(resize[0].what,/task-1-reflow-32\.jpg/);
+    assert(fs.statSync(path.join(root,'.taste-skill','look','task-1-reflow-32.jpg')).size>500);
+    assert(!seats.stdout.includes('Regular or reduced'));
+    console.log('ok - larger text on the final task state, isolated from other flows and their captures');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +

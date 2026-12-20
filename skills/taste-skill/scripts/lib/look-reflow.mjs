@@ -64,7 +64,7 @@ function largeType(){
   return {root,extra,across,clipped,split};
 }
 
-export async function reflow(call,run,view,photos){
+export async function reflow(call,run,view,photos,index){
   const checks=[];
   const set=standard=>call('Page.setFontSizes',{fontSizes:{standard,fixed:Math.round(13*standard/16)}});
   let changed=false;
@@ -85,7 +85,7 @@ export async function reflow(call,run,view,photos){
       const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
       const spot=(overflow&&sample.across)||sample.clipped||sample.split;
       if(!spot&&!overflow)continue;
-      const name='reflow-'+standard;
+      const name=(index?'task-'+index+'-':'')+'reflow-'+standard;
       const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
       const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:true,clip});
       photos[name]=Buffer.from(data,'base64');
@@ -94,13 +94,16 @@ export async function reflow(call,run,view,photos){
   }finally{
     if(changed)await set(16);
   }
-  view.reflow=checks;
+  // A pass with user input has its own tab and captures. Resize only
+  // after its last assertion, never while a gesture or a film is running.
+  (view.task||view).reflow=checks;
   const issue=checks.find(c=>c.image);
   if(!issue)return;
   const wide=issue.extra>Math.max(2,checks[0].extra+2);
   const spot=(wide&&issue.across)||issue.clipped||issue.split;
   const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text may be clipped':'a number wraps inside the digits';
   view.counts.reflow=checks.filter(c=>c.image).length;
-  view.findings.push({level:'review',code:'reflow',where:spot?.where||'page',
+  const where=(view.task?'step '+view.task.completed+' ':'')+(spot?.where||'page');
+  view.findings.push({level:'review',code:'reflow',where,
     what:'With '+issue.standard+'px default type, '+why+'. Open '+issue.image+'. Wrap the group before shrinking text.'});
 }
