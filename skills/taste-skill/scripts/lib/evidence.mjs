@@ -1,0 +1,195 @@
+// Extend a story when the brief supplies material for another decision.
+// Only fixed library text leaves this file. Never copy words from the query.
+import './help.mjs';
+import { hash } from './style-random.mjs';
+import { redirect, extend } from './continuation.mjs';
+import { arrange, reading } from './journey.mjs';
+
+function series(s,seed,drawn){
+  if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
+  if(/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)&&
+    / (?:dates?|book(?:ing\w*)?|seats?|tickets?|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
+    return arrange('class',[
+      'Show what a participant makes. Follow the chosen class into the calendar.',
+      ['123456','312456','451236'],'12 45',
+      'open|Class|Name the activity, place and next date if known.',
+      'wide|Outcome|Let the finished piece show what people learn.',
+      'detail|Technique|Look closely at one step that changes the result.',
+      'shelf|Lessons|Compare actual classes by outcome, level and price.',
+      'spread|Session|Follow a participant through the session.',
+      'detail|Materials|Bring tools or ingredients close to the work. Mark what is supplied.',
+      'work|Places|Keep the selected class when changing dates or party size.',
+      'finish|Join|Review date, head count, price and location. State what comes next.'
+    ],seed,drawn);
+  }
+  if(/ (?:festivals?|musikfestival\w*|konferenz\w*|conferences?|concerts?|gigs?) /.test(s)&&
+    / (?:line ?up|stages?|tracks?|running order|timetable|acts|talks|parallel|spielplan|bühnen?|zeitplan|vorträge) /.test(s)){
+    return arrange('lineup',[
+      'Follow a name on the bill into the visitor’s own day.',
+      ['123456','312456','451236'],'12 45',
+      'open|Event|Name the event. Give place, dates and direct access to times.',
+      'wide|Bill|Bring one performer or speaker forward from the lineup.',
+      'detail|Set|Let a real extract or a specific topic show why to attend.',
+      'rows|Timetable|Align start and end times. Make overlaps visible without a click.',
+      'spread|Venue|Locate the stages or rooms. Keep their names consistent.',
+      'detail|Crossing|Follow the change between two slots, including any known gap.',
+      'work|Choices|Fit the selected sessions into a day. Keep alternatives in reach.',
+      'finish|Day|Keep dates and places with the plan. Let people take it along.'
+    ],seed,drawn);
+  }
+}
+
+export function develop(kind,summary,seed,drawn,draft,views){
+  if(kind==='dashboard')return;
+  const s=' '+summary.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
+  const path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn);
+  const {key,steps}=path||{steps:redirect(kind,s,draft)};
+  const find=name=>steps.find(step=>step.label===name);
+  const change=(name,proof,part)=>{
+    const step=find(name);
+    if(step)Object.assign(step,{proof,...(part&&{part})});
+  };
+  // Insert after a complete idea. Never split the two sides of a comparison.
+  function add(after,part,label,proof){
+    const at=find(after);
+    if(!at||steps.length>=11||find(label))return;
+    let i=steps.indexOf(at);
+    while(steps[i]?.bond)i++;
+    if(i<steps.length-1)steps.splice(i+1,0,{part,label,proof});
+  }
+  const flip=k=>hash('evidence/'+k+'/'+seed)%2;
+  const multiple=/ (?:two|three|four|five|several|multiple|zwei|drei|vier|mehrere|verschiedene|[2-9]) /.test(s);
+  const choice=/ (?:compare|comparison|alternatives?|before and after|versus|vs|different|vergleichen|vergleich\w*|vorher|unterscheid\w*) /.test(s);
+  switch(key){
+  case 'room':
+    if(multiple&&/ (?:rooms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
+      change('Room','Enter one room at a human scale. Keep capacity and amenities close.');
+      change('Difference','Compare rooms from a common angle or with a measured plan.');
+      if(flip('room'))add('Stay','shelf','Find a room','Connect a party size to rooms that fit. Open each real option from here.');
+      else add('Difference','work','Capacity','Match beds to guests. Show which rooms fit this party.');
+    }
+    if(/ (?:breakfast|brunch|frühstück\w*) /.test(s))
+      add('Outside','wide','Morning','Come back to the breakfast table. Use the actual offering and hours.');
+    if(/ (?:hiking|walks?|paths?|trails?|ferry|walking|fähre\w*|wander\w*|wege?) /.test(s))
+      add('Outside','wide','Outing','Trace one real outing from the door. Use only supplied distances or directions.');
+    if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
+      change('Dates','Price the stay from dates, nights and guests. Never imply live availability.');
+      change('Arrival','Prepare an editable enquiry for the selected stay. Keep contact details close.');
+    }
+    break;
+  case 'edition':
+    if(/ (?:prints?|printed|ink|paper|stock|druck\w*|papier\w*|farben?) /.test(s))
+      add('Binding','wide','Impression','Show the print at reading distance, then resolve one color or texture at actual size.');
+    if(/ (?:samples?|preview|contents|browse|lesen|leseprobe\w*|inhalt\w*) /.test(s))
+      add('Page','shelf','Preview','Let a reader enter a sample by sight and return to the same position.');
+    break;
+  case 'taste':
+    if(!/ (?:sources?|origin\w*|farms?|groves?|producers?|grow\w*|harvest\w*|mills?|roasters?|vineyards?|ingredients?|zutaten|herkunft|anbau|ernte\w*|hof|mühle\w*|röst\w*) /.test(s)){
+      change('Source','Start with the intact pack. Compare its distinguishing marks. Skip unsupported origins.');
+      change('Method','Zoom in on one real label. Explain only a difference that changes what to buy.');
+    }
+    if(choice||multiple&&/ (?:bottles|flavours?|flavors?|choices|oils|sorten|flaschen|weine|öle) /.test(s)){
+      change('Flavour','Keep the stated taste next to a use. Skip invented scores.');
+      if(flip('taste'))add('Method','shelf','Match','Find the product that fits a dish or preference using verified differences.');
+      else add('Flavour','pair','Side by side','Let someone compare two choices at the same scale before picking a pack.');
+    }
+    if(/ (?:quantit\w*|sizes|packs|bottles|cases|menge\w*|größen|flaschen|packungen) /.test(s)){
+      change('Pack','Change quantities. Show the resulting order and cost together.');
+      add('Pack','wide','Amount','Show what fits in the order at a glance. Use real units and quantities.');
+    }
+    break;
+  case 'programme':
+    if(/ (?:seats?|seating|sitz\w*|plätze\w*) /.test(s))
+      add('Access','work','Seat','Locate available seats. Pair any seat plan with a list.');
+    if(/ (?:days|tonight|tomorrow|weekend|tage\w*|heute|morgen|wochenende) /.test(s))
+      add('Moment','shelf','Another showing','Give the other titles a different scale. Retain the day when changing title.');
+    break;
+  case 'journey':
+    if(/ (?:departures|dates|termine|abfahrten) /.test(s)&&(choice||multiple)){
+      change('Options','Group the actual departures by route. Keep duration and cost in view.');
+      add('Terrain','work','Departure choice','Check which departures fit the party. Keep the route when changing the date.');
+    }else if(choice||multiple&&/ (?:routes|hikes|trips|walks|tours|wege|touren) /.test(s)){
+      if(flip('route'))add('Terrain','wide','Route comparison','Put both trips on one diagram. Use the same scale. Name the tradeoff.');
+      else add('Terrain','pair','Commitment','Compare the hardest moments side by side. Show where they come in the day.');
+    }
+    if(/ (?:guides|leaders?|führerin|reiseleiter\w*) /.test(s))
+      add('Preparation','spread','Guide','Pair the named guide with the route they actually lead.');
+    if(/ (?:meeting|train|ferry|transport|arrival|anreise\w*|treffpunkt\w*) /.test(s))
+      add('Places','edge','Getting there','Trace a verified connection to the meeting point for that departure.');
+    break;
+  case 'slot':
+    if(/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|werkstatt) /.test(s)){
+      change('People','Show the tools or the person at work. Credit only known people.');
+      change('Beforehand','Group drop-off steps with what is included and what is quoted separately.');
+      add('Work','work','Triage','Match a reported problem to a service. Leave uncertain work for inspection.');
+    }else if(/ (?:portraits?|porträts?|barbers|team|artists|friseure) /.test(s)){
+      change('People','Match a specific technique to the hands doing the work.');
+      add('People','shelf','Practitioner','Connect the service to real work or an available practitioner.');
+    }
+    break;
+  case 'table':
+    if(/ (?:pick ?up|take ?away|collection|to go|abhol\w*|mitnehmen) /.test(s)){
+      path.turn='Follow the order from the counter to collection.';
+      change('Room','Show the collection point. Keep the route to it clear.');
+      change('Service','Use actual collection windows and cutoffs. Keep the chosen time in view.','detail');
+      change('Plan','Change quantities. Keep the running order, total and time together.');
+      change('Visit','Return to the collection point with the chosen order and time.');
+      add('Kitchen','pair','Pairing','Build a real selection from the menu. Show its combined price.');
+    }
+    if(/ (?:breakfast|brunch|lunch|dinner|seasonal|frühstück\w*|mittag\w*|abendessen) /.test(s))
+      add('Service','wide','Table','Assemble one meal from the menu. Change from a close view to the whole setting.');
+    break;
+  case 'exchange':
+    if(/ (?:formats?|markdown|csv|pdf|documents?|articles?|dokument\w*|artikel\w*) /.test(s)){
+      if(flip('document'))add('Use','pair','Fidelity','Align source and rendered result. Show a difference without another editor.');
+      else add('Use','wide','Trace','Follow a heading, field or link from source to output and back. Keep the source position.');
+    }
+    if(/ (?:events?|webhooks?|callbacks?|ereignisse) /.test(s))
+      add('Trial','rows','Delivery','Follow a single event through the recorded delivery attempts. Show the final status.');
+    break;
+  case 'lookup':
+    if(/ (?:copy|share|cite|teilen|kopier\w*|zitier\w*) /.test(s))
+      add('Passage','spread','Citation','Use the answer in a real destination. Carry the exact address into the citation.');
+    break;
+  case 'class':
+    if(/ (?:ingredients?|diet\w*|vegetarian|allerg\w*|zutaten|vegan\w*|vegetar\w*) /.test(s)){
+      change('Materials','Trace one technique through the tools participants handle.');
+      add('Lessons','rows','Ingredients','Check ingredients by course. Mark unknowns. Never infer safety.');
+    }
+    break;
+  case 'lineup':
+    if(/ (?:save|personal|planner|clash\w*|speicher\w*|persönlich\w*|merkliste) /.test(s)){
+      change('Choices','Build an editable schedule. Keep the full timetable within reach.');
+      add('Choices','pair','Conflict','Put overlapping sets on the same time axis. Keep the rejected alternative available.');
+    }
+    break;
+  default:
+    if(kind==='portfolio'&&find('First project')){
+      if(/ (?:plans?|sections?|layouts?|grundrisse?|schnitte?) /.test(s)){
+        add('Decision','pair','Plan','Compare verified plans on one axis. Follow a point from the plan to the built view.');
+      }else if(choice){
+        add('Decision','pair','Proof','Compare one intervention from the same viewpoint. Mark reconstructions.');
+      }
+      if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
+        add('Second project','wide','Distance','Take a visitor past a real decision point. Check the sign at reading distance.');
+    }else if(kind==='portfolio'&&find('Playback')){
+      if(/ (?:audio|sound|mixes|scores?|music|klang\w*|ton\w*|musik\w*) /.test(s))
+        add('Moment','wide','Listening','Locate the change on the real recording. Let listeners replay a short passage.');
+    }else if(kind==='product'&&find('Fit')){
+      if(/ (?:configur\w*|customi[sz]\w*|anpassen|konfig\w*) /.test(s)){
+        change('Fit','Show how the selected object fits its intended setting. Use real dimensions.','pair');
+        add('Context','work','Build','Test a combination. Keep dependent options and their costs in sync.');
+      }
+      if(/ (?:measurements?|lengths?|dimensions?|scale|maße|maßstab|länge\w*) /.test(s))
+        add('Construction','wide','Scale','Compare alternatives against a shared, measured reference. Keep the units.');
+    }else if(kind==='site'&&find('Observation')){
+      if(/ (?:notebook\w*|notes|fieldwork|observations|records|notiz\w*|protokoll\w*) /.test(s))
+        add('Context','spread','Notebook','Open a source entry at the detail on view. Keep the way back to that spot.');
+    }else if(kind==='site'&&find('Practice')){
+      if(/ (?:projects?|assignment\w*|coursework|portfolio|projekt\w*|aufgabe\w*) /.test(s))
+        add('Variation','wide','Project','Use that move in a complete task. Show what a finished attempt looks like.');
+    }
+  }
+  extend(kind,s,seed,steps,add,views);
+  return path||{steps};
+}

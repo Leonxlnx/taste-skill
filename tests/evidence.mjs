@@ -1,0 +1,82 @@
+// Check what a reader can reach after the opening, including when a camera,
+// chapter and independent choice compete for the same space.
+import assert from 'node:assert/strict';
+import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { patterns,pageFiles } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
+
+const cases=[
+  ['place','Guest house with three suites and breakfast. Book a stay near walking trails.','Stay','Morning Outing',11],
+  ['place','Gästehaus am See, drei Suiten, Frühstück im Garten, Fähre und Anreise, zweimal übernachten und anfragen','Stay','Morning Outing',11],
+  ['place','Guided mountain hikes with a night at a hotel. Compare routes and book a tour.','Trip','Terrain',9],
+  ['place','A guided walking day and a longer option. Compare departures, review a reservation.','Trip','Options',9],
+  ['place','Barber studio with portraits of the team. Book your haircut.','Service','Practitioner Time',9],
+  ['site','Book a service at a bicycle repair workshop with an estimate','Service','Triage Beforehand',9],
+  ['place','Repair café, bring a clock and book a workbench','Service','Triage',9],
+  ['site','Book two pottery classes by date','Class','Technique Places',8],
+  ['place','Städtische Kochschule. Kochkurse, Zutaten, Termine und Plätze wählen.','Class','Materials Ingredients Places',9],
+  ['site','A conference with parallel talks at two stages. Save a personal timetable.','Event','Timetable Conflict',9],
+  ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
+  ['product','Illustrated book of ocean photographs printed in two inks. Read a sample and choose an edition.','Edition','Preview Impression',10],
+  ['product','Compare coffee sizes, choose roast and quantity','Offer','Amount',10],
+  ['product','Monthly coffee subscription with delivery dates','Offer','Delivery',9],
+  ['place','Local bakery with pickup orders and service hours','House','Pairing',9],
+  ['software','Request conversion API. Documents, Markdown, response formats and prices','Result','Trial Usage',9],
+  ['software','Search city records. Copy a citation to share.','Question','Citation',9]
+];
+const options=(kind,summary,seed)=>({
+  summary:summary+' PrivateWord495',seed,media:kind==='software'?'ui':'photo',
+  ...(kind!=='software'&&{views:6,scene:'auto'})
+});
+const get=(kind,summary,seed,patch={})=>plan(kind,kind==='software'?'instrument':'horizon',{...options(kind,summary,seed),...patch});
+const signatures=new Map();
+for(const [kind,summary,start,expected,min] of cases){
+  const paths=new Set();
+  for(let seed=0;seed<32;seed++){
+    const book=get(kind,summary,seed),{steps}=book;
+    const names=steps.map(s=>s.label);
+    assert.deepEqual(book,get(kind,summary,seed));
+    assert.equal(names[0],start,summary);
+    assert(steps.length>=min&&steps.length<=11,summary+' '+names);
+    assert.equal(new Set(names).size,names.length);
+    assert.equal(new Set(steps.map(s=>s.proof)).size,names.length);
+    for(const key of expected.split(' '))assert(names.includes(key),key+' '+summary);
+    assert.equal(steps.at(-1).part,'finish');
+    if(names.includes('Delivery'))assert.equal(steps[names.indexOf('Delivery')].part,'work');
+    for(const [i,step] of steps.entries()){
+      if(i)assert.equal(patterns[step.pattern][0],step.part);
+      if(step.linked)assert(!['rows','work','shelf','finish'].includes(step.part));
+      if(book.scene&&i===book.target)assert(!step.linked);
+    }
+    const files=pageFiles(book,patterns);
+    assert(!JSON.stringify({book,files}).includes('PrivateWord495'));
+    paths.add(names.join('/'));
+  }
+  assert(paths.size>=3,summary);
+  signatures.set(summary,paths.size);
+}
+for(const [kind,summary,avoid] of [
+  ['site','Online job listings for pottery schools and classes by date','Class'],
+  ['place','Wedding venue hire, film festival photography','Bill'],
+  ['place','Repair café. Visit a clockmaker.','House'],
+  ['product','Coffee grinders with steel burrs and a spare cup','Offer'],
+  ['portfolio','School photographs and class portraits. Book a shoot.','Class'],
+  ['site','Live jazz today, not a conference with several tracks','Event'],
+  ['site','City listings, no cooking classes or public workshops','Class']
+])assert.notEqual(get(kind,summary,31).steps[0].label,avoid,summary);
+
+for(const [kind,task,summary,after] of [
+  ['software','before-after','Convert a file and export a PDF.','File'],
+  ['portfolio','built','Built architecture projects, compare plans and enquire about commissions','Plan'],
+  ['product','fit','Desk object with adjustable lengths and multiple finishes','Scale'],
+  ['site','learning','Photography course with a sample assignment and a weekly practice session','Project'],
+  ['place','local','Opening times and admission at the swimming baths','Day']
+]){
+  const names=get(kind,summary,0,{task}).steps.map(p=>p.label);
+  assert(names.includes(after),names.join(' / '));
+}
+assert.deepEqual(get('place','Booking a hotel. No breakfast or walking trails.',92),
+  get('place','Booking a hotel.',92));
+const work=plan('dashboard','proof',{summary:'Book a guesthouse with three rooms and breakfast. Walking trails.',seed:3});
+assert.equal(work.steps.length,4);
+assert(!work.scene&&!work.chapter);
+console.log('ok -',signatures.size*32,'seeded story expansions, task constraints, adjacent subjects and controls');

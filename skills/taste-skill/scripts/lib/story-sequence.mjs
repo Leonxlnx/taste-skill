@@ -20,7 +20,7 @@ export const patterns = {
   specimen:['detail','Line up detail and caption.','..WWW./..CCC.','WWW./CCC.'],
   footnote:['detail','Change scale.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
   centerfold:['detail','Keep the fact below.','.WWWW./.CCCC.','W/C'],
-  marginNote:['aside','Keep the answer close.','.TTTT./.CCCC.','T/C'],
+  marginNote:['aside','Anchor the note to the work.','WWWW../..CCCC','W/C'],
   aside:['aside','Show a small example.','WW.CCC','CCC/.WW'],
   contrast:['aside','Show the effect.','WWWCCC','WWWW/.CCC'],
   voice:['aside','Show the cause.','..WWWW/.CC...','C/W'],

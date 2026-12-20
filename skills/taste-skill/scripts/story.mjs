@@ -31,7 +31,7 @@ import { writeNew } from './lib/files.mjs';
 import { index } from './lib/style-catalogue.mjs';
 import { reserve } from './lib/style-folders.mjs';
 import { directions, intent } from './direct.mjs';
-import { reading } from './lib/journey.mjs';
+import { develop } from './lib/evidence.mjs';
 import { route } from './lib/story-routes.mjs';
 import { assemble } from './lib/assembly.mjs';
 import { composition, patterns } from './lib/story-sequence.mjs';
@@ -80,7 +80,7 @@ export function plan(kind,id,options={}) {
     return {part,label,proof};
   }):parts;
   const summary=intent(options.summary??'');
-  const path=!own&&reading(kind,summary,seed,options.drawn);
+  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views);
   const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));

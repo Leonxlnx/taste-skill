@@ -67,8 +67,8 @@ function pair(book,options){
     for(let n=2;n<=3&&i+n<steps.length;n++){
       if(!requested&&options.left<n)continue;
       const group=steps.slice(i,i+n);
-      if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish'].includes(s.part)))continue;
-      const score=(group[0].bond?2:0)+(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
+      if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish','shelf'].includes(s.part)))continue;
+      const score=(group[0].bond?2:0)+(requested?(n-2)*.5:0)+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
       runs.push({group,score});
     }
   }
@@ -116,7 +116,8 @@ function pair(book,options){
   if(mode==='passage')run=runs.find(r=>r.group.length===2&&
     r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
   if(mode==='arc')run=runs.find(r=>r.group[0].label==='Highlight'&&r.group[1].label==='Moment')??run;
-  if(pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
+  const brief=!requested&&steps.length<10&&mode!=='drawer'&&mode!=='arc';
+  if(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};

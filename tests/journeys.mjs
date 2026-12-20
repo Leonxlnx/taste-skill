@@ -1,6 +1,7 @@
 // English and German inputs in their trade. Keep the buyer's decision
 // independent of the chosen visual direction.
 import assert from 'node:assert/strict';
+import './evidence.mjs';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -60,6 +61,7 @@ const other=[
   ["place","Hotel conference rooms for hire"],
   ["place","Barbering lessons and training"],
   ["site","Restaurant reviews magazine"],
+  ["place","Hotel review of a guesthouse with room booking"],
   ["site","Bakery directory and listing reviews"],
   ["place","Camping and hiking equipment retail"],
   ["place","A hotel lounge with a view"],
@@ -94,11 +96,16 @@ for(const [kind,summary,key,id] of examples){
     const options={summary,seed,...(kind==='software'?{media:'ui'}:{pool:5,media:'photo',scene:'auto'})};
     const book=plan(kind,id,options),steps=book.steps;
     assert.deepEqual(book,plan(kind,id,options));
-    assert.equal(steps.length,8);
+    // The core path must survive each brief-specific addition in order.
+    const base=reading(kind,summary,seed).steps.map(s=>s.label);
+    const kept=steps.map(s=>s.label).filter(label=>base.includes(label));
+    assert.equal(base.length,8);
+    assert.deepEqual(kept,base,summary);
+    assert(steps.length>=8&&steps.length<=11);
     assert.equal(steps.at(-1).label,endings[key],summary);
     assert.equal(steps.at(-1).part,'finish');
     assert.equal(steps[0].part,'open');
-    assert.equal(new Set(steps.map(s=>s.label)).size,8);
+    assert.equal(new Set(steps.map(s=>s.label)).size,steps.length);
     for(const s of steps.slice(1))assert.equal(patterns[s.pattern][0],s.part);
     assert(book.chapter,summary+' at '+seed);
     if(book.scene)assert(!steps[book.target].linked);
@@ -111,7 +118,7 @@ for(const [kind,summary,key,id] of examples){
     const {text}=pageFiles(book,patterns);
     assert(!text.includes(summary));
     if(!variants.has(key))variants.set(key,new Set());
-    variants.get(key).add(steps.map(s=>s.label).join('/'));
+    variants.get(key).add(kept.join('/'));
   }
 }
 assert.equal(variants.size,9);

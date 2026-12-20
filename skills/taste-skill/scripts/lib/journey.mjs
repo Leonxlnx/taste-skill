@@ -13,7 +13,7 @@ export function subject(kind,text){
       / (records?|documents?|archives?|articles?|pdfs?|help pages?|knowledge base|manuals?|dokument\w*|artikel\w*|archiv\w*|handbücher) /.test(s))return 'lookup';
     return;
   }
-  if(['product','site'].includes(kind)&&/ (photo ?books?|picture books?|printed zines?|photo ?albums?|fotobücher|fotobuch|fotoalben|bildband|bildbände) /.test(s)&&
+  if(['product','site'].includes(kind)&&/ (photo ?books?|books? of (?:\w+ ){0,2}photographs|picture books?|printed zines?|photo ?albums?|fotobücher|fotobuch|fotoalben|bildband|bildbände) /.test(s)&&
     / (buy\w*|order\w*|sell\w*|shop|checkout|copies|editions?|spreads?|binding|clothbound|bestell\w*|kauf\w*|verkauf\w*|ausgabe\w*|doppelseiten?) /.test(s)&&
     !/ (print shop|design service|printing service|custom|personalised|personalized|templates?|erstellen|gestalten|personalisier\w*) /.test(s))return 'edition';
   if(kind==='product'){
@@ -22,16 +22,17 @@ export function subject(kind,text){
     return;
   }
   if(!['place','site'].includes(kind))return;
-  if(/ (software|directory|platform|job listings|lessons?|magazines?|blog|reviews?|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
+  if(/ (software|directory|platform|job listings|lessons?|magazines?|blog|reviews|review (?:of|site|column)|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
   if(/ (cinemas?|movie theat\w*|playhouse|concert hall|film screenings?|film festivals?|kinos?|kino\w*programm|filmfest\w*|aufführungen?) /.test(s)||
-    / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm) /.test(s))return 'programme';
-  if(/ (hikes?|hiking|walking holidays?|trek(?:s|king)?|guided (walks?|tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&
+    / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|passes|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm) /.test(s))return 'programme';
+  const stay=/ (?:book (?:a |the )?(?:stay|rooms?)|nightly|overnight stay|zimmer buchen|übernachten) /.test(s);
+  if(!stay&&/ (hikes?|hiking|walking (?:holidays?|days?|trips?|tours?)|guided (?:\w+ )?walks?|trek(?:s|king)?|guided (tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&
     / (guided|book\w*|itinerar\w*|compare|choose|reserve|reservations?|departures?|dates?|trips?|tour\w*|groups?|join|days?|geführte\w*|termin\w*|tage\w*|buchen|reservieren|gruppen\w*) /.test(s))return 'journey';
-  if(/ (hotel\w*|guesthouse\w*|lodge|rooms?|cottages?|cabins?|hostels?|apartments?|gasthof|pension|ferien\w*|zimmer\w*) /.test(s)&&
+  if(/ (hotel\w*|guest ?houses?|gästehaus|lodge|rooms?|suite[sn]?|cottages?|cabins?|hostels?|apartments?|gasthof|pension|ferien\w*|zimmer\w*) /.test(s)&&
     / (overnight|stay\w*|book\w*|reserve|reservations?|buchen|accommodation|availability|sleep\w*|nights?|nightly|check in|übernacht\w*|nacht|nächte|verfügbarkeit|aufenthalt) /.test(s))return 'room';
-  if(/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
-  if(/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair shops?|massages?|friseur\w*|werkstatt|beratung) /.test(s)&&
+  if(/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|massages?|friseur\w*|reparaturcaf[ée]\w*|werkstatt|beratung) /.test(s)&&
     / (appointments?|book\w*|reserve|visit|slots?|consultation|termin\w*|buchen|reservieren) /.test(s))return 'slot';
+  if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
 }
 
 // Keep dependencies intact. Vary where people enter a choice, its story
@@ -40,50 +41,50 @@ const paths={
   edition:[
     'Connect two spreads. Return to the book in the shop.',
     ['123456','312456','451236'], '12',
-    'open|Edition|Show the publication. Name the maker and give the price per copy.',
+    'open|Edition|Show book, maker and price per copy.',
     'wide|Spread|Keep the subject clear of the fold.',
     'detail|Page|Carry a detail onto the next page.',
-    'aside|Project|Locate the work. Credit the people who made it.',
-    'spread|Object|Show the closed book at scale. Keep size and page count together.',
-    'pair|Binding|Come close to the material. Distinguish the editions if they differ.',
+    'spread|Project|Locate and credit the work.',
+    'spread|Object|Show the book at scale with size and page count.',
+    'pair|Binding|Examine the material. Compare editions.',
     'work|Copies|Keep cover, quantity and delivery in the running total.',
-    'finish|Order|Show the selected edition and full cost. Keep a way to edit.'
+    'finish|Order|Review edition and total. Allow edits.'
   ],
   lookup:[
-    'Follow a question back to a source. Carry the passage and its address to the person who needs it.',
+    'Take a question back to its source. Carry the passage and link.',
     ['123456','312456','451236'], '12',
     'open|Question|Say who can search what. Let people try a known question.',
-    'wide|Record|Choose a source by name. Keep the date or version when available.',
+    'wide|Record|Name the source. Keep any date or version.',
     'detail|Passage|Quote the answer. Link to its source.',
-    'work|Query|Change the question. Distinguish a match from a related result.',
-    'pair|Coverage|Show which material is in scope. Check permissions before sharing.',
-    'aside|Missing|Show what to do when no passage supports the answer.',
+    'work|Query|Edit the question. Separate matches from suggestions.',
+    'pair|Coverage|Show coverage. Check permission to share.',
+    'pair|Missing|Recover from a question without a match.',
     'rows|Usage|Price one team. Show units and limits.',
-    'finish|Workspace|Start with the first source. Explain what happens to the example.'
+    'finish|Workspace|Start with one source. Account for sample data.'
   ],
   taste:[
     'Follow one ingredient from source to table.',
     ['123456','345126','512346'], '12 34',
     'open|Offer|Show the product and unit price. Test headline against label.',
-    'wide|Serving|Show what someone would actually serve.',
-    'pair|Flavour|Describe a familiar taste. Connect the difference to when to use it.',
-    'spread|Source|Find the place or person behind one ingredient.',
+    'wide|Serving|Show a real serving.',
+    'pair|Flavour|Link a familiar taste to a use.',
+    'spread|Source|Trace one ingredient to its source.',
     'detail|Method|Show how it’s made. Support flavour claims.',
     'work|Pack|Compare amounts and prices in the same unit. Update the selection.',
-    'rows|Contents|Keep ingredients, delivery and known limits easy to check.',
-    'finish|Bag|Carry the chosen pack and total into the bag. Show how to change it.'
+    'rows|Contents|Group ingredients, delivery and limits.',
+    'finish|Bag|Carry pack and total into the bag. Allow edits.'
   ],
   programme:[
     'Follow one performance from time to seat.',
     ['123456','234516','452316'], '23 45',
     'open|Bill|Venue, location and dates. Link to times.',
-    'rows|Times|Group selectable times by title and day. Show access and alternatives.',
-    'wide|Highlight|Give one title the screen. Say what makes this showing different.',
-    'detail|Moment|Pick a scene or sound worth going for.',
+    'rows|Times|Group times by title and day. Keep alternatives visible.',
+    'wide|Highlight|Give a title the screen. Distinguish this showing.',
+    'detail|Moment|Show a key scene or sound.',
     'spread|Venue|Walk from the door to the audience view.',
-    'aside|Access|Describe the route and conditions for this showing.',
-    'work|Tickets|Change time, seats or count. Keep running price, fees and end time clear.',
-    'finish|Visit|Keep the selected title, time and location through review or return.'
+    'spread|Access|Map the way to this showing. Keep access notes with it.',
+    'work|Tickets|Edit time, seats or count. Show fees, total and end time.',
+    'finish|Visit|Keep title, time and location through review and return.'
   ],
   journey:[
     'Follow one route. Show the effort and reward.',
@@ -93,7 +94,7 @@ const paths={
     'rows|Options|Align duration, effort and price by route.',
     'spread|Day out|Trace one day from departure to return.',
     'detail|Terrain|Show the hardest part. With local heights try relief.mjs area.json for 2–4 places. Replace competing sticky scenes.',
-    'aside|Preparation|Separate what’s provided from what to bring.',
+    'pair|Preparation|Separate what’s provided from what to bring.',
     'work|Places|Check departure, party and price together.',
     'finish|Departure|Keep trip, date, meeting point and next step together.'
   ],
@@ -117,31 +118,31 @@ const paths={
     'wide|Dish|Describe what the photo can’t show.',
     'detail|Kitchen|Follow an ingredient through one choice the cook makes.',
     'spread|Room|Show where people sit and who serves them.',
-    'aside|Service|Explain when to come or what to ask for.',
+    'detail|Service|Show a real service in progress. Keep timing with it.',
     'work|Plan|Check hours and party size. State the actual walk-in or booking policy.',
     'finish|Visit|Keep the address and time with the next step.'
   ],
   slot:[
-    'Show what the appointment involves. Carry one service through to the visit.',
+    'Follow one service through to the visit.',
     ['123456','412356','341256'], '23 34',
     'open|Service|Say what people can book and where.',
-    'rows|Prices|Compare services by result, duration and price. Identify estimates.',
+    'rows|Prices|Compare result, time and price. Mark estimates.',
     'wide|Example|Pair a request and result with permission.',
-    'detail|Work|Explain one choice that changes the result.',
-    'spread|People|Put the person doing the work next to an example.',
-    'rows|Beforehand|Separate what to bring from what you can decide in person.',
-    'work|Time|Keep service and person through a date change. Show remaining choices.',
-    'finish|Visit|Review time, cost and address. Distinguish a request from confirmation.'
+    'detail|Work|Show a choice that changes the result.',
+    'spread|People|Pair each person with their work.',
+    'rows|Beforehand|Show what to bring and what can wait.',
+    'work|Time|Edit date. Keep service and person. Show open times.',
+    'finish|Visit|Review time, cost and address. State booking status.'
   ],
   exchange:[
-    'Follow one request through to the person who uses the result. Show the cost.',
+    'Show who uses the result of one request and what it costs.',
     ['132456','213456','451326'], '13',
-    'open|Result|Name the job and who uses the result. Give a way to try it.',
-    'pair|Example|Pair request and excerpt. Make setup and full source expandable.',
+    'open|Result|Name the job and user. Offer a trial.',
+    'pair|Example|Trace one field through the request. Keep code in the trial.',
     'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',
-    'wide|Use|Show the result in use. Change one input and update both views.',
-    'detail|Exception|Find a missing value in the same example. Fix it in place.',
-    'aside|Integration|Keep setup by the request. Verify access and syntax.',
+    'wide|Use|Render the output. Update it when the input changes.',
+    'detail|Exception|Keep a partial result beside its recovery.',
+    'spread|Integration|Show one real handoff. Keep setup with the trial.',
     'rows|Usage|Align controls and tiers. Put limits and extras by cost.',
     'finish|Start|Keep the selected result.'
   ]
@@ -149,8 +150,11 @@ const paths={
 
 export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
-  if(!key)return;
-  const [turn,orders,pairs,opening,...body]=paths[key];
+  if(key)return arrange(key,paths[key],seed,drawn);
+}
+
+export function arrange(key,lines,seed,drawn){
+  const [turn,orders,pairs,opening,...body]=lines;
   const rest=orders.filter(order=>!drawn?.has(key+'/'+order));
   const options=rest.length?rest:orders;
   const order=options[hash(key+'/'+seed)%options.length];
@@ -170,5 +174,5 @@ export function reading(kind,summary,seed,drawn){
     'Offer the example in its selected format. Let the control name it. Omit the heading.',
     'Show where the result will appear. Preserve the selection.'
   ][orders.indexOf(order)];
-  return {steps,turn};
+  return {steps,turn,key};
 }

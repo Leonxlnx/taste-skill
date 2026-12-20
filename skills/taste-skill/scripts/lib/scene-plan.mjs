@@ -73,7 +73,7 @@ export function sceneStep(kind,steps,options){
   const protect=i=>(steps[i].bond||0)+(steps[i-1]?.bond||0);
   const connect=options.chapter!=='off'&&!options.notes;
   if(connect)possible.sort((a,b)=>protect(a)-protect(b));
-  const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','finish'].includes(steps[i].part);
+  const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','shelf','finish'].includes(steps[i].part);
   const target=(connect?
     possible.find(at=>steps.some((_,i)=>free(i,at)&&free(i+1,at))):undefined)??possible[0];
   if(target!==undefined){

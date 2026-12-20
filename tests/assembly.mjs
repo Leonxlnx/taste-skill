@@ -16,6 +16,7 @@ import {unpack} from './stored-zip.mjs';
 const pages=[
   ['place','threshold','small hotel stay with room reservations'],
   ['place','horizon','cinema showtimes and tickets'],
+  ['place','horizon','Guesthouse with three rooms, hiking trails and breakfast. Book a stay.'],
   ['place','horizon','guided hiking trips on foot'],
   ['product','horizon','olive oil for the table'],
   ['portfolio','horizon','painting and drawing'],

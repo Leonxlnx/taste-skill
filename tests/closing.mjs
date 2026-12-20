@@ -20,9 +20,9 @@ for(const [summary,expected] of [
     if(!modes.includes(book.scene))continue;
     assert.equal(expected,book.scene,summary);
     counts[expected]++;
-    assert.equal(book.target,7);
+    assert.equal(book.target,book.steps.length-1);
     assert.deepEqual(book,plan('place','horizon',options));
-    const last=book.steps[7];
+    const last=book.steps.at(-1);
     assert.equal(last.part,'finish');
     assert(!last.linked);
     const files=pageFiles(book,patterns);

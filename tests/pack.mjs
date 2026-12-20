@@ -31,8 +31,9 @@ try {
   const bytes = fs.readFileSync(file), standalone = fs.readFileSync(copyFile);
   // Preserve the original 200 kB budget including all four fonts. Track
   // optional, progressively loaded resources separately in the same archive.
+  let evidence = 0, continuation = 0;
   let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 952300, 'check the total installed download, '+bytes.length+' bytes');
+  assert(bytes.length < 962100, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -89,6 +90,10 @@ try {
         relief += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/look-balance.mjs')
         balance += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/continuation.mjs')
+        continuation += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/evidence.mjs')
+        evidence += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/page-finish.mjs')
         finish += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/mapfold.mjs')
@@ -226,7 +231,11 @@ try {
   assert(mapfold>0 && mapfold<3900,'folding the panorama, '+mapfold+' bytes');
   assert(finish>0 && finish<3000,'footer and page guidance, '+finish+' bytes');
   assert(balance>0 && balance<2000,'column review, '+balance+' bytes');
-  const beforeMapfold=bytes.length-finish-balance-mapfold;
+  assert(evidence>0 && evidence<6000,'story edits from the brief, '+evidence+' bytes');
+  assert(continuation>0 && continuation<3800,'additional questions, '+continuation+' bytes');
+  const beforeEvidence=bytes.length-evidence-continuation;
+  assert(beforeEvidence<952300,'archive before story edits');
+  const beforeMapfold=beforeEvidence-finish-balance-mapfold;
   assert(beforeMapfold<948400,'archive before folding the panorama');
   const beforeHalftone=beforeMapfold-halftone;
   assert(beforeHalftone<948400,'archive before halftone camera');

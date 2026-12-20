@@ -11,7 +11,7 @@ export function assemble(book,patterns,layout={}){
   const surface=layout['surface-template.html'];
   const hasScene=scene&&target>0;
   const group=chapter&&links.length>=2&&links.at(-1)-links[0]===links.length-1&&
-    links.every(i=>!(hasScene&&i===target)&&!['work','rows','finish'].includes(steps[i].part));
+    links.every(i=>!(hasScene&&i===target)&&!['work','rows','shelf','finish'].includes(steps[i].part));
   if(!group&&!hasScene&&!surface)return pageFiles(book,patterns);
   const use={},parts={},markers=i=>'<!-- piece-'+(i+1)+' -->';
   // A chapter can lose a step when the reader edits the running order.
