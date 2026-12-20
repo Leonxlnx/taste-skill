@@ -17,7 +17,7 @@ import { directions } from '../skills/taste-skill/scripts/direct.mjs';
 import { styles } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 import { bundle } from '../skills/taste-skill/scripts/lib/style-export.mjs';
 import { coast } from '../skills/taste-skill/scripts/lib/story-art.mjs';
-import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
+import { composition, pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 import { drivers, motionFiles, moves, poses } from '../skills/taste-skill/scripts/lib/story-shift.mjs';
 
 const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-sequence-'));
@@ -37,6 +37,19 @@ const mapBook=mirror=>{
 };
 
 function catalogue(){
+  // Lists stay available wherever the brief needs them. Avoid dressing
+  // one page as a succession of the same full-width register.
+  let long=0,neighbors=0;
+  for(let seed=0;seed<256;seed++){
+    const parts=['open','rows','wide','detail','shelf','spread','work','work','finish'].map(part=>({part}));
+    const steps=composition(parts,'film',seed);
+    assert.deepEqual(steps,composition(parts,'film',seed));
+    assert.deepEqual(steps.map(s=>s.part),parts.map(p=>p.part));
+    if(steps.slice(1).filter(s=>patterns[s.pattern][2].includes('LLLLLL')).length>1)long++;
+    const rhythm=steps.slice(1).map(s=>[...new Set(patterns[s.pattern][3].replace(/[./]/g,''))].join('').replace(/[WD]+/g,'W').replace(/[TC]/g,'T'));
+    if(rhythm.some((r,i)=>r===rhythm[i-1]))neighbors++;
+  }
+  assert(long<12 && neighbors<32,'adjacent or full-width repeats across 256 plans: '+[long,neighbors]);
   // Same surface, different jobs. A playable postcard and an album have
   // no practice sessions. An unknown subject should not invent a gallery.
   const routes=[
@@ -448,6 +461,40 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       }
       return true;
     }),'a hidden choice must stay hidden until selected');
+    await section.evaluate(()=>{
+      for(const rows of document.querySelectorAll('.ts-flow .records')){
+        rows.innerHTML='<table><thead><tr><th>Ticket</th><th>Day</th><th>Weekend</th></tr></thead>'+
+          '<tbody><tr><th scope="row">Adult</th><td>12 €</td><td>20 €</td></tr>'+
+          '<tr><th scope="row">Under 18</th><td>7 €</td><td>10 €</td></tr></tbody></table>';
+      }
+      for(const action of document.querySelectorAll('.ts-flow .action'))action.innerHTML='<a href="#book">Book this tour</a>';
+    });
+    for(const width of [1440,768,390,320]){
+      await section.resize(width);
+      assert.equal(await section.evaluate(()=>{
+        const area=el=>el.getBoundingClientRect();
+        if(document.documentElement.scrollWidth>innerWidth)return 'flow overflow';
+        for(const table of document.querySelectorAll('.ts-flow .records > table')){
+          const box=table.parentElement,head=box.parentElement.querySelector('.heading');
+          if(box.scrollWidth>box.clientWidth+1)return 'short table scrolls';
+          if(head&&Math.abs(area(head).left-area(table.rows[1].cells[0]).left)>1)return 'detached title';
+          for(const row of table.rows){
+            if(area(row).height<38||getComputedStyle(row.cells[0]).borderBottomWidth!=='0px')return 'crowded rows';
+            if(area(row.cells[1]).left!==area(table.rows[0].cells[1]).left)return 'units';
+          }
+        }
+        for(const link of document.querySelectorAll('.ts-flow .action a'))if(area(link).height<44)return 'short action';
+        return 'ok';
+      }),'ok','prices and booking links at '+width);
+    }
+    await section.resize(320);
+    assert(await section.evaluate(()=>{
+      const box=document.querySelector('.ts-flow .records');
+      box.querySelector('table').style.width='65rem';
+      box.scrollLeft=box.scrollWidth;
+      return box.scrollLeft>100&&document.documentElement.scrollWidth===innerWidth&&
+        box.querySelector('td:last-child').getBoundingClientRect().right<=box.getBoundingClientRect().right+1;
+    }),'an unusually wide comparison stays reachable inside its own space');
     await section.close();
   }
   console.log('ok - all motion previews, ordered steps, edits, photos, trace points, ZIP round trip and nine widths');
