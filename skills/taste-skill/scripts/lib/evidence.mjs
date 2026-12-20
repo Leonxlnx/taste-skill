@@ -81,9 +81,9 @@ export function develop(kind,summary,seed,drawn,draft,views){
       else add('Difference','work','Capacity','Match beds to guests. Show which rooms fit this party.');
     }
     if(/ (?:breakfast|brunch|frühstück\w*) /.test(s))
-      add('Outside','wide','Morning','Come back to the breakfast table. Use verified details. If all you know is inclusion, keep it by the rate.');
+      add('Outside','wide','Morning','Show the real breakfast. If only inclusion is known, keep it by the rate.');
     if(/ (?:hiking|walks?|paths?|trails?|ferry|walking|fähre\w*|wander\w*|wege?) /.test(s))
-      add('Outside','wide','Outing','Trace an outing from the door. Use only known distances and directions.');
+      add('Outside','wide','Outing','Trace a verified outing from the door.');
     if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
       change('Dates','Price the stay from dates, nights and guests. Never imply live availability.');
       change('Arrival','Review room, dates and total. Edit the request here.');
@@ -93,14 +93,14 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:prints?|printed|ink|paper|stock|druck\w*|papier\w*|farben?) /.test(s))
       add('Binding','wide','Impression','Go from reading distance to a texture at actual size.');
     if(/ (?:samples?|preview|contents|browse|lesen|leseprobe\w*|inhalt\w*) /.test(s))
-      add('Page','shelf','Preview','Let a reader enter a sample by sight and return to the same position.');
+      add('Page','shelf','Preview','Open the sample on a chosen page. Keep position.');
     break;
   case 'taste':
     if(prepares.test(s)&&!find('Preparation'))change('Serving','Match the preparation to the choice. Use verified settings.');
     if(/ (?:gift (?:sets?|box(?:es)?|packs?)|geschenk(?:e|set\w*|box\w*)?) /.test(s))
       add('Method','wide','Gift','Open a real set. Show contents and price.');
     if(/ (?:recipes?|rezepte?) /.test(s))
-      add('Flavour','spread','Recipe','Show one step and quantity. Link to the recipe.');
+      add('Flavour','spread','Recipe','Link one measured step to its recipe.');
     if(choice||multiple&&/ (?:bottles|flavours?|flavors?|choices|oils|sorten|flaschen|weine|öle) /.test(s)){
       change('Flavour','Compare stated flavours. Skip quizzes.');
       if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare known prices for equal amounts.');
@@ -110,7 +110,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
       add('Serving','work','Amount','Divide real pack size by the chosen portion. Show full uses and remainder.');
     if(/ (?:shipping|postage|delivery|versand\w*|lieferkosten) /.test(s))
-      change('Contents','Compare totals across a known delivery threshold. Keep flat rates by the total.');
+      change('Contents','Price both sides of a delivery threshold. Keep flat rates by the total.');
     break;
   case 'programme':
     if(/ (?:workshops?|masterclasses|werkstätten) /.test(s))
@@ -120,7 +120,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:seats?|seating|sitz\w*|plätze\w*) /.test(s))
       add('Access','work','Seat','Locate seats. Give a list beside any plan.');
     if(/ (?:days|tonight|tomorrow|weekend|tage\w*|heute|morgen|wochenende) /.test(s))
-      add('Moment','shelf','Another showing','Show other titles at a new scale. Keep the day selected.');
+      add('Moment','shelf','Another showing','Keep the day. Change scale for other titles.');
     else if(views!==1&&/ (?:screenings|films|double bill|filmen?|vorstellungen|doppelprogramm) /.test(s)&&
       !/ (?:one|single|same|ein\w*) (?:film|title|movie|titel) /.test(s))
       add('Moment','spread','Other title','If the bill allows, cut to another film on a shared gesture or a contrast. Link both.');
@@ -131,7 +131,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Terrain','work','Departure choice','Find departures for this group. Keep route on date change.');
     }else if(choice||multiple&&/ (?:routes|hikes|trips|walks|tours|wege|touren) /.test(s)){
       if(flip('route'))add('Terrain','wide','Route comparison','Put both trips on one diagram. Use the same scale. Name the tradeoff.');
-      else add('Terrain','pair','Commitment','Compare the hardest moments side by side. Show where they come in the day.');
+      else add('Terrain','pair','Commitment','Compare the hardest parts by time of day.');
     }
     if(/ (?:guides|leaders?|führerin|reiseleiter\w*) /.test(s))
       add('Preparation','spread','Guide','Match guides to verified routes.');
@@ -147,8 +147,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
       change('Time','Show the full slot. Recheck the end time on a service change.');
       add('Work','work','Triage','Match symptoms to a service. Leave diagnosis to the shop.');
     }else if(/ (?:portraits?|porträts?|barbers|team|artists|friseure) /.test(s)){
-      change('People','Match a specific technique to the hands doing the work.');
-      add('People','shelf','Practitioner','Connect the service to real work or an available practitioner.');
+      change('People','Show a practitioner using one technique.');
+      add('People','shelf','Practitioner','Link to real work or available people.');
     }
     break;
   case 'table':
@@ -165,9 +165,11 @@ export function develop(kind,summary,seed,drawn,draft,views){
     break;
   case 'exchange':
     if(/ (?:formats?|markdown|csv|pdf|documents?|articles?|dokument\w*|artikel\w*) /.test(s)){
-      if(flip('document'))add('Use','pair','Fidelity','Follow an exact link or value into its new use. Show what survives. Skip code and commentary.');
-      else add('Use','wide','Trace','Trace one heading or link into the result and back to its place.');
+      if(flip('document'))add('Use','pair','Fidelity','Show where the exact value ends up. Skip code.');
+      else add('Use','wide','Trace','Trace a link from result to source.');
     }
+    if(/ (json|markdown|csv) (?:and|or|und|oder) (?!\1 )(?:json|markdown|csv) /.test(s))
+      add('Trial','pair','Formats','Show one task per output format. Sync the trial.');
     if(/ (?:events?|webhooks?|callbacks?|ereignisse) /.test(s))
       add('Trial','rows','Delivery','Show attempts and final status for one real event.');
     break;
@@ -206,6 +208,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
       if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
         add('Second project','wide','Distance','Take a visitor past a real decision point. Check the sign at reading distance.');
     }else if(kind==='portfolio'&&find('Playback')){
+      if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
+        add('Contribution','shelf','Films','Match or contrast frames. Link each to its moment in the film.');
       if(/ (?:audio|sound|mixes|scores?|music|klang\w*|ton\w*|musik\w*) /.test(s))
         add('Moment','wide','Listening','Locate the change on the real recording. Let listeners replay a short passage.');
     }else if(kind==='product'&&find('Fit')){

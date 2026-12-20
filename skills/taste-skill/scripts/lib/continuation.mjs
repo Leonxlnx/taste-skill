@@ -46,15 +46,15 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Evidence/Precision','wide','Scenario','Keep a baseline visible. Recompute the consequence of a single assumption.');
   }else if(kind==='portfolio'){
     if(!known('Shortlist')&&has(/ (?:commissions?|hire|clients?|contact|enquir\w*|licen[cs]\w*|collabor\w*|anfragen?|zusammenarbeit|kontakt) /))
-      offer(last,'work','Reference','Choose work to discuss. Take a title or a time into the enquiry.');
-    if(has(/ (?:film\w*|footage|documentar\w*|cinema|motion|animation|video\w*|schnitt\w*) /))
-      offer('Second work/Second project/New context','spread','Cut','Connect a frame to its sequence. Keep playback optional and show credits.');
+      offer(last,'work','Reference','Take a title or time into the enquiry.');
+    if(has(/ (?:film\w*|(?:kurz|dokumentar)filme|footage|documentar\w*|cinema|motion|animation|video\w*|schnitt\w*) /))
+      offer('Second work/Second project/New context','spread','Cut','Match frame to sequence. Credit the cut. Play on request.');
     if(has(/ (?:kits?|downloads?|sources?|data|research|studies|studien|quellen?|daten) /))
-      offer('Decision/Choice/Revision','wide','Source','Open a source beside the finished work. Make the contribution visible.');
+      offer('Decision/Choice/Revision','wide','Source','Pair source and work to show the contribution.');
     if(has(/ (?:prints?|editions?|printmaking|physical|installations?|locations?|plakate?|ausstellungen?) /))
-      offer('New context/Second project','wide','Installed','Put one work back in its real setting. Show the scale it is meant for.');
+      offer('New context/Second project','wide','Installed','Show real scale in the intended setting.');
     if(views>=5&&!known('Index')&&has(/ (?:series|works|collection|projects?|pieces|arbeiten|projekte|kollektion) /))
-      offer('First project','shelf','Study','Compare related works from the same project. Keep the larger view and its source connected.');
+      offer('First project','shelf','Study','Compare works from one project. Link enlarged views to their source.');
   }else if(kind==='product'){
     if(has(/ (?:licen[cs]\w*|lizenzen?|permissions?|rights) /))
       offer('Use/Selection/Surface','rows','Rights','Compare real uses and permissions. Keep license terms by the choice.');

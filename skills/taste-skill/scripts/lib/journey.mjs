@@ -149,14 +149,14 @@ const paths={
     'finish|Visit|Review time, cost and address. State booking status.'
   ],
   exchange:[
-    'Show who uses the result of one request and what it costs.',
-    ['132456','213456','451326'], '13',
-    'open|Result|Name the job and user. Offer a trial.',
-    'pair|Example|Trace one field through the request. Keep code in the trial.',
-    'work|Trial|Change the input and rerun. Label samples. Show valid and failed states.',
-    'wide|Use|Render the output. Update it when the input changes.',
+    'Show who uses one result and what it costs.',
+    ['132456','213456','513246'], '13',
+    'open|Result|Name the job and user. Link to the trial.',
+    'pair|Example|Locate one field in the source. Keep code in the trial.',
+    'work|Trial|Run a labeled sample. Allow edits and retries.',
+    'wide|Use|Render the output. Update on input changes.',
     'detail|Exception|Keep a partial result beside its recovery.',
-    'spread|Integration|Show one real handoff. Keep setup with the trial.',
+    'spread|Integration|Show the handoff. Keep setup with the trial.',
     'rows|Usage|Align controls and tiers. Put limits and extras by cost.',
     'finish|Start|Keep the selected result.'
   ]
@@ -199,9 +199,9 @@ export function arrange(key,lines,seed,drawn){
     if(i)steps[i].bond=pairs.startsWith(pair)?2:1;
   }
   if(key==='exchange')steps.at(-1).proof=[
-    'Price the chosen volume. Keep the next action by the amount.',
-    'Offer the example in its selected format. Let the control name it. Omit the heading.',
-    'Show where the result will appear. Preserve the selection.'
+    'Place the action by the chosen total.',
+    'Offer the chosen format. Let the control name it.',
+    'Take the selection into the next task.'
   ][orders.indexOf(order)];
   return {steps,turn,key};
 }

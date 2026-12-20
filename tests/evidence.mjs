@@ -38,6 +38,8 @@ const cases=[
   ['product','Compare coffee sizes, choose roast and quantity','Offer','Amount',10],
   ['product','Monthly coffee subscription with delivery dates','Offer','Delivery',9],
   ['place','Local bakery with pickup orders and service hours','House','Pairing',9],
+  ['software','Data API for documents, JSON and Markdown, trial and usage pricing','Result','Trial Formats Usage',10],
+  ['software','Schnittstelle für Artikel, JSON oder CSV, Entwickler','Result','Formats Trial',10],
   ['software','Request conversion API. Documents, Markdown, response formats and prices','Result','Trial Usage',9],
   ['software','Search city records. Copy a citation to share.','Question','Citation',9]
 ];
@@ -98,6 +100,19 @@ for(const [kind,task,summary,after] of [
 ]){
   const names=get(kind,summary,0,{task}).steps.map(p=>p.label);
   assert(names.includes(after),names.join(' / '));
+}
+for(const summary of ['Document API, JSON to CSV','API for developers, JSON or JSON','API for a PDF, outputs Markdown','Document API returns JSON, no CSV'])
+  assert(!get('software',summary,0).steps.some(s=>s.label==='Formats'),summary);
+for(const [summary,list] of [
+  ['Three short documentary films',true],['Drei Dokumentarfilme',true],['A reel of 5 films',true],
+  ['Two films in three countries',false],['A short film in three parts',false],['A reel of three films, no extra imagery',true],['Films from three different directors',false]
+]){
+  for(let seed=0;seed<36;seed++){
+    const {steps}=get('portfolio',summary,seed,{task:'reel',media:'film',views:undefined,scene:undefined});
+    assert.equal(steps.some(s=>s.label==='Films'),list,summary);
+    if(list)assert(!steps.find(s=>s.label==='Films').linked,summary);
+    if(list)assert(steps.some(s=>s.label==='Cut'),summary);
+  }
 }
 for(const seed of [0,5,19,261,741]){
   const repair='Touring bike repair workshop, safety check 30 minutes or service 90 minutes, choose a time';

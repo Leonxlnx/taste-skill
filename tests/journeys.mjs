@@ -103,6 +103,7 @@ for(const [kind,summary,key,id] of examples){
     // The core path must survive each brief-specific addition in order.
     const base=reading(kind,summary,seed).steps.map(s=>s.label);
     const kept=steps.map(s=>s.label).filter(label=>base.includes(label));
+    if(key==='exchange')assert(base.indexOf('Trial')<base.indexOf('Exception'),base.join('/'));
     assert.equal(base.length,8);
     assert.deepEqual(kept,base,summary);
     assert(steps.length>=8&&steps.length<=11);
