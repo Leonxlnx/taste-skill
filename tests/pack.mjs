@@ -43,7 +43,14 @@ try {
   let setPrint = 0, grounds = 0, contexts = 0;
   let evidence = 0, continuation = 0, layoutsEnd = 0;
   let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 1005180, 'check the total installed download, '+bytes.length+' bytes');
+  // Optional checks travel with the ZIP. Keep every earlier ceiling below
+  // and account for both headers as well as payload in each new file.
+  const optional = new Map([
+    ['scripts/lib/look-crop.mjs', 1600]
+  ]);
+  const sizes = new Map();
+  const total = [...optional.values()].reduce((sum, size) => sum + size, 1005180);
+  assert(bytes.length < total && bytes.length < 1024 * 1024, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -64,6 +71,9 @@ try {
       assert.match(filename.slice(prefix.length), /^\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)?$/);
       assert(!entries.has(filename));
       entries.add(filename);
+      const relative = filename.slice(prefix.length + 1);
+      if (prefix === name && optional.has(relative))
+        sizes.set(relative, 76 + 2 * len + bytes.readUInt32LE(pointer + 20));
       if (prefix === name && filename===name+'/scripts/lib/style-offer.mjs')
         shortlist += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       else if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
@@ -287,7 +297,14 @@ try {
   assert(setPrint>0 && setPrint<4100,'timetable artwork, '+setPrint+' bytes');
   assert(grounds>0&&grounds<1650,'color across a page, '+grounds+' bytes');
   assert(contexts>0&&contexts<3200,'subject context, '+contexts+' bytes');
-  const beforeContexts=bytes.length-contexts;
+  let original=bytes.length;
+  for (const [file, limit] of optional) {
+    const size=sizes.get(file);
+    assert(size>0 && size<limit, file+' installed size '+size);
+    original-=size;
+  }
+  assert(original<1005180,'archive before optional checks');
+  const beforeContexts=original-contexts;
   assert(beforeContexts<1001980,'archive before subject context');
   const beforeSetPrint=beforeContexts-grounds-setPrint;
   assert(beforeSetPrint<997880,'archive before timetable artwork');

@@ -136,6 +136,46 @@ try {
       fs.writeFileSync(fixture, JSON.stringify(steps));
       return ['--task', fixture];
     };
+    // The old lead keeps its box during the exit animation. Only its crop
+    // snaps. At phone size the source happens to fit the box exactly.
+    fs.writeFileSync(path.join(root, 'private-subject.svg'),
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><circle cx="150" cy="155" r="95"/></svg>');
+    fs.writeFileSync(path.join(root, 'crop.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>
+        img{display:block;width:300px;height:200px;object-fit:cover;object-position:50% 40%}
+        img[data-current],img.hold{object-position:50% 55%}
+        @media(max-width:600px){img{height:300px}}
+      </style>
+      <button id="swap">Next photo</button><button id="hold">Keep crop</button><button id="pan">Pan</button>
+      <img src="private-subject.svg" alt="" data-current>
+      <script>
+        document.addEventListener('click', e => {
+          const img = document.querySelector('img');
+          img.className = e.target.id;
+          if (e.target.id === 'pan') img.style.transition = 'object-position 250ms';
+          img.getBoundingClientRect();
+          img.removeAttribute('data-current');
+          if (e.target.id !== 'pan') img.setAttribute('aria-hidden', 'true');
+          img.animate([{opacity:1},{opacity:0}], 360).onfinish = () => img.remove();
+        });
+      </script>`);
+    const crop = await test(['crop.html', '--quick', '--json',
+      ...another('lost', [['key','Tab'],['key','Enter'],['see','#swap']]),
+      ...another('held', [['tap','#hold'],['see','#hold']]),
+      ...another('panned', [['tap','#pan'],['see','#pan']])
+    ], 0);
+    for (const v of JSON.parse(crop.stdout).views) {
+      const hints = v.findings.filter(f => f.code === 'crop-jump');
+      assert.equal(hints.length, v.width === 1440 ? 1 : 0);
+      if (hints.length) {
+        assert.equal(hints[0].level, 'review');
+        assert.equal(hints[0].where, 'task 1 step 2');
+        assert.match(hints[0].what, /15px/);
+      }
+    }
+    assert(!crop.stdout.includes('private-subject'));
+    console.log('ok - outgoing picture snap, stable exit crop, intentional pan and uncropped phone view');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +
