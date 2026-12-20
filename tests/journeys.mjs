@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import './evidence.mjs';
 import './entrances.mjs';
+import './art-brief.mjs';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -170,17 +171,19 @@ try{
   assert.deepEqual(custom.steps.map(p=>p.label),['Site','Step','End']);
   const script=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
   for (const [kind,id,summary,label] of [
+    ['site','spectrum','music festival, six acts and two stages','Timetable'],
     ['product','feature','olive oil shop, taste, pick a size','Flavour'],
     ['product','cinema','Two photobook covers, order copies','Spread'],
     ['software','viewport','Search documents and help articles','Passage'],
     ['place','horizon','concert hall tickets and seats','Times'],
     ['software','instrument','API for developers, JSON response','Example']
   ]){
-    const args=[script,kind,summary+', SampleWording912','--media',kind==='software'?'ui':'photo','--from',id,'--seed','813','--story','--json'];
+    const args=[script,kind,summary+', SampleWording912',...(kind==='site'?[]:['--media',kind==='software'?'ui':'photo']),'--from',id,'--seed','813','--story','--json'];
     const r=await runCheck(args,temp,20000);
     assert.equal(r.status,0,r.stderr);
     const json=JSON.parse(r.stdout);
-    const {folder,through}=json.picks[0].story;
+    const {folder,through,motif}=json.picks[0].story;
+    if(kind==='site')assert(motif.startsWith('art/lineup/')&&!json.picks[0].shot);
     assert(through&&printStyles(json).includes(through));
     for(const name of ['sequence.txt','index.html','body.html']){
       const s=readFileSync(join(temp,folder,name),'utf8');

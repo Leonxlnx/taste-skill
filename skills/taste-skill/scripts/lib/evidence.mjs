@@ -2,6 +2,7 @@
 // Only fixed library text leaves this file. Never copy words from the query.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { timetable } from './art-brief.mjs';
 import { redirect, extend } from './continuation.mjs';
 import { arrange, reading } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
@@ -24,8 +25,7 @@ function series(s,seed,drawn){
       'finish|Join|Review date, head count, price and location. State what comes next.'
     ],seed,drawn);
   }
-  if(/ (?:festivals?|musikfestival\w*|konferenz\w*|conferences?|concerts?|gigs?) /.test(s)&&
-    / (?:line ?up|stages?|tracks?|running order|timetable|acts|talks|parallel|spielplan|bühnen?|zeitplan|vorträge) /.test(s)){
+  if(timetable(s)){
     return arrange('lineup',[
       'Follow a name on the bill into the visitor’s own day.',
       ['123456','312456','451236'],'12 45',

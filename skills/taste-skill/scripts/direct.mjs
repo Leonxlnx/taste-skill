@@ -16,6 +16,7 @@
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { hash, ranked } from './lib/style-random.mjs';
+import { timetable } from './lib/art-brief.mjs';
 import { typeTrial } from './lib/style-type.mjs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -570,10 +571,14 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const subject = kind === 'portfolio' ?
     facts.replace(/ by (?:different|other|several) photographers /g, ' photos ')
       .replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
+  const bill = (kind === 'site' || kind === 'place') && timetable(facts);
+  const scheduled = row => bill && (row.id === 'calendar' || row.id === 'live-date');
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
+    if (scheduled(row) && !hits.includes(bill)) hits.push(bill);
+    if (bill && row.id === 'audio' && hits.every(h => h === 'music' || h === 'musik')) hits.length = 0;
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
     // Allocation needs a competing claim on stock.
     if (row.actions && hits.length) {
@@ -610,7 +615,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const sorted = ranked(options, seed, row => row.id);
   // A phrase like "private room" beats a single generic hit like "room".
-  const score = r => r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
+  const score = r => scheduled(r) ? 4 : r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
     sorted.sort((a, b) => score(b) - score(a));
   const allocation = options.find(row => row.id === 'allocation');

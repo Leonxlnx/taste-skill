@@ -10,7 +10,7 @@ function signature(book) {
   const layouts = book.steps.slice(1,-1).filter((s,i) =>
     !s.linked && (!book.scene || i+1 !== book.target));
   return [book.ending, book.scene, book.chapter,
-    book.surface || book.steps.map(s => s.part).join('/'),
+    book.motif || book.surface || book.steps.map(s => s.part).join('/'),
     layouts[0]?.pattern, layouts.at(-1)?.pattern].map(id => id ? 1 + hash(id) % 65535 : 0);
 }
 
@@ -21,7 +21,7 @@ export function pageDraw(kind, summary, flags) {
       !Number.isSafeInteger(views) || views < Math.max(1,pool ?? 0,image?.length ?? 0)))
     throw Error('Count all photos or works with --views N. Include opening options. Use --story and --media photo or work on a page.');
   const off = scene === 'off' ? 'off' : undefined;
-  const preset = { summary, media, gsap:!!gsap, autoScene:!scene || scene === 'auto',
+  const preset = { summary, media, artSet:!!(flags.invent||flags.kinetic||flags.light||off), gsap:!!gsap, autoScene:!scene || scene === 'auto',
     pool:single ? 1 : image?.length ?? pool, views:views ?? (single ? 1 : undefined),
     surface:surface ?? off, chapter:chapter ?? off };
   const makePicker = () => chooseScene(kind,{...flags,summary:intent(summary)});

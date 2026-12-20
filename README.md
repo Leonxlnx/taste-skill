@@ -475,7 +475,7 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
-The draw remembers up to ten sets of [design choices](SECURITY.md) for sites and ten for dashboards on this device. When several openings fit equally well, a single `--story` draw can use the rest of the page to break the tie. It checks recent sections, motion and footers. Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. To repeat a result, keep the same facts, material and flags and use the printed ID, seed and position.
+The draw remembers up to ten sets of [design choices](SECURITY.md) for sites and ten for dashboards on this device. When several openings fit equally well, a single `--story` draw can use the rest of the page to break the tie. It checks recent sections, artwork, motion and footers. Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. To repeat a result, keep the same facts, material and flags and use the printed ID, seed and position.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
@@ -486,6 +486,7 @@ node "<skill>/scripts/story.mjs" dashboard inline --task triage
 
 Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a different arrangement and check how it reads on a phone. Use the editor’s download button to save your changes and the editor in a ZIP file. To begin with your own notes, add `--notes notes.txt` with one `short name | what visitors can see or do` per line. Start with the opening. The editor accepts up to 18 lines. Keep private details out of shared copies.
 
+- With no art yet, pass only the facts of the task. For some subjects the plan suggests a way to draw with the content. The durations of festival sets might shape a print of the visitor’s own evening. Keep existing artwork and brand instructions first.
 - Read `sequence.txt` as a plan. Replace guesses with things the visitor can actually see or use. Write the public copy separately.
 - For a site, adapt `body.html` and `body.css` after the opening. The builder draws from 40 layouts. It [compares picture sizes on wide screens and reading order on phones](tests/field/sequence.md). Use `sequence.txt` to check what each section shows. Full sites start with at least eight sections. A dashboard gets four states to test on the same screen. A custom notes file sets its own length.
 - Plan the last screen with the footer. The [builder](skills/taste-skill/scripts/lib/end-layout.mjs) can pair a festival date with its venue, bring a selected product back into view or use finished work as navigation. Keep the lead element visible when you fill in the links. A visit might end with a landmark from the route beside the opening hours. If credits are unnecessary, removing that slot preserves the layout. The footer is separate from the eight sections.

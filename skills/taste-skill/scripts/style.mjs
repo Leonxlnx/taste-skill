@@ -46,6 +46,7 @@ import { lettering, displays, withDisplay } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { relevance } from './lib/style-offer.mjs';
+import { shots } from './lib/art-brief.mjs';
 import { withHistory } from './lib/style-history.mjs';
 import { siteFrames, scene } from './lib/frame-sites.mjs';
 import { deskFrames } from './lib/frame-desk.mjs';
@@ -232,16 +233,6 @@ const namesForPrint = [
   'fit the words tightly on two lines if long enough',
   'draw the initial from the main silhouette',
   ...['arch','loop','block --upright','stamp'].map(c=>'try sign.mjs --cut '+c)
-];
-const shots = [
-  'Look straight down. Let one shadow show depth.',
-  'Catch it doing its job. Frame the point of contact.',
-  'Show the last step of making it. Keep the result clear.',
-  'Set it against one wall. Let side light catch the texture.',
-  'Get close to the part people touch. Show the whole next.',
-  'Give scale with one familiar object in the same light.',
-  'Cut the silhouette from two flat inks. Keep one telling detail.',
-  'Look along its longest edge. Let the near end fill a corner.'
 ];
 const drawing = seed => key(seed,'art') % 64;
 
@@ -513,6 +504,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];
         if (stories) p.story=story.build(p.kind,p.id,stories[i]);
+        if (p.story?.motif) delete p.shot;
       });
     }
     if (values.start) {

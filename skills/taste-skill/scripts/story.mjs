@@ -31,6 +31,7 @@ import { writeNew } from './lib/files.mjs';
 import { index } from './lib/style-catalogue.mjs';
 import { reserve } from './lib/style-folders.mjs';
 import { directions, intent } from './direct.mjs';
+import { artBrief } from './lib/art-brief.mjs';
 import { develop } from './lib/evidence.mjs';
 import { route } from './lib/story-routes.mjs';
 import { assemble } from './lib/assembly.mjs';
@@ -91,6 +92,7 @@ export function plan(kind,id,options={}) {
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
   Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
+  Object.assign(book,artBrief(book,path?.key,options));
   const ending=selectEnding(book,{...options,summary});
   if(ending)book.ending=ending;
   return book;
@@ -120,6 +122,7 @@ export function buildStory(kind,id,options={}) {
   return {
     ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
+    ...(book.motif&&{motif:book.motif}),
     ...(book.ending&&{ending:book.ending}),
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),

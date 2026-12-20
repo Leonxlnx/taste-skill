@@ -35,7 +35,7 @@ export function publicStory(kind,s,seed,drawn){
         'finish|Continue|Begin the next piece or resume reading.'
     ]);
   }
-  if(has(/ (?:news|blog|reviews?|magazines?|journals?|coverage|merchandise|nachrichten|magazin\w*) /))return;
+  if(has(/ (?:news|blog|reviews?|magazines?|journals?|coverage|merchandise|albums?|podcasts?|radio stations?|audio player|recordings?|nachrichten|magazin\w*|livealbum|konzertmitschnitt\w*) /))return;
   if(has(/ (?:festivals?|musikfestival\w*|kunstfestival\w*|design week|biennials?|biennale|festspiele\w*) /)){
     return choose('occasion',[
       'Follow one work into the programme.',
