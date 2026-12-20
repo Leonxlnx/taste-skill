@@ -98,16 +98,16 @@ const paths={
     'finish|Departure|Keep trip, date, meeting point and next step together.'
   ],
   room:[
-    'Walk from the room to its view. Keep dates.',
+    'Go from room to view. Keep dates.',
     ['123456','345126','512346'], '12 34',
-    'open|Stay|Name the accommodation and location. Give a direct way to check dates.',
-    'wide|View|Find the view from a guest’s position.',
-    'edge|Outside|Name the destination or walk time. Drop obvious captions.',
-    'spread|Room|Match the selected room to its photo, bed and capacity.',
-    'detail|Difference|Show access or a new detail. Never inset the same photo.',
-    'rows|Rate|Align rates, extras and cancellation terms.',
+    'open|Stay|Name the place and town. Offer dates.',
+    'wide|View|Use a guest’s viewpoint.',
+    'edge|Outside|Continue into the grounds. Skip captions.',
+    'spread|Room|Match room, photo, bed and capacity.',
+    'detail|Difference|Compare real alternatives. Keep amenities by the room.',
+    'rows|Rate|Align rates, extras and terms.',
     'work|Dates|Check party, nights, availability and total. Preserve edits.',
-    'finish|Arrival|Group chosen stay, next action and arrival details.'
+    'finish|Arrival|Join stay, arrival and next step.'
   ],
   table:[
     'Follow a dish to a seat. Keep the menu handy.',

@@ -1,5 +1,6 @@
 // node tests/assembly.mjs [--no-browser]
 import assert from 'node:assert/strict';
+import './stock.mjs';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';

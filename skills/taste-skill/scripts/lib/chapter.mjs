@@ -24,9 +24,31 @@ const modes={
   track:'Align changing results. Mark one changed value with data-tc-focus. Keep code in the working example.'
 };
 
+// --pool describes opening candidates. --views counts existing pictures
+// across the page. A named gallery gets the set unless a chapter is explicit.
+export function pairChapters(book,options={}){
+  const {kind,scene,steps}=book;
+  const {views,media}=options;
+  if(!views||!['work','photo'].includes(media)||kind==='software'||kind==='dashboard')
+    return pair(book,options);
+  const lead=options.multiple?2:1;
+  const min=scene?({wall:3,cut:2,pairing:2}[scene]??1):0;
+  const gallery=['wall','cut','curtain'].includes(scene);
+  const full=gallery&&!(options.autoScene||options.scene==='auto');
+  // With two stills and no separate camera, take the opener into the pair.
+  const space=views-lead;
+  const left=full?0:min?space-min:Math.min(views,Math.max(2,space));
+  const result={views,...pair(book,{...options,left})};
+  if(gallery&&!full){
+    const used=steps.filter(s=>s.linked).length;
+    result.sceneViews=Math.max(min,Math.min(scene==='cut'?4:6,space-used));
+  }
+  return result;
+}
+
 // Start near the change of scale or a result. A choice, form or table
 // still works as a separate unit. Only use media the brief can support.
-export function pairChapters(book,options={}){
+function pair(book,options){
   const {kind,id,task,seed,steps}=book;
   const {chapter,media,notes}=options;
   const requested=chapter!==undefined&&chapter!=='auto';
@@ -38,12 +60,12 @@ export function pairChapters(book,options={}){
     return;
   }
   if(!requested&&(notes||options.carry||options.scene==='off'))return;
-  if(!requested&&options.views===1&&['photo','work'].includes(media)&&kind!=='software')return;
+  if(!requested&&options.left<2)return;
   const scene=book.scene?book.target:-1;
   const runs=[];
   for(let i=1;i<steps.length-2;i++){
     for(let n=2;n<=3&&i+n<steps.length;n++){
-      if(!requested&&options.views===2&&n>2)continue;
+      if(!requested&&options.left<n)continue;
       const group=steps.slice(i,i+n);
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish'].includes(s.part)))continue;
       const score=(group[0].bond?2:0)+(n-2)*.5+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
@@ -59,11 +81,11 @@ export function pairChapters(book,options={}){
   const catalog=has('Record')&&has('Passage');
   const pages=has('Spread')&&has('Page');
   const picks=kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
-    kind==='software'||['ui','data','model','type'].includes(media)?['track']:
+    kind==='software'||['ui','data','model','type'].includes(media)||!media&&options.autoScene?['track']:
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
-  if(kind!=='software'&&(!media||['photo','work'].includes(media))&&
+  if(kind!=='software'&&!picks.includes('track')&&(!media||['photo','work'].includes(media))&&
     (pages||albumMatch(options.summary)))
     picks.push('album');
   if(kind==='software'&&picks.includes('transfer')&&
@@ -78,7 +100,7 @@ export function pairChapters(book,options={}){
     !picks.includes('album')&&!picks.includes('arc');
   const building=photos&&kind!=='product'&&!['arch','mapfold'].includes(book.scene)&&count>=2&&passageMatch(options.summary);
   if(building)picks.push('passage');
-  const series=photos&&count>=4&&(kind!=='product'||fieldMatch(options.summary));
+  const series=photos&&(options.left??count)>=4&&(kind!=='product'||fieldMatch(options.summary));
   if(series)picks.push('field');
   // Reserve loose prints for paper or occasional photo sets.
   if(options.views>=2&&photos&&picks.includes('prints')&&picks.includes('reel')&&
@@ -107,13 +129,13 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'?'<img alt="" fetchpriority="low"><!-- Main view. Add up to two related img elements. -->':mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- The result, with data-tc-focus on the value that changed -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
-  const lines='<h2><!-- Point --></h2><p><!-- One passage --></p>';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src and useful alt text -->':mode==='track'?'<!-- The result, with data-tc-focus on the value that changed -->':'<img alt="" loading="lazy"><!-- Add src and useful alt text -->';
+  const lines=mode==='track'?'<h2><!-- Point --></h2><p><!-- One passage --></p>':'<p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
   return {
     'chapter-template.html':'<!-- Use on its own outside .ts-flow. Link chapter.css and defer chapter.js once.\n'+
-      '  Keep 2–5 sections in reading order. Give each a real view. Keep controls in the text, off the art.\n'+
+      '  Keep 2–5 sections in reading order. Give each a real change. Keep controls off the art. Omit obvious captions.\n'+
       (mode==='passage'?'  Use one photo per section. Set --tp-stone to the wall color. Check the crop halfway through.\n':'')+
       (mode==='field'?'  Use 1–3 images per section. The first fills the screen. Set object-position. In the last set the second picture closes the sequence.\n':'')+
       (mode==='arc'?'  Use one still per section. Set object-position in %. Put extra copy and controls in a div after h2.\n':'')+

@@ -10,7 +10,7 @@
 
   With --from auto (five fits) or --from id,id,...
   --start HTML + CSS under .taste-skill/start
-  --story under .taste-skill/story   --views N usable pictures on the page
+  --story under .taste-skill/story   --views N existing pictures, including the opening
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|off
   --surface canopy|window|beam|pool|ridge|off   --gsap uses existing globals
   --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story. With --embed keep scene.html private.
@@ -350,7 +350,7 @@ export function style(kind, facts, options = {}) {
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
   if (single && (!media || pool || invent)) throw Error('Use --single for one subject.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
-  const list = compatible(brief, { media, single });
+  const list = compatible(brief, { media, single:single||from==='auto'&&options.views===1 });
   if (!list.length) throw Error('Check kind and media.');
   const pick = from !== undefined;
   if (!pick && (options.count !== undefined || at !== undefined)) throw Error('Give the vetted set with --from first.');
@@ -507,7 +507,8 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     const stories=values.story && result.picks.map(p=>({
       task:p.task, seed:p.seed, gsap:!!values.gsap, scene:pickScene(p), pool:values.single?1:values.image?.length??values.pool,
       summary:positionals[1], surface:values.surface??(values.scene==='off'?'off':undefined),
-      drawn, media:values.media, views:values.views, chapter:values.chapter??(values.scene==='off'?'off':undefined)
+      autoScene:!values.scene||values.scene==='auto', drawn, media:values.media,
+      views:values.views??(values.single?1:undefined), chapter:values.chapter??(values.scene==='off'?'off':undefined)
     }));
     const build = stories && (await import('./story.mjs')).buildStory;
     function assemble(files) {

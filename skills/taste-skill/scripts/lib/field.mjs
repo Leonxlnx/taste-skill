@@ -1,7 +1,7 @@
 // Pull out to a group of pictures. Keep the text, focus order and image descriptions in the page.
 import './help.mjs';
 
-export const fieldCue='Pull back from a full view into a group of related pictures. Enlarge one to reach the next place. Give each view a short passage.';
+export const fieldCue='Pull back from a full view. Enlarge one detail to reach the next place. Only group pictures already available.';
 export const fieldMatch=summary=>/\b(?:studio|collection|workshop|factory|makers?|farm|harvest|grove|manufaktur|werkstatt|kollektion|ernte)\b/i.test(summary);
 
 export const fieldStyle=`[data-taste-chapter=field]{

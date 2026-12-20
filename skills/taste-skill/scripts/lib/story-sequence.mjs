@@ -5,38 +5,38 @@ import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
   offset:['wide','Start on the same edge.','.TTTT./.WWWWW','.TTT/WWWW'],
-  sweep:['wide','Full bleed with inset caption.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  sweep:['wide','Go to the edges.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
   plate:['wide','Fit the example.','WWWWWW','W'],
   strand:['wide','Let the name overhang.','WWWWW./...TTT','WWW./TTTT'],
-  inlay:['edge','Place a study beside its result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
+  inlay:['edge','Show cause and effect.','TT..DD/WWWWDD','TTT/WWW/.DD'],
   margin:['edge','Put the note at the edge.','..TTTT/CCWWWW','T/W/C'],
   diagonal:['edge','Cross the page from small to large.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
   match:['edge','Let the views touch.','WWDDD./CCDDD.','WWDD/CCCC'],
   facing:['pair','Use one scale and heading.','.TTTT./WWWDDD','TT/WD'],
-  hinge:['pair','Caption each side at the seam.','WWWDDD/.CCEE.','W/C/D/E'],
+  hinge:['pair','Join on one axis.','WWWDDD/..CC..','W/D/C'],
   proof:['pair','Compare on one axis.','WWWTTT/WWWCCC/DDDCCC','T/W/D/C'],
-  interval:['pair','Space two equal views apart.','WW..DD/CC..EE','WWW./CCC./.DDD/.EEE'],
+  interval:['pair','Hold the scale.','WW..DD','WW./.DD'],
   lens:['detail','Show a different detail.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
   specimen:['detail','Line up detail and caption.','..WWW./..CCC.','WWW./CCC.'],
-  footnote:['detail','Enlarge a detail below its source.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
+  footnote:['detail','Change scale.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
   centerfold:['detail','Keep the fact below.','.WWWW./.CCCC.','W/C'],
   marginNote:['aside','Keep the answer close.','.TTTT./.CCCC.','T/C'],
   aside:['aside','Show a small example.','WW.CCC','CCC/.WW'],
-  contrast:['aside','One point in one column.','TTTT../CCCC..','TTTT/CCC.'],
-  voice:['aside','Lead with the answer.','.CCC../.TTTT.','C/T'],
+  contrast:['aside','Show the effect.','WWWCCC','WWWW/.CCC'],
+  voice:['aside','Show the cause.','..WWWW/.CC...','C/W'],
   surface:['work','Group control and result.','.WWWW./.AAAA.','W/A'],
-  inspector:['work','Move the action below on mobile.','WWW.TT/WWW.AA','T/W/A'],
+  inspector:['work','Keep the action close.','WWW.TT/WWW.AA','T/W/A'],
   bench:['work','Use full width.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Lead with the result.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face the work with its story.','TT.WWW/CC.WWW','T/W/C'],
   facingPage:['spread','Align the bottom edges.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
-  step:['spread','Move from corner to corner.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
-  rise:['spread','Stagger prints. Caption the larger.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
+  step:['spread','Follow a diagonal.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  rise:['spread','Stagger prints.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
   contents:['rows','Use the full row.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Align units.','TTTT../LLLLLL','TTT./LLLL'],
-  reading:['rows','Keep names and facts together.','.LLLL.','L'],
+  reading:['rows','Group related facts.','.LLLL.','L'],
   entries:['rows','Keep one measure.','.TTTT./.LLLL.','TTTT/LLLL'],
-  shelf:['shelf','Show the set, then the choice.','LLLLLL/..WWWW','L/W'],
+  shelf:['shelf','Set, then choice.','LLLLLL/..WWWW','L/W'],
   index:['shelf','Keep names by the selection.','WWWWLL','W/L'],
   strip:['shelf','Name the selection below.','LLLLLL/CCC...','L/C'],
   stack:['shelf','Preview a choice above the set.','.WWCCC/LLLLLL','WW./CCC/LLL'],
@@ -50,9 +50,9 @@ export const patterns = {
 const layouts=Object.create(null);
 for(const [id,[part,,wide,phone]] of Object.entries(patterns)) {
   const scale=Math.max(...Array.from(wide.matchAll(/W+|D+/g),m=>m[0].length),0);
-  const side=wide.split('/').some(r=>/[WD]/.test(r)&&/[TCEAL]/.test(r));
+  const side=wide.split('/').some(r=>/[WD]/.test(r)&&/[TCAL]/.test(r));
   const order=[...new Set(phone.replace(/[./]/g,''))].join('');
-  const lead=order[0].replace(/[WD]/,'W').replace(/[TCEA]/,'T');
+  const lead=order[0].replace(/[WD]/,'W').replace(/[TCA]/,'T');
   (layouts[part]??=[]).push({id,scale,side,lead,order});
 }
 
@@ -92,11 +92,12 @@ export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
     'Same task. Keep controls and focus in place.':
-    'Private. Replace unsupported steps.';
+    'Private. Merge notes into decisions. Replace filler.';
   const words=[intro,'',book.turn,
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. Fill carry-template.html. Mark text and actions with data-carry-keep. Keep stills for tight spaces.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
+  if(book.views)words.push(book.views+' total views including the opening. Use results or drawings elsewhere.','');
   if(joined){
     words.push('Use the assembled body.html once. '+joined.head,'');
     if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
@@ -109,10 +110,9 @@ export function pageFiles(book,patterns,joined) {
   }
   const slots={
     T:['heading','h2','Only if needed'],
-    C:['context','p','One useful fact'],
-    E:['second','p','Second caption'],
-    W:['work','div','The real example or result'],
-    D:['other','div','New evidence, never a repeated crop'],
+    C:['context','p','Only what the work cannot show'],
+    W:['work','div','Working example or result'],
+    D:['other','div','Only a real difference'],
     L:['records','div','List or table in reading order'],
     A:['action','div','The control or next step and any conditions']
   };
@@ -138,7 +138,7 @@ export function pageFiles(book,patterns,joined) {
 }
 .ts-flow > * > * { min-inline-size: 0; margin: 0; }
 :where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
-.ts-flow > * > :is(.context, .second) { max-inline-size: 45ch; line-height: 1.45; }
+.ts-flow > * > .context { max-inline-size: 45ch; line-height: 1.45; }
 .ts-flow > * > .heading {
   font-size: clamp(1.5rem, 2.85vw, 3.6rem);
   line-height: 1.05;
