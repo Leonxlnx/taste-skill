@@ -109,3 +109,13 @@ For example, both wrote “Diese sechs erneut öffnen” after an error. Hide th
 * A photo desk has approved 36 images. Six others failed to open for an unknown reason. Only those six can be retried. Write the German message and action. The button must say which step it repeats.
 * A customer has a draft order for twelve prints. A button copies it, the customer still has to email it and the studio must confirm pickup. Does the page leave any doubt about what has already happened?
 * The Blue Hour is a free online collection of eight photos. The first is by Jae Lim. A white shop sign appears as a broken line in a puddle. The first action opens the collection. Read the label and credit separately.
+
+## Scan the middle of the page
+
+Read just the headings. Try to find the point that would change your choice. Now read the sentence below each heading. If that sentence carries the only useful detail, try moving the detail up and cutting the echo.
+
+* Two paths start at the quay. The shorter one has 70 steep steps. The longer one has a gentle slope and adds 15 minutes. A picture shows both paths. Write a heading and one line for someone choosing at the quay.
+* A customer can download individual files. Only an owner can export the whole project. Write a heading and one line beside the export button for a customer who has no owner rights.
+* Ein Museumsplan zeigt zwei Eingänge. Am Nordtor gibt es Tickets, am Südtor holt man Audioguides ab. Schreibe für einen Gast mit Ticket, der einen Audioguide bestellt hat.
+
+Can the reader find the climb, permission or pickup point? Keep a place name when it orients the visitor. A label for the view alone can hide a constraint. Check that the edit keeps both routes, available actions and any condition that affects this reader. Avoid adding a separate heading for each fact.
