@@ -72,8 +72,9 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:architect\w*|plans?|layout|bauweise|architekt\w*|grundriss\w*) /.test(s))
       add('Room','wide','Building','Place the room in the building. Match a real detail to the whole.');
     if(multiple&&/ (?:rooms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
-      change('Room','Enter one room at a human scale. Keep capacity and amenities close.');
-      change('Difference','Compare rooms from a common angle or with a measured plan.');
+      change('Room','Show one room at a human scale. Keep access and capacity by the room.');
+      change('Difference','Compare two views from one angle or inspect a detail of the actual room. Skip amenity headings.');
+      change('Rate','Show how totals change with the length of stay. Reuse dates.');
       if(flip('room'))add('Stay','shelf','Find a room','Connect a party size to rooms that fit. Open each real option from here.');
       else add('Difference','work','Capacity','Match beds to guests. Show which rooms fit this party.');
     }
@@ -83,7 +84,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Outside','wide','Outing','Trace one real outing from the door. Use only supplied distances or directions.');
     if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
       change('Dates','Price the stay from dates, nights and guests. Never imply live availability.');
-      change('Arrival','Prepare an editable enquiry for the selected stay. Keep contact details close.');
+      change('Arrival','Show the actual draft with room, dates and total. Let the guest edit it.');
     }
     break;
   case 'edition':
@@ -132,8 +133,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
     break;
   case 'slot':
     if(/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|werkstatt) /.test(s)){
-      change('People','Show the tools or the person at work. Credit only known people.');
-      change('Beforehand','Group drop-off steps with what is included and what is quoted separately.');
+      change('People','Show the tools at work. Credit known people.');
+      change('Beforehand','Compare what happens at drop-off and pickup. Keep notes with one time plan.');
       add('Work','work','Triage','Match a reported problem to a service. Leave uncertain work for inspection.');
     }else if(/ (?:portraits?|porträts?|barbers|team|artists|friseure) /.test(s)){
       change('People','Match a specific technique to the hands doing the work.');
@@ -154,7 +155,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
     break;
   case 'exchange':
     if(/ (?:formats?|markdown|csv|pdf|documents?|articles?|dokument\w*|artikel\w*) /.test(s)){
-      if(flip('document'))add('Use','pair','Fidelity','Align source and rendered result. Show a difference without another editor.');
+      if(flip('document'))add('Use','pair','Fidelity','Follow an exact link or value into its new use. Show what survives. Skip code and commentary.');
       else add('Use','wide','Trace','Follow a heading, field or link from source to output and back. Keep the source position.');
     }
     if(/ (?:events?|webhooks?|callbacks?|ereignisse) /.test(s))

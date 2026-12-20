@@ -37,6 +37,7 @@ import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
 import { checkBalance } from './lib/look-balance.mjs';
 import { checkFinish } from './lib/look-finish.mjs';
+import { checkProse } from './lib/look-prose.mjs';
 import { reflow } from './lib/look-reflow.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
@@ -328,6 +329,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
       }
     }
     await review(checkFinish);
+    await review(checkProse);
     if (width === 320 && !options.task && !options.motion) await reflow(call, run, view, photos);
     if (options.edges && width === 1440 && !task) {
       clock.step('responsive widths');

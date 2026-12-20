@@ -687,6 +687,8 @@ On public pages `--full` flags small text groups spread across the opening, incl
 
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
 
+`loose-lines` looks for short pieces of prose scattered through a desktop section. `repeated-point` checks whether a short section starts with terms already used together. Read it beside the earlier passage. Keep useful labels, safety reminders and facts needed at the point of choice. If the second passage adds nothing, bring a real view, result or comparison forward. Only a scroll position and a suggestion enter these findings.
+
 At the end of a full desktop check, `short-notes` asks whether several short sections are really one passage. Leave useful facts together. `flat-exit` asks about a small group of links at the foot of a long page. View it with the scene above. If the scene already closes the story, keep the links compact. Otherwise try bringing the chosen work, destination or result into the footer. Adding height alone changes very little. Both findings are suggestions.
 
 Compare [598 openings at two widths](tests/field/paired.md) to see how a subject, menu or caption can change position on phones. In the [study of 640 first screens](tests/field/first-views.md), composition varied by subject. Try replacing the product in a screenshot with another client's. Which part of the layout would have to move?
