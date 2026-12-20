@@ -2,6 +2,7 @@
 // evidence that shaped the page. A different crop alone won't do that.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { timedArt } from './timed-work.mjs';
 
 export const shots = [
   'Look straight down. Let one shadow show depth.',
@@ -21,6 +22,7 @@ export function timetable(s){
 }
 
 const studies={
+  ...timedArt,
   lineup:[
     'Print a bill of names. Recompose it from the visitor’s picks.',
     'Cut each stage into the edge of a strip of paper. Interlock the strips at real overlaps.',

@@ -39,6 +39,7 @@ import { existsSync, realpathSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { intent, prepare } from './direct.mjs';
+import { timeHints } from './lib/timed-work.mjs';
 import { hash } from './lib/style-random.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { buttonFit, buttonNames } from './lib/button-fit.mjs';
@@ -401,6 +402,7 @@ export function style(kind, facts, options = {}) {
       const page = options.judge?.(row.id,taskId(brief),history);
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks, page?.choose);
       const item = assemble(task, row, position);
+      if (plan.timed) timeHints(item,plan.timed,media);
       // A requested configurable sample is distinct from a price, specification, default or stock fact.
       // Keep choices out of history and derive them solely from the replayable effective seed.
       if (type && !pool && !media && !invent && !options.lightForm && ['site','product','software'].includes(kind) &&

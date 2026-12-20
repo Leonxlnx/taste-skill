@@ -42,6 +42,8 @@ const visible={
 // Give the visitor’s goal some weight alongside the first recognized
 // task word. These are qualities of the work, never fixed sets of IDs.
 const second={
+  heartbeat:['trigger','time-cost','decision'],
+  latency:['time-cost','first-result','decision'],
   exchange:['first-result','before-after','command','output'],
   programme:['live-date','venue','reel','calendar'],
   table:['menu','threshold','venue'],

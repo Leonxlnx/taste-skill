@@ -17,6 +17,7 @@ import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { hash, ranked } from './lib/style-random.mjs';
 import { workshop } from './lib/journey.mjs';
+import { timedSubject } from './lib/timed-work.mjs';
 import { timetable } from './lib/art-brief.mjs';
 import { typeTrial } from './lib/style-type.mjs';
 import { dirname } from 'node:path';
@@ -580,11 +581,14 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const bill = local && timetable(facts);
   const bench = local && workshop(facts);
   const job = bench === 'class' ? null : bench;
+  const timed = kind === 'software' && timedSubject(facts);
+  const timing = timed && (timed === 'heartbeat' ? 'trigger' : 'time-cost');
   const scheduled = row => bill && (row.id === 'calendar' || row.id === 'live-date');
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
+    if (row.id === timing && !hits.length) hits.push(timed);
     if (job && row.id === (kind === 'site' ? 'process-led' : 'repair')) hits.push(job);
     if (job && row.id === 'service' && hits[0] === 'service') hits.shift();
     if ((maker || job) && row.id === 'learning' && hits[0] === 'workshop') hits.shift();
@@ -628,7 +632,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const sorted = ranked(options, seed, row => row.id);
   // A phrase like "private room" beats a single generic hit like "room".
-  const score = r => scheduled(r) ? 4 : r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
+  const score = r => scheduled(r) || r.id === timing ? 4 : r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
     sorted.sort((a, b) => score(b) - score(a));
   const allocation = options.find(row => row.id === 'allocation');
@@ -688,7 +692,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
       test: example?.test || choice.test
     };
   }
-  return { draw, trial(value) {
+  return { draw, timed, trial(value) {
     const { lead, type } = sample(value);
     return { lead, type };
   } };

@@ -64,6 +64,7 @@ jobs:
           node tests/transfer.mjs
           node tests/surfaces.mjs
           node tests/journeys.mjs
+          node tests/timed-work.mjs
           node tests/assembly.mjs --no-browser
           node tests/album.mjs --no-browser
           node tests/drawer.mjs --no-browser

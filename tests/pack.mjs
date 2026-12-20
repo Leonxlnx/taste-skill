@@ -58,6 +58,7 @@ try {
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],
     ['scripts/lib/look-dock.mjs', 2050],
+    ['scripts/lib/timed-work.mjs', 2800],
     ['scripts/lib/theatre.mjs', 1950],
     ['scripts/lib/trail.mjs', 1800],
     ['assets/flap/flap.js', 2500],

@@ -100,7 +100,7 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
   .ts-end > [data-end] { align-self: stretch; }
 }${movement}`;
   const guide=kind==='software'?
-    'One editor. Native code spacing. Put Copy by the command. Render output at its destination. Align calculator and plans.':
+    'At most one editor. Use native code spacing. Put Copy by a real command. Show where the result goes. Align prices and units.':
     kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
     kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';

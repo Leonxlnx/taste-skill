@@ -2,6 +2,7 @@
 // Match only the summary supplied for the draw. Emit library text alone.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { timedSubject, timedPages } from './timed-work.mjs';
 
 // Distinguish paying for a job from learning to do it.
 export function workshop(s){
@@ -19,6 +20,8 @@ export function subject(kind,text){
   if(!text||kind==='dashboard'||kind==='portfolio')return;
   const s=storyWords(text);
   if(kind==='software'){
+    const timed=timedSubject(s);
+    if(timed)return timed;
     if(/ (apis?|webhooks?|sdk|rest api|schnittstellen?) /.test(s)&&
       / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|json|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
     if(/ (search\w*|look ?up|find\w*|suchen?|durchsuchen|finden) /.test(s)&&
@@ -52,6 +55,7 @@ export function subject(kind,text){
 // Keep dependencies intact. Vary where people enter a choice, its story
 // and its supporting evidence, including across comparison sheets.
 const paths={
+  ...timedPages,
   edition:[
     'Connect two spreads. Return to the book in the shop.',
     ['123456','312456','451236'], '12',
