@@ -709,6 +709,14 @@ try {
       for(const width of [1440,390]){
         assert.deepEqual(await divisions(oilOpening+below,width),['opening-strip']);
         assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
+        const opening=child=>'<section style="min-height:110svh"><h1 style="margin:0">Private guide</h1>'+child+'</section>'+below;
+        const action='<button style="position:absolute;top:calc(100svh - 38px);height:44px;width:129px">Private visit</button>';
+        const art='<svg width="100%" height="420" role="img">'+Array.from({length:6},(_,i)=>
+          '<text x="'+(i%2*52)+'%" y="'+(22+i*50)+'">Private label</text>').join('')+'</svg>';
+        assert.deepEqual(await divisions(opening(action+art),width),['split-control','art-labels']);
+        for(const node of ['<nav>'+action+'</nav>',action.replace('38px','54px'),action.replace('38px','-24px'),
+          art.replaceAll('52%','0%'),art.replace(/<text .*?<\/text>/,''),'<div hidden>'+art+'</div>'])
+          assert.deepEqual(await divisions(opening(node),width),[]);
         for(const [a,b] of [[oilOpening.replace('96','100'),listing],[oilOpening.replace('#27331d','white'),below],
           [oilOpening.replace('96','64'),listing],[oilOpening.replace('96','135'),below],[oilOpening,'<footer>Private</footer>']])
           assert.deepEqual(await divisions(a+b,width),[]);

@@ -14,6 +14,16 @@ export function checkDivisions(){
   const hero=title?.closest('section,header,article,main > div,[role=region],[data-ts-start]');
   if(hero&&scrollY<2&&h>=480&&document.documentElement.scrollHeight>h*1.5){
     const r=box(hero),gap=h-r.bottom;
+    if(r.top<h*.28&&r.width>w*.7){
+      const set=q=>[...hero.querySelectorAll(q)].slice(0,64).filter(visible).map(box);
+      const cut=set('a[href],button,[role=button]').find(b=>b.height>=34&&b.height<90&&
+        b.width>66&&b.top<h-2&&b.bottom>h+2);
+      if(cut)note('split-control',cut.top,'Part of a control lands at the fold. Fit the whole choice above or below. Keep the target large.');
+      const marks=set('svg text').filter(b=>b.width>=28&&b.height>6&&b.height<=26&&b.top>0&&b.bottom<h);
+      const span=k=>Math.max(...marks.map(b=>b[k]))-Math.min(...marks.map(b=>b[k]));
+      if(marks.length>=6&&span('y')>h*.15&&span('x')>w*.24)
+        note('art-labels',marks[0].y,'Labels compete in the opening illustration. Keep essential marks here. Put the detailed view with its explanation.');
+    }
     if(r.top<h*.24&&r.width>w*.72&&r.height>h*.43&&gap>=4&&gap<h*.36){
       const next=first('h2,[role=heading][aria-level="2"]');
       const b=next&&box(next);
