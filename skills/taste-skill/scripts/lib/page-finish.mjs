@@ -104,5 +104,5 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
     kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
     kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Compose with the last section. One surface, one full-size lead. Keep the final action in just one place. Check contrast and links.'};
+  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'Use print.html only on the page with real set controls. Link print.css and defer print.js. Add data-ts-set to existing choices.':cue)+' Compose with the last section. One surface, one full-size lead. Keep the final action in just one place. Check contrast and links.'};
 }

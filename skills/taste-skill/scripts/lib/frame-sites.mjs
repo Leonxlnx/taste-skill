@@ -543,7 +543,7 @@ export const siteFrames = {
     level:[12,13.4],order:'CTWAN',
     wide:['auto 3fr 1fr','CTT/CWA/CNN','1fr auto auto'],
     narrow:[single,'C/T/W/A/N','auto auto auto auto auto'],
-    roles:{C:'Organizer or venue', T:'Event name',W:'Date, place, time and conditions'},
+    roles:{C:'Organizer if different',T:'Event name',W:'Date, place and time'},
     rules:{
       page:'column-gap: var(--space);',
       C:'writing-mode: vertical-rl; transform: rotate(180deg); max-block-size: 14rem; justify-self: start; font-size: clamp(1.25rem, 2.4vw, 3.8rem);',

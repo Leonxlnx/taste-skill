@@ -28,17 +28,19 @@ function series(s,seed,drawn){
     ],seed,drawn);
   }
   if(bill){
+    const plan=/ (?:save|bookmark|personal|planner|plan your|speicher\w*|eigen\w* zeitplan|persönlich\w*|merkliste) /.test(s);
     return arrange('lineup',[
       'Build an evening around one name.',
       ['123456','312456','451236'],'12 45',
-      'open|Event|Name the event, place and dates. Link to times.',
-      'wide|Bill|Feature one performer or speaker.',
-      'detail|Set|Show an actual extract or topic.',
-      'rows|Timetable|Align start and end times. Show overlaps if any.',
-      'spread|Venue|Map the named stages or rooms.',
-      'detail|Crossing|Show the gap between sets if known.',
-      'work|Choices|Choose sets or talks. Keep alternatives close.',
-      'finish|Day|Keep dates and places on the saved plan.'
+      'open|Event|Lead with one name. Group date and place. Link to times.',
+      'wide|Bill|Feature a performer or speaker.',
+      'detail|Set|Open one extract or topic.',
+      (plan?'work':'rows')+'|Timetable|Align starts and ends. Mark any clashes here.'+
+        (plan?' Choose, save and edit on this one timeline. If separate, link directly to it.':''),
+      'spread|Venue|Place the stages or rooms in one view.',
+      'detail|Crossing|Trace the way in. Give travel times only if known.',
+      'shelf|Choices|Browse names by sound or subject. Link to their work.',
+      'finish|Day|End at the entrance. Keep date and place on any saved plan.'
     ],seed,drawn);
   }
 }
@@ -193,12 +195,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
     break;
   case 'lineup':
     if(/ (?:acts|bands|artists|musiker|künstler) /.test(s)&&/ (?:stages|bühnen|line ?up|spielplan) /.test(s))
-      add('Set','pair','Discovery','Follow an instrument or a contrasting sound to another act. Link both.');
-    if(/ (?:save|personal|planner|clash\w*|speicher\w*|persönlich\w*|merkliste) /.test(s)){
-      change('Choices','Edit a personal schedule beside the full timetable.');
-      if(/ (?:overlap\w*|parallel|conflicts?|clash\w*|überschneid\w*|gleichzeitig) /.test(s))
-        add('Choices','pair','Conflict','If times clash, compare on one axis. Keep alternatives.');
-    }
+      add('Set','pair','Discovery','Connect two acts through a shared sound. Link both.');
     break;
   default:
     if(kind==='portfolio'&&find('First project')){

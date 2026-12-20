@@ -11,7 +11,7 @@ const paths={
   shadow:['Keep a deep shadow across pages. Let light come from the subject.',-17,-30],
   wash:['Carry one visible tint out of the work. Lose the edge as the scale changes.',31,0],
   field:['Open and close in one strong color. Keep the reading surface quiet.',.78,0],
-  edge:['Match the object’s surround across the join. Keep its silhouette whole.',15,35],
+  edge:['Carry the edge of a picture or letter across the join. Let the next surface go quiet.',15,35],
   reverse:['Start with colored type on white. Enlarge that ink shape into the closing surface.',0,-.44]
 };
 

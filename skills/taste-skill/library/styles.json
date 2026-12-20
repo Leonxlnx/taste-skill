@@ -416,9 +416,9 @@
     "nav": "local",
     "motion": "draw",
     "hint": "Event led by name, date or place",
-    "opening": "Set the host vertically beside the event name and date.",
+    "opening": "Give the event name the scale of a poster. Use the edge for a separate host.",
     "turn": "Open the programme on that date.",
-    "phone": "Rotate the host name. Keep each event with its times."
+    "phone": "Keep names horizontal and times beside them."
   },
   {
     "id": "manifest",

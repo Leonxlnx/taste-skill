@@ -29,7 +29,7 @@ const cases=[
   ['place','Siebdruckkurs buchen. Galerie mit Arbeiten.','Class','Gallery Technique Places',9],
   ['site','Music festival. Six live acts on two stages. Save a timetable.','Event','Discovery Choices Set',9],
   ['place','Musikfestival. Sechs Bands auf zwei Bühnen. Eigener Zeitplan.','Event','Discovery Choices Set',9],
-  ['site','A conference with parallel talks at two stages. Save a personal timetable.','Event','Timetable Conflict',9],
+  ['site','A conference with parallel talks at two stages. Save a personal timetable.','Event','Timetable Crossing',8],
   ['site','Festival, two music stages, pottery classes, choose a timetable','Event','Choices Crossing',8],
   ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
   ['product','Illustrated book of ocean photographs printed in two inks. Read a sample and choose an edition.','Edition','Preview Impression',10],
@@ -133,6 +133,25 @@ for(const seed of [0,5,19,261,741]){
   assert.match(timetable.proof,/dates/);
   assert.doesNotMatch(timetable.proof,/follow-up/);
   assert(!pages('Festival, live acts on one stage, personal timetable').steps.some(s=>s.label==='Conflict'));
+  // The overlap is information on the same axis. A second section makes
+  // visitors match the sets again, especially when editing a saved plan.
+  for(const brief of [
+    'Music festival two stages six acts save an evening with time conflicts',
+    'Conference with parallel talks, edit a personal timetable',
+    'Musikfestival auf zwei Bühnen, eigener Zeitplan und Überschneidungen'
+  ]){
+    const {steps}=pages(brief);
+    const program=steps.filter(s=>s.label==='Timetable');
+    assert.equal(program.length,1,brief);
+    assert.equal(program[0].part,'work',brief);
+    assert.match(program[0].proof,/clashes.*save and edit.*link directly/i);
+    assert(!steps.some(s=>s.label==='Conflict'||s!==program[0]&&/timetable|clashes|timeline/i.test(s.proof)),brief);
+    assert.equal(steps.filter(s=>s.part==='work').length,1,brief);
+    assert(steps.length>=8);
+  }
+  const plain=pages('Music festival two stages with show times for all bands').steps;
+  assert.equal(plain.find(s=>s.label==='Timetable').part,'rows');
+  assert(!plain.some(s=>/save and edit/.test(s.proof)));
   for(const [brief,match,other] of [
     ['Festival with bands on two stages and a personal timetable','Discovery','Conflict'],
     ['Screen printing workshop. Choose a date and browse the gallery.','Gallery','Next session']

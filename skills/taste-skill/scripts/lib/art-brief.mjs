@@ -27,7 +27,7 @@ const studies={
     'Punch the day’s times into one stub. Repeat its perforations in the plan.',
     'Stack the stages like rooms seen from the street. Light the windows for the selected sets.',
     'Cast shadows from venue names. Where two sets coincide, let the inks mix.',
-    'Give every set as much space as it takes in time. Collect the chosen shapes into one print.',
+    'Scale marks by duration. Print the chosen ones together once, after selection.',
     'Look across the stage wings. Bring the chosen name from the back into the light.',
     'Light each stage with one beam. Cross the beams only while sets overlap.'
   ],

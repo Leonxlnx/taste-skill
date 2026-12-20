@@ -530,7 +530,7 @@
       "id": "live-date",
       "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable", "kongress", "veranstaltungen", "festivals", "konzerte", "vorträge"],
       "join": "Keep date and place together.",
-      "idea": "Give event, date and place equal weight.",
+      "idea": "Lead with the event. Group date and place below it.",
       "test": "Check clashes, access, time zones and ticket terms on phones."
     },
     {
