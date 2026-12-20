@@ -15,6 +15,11 @@ const cases=[
   ['site','Cycle repairs, workshop telephone and book times','Service','Time Triage',9],
   ['site','A workshop for bike repairs, select the service and a time slot','Service','Time Triage',9],
   ['site','Bicycle repair workshop, safety check 30 minutes or service 90 minutes, choose a time','Service','Time Beforehand Triage',9],
+  ['place','Touring bicycle workshop, steel frames and hand tools, safety check 30 minutes or service 90 minutes, choose a time','Service','Time Triage',9],
+  ['site','Book a tune-up for a bike','Service','Time Triage',9],
+  ['place','Fahrradladen, Inspektion und Wartung am Rad, Termin wählen','Service','Time Triage',9],
+  ['place','Bike repair workshop, learn to fix flats, choose a time for a class','Class','Places Lessons',8],
+  ['site','Fahrradwerkstatt für Kinder. Reparaturkurse. Termine und Plätze buchen','Class','Materials Join',8],
   ['place','Fahrradwerkstatt mit Zeitfenster und zwei Reparaturen','Service','Time Triage',9],
   ['site','Weekend class, technique, workshop timetable and class availability','Class','Technique Lessons Places',8],
   ['site','Book two pottery classes by date','Class','Technique Places',8],
@@ -63,6 +68,10 @@ for(const [kind,summary,start,expected,min] of cases){
 for(const [kind,summary,avoid] of [
   ['site','Online job listings for pottery schools and classes by date','Class'],
   ['place','Wedding venue hire, film festival photography','Bill'],
+  ['site','Software for bike shops, service checks and available appointments','Service'],
+  ['place','Book a bike tour. A safety check is included','Service'],
+  ['site','Book a ride with bike rental and annual maintenance','Service'],
+  ['site','Photography studio for bikes, book a service','Service'],
   ['site','Bike repairs in a directory with available time slots','Service'],
   ['site','Bike repairs in a workshop. Service prices and delivery.','Class'],
   ['site','Upcoming product workshop, materials, tickets and time selector','Class'],
@@ -90,7 +99,14 @@ for(const seed of [0,5,19,261,741]){
   assert.match(bike.motif,/^art\/repair\//);
   assert.equal(bike.steps.at(-1).label,'Visit');
   assert.match(bike.steps.find(s=>s.label==='Time').proof,/full slot/);
+  const shop=pages('Book a bike service and safety check');
+  assert.match(shop.motif,/^art\/repair\//);
+  assert.match(shop.steps.find(s=>s.label==='Time').proof,/end time/);
+  assert(!shop.steps.some(s=>s.label==='Next session'));
   assert(!pages('Bicycle repair workshop and delivery. Service prices.').steps.some(s=>s.label==='Next session'));
+  for(const job of ['Bike workshop, check and choose a time','Workshop directory with classes by date','A service practice for translators'])
+    assert(!pages(job).steps.some(s=>s.label==='Next session'),job);
+  assert(pages('Cooking classes with dates to book').steps.some(s=>s.label==='Next session'));
   assert(!pages('Festival, live acts on one stage, personal timetable').steps.some(s=>s.label==='Conflict'));
   const hand=pages('Weekend class, technique, workshop timetable and class availability');
   assert.match(hand.motif,/^art\/class\//);

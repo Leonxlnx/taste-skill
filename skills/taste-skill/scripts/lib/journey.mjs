@@ -3,6 +3,15 @@
 import './help.mjs';
 import { hash } from './style-random.mjs';
 
+// Distinguish paying for a job from learning to do it.
+export function workshop(s){
+  if(/ (?:software|apps?|directory|rental|hire|tours?|studio|\w*verleih) /.test(s)||
+    !/ (?:bikes?|(?:bi)?cycles?|car|auto|garage|rad|räder|fahrrad\w*|kfz|repairs?|\w*reparatur\w*|uhrenservice) /.test(s))return;
+  if(/ (?:diy|hands on workshops?|class(?:es)?|lessons?|courses?|learn to|lernen|\w*kurse?) /.test(s))return 'class';
+  if(!/ repairs? /.test(s))
+    return s.match(/ ((?:safety|bicycle|bike|car) checks?|tune ups?|servicing|maintenance|mechanics?|(?:bike|bicycle|car|annual) service|inspektion|wartung|uhrenservice) /)?.[1];
+}
+
 export function subject(kind,text){
   if(!text||kind==='dashboard'||kind==='portfolio')return;
   const s=' '+text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
@@ -30,7 +39,9 @@ export function subject(kind,text){
     / (guided|book\w*|itinerar\w*|compare|choose|reserve|reservations?|departures?|dates?|trips?|tour\w*|groups?|join|days?|geführte\w*|termin\w*|tage\w*|buchen|reservieren|gruppen\w*) /.test(s))return 'journey';
   if(/ (hotel\w*|guest ?houses?|gästehaus|lodge|rooms?|suite[sn]?|cottages?|cabins?|hostels?|apartments?|gasthof|pension|ferien\w*|zimmer\w*) /.test(s)&&
     / (overnight|stay\w*|book\w*|reserve|reservations?|buchen|accommodation|availability|sleep\w*|nights?|nightly|check in|übernacht\w*|nacht|nächte|verfügbarkeit|aufenthalt) /.test(s))return 'room';
-  if(/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|(?:bike|(?:bi)?cycle|watch|car) repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s)&&
+  const job=workshop(s);
+  if(job==='class')return;
+  if((job||/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|(?:bike|(?:bi)?cycle|watch|car) repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s))&&
     / (appointments?|book\w*|reserve|visit|slots?|(?:pick|choose|select) (?:a )?time|time selector|consultation|zeitfenster|termin\w*|buchen|reservieren) /.test(s))return 'slot';
   if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
 }

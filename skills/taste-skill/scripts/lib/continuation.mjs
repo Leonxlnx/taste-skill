@@ -83,9 +83,9 @@ export function extend(kind,s,seed,steps,add,views){
   if(kind==='site'||kind==='place'){
     if(has(/ (?:volunteer\w*|participat\w*|contribute|join|donate|memberships?|apply|applications? (?:due|open|close|accepted)|enrol\w*|mitmachen|bewerb\w*|anmeld\w*|helfen) /))
       offer('Implication/Connections/Scope/Range/Choice/Path/Timing/Selection','work','Take part','Match an actual way to participate with the time and requirements it needs.');
-    if(has(/ (?:classes|courses?|lessons?|practice|workshops?|kurse?|unterricht|seminare?) /)&&
-      !has(/ (?:repairs?|\w*werkstatt|\w*reparatur\w*) /))
-      offer('Variation/Materials/Delivery','shelf','Next session','Choose what to try next from actual sessions or exercises. Show prerequisites in place.');
+    if(!known('Triage')&&has(/ (?:classes|courses|lessons|curriculum|\w*kurse|unterricht|seminare) /)&&
+      !has(/ (?:directory|platform|listings|software|apps?|verzeichnis|jobs) /))
+      offer('Variation/Materials/Delivery','shelf','Next session','Link a real follow-up. Say what learners need first.');
     if(has(/ (?:estimate|pricing|prices|quote|request|repair\w*|reparatur\w*|kosten|angebot|anfrage\w*) /)&&!known('Triage'))
       offer('Method/Choice/Check','work','Estimate','Use confirmed rates or prepare the details needed for a quote. Keep the request editable.');
     if(has(/ (?:ink|letterpress|paper|binding|buchdruck|papier) /))

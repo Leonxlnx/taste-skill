@@ -4,14 +4,14 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { timetable } from './art-brief.mjs';
 import { redirect, extend } from './continuation.mjs';
-import { arrange, reading } from './journey.mjs';
+import { arrange, reading, workshop } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
   const bill=timetable(s);
-  if(!bill&&(/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)||
+  if(!bill&&(workshop(s)==='class'||/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)||
     / workshops? /.test(s)&&/ (?:techniques?|materials?) /.test(s)&&/ (?:class|classes) /.test(s))&&
     / (?:dates?|book(?:ing\w*)?|seats?|tickets?|availability|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
     return arrange('class',[
@@ -134,12 +134,13 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Places','edge','Getting there','Trace a verified connection to the meeting point for that departure.');
     break;
   case 'slot':
-    if(/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|\w*werkstatt) /.test(s)){
-      change('Example','Inspect one specific part in context. Keep problems on one drawing.');
-      change('Work','Move in close. Show which service covers that part.');
-      change('People','Show a tool in use. Credit known people.');
-      change('Beforehand','Say what the time covers. Give pickup only if confirmed.');
-      add('Work','work','Triage','Match concerns to services. Leave uncertainties for inspection.');
+    if(workshop(s)||/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|\w*werkstatt) /.test(s)){
+      change('Example','Locate each concern on one drawing. Show the whole object.');
+      change('Work','Move in on a part. Show the work it needs.');
+      change('People','Show the tool in action. Credit known people.');
+      change('Beforehand','Separate intake from pickup. State only known times.');
+      change('Time','Show the full slot. Recheck the end time on a service change.');
+      add('Work','work','Triage','Match symptoms to a service. Leave diagnosis to the shop.');
     }else if(/ (?:portraits?|porträts?|barbers|team|artists|friseure) /.test(s)){
       change('People','Match a specific technique to the hands doing the work.');
       add('People','shelf','Practitioner','Connect the service to real work or an available practitioner.');

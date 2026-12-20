@@ -16,6 +16,7 @@
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { hash, ranked } from './lib/style-random.mjs';
+import { workshop } from './lib/journey.mjs';
 import { timetable } from './lib/art-brief.mjs';
 import { typeTrial } from './lib/style-type.mjs';
 import { dirname } from 'node:path';
@@ -575,13 +576,18 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const maker = kind === 'site' && facts.includes(' workshop ') &&
     / (showrooms?|selected work|commissions?|framing|cabinet makers?|restoration) /.test(facts) &&
     !/ (class(?:es)?|courses?|learn\w*|students?|lessons?|teach\w*) /.test(facts);
-  const bill = (kind === 'site' || kind === 'place') && timetable(facts);
+  const local = kind === 'site' || kind === 'place';
+  const bill = local && timetable(facts);
+  const bench = local && workshop(facts);
+  const job = bench === 'class' ? null : bench;
   const scheduled = row => bill && (row.id === 'calendar' || row.id === 'live-date');
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
-    if (maker && row.id === 'learning' && hits[0] === 'workshop') hits.shift();
+    if (job && row.id === (kind === 'site' ? 'process-led' : 'repair')) hits.push(job);
+    if (job && row.id === 'service' && hits[0] === 'service') hits.shift();
+    if ((maker || job) && row.id === 'learning' && hits[0] === 'workshop') hits.shift();
     if (maker && row.id === 'process-led') hits.push('workshop');
     if (scheduled(row) && !hits.includes(bill)) hits.push(bill);
     if (bill && row.id === 'audio' && hits.every(h => h === 'music' || h === 'musik')) hits.length = 0;
@@ -597,7 +603,8 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const exhibit = exhibition(kind, media, facts);
   const event = session(kind, media, facts);
   const measure = !media && !invent && !event && dimension(kind, facts);
-  const focus = event ? (kind === 'site' ? 'live-date' : 'calendar') : exhibit && 'scale';
+  const focus = event ? (kind === 'site' ? 'live-date' : 'calendar') : exhibit ? 'scale' :
+    bench === 'class' && (kind === 'site' ? 'learning' : 'membership');
   // A photo in a queue or review does not turn it into an editor.
   const crop = kind === 'dashboard' && ['work', 'photo'].includes(media) && !matches.some(row => row.hits.length) &&
     / (photos?|photographs?|images?|pictures?|artworks?|fotos?|bilder|bild|bildredaktion) /.test(facts) &&
@@ -611,7 +618,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     id: kind === 'product' ? 'objection' : 'friction', hits: [measure],
     idea: 'Start with the measurements that affect cost. Show a live price only with known rates. Otherwise show a quote request.',
     test: 'Change one unit across a price boundary if known. Check picture, terms, total and enquiry.'
-  }] : focus ? [{ ...directions[exhibit ? 'site' : kind].find(r => r.id === focus), hits: [event || exhibit] }] :
+  }] : focus ? [{ ...directions[exhibit ? 'site' : kind].find(r => r.id === focus), hits: [event || exhibit || bench] }] :
     matches.filter(row => relevant(row, matches, facts));
   // Sort cues to survive renaming and reordering.
   const signals = exhibit ? ['works'] : [...new Set(options.flatMap(row => row.hits))].sort();

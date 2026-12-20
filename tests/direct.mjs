@@ -10,6 +10,10 @@ import { direct, directions, prepare, printDirection } from '../skills/taste-ski
 const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
 const briefs = [
+  ['place', 'Touring bicycle workshop, 30 minute safety check or 90 minute service, choose a time', 'repair'],
+  ['site', 'Bike workshop, service and maintenance, choose a time', 'process-led'],
+  ['site', 'DIY bicycle workshop, learn to service a bike. Book a place', 'learning'],
+  ['place', 'Fahrradwerkstatt mit Reparaturkursen. Reparaturkurse für Kinder. Plätze buchen', 'membership'],
   ['place', 'Bicycle workshop for walk-in puncture repairs', 'repair'],
   ['place', 'Fahrradwerkstatt für Reparaturen', 'repair'],
   ['site', 'Clock repairs at a local workshop', 'process-led'],
