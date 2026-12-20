@@ -36,7 +36,9 @@ Auto draws from up to five fits. Use the first draw. Compare with `--count 3 --s
 
 **Sites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count a tool, sequence or gallery once. Exclude navigation, breaks, notes, dialogs, credits and footer.
 
-Start with the middle and ending. Adapt `sequence.txt`, `body.html` and `body.css`. Link listed files. Cut empty slots and samples. Keep facts by the choice. What changes at each stop? Replace repeats with a real comparison, detail or consequence.
+Read `sequence.txt` through the footer before styling. Adapt `body.html` and `body.css`. Link listed files. Keep the changes of scale. After two text and picture rows, break the pattern. Swapping sides still counts. Keep comparisons aligned.
+
+What changes at each stop? Replace filler with a real comparison, detail or consequence. Cut empty slots and samples. Keep facts by the choice.
 
 Carry one subject across screens. Match edges, scale and light. Animate the result of a choice. Preserve it to the end. Decode before swapping. Keep the old view on failure. Restore focus, position and state. Native scroll, keys and touch. Reduced motion shows the result.
 

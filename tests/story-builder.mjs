@@ -105,7 +105,18 @@ function catalogue(){
     }
   }
   assert.deepEqual([...allTasks],[]);
-  for(const [id,[,,wide,phone]] of Object.entries(patterns)){
+  // Keep the intended changes of scale visible even to someone who reads
+  // only sequence.txt. Pair related choices across a gutter, not empty tracks.
+  const instructions=pageFiles(mapBook(false),patterns).text;
+  const cues=new Set();
+  for(const [id,[,cue,wide,phone]] of Object.entries(patterns)){
+    assert(instructions.includes(cue),id);
+    assert(!cues.has(cue),id);
+    cues.add(cue);
+    if(id==='interval'||id==='close'){
+      assert(!/[A-Z]\.+[A-Z]/.test(wide),id);
+      assert(wide.startsWith('.')&&wide.endsWith('.'),id);
+    }
     const tokens=s=>new Set(s.replace(/[./]/g,''));
     assert.deepEqual(tokens(wide),tokens(phone),id);
     for(const grid of [wide,phone]){
