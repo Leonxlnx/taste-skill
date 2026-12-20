@@ -40,7 +40,7 @@ Read `sequence.txt` through the footer. Adapt `body.html` and `body.css`. Link l
 
 Base art on a real action or constraint. Skip name puns unless requested. Cut empty slots and samples. Replace filler with a comparison, detail or consequence.
 
-Carry a subject across screens. Match edges and light. Animate a choice and keep it to the end. Decode before swapping. Keep the old view on failure. Restore focus, position and state. Native scroll, keys and touch. Reduced motion shows the result.
+Carry a subject across screens. Match edges and light. Animate a choice and keep it to the end. Decode before swapping. Keep the old view on failure. Try A, B, A before B loads. Cancel stale updates even on return to A. Keep picture, label and saved choice in sync. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
 On departure boards, try `assets/flap/flap.js` for times changed by a choice. Keep static text still.
 

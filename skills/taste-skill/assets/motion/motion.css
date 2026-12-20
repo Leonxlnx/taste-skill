@@ -171,12 +171,15 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 /* ---------------------------------------------------------------- swatches that change the photograph
    <div class="m-swatches" data-m-swatches="#jacket-photo" role="group" aria-label="Colour">
      <button type="button" class="m-swatch" style="--sw:#2f3a2c" data-src="olive.jpg" data-alt="..." aria-pressed="true" aria-label="Olive"></button> ...
-   a click or tap crossfades the photograph (260ms, motion.js); the pressed swatch wears a ring */
+   Optional <span role="alert" data-m-swatch-error hidden>…</span> inside the group.
+   The pressed swatch wears a ring once the new photograph is ready. */
 .m-swatches { display: flex; flex-wrap: wrap; gap: var(--s-2, 8px); }
+.m-swatches [data-m-swatch-error] { flex-basis: 100%; }
 .m-swatch { width: 28px; height: 28px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: var(--sw, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px transparent;
   transition: box-shadow var(--m-out) var(--m-ease), transform var(--m-press) var(--m-ease); }
 .m-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
+@media (any-pointer: coarse) { .m-swatch { min-width: 44px; min-height: 44px; } }
 
 @media (hover: hover) and (pointer: fine) {
   .m-swatch:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent), 0 0 0 2px var(--bg), 0 0 0 3px var(--line-strong); transition-duration: var(--m-in); }
