@@ -1,67 +1,96 @@
-// The editor serializes this function. Only fixed library strings enter HTML.
-// The real name, addresses, contact details and links belong to the author.
+// Only fixed library strings enter HTML. The author supplies the contents.
 import './help.mjs';
+import { endLayout } from './end-layout.mjs';
 
-export function pageFinish({kind,seed,steps,custom}){
+export function pageFinish({kind,steps,custom,ending}){
   if(custom||kind==='dashboard'||steps.length<8||steps.at(-1)?.part!=='finish')return;
-  const place=kind==='place',shop=kind==='product',work=kind==='portfolio',app=kind==='software';
-  const detail=place?'Visitor details grouped by destination':
-    shop?'Help with the order and delivery':
-    work?'Availability and how to get in touch':
-    app?'Help with access or the next integration':'Where to go after this visit';
-  const direction=app?
-    'One editor. Keep the active command, response and copy action together. Use native code spacing, quiet syntax colors and no line numbers unless referenced. Then render the output at its destination. Keep the calculator beside the comparison or stack them at the same width.':
-    place?
-    'Use a single surface for comparing options. Align prices or times. Carry the selected name and picture through the next action. Check gallery controls by touch, keyboard and return.':
-    shop?
-    'Compare the label with the page type at actual size. Keep distinctive lettering on the pack. Borrow a quieter weight for facts. Sample the package before adding any background color.':
-    work?
-    'Give the work room. Put credit and role in one sentence. If there is sound, keep playback by the work and give the enquiry the selected project.':
-    'Keep one idea together. Pair a claim with the view that proves it.';
-  // Let the ending change shape with the material. The last visible surface
-  // can carry through the footer, including when a full scene owns the finish.
-  const key=((seed^seed>>>16)>>>0)%3;
-  const grid=[
-    '"identity routes service" "terms terms terms"',
-    '"identity identity identity" "service routes terms"',
-    '"service routes routes" "identity identity terms"'
-  ][key];
-  const order=[['identity','routes','service','terms'],['identity','service','routes','terms'],['service','routes','identity','terms']][key];
+  const [order,cols,areas,cue,detail,art,from]=endLayout(ending);
   const fields={
-    identity:['div',work?'A last detail from the work or the signature':'Return to the opening artwork or use the real mark'],
-    service:['div',detail],
-    routes:['nav','Useful return links grouped by task. Label this navigation in the page language'],
-    terms:['div','Verified credits and required links together']
+    destination:'One real place, project or destination. Lead with the name',
+    contact:'A direct way to reach the person behind the work',
+    view:'Reuse an existing panorama or drawing. Set --focus to keep the subject in view',
+    address:'Actual address, meeting point or contact',
+    picture:'Portrait or close view already in the project',
+    when:'Actual date, time or chosen day',
+    where:'Its place and details',
+    hours:'Actual hours or other practical details. Pair dt and dd in a dl',
+    object:'A clear view of the current product or its drawing',
+    support:'Current product name in strong and its price, or order help',
+    routes:'Working return paths. Label this nav in the page language',
+    works:'Two to five real links with existing images and names. Label this nav',
+    credits:ending==='visit'?'Existing sign, required links and credits':'Required links and real credits',
+    identity:'Existing mark or signature',
+    review:'Reflect the current choice. Use its picture, data or working output',
+    result:'Name the selection and let people resume or edit it',
+    next:'One link with a real title and an optional existing image inside',
+    mark:'Reuse the drawing, trace or motif from this page',
+    guide:'The example someone tried or where to get help'
   };
+  const names=order.split(' ');
   const block=name=>{
-    const [tag,note]=fields[name];
-    return '  <'+tag+' class="ts-'+name+'"><!-- '+note+' --></'+tag+'>';
+    const tag=['routes','works'].includes(name)?'nav':name==='address'?'address':'div';
+    return `  <${tag} data-end="${name}"><!-- ${fields[name]} --></${tag}>`;
   };
-  const tail='<!-- Move outside main. Adapt your existing footer if present. Omit unsupported slots. -->\n'+
-    '<footer class="ts-end">\n'+order.map(block).join('\n')+'\n</footer>\n';
+  const tail='<!-- Place outside main. Reuse your footer if present. Omit unsupported slots. -->\n'+
+    '<footer class="ts-end">\n'+names.map(block).join('\n')+'\n</footer>\n';
+  const scope='.ts-end',slot=key=>scope+' > [data-end='+key+']';
+  const assigned=names.map(k=>slot(k)+' { grid-area: '+k+'; }').join('\n');
+  const short=scope+':is(:has(> :empty),:not(:has(> :nth-child('+names.length+'))))';
+  const movement=!art?'':`
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    ${slot(art)} > ${art==='works'?'a > img':':is(img,svg,.ts-cut)'} {
+      animation: ts-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 94%;
+    }
+    @keyframes ts-arrive { from { transform: ${from}; } to { transform: none; } }
+  }
+}`;
   const css=`
 .ts-end {
-  box-sizing: border-box;
+  --ts-edge: clamp(1.25rem,4vw,6rem);
+  --ts-base: clamp(2rem,4vw,5rem);
   display: grid;
-  align-items: ${key===2?'end':'start'};
-  grid-template-columns: ${key===0?'1.4fr 1fr 1fr':key===1?'1fr 1.4fr 1fr':'1fr 1fr 1.1fr'};
-  grid-template-areas: ${grid};
-  gap: clamp(2rem,4vw,5rem);
-  padding: clamp(3rem,7vw,8rem) clamp(1.25rem,4vw,6rem) clamp(2rem,4vw,5rem);
+  box-sizing: border-box;
+  grid-template-columns: ${cols};
+  grid-template-areas: ${areas};
+  gap: clamp(2rem,5vw,6rem);
+  padding: clamp(3rem,7vw,8rem) var(--ts-edge) var(--ts-base);
+  align-items: start;
+  font-size: max(1rem,1em);
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.ts-end > * { min-width: 0; }
-.ts-end > .ts-identity { grid-area: identity; }
-.ts-end > .ts-service { grid-area: service; }
-.ts-end > .ts-routes { grid-area: routes; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
-.ts-end > .ts-terms { grid-area: terms; }
-.ts-end :is(img,svg) { display: block; max-width: 100%; height: auto; }
-.ts-end > :empty, .ts-end:not(:has(> :not(:empty))) { display: none; }
-.ts-end:is(:has(> :empty),:not(:has(> :nth-child(4)))) { grid-template-areas: none; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
-.ts-end:is(:has(> :empty),:not(:has(> :nth-child(4)))) > * { grid-area: auto; }
+.ts-end > * { min-width: 0; margin: 0; font-style: normal; }
+.ts-end > [data-end=routes], .ts-end > [data-end=credits] { display: flex; flex-wrap: wrap; align-items: start; gap: .45rem 1.4rem; }
+.ts-end > [data-end=routes] { flex-direction: column; font-size: clamp(1.05rem,1.45vw,1.5rem); line-height: 1.35; }
+.ts-end > [data-end=routes] a { min-height: 1.5rem; }
+.ts-end > [data-end] > * { min-width: 0; max-width: 100%; }
+.ts-end :where(img,svg) { display: block; max-width: 100%; height: auto; }
+.ts-end :is([data-end=identity],[data-end=credits]) :is(img,svg) { width: auto; max-height: 4.5rem; }
+.ts-end :is([data-end=destination],[data-end=address],[data-end=result]) {
+  font-size: clamp(1.6rem,3.8vw,4.4rem); line-height: 1.1; text-wrap: balance;
+}
 .ts-end a { color: inherit; text-underline-offset: .22em; }
+.ts-end :is([data-end=contact],[data-end=next],[data-end=result],[data-end=guide]) a {
+  text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .11em;
+}
+.ts-end a:hover { text-decoration: underline; }
+.ts-end a:focus-visible { outline: 2px solid currentColor; outline-offset: .18em; }
+${assigned}
+${detail.replaceAll('&',scope)}
+${short} { grid-template-areas: none; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+${short} > [data-end] { grid-area: auto; margin: 0; }
+.ts-end > [data-end]:empty, .ts-end:not(:has(> :not(:empty))) { display: none; }
 @media (max-width: 800px) {
-  .ts-end { display: flex; flex-direction: column; align-items: stretch; gap: 1.6rem; }
-}`;
-  return {tail,css,guide:direction+'\n\nFooter\n'+detail+'. Give it a complete composition with the site identity and real return paths. Keep the last material in view. Omit unsupported links, repeated calls to action and empty columns.'};
+  .ts-end { display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; }
+  .ts-end > [data-end] { align-self: stretch; }
+}${movement}`;
+  const guide=kind==='software'?
+    'Keep one editor. Use native code spacing. Put copy by the active command and render the output at its destination. Align calculator and plans.':
+    kind==='place'?'Align prices or times. Keep the chosen option through review, return and keyboard edits.':
+    kind==='product'?'Match label, type and color at actual size. Keep distinctive lettering on the pack.':
+    kind==='portfolio'?'Credit roles in context. Take the project into the enquiry.':'Keep proof with the claim.';
+  return {tail,css,guide:guide+'\n\nFooter\n'+cue+' Carry the last surface through. Check mark contrast. Reuse art. Omit unsupported slots, repeats and empty links.'};
 }

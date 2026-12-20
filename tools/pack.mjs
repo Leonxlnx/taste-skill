@@ -66,7 +66,7 @@ for (const file of [
   'scripts/paint.mjs', 'scripts/lib/paint-engine.mjs', 'scripts/lib/paint-roles.mjs',
   'scripts/lib/paint-contrast.mjs', 'scripts/lib/paint-css.mjs', 'scripts/lib/paint-source.mjs', 'scripts/lib/paint-board.mjs',
   'scripts/ink.mjs', ...['screen','source','board'].map(s => 'scripts/lib/ink-' + s + '.mjs'),
-  'scripts/lib/page-finish.mjs', 'scripts/lib/mapfold.mjs',
+  'scripts/lib/page-finish.mjs', 'scripts/lib/end-layout.mjs', 'scripts/lib/mapfold.mjs',
   'scripts/lib/halftone.mjs',
   'scripts/lib/planes.mjs',
   'scripts/lib/ridge.mjs',

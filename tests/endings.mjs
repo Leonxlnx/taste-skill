@@ -1,0 +1,127 @@
+// Endings are selected from the actual route, never from untrusted titles.
+// The browser part is run by assembly.mjs with the same offline session.
+import assert from 'node:assert/strict';
+import {plan} from '../skills/taste-skill/scripts/story.mjs';
+import {pageFinish} from '../skills/taste-skill/scripts/lib/page-finish.mjs';
+
+const choices=new Map();
+for(const [kind,id,summary,media,views,required] of [
+  ['place','threshold','hotel stay','photo',4,'visit panorama postcard'],
+  ['product','horizon','olive oil for the table','photo',2,'object'],
+  ['portfolio','horizon','architecture firm','work',4,'selection address next'],
+  ['site','horizon','music festival line up and timetable','work',4,'date'],
+  ['software','instrument','web API requests for developers','ui',undefined,'guide return'],
+  ['site','horizon','Climate index','type',undefined,'directory']
+]){
+  const opts={media,views,summary,scene:'off'};
+  const eligible=new Set();
+  for(let seed=0;seed<64;seed++){
+    const book=plan(kind,id,{...opts,seed});
+    assert.equal(book.ending,plan(kind,id,{...opts,seed}).ending);
+    assert(book.ending);
+    if(views===undefined||views<3)assert.notEqual(book.ending,'selection');
+    if(media==='ui'||media==='type')assert(!['object','panorama','selection','postcard'].includes(book.ending));
+    if(kind!=='software')assert.notEqual(book.ending,'guide');
+    eligible.add(book.ending);
+    choices.set(book.ending,book);
+  }
+  for(const name of required.split(' '))assert(eligible.has(name),kind+' needs '+name);
+  const drawn=new Set(),distinct=new Set();
+  for(let i=0;i<Math.min(5,eligible.size);i++){
+    const pick=plan(kind,id,{...opts,seed:55,drawn});
+    if(!i)assert.equal(pick.ending,plan(kind,id,{...opts,seed:55}).ending);
+    assert(!distinct.has(pick.ending),kind+' repeats '+pick.ending);
+    distinct.add(pick.ending);
+  }
+}
+assert(choices.size>=12);
+// A work sample can be audio. A concert poster can be portrait.
+for(let seed=0;seed<48;seed++){
+  const audio=plan('portfolio','horizon',{seed,media:'work',views:4,summary:'Play a radio reel, listen to sound design'});
+  assert(audio.steps.some(s=>s.label==='Playback'||s.label==='Listen'));
+  assert(!['panorama','selection','postcard'].includes(audio.ending));
+  const concert=plan('site','horizon',{seed,media:'work',views:1,summary:'Music festival timetable with two stages'});
+  assert(!['panorama','selection','postcard'].includes(concert.ending));
+}
+const base=choices.get('directory');
+for(const ending of ['constructor','__proto__','</style><script>1</script>']){
+  assert.deepEqual(pageFinish({...base,ending}),pageFinish(base));
+}
+assert(!pageFinish({...base,custom:true}));
+assert(!pageFinish({...base,steps:base.steps.slice(0,7)}));
+assert(!pageFinish({...base,kind:'dashboard'}));
+const variants=[];
+for(const [name,book] of choices){
+  const {tail,css,guide}=pageFinish(book);
+  assert(!/undefined|href=| src=|<script|<img|<h[12]|<a[ >]/.test(tail));
+  assert(css.includes(':focus-visible'));
+  assert(guide.includes('Footer'));
+  if(css.includes('@keyframes'))assert(css.includes('prefers-reduced-motion: no-preference'));
+  variants.push({name,tail,css});
+}
+assert.equal(new Set(variants.map(v=>v.tail)).size,variants.length);
+console.log('ok -',variants.length,'distinct footer layouts, matched roles, stable seeds and fresh comparisons');
+
+export async function inspectEndings(b,display,dimensions){
+  const tab=await display(b,'<!doctype html><style>body{margin:0}iframe{display:block;width:100%;height:900px;border:none}</style><main></main>',1440);
+  try{
+    await tab.evaluate(async samples=>{
+      const link='<a href="#top">Zimmer und Verfügbarkeit</a>';
+      const image='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720"/></svg>';
+      const label='abcdefghijklmnopqrstuvwxyz@beispielgaestehaus.invalid';
+      const photo='<img alt="" src="data:image/svg+xml,'+encodeURIComponent(image)+'">';
+      await Promise.all(samples.map(async ({name,tail,css})=>{
+        const frame=document.createElement('iframe');
+        const ready=new Promise(resolve=>frame.onload=resolve);
+        frame.name=name;
+        const doc='<!doctype html><style>body{margin:0;font:1rem/1.5 system-ui}'+css+'</style>';
+        frame.srcdoc=doc+tail.repeat(3);
+        document.querySelector('main').append(frame);
+        await ready;
+        const root=frame.contentDocument;
+        const content={
+          works:('<a href="#work">'+photo+'First project</a>').repeat(3),
+          object:photo, review:photo, picture:photo, view:photo, mark:image,
+          next:'<a href="#next">'+photo+'Field notebook</a>',
+          hours:'<dl><dt>Sonntag</dt><dd>12 bis 18 Uhr</dd></dl>',
+          credits:image+'<a href="#privacy">Legal</a>',
+          when:'Wednesday 15 September 2027',where:image+'Main hall',routes:link.repeat(3)
+        };
+        for(const [i,f] of [...root.querySelectorAll('footer')].entries()){
+          if(!i)continue;
+          for(const el of f.children)el.innerHTML=content[el.dataset.end]||'<a href="#top">'+label+'</a>';
+          if(i===2)f.querySelector('[data-end=routes]').remove();
+        }
+        await Promise.all([...root.images].map(img=>img.decode()));
+      }));
+    },variants);
+    for(const width of [1440,801,800,390,320]){
+      await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
+      const problems=await tab.evaluate(async()=>{
+        const errors=[];
+        for(const frame of document.querySelectorAll('iframe')){
+          const d=frame.contentDocument,w=frame.contentWindow;
+          const [empty,...ends]=d.querySelectorAll('footer');
+          if(empty.offsetHeight||d.documentElement.scrollWidth>w.innerWidth)errors.push(frame.name+' overflow');
+          for(const end of ends){
+            const rects=[...end.children].map(c=>c.getBoundingClientRect());
+            for(const [i,r] of rects.entries()){
+              if(!r.width||!r.height||r.left<-.01||r.right>w.innerWidth+.01)errors.push(frame.name+' outside');
+              if(rects.slice(i+1).some(q=>r.right>q.left+.01&&r.left<q.right-.01&&r.bottom>q.top+.01&&r.top<q.bottom-.01))errors.push(frame.name+' collision');
+              if(w.innerWidth<=800&&i&&r.top<rects[i-1].bottom-.01)errors.push(frame.name+' order');
+            }
+          }
+        }
+        return errors;
+      });
+      assert.deepEqual(problems,[],'footer check at '+width+'px '+problems.join(', '));
+    }
+    await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const still=await tab.evaluate(()=>[...document.querySelectorAll('iframe')].every(f=>{
+      const d=f.contentDocument,w=f.contentWindow;
+      return w.matchMedia('(prefers-reduced-motion: reduce)').matches&&[...d.querySelectorAll('img,svg')].every(e=>w.getComputedStyle(e).animationName==='none');
+    }));
+    assert(still,'every footer works without motion');
+    console.log('ok - responsive full and partial footers with art, long links and reduced motion');
+  }finally{await tab.close()}
+}

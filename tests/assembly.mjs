@@ -1,6 +1,7 @@
 // node tests/assembly.mjs [--no-browser]
 import assert from 'node:assert/strict';
 import './stock.mjs';
+import {inspectEndings} from './endings.mjs';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -261,5 +262,10 @@ async function browser(b,{files,length}){
 
 if(!process.argv.includes('--no-browser')){
   const b=startChrome({args:['--disable-background-networking'],startMs:33000});
-  try{await b.ready;await footers(b);for(const sample of cases)await browser(b,sample)}finally{await b.close()}
+  try{
+    await b.ready;
+    await footers(b);
+    await inspectEndings(b,display,dimensions);
+    for(const sample of cases)await browser(b,sample);
+  }finally{await b.close()}
 }

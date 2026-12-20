@@ -1,0 +1,167 @@
+// The art comes from the current page. No titles or filenames from the
+// prompt enter the editor or its exports. Only endLayout is serialized.
+import './help.mjs';
+import { hash } from './style-random.mjs';
+
+export function selectEnding(book,{summary,media,drawn}={}){
+  const {kind,id,seed,steps,custom,closing,views}=book;
+  if(custom||kind==='dashboard'||steps.length<8||steps.at(-1)?.part!=='finish')return;
+  const has=(...labels)=>steps.some(p=>labels.includes(p.label));
+  const event=has('Timetable','Tickets','Lessons','Programme','Attend');
+  const visit=kind==='place'||has('Departure','Visit')||event;
+  const purchase=kind==='product'||has('Copies','Pack');
+  const studio=kind==='portfolio';
+  const listening=has('Playback','Listen');
+  const picture=!closing&&!listening&&['photo','work','film'].includes(media);
+  const local=[],common=[];
+  // A poster does not imply a landscape. A collection needs actual views.
+  if(picture){
+    if(!event&&(visit||studio||kind==='site'))local.push('panorama');
+    if(studio||(visit&&!event))local.push('postcard');
+    if(views>=3&&(studio||purchase||has('Collection','Selection')||event))local.push('selection');
+  }
+  if(media==='model'||(purchase&&(picture||has('Pack','Copies','Object'))))local.push('object');
+  if(event||has('Departure','Time'))local.push('date');
+  if(visit)local.push('visit');
+  if(studio||has('Contact','Enquiry','Commission','Service'))local.push('address');
+  else if(has('Arrival'))common.push('address');
+  if(kind==='software'||has('Usage'))local.push('guide');
+  if(!closing&&(media==='work'||listening||has('Trace')))local.push('imprint');
+  if(steps.some(p=>p.part==='work'))common.push('return');
+  if((!visit&&!purchase)||has('Collection','Range','Serving','Spread'))common.push('next');
+  if(!closing&&!local.includes('imprint')&&(purchase||studio||kind==='software'||kind==='site'))common.push('imprint');
+  if(!picture||local.length+common.length<5)common.push('directory');
+  // Give routes specific to the material more chances than a general
+  // index. Draw without replacement within a sheet. The effective seed
+  // still reproduces the first result on its own.
+  const pool=[...local,...common,...local];
+  const fresh=pool.filter(key=>!drawn?.has('end/'+key));
+  const options=fresh.length?fresh:pool;
+  const pick=options[(hash('end/'+id+'/'+book.task)+((seed^seed>>>16)>>>0))%options.length];
+  if(summary)drawn?.add('end/'+pick);
+  return pick;
+}
+
+export function endLayout(name){
+  // Read in this order on a phone. Each grid moves whole groups only.
+  const layouts={
+    panorama:[
+      'destination routes credits view',
+      '4fr 2fr 1.7fr','"destination routes credits" "view view view"',
+      'Pull back. End on an existing wide view of the place or work, at a new scale.',
+      `& [data-end=view]:where(:has(img,svg)) { margin: 0 calc(-1 * var(--ts-edge)) calc(-1 * var(--ts-base)); overflow: clip; }
+& [data-end=view] :is(img,svg) { width: 100%; height: clamp(16rem,31vw,36rem); object-fit: cover; object-position: var(--focus,50% 56%); }`,
+      'view','scale(1.12) translateY(3%)'
+    ],
+    postcard:[
+      'picture address routes credits',
+      '1.1fr 1fr','"picture address" "picture routes" "picture credits"',
+      'Pair the person or a detail of the place with a direct route there. Reuse an existing picture.',
+      `& [data-end=picture] { align-self: stretch; }
+& [data-end=picture] :is(img,svg) { width: 100%; height: clamp(18rem,36vw,41rem); object-fit: cover; object-position: var(--focus,center); }
+& [data-end=address] { align-self: end; }
+& [data-end=routes] { font-size: clamp(1.25rem,2.1vw,2.1rem); }
+& [data-end=credits] { align-self: end; }`,
+      'picture','translateY(4%) scale(.96)'
+    ],
+    selection:[
+      'works contact routes credits',
+      '2fr 1fr 1fr','"works works works" "contact routes credits"',
+      'Use existing work as navigation. Each view returns to its own project or selection.',
+      `& [data-end=works] { display: flex; flex-wrap: wrap; gap: .75rem; }
+& [data-end=works] a { flex: 1 1 min(100%,11rem); font-size: clamp(1rem,1.4vw,1.5rem); }
+& [data-end=works] a:first-child { flex-grow: 2; }
+& [data-end=works] img { width: 100%; height: clamp(10rem,21vw,25rem); object-fit: cover; object-position: var(--focus,center); margin-bottom: .65rem; }
+& [data-end=contact] { font-size: clamp(1.65rem,3vw,3rem); line-height: 1.1; }
+@media (max-width: 800px) {
+  & [data-end=works] a { flex-basis: 40%; }
+  & [data-end=works] a:first-child:nth-last-child(odd) { flex-basis: 100%; }
+}`,
+      'works','translateY(-3%) scale(.95)'
+    ],
+    object:[
+      'object support routes credits',
+      '1fr 1.25fr 1fr','"support object routes" "credits credits credits"',
+      'Return to the selected product. Use a matching background or try aperture.mjs --mode studio and the static cutout with mask.css.',
+      `& [data-end=object] { --size: clamp(17rem,34vw,36rem); align-self: center; text-align: center; }
+& [data-end=object] > :is(img,svg) { width: 100%; height: var(--size); object-fit: contain; }
+& [data-end=object] > .ts-cut { width: min(100%,calc(var(--size) * var(--ts-cut-ratio,.8))); margin: auto; }
+& [data-end=support], & [data-end=routes] { align-self: center; font-size: clamp(1.25rem,2.1vw,2.75rem); line-height: 1.2; }
+& [data-end=support] strong { display: block; font-size: 1.5em; font-weight: inherit; margin-bottom: .15em; }
+& [data-end=credits] { justify-self: center; }`,
+      'object','translateY(5%) scale(.9)'
+    ],
+    date:[
+      'when where routes credits',
+      '1.35fr 1fr','"when where" "routes credits"',
+      'End with the actual date or time next to its place. Reflect changes in the schedule.',
+      `& [data-end=when] { font-size: clamp(2.4rem,7vw,7.5rem); font-variant-numeric: tabular-nums; line-height: 1; text-wrap: balance; }
+& [data-end=where] { align-self: center; font-size: clamp(1.45rem,3vw,3.8rem); line-height: 1.15; }
+& [data-end=where] :is(svg,img) { width: 2.25em; margin-bottom: .4em; }
+& [data-end=routes] { flex-direction: row; }`,
+      'where','rotate(-24deg) scale(.8)'
+    ],
+    visit:[
+      'address hours routes credits',
+      '1fr 1.4fr','"credits address" "credits hours" "credits routes"',
+      'Put arrival and hours at reading size. Bring those details here once. Pair them with an existing sign or mark.',
+      `& [data-end=hours] { font-size: clamp(1.125rem,1.8vw,2rem); font-variant-numeric: tabular-nums; }
+& [data-end=hours] dl { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45em 1em; }
+& [data-end=hours] dd { margin: 0; }
+& [data-end=routes] { flex-direction: row; }
+& [data-end=credits] { align-self: center; }
+& [data-end=credits] :is(svg,img) { width: 100%; max-height: 21rem; object-fit: contain; }`
+    ],
+    address:[
+      'contact identity routes credits',
+      '1.5fr 1fr 1fr','"contact contact contact" "identity routes credits"',
+      'Use a direct contact as the signature. Put the studio or project reference with it.',
+      `& [data-end=contact] { font-size: clamp(2.3rem,6.6vw,7.5rem); line-height: 1.06; text-wrap: balance; }
+& [data-end=contact] a { text-decoration-thickness: .045em; text-underline-offset: .12em; }
+& [data-end=identity] { display: flex; align-items: center; gap: .25em; font-size: clamp(1.3rem,2vw,2.5rem); }`
+    ],
+    return:[
+      'review result routes credits',
+      '2.1fr 1fr','"review review" "result routes" "credits credits"',
+      'Revisit the actual choice. Let visitors resume or edit it. Use one result across the final action and footer.',
+      `& [data-end=review] :is(img,svg) { width: 100%; height: clamp(14rem,31vw,30rem); object-fit: cover; object-position: var(--focus,center); }
+& [data-end=result] output { font: inherit; }
+& [data-end=routes] { align-self: center; }
+& [data-end=credits] { justify-content: flex-end; }`
+    ],
+    next:[
+      'next routes credits',
+      '2fr 1fr','"next next" "routes credits"',
+      'Take one work into the next. Link the real title, with an existing view if useful.',
+      `& [data-end=next] { font-size: clamp(2.25rem,6.5vw,7.5rem); line-height: 1.04; text-wrap: balance; }
+& [data-end=next] a { display: flex; align-items: center; gap: .6em; }
+& [data-end=next] img { width: min(32%,5em); height: min(36svh,4em); object-fit: contain; }
+& [data-end=routes] { flex-direction: row; }`
+    ],
+    imprint:[
+      'destination routes mark credits',
+      '1.8fr 1fr','"destination routes" "mark mark" "credits credits"',
+      'Carry an existing shape from the work across the base. Match the paper to its edges. No motif? Let the links carry it.',
+      `& [data-end=mark] :is(svg,img) { width: 100%; max-height: 38svh; object-fit: contain; color: inherit; }
+& [data-end=credits] { justify-content: space-between; }`,
+      'mark','translateY(6%) scale(.97)'
+    ],
+    guide:[
+      'guide routes credits',
+      '1.4fr 1fr','"guide routes" "credits routes"',
+      'Put the working example within reach of its next real destinations. Keep code in the example.',
+      `& [data-end=guide] { font-size: clamp(1.6rem,3.5vw,4.1rem); line-height: 1.1; text-wrap: balance; }
+& [data-end=routes] { font-size: clamp(1.15rem,1.9vw,2rem); line-height: 1.25; gap: .6em; }
+& [data-end=credits] { align-self: end; }`
+    ],
+    directory:[
+      'routes identity credits',
+      '2fr 1fr','"routes identity" "routes credits"',
+      'Make useful destinations the final composition. Group links by task. No list of every section.',
+      `& [data-end=routes] { font-size: clamp(1.6rem,4vw,4.5rem); line-height: 1.1; gap: .35em; }
+& [data-end=identity] { font-size: clamp(1.4rem,2.5vw,3rem); }
+& [data-end=credits] { align-self: end; }`
+    ]
+  };
+  return Object.hasOwn(layouts,name)?layouts[name]:layouts.directory;
+}

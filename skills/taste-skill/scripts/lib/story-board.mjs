@@ -4,6 +4,7 @@ import './help.mjs';
 import { createHash } from 'node:crypto';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
+import { endLayout } from './end-layout.mjs';
 import { pageFinish } from './page-finish.mjs';
 import { assemble } from './assembly.mjs';
 import { patterns, pageFiles } from './story-sequence.mjs';
@@ -544,7 +545,7 @@ export function storyboard(book,layout){
   const options=Object.entries(moves).map(([id,[label]])=>'<option value="'+id+'">'+label+'</option>').join('');
   const functions=Object.entries(poses).map(([id,fn])=>id+':'+String(fn)).join(',\n');
   const start=[
-    "'use strict';",bundle,position,pageFinish,pageFiles,assemble,motionFiles,carryScript,editor,
+    "'use strict';",bundle,position,endLayout,pageFinish,pageFiles,assemble,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
     'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');

@@ -38,6 +38,7 @@ import { composition, patterns } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
 import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
+import { selectEnding } from './lib/end-layout.mjs';
 import { sceneStep, sceneFiles } from './lib/scene.mjs';
 import { pairChapters, chapterFiles } from './lib/chapter.mjs';
 import { lightPlan, surfaceFiles } from './lib/surface.mjs';
@@ -90,6 +91,8 @@ export function plan(kind,id,options={}) {
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
   Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
+  const ending=selectEnding(book,{...options,summary});
+  if(ending)book.ending=ending;
   return book;
 }
 
@@ -117,6 +120,7 @@ export function buildStory(kind,id,options={}) {
   return {
     ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
+    ...(book.ending&&{ending:book.ending}),
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:kind==='dashboard'?'Test the states.':
