@@ -137,3 +137,14 @@ Check the whole trip through each page.
 * Do two people see €24 **plus** the variable charge? Can they tell whether any place was booked? Does editing the number commit them to a booking? Keep a missing destination out of public links.
 
 In a trial with longer versions of these briefs, both drafts kept the untouched bow. Asking for the decision and its effect helped one writer drop that detail. Paper still appeared repeatedly. A shorter answer can also lose a condition, so check the price and the right to attend at the final step.
+
+## What earned a place next to the work?
+
+Ask for the actual copy in reading order, including a contact link. Try the same brief in fresh sessions and read the results in either order. Look for useful relationships between facts from different parts of the brief. Check the first screen as well as the full page.
+
+* **Film editing.** Three boats filmed a crossing for a rowing club. Each supplied a fifteen-minute take. We edited a ninety-second film. Public visitors can see three stills. The club supplies its members with a private preview. We cut to a different boat each time an oar entered the water. Use sound from the bank, no music. Visitors can ask about an edit at studio@example.org with the subject “Editing enquiry”.
+* **Leitsystem.** Im alten Fährterminal sah man die Schilder erst hinter der Gabelung. Jetzt hängen am Vordach zwei runde Schilder mit den Namen der Stege. Wir haben die Piktogramme entworfen. Die Hafenbetriebe haben die Schilder montiert. Nachtaufnahmen zeigen die beleuchteten Buchstaben. Weiter zum Projekt Stadtbücherei oder per E-Mail an studio@example.org mit dem Betreff „Anfrage Leitsystem“.
+
+Can the reader imagine how the film moves? Which visitor can watch it now? Check the destination of the email link without asking a reader to learn how it works. Did the signage copy credit the installers or claim an unmeasured improvement? Read the heading with the line below it. If they say the same thing, try cutting one.
+
+Three drafts for the terminal explained the mail link separately. One repeated the old sign position in a heading and the very next sentence. In two later film drafts both writers put the preset subject inside the destination. Both described the timing of the cut early. Another writer with a different version had buried it after headings for the project, the stills and the process. This is worth testing again across different writers and in a real layout.
