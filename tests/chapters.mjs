@@ -32,6 +32,30 @@ for(const [kind,id,task] of [['place','horizon','stay'],['site','horizon','live-
   }
 }
 assert(Object.values(counts).every(n=>n>50&&n<115));
+// A stage map and the walk to the next room form a complete pair. Do not
+// take the artist name from the following set just to get a third frame.
+const line='Independent music festival. Six live acts on two stages. Browse the lineup and save a personal timetable.';
+for(let seed=0;seed<256;seed++){
+  const book=plan('site','cinema',{summary:line,task:'live-date',media:'work',scene:'loupe',views:6,seed});
+  const group=book.steps.filter(s=>s.linked);
+  if(group.length===3)assert(!group[2].bond||group[1].bond,group.map(s=>s.label).join('/'));
+}
+// Start the third frame on another film, never on a stray venue or price.
+for(const summary of ['Cinema screenings','Kinoprogramm mit vier Filmen']){
+  let connected=0;
+  for(let seed=0;seed<96;seed++){
+    const book=plan('site','horizon',{summary,seed,media:'film'});
+    const linked=book.steps.filter(s=>s.linked);
+    if(linked.length!==3)continue;
+    assert.deepEqual(linked.map(s=>s.label),['Highlight','Moment','Other title']);
+    connected++;
+  }
+  assert(connected>0,summary);
+}
+for(const summary of ['Cinema screenings of one film','Kino mit zwei Vorstellungen für einen Film'])
+  assert(!plan('site','horizon',{summary,seed:21}).steps.some(s=>s.label==='Other title'));
+assert(!plan('site','horizon',{summary:'Cinema screenings',seed:21,media:'photo',views:1})
+  .steps.some(s=>s.label==='Other title'));
 const drawn=new Set();
 for(let i=0;i<3;i++)plan('place','horizon',{seed:45,drawn});
 assert.equal(drawn.size,3);

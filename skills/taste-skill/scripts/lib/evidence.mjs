@@ -75,7 +75,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Room','wide','Building','Place the room in the building. Match a real detail to the whole.');
     if(multiple&&/ (?:rooms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
       change('Room','Show one room at a human scale. Keep access and capacity by the room.');
-      change('Difference','Compare two views from one angle or inspect a detail of the actual room. Skip amenity headings.');
+      change('Difference','Match two angles or inspect a room detail. Skip amenity headings.');
       change('Rate','Show how totals change with the length of stay. Reuse dates.');
       if(flip('room'))add('Stay','shelf','Find a room','Connect a party size to rooms that fit. Open each real option from here.');
       else add('Difference','work','Capacity','Match beds to guests. Show which rooms fit this party.');
@@ -83,15 +83,15 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:breakfast|brunch|frühstück\w*) /.test(s))
       add('Outside','wide','Morning','Come back to the breakfast table. Use verified details. If all you know is inclusion, keep it by the rate.');
     if(/ (?:hiking|walks?|paths?|trails?|ferry|walking|fähre\w*|wander\w*|wege?) /.test(s))
-      add('Outside','wide','Outing','Trace one real outing from the door. Use only supplied distances or directions.');
+      add('Outside','wide','Outing','Trace an outing from the door. Use only known distances and directions.');
     if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
       change('Dates','Price the stay from dates, nights and guests. Never imply live availability.');
-      change('Arrival','Show the actual draft with room, dates and total. Let the guest edit it.');
+      change('Arrival','Review room, dates and total. Edit the request here.');
     }
     break;
   case 'edition':
     if(/ (?:prints?|printed|ink|paper|stock|druck\w*|papier\w*|farben?) /.test(s))
-      add('Binding','wide','Impression','Show the print at reading distance, then resolve one color or texture at actual size.');
+      add('Binding','wide','Impression','Go from reading distance to a texture at actual size.');
     if(/ (?:samples?|preview|contents|browse|lesen|leseprobe\w*|inhalt\w*) /.test(s))
       add('Page','shelf','Preview','Let a reader enter a sample by sight and return to the same position.');
     break;
@@ -114,32 +114,35 @@ export function develop(kind,summary,seed,drawn,draft,views){
     break;
   case 'programme':
     if(/ (?:workshops?|masterclasses|werkstätten) /.test(s))
-      add('Times','shelf','Workshop','Connect a showing to the session. Keep participation and timing clear.');
+      add('Times','shelf','Workshop','Pair session and showing. Give times and who can join.');
     if(/ (?:passes|festival pass|pässe|festivalpässe) /.test(s))
-      add('Access','pair','Pass','Check which events the pass covers. Use the same day for comparison.');
+      add('Access','pair','Pass','Compare which events the pass covers on one day.');
     if(/ (?:seats?|seating|sitz\w*|plätze\w*) /.test(s))
-      add('Access','work','Seat','Locate available seats. Pair any seat plan with a list.');
+      add('Access','work','Seat','Locate seats. Give a list beside any plan.');
     if(/ (?:days|tonight|tomorrow|weekend|tage\w*|heute|morgen|wochenende) /.test(s))
-      add('Moment','shelf','Another showing','Give the other titles a different scale. Retain the day when changing title.');
+      add('Moment','shelf','Another showing','Show other titles at a new scale. Keep the day selected.');
+    else if(views!==1&&/ (?:screenings|films|double bill|filmen?|vorstellungen|doppelprogramm) /.test(s)&&
+      !/ (?:one|single|same|ein\w*) (?:film|title|movie|titel) /.test(s))
+      add('Moment','spread','Other title','If the bill allows, cut to another film on a shared gesture or a contrast. Link both.');
     break;
   case 'journey':
     if(/ (?:departures|dates|termine|abfahrten) /.test(s)&&(choice||multiple)){
-      change('Options','Group the actual departures by route. Keep duration and cost in view.');
-      add('Terrain','work','Departure choice','Check which departures fit the party. Keep the route when changing the date.');
+      change('Options','Group by route. Include duration and cost.');
+      add('Terrain','work','Departure choice','Find departures for this group. Keep route on date change.');
     }else if(choice||multiple&&/ (?:routes|hikes|trips|walks|tours|wege|touren) /.test(s)){
       if(flip('route'))add('Terrain','wide','Route comparison','Put both trips on one diagram. Use the same scale. Name the tradeoff.');
       else add('Terrain','pair','Commitment','Compare the hardest moments side by side. Show where they come in the day.');
     }
     if(/ (?:guides|leaders?|führerin|reiseleiter\w*) /.test(s))
-      add('Preparation','spread','Guide','Pair the named guide with the route they actually lead.');
+      add('Preparation','spread','Guide','Match guides to verified routes.');
     if(/ (?:meeting|train|ferry|transport|arrival|anreise\w*|treffpunkt\w*) /.test(s))
-      add('Places','edge','Getting there','Trace a verified connection to the meeting point for that departure.');
+      add('Places','edge','Getting there','Map a verified connection to this departure.');
     break;
   case 'slot':
     if(workshop(s)||/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|\w*werkstatt) /.test(s)){
-      change('Example','Locate each concern on one drawing. Show the whole object.');
-      change('Work','Move in on a part. Show the work it needs.');
-      change('People','Show the tool in action. Credit known people.');
+      change('Example','Locate each concern on one full drawing.');
+      change('Work','Inspect a part and the work it needs.');
+      change('People','Show the tool in use. Credit known people.');
       change('Beforehand','Separate intake from pickup. State only known times.');
       change('Time','Show the full slot. Recheck the end time on a service change.');
       add('Work','work','Triage','Match symptoms to a service. Leave diagnosis to the shop.');
@@ -151,30 +154,30 @@ export function develop(kind,summary,seed,drawn,draft,views){
   case 'table':
     if(/ (?:pick ?up|take ?away|collection|to go|abhol\w*|mitnehmen) /.test(s)){
       path.turn='Follow the order from the counter to collection.';
-      change('Room','Show the collection point. Keep the route to it clear.');
-      change('Service','Use actual collection windows and cutoffs. Keep the chosen time in view.','detail');
-      change('Plan','Change quantities. Keep the running order, total and time together.');
+      change('Room','Map the way to collection.');
+      change('Service','Show pickup times, cutoff and selection.','detail');
+      change('Plan','Edit the order. Update the total and keep the pickup time.');
       change('Visit','Return to the collection point with the chosen order and time.');
-      add('Kitchen','pair','Pairing','Build a real selection from the menu. Show its combined price.');
+      add('Kitchen','pair','Pairing','Price a selection from the menu.');
     }
     if(/ (?:breakfast|brunch|lunch|dinner|seasonal|frühstück\w*|mittag\w*|abendessen) /.test(s))
-      add('Service','wide','Table','Assemble one meal from the menu. Change from a close view to the whole setting.');
+      add('Service','wide','Table','Pull back from a dish to a meal from the menu.');
     break;
   case 'exchange':
     if(/ (?:formats?|markdown|csv|pdf|documents?|articles?|dokument\w*|artikel\w*) /.test(s)){
       if(flip('document'))add('Use','pair','Fidelity','Follow an exact link or value into its new use. Show what survives. Skip code and commentary.');
-      else add('Use','wide','Trace','Follow a heading, field or link from source to output and back. Keep the source position.');
+      else add('Use','wide','Trace','Trace one heading or link into the result and back to its place.');
     }
     if(/ (?:events?|webhooks?|callbacks?|ereignisse) /.test(s))
-      add('Trial','rows','Delivery','Follow a single event through the recorded delivery attempts. Show the final status.');
+      add('Trial','rows','Delivery','Show attempts and final status for one real event.');
     break;
   case 'lookup':
     if(!/ (?:pricing|plans?|subscriptions?|tiers?|preise?|tarife?|kosten\w*) /.test(s))
       change('Usage','Describe which records the sample covers and when the source was updated.');
     if(/ (?:filters?|filter\w*|dates?|range|zeitraum|jahr\w*) /.test(s))
-      add('Query','work','Scope','Narrow the actual result set. Keep a way back to all records.');
+      add('Query','work','Scope','Narrow results. Make it easy to restore all records.');
     if(/ (?:copy|share|cite|teilen|kopier\w*|zitier\w*) /.test(s))
-      add('Passage','spread','Citation','Use the answer in a real destination. Carry the exact address into the citation.');
+      add('Passage','spread','Citation','Use the answer elsewhere. Cite its exact address.');
     break;
   case 'class':
     if(/ (?:galler(?:y|ies)|galerien?) /.test(s))
@@ -196,7 +199,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
   default:
     if(kind==='portfolio'&&find('First project')){
       if(/ (?:plans?|sections?|layouts?|grundrisse?|schnitte?) /.test(s)){
-        add('Decision','pair','Plan','Compare verified plans on one axis. Follow a point from the plan to the built view.');
+        add('Decision','pair','Plan','Align verified plans. Find one point in the built view.');
       }else if(choice){
         add('Decision','pair','Proof','Compare one intervention from the same viewpoint. Mark reconstructions.');
       }
@@ -207,17 +210,17 @@ export function develop(kind,summary,seed,drawn,draft,views){
         add('Moment','wide','Listening','Locate the change on the real recording. Let listeners replay a short passage.');
     }else if(kind==='product'&&find('Fit')){
       if(/ (?:configur\w*|customi[sz]\w*|anpassen|konfig\w*) /.test(s)){
-        change('Fit','Show how the selected object fits its intended setting. Use real dimensions.','pair');
+        change('Fit','Test the fit in context with real dimensions.','pair');
         add('Context','work','Build','Test a combination. Keep dependent options and their costs in sync.');
       }
       if(/ (?:measurements?|lengths?|dimensions?|scale|maße|maßstab|länge\w*) /.test(s))
         add('Construction','wide','Scale','Compare alternatives against a shared, measured reference. Keep the units.');
     }else if(kind==='site'&&find('Observation')){
       if(/ (?:notebook\w*|notes|fieldwork|observations|records|notiz\w*|protokoll\w*) /.test(s))
-        add('Context','spread','Notebook','Open a source entry at the detail on view. Keep the way back to that spot.');
+        add('Context','spread','Notebook','Open the source at this detail. Keep a way back.');
     }else if(kind==='site'&&find('Practice')){
       if(/ (?:projects?|assignment\w*|coursework|portfolio|projekt\w*|aufgabe\w*) /.test(s))
-        add('Variation','wide','Project','Use that move in a complete task. Show what a finished attempt looks like.');
+        add('Variation','wide','Project','Apply it in a finished project.');
     }
   }
   if(!['participate','issue','occasion','onsite','apply'].includes(key))extend(kind,s,seed,steps,add,views);

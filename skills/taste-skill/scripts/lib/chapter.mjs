@@ -70,6 +70,8 @@ function pair(book,options){
       if(!requested&&options.left<n)continue;
       const group=steps.slice(i,i+n);
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish','shelf'].includes(s.part)))continue;
+      // A third shot must not take the first half of a separate pair.
+      if(!requested&&n===3&&group[2].bond&&!group[1].bond)continue;
       const score=(group[0].bond?2:0)+(requested?(n-2)*.5:0)+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
       runs.push({group,score});
     }
@@ -129,7 +131,7 @@ function pair(book,options){
 
 function preview(mode,sample,content){
   return '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
-      '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:#f6f4ec;color:#162c32;font:100%/1.5 system-ui}'+
+      '<title>Scroll study · '+mode+'</title><style>body{margin:0;background:Canvas;color:CanvasText;font:100%/1.5 system-ui}'+
       'main>p{margin:0;padding:10svh 6vw;font-size:clamp(1.2rem,2.4vw,2.5rem);max-width:28em}'+sample.style+'</style>\n'+
       '<link rel="stylesheet" href="chapter.css"><script defer src="chapter.js"></script>\n'+
       '<body><main><p>'+sample.intro+'</p>\n'+content+'<p>'+sample.close+'</p></main></body></html>\n';
@@ -143,7 +145,7 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Set src. Add data-focal="55 40" with the subject’s x y percentages from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Add src. Set data-focal="55 40" at the subject’s x y % from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';
   const lines=mode==='track'?'<h2><!-- Point --></h2><p><!-- One passage --></p>':'<p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
@@ -152,7 +154,7 @@ export function chapterFiles(mode){
       '  2–5 changes in order. Keep controls off the art. Skip captions.\n'+
       (mode==='passage'?'  One photo each. Match --tp-stone to the wall. Check the crop halfway.\n':'')+
       (mode==='field'?'  1–3 images each. First fills the screen. Set object-position. End on picture two of the last set.\n':'')+
-      (mode==='arc'?'  One still each. Set object-position in %. Keep controls in a div after h2.\n':'')+
+      (mode==='arc'?'  One still each. Set object-position in %. Controls in a div after h2.\n':'')+
       (mode==='album'?'  Images only. Optional data-border on .tc-art. Set object-position in %. Localize data-prev and data-next on the group.\n':'')+
       '  Fixed header height in --tc-top. Send taste:detach before removal. -->\n'+
       group([[template,lines],[template,lines]]),

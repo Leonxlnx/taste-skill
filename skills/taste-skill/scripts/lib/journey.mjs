@@ -97,7 +97,7 @@ const paths={
     'detail|Moment|Show a key scene or sound.',
     'spread|Venue|Walk from the door to the audience view.',
     'spread|Access|Map the way to this showing. Keep access notes with it.',
-    'work|Tickets|Edit time, seats or count. Show fees, total and end time.',
+    'work|Tickets|Plan a visit. If selling seats, show fees, total and end time.',
     'finish|Visit|Keep title, time and location through review and return.'
   ],
   journey:[
