@@ -596,7 +596,9 @@ Try `scene.html`. Look for `data-taste-scene` in `body.html`. If the sequence as
 <script src="/via.js"></script>
 ```
 
-Keep the normal link to the project. Give its thumbnail and the large image the same `data-ts-via="lake"` on the two `img` elements. Use a short lowercase slug per work. Set dimensions and load the destination photo eagerly. Choose one opaque `--ts-via-paper` on `:root` if either page has a transparent body or a busy background.
+Keep the normal link to the project. Give its thumbnail and the large image the same `data-ts-via="lake"` on the two `img` elements. Use a short lowercase slug per work. Set dimensions and load the destination photo eagerly. Preload just that lead photo before the stylesheets when its URL is known. Match any responsive sources. If it is still loading, keep the normal navigation. Choose one opaque `--ts-via-paper` on `:root` if either page has a transparent body or a busy background.
+
+For a `next` footer, place that same `img[data-ts-via]` first inside the project link, followed by its title. Use an existing cover with the original proportions. On entry the picture opens into the next work. The title stays still. Tab reveals the complete image. Following the link is always a choice.
 
 Check the link with Enter and the browser’s Back button on a phone. A matching image travels while the rest of the page changes. Navigation still works with reduced motion, late images, missing keys or no support. Skip this effect if the site already handles page transitions.
 

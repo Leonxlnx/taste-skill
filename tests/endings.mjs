@@ -57,6 +57,11 @@ for(const [name,book] of choices){
   assert(css.includes(':focus-visible'));
   assert(guide.includes('Footer'));
   if(css.includes('@keyframes'))assert(css.includes('prefers-reduced-motion: no-preference'));
+  if(name==='next'){
+    assert(css.includes('img[data-ts-via]'));
+    assert(guide.includes('data-ts-via'));
+    assert(!tail.includes('data-ts-via'));
+  }
   if(name==='visit')assert(tail.includes('data-end="landmark"'));
   variants.push({name,tail,css});
 }
@@ -91,6 +96,11 @@ export async function inspectEndings(b,display,dimensions){
         for(const [i,f] of [...root.querySelectorAll('footer')].entries()){
           if(!i)continue;
           for(const el of f.children)el.innerHTML=content[el.dataset.end]||'<a href="#top">'+label+'</a>';
+          if(name==='next'&&i>1){
+            const pic=f.querySelector('[data-end=next] img');
+            pic.dataset.tsVia='study';
+            if(i%2===0)pic.parentElement.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="32" height="32"></svg>');
+          }
           if(i===2)f.querySelector('[data-end=routes]').remove();
           if(i===3)f.querySelector('[data-end=credits]').remove();
           if(i===4)f.querySelector('[data-end=credits]').innerHTML='<!-- no credit line -->';
@@ -102,6 +112,7 @@ export async function inspectEndings(b,display,dimensions){
     for(const width of [1440,801,800,390,320]){
       await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
       const problems=await tab.evaluate(async()=>{
+        for(let i=0;i<3;i++)await new Promise(r=>requestAnimationFrame(r));
         const errors=[];
         for(const frame of document.querySelectorAll('iframe')){
           const d=frame.contentDocument,w=frame.contentWindow;
@@ -119,6 +130,17 @@ export async function inspectEndings(b,display,dimensions){
           for(const part of parts)part.hidden=false;
           if(parts.some(p=>!p.offsetHeight))errors.push(frame.name+' restore');
           for(const [sample,end] of ends.entries()){
+            if(frame.name==='next'){
+              const pic=end.querySelector('[data-end=next] img'),ln=pic.parentElement;
+              const st=w.getComputedStyle(pic);
+              const active=!!sample&&w.matchMedia('(forced-colors:none) and (prefers-reduced-motion:no-preference)').matches&&w.CSS.supports('animation-timeline:view(0px)');
+              if(active!==(st.animationName==='ts-into'))errors.push('cover motion '+sample);
+              const title=d.createRange();title.selectNodeContents(pic.nextSibling);
+              if(sample && (w.innerWidth<=800?pic.offsetWidth<ln.clientWidth-1:pic.offsetWidth<ln.clientWidth*.38))
+                errors.push('small shared cover '+sample);
+              if(sample && title.getBoundingClientRect().right>ln.getBoundingClientRect().right+1)
+                errors.push('title overflow '+sample);
+            }
             const pieces=[...end.children].filter(c=>c.offsetHeight);
             if(sample>=2){
               if(pieces.some(c=>c.dataset.end==='credits'))errors.push(frame.name+' empty credit');
@@ -150,6 +172,23 @@ export async function inspectEndings(b,display,dimensions){
       return el.getBoundingClientRect().bottom<=w.innerHeight+1&&m.isIdentity;
     });
     assert(rested,'reserved space for a toolbar must not leave the panorama zoomed in');
+    const next=await tab.evaluate(async()=>{
+      const f=document.querySelector('iframe[name=next]'),d=f.contentDocument,w=f.contentWindow;
+      d.documentElement.style.scrollPaddingBottom='128px';
+      const img=[...d.querySelectorAll('img[data-ts-via]')].at(-1);
+      const show=async y=>{
+        w.scrollTo(0,y);
+        for(let i=0;i<5;i++)await new Promise(r=>requestAnimationFrame(r));
+        return [w.getComputedStyle(img).clipPath,new DOMMatrix(w.getComputedStyle(img).transform).isIdentity];
+      };
+      const last=await show(d.documentElement.scrollHeight);
+      const r=img.getBoundingClientRect();
+      const cut=await show(w.scrollY+r.top-w.innerHeight+.32*r.height);
+      const back=await show(d.documentElement.scrollHeight);
+      const move=w.CSS.supports('animation-timeline:view(0px)')&&w.getComputedStyle(img).animationName!=='none';
+      return last[1]&&back[1]&&back[0]===last[0]&&(!move||(!cut[1]&&cut[0]!==last[0]));
+    });
+    assert(next,'scroll the linked cover into view and return without a permanent crop');
     await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const still=await tab.evaluate(()=>[...document.querySelectorAll('iframe')].every(f=>{
       const d=f.contentDocument,w=f.contentWindow;

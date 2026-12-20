@@ -136,9 +136,29 @@ export function endLayout(name){
     next:[
       'next routes credits',
       '2fr 1fr','"next next" "routes credits"',
-      'Take one work into the next. Link the real title, with an existing view if useful.',
+      'Link the next title. For a shared cover put img[data-ts-via] inside the link. Match the destination. See via.js if present.',
       `& [data-end=next] { font-size: clamp(2.25rem,6.5vw,7.5rem); line-height: 1.04; text-wrap: balance; }
 & [data-end=next] a { display: flex; align-items: center; gap: .6em; }
+& [data-end=next] a:has(> img[data-ts-via]) { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); grid-auto-flow:column; gap:3vw; }
+& [data-end=next] a > img[data-ts-via] { width:100%; height:auto; aspect-ratio:auto; max-height:56svh; object-fit:contain; }
+@media (max-width:800px) {
+  & [data-end=next] a:has(> img[data-ts-via]) { grid-template-columns: minmax(0,1fr) auto; grid-auto-flow:row; }
+  & [data-end=next] a > img[data-ts-via] { grid-column:1/-1; }
+}
+@supports (animation-timeline: view(0px)) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors:none) {
+    & [data-end=next] a:not(:focus-visible) > img[data-ts-via] {
+      transform-origin: right;
+      animation: ts-into cubic-bezier(.42,0,.15,1) both;
+      animation-timeline: view(0px);
+      animation-range: entry 0% entry 96%;
+    }
+    @keyframes ts-into {
+      from { clip-path: inset(0 6% 0 52%); transform: perspective(70vw) rotateY(-27deg); }
+      to { clip-path: inset(0); transform: none; }
+    }
+  }
+}
 & [data-end=next] img { width: min(32%,5em); height: min(36svh,4em); object-fit: contain; }
 & [data-end=routes] { flex-direction: row; }`
     ],
