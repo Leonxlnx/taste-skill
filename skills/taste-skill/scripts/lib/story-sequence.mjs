@@ -70,7 +70,7 @@ export function composition(parts,source,seed=0) {
       const pick=options[Math.floor(next()*options.length)];
       // Check the seam between sections even if their first rows differ.
       if(last?.id===pick.id)cost+=6;
-      if(last?.order===pick.order)cost+=3;
+      if(last?.order===pick.order)cost+=24;
       if(/[TLC]/.test(pick.order[0])&&last?.order.endsWith(pick.order[0]))cost+=4;
       if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=2;
       if(second){

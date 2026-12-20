@@ -23,6 +23,7 @@ export function extend(kind,s,seed,steps,add,views){
   const has=re=>re.test(s);
   const known=name=>steps.some(p=>p.label===name);
   const options=[];
+  const last=steps.at(-2).label;
   const offer=(after,part,label,proof)=>{
     if(known(label))return;
     const at=after.split('/').find(known);
@@ -30,25 +31,27 @@ export function extend(kind,s,seed,steps,add,views){
   };
   if(kind==='software'){
     if(has(/ (?:plans?|pricing|prices?|subscription\w*|(?:team|basis|abo)?tarife?|preise?|kosten) /)&&!known('Usage'))
-      offer('Real input/Destination/Consequence','rows','Plan','Price the actual example. Keep units, allowances and limits together.');
+      offer(last,'rows','Plan','Price the actual example. Keep units, allowances and limits together.');
     if(has(/ (?:import\w*|migrat\w*|convert\w*|transfer\w*|umzug|umsteigen|konvertier\w*) /))
       offer('Problem/Source/Scope','pair','Mapping','Follow an original value through the change. Show what stays compatible.');
     if(has(/ (?:download\w*|export\w*|print\w*|pdf|csv|herunterladen|druck\w*) /))
-      offer('Real input/Transfer/Consequence','spread','File','Open the saved file at reading size. Check units or formatting.');
+      offer(['Real input','Consequence'].includes(steps[1].label)?last:'Real input/Transfer/Consequence','spread','File','Open the saved file at reading size. Check units or formatting.');
     if(has(/ (?:teams?|people|collabor\w*|share\w*|invite\w*|colleague\w*|teilen|einladen) /))
       offer('Coverage/Alternative/Requirements','pair','Recipient','Show the same work from the receiving side. Use only supported permissions.');
     if(has(/ (?:version\w*|history|changes?|undo|revisions?|restore|verlauf|änderung\w*) /))
       offer('Coverage/Transfer/Alternative','work','Recovery','Revisit an earlier state of the sample. Show exactly what a return would change.');
+    if(has(/ (?:timing|duration|transition\w*|playback|dauer|abspielen) /))
+      offer('Precision','wide','Playback','Replay the same moment at real speed. Give an equivalent still.');
     if(has(/ (?:reports?|analys\w*|planning|forecasts?|simulat\w*|estimat\w*|planer|bericht\w*|planung\w*) /))
       offer('Evidence/Precision','wide','Scenario','Keep a baseline visible. Recompute the consequence of a single assumption.');
   }else if(kind==='portfolio'){
-    if(has(/ (?:commissions?|hire|clients?|contact|enquir\w*|licen[cs]\w*|collabor\w*|anfragen?|zusammenarbeit|kontakt) /))
-      offer('Range/Index/Second work','work','Reference','Choose work to discuss. Take a title or a time into the enquiry.');
+    if(!known('Shortlist')&&has(/ (?:commissions?|hire|clients?|contact|enquir\w*|licen[cs]\w*|collabor\w*|anfragen?|zusammenarbeit|kontakt) /))
+      offer(last,'work','Reference','Choose work to discuss. Take a title or a time into the enquiry.');
     if(has(/ (?:film\w*|footage|documentar\w*|cinema|motion|animation|video\w*|schnitt\w*) /))
       offer('Second work/Second project/New context','spread','Cut','Connect a frame to its sequence. Keep playback optional and show credits.');
     if(has(/ (?:kits?|downloads?|sources?|data|research|studies|studien|quellen?|daten) /))
       offer('Decision/Choice/Revision','wide','Source','Open a source beside the finished work. Make the contribution visible.');
-    if(has(/ (?:prints?|editions?|printmaking|physical|installations?|plakate?|ausstellungen?) /))
+    if(has(/ (?:prints?|editions?|printmaking|physical|installations?|locations?|plakate?|ausstellungen?) /))
       offer('New context/Second project','wide','Installed','Put one work back in its real setting. Show the scale it is meant for.');
     if(views>=5&&!known('Index')&&has(/ (?:series|works|collection|projects?|pieces|arbeiten|projekte|kollektion) /))
       offer('First project','shelf','Study','Compare related works from the same project. Keep the larger view and its source connected.');
@@ -57,9 +60,9 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Use/Selection/Surface','rows','Rights','Compare real uses and permissions. Keep license terms by the choice.');
     if(has(/ (?:sizes?|fit|dimensions?|compatib\w*|matching|passform|größe\w*|kompatib\w*) /)&&!known('Scale')&&!known('Amount'))
       offer('Setting/Context','pair','Compatibility','Test the closest fitting options against one known measure. Show the limit.');
-    if(has(/ (?:colors?|colours?|finishes|materials?|fabrics?|variations?|farben?|oberflächen|materialien) /))
+    if(has(/ (?:colors?|colours?|finish(?:es)?|materials?|fabrics?|variations?|farben?|oberflächen|materialien) /))
       offer('Setting/Construction','shelf','Samples','Compare the available finishes in the same light. Update the object in view.');
-    if(has(/ (?:kits?|parts?|components?|pockets?|assembly|accessories|teile|bausatz|zubehör) /))
+    if(has(/ (?:kits?|starter sets?|parts?|components?|pockets?|assembly|accessories|teile|bausatz|zubehör) /))
       offer('Comparison/Construction','wide','Assembly','Lay out the real parts around the assembled object. Show how they fit.');
     if(has(/ (?:subscriptions?|weekly|monthly|intervals?|deliveries|monatlich\w*|abos?|liefertermine?) /))
       offer('Contents/Configuration','work','Delivery','Show when the order arrives. Use the real schedule and costs.');
@@ -72,16 +75,20 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Timing/Arrival','wide','Orientation','Use a real plan or a route diagram with named landmarks. Keep a text alternative.');
     if(has(/ (?:tickets?|admission|passes|fees?|rates?|eintritt|preise?|tarife?) /))
       offer('Timing','work','Admission','Price one visit using the actual groups and terms. Explain the total in place.');
+    if(has(/ (?:guest ?houses?|hotels?|inns?|gästehaus|pension) /)&&known('Rates'))
+      offer('Surroundings/Room','wide','Approach','Frame the arrival from outside. Let one landmark lead to the door.');
     if(has(/ (?:program\w*|galleries|exhibitions?|gardens?|nursery|menus?|collections?|ausstellung\w*|garten\w*) /))
       offer('Activity','wide','Highlight','Walk up to one real highlight. Let its material or scale change the view.');
   }
   if(kind==='site'||kind==='place'){
-    if(has(/ (?:volunteer\w*|participat\w*|contribute|join|donate|memberships?|apply|applications?|enrol\w*|mitmachen|bewerb\w*|anmeld\w*|helfen) /))
+    if(has(/ (?:volunteer\w*|participat\w*|contribute|join|donate|memberships?|apply|applications? (?:due|open|close|accepted)|enrol\w*|mitmachen|bewerb\w*|anmeld\w*|helfen) /))
       offer('Implication/Connections/Scope/Range/Choice/Path/Timing/Selection','work','Take part','Match an actual way to participate with the time and requirements it needs.');
     if(has(/ (?:classes|courses?|lessons?|practice|workshops?|kurse?|unterricht|seminare?) /))
       offer('Variation/Materials/Delivery','shelf','Next session','Choose what to try next from actual sessions or exercises. Show prerequisites in place.');
-    if(has(/ (?:estimate|pricing|prices|quote|request|kosten|angebot|anfrage\w*) /))
+    if(has(/ (?:estimate|pricing|prices|quote|request|repair\w*|reparatur\w*|kosten|angebot|anfrage\w*) /)&&!known('Triage'))
       offer('Method/Choice/Check','work','Estimate','Use confirmed rates or prepare the details needed for a quote. Keep the request editable.');
+    if(has(/ (?:ink|letterpress|paper|binding|buchdruck|papier) /))
+      offer('Trace/Check','detail','Impression','Compare proof and final print at actual size.');
     if(has(/ (?:years?|calendar|history|change\w*|dates?|seasons?|wandel|jahre\w*|entwicklung) /))
       offer('Reading/Observation/Experience','wide','Timeline','Put real events on a common scale. Move between dates and their evidence.');
   }

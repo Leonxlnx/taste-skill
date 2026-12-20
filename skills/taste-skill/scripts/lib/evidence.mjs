@@ -4,6 +4,8 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { redirect, extend } from './continuation.mjs';
 import { arrange, reading } from './journey.mjs';
+import { publicStory } from './subjects.mjs';
+import { approach } from './approach.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
@@ -42,8 +44,13 @@ function series(s,seed,drawn){
 export function develop(kind,summary,seed,drawn,draft,views){
   if(kind==='dashboard')return;
   const s=' '+summary.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
-  const path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn);
-  const {key,steps}=path||{steps:redirect(kind,s,draft)};
+  let path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
+    publicStory(kind,s,seed,drawn);
+  if(!path){
+    const rows=redirect(kind,s,draft);
+    path=approach(kind,s,seed,drawn,rows)||{steps:rows};
+  }
+  const {key,steps}=path;
   const find=name=>steps.find(step=>step.label===name);
   const change=(name,proof,part)=>{
     const step=find(name);
@@ -62,6 +69,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
   const choice=/ (?:compare|comparison|alternatives?|before and after|versus|vs|different|vergleichen|vergleich\w*|vorher|unterscheid\w*) /.test(s);
   switch(key){
   case 'room':
+    if(/ (?:architect\w*|plans?|layout|bauweise|architekt\w*|grundriss\w*) /.test(s))
+      add('Room','wide','Building','Place the room in the building. Match a real detail to the whole.');
     if(multiple&&/ (?:rooms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
       change('Room','Enter one room at a human scale. Keep capacity and amenities close.');
       change('Difference','Compare rooms from a common angle or with a measured plan.');
@@ -99,6 +108,10 @@ export function develop(kind,summary,seed,drawn,draft,views){
     }
     break;
   case 'programme':
+    if(/ (?:workshops?|masterclasses|werkstätten) /.test(s))
+      add('Times','shelf','Workshop','Connect a showing to the session. Keep participation and timing clear.');
+    if(/ (?:passes|festival pass|pässe|festivalpässe) /.test(s))
+      add('Access','pair','Pass','Check which events the pass covers. Use the same day for comparison.');
     if(/ (?:seats?|seating|sitz\w*|plätze\w*) /.test(s))
       add('Access','work','Seat','Locate available seats. Pair any seat plan with a list.');
     if(/ (?:days|tonight|tomorrow|weekend|tage\w*|heute|morgen|wochenende) /.test(s))
@@ -148,6 +161,10 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Trial','rows','Delivery','Follow a single event through the recorded delivery attempts. Show the final status.');
     break;
   case 'lookup':
+    if(!/ (?:pricing|plans?|subscriptions?|tiers?|preise?|tarife?|kosten\w*) /.test(s))
+      change('Usage','Describe which records the sample covers and when the source was updated.');
+    if(/ (?:filters?|filter\w*|dates?|range|zeitraum|jahr\w*) /.test(s))
+      add('Query','work','Scope','Narrow the actual result set. Keep a way back to all records.');
     if(/ (?:copy|share|cite|teilen|kopier\w*|zitier\w*) /.test(s))
       add('Passage','spread','Citation','Use the answer in a real destination. Carry the exact address into the citation.');
     break;
@@ -190,6 +207,6 @@ export function develop(kind,summary,seed,drawn,draft,views){
         add('Variation','wide','Project','Use that move in a complete task. Show what a finished attempt looks like.');
     }
   }
-  extend(kind,s,seed,steps,add,views);
-  return path||{steps};
+  if(!['participate','issue','occasion','onsite','apply'].includes(key))extend(kind,s,seed,steps,add,views);
+  return path;
 }

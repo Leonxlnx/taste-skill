@@ -2,6 +2,7 @@
 // independent of the chosen visual direction.
 import assert from 'node:assert/strict';
 import './evidence.mjs';
+import './entrances.mjs';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
