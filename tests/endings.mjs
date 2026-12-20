@@ -56,6 +56,11 @@ for(const [name,book] of choices){
   assert(!/undefined|href=| src=|<script|<img|<h[12]|<a[ >]/.test(tail));
   assert(css.includes(':focus-visible'));
   assert(guide.includes('Footer'));
+  assert(guide.includes('final action in just one place'));
+  if(name==='return'){
+    assert.match(tail,/only after a choice/);
+    assert.match(guide,/After a choice/);
+  }
   if(css.includes('@keyframes'))assert(css.includes('prefers-reduced-motion: no-preference'));
   if(name==='next'){
     assert(css.includes('img[data-ts-via]'));

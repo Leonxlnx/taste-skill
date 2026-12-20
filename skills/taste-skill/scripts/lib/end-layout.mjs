@@ -68,7 +68,7 @@ export function endLayout(name){
     selection:[
       'works contact routes credits',
       '2fr 1fr 1fr','"works works works" "contact routes credits"',
-      'Use existing work as navigation. Each view returns to its own project or selection.',
+      'Use existing work as navigation. Each view opens its own project or selection.',
       `& [data-end=works] { display: flex; flex-wrap: wrap; gap: .75rem; }
 & [data-end=works] a { flex: 1 1 min(100%,11rem); font-size: clamp(1rem,1.4vw,1.5rem); }
 & [data-end=works] a:first-child { flex-grow: 2; }
@@ -83,7 +83,7 @@ export function endLayout(name){
     object:[
       'object support routes credits',
       '1fr 1.25fr 1fr','"support object routes" "credits credits credits"',
-      'Return to the selected product. Match its ground or try aperture.mjs with mask.css.',
+      'Match the product and ground above. Try aperture.mjs with mask.css.',
       `& [data-end=object] { --size: clamp(17rem,34vw,36rem); align-self: center; text-align: center; }
 & [data-end=object] > :is(img,svg) { width: 100%; height: var(--size); object-fit: contain; }
 & [data-end=object] > .ts-cut { width: min(100%,calc(var(--size) * var(--ts-cut-ratio,.8))); margin: auto; }
@@ -118,7 +118,7 @@ export function endLayout(name){
     address:[
       'contact identity routes credits',
       '1.5fr 1fr 1fr','"contact contact contact" "identity routes credits"',
-      'Make contact the signature. Let the studio mark or a detail of the chosen work sit at its other end.',
+      'Give contact the scale of a signature. Pair it with a detail of the work.',
       `& [data-end=contact] { font-size: clamp(2.3rem,6.6vw,7.5rem); line-height: 1.06; text-wrap: balance; }
 & [data-end=contact] a { text-decoration-thickness: .045em; text-underline-offset: .12em; }
 & [data-end=identity] { display: flex; align-items: center; gap: .5em; font-size: clamp(1.3rem,2vw,2.5rem); }
@@ -127,7 +127,7 @@ export function endLayout(name){
     return:[
       'review result routes credits',
       '2.1fr 1fr','"review review" "result routes" "credits credits"',
-      'Revisit the actual choice. Let visitors resume or edit it. Use one result across the final action and footer.',
+      'Show the source in context. After a choice, show its result here instead. Link to the exact place to edit it.',
       `& [data-end=review] :is(img,svg) { width: 100%; height: clamp(14rem,31vw,30rem); object-fit: cover; object-position: var(--focus,center); }
 & [data-end=result] output { font: inherit; }
 & [data-end=routes] { align-self: center; }
@@ -136,7 +136,7 @@ export function endLayout(name){
     next:[
       'next routes credits',
       '2fr 1fr','"next next" "routes credits"',
-      'Link the next title. For a shared cover put img[data-ts-via] inside the link. Match the destination. See via.js if present.',
+      'Link the next title. For a shared cover put img[data-ts-via] inside. Match the destination. See via.js if present.',
       `& [data-end=next] { font-size: clamp(2.25rem,6.5vw,7.5rem); line-height: 1.04; text-wrap: balance; }
 & [data-end=next] a { display: flex; align-items: center; gap: .6em; }
 & [data-end=next] a:has(> img[data-ts-via]) { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); grid-auto-flow:column; gap:3vw; }
@@ -173,7 +173,7 @@ export function endLayout(name){
     guide:[
       'guide routes credits',
       '1.4fr 1fr','"guide routes" "credits routes"',
-      'Use the working result as the way back in. Bring a piece of the tool here at full size. Keep code in the example.',
+      'Lead with the result in use. Link to the next task or help. Keep code in the example.',
       `& [data-end=guide] { font-size: clamp(1.6rem,3.5vw,4.1rem); line-height: 1.1; text-wrap: balance; }
 & [data-end=routes] { font-size: clamp(1.15rem,1.9vw,2rem); line-height: 1.25; gap: .6em; }
 & [data-end=guide] :is(img,svg) { width: 100%; height: clamp(7rem,14vw,15rem); object-fit: contain; object-position: left; margin-bottom: .65em; }

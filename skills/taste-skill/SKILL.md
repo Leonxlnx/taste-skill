@@ -49,7 +49,7 @@ Carry a subject across screens. Match edges and light. Animate a choice and keep
 
 ## Finish
 
-Would you recognize the last screen without its logo? Keep a full-size lead or compact links under a strong close. Keep a way back.
+Hide the logo. What still identifies the last screen? Let the work or a real destination fill it. Group useful links below. Give the final action once. Skip routine scroll buttons.
 
 Link `font.css`. Keep `OFL.txt`. Fit accents and fallback fonts. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
 

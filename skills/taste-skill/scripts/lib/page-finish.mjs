@@ -15,18 +15,18 @@ export function pageFinish({kind,steps,custom,ending,motif}){
     when:'Date or chosen time',
     where:'Place and directions',
     hours:'Hours or details in a dl with dt and dd',
-    object:'Show the selected product',
+    object:'Show the product in view',
     support:'Name in strong with price, or order help',
-    routes:'Links back. Label this nav in the page language',
+    routes:'Link named destinations. Label this nav in the page language',
     works:'Two to five real links with pictures and names. Label this nav',
     landmark:'Fill this side with a sign, drawing or view of the approach',
     credits:'Required links and credits',
     identity:'Mark, detail or signature',
-    review:'Picture, data or output of the current selection',
-    result:'Name the choice. Offer to resume or edit',
+    review:'Current view or real result',
+    result:'Name the subject. Resume only after a choice',
     next:'Link the real title. Existing image optional',
     mark:'Reuse a drawing or motif from this page',
-    guide:'Show the tool. Link to the result or help'
+    guide:'Link the result or help'
   };
   const names=order.split(' ');
   const block=name=>{
@@ -34,7 +34,7 @@ export function pageFinish({kind,steps,custom,ending,motif}){
     if(print&&name==='mark')return '  <div data-end="mark" data-ts-print><!-- For existing set controls only. See print.js --></div>';
     return `  <${tag} data-end="${name}"><!-- ${fields[name]} --></${tag}>`;
   };
-  const tail='<!-- Outside main. Keep one lead with the last action. Remove unused slots. -->\n'+
+  const tail='<!-- Outside main. Share one lead and action with the close. Remove unused slots. -->\n'+
     '<footer class="ts-end">\n'+names.map(block).join('\n')+'\n</footer>\n';
   const scope='.ts-end',slot=key=>scope+' > [data-end='+key+']';
   const assigned=names.map(k=>slot(k)+' { grid-area: '+k+'; }').join('\n');
@@ -104,5 +104,5 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
     kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
     kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Carry the last surface through. One full-size lead. Reuse art. Check contrast and links.'};
+  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'For real set times see print.html. Link print.css and defer print.js. Add data-ts-set to existing choices only.':cue)+' Compose with the last section. One surface, one full-size lead. Keep the final action in just one place. Check contrast and links.'};
 }
