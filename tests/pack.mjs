@@ -59,6 +59,7 @@ try {
     ['scripts/lib/look-divisions.mjs', 2400],
     ['scripts/lib/theatre.mjs', 1950],
     ['scripts/lib/trail.mjs', 1800],
+    ['assets/flap/flap.js', 2500],
     ['scripts/lib/look-pages.mjs', 1550],
     ['assets/glyphs/heroicons.json', 6500],
     ['assets/glyphs/LICENSE.txt', 1100],
@@ -521,6 +522,7 @@ try {
     assert.match(read('Glyph.tsx'),/name: keyof typeof paths/);
   }
   assert(entries.has(name + '/LICENSE'));
+  assert.equal(fs.readFileSync(path.join(skill, 'assets/flap/flap.js'), 'utf8'), sourceFor('assets/flap/flap.js'));
   // The size budget must never silently change executable code or strip CLI help.
   for (const entry of entries) {
     const file = entry.slice(name.length + 1);

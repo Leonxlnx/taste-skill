@@ -42,6 +42,8 @@ Base art on a real action or constraint. Skip name puns unless requested. Cut em
 
 Carry a subject across screens. Match edges and light. Animate a choice and keep it to the end. Decode before swapping. Keep the old view on failure. Restore focus, position and state. Native scroll, keys and touch. Reduced motion shows the result.
 
+On departure boards, try `assets/flap/flap.js` for times changed by a choice. Keep static text still.
+
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for a round bottle with a side shadow or `wrap.mjs` for labels. Inspect `turn.html` if present.
 - **Software.** Show one working example and its effect. Keep code whole, readable and selectable. No repeated editors.
 - **Portfolio.** Credit roles. Keep contact close. Vary scale. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
