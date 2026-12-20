@@ -41,6 +41,11 @@ fs.writeFileSync(path.join(TMP, 'bleed.html'), head() + `<body>${nav}<main id="t
 <section class="ground-brand" id="wine"><div class="wrap"><h2>About 120 natural wines</h2><a class="btn btn--primary" href="#book">Book a table</a></div></section>
 <section class="footer--statement" data-ground="--p-inv-bg" id="close"><div class="wrap"><h2>Which evening?</h2></div></section>
 </main>${scripts}</body></html>`);
+fs.writeFileSync(path.join(TMP, 'panel.html'), head().replace('</head>', `<link rel="stylesheet" href="${href('layout/heroes-c.css')}"></head>`) +
+  `<body><main><section class="hero hero--type-over-panel" style="--hc-n:11;--hc-em:.41;--font-display:system-ui">
+    <div class="wrap"><div class="hero-text hero__in"><h1>Lamps made<br>in Denmark.</h1>
+    <figure class="hero__media"><img src="${photo}" alt="Example" width="600" height="400"></figure></div></div>
+  </section></main></body></html>`);
 fs.writeFileSync(path.join(TMP, 'duo.html'), head(' data-pictures="soft"') + `<body>${nav}<main id="top">
 <section class="hero hero--wordmark-foot" data-calm="top" data-enter="still"><div class="hero__bg" data-ground="duotone" data-quiet="top" data-src="${photo}" role="img" aria-label="A gable"></div><div class="wrap"><div class="hero-text"><div class="hero__text"><h1>The users hold the first pencil</h1></div><p class="hero__wordmark" aria-hidden="true" style="--wm-chars: 4">Feld</p></div></div></section>
 <section id="work"><div class="wrap"><h2>In use every day</h2><figure><img src="${photo}" alt="A school" width="600" height="400"></figure></div></section>
@@ -133,6 +138,21 @@ try {
   assert.equal(await rgb(duo.nav), await rgb('#1d1b17'), 'the header over the duotone keeps the page\'s ink: ' + JSON.stringify(duo));
   assert.equal(duo.rad, 16, 'data-pictures="soft" gives every photograph 16px');
   ok('a duotone hero and its header keep the palette\'s ink; data-pictures="soft" gives photographs one 16px radius');
+
+  await open('panel.html');
+  for (const width of [390, 320, 600]) {
+    await S('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false });
+    const panel = await ev(`(() => {
+      const area = document.querySelector('.hero .wrap').getBoundingClientRect();
+      const bounds = document.createRange();
+      bounds.selectNodeContents(document.querySelector('h1'));
+      const lines = [...bounds.getClientRects()].filter(r => r.width > 0);
+      return { overflow: document.documentElement.scrollWidth > innerWidth, visible: lines.length > 0 &&
+        lines.every(r => r.right < area.right + 1 && r.left > area.left - 1) };
+    })()`);
+    assert.ok(!panel.overflow && panel.visible, 'panel fallback type at ' + width + 'px: ' + JSON.stringify(panel));
+  }
+  ok('the panel heading stays inside both gutters without the narrow display font');
 } catch (e) { failed = e; }
 finally { await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); }
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }
