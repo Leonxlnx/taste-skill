@@ -2,6 +2,7 @@
 import './help.mjs';
 import { createHash } from 'node:crypto';
 import { aperture } from './aperture-mask.mjs';
+import { flags } from './aperture-command.mjs';
 import { plateFiles } from './aperture-plate.mjs';
 import { isStill, preview } from './style-picture.mjs';
 
@@ -10,6 +11,7 @@ export function editor(data,style,script){
   const runner=`
 ${script}
 const aperture=${aperture.toString()};
+const flags=${flags.toString()};
 const plateFiles=${plateFiles.toString()};
 const preview=${preview.toString()};
 const isStill=${isStill.toString()};
@@ -125,7 +127,7 @@ label[for=alt]{display:block;margin-bottom:8px}
  </div>
  <div class="tools">
   <div class="trip">
-   <label>Keep<select id="mode"><option value="light">Light</option><option value="dark">Dark</option><option value="studio">Studio</option><option value="sample">Colour</option></select></label>
+   <label>Keep<select id="mode"><option value="light">Light</option><option value="dark">Dark</option><option value="studio">Studio</option><option value="bottle">Bottle</option><option value="sample">Colour</option></select></label>
    <label>Edges<select id="fill"><option value="holes">Fill holes</option><option value="hull">Straighten</option><option value="none">Keep gaps</option></select></label>
   </div>
   <div><div class="pair"><label for="level"><span id="what">Light level</span> <output id="value" for="level"></output></label><button type="button" id="auto">Auto level</button></div>
@@ -163,11 +165,6 @@ function operate(data){
   const alert=msg=>one('alert').textContent=msg;
   const box=one('box'),point=one('point');
   const tools=['crop','pick','drop'],history=[];
-  const flags=({box,mode,fill,level,sample,min,largest,omit=[]})=>[
-    '--box '+box.join(','),sample?'--sample '+sample.join(','):'--mode '+mode,
-    '--fill '+fill,'--level '+level,'--min '+min,...(largest?['--largest']:[]),
-    ...omit.map(pair=>'--omit '+pair.join(',')),'--paper '+data.paper.slice(1)
-  ].join(' ');
   let frame=0,source,options={},tool='crop',drag=null,load=0,initial,valid=false;
   function showBox(bounds) {
     const [l,t,r,b]=bounds;
@@ -177,15 +174,17 @@ function operate(data){
   function showPaper(){
     data.paper=one('paper').value;
     plate.style.setProperty('--paper',data.paper);
-    one('flags').textContent='node "<skill>/scripts/aperture.mjs" photo.webp '+flags(data.report);
+    one('flags').textContent='node "<skill>/scripts/aperture.mjs" photo.webp '+flags(data.report,data.paper);
   }
+  const isPack=mode=>mode==='studio'||mode==='bottle';
   function controls(){
     const report=data.report;
     for(const key of ['level','fill','mode','min'])one(key).value=report[key];
     one('largest').checked=report.largest;
+    one('largest').disabled=report.mode==='bottle';
     one('paper').value=data.paper;showPaper();
     one('value').value=report.level;
-    one('what').textContent=report.sample?'Tolerance':report.mode==='studio'?'Separation':'Light level';
+    one('what').textContent=report.sample?'Tolerance':isPack(report.mode)?'Separation':'Light level';
     fields('coord').forEach((el,i)=>el.value=report.box[i]);
     fields('sample').forEach((el,i)=>el.value=report.sample?.[i]??'');
     point.hidden=!report.sample;
@@ -267,7 +266,7 @@ function operate(data){
   };
   one('mode').onchange=e=>{
     if(e.target.value==='sample'){changeTool('pick');action({sample:options.sample||[50,50],level:48,mode:undefined,omit:[]})}
-    else action({sample:undefined,mode:e.target.value,level:options.sample||e.target.value==='studio'||options.mode==='studio'?undefined:options.level,omit:[]});
+    else action({sample:undefined,mode:e.target.value,level:options.sample||isPack(e.target.value)!==isPack(options.mode)?undefined:options.level,omit:[]});
   };
   one('auto').onclick=()=>action({level:undefined});
   let before=null;

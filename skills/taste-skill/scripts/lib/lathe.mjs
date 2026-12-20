@@ -382,7 +382,7 @@ const css=`
 `;
 
 export async function bottle(tab,{report,mask}){
-  if(report.mode==='studio'&&report.largest&&report.parts===1)
+  if((report.mode==='studio'||report.mode==='bottle')&&report.largest&&report.parts===1)
     return profile(await tab.evaluate(scanBottle,mask));
 }
 

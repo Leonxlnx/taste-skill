@@ -42,7 +42,7 @@ Start below the fold. Adapt `sequence.txt`, `body.html` and `body.css`. Link lis
 
 Carry one subject across screens. Match edges, scale and light. Animate a choice changing its result. Keep it through the last action. Decode before swapping. Preserve the old view on failure. Restore focus, position and state. Native scroll, keys and touch. Reduced motion shows the result.
 
-- **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `turn.html` for bottles or `wrap.mjs` for labels.
+- **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for a round bottle with a side shadow or `wrap.mjs` for labels. Check edges in `turn.html` if present.
 - **Software.** Show one working request and its effect. Keep code readable, selectable and whole. No repeated editors.
 - **Portfolio.** Credit roles. Keep contact close. Change scale on project two. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
 - **Dashboard.** Start in the task. Pair edits with effects. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.

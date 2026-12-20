@@ -513,7 +513,7 @@ node "<skill>/scripts/style.mjs" portfolio "Concert photography for a festival" 
 
 **Use the original material.** Keep credits, instructions and essential facts in readable text.
 
-- A round bottle on a plain background can turn a little as you scroll. Run `aperture.mjs bottle.jpg --mode studio --largest`. If the outline fits, inspect `turn.html`. Check the label edges. A front photo only shows one side. Use `turn-template.html` with `mask.css`, `turn.css`, `photo.webp` and deferred `turn.js`.
+- A round bottle on a plain background can turn a little as you scroll. Run `aperture.mjs bottle.jpg --mode studio --largest`. If a side shadow sticks to the base, try `--mode bottle` on one upright front view. It keeps the largest piece and can trim one flared edge near the base using the opposite edge. Check the original beside the cutout. Keep studio mode for handles, asymmetric objects and real details that protrude. If the outline fits, inspect `turn.html` and the label edges. A front photo only shows one side. Use `turn-template.html` with `mask.css`, `turn.css`, `photo.webp` and deferred `turn.js`.
 - For music, [score.mjs](skills/taste-skill/scripts/score.mjs) measures an excerpt and draws a form that follows the recording. Keep the player and a text alternative. Regenerate after editing the sound.
 - For places, [relief.mjs](skills/taste-skill/scripts/relief.mjs) draws a view of two to four stops. The example uses an invented island. For a real one, pass a local area file with coordinates and heights as described in `--help`. Credit the source and explain that the height is exaggerated. Never use this illustration for navigation.
 

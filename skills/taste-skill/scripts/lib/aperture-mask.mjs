@@ -70,8 +70,52 @@ export function aperture(input) {
     for(const [y,x] of lo)mask.fill(255,y*w+x,y*w+hi.get(y)+1);
   }
 
+  // Opt in for a front view of a bottle. Trust the opposite edge only
+  // if the neck and body share one axis and only one side flares at the
+  // bottom. The mask can only lose pixels, never gain invented ones.
+  function trimBottle(mask,data,w,h,L,T,R,B){
+    const rows=[];
+    for(let y=T;y<B;y++){
+      let left=w,right=0,n=0;
+      for(let i=y*w+L,x=L;x<R;x++,i++){
+        if(mask[i]<2||data[i*4+3]<32)continue;
+        if(x<left)left=x;
+        right=x+1;n++;
+      }
+      if(n)rows.push([y,left,right,n]);
+    }
+    const n=rows.length;
+    if(n<100||n!==rows[n-1][0]-rows[0][0]+1||rows[0][0]<=T||rows[n-1][0]>=B-1)return;
+    const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)];
+    const range=(from,to)=>rows.slice(Math.floor(from*n),Math.ceil(to*n));
+    const body=range(.36,.86),size=median(body.map(([,l,r])=>r-l));
+    const axis=median(body.map(([,l,r])=>(l+r)/2));
+    if(size<54||n/size<1.38||n/size>6)return;
+    const neck=median(range(.04,.11).map(([,l,r])=>r-l));
+    if(neck>size*.81||neck<size*.11)return;
+    if(rows.some(([,l,r])=>l<=L||r>=R))return;
+    if(range(.01,.9).some(([,l,r,m])=>m<.97*(r-l)||r-l>size*1.12||Math.abs((l+r)/2-axis)>size*.033))return;
+    const foot=range(.9,1);
+    let excess=0,peak=0;
+    for(const [,l,r] of foot){
+      if(l>=axis||r<=axis)return;
+      const d=(l+r)-2*axis;
+      peak=Math.max(peak,axis-l,r-axis);
+      if(Math.abs(d)<size*.06)continue;
+      if(d*excess<0)return;
+      excess+=d;
+    }
+    if(peak<size*.56||Math.abs(excess)<size*n*.0012)return;
+    for(const [y,l,r] of foot){
+      if(excess>0&&r+l>2*axis+1)mask.fill(0,w*y+2*axis-l,w*y+r);
+      if(excess<0&&r+l<2*axis-1)mask.fill(0,w*y+l,w*y+2*axis-r);
+    }
+    return excess>0?'right':'left';
+  }
+
   function cut({width:w,height:h,data},options={}) {
-    const {box=[0,0,100,100],sample,fill='holes',min=.07,largest=false,omit=[]}=options;
+    const {box=[0,0,100,100],sample,fill='holes',min=.07,omit=[]}=options;
+    const bottle=options.mode==='bottle'&&!sample,largest=bottle||!!options.largest;
     const px=x=>Math.min(w-1,Math.max(0,Math.floor(w*x/100)));
     const py=y=>Math.min(h-1,Math.max(0,Math.floor(h*y/100)));
     const L=px(box[0]),T=py(box[1]),R=Math.min(w,Math.ceil(w*box[2]/100)),B=Math.min(h,Math.ceil(h*box[3]/100));
@@ -80,7 +124,7 @@ export function aperture(input) {
     const at=sample?4*(py(sample[1])*w+px(sample[0])):0;
     // A flat studio background is often lighter than both the pack and its
     // shadow. Separate by chroma too, to retain a bright printed label.
-    const studio=options.mode==='studio';
+    const studio=bottle||options.mode==='studio';
     const bg=[0,0,0];
     if(studio){
       const edge=[];
@@ -160,6 +204,7 @@ export function aperture(input) {
       const {n,border}=paint(i,mask,0,1);
       if(!border)for(let j=0;j<n;j++)mask[queue[j]]=255;
     }
+    const trimmed=bottle&&parts===1&&trimBottle(mask,data,w,h,L,T,R,B);
     let left=w,right=0,top=h,bottom=0,area=0;
     for(let i=0;i<size;i++){
       if(mask[i]<2||data[i*4+3]<32){mask[i]=0;continue}
@@ -198,6 +243,10 @@ export function aperture(input) {
       return Math.round(night ? .62*v : .52*v+.48*255).toString(16).padStart(2,'0');
     }).join('');
     const report={mode,level,min,box,fill,largest,parts,bounds,percent,paper,review};
+    if(trimmed){
+      report.trimmed=trimmed;
+      review.push('Check the base. A possible shadow was trimmed on the '+trimmed+'. Compare with --mode studio --largest.');
+    }
     if(omit.length){report.omit=omit;report.removed=removed}
     if(sample)report.sample=sample;
     return {mask,width:w,height:h,report};

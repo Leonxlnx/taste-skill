@@ -34,6 +34,7 @@ for(const [index,patch] of [[0,[0,100,220,120]],[174,null],[340,[377,134,258,123
 const stub={evaluate:async()=>({w,h,rows})};
 const report={mode:'studio',largest:true,parts:1,bounds:[.2,.06,.8,.94],percent:48};
 assert.deepEqual(await bottle(stub,{report}),shape);
+assert.deepEqual(await bottle(stub,{report:{...report,mode:'bottle'}}),shape);
 for(const change of [{mode:'light'},{largest:false},{parts:0},{parts:2}])
   assert(!await bottle(stub,{report:{...report,...change}}));
 
@@ -64,6 +65,21 @@ async function fromCli(root){
   const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/aperture.mjs',import.meta.url));
   const image=picture(w,h,(x,y)=>Math.abs(x-159.5)>=radius(y)?0xf8f8f8:
     y<92?0x343233:y<225||y>458?0x584221:x<160?0xeba12b:0xab2411);
+  // A hard shadow is joined to one edge. The ordinary studio cut
+  // keeps it, so it must not be used to construct a mesh.
+  const shadow=picture(w,h,(x,y)=>Math.abs(x-159.5)<radius(y)?0x453222:
+    y>=502&&y<521&&x>210&&x<308?0x55452f:0xf8f8f8);
+  writeFileSync(join(root,'shade.png'),shadow);
+  for(const mode of ['studio','bottle']){
+    const flags=mode==='studio'?['--largest']:[];
+    const raw=await runCheck([cli,'shade.png','--mode',mode,...flags,'--json'],root,65000);
+    assert.equal(raw.status,0,raw.stderr);
+    const result=JSON.parse(raw.stdout);
+    assert.equal(result.settings.mode,mode);
+    assert(result.settings.largest&&result.files.includes('cutout.html'));
+    assert.equal(result.settings.trimmed,mode==='studio'?undefined:'right');
+    assert.equal(result.files.includes('turn.html'),mode==='bottle');
+  }
   writeFileSync(join(root,'bottle.png'),image);
   const x=await runCheck([cli,'bottle.png','--mode','studio','--largest','--json','--alt',alt],root,65000);
   assert.equal(x.status,0,x.stderr);

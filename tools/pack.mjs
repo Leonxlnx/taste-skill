@@ -78,7 +78,7 @@ for (const file of [
   'scripts/lib/album.mjs', 'scripts/lib/assembly.mjs', 'scripts/lib/transfer.mjs', 'scripts/lib/style-offer.mjs',
   'scripts/relief.mjs', 'scripts/lib/relief-view.mjs',
   'scripts/score.mjs', 'scripts/lib/score-read.mjs', 'scripts/lib/score-player.mjs',
-  'scripts/aperture.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
+  'scripts/aperture.mjs', 'scripts/lib/aperture-command.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   ...['source', 'optics', 'motion', 'css', 'layout', 'arrival'].map(s => 'scripts/lib/light-' + s + '.mjs'),
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',
   'scripts/layout.mjs', 'scripts/lib/layout-engine.mjs', 'scripts/lib/layout-board.mjs',
