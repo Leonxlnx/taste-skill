@@ -109,6 +109,11 @@ const pose=(tab,t)=>tab.evaluate(async t=>{
   for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));
   const view=q('.te-screen'),rect=view.getBoundingClientRect();
   const copy=q('.te-lead').getBoundingClientRect();
+  const cloth=q('.te-traveller');
+  const folds=[...(q('.te-drape')?.children||[])].map(el=>{
+    const m=new DOMMatrix(getComputedStyle(el).transform);
+    return [m.a,m.d,m.c,m.e,el.offsetWidth];
+  });
   const pics=[...host.querySelectorAll('img')].filter(el=>el.offsetWidth>0);
   return {
     active:host.hasAttribute('data-te-travel'),
@@ -117,7 +122,8 @@ const pose=(tab,t)=>tab.evaluate(async t=>{
     stage:q('.te-stage').getBoundingClientRect().top,
     copy:copy.bottom,view:[rect.top,rect.width],
     screen:getComputedStyle(view).clipPath,
-    curtain:getComputedStyle(q('.te-stage'),'::after').transform,
+    folds,panels:cloth?.childElementCount??0,hidden:cloth?.getAttribute('aria-hidden')??null,
+    curtain:folds.at(-1)?.[3]??null,
     control:q('.te-next a').innerText,
     images:pics.length,
     choice:host.querySelectorAll('button').length,
@@ -185,13 +191,30 @@ async function run(browser,mode,width){
     for(const p of [a,b,c])assert(Math.abs(p.stage)<1.2,mode+' must stay in the viewport');
     assert(c.last>790&&c.copy<0);
     assert.notEqual(mode==='arch'?a.screen:a.curtain,mode==='arch'?c.screen:c.curtain);
+    if(mode==='curtain'){
+      for(const p of [a,b,c]){
+        assert.equal(p.panels,2);
+        assert.equal(p.hidden,'true');
+        assert.equal(p.folds.length,9);
+        for(const [i,[horizontal,vertical,,,span]] of p.folds.entries()){
+          assert.equal(horizontal,1);
+          assert.equal(vertical,1);
+          assert.equal(span,a.folds[i][4]);
+        }
+      }
+      assert.equal(a.curtain,0);
+      assert(b.curtain<b.folds.at(-2)[3]&&b.folds.at(-2)[3]<b.folds[0][3]);
+      assert(b.folds.at(-1)[2]>0,'the hem trails the rail');
+      assert.equal(c.folds.at(-1)[2],0);
+      assert(c.curtain<-.455*width&&c.curtain>-.5*width,'leave a narrow wing beyond the still');
+    }else assert(!c.panels);
     assert.deepEqual(await pose(tab,.61),b);
   }
   if(mode==='curtain')await choose(tab);
   for(const name of ['prefers-reduced-motion','forced-colors']){
     await tab.call('Emulation.setEmulatedMedia',{features:[{name,value:name==='forced-colors'?'active':'reduce'}]});
     const still=await pose(tab,.1);
-    assert(!still.active&&!still.overflow);
+    assert(!still.active&&!still.overflow&&!still.panels);
     assert.equal(still.images,1);
     assert.equal(still.control,'Visit');
     if(mode==='curtain')await choose(tab);
@@ -205,7 +228,7 @@ async function run(browser,mode,width){
     document.querySelector('[data-taste-scene]').dispatchEvent(new Event('taste:detach'));
   });
   const clean=await pose(tab,0);
-  assert(!clean.ready&&!clean.active&&!clean.overflow);
+  assert(!clean.ready&&!clean.active&&!clean.overflow&&!clean.panels);
   assert.equal(clean.images,mode==='arch'?1:3);
   assert(!clean.choice);
   await tab.close();

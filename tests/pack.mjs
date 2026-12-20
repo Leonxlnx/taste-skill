@@ -15,6 +15,14 @@ const run = (script, ...args) => {
   assert.equal(r.status, 0, r.stderr || String(r.error));
   return r.stdout;
 };
+// Keep a changed archive from turning into a line diff of a million integers.
+function sameBytes(file,expected){
+  const actual=fs.readFileSync(file);
+  if(actual.equals(expected))return;
+  const index=actual.findIndex((byte,i)=>expected[i]!==byte);
+  assert.fail(path.basename(file)+' changed at offset '+(index<0?actual.length:index)+
+    ' ('+expected.length+' then '+actual.length+' bytes)');
+}
 try {
   const pack = path.join(repo, 'tools', 'pack.mjs');
   for (const flag of ['--help', '-h']) assert.match(run(pack, flag), /Usage:.*--demos/);
@@ -49,6 +57,7 @@ try {
   const optional = new Map([
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],
+    ['scripts/lib/theatre.mjs', 1950],
     ['assets/glyphs/heroicons.json', 6500],
     ['assets/glyphs/LICENSE.txt', 1100],
     ['scripts/glyph.mjs', 2100]
@@ -57,8 +66,8 @@ try {
   const total = [...optional.values()].reduce((sum, size) => sum + size, 1005180);
   assert(bytes.length < total && bytes.length < 1024 * 1024, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
-  assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
-  assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
+  sameBytes(file,bytes);
+  sameBytes(copyFile,standalone);
   assert(standalone.length < 4096);
   function extract(bytes, prefix) {
     const end = bytes.length - 22;
@@ -545,11 +554,11 @@ try {
   const demos = path.join(root, '.taste-skill', 'taste-demos-' + version + '.zip');
   assert(!fs.existsSync(demos));
   run(pack, '--demos');
-  assert.deepEqual(fs.readFileSync(file), bytes);
-  assert.deepEqual(fs.readFileSync(copyFile), standalone);
+  sameBytes(file,bytes);
+  sameBytes(copyFile,standalone);
   const examples = fs.readFileSync(demos);
   run(pack, '--demos');
-  assert.deepEqual(fs.readFileSync(demos), examples);
+  sameBytes(demos,examples);
   assert.deepEqual(extract(examples, 'taste-demos'), new Set(['taste-demos/orbit.html', 'taste-demos/ink-club.html']));
   for (const slug of ['orbit', 'ink-club']) {
     const html = fs.readFileSync(path.join(root, 'taste-demos', slug + '.html'), 'utf8');

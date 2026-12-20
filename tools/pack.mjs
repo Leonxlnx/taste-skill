@@ -106,6 +106,7 @@ for (const file of [
   'scripts/lib/story-routes.mjs', 'scripts/lib/story-board.mjs', 'scripts/lib/story-art.mjs', 'scripts/lib/scene.mjs',
   'scripts/lib/pairing.mjs', 'scripts/lib/pairing-art.mjs', 'scripts/lib/pairing-style.mjs',
   'scripts/lib/closing.mjs', 'scripts/lib/closing-art.mjs', 'scripts/lib/closing-style.mjs',
+  'scripts/lib/theatre.mjs',
   'scripts/lib/journey.mjs', 'scripts/lib/evidence.mjs', 'scripts/lib/continuation.mjs', 'scripts/lib/subjects.mjs', 'scripts/lib/approach.mjs', 'scripts/lib/surface.mjs', 'scripts/lib/surface-water.mjs',
   'scripts/lib/chapter.mjs', 'scripts/lib/illustrated.mjs', 'scripts/lib/photo-link.mjs', 'scripts/lib/chapter-art.mjs', 'scripts/lib/chapter-stage.mjs',
   'scripts/lib/scene-plan.mjs', 'scripts/lib/picture-motion.mjs', 'scripts/lib/refraction.mjs',

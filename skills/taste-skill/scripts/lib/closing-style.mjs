@@ -1,5 +1,6 @@
 // Only the selected treatment is shipped to the generated page.
 import './help.mjs';
+import { drapes } from './theatre.mjs';
 
 const common=`
 & {
@@ -94,21 +95,6 @@ ${moving}
 @keyframes te-up { to { translate: 0 -53svh; } }
 `;
 }
-// Dim the fabric between its ridges. Project the light onto the cloth.
-function velvet(seed){
-  let x=0;
-  const stops=[];
-  while(x<100){
-    seed=Math.imul(seed,1664525)+1013904223>>>0;
-    const w=4+(seed%630)*.01;
-    const half=seed>>>20;
-    for(const [t,a] of [[0,'b'],[.12,'8'],[.31,'0'],[.52,'3'],[.87,'c'],[1,'b']])
-      stops.push('#000'+(t===.31?(half%4).toString():a)+' '+(x+t*w).toFixed(2)+'%');
-    x+=w;
-  }
-  return 'linear-gradient(90deg, '+stops.join(', ')+')';
-}
-
 function curtain(seed){
   return common+`
 & .te-lead { text-align: center; padding: 2rem 6%; }
@@ -139,7 +125,7 @@ function curtain(seed){
 ${moving}
   &[data-te-travel] .te-lead {
     width: 100%; z-index: 3; color: #fff7eb;
-    animation-range: contain 0% contain 38%;
+    animation-name: te-dim; animation-range: contain 4% contain 48%;
   }
   &[data-te-travel] .te-lead h2 { color: inherit; max-width: 14ch; margin-inline: auto; }
   &[data-te-travel] .te-screen {
@@ -149,33 +135,18 @@ ${moving}
     animation-timeline: --te-view, --te-view;
     animation-range: contain 10% contain 97%, exit 0% exit 36%;
   }
-  &[data-te-travel] .te-stage::before, &[data-te-travel] .te-stage::after {
-    content: ""; pointer-events: none; position: absolute; z-index: 2;
-    inset: -2px auto -2px 0; width: calc(50% + 1px); transform-origin: left center;
-    background:
-      radial-gradient(ellipse at 70% 48%, #10031411 8%, #0c01054d 54%, #120105cc 98%),
-      ${velvet(seed)} var(--te-cloth,#9e1225);
-    animation: te-part auto cubic-bezier(.44,.07,.29,1) both;
-    animation-timeline: --te-view; animation-range: contain 15% contain 100%;
-  }
-  &[data-te-travel] .te-stage::after {
-    left: auto; right: 0;
-    transform-origin: right center;
-    background:
-      radial-gradient(ellipse at 30% 48%, #10031411 8%, #0c01054d 54%, #120105cc 98%),
-      ${velvet(seed^958873)} var(--te-cloth,#9e1225);
-  }
+${drapes(seed)}
   @media (width <= 740px) {
     &[data-te-travel] .te-screen { --te-align: max(0svh,calc((90svh - min(64svh,122vw)) / 2)); }
   }
 }
 @keyframes te-project { from { transform: scale(.89); } to { transform: none; } }
-@keyframes te-settle { from { translate: 0 0; } to { translate: 0 var(--te-align); } }
-@keyframes te-part {
-  0% { transform: scaleX(1); }
-  86% { transform: scaleX(.058); }
-  100% { transform: scaleX(.08); }
+@keyframes te-dim {
+  0% { opacity: 1; translate: 0 0; }
+  38% { opacity: 0; translate: 0 -12%; }
+  100% { opacity: 0; translate: 0 -107svh; }
 }
+@keyframes te-settle { from { translate: 0 0; } to { translate: 0 var(--te-align); } }
 `;
 }
 

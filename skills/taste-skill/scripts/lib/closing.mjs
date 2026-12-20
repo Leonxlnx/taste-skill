@@ -3,6 +3,7 @@
 import './help.mjs';
 import { endStyles } from './closing-style.mjs';
 import { preview } from './closing-art.mjs';
+import { hang } from './theatre.mjs';
 
 export const closing={
   arch:'Open onto the view. Take its color into the footer.',
@@ -10,7 +11,7 @@ export const closing={
   curtain:'Part the curtain. Connect the chosen title to its action.'
 };
 
-function enter(host){
+function enter(host,dress){
   if(host.hasAttribute('data-te-ready')||!window.ResizeObserver||
     !getComputedStyle(host).getPropertyValue('--te-layout'))return;
   const one=host.dataset.tasteScene==='arch';
@@ -37,7 +38,7 @@ function enter(host){
   const contrast=matchMedia('(forced-colors: active)');
   const buttons=[];
   const controls=document.createElement('div'),detail=document.createElement('p');
-  let current=0,flight,old,ticket=0;
+  let current=0,flight,old,ticket=0,cloth;
   const policy=images.map(img=>img.loading);
   function show(index){
     const stamp=++ticket;
@@ -113,6 +114,8 @@ function enter(host){
       lead.scrollWidth<=lead.clientWidth+1&&lead.getBoundingClientRect().height<=innerHeight*short&&
       !reduce.matches&&!contrast.matches&&CSS.supports('animation-timeline:view()');
     host.toggleAttribute('data-te-travel',ok);
+    if(ok&&dress&&!cloth)cloth=dress(stage);
+    if(!ok&&cloth){cloth.remove();cloth=null}
   }
   const ro=new ResizeObserver(measure);
   ro.observe(lead);
@@ -121,7 +124,7 @@ function enter(host){
   on(contrast,'change',measure);
   function close(){
     settle();scope.abort();ro.disconnect();
-    controls.remove();detail.remove();
+    controls.remove();detail.remove();cloth?.remove();
     if(!one){
       images.forEach((img,i)=>{img.hidden=false;img.loading=policy[i];rows[i].prepend(img)});
       list.hidden=false;
@@ -162,7 +165,8 @@ export function ending(mode,pool,stills,seed=0){
       '  <div class="te-next">'+(sample?'<a href="#study">Back to the start</a>':'<!-- Existing choice, terms and working action -->')+'</div>\n</section>\n';
   }
   const css=endStyles(mode,seed);
-  const script="(()=>{\n'use strict';\n"+enter+'\nfor(const el of document.querySelectorAll(\'[data-taste-scene="'+mode+'"]\'))enter(el);\n})();\n';
+  const script="(()=>{\n'use strict';\n"+enter+(one?'':'\n'+hang)+
+    '\nfor(const el of document.querySelectorAll(\'[data-taste-scene="'+mode+'"]\'))enter(el'+(one?'':',hang')+');\n})();\n';
   const hints=one?
     'Keep the subject near the center. Check both crops. Set object-position on the img.\n  If the view suggests a change of ground, carry its color into .te-next and the footer.':
     'Use 1–8 figures. Keep the title and description plain. Set object-position per film.\n  On taste:pick use event.detail.index (from 0) to update the existing action if needed.\n  Set --te-cloth for the curtain. Choose a dark color and check the title.';
