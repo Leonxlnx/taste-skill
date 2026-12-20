@@ -95,7 +95,7 @@ async function draw({ i, type, label }) {
 
 // Seek while paused. A time on the proof is a requested position in seconds,
 // not an assertion about a particular frame number or exact cut.
-async function drawFilm({ i, name, type }) {
+export async function drawFilm({ i, name, type }) {
   const { g, stills, rowHeight } = window.proof;
   const top = stills + i * rowHeight;
   const video = document.createElement('video');
@@ -132,8 +132,8 @@ async function drawFilm({ i, name, type }) {
     const scale = Math.min(264 / width, 188 / height);
     const small = make(16, 9);
     const frames = [];
-    async function sample(time) {
-      if (time) {
+    async function sample(time, retry = false) {
+      if (time || retry) {
         const ready = wait('seeked');
         video.currentTime = time;
         await ready;
@@ -142,9 +142,14 @@ async function drawFilm({ i, name, type }) {
       const frame = make(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
       frame.imageSmoothingQuality = 'high';
       frame.drawImage(video, 0, 0, frame.canvas.width, frame.canvas.height);
+      small.clearRect(0, 0, 16, 9);
       small.drawImage(frame.canvas, 0, 0, 16, 9);
       const pixels = small.getImageData(0, 0, 16, 9).data;
-      const black = pixels.every((v, k) => k % 4 === 3 || v < 16);
+      // Even at readyState 4 the first draw can leave an empty canvas.
+      // Seek once to distinguish a late frame from actual transparency.
+      const empty = !pixels.some(Boolean);
+      if (empty && !retry) return sample(time, true);
+      const black = pixels.every((v, k) => k % 4 === 3 ? v > 239 : v < 16);
       return { time: video.currentTime, image: frame.canvas, pixels, black };
     }
     for (let n = 0; n <= 8; n++)

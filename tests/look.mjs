@@ -12,7 +12,7 @@ import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
-import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
+import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
 import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
@@ -541,6 +541,55 @@ try {
       assert(samples.every((v, i) => Math.abs(v - (film.times[i] === 3 ? 255 : Math.floor(film.times[i]) * 21)) < 8),
         'wrong sampled pixels ' + samples + ' at ' + film.times);
       console.log('ok - silent film preview, opening and end, short flash and actual pixels');
+
+      // Chromium can fire loadeddata before canvas receives the first frame.
+      // Simulate that race at the opening and again at the flash. A genuinely
+      // transparent opening must neither loop nor count as an opaque black one.
+      const lateFrame = async (data, draw) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1440;
+        canvas.height = 270;
+        const g = canvas.getContext('2d', { willReadFrequently: true });
+        window.proof = { g, stills: 0, rowHeight: 270 };
+        const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+        window.assetBlob = type => new Blob([bytes], { type });
+        const proto = CanvasRenderingContext2D.prototype, original = proto.drawImage;
+        try {
+          const results = [];
+          for (const transparent of [false, true]) {
+            g.fillStyle = '#ecece9';
+            g.fillRect(0, 0, canvas.width, canvas.height);
+            const seeks = {};
+            proto.drawImage = function (source, ...args) {
+              if (source.tagName === 'VIDEO') {
+                const t = source.currentTime;
+                seeks[t] = 1 + (seeks[t] || 0);
+                if (seeks[t] > 2) throw Error('More than one retry');
+                if (t === 0 && transparent || (t === 0 || t === 3) && seeks[t] === 1) return;
+              }
+              return original.call(this, source, ...args);
+            };
+            const info = await draw({ i: 0, name: 'clip', type: 'webm' });
+            const pixel = t => g.getImageData(info.times.indexOf(t) * 288 + 144, 134, 1, 1).data[0];
+            results.push([info.ok, !!info.darkOpening, seeks[0], seeks[3], pixel(0), pixel(3)]);
+          }
+          return results;
+        } finally {
+          proto.drawImage = original;
+          delete window.proof;
+          delete window.assetBlob;
+        }
+      };
+      const recovered = await browser.call('Runtime.evaluate', {
+        expression: '(' + lateFrame + ')("' + flash.toString('base64') + '",' + drawFilm + ')',
+        awaitPromise: true, returnByValue: true
+      }, sessionId);
+      assert(!recovered.exceptionDetails, JSON.stringify(recovered.exceptionDetails));
+      for (const [i, values] of recovered.result.value.entries()) {
+        assert.deepEqual(values.slice(0, 4), [true, !i, 2, 2]);
+        assert(Math.abs(values[4] - (i ? 236 : 0)) < 8 && values[5] > 247, String(values));
+      }
+      console.log('ok - retry late frames once, keep transparent frames distinct from black');
 
       const [width, height, ...rgb] = await sample('range/overview.jpg', [488,1115,1394]);
       assert.deepEqual([width,height], [1536,639]);
