@@ -571,12 +571,18 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const subject = kind === 'portfolio' ?
     facts.replace(/ by (?:different|other|several) photographers /g, ' photos ')
       .replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
+  // A showroom and commissions point to a maker at work.
+  const maker = kind === 'site' && facts.includes(' workshop ') &&
+    / (showrooms?|selected work|commissions?|framing|cabinet makers?|restoration) /.test(facts) &&
+    !/ (class(?:es)?|courses?|learn\w*|students?|lessons?|teach\w*) /.test(facts);
   const bill = (kind === 'site' || kind === 'place') && timetable(facts);
   const scheduled = row => bill && (row.id === 'calendar' || row.id === 'live-date');
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
+    if (maker && row.id === 'learning' && hits[0] === 'workshop') hits.shift();
+    if (maker && row.id === 'process-led') hits.push('workshop');
     if (scheduled(row) && !hits.includes(bill)) hits.push(bill);
     if (bill && row.id === 'audio' && hits.every(h => h === 'music' || h === 'musik')) hits.length = 0;
     if (row.id === 'preferences' && inherits && facts.includes(' alerts ')) hits.push('alerts');
