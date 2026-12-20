@@ -120,6 +120,8 @@ jobs:
         run: node tests/round-10.mjs --no-browser
       - name: The photo search for an interior studio asks for rooms (no network)
         run: node tests/photos-search.mjs
+      - name: Local icon exports include their notices
+        run: node tests/icon-notices.mjs
       - name: Scripts parse
         run: |
           node -e '

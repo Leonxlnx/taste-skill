@@ -25,7 +25,8 @@
         si       Simple Icons 16.30.0, one-colour marks painted in the brand hex (CC0): the fallback, only where no colour
                  mark exists (the Google Docs, Sheets and Slides editors, Calendly, Evernote ...)
         file     Iconify "vscode-icons" 1.2.30, file types and folders in colour (MIT): a document type, never a brand
-        ui       Iconify "lucide" 1.2.100, interface glyphs, one clean line set (ISC)
+        ui       Iconify "lucide" 1.2.100, interface glyphs (ISC plus MIT for Feather icons)
+  Keep the exported *-LICENSE.txt notices with the ui and file icons even if you inline them.
   There is no other source: theSVG ("brands") was dropped, because the licence it records per mark is its own
   label and not a grant by the owner (some of its Microsoft marks say outright that no licence was supplied), and a press-kit
   download is not a path this skill takes. Brand marks belong to their owners: use them only to name tools the product
@@ -70,8 +71,8 @@ const GH = 'https://cdn.jsdelivr.net/gh/gilbarbara/logos@' + LOGOS_SHA + '/';
 const SETS = {
   logos: { pkg: 'gilbarbara/logos', ver: LOGOS_SHA, label: 'SVG Logos (Gil Barbara)', kind: 'colour', licence: 'CC0-1.0', author: 'Gil Barbara', url: 'https://github.com/gilbarbara/logos',
     terms: 'CC0 covers the drawings as collected (LICENSE.txt at the pinned commit). Each mark is still the trademark of its owner: nominative use only, never to imply endorsement.' },
-  file: { pkg: '@iconify-json/vscode-icons', ver: '1.2.30', label: 'VSCode Icons', kind: 'colour', licence: 'MIT', author: 'Roberto Huertas', url: 'https://github.com/vscode-icons/vscode-icons', prefixes: ['file-type-', 'default-', 'folder-type-'] },
-  ui: { pkg: '@iconify-json/lucide', ver: '1.2.100', label: 'Lucide', kind: 'line', licence: 'ISC', author: 'Lucide Contributors', url: 'https://github.com/lucide-icons/lucide' },
+  file: { pkg: '@iconify-json/vscode-icons', ver: '1.2.30', label: 'VSCode Icons', kind: 'colour', licence: 'MIT', notice: 'vscode-LICENSE.txt', author: 'Roberto Huertas', url: 'https://github.com/vscode-icons/vscode-icons', prefixes: ['file-type-', 'default-', 'folder-type-'] },
+  ui: { pkg: '@iconify-json/lucide', ver: '1.2.100', label: 'Lucide', kind: 'line', licence: 'ISC (plus MIT for Feather icons)', notice: 'lucide-LICENSE.txt', author: 'Lucide Contributors', url: 'https://github.com/lucide-icons/lucide' },
   si: { pkg: 'simple-icons', ver: '16.30.0', label: 'Simple Icons', kind: 'mono', licence: 'CC0-1.0', author: 'Simple Icons Collaborators', url: 'https://github.com/simple-icons/simple-icons',
     terms: 'CC0 covers the drawings. A one-colour mark painted in the brand hex, used only where no colour mark exists. Each mark is still the trademark of its owner: nominative use only.' },
 };
@@ -354,6 +355,7 @@ async function fetchCmd(idsOverride, quiet) {
   let credits = [];
   try { credits = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch {}
   const used = Object.fromEntries(credits.map(c => [c.file.replace(/\.svg$/, ''), c.icon]));
+  const notices = new Set();
   let failed = 0, brandsNote = false;
   for (const id of ids) {
     try {
@@ -363,10 +365,15 @@ async function fetchCmd(idsOverride, quiet) {
       /* the decision is baked into the file, so diagram.js and any page read it and never guess again: data-ic is violet
          (print in the text colour), ink (a black mark: take the ink) or paper (a white mark) */
       const dataIc = r.set === 'ui' ? '' : r.violet && flag('mono') ? 'violet' : r.tone || '';   // violet (text colour in diagram.js) only when --mono asks for it
-      writeFile(path.join(out, file), dataIc ? r.svg.replace(/^<svg /, '<svg data-ic="' + dataIc + '" ') : r.svg);
       const m = SETS[r.set];
+      if (m.notice && !notices.has(m.notice)) {
+        const text = fs.readFileSync(path.join(path.dirname(INDEX), m.notice), 'utf8');
+        writeFile(path.join(out, m.notice), text);
+        notices.add(m.notice);
+      }
+      writeFile(path.join(out, file), dataIc ? r.svg.replace(/^<svg /, '<svg data-ic="' + dataIc + '" ') : r.svg);
       credits = credits.filter(c => c.file !== file);
-      credits.push({ file, icon: `${r.set}:${r.name}`, name: r.title, kind: r.kind, source: `${m.pkg}@${m.ver}`, author: m.author, licence: m.licence, url: m.url, trademark: r.set !== 'ui' && r.set !== 'file', ...(r.brand && r.brand.url ? { markUrl: r.brand.url } : {}), ...(r.set === 'si' ? { colour: 'one-colour fallback in the brand hex' } : {}) });
+      credits.push({ file, icon: `${r.set}:${r.name}`, name: r.title, kind: r.kind, source: `${m.pkg}@${m.ver}`, author: m.author, licence: m.licence, ...(m.notice ? { notice: m.notice } : {}), url: m.url, trademark: r.set !== 'ui' && r.set !== 'file', ...(r.brand && r.brand.url ? { markUrl: r.brand.url } : {}), ...(r.set === 'si' ? { colour: 'one-colour fallback in the brand hex' } : {}) });
       if (r.set === 'si' && !brandsNote) { brandsNote = true; console.error('icons: a one-colour Simple Icons mark is the fallback where no colour mark exists. The marks are trademarks of their owners: name tools the product really works with, never imply endorsement. See references/icons.md.'); }
       const src = path.posix.join(base, file);
       const toMono = flag('mono');   // a third-party mark keeps its own colours, violet too (its owner's mark); --mono prints it in the text colour
