@@ -10,8 +10,10 @@ import { approach } from './approach.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
-  if(/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)&&
-    / (?:dates?|book(?:ing\w*)?|seats?|tickets?|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
+  const bill=timetable(s);
+  if(!bill&&(/ (?:cooking|baking|pottery|ceramics|printing|weaving|painting|drawing|photography|woodworking) (?:schools?|classes|class|lessons?|courses?|workshops?) | (?:hands on workshops?|kochkurse?|kochschule\w*|töpferkurse?|backkurse?|malkurse?|fotokurse?) /.test(s)||
+    / workshops? /.test(s)&&/ (?:techniques?|materials?) /.test(s)&&/ (?:class|classes) /.test(s))&&
+    / (?:dates?|book(?:ing\w*)?|seats?|tickets?|availability|reserve|enrol\w*|choose|join|termin\w*|plätze?|platz|wählen|buchen|anmeld\w*) /.test(s)){
     return arrange('class',[
       'Show what a participant makes. Follow the chosen class into the calendar.',
       ['123456','312456','451236'],'12 45',
@@ -19,23 +21,23 @@ function series(s,seed,drawn){
       'wide|Outcome|Let the finished piece show what people learn.',
       'detail|Technique|Look closely at one step that changes the result.',
       'shelf|Lessons|Compare actual classes by outcome, level and price.',
-      'spread|Session|Follow a participant through the session.',
+      'spread|Session|Show one participant at work.',
       'detail|Materials|Bring tools or ingredients close to the work. Mark what is supplied.',
-      'work|Places|Keep the selected class when changing dates or party size.',
+      'work|Places|Keep the group size. Show which techniques and dates fit.',
       'finish|Join|Review date, head count, price and location. State what comes next.'
     ],seed,drawn);
   }
-  if(timetable(s)){
+  if(bill){
     return arrange('lineup',[
       'Follow a name on the bill into the visitor’s own day.',
       ['123456','312456','451236'],'12 45',
       'open|Event|Name the event. Give place, dates and direct access to times.',
       'wide|Bill|Bring one performer or speaker forward from the lineup.',
       'detail|Set|Let a real extract or a specific topic show why to attend.',
-      'rows|Timetable|Align start and end times. Make overlaps visible without a click.',
+      'rows|Timetable|Align start and end times. Show overlaps if any.',
       'spread|Venue|Locate the stages or rooms. Keep their names consistent.',
       'detail|Crossing|Follow the change between two slots, including any known gap.',
-      'work|Choices|Fit the selected sessions into a day. Keep alternatives in reach.',
+      'work|Choices|Fit the selected sessions into a day. Keep alternatives close.',
       'finish|Day|Keep dates and places with the plan. Let people take it along.'
     ],seed,drawn);
   }
@@ -79,7 +81,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       else add('Difference','work','Capacity','Match beds to guests. Show which rooms fit this party.');
     }
     if(/ (?:breakfast|brunch|frühstück\w*) /.test(s))
-      add('Outside','wide','Morning','Come back to the breakfast table. Use the actual offering and hours.');
+      add('Outside','wide','Morning','Come back to the breakfast table. Use verified details. If all you know is inclusion, keep it by the rate.');
     if(/ (?:hiking|walks?|paths?|trails?|ferry|walking|fähre\w*|wander\w*|wege?) /.test(s))
       add('Outside','wide','Outing','Trace one real outing from the door. Use only supplied distances or directions.');
     if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
@@ -132,10 +134,12 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Places','edge','Getting there','Trace a verified connection to the meeting point for that departure.');
     break;
   case 'slot':
-    if(/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|werkstatt) /.test(s)){
-      change('People','Show the tools at work. Credit known people.');
-      change('Beforehand','Compare what happens at drop-off and pickup. Keep notes with one time plan.');
-      add('Work','work','Triage','Match a reported problem to a service. Leave uncertain work for inspection.');
+    if(/ (?:repairs?|service checks?|wartung\w*|reparatur\w*|\w*werkstatt) /.test(s)){
+      change('Example','Inspect one specific part in context. Keep problems on one drawing.');
+      change('Work','Move in close. Show which service covers that part.');
+      change('People','Show a tool in use. Credit known people.');
+      change('Beforehand','Say what the time covers. Give pickup only if confirmed.');
+      add('Work','work','Triage','Match concerns to services. Leave uncertainties for inspection.');
     }else if(/ (?:portraits?|porträts?|barbers|team|artists|friseure) /.test(s)){
       change('People','Match a specific technique to the hands doing the work.');
       add('People','shelf','Practitioner','Connect the service to real work or an available practitioner.');
@@ -178,7 +182,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
   case 'lineup':
     if(/ (?:save|personal|planner|clash\w*|speicher\w*|persönlich\w*|merkliste) /.test(s)){
       change('Choices','Build an editable schedule. Keep the full timetable within reach.');
-      add('Choices','pair','Conflict','Put overlapping sets on the same time axis. Keep the rejected alternative available.');
+      if(/ (?:overlap\w*|parallel|conflicts?|clash\w*|überschneid\w*|gleichzeitig) /.test(s))
+        add('Choices','pair','Conflict','If times clash, compare on one axis. Keep alternatives.');
     }
     break;
   default:

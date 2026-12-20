@@ -30,8 +30,8 @@ export function subject(kind,text){
     / (guided|book\w*|itinerar\w*|compare|choose|reserve|reservations?|departures?|dates?|trips?|tour\w*|groups?|join|days?|geführte\w*|termin\w*|tage\w*|buchen|reservieren|gruppen\w*) /.test(s))return 'journey';
   if(/ (hotel\w*|guest ?houses?|gästehaus|lodge|rooms?|suite[sn]?|cottages?|cabins?|hostels?|apartments?|gasthof|pension|ferien\w*|zimmer\w*) /.test(s)&&
     / (overnight|stay\w*|book\w*|reserve|reservations?|buchen|accommodation|availability|sleep\w*|nights?|nightly|check in|übernacht\w*|nacht|nächte|verfügbarkeit|aufenthalt) /.test(s))return 'room';
-  if(/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|massages?|friseur\w*|reparaturcaf[ée]\w*|werkstatt|beratung) /.test(s)&&
-    / (appointments?|book\w*|reserve|visit|slots?|consultation|termin\w*|buchen|reservieren) /.test(s))return 'slot';
+  if(/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|(?:bike|(?:bi)?cycle|watch|car) repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s)&&
+    / (appointments?|book\w*|reserve|visit|slots?|(?:pick|choose|select) (?:a )?time|time selector|consultation|zeitfenster|termin\w*|buchen|reservieren) /.test(s))return 'slot';
   if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
 }
 
@@ -104,8 +104,8 @@ const paths={
     'open|Stay|Name the place and town. Offer dates.',
     'wide|View|Use a guest’s viewpoint.',
     'edge|Outside|Continue into the grounds. Skip captions.',
-    'spread|Room|Match room, photo, bed and capacity.',
-    'detail|Difference|Compare real alternatives. Keep amenities by the room.',
+    'spread|Room|Match room, view, bed and capacity.',
+    'detail|Difference|Compare rooms. Keep features with each one.',
     'rows|Rate|Align rates, extras and terms.',
     'work|Dates|Check party, nights, availability and total. Preserve edits.',
     'finish|Arrival|Join stay, arrival and next step.'
@@ -123,15 +123,15 @@ const paths={
     'finish|Visit|Keep the address and time with the next step.'
   ],
   slot:[
-    'Follow one service through to the visit.',
+    'Follow one service into the visit.',
     ['123456','412356','341256'], '23 34',
-    'open|Service|Say what people can book and where.',
-    'rows|Prices|Compare result, time and price. Mark estimates.',
+    'open|Service|Name service and place.',
+    'rows|Prices|Align time, result and price. Mark estimates.',
     'wide|Example|Pair a request and result with permission.',
     'detail|Work|Show a choice that changes the result.',
     'spread|People|Pair each person with their work.',
-    'rows|Beforehand|Show what to bring and what can wait.',
-    'work|Time|Edit date. Keep service and person. Show open times.',
+    'rows|Beforehand|Show what to bring.',
+    'work|Time|Keep service and person. Fit the full slot.',
     'finish|Visit|Review time, cost and address. State booking status.'
   ],
   exchange:[

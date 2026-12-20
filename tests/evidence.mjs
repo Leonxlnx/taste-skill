@@ -12,9 +12,15 @@ const cases=[
   ['place','Barber studio with portraits of the team. Book your haircut.','Service','Practitioner Time',9],
   ['site','Book a service at a bicycle repair workshop with an estimate','Service','Triage Beforehand',9],
   ['place','Repair café, bring a clock and book a workbench','Service','Triage',9],
+  ['site','Cycle repairs, workshop telephone and book times','Service','Time Triage',9],
+  ['site','A workshop for bike repairs, select the service and a time slot','Service','Time Triage',9],
+  ['site','Bicycle repair workshop, safety check 30 minutes or service 90 minutes, choose a time','Service','Time Beforehand Triage',9],
+  ['place','Fahrradwerkstatt mit Zeitfenster und zwei Reparaturen','Service','Time Triage',9],
+  ['site','Weekend class, technique, workshop timetable and class availability','Class','Technique Lessons Places',8],
   ['site','Book two pottery classes by date','Class','Technique Places',8],
   ['place','Städtische Kochschule. Kochkurse, Zutaten, Termine und Plätze wählen.','Class','Materials Ingredients Places',9],
   ['site','A conference with parallel talks at two stages. Save a personal timetable.','Event','Timetable Conflict',9],
+  ['site','Festival, two music stages, pottery classes, choose a timetable','Event','Choices Crossing',8],
   ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
   ['product','Illustrated book of ocean photographs printed in two inks. Read a sample and choose an edition.','Edition','Preview Impression',10],
   ['product','Compare coffee sizes, choose roast and quantity','Offer','Amount',10],
@@ -57,6 +63,9 @@ for(const [kind,summary,start,expected,min] of cases){
 for(const [kind,summary,avoid] of [
   ['site','Online job listings for pottery schools and classes by date','Class'],
   ['place','Wedding venue hire, film festival photography','Bill'],
+  ['site','Bike repairs in a directory with available time slots','Service'],
+  ['site','Bike repairs in a workshop. Service prices and delivery.','Class'],
+  ['site','Upcoming product workshop, materials, tickets and time selector','Class'],
   ['place','Repair café. Visit a clockmaker.','House'],
   ['product','Coffee grinders with steel burrs and a spare cup','Offer'],
   ['portfolio','School photographs and class portraits. Book a shoot.','Class'],
@@ -73,6 +82,18 @@ for(const [kind,task,summary,after] of [
 ]){
   const names=get(kind,summary,0,{task}).steps.map(p=>p.label);
   assert(names.includes(after),names.join(' / '));
+}
+for(const seed of [0,5,19,261,741]){
+  const repair='Touring bike repair workshop, safety check 30 minutes or service 90 minutes, choose a time';
+  const pages=summary=>get('site',summary,seed,{media:undefined,views:undefined,scene:undefined,autoScene:true});
+  const bike=pages(repair);
+  assert.match(bike.motif,/^art\/repair\//);
+  assert.equal(bike.steps.at(-1).label,'Visit');
+  assert.match(bike.steps.find(s=>s.label==='Time').proof,/full slot/);
+  assert(!pages('Bicycle repair workshop and delivery. Service prices.').steps.some(s=>s.label==='Next session'));
+  assert(!pages('Festival, live acts on one stage, personal timetable').steps.some(s=>s.label==='Conflict'));
+  const hand=pages('Weekend class, technique, workshop timetable and class availability');
+  assert.match(hand.motif,/^art\/class\//);
 }
 assert.deepEqual(get('place','Booking a hotel. No breakfast or walking trails.',92),
   get('place','Booking a hotel.',92));
