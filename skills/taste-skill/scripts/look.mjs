@@ -6,7 +6,7 @@
   .taste-skill/look[/name]/ has overview.jpg, story.jpg and report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges CSS breakpoints. --full adds --strip, page.jpg, rhythm, column and contrast checks.
+  --edges CSS breakpoints. --full adds --strip, page.jpg, rhythm, column, ending and contrast checks.
   --against report.json compares layouts. --wait 800 adds ms per view (0–5000).
   --assets folder for sources.jpg, fonts.json and films.json. Up to 24 files, 4 MP4/WebM,
   12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
@@ -36,6 +36,7 @@ import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
 import { checkBalance } from './lib/look-balance.mjs';
+import { checkFinish } from './lib/look-finish.mjs';
 import { reflow } from './lib/look-reflow.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
@@ -262,12 +263,14 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const opening = !!options.full && !task;
     const view = await run(inspectPage, { width, kind: options.kind, offline: !!(options.task || options.motion),
       opening, full: opening && shots });
-    if(opening && shots && width>=960 && options.kind!=='dashboard'){
-      for(const finding of await run(checkBalance)){
+    const review = async fn => {
+      if (!opening || !shots || width < 960 || options.kind === 'dashboard') return;
+      for (const finding of await run(fn)) {
         view.findings.push(finding);
-        view.counts[finding.code]=1;
+        view.counts[finding.code] = 1;
       }
-    }
+    };
+    await review(checkBalance);
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
@@ -324,6 +327,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         } else if (act) await act();
       }
     }
+    await review(checkFinish);
     if (width === 320 && !options.task && !options.motion) await reflow(call, run, view, photos);
     if (options.edges && width === 1440 && !task) {
       clock.step('responsive widths');

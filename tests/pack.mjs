@@ -33,9 +33,10 @@ try {
   // optional, progressively loaded resources separately in the same archive.
   let pageDraw = 0;
   let subjects = 0, approach = 0;
+  let finishReview = 0;
   let evidence = 0, continuation = 0, layoutsEnd = 0;
   let refraction = 0, finish = 0, balance = 0, scores = 0, mapfold = 0, halftone = 0, planes = 0, ridge = 0, passage = 0, lathe = 0, field = 0, arc = 0, drawer = 0, album = 0, assembly = 0, transfer = 0, relief = 0, shortlist = 0, plates = 0, endings = 0, journeys = 0, surfaces = 0, flow = 0, chapters = 0, cameras = 0, through = 0, kinetic = 0, shelves = 0, wraps = 0, screens = 0, gallery = 0, scenes = 0, styles = 0, layouts = 0, gradients = 0, frames = 0, stories = 0, colors = 0, figures = 0, posters = 0, carry = 0, words = 0, paper = 0, aperture = 0, fan = 0, letters = 0, buttons = 0, press = 0, casts = 0, nav = 0, faces = 0, stack = 0, swaps = 0, optics = 0, sheet = 0, phrases = 0, fit = 0, detail = 0, gestures = 0, rates = 0, reflow = 0, signs = 0, signBoard = 0, arrival = 0, curves = 0, ink = 0, stamp = 0;
-  assert(bytes.length < 975300, 'check the total installed download, '+bytes.length+' bytes');
+  assert(bytes.length < 977600, 'check the total installed download, '+bytes.length+' bytes');
   run(pack);
   assert.deepEqual(fs.readFileSync(file), bytes, 'non-reproducible archive');
   assert.deepEqual(fs.readFileSync(copyFile), standalone, 'non-reproducible copywriting archive');
@@ -102,6 +103,8 @@ try {
         subjects += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/approach.mjs')
         approach += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
+      if (prefix === name && filename === name + '/scripts/lib/look-finish.mjs')
+        finishReview += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/end-layout.mjs')
         layoutsEnd += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       if (prefix === name && filename === name + '/scripts/lib/page-finish.mjs')
@@ -247,7 +250,10 @@ try {
   assert(pageDraw>0 && pageDraw<1800,'page comparisons, '+pageDraw+' bytes');
   assert(subjects>0 && subjects<3900,'publications and visits, '+subjects+' bytes');
   assert(approach>0 && approach<3300,'entrances to a body of work, '+approach+' bytes');
-  const beforeSubjects=bytes.length-subjects-approach;
+  assert(finishReview>0 && finishReview<2300,'finished page reviews, '+finishReview+' bytes');
+  const beforeFinishReview=bytes.length-finishReview;
+  assert(beforeFinishReview<975300,'archive before finished page reviews');
+  const beforeSubjects=beforeFinishReview-subjects-approach;
   assert(beforeSubjects<968100,'archive before publications and visits');
   const beforePageDraw=beforeSubjects-pageDraw;
   assert(beforePageDraw<966300,'archive before page comparisons');

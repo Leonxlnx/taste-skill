@@ -1315,6 +1315,39 @@ try {
     }
     console.log('ok - shared grids count, desktop color joins, quiet surfaces and incomplete strips');
 
+    // A series of notes about one illustration is still one stop. A
+    // compact footer is fine when that illustration closes the page.
+    const endNotes = '<section><h2>Before</h2><p>Private detail</p></section>'+
+      '<section><h2>During</h2><p>Private detail</p></section>'+
+      '<section><h2>After</h2><p>Private detail</p></section>';
+    const endIntro = '<style>main{padding-top:205svh}section{min-height:0;padding:10px 6vw}h2,p{margin:0}'+
+      'footer{padding:42px 6vw}footer a{color:inherit;margin-right:28px}.row{display:flex}.row section{width:30%}</style>'+
+      '<h1 id="start">Visiting hours</h1><main>';
+    const endLinks = '</main><footer><a href="#start">Private details</a><a href="#start">Timetable</a>'+
+      '<a href="#start">Opening hours</a></footer>';
+    const endPage = endIntro + endNotes + endLinks;
+    const endHints = file => read(file).views.flatMap(v=>v.findings.filter(f=>['flat-exit','short-notes'].includes(f.code)));
+    write('end-page.html', endPage);
+    await run(['end-page.html', '--full', '--quick', '--name', 'end-page'], 0);
+    const endChecks = endHints('end-page');
+    assert.deepEqual(endChecks.map(f=>f.code).sort(), ['flat-exit','short-notes']);
+    assert(endChecks.every(f=>f.level==='review' && /^scroll [1-9]\d{3}px$/.test(f.where)));
+    assert(!JSON.stringify(endChecks).includes('Private'));
+    // Horizontal comparisons, a nearby illustration, an active choice
+    // and a utility footer inside a dashboard have no such requirement.
+    const closeArt = '<svg aria-hidden="true" width="72%" height="300"><circle cx="140" cy="152" r="95"/></svg>';
+    for (const [file, kind, html] of [
+      ['end-art','place',endIntro+'<div class="row">'+endNotes+'</div>'+closeArt+endLinks],
+      ['end-state','product',endIntro+endNotes.replace('Private detail','<button>Choose</button>')+
+        endLinks.replace('<footer>','<footer><output>Selected visit</output>')],
+      ['end-control','dashboard',endPage]
+    ]) {
+      write(file + '.html', html);
+      await run([file + '.html', '--full', '--kind', kind, '--at', '1440', '--name', file], 0);
+      assert.deepEqual(endHints(file), [], file);
+    }
+    console.log('ok - short notes and compact link strips are desktop page reviews only');
+
     write('depth.html', '<nav>' + part(1) + '</nav><main>' + band +
       '<form>' + [1, 2, 3].map(part).join('') + '</form>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr">' + [4, 5].map(part).join('') + '</div>' +
