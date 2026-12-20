@@ -761,6 +761,19 @@ try {
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
       assert.deepEqual(await targets(target, '<div id="art"></div>'), [['covered', '#hit']]);
+      const list = (content, rules = '') => '<div style="width:172px;height:80px;overflow:auto;' + rules +
+        '">' + content + '</div>';
+      const gap = '<div style="height:150px"></div>', cover = '<div id="art"></div>';
+      const rail = offset => target.replace('id="hit"', 'id="hit" style="margin-inline-start:' + offset + 'px"');
+      assert.deepEqual(await targets(list(gap + target), cover), []);
+      assert.deepEqual(await targets(list(gap + target, 'overflow:hidden'), cover), [['covered', '#hit']]);
+      assert.deepEqual(await targets(list(target + gap), cover), [['covered', '#hit']]);
+      assert.deepEqual(await targets(list(rail(210)), cover), []);
+      assert.deepEqual(await targets(list(rail(210), 'margin-left:205px;direction:rtl'), cover), []);
+      assert.deepEqual(await targets(list(rail(-155) + gap, 'margin-left:190px'), cover), [['covered', '#hit']]);
+      const above = target.replace('id="hit"', 'id="hit" style="transform:translateY(-125px)"');
+      assert.deepEqual(await targets(list(above + gap, 'margin-top:195px'), cover), [['covered', '#hit']]);
+      console.log('ok - distinguish a reachable scrolled item from an obstructed or permanently clipped control');
       assert.deepEqual(await targets(target, '<div id="art" style="pointer-events:none"></div>'), []);
       assert.deepEqual(await targets(target, '<div id="art" style="width:60px"></div>'), []);
       assert.deepEqual(await targets(target, '<div id="art" role="dialog" aria-modal="true"></div>'), []);

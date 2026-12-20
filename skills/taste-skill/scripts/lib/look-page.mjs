@@ -116,6 +116,18 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     }
     // A positioned illustration can cover the entire menu even when every box
     // fits. Probe only controls in full view. A label can also receive the tap.
+    // Buttons beyond the edge of a scrollable list can sit geometrically
+    // under other panels. A button still painted under an overlay is covered.
+    const outsideList = (el, x, y) => {
+      if (document.elementsFromPoint(x, y).includes(el)) return false;
+      const beyond = (v, lo, hi, pos, max, mode) => max > 0 && /auto|scroll/.test(mode) &&
+        (v < lo ? v + pos >= lo : v >= hi && v - hi < max - pos);
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const s = css(p), b = rect(p), dx = p.scrollWidth - p.clientWidth;
+        if (beyond(y, b.top, b.bottom, p.scrollTop, p.scrollHeight - p.clientHeight, s.overflowY) ||
+            beyond(x, b.left, b.right, p.scrollLeft + (s.direction === 'rtl' ? dx : 0), dx, s.overflowX)) return true;
+      }
+    };
     const hit = (el, x, y) => {
       const top = document.elementFromPoint(x, y);
       if (!top) return;
@@ -141,7 +153,8 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       const cross = (w, h, expected) => [-1, 1].every(d =>
         hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
       if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&
-          el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false))
+          el.checkVisibility({ opacityProperty: true }) && hit(el, x, y) === false && cross(r.width / 3, r.height / 3, false) &&
+          !outsideList(el, x, y))
         review('covered', el, 'Check what covers this control.');
       if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
           !el.matches('[type="radio"],[type="checkbox"]') &&
