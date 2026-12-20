@@ -119,3 +119,5 @@ Read just the headings. Try to find the point that would change your choice. Now
 * Ein Museumsplan zeigt zwei Eingänge. Am Nordtor gibt es Tickets, am Südtor holt man Audioguides ab. Schreibe für einen Gast mit Ticket, der einen Audioguide bestellt hat.
 
 Can the reader find the climb, permission or pickup point? Keep a place name when it orients the visitor. A label for the view alone can hide a constraint. Check that the edit keeps both routes, available actions and any condition that affects this reader. Avoid adding a separate heading for each fact.
+
+Repeat the test with the interface in view. A fare calculator already shows two adults at £14 each, £28 in total and a button to review the trip. The fare covers the return journey. Only the outbound time is fixed. Ask for the text that belongs next to the calculator. Then display both conditions inside the calculator and repeat the exercise. Allow no additional paragraph if the reader already has the answer. Check that the edit keeps both conditions visible.
