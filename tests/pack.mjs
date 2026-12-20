@@ -46,7 +46,8 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
-    ['scripts/lib/look-crop.mjs', 1600]
+    ['scripts/lib/look-crop.mjs', 1600],
+    ['scripts/lib/look-divisions.mjs', 2400]
   ]);
   const sizes = new Map();
   const total = [...optional.values()].reduce((sum, size) => sum + size, 1005180);

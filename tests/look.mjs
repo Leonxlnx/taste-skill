@@ -11,6 +11,7 @@ import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { checkBalance } from '../skills/taste-skill/scripts/lib/look-balance.mjs';
+import { checkDivisions } from '../skills/taste-skill/scripts/lib/look-divisions.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
@@ -672,6 +673,36 @@ try {
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         return reply.result.value;
       };
+
+      const divisions = async (rows, width = 1440) => {
+        await readOpening(rows,{width});
+        const reply=await call('Runtime.evaluate',{expression:'('+checkDivisions.toString()+')()',returnByValue:true});
+        assert(!reply.exceptionDetails,reply.exceptionDetails?.exception?.description);
+        assert(!JSON.stringify(reply.result.value).includes('Private'));
+        assert(reply.result.value.every(x=>x.level==='review'&&/^scroll \d+px$/.test(x.where)));
+        return reply.result.value.map(x=>x.code);
+      };
+      const oilOpening='<header style="min-height:96svh;background:#27331d;color:white"><h1>Private oil</h1></header>';
+      const below='<main style="min-height:130svh">Private facts</main>';
+      const listing='<main style="min-height:130svh"><h2 style="margin:0">Private films</h2></main>';
+      for(const width of [1440,390]){
+        assert.deepEqual(await divisions(oilOpening+below,width),['opening-strip']);
+        assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
+        for(const [a,b] of [[oilOpening.replace('96','100'),listing],[oilOpening.replace('#27331d','white'),below],
+          [oilOpening.replace('96','64'),listing],[oilOpening.replace('96','135'),below],[oilOpening,'<footer>Private</footer>']])
+          assert.deepEqual(await divisions(a+b,width),[]);
+      }
+      const rules='<a href="#top" style="border-top:1px solid;display:block;height:74px">Private row</a>'.repeat(4);
+      const ruled=oilOpening.replace('96','100')+'<main>'+rules+'</main>';
+      assert.deepEqual(await divisions(ruled),['ruled-rows']);
+      assert.deepEqual(await divisions(ruled,390),[]);
+      assert.deepEqual(await divisions('<style>body{background:transparent}</style>'+oilOpening.replace('#27331d','white')+below),[]);
+      for(const text of [rules.replaceAll('74px','30px'),rules.replaceAll('1px','5px'),
+        rules.replaceAll('border-top','border'),rules.replaceAll('solid','solid transparent'),
+        '<div role="grid">'+rules+'</div>','<nav>'+rules+'</nav>','<details open>'+rules+'</details>',
+        '<div hidden>'+rules+'</div>',rules.split('</a>').slice(0,2).join('</a>')+'</a>'])
+        assert.deepEqual(await divisions(oilOpening.replace('96','100')+'<main>'+text+'</main>'),[]);
+      console.log('ok - opening strips and stranded headings, long repeated rules outside work areas');
 
       // A three-quarter detail and a landscape view can still sit beside
       // identical text columns. A gallery or a spread in between breaks the run.
@@ -1465,6 +1496,19 @@ try {
       assert.deepEqual(endHints(file), [], file);
     }
     console.log('ok - short notes and compact link strips are desktop page reviews only');
+
+    write('joined.html','<header style="background:rgb(24,40,22);color:white;min-height:96svh"><h1>Private oil</h1></header>'+
+      '<main style="min-height:120svh;padding-top:160px">'+
+      '<div style="border-bottom:1px solid;height:75px">Private choice</div>'.repeat(3)+'</main>');
+    for(const kind of ['product','dashboard']){
+      const tag='joined-'+kind;
+      await run(['joined.html','--full','--quick','--kind',kind,'--name',tag],0);
+      const data=read(tag);
+      const names=data.views.map(v=>v.findings.filter(f=>/^(opening-strip|ruled-rows)$/.test(f.code)).map(f=>f.code));
+      assert.deepEqual(names,kind==='product'?[['opening-strip','ruled-rows'],['opening-strip']]:[[],[]]);
+      assert(!JSON.stringify(data).includes('Private oil'));
+    }
+    console.log('ok - check public openings on phones, keep dashboard reviews separate');
 
     // Copy echoes compare the prose alone. Dynamic room details can be
     // the source, but control labels and reminders are not the target.
