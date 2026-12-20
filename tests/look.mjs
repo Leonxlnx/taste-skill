@@ -560,13 +560,20 @@ try {
           for (const transparent of [false, true]) {
             g.fillStyle = '#ecece9';
             g.fillRect(0, 0, canvas.width, canvas.height);
-            const seeks = {};
+            const seeks = {}, delayed = new Set();
             proto.drawImage = function (source, ...args) {
               if (source.tagName === 'VIDEO') {
                 const t = source.currentTime;
                 seeks[t] = 1 + (seeks[t] || 0);
                 if (seeks[t] > 2) throw Error('More than one retry');
-                if (t === 0 && transparent || (t === 0 || t === 3) && seeks[t] === 1) return;
+                if (t === 0 && transparent || delayed.has(t)) return;
+                if ((t === 0 || t === 3) && seeks[t] === 1) {
+                  delayed.add(t);
+                  const release = () => delayed.delete(t);
+                  requestAnimationFrame(release);
+                  setTimeout(release, 60);
+                  return;
+                }
               }
               return original.call(this, source, ...args);
             };

@@ -137,6 +137,12 @@ export async function drawFilm({ i, name, type }) {
         const ready = wait('seeked');
         video.currentTime = time;
         await ready;
+        // A seek to the same time can finish before the frame reaches canvas.
+        // Allow one paint. Background tabs can suspend animation callbacks.
+        if (retry) await new Promise(done => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+          setTimeout(done, 96);
+        });
       }
       if (video.readyState < 2) throw Error('No decoded frame');
       const frame = make(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
