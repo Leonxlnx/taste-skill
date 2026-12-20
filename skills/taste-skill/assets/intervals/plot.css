@@ -1,0 +1,125 @@
+/* Default timeline inherits ink. Choose a contrasting --tsi-accent on its parent. */
+taste-intervals{
+  display:block;position:relative;container-type:inline-size;width:100%;isolation:isolate;
+  --tsi-cut:100%;--tsi-grid:color-mix(in srgb,currentColor 18%,transparent);
+  --tsi-mark:var(--tsi-accent,currentColor);direction:ltr;font-variant-numeric:tabular-nums
+}
+taste-intervals *,taste-intervals *::before,taste-intervals *::after{box-sizing:border-box}
+.tsi-hide{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.tsi-body{display:flex;flex-direction:column-reverse;gap:1.75rem}
+.tsi-panel,.tsi-clock,.tsi-keys,.tsi-panel button{display:flex;justify-content:center;align-items:center}
+.tsi-panel{gap:1rem 2rem;flex-wrap:wrap}
+.tsi-clock{font-weight:550;line-height:1;align-items:baseline;gap:.32rem}
+.tsi-digit{font-size:clamp(1.7rem,3.8cqw,3rem);width:4ch;text-align:end;letter-spacing:-.03em}
+.tsi-keys{gap:.5rem}
+.tsi-panel button{
+  position:relative;appearance:none;cursor:pointer;margin:0;
+  color:inherit;background:transparent;font:inherit;font-weight:600;line-height:1.2;
+  min-height:2.75rem;min-width:2.75rem;padding:.54em;gap:.3em;
+  border:1px solid currentColor;border-radius:.42em;touch-action:manipulation
+}
+.tsi-play{width:7.6em}
+.tsi-keys button:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.tsi-panel button:focus-visible,.tsi-axis:focus-within .tsi-carriage{outline:3px solid currentColor;outline-offset:4px}
+.tsi-keys svg{width:1.05em;height:1.05em;flex:none}
+.tsi-play svg:nth-child(2),taste-intervals[data-playing] .tsi-play svg:first-child{display:none}
+taste-intervals[data-playing] .tsi-play svg:nth-child(2){display:block}
+taste-intervals:not([data-ready]) :is(.tsi-keys,.tsi-line){display:none}
+.tsi-bed{--tsi-track:.6rem;position:relative}
+.tsi-paper{
+  --tsi-inset:0%;--tsi-label:21%;--tsi-number:15%;--tsi-foot:3rem;
+  position:relative;padding-block:1.6rem var(--tsi-foot);isolation:isolate
+}
+.tsi-rows,.tsi-scale,.tsi-axis{margin:0 var(--tsi-inset)}
+.tsi-rows{
+  display:grid;position:relative;
+  list-style:none;padding:0;line-height:1.25;font-weight:525;font-size:clamp(1rem,1.51cqw,1.42rem);letter-spacing:-.015em
+}
+.tsi-rows::before{
+  content:'';position:absolute;inset:-.6rem var(--tsi-number) -.6rem var(--tsi-label);pointer-events:none;
+  background:linear-gradient(90deg,var(--tsi-grid) 1px,transparent 1px) left center/25% 100%;
+  box-shadow:1px 0 var(--tsi-grid)
+}
+.tsi-rows li{
+  display:grid;grid-template-columns:var(--tsi-label) minmax(0,1fr) var(--tsi-number);align-items:center;
+  min-height:clamp(3.2rem,4.95cqw,6rem);overflow-wrap:anywhere;position:relative;
+  margin:0;padding:.3em 0;list-style:none;text-align:left
+}
+.tsi-rows li>span:first-child{padding-right:.75em;hyphens:auto}
+.tsi-rows li>span:last-child{text-align:right;font-size:.95em}
+.tsi-rows li i{display:block;position:relative;height:100%}
+.tsi-rows li b{
+  display:block;position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);
+  height:clamp(.95rem,1.57cqw,1.7rem);background:currentColor;
+  /* Keep intervals below one screen pixel visible at their position. */
+  --tsi-left:min(var(--tsi-start),100% - 1px);
+  clip-path:inset(0 min(100% - var(--tsi-end),100% - var(--tsi-left) - 1px) 0 var(--tsi-left) round .1em);
+  mask-image:linear-gradient(to right,#000 var(--tsi-cut),#0006 var(--tsi-cut))
+}
+.tsi-rows [data-mark] b{background:var(--tsi-mark)}
+.tsi-rows [data-mark]>span:first-child{font-weight:700}
+.tsi-scale{
+  position:absolute;left:0;right:0;bottom:.11em;display:grid;
+  grid-template-columns:var(--tsi-label) repeat(4,minmax(0,1fr)) var(--tsi-number);
+  line-height:1;font-size:clamp(.85rem,1.17cqw,1.12rem);letter-spacing:-.015em
+}
+.tsi-scale::before{content:''}
+.tsi-scale span{width:0;display:grid;justify-content:center}
+.tsi-axis{position:absolute;inset:0 0 var(--tsi-foot);pointer-events:none}
+.tsi-line{position:absolute;inset:0 var(--tsi-number) 0 var(--tsi-label)}
+.tsi-line input{
+  position:absolute;inset:calc(-1*var(--tsi-track)) 0 auto;appearance:none;cursor:ew-resize;opacity:0;
+  width:100%;height:calc(100% + var(--tsi-track));margin:0;padding:0;border:0;pointer-events:auto;touch-action:pan-y
+}
+.tsi-line input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.tsi-line input::-moz-range-thumb{width:1px;height:100%;border:0}
+.tsi-needle,.tsi-carriage{position:absolute;top:0;left:var(--tsi-cut);transform:translateX(-50%);background:var(--tsi-mark)}
+.tsi-needle{width:1.5px;height:calc(100% + .55rem)}
+.tsi-carriage{width:1rem;height:1rem;border-radius:50%;z-index:1}
+@container(max-width:63rem){
+  .tsi-paper{--tsi-label:25%;--tsi-number:18%}
+  .tsi-rows li{min-height:3.2rem}
+}
+@container(max-width:48rem){
+  .tsi-rows{font-size:1rem}
+  .tsi-scale span:nth-child(even){display:none}
+  .tsi-scale span:nth-child(3){grid-column:4}
+  .tsi-scale span:nth-child(5){grid-column:6}
+}
+@container(width>40rem){
+  taste-intervals[data-wide] .tsi-paper{--tsi-label:37%}
+}
+@container(max-width:40rem){
+  .tsi-paper{--tsi-label:0%;--tsi-number:0%;--tsi-foot:2.65rem;--tsi-inset:max(.75rem,2%)}
+  .tsi-rows{display:block}
+  .tsi-rows::before{display:none}
+  .tsi-rows li{display:flex;flex-wrap:wrap;gap:.25rem .7rem;justify-content:space-between;min-height:0;padding:0}
+  .tsi-rows li+li{margin-top:.85rem}
+  .tsi-rows li>span:first-child{padding:0}
+  .tsi-rows li i{
+    order:1;flex-basis:100%;height:1.65rem;
+    background:repeating-linear-gradient(90deg,var(--tsi-grid) 0 1px,transparent 1px 25%);box-shadow:1px 0 var(--tsi-grid)
+  }
+  .tsi-rows li b{height:.82rem}
+  taste-intervals[data-ready] .tsi-rows i::before{content:'';position:absolute;left:var(--tsi-cut);width:1.5px;height:100%;background:var(--tsi-mark);transform:translateX(-50%)}
+  .tsi-needle{height:1.48rem}
+  .tsi-scale span:first-child{justify-content:start}
+  .tsi-scale span:last-child{justify-content:end}
+}
+@container(max-width:22rem){
+  .tsi-scale span:nth-child(3){display:none}
+  .tsi-panel{flex-direction:column}
+  .tsi-digit{width:auto}
+}
+@container(max-width:13rem){
+  .tsi-keys{width:100%}
+  .tsi-panel button{padding-inline:.25em}
+  .tsi-play{width:auto;flex:1}
+  .tsi-panel button.tsi-play svg{display:none}
+}
+@media (forced-colors:active){
+  .tsi-rows li b,.tsi-needle,.tsi-carriage,.tsi-rows li i::before{forced-color-adjust:none;background:CanvasText}
+  .tsi-rows li i{outline:1px solid CanvasText}
+  .tsi-carriage{border:3px solid Highlight}
+  .tsi-keys button{border:1px solid ButtonText}
+}

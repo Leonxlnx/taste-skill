@@ -30,6 +30,7 @@ jobs:
           node tests/field/subjects.mjs
           node tests/lettering.mjs --no-browser
           node tests/rates.mjs --no-browser
+          node tests/intervals.mjs --no-browser
           node tests/sign.mjs --no-browser
           node tests/sign-board.mjs --no-browser
           node tests/button.mjs --no-browser

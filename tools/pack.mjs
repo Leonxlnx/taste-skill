@@ -89,6 +89,7 @@ for (const file of [
   'scripts/cast.mjs', ...['shape','light','motion','source','board'].map(s => 'scripts/lib/cast-' + s + '.mjs'),
   'scripts/sign.mjs', ...['glyphs','draw','source','motion','board','profile','ruler','stamp'].map(s => 'scripts/lib/sign-' + s + '.mjs'),
   'scripts/rates.mjs', 'scripts/lib/rates-model.mjs', 'scripts/lib/rates-view.mjs', 'scripts/lib/rates-css.mjs',
+  'scripts/intervals.mjs', 'assets/intervals/plot.css', 'assets/intervals/play.js', 'assets/intervals/case.css',
   'scripts/button.mjs', 'scripts/lib/button-source.mjs', 'scripts/lib/button-board.mjs',
   'scripts/lib/button-actions.mjs', 'scripts/lib/button-layout.mjs', 'scripts/lib/button-shapes.mjs', 'scripts/lib/button-fit.mjs', 'scripts/lib/button-ink.mjs',
   'scripts/lib/lettering.mjs','scripts/lib/lettering-files.mjs', 'scripts/lib/lettering-ink.mjs', 'scripts/lib/lettering-stack.mjs',

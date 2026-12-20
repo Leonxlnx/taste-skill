@@ -50,7 +50,7 @@ export const timedPages={
     'Follow one request to the wait that delays its reply. Keep the same trace throughout.',
     ['123456','312456','412356'], '12',
     'open|Delay|Name what the tool times. Lead with one slow request.',
-    'wide|Request|Draw actual start and end times. Mark the reply.',
+    'wide|Request|Draw actual starts and ends. Mark the reply. Try intervals.mjs spans.json for a shared cursor.',
     'detail|Overlap|Keep simultaneous spans aligned. Never add overlapping durations.',
     'work|Inspect|Let a reader open one span in place. Keep the full scale in sight.',
     'spread|Boundary|Follow a call across services. Keep both ends on one clock.',

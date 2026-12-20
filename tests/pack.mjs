@@ -59,6 +59,10 @@ try {
     ['scripts/lib/look-divisions.mjs', 2400],
     ['scripts/lib/look-dock.mjs', 2050],
     ['scripts/lib/timed-work.mjs', 2800],
+    ['scripts/intervals.mjs', 3650],
+    ['assets/intervals/plot.css', 2370],
+    ['assets/intervals/play.js', 2140],
+    ['assets/intervals/case.css', 4400],
     ['scripts/lib/theatre.mjs', 1950],
     ['scripts/lib/trail.mjs', 1800],
     ['assets/flap/flap.js', 2500],
@@ -525,6 +529,10 @@ try {
   }
   assert(entries.has(name + '/LICENSE'));
   assert.equal(fs.readFileSync(path.join(skill, 'assets/flap/flap.js'), 'utf8'), sourceFor('assets/flap/flap.js'));
+  for (const asset of ['case.css','plot.css','play.js']) {
+    const interval = 'assets/intervals/'+asset;
+    assert.equal(fs.readFileSync(path.join(skill,interval),'utf8'),sourceFor(interval));
+  }
   // The size budget must never silently change executable code or strip CLI help.
   for (const entry of entries) {
     const file = entry.slice(name.length + 1);
@@ -589,6 +597,12 @@ try {
   assert.equal(exampleRates.folder,'.taste-skill/rates');
   assert.deepEqual(new Set(exampleRates.files), new Set(['index.html','rates.html','rates.css','rates.js']));
   assert.match(fs.readFileSync(path.join(root,exampleRates.folder,'index.html'),'utf8'), /Sample bookings/);
+  const score = JSON.parse(run(fn('intervals'), '--example', '--recorder', '--json'));
+  assert.equal(score.folder,'.taste-skill/intervals');
+  const intervalFile = ext => fs.readFileSync(path.join(root,score.folder,'intervals.'+ext),'utf8');
+  assert.match(intervalFile('html'), /<taste-intervals class="tsi-case"/);
+  assert.equal(intervalFile('css'),sourceFor('assets/intervals/plot.css')+sourceFor('assets/intervals/case.css'));
+  assert.equal(intervalFile('js'),sourceFor('assets/intervals/play.js'));
   const choices = new Set();
   for (let n = 0; n < 4; n++) {
     const { type } = JSON.parse(run(fn('direct'), 'site', 'concert', '--json', '--type', '--variant', String(n)));
@@ -676,7 +690,7 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
-  for (const cli of ['look', 'direct', 'style', 'button', 'glyph', 'cast', 'sign', 'rates', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'button', 'glyph', 'cast', 'sign', 'rates', 'intervals', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }

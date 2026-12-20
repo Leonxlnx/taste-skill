@@ -100,6 +100,7 @@ for(const [topic,list] of Object.entries(briefs)){
       assert(!copy.includes('PrivateMarker25'));
       assert(!/First edit|Recompute|Allow undo|Revise the output|Playback/.test(copy));
       assert.match(copy,monitor?/absent signal alone cannot prove/:/Never add overlapping/);
+      assert.equal(copy.includes('intervals.mjs'),!monitor);
       if(/\b(?:plans|pricing)\b/i.test(summary))assert.equal(labels.filter(x=>x==='Plan').length,1);
     }
   }
