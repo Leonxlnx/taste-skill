@@ -39,6 +39,9 @@ for(let seed=0;seed<48;seed++){
   assert.notEqual(plan('place','horizon',{seed,media:'photo',summary:'Car record archive'}).chapter,'drawer');
 }
 assert.deepEqual(files,chapterFiles('drawer'));
+for(const source of ['chapter-template.html','chapter.html']){
+  assert.equal((files[source].match(/<h2>/g)||[]).length,1,'give the sequence one question');
+}
 for(const [name,src] of Object.entries(files)){
   assert(!src.includes('\r'));
   if(name!=='chapter.html')assert.doesNotMatch(src,/https?:|data:image|<script|innerHTML|eval\(|<style|Fold|preventDefault|onwheel|fetch\(|localStorage/i);
@@ -84,6 +87,14 @@ function sample(settings={}){
     .replace('<link rel="stylesheet" href="chapter.css">',
       '<style>'+files['chapter.css']+'[data-taste-chapter]{--tc-top:48px}body{padding-block:340px}</style>')
     .replace('<script defer src="chapter.js"></script>','');
+  if(settings.headings){
+    let index=0;
+    html=html.replaceAll('<div class="tc-copy">',s=>s+(index++?'<h2>Another point</h2>':''));
+  }
+  if(settings.keys){
+    let index=0;
+    html=html.replaceAll('<div class="tc-copy">',s=>s+'<button>Choose '+(++index)+'</button>');
+  }
   if(settings.two){
     const from=html.lastIndexOf('  <section>');
     html=html.slice(0,from)+html.slice(html.indexOf('</section>',from)+10);
@@ -118,7 +129,10 @@ async function settle(tab,t=0){
       lower:all('.tc-art').every(n=>rect(n).width>100&&n.clientHeight>10),
       readable:plates.map(n=>n.hasAttribute('data-td-focus')),opacity:plates.map(n=>Number(getComputedStyle(n).opacity)),
       x:plates.map(n=>Math.round(rect(n).x)),y:plates.map(n=>Math.round(rect(n).y)),
-      z:card?getComputedStyle(card).transform:null,heads:words.filter(r=>rect(r.querySelector('h2')).width>4).length
+      span:plates.map(n=>Math.round(rect(n).width/n.clientWidth*100)),
+      clear:plates.map(n=>[Math.round(rect(n).top),Math.round(rect(n).bottom)]),
+      z:card?getComputedStyle(card).transform:null,heads:words.filter(r=>r.querySelector('h2')&&rect(r.querySelector('h2')).width>4).length,
+      copy:words.filter(r=>rect(r.firstElementChild).width>4&&rect(r.firstElementChild).height>4).length
     };
   },t);
 }
@@ -126,7 +140,8 @@ async function settle(tab,t=0){
 async function check(browser,width){
   const tab=await display(browser,sample(),width);
   const a=await settle(tab,0);
-  assert(a.active&&a.mounted&&a.heads===3&&!a.overflow,JSON.stringify(a));
+  assert(a.active&&a.mounted&&a.copy===3&&a.heads===1&&!a.overflow,JSON.stringify(a));
+  if(width>800)assert(a.height<800*2.7,'leave room for the rest of the story');
   assert.equal(a.name,'Returns');assert.equal(a.count,12);
   const lift=await settle(tab,.38);
   assert.notEqual(a.z,lift.z);
@@ -136,6 +151,8 @@ async function check(browser,width){
   assert(!both.overflow&&both.opacity.every(n=>n>.98));
   const axis=width>800?both.x:both.y;
   assert(axis[0]+50<axis[1]);
+  assert(both.clear[0][1]<both.clear[1][0],JSON.stringify(both.clear));
+  assert(both.span.every(w=>w>(width>800?75:52)),JSON.stringify(both.span));
   const result=await settle(tab,2);
   assert.deepEqual(result.readable,[false,true]);
   assert.deepEqual(await settle(tab,.38),lift);
@@ -166,6 +183,33 @@ async function check(browser,width){
   await tab.close();
 }
 
+// The clipped area under the sticky drawing is still on the page.
+// Shift+Tab must show the previous control below the mask.
+async function keyboard(browser,width){
+  const tab=await display(browser,sample({keys:true}),width);
+  assert((await settle(tab,1)).active);
+  const old=await tab.evaluate(async()=>{
+    const [a,b]=document.querySelectorAll('.tc-copy button');
+    b.focus({preventScroll:true});
+    const y=document.querySelector('.td-desk').getBoundingClientRect().bottom;
+    scrollBy(0,a.getBoundingClientRect().top-y/2);
+    for(let i=0;i<5;i++)await new Promise(r=>requestAnimationFrame(r));
+    return a.getBoundingClientRect().top<document.querySelector('.td-desk').getBoundingClientRect().bottom;
+  });
+  assert(old);
+  for(const type of ['rawKeyDown','keyUp'])await tab.call('Input.dispatchKeyEvent',
+    {type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+  const result=await tab.evaluate(async()=>{
+    for(let i=0;i<6;i++)await new Promise(r=>requestAnimationFrame(r));
+    const a=document.querySelector('.tc-copy button'),r=a.getBoundingClientRect();
+    const desk=document.querySelector('.td-desk').getBoundingClientRect();
+    return {focused:document.activeElement===a,above:r.top-desk.bottom,below:innerHeight-r.bottom,
+      visible:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===a};
+  });
+  assert(result.focused&&result.visible&&result.above>=18&&result.below>=0,JSON.stringify(result));
+  await tab.close();
+}
+
 if(!process.argv.includes('--no-browser')){
   const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
   try{
@@ -174,14 +218,19 @@ if(!process.argv.includes('--no-browser')){
     for(const opts of ['static','missing','double','long','one','interactive']){
       const tab=await display(browser,sample({[opts]:true}),320);
       const data=await settle(tab,.3);
-      assert(!data.active&&data.lower&&!data.overflow&&data.heads===3,opts);
+      assert(!data.active&&data.lower&&!data.overflow&&data.heads===1&&data.copy===3,opts);
       await tab.close();
     }
     const pair=await display(browser,sample({two:true}),1240);
     const data=await settle(pair,1);
-    assert(data.active&&!data.overflow&&data.heads===2);
+    assert(data.active&&!data.overflow&&data.heads===1&&data.copy===2);
     assert.deepEqual(data.readable,[true]);
     await pair.close();
+    const long=await display(browser,sample({headings:true}),1024);
+    const stress=await settle(long,1);
+    assert(stress.active&&!stress.overflow&&stress.heads===3);
+    await long.close();
+    for(const width of [320,390])await keyboard(browser,width);
     await download(browser,'drawer');
   }finally{await browser.close()}
   console.log('ok - drawer layouts, selection, passing, re-entry, cleanup, safe fallback and ZIP');

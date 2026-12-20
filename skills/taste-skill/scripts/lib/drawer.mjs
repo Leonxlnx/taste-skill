@@ -1,7 +1,7 @@
 // A small physical index for pages where searching a collection matters.
 import './help.mjs';
 
-export const drawerCue='Select one record. Lift its excerpt from the index. Show the resulting data. Use brand colors on the drawer.';
+export const drawerCue='Answer one question. Lift the source from the index. Show the result in the same colors.';
 export const drawerMatch=summary=>/\b(?:archives?|records?|documents?|help (?:pages?|cent(?:er|re))|web pages|sites|web data|indexing|knowledge base|search|catalog(?:ue)?s?|dokumente?|webseiten?|suche|einträge?|kataloge?)\b/i.test(summary);
 
 const style=`[data-taste-chapter=drawer]{
@@ -21,8 +21,10 @@ const style=`[data-taste-chapter=drawer]{
 [data-taste-chapter=drawer] mark{color:var(--td-copy);background:var(--td-bits)}
 [data-td-run]{display:grid;grid-template-columns:100%;grid-template-rows:repeat(var(--td-n),auto)}
 [data-taste-chapter=drawer][data-td-run] > section {display:contents}
-[data-td-run] .tc-copy{display:grid;grid-column:1;align-content:center;justify-items:start;grid-row:var(--td-row);scroll-margin-top:var(--tc-top,0px);width:45%;box-sizing:border-box;padding:34svh 0 34svh 6vw;min-height:var(--td-height);z-index:1}
-[data-td-run] section:nth-of-type(2) .tc-copy{justify-self:end;padding:34svh 5vw 34svh 1vw}
+[data-td-run] .tc-copy{display:grid;grid-column:1;align-content:center;justify-items:start;grid-row:var(--td-row);scroll-margin-top:var(--tc-top,0px);width:45%;box-sizing:border-box;padding:3rem 0 3rem 6vw;min-height:max(21rem,calc(var(--td-height)*.55));z-index:1}
+@media(min-width:801px){
+ [data-td-run] section:is(:first-of-type,:last-of-type) .tc-copy{min-height:calc(var(--td-height)*.71)}
+}
 [data-td-run] section:first-of-type .tc-art{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
 [data-td-run] .td-desk{grid-column:1;grid-row:1/-1;align-self:start;position:sticky;top:var(--tc-top,0px);height:var(--td-height);pointer-events:none;overflow:clip;user-select:none;isolation:isolate}
 [data-td-run] .td-space{position:absolute;width:720px;height:660px;left:var(--td-x);margin:-330px 0 0 -360px;top:50%;perspective:1920px;transform:scale(var(--td-unit));font: inherit;color:var(--td-copy)}
@@ -83,9 +85,9 @@ const style=`[data-taste-chapter=drawer]{
 @media(max-width:800px){
  [data-taste-chapter=drawer] > section{display:block}
  [data-td-run]{--td-room:min(47svh,97vw)}
- [data-td-run] .tc-copy, [data-td-run] section:nth-of-type(2) .tc-copy{width:100%;min-height:calc(var(--td-height) - var(--td-room));padding:1.5rem 1.25rem 3rem;clip-path:inset(var(--td-clip,0px) 0 0);mask-image:linear-gradient(transparent var(--td-clip,0px), black calc(var(--td-clip,0px) + 1.2rem))}
+ [data-td-run] .tc-copy{width:100%;min-height:calc((var(--td-height) - var(--td-room))*.72);padding:1.5rem 1.25rem 3rem;clip-path:inset(var(--td-clip,0px) 0 0);mask-image:linear-gradient(transparent var(--td-clip,0px), black calc(var(--td-clip,0px) + 1.2rem))}
  [data-td-run] > section:first-of-type .tc-copy{margin-top:var(--td-room)}
- [data-td-run] .tc-copy{scroll-margin-top:calc(var(--tc-top,0px) + var(--td-room))}
+ [data-td-run] :is(.tc-copy,.tc-copy *){scroll-margin-block:calc(var(--tc-top,0px) + var(--td-room) + 2rem) 2rem}
  [data-td-run] .td-desk{height:var(--td-room);mask-image:linear-gradient(transparent, #000 4%,#000 91%,transparent)}
 }
 `;
@@ -209,35 +211,35 @@ function drawer(){
       const center=(innerHeight+inset+(phone?H:0))/2;
       const vals=bounds.map(r=>r.top+r.height/2-center);
       const t=limits(-vals[0]/(vals[1]-vals[0])),u=art.length===3?limits(-vals[1]/(vals[2]-vals[1])):0;
-      // Clear the tray before carrying the sheet across the gutter.
-      const f=ease((t-.1)/.7),g=ease((t-.073)/.204),j=ease((u-.278)/.444);
-      const right=ease((t-.355)/.315),back=ease((u-.336)/.328);
-      const pos=phone ? .5 : .725-.45*right+.45*back;
+      // Let the tray drop while the selected sheet turns to face the reader.
+      const f=ease((t-.08)/.63),g=ease((t-.078)/.385),j=ease((u-.19)/.62);
+      const pos=phone ? .5 : .72;
       const size=Math.min((phone?W*.97:W*.55)/720,H*.912/660);
-      const width=Math.min(W*(phone ? .9 : .429),H*(phone?1.02:.715));
+      const width=Math.min(W*(phone ? .9 : .421),H*(phone?1.02:.715));
       const height=width*274/364;
-      const close=ease((t-.61)/.19);
-      const show=ease((t-.672)/.10);
+      const close=ease((t-.56)/.17);
+      const show=ease((t-.599)/.079);
       for(const [k,v] of Object.entries({x:(pos*100)+'%',offset:(pos-.5)*W+'px',w:width+'px',h:height+'px',stage:H+'px',
-        cover:1-ease((t-.535)/.14)}))set(root,k,v);
-      // Put source and result side by side at the passing point.
+        cover:1-ease((t-.532)/.087)}))set(root,k,v);
+      // Keep both sheets large enough to follow the same value between them.
       const arc=Math.sin(Math.PI*j);
-      const shift=phone ? 0 : width*.327*arc;
-      const rise=phone ? height*.317*arc : height*.034*arc;
-      const scale=1-(phone ? .47 : .418)*arc;
+      const fit=Math.min(.91,H*.424/height);
+      const shift=phone?0:width*.092*arc;
+      const rise=(height*fit+H*.045)*.5*arc;
+      const scale=1-(1-fit)*arc;
       for(let i=1;i<art.length;i++){
         const s=i===1 ? -1 : 1;
         const top=j<.5 ? i===1 : i===2;
         const plate=art[i];
         set(plate,'index',top?2:1);
         const k=scale*(top?1:1-.08*(1-arc))*(364*size/width*(1-close)+close);
-        set(plate,'move','translate3d('+s*shift+'px,'+s*rise+'px,0) rotate('+(s*arc*(phone?2.3:4))+'deg) scale('+k+')');
+        set(plate,'move','translate3d('+s*shift+'px,'+s*rise+'px,0) rotate('+(s*arc*(phone?1:1.75))+'deg) scale('+k+')');
         set(plate,'appear',show*(top?1:ease((arc-.1)/.4)));
         plate.toggleAttribute('data-td-focus',show>.999&&top&&arc<.04);
       }
       set(desk,'unit',size);
       if(phone)words.forEach((w,i)=>set(w,'clip',Math.max(0,rect.bottom-bounds[i].top)+'px'));
-      const turn=ease((t-.26)/.435);
+      const turn=ease((t-.14)/.454);
       rig.style.transform='translate3d('+((1-turn)*4)+'px,'+(-24*(1-turn))+'px,0) rotateX('+(-25*(1-turn))+'deg) rotateY('+(-29*(1-turn))+'deg)';
       rest.style.transform='translate3d('+(-65*g)+'px,'+890*g+'px,'+(-450*g)+'px) rotateX('+(-12*g)+'deg)';
       rest.style.display=g>.999?'none':'';
@@ -302,29 +304,28 @@ function drawer(){
 }
 
 // The generated example uses invented records. The template contains no copy or data.
-const empty='<h2><!-- Point --></h2><p><!-- One short passage --></p>';
 const key='data-taste-chapter="drawer"';
 const group=rows=>'<div '+key+'>\n'+rows.map(([art,copy])=>
   '  <section>\n    <div class="tc-copy">'+copy+'</div>\n    <div class="tc-art"'+art+'</div>\n  </section>').join('\n')+'\n</div>\n';
 
 export function drawerFiles(){
   const blank=group([
-    [' data-title=""><ol><li></li><li data-current></li><li></li></ol>',empty],
-    ['><article><h3></h3><p></p></article>',empty],
-    ['><pre></pre>',empty]
+    [' data-title=""><ol><li></li><li data-current></li><li></li></ol>','<h2><!-- Actual question --></h2>'],
+    ['><article><h3></h3><p></p></article>','<p><!-- What depends on the excerpt? --></p>'],
+    ['><pre></pre>','<p><!-- Answer in context --></p>']
   ]);
   const study=group([
     [' data-title="Fold"><ol>'+['Delivery','Returns','Sizing','Care','Refunds','Repairs','Gift cards','Tracking','Exchanges','Local pickup','Payments','Warranty']
       .map((label,i)=>'<li'+(i===1?' data-current':'')+'>'+label+'</li>').join('')+'</ol>',
-      '<h2>Which page has the answer?</h2><p>Fold sells coats online. A customer wants to send one back. The support app finds the returns page in the shop’s help centre.</p>'],
+      '<h2>Can I still return my coat?</h2><p>A customer asks on 6 June. They ordered on 3 May and the coat arrived on 9 May.</p>'],
     ['><article><h3>How long do I have to return a coat?</h3><p>Send it back within <mark>30 days of delivery</mark>. Print the label in your account.</p></article>',
-      '<h2>Check the wording</h2><p>The 30 days start when the parcel arrives. A customer could lose a week if the app counted from the order date.</p>'],
-    ['><pre>{\n  "days": 30,\n  "from": "delivery",\n  "source": "/help/returns"\n}</pre>',
-      '<h2>Keep the source link</h2><p>Now the app can work out the date and show customers where to get their label.</p>']
+      '<p>Counting from the order date would give the customer six fewer days.</p>'],
+    ['><pre>{\n  "delivered": "9 May",\n  "due": "8 June",\n  "source": "/help/returns"\n}</pre>',
+      '<p>Yes. You can send your coat back until 8 June. You’ll find the return label in your account.</p>']
   ]);
   return {
     'chapter-template.html':'<!-- Link chapter.css and defer chapter.js once. Use two or three steps.\n'+
-      '  Give the first .tc-art a short data-title and 3–32 real titles in the list. Mark one li with data-current.\n'+
+      '  Give the first .tc-art a short data-title and 3–32 real titles. Mark one li with data-current.\n'+
       '  Use the next article for the matching excerpt. Put a short result in the optional pre. Keep controls in .tc-copy.\n'+
       '  On a choice update data-current, article and result together. Use textContent. Set the first four colors in chapter.css.\n'+
       '  Keep the outer group full width. Set --tc-top for a fixed header. Send taste:detach to the group before removal. -->\n'+blank,
