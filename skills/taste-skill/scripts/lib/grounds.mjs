@@ -2,22 +2,24 @@
 // complete pairs. Otherwise the author supplies one color from the subject.
 // Keep both sides legible even with black, white or a missing pigment.
 import './help.mjs';
+import { roles } from './paint-roles.mjs';
 
 // Signed percentages mix ink with white (+) or black (-). A fraction
 // requests a stronger hue at a fixed lightness instead. Its sign still
 // determines text color. Zero is plain white.
 const paths={
-  paper:['Leave white around the work. Pull one colored detail out at full scale.',0,14],
-  shadow:['Keep a deep shadow across pages. Let light come from the subject.',-17,-30],
-  wash:['Carry one visible tint out of the work. Lose the edge as the scale changes.',31,0],
-  field:['Open and close in one strong color. Keep the reading surface quiet.',.78,0],
-  edge:['Carry the edge of a picture or letter across the join. Let the next surface go quiet.',15,35],
-  reverse:['Start with colored type on white. Enlarge that ink shape into the closing surface.',0,-.44]
+  paper:['Surround the work with white. Enlarge one colored detail.',0,14],
+  shadow:['Let each project bring its own light to one deep shadow.',-17,-30],
+  wash:['Let a tint from the work fade into the reading surface.',28,6],
+  field:['Flood one scene with color. Keep the reading surface quiet.',.78,0],
+  edge:['Extend one picture across the join. End its tint with it.',19,0],
+  reverse:['Expand a colored word on white into the closing surface.',0,-.44]
 };
 
 export function ground({paint, palette, artSet, notes, summary=''},kind){
   if(typeof paint!=='string'||!Object.hasOwn(paths,paint)||artSet||notes||kind==='dashboard')return;
-  if(/\b(?:existing (?:brand|identity|palette)|brand (?:colou?rs?|guide\w*|palette)|monochrom\w*|branding|dark mode|light mode|corporate design|markenfarbe\w*|farbschema|hausfarbe\w*|bestehende\w* (?:marke|design|farben))\b/i.test(summary))return;
+  if(/#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|\b(?:existing (?:brand|identity)|brand guide\w*|(?:brand|our|existing|keep|original) colou?rs?|colou?r scheme|palette|monochrom\w*|branding|dark mode|light mode|corporate design|(?:marken|haus)farbe\w*|farb(?:schema|palette)|bestehende\w* (?:marke|design|farben))\b/i.test(summary))return;
+  if(/\b(?:black|white|navy|blue|red|green|schwarz|weiß|weiss|blau|rot|grün)(?: (?:and|on|und|auf|&) |[-/]w(?:hite|eiss|eiß))/i.test(summary))return;
   const [hint,base,turn]=paths[paint];
   const source='var(--ts-dye, #777)';
   const vivid=[base,turn].some(n=>n%1);
@@ -33,8 +35,8 @@ export function ground({paint, palette, artSet, notes, summary=''},kind){
   const block=(k,bg,fg)=>'  :where([data-ts-ground'+k+']) { background-color: '+bg+'; color: '+fg+'; }';
   const plain=n=>n<0?'black':'white';
   const css=[
-    '/* Optional. Put data-ts-ground on body.'+(opening?' From the lead image.':' Set --ts-dye to one opaque sRGB color from the work.'),
-    '   Use data-ts-ground="turn" at a change of scale. Check type, controls and overlays. */',
+    '/* Optional. Put data-ts-ground on the scene.'+(opening?' From the lead.':' Set --ts-dye to one opaque sRGB color from the work.'),
+    '   Try data-ts-ground="turn" on the next surface. Check type and controls. */',
     '@media screen and (forced-colors:none) {',
     '  :where([data-ts-ground] a:any-link) { color: inherit; }',
     ...(opening?[]:[block('',plain(base),ink(base)),block('="turn"',plain(turn),ink(turn)),
@@ -42,5 +44,5 @@ export function ground({paint, palette, artSet, notes, summary=''},kind){
     block('',paper,text),block('="turn"',next,other),
     ...(opening?[]:['}']),'}'
   ].join('\n');
-  return {hint:'If colors are open, '+hint[0].toLowerCase()+hint.slice(1)+(opening?'':' Set --ts-dye from the work.')+' See data-ts-ground in body.css.',css};
+  return {hint:(opening?roles[paint]:'If free to choose, set --ts-dye from the work. '+hint)+' See data-ts-ground in body.css.',css};
 }
