@@ -454,10 +454,10 @@
     "shape": "island",
     "nav": "inset",
     "motion": "dock",
-    "hint": "Personal line with a small example",
-    "opening": "Set a sentence just off center at reading size. Enlarge the name slightly.",
-    "turn": "Open the sample in place into a demo. Resume the prose below.",
-    "phone": "Follow prose with the sample in one column."
+    "hint": "Personal introduction with a sample",
+    "opening": "Set one clear line in the maker’s voice. Hang the sample below it.",
+    "turn": "Open the sample into the work.",
+    "phone": "Keep the work close to the title."
   },
   {
     "id": "specimen",

@@ -142,12 +142,12 @@ async function render(source, view, ink, fit, fold, stack) {
     await Promise.all(images);
   }
   const selector='.'+root.className+' > .title';
-  let edge, large, small, wide, map;
+  let edge, phone, large, small, wide, map;
   for (const rule of base.sheet.cssRules) {
     if (rule.selectorText===selector && rule.style.fontSize) large=rule;
     // Fit the two base grids. Ignore a second drawing or a compact tool
     // layout with its own heading size on short landscape screens.
-    const bp=/^(not all and )?\(max-width:\s*(\d+)px\)$/.exec(rule.conditionText);
+    const bp=/^(not all and )?\(?\(max-width:\s*(\d+)px\)(?: or |$)/.exec(rule.conditionText);
     if(!bp)continue;
     const rules=Array.from(rule.cssRules);
     if(bp[1])wide=rules.find(item=>item.selectorText===selector);
@@ -156,6 +156,7 @@ async function render(source, view, ink, fit, fold, stack) {
       if(!grid?.style.gridTemplateAreas)continue;
       map=grid.style;
       edge=Number(bp[2]);
+      phone=rule.conditionText;
       small=rules.find(item=>item.selectorText===selector&&item.style.fontSize);
     }
   }
@@ -204,7 +205,7 @@ async function render(source, view, ink, fit, fold, stack) {
     return {width,...report,around};
   }
   const stop = desk ? 18 : 20;
-  const screen = narrow => narrow ? '(max-width: '+edge+'px)' : 'not all and (max-width: '+edge+'px)';
+  const screen = narrow => narrow ? phone : 'not all and '+phone;
   function solve(narrow, data) {
     const original = narrow && small || large;
     const size = original.style.fontSize;

@@ -337,7 +337,7 @@ async function browser() {
       assert.doesNotMatch(start.cue,/ Check .+ at \d+(?:, \d+)*px\./);
       assert.doesNotMatch(read('opening.html'),/<script|<style/);
       assert.match(read('opening.html'),/lang="de"/);
-      await measure(tab,read,[...widths,...more]);
+      await measure(tab,read,[...widths,...more,[768,1024],[1024,1366]]);
     }
     const pick=picks.find(p=>p.id==='portrait');
     await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));

@@ -51,6 +51,7 @@ function catalogue() {
       const size=checkMap(id,plan);
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
+      assert.equal(css.includes('--ts-opening'), !desk, id);
       if(id==='library'){
         assert.match(fragment,/class="action"><!-- Link to collection/);
         assert.match(fragment,/class="work"><!-- Featured work/);
@@ -205,6 +206,8 @@ function inspect() {
     const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
     if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
     if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    if(!node.hasAttribute('data-desk')&&root.offsetHeight<innerHeight-1)
+      fail('unintended next section',innerHeight-root.offsetHeight);
     for(const photo of root.querySelectorAll('img')){
       const {clientWidth:w,clientHeight:h}=photo;
       const fit=getComputedStyle(photo).objectFit;
@@ -549,6 +552,38 @@ async function withPhoto(tab) {
   console.log('ok - opposite picture edges, portrait and doorway crops and the full-frame option');
 }
 
+// A two-line header with unknown height still shares the first screen.
+// Check the actual boundary, not just the presence of a viewport unit.
+async function firstScreen(tab) {
+  const {css,fragment}=frame('script');
+  for(const [width,height] of [[1440,900],[390,844]]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const result=await tab.evaluate(({css,fragment})=>{
+      document.head.replaceChildren();
+      document.body.style='margin:0; font:16px/1.35 Arial,sans-serif';
+      document.body.innerHTML='<style>'+css+'</style><div data-ts-start><header>Home</header>'+fragment+'</div><main>Programme</main>';
+      scrollTo(0,0);
+      const get=s=>document.querySelector(s), title=get('h1'), lead=get('.context');
+      get('.menu').remove();
+      title.textContent='Exhibition';
+      lead.textContent='Prints from home.';
+      get('.action').innerHTML='<button>View prints</button>';
+      const main=get('main'),work=get('.work'),header=get('header');
+      const result=[];
+      for(const size of [57,118]){
+        header.style.height=size+'px';
+        result.push(Math.round(main.getBoundingClientRect().top));
+      }
+      result.push(parseFloat(getComputedStyle(title).fontSize)>2*parseFloat(getComputedStyle(lead).fontSize));
+      work.style.height='135svh';
+      const bottom=main.getBoundingClientRect().top;
+      result.push(bottom>innerHeight*1.35 && bottom>=work.getBoundingClientRect().bottom);
+      return result;
+    },{css,fragment});
+    assert.deepEqual(result,[height,height,true,true],width+'px external header, type and content growth');
+  }
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -601,6 +636,8 @@ async function browserChecks() {
     await turnViews(tab);
     await shortViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
+    await firstScreen(tab);
+    console.log('ok - opening shares the first screen with an external header and grows with its content');
   } finally { await b.close(); }
 }
 

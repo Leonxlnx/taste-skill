@@ -16,7 +16,7 @@ import { deskFrames, deskSpace, deskParts, deskBase, tableFocus } from './frame-
 
 const siteParts = {
   T:['title','h1','Name the offer'],
-  C:['context','p','Optional paragraph by the title'],
+  C:['context','p','Only if needed. One fact the title and work leave out.'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
   N:['menu','nav','Direct links. Link menu.css and defer menu.js. Home first with rel=home. Wire data-ts-keep as the last link.'],
@@ -86,21 +86,30 @@ export function frame(id, position, type, button, layout) {
     inline(k,rules)].filter(Boolean).join(' ')));
   const extra = map => Object.entries(map).filter(([k])=>k!=='page'&&k.length>1).map(([k,v])=>block(target(k),v));
   const phone = [
-    block(root,[grid(narrow,parts),'min-block-size: auto;',inline('page',small)].filter(Boolean).join('\n  ')),
+    block(root,[grid(narrow,parts),desk?'min-block-size: auto;':'',inline('page',small)].filter(Boolean).join('\n  ')),
     ...keys.map(k=>[k,[
       wide[1].includes(k)!==narrow[1].includes(k)?layer(k,narrow):'',
       k==='T'&&!desk?head(level[1],true):k==='A'&&!desk?'box-sizing: border-box; min-inline-size: auto; max-inline-size: 100%;'+(small.A?.includes('justify-self: start')?' text-align: start;':''):'',inline(k,small)
     ].filter(Boolean).join(' ')]).filter(([,v])=>v).map(([k,v])=>block(target(k),v)),
     ...extra(small)
   ];
-  const phoneWidth = '(max-width: '+(design.breakpoint || 760)+'px)';
   const portrait='(max-width: 1024px) and (max-aspect-ratio: 4/5)';
+  const narrowWidth='(max-width: '+(design.breakpoint || 760)+'px)';
+  // Some grids distribute their spare height around several small items.
+  // On a tall tablet give the lead the same priority it has on a phone.
+  const phoneWidth=design.portrait?'('+narrowWidth+' or ('+portrait+'))':narrowWidth;
   const view=(hide,show)=>target('W')+':has(> svg[data-ts-'+show+']) > svg[data-ts-'+hide+']';
   const css = [
     '/* '+cue+' */',
+    // An external header can wrap to any height. Share the opening with
+    // it in normal flow instead of guessing its height or clipping the lead.
+    ...(desk?[]:[
+      '/* Separate header? Wrap it and this section in one div with data-ts-start. */',
+      block('[data-ts-start]','display: grid; grid-template-rows: auto 1fr; min-block-size: 100svh; --ts-opening: auto;')
+    ]),
     block(root,['box-sizing: border-box; display: grid; isolation: isolate;',
       ...(desk ? deskSpace : ['--space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);',
-      'min-block-size: min(96svh, 78vw); padding: var(--space); gap: clamp(.85rem, 1.65vw, 2rem); align-items: center;']),
+      'min-block-size: var(--ts-opening, 100svh); padding: var(--space); gap: clamp(.85rem, 1.65vw, 2rem); align-items: center;']),
       grid(wide,parts),inline('page',rules)].filter(Boolean).join('\n  ')),
     block(root+' > *','margin: 0; min-inline-size: 0;'),
     ...(desk?[block(root+' :where(label, button, input, select, textarea)','min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box;')]:[]),
@@ -113,7 +122,7 @@ export function frame(id, position, type, button, layout) {
     '@media '+phoneWidth+' {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
     ...(short?[
       '@media (min-width: 480px) and '+phoneWidth+' and (min-aspect-ratio: 3/2) {\n'+
-      [block(root,grid(short,parts)+'\n  --space: .85rem; gap: .625rem; min-block-size: 94svh;'),
+      [block(root,grid(short,parts)+'\n  --space: .85rem; gap: .625rem;'),
         block('section'+target('T'),'font-size: clamp(1.25rem,3.8vw,2rem); min-inline-size: auto; overflow-wrap: break-word;'),
         block(target('C'),'font-size: 1rem;'),
         block(target('W :is(img,svg,video)'),'max-block-size: '+(design.shortArt||46)+'svh;')
@@ -122,8 +131,7 @@ export function frame(id, position, type, button, layout) {
     ...(tall?[
       '@media not all and '+portrait+' {\n  '+view('tall','wide')+' { display: none; }\n}',
       '@media '+portrait+' {\n  '+view('wide','tall')+' { display: none; }\n  '+
-      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}',
-      '@media (min-width: 761px) and '+portrait+' {\n  '+root+':has(> .work > svg[data-ts-tall]):has(> .work > svg[data-ts-wide]) { min-block-size: min(94svh,118vw); }\n}'
+      view('tall','wide')+' { inline-size: 100%; block-size: min('+tall+'svh,155vw); max-block-size: none; object-fit: contain; }\n}'
     ]:[]),
     ...(type?typeCSS(root,parts,type,block):[]),
     block(root+' [hidden]:not([hidden="until-found"])','display: none;'),''
