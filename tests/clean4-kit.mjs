@@ -104,6 +104,28 @@ try {
   assert.notEqual(await rgb(close), await rgb('#d9ccb7'), 'a .footer--statement with a dealt ground painted the sand slab');
   ok('a .footer--statement with a dealt data-ground is no sand slab: ' + close);
 
+
+  // A decorative backing can inherit ink intended for a different ground.
+  // Actual type is inside the caption, but the fixed bar only sees the parent.
+  const behind = async (bg, color) => {
+    await ev(`(() => {
+      const s = document.getElementById('pasta');
+      s.style.background = '${bg}';
+      s.style.color = '${color}';
+      window.dispatchEvent(new Event('resize'));
+    })()`);
+    await sleep(450);
+    const bar = await navState();
+    assert.equal(await rgb(bar.bg), await rgb(bg));
+    return rgb(bar.color);
+  };
+  await at(await ev(`document.getElementById('pasta').offsetTop + 200`));
+  assert.equal(await behind('#1b2530', '#16202a'), await rgb('#f4f1ea'));
+  assert.equal(await behind('#f1eee7', '#fff'), await rgb('#1d1b17'));
+  assert.equal(await behind('#1b2530', '#ffe4ad'), await rgb('#ffe4ad'));
+  assert.equal(await behind('#1b2530', 'rgb(255 255 255 / .15)'), await rgb('#f4f1ea'));
+  ok('the bar keeps readable section ink and falls back to the palette on a picture backing');
+
   await open('duo.html');
   const duo = await ev(`(() => { const h = document.querySelector('.hero h1'), f = document.querySelector('#work figure'); return { ink: getComputedStyle(h).color, rad: parseFloat(getComputedStyle(f).borderTopLeftRadius), made: document.querySelector('.hero').dataset.heroGround, nav: getComputedStyle(document.querySelector('.nav__link')).color }; })()`);
   assert.equal(await rgb(duo.ink), await rgb('#1d1b17'), 'the duotone hero keeps the palette\'s ink: ' + JSON.stringify(duo));
