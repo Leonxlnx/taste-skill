@@ -155,13 +155,9 @@
 /* @tt-end */
 
 /* @tt line-mask */
-/* a section heading set line by line through a mask the first time it scrolls into view (type.js splits the lines,
-   then gives the heading back as plain text). Never the hero on load: masked lines rising on load are the most
-   repeated entrance of our test pages */
-.tt-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.tt-line__in { display: block; translate: 0 106%; transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-.tt-lines.is-in .tt-line__in { translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .tt-line__in { translate: none; transition: none; } }
+/* A short title where the story turns. The optional script reveals its
+   actual line breaks. The text is readable by default and stays in flow. */
+.tt-lines { text-wrap: balance; }
 /* @tt-end */
 
 /* @tt draw-mark */

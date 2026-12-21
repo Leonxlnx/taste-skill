@@ -64,6 +64,12 @@ Cut (index.json `cut` says why): a word that swaps, a marquee of words, an outli
 rendering every block in two faces at 1440 and 390: a photograph inside letters (reads as a texture), a highlighter
 band (reads as a text selection), small caps (Google's served faces carry no `smcp`).
 
+For a performance or editorial turn, put `.tt-lines` on one short heading below the fold. Use
+`node scripts/type.mjs make line-mask` for the CSS and defer `assets/type/type.js`. Let the browser wrap the
+title. A slightly sloped edge follows the reading direction across each line. Keep links, prices and instructions
+still. Test a narrow window before scrolling, then change the copy while the title appears. It must remain
+readable with the original spacing and emphasis. Reduced motion keeps the whole title visible.
+
 ## Craft a type designer checks
 
 - No small caps from Google Fonts: the served files carry no `smcp`, and synthesis shrinks capitals (a fault a type
