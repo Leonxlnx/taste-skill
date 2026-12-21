@@ -114,7 +114,7 @@ const paths={
     'Show the effort of one route.',
     ['123456','341256','134256'], '34',
     'open|Trip|Name destination, activity and guide.',
-    'wide|Destination|Show a recognisable landmark.',
+    'wide|Destination|Show a local landmark. With clear sky, try skyline.mjs to pass the name behind a ridge.',
     'rows|Options|Align duration, effort and price by route.',
     'spread|Day out|Trace one day from departure to return.',
     'detail|Terrain|Show the hardest part. With local heights try relief.mjs area.json for 2–4 places. Replace competing sticky scenes.',

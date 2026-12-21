@@ -66,6 +66,8 @@ With `lineup.mjs --screens`, the tool also reads the matching `desktop.jpg`, `ph
 
 `relief.mjs` reads a local JSON file up to 12 MiB. It accepts a height grid or reads up to four adjacent SRTM tiles by name in the same directory. The generated view includes terrain data and stop positions. Even without labels a location can be recognizable. Use only locations you can publish.
 
+`skyline.mjs` measures the edge of one named JPEG, PNG, WebP or AVIF (12 MiB, 50 MP) on a blank offline browser tab. `--exact` takes points alone and skips the browser. The new `.taste-skill/skyline*` folder contains CSS and JavaScript with your chosen name and the outline. It contains no photo bytes, paths or photo metadata.
+
 `gallery.mjs` reads one local caption JSON file up to 32 KiB and 2 to 12 explicitly named JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. It uses a blank offline browser tab to decode stills, measure color and re-encode WebP files. A new folder under `.taste-skill/` contains local HTML, CSS, JavaScript, licensed fonts, the supplied text and copies of the pictures. Keep that folder private. Image paths are supplied on the command line and stay out of the caption file and output.
 
 `poster.mjs` runs a blank offline browser to measure the title and either a local still, a bundled drawing or a drawing JSON file in the same format as `mascot.mjs`. It writes a new folder under `.taste-skill/poster/`. The editor and web files include the title, alt text and re-encoded image or drawing. Edited copies stay in the tab until you download the local ZIP. Share only material you can distribute. Keep sensitive words out of shell history.

@@ -62,6 +62,7 @@ try {
     ['scripts/lib/timed-work.mjs', 2800],
     ['scripts/intervals.mjs', 3650],
     ['scripts/mount.mjs', 2150],
+    ['scripts/skyline.mjs', 3060],
     ['assets/intervals/plot.css', 2370],
     ['assets/intervals/play.js', 2140],
     ['assets/intervals/case.css', 4400],
@@ -699,9 +700,13 @@ try {
   assert.equal(story.steps, 4);
   assert.match(fs.readFileSync(path.join(root,story.folder,'index.html'),'utf8'), /Storyboard/);
   assert.match(fs.readFileSync(path.join(root,story.folder,'transition.js'),'utf8'), /gsap\.to/);
+  const ridgeDir=run(fn('skyline'),'cape','--exact','0,41','54,28','100,34').trim();
+  const ridgeFile=ext=>fs.readFileSync(path.join(root,ridgeDir,'skyline.'+ext),'utf8');
+  assert.match(ridgeFile('css'),/data-sky="cape"[^\n]*position:sticky/);
+  assert(ridgeFile('js').includes('[[0,41],[54,28],[100,34]]'));
   const projection = ['hall', '800x500', '360x540', '92,41,231,69,223,399,98,422'];
   assert.equal(run(fn('mount'), ...projection), run(path.join(repo,'skills/taste-skill/scripts/mount.mjs'), ...projection));
-  for (const cli of ['look', 'direct', 'style', 'button', 'glyph', 'cast', 'sign', 'rates', 'intervals', 'mount', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
+  for (const cli of ['look', 'direct', 'style', 'button', 'glyph', 'cast', 'sign', 'rates', 'intervals', 'mount', 'skyline', 'layout', 'aperture', 'gradient', 'paint', 'story', 'mascot', 'poster']) {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
