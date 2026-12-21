@@ -163,6 +163,20 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (el.matches(':disabled,[aria-disabled="true"]')) continue;
       const r = rect(el), x = r.x + r.width / 2, y = r.y + r.height / 2;
       const inside = r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= height;
+      // The document can fit while a wide URL in a clipped toolbar pushes
+      // an icon button right out of reach. Allow scroll rails and carousels.
+      if ((r.left < -3 || r.right > innerWidth + 3) && Math.min(r.width, r.height) >= 18 &&
+          el.tabIndex >= 0 && css(el).pointerEvents !== 'none' && el.checkVisibility({ opacityProperty: true }) &&
+          !el.closest('[aria-roledescription]') && !outsideList(el, x, y)) {
+        for (let p = el.parentElement; p; p = p.parentElement) {
+          const b = rect(p);
+          if (b.right > 24 && b.left < innerWidth - 24 && (x < b.left || x > b.right) &&
+              /hidden|clip/.test(css(p).overflowX)) {
+            review('off-edge', el, 'Control clipped at the edge. Let long text shrink and keep controls in view.');
+            break;
+          }
+        }
+      }
       const cross = (w, h, expected) => [-1, 1].every(d =>
         hit(el, x + d * w, y) === expected && hit(el, x, y + d * h) === expected);
       if (inside && Math.min(r.width, r.height) >= 14 && css(el).pointerEvents !== 'none' &&

@@ -1005,7 +1005,7 @@ try {
         const expression = '(' + inspectPage.toString() + ')({width:390})';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        return reply.result.value.findings.filter(f => ['covered','touch','tracking','keyboard'].includes(f.code)).map(f => [f.code, f.where]);
+        return reply.result.value.findings.filter(f => ['covered','off-edge','touch','tracking','keyboard'].includes(f.code)).map(f => [f.code, f.where]);
       };
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
@@ -1018,6 +1018,17 @@ try {
       assert.deepEqual(await targets(list(gap + target, 'overflow:hidden'), cover), [['covered', '#hit']]);
       assert.deepEqual(await targets(list(target + gap), cover), [['covered', '#hit']]);
       assert.deepEqual(await targets(list(rail(210)), cover), []);
+      const arrow=rail(400).replace('<span>Menu</span>','<svg aria-hidden="true" width="12" height="12"></svg>');
+      // A zero-overflow page can still hide an entire button. A real scroll
+      // container makes it reachable. The control can leave on either side.
+      for (const cut of ['overflow:hidden','overflow:clip']) {
+        assert.deepEqual(await targets(list(arrow,cut)),[['off-edge','#hit']]);
+        assert.deepEqual(await targets(list(arrow,cut+';direction:rtl')),[['off-edge','#hit']]);
+        for (const attr of ['inert','aria-hidden="true"','aria-roledescription="carousel"'])
+          assert.deepEqual(await targets('<div '+attr+'>'+list(arrow,cut)+'</div>'),[]);
+        assert.deepEqual(await targets(list(list(arrow),cut)),[]);
+      }
+      assert.deepEqual(await targets(list(arrow)),[]);
       assert.deepEqual(await targets(list(rail(210), 'margin-left:205px;direction:rtl'), cover), []);
       assert.deepEqual(await targets(list(rail(-155) + gap, 'margin-left:190px'), cover), [['covered', '#hit']]);
       const above = target.replace('id="hit"', 'id="hit" style="transform:translateY(-125px)"');
