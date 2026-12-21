@@ -733,6 +733,31 @@ try {
         assert.deepEqual(await divisions(oilOpening.replace('96','100')+'<main>'+text+'</main>'),[]);
       console.log('ok - opening strips and stranded headings, long repeated rules outside work areas');
 
+      // A single large piece under an isolated title and a distant text block
+      // is worth a look. Keep genuine columns and captions free of this hint.
+      const headlineArt = async (target, width = 1440) => {
+        await readOpening('<main><div style="height:100vh"></div>' + target + '</main>', { width });
+        const reply = await call('Runtime.evaluate', {expression:'(' + checkBalance.toString() + ')()',returnByValue:true});
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'split-intros');
+      };
+      const distant = '<section style="width:100%;margin:0;padding:0;display:grid;grid-template-columns:20% 28% 32% 20%">' +
+        '<h2 style="margin:0;grid-column:2;min-height:84px">Field notes</h2>' +
+        '<p style="margin:0;grid-column:3;min-height:90px">Private description of a long crossing at sea and the people making it.</p>' +
+        '<svg style="grid-column:2/-1;width:100%;height:380px"></svg></section>';
+      const hint = await headlineArt(distant);
+      assert.equal(hint.length,1);
+      assert.equal(hint[0].level,'review');
+      assert(!JSON.stringify(hint).includes('Private'));
+      for(const quiet of [
+        distant.replace('width:100%;height:380px','width:48%;height:380px'),
+        distant.replace(/Private [^<]+/,'16 January'),
+        distant.replace('grid-column:3','grid-column:2;grid-row:2'),
+        distant.replace('height:380px','display:none'),
+        distant.replace('<p ','<p hidden ')
+      ])assert.deepEqual(await headlineArt(quiet),[]);
+      assert.deepEqual(await headlineArt(distant,700),[]);
+
       // A three-quarter detail and a landscape view can still sit beside
       // identical text columns. A gallery or a spread in between breaks the run.
       const photoRow = (w, height, reverse = false) =>
