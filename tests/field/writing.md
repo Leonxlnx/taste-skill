@@ -160,3 +160,12 @@ Try in fresh sessions with the writing guide alone. Ask for the actual words in 
 Read the titles next to the screening time. Does one look like an action? Does anyone think a message was sent just by opening a draft? Does the reader know how to use the map? At 2,501 g, was the second extra unit charged? Does the copied text still identify the demo? At either later weight, do a previous error and manual-copy fallback stay out of view?
 
 Two independent drafts of longer versions of these tasks agreed on the prices and ignored the stale error. One grouped the title, director and running time into a sentence. The other put the ticket price earlier and explained exactly when seats were reserved. Check both qualities. In a separate cinema trial two earlier writers placed *Nach acht* alongside 18.00 with only a separator. Two later drafts distinguished the title with quotation marks. These observations need repeating across writers and layouts.
+
+## Repeated entries and evidence
+
+Run with fresh writers. Show them the brief below and one writing guide per run. Retain the first drafts before checking them.
+
+* A Freiburg cinema has two halls. On 18 February, *Nächster Halt* at 18:20 is sold out. Its trailer is still online. *Geh nicht!* at 20:40 includes a recorded interview. Both play in the large hall with level access. *Viertel nach neun* starts at 19:10 in the small hall, up twelve steps. Standard tickets cost €9. Under 18s pay €6. The pages are `/tickets/halt`, `/tickets/geh` and `/tickets/viertel`. Write the German listings and links.
+* A museum has three doors. Passengers see them only in the last four metres before the bus stops. A design studio tested nine sizes of a single letter above the entrance. The museum is considering a 160 cm version. Photographs taken at noon and dusk show a temporary plywood mock-up. No visitor survey was done. Write the English project page and two image descriptions.
+
+Read the programme at a glance. Which screening can you buy at 19:10? Is an unavailable screening still useful? Can someone compare times without reading the same sentence three times? Read the project separately. What explains the letter, whose approval is pending, and what is in the photographs? A gap in research rules out a claim about visitor outcomes. Does publishing the gap serve the reader?
