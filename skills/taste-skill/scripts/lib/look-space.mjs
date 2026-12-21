@@ -24,21 +24,36 @@ export function checkSpace(kind){
     const layers=views.flatMap(e=>[null,'::before','::after'].map(p=>getComputedStyle(e,p).backgroundImage)).join(' ');
     if(kind==='software'&&layers.includes('radial-gradient(')&&(layers.includes('url(')||layers.split('gradient(').length>2))
       note('product-layers',rect(hero),'Try the product without the backdrop. Give its active change the strongest contrast.');
-    for(const nav of all(hero,'nav,[role=navigation]',3)){
-      const links=all(nav,'a,button').map(rect),n=rect(nav);
-      if(links.length<3||n.top>h*.15||n.width<w*.8||n.height>82)continue;
-      const used=Math.max(...links.map(r=>r.right))-Math.min(...links.map(r=>r.left));
-      if(used<n.width*.58&&links.every(r=>r.right<n.right-n.width*.42)&&
-        !all(nav,'img,svg,input,select,[role=button]').some(e=>rect(e).left>n.left+n.width*.6))
-        note('menu-balance',n,'Try the main destination at the free edge. Keep related links together.');
-    }
+  }
+  // The navigation often lives outside the hero.
+  for(const nav of all(document,'nav,[role=navigation]',3)){
+    const links=all(nav,'a,button').map(rect),n=rect(nav);
+    if(n.top<0||n.top>h*.15||n.width<w*.8||n.height>82||nav.closest(skip))continue;
+    if(links.length>=3&&links.every(r=>r.right<n.right-n.width*.42)&&
+      !all(nav,'img,svg,input,select,[role=button]').some(e=>rect(e).left>n.left+n.width*.6))
+      note('menu-balance',n,'Try the main destination at the free edge. Keep related links together.');
   }
   const art='img,video,canvas,svg,iframe,[role=img]';
   if(kind==='portfolio'||kind==='place'){
     const large=e=>rect(e).width>w*.28&&rect(e).height>h*.24;
-    const drawings=all(document,'svg',200).filter(e=>large(e)&&!e.closest(skip)&&!e.querySelector('image')&&e.childElementCount>2);
-    if(new Set(drawings.map(e=>e.closest(scope))).size>=3&&!all(document,'img,video,canvas').some(large))
-      note('drawn-scenes',rect(drawings[0]),'For physical work, compare a real photograph with these drawings. Keep diagrams that explain a decision. See material.mjs.');
+    const drawings=new Set(),photos=new Map();
+    for(const e of all(document,'img,svg,video,canvas',240).filter(large)){
+      const part=e.closest(scope+',main > div,header');
+      if(!part||e.closest(skip))continue;
+      const src=e.currentSrc||e.src;
+      if(e.matches('svg')&&!e.querySelector('image')){
+        if(e.childElementCount>2)drawings.add(part);
+      }else if(/\.svg([?#]|$)|^data:image\/svg/i.test(src))drawings.add(part);
+      else{
+        const parts=photos.get(src)||new Set();
+        photos.set(src,parts.add(part));
+        if(src&&e.matches('img')&&parts.size===3)
+          note('photo-reuse',rect(e),'Same photo in three sections. Show a new detail, angle or result.');
+      }
+    }
+    if(drawings.size>=3&&!photos.size&&!all(document,'header,section,figure,main > div').some(e=>
+      large(e)&&getComputedStyle(e).backgroundImage.includes('url(')))
+      note('drawn-scenes',rect([...drawings][0]),'For physical work try a real photo. Keep diagrams that explain a decision. See material.mjs.');
   }
   for(const area of all(document,scope)){
     const outer=rect(area),width=outer.width;

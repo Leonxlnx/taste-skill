@@ -811,6 +811,8 @@ try {
         const entry='<header style="height:780px">'+menu+'<h1>Private studio</h1></header>';
         assert.deepEqual(await spacing(entry),['menu-balance']);
         assert.deepEqual(await spacing(entry.replace('display:flex','display:flex;justify-content:space-between')),[]);
+        assert.deepEqual(await spacing(menu+'<main><section><h1>Private studio</h1></section></main>'),['menu-balance']);
+        assert.deepEqual(await spacing(menu.replace('</nav>','<input style="margin-left:auto"></nav>')),[]);
         const layers='<header style="height:760px;background:radial-gradient(black,transparent),linear-gradient(red,blue)"><h1>Private</h1></header>';
         assert.deepEqual(await spacing(layers,'software'),['product-layers']);
         assert.deepEqual(await spacing(layers,'portfolio'),[]);
@@ -818,6 +820,16 @@ try {
         assert.deepEqual(await spacing(mark),[]);
         assert.deepEqual(await spacing(mark.repeat(3)),['drawn-scenes']);
         assert.deepEqual(await spacing(mark.repeat(3),'software'),[]);
+        const external='<div><img width="690" height="420" alt="Private" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3C/svg%3E"></div>';
+        const photo=external.replace(/src="[^"]+"/,'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="');
+        const page=markup=>'<main>'+markup+'</main>';
+        assert.deepEqual(await spacing(page(external.repeat(2)+mark)),['drawn-scenes']);
+        assert.deepEqual(await spacing(page(external.repeat(3)+photo)),[]);
+        assert.deepEqual(await spacing(page(external.repeat(3)+'<header style="height:600px;background:url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==)"></header>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(3))),['photo-reuse']);
+        assert.deepEqual(await spacing(page('<section>'+photo.repeat(3)+'</section>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(2)+'<footer>'+photo+'</footer>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(3)),'product'),[]);
         console.log('ok - opening crop, grouped links, stranded headings, margin balance and table width');
       }
 
