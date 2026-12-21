@@ -133,6 +133,40 @@ async function check(browser,layout,folder){
   assert.equal(await ev(()=>document.querySelector('.ts-album').dataset.show),layout==='index'?'index':'cover');
   if(layout==='index')await click('.ts-toggle');
   await expect(0);
+  // Hold a real image before handoff. A second choice or a refusal must
+  // leave the previous cover, name and full-size viewer in agreement.
+  await ev(async()=>{
+    const img=document.querySelectorAll('.ts-list a img')[1];
+    await img.decode();
+    Object.defineProperty(img,'complete',{value:false,configurable:true});
+    img.decode=()=>new Promise((resolve,reject)=>{img.release=resolve;img.fail=reject;});
+  });
+  const nextPhoto='.ts-cover [data-step="1"]';
+  await click(nextPhoto);
+  await expect(0);
+  await click('.ts-cover [data-step="-1"]');
+  await ev(()=>document.querySelectorAll('.ts-list a img')[1].release());
+  await paint();
+  await expect(0);
+  await click(nextPhoto);
+  await ev(()=>document.querySelectorAll('.ts-list a img')[1].fail());
+  await paint();
+  await expect(0);
+  assert(await ev(()=>document.querySelector('.ts-actions [role=status]')?.offsetWidth>0));
+  await click('.ts-cover [data-step="-1"]');
+  await click(nextPhoto);
+  await expect(0);
+  await ev(()=>{
+    const img=document.querySelectorAll('.ts-list a img')[1];
+    delete img.complete;
+    delete img.decode;
+    img.release();
+  });
+  await paint();
+  await expect(1);
+  assert(await ev(()=>!document.querySelector('.ts-actions [role=status]')));
+  await click('.ts-cover [data-step="-1"]');
+  await expect(0);
   if(layout==='through'){
     const mask=async at=>{
       await ev(p=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*p),at);
@@ -209,7 +243,17 @@ async function check(browser,layout,folder){
     assert(await ev(()=>!document.querySelector('.ts-mask')));
   }
   await ev(()=>document.querySelector('.ts-open').focus());
-  await key('ArrowLeft');await expect(2);
+  await key('ArrowLeft');
+  // The third source may still be lazy. The control must actually start
+  // loading it, then replace the name and the picture together.
+  assert(await ev(async()=>{
+    const third=document.querySelectorAll('.ts-list a img')[2];
+    if(!third.complete&&third.loading==='lazy')return false;
+    await third.decode();
+    return true;
+  }));
+  await paint();
+  await expect(2);
   await key('Home');await expect(0);
   if(layout==='through'){
     assert(await ev(()=>[...document.querySelectorAll('.ts-pane')].every(pane=>
