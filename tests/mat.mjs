@@ -1,6 +1,8 @@
 // Static geometry in CI. Check the same example in a browser with node tests/mat.mjs.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { hang } from '../skills/taste-skill/assets/mat/fit.mjs';
 import { startChrome,openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 
@@ -13,6 +15,16 @@ const wall=[200,150], center=[100,56];
 const a={paper:[30,40],pixels:[2400,3600],margin:2,rail:1};
 const b={...a,paper:[50,70],pixels:[600,400],rail:0};
 const view=hang({wall,center,items:[a]});
+const file=fileURLToPath(new URL('../skills/taste-skill/assets/mat/fit.mjs',import.meta.url));
+const run=(mode,input='')=>spawnSync(process.execPath,[file,mode],{input,encoding:'utf8',windowsHide:true,timeout:10000});
+assert.match(run('--help').stdout,/node fit\.mjs --example/);
+assert.deepEqual(JSON.parse(run('--example').stdout),view);
+assert.deepEqual(JSON.parse(run('-','\uFEFF'+JSON.stringify({wall,center,items:[a]})).stdout),view);
+for(const [mode,data] of [['-','{'],['-','{}'],['--output','']]){
+  const failed=run(mode,data);
+  assert.equal(failed.status,1);
+  assert.equal(failed.stdout,'');
+}
 const item=view.works[0];
 assert.deepEqual([item.outer,item.image,item.border,item.center],[[32,42],[24,36],[3,2],center]);
 const group=hang({wall,items:[a,b,a],gap:7});

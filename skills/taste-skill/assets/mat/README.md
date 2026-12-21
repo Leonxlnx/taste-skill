@@ -2,7 +2,7 @@
 
 Use a measured, front-facing wall or a plain field of known size. Keep it fixed while the buyer tries a different format. For an angled photograph use the perspective tool `scripts/mount.mjs` instead. For unknown dimensions, offer the work on paper and omit claims about the room.
 
-Calculate at build time or import the same pure function in the site. No browser script is needed for a static preview.
+Run `node fit.mjs --example` in this folder. Pipe a JSON layout with `wall` and `items` into `node fit.mjs -` or import `hang` from a Node build script in the kit. Generate a layout for each option. Send the results to the page. A static preview only needs HTML and CSS.
 
 ```js
 import {hang} from './fit.mjs';

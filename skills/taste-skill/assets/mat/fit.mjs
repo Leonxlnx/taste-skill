@@ -1,5 +1,11 @@
-// All lengths share one unit. Only the image aspect ratio uses pixels.
-// Precompute on the server or at build time. No DOM or runtime required.
+// Calculate a print layout in Node. Use one unit and the actual image ratios.
+// node fit.mjs --example    print a sample with dimensions and styles
+// node fit.mjs -            read one JSON layout from standard input
+// See README.md for the markup. No browser scripts needed.
+import '../../scripts/lib/help.mjs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 function length(value,name,zero=false){
   if(typeof value!=='number'||!Number.isFinite(value)||(value===0?!zero:value<1e-6)||value>1e7)
     throw new RangeError('Check '+name+'.');
@@ -46,4 +52,18 @@ export function hang({wall,center,items,gap=0}){
     left+=ow+gap;
   }
   return {width,height,works,css:'--th-span:'+w+' / '+h};
+}
+if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url)))){
+  try{
+    const [option,...more]=process.argv.slice(2);
+    if(more.length||!['-','--example'].includes(option))throw Error('Use --example or - to read JSON from standard input.');
+    const input=option==='-'?JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,'')):{
+      wall:[200,150],center:[100,56],
+      items:[{paper:[30,40],pixels:[2400,3600],margin:2,rail:1}]
+    };
+    console.log(JSON.stringify(hang(input),null,2));
+  }catch(e){
+    console.error(e instanceof RangeError?e.message:'Check the layout. Use --help for the available options.');
+    process.exitCode=1;
+  }
 }
