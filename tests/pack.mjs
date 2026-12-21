@@ -4,11 +4,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { inflateRawSync, crc32 } from 'node:zlib';
+import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
+import { smallerText } from '../tools/pack-text.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 const repo = fileURLToPath(new URL('../', import.meta.url));
+// Exercise the alternative encoder even when zlib would win. Include no
+// back-references, the longest match and a reference exactly 32 KiB away.
+const bytes256=Buffer.from(Array.from({length:256},(_,i)=>i));
+for(const raw of [bytes256,Buffer.alloc(4097,0x41),Buffer.concat([bytes256,Buffer.alloc(32768-256,0xff),bytes256])]){
+  const trial=smallerText(raw,Buffer.alloc(raw.length*2));
+  assert.deepEqual(inflateRawSync(trial),raw);
+  const stream=deflateRawSync(raw,{level:9}),best=smallerText(raw,stream);
+  assert(best.length<=stream.length);
+  assert.deepEqual(inflateRawSync(best),raw);
+}
 const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-portable-'));
 const run = (script, ...args) => {
   const r = spawnSync(process.execPath, [script, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: 30000 });

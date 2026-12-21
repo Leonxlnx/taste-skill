@@ -2,7 +2,8 @@
 // Maintainer build. No install or network. Write two standalone skill ZIPs in the current folder's
 // ignored .taste-skill directory. An allowlist keeps private studies and optional kits out.
 import { readFileSync } from 'node:fs';
-import { constants, crc32, createDeflateRaw, deflateRawSync } from 'node:zlib';
+import { crc32, deflateRawSync } from 'node:zlib';
+import { smallerText } from './pack-text.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
@@ -146,42 +147,19 @@ for (const slug of ['anton', 'bricolage-grotesque', 'newsreader', 'tenor-sans', 
 const displayFace = 'assets/poster/anybody/latin.woff2';
 entries.set(displayFace, readFileSync(path.join(root, 'skills/taste-skill', displayFace)));
 
-// Templates, data and executable code often want different code tables.
-// End one DEFLATE block early without dropping the preceding dictionary.
-// Each candidate is still a standard ZIP method 8 stream.
-async function twoBlocks(raw, at) {
-  const stream = createDeflateRaw({ level: 9 });
-  stream.write(raw.subarray(0, at));
-  stream.flush(constants.Z_BLOCK);
-  stream.end(raw.subarray(at));
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  return Buffer.concat(chunks);
-}
-
 // ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
 // Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.
 const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
 const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
-async function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+)$/m)?.[1]) {
+function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+)$/m)?.[1]) {
   if (!name || !/^[a-z0-9-]+$/.test(name) || !/^\d+\.\d+\.\d+$/.test(version)) throw Error('Check the skill name and package version.');
   const local = [], central = [];
   let offset = 0, bytes = 0;
   for (const [file, value] of entries) {
     const raw = Buffer.from(value);
-    // On larger source files a shorter block can preserve a more useful code table.
-    // Keep the smaller lossless stream. Fonts and notices need just one pass.
-    let zipped = deflateRawSync(raw, { level: 9 });
-    if (typeof value === 'string' && raw.length >= 7168) {
-      for (const memLevel of raw.length < 16384 ? [4, 5, 6] : [5, 6]) {
-        const trial = deflateRawSync(raw, { level: 9, memLevel });
-        if (trial.length < zipped.length) zipped = trial;
-      }
-      for (const part of [1, 2, 3, 4, 5]) {
-        const trial = await twoBlocks(raw, Math.floor(raw.length * part / 10));
-        if (trial.length < zipped.length) zipped = trial;
-      }
-    }
+    // Both candidates are ZIP method 8. Keep fonts on zlib's normal path.
+    const stream = deflateRawSync(raw, { level: 9 });
+    const zipped = typeof value === 'string' ? smallerText(raw, stream) : stream;
     const filename = Buffer.from(name + '/' + file);
     const meta = [
       u16(20), u16(0x800), u16(8), u16(0), u16(33), u32(crc32(raw)),
@@ -204,8 +182,8 @@ async function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z
   console.log(file + ' (' + entries.size + ' files, ' + bytes + ' bytes, ' + archive.length + ' compressed)');
 }
 
-await pack(entries);
-await pack(new Map([['SKILL.md', copy], ['LICENSE', entries.get('LICENSE')]]));
+pack(entries);
+pack(new Map([['SKILL.md', copy], ['LICENSE', entries.get('LICENSE')]]));
 
 // Attach two self-contained pages to a release without shipping the repository.
 // Only the two checked-in examples use this path. Preserve literal JS and CSS bytes.
@@ -234,5 +212,5 @@ if (args[0] === '--demos') {
     }
     pages.set(slug + '.html', page);
   }
-  await pack(pages, 'taste-demos');
+  pack(pages, 'taste-demos');
 }
