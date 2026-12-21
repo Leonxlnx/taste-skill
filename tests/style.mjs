@@ -239,7 +239,25 @@ for(const at of ['high-left','high-right','low-left','low-right','mid-left','mid
 }
 for(const from of ['instrument','viewport']){
   const choice=style('software','Show a result',{seed:7,from});
-  assert.deepEqual(choice.picks[0].gradient,{at:'high-center',seed:7});
+  assert(!('gradient' in choice.picks[0]));
+  assert(!printStyles(choice).includes('gradient.mjs'));
+}
+// A developer product may mention a site map, a route and a color.
+// Check independent cold starts, not just the remembered local mix.
+const service='Send a URL and get Markdown from the API. Site map, routes, AI models. Brand color green.';
+for(const media of [undefined,'ui']){
+  const seen=new Set(), shapes=new Set();
+  for(let i=0;i<96;i++){
+    const [p]=style('software',service,{seed:i*239+47,media,from:'auto',story:true}).picks;
+    assert(!['terrain','exploded','model-table','spectrum'].includes(p.id),p.id);
+    assert(!p.gradient&&!p.paint&&p.family!=='character');
+    seen.add(p.id); shapes.add(p.shape);
+  }
+  assert(seen.size>=10&&shapes.size>=6,'Keep alternative software compositions');
+}
+for(const [id,words] of [['terrain','GPS terrain'],['exploded','Robot hardware'],['spectrum','Music with animated gradients'],['model-table','3D city plans']]){
+  assert.equal(style('software',service,{seed:4,media:'ui',from:id}).picks[0].id,id);
+  assert(Array.from({length:64},(_,seed)=>style('software',words,{seed,media:'ui'}).mix).some(m=>m.includes(id)),id);
 }
 for(const choice of [style('dashboard','Choose a cover',{from:'inline',seed:7}),
     style('portfolio',sample,{...photo,from:'horizon',seed:7})]){

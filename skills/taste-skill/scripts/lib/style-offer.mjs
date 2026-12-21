@@ -29,6 +29,14 @@ const timing=/\b(availab|timetable|bookings|calendar|agenda|schedule|dates|event
 // lead with a scale. Look for an amount tied to a unit or decision.
 const amount=/(?:[$€£]|\b(?:eur|usd|gbp))\s*\d|\d\s*(?:[%$€£]|(?:ms|s|h|mins?|[cmk]?m|m[l2]|k?g|lbs?|gb|mb|seats?|plätzen?|euros?|usd|gbp|eur)\b)|\b(costs?|measure|mins?|seconds?|hours?|prices?|fees?|distance|length|weight|speed|hourly|meters?|metres?|maße|preise?|höhe|dauer|gewicht|kosten|strecke|stunden?|minuten?|sekunden?)\b/;
 const paper=/\b(books|booklet|zine|print|paper|pages?|spread|album|edition|fold|leaflet|magazine|buch\b|heft|druck|papier|katalog|seite|falt)/;
+// In a tool brief, a site map is not geography and a pipeline has no
+// physical parts. Let an explicit visual direction outrank this prior.
+const subjectMatter={
+  terrain:/\b(geogr|terrain|hiking|topogr|cartogr|satellite|gps|mapbox|landkarte|gelände|wander)/,
+  spectrum:/\b(gradient|colou?r (grad|mix|pick|edit)|lighting|spectrum|mus(ic|ik)|audio|farbverlauf|licht)/,
+  exploded:/\b(assembly|mechanic|exploded|hardware|robot|3d|cad\b|bauteil|montage|explosion)/,
+  'model-table':/\b(spatial|city|town|3d|urban|stadt|raumplan)/
+};
 const visible={
   balance:s=>joint.test(s),
   portrait:s=>face.test(s),
@@ -73,7 +81,9 @@ export function relevance(pool,facts,task,media){
     const material=r.media&&media?(r.media.includes('none')?2:3):0;
     const native=picture&&r.media?.includes('photo')||media==='ui'&&r.when?.some(w=>['canvas','output','command','first-result','before-after','search'].includes(w));
     const fit=also?.some(key=>r.when?.includes(key));
-    score.set(r,(job?(desk?12:5):fit?4:related?3:0)+material+(native?1:0)+prop);
+    const unlikely=task.kind==='software'&&media!=='model'&&
+      (subjectMatter[r.id]?.test(words)===false||r.family==='character'&&!character);
+    score.set(r,unlikely?-72:(job?(desk?12:5):fit?4:related?3:0)+material+(native?1:0)+prop);
   }
   return {named,score,matches,desk};
 }

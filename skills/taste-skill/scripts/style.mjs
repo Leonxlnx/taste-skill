@@ -320,8 +320,7 @@ const taskId = task => task.kind === 'site' && !task.cues.length ? 'friction' : 
 function assemble(task, row, position) {
   const { id, family, shape, motion, opening, turn, phone } = row;
   const nav = position ? positions[position][1] : row.nav;
-  const light = id === 'spectrum' ? position :
-    task.kind === 'software' && !task.lead && ['instrument','viewport'].includes(id) ? 'high-center' : null;
+  const light = id === 'spectrum' && position;
   return {
     id, family, shape, nav, motion, guide: guide(row),
     ...(position && { position, placement: positions[position][0] }), navigation: menus[nav],
@@ -343,7 +342,7 @@ export function style(kind, facts, options = {}) {
       !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
     throw Error('Check the local picture choices.');
   const input = { media, invent, type, pool, bins, lightForm:options.lightForm,
-    tonal:options.story&&kind!=='dashboard'&&!options.lightForm&&!options.image&&!options.kinetic&&!invent&&options.scene!=='off' };
+    tonal:options.story&&!['dashboard','software'].includes(kind)&&!options.lightForm&&!options.image&&!options.kinetic&&!invent&&options.scene!=='off' };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
   facts = intent(facts);
