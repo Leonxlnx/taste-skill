@@ -10,6 +10,10 @@ import { direct, directions, prepare, printDirection } from '../skills/taste-ski
 const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
 const briefs = [
+  ['portfolio', 'Independent studio designs packaging. Two editions and case studies', 'commission'],
+  ['portfolio', 'Studio für Verpackungsdesign und Etiketten', 'commission'],
+  ['product', 'Mikrofone und Audiointerface. Hörprobe abspielen und Anschlüsse erklären', 'output'],
+  ['place', 'Fahrradreparatur. Termin auswählen', 'repair'],
   ['place', 'Touring bicycle workshop, 30 minute safety check or 90 minute service, choose a time', 'repair'],
   ['site', 'Bike workshop, service and maintenance, choose a time', 'process-led'],
   ['site', 'DIY bicycle workshop, learn to service a bike. Book a place', 'learning'],

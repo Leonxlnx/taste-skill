@@ -6,6 +6,11 @@ import { context, membership, setting } from '../skills/taste-skill/scripts/lib/
 import { route } from '../skills/taste-skill/scripts/lib/story-routes.mjs';
 
 const examples=[
+  ['product','output','Audio interface. Record a sample, then listen.','Object','Audition'],
+  ['product','output','Gebundenes Handbuch für Kopfhörer. Leseprobe und Bestellung.','Edition','Sample'],
+  ['product','output','Printed film magazine, buy a copy, read a preview.','Edition','Sample'],
+  ['place','invitation','Book a handover at a cycle shop','Place','Pickup'],
+  ['place','calendar','Kamera am Dienstag abholen. Adresse und Termine','Place','Pickup'],
   ['product','output','studio headphones, order replacement parts','Object','Replacement'],
   ['product','outline','printed comic, pay what you want','Edition','Amount'],
   ['product','outline','field guide, browse an inside sample','Edition','Sample'],

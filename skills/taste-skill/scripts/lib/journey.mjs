@@ -10,7 +10,7 @@ export function workshop(s){
     !/ (?:bikes?|(?:bi)?cycles?|car|auto|garage|rad|räder|fahrrad\w*|kfz|repairs?|\w*reparatur\w*|uhrenservice) /.test(s))return;
   if(/ (?:diy|hands on workshops?|class(?:es)?|lessons?|courses?|learn to|lernen|\w*kurse?) /.test(s))return 'class';
   if(!/ repairs? /.test(s))
-    return s.match(/ ((?:safety|bicycle|bike|car) checks?|tune ups?|servicing|maintenance|mechanics?|(?:bike|bicycle|car|annual) service|inspektion|wartung|uhrenservice) /)?.[1];
+    return s.match(/ ((?:safety|bicycle|bike|car) checks?|tune ups?|servicing|maintenance|mechanics?|\w+reparatur(?:en)?|(?:bike|bicycle|car|annual) service|inspektion|wartung|uhrenservice) /)?.[1];
 }
 
 export const prepares=/ (?:brew(?:ing)?|grind\w*|steeping|mahlgrad|zubereitung) /;
@@ -23,7 +23,7 @@ export function subject(kind,text){
     const timed=timedSubject(s);
     if(timed)return timed;
     if(/ (apis?|webhooks?|sdk|rest api|schnittstellen?) /.test(s)&&
-      / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|json|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
+      / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|scrap\w*|json|csv|markdown|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
     if(/ (search\w*|look ?up|find\w*|suchen?|durchsuchen|finden) /.test(s)&&
       / (records?|documents?|archives?|articles?|pdfs?|help pages?|knowledge base|manuals?|dokument\w*|artikel\w*|archiv\w*|handbücher) /.test(s))return 'lookup';
     return;
@@ -47,7 +47,7 @@ export function subject(kind,text){
     / (overnight|stay\w*|book\w*|reserve|reservations?|buchen|accommodation|availability|sleep\w*|nights?|nightly|check in|übernacht\w*|nacht|nächte|verfügbarkeit|aufenthalt) /.test(s))return 'room';
   const job=workshop(s);
   if(job==='class')return;
-  if((job||/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repair (?:caf[ée]s?|shops?|workshops?|studios?|services?)|(?:bike|(?:bi)?cycle|watch|car) repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s))&&
+  if((job||/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s))&&
     / (appointments?|book\w*|reserve|visit|slots?|(?:pick|choose|select) (?:a )?time|time selector|consultation|zeitfenster|termin\w*|buchen|reservieren) /.test(s))return 'slot';
   if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
 }
@@ -154,7 +154,7 @@ const paths={
   ],
   exchange:[
     'Show who uses one result and what it costs.',
-    ['132456','213456','513246'], '13',
+    ['132456','213456','241356'], '13',
     'open|Result|Name the job and user. Link to the trial.',
     'pair|Example|Locate one field in the source. Keep code in the trial.',
     'work|Trial|Run a labeled sample. Allow edits and retries.',
@@ -170,6 +170,10 @@ export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
   if(!key)return;
   const path=arrange(key,paths[key],seed,drawn);
+  if(key==='exchange'&&!/ (?:costs?|pricing|prices?|plans?|tiers?|credits?|subscriptions?|kosten\w*|preise?|tarife?|guthaben) /.test(storyWords(summary))){
+    path.turn='Follow the result to the next task.';
+    path.steps.find(p=>p.label==='Usage').proof='Show what the sample covers and where it stops.';
+  }
   if(key!=='taste')return path;
   // A label alone cannot establish provenance.
   const s=storyWords(summary);
@@ -203,7 +207,7 @@ export function arrange(key,lines,seed,drawn){
     if(i)steps[i].bond=pairs.startsWith(pair)?2:1;
   }
   if(key==='exchange')steps.at(-1).proof=[
-    'Place the action by the chosen total.',
+    'Let people keep the result with its source.',
     'Offer the chosen format. Let the control name it.',
     'Take the selection into the next task.'
   ][orders.indexOf(order)];

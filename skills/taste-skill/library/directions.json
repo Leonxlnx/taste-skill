@@ -30,7 +30,7 @@
     },
     {
       "id": "output",
-      "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "drucker", "kamera", "kopfhörer"],
+      "cues": ["camera", "pencil", "audio", "instrument", "speaker", "headphones", "microphone", "lens", "film", "printer", "synthesizer", "recorder", "mixer", "drucker", "kamera", "kopfhörer", "audiointerface", "mischpult", "mikrofon", "mikrofone"],
       "join": "Show output by its control.",
       "idea": "Try one setting on a real sample.",
       "test": "Compare on one input. Never fake evidence."
@@ -175,8 +175,8 @@
   "portfolio": [
     {
       "id": "commission",
-      "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity"],
-      "makers": ["art director", "graphic designer", "graphic designers", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
+      "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity", "packaging", "verpackungen"],
+      "makers": ["art director", "graphic designer", "graphic designers", "packaging designer", "packaging design", "design packaging", "designs packaging", "verpackungsdesign", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
       "join": "Follow a detail into use.",
       "idea": "Trace one choice from brief to final use.",
       "test": "Name roles. Can a client request similar work?"
@@ -256,7 +256,7 @@
     },
     {
       "id": "process",
-      "cues": ["draft", "drafts", "sketch", "sketches", "process", "research", "concept", "iterations", "prototype", "case study", "collaboration", "prozess", "entwurf"],
+      "cues": ["draft", "drafts", "sketch", "sketches", "process", "research", "concept", "iterations", "prototype", "case study", "case studies", "collaboration", "prozess", "entwurf"],
       "join": "Match one detail.",
       "idea": "Show a finished detail. Reveal its earlier state in place.",
       "test": "Is the reason for the edit clear?"

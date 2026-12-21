@@ -14,23 +14,31 @@ export function membership(s,seed,drawn){
       'open|Pass|Name the pass and price.',
       'wide|Programme|Pick a visit the pass covers.',
       'detail|Entry|Follow one entry.',
-      'rows|Guests|Who can come at what cost?',
-      'spread|Plan|Fit a visit to opening times.',
-      'detail|Limits|Locate a real restriction.',
-      'rows|Terms|Keep start, expiry and renewal together.',
-      'work|Holder|Name the holder. Account for gifts.',
+      'rows|Guests|Show guest fees and limits.',
+      'spread|Plan|Check a day against opening hours.',
+      'detail|Limits|Show an exclusion.',
+      'rows|Terms|Group start, expiry and renewal.',
+      'work|Holder|Distinguish buyer and holder.',
       'finish|Join|Review term and full cost.'
     ],seed,drawn);
 }
 
+const pickup=/ (?:hand ?over|pick ?up|collect (?:\w+ ){0,3}orders?|collection (?:time|slot)s?|übergabe|abhol\w*) /;
+
 export function setting(kind,s,draft){
   const has=re=>re.test(s);
+  if(kind==='place'&&has(pickup)&&['Place','Occasion'].includes(draft[0].label)&&
+     !has(/ (?:festival\w*|concerts?|ticket\w*|events?|shows?|exhibition\w*|ausstellung\w*|konzert\w*) /)){
+    const visit=route(kind,'local');
+    Object.assign(visit.find(p=>p.label==='Timing'),{part:'work',label:'Pickup',proof:'Distinguish pickup slots from opening hours. Verify bookings.'});
+    return visit;
+  }
   if(kind==='product'){
     if(draft[0].label==='Edition'&&has(/ (?:headphones?|speakers?|earbuds?|kopfhörer|lautsprecher|instruments?|appliances?|kameras?|cameras?) /)&&
        !has(/ (?:books?|magazines?|photographs?|manuals?|prints?|guide|buch|bücher|handbuch) /))
       return route(kind,'fit');
-    if(has(/ (?:field guide|comics?|graphic novels?|novels?|cookbooks?|zines?|handbuch|romane?|reiseführer) /)&&
-       has(/ (?:pages?|read|editions?|buy|bindings?|copies|order|pay|sample|kaufen|ausgabe\w*|lesen|bestellen) /))
+    if(has(/ (?:printed manuals?|handbooks?|magazines?|field guide|comics?|graphic novels?|novels?|cookbooks?|zines?|handbuch|romane?|reiseführer) /)&&
+       has(/ (?:pages?|read|editions?|buy|bindings?|copies|order|pay|sample|kaufen|ausgabe\w*|lesen|leseprobe\w*|bestell\w*) /))
       return route(kind,'publication');
   }
   if(kind==='portfolio'&&has(/ (?:trailers?|documentaries|films|radio|podcasts?|sound|instruments?|filme|kurzfilme|hörspiel\w*) /)&&
@@ -53,52 +61,52 @@ export function context(kind,s,steps,add){
   };
   if(kind==='portfolio'){
     if(has(/ (?:trailers?|clips?|reels?|podcasts?|interviews?|radio|sound|listen|hear|hören|hörspiel\w*) /))
-      show('Structure/First project/Choice','wide','Excerpt','Play from this line or still on request.');
+      show('Structure/First project/Choice','wide','Excerpt','Play from this moment on request.');
     else if(has(/ (?:sketch\w*|drawings?|drafts?|studies|skizzen|entwürfe|proben?|anprobe) /))
-      show('Decision/Choice','pair','Study','Match one mark to the finished detail.');
+      show('Decision/Choice','pair','Study','Match sketch to finished detail.');
     else if(has(/ (?:prior|before|redesign\w*|renovat\w*|restor\w*|vorher|umbau\w*|sanierung\w*) /))
-      show('Decision/Choice','pair','Earlier state','Match viewpoints before and after. Mark proposals.');
+      show('Decision/Choice','pair','Earlier state','Match camera angles. Label proposals.');
   }
   if(kind==='product'){
     if(has(/ (?:spares?|spare parts|replac\w*|repairs?|ersatz\w*|reparatur\w*) /))
-      show('Construction/Material','wide','Replacement','Locate the part. Link compatible options.');
+      show('Construction/Material','wide','Replacement','Point to the part. Link matches.');
     else if(has(/ (?:sample|excerpt|read|browse|preview|lesen|leseprobe\w*) /))
-      show('Inside','work','Sample','Open a page by sight. Keep position.');
+      show('Inside','work','Sample','Open a page. Keep position.');
     else if(has(/ (?:pay what you want|name your price|price of your choice|preis selbst) /))
-      show('Format/Contents','work','Amount','Keep minimum and total by the amount.');
+      show('Format/Contents','work','Amount','Show minimum and total.');
   }
   if(kind==='place'){
     if(has(/ (?:coworking|co working|workspaces?|desks?|meeting rooms?|büros?|arbeitsplätze) /))
-      show('Activity/Timing','work','Space','Match party and time to capacity and rate.');
+      show('Activity/Timing','work','Space','Check capacity and hourly rate.');
     else if(has(/ (?:portfolio|pieces|projects|gallery|referenzen|arbeiten|galerie) /))
-      show('Example','shelf','Work samples','Choose by technique. Credit the maker.');
+      show('Example','shelf','Work samples','Group by technique. Credit makers.');
     else if(has(/ (?:retreats?|courses?|programme|classes|kurse?|programm\w*) /))
-      show('Room/Surroundings','spread','A day','Fit a real activity into a guest’s day.');
+      show('Room/Surroundings','spread','A day','Show one activity in context.');
   }
   if(kind==='site'){
     if(has(/ (?:feedback|comments?|consultation|responses?|beteiligung|kommentar\w*) /))
-      show('Try/Implication/Delivery','work','Feedback','Draft a reply on one detail. Name the recipient.');
+      show('Try/Implication/Delivery','work','Feedback','Address a draft to the recipient.');
     else if(has(/ (?:times?|distances?|durations?|pendel\w*|messwerte|dauer) /))
-      show('Evidence/Proof','pair','Range','Place both extremes on one scale with units.');
+      show('Evidence/Proof','pair','Range','Compare extremes on one scale. Keep units.');
     else if(has(/ (?:casts?|actors?|roles?|crew|team|besetzung|rollen|mitwirkende) /))
-      show('Experience/Proof/Example','shelf','People','Match people to their work. Verify credits.');
+      show('Experience/Proof/Example','shelf','People','Pair each person with verified work.');
     else if(has(/ (?:public|private|offices?|parks?|communal|öffentliche\w*|privat\w*) /)&&has(/ (?:design|landscap\w*|architect\w*|gestaltung\w*|landschaft\w*) /))
       show('Example/Delivery','wide','Site','Follow someone into the space.');
   }
   if(kind==='software'){
     if(has(/ (?:install\w*|cli|terminal|git|shell|command line|kommando\w*) /))
-      show('Trial/Coverage/Evidence','wide','Check','Show the change in place. Keep code in the trial.');
+      show('Trial/Coverage/Evidence','wide','Check','Show the effect. Keep code in the trial.');
     else if(has(/ (?:notes|transcri\w*|meetingnotizen|transkript\w*|protokolle?) /))
-      show('Destination/Coverage/Evidence','pair','Attribution','Open one note at its source. Verify speaker and time.');
+      show('Destination/Coverage/Evidence','pair','Attribution','Check speaker and time at the source.');
     else if(has(/ (?:reduc\w*|smaller|compress\w*|quality|resolution|auflösung|qualität|komprimier\w*) /))
       show('Use/Coverage/Transfer','pair','Fidelity','Compare size and quality at native scale.');
     else if(has(/ (?:histor\w*|daily|past|verlauf|rückblick|täglich\w*) /))
-      show('Use/Evidence/Real input','wide','Period','Locate one result in time. Keep gaps.');
+      show('Use/Evidence/Real input','wide','Period','Plot dates. Keep gaps.');
     else if(has(/ (?:budgets?|budgeting|ausgaben|budgetplan\w*) /))
-      show('Evidence/Coverage','work','Allocation','Shift one amount. Keep total and balance visible.');
+      show('Evidence/Coverage','work','Allocation','Reallocate. Show total and balance.');
     else if(has(/ (?:schedul\w*|availability|reminders?|einladungen?|verfügbarkeit\w*) /))
-      show('Coverage/Evidence/Destination','pair','Invitation','Show both dates, times and zones.');
+      show('Coverage/Evidence/Destination','pair','Invitation','Pair dates, times and zones.');
     else if(has(/ (?:templates?|examples?|vorlagen?|beispiele?) /))
-      show('Coverage/Real input','wide','Starting point','Compare original and edit. Keep changes.');
+      show('Coverage/Real input','wide','Starting point','Compare with original. Keep edits.');
   }
 }

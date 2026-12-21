@@ -17,6 +17,8 @@ import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-seq
 const examples=[
   ['product','Sell a photobook, compare two covers and order copies','edition','cinema'],
   ['site','Bildband, Doppelseiten ansehen und bestellen','edition','horizon'],
+  ['place','Bicycle workshop. Request a repair slot and describe a fault','slot','horizon'],
+  ['place','Fahrradreparatur. Termin auswählen','slot','horizon'],
   ['software','Search through articles and manuals, copy an answer','lookup','instrument'],
   ['software','Dokumente durchsuchen und die Antwort kopieren','lookup','instrument'],
   ["product","Small olive oil maker, four harvests, sizes and checkout","taste","feature"],
@@ -108,7 +110,10 @@ for(const [kind,summary,key,id] of examples){
     // The core path must survive each brief-specific addition in order.
     const base=reading(kind,summary,seed).steps.map(s=>s.label);
     const kept=steps.map(s=>s.label).filter(label=>base.includes(label));
-    if(key==='exchange')assert(base.indexOf('Trial')<base.indexOf('Exception'),base.join('/'));
+    if(key==='exchange'){
+      assert(base.indexOf('Trial')<base.indexOf('Exception'),base.join('/'));
+      assert(base.indexOf('Trial')<base.indexOf('Integration'),base.join('/'));
+    }
     assert.equal(base.length,8);
     assert.deepEqual(kept,base,summary);
     assert(steps.length>=8&&steps.length<=11);
@@ -161,6 +166,16 @@ for(const [kind,id,summary,style,start,end] of [
     assert.equal(new Set(group).size,3);
   }
   assert(count>128&&count<218,style+' matches '+count);
+}
+// A product trial can be self-hosted. Costs require a commercial cue.
+for(const summary of ['Data API turning websites into Markdown','Schnittstelle für JSON und CSV']){
+  for(let seed=0;seed<32;seed++){
+    const without=reading('software',summary,seed);
+    assert.equal(without.key,'exchange');
+    assert.doesNotMatch([without.turn,...without.steps.map(s=>s.proof)].join(' '),/cost|tier|price|total/i);
+    const priced=reading('software',summary+' '+(seed%2?'Preise für zwei Tarife':'price and credits'),seed);
+    assert.match(priced.steps.find(s=>s.label==='Usage').proof,/cost/);
+  }
 }
 const closing=new Set();
 for(let seed=0;seed<100;seed++)closing.add(reading('software','API for developers',seed).steps.at(-1).proof);

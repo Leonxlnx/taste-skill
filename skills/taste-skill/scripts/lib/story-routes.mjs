@@ -4,9 +4,9 @@ import './help.mjs';
 // The visit determines the arc across styles.
 const paths = {
   product: {
-    use: 'consequence cut fit opening environment objection outline',
+    use: 'consequence cut fit opening environment objection outline output',
     finish: 'finish wear pair collection',
-    print: 'publication output'
+    print: 'publication'
   },
   software: {
     edit: 'time-cost before-after canvas history trigger first-result',
@@ -261,8 +261,16 @@ export function route(kind,task) {
   if (!Object.hasOwn(paths,kind)) throw Error('Choose a supported site kind.');
   const key=Object.keys(paths[kind]).find(name=>paths[kind][name].split(' ').includes(task));
   if (!key) throw Error('Choose a task for '+kind+'.');
-  return arcs[key].map(line=>{
+  const steps=arcs[key].map(line=>{
     const [part,label,proof]=line.split('|');
     return {part,label,proof};
   });
+  if(kind==='product'&&task==='output'){
+    steps[1].proof='Show the result at real scale. Use a genuine sample when supplied.';
+    steps[2].proof='Follow one input through the controls. Show what changes.';
+    steps[3].proof='Look closely at the part doing the work.';
+    steps[4].proof='Check compatibility. Keep required accessories beside the connections.';
+    steps[5].proof='Show where it fits in a real setup.';
+  }
+  return steps;
 }
