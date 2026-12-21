@@ -210,6 +210,26 @@ try {
   await evaluate('document.querySelector("input").focus()');
   await key('ArrowRight', 'ArrowRight', 39);
   assert.equal(await evaluate('document.querySelector("input").value'), '51');
+  assert.equal(await evaluate('document.querySelector("input").getAttribute("aria-valuetext")'), '51% monochrome');
+  const box = await evaluate(`(() => {
+    const stage = document.querySelector('.tonal-stack');
+    stage.scrollIntoView({ block: 'center' });
+    const {x,y,width,height} = stage.getBoundingClientRect();
+    return { x, y, width, height, images: stage.querySelectorAll('img').length };
+  })()`);
+  assert.equal(box.images, 1, 'a tonal proof uses one photograph');
+  const pointer = (type, x, y) => send('Input.dispatchMouseEvent', {
+    type, x: box.x + box.width * x, y: box.y + box.height * y,
+    button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1,
+  });
+  await pointer('mousePressed', .25, .6);
+  await pointer('mouseMoved', .25, .25);
+  await pointer('mouseReleased', .25, .25);
+  assert.equal(await evaluate('document.querySelector("input").value'), '51', 'vertical movement keeps the proof');
+  await pointer('mousePressed', .25, .6);
+  await pointer('mouseMoved', .72, .6);
+  await pointer('mouseReleased', .72, .6);
+  assert.equal(await evaluate('document.querySelector("input").value'), '72', 'horizontal movement compares the proof');
   await open('price-toggle');
   await evaluate('document.querySelector("input").focus()');
   await key(' ', 'Space', 32);

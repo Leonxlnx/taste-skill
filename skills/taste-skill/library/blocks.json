@@ -12771,13 +12771,15 @@
   {
    "id": "part:compare",
    "type": "part",
-   "does": "Compare a proofing or editing section: two registered images at the same scale.",
+   "does": "Compare a proofing or editing section: one image to compare colour with monochrome, or two aligned views.",
    "keywords": [
     "compare",
     "proofing",
     "editing",
-    "registered",
-    "image"
+    "image",
+    "monochrome",
+    "aligned",
+    "view"
    ],
    "where": "assets/motion/parts/compare/",
    "fits": [
