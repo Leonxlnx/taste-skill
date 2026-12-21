@@ -14,6 +14,7 @@
   Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
+  --deny-copy with --task simulates a blocked clipboard. Check the fallback after a change.
   --at 320 also checks the final state with larger text outside motion capture.
   --also detail.html checks another page at 320px with larger text. Up to five
   paths relative to the first HTML file. Separate storage. No automatic clicks.
@@ -58,12 +59,13 @@ function options() {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
     edges: { type: 'boolean' }, quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
     at: { type: 'string' }, cover: { type: 'string' }, motion: { type: 'string' },
-    also: { type: 'string', multiple: true },
+    also: { type: 'string', multiple: true }, 'deny-copy': { type: 'boolean' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
   } });
   if (values.name !== undefined && !/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(values.name))
     throw Error('--name takes a short folder name with letters, digits, - or _.');
   if (values.full) values.strip = true;
+  if (values['deny-copy'] && !values.task) throw Error('Use --deny-copy with --task.');
   if (values.also && (values.assets !== undefined || /^[a-z][\w+.-]*:\/\//i.test(positionals[0])))
     throw Error('Use --also with local HTML files.');
   if (values.assets !== undefined) {
@@ -243,6 +245,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const visit = { events };
     visits.push(visit);
     if (offline) visit.requests = await localRequests(browser, tab, url);
+    if (options['deny-copy']) await (await import('./lib/look-clipboard.mjs')).denyCopy(call);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
       call('Emulation.setTouchEmulationEnabled', { enabled: mobile }),
@@ -537,6 +540,7 @@ async function run(options) {
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
   if (photos.page) report.page = 'page.jpg';
+  if (options['deny-copy']) report.clipboard = 'simulated denial';
   if (pages) report.pages = pages;
   if (photos.overview) report.overview = 'overview.jpg';
   if (playback.size) report.motionSheet = photos.motion ? 'motion.jpg' : 'story.jpg';

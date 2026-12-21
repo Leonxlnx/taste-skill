@@ -54,12 +54,41 @@ try {
     assert.match(result.stderr, /local HTML file/);
   }
   const plan = ['--task', file];
+  const missing = await test(['index.html','--deny-copy'],2);
+  assert.match(missing.stderr,/with --task/);
+  const live = await test(['http://127.0.0.1:5532','--deny-copy',...plan],2);
+  assert.match(live.stderr,/local HTML file/);
   const tooMany = await test(['index.html', ...plan, ...plan, ...plan, ...plan], 2);
   assert.match(tooMany.stderr, /at most three/);
   const later = await test(['index.html', ...plan, '--task', 'bad.txt'], 2);
   assert.match(later.stderr, /JSON file/);
   console.log('ok - bounded tasks and checkpoints, offline files only, validate the full batch before launch');
   if (!process.argv.includes('--no-browser')) {
+    // Never call a native clipboard in this test, even if the setup is missing.
+    // The branch under test must be present in a fresh document after reopen.
+    fs.writeFileSync(path.join(root,'copy.html'), [
+      '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>Pick a day</title><style>body{font:18px Arial}button{padding:10px;font:inherit}</style>',
+      '<h1>Visit</h1><button id="copy">Copy date</button><button id="other">Next day</button>',
+      '<p id="date">April 25</p><p id="help" hidden>Select the date to copy it</p>',
+      '<script>',
+      'const q = s => document.querySelector(s);',
+      'if (!Object.hasOwn(navigator,"clipboard") || !Object.hasOwn(document,"execCommand")) throw Error("No rehearsal");',
+      'q("#copy").onclick = async () => {',
+      '  try { await navigator.clipboard.writeText(q("#date").textContent) }',
+      '  catch (e) { if (e.name==="NotAllowedError" && !document.execCommand("Copy")) q("#help").hidden=false }',
+      '};',
+      'q("#other").onclick = () => { q("#date").textContent="April 26"; q("#help").hidden=true };',
+      '</script>'
+    ].join('\n'));
+    write([['tap','#copy'],['see','#help','Select the date'],['tap','#other'],
+      ['see','body:has(#help[hidden]) #date','April 26'],['reopen'],['tap','#copy'],['see','#help']]);
+    const denied = await test(['copy.html','--deny-copy','--at','390','--json',...plan],0);
+    const copyReport = JSON.parse(denied.stdout);
+    assert.equal(copyReport.clipboard,'simulated denial');
+    assert.equal(copyReport.views[0].task.completed,7);
+    console.log('ok - rehearse blocked clipboard after a change and in a new tab');
+    write(valid);
     const page = '<!doctype html><html lang="en"><title>Materials</title>' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<style>body{margin:0;padding:20px;font:18px Arial}button,input{padding:10px}#cut{height:2px;overflow:hidden}' +

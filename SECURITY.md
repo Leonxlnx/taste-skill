@@ -38,6 +38,8 @@ Adding `--title` or `--words` opens a blank offline browser tab to measure text.
 
 **Actions and recordings.** Use `--task` and `--motion` only with trusted offline HTML files, sample data and no live actions. Each `--task` reads one local JSON file with up to 24 steps, including up to eight visibility checks. The browser can tap, drag, scroll, type, press keys and reopen the same page in a new tab that shares storage. Up to three tasks run in separate browser contexts. A step can scroll to a link and read its text without opening it. Activation checks reject non-fragment links, password fields and submit buttons outside dialogs. `--motion` records a scroll or one task as WebP.
 
+**Copy feedback.** With `--task`, add `--deny-copy` to simulate a blocked clipboard in the test page. A setup script rejects calls through `navigator.clipboard` and returns false for the document's copy, cut and paste commands. The JSON report marks the simulation. Test only trusted offline pages with public sample text. The simulation does not isolate arbitrary code or cover native keyboard shortcuts.
+
 **Additional pages.** For trusted offline HTML, repeat `--also detail.html` up to five times to check named subpages at 320px with larger text. Supply paths relative to the first file. Each extra page opens in its own browser context. The check never discovers or follows links. Only the main page receives any requested input.
 
 With `--task`, `--motion` or `--also`, the browser bypasses service workers and permits intercepted requests in the target tab only for GET or HEAD on the local server origin or a data URL. These limits **do not sandbox the page**. Custom event handlers can still run code. Keep secrets out of the build, test files and task input.
