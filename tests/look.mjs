@@ -12,6 +12,7 @@ import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { checkBalance } from '../skills/taste-skill/scripts/lib/look-balance.mjs';
 import { checkDivisions } from '../skills/taste-skill/scripts/lib/look-divisions.mjs';
+import { checkSpace } from '../skills/taste-skill/scripts/lib/look-space.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
@@ -745,6 +746,7 @@ try {
       const listing='<main style="min-height:130svh"><h2 style="margin:0">Private films</h2></main>';
       for(const width of [1440,390]){
         assert.deepEqual(await divisions(oilOpening+below,width),['opening-strip']);
+        assert.deepEqual(await divisions(oilOpening.replace('96','81')+below,width),['opening-strip']);
         assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
         const opening=child=>'<section style="min-height:110svh"><h1 style="margin:0">Private guide</h1>'+child+'</section>'+below;
         const action='<button style="position:absolute;top:calc(100svh - 38px);height:44px;width:129px">Private visit</button>';
@@ -758,6 +760,52 @@ try {
           [oilOpening.replace('96','64'),listing],[oilOpening.replace('96','135'),below],[oilOpening,'<footer>Private</footer>']])
           assert.deepEqual(await divisions(a+b,width),[]);
       }
+      {
+        // Keep public critiques local. A centered table, a real second
+        // column and a useful diagram should be left alone.
+        const spacing=async (html,kind='portfolio',width=1440)=>{
+          await readOpening(html,{kind,width});
+          const expression='('+checkSpace.toString()+')('+JSON.stringify(kind)+')';
+          const reply=await call('Runtime.evaluate',{expression,returnByValue:true});
+          assert(!reply.exceptionDetails,reply.exceptionDetails?.exception?.description);
+          const notes=reply.result.value;
+          assert(!JSON.stringify(notes).includes('Private'));
+          assert(notes.every(n=>n.level==='review'&&/^scroll \d+px$/.test(n.where)));
+          return notes.map(n=>n.code);
+        };
+        const plan='<canvas width="820" height="460" style="display:block;width:80%;height:420px;margin-left:20%"></canvas>';
+        const project='<section><h2>Private project</h2>'+plan+'</section>';
+        assert.deepEqual(await spacing(project),['work-offset']);
+        assert.deepEqual(await spacing(project.replace('margin-left:20%','margin:auto')),[]);
+        assert.deepEqual(await spacing(project,'dashboard'),[]);
+        assert.deepEqual(await spacing(project,'portfolio',390),[]);
+        const half='<section style="display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px">'+
+          '<h2 style="margin:0">Private station</h2><canvas width="500" height="400" style="width:100%;height:400px"></canvas>'+
+          '<p style="grid-column:2;height:75px">Private story</p></section>';
+        assert.deepEqual(await spacing(half),['stranded-title']);
+        assert.deepEqual(await spacing(half.replace('grid-column:2','grid-column:1')),[]);
+        assert.deepEqual(await spacing(half.replace('<h2','<button style="grid-row:1;align-self:end">Private</button><h2')),[]);
+        const facts='<section><h2>Private</h2><div><table style="width:64%;height:360px">'+
+          '<tr><td>Private</td><td>2</td><td>3</td></tr>'.repeat(5)+'</table></div></section>';
+        assert.deepEqual(await spacing(facts),['table-span']);
+        assert.deepEqual(await spacing(facts.replace('64%','64%;margin:auto')),[]);
+        assert.deepEqual(await spacing(facts.replace('64%','100%')),[]);
+        const comparison=facts.replace('<div>','<div style="display:flex"><div style="width:36%">Private controls</div>');
+        assert.deepEqual(await spacing(comparison),[]);
+        const menu='<nav style="display:flex"><a href="/">Private</a><a href="/">Other</a><a href="/">Contact</a></nav>';
+        const entry='<header style="height:780px">'+menu+'<h1>Private studio</h1></header>';
+        assert.deepEqual(await spacing(entry),['menu-balance']);
+        assert.deepEqual(await spacing(entry.replace('display:flex','display:flex;justify-content:space-between')),[]);
+        const layers='<header style="height:760px;background:radial-gradient(black,transparent),linear-gradient(red,blue)"><h1>Private</h1></header>';
+        assert.deepEqual(await spacing(layers,'software'),['product-layers']);
+        assert.deepEqual(await spacing(layers,'portfolio'),[]);
+        const mark='<section><svg width="640" height="380"><title>Private</title><path/><path/></svg></section>';
+        assert.deepEqual(await spacing(mark),[]);
+        assert.deepEqual(await spacing(mark.repeat(3)),['drawn-scenes']);
+        assert.deepEqual(await spacing(mark.repeat(3),'software'),[]);
+        console.log('ok - opening crop, grouped links, stranded headings, margin balance and table width');
+      }
+
       // A hallway drawing might say 24px in its own coordinates but
       // resolve to less than eight pixels in the mobile composition.
       const station=(labels,attr='')=>'<svg width="100%" viewBox="0 0 1200 480" '+attr+'><g font-size="24">'+labels+'</g></svg>';

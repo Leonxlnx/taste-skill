@@ -73,6 +73,7 @@ try {
     ['assets/photos/sets.json', 1500],
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],
+    ['scripts/lib/look-space.mjs', 2520],
     ['scripts/lib/look-dock.mjs', 2050],
     ['scripts/lib/look-clipboard.mjs', 700],
     ['scripts/lib/timed-work.mjs', 2800],

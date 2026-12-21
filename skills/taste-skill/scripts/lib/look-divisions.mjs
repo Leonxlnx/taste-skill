@@ -29,7 +29,7 @@ export function checkDivisions(){
       const b=next&&box(next);
       if(b&&!hero.contains(next)&&b.top>=r.bottom-2&&b.top<h-2&&h-b.bottom<Math.min(140,h*.16)){
         note('next-heading',b.top,'Stranded title at the fold. Grow the opening or show the related work.');
-      }else if(gap<=Math.min(112,h*.125)&&r.width>w*.92){
+      }else if(gap<=h*.24&&r.width>w*.92&&(!b||b.bottom>h||b.top>=h-2)){
         // A short hero on continuous paper is fine. Compare actual layers
         // at several points, away from the boundary and any scrollbars.
         const surface=(x,y)=>{

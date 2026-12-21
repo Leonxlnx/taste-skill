@@ -40,6 +40,7 @@ import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
 import { inspectPage, move } from './lib/look-page.mjs';
 import { checkBalance } from './lib/look-balance.mjs';
+import { checkSpace } from './lib/look-space.mjs';
 import { checkDivisions } from './lib/look-divisions.mjs';
 import { checkFinish } from './lib/look-finish.mjs';
 import { checkProse } from './lib/look-prose.mjs';
@@ -279,12 +280,13 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
       opening, full: opening && shots });
     const review = async fn => {
       if (!opening || !shots || options.kind === 'dashboard' || (width < 960 && fn !== checkDivisions)) return;
-      for (const finding of await run(fn)) {
+      for (const finding of await run(fn,options.kind)) {
         view.findings.push(finding);
         view.counts[finding.code] = 1;
       }
     };
     await review(checkBalance);
+    await review(checkSpace);
     await review(checkDivisions);
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
