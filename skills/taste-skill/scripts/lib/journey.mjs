@@ -14,7 +14,13 @@ export function workshop(s){
 }
 
 export const prepares=/ (?:brew(?:ing)?|grind\w*|steeping|mahlgrad|zubereitung) /;
-export const storyWords=text=>' '+text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ')+' ';
+export const storyWords=text=>' '+text.normalize('NFKC').toLowerCase()
+  .replace(/(\d)\s*[€$£]|[€$£]\s*(?=\d)/g,'$1 fee ').replace(/[^\p{L}\d]+/gu,' ')+' ';
+
+// Plans may be drawings, prices may be data. Look for an offer.
+export const billed=s=>
+  / (?:pricing|subscriptions?|tiers?|credits?|fees?|guthaben|(?:team|basis|abo)?tarife?|preis(?:liste|übersicht)|(?:monats|jahres)?abo|\d+ (?:euros?|eur|usd|gbp)) /.test(s)||
+  / (?:(?:free|paid|team|pro|compare|choose|two|three) plans?|(?:include|our) prices?|(?:costs?|prices?|preis|kosten) (?:per|pro|je)) /.test(s);
 
 export function subject(kind,text){
   if(!text||kind==='dashboard'||kind==='portfolio')return;
@@ -69,16 +75,16 @@ const paths={
     'finish|Order|Review edition and total. Allow edits.'
   ],
   lookup:[
-    'Take a question back to its source. Carry the passage and link.',
+    'Carry the answer with its source link.',
     ['123456','312456','451236'], '12',
-    'open|Question|Say who can search what. Let people try a known question.',
+    'open|Question|Name audience and scope. Try one question.',
     'wide|Record|Name the source. Keep any date or version.',
     'detail|Passage|Quote the answer. Link to its source.',
     'work|Query|Edit the question. Separate matches from suggestions.',
-    'pair|Coverage|Show coverage. Check permission to share.',
-    'pair|Missing|Recover from a question without a match.',
+    'pair|Coverage|Check scope and sharing rights.',
+    'pair|Missing|Help with unanswered questions.',
     'rows|Usage|Price one team. Show units and limits.',
-    'finish|Workspace|Start with one source. Account for sample data.'
+    'finish|Workspace|Add one source. Mark samples.'
   ],
   taste:[
     'Follow one ingredient from source to table.',
@@ -86,7 +92,7 @@ const paths={
     'open|Offer|Show the product and unit price. Test headline against label.',
     'wide|Serving|Show texture at serving scale. Skip recipe filler.',
     'pair|Flavour|Show what distinguishes the stated taste.',
-    'spread|Source|Show the documented origin or producer.',
+    'spread|Source|Show verified origin or producer.',
     'detail|Method|Show a verified step. Support flavour claims.',
     'work|Pack|Compare unit prices. Update the selection.',
     'rows|Contents|Explain what arrives. Keep short conditions with the price.',
@@ -97,7 +103,7 @@ const paths={
     ['123456','234516','452316'], '23 45',
     'open|Bill|Venue, location and dates. Link to times.',
     'rows|Times|One schedule. Group by day. Pair each time with title and access.',
-    'wide|Highlight|Give a title the screen. Distinguish this showing.',
+    'wide|Highlight|Give this showing the screen.',
     'detail|Moment|Show a key scene or sound.',
     'spread|Venue|Show the view from the audience.',
     'spread|Access|Show the entrance. Verify step-free routes.',
@@ -105,16 +111,16 @@ const paths={
     'finish|Visit|Keep title, time and location through review and return.'
   ],
   journey:[
-    'Follow one route. Show the effort and reward.',
+    'Show the effort of one route.',
     ['123456','341256','134256'], '34',
-    'open|Trip|Name the destination, activity and who leads it.',
+    'open|Trip|Name destination, activity and guide.',
     'wide|Destination|Show a recognisable landmark.',
     'rows|Options|Align duration, effort and price by route.',
     'spread|Day out|Trace one day from departure to return.',
     'detail|Terrain|Show the hardest part. With local heights try relief.mjs area.json for 2–4 places. Replace competing sticky scenes.',
-    'pair|Preparation|Separate what’s provided from what to bring.',
+    'pair|Preparation|Show what to bring and what’s supplied.',
     'work|Places|Check departure, party and price together.',
-    'finish|Departure|Keep trip, date, meeting point and next step together.'
+    'finish|Departure|Keep trip, date, meeting point and next step.'
   ],
   room:[
     'Go from room to view. Keep dates.',
@@ -161,7 +167,7 @@ const paths={
     'wide|Use|Render the output. Update on input changes.',
     'detail|Exception|Keep a partial result beside its recovery.',
     'spread|Integration|Show the handoff. Keep setup with the trial.',
-    'rows|Usage|Align controls and tiers. Put limits and extras by cost.',
+    'rows|Usage|Price this run. Keep limits with the cost.',
     'finish|Start|Keep the selected result.'
   ]
 };
@@ -170,7 +176,7 @@ export function reading(kind,summary,seed,drawn){
   const key=subject(kind,summary);
   if(!key)return;
   const path=arrange(key,paths[key],seed,drawn);
-  if(key==='exchange'&&!/ (?:costs?|pricing|prices?|plans?|tiers?|credits?|subscriptions?|kosten\w*|preise?|tarife?|guthaben) /.test(storyWords(summary))){
+  if(key==='exchange'&&!billed(storyWords(summary))){
     path.turn='Follow the result to the next task.';
     path.steps.find(p=>p.label==='Usage').proof='Show what the sample covers and where it stops.';
   }

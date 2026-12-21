@@ -177,6 +177,27 @@ for(const summary of ['Data API turning websites into Markdown','Schnittstelle f
     assert.match(priced.steps.find(s=>s.label==='Usage').proof,/cost/);
   }
 }
+// The data may contain the price of something unrelated to the software.
+for(const [summary,paid] of [
+  ['Stock prices through a JSON API. Compare periods.',false],
+  ['Extract measurements from floor plans via an API.',false],
+  ['Search reports and pension plans in the archive.',false],
+  ['Schnittstelle zum Extrahieren von Daten. Keine Preise oder Tarife.',false],
+  ['JSON API. 0.02 EUR per request.',true],
+  ['API for developers. $15 per month.',true],
+  ['Schnittstelle für JSON. 15 € im Monat.',true],
+  ['Search documents. 12,90 Euro im Monat.',true],
+  ['API to extract dimensions from floor plans. Compare plans.',true],
+  ['Search articles in the archive. Monthly subscription.',true]
+]){
+  const usage=plan('software','viewport',{summary,seed:42}).steps.find(s=>s.label==='Usage');
+  assert(usage,summary);
+  assert.equal(/cost|price/i.test(usage.proof),paid,summary);
+}
+for(const summary of ['Plan a trip. Share travel plans.','Create and export lesson plans.']){
+  const steps=plan('software','viewport',{summary,task:'first-result',seed:42}).steps;
+  assert(!steps.some(s=>s.label==='Plan'),summary);
+}
 const closing=new Set();
 for(let seed=0;seed<100;seed++)closing.add(reading('software','API for developers',seed).steps.at(-1).proof);
 assert.equal(closing.size,3);

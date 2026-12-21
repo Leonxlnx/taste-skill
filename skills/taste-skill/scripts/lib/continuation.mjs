@@ -3,6 +3,7 @@
 import './help.mjs';
 import { setting, context } from './contexts.mjs';
 import { route } from './story-routes.mjs';
+import { billed } from './journey.mjs';
 import { hash } from './style-random.mjs';
 
 export function redirect(kind,s,draft){
@@ -31,7 +32,7 @@ export function extend(kind,s,seed,steps,add,views){
     if(at)options.push({at,part,label,proof,rank:hash('follow/'+seed+'/'+label)});
   };
   if(kind==='software'){
-    if(has(/ (?:plans?|pricing|prices?|subscription\w*|(?:team|basis|abo)?tarife?|preise?|kosten) /)&&!known('Usage'))
+    if(billed(s)&&!known('Usage'))
       offer(last,'rows','Plan','Price the actual example. Keep units, allowances and limits together.');
     if(has(/ (?:import\w*|migrat\w*|convert\w*|transfer\w*|umzug|umsteigen|konvertier\w*) /))
       offer('Problem/Source/Scope','pair','Mapping','Follow an original value through the change. Show what stays compatible.');

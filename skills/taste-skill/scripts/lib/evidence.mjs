@@ -4,7 +4,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { timetable } from './art-brief.mjs';
 import { redirect, extend } from './continuation.mjs';
-import { arrange, reading, workshop, storyWords, prepares } from './journey.mjs';
+import { arrange, reading, workshop, billed, storyWords, prepares } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
 
@@ -178,7 +178,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       add('Trial','rows','Delivery','Show attempts and final status for one real event.');
     break;
   case 'lookup':
-    if(!/ (?:pricing|plans?|subscriptions?|tiers?|preise?|tarife?|kosten\w*) /.test(s))
+    if(!billed(s))
       change('Usage','Describe which records the sample covers and when the source was updated.');
     if(/ (?:filters?|filter\w*|dates?|range|zeitraum|jahr\w*) /.test(s))
       add('Query','work','Scope','Narrow results. Make it easy to restore all records.');

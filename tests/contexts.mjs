@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { context, membership, setting } from '../skills/taste-skill/scripts/lib/contexts.mjs';
+import { storyWords } from '../skills/taste-skill/scripts/lib/journey.mjs';
 import { route } from '../skills/taste-skill/scripts/lib/story-routes.mjs';
 
 const examples=[
@@ -62,6 +63,23 @@ for(const summary of ['annual pass to museum exhibitions','jahreskarte für den 
   }
   assert.equal(paths.size,3);
 }
+// A guide can come with the product or be the product itself.
+for(const summary of [
+  'studio speakers with a handbook and a sample recording',
+  'lautsprecher mit handbuch auswählen und bestellen',
+  'decorative pillow with a pattern from a magazine. order',
+  'cards with birds and a field guide included. read about delivery'
+]){
+  for(const task of ['publication','fit','output']){
+    const steps=setting('product',storyWords(summary),route('product',task));
+    assert.equal(steps[0].label,'Object',summary);
+  }
+}
+for(const summary of [
+  'buy a magazine with a field guide included',
+  'a field guide to local birds with two cards. read a page and order'
+])assert.equal(setting('product',storyWords(summary),route('product','output'))[0].label,'Edition');
+
 // A camera book is still a book. A poster for a trailer stays on paper.
 for(const [kind,task,summary] of [
   ['product','publication','printed manual for speakers and headphones'],
