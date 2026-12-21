@@ -177,3 +177,8 @@ Try a software landing page with navigation for a demo, pricing and documentatio
 Read the navigation, headings and controls by themselves. Is the price easy to find? Does a sequence of headings sound like a tutorial for the person building the site? Try to distinguish sample cost, predicted use and actual plan allowance without doing the arithmetic. Can you tell what the retry button affects?
 
 Try the same distinction on a German cinema listing. The last film is called *Ausverkauft*. All three films still have tickets. Two adults at €10 each and a child of 13 at €6 have been selected. The next step opens the seating plan. Check whether a visitor sees the shared availability once and knows which film the €26 covers.
+
+## Reading a label in context
+
+* A gallery shows two prints of a single negative. One print was made in 1958. The other appeared in a book published in 1984. Supply a pair of pictures with the filenames reversed. Write the opening, a caption for each print and the image alternatives. Read the opening alone. Is the exposure dated? Which date belongs to the book? Can a visitor compare something specific in the images without reading the same sentence twice?
+* A German workshop holds four places for a Saturday class. A visitor can choose two for €48 in total. The first step shows the choices for review. Only the next one requests places. Staff reply on Monday. Payment is at the door. The production brief excludes a newsletter, online payment and staff logins. Write from first visit to the last message. Can a reader tell when to pay, whether they have a place and when to expect a reply? Which exclusions actually affect them?
