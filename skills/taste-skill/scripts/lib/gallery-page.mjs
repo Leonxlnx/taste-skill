@@ -1,15 +1,16 @@
 // Build the no-script list first. Each link points at an exported local image.
 // All copy is escaped here. The player reads the same elements with textContent.
 import './help.mjs';
+import { heroicons } from '../glyph.mjs';
 import { fontFiles } from './lettering-files.mjs';
 import { withDisplay } from './lettering.mjs';
 import { through, throughCss } from './gallery-through.mjs';
 import { play } from './gallery-play.mjs';
 
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const icon=d=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>';
-const arrows='<button type="button" aria-label="Previous photo" data-step="-1">'+icon('M15 5l-7 7 7 7')+
-  '</button><button type="button" aria-label="Next photo" data-step="1">'+icon('M9 5l7 7-7 7')+'</button>';
+const {icon,notice}=heroicons(['chevron-left','chevron-right','bars-3','x-mark','arrows-pointing-out']);
+const arrows='<button type="button" aria-label="Previous photo" data-step="-1">'+icon('chevron-left')+
+  '</button><button type="button" aria-label="Next photo" data-step="1">'+icon('chevron-right')+'</button>';
 
 export function gallery(copy,layout,serif){
   const dive=layout==='through';
@@ -27,14 +28,14 @@ export function gallery(copy,layout,serif){
   const fragment=`<section class="ts-album" data-layout="${layout}" style="--sheet:${colors.paper};--type:${colors.ink}">
   <div class="ts-heading">
     <h1 class="ts-title">${title}</h1>
-    <button type="button" class="ts-toggle" hidden>${icon('M2 5h20M2 12h20M2 19h20')}<span>All photos</span></button>
+    <button type="button" class="ts-toggle" hidden>${icon('bars-3')}<span>All photos</span></button>
   </div>
   <div class="ts-cover" hidden>
     <div class="ts-canvas" aria-hidden="true">
       ${letters}${pane}${layout==='corners'?pane:dive?'<div class="ts-crop"><div class="ts-pane"><img alt=""></div></div>':''}
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-open">${icon('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')}<span aria-live="polite"></span></button>
+      <button type="button" class="ts-open">${icon('arrows-pointing-out')}<span aria-live="polite"></span></button>
       <div>${arrows}</div>
     </div>
   </div>
@@ -43,7 +44,7 @@ export function gallery(copy,layout,serif){
     <div class="ts-list">${links.join('\n      ')}</div>
   </div>
   <dialog aria-label="Photo viewer">
-    <button type="button" class="ts-close">Close ${icon('M5 5l14 14m0-14L5 19')}</button>
+    <button type="button" class="ts-close">Close ${icon('x-mark')}</button>
     <img alt="">
     <div class="ts-actions"><div aria-live="polite"><b></b><small></small></div><div>${arrows}</div></div>
   </dialog>
@@ -66,7 +67,9 @@ ${fragment}
     'gallery.js':'('+play.toString()+')('+(dive?through.toString():'')+');\n'};
 }
 
-const css=`/* Keep this section fluid. The photo list also works without the script. */
+const css=`/*!
+${notice}
+*/
 .ts-album {
   --pad: clamp(1rem, 3.2vw, 4rem);
   position: relative; isolation: isolate; container-type: inline-size;

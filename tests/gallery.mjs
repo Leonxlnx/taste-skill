@@ -62,6 +62,9 @@ async function build(layout){
   assert(html.includes('Rose &amp; Reed &lt;work&gt;') && !html.includes(alt));
   assert.equal(html.split('<script').length,2);
   assert.equal(html.split('<a href="work-').length,4);
+  for(const name of ['chevron-left','chevron-right','bars-3','x-mark','arrows-pointing-out'])
+    assert(html.includes('data-glyph="'+name+'"'),name);
+  assert(String(read('gallery.css')).includes('Copyright (c) Tailwind Labs, Inc.'));
   assert(!html.includes('http:')&&!html.includes('https:'));
   assert.doesNotMatch(String(read('gallery.js')),/innerHTML|eval\(|fetch\(|localStorage|https?:/);
   assert(String(read('OFL.txt')).includes('SIL OPEN FONT LICENSE'));
