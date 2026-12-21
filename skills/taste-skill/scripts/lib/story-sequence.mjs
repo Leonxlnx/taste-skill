@@ -4,14 +4,14 @@ import './help.mjs';
 import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
-  offset:['wide','Title above wider view.','.TTTT./.WWWWW','.TTT/WWWW'],
-  sweep:['wide','Bleed to both edges. Inset the fact.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  offset:['wide','Align title and wide view.','TTTTTT/WWWWWW','T/W'],
+  sweep:['wide','Bleed both edges. Inset the fact.','WWWWWW/.CCCC.','WWWWWW/.CCCC.'],
   plate:['wide','Full width result.','WWWWWW','W'],
-  strand:['wide','Extend name past the edge.','WWWWW./...TTT','WWW./TTTT'],
+  strand:['wide','Name below the view.','.WWWW./.TTTT.','W/T'],
   inlay:['edge','Tall detail beside title and result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
   margin:['edge','Align name with lower edge.','TTWWWW','T/W'],
-  diagonal:['edge','Small detail high, broad view below.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
-  match:['edge','Join unequal views.','WWDDD./CCDDD.','WWDD/CCCC'],
+  diagonal:['edge','Pair detail and fact above the view.','DDDCCC/WWWWWW','DDD/CCC/WWW'],
+  match:['edge','Join unequal views.','WWDDDD/CCDDDD','WWDD/CCCC'],
   facing:['pair','Align title with the pair.','TTTT../WWWDDD','TT/WD'],
   hinge:['pair','Compare on one scale.','WWWDDD/..CC..','W/D/C'],
   proof:['pair','State one difference.','TTTTTT/WWWDDD/CCCC..','T/W/D/C'],
@@ -20,22 +20,22 @@ export const patterns = {
   specimen:['detail','One detail at reading size.','.WWWW.','W'],
   footnote:['detail','Align the object and detail at the base.','WWWWDD','WWWW/.DDD'],
   centerfold:['detail','Lead with the finding.','.CCCC./.WWWW.','C/W'],
-  marginNote:['aside','Inset one fact.','WWWW../..CCCC','W/C'],
-  aside:['aside','Small sample beside text.','WW.CCC','CCC/.WW'],
+  marginNote:['aside','Inset one fact.','WWWWWW/.CCCC.','W/C'],
+  aside:['aside','Small sample beside text.','.WWCC.','CCC/.W.'],
   contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
-  voice:['aside','Lead into the work.','CCCC../WWWW..','C/W'],
+  voice:['aside','Lead into the work.','.CCCC./WWWWWW','C/W'],
   surface:['work','Control below result.','.WWWW./.AAAA.','W/A'],
   inspector:['work','Put control by result.','WWWWTT/WWWWAA','T/A/W'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face one view with one passage.','TTWWWW/CCWWWW','T/W/C'],
-  facingPage:['spread','Name the detail beside the work.','WWW.TT/WWW.DD','WWW/.TT/.DD'],
-  step:['spread','Step up to the wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  facingPage:['spread','Name the detail beside the work.','WWWTTT/WWWDDD','W/T/D'],
+  step:['spread','Keep detail and note together.','DDWWWW/CCWWWW','D/W/C'],
   rise:['spread','Join equal frames on the horizon.','WWWDDD','W/D'],
   contents:['rows','Group by day or kind. Separate with space.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Inset together. Align prices or times.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
   reading:['rows','Bring related facts close together.','.LLLL.','L'],
-  entries:['rows','Align the heading with the first entry.','TTTTT./LLLLL.','T/L'],
+  entries:['rows','Group entries with their action.','.LLLL./.AAAA.','L/A'],
   shelf:['shelf','Let a small choice change the whole view.','.LLLL./WWWWWW','L/W'],
   index:['shelf','Fit live choices beside one large view.','WWWWLL','W/L'],
   strip:['shelf','Spread options. Name a difference.','LLLLLL/CCCC..','L/C'],
@@ -108,7 +108,7 @@ export function pageFiles(book,patterns,joined) {
     book.carry?'See carry.html. In carry-template.html mark text and actions with data-carry-keep. Keep a still.':
     book.ink?'Animate the drawing.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
-  if(book.views)words.push(book.views+' views including the opening. Use results or drawings elsewhere.','');
+  if(book.views)words.push(book.views+' views including the opening. Reuse a detail or show results.','');
   if(joined){
     words.push('Use body.html once. '+joined.head,'');
     if(book.seam)words.push(book.light,'');
@@ -183,7 +183,7 @@ export function pageFiles(book,patterns,joined) {
   overflow-wrap: normal;
   hyphens: auto;
   border-collapse: collapse;
-  inline-size: min(100%, 60rem);
+  inline-size: 100%;
   font-variant-numeric: tabular-nums;
 }
 :where(.ts-flow > * > .records > table > * > tr > :is(th,td)) {
@@ -233,10 +233,10 @@ export function pageFiles(book,patterns,joined) {
       styles.push(root+' > .'+cls+photo('work')+photo('other')+' { padding-inline: 0; gap: 0; align-items: end; }');
     }
     // The image spans two tracks. Keep a short title, note or action near its partner.
-    const meet={inspector:'TA',gutter:'TC',return:'CA',lens:'DC',match:'WC',facingPage:'TD'}[step.pattern];
+    const meet={inspector:'TA',gutter:'TC',return:'CA',lens:'DC',match:'WC',facingPage:'TD',step:'DC'}[step.pattern];
     if(meet){
       const on=root+' > .'+cls+' > .';
-      tight.push('  '+on+slots[meet[0]][0]+' { align-self: end; }','  '+on+slots[meet[1]][0]+' { align-self: start; }');
+      tight.push('  '+on+slots[meet[0]][0]+' { margin-block-start: auto; }','  '+on+slots[meet[1]][0]+' { margin-block-end: auto; }');
     }
     const cols=small.split('/')[0].length;
     narrow.push('  '+root+' > .'+cls+' { grid-template-columns: repeat('+cols+', minmax(0, 1fr)); grid-template-areas: '+areas(small)+'; }');

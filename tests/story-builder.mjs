@@ -473,6 +473,27 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       await Promise.all([...document.images].map(img=>img.decode()));
     });
     await fit(section,false);
+    // A project may use its detail slot for a short label. Keep the note
+    // with that label even when the much taller picture sets the row height.
+    const piece=name=>'.piece-'+(Object.keys(patterns).indexOf(name)+2);
+    for(const width of [1440,1024,768]){
+      await section.resize(width);
+      assert.equal(await section.evaluate(([wide,split])=>{
+        const view=document.querySelector(wide+' .work').getBoundingClientRect();
+        if(Math.abs(view.left+view.right-document.documentElement.clientWidth)>2)return 'off-centre plan';
+        const pair=document.querySelector(split),label=pair.querySelector('.other');
+        const original=label.firstElementChild;
+        label.textContent='The station concourse';
+        label.style.alignSelf='start';
+        const t=label.getBoundingClientRect(),c=pair.querySelector('.context').getBoundingClientRect();
+        const work=pair.querySelector('.work').getBoundingClientRect();
+        label.replaceChildren(original);
+        label.style.alignSelf='';
+        if(Math.abs(c.left-t.left)>1||Math.abs(c.top-t.bottom-parseFloat(getComputedStyle(pair).rowGap))>1)return 'stranded label';
+        if(Math.min(work.right,t.right)>Math.max(work.left,t.left))return 'label overlaps picture';
+        return 'ok';
+      },[piece('offset'),piece('step')]),'ok','project and note at '+width);
+    }
     const diptych='.piece-'+(Object.keys(patterns).indexOf('rise')+2);
     for(const width of [1440,390]){
       await section.resize(width);
@@ -518,6 +539,7 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
         for(const table of document.querySelectorAll('.ts-flow .records > table')){
           const box=table.parentElement,head=box.parentElement.querySelector('.heading');
           if(box.scrollWidth>box.clientWidth+1)return 'short table scrolls';
+          if(area(table).width<area(box).width-1)return 'table stops short of its column';
           if(head&&Math.abs(area(head).left-area(table.rows[1].cells[0]).left)>1)return 'detached title';
           for(const row of table.rows){
             if(area(row).height<38||getComputedStyle(row.cells[0]).borderBottomWidth!=='0px')return 'crowded rows';
