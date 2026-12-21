@@ -198,6 +198,36 @@ try {
     await evaluate('document.querySelector("[aria-selected=true]").textContent'),
     'Drivetrain',
   );
+  for (const id of ['logo-row', 'feature-tabs']) {
+    await open(id);
+    await evaluate('document.querySelector(".pause").focus()');
+    await key('Enter', 'Enter', 13);
+    assert(await evaluate('document.querySelector(".part-frame").dataset.running==="false"'), id + ' pauses');
+    await key('Enter', 'Enter', 13);
+    assert(await evaluate('document.querySelector(".part-frame").dataset.running==="true"'),
+      id + ' resumes while its own play button keeps focus');
+  }
+  await open('lightbox');
+  const crops = await evaluate(`(async () => {
+    const link = document.querySelector('.plate-detail a'), thumb = link.querySelector('img');
+    await thumb.decode();
+    thumb.style.cssText = 'object-fit: cover; width: 140px; height: 140px; object-position: 70% 50%';
+    link.focus();
+    link.click();
+    const large = document.querySelector('dialog img'), flight = large.getAnimations()[0];
+    flight.pause();
+    flight.currentTime = 0;
+    const css = getComputedStyle(large), transform = new DOMMatrixReadOnly(css.transform);
+    const start = [transform.a, transform.d, css.clipPath];
+    flight.currentTime = 70;
+    document.querySelector('dialog button').click();
+    return start;
+  })()`);
+  assert.equal(crops[0], crops[1], 'A square detail expands without stretching');
+  assert.match(crops[2], /^inset\(/, 'Only the cropped part starts visible');
+  await sleep(450);
+  assert(await evaluate('!document.querySelector("dialog").open && document.activeElement===document.querySelector(".plate-detail a")'),
+    'Early close reverses the opening and returns focus');
   await open('accordion');
   await evaluate('document.querySelector(".fold button").focus()');
   await key('Enter', 'Enter', 13);
