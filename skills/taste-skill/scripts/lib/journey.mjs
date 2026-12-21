@@ -83,7 +83,7 @@ const paths={
     'work|Query|Edit the question. Separate matches from suggestions.',
     'pair|Coverage|Check scope and sharing rights.',
     'pair|Missing|Help with unanswered questions.',
-    'rows|Usage|Price one team. Show units and limits.',
+    'rows|Usage|Show team cost, units and limits.',
     'finish|Workspace|Add one source. Mark samples.'
   ],
   taste:[
@@ -107,7 +107,7 @@ const paths={
     'detail|Moment|Show a key scene or sound.',
     'spread|Venue|Show the view from the audience.',
     'spread|Access|Show the entrance. Verify step-free routes.',
-    'work|Tickets|Price this showing. Keep edits, fees and total in view.',
+    'work|Tickets|Keep quantities, fees and total together.',
     'finish|Visit|Keep title, time and location through review and return.'
   ],
   journey:[
@@ -167,7 +167,7 @@ const paths={
     'wide|Use|Render the output. Update on input changes.',
     'detail|Exception|Keep a partial result beside its recovery.',
     'spread|Integration|Show the handoff. Keep setup with the trial.',
-    'rows|Usage|Price this run. Keep limits with the cost.',
+    'rows|Usage|Show cost per run, usage and allowance.',
     'finish|Start|Keep the selected result.'
   ]
 };

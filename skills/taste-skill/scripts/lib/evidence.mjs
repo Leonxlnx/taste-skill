@@ -87,7 +87,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
     if(/ (?:hiking|walks?|paths?|trails?|ferry|walking|fähre\w*|wander\w*|wege?) /.test(s))
       add('Outside','wide','Outing','Trace a verified outing from the door.');
     if(/ (?:enquir\w*|inquir\w*|anfrag\w*) /.test(s)){
-      change('Dates','Price the stay from dates, nights and guests. Never imply live availability.');
+      change('Dates','Stay total from dates, nights and guests. No live availability claims.');
       change('Arrival','Review room, dates and total. Edit the request here.');
     }
     break;
@@ -107,7 +107,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       change('Flavour','Put the actual taste difference by the choice.');
       if(find('Recipe')||flip('taste'))add('Method','pair','Value','Compare prices for equal amounts.');
       else add('Flavour','spread','In use','Show one use where the choice matters.');
-      change('Pack','Price the selection together. Keep units.');
+      change('Pack','Show unit prices and a total.');
     }
     if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
       add('Serving','work','Amount','Show total weight or volume. For portions show uses and remainder.');
@@ -162,7 +162,7 @@ export function develop(kind,summary,seed,drawn,draft,views){
       change('Service','Show pickup times, cutoff and selection.','detail');
       change('Plan','Edit the order. Update the total and keep the pickup time.');
       change('Visit','Return to the collection point with the chosen order and time.');
-      add('Kitchen','pair','Pairing','Price a selection from the menu.');
+      add('Kitchen','pair','Pairing','Total for one menu selection.');
     }
     if(/ (?:breakfast|brunch|lunch|dinner|seasonal|frühstück\w*|mittag\w*|abendessen) /.test(s))
       add('Service','wide','Table','Pull back from a dish to a meal from the menu.');

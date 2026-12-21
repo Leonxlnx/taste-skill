@@ -33,7 +33,7 @@ export function extend(kind,s,seed,steps,add,views){
   };
   if(kind==='software'){
     if(billed(s)&&!known('Usage'))
-      offer(last,'rows','Plan','Price the actual example. Keep units, allowances and limits together.');
+      offer(last,'rows','Plan','Cost for the example with units, allowance and limit.');
     if(has(/ (?:import\w*|migrat\w*|convert\w*|transfer\w*|umzug|umsteigen|konvertier\w*) /))
       offer('Problem/Source/Scope','pair','Mapping','Follow an original value through the change. Show what stays compatible.');
     if(has(/ (?:download\w*|export\w*|print\w*|pdf|csv|herunterladen|druck\w*) /))
@@ -76,7 +76,7 @@ export function extend(kind,s,seed,steps,add,views){
     if(has(/ (?:route|directions?|nearby|access|getting there|map|lageskizze|anfahrt|lage|anreise\w*) /))
       offer('Timing/Arrival','wide','Orientation','Use a real plan or a route diagram with named landmarks. Keep a text alternative.');
     if(has(/ (?:tickets?|admission|passes|fees?|rates?|eintritt|preise?|tarife?) /))
-      offer('Timing','work','Admission','Price one visit using the actual groups and terms. Explain the total in place.');
+      offer('Timing','work','Admission','Show one visit total by group and fee.');
     if(has(/ (?:guest ?houses?|hotels?|inns?|gästehaus|pension) /)&&known('Rates'))
       offer('Surroundings/Room','wide','Approach','Frame the arrival from outside. Let one landmark lead to the door.');
     if(has(/ (?:program\w*|galleries|exhibitions?|gardens?|nursery|menus?|collections?|ausstellung\w*|garten\w*) /))

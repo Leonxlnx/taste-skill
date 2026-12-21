@@ -169,3 +169,11 @@ Run with fresh writers. Show them the brief below and one writing guide per run.
 * A museum has three doors. Passengers see them only in the last four metres before the bus stops. A design studio tested nine sizes of a single letter above the entrance. The museum is considering a 160 cm version. Photographs taken at noon and dusk show a temporary plywood mock-up. No visitor survey was done. Write the English project page and two image descriptions.
 
 Read the programme at a glance. Which screening can you buy at 19:10? Is an unavailable screening still useful? Can someone compare times without reading the same sentence three times? Read the project separately. What explains the letter, whose approval is pending, and what is in the photographs? A gap in research rules out a claim about visitor outcomes. Does publishing the gap serve the reader?
+
+## From a sample to a monthly estimate
+
+Try a software landing page with navigation for a demo, pricing and documentation. The sample fetches three pages. One times out and only that page can be retried. The other two keep their results. One successful page uses one credit. Failures are free. The local sample spends no real credits. An estimate starts at 1,000 successful single-page requests per month. The free plan includes 500 and the $24 plan includes 10,000. Both pause at the limit.
+
+Read the navigation, headings and controls by themselves. Is the price easy to find? Does a sequence of headings sound like a tutorial for the person building the site? Try to distinguish sample cost, predicted use and actual plan allowance without doing the arithmetic. Can you tell what the retry button affects?
+
+Try the same distinction on a German cinema listing. The last film is called *Ausverkauft*. All three films still have tickets. Two adults at €10 each and a child of 13 at €6 have been selected. The next step opens the seating plan. Check whether a visitor sees the shared availability once and knows which film the €26 covers.
