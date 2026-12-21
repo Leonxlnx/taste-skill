@@ -68,18 +68,31 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
-      review('empty', null, 'Check the empty page.');
+      review('empty', null, 'Empty page.');
     if (!document.title.trim()) review('title', null, 'Name the page.');
     if (!document.documentElement.lang) review('language', null, 'Set the page language.');
     for (const img of rendered('img')) {
       if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
-        fail('image', img, 'Image failed. Check path and format.');
-      if (!img.hasAttribute('alt') && !img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
+        fail('image', img, 'Check image path and format.');
+      if (img.closest('[aria-hidden="true"],[role="presentation"],[role="none"]')) continue;
+      if (!img.hasAttribute('alt') && !img.ariaLabel && !img.hasAttribute('aria-labelledby'))
         review('alt', img, 'Add alt text or alt="" for decoration.');
+      // One dimension may still come from the HTML. Even object-fit:cover
+      // can leave a thumbnail as tall as the source in a narrow column.
+      if (full && img.naturalHeight && img.naturalWidth && img.checkVisibility({ opacityProperty: true })) {
+        const w = img.clientWidth, h = img.clientHeight;
+        const originalWidth = w === Number(img.getAttribute('width'));
+        const originalHeight = h === Number(img.getAttribute('height'));
+        if (w && h && Math.max(w, h) > 160 && originalWidth !== originalHeight) {
+          const ratio = w * img.naturalHeight / (h * img.naturalWidth);
+          if (Math.max(ratio, 1 / ratio) > (css(img).objectFit === 'fill' ? 2 : 6))
+            review('image-size', img, 'Check the fixed image dimension. Try auto.');
+        }
+      }
     }
     const ids = new Set();
     for (const el of list('[id]')) {
-      if (el.id && ids.has(el.id)) review('duplicate-id', el, 'Duplicate id. Check labels and links.');
+      if (el.id && ids.has(el.id)) review('duplicate-id', el, 'Repeated ID. Check labels and links.');
       ids.add(el.id);
     }
     const decorated = new Map();
@@ -112,7 +125,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       const range = document.createRange();
       range.selectNodeContents(el);
       if (range.getBoundingClientRect().width > 1)
-        review('keyboard', el, 'Remove display:contents from the control. Try subgrid and check Tab.');
+        review('keyboard', el, 'Drop display:contents. Test Tab.');
     }
     // A positioned illustration can cover the entire menu even when every box
     // fits. Probe only controls in full view. A label can also receive the tap.
@@ -261,7 +274,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         if (a.width < 8 || a.height < 8 || a.right < 4 || a.left > innerWidth - 4 || a.top > 180 || a.bottom < 4) continue;
         if (menu.some(([other, b]) => link !== other && Math.max(a.left - b.right, b.left - a.right) < 2 &&
           Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5 * Math.min(a.height, b.height))) {
-          review('menu-gap', link, 'Menu labels touch. Add space or wrap.');
+          review('menu-gap', link, 'Menu labels touch. Space or wrap.');
           return;
         }
         menu.push([link, a]);
@@ -396,7 +409,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       const a = extent(el), b = extent(h);
       if (Math.max(a.left - b.right, b.left - a.right) > typeSize(el)) return;
     }
-    review('eyebrow', el, 'Drop the label above the heading. Put facts by the decision.');
+    review('eyebrow', el, 'Move facts from above the heading to the choice.');
   };
   if (!ui) {
     // A heading with display:contents has no box of its own. Its two lines
@@ -559,7 +572,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (!group.every(el => visible(el) && el.querySelector('h2,h3,h4') && el.querySelector('p') && !el.querySelector('img,video,canvas'))) continue;
       const first = rect(group[0]);
       if (group.every(el => Math.abs(rect(el).width - first.width) < 4 && Math.abs(rect(el).height - first.height) < 12))
-        review('triplet', wrap, 'Three equal blocks. Show the work or compare.');
+        review('triplet', wrap, 'Three equal blocks. Compare or vary scale.');
     }
   } else {
     const scopes = rendered('table,[role="table"],[role="grid"],[role="listbox"]');
@@ -738,7 +751,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (lines.some(a => nearby.some(b =>
       Math.max(a.left - b.right, b.left - a.right) < 8 &&
       Math.min(a.bottom - a.height * .12, b.bottom) - Math.max(a.top + a.height * .12, b.top) > .3 * b.height)))
-      review('heading-gap', title, 'Widen the heading gap or stack.');
+      review('heading-gap', title, 'Space headings or stack.');
     const ink = [...parts];
     const fill = el => {
       for (let at = el; at; at = at.parentElement) {
@@ -768,12 +781,12 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       const small = local.filter(([, size]) => size < 14).length;
       if (local.length >= 10 && small > .6 * local.length) tiny = { el, small, total: local.length };
     }
-    if (frame) review('framed-split', frame, 'Align type to the work. Keep real device frames.');
+    if (frame) review('framed-split', frame, 'Keep only real device frames.');
     if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts.');
     else if (desk && (ink.length > 32 || (kind === 'software' && ink.length >= 16)))
-      review('busy-opening', null, ink.length + ' visible text groups up front. Group the offer. Move controls to the demo.');
+      review('busy-opening', null, ink.length + ' visible text groups up front. Move controls to the demo.');
     else if (total >= 9 && small >= 5 && right - left > width / 4 && bottom - top > height / 4)
-      review('scattered-copy', hero, small + ' small text groups. Merge into a paragraph.');
+      review('scattered-copy', hero, small + ' small text groups. Merge sentences.');
   }
   // A small magnifier can contain a greatly enlarged duplicate of the work.
   // Compare the visible frame, keeping ordinary edge-to-edge art unchanged.

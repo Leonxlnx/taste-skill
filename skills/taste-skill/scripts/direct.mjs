@@ -29,15 +29,15 @@ export const directions = JSON.parse(readFileSync(new URL('../library/directions
 // Each works with one still.
 const photos = [
   'Let one word cross the frame. Check contrast.',
-  'Align shots with type, largest in the middle.',
-  'Frame a central shot with the name and one fact.',
-  'Float a whole print. Tuck type beside it.',
-  'Fit type in the uncropped shot. Keep links clear.',
+  'Set the photo largest in the middle. Type at edges.',
+  'Frame the shot with name and action.',
+  'Hold all four edges. Title at the foot.',
+  'Fit type in the uncropped shot.',
   'Set a strip of the photo between lines of type.',
-  'Slide type behind a near edge.',
-  'Lift a shot from lower right. Action in margin.',
-  'Fill the screen. Keep words in one quiet corner.',
-  'Match two shots in scale or pair a shot with a detail.'
+  'Slip type behind a near edge.',
+  'Photo low right. Action in margin.',
+  'Fill the screen. Title low in one corner.',
+  'Pair the whole with a detail.'
 ];
 
 // Pair each film cue with its composition.
@@ -410,13 +410,13 @@ function invention(kind, seed, variant, id, pool, lead) {
 }
 
 const material = {
-  photo: 'Lead once. Check phone crop, contrast and credit. Use previews in srcset.',
-  film: 'Choose poster and final frame. Keep the story clear paused, with reduced motion or on playback failure.',
-  work: 'Keep proportions and credits. Never invent commissions to fill gaps.',
-  model: 'Keep silhouette and scale. Ground the object with contact and reflection. Prepare a convincing still.',
-  ui: 'Use real interface terms. Keep the selected item, its content and nearby controls in sync across views.',
-  data: 'Mark the finding on matched scales. Follow brand colors first. Emphasize changes. Check bounds and totals.',
-  type: 'Start on one letter. Recompose for narrow screens. Verify variable axis tags and limits in the font.'
+  photo: 'Lead once. For the phone crop see look.mjs --assets with --cover. Check contrast and credit. Use previews in srcset.',
+  film: 'Pick a poster and end frame. Check paused, reduced and failed playback.',
+  work: 'Keep proportions and credits. Never fake commissions.',
+  model: 'Keep scale and silhouette. Show contact and reflection. Supply a still.',
+  ui: 'Use real interface terms. Sync choices, content and controls.',
+  data: 'Mark the finding on matched scales. Use brand colors first. Check bounds and totals.',
+  type: 'Start on one letter. Refit on phones. Check font axis names and limits.'
 };
 
 // Drop explicit exclusions before matching topics. Preserve the subject

@@ -962,6 +962,8 @@ for (const [kind, job] of [
     assert.deepEqual(rest, facts);
     assert.equal(printDirection(d).split('\n')[0], study);
     assert.match(d.material, /once.*phone.*credit.*previews.*srcset/);
+    assert.match(d.material, /look\.mjs --assets.*--cover/);
+    assert.doesNotMatch(study, /two shots|align shots/i, 'the study should work with one photo');
     counts.set(study, (counts.get(study) || 0) + 1);
     photos.add(study);
   }

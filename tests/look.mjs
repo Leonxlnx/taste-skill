@@ -712,6 +712,26 @@ try {
         return reply.result.value;
       };
 
+      // One CSS constraint can leave a source-height thumbnail in a
+      // phone list. A deliberate crop with both axes set stays quiet.
+      const photoBox = (id, style, extra = '') =>
+        '<img id="'+id+'" width="480" height="360" alt="" '+extra+' style="display:block;'+style+'" '+
+        'src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22360%22/%3E">';
+      await readOpening(photoBox('tall','width:48px;object-fit:cover') +
+        photoBox('squashed','height:100px') +
+        photoBox('auto','width:48px;height:auto') +
+        photoBox('square','width:48px;height:48px;object-fit:cover') +
+        photoBox('strip','width:32px;height:200px;object-fit:cover') +
+        photoBox('aside','width:36px;object-fit:cover','aria-hidden="true"') +
+        photoBox('whole','') + photoBox('hidden','width:40px;opacity:0'), { width: 390 });
+      const photoNotes = await call('Runtime.evaluate', { awaitPromise:true, returnByValue:true, expression:
+        '(async inspect=>{await Promise.all([...document.images].map(img=>img.decode()));' +
+        'return [true,false].map(full=>inspect({width:390,kind:"site",full}).findings'+
+        '.filter(f=>f.code==="image-size").map(f=>[f.level,f.where]))})(' + inspectPage.toString() + ')' });
+      assert(!photoNotes.exceptionDetails, photoNotes.exceptionDetails?.exception?.description);
+      assert.deepEqual(photoNotes.result.value, [[['review','#tall'],['review','#squashed']],[]]);
+      console.log('ok - source height under a thumbnail, stretched image and custom crops');
+
       const divisions = async (rows, width = 1440) => {
         await readOpening(rows,{width});
         const reply=await call('Runtime.evaluate',{expression:'('+checkDivisions.toString()+')()',returnByValue:true});
