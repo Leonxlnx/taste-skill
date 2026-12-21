@@ -11,7 +11,7 @@ const paths={
   paper:['Surround the work with white. Enlarge one colored detail.',0,14],
   shadow:['Let each project bring its own light to one deep shadow.',-17,-30],
   wash:['Match the light around the photo. Keep text on a steady surface.',13,4],
-  field:['Keep a bold color inside the work. Echo it in a control.',10,0],
+  field:['Keep a bold color in one scene. Echo it in a control.',10,0],
   edge:['Extend one picture across the join. End its tint with it.',19,0],
   reverse:['Take the closing surface from the deepest shadow in the work.',0,-.44]
 };

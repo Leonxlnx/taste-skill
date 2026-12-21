@@ -30,8 +30,8 @@ export function checkDivisions(){
       if(b&&!hero.contains(next)&&b.top>=r.bottom-2&&b.top<h-2&&h-b.bottom<Math.min(140,h*.16)){
         note('next-heading',b.top,'Stranded title at the fold. Grow the opening or show the related work.');
       }else if(gap<=h*.24&&r.width>w*.92&&(!b||b.bottom>h||b.top>=h-2)){
-        // A short hero on continuous paper is fine. Compare actual layers
-        // at several points, away from the boundary and any scrollbars.
+        // A margin after the hero can occupy most of the gap. Check the
+        // last visible line too. Continuous paper is fine.
         const surface=(x,y)=>{
           for(let e=document.elementFromPoint(x*w,y);e;e=e.parentElement){
             const s=getComputedStyle(e);
@@ -43,8 +43,8 @@ export function checkDivisions(){
         };
         let changes=0;
         for(const x of [.09,.29,.5,.71,.91]){
-          const a=surface(x,r.bottom-4),b=surface(x,r.bottom+gap/2);
-          if(a&&b&&a!==b)changes++;
+          const a=surface(x,r.bottom-4);
+          if(a&&[h-2,r.bottom+gap/2].some(y=>{const b=surface(x,y);return b&&a!==b}))changes++;
         }
         if(changes>=3)note('opening-strip',r.bottom,'Check the '+Math.round(gap)+'px strip below the opening. Set a minimum height including the header. Let text grow.');
       }

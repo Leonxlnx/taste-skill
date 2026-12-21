@@ -747,6 +747,10 @@ try {
       for(const width of [1440,390]){
         assert.deepEqual(await divisions(oilOpening+below,width),['opening-strip']);
         assert.deepEqual(await divisions(oilOpening.replace('96','81')+below,width),['opening-strip']);
+        const hold=oilOpening.replace('96','86').replace('#27331d','white');
+        const inset=below.replace('min-height','margin-top:11svh;background:#294322;min-height');
+        assert.deepEqual(await divisions(hold+inset,width),['opening-strip']);
+        assert.deepEqual(await divisions(hold+inset.replace('11svh','18svh'),width),[]);
         assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
         const opening=child=>'<section style="min-height:110svh"><h1 style="margin:0">Private guide</h1>'+child+'</section>'+below;
         const action='<button style="position:absolute;top:calc(100svh - 38px);height:44px;width:129px">Private visit</button>';

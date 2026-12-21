@@ -40,9 +40,11 @@ Use the first draw. For options try `--count 3 --sheet` or filter with `--from i
 
 **Sites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count a tool, sequence or gallery once. Exclude navigation, breaks, notes, dialogs, credits and footer.
 
+Give the header and hero one full screen together. Keep the next section out of view. Try a grid with `min-height:100svh` and rows `auto 1fr`. Let the image take spare space and the page grow for larger text. Check the bottom edge on tall phones and tablets.
+
 Read `sequence.txt` through the footer. Adapt `body.html` and `body.css`. Link listed files. Keep titles with their text. Give a lone image both margins. If half a screen is empty, move the copy beside the work or use one column. Break after two text and picture rows. Keep comparisons aligned.
 
-Base art on a real action or constraint. Avoid name puns unless asked. Cut empty slots and samples. Trade filler for a comparison, detail or consequence.
+Base art on a real action or constraint. Avoid name puns unless asked. Cut empty slots and samples. When a picture returns, show something new in it. Use a closer view, an alternative or a consequence.
 
 Carry a subject across screens. Match edges and light. Animate a choice. Keep it through the footer. Swap only after decode. Try A, B, A before B loads. Ignore late results. Keep image, label and saved choice in sync on failure too. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
