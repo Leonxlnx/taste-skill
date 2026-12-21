@@ -304,6 +304,40 @@ try {
     assert.equal(detail.tasks[0].reflow[2].dock.focus,true);
     assert(!brief.stdout.includes('Review private seats'));
     console.log('ok - fixed control and keyboard obstruction at 2x, including a bar below one third of the screen');
+    // Shop dialogs can fill the phone or sit away from its edges. A
+    // summary can cover a selected option while the page itself still fits.
+    fs.writeFileSync(path.join(root, 'basket.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}button{padding:9px}
+        dialog{width:280px;height:560px;border:0;padding:0}
+        header{position:sticky;top:0;height:4rem;background:white;z-index:2}
+        #size{position:absolute;left:40px;top:92px;height:34px;width:175px}
+        article{height:1050px}.deep #size{top:220px}
+      </style>
+      <button id="buy">Add</button><button id="keep">Leave focus</button><button id="deep">See details</button>
+      <dialog><header><button autofocus>Close</button></header><article>
+      <button id="size">Private format</button></article></dialog>
+      <script>
+        document.addEventListener('click',e=>{
+          const dlg=document.querySelector('dialog');
+          dlg.className=e.target.id;
+          dlg.showModal();
+          if(e.target.id!=='keep')document.querySelector('#size').focus();
+        });
+      </script>`);
+    const basket=await test(['basket.html','--at','320','--json',
+      ...another('basket-buy',[['tap','#buy'],['see','#size:focus']]),
+      ...another('basket-keep',[['tap','#keep'],['see','header button:focus']]),
+      ...another('basket-room',[['tap','#deep'],['see','#size:focus']])
+    ],0);
+    const baskets=JSON.parse(basket.stdout).views[0].tasks;
+    assert.deepEqual(baskets.map(t=>t.reflow.map(c=>!!c.dock)),[[false,false,true],[false,false,false],[false,false,false]]);
+    const onTop=baskets[0].reflow[2].dock;
+    assert.equal(onTop.edge,'top');
+    assert.equal(onTop.depth,128);
+    assert.equal(onTop.focus,true);
+    assert(!basket.stdout.includes('Private format'));
+    console.log('ok - a dialog only reports an action under its own sticky bar when that action has focus');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +

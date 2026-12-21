@@ -5,32 +5,41 @@ import './help.mjs';
 function checkDock(center){
   const w=innerWidth,h=innerHeight;
   const control='button:not([disabled]),a[href],input:not([type=hidden],[disabled]),select:not([disabled]),textarea:not([disabled]),summary,[role=button]';
-  if(document.querySelector('dialog[open],[aria-modal=true]:not([hidden]),:fullscreen'))return;
-  const focus=document.activeElement;
+  // Inside an open dialog, test only its actual focus against its own bar.
+  const focus=document.activeElement,layer='dialog[open],[aria-modal=true]:not([hidden])';
+  const dialog=focus?.closest(layer);
+  if(document.fullscreenElement||(!dialog&&document.querySelector(layer)))return;
+  const frame=dialog?.getBoundingClientRect()||{top:0,bottom:h,width:w};
   if(center&&focus?.matches(control)&&!focus.closest('dialog,[inert],[hidden]')){
     const r=focus.getBoundingClientRect();
     if(r.bottom<1||r.top>=h)focus.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
   }
-  const seen=new Set();
-  for(const k of [.9,.68,.1,.32])for(const x of [.46,.73,.23]){
-    for(let n=document.elementFromPoint(w*x,h*k);n&&n!==document.body;n=n.parentElement){
+  const seen=new Set(),points=[];
+  if(focus?.matches(control)){
+    const b=focus.getBoundingClientRect();
+    points.push([b.x+b.width/2,b.y+b.height/2]);
+  }
+  for(const k of [.9,.68,.1,.32])for(const x of [.46,.73,.23])points.push([w*x,h*k]);
+  for(const [x,y] of points){
+    for(let n=document.elementFromPoint(x,y);n&&n!==document.body;n=n.parentElement){
       if(seen.has(n))break;
       seen.add(n);
       const css=getComputedStyle(n);
       if(!['sticky','fixed'].includes(css.position))continue;
       const r=n.getBoundingClientRect();
       const depth=Math.round(Math.min(h,r.bottom)-Math.max(0,r.top));
-      if(Math.min(r.right,w)-Math.max(0,r.left)<.74*w||
-         n.closest('dialog,nav,[role=navigation],[role=menu],[role=dialog],[popover]')||
+      if(Math.min(r.right,w)-Math.max(0,r.left)<.74*frame.width||
+         n===dialog||n.closest(layer)!==dialog||n.closest('nav,[role=navigation],[role=menu],[popover]')||
+         (!dialog&&n.closest('[role=dialog]'))||
          !n.querySelector(control)||css.visibility==='hidden'||+css.opacity<.65)continue;
-      const edge=Math.abs(r.bottom+parseFloat(css.bottom)-h)<4?'bottom':
-        Math.abs(r.top-parseFloat(css.top))<4?'top':'';
+      const edge=Math.abs(r.bottom+parseFloat(css.bottom)-frame.bottom)<4?'bottom':
+        Math.abs(r.top-parseFloat(css.top)-frame.top)<4?'top':'';
       if(!edge)continue;
       // Only report a real covered action. Avoid large menus and nested overlays.
-      const buttons=depth<.39*h?[focus]:[focus,...Array.from(document.querySelectorAll(control)).slice(0,320)];
+      const buttons=dialog||depth<.39*h?[focus]:[focus,...Array.from(document.querySelectorAll(control)).slice(0,320)];
       for(const b of buttons){
         if(!b?.matches?.(control)||n.contains(b)||b.contains(n)||
-          b.closest('dialog,[inert],[hidden],[aria-disabled=true],[aria-hidden=true]'))continue;
+          b.closest(layer)!==dialog||b.closest('[inert],[hidden],[aria-disabled=true],[aria-hidden=true]'))continue;
         const q=b.getBoundingClientRect();
         if(q.width<12||q.height<12||q.height>h*.86||q.right<4||q.left>=w-4)continue;
         const a=Math.max(0,q.left),u=Math.max(0,q.top),v=Math.min(q.bottom,h);

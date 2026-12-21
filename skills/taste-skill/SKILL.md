@@ -65,4 +65,4 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 
 Trusted local HTML or loopback only. Recompose for phones. Hide the hero. Check middle and footer at 25% and 100% in light and dark. Scroll both ways. Check contrast as type crosses image edges. Test cold loads, final choice and keyboard return. Fix empty halves, scattered labels and repeats. Rebuild the weakest screen against a peer.
 
-For trusted offline HTML check 320px and larger type. Add `--also detail.html` for up to five relative subpages. Try `--at 320 --task steps.json` after a choice. For copy controls repeat with `--deny-copy`. Let tall sticky bars scroll away. Skip submissions, external links and downloads. Report gaps.
+Trusted offline HTML, large type. Add `--also detail.html` for up to five subpages. Run `--at 320 --task steps.json` through the final dialog. Tab back past sticky bars. Retry copy with `--deny-copy`. Skip submissions, external links and downloads. Report gaps.
