@@ -47,7 +47,10 @@ globalThis.fetch = async (u) => {
   const url = new URL(u), params = url.searchParams;
   const title=params.get('titles');
   if(url.hostname!=='commons.wikimedia.org' || url.pathname!=='/w/api.php' || (title && params.has('generator'))) throw Error('unexpected lookup');
-  fs.appendFileSync(process.env.STUB_LOG, (title||params.get('gsrsearch')) + '\\n');
+  const category=params.get('gcmtitle');
+  if (category && (params.get('generator')!=='categorymembers'||params.get('gcmtype')!=='file'||
+      params.get('gcmlimit')!=='50'||params.has('titles')||params.has('gsrsearch')))throw Error('wrong series lookup');
+  fs.appendFileSync(process.env.STUB_LOG, (title||category||params.get('gsrsearch')) + '\\n');
   return new Response(JSON.stringify(Array.isArray(pages) ? { query: { pages } } : pages), { status: 200, headers: { 'content-type': 'application/json' } }); };
 `);
 let id = 1000;
@@ -91,7 +94,16 @@ for(const reply of [busy,{errors:[{code:'unrecognised',text:'Untrusted body'}]},
   assert(!json.drawn && !json.photos.length && !JSON.stringify(json).includes('Untrusted body'));
 }
 assert.deepEqual(JSON.parse(search({batchcomplete:true},['ferry','--json']).out).failed,[]);
-const sign=page('Old station sign, east side');
+function named(name,taken,artist='A. Photographer') {
+  const item=page(name),ii=item.imageinfo[0],file=name.replaceAll(' ','_')+'.jpg';
+  item.ns=6;
+  ii.descriptionurl='https://commons.wikimedia.org/wiki/File:'+file;
+  ii.url='https://upload.wikimedia.org/wikipedia/commons/a/ab/'+encodeURIComponent(file)+'?utm_source=commons';
+  ii.extmetadata.Artist.value=artist;
+  if(taken)ii.extmetadata.DateTimeOriginal={value:taken};
+  return item;
+}
+const sign=named('Old station sign, east side');
 r=search([sign],['--file','File:Old_station_sign,_east_side.jpg','--json']);
 assert.deepEqual(r.log,[sign.title]);
 assert.equal(JSON.parse(r.out).photos[0].id,'f'+sign.pageid);
@@ -107,10 +119,56 @@ for(const rejected of [page('Shop logo'),page('Article','', 'CC BY 4.0'),page('P
   assert(!search([rejected],['--file',rejected.title]).found);
 for(const change of [{mime:'image/svg+xml'},{width:100},{height:null},{url:'https://example.com/other.jpg'},
     {url:'https://upload.wikimedia.org/other.jpg'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/a/ab/Other.jpg'},
+    {descriptionurl:'https://commons.wikimedia.org/wiki/File:Other.jpg'},
     {descriptionurl:'https://example.com'},{extmetadata:{...sign.imageinfo[0].extmetadata,Restrictions:{value:'trademark'}}}]){
   const altered={...sign,imageinfo:[{...sign.imageinfo[0],...change}]};
   assert(!search([altered],['--file',altered.title]).found);
 }
+// An ordinary search still avoids near duplicates. An explicitly requested
+// category can contain two different views of the same place with numbered names.
+const series=['--series','Category:Harbour_walk','--json'];
+const early=named('North stair landing 1','2024-06-08 09:00:00');
+const middle=named('North stair landing 2','2024-06-08T10:00:00.002Z');
+const last=named('North stair landing 3','2024-06-08T23:12:34-04:00');
+const spaced=[middle,early,last];
+assert.equal(JSON.parse(search(spaced,['North stair','--json']).out).photos.length,1);
+const result=search(spaced,series);
+assert.deepEqual(result.log,['Category:Harbour walk']);
+const take=JSON.parse(result.out);
+assert.deepEqual(take.failed,[]);
+assert.deepEqual(take.photos.map(p=>p.taken),['2024-06-08 09:00:00','2024-06-08 10:00:00','2024-06-08 23:12:34']);
+assert(take.photos.every(p=>p.standIn&&!p.url.includes('?')&&p.source==='commons'));
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(result.dir,'.taste-skill','found.json'),'utf8')).photos,take.photos);
+const tight=search([...spaced,middle],[...series,'--count','2']);
+assert.deepEqual(JSON.parse(tight.out).photos.map(p=>p.id),[early,last].map(p=>'f'+p.pageid));
+assert.match(search(spaced,series.slice(0,2)).out,new RegExp('fetch f'+early.pageid+',f'+middle.pageid+',f'+last.pageid));
+const different=named('North stair landing 4','2024-06-08','Another photographer');
+const later=named('North stair landing 5','2024-06-09');
+const noShoot=[early,different,later,named('North stair landing 6'),named('Opening over the quay','2024-06-08','Unknown'),
+  named('Tide','2024-06-08','Unknown'),named('Hull','2024-02-31'),named('Lantern','2024-02-31')];
+assert(!search(noShoot,series).found);
+const both=[...noShoot,...spaced,named('View east','2024-06-09')];
+assert.deepEqual(JSON.parse(search(both,series).out).photos.map(p=>p.id),take.photos.map(p=>p.id));
+for(const invalid of [
+  ['--series'],['--series','Category:'],['--series','https://commons.wikimedia.org/wiki/Category:Film'],
+  ['--series','Quay|Bridge'],['--series','Quay','words'],[...series,'--series','Pier'],
+  [...series,'--file',early.title],[...series,'--count','1'],[...series,'--count','51']]){
+  const r=search(spaced,invalid);
+  assert(!r.found && !r.log.length,JSON.stringify(invalid));
+}
+for(const change of [{mime:'image/png'},{width:800},{height:1e6},{url:early.imageinfo[0].url},
+  {descriptionurl:'https://example.com'},{extmetadata:{...middle.imageinfo[0].extmetadata,LicenseShortName:{value:'CC BY 4.0'}}},
+  {extmetadata:{...middle.imageinfo[0].extmetadata,Restrictions:{value:'trademark'}}}]){
+  const altered={...middle,imageinfo:[{...middle.imageinfo[0],...change}]};
+  assert(!search([early,altered],series).found);
+}
+assert(!search([early,{...middle,ns:14}],series).found);
+assert(!search([early,{...middle,pageid:300.25}],series).found);
+assert(!search([early,middle],[...series,'--orientation','portrait']).found);
+assert.equal(JSON.parse(search(busy,series).out).failed.length,1);
+console.log('ok - one category request, consistent credit and capture date, independent filters and honest empty sets');
+
 // An explicit full-width photograph remains lazy. Give it a large rendition
 // and a full-width fallback while leaving ordinary inline images alone.
 // Only URLs, candidate sizes and markup are under test here. The fake bytes

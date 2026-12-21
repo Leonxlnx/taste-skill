@@ -42,11 +42,12 @@ const copy = read('skills/taste-copywriting/SKILL.md');
 const entries = new Map([
   ['SKILL.md', skill('SKILL.md')
     .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
+    .replace(/ In this kit, try `photos\.mjs search .*?\(references\/photos\.md\)\./, '')
     .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
   ['references/writing.md', skill('references/writing.md')],
   ['LICENSE', read('LICENSE')]
 ]);
-if (/^hooks:|references\/kit\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
+if (/^hooks:|photos\.mjs|references\/(?:kit|photos)\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
 // Install the chosen directions offline. Leave the older kit and the field
 // studies in the repository. New families need a deliberate addition here.
 for (const family of [

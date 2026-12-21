@@ -12,6 +12,7 @@
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --file "File:Example.jpg" [--out .]   check a public Commons JPEG title directly
+    node <skill>/scripts/photos.mjs search --series "Category:Public place" [--count 6] [--out .]   one named credit and date, up to 50 files checked
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs pair "Toppila brewery Oulu" [--out .]   a before-after's pair: searches Commons for the building (as
@@ -112,6 +113,7 @@ import { imageSize } from './image-size.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
+import { categoryName, sameFile, captured, oneSeries } from './lib/photo-series.mjs';
 import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { lightOf, outOfBand, parseBand, bandWords, bandArg, coldOdd } from './lib/photo-band.mjs';
@@ -890,6 +892,12 @@ function commonsTitle(value, words) {
 async function searchCmd() {
   const words = positional().join(' ').trim();
   const file = opt('file') === undefined ? null : commonsTitle(opt('file'), words);
+  const category = categoryName(opt('series'));
+  if (opt('series') !== undefined && (!category || file || words || cmd !== 'search' ||
+      argv.indexOf('--series') !== argv.lastIndexOf('--series')))
+    die('Use --series with one public Commons category name. Leave out URLs, --file and search terms.');
+  if (category && opt('count') !== undefined && !/^(?:[2-9]|[1-4]\d|50)$/.test(opt('count')))
+    die('Use --count 2 to 50 for a series.');
   const tradeWord = typeof opt('trade') === 'string' ? opt('trade') : '';
   const out = typeof opt('out') === 'string' ? opt('out') : '.';
   // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
@@ -902,7 +910,7 @@ async function searchCmd() {
   // a yoga studio, a cafe or a hotel room keeps its words)
   const named = namedItems(brief), forProject = (q) => (!!opt('whole') || named.some((it) => itemsIn(q, [it]).length > 0)) && !partOnly(q);
   let parts = 0;
-  const queries = file ? [file] : words ? [words] : termsFor(trade);
+  const queries = category ? [category] : file ? [file] : words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
   const per = Math.max(3, Math.ceil(count / queries.length));
@@ -914,7 +922,8 @@ async function searchCmd() {
   for (const [qi, q] of queries.entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2',
-      ...(file ? { titles: file } : { generator: 'search', gsrnamespace: '6', gsrlimit: '50',
+      ...(category ? { generator: 'categorymembers', gcmtitle: category, gcmtype: 'file', gcmlimit: '50' } :
+        file ? { titles: file } : { generator: 'search', gsrnamespace: '6', gsrlimit: '50',
         gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker) }),
       prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories|DateTimeOriginal|Credit',
     });
@@ -941,6 +950,7 @@ async function searchCmd() {
     const mine = [];
     for (const pg of pages) {
       if (file && (typeof pg.title !== 'string' || pg.title.normalize('NFC').toLowerCase() !== file.normalize('NFC').toLowerCase())) continue;
+      if (category && pg.ns !== 6) continue;
       const ii = (pg.imageinfo || [])[0]; if (!ii) continue;
       const md = ii.extmetadata || {}, val = (k) => stripHtml((md[k] || {}).value);
       const id = 'f' + pg.pageid, title = String(pg.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
@@ -950,10 +960,11 @@ async function searchCmd() {
       // Keep generic searches clear of signboards and retain the rights filters.
       if (/personality|trademark|insignia/i.test(val('Restrictions')) ||
           NOT_A_PHOTO.test(file ? title.replace(/\bsign(?:age|board)?\b/ig, '') : title)) continue;
-      if (file && (!Number.isSafeInteger(pg.pageid) || pg.pageid < 1 ||
-          !Number.isInteger(ii.width) || !Number.isInteger(ii.height) || ii.height < 1 ||
+      if ((file || category) && (!Number.isSafeInteger(pg.pageid) || pg.pageid < 1 || pg.pageid > 999999999999 ||
+          !Number.isInteger(ii.width) || !Number.isInteger(ii.height) || ii.height < 1 || ii.width > 1e5 || ii.height > 1e5 ||
           !okUrl(ii.url, ['upload.wikimedia.org'], true) || !okUrl(ii.descriptionurl, LINK_HOSTS.commons.page, true) ||
-          !/^\/wikipedia\/commons\/\w\/\w\w\/[^/]+\.jpe?g$/i.test(new URL(ii.url).pathname))) continue;
+          !/^\/wikipedia\/commons\/\w\/\w\w\/[^/]+\.jpe?g$/i.test(new URL(ii.url).pathname) ||
+          !sameFile(pg.title,ii.url,ii.descriptionurl))) continue;
       if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
       if (forProject(q) && partOnly(title + ' ' + val('ObjectName'))) { parts++; continue; }
       // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
@@ -968,19 +979,21 @@ async function searchCmd() {
       if (orient && orient !== true && orientation !== orient) continue;
       // one file of a series (the same place shot five times: "Hotel X, room (1)", "(2)"...), so the candidates differ
       const series = title.toLowerCase().replace(/[\d()[\]_.,-]+/g, ' ').split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
-      if (mine.some((m) => m.series === series)) continue;
+      if (!category && mine.some((m) => m.series === series)) continue;
+      const taken = category && captured(val('DateTimeOriginal'));
+      if (category && (!taken || noAuthor(val('Artist')))) continue;
       seen.add(id);
       // the plain file URL (Commons adds tracking words after "?"): fetch makes its 500, 960 and 1280 thumbnails from it
       mine.push({ id, source: 'commons', url: String(ii.url).split('?')[0], width: ii.width, height: ii.height, ratio, orientation, by: commonsBy(val('Artist')), licence,
         licenceUrl: okUrl(val('LicenseUrl'), LINK_HOSTS.commons.licence) ? val('LicenseUrl') : (/public domain|pd/i.test(licence) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : ''), page: String(ii.descriptionurl).split('?')[0],
         alt: val('ObjectName') || title, subject: typeof opt('subject') === 'string' ? opt('subject') : 'stand-in', tone: 'mid', calm: 'none',
-        standIn: true, query: q, series, ...(tradeWord ? { trade: tradeWord } : {}), ...(Math.max(ii.width, ii.height) < 1600 ? { small: true } : {}),
+        standIn: true, query: q, series, ...(taken ? { taken } : {}), ...(tradeWord ? { trade: tradeWord } : {}), ...(Math.max(ii.width, ii.height) < 1600 ? { small: true } : {}),
         ...(maker ? { inUse: inUse(title + ' ' + val('ObjectName') + ' ' + val('Categories')), year: parseInt((val('DateTimeOriginal').match(/\b(?:19|20)\d\d\b/) || [])[0], 10) || null } : {}), at: new Date().toISOString() });
     }
     // fresh first: a file another build fetched lately goes behind the others of its query
     // a maker's: in use or in the studio first, then the recent photographs (2010 on)
     mine.sort((a, b) => (recent.has(a.id) ? 1 : 0) - (recent.has(b.id) ? 1 : 0) || (maker ? (b.inUse ? 1 : 0) - (a.inUse ? 1 : 0) || ((b.year || 0) >= 2010) - ((a.year || 0) >= 2010) : 0));
-    results.push(...mine.slice(0, per));
+    results.push(...(category ? oneSeries(mine, count) : mine.slice(0, per)));
     if (qi < queries.length - 1) await sleep(1200);   // Commons answers 429 to quick runs
   }
   const keep = results.slice(0, Math.max(count, queries.length * 3));
@@ -998,6 +1011,18 @@ async function searchCmd() {
   if (unavailable) {
     console.log('not searched: ' + failed.join(', '));
     if (!file) console.log('Already found a public Commons JPEG? Verify it with photos.mjs search --file "File:Example.jpg".');
+    return;
+  }
+  if (category) {
+    if (!keep.length) {
+      console.log('No set with the same credit and date in the first batch. Check a more specific category or look up a title with --file.');
+      return;
+    }
+    console.log(category + ' · ' + keep[0].by + ' · ' + keep[0].taken.slice(0,10));
+    for (const p of keep)
+      console.log(p.id + ' ' + p.width + ' × ' + p.height + ' ' + p.licence + ' ' + p.page);
+    console.log('Inspect the actual light, location, permission and credit. Keep a wide view and a distinct detail. Label proposals.');
+    console.log('node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' fetch ' + keep.map(p => p.id).join(',') + ' --out ' + (out === '.' ? '.' : cmdPath(out)));
     return;
   }
   if (file && !keep.length) {
