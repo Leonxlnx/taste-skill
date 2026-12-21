@@ -44,11 +44,12 @@ const entries = new Map([
     .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
     .replace(/ In this kit, try `photos\.mjs search .*?\(references\/photos\.md\)\./, '')
     .replace(/ In this kit, see .*?\(assets\/strip\/README\.md\) for a burst or contact sheet\./, '')
+    .replace(' For print sizes use a [fixed wall](assets/mat/README.md).', '')
     .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
   ['references/writing.md', skill('references/writing.md')],
   ['LICENSE', read('LICENSE')]
 ]);
-if (/^hooks:|photos\.mjs|assets\/strip\/|references\/(?:kit|photos|type-elements)\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
+if (/^hooks:|photos\.mjs|assets\/(?:mat|strip)\/|references\/(?:kit|photos|type-elements)\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
 // Install the chosen directions offline. Leave the older kit and the field
 // studies in the repository. New families need a deliberate addition here.
 for (const family of [

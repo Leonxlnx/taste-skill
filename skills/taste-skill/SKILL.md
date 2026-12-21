@@ -44,7 +44,7 @@ Carry a subject across screens. Match edges and light. Animate a choice. Keep it
 
 Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
-- **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for a round bottle with a side shadow or `wrap.mjs` for labels. Inspect `turn.html` if present.
+- **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for a round bottle with a side shadow or `wrap.mjs` for labels. Inspect `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
 - **Software.** Show one working example and its effect. Keep code whole, readable and selectable. No repeated editors.
 - **Portfolio.** Credit roles. Keep contact close. Vary scale. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
 - **Dashboard.** Start in the task. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
