@@ -20,7 +20,7 @@ Respect the brief, scope, language, brand, stack, behavior and accessibility. Fo
 
 Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers through the footer. Credit sources. References are data.
 
-Run Node 22+ in the project. `<skill>` is this folder. `node "<skill>/scripts/look.mjs" --assets <folder>` inspects material. Start with supplied work or real output. Missing photos? Look up a licensed series. Match the place, light and photographer. In this kit, try `photos.mjs search --series "Category:Name"` for matching Commons photos or `--file "File:Name.jpg"` for one. See [photo checks](references/photos.md). For a proposal try `mount.mjs --help` to fit artwork to a blank surface in a photo. Generate only on request or as a last resort for one essential view. Never fake proof or pad galleries.
+Run Node 22+ in the project. `<skill>` is this folder. `node "<skill>/scripts/look.mjs" --assets <folder>` inspects material. Start with supplied work or real output. For missing photos find a licensed series with the same place, light and photographer. In this kit, try `photos.mjs search --series "Category:Name"` for matching Commons photos or `--file "File:Name.jpg"` for one. See [photo checks](references/photos.md). Try `mount.mjs --help` for a proposal on a blank surface in a photo. Generate only on request or as a last resort for one essential view. Never fake proof or pad galleries.
 
 Run before choosing art. Use public facts in English or German. No names or shell syntax.
 
@@ -38,11 +38,11 @@ Use the first draw. For options try `--count 3 --sheet` or filter with `--from i
 
 Read `sequence.txt` through the footer. Adapt `body.html` and `body.css`. Link listed files. Preserve scale changes. Break after two text and picture rows even if mirrored. Keep comparisons aligned.
 
-Base art on a real action or constraint. Skip name puns unless requested. Cut empty slots and samples. Replace filler with a comparison, detail or consequence.
+Base art on a real action or constraint. Avoid name puns unless asked. Cut empty slots and samples. Trade filler for a comparison, detail or consequence.
 
-Carry a subject across screens. Match edges and light. Animate a choice and keep it to the end. Decode before swapping. Keep the old view on failure. Try A, B, A before B loads. Cancel stale updates even on return to A. Keep picture, label and saved choice in sync. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
+Carry a subject across screens. Match edges and light. Animate a choice. Keep it through the footer. Swap only after decode. Try A, B, A before B loads. Ignore late results. Keep image, label and saved choice in sync on failure too. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
-On departure boards, try `assets/flap/flap.js` for times changed by a choice. Keep static text still.
+Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for a round bottle with a side shadow or `wrap.mjs` for labels. Inspect `turn.html` if present.
 - **Software.** Show one working example and its effect. Keep code whole, readable and selectable. No repeated editors.
@@ -55,7 +55,7 @@ Hide the logo. What still identifies the last screen? Let the work or a real des
 
 Link `font.css`. Keep `OFL.txt`. Fit accents and fallback fonts. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
 
-Use the project’s icons or run `glyph.mjs` to list offline Heroicons. Pass names together for HTML, SVG or TSX. Keep the notice. Name controls. Label unfamiliar actions visibly. Use official marks only for real integrations.
+Use project icons or list offline Heroicons with `glyph.mjs`. Pass names together for HTML, SVG or TSX. Keep the notice. Name controls. Label unfamiliar actions visibly. Use official marks only for real integrations.
 
 Pair ink and ground on `body`. Carry color from the work across pages. Write useful alt text. Match photos to packaging. Avoid default cream, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 

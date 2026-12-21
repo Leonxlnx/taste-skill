@@ -44,6 +44,7 @@ jobs:
           node tests/paper.mjs --no-browser
           node tests/fan.mjs --no-browser
           node tests/flap.mjs --no-browser
+          node tests/strip.mjs --no-browser
           node tests/swatches.mjs
           node tests/words.mjs --no-browser
           node tests/exposure.mjs --no-browser

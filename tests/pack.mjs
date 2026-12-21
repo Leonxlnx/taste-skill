@@ -476,6 +476,7 @@ try {
   assert.match(prompt, /^---\nname: design-taste-frontend\n/);
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(!/photos\.mjs|references\/photos\.md/.test(prompt));
+  assert(!/assets\/strip\/|references\/type-elements\.md/.test(prompt));
   assert(prompt.length < 7000);
   assert(prompt.includes('](references/writing.md)'));
   const writing = fs.readFileSync(path.join(skill, 'references/writing.md'), 'utf8');
@@ -491,6 +492,8 @@ try {
   const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
   assert(sourceFor('SKILL.md').includes('](references/writing.md)'));
   assert(sourceFor('SKILL.md').includes('photos.mjs search --series'));
+  assert(sourceFor('SKILL.md').includes('](assets/strip/README.md)'));
+  assert(sourceFor('SKILL.md').includes('](references/type-elements.md)'));
   assert.equal(writing, sourceFor('references/writing.md'));
   {
     // Reconstruct the exact selected SVG files in group order from
