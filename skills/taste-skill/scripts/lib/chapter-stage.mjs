@@ -295,3 +295,73 @@ export function chapterScript(mode){
   const fn={reel,prints,track,drift}[mode];
   return ("'use strict';\n("+mount+")('"+mode+"', "+fn+");\n").replace(/\r\n?/g,'\n');
 }
+
+// Shared by the three photo cameras. The exported chapter remains
+// standalone and each mode includes only its own renderer.
+function photos(kind,make,project){
+  if(!('ResizeObserver' in window&&'IntersectionObserver' in window&&'AbortController' in window&&
+    CSS.supports('height:1svh')&&CSS.supports('overflow:clip')))return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
+  const unit=t=>t<0?0:t>1?1:t;
+  const smooth=t=>{t=unit(t);return t*t*(3-2*t)};
+  const mix=(a,b,f)=>a+(b-a)*f;
+  for(const root of document.querySelectorAll('[data-taste-chapter='+kind+']')){
+    if(root.hasAttribute('data-tc-mounted'))continue;
+    const steps=Array.from(root.children),n=steps.length;
+    if(n<2||n>5||steps.some(s=>s.tagName!=='SECTION'||s.children.length!==2||
+      !s.firstElementChild.matches('.tc-art')||!s.lastElementChild.matches('.tc-copy')))continue;
+    const text=steps.map(s=>s.lastElementChild);
+    const art=steps.map(s=>s.firstElementChild);
+    const interactive='button,a,input,select,iframe,canvas,textarea,video,audio,summary,[usemap],[tabindex],[contenteditable]';
+    const pictures=art.map(a=>Array.from(a.children,e=>e.matches('picture')?e.querySelector(':scope > img:only-of-type'):e));
+    if(pictures.some((p,i)=>!p.length||p.length>(kind==='field'?3:1)||p.some(im=>im?.tagName!=='IMG')||
+      art[i].matches(interactive)||art[i].querySelector(interactive)))continue;
+    const img=pictures.flat(),wall=document.createElement('div');
+    wall.setAttribute('aria-hidden','true');
+    const stage=make({root,steps,text,n,pictures,img,wall,unit,smooth,mix,project});
+    if(!stage)continue;
+    const actions=new AbortController(),opts={passive:true,signal:actions.signal};
+    let frame=0,printing=false,near=true,resize=true;
+    function draw(){
+      frame=0;
+      if(actions.signal.aborted||printing||(!near&&!resize))return;
+      if(resize&&(motion.matches||img.some(im=>!im.naturalWidth||!im.complete)))stage.off();
+      else stage.draw(resize);
+      resize=false;
+    }
+    function request(){if(!frame&&!actions.signal.aborted&&!printing&&(near||resize))frame=requestAnimationFrame(draw)}
+    function fit(){resize=true;request()}
+    root.addEventListener('focusin',e=>{
+      const i=text.findIndex(t=>t.contains(e.target));
+      if(i<0)return;
+      const at=stage.offset(i,e.target!==text[i]&&e.target.matches(':focus-visible'));
+      if(at==null)return;
+      const dy=root.getBoundingClientRect().top+at-(parseFloat(getComputedStyle(wall).top)||0);
+      if(Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});
+      cancelAnimationFrame(frame);near=true;draw();
+    },opts);
+    const size=new ResizeObserver(fit);size.observe(root);for(const t of text)size.observe(t);
+    const view=new IntersectionObserver(e=>{near=e.at(-1).isIntersecting;request()},{rootMargin:'100% 0px'});
+    view.observe(root);
+    for(const im of img){
+      im.addEventListener('load',fit,opts);im.addEventListener('error',fit,opts);
+    }
+    document.addEventListener('scroll',request,{...opts,capture:true});
+    window.addEventListener('resize',fit,opts);motion.addEventListener('change',fit,opts);
+    window.addEventListener('beforeprint',()=>{printing=true;stage.off()},opts);
+    window.addEventListener('afterprint',()=>{printing=false;fit()},opts);
+    root.setAttribute('data-tc-mounted','');
+    root.addEventListener('taste:change',fit,opts);
+    root.addEventListener('taste:detach',e=>{
+      if(e.target!==root)return;
+      actions.abort();cancelAnimationFrame(frame);view.disconnect();size.disconnect();stage.off();
+      root.removeAttribute('data-tc-mounted');
+    },opts);
+    request();
+  }
+}
+
+export function cameraScript(kind,make,project){
+  if(!['field','passage','arc'].includes(kind))throw Error('Unknown chapter.');
+  return ("'use strict';\n("+photos+")('"+kind+"',"+make+(project?','+project:'')+");\n").replace(/\r\n?/g,'\n');
+}

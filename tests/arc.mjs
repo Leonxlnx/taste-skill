@@ -53,6 +53,9 @@ function sample(settings={}){
   }
   if(settings.missing)html=html.replace('src="data:','data-file="data:');
   if(settings.interactive)html=html.replace('<img','<button>View</button><img');
+  if(settings.link)html=html.replace('class="tc-art"','class="tc-art" tabindex="0"');
+  if(settings.extra)html=html.replace(/<img [^>]+>/,tag=>'<picture>'+tag+tag+'</picture><span></span>');
+  if(settings.sources)html=html.replace(/<img [^>]+>/g,tag=>'<picture><source media="(max-width:640px)" srcset="'+tag.match(/src="([^"]+)"/)[1]+'">'+tag+'</picture>');
   if(settings.long)html=html.replace('Cross on foot','Cross on foot. '.repeat(60));
   html=html.replaceAll('</p></div>','</p><button>Play</button></div>');
   if(!settings.static)html=html.replace('</body>','<script>'+files['chapter.js']+'</script></body>');
@@ -139,7 +142,7 @@ if(!process.argv.includes('--no-browser')){
   try{
     await browser.ready;
     for(const width of [1440,390,320])await check(browser,width);
-    for(const opts of ['static','missing','long','interactive']){
+    for(const opts of ['static','missing','long','interactive','link','extra']){
       const tab=await display(browser,sample({[opts]:true}),320);
       const data=await settle(tab,.3);
       assert(!data.active&&data.linear&&!data.overflow&&data.shown.length===3,opts);
@@ -149,6 +152,15 @@ if(!process.argv.includes('--no-browser')){
     const data=await settle(pair,1);
     assert(data.active&&!data.overflow&&data.shown[0]===1);
     await pair.close();
+    const photos=await display(browser,sample({sources:true}),390);
+    assert((await settle(photos,0)).active);
+    await photos.evaluate(()=>dispatchEvent(new Event('beforeprint')));
+    const printed=await settle(photos,0);
+    assert(!printed.active&&printed.linear&&printed.shown.length===3);
+    await photos.evaluate(()=>dispatchEvent(new Event('afterprint')));
+    const back=await settle(photos,1);
+    assert(back.active&&back.shown[0]===1);
+    await photos.close();
     await download(browser,'arc');
   }finally{await browser.close()}
   console.log('ok - projection, direction, focus, stills, fallback, cleanup and ZIP');

@@ -1,5 +1,6 @@
 // Scroll along a circular projection wall. Local stills only.
 import './help.mjs';
+import { cameraScript } from './chapter-stage.mjs';
 
 export const arcCue='Project the stills along one curved wall. Keep faces in view on both sizes.';
 export const arcMatch=summary=>/\b(?:film|cinema|screenings?|movie|theatre|stage|trailer|reel|sound design|composer|exhibition|photograph(?:y|er)|gallery|museum|kino|filme?|galerie|ausstellung|fotograf\w*)s?\b/i.test(summary);
@@ -96,136 +97,87 @@ function project(ctx,light,images,centres,at,height){
   ctx.globalCompositeOperation='source-over';
 }
 
-function room(project){
-  if(!('ResizeObserver' in window&&'IntersectionObserver' in window&&'AbortController' in window&&
-    CSS.supports('height:1svh')&&CSS.supports('overflow:clip')))return;
-  const motion=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
-  const unit=t=>t<0?0:t>1?1:t;
-  const smooth=t=>{t=unit(t);return t*t*(3-2*t)};
-  for(const root of document.querySelectorAll('[data-taste-chapter=arc]')){
-    if(root.hasAttribute('data-tc-mounted'))continue;
-    const steps=Array.from(root.children),n=steps.length;
-    const text=steps.map(s=>s.querySelector(':scope > .tc-copy'));
-    const img=steps.map(s=>s.querySelector(':scope > .tc-art > img, :scope > .tc-art > picture > img'));
-    if(n<2||n>5||img.some((im,i)=>!im||!text[i]||steps[i].tagName!=='SECTION'||
-      steps[i].children.length!==2||!steps[i].firstElementChild.matches('.tc-art')||
-      steps[i].firstElementChild.children.length!==1||
-      steps[i].firstElementChild.querySelector('button,a,input,select,iframe,canvas,textarea,video,audio,summary,[tabindex],[contenteditable]')))continue;
-    const auto=text.map(t=>!t.hasAttribute('tabindex'));
-    const wall=document.createElement('div'),c=document.createElement('canvas'),l=document.createElement('canvas');
-    const ctx=c.getContext('2d'),light=l.getContext('2d');
-    if(!ctx||!light)continue;
-    l.width=96;l.height=70;
-    wall.setAttribute('aria-hidden','true');wall.className='tz-room';wall.append(l,c);
-    const actions=new AbortController();
-    const opts={passive:true,signal:actions.signal};
-    let projected=-1,frames;
-    // Rasterise vector previews once, never once per column.
-    const cache=new WeakMap();
-    function still(im){
-      const url=im.currentSrc;
-      if(!/^(?:data:image\/svg)|\.svg(?:$|[?#])/i.test(url.slice(0,512)))return im;
-      if(cache.get(im)?.url===url)return cache.get(im).pic;
-      const pic=document.createElement('canvas'),pen=pic.getContext('2d');
-      if(!pen)return im;
-      const f=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
-      pic.width=Math.max(1,Math.round(im.naturalWidth*f));
-      pic.height=Math.max(1,Math.round(im.naturalHeight*f));
-      pen.drawImage(im,0,0,pic.width,pic.height);cache.set(im,{url,pic});
-      return pic;
-    }
-    let frame=0,ended=false,near=true,mount=false,resize=true,centres,hh,H,last=-3,chosen=-1;
-    function off(){
-      mount=false;wall.remove();last=-3;chosen=-1;
-      root.removeAttribute('data-tc-run');root.style.removeProperty('--tz-n');
-      for(const [i,t] of text.entries()){
-        steps[i].style.removeProperty('--tz-row');
-        if(auto[i])t.removeAttribute('tabindex');
-        steps[i].removeAttribute('data-tz-hide');t.style.removeProperty('--tz-x');t.style.removeProperty('--tz-y');
-      }
-    }
-    function layout(){
-      resize=false;
-      if(motion.matches||img.some(im=>!im.naturalWidth||!im.complete))return off();
-      if(!mount){
-        root.style.setProperty('--tz-n',n);
-        for(let i=0;i<n;i++){
-          steps[i].style.setProperty('--tz-row',i+1);
-          if(auto[i])text[i].tabIndex=-1;
-        }
-        root.setAttribute('data-tc-run','');root.prepend(wall);
-      }
-      H=wall.clientHeight;
-      const W=wall.clientWidth;
-      hh=Math.max(...text.map(t=>t.offsetHeight));
-      if(H<480||W<285||hh>H*.51||text.some(t=>t.scrollWidth>t.clientWidth+1))return off();
-      const f=Math.min(devicePixelRatio||1,2,2250/W,1840/H);
-      c.width=Math.round(W*f);c.height=Math.round(H*f);
-      centres=img.map(im=>getComputedStyle(im).objectPosition.split(' ').map(v=>v.endsWith('%')?unit(parseFloat(v)/100):.5));
-      try{frames=img.map(still)}catch{off();return}
-      mount=true;last=-3;projected=-1;
-    }
-    function draw(){
-      frame=0;
-      if(ended||(!near&&!resize))return;
-      if(resize)layout();
-      if(!mount)return;
-      const at=Math.min(n-1,Math.max(0,(wall.getBoundingClientRect().top-root.getBoundingClientRect().top)/H));
-      if(Math.abs(at-last)<.00001)return;
-      last=at;
-      const i=Math.floor(at),u=i+smooth((at-i-.13)/.74);
-      const here=Math.round(u);
-      const dy=(text[here].offsetHeight-hh)*.5;
-      for(const [k,t] of text.entries()){
-        steps[k].toggleAttribute('data-tz-hide',k!==here);
-        t.style.setProperty('--tz-x',here===k?(k-u)*5+'%':'0px');
-        t.style.setProperty('--tz-y',here===k?((at-k)*H+dy)+'px':'0px');
-      }
-      if(u!==projected){
-        try{project(ctx,light,frames,centres,u,hh/H)}catch{off();return}
-        projected=u;
-      }
-      if(chosen!==here){
-        const previous=text[chosen];
-        chosen=here;
-        // A control must never stay focused behind a different caption.
-        if(previous?.contains(document.activeElement))text[here].focus({preventScroll:true});
-        root.dispatchEvent(new CustomEvent('taste:step',{detail:{section:steps[here],index:here}}));
-      }
-    }
-    function request(){if(!frame&&!ended&&(near||resize))frame=requestAnimationFrame(draw)}
-    function fit(){resize=true;request()}
-    function jump(i){
-      if(!mount)return;
-      const st=parseFloat(getComputedStyle(wall).top)||0;
-      const pos=root.getBoundingClientRect().top+i*H-st;
-      if(Math.abs(pos)>1)scrollBy({top:pos,behavior:'instant'});
-      cancelAnimationFrame(frame);near=true;draw();
-    }
-    root.addEventListener('focusin',e=>{
-      const i=text.findIndex(t=>t.contains(e.target));
-      if(i>=0&&(i!==chosen||e.target!==text[i]&&e.target.matches(':focus-visible')))jump(i);
-    },opts);
-    const size=new ResizeObserver(fit);size.observe(root);for(const t of text)size.observe(t);
-    const view=new IntersectionObserver(e=>{near=e.at(-1).isIntersecting;request()},{rootMargin:'100% 0px'});
-    view.observe(root);
-    for(const im of img){
-      im.addEventListener('load',fit,opts);im.addEventListener('error',fit,opts);
-    }
-    document.addEventListener('scroll',request,{...opts,capture:true});
-    window.addEventListener('resize',fit,opts);motion.addEventListener('change',fit,opts);
-    root.setAttribute('data-tc-mounted','');
-    root.addEventListener('taste:change',fit,opts);
-    root.addEventListener('taste:detach',e=>{
-      if(e.target!==root)return;
-      ended=true;
-      cancelAnimationFrame(frame);view.disconnect();size.disconnect();actions.abort();off();
-      root.removeAttribute('data-tc-mounted');
-    },opts);
-    request();
+function room({root,steps,text,n,img,wall,unit,smooth,project}){
+  const auto=text.map(t=>!t.hasAttribute('tabindex'));
+  const c=document.createElement('canvas'),l=document.createElement('canvas');
+  const ctx=c.getContext('2d'),light=l.getContext('2d');
+  if(!ctx||!light)return;
+  l.width=96;l.height=70;
+  wall.className='tz-room';wall.append(l,c);
+  let projected=-1,frames;
+  // Rasterise vector previews once, never once per column.
+  const cache=new WeakMap();
+  function still(im){
+    const url=im.currentSrc;
+    if(!/^(?:data:image\/svg)|\.svg(?:$|[?#])/i.test(url.slice(0,512)))return im;
+    if(cache.get(im)?.url===url)return cache.get(im).pic;
+    const pic=document.createElement('canvas'),pen=pic.getContext('2d');
+    if(!pen)return im;
+    const f=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+    pic.width=Math.max(1,Math.round(im.naturalWidth*f));
+    pic.height=Math.max(1,Math.round(im.naturalHeight*f));
+    pen.drawImage(im,0,0,pic.width,pic.height);cache.set(im,{url,pic});
+    return pic;
   }
+  let mount=false,centres,hh,H,last=-3,chosen=-1;
+  function off(){
+    mount=false;wall.remove();last=-3;chosen=-1;
+    root.removeAttribute('data-tc-run');root.style.removeProperty('--tz-n');
+    for(const [i,t] of text.entries()){
+      steps[i].style.removeProperty('--tz-row');
+      if(auto[i])t.removeAttribute('tabindex');
+      steps[i].removeAttribute('data-tz-hide');t.style.removeProperty('--tz-x');t.style.removeProperty('--tz-y');
+    }
+  }
+  function layout(){
+    if(!mount){
+      root.style.setProperty('--tz-n',n);
+      for(let i=0;i<n;i++){
+        steps[i].style.setProperty('--tz-row',i+1);
+        if(auto[i])text[i].tabIndex=-1;
+      }
+      root.setAttribute('data-tc-run','');root.prepend(wall);
+    }
+    H=wall.clientHeight;
+    const W=wall.clientWidth;
+    hh=Math.max(...text.map(t=>t.offsetHeight));
+    if(H<480||W<285||hh>H*.51||text.some(t=>t.scrollWidth>t.clientWidth+1))return off();
+    const f=Math.min(devicePixelRatio||1,2,2250/W,1840/H);
+    c.width=Math.round(W*f);c.height=Math.round(H*f);
+    centres=img.map(im=>getComputedStyle(im).objectPosition.split(' ').map(v=>v.endsWith('%')?unit(parseFloat(v)/100):.5));
+    try{frames=img.map(still)}catch{off();return}
+    mount=true;last=-3;projected=-1;
+  }
+  function draw(resize){
+    if(resize)layout();
+    if(!mount)return;
+    const at=Math.min(n-1,Math.max(0,(wall.getBoundingClientRect().top-root.getBoundingClientRect().top)/H));
+    if(Math.abs(at-last)<.00001)return;
+    last=at;
+    const i=Math.floor(at),u=i+smooth((at-i-.13)/.74);
+    const here=Math.round(u);
+    const dy=(text[here].offsetHeight-hh)*.5;
+    for(const [k,t] of text.entries()){
+      steps[k].toggleAttribute('data-tz-hide',k!==here);
+      t.style.setProperty('--tz-x',here===k?(k-u)*5+'%':'0px');
+      t.style.setProperty('--tz-y',here===k?((at-k)*H+dy)+'px':'0px');
+    }
+    if(u!==projected){
+      try{project(ctx,light,frames,centres,u,hh/H)}catch{off();return}
+      projected=u;
+    }
+    if(chosen!==here){
+      const previous=text[chosen];
+      chosen=here;
+      // A control must never stay focused behind a different caption.
+      if(previous?.contains(document.activeElement))text[here].focus({preventScroll:true});
+      root.dispatchEvent(new CustomEvent('taste:step',{detail:{section:steps[here],index:here}}));
+    }
+  }
+  function offset(i,key){if(mount&&(i!==chosen||key))return i*H}
+  return {draw,off,offset};
 }
 
 export function arcScript(){
-  return ("'use strict';\n("+room+")("+project+");\n").replace(/\r\n?/g,'\n');
+  return cameraScript('arc',room,project);
 }
