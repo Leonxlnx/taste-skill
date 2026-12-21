@@ -239,8 +239,9 @@ try {
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <style>body{margin:0}main{padding-top:26rem;padding-bottom:1020px}
         aside{position:sticky;bottom:0;height:14rem;background:#fff}
-        aside.flow{position:static}button{padding:10px}</style>
-      <main><button id="hold">Reserve</button><button id="flow">Show</button><button id="menu">Menu</button></main>
+        aside.flow{position:static}button{padding:10px}
+        @media(min-width:15em){aside.hold{height:6rem}}</style>
+      <main><button id="hold">Reserve</button><button id="flow">Show</button><button id="menu">Menu</button><button id="early">Pay</button></main>
       <aside hidden><button>private-booking-details</button></aside>
       <script>
         document.addEventListener('click',e=>{
@@ -265,7 +266,44 @@ try {
     assert.deepEqual(cover,{edge:'bottom',depth:448,screen:720,focus:true,image:'task-1-dock-32.jpg'});
     assert(fs.statSync(path.join(root,'.taste-skill','look',cover.image)).size>500);
     assert(!times.stdout.includes('private-booking-details'));
+    // With no compact layout at 20px, report that first obstruction once.
+    const early = await test(['times.html','--at','320','--json',
+      ...another('early', [['tap','#early'],['see','#early']])
+    ],0);
+    const middle = JSON.parse(early.stdout).views[0];
+    assert.deepEqual(middle.task.reflow.map(c=>!!c.dock), [false,true,false]);
+    assert.deepEqual(middle.task.reflow[1].dock,{edge:'bottom',depth:280,screen:720,focus:true,image:'task-1-dock-20.jpg'});
+    assert.equal(middle.findings.filter(f=>f.code==='covered-action').length,1);
     console.log('ok - sticky summary covers an action only after selection with larger text');
+    // The total bar can be short and never enlarge the page while
+    // both a label in it and the active control below it are cut off.
+    fs.writeFileSync(path.join(root, 'short.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}main{padding-top:18rem;min-height:1100px}button{padding:10px}
+       aside{position:fixed;inset:auto 0 0;height:6rem;background:white}
+       aside a{display:block;width:max-content;margin-left:6rem;font:1rem Arial;white-space:nowrap}
+       .scroll{overflow-x:auto;height:2rem}.closed{transform:translateX(100%)}</style>
+      <main><button id="open">Select</button><button id="scroll">List</button><button id="closed">Other</button></main>
+      <aside hidden><a href="#open">Review private seats</a></aside>
+      <script>
+        document.addEventListener('click',e=>{
+          const panel=document.querySelector('aside');
+          panel.className=e.target.id;
+          panel.hidden=false;
+        });
+      </script>`);
+    const brief = await test(['short.html','--at','320','--json',
+      ...another('short-open', [['tap','#open'],['see','#open']]),
+      ...another('short-scroll', [['tap','#scroll'],['see','#scroll']]),
+      ...another('short-closed', [['tap','#closed'],['see','#closed']])
+    ],0);
+    const detail = JSON.parse(brief.stdout).views[0];
+    const check = detail.tasks.map(t=>t.reflow.map(c=>[c.extra,c.dock?.depth,c.clipped?.where]));
+    const fine = [0,undefined,undefined];
+    assert.deepEqual(check,[[fine,fine,[0,192,'fixed control']],[fine,fine,fine],[fine,fine,fine]]);
+    assert.equal(detail.tasks[0].reflow[2].dock.focus,true);
+    assert(!brief.stdout.includes('Review private seats'));
+    console.log('ok - fixed control and keyboard obstruction at 2x, including a bar below one third of the screen');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +

@@ -1,7 +1,7 @@
 // A 320px tab with larger browser fonts. Leave CSS, tab size and
 // page controls alone. Keep the report free of copy, data and selectors.
 import './help.mjs';
-import {reviewDock} from './look-dock.mjs';
+import {reviewDock,capture} from './look-dock.mjs';
 import {setTimeout as wait} from 'node:timers/promises';
 
 function largeType(){
@@ -34,12 +34,14 @@ function largeType(){
     const local=!clipped&&control.scrollWidth>control.clientWidth+3&&control.clientWidth>8;
     const heading=el.closest('h1,h2,h3');
     const lines=(heading?!word:!label&&action)&&text.getClientRects().length>1;
-    if(!numeric&&!out&&!local&&!lines)continue;
+    const edge=action&&box.left<width&&box.right>0&&box.bottom>0&&box.top<innerHeight&&(box.left<-3||box.right>width+3);
+    if(!numeric&&!out&&!local&&!lines&&!edge)continue;
     // Chromium can return text rectangles inside a closed disclosure.
     if(el.checkVisibility?.()===false&&getComputedStyle(el).display!=='contents')continue;
-    let skip=false,masked=false;
+    let skip=false,masked=false,fixed=false;
     for(let p=el;p&&p!==document.body;p=p.parentElement){
       const s=getComputedStyle(p);
+      if(s.position==='fixed')fixed=true;
       if(out&&/hidden|clip/.test(s.overflowX)){
         const bounds=p.getBoundingClientRect();
         if(rtl?bounds.left+scrollX>=-3:bounds.right+scrollX<=width+3)masked=true;
@@ -55,6 +57,8 @@ function largeType(){
       if(!across)across=hit;
       else if(!below&&hit.y>across.y+240)below=hit;
     }
+    // A fixed action can run off the viewport without expanding the document.
+    if(edge&&fixed&&!clipped)clipped={where:'fixed control',y:location(el,box).y};
     if(local&&/hidden|clip/.test(getComputedStyle(control).overflowX)){
       const rect=control.getBoundingClientRect();
       if(box.left<rect.left-3||box.right>rect.right+3)clipped=location(control,box);
@@ -91,7 +95,7 @@ function largeType(){
 export async function reflow(call,run,view,photos,index){
   const checks=[];
   const set=standard=>call('Page.setFontSizes',{fontSizes:{standard,fixed:Math.round(13*standard/16)}});
-  let changed=false;
+  let changed=false,first;
   try{
     for(const standard of [16,20,32]){
       if(standard!==16){
@@ -109,11 +113,9 @@ export async function reflow(call,run,view,photos,index){
       const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
       const spot=(overflow&&sample.across)||sample.clipped||sample.split||sample.word||sample.label;
       if(spot||overflow){
-        const name=(index?'task-'+index+'-':'')+'reflow-'+standard;
+        first??={issue:sample,spot,wide:overflow};
         const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
-        const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:true,clip});
-        photos[name]=Buffer.from(data,'base64');
-        sample.image=name+'.jpg';
+        sample.image=await capture(call,photos,index,'reflow',standard,clip);
       }
       if(view.task&&!checks.some(c=>c.dock))await reviewDock(run,view,sample,photos,index,call);
     }
@@ -123,10 +125,8 @@ export async function reflow(call,run,view,photos,index){
   // A pass with user input has its own tab and captures. Resize only
   // after its last assertion, never while a gesture or a film is running.
   (view.task||view).reflow=checks;
-  const issue=checks.find(c=>c.image);
-  if(!issue)return;
-  const wide=issue.extra>Math.max(2,checks[0].extra+2);
-  const spot=(wide&&issue.across)||issue.clipped||issue.split||issue.word||issue.label;
+  if(!first)return;
+  const {issue,spot,wide}=first;
   const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text may be clipped':
     issue.split?'a number wraps inside the digits':(issue.word?'a heading':'a control')+' breaks inside a word';
   const hint=/\bh[1-3] near/.test(spot?.where)?'Give words room. Fit display type with rem + vw or add a soft hyphen.':'Wrap the group before shrinking text.';

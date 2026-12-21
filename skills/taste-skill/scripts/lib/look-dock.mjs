@@ -20,14 +20,14 @@ function checkDock(center){
       if(!['sticky','fixed'].includes(css.position))continue;
       const r=n.getBoundingClientRect();
       const depth=Math.round(Math.min(h,r.bottom)-Math.max(0,r.top));
-      if(depth<.39*h||Math.min(r.right,w)-Math.max(0,r.left)<.74*w||
+      if(Math.min(r.right,w)-Math.max(0,r.left)<.74*w||
          n.closest('dialog,nav,[role=navigation],[role=menu],[role=dialog],[popover]')||
          !n.querySelector(control)||css.visibility==='hidden'||+css.opacity<.65)continue;
       const edge=Math.abs(r.bottom+parseFloat(css.bottom)-h)<4?'bottom':
         Math.abs(r.top-parseFloat(css.top))<4?'top':'';
       if(!edge)continue;
       // Only report a real covered action. Avoid large menus and nested overlays.
-      const buttons=[focus,...Array.from(document.querySelectorAll(control)).slice(0,320)];
+      const buttons=depth<.39*h?[focus]:[focus,...Array.from(document.querySelectorAll(control)).slice(0,320)];
       for(const b of buttons){
         if(!b?.matches?.(control)||n.contains(b)||b.contains(n)||
           b.closest('dialog,[inert],[hidden],[aria-disabled=true],[aria-hidden=true]'))continue;
@@ -45,13 +45,18 @@ function checkDock(center){
   }
 }
 
+// Save only pixels from this check. A missing clip means the visible screen.
+export async function capture(call,photos,index,step,standard,clip){
+  const name=(index?'task-'+index+'-':'')+step+'-'+standard;
+  const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:!!clip,clip});
+  photos[name]=Buffer.from(data,'base64');
+  return name+'.jpg';
+}
+
 export async function reviewDock(run,view,sample,photos,index,call){
   const hit=await run(checkDock,sample.standard===32);
   if(!hit)return;
-  const name='task-'+index+'-dock-'+sample.standard;
-  const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:90,captureBeyondViewport:false});
-  photos[name]=Buffer.from(data,'base64');
-  sample.dock={...hit,image:name+'.jpg'};
+  sample.dock={...hit,image:await capture(call,photos,index,'dock',sample.standard)};
   const {edge,depth,screen,focus}=hit;
   const target=focus?'the focused control':'a control';
   view.findings.push({level:'review',code:'covered-action',where:'step '+view.task.completed,
