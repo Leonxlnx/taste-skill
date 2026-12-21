@@ -124,6 +124,33 @@ try {
           file + ' image',
         );
         assert.equal(await evaluate('location.href'), target);
+        if (file === 'index.html') {
+          const state = await evaluate(`(() => {
+            const book = document.querySelector('taste-spread');
+            return {
+              parts: new Set([...document.querySelectorAll('[data-part]')].map(e => e.dataset.part)).size,
+              books: book.querySelectorAll('img').length,
+              active: book.hasAttribute('data-turn'),
+              staticSpread: !!book.querySelector('[data-pages] img'),
+              nav: [...document.querySelectorAll('header nav')].filter(n => n.getBoundingClientRect().height > 0).length,
+            };
+          })()`);
+          assert.equal(state.parts, 16, 'all interactions are present');
+          assert.equal(state.books, 2, 'one cover, one spread');
+          assert.equal(state.active, mode === 'normal', 'a moving cover only with room and motion enabled');
+          assert.equal(state.staticSpread, mode !== 'normal', 'plain image fallback');
+          if (mode === 'static') assert.equal(state.nav, 1, 'one visible no-script navigation');
+          if (mode === 'normal') {
+            await evaluate('document.querySelector("[data-book-intro] a").click()');
+            const turned = `document.querySelector('.ts-lid').style.transform === 'rotateY(-180deg)' &&
+              Math.abs(document.querySelector('[data-pages]').getBoundingClientRect().top) < 1.5`;
+            for (let i=0; i<70 && !await evaluate(turned); i++) await sleep(50);
+            assert(await evaluate(turned), 'the native link opens the printed spread at '+width);
+            await evaluate('window.scrollTo({top:0,behavior:"instant"})');
+            await sleep(120);
+            assert.equal(await evaluate('document.querySelector(".ts-lid").style.transform'), 'rotateY(0deg)');
+          }
+        }
         if (mode === 'static')
           assert(
             await evaluate(
