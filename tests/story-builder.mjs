@@ -50,6 +50,28 @@ function catalogue(){
     if(rhythm.some((r,i)=>r===rhythm[i-1]))neighbors++;
   }
   assert(long<12 && neighbors<32,'adjacent or full-width repeats across 256 plans: '+[long,neighbors]);
+  // A mobile visitor should seldom see a caption on the way out and a
+  // second block of prose on the way in. Leave room for deliberate exceptions.
+  for(const [name,route] of Object.entries({
+    rooms:'open wide edge spread detail rows work spread finish',
+    project:'open wide spread detail pair spread shelf aside finish',
+    record:'open pair work wide detail spread rows work finish'
+  })){
+    let notes=0,seams=0,copies=0;
+    const plans=new Set(),first=new Set();
+    for(let seed=0;seed<256;seed++){
+      const path=composition(route.split(' ').map(part=>({part})),name,seed).slice(1,-1);
+      const order=path.map(s=>patterns[s.pattern][3].replace(/[./]/g,''));
+      const moves=order.map(s=>s.replace(/[WD]+/g,'W').replace(/[TC]+/g,'T').replace(/(.)\1+/g,'$1'));
+      plans.add(path.map(s=>s.pattern).join('/'));
+      first.add(path[0].pattern);
+      if(order.map(s=>s.includes('C')?'C':'-').join('').includes('CCC'))notes++;
+      if(moves.some((s,i)=>s.startsWith('T')&&moves[i-1]?.endsWith('T')))seams++;
+      if(moves.some((s,i)=>s===moves[i-1]))copies++;
+    }
+    assert(notes<16&&seams<64&&copies<48,name+' repeated notes, prose breaks, repeated shapes: '+[notes,seams,copies]);
+    assert(first.size>=3&&plans.size>=200,name+' still varies: '+plans.size);
+  }
   // Same surface, different jobs. A playable postcard and an album have
   // no practice sessions. An unknown subject should not invent a gallery.
   const routes=[
@@ -451,6 +473,24 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       await Promise.all([...document.images].map(img=>img.decode()));
     });
     await fit(section,false);
+    const diptych='.piece-'+(Object.keys(patterns).indexOf('rise')+2);
+    for(const width of [1440,390]){
+      await section.resize(width);
+      assert(await section.evaluate(css=>{
+        const pair=document.querySelector(css);
+        const pictures=[...pair.querySelectorAll('img')].map(e=>e.getBoundingClientRect());
+        const wide=innerWidth>760;
+        pictures.sort((a,b)=>wide?a.x-b.x:a.y-b.y);
+        const [one,two]=pictures;
+        const joined=wide?one.right===two.left:one.bottom===two.top;
+        const shot=pair.querySelector('.work > picture');
+        const text=document.createTextNode('A related passage');
+        shot.replaceWith(text);
+        const gap=getComputedStyle(pair).columnGap;
+        text.replaceWith(shot);
+        return joined&&one.left===0&&two.right===document.documentElement.clientWidth&&parseFloat(gap)>0;
+      },diptych),'two photographs touch edge to edge, prose keeps gutters at '+width);
+    }
     assert(await section.evaluate(()=>{
       const photo=document.querySelector('.ts-flow img');
       const part=photo.closest('.ts-flow > *');

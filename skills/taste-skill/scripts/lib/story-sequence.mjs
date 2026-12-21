@@ -4,41 +4,41 @@ import './help.mjs';
 import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
-  offset:['wide','Title over wider view. Align an edge.','.TTTT./.WWWWW','.TTT/WWWW'],
-  sweep:['wide','Full bleed. Inset note below.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
+  offset:['wide','Title above wider view.','.TTTT./.WWWWW','.TTT/WWWW'],
+  sweep:['wide','Bleed to both edges. Inset the fact.','WWWWWW/.CCC..','WWWWWW/.CCCC.'],
   plate:['wide','Full width result.','WWWWWW','W'],
   strand:['wide','Extend name past the edge.','WWWWW./...TTT','WWW./TTTT'],
   inlay:['edge','Tall detail beside title and result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
-  margin:['edge','Note in the margin.','..TTTT/CCWWWW','T/W/C'],
+  margin:['edge','Align name with lower edge.','TTWWWW','W/T'],
   diagonal:['edge','Small detail high, broad view below.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
   match:['edge','Join unequal views.','WWDDD./CCDDD.','WWDD/CCCC'],
   facing:['pair','Align title with the pair.','TTTT../WWWDDD','TT/WD'],
-  hinge:['pair','One note under both views.','WWWDDD/..CC..','W/D/C'],
-  proof:['pair','Follow the pair with a precise finding.','TTTTTT/WWWDDD/CCCC..','T/W/D/C'],
+  hinge:['pair','Compare on one scale.','WWWDDD/..CC..','W/D/C'],
+  proof:['pair','State one difference.','TTTTTT/WWWDDD/CCCC..','T/W/D/C'],
   interval:['pair','Center a pair at one scale.','.WWDD.','WW./.DD'],
   lens:['detail','Detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
-  specimen:['detail','Inset detail, note below.','..WWW./..CCC.','WWW./CCC.'],
-  footnote:['detail','Small detail above a full spread.','...DD./WWWWWW/..CCC.','..DD/WWWW/CCCC'],
-  centerfold:['detail','Center the work. Match the note below.','.WWWW./.CCCC.','W/C'],
-  marginNote:['aside','Indent the note under the work.','WWWW../..CCCC','W/C'],
+  specimen:['detail','One detail at reading size.','.WWWW.','W'],
+  footnote:['detail','Align the object and detail at the base.','WWWWDD','WWWW/.DDD'],
+  centerfold:['detail','Align the evidence and finding.','..WWWW/..CCCC','W/C'],
+  marginNote:['aside','Inset one fact.','WWWW../..CCCC','W/C'],
   aside:['aside','Small sample beside text.','WW.CCC','CCC/.WW'],
   contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
-  voice:['aside','Offset the note below the work.','..WWWW/.CC...','C/W'],
-  surface:['work','Center result above control.','.WWWW./.AAAA.','W/A'],
-  inspector:['work','Keep the control just before its result.','WWWWTT/WWWWAA','T/A/W'],
+  voice:['aside','Lead into the work.','CCCC../WWWW..','C/W'],
+  surface:['work','Control below result.','.WWWW./.AAAA.','W/A'],
+  inspector:['work','Put control by result.','WWWWTT/WWWWAA','T/A/W'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
   gutter:['spread','Face one view with one passage.','TT.WWW/CC.WWW','T/W/C'],
-  facingPage:['spread','Low detail beside the work.','WWW.../WWW.DD/WWW.CC','WWW/.DD/.CC'],
-  step:['spread','Step from detail to wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
-  rise:['spread','Stagger views. Drop the detail lower.','WWWW../WWWWDD/..CCDD','WWW./CCC./..DD'],
+  facingPage:['spread','Name the detail beside the work.','WWW.TT/WWW.DD','WWW/.TT/.DD'],
+  step:['spread','Step up to the wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
+  rise:['spread','Join equal frames on the horizon.','WWWDDD','W/D'],
   contents:['rows','Group by day or kind. Separate with space.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Inset together. Align prices or times.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
   reading:['rows','Bring related facts close together.','.LLLL.','L'],
   entries:['rows','Align the heading with the first entry.','TTTTT./LLLLL.','T/L'],
   shelf:['shelf','Let a small choice change the whole view.','.LLLL./WWWWWW','L/W'],
   index:['shelf','Fit live choices beside one large view.','WWWWLL','W/L'],
-  strip:['shelf','Spread the options. Explain one difference.','LLLLLL/CCCC..','L/C'],
+  strip:['shelf','Spread options. Name a difference.','LLLLLL/CCCC..','L/C'],
   stack:['shelf','Preview above related choices.','WWWCCC/LLLLLL','WW./CCC/LLL'],
   close:['finish','Center terms beside the action.','.CCAA.','C/A'],
   receipt:['finish','Stack title, total and action.','.TTTT./.LLLL./.AAAA.','T/L/A'],
@@ -62,7 +62,7 @@ export function composition(parts,source,seed=0) {
   for (const c of basis) x=Math.imul(x^c.charCodeAt(0),0x01000193);
   const next=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};
   let best,score=Infinity;
-  for(let i=0;i<32&&score;i++){
+  for(let i=0;i<40&&score;i++){
     let cost=0,last,second,third,full=false;
     const seen=new Set();
     const run=parts.map(p=>{
@@ -70,16 +70,18 @@ export function composition(parts,source,seed=0) {
       if(!options)return {...p};
       const pick=options[Math.floor(next()*options.length)];
       // Check the seam between sections even if their first rows differ.
-      if(seen.has(pick.id))cost+=3;
+      if(seen.has(pick.id))cost+=4;
       seen.add(pick.id);
       if(full&&pick.full)cost+=24;
       full||=pick.full;
-      if(last?.rhythm===pick.rhythm)cost+=6;
+      if(last?.rhythm===pick.rhythm)cost+=15;
       if(last?.id===pick.id)cost+=6;
       if(last?.order===pick.order)cost+=24;
-      if(/[TLC]/.test(pick.order[0])&&last?.order.endsWith(pick.order[0]))cost+=pick.order[0]==='T'?24:4;
+      if(last?.rhythm.endsWith('T')&&pick.lead==='T')cost+=14;
+      if(pick.lead==='L'&&last?.order.endsWith('L'))cost+=4;
       if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=6;
       if(second){
+        if([pick,last,second].every(p=>p.order.includes('C')))cost+=18;
         if(pick.side&&last.side&&second.side)cost+=24;
         if(pick.scale===last.scale&&pick.scale===second.scale)cost+=9;
         if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?12:1);
@@ -98,7 +100,7 @@ export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
     'Keep controls and focus in place.':
-    'Private. Keep scale changes. Group terms with choices.';
+    'Private. Set leads under titles. Group terms with choices.';
   const words=[intro,'',book.turn,
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. In carry-template.html mark text and actions with data-carry-keep. Keep a still.':
@@ -119,9 +121,9 @@ export function pageFiles(book,patterns,joined) {
       joined?.group?'See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
   }
   const slots={
-    T:['heading','h2','Only if needed'],
-    C:['context','p','Only facts the work cannot show'],
-    W:['work','div','Working example or result'],
+    T:['heading','h2','One fact or name'],
+    C:['context','p','Only if it changes the choice'],
+    W:['work','div','Actual example or result'],
     D:['other','div','Only a real difference'],
     L:['records','div','Group links in nav or values in a table. Use gaps, skip ruled rows'],
     A:['action','div','The control or next step and any conditions']
@@ -159,7 +161,7 @@ export function pageFiles(book,patterns,joined) {
   max-inline-size: 100%;
   font: inherit;
 }
-.ts-flow > * > .context { max-inline-size: 45ch; line-height: 1.45; }
+.ts-flow > * > .context { max-inline-size: 42ch; font-size: clamp(1rem, 1.35vw, 1.5rem); line-height: 1.45; }
 .ts-flow > * > .heading {
   font-size: clamp(1.5rem, 2.85vw, 3.6rem);
   line-height: 1.05;
@@ -221,11 +223,15 @@ export function pageFiles(book,patterns,joined) {
     const space=part==='finish'?'clamp(5rem, 10vw, 11rem)':
       part==='detail'||part==='aside'?'clamp(3.5rem, 6vw, 7rem)':'clamp(4.5rem, 8vw, 9rem)';
     const extras=step.pattern==='sweep'?'\n  padding-inline: 0;':
-      step.pattern==='facingPage'?'\n  align-items: end;':
+      ['margin','footnote'].includes(step.pattern)?'\n  align-items: end;':
       part==='rows'||part==='work'?'\n  align-items: start;':'';
     styles.push(root+' > .'+cls+' {\n  margin-block-start: '+space+';\n  grid-template-areas: '+areas(wide)+';'+extras+'\n}');
+    if(step.pattern==='rise'){
+      const photo=name=>':has(> .'+name+' > :is(img,picture):only-child)';
+      styles.push(root+' > .'+cls+photo('work')+photo('other')+' { padding-inline: 0; gap: 0; align-items: end; }');
+    }
     // The image spans two tracks. Keep a short title, note or action near its partner.
-    const meet={inspector:'TA',gutter:'TC',return:'CA',lens:'DC',match:'WC'}[step.pattern];
+    const meet={inspector:'TA',gutter:'TC',return:'CA',lens:'DC',match:'WC',facingPage:'TD'}[step.pattern];
     if(meet){
       const on=root+' > .'+cls+' > .';
       tight.push('  '+on+slots[meet[0]][0]+' { align-self: end; }','  '+on+slots[meet[1]][0]+' { align-self: start; }');
@@ -237,8 +243,8 @@ export function pageFiles(book,patterns,joined) {
   if(kind!=='dashboard') {
     body.push('</div>');
     if(end){body.push(end.tail);styles.push(end.css);words.push(end.guide)}
-    if(tight.length)styles.push('@media (width > 760px) {',...tight,'}');
-    styles.push('@media (max-width: 760px) {',...narrow,'}');
+    if(tight.length)styles.push('@media (width > 47.5em) {',...tight,'}');
+    styles.push('@media (max-width: 47.5em) {',...narrow,'}');
   }
   return {...(joined&&{pieces,tail:end?.tail}),text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
 }
