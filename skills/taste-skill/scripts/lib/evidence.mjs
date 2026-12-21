@@ -7,6 +7,7 @@ import { redirect, extend } from './continuation.mjs';
 import { arrange, reading, workshop, billed, storyWords, prepares } from './journey.mjs';
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
+import { wallPrints } from './story-routes.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
@@ -48,7 +49,9 @@ function series(s,seed,drawn){
 export function develop(kind,summary,seed,drawn,draft,views,task){
   if(kind==='dashboard')return;
   const s=storyWords(summary);
-  let path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
+  const prints=wallPrints(kind,s);
+  let path=(prints&&arrange('prints',prints,seed,drawn))||
+    (['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
     publicStory(kind,s,seed,drawn);
   if(!path){
     const rows=redirect(kind,s,draft);

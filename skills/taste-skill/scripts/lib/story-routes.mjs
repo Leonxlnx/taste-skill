@@ -251,6 +251,28 @@ const changes = {
   detail: ['Selection in context','Show the key evidence','Preview one edit','Restore focus, position and filters']
 };
 
+// Wall art has two sizes. Enlarging the paper should not zoom the room
+// or trim the work. A poster for an exhibition alone is no sale signal.
+export function wallPrints(kind,s){
+  if(!['product','site'].includes(kind)||
+    !/ (?:(?:screen ?|art |photo |woodblock |edition |framed |map )prints?|prints|posters?|reproductions?|reproduktion(?:en)?|(?:kunst|foto|nach)drucke?|drucke|holzschnitte?|plakate?) /.test(s)||
+    !/ (?:frames?|framing|(?:un)?framed|borders?|wall|paper|papier|(?:bilder)?rahmen|gerahmt\w*|rand|wand|passepartout) /.test(s)||
+    !/ (?:shop|store|sell\w*|sales?|sold out|buy|orders?|cart|basket|prices?|fee|preise?|ausverkauft|kaufen|bestell\w*|warenkorb|onlineshop) /.test(s)||
+    / (?:books?|magazines?|albums?|printers?|printing service|apps?|software|classes|tickets?|downloads?|cartridges?|buch|bücher|drucker|kurse?) /.test(s))return;
+  return [
+    'Show the whole work.',
+    ['123456','312456','451236'],'12 45',
+    'open|Print|Name artist, print, price and availability.',
+    'wide|Work|Credit the source. Identify copies.',
+    'detail|Detail|Zoom at a chosen point.',
+    'shelf|Selection|Compare works or formats in one light.',
+    'pair|Scale|Resize paper on a fixed wall.',
+    'work|Border|Fit within margins. Size paper and any frame separately.',
+    'spread|Finish|Show frame edge or stock up close.',
+    'finish|Order|Confirm work, options, delivery and total.'
+  ];
+}
+
 export function route(kind,task) {
   if (kind==='dashboard') {
     if (!Object.hasOwn(changes,task)) throw Error('Choose a supported dashboard task.');

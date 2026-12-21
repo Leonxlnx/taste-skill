@@ -33,6 +33,10 @@ const cases=[
   ['site','Festival, two music stages, pottery classes, choose a timetable','Event','Choices Crossing',8],
   ['place','Film festival with seating and tickets. Programme over three days.','Bill','Seat Times',9],
   ['product','Illustrated book of ocean photographs printed in two inks. Read a sample and choose an edition.','Edition','Preview Impression',10],
+  ['product','Shop for screen prints. Black frames, compare sizes, choose paper and order.','Print','Scale Border Finish',8],
+  ['site','Museum store selling woodblock reproductions. Paper in three sizes and frames.','Print','Selection Scale Work',8],
+  ['product','Kunstdrucke in zwei Formaten mit Bilderrahmen bestellen','Print','Border Work Order',8],
+  ['product','Sold out art print in two sizes with no frame, compare paper dimensions','Print','Border Scale Order',8],
   ['product','Original olive oil labels, 500 ml each, two bottles, compare flavour, quantity and a delivery threshold','Offer','Amount Pack Bag',10],
   ['product','Loose tea, 200g per bag, steeping time, recipes and gift sets','Offer','Gift Recipe Amount',11],
   ['product','Mildes und kräftiges Olivenöl, Flaschen mit 500ml, Versand und Zutaten vergleichen','Offer','Amount',10],
@@ -76,6 +80,14 @@ for(const [kind,summary,start,expected,min] of cases){
   signatures.set(summary,paths.size);
 }
 for(const [kind,summary,avoid] of [
+  ['site','Shop for a wall clock. Cart, order, print a receipt on paper.','Print'],
+  ['product','Compare frames before choosing a bicycle, buy and print the invoice.','Print'],
+  ['site','Sell a paper notebook. Read the fine print before payment.','Print'],
+  ['product','Order a printer for art prints on heavy paper','Print'],
+  ['product','Buy a book on posters with framed works and prints inside','Print'],
+  ['site','Exhibition poster, gallery wall, order timed tickets','Print'],
+  ['site','Poster wall in a gallery. Browse by year.','Print'],
+  ['software','Download a poster, order framed prints or choose a paper size','Print'],
   ['site','Online job listings for pottery schools and classes by date','Class'],
   ['place','Wedding venue hire, film festival photography','Bill'],
   ['site','Software for bike shops, service checks and available appointments','Service'],
