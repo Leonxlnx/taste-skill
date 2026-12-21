@@ -114,7 +114,7 @@ export function pageFiles(book,patterns,joined) {
   const group=steps.filter(s=>s.linked);
   if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
     const count=steps.length-group.length+1;
-    if(!book.custom&&count<8)words.push(count+' sections with this sequence. For eight, answer open questions from the brief or separate these views. Skip filler.','');
+    if(!book.custom&&count<8)words.push(count+' sections with this sequence. Honor shorter briefs. For eight, answer open questions or separate these views. Skip filler.','');
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,
       joined?.group?'See chapter.html.':'See chapter.html. Replace their grids with chapter-template.html outside .ts-flow. Link chapter.css and defer chapter.js.','');
   }

@@ -148,8 +148,8 @@
     "shape": "inset",
     "nav": "quiet",
     "motion": "dock",
-    "hint": "Photo with a corner for type",
-    "opening": "Cut a step for the title low in the right photo.",
+    "hint": "Inset title in a corner",
+    "opening": "Cut a step for the title at the foot of the work.",
     "turn": "Show the missing detail at full width.",
     "phone": "Cut top left. Set words below."
   },

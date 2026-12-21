@@ -5,19 +5,20 @@ import './help.mjs';
 
 const job=/ (?:cron(?: ?(?:jobs?|tasks?|checks?|monitoring))?|crontabs?|scheduled (?:jobs?|tasks?|runs?)|background (?:jobs?|tasks?|workers?|processes)|batch jobs?|geplante[nr]? (?:jobs|aufgaben)|hintergrund(?:jobs?|prozess(?:en?)?|aufgaben)) /;
 const check=/ (?:cronmonitoring|monitors?|monitoring|monitored|alert\w*|missed|missing|fail\w*|heartbeats?|pings?|stops?|stopped|last run|überwach\w*|alarm\w*|warnung\w*|ausbleib\w*|fehlschl\w*|ausfäll\w*|fehlgeschlag\w*|letzter lauf) /;
-const trace=/ (?:distributed trac(?:er|es?|ing)|(?:api|web|request|anfrage) ?trac(?:er|es?|ing)|verteilte[ns]? tracing) /;
-const timing=/ (?:traces?|tracer|tracing|opentelemetry|spans?|profil(?:er|ing|e)|latenz\w*|latency) /;
-const request=/ (?:web requests?|http requests?|microservices|request (?:latency|duration|timing)|slow queries|parallel requests|service spans|(?:slowest|longest) span of a trace|langsame[nr]? anfragen?|datenbankabfragen?|antwortzeit\w*) /;
+const trace=/ (?:(?:distributed|api|http|web|request|anfrage) ?trac(?:er|es?|ing)|verteilte[ns]? tracing|(?:slowest|longest) span of a trace) /;
+const timing=/ (?:traces?|tracer|tracing|opentelemetry|spans?|profil(?:er|ing)|latenz\w*|latency) /;
+const request=/ (?:(?:web|http|api|service|parallel|slow) (?:requests?|calls?)|microservices|request (?:latency|duration|timing)|slow queries|service spans|langsame[nr]? anfragen?|(?:api|http) (?:anfragen?|aufruf(?:en?)?)|datenbankabfragen?|antwortzeit\w*) /;
 
 export function timedSubject(s){
   if(job.test(s)&&check.test(s))return 'heartbeat';
+  s=s.replace(/ (?:time spans?|(?:image|contact|parcel) tracing)(?= )/g,'');
   if(trace.test(s)||timing.test(s)&&request.test(s))return 'latency';
 }
 
 // Keep the drawn composition. Use its space for the actual evidence.
 const hints={
   field:['Group records around the selected event.','Keep status and time with the name.'],
-  track:['Set one interval large above the full history.','Let a tap reveal timing without a drag.'],
+  track:['Enlarge one interval. Keep the whole time range visible.','Reveal timing on tap, without a drag.'],
   window:['Lead with one sample. Group the offer beside it.','Keep the chosen detail on rotation.'],
   script:['Introduce the tool above one working sample.','Pair its name and result.'],
   dispatch:['Give the selected interval two thirds. Align others beside it.','Keep the selection in time order.'],
@@ -29,6 +30,7 @@ const hints={
 export function timeHints(item,topic,media){
   if(topic==='heartbeat')item.test='Match times and status across history, example alert and detail.';
   if(media&&media!=='ui'&&media!=='data')return;
+  if(topic==='latency')item.test='Try intervals.mjs --example. Check units, overlaps and what delays the reply.';
   const pair=hints[item.id];
   if(pair)[item.opening,item.phone]=pair;
 }
@@ -47,7 +49,7 @@ export const timedPages={
     'finish|First check|Give the real next step. Keep the sample distinct from live checks.'
   ],
   latency:[
-    'Follow one request to the wait that delays its reply. Keep the same trace throughout.',
+    'Draw the trace once. Follow one wait. Explain how it affects the reply.',
     ['123456','312456','412356'], '12',
     'open|Delay|Name what the tool times. Lead with one slow request.',
     'wide|Request|Draw actual starts and ends. Mark the reply. Try intervals.mjs spans.json for a shared cursor.',

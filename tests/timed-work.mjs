@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { direct, intent } from '../skills/taste-skill/scripts/direct.mjs';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
-import { style } from '../skills/taste-skill/scripts/style.mjs';
+import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
 import { reading, subject } from '../skills/taste-skill/scripts/lib/journey.mjs';
 import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 
@@ -32,7 +32,15 @@ const briefs={
     'A trace of slow queries to expose service bottlenecks',
     'Open distributed traces with one click and export JSON via an API',
     'Trace viewer for HTTP requests and database queries',
+    'Tracing slow API requests. Parallel steps, critical path and sample data.',
+    'How duration changes when parallel API calls overlap, with a latency breakdown',
+    'View spans from service calls in a trace',
+    'An HTTP tracer. Show what delayed the response.',
+    'Slow requests with traces from several queues',
+    'Trace slow queries. How much time would a faster index save?',
     'Latenz langsamer Anfragen prüfen',
+    'Tracing von API-Anfragen mit einer Zeitachse',
+    'Latenzen paralleler HTTP-Aufrufe verstehen',
     'Verteiltes Tracing für mehrere Dienste',
     'Antwortzeiten und Datenbankabfragen per Tracing untersuchen'
   ]
@@ -56,6 +64,15 @@ for(const [kind,text] of [
     'Trace metrics to invoices and analyse spend',
     'Compare the longest span on two bridges',
     'Design tools for image tracing',
+    'API for tracing the outline of an image',
+    'Count API calls in a time span',
+    'An image tracing tool. Ten API requests cost a dollar.',
+    'Contact tracing for hospitals with a guide to API calls',
+    'View customer profile and API requests billed this month',
+    'Compare the cost of parallel API calls on two plans',
+    'See API calls on the invoice. Do not include tracing.',
+    'An API request to see the profile on a social network',
+    'Abrechnung und Verlauf von API-Aufrufen',
     'OpenTelemetry metrics for budget forecasts',
     'Web data API with extraction and crawl history',
     'Search archive articles about trains',
@@ -109,6 +126,7 @@ for(const [topic,list] of Object.entries(briefs)){
     const [item]=style('software',summary,{seed:82,from:id}).picks;
     assert(!/distance|seeking|maker/i.test(item.opening+item.phone));
     if(monitor)assert.match(item.test,/status/);
+    else assert.match(item.test,/intervals\.mjs/);
   }
   const raw=style('software','Show a gallery of records',{seed:82,from:'field'}).picks[0];
   assert.notEqual(raw.phone,style('software',summary,{seed:82,from:'field'}).picks[0].phone);
@@ -121,6 +139,19 @@ for(const [topic,list] of Object.entries(briefs)){
   for(const flags of [{scene:'off'},{media:'film'},{media:'data'},{pool:5}]){
     const book=plan('software','instrument',{summary,seed:32,chapter:'off',...flags});
     assert(!book.motif);
+  }
+}
+for(const media of ['data','ui']){
+  const summary='Tracing slow API requests. Parallel steps and a sample with what-if timing.';
+  for(let seed=0;seed<32;seed++){
+    const result=style('software',summary,{seed,from:'auto',media,single:true});
+    const [item]=result.picks;
+    const book=plan('software',item.id,{seed,summary,task:item.task,media,pool:1});
+    const page=pageFiles(book,patterns).text;
+    assert.match(page,/Never add overlapping/);
+    assert.doesNotMatch(page,/what it costs|integrat(e|ion)/i);
+    assert.match(printStyles(result),/intervals\.mjs --example/);
+    assert.doesNotMatch(item.opening,/\bphoto\b/i);
   }
 }
 console.log('ok - job monitoring and trace pages, direction, ordering, actual sequence, privacy, supplied work and unrelated tasks');
