@@ -148,3 +148,15 @@ Ask for the actual copy in reading order, including a contact link. Try the same
 Can the reader imagine how the film moves? Which visitor can watch it now? Check the destination of the email link without asking a reader to learn how it works. Did the signage copy credit the installers or claim an unmeasured improvement? Read the heading with the line below it. If they say the same thing, try cutting one.
 
 Three drafts for the terminal explained the mail link separately. One repeated the old sign position in a heading and the very next sentence. In two later film drafts both writers put the preset subject inside the destination. Both described the timing of the cut early. Another writer with a different version had buried it after headings for the project, the stills and the process. This is worth testing again across different writers and in a real layout.
+
+## Can a visitor still act after the first edit?
+
+Try in fresh sessions with the writing guide alone. Ask for the actual words in reading order, labels, links, blocked states and the text the visitor would paste in an email.
+
+* **Open-air cinema.** Write in German. *Jetzt buchen* and *Viertel vor zwölf* play together as a double bill. €12 per person covers both. The programme starts at 21.45 even if rain moves it inside via the back entrance. Email for tickets by 18.00. The club confirms by email. Remaining tickets go on sale at 21.00. A short listing for the local library has to work on its own.
+* **Visitor map.** Two paths fork. Only a bronze fox and a stone bench are visible from both paths. Each new map shows them on the same side as the view from that sign. The garden used to have one map at the gate. The studio did the maps and signs. The gardeners put them up. The installation van was silver. Ask for the studio page and its shorter project index entry.
+* **Parcel estimates.** Up to and including 2 kg, Economy costs £6 and Express costs £10. Add £1 or £1.50 respectively per further 500 g or part thereof. Both stop at 5 kg. Try 2,000, 2,001, 2,500, 2,501 and 5,001 g. Copy both estimates in one action at 2,501 g. Change to 5,001 g and then back before the first copy fails.
+
+Read the titles next to the screening time. Does one look like an action? Does anyone think a message was sent just by opening a draft? Does the reader know how to use the map? At 2,501 g, was the second extra unit charged? Does the copied text still identify the demo? At either later weight, do a previous error and manual-copy fallback stay out of view?
+
+Two independent drafts of longer versions of these tasks agreed on the prices and ignored the stale error. One grouped the title, director and running time into a sentence. The other put the ticket price earlier and explained exactly when seats were reserved. Check both qualities. In a separate cinema trial two earlier writers placed *Nach acht* alongside 18.00 with only a separator. Two later drafts distinguished the title with quotation marks. These observations need repeating across writers and layouts.
