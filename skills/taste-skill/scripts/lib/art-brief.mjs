@@ -24,14 +24,14 @@ export function timetable(s){
 const studies={
   ...timedArt,
   wayfinding:[
-    'Open on the destination. Pull back to a visitor’s view of the turn.',
-    'Round a corner from the edge of a sign to its full face.',
-    'Fill a wall with one direction. Show a person for scale.',
-    'Show where the letters meet the surface. Keep that edge as you pull back.',
+    'Pair an arrival photo with the same destination seen from the turn.',
+    'Find the corner in a site photo. Crop to the sign, then show its full approach.',
+    'Look for a wide shot with a passerby for scale. Keep their line of sight clear.',
+    'Crop a photo to the letters on a surface. Keep that edge as you pull back.',
     'Try mount.mjs on a blank wall in a licensed photo. Label the study.',
-    'Follow one name from a directory onto the next sign.',
-    'Pair two approaches to one turn. Align on a landmark.',
-    'Crop to an arrow. Follow it into the view it points to.'
+    'Follow one real name from a directory to its sign in a second photo.',
+    'Pair two photographed approaches to one turn. Align on a landmark.',
+    'Crop to an arrow. Cut to a photograph of the view it points to.'
   ],
   lineup:[
     'Print the full bill. Reprint just the chosen acts on request.',
@@ -96,11 +96,11 @@ const studies={
   exchange:[
     'Frame one real value like a printer’s proof. Leave it still as the input becomes the result.',
     'Fill the page with the result. Pull back to the document or tool that uses it.',
-    'Cut a stencil from the sample. Let the chosen fields show through.',
+    'Pick a field in the output. Locate its exact source in the input.',
     'Set the same value at two scales. Match their baselines as it enters the receiving tool.',
-    'Draw only what the sample returns. Leave a hole for each missing value.',
-    'Mask with the outline of the result. Reveal the source inside.',
-    'Let the shape of the response set the rhythm of a print. Change the sample to recompose it.',
+    'Try one incomplete record. Repair the input and watch just that result change.',
+    'Let a reader cut away the surrounding noise to see what the tool kept.',
+    'Change languages on a working request. Keep the corresponding lines aligned and the response still.',
     'Follow a single mark in the source. Keep its color as it crosses into the finished result.'
   ],
   lookup:[

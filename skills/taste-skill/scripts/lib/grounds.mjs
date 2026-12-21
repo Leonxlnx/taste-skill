@@ -10,10 +10,10 @@ import { roles } from './paint-roles.mjs';
 const paths={
   paper:['Surround the work with white. Enlarge one colored detail.',0,14],
   shadow:['Let each project bring its own light to one deep shadow.',-17,-30],
-  wash:['Let a tint from the work fade into the reading surface.',28,6],
-  field:['Flood one scene with color. Keep the reading surface quiet.',.78,0],
+  wash:['Match the light around the photo. Keep text on a steady surface.',13,4],
+  field:['Keep a bold color inside the work. Echo it in a control.',10,0],
   edge:['Extend one picture across the join. End its tint with it.',19,0],
-  reverse:['Expand a colored word on white into the closing surface.',0,-.44]
+  reverse:['Take the closing surface from the deepest shadow in the work.',0,-.44]
 };
 
 export function ground({paint, palette, artSet, notes, summary=''},kind){

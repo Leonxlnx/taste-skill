@@ -580,15 +580,17 @@ export const siteFrames = {
   },
   script:{
     portrait:true,
-    cue:'Space below last line.',
+    cue:'Keep the action with the introduction. Check the crop, including on phones.',
     level:[6.5,11],order:'NTCWA',
-    wide:['.55fr 2.8fr 2.6fr 1fr','NNNN/TTT./.CWW/.AWW','auto 1fr auto 1fr'],
+    wide:[flank,'NN/TT/CW/AW','auto auto .26fr .74fr'],
     narrow:[single,'N/T/C/W/A','auto 1fr auto auto 1fr'],
     roles:{C:'One sentence if needed',W:'Sample or clip'},
     rules:{
-      T:quiet+down,N:up,
-      C:up+'max-inline-size: 30ch;',A:up,W:up,
-      'W :is(img,svg,video)':hung('42svh','left')
+      T:quiet+down+' margin-block-start: min(2vw, 2rem);',N:up,
+      'N [data-ts-keep]:not(:only-child,[popover] *)':'margin-inline-start: auto;',
+      C:down+'max-inline-size: 32ch;',A:up,W:'align-self: center;',
+      'W svg':hung('51svh','right'),
+      'W :is(img,video)':fill+' max-block-size: 53svh; object-fit: cover;'
     },
     small:{N:spread,C:up,'W :is(img,svg,video)':hung('46svh','right')}
   },
