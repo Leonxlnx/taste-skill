@@ -733,12 +733,13 @@ try {
       assert.deepEqual(photoNotes.result.value, [[['review','#tall'],['review','#squashed']],[]]);
       console.log('ok - source height under a thumbnail, stretched image and custom crops');
 
-      const divisions = async (rows, width = 1440) => {
+      const divisions = async (rows, width = 1440, inspect) => {
         await readOpening(rows,{width});
         const reply=await call('Runtime.evaluate',{expression:'('+checkDivisions.toString()+')()',returnByValue:true});
         assert(!reply.exceptionDetails,reply.exceptionDetails?.exception?.description);
         assert(!JSON.stringify(reply.result.value).includes('Private'));
         assert(reply.result.value.every(x=>x.level==='review'&&/^scroll \d+px$/.test(x.where)));
+        inspect?.(reply.result.value);
         return reply.result.value.map(x=>x.code);
       };
       const oilOpening='<header style="min-height:96svh;background:#27331d;color:white"><h1>Private oil</h1></header>';
@@ -749,7 +750,12 @@ try {
         assert.deepEqual(await divisions(oilOpening.replace('96','81')+below,width),['opening-strip']);
         const hold=oilOpening.replace('96','86').replace('#27331d','white');
         const inset=below.replace('min-height','margin-top:11svh;background:#294322;min-height');
-        assert.deepEqual(await divisions(hold+inset,width),['opening-strip']);
+        // A 99px margin accounts for most of the 126px shortfall.
+        // Report the missing height, not the width of a visible stripe.
+        assert.deepEqual(await divisions(hold+inset,width,rows=>assert.match(rows[0].what,/Opening ends 126px short/)),['opening-strip']);
+        const still=below.replace('Private facts',photoBox('still','width:100%;height:68svh'));
+        assert.deepEqual(await divisions(hold+still,width),['opening-strip']);
+        assert.deepEqual(await divisions(hold+still.replace('100%','20%'),width),[]);
         assert.deepEqual(await divisions(hold+inset.replace('11svh','18svh'),width),[]);
         assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
         // A cinema still can leave a whole programme heading in the last

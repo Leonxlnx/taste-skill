@@ -39,6 +39,7 @@ export function checkDivisions(){
           for(let e=document.elementFromPoint(x*w,y);e;e=e.parentElement){
             const s=getComputedStyle(e);
             if(s.position==='fixed'||s.position==='sticky')return;
+            if(e.matches('video,img,canvas')&&box(e).width>w*.72)return e;
             if(s.backgroundImage!=='none')return s.backgroundImage;
             if(s.backgroundColor!=='rgba(0, 0, 0, 0)')return s.backgroundColor;
           }
@@ -49,7 +50,7 @@ export function checkDivisions(){
           const a=surface(x,r.bottom-4);
           if(a&&[h-2,r.bottom+gap/2].some(y=>{const b=surface(x,y);return b&&a!==b}))changes++;
         }
-        if(changes>=3)note('opening-strip',r.bottom,Math.round(gap)+'px strip. Include the menu in the minimum height.');
+        if(changes>=3)note('opening-strip',r.bottom,'Opening ends '+Math.round(gap)+'px short. Let the menu and hero fill the screen.');
       }
     }
   }
