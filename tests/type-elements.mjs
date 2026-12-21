@@ -168,6 +168,42 @@ if (findBrowser()) {
     ok(report.masked && report.moving.join()==='0,1,0,0', 'reveal only the lower multiline title without a control');
     ok(report.active && report.heard===1, 'heading link keeps focus and listeners');
     ok(report.stopped && report.changed==='Sunday\nat the park', 'a live edit wins during motion');
+
+    const navigation = await evaluate(async ({js}) => {
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.scrollTo(0,0);
+      document.body.innerHTML = '<main><section id="film"><h2 class="tt-lines">First<br>screening</h2></section>' +
+        '<section id="late" style="margin-top:130vh"><h2 class="tt-lines">Late<br>screening</h2></section></main>';
+      const [first,second] = document.querySelectorAll('h2');
+      const started = [];
+      for (const el of [first,second]) {
+        const play = el.animate.bind(el);
+        el.animate = (...args) => {
+          started.push(el.parentNode.id);
+          const effect = play(...args);
+          effect.pause();
+          return effect;
+        };
+      }
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.head.append(script);
+      await frame();
+      await frame();
+      location.hash = 'film';
+      await frame();
+      await frame();
+      const landed = document.querySelector(':target') === first.parentNode && first.getBoundingClientRect().top < innerHeight;
+      second.scrollIntoView({block:'center'});
+      for(let i=0; i<10 && !started.includes('late'); i++) await frame();
+      const active = second.getAnimations().length;
+      location.hash = 'late';
+      await frame();
+      await frame();
+      return {landed, started, active, end:second.getAnimations().length};
+    }, {js});
+    ok(navigation.landed && navigation.started.join() === 'late', 'a link to a section leaves its title readable on arrival');
+    ok(navigation.active===1 && !navigation.end, 'a direct jump finishes a reveal already in progress');
   } finally { await chrome.close(); }
 }
 console.log(`type-elements: ${n} checks passed${face ? '' : ' (wordmark skipped)'}${checked ? '' : ' (check skipped: no browser)'}`);

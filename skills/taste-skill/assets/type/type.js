@@ -23,6 +23,10 @@
     if (quiet.matches || !el.animate || el.matches(':target, :focus-within') ||
         el.querySelector('a,button,input,textarea,select,summary,[tabindex],[contenteditable]') ||
         el.closest('a,button,[contenteditable=true],[aria-live]')) return;
+    // A skip link may target a whole chapter. Its heading should already be
+    // legible on arrival. Let later headings still enter as the reader scrolls.
+    const target = el.closest(':target');
+    if (el.querySelector(':target') || (target && target.getBoundingClientRect().top > -innerHeight)) return;
     const rect = el.getBoundingClientRect(), style = getComputedStyle(el);
     if (!rect.width || !rect.height || rect.height > innerHeight || rect.bottom <= 0 || rect.top < 0 ||
         style.writingMode !== 'horizontal-tb' || style.clipPath !== 'none' ||
@@ -70,6 +74,7 @@
     quiet.addEventListener('change',stop);
     addEventListener('resize',stop);
     addEventListener('beforeprint',stop);
+    addEventListener('hashchange',stop);
     el.addEventListener('focusin',stop);
     function done() {
       edits.disconnect();
@@ -77,6 +82,7 @@
       quiet.removeEventListener('change',stop);
       removeEventListener('resize',stop);
       removeEventListener('beforeprint',stop);
+      removeEventListener('hashchange',stop);
       el.removeEventListener('focusin',stop);
     }
     anim.finished.then(done,done);

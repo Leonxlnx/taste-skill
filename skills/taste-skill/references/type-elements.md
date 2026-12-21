@@ -68,7 +68,8 @@ For a performance or editorial turn, put `.tt-lines` on one short heading below 
 `node scripts/type.mjs make line-mask` for the CSS and defer `assets/type/type.js`. Let the browser wrap the
 title. A slightly sloped edge follows the reading direction across each line. Keep links, prices and instructions
 still. Test a narrow window before scrolling, then change the copy while the title appears. It must remain
-readable with the original spacing and emphasis. Reduced motion keeps the whole title visible.
+readable with the original spacing and emphasis. Follow a link to the section as well. A direct jump or reduced
+motion should leave the title visible.
 
 ## Craft a type designer checks
 
