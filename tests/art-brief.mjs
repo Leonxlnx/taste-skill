@@ -39,6 +39,52 @@ for(const [kind,facts,topic] of studies){
 }
 assert.equal(all.size,64);
 assert.equal(new Set(all.values()).size,64);
+// The art brief uses the selected role. A photographer's subject or
+// the aspect ratio of a sheet is not a request for signage.
+const signs='Wayfinding designer, station signage and museum case studies. Compare a route before and after.';
+const [[direction,study]]=run('portfolio',signs,{seed:68134});
+assert.equal(direction.task,'wayfinding');
+assert.match(direction.aim,/legible on a phone/);
+assert.match(study.turn,/mount\.mjs.+Label the study/);
+assert.match(study.steps.find(s=>s.label==='Distance').proof,/eye level/);
+// Different ways into a portfolio can carry the same idea. The
+// underlying direction varies by seed independently of the opening.
+const crops=new Map(),turns=new Set();
+for(let seed=0;seed<96;seed++){
+  const draw=artSet=>plan('portfolio',direction.id,{artSet,task:'wayfinding',summary:signs+' PrivateName',seed,chapter:'off'});
+  const {motif,turn}=draw();
+  assert.match(motif,/^art\/wayfinding\//);
+  assert(!turn.includes('PrivateName'));
+  assert.equal(draw().turn,turn);
+  const opening=draw(true).turn+' ';
+  assert(turn.startsWith(opening));
+  const idea=turn.slice(opening.length);
+  if(crops.has(motif))assert.equal(crops.get(motif),idea);
+  crops.set(motif,idea);
+  turns.add(turn);
+}
+assert.equal(crops.size,8);
+assert.equal(new Set(crops.values()).size,8);
+assert(turns.size>8);
+const batch=run('portfolio',signs,{count:3});
+assert.equal(new Set(batch.map(([,b])=>b.motif)).size,3);
+for(const flags of [{pool:3},{scene:'off'},{media:'photo'},{media:'work'},{media:'type'},{invent:true}]){
+  const [[p,b]]=run('portfolio',signs,flags);
+  assert(!b.motif);
+  if(flags.invent)assert(p.prompt);
+}
+for(const facts of ['Sign designer','Wegweisung für Bahnhof und Museum','Signaletik','Gestaltung von Leitsystemen, Beschilderung','Orientierungssystem für ein Museum']){
+  const [[p,b]]=run('portfolio',facts);
+  assert.equal(p.task,'wayfinding',facts);
+  assert.match(b.motif,/^art\/wayfinding\//);
+  assert(b.steps.some(s=>s.label==='Distance'));
+}
+for(const facts of ['Graphic designer, two identities in portrait orientation','Photographer of signage and buildings','Architects creating buildings and signage']){
+  const [[p,b]]=run('portfolio',facts);
+  assert.notEqual(p.task,'wayfinding',facts);
+  assert(!b.steps.some(s=>s.label==='Distance'),facts);
+  assert(!b.motif);
+}
 const event='Independent music festival two stages overlapping live sets plan your evening';
 for(const kind of ['site','place']){
   for(const media of [undefined,'type','work','photo']){
@@ -73,4 +119,4 @@ for(const [kind,facts] of [
 const [[album,story]]=run('site','Live album. Three music tracks recorded at a festival. Play the release.');
 assert.equal(album.task,'audio');
 assert(!story.steps.some(s=>s.label==='Event'));
-console.log('ok - 64 ideas from page content, contrasting batches, music and festival, supplied art and unrelated briefs');
+console.log('ok - 72 ideas from page content, contrasting batches, music and festival, supplied art and unrelated briefs');

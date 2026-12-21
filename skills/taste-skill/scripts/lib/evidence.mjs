@@ -45,7 +45,7 @@ function series(s,seed,drawn){
   }
 }
 
-export function develop(kind,summary,seed,drawn,draft,views){
+export function develop(kind,summary,seed,drawn,draft,views,task){
   if(kind==='dashboard')return;
   const s=storyWords(summary);
   let path=(['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
@@ -204,8 +204,8 @@ export function develop(kind,summary,seed,drawn,draft,views){
       }else if(choice){
         add('Decision','pair','Proof','Compare one intervention from the same viewpoint. Mark reconstructions.');
       }
-      if(/ (?:wayfinding|signage|orientation|leitsystem\w*|wegweisung) /.test(s))
-        add('Second project','wide','Distance','Show the sign at the turn. For a concept try mount.mjs on a real wall.');
+      if(task==='wayfinding')
+        add('Second project','wide','Distance','Show the turn at eye level. For a proposal try mount.mjs on a real wall.');
     }else if(kind==='portfolio'&&find('Playback')){
       if(/ (?:[3-9]|three|four|five|drei|vier|fünf) (?:short )?(?:documentary )?(?:films|trailers|documentaries|(?:kurz|dokumentar)?filme) /.test(s))
         add('Contribution','shelf','Films','Match or contrast frames. Link each to its moment in the film.');

@@ -84,7 +84,7 @@ export function plan(kind,id,options={}) {
     return {part,label,proof};
   }):parts;
   const summary=intent(options.summary??'');
-  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views);
+  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task);
   const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));

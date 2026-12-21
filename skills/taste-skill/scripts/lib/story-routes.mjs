@@ -100,8 +100,8 @@ const arcs = {
     'finish|Continue|Preserve the chosen scope.'
   ],
   projects: [
-    'open|Practice|Show the work. Name the role.',
-    'wide|First project|Open one project in full.',
+    'open|Practice|Show finished work. Name your role.',
+    'wide|First project|Fill the view. Show the work in use.',
     'spread|Assignment|Locate one constraint. Credit the team.',
     'detail|Decision|Show one change at scale. Never invent results.',
     'spread|Second project|Change scale. Credit each role.',

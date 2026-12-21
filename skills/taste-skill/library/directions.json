@@ -263,11 +263,11 @@
     },
     {
       "id": "wayfinding",
-      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsystem", "leitsysteme", "wegeleitung"],
+      "cues": ["wayfinding", "signage", "draw signs", "design signs", "designs signs", "signs for public places", "public signs", "sign systems", "directional signs", "environmental graphics", "beschilderung", "leitsystem", "leitsysteme", "wegeleitung", "wegweisung", "orientierungssystem", "orientierungssysteme"],
       "makers": ["wayfinding designer", "wayfinding studio", "sign designer", "sign designers", "designer of signs", "sign design", "signaletik"],
       "join": "Read from the first turn.",
-      "idea": "Take the visitor’s view at the fork. Show what changed before the turn.",
-      "test": "Can you follow on a phone? Check the smallest sign."
+      "idea": "Make the destination legible on a phone. Show what changes at the turn.",
+      "test": "Can a newcomer follow it? Label any proposals."
     },
     {
       "id": "specimen",
