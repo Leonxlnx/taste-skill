@@ -71,6 +71,25 @@ still. Test a narrow window before scrolling, then change the copy while the tit
 readable with the original spacing and emphasis. Follow a link to the section as well. A direct jump or reduced
 motion should leave the title visible.
 
+For a project index, keep the name and picture in the same link. Repeat this row for each project.
+Omit the last span if the extra detail does not help someone choose.
+
+```html
+<ul class="tt-index" data-follow>
+  <li><a href="library.html">
+    <span>Town library</span>
+    <img class="tt-index__pic" src="reading-room.jpg" width="1600" height="1200" alt="">
+    <span class="tt-index__meta">Vienna</span>
+  </a></li>
+</ul>
+```
+
+Use the `index-list` block in `assets/type/type.css`. Set `--tt-index-ratio: 4 / 3` on the list for
+landscape pictures. A wide list reserves space beside the names. The current picture stays in its link
+and the keyboard selection takes priority. Narrow or touch layouts show each picture in its own row.
+For a little vertical movement add `data-follow` and defer `assets/type/type.js`. Check the first and
+last names with a pointer and a keyboard. Leave the picture still when it already sits at the right height.
+
 ## Craft a type designer checks
 
 - No small caps from Google Fonts: the served files carry no `smcp`, and synthesis shrinks capitals (a fault a type

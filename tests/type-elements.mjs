@@ -204,6 +204,42 @@ if (findBrowser()) {
     }, {js});
     ok(navigation.landed && navigation.started.join() === 'late', 'a link to a section leaves its title readable on arrival');
     ok(navigation.active===1 && !navigation.end, 'a direct jump finishes a reveal already in progress');
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const pictures = await evaluate(async ({js}) => {
+      // Keep the actual width and height attributes. The full scan used to
+      // occupy all 1195 pixels of height in a narrow row.
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1195"/>');
+      document.body.innerHTML = '<ul class="tt-index" data-follow style="width:350px">' +
+        ['Cat','Cockatoo','Kangaroo','Elephant'].map(name =>
+          '<li><a href="#'+name+'"><span>'+name+'</span><img src="'+src+'" class="tt-index__pic" width="1500" height="1195" alt=""><span class="tt-index__meta">1887</span></a></li>'
+        ).join('') + '</ul>';
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.head.append(script);
+      await frame();
+      const list = document.querySelector('ul');
+      const small = [...document.images].every(img =>
+        getComputedStyle(img).opacity==='1' && img.offsetHeight>0 && img.offsetHeight<100);
+      list.style.width = '790px';
+      window.scrollTo(0,0);
+      const safe = [];
+      for(const i of [1,3,0]) {
+        document.links[i].focus();
+        await frame();
+        const pic = document.images[i], a = pic.getBoundingClientRect();
+        const b = list.getBoundingClientRect();
+        const clear = [...list.querySelectorAll('span')].every(label => {
+          const r = label.getBoundingClientRect();
+          return r.bottom<=a.top || r.top>=a.bottom || r.left>=a.right || r.right<=a.left;
+        });
+        safe.push(getComputedStyle(pic).opacity==='1' && document.activeElement===document.links[i] && clear &&
+          a.top>=b.top-1 && a.bottom<=b.bottom+1 && a.right<=b.right+1 && a.left>=b.left-1);
+      }
+      return {small,safe};
+    }, {js});
+    ok(pictures.small, 'narrow lists resize the scan in both dimensions');
+    ok(pictures.safe.every(Boolean), 'focused picture stays inside the list clear of names, including the last row');
   } finally { await chrome.close(); }
 }
 console.log(`type-elements: ${n} checks passed${face ? '' : ' (wordmark skipped)'}${checked ? '' : ' (check skipped: no browser)'}`);

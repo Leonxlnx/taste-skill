@@ -125,20 +125,28 @@
     run();
   }
 
-  // index-list: the picture follows the pointer inside the list
-  all('.tt-index[data-follow]').forEach((list) => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let raf = 0;
-    list.addEventListener('pointermove', (e) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const li = e.target.closest('li'); if (!li) return;
-        const r = li.getBoundingClientRect();
-        li.style.setProperty('--tt-x', (e.clientX - r.left) + 'px');
-        li.style.setProperty('--tt-y', (e.clientY - r.top) + 'px');
-      });
-    });
+  // A list owns its preview lane. Top and translate share the same percentage
+  // so both ends stay inside the list, even after a resize. Never chase a
+  // pointer across the text, a neighbouring column or a keyboard selection.
+  all('.tt-index[data-follow]').forEach(list => {
+    const fine = matchMedia('(hover:hover) and (pointer:fine)');
+    const place = (event, follow) => {
+      if (!fine.matches || (follow && (quiet.matches || event.pointerType === 'touch'))) return;
+      const row = event.target.closest('li');
+      if (row?.parentElement !== list) return;
+      const pic = row.querySelector('.tt-index__pic');
+      if (!pic || event.target === pic || getComputedStyle(pic).position !== 'absolute') return;
+      const item = row.getBoundingClientRect(), box = list.getBoundingClientRect();
+      const h = pic.getBoundingClientRect().height, room = box.height - h;
+      if (room <= 0) return;
+      const center = item.top + item.height/2;
+      const y = follow ? center+(event.clientY-center)*.6 : center;
+      const t = Math.max(0, Math.min(1, (y-box.top-h/2)/room));
+      pic.style.setProperty('--tt-spot', (100*t).toFixed(2)+'%');
+    };
+    list.addEventListener('focusin', e => place(e,false));
+    list.addEventListener('pointerover', e => place(e,false));
+    list.addEventListener('pointermove', e => place(e,true));
   });
 
 })();
