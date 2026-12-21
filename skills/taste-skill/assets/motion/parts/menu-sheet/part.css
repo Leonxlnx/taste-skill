@@ -17,8 +17,15 @@
   color: var(--ink);
 }
 .edition-sheet nav {
-  margin: 24px 0;
+  margin: 16px 0 0;
+  gap: .25rem;
 }
+.edition-sheet nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.edition-sheet > button { min-height: 44px; }
 .edition-sheet::backdrop {
   background: #16201973;
 }

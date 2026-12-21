@@ -268,6 +268,15 @@ try {
       'document.querySelector("input").checked && !document.querySelector(".rates p:last-child").inert',
     ),
   );
+  await open('nav-highlight');
+  // Simulate engines that dispatch a click without moving focus first.
+  assert(await evaluate(`(() => {
+    const trigger = document.querySelector('.desk-nav > button');
+    trigger.click();
+    return trigger === document.activeElement && !document.querySelector('.desk-panel').inert;
+  })()`));
+  await key('Escape', 'Escape', 27);
+  assert(await evaluate('document.querySelector(".desk-panel").inert'), 'Escape closes a pointer-opened tool menu');
   await open('menu-sheet');
   await evaluate('document.querySelector("button").focus()');
   await key('Enter', 'Enter', 13);
@@ -285,6 +294,15 @@ try {
       '!document.querySelector("dialog").open && document.activeElement===document.querySelector("button")',
     ),
   );
+  // A phone sheet hidden by desktop CSS must not leave the page inert.
+  await evaluate(`(() => {
+    const trigger = document.querySelector('[data-part=menu-sheet] button');
+    trigger.click();
+    trigger.parentElement.style.display = 'none';
+  })()`);
+  await sleep(250);
+  assert(await evaluate('!document.querySelector("dialog").open && document.querySelector("[data-part=menu-sheet] button").getAttribute("aria-expanded")==="false"'),
+    'Losing the trigger releases the modal');
   await open('demo-loop');
   assert(await evaluate('document.querySelector(".proof").dataset.running==="true"'));
   await evaluate('document.body.style.paddingBottom="220vh";scrollTo(0,document.body.scrollHeight)');

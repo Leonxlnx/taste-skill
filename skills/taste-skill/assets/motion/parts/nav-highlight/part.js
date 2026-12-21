@@ -20,9 +20,14 @@ for (const root of document.querySelectorAll('[data-part="nav-highlight"]')) {
     }
     el.onpointerenter = el.onfocus = mark;
   }
-  trigger.onclick = () => open(panel.inert);
+  trigger.onclick = () => {
+    // A native click need not focus a button in WebKit. Give Escape and
+    // the next Tab a place to start when the menu was opened by pointer.
+    if (panel.inert) trigger.focus({ preventScroll: true });
+    open(panel.inert);
+  };
   nav.onkeydown = (e) => {
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' && !panel.inert) {
       open(false);
       trigger.focus();
     }
