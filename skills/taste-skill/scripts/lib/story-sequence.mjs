@@ -9,7 +9,7 @@ export const patterns = {
   plate:['wide','Full width result.','WWWWWW','W'],
   strand:['wide','Extend name past the edge.','WWWWW./...TTT','WWW./TTTT'],
   inlay:['edge','Tall detail beside title and result.','TT..DD/WWWWDD','TTT/WWW/.DD'],
-  margin:['edge','Align name with lower edge.','TTWWWW','W/T'],
+  margin:['edge','Align name with lower edge.','TTWWWW','T/W'],
   diagonal:['edge','Small detail high, broad view below.','DD.CCC/.WWWWW','DD../CCCC/WWWW'],
   match:['edge','Join unequal views.','WWDDD./CCDDD.','WWDD/CCCC'],
   facing:['pair','Align title with the pair.','TTTT../WWWDDD','TT/WD'],
@@ -19,7 +19,7 @@ export const patterns = {
   lens:['detail','Detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
   specimen:['detail','One detail at reading size.','.WWWW.','W'],
   footnote:['detail','Align the object and detail at the base.','WWWWDD','WWWW/.DDD'],
-  centerfold:['detail','Align the evidence and finding.','..WWWW/..CCCC','W/C'],
+  centerfold:['detail','Lead with the finding.','.CCCC./.WWWW.','C/W'],
   marginNote:['aside','Inset one fact.','WWWW../..CCCC','W/C'],
   aside:['aside','Small sample beside text.','WW.CCC','CCC/.WW'],
   contrast:['aside','Balance result and text.','WWWCCC','WWWW/.CCC'],
@@ -28,7 +28,7 @@ export const patterns = {
   inspector:['work','Put control by result.','WWWWTT/WWWWAA','T/A/W'],
   bench:['work','Wide demo between title and controls.','TTTT../WWWWWW/AAAAAA','T/W/A'],
   console:['work','Full result. Heading and controls below.','WWWWWW/TTTAAA','W/T/A'],
-  gutter:['spread','Face one view with one passage.','TT.WWW/CC.WWW','T/W/C'],
+  gutter:['spread','Face one view with one passage.','TTWWWW/CCWWWW','T/W/C'],
   facingPage:['spread','Name the detail beside the work.','WWW.TT/WWW.DD','WWW/.TT/.DD'],
   step:['spread','Step up to the wide view.','DD.WWW/...WWW/...CCC','DD./WWW/CCC'],
   rise:['spread','Join equal frames on the horizon.','WWWDDD','W/D'],
@@ -62,7 +62,8 @@ export function composition(parts,source,seed=0) {
   for (const c of basis) x=Math.imul(x^c.charCodeAt(0),0x01000193);
   const next=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};
   let best,score=Infinity;
-  for(let i=0;i<40&&score;i++){
+  // Compare complete runs so a change of scale works with the next phone lead too.
+  for(let i=0;i<48&&score;i++){
     let cost=0,last,second,third,full=false;
     const seen=new Set();
     const run=parts.map(p=>{
@@ -74,17 +75,18 @@ export function composition(parts,source,seed=0) {
       seen.add(pick.id);
       if(full&&pick.full)cost+=24;
       full||=pick.full;
-      if(last?.rhythm===pick.rhythm)cost+=15;
+      if(last?.rhythm===pick.rhythm)cost+=24;
       if(last?.id===pick.id)cost+=6;
       if(last?.order===pick.order)cost+=24;
-      if(last?.rhythm.endsWith('T')&&pick.lead==='T')cost+=14;
+      if(last?.rhythm.endsWith('T')&&pick.lead==='T')cost+=20;
+      if(last?.order.endsWith('T')&&pick.order[0]==='T')cost+=9;
       if(pick.lead==='L'&&last?.order.endsWith('L'))cost+=4;
       if(last?.order.includes('L')&&p.part==='finish'&&pick.order.includes('L'))cost+=6;
       if(second){
-        if([pick,last,second].every(p=>p.order.includes('C')))cost+=18;
+        if([pick,last,second].every(p=>p.order.includes('C')))cost+=24;
         if(pick.side&&last.side&&second.side)cost+=24;
-        if(pick.scale===last.scale&&pick.scale===second.scale)cost+=9;
-        if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?12:1);
+        if(pick.scale===last.scale&&pick.scale===second.scale)cost+=22;
+        if(pick.lead===last.lead&&pick.lead===second.lead)cost+=(third?.lead===pick.lead?24:1);
       }
       third=second;second=last;last=pick;
       return {...p,pattern:pick.id,mirror:next()>.5&&!['rows','aside','finish'].includes(p.part)};

@@ -59,6 +59,12 @@ for(const [kind,tasks] of Object.entries(paths)){
 }
 console.table({plans,layouts:used.size,leastWide,leastPhone,...counts,sameReading,largeLists});
 if(process.argv.includes('--check')){
+  // A run of project spreads used to force three images at half width.
+  // A detail could never start with its finding on a phone, regardless of seed.
+  const formats=part=>Object.entries(patterns).filter(([,p])=>p[0]===part).map(([id])=>shapes[id]);
+  assert(new Set(formats('spread').map(r=>r.size)).size>1,'Every spread uses the same scale');
+  const leads=new Set(formats('detail').map(r=>r.start));
+  assert(leads.has('image')&&leads.has('text'),'A detail needs both reading orders');
   // Leave headroom for new shapes and intentional repeats.
   assert(leastWide>=200&&leastPhone>=200,'Too few distinct page plans for one task');
   assert.deepEqual(used,new Set(Object.keys(patterns)));
