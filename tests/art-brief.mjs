@@ -29,6 +29,8 @@ for(const [kind,facts,topic] of studies){
   for(let seed=0;seed<96;seed++){
     const {motif,turn}=draw(seed);
     assert(motif.startsWith('art/'+topic+'/'),topic);
+    if(['class','journey','table'].includes(topic))
+      assert.doesNotMatch(turn,/\b(draw|make a woodcut|paint)\b/i,turn);
     assert(!turn.includes('PrivateMarker25'));
     assert.equal(draw(seed).turn,turn);
     if(all.has(motif))assert.equal(all.get(motif),turn);

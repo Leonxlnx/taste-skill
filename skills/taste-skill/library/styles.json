@@ -220,9 +220,9 @@
     "nav": "rail",
     "motion": "reveal",
     "hint": "Side view through an interior",
-    "opening": "Cut through the interior. Link at the door. Skip rulers.",
+    "opening": "Use a supplied section or an eye-level photo. Link at the door.",
     "turn": "Show one room in use and its way in.",
-    "phone": "Fit the section above the links."
+    "phone": "Fit the view above the links."
   },
   {
     "id": "terrain",
@@ -276,7 +276,7 @@
     "nav": "local",
     "motion": "orbit",
     "hint": "Small world from above",
-    "opening": "Match the light across a model or plan.",
+    "opening": "Use an overhead photo, a supplied model or a plan.",
     "turn": "Lift one part to life size. Return it changed.",
     "phone": "Turn upright. Keep one set of controls."
   },

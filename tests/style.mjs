@@ -255,6 +255,20 @@ for(const media of [undefined,'ui']){
   }
   assert(seen.size>=10&&shapes.size>=6,'Keep alternative software compositions');
 }
+// The existence of a walking route or a workshop does not imply
+// there is a terrain survey, 3D model or exploded assembly available.
+for(const [kind,facts] of [['portfolio','Wayfinding design for a station and museum. Show signs and compare routes.'],
+  ['portfolio','Architekturbüro für öffentliche Gebäude und Museen.'],['place','Guesthouse with breakfast, rooms and a garden.']]){
+  const choices=new Set();
+  for(let i=0;i<96;i++){
+    const [row]=style(kind,facts,{seed:239*i+47,from:'auto'}).picks;
+    assert(!['terrain','model-table','spectrum','exploded'].includes(row.id),kind+' '+row.id);
+    choices.add(row.id);
+  }
+  assert(choices.size>=12);
+}
+assert.equal(style('portfolio','Station signage',{seed:9,from:'model-table'}).picks[0].id,'model-table');
+assert(Array.from({length:64},(_,seed)=>style('place','Hiking trails in the Alps',{seed}).mix).some(ids=>ids.includes('terrain')));
 // The news digest displaced a useful result because it had a rare
 // combination of menu, phone grid and motion. It must still be a choice
 // for publishers and for an explicit layout request.

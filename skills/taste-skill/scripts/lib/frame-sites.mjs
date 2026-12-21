@@ -371,7 +371,7 @@ export const siteFrames = {
     tall:60,heightLimit:9.5,level:[6.75,13.5],order:'NWTCA',
     wide:['1fr 4fr 2fr','NWW/TTT/CCA','1fr auto auto'],
     narrow:['3fr 2fr','WW/TT/CN/AA','auto auto auto auto'],
-    roles:{W:'Full section or elevation'},
+    roles:{W:'Site photo or supplied section'},
     rules:{
       N:vertical,W:down,'W :is(img,svg)':film+' max-block-size: 67svh; object-fit: contain; object-position: center bottom;',
       T:quiet,A:right
@@ -423,7 +423,7 @@ export const siteFrames = {
     tall:61,level:[4.8,10.4],order:'NTWCA',
     wide:['4fr 3fr 3fr','NNN/WWW/TCA','auto 1fr auto'],
     narrow:[single,'N/W/T/C/A','auto auto auto auto auto'],
-    roles:{W:'Object or plan from above'},
+    roles:{W:'Overhead photo, object or plan'},
     rules:{N:'justify-content: end;',T:down+quiet,W:middle+fill,'W :is(svg,img,canvas)':hung('69svh'),C:down,A:right+down},
     small:{page:fittedEdge,'W :is(svg,img,canvas)':hung('51svh'),N:spread}
   },

@@ -160,12 +160,12 @@ assert.match(feld.test, /Label it a study/);
 assert.match(feld.study, /fill a screen/);
 const model = direct('portfolio', studio, { seed: 71 });
 const centered = direct('portfolio', studio, { seed: 36 });
-assert.match(centered.test, /open-top scale model/);
+assert.match(centered.test, /photos of the approach and door at one site/);
 assert.match(centered.study, /center/);
 assert.notEqual(centered.study, feld.study);
 assert.equal(model.study, feld.study);
 assert.equal(model.idea, feld.idea);
-assert.match(model.test, /open-top scale model/);
+assert.match(model.test, /photos of the approach and door at one site/);
 assert.match(direct('portfolio', studio, { seed: 3 }).study, /opposite sides/);
 
 // Exercise the use of space when the studio has no material. One choice
@@ -177,6 +177,8 @@ for (let seed = 0; seed < 180; seed++) {
   const d = direct('portfolio', studio, { seed });
   const entry = built.studies.find(s => s.test === d.test);
   assert(entry && /stud(y|ies)/i.test(d.test));
+  assert.match(d.test,/photo/i);
+  assert.doesNotMatch(d.test,/\bdraw\b|scale model/i);
   assert.equal(d.idea, entry.idea || built.idea);
   if (entry.study) assert.equal(d.study, entry.study);
   const note = printDirection(d);

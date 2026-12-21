@@ -32,7 +32,7 @@ const paper=/\b(books|booklet|zine|print|paper|pages?|spread|album|edition|fold|
 // In a tool brief, a site map is not geography and a pipeline has no
 // physical parts. Let an explicit visual direction outrank this prior.
 const subjectMatter={
-  terrain:/\b(geogr|terrain|hiking|topogr|cartogr|satellite|gps|mapbox|landkarte|gelände|wander)/,
+  terrain:/\b(geogr|terrain|hiking|trails?|route map|topogr|cartogr|satellite|gps|mapbox|landkarte|gelände|wander)/,
   spectrum:/\b(gradient|colou?r (grad|mix|pick|edit)|lighting|spectrum|mus(ic|ik)|audio|farbverlauf|licht)/,
   exploded:/\b(assembly|mechanic|exploded|hardware|robot|3d|cad\b|bauteil|montage|explosion)/,
   'model-table':/\b(spatial|city|town|3d|urban|stadt|raumplan)/
@@ -69,6 +69,7 @@ export function relevance(pool,facts,task,media){
     (task.kind==='place'||task.kind==='site')&&/\b(tickets?|tours?|museums?|venues?)\b/.test(words);
   const character=/\b(character|mascot|puppet|figure|illustrat|cartoon|playful|kinder|figur|maskottchen|puppe|verspielt)/.test(words);
   const picture=media==='photo'||media==='work'||media==='film';
+  const place=task.kind==='place'||['built','wayfinding'].includes(task.id);
   const matches=r=>!!(r.tasks||(task.cues.length && r.when?.includes(task.id)));
   const score=new Map();
   for(const r of pool){
@@ -83,8 +84,9 @@ export function relevance(pool,facts,task,media){
     const fit=also?.some(key=>r.when?.includes(key));
     // On a tool page, a different menu or motion alone must not qualify
     // a news layout, playhead or mascot. Explicit requests still win.
-    const unlikely=task.kind==='software'&&media!=='model'&&
-      (subjectMatter[r.id]?.test(words)===false||prop<0);
+    const tool=task.kind==='software';
+    const unlikely=media!=='model'&&((tool||place)&&subjectMatter[r.id]?.test(words)===false||
+      tool&&prop<0||place&&r.family==='character'&&!character);
     score.set(r,unlikely?-72:(job?(desk?12:5):fit?4:related?3:0)+material+(native?1:0)+prop);
   }
   return {named,score,matches,desk};

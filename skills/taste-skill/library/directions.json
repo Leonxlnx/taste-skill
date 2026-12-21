@@ -199,35 +199,35 @@
       "studies": [
         {
           "key": "section",
-          "test": "Without plans or images, draw a section through one activity at human scale. Label it a study. Avoid claims about the real building."
+          "test": "Find a photo with a person for scale. Label it a study if borrowed. Credit the site and photographer."
         },
         {
           "key": "route",
-          "test": "Without plans or images, trace a visitor through a sunlit, open-top scale model. Label it a study of use. Avoid claims about the site."
+          "test": "Pair photos of the approach and door at one site. Label a reference study. Never claim built work."
         },
         {
           "key": "meeting",
-          "study": "Show one space from opposite sides. Put names along the join. Let visitors slide it.",
+          "study": "Pair photos from opposite sides. With one shot, move from the whole to a detail.",
           "idea": "Show how two people with conflicting needs share a room. Check both sides.",
-          "test": "Without images, draw from both eye heights in the same light. Label both as studies. Never imply built work."
+          "test": "Check both photos show the same room. Label reference studies. Credit the original work."
         },
         {
           "key": "light",
-          "study": "Reveal two uses of one room at different hours with a moving edge of light.",
+          "study": "Match the edge of a window across two times of day.",
           "idea": "Follow the people behind one daily change of use.",
-          "test": "Without plans or images, draw a study of changing occupancy from one viewpoint. Label it illustrative. Avoid daylight claims."
+          "test": "Use two real photos or stay with one moment. Label a lighting study. Avoid daylight claims."
         },
         {
           "key": "joint",
           "study": "Let the join between materials divide the page. Pull back to the whole project.",
           "idea": "Follow one joint to its effect on a person. Show why it matters at both distances.",
-          "test": "Without plans or images, draw a detail study that comes apart. Label it a proposal. Never imply built work."
+          "test": "Crop a site photo to a joint. Mark a detail study as a proposal. Keep the whole photo available."
         },
         {
           "key": "arrival",
           "study": "Enter at eye level. Frame the name in an opening. Move through to the room.",
           "idea": "Give a first visitor a reason to be here. Show how the design helps them find their way.",
-          "test": "Without plans or images, layer openings in one material for depth. Label it a wayfinding study. Never imply built work."
+          "test": "Try material.mjs set entrances for a reference photo. Label a wayfinding study. Never claim built work."
         }
       ]
     },

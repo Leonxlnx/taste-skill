@@ -54,7 +54,7 @@ const studies={
     'Project the day at a sharp angle. Land the beam on the chosen time.'
   ],
   class:[
-    'Draw a workbench from above. Leave an exact outline for each tool.',
+    'Use a photo of a workbench from above. Fit the title between tools.',
     'Give one real hand movement a full page of space. Trace the path it leaves on the material.',
     'Enlarge a thumb-sized sample. Pull back to the finished piece.',
     'Print with an offcut. Frame class dates with its impression.',
@@ -64,21 +64,21 @@ const studies={
     'Print one mark per technique. Carry the chosen mark to its class date.'
   ],
   table:[
-    'Draw the counter in one long elevation. Stock it from today’s menu.',
+    'Frame a counter photo across both edges. Crop to the item on today’s menu.',
     'Write the house name around a dish. Bring its contents into focus at the menu.',
-    'Draw one ingredient at the scale of a window sign. Echo its cut edge on the menu.',
-    'Paint one full-height letter on a window. Pull back to the name and address.',
-    'Compose a still life of two dishes. Hold the view as ingredients change.',
+    'Crop a photo to one ingredient. Echo its cut edge on the menu.',
+    'Start with lettering on a real window. Pull back to the entrance.',
+    'Align two dish photos by the rim of the plate. Swap on choice.',
     'Use the rings a cup leaves on paper. Frame the hours in one.',
     'Hand-set a single menu sheet. Follow one dish to the table.',
-    'Draw one place setting from above. Pull back to include the guests.'
+    'Take an overhead table photo from a single setting to the whole party.'
   ],
   journey:[
-    'Make a woodcut of one landmark. Enlarge one cut into the route line.',
+    'Trace a real ridge in a photo. Match its edge in the next view.',
     'Print a continuous strip of the day’s stops. Leave a gap for every real pause.',
     'Take a rubbing along the route. Change texture with the ground.',
     'Set the distance in the stride of the lettering. Bring it to rest at the meeting point.',
-    'Draw a distant landmark. Approach until its texture shows.',
+    'Match the same landmark in a distant shot and a detail photo.',
     'Set the stop names into a horizon. Keep the next one in view.',
     'Cast long shadows along the route. Match light to travel times.',
     'Cut a long view into the outline of an item guests bring. Open it out at departure.'
