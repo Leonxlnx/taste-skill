@@ -255,7 +255,19 @@ for(const media of [undefined,'ui']){
   }
   assert(seen.size>=10&&shapes.size>=6,'Keep alternative software compositions');
 }
-for(const [id,words] of [['terrain','GPS terrain'],['exploded','Robot hardware'],['spectrum','Music with animated gradients'],['model-table','3D city plans']]){
+// The news digest displaced a useful result because it had a rare
+// combination of menu, phone grid and motion. It must still be a choice
+// for publishers and for an explicit layout request.
+for(const text of ['Scrape a URL, map a site, extract structured JSON, compare HTML and Markdown.',
+  'Aus HTML Markdown erzeugen und Felder als JSON extrahieren.']){
+  for(let i=0;i<48;i++){
+    const menu=style('software',text,{seed:i?i*239:249468201,media:'ui'});
+    assert.equal(menu.task,'before-after');
+    assert.equal(menu.mix.length,5);
+    assert(!menu.mix.some(id=>id==='dispatch'||id==='track'),menu.mix.join(' '));
+  }
+}
+for(const [id,words] of [['terrain','GPS terrain'],['exploded','Robot hardware'],['spectrum','Music with animated gradients'],['model-table','3D city plans'],['dispatch','A reader for news articles'],['track','Sound editor with playhead']]){
   assert.equal(style('software',service,{seed:4,media:'ui',from:id}).picks[0].id,id);
   assert(Array.from({length:64},(_,seed)=>style('software',words,{seed,media:'ui'}).mix).some(m=>m.includes(id)),id);
 }

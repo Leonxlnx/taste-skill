@@ -7,7 +7,7 @@ description: Use with signal directions in Taste Skill for software marketing, s
 
 Show a choice changing the result. Label samples. Test gaps, long names, invalid input and keys.
 
-For developer tools, find a detail a customer needs in the output. Make it legible before opening the full tool. A working view earns the space a decorative stack of windows would take. Keep setup and logs one step deeper.
+For developer tools, show the smallest useful result a visitor can check against its source. Carry the example into the full tool. If two views repeat, keep the better one. Let the next section show where the output goes or what someone can do with it.
 
 For a transformation, keep the same record in view. Let a reader locate the source of a value, change it and see exactly what survived. Change languages with the request intact. Get real marks with `material.mjs marks <ids>`. Put them on the controls they identify.
 

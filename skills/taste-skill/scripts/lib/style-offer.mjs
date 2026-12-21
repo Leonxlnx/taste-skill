@@ -44,8 +44,8 @@ const visible={
   playbill:(s,live)=>live,
   measure:s=>amount.test(s),
   foldout:s=>paper.test(s),
-  dispatch:s=>/\b(news|journal|press|article|blog|magazin|zeitung|nachricht)/.test(s),
-  track:s=>/\b(reel|film|music|sound|audio|podcast|time|voice|edit|clip|trace|video|latency|stimme|musik|spur|ton|klang|schnitt|zeit)/.test(s)
+  dispatch:s=>/\b(news|journal|press|article|blog|magazin|zeitung|nachricht|redaktion|release notes|changelog|publishing)/.test(s),
+  track:s=>/\b(reel|film|music|sound|audio|podcast|time|voice|playhead|clip\b|trace|video|latency|stimme|musik|spur|ton|klang|schnitt|zeit)/.test(s)
 };
 // Give the visitor’s goal some weight alongside the first recognized
 // task word. These are qualities of the work, never fixed sets of IDs.
@@ -81,8 +81,10 @@ export function relevance(pool,facts,task,media){
     const material=r.media&&media?(r.media.includes('none')?2:3):0;
     const native=picture&&r.media?.includes('photo')||media==='ui'&&r.when?.some(w=>['canvas','output','command','first-result','before-after','search'].includes(w));
     const fit=also?.some(key=>r.when?.includes(key));
+    // On a tool page, a different menu or motion alone must not qualify
+    // a news layout, playhead or mascot. Explicit requests still win.
     const unlikely=task.kind==='software'&&media!=='model'&&
-      (subjectMatter[r.id]?.test(words)===false||r.family==='character'&&!character);
+      (subjectMatter[r.id]?.test(words)===false||prop<0);
     score.set(r,unlikely?-72:(job?(desk?12:5):fit?4:related?3:0)+material+(native?1:0)+prop);
   }
   return {named,score,matches,desk};

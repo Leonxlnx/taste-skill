@@ -99,7 +99,7 @@
     },
     {
       "id": "before-after",
-      "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration", "subtitles", "untertitel", "subtitle timing", "umrechnen", "zusammenführen", "konvertieren", "converting"],
+      "cues": ["converts", "convert", "transform", "compress", "generate", "translate", "import", "migrate", "rewrite", "transcribe", "transcript", "dictation", "export", "übersetzen", "umwandeln", "transcription", "translation", "format conversion", "transforms", "migration", "subtitles", "untertitel", "subtitle timing", "umrechnen", "zusammenführen", "konvertieren", "converting", "scrape", "scraping", "extract", "extraction", "extrahieren", "extraktion", "umwandlung"],
       "join": "Hold one input still.",
       "idea": "Keep the original. Align one detail across both views.",
       "test": "Check losses. Label samples, costs and limits."
