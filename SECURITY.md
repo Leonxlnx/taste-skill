@@ -30,6 +30,8 @@ The default 2.6 workflow does not arm a build. `direct.mjs` reads a short, non-s
 
 `glyph.mjs` lists the bundled Heroicons outlines offline. Selecting names rewrites `inline.html`, `glyphs.svg` and `Glyph.tsx` in `.taste-skill/glyphs/`. It accepts only names in the shipped set. It reads no project files and installs no packages.
 
+`material.mjs` lists photo sets and mark IDs offline. Other commands can go online in both the full kit and the compact ZIP. Use public search terms only. The tool reads no project files. Each selection writes a fresh `.taste-skill/material` folder or numbered sibling with local images and `credits.json`. Chrome or Edge can draw a contact sheet of the previews in a blank offline tab. Check the source pages, subjects and rights yourself. The marks identify real tools and remain their owners’ trademarks.
+
 `button.mjs` writes a local preview, CSS and an HTML fragment under `.taste-skill/button/`. Use public labels and destinations only. They appear in the files and may appear in shell history. The editor makes no requests, leaves the preview link local and can download the edited fragment and stylesheet together. The exported link uses the actual destination you specify. Verify it before use.
 
 Adding `--title` or `--words` opens a blank offline browser tab to measure text. `--words` reads a local UTF-8 JSON file up to 8 KiB. The generated `proof.html` includes JavaScript and all supplied labels. The HTML fragment and its download include the title and any context that fits a slot. Use public text only or keep these files private. By default a proof remembers the lead photo’s dimensions. Load it in the tab to check the crop. With `--embed`, `proof.html` itself contains up to four re-encoded pictures from `--image`. It can show parts outside the visible crop. Keep it private. Changing the lead in the editor affects only the open tab. HTML and CSS downloads omit the photos.
@@ -118,11 +120,11 @@ Only on an explicit command; never from the Stop hook.
 
 | Host | What and when |
 |---|---|
-| `commons.wikimedia.org` | `photos.mjs search` sends search words to the Wikimedia Commons API. `--file` sends one public JPEG title. `--series` checks one public category name for matching credits and dates. These lookups request metadata. |
-| `upload.wikimedia.org` | `photos.mjs fetch`: a Commons photograph the build chose |
+| `commons.wikimedia.org` | `photos.mjs search` sends search words, one public JPEG title with `--file` or one public category with `--series`. The `material.mjs` commands `search` and `series` send public words or a category. Its `set` and `photo` commands send at most eight numeric page IDs when the selection is unavailable locally. |
+| `upload.wikimedia.org` | `photos.mjs fetch` gets a selected photograph. An online `material.mjs` selection gets up to 12 JPEG previews or eight chosen JPEGs. |
 | `picsum.photos` | `photos.mjs fetch`: a photograph of the skill's library (Unsplash photographs served by Lorem Picsum) |
 | `fastly.picsum.photos` | the same, where `picsum.photos` redirects |
-| `cdn.jsdelivr.net` | `icons.mjs fetch`, `scan`, `check`: brand and file icons from npm and GitHub packages at pinned versions |
+| `cdn.jsdelivr.net` | `icons.mjs fetch`, `scan` and `check` use pinned packages. `material.mjs marks` gets up to eight SVGs from the pinned SVG Logos collection and checks each file against a bundled SHA-256 digest before writing. |
 | `overpass-api.de` | `assets/components/fx-map/bake.mjs`: the streets around one place from OpenStreetMap, for a map (the coordinates are sent) |
 | `overpass.kumi.systems` | the same, the other Overpass server `bake.mjs --endpoint` may name |
 | `fonts.googleapis.com` | `type.mjs wordmark`, `features`: the Google Fonts stylesheet of one face (the family name, weight and axes are sent) |

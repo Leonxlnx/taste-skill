@@ -125,6 +125,8 @@ node tools/pack.mjs
 
 For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, style selector, ten short design guides, offline design tools, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
+**On the development branch**, run `node <skill>/scripts/material.mjs` to list photo sets and brand IDs offline. Try `set espresso` to compare photographs, `photo 99398571` to get one or `marks python typescript` for language tabs. These choices may go online. Keep the credits and review the [network details](SECURITY.md#requests-the-scripts-send).
+
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
 
 To try the two working examples without installing a skill, add `--demos` to the build command. Unzip `.taste-skill/taste-demos-2.6.0.zip` and open either [demo](examples/v2.6/README.md#try-both-demos-offline) in a browser.

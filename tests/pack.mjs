@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
 import { smallerText } from '../tools/pack-text.mjs';
+import { checkMaterial } from './material.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -66,6 +67,10 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
+    ['scripts/material.mjs', 5200],
+    ['scripts/lib/net.mjs', 2200],
+    ['assets/glyphs/brands.json', 3650],
+    ['assets/photos/sets.json', 1500],
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],
     ['scripts/lib/look-dock.mjs', 2050],
@@ -507,6 +512,9 @@ try {
   assert(sourceFor('SKILL.md').includes('](assets/mat/README.md)'));
   assert(sourceFor('SKILL.md').includes('](references/type-elements.md)'));
   assert.equal(writing, sourceFor('references/writing.md'));
+  assert.match(run(fn('material')),/\bcurl\b/);
+  assert.match(run(fn('material'),'--help'),/\bsheet\.jpg\b/);
+  await checkMaterial(skill,root);
   {
     // Reconstruct the exact selected SVG files in group order from
     // heroicons@2.2.0, package/24/outline/. No network or npm install.
