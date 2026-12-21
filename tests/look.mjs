@@ -738,6 +738,23 @@ try {
           [oilOpening.replace('96','64'),listing],[oilOpening.replace('96','135'),below],[oilOpening,'<footer>Private</footer>']])
           assert.deepEqual(await divisions(a+b,width),[]);
       }
+      // A hallway drawing might say 24px in its own coordinates but
+      // resolve to less than eight pixels in the mobile composition.
+      const station=(labels,attr='')=>'<svg width="100%" viewBox="0 0 1200 480" '+attr+'><g font-size="24">'+labels+'</g></svg>';
+      const sign='<text x="60" y="130">Private platform</text>';
+      const turn=sign+'<text x="600" y="130">Private exit</text>';
+      const chart=station(turn);
+      assert.deepEqual(await divisions(chart,1440),[]);
+      assert.deepEqual(await divisions(chart,390),['small-art']);
+      assert.deepEqual(await divisions(station('<g transform="translate(410 40) rotate(90) scale(.25)">'+turn+'</g>')),['small-art']);
+      assert.deepEqual(await divisions(station('<text font-size="40"><tspan x="30" y="48" font-size="20">Private north</tspan>'+
+        '<tspan x="40" y="120" font-size="20">Private south</tspan></text>'),390),['small-art']);
+      for(const row of [station(sign)+station(sign),station(turn.replaceAll(/Private \w+/g,'8')),
+        station('<defs>'+turn+'</defs>'),station('<g opacity="0">'+turn+'</g>'),station(turn,'aria-hidden="true"'),
+        '<nav>'+chart+'</nav>','<details><summary>Map</summary>'+chart+'</details>',chart.replace('100%','102'),
+        chart.replace('24','36'),station('<g transform="scale(2)">'+turn+'</g>')])
+        assert.deepEqual(await divisions(row,390),[],row);
+      assert.deepEqual(await divisions(chart+chart,390),['small-art']);
       const rules='<a href="#top" style="border-top:1px solid;display:block;height:74px">Private row</a>'.repeat(4);
       const ruled=oilOpening.replace('96','100')+'<main>'+rules+'</main>';
       assert.deepEqual(await divisions(ruled),['ruled-rows']);

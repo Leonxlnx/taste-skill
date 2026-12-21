@@ -18,17 +18,17 @@ export function checkDivisions(){
       const set=q=>[...hero.querySelectorAll(q)].slice(0,64).filter(visible).map(box);
       const cut=set('a[href],button,[role=button]').find(b=>b.height>=34&&b.height<90&&
         b.width>66&&b.top<h-2&&b.bottom>h+2);
-      if(cut)note('split-control',cut.top,'Part of a control lands at the fold. Fit the whole choice above or below. Keep the target large.');
+      if(cut)note('split-control',cut.top,'Control crosses the fold. Move it in full. Keep the hit area.');
       const marks=set('svg text').filter(b=>b.width>=28&&b.height>6&&b.height<=26&&b.top>0&&b.bottom<h);
       const span=k=>Math.max(...marks.map(b=>b[k]))-Math.min(...marks.map(b=>b[k]));
       if(marks.length>=6&&span('y')>h*.15&&span('x')>w*.24)
-        note('art-labels',marks[0].y,'Labels compete in the opening illustration. Keep essential marks here. Put the detailed view with its explanation.');
+        note('art-labels',marks[0].y,'Keep essential labels in the opening. Move detail to the full view.');
     }
     if(r.top<h*.24&&r.width>w*.72&&r.height>h*.43&&gap>=4&&gap<h*.36){
       const next=first('h2,[role=heading][aria-level="2"]');
       const b=next&&box(next);
       if(b&&!hero.contains(next)&&b.top>=r.bottom-2&&b.top<h-2&&h-b.bottom<Math.min(140,h*.16)){
-        note('next-heading',b.top,'The next title lands at the fold. Give the opening room to grow, or show enough of the next section to make sense.');
+        note('next-heading',b.top,'Stranded title at the fold. Grow the opening or show the related work.');
       }else if(gap<=Math.min(112,h*.125)&&r.width>w*.92){
         // A short hero on continuous paper is fine. Compare actual layers
         // at several points, away from the boundary and any scrollbars.
@@ -46,8 +46,24 @@ export function checkDivisions(){
           const a=surface(x,r.bottom-4),b=surface(x,r.bottom+gap/2);
           if(a&&b&&a!==b)changes++;
         }
-        if(changes>=3)note('opening-strip',r.bottom,'Check the '+Math.round(gap)+'px of contrasting surface below the opening. Fit header and hero together with a minimum height. Allow text to grow.');
+        if(changes>=3)note('opening-strip',r.bottom,'Check the '+Math.round(gap)+'px strip below the opening. Set a minimum height including the header. Let text grow.');
       }
+    }
+  }
+  // Scale by the local vertical, including rotated groups and nested viewBoxes.
+  // Ignore single glyphs, small marks and labels used as clipping paths.
+  const small=new Set(),labels=document.querySelectorAll('svg text,svg tspan,svg textPath');
+  for(let i=0;i<Math.min(labels.length,240);i++){
+    const e=labels[i],s=e.ownerSVGElement;
+    if(!s||e.children.length||box(s).width<160||!visible(e)||e.closest('defs,symbol,clipPath,mask')||
+      !/\p{L}.*\p{L}/u.test(e.textContent))continue;
+    const m=e.getScreenCTM();
+    if(m&&parseFloat(getComputedStyle(e).fontSize)*Math.hypot(m.c,m.d)<10){
+      if(small.has(s)){
+        note('small-art',Math.max(0,box(s).top),'SVG labels below 10px. Enlarge the key detail or set labels outside the picture.');
+        break;
+      }
+      small.add(s);
     }
   }
   // Sibling rows, not a single line above a programme or a dense data grid.
@@ -71,7 +87,7 @@ export function checkDivisions(){
       line.y=y;
       groups.set(root,line);
       if(++line.count===3){
-        note('ruled-rows',line.start,'Long rules repeat. Try a shared heading and align the values with spacing. Keep separators needed to follow a row or find controls.');
+        note('ruled-rows',line.start,'Long rules repeat. Align with spacing. Keep lines needed to track rows or controls.');
         return findings;
       }
     }
