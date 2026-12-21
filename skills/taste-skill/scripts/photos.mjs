@@ -73,7 +73,8 @@
   never the lead and never dealt to a trade that has the client's own room, counter or product.
   --commons-only: Wikimedia Commons files only (--detail-only is accepted and does nothing: it is the default).
   fetch copies a library file (assets/photos/img: WebP, always a 1200, some also 1600, 1800, 2144 or 2400) or downloads
-  the older ones (500, 960 and 1280 wide, the --hero one 1920; WebP when ffmpeg is on the path, else JPEG), keeps every
+  JPEGs at 500, 960 and 1280 wide. Use --big id for a full-width section. It also asks for 1920 or the largest
+  library frame, subject to the 250 KB cap. Only --hero requests a phone crop and eager loading. Fetch keeps every
   file inside the weight caps (a hero 400 KB, any other 250 KB: a larger one is left out of the srcset; the page's
   images together stay under 2,400 KiB at 1440, the figure perf.mjs FAILs above: fetch prints the estimate), writes
   credits.json and prints the <img> to paste, with data-source="library-057" (a search result: data-source="stand-in")
@@ -1165,10 +1166,11 @@ function scaleFile(from, to, w) {
   try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
   return fs.existsSync(to);
 }
-function sizesFor(p, hero) {
+function sizesFor(p, hero, wide) {
   const r = Math.max(1, Math.round(p.ratio * 100) / 100);
   // a hero without its phone crop: on a phone the file must cover a 4:5 box (the place hero grows to it), so its width there is the box's height times the ratio
   if (hero) return hero === 'crop' ? '100vw' : `(max-width: 639px) ${Math.ceil(r * 125)}vw, 100vw`;
+  if (wide) return 'auto, 100vw';
   // any other picture is lazy: sizes auto (its own laid-out width picks the file; system.js sets that width in px before
   // it fetches the lazy ones), the list after it for a browser without auto
   if (p.orientation === 'landscape' && !p.wide) return `auto, (max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
@@ -1269,11 +1271,19 @@ async function fetchCmd() {
           if (scaleFile(fileIn(dir, files[0].file), fileIn(dir, name), w)) files.unshift({ file: name, w, kb: kb(fileIn(dir, name)) });
         }
       } else {
-        const big = Math.min(isHero ? 1920 : 1280, p.width || 1920);
+        const big = Math.min(isHero || bigger.has(id) ? 1920 : 1280, p.width || 1920);
         const sizes = [...STEPS.filter((w) => w < big), big];
         fileIn(dir, 'photo-' + id + '.webp'); // the id makes the file names: refused before anything is downloaded
         for (const w of sizes) {
-          let buf = await download(fileUrl(p, w));
+          let buf;
+          try { buf = await download(fileUrl(p, w)); }
+          catch (error) {
+            // If a server lacks just the extra rendition, preserve the
+            // previous full set. All regular download checks still apply.
+            if (isHero || !bigger.has(id) || files.at(-1)?.w !== 1280 || error.message !== 'HTTP 404') throw error;
+            console.warn(id + ': ' + w + ' unavailable (HTTP 404). Retained sizes up to 1280.');
+            continue;
+          }
           const webp = toWebp(buf); // WebP when ffmpeg is on the path (PH-27), else the JPEG as served
           if (webp) buf = webp;
           const ext = webp ? '.webp' : '.jpg';
@@ -1306,7 +1316,7 @@ async function fetchCmd() {
     srcW = dimensions?.[0] || srcW;
     const srcset = files.map((f) => rel + '/' + f.file + ' ' + f.w + 'w').join(', ');
     const style = [p.focus ? 'object-position: ' + p.focus : '', lqip && p.lqip ? 'background: center / cover url(' + p.lqip + ')' : ''].filter(Boolean).join('; ');
-    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (p.soft ? ' data-soft' : '') + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
+    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole'), bigger.has(id)) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (p.soft ? ' data-soft' : '') + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
     const marks = isHero ? heroMarks(out, p) : { attrs: '', note: '' };
     if (crop) { const i = tags.length - 1; tags[i] = '<picture' + marks.attrs + ' data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
     else if (marks.attrs) tags[tags.length - 1] = tags[tags.length - 1].replace(/^<img /, '<img' + marks.attrs + ' ');
@@ -1346,7 +1356,7 @@ async function fetchCmd() {
     console.log('\npage images at 1440 (the file each of the ' + wt.length + ' photograph' + (wt.length === 1 ? '' : 's') + ' in this folder loads, the hero at 2x): about ' + n(total) + ' KiB of ' + n(PAGE_KIB.fail) + ' - ' + verdict);
     if (total > PAGE_KIB.warn) console.log('  heaviest: ' + [...wt].sort((a, b) => b.kb - a.kb).slice(0, 3).map((r) => r.n + ' ' + r.kb + ' KiB').join(', '));
   }
-  if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture carries sizes="auto, ..." and a 300, 600 and 1200 file, so its own box picks the file (keep it lazy; a picture a scene grows to the full screen keeps the list after auto); the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row keeps loading="lazy" too: system.js turns every lazy picture eager once the page has loaded (without system.js, load that row eagerly with fetchpriority="low"; references/photos.md); data-source and data-subject stay on every picture):\n' + tags.join('\n'));
+  if (tags.length) console.log('\nKeep data-source, data-subject and any data-phone-fill. Let only the hero load eagerly. Leave other pictures lazy with sizes="auto, ...". --big gives a full-width fallback. For hidden rows without system.js see references/photos.md.\n' + tags.join('\n'));
   console.log('\n' + slash(credFile) + '\nonce the page\'s markup uses these files (credits reads the page for them, so not before): node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (rel !== 'assets/img' ? ' --dir ' + rel : '') + ' prints the footer credits for the photographs it uses');
   if (offBand.length) console.log('\noutside the page\'s one light (' + bandWords(band) + '): ' + offBand.join(', ') + ': the gate FAILs a photograph outside it (photo-band)' + (grading ? '; the grade could not bring it in' : ''));
   if (failed.length) { console.log('\nnot saved:\n' + failed.join('\n')); process.exitCode = 1; }

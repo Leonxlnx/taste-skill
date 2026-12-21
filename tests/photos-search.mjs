@@ -61,7 +61,7 @@ function search(pages, args) {
   fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify(pages));
   const env = { ...process.env, STUB_PAGES: path.join(dir, 'pages.json'), STUB_LOG: path.join(dir, 'log.txt') }; env.TASTE_SKILL_RECENT = 'off';
   const r = spawnSync(process.execPath, ['--import', pathToFileURL(STUB).href, SCRIPT, 'search', ...args, '--out', dir], { encoding: 'utf8', env, timeout: 60000 });
-  return { out: r.stdout + r.stderr, log: fs.existsSync(env.STUB_LOG) ? fs.readFileSync(env.STUB_LOG, 'utf8').trim().split('\n') : [], found: fs.existsSync(path.join(dir, '.taste-skill', 'found.json')) };
+  return { dir, out: r.stdout + r.stderr, log: fs.existsSync(env.STUB_LOG) ? fs.readFileSync(env.STUB_LOG, 'utf8').trim().split('\n') : [], found: fs.existsSync(path.join(dir, '.taste-skill', 'found.json')) };
 }
 const unfit = [page('IKEA store, Interior design, Living room, Rostov-on-Don, Russia'), page('Interior of a house showing a kitchen and a woman seated in a living room'),
   page('Interior entrance to the Campbell Apartment, September 2025', 'Bars in Manhattan|Grand Central Terminal')];
@@ -111,6 +111,40 @@ for(const change of [{mime:'image/svg+xml'},{width:100},{height:null},{url:'http
   const altered={...sign,imageinfo:[{...sign.imageinfo[0],...change}]};
   assert(!search([altered],['--file',altered.title]).found);
 }
+// An explicit full-width photograph remains lazy. Give it a large rendition
+// and a full-width fallback while leaving ordinary inline images alone.
+// Only URLs, candidate sizes and markup are under test here. The fake bytes
+// have a JPEG signature. tests/photos-webp.mjs covers actual conversion.
+const photoStub=path.join(tmp,'photos.mjs');
+fs.writeFileSync(photoStub,`import fs from 'node:fs';
+globalThis.fetch=async u=>{
+  const url=new URL(u);
+  if(url.hostname!=='upload.wikimedia.org')throw Error('unexpected download');
+  const w=url.pathname.match(/\\/(\\d+)px-/)?.[1];
+  fs.appendFileSync(process.env.STUB_LOG,w+'\\n');
+  if(w==='1920'&&process.env.STUB_MISSING==='yes')return new Response('',{status:404});
+  return new Response(new Uint8Array([255,216,255,217]),{headers:{'content-type':'image/jpeg'}});
+};
+`);
+function downloadSign(big,missing=false){
+  const {dir}=search([sign],['--file',sign.title]);
+  const id='f'+sign.pageid,log=path.join(dir,'requests.txt');
+  const env={...process.env,TASTE_SKILL_RECENT:'off',STUB_LOG:log,STUB_MISSING:missing?'yes':'no'};
+  const r=spawnSync(process.execPath,['--import',pathToFileURL(photoStub).href,SCRIPT,'fetch',id,
+    '--no-grade','--out',dir,...(big?['--big',id]:[])],{encoding:'utf8',env,timeout:60000});
+  assert.equal(r.status,0,r.stdout+r.stderr);
+  const widths=fs.readFileSync(log,'utf8').trim().split('\n').map(Number);
+  assert.deepEqual(widths,big?[500,960,1280,1920]:[500,960,1280]);
+  const tag=r.stdout.match(/<img [^>]+>/)?.[0];
+  assert(tag&&tag.includes('loading="lazy"')&&!tag.includes('fetchpriority'),r.stdout);
+  assert.equal(tag.includes('1920w'),big&&!missing);
+  assert(tag.includes('1280w'));
+  assert(tag.includes(big?'sizes="auto, 100vw"':'50vw"'));
+  if(missing)assert.match(r.stdout+r.stderr,/1920.*1280/);
+}
+downloadSign(true);
+downloadSign(false);
+downloadSign(true,true);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('ok - direct Commons JPEG titles, rights and subject checks, API failures distinct from empty results');
 console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, keeps CC0 and public-domain files only, and names a type-led section when nothing fits');
