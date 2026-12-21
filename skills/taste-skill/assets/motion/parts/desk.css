@@ -88,6 +88,7 @@ button, .action {
   font-size: 1rem;
   font-weight: 560;
 }
+.mast .wordmark, .bottom a { display: flex; align-items: center; min-height: 44px; }
 .mast .wordmark, .bottom .wordmark {
   font: 700 2.8rem/.98 var(--title);
   letter-spacing: -.07em;

@@ -129,12 +129,15 @@ try {
             const book = document.querySelector('taste-spread');
             return {
               parts: new Set([...document.querySelectorAll('[data-part]')].map(e => e.dataset.part)).size,
+              links: [...document.querySelectorAll('.mast .wordmark, .bottom a')].map(a => a.offsetHeight),
               books: book.querySelectorAll('img').length,
               active: book.hasAttribute('data-turn'),
               staticSpread: !!book.querySelector('[data-pages] img'),
               nav: [...document.querySelectorAll('header nav')].filter(n => n.getBoundingClientRect().height > 0).length,
             };
           })()`);
+          assert.equal(state.links.length, 5, 'home and footer links');
+          assert(state.links.every(h => h >= 44), 'link heights at '+width+' in '+mode+': '+state.links);
           assert.equal(state.parts, 16, 'all interactions are present');
           assert.equal(state.books, 2, 'one cover, one spread');
           assert.equal(state.active, mode === 'normal', 'a moving cover only with room and motion enabled');
