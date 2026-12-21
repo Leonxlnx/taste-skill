@@ -57,7 +57,7 @@ export function subject(kind,text){
 const paths={
   ...timedPages,
   edition:[
-    'Connect two spreads. Return to the book in the shop.',
+    'Return to the book in the shop. For one cover opening onto one photo see assets/spread/README.md. For a sequence use the album chapter.',
     ['123456','312456','451236'], '12',
     'open|Edition|Show book, maker and price per copy.',
     'wide|Spread|Keep the subject clear of the fold.',

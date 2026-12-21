@@ -68,6 +68,9 @@ try {
     ['scripts/lib/theatre.mjs', 1950],
     ['scripts/lib/trail.mjs', 1800],
     ['assets/flap/flap.js', 2500],
+    ['assets/spread/open.js', 2450],
+    ['assets/spread/book.css', 1550],
+    ['assets/spread/README.md', 1000],
     ['scripts/lib/look-pages.mjs', 1550],
     ['assets/glyphs/heroicons.json', 6500],
     ['assets/glyphs/LICENSE.txt', 1100],
@@ -531,6 +534,10 @@ try {
   }
   assert(entries.has(name + '/LICENSE'));
   assert.equal(fs.readFileSync(path.join(skill, 'assets/flap/flap.js'), 'utf8'), sourceFor('assets/flap/flap.js'));
+  for (const leaf of ['open.js', 'book.css', 'README.md']) {
+    const file = 'assets/spread/' + leaf;
+    assert.equal(fs.readFileSync(path.join(skill, file), 'utf8'), sourceFor(file));
+  }
   for (const asset of ['case.css','plot.css','play.js']) {
     const interval = 'assets/intervals/'+asset;
     assert.equal(fs.readFileSync(path.join(skill,interval),'utf8'),sourceFor(interval));

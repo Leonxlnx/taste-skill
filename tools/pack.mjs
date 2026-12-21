@@ -97,6 +97,7 @@ for (const file of [
   'scripts/lib/sheet-source.mjs', 'scripts/lib/sheet-board.mjs',
   'scripts/lib/words-fit.mjs', 'scripts/lib/words-board.mjs', 'scripts/lib/words-source.mjs',
   'assets/paper/paper.css', 'assets/paper/paper.js', 'assets/fan/fan.js', 'assets/flap/flap.js',
+  'assets/spread/open.js', 'assets/spread/book.css', 'assets/spread/README.md',
   'scripts/lib/navigation.mjs',
   'scripts/lib/frame-engine.mjs', 'scripts/lib/frame-sites.mjs', 'scripts/lib/frame-desk.mjs',
   'scripts/lib/style-random.mjs', 'scripts/lib/style-type.mjs', 'scripts/lib/style-picture.mjs',
