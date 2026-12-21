@@ -13,10 +13,10 @@ function largeType(){
   const walk=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT);
   const sections=[...document.querySelectorAll('section')];
   let budget=2300,numbers=500;
-  let split,across,clipped,word,below;
+  let split,across,clipped,word,label,below;
   function location(el,r){
     const tag=el.localName;
-    const name=/^(h[1-6]|a|button|label|td|th|dt|dd|output|p|div|span|li|strong)$/.test(tag)?tag:'text';
+    const name=/^(h[1-6]|a|button|label|summary|td|th|dt|dd|output|p|div|span|li|strong)$/.test(tag)?tag:'text';
     const group=sections.indexOf(el.closest('section'));
     const y=Math.max(0,Math.round(r.top+scrollY));
     return {where:(group<0?'':'section '+(group+1)+', ')+name+' near '+y+'px',y};
@@ -29,11 +29,14 @@ function largeType(){
     if(box.width<2||box.height<8||box.bottom+scrollY<0)continue;
     const out=rtl?box.left+scrollX < -3:box.right+scrollX > width+3;
     const numeric=!split&&numbers>0&&/\d.*\d/u.test(n.data.slice(0,1000));
-    const control=el.closest('button,a,td,th,output,summary,label,[role=button]')||el;
+    const action=el.closest('button,a,summary,label,[role=button],[role=link],[role=tab],[role=option]');
+    const control=action||el.closest('td,th,output')||el;
     const local=!clipped&&control.scrollWidth>control.clientWidth+3&&control.clientWidth>8;
-    const heading=!word&&el.closest('h1,h2,h3');
-    const lines=heading&&text.getClientRects().length>1;
+    const heading=el.closest('h1,h2,h3');
+    const lines=(heading?!word:!label&&action)&&text.getClientRects().length>1;
     if(!numeric&&!out&&!local&&!lines)continue;
+    // Chromium can return text rectangles inside a closed disclosure.
+    if(el.checkVisibility?.()===false&&getComputedStyle(el).display!=='contents')continue;
     let skip=false,masked=false;
     for(let p=el;p&&p!==document.body;p=p.parentElement){
       const s=getComputedStyle(p);
@@ -64,7 +67,9 @@ function largeType(){
         figures.setEnd(n,m.index+m[0].length);
         const parts=[...figures.getClientRects()];
         if(parts.length>1&&parts.every((r,i)=>r.width>1&&(!i||r.top>parts[i-1].top+.6*parts[i-1].height))){
-          word=location(heading,parts[0]);break;
+          if(heading)word=location(heading,parts[0]);
+          else label=location(action,parts[0]);
+          break;
         }
       }
     }
@@ -78,9 +83,9 @@ function largeType(){
         split=location(el,pieces[0]);break;
       }
     }
-    if(across&&clipped&&split&&word)break;
+    if(across&&clipped&&split&&word&&label)break;
   }
-  return {root,extra,across,clipped,split,word,below};
+  return {root,extra,across,clipped,split,word,label,below};
 }
 
 export async function reflow(call,run,view,photos,index){
@@ -102,7 +107,7 @@ export async function reflow(call,run,view,photos,index){
       const sample={standard,...await run(largeType)};
       checks.push(sample);
       const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
-      const spot=(overflow&&sample.across)||sample.clipped||sample.split||sample.word;
+      const spot=(overflow&&sample.across)||sample.clipped||sample.split||sample.word||sample.label;
       if(spot||overflow){
         const name=(index?'task-'+index+'-':'')+'reflow-'+standard;
         const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
@@ -121,11 +126,12 @@ export async function reflow(call,run,view,photos,index){
   const issue=checks.find(c=>c.image);
   if(!issue)return;
   const wide=issue.extra>Math.max(2,checks[0].extra+2);
-  const spot=(wide&&issue.across)||issue.clipped||issue.split||issue.word;
+  const spot=(wide&&issue.across)||issue.clipped||issue.split||issue.word||issue.label;
   const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text may be clipped':
-    issue.split?'a number wraps inside the digits':'a heading breaks inside a word';
+    issue.split?'a number wraps inside the digits':(issue.word?'a heading':'a control')+' breaks inside a word';
   const hint=/\bh[1-3] near/.test(spot?.where)?'Give words room. Fit display type with rem + vw or add a soft hyphen.':'Wrap the group before shrinking text.';
-  const second=issue.below?' Also check '+issue.below.where+'.':'';
+  const next=issue.below||(issue.label!==spot&&issue.label);
+  const second=next?' Also check '+next.where+'.':'';
   view.counts.reflow=checks.filter(c=>c.image).length;
   const where=(view.task?'step '+view.task.completed+' ':'')+(spot?.where||'page');
   view.findings.push({level:'review',code:'reflow',where,

@@ -488,6 +488,23 @@ try {
     assert(!JSON.stringify(states).includes('Brush'));
     assert.match(report,/a heading breaks inside a word/);
     assert(!scanned.pages[0].reflow.some(r=>r.word||r.image));
+    // At 320px the page can fit and each narrow control can fit, yet
+    // a flex item next to its icon breaks a button label into four lines.
+    const buttons='<style>button,a,summary{display:flex;width:154px;font:1rem Arial;padding:0;gap:8px;overflow-wrap:anywhere}i{flex:0 0 32px}</style>';
+    write('control.html',buttons+'<button><i aria-hidden="true"></i><span>Postcard</span></button>');
+    write('anchor.html',buttons+'<a href="#details"><i></i><span>Postcard</span></a><p id="details">All</p>');
+    write('control-fit.html',buttons+'<button>See the map</button><button hidden style="display:none">CardArchiveName</button>'+
+      '<details><summary>Open</summary><a href="#new">NewReleases</a></details>'+
+      '<a href="#more" lang="ja">私たちの展示を見に来てください</a>');
+    const actionReport=await run(['control.html','--at','320','--also','anchor.html','--also','control-fit.html','--name','control'],0);
+    const actions=read('control');
+    assert.match(actionReport,/a control breaks inside a word/);
+    for(const [tab,tag] of [[actions.views[0],'button'],[actions.pages[0],'a']]){
+      assert.deepEqual(tab.reflow.map(c=>[c.extra,!!c.label,!!c.image]),[[0,false,false],[0,false,false],[0,true,true]]);
+      assert(tab.reflow[2].label.where.startsWith(tag+' '));
+      assert(!JSON.stringify(tab.reflow).includes('Postcard'));
+    }
+    assert(!actions.pages[1].reflow.some(c=>c.label||c.image));
 
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.

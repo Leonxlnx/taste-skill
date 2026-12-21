@@ -159,7 +159,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (width <= 390 && el.matches(controls) && Math.min(r.width, r.height) < 24 &&
           !el.matches('[type="radio"],[type="checkbox"]') &&
           !(inside && hit(el, x, y) && cross(11.5, 11.5, true)))
-        review('touch', el, 'Check tap area and spacing.');
+        review('touch', el, 'Check tap size and gap.');
     }
   }
 
@@ -449,7 +449,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
         if (left.height < .85 * em || Math.abs(left.y - right.y) > 1) continue;
         const gap = right.x - left.x + tracking;
         if (gap < .07 * em && gap < .36 * (gap - change)) {
-          review('word-gap', el, 'Check spacing if words touch.');
+          review('word-gap', el, 'Check word spacing.');
           tight = true;
         }
         break;
@@ -544,14 +544,14 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (el.matches('p') && s.length > 47 && rect(el).width < typeSize(el) * 9.5 &&
           !el.querySelector('br') && css(el).writingMode === 'horizontal-tb' &&
           !display.includes(el) && lineCount(el) >= 6)
-        review('thin-column', el, 'Widen this paragraph or move it below the pair.');
+        review('thin-column', el, 'Widen the copy or stack it.');
       if (/^0[1-9]\s*[./—-]?$/.test(s) && !el.children.length && !el.closest('button,a,[aria-valuenow]'))
         review('ordinal', el, 'Drop decorative section numbers.');
       if (el.matches('h1,h2,p') && /(?:unlock (?:the|your) (?:future|full|power|potential)|designed (?:for|with) (?:the future|you in mind)|shaping the future|elevate your|^where \w+ meets \w+|reimagine (?:what|your)|game[ -]changing|seamlessly (?:connect|integrate)|supercharge your)/i.test(s))
         review('generic-copy', el, 'Give one verifiable detail.');
       if (s.length > 1 && s.length < 48 && /[A-Z]{3}/.test(s) && s === s.toUpperCase() &&
           /mono|consolas|courier/i.test(css(el).fontFamily))
-        review('mono-label', el, 'Replace uppercase mono labels with normal text.');
+        review('mono-label', el, 'Use sentence case and body type.');
     }
     for (const wrap of list('section,div,ul').slice(0, 600)) {
       if (wrap.children.length !== 3 || !visible(wrap) || wrap.closest('nav,header,form,footer,article,[role="listbox"]')) continue;
@@ -565,7 +565,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     const scopes = rendered('table,[role="table"],[role="grid"],[role="listbox"]');
     for (const grid of scopes) {
       if (grid.matches('table') && grid.rows.length > 1 && !grid.querySelector('th,[role="columnheader"]'))
-        review('table', grid, 'Label columns for sighted and screen reader users.');
+        review('table', grid, 'Use visible, semantic column headers.');
       if (grid.scrollWidth > width + 10 && width <= 390)
         review('narrow-data', grid, 'Keep row names beside actions. Test every column.');
     }
@@ -660,7 +660,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (!offline || !seen.has(key)) bytes += size;
     if (offline) seen.add(key);
   }
-  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB. Defer extra media. Use srcset. Open originals on demand.');
+  if (bytes > 4000000) review('weight', null, (bytes / 1e6).toFixed(1) + ' MB. Use srcset and defer originals.');
   const firstView = el => rect(el).top < height && rect(el).bottom > 0 && rect(el).right > 0 && rect(el).left < innerWidth;
   const prominent = el => Math.min(inkSize(el), height - rect(el).top, rect(el).bottom);
   const visibleTitles = display.filter(el => firstView(el) && el.checkVisibility({ opacityProperty: true }));
@@ -738,7 +738,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     if (lines.some(a => nearby.some(b =>
       Math.max(a.left - b.right, b.left - a.right) < 8 &&
       Math.min(a.bottom - a.height * .12, b.bottom) - Math.max(a.top + a.height * .12, b.top) > .3 * b.height)))
-      review('heading-gap', title, 'Narrow heading gap. Widen it or stack.');
+      review('heading-gap', title, 'Widen the heading gap or stack.');
     const ink = [...parts];
     const fill = el => {
       for (let at = el; at; at = at.parentElement) {
@@ -768,12 +768,12 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       const small = local.filter(([, size]) => size < 14).length;
       if (local.length >= 10 && small > .6 * local.length) tiny = { el, small, total: local.length };
     }
-    if (frame) review('framed-split', frame, 'Rounded inset beside title. Align type with an edge in the work. Preserve real devices.');
-    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts and check details.');
+    if (frame) review('framed-split', frame, 'Align type to the work. Keep real device frames.');
+    if (tiny) review('small-parts', tiny.el, tiny.small + ' of ' + tiny.total + ' text groups under 14px. Enlarge key facts.');
     else if (desk && (ink.length > 32 || (kind === 'software' && ink.length >= 16)))
       review('busy-opening', null, ink.length + ' visible text groups up front. Group the offer. Move controls to the demo.');
     else if (total >= 9 && small >= 5 && right - left > width / 4 && bottom - top > height / 4)
-      review('scattered-copy', hero, small + ' small text groups. Use one paragraph. Move details below.');
+      review('scattered-copy', hero, small + ' small text groups. Merge into a paragraph.');
   }
   // A small magnifier can contain a greatly enlarged duplicate of the work.
   // Compare the visible frame, keeping ordinary edge-to-edge art unchanged.
@@ -848,7 +848,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     const raw = font.getPropertyValue('--taste-gap-' + id).trim();
     const gap = raw === 'normal' ? 0 : parseFloat(raw);
     if (gap <= 0 && gap >= -.04 && parseFloat(font.letterSpacing) / em < gap - .009)
-      review('title-spacing', title, 'Tight tracking. Compare at ' + +gap.toFixed(3) + 'em from font.css. Try another line break.');
+      review('title-spacing', title, 'Check at ' + +gap.toFixed(3) + 'em from font.css or break earlier.');
   }
   const button = !ui && largest(actions.filter(el => {
     const r = rect(el);
