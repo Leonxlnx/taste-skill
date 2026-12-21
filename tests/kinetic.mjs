@@ -120,16 +120,30 @@ async function verify(rows){
         !document.getElementById('css').disabled,url,id+' preview');
       await frames();
       const names=['wide','phone'];
-      const read=()=>Promise.all(names.map(f=>ev(imprint,f)));
+      // The parent and its two documents can paint on different ticks.
+      // Wait for real pixels in both, retaining a bounded failure on a
+      // blank canvas or an unchanged poster.
+      const read=async(previous=[])=>{
+        const until=Date.now()+3500;
+        let marks;
+        do {
+          marks=await Promise.all(names.map(f=>ev(imprint,f)));
+          if(marks.every((v,i)=>v&&v!=='none'&&v!==previous[i]))break;
+          await frames();
+        } while(Date.now()<until);
+        return marks;
+      };
       const start=await read();
       assert(start.every(v=>v&&v!=='none'),id+' shows both posters');
       await ev(()=>document.querySelector('label input[type=range]').focus());
+      let prior=start;
       for(const [key,code,value] of [['End',35,'100'],['Home',36,'0']]){
         for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code});
         await frames();
         assert.equal(await ev(()=>document.activeElement.value),value,id+' accessible movement');
-        const result=await read();
-        assert(result.every((v,i)=>v&&v!==start[i]),id+' moving preview '+key);
+        const result=await read(prior);
+        assert(result.every((v,i)=>v&&v!=='none'&&v!==start[i]&&v!==prior[i]),id+' moving preview '+key);
+        prior=result;
       }
       await ev(()=>{
         const field=document.getElementById('title');
