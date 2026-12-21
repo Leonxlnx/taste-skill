@@ -251,7 +251,7 @@ async function browser(b,{files,length}){
   const content=files['body.html'].replaceAll('<img ','<img src="data:image/svg+xml;base64,'+Buffer.from(img).toString('base64')+'" ')
     .replaceAll('loading="lazy"','loading="eager"').replaceAll('<!-- Point -->','The room')
     .replaceAll('<!-- One passage -->','Check the view from the door.')
-    .replace('<!-- The control or next step and any conditions -->','<button>Choose dates</button>');
+    .replaceAll('<!-- The control or next step and any conditions -->','<button>Choose dates</button>');
   const styles=['body','scene','surface','chapter'].map(k=>files[k+'.css']).join('\n');
   const js=['chapter','scene'].map(k=>'<script>'+files[k+'.js']+'</script>').join('\n');
   const html='<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">'+
@@ -261,18 +261,22 @@ async function browser(b,{files,length}){
     await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
     for(const reduce of [false,true]){
       await tab.call('Emulation.setEmulatedMedia',{features:reduce?[{name:'prefers-reduced-motion',value:'reduce'}]:[]});
-      const result=await tab.evaluate(async size=>{
+      const result=await tab.evaluate(async ({size,count})=>{
         const chapter=document.querySelector('[data-taste-chapter]'),scene=document.querySelector('[data-taste-scene]');
-        const btn=document.querySelector('.action button');
+        // A records section can also have an action before the surface.
+        // Exercise every slot and still require one on the lit surface.
+        const buttons=[...document.querySelectorAll('.action button')];
         const wait=async()=>{for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r))};
         await Promise.all([...document.images].map(img=>img.decode()));
         await wait();
-        if(chapter.closest('.ts-flow')||!scene.closest('.work')||chapter.children.length!==size||!btn.closest('[data-taste-surface]'))return 'structure';
-        for(const target of [scene,...chapter.children,btn,chapter,scene]){
+        if(chapter.closest('.ts-flow')||!scene.closest('.work')||chapter.children.length!==size)return 'structure';
+        if(buttons.length!==count||!buttons.some(el=>el.closest('[data-taste-surface]')))return 'action slots';
+        for(const target of [scene,...chapter.children,...buttons,chapter,scene]){
           target.scrollIntoView({block:'center'});
           await wait();
           if(document.documentElement.scrollWidth>innerWidth)return 'overflow';
-          if(target===btn){
+          if(buttons.includes(target)){
+            const btn=target;
             btn.focus({preventScroll:true});
             const b=btn.getBoundingClientRect();
             if(document.activeElement!==btn||document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)!==btn)return 'action';
@@ -282,7 +286,7 @@ async function browser(b,{files,length}){
         if([...document.images].filter(el=>el.clientWidth&&el.clientHeight&&el.naturalWidth&&el.ariaHidden!=='true').length!==size+1)return 'images';
         if(matchMedia('(prefers-reduced-motion: reduce)').matches&&chapter.hasAttribute('data-tc-run'))return 'motion';
         return 'ok';
-      },length);
+      },{size:length,count:content.split('<button>Choose dates</button>').length-1});
       assert.equal(result,'ok',width+' reduce '+reduce+' '+result);
     }
   }
