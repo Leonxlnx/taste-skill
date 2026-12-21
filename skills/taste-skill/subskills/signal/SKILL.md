@@ -5,10 +5,14 @@ description: Use with signal directions in Taste Skill for software marketing, s
 
 # Software, sound and data
 
-Show a choice changing the result. Keep controls and notes in the demo. Label samples. Sync picture and playhead. Wait for a gesture before sound. Offer pause, reset and a still. Test gaps, long names, invalid input and keys.
+Show a choice changing the result. Label samples. Test gaps, long names, invalid input and keys.
+
+For developer tools, find a detail a customer needs in the output. Make it legible before opening the full tool. A working view earns the space a decorative stack of windows would take. Keep setup and logs one step deeper.
+
+For a transformation, keep the same record in view. Let a reader locate the source of a value, change it and see exactly what survived. Change languages with the request intact. Get real marks with `material.mjs marks <ids>`. Put them on the controls they identify.
 
 For overlapping cues or requests try `intervals.mjs spans.json`. Use one clock. Add `--recorder` only if a physical instrument belongs here. Keep the icon notice.
 
-For rhythm or light add `--light` with `--start --type --words labels.json` and no media flags. Use 2–6 hex colors, paper first. `spectrum` fills the ground. `instrument` spreads a sequence. `track` follows a detail. Keep WebPs and defer `light.js`. For `viewport` and `instrument` see `data-ts-landing` in opening.html. Carry a control into the working example.
+Sync picture and playhead. Wait for a gesture before sound. Offer pause, reset and a still. For `viewport` and `instrument` see `data-ts-landing` in opening.html. Carry a control into the working example.
 
-For a separate background try `gradient.mjs <hex,hex,hex> --shape prism --at mid-left`. Check contrast on both crops.
+When sound or light is the subject, try `--light` with `--start --type --words labels.json` and no media flags. Use 2–6 hex colors, paper first. Keep WebPs and defer `light.js`. For an explicit color field try `gradient.mjs <hex,hex,hex> --shape prism --at mid-left`. Check both crops.
