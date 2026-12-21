@@ -6,29 +6,32 @@ export function checkDivisions(){
   const findings=[],w=innerWidth,h=innerHeight;
   const box=e=>e.getBoundingClientRect();
   const skip='[hidden],[aria-hidden=true],dialog,nav,[role=navigation],footer,form,[role=grid],[role=application]';
-  const visible=e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})&&
-    box(e).width>2&&box(e).height>2&&box(e).right>0&&box(e).left<w&&!e.closest(skip);
+  const shown=e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})&&
+    box(e).width>2&&box(e).height>2&&box(e).right>0&&box(e).left<w;
+  const visible=e=>shown(e)&&!e.closest(skip);
   const note=(code,y,what)=>findings.push({level:'review',code,where:'scroll '+Math.round(y+scrollY)+'px',what});
   const first=q=>Array.from(document.querySelectorAll(q)).slice(0,64).find(visible);
   const title=first('h1,[role=heading][aria-level="1"]');
   const hero=title?.closest('section,header,article,main > div,[role=region],[data-ts-start]');
   if(hero&&scrollY<2&&h>=480&&document.documentElement.scrollHeight>h*1.5){
     const r=box(hero),gap=h-r.bottom;
+    const set=(q,test=visible)=>[...hero.querySelectorAll(q)].slice(0,64).filter(test).map(box);
     if(r.top<h*.28&&r.width>w*.7){
-      const set=q=>[...hero.querySelectorAll(q)].slice(0,64).filter(visible).map(box);
       const cut=set('a[href],button,[role=button]').find(b=>b.height>=34&&b.height<90&&
         b.width>66&&b.top<h-2&&b.bottom>h+2);
-      if(cut)note('split-control',cut.top,'Control crosses the fold. Move it in full. Keep the hit area.');
+      if(cut)note('split-control',cut.top,'Move the whole control above the fold.');
       const marks=set('svg text').filter(b=>b.width>=28&&b.height>6&&b.height<=26&&b.top>0&&b.bottom<h);
       const span=k=>Math.max(...marks.map(b=>b[k]))-Math.min(...marks.map(b=>b[k]));
       if(marks.length>=6&&span('y')>h*.15&&span('x')>w*.24)
-        note('art-labels',marks[0].y,'Keep essential labels in the opening. Move detail to the full view.');
+        note('art-labels',marks[0].y,'Move secondary labels into the detail view.');
     }
-    if(r.top<h*.24&&r.width>w*.72&&r.height>h*.43&&gap>=4&&gap<h*.36){
+    if(r.top<h*.24&&r.width>w*.72&&r.height>h*.43&&gap>=4&&gap<h*.42){
       const next=first('h2,[role=heading][aria-level="2"]');
       const b=next&&box(next);
-      if(b&&!hero.contains(next)&&b.top>=r.bottom-2&&b.top<h-2&&h-b.bottom<Math.min(140,h*.16)){
-        note('next-heading',b.top,'Stranded title at the fold. Grow the opening or show the related work.');
+      if(b&&!hero.contains(next)&&b.top>=r.bottom-2&&b.top<h-2&&
+        ((gap<h*.36&&h-b.bottom<Math.min(140,h*.16))||set('img,video,canvas',shown).some(x=>
+          x.width>.9*w&&x.height>.42*h&&x.bottom>r.top+h*.34&&x.top<r.top+h*.24))){
+        note('next-heading',b.top,'Next title visible. Fit the opening and menu to one screen.');
       }else if(gap<=h*.24&&r.width>w*.92&&(!b||b.bottom>h||b.top>=h-2)){
         // A margin after the hero can occupy most of the gap. Check the
         // last visible line too. Continuous paper is fine.
@@ -46,7 +49,7 @@ export function checkDivisions(){
           const a=surface(x,r.bottom-4);
           if(a&&[h-2,r.bottom+gap/2].some(y=>{const b=surface(x,y);return b&&a!==b}))changes++;
         }
-        if(changes>=3)note('opening-strip',r.bottom,'Check the '+Math.round(gap)+'px strip below the opening. Set a minimum height including the header. Let text grow.');
+        if(changes>=3)note('opening-strip',r.bottom,Math.round(gap)+'px strip. Include the menu in the minimum height.');
       }
     }
   }
@@ -60,7 +63,7 @@ export function checkDivisions(){
     const m=e.getScreenCTM();
     if(m&&parseFloat(getComputedStyle(e).fontSize)*Math.hypot(m.c,m.d)<10){
       if(small.has(s)){
-        note('small-art',Math.max(0,box(s).top),'SVG labels below 10px. Enlarge the key detail or set labels outside the picture.');
+        note('small-art',Math.max(0,box(s).top),'SVG labels below 10px. Enlarge or move outside.');
         break;
       }
       small.add(s);
@@ -87,7 +90,7 @@ export function checkDivisions(){
       line.y=y;
       groups.set(root,line);
       if(++line.count===3){
-        note('ruled-rows',line.start,'Long rules repeat. Align with spacing. Keep lines needed to track rows or controls.');
+        note('ruled-rows',line.start,'Use spacing. Keep rules only where they help track rows.');
         return findings;
       }
     }

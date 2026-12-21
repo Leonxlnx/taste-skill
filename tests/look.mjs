@@ -752,6 +752,17 @@ try {
         assert.deepEqual(await divisions(hold+inset,width),['opening-strip']);
         assert.deepEqual(await divisions(hold+inset.replace('11svh','18svh'),width),[]);
         assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
+        // A cinema still can leave a whole programme heading in the last
+        // quarter of the screen. A small illustration isn't an immersive shot.
+        const movie=oilOpening.replace('96','69').replace('</header>','<video style="position:absolute;inset:0;width:100%;height:60svh"></video></header>');
+        assert.deepEqual(await divisions(movie+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('69','61')+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('69','50')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('<video','<video aria-hidden="true"')+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('inset:0','inset:100svh 0 0')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('inset:0','opacity:0;inset:0')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('width:100%','width:20%')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('69','100')+listing,width),[]);
         const opening=child=>'<section style="min-height:110svh"><h1 style="margin:0">Private guide</h1>'+child+'</section>'+below;
         const action='<button style="position:absolute;top:calc(100svh - 38px);height:44px;width:129px">Private visit</button>';
         const art='<svg width="100%" height="420" role="img">'+Array.from({length:6},(_,i)=>
