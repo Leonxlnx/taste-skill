@@ -2,7 +2,7 @@
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
   Trusted builds only. Node 22+, Chrome/Edge/Chromium. File folder or --root dist
-  on 127.0.0.1:5460–5479. Page scripts can use the network. Loopback URLs only.
+  on 127.0.0.1, OS-assigned port. Page scripts can use the network. Loopback URLs only.
   .taste-skill/look[/name]/ overview.jpg, story.jpg, report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
@@ -131,7 +131,7 @@ async function serve({ target, root, also }) {
   if (!inside(dir, file) || !inside(realpathSync(dir), realpathSync(file)) || realpathSync(dir) === path.parse(realpathSync(dir)).root)
     throw Error('Serve the build folder containing the page. A drive root or a link outside the folder is not allowed.');
   const pages = also && pageFiles(file, also);
-  const server = await serveFolder(dir, { from: 5460, to: 5479, page: file });
+  const server = await serveFolder(dir, { page: file });
   return { url: server.url(file) + suffix, pages: pages?.map(server.url), close: server.close };
 }
 

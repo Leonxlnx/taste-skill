@@ -286,6 +286,22 @@ try {
   fs.mkdirSync(path.join(site, '.git')); fs.writeFileSync(path.join(site, '.git', 'config'), 'hidden');
   const linked = link(secret, path.join(site, 'leak'));
   const { serveFolder } = await import(pathToFileURL(path.join(LIB, 'serve.mjs')).href);
+  // Two builders may check different projects at the same time. Both servers
+  // must already own the advertised port before the caller opens the URL.
+  const first = await serveFolder(site);
+  try {
+    const second = await serveFolder(sibling);
+    try {
+      const local = s => s.server.address().address === '127.0.0.1' &&
+        s.port > 0 && s.port === s.server.address().port;
+      const read = (s, file) => fetch(s.url(file), { redirect: 'error' }).then(x => x.status);
+      check(local(first) && local(second) && first.port !== second.port &&
+        await read(first, path.join(site, 'index.html')) === 200 &&
+        await read(first, path.join(site, 's.txt')) === 404 &&
+        await read(second, path.join(sibling, 's.txt')) === 200,
+        'parallel previews use distinct loopback ports and serve their own files');
+    } finally { await second.close(); }
+  } finally { await first.close(); }
   const srv = await serveFolder(site, { from: 0, page: path.join(site, 'index.html') });
   const ask = (p, method = 'GET', host = `127.0.0.1:${srv.port}`) => new Promise((res) => {
     const r = http.request({ host: '127.0.0.1', port: srv.port, path: p, method, headers: { host } }, (x) => { let b = ''; x.on('data', (d) => b += d); x.on('end', () => res({ status: x.statusCode, body: b })); });
