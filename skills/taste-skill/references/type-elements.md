@@ -75,3 +75,5 @@ band (reads as a text selection), small caps (Google's served faces carry no `sm
 - A measure set in `ch` belongs on the element that carries the size (a 24ch quote box in the 17px text face broke a
   52px quote word by word).
 - Two-line headlines break on sense, never a lone word on the second line (`text-wrap: balance`).
+- Korean also needs `word-break: keep-all`, or a line can end inside a word. `system.css` sets it under `lang="ko"`,
+  and `overflow-wrap: anywhere` on headings for a word longer than the line; add both to CSS that does not load it.
