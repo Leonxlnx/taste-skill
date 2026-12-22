@@ -12,6 +12,9 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
   if(scene!==undefined && (!story || !['auto','off',...choices].includes(scene)))
     throw Error('Choose a scene from --help with --story.');
   const active=['portfolio','place','product','site'].includes(kind)&&(!media||['photo','work'].includes(media));
+  // A product tour may have real photographs. Keep the software view
+  // in charge when the general photo recipe asks for automatic motion.
+  if(scene==='auto'&&kind==='software'&&['photo','work'].includes(media))return ()=>undefined;
   if(scene==='off'||scene===undefined&&(!active||!story))return ()=>undefined;
   if(!active)throw Error('Use a scene with artwork or stills on a portfolio, place, product or general site.');
   const n=views??(single?1:image?.length??pool??0);

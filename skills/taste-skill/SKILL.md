@@ -32,7 +32,7 @@ Run with public facts in English or German. No names or shell syntax.
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limits, action>" --from auto --start --type --story
 ```
 
-Use `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). Add `--media photo|work|film|ui|model|data|type` for existing material. `--single` for one subject. For photos or work add `--scene auto --views N` including the opening. Pass `--image shot.jpg` per lead for measured colors or `--pool N` for count only. Fit `--title "Heading"` or `--words labels.json` in Chrome or Edge. Separate `brand` and `menu`. Keep `--embed` private.
+Use `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). Add `--media photo|work|film|ui|model|data|type` for existing material. `--single` for one subject. For pages with photos or work count all images including the opening with `--views N`. Add `--scene auto` outside software. Pass `--image shot.jpg` per lead for measured colors or `--pool N` for count only. Fit `--title "Heading"` or `--words labels.json` in Chrome or Edge. Separate `brand` and `menu`. Keep `--embed` private.
 
 Use the first draw. For options try `--count 3 --sheet` or filter with `--from id,id,...`. Without Node sketch both sizes.
 

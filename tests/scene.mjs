@@ -14,6 +14,10 @@ for(const kind of ['software','dashboard']){
   assert.throws(()=>pick({scene:'wall'},kind),/portfolio/);
   assert.equal(pick({scene:'off'},kind)(fixture),undefined);
 }
+for(const media of ['work','photo']){
+  assert.equal(pick({media,views:5,scene:'auto'},'software')(fixture),undefined);
+  assert.throws(()=>pick({media,views:5,scene:'wall'},'software'),/portfolio/);
+}
 for(const media of ['film','ui','data','model','type'])assert.throws(()=>pick({media,scene:'cut'}));
 for(const scene of ['cut','wall'])assert.throws(()=>pick({scene,single:true}));
 assert.throws(()=>pick({scene:'wall',pool:2}));
