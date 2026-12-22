@@ -2,7 +2,7 @@
 import './help.mjs';
 import { cameraScript } from './chapter-stage.mjs';
 
-export const arcCue='Project the stills along one curved wall. Keep faces in view on both sizes.';
+export const arcCue='Project the stills along one curved wall. Keep faces inside the crop. Put each title at the same spot below.';
 export const arcMatch=summary=>/\b(?:film|cinema|screenings?|movie|theatre|stage|trailer|reel|sound design|composer|exhibition|photograph(?:y|er)|gallery|museum|kino|filme?|galerie|ausstellung|fotograf\w*)s?\b/i.test(summary);
 
 export const arcStyle=`[data-taste-chapter=arc]{
@@ -14,15 +14,14 @@ export const arcStyle=`[data-taste-chapter=arc]{
 [data-taste-chapter=arc] > section{display:grid;position:relative;padding:0;scroll-margin-top:var(--tc-top,0px)}
 [data-taste-chapter=arc] .tc-art{overflow:hidden}
 [data-taste-chapter=arc] .tc-art img{width:100%;height:auto;max-height:85svh;display:block;object-fit:cover}
-[data-taste-chapter=arc] .tc-copy{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;
-  gap:1.3rem 6vw;padding:clamp(2rem,4vw,5rem) var(--tz-edge);overflow-wrap:anywhere}
-[data-taste-chapter=arc] h2{color:inherit;font-size:clamp(2.6rem,min(8.35vw,11.6svh),10rem);line-height:.98;letter-spacing:-.04em;margin:0;text-wrap:balance}
-[data-taste-chapter=arc] .tc-copy p {color:inherit;font-size:clamp(1.12rem,1.52vw,1.57rem);line-height:1.35;max-width:37ch;margin:0}
+[data-taste-chapter=arc] .tc-copy{display:grid;justify-items:center;text-align:center;align-content:start;
+  gap:clamp(.65rem,1.5svh,1.25rem);padding:clamp(1.25rem,3.8svh,4rem) var(--tz-edge);overflow-wrap:anywhere}
+[data-taste-chapter=arc] h2{color:inherit;font-size:clamp(2rem,min(7.5vw,9.5svh),9rem);line-height:1;letter-spacing:-.043em;margin:0;text-wrap:balance}
+[data-taste-chapter=arc] .tc-copy p {color:inherit;font-size:clamp(1.075rem,1.44vw,1.5rem);line-height:1.35;max-width:54ch;margin:0;text-wrap:balance}
 [data-taste-chapter=arc] .tc-copy :is(p+*,h2+*+*){margin-top:1rem}
 [data-taste-chapter=arc] .tc-copy a{color:inherit;text-underline-offset:.2em}
-@media (max-width:800px){
- [data-taste-chapter=arc] .tc-copy{grid-template-columns:auto;gap:.875rem}
- [data-taste-chapter=arc] h2{font-size:clamp(2.5rem,11vw,4rem)}
+@media(max-width:800px){
+ [data-taste-chapter=arc] h2{font-size:clamp(2rem,10vw,3.7rem)}
 }
 [data-taste-chapter=arc][data-tc-run]{
   display:grid;grid-template-columns:minmax(0,1fr);
@@ -33,7 +32,7 @@ export const arcStyle=`[data-taste-chapter=arc]{
 }
 [data-taste-chapter=arc][data-tc-run] .tc-art{position:absolute;height:1px;width:1px;clip-path:inset(50%)}
 [data-taste-chapter=arc][data-tc-run] .tc-copy{
-  align-self:center;transform:translate3d(var(--tz-x,0px),var(--tz-y,0px),0);pointer-events:auto;
+  align-self:center;transform:translate3d(0,var(--tz-y,0px),0);pointer-events:auto;
 }
 [data-taste-chapter=arc][data-tc-run] > [data-tz-hide] .tc-copy{opacity:0;pointer-events:none}
 [data-taste-chapter=arc] .tz-room{
@@ -119,14 +118,15 @@ function room({root,steps,text,n,img,wall,unit,smooth,project}){
     pen.drawImage(im,0,0,pic.width,pic.height);cache.set(im,{url,pic});
     return pic;
   }
-  let mount=false,centres,hh,H,last=-3,chosen=-1;
+  let mount=false,centres,hh,H,last=-3,chosen=-1,wipe;
   function off(){
+    wipe?.cancel();
     mount=false;wall.remove();last=-3;chosen=-1;
     root.removeAttribute('data-tc-run');root.style.removeProperty('--tz-n');
     for(const [i,t] of text.entries()){
       steps[i].style.removeProperty('--tz-row');
       if(auto[i])t.removeAttribute('tabindex');
-      steps[i].removeAttribute('data-tz-hide');t.style.removeProperty('--tz-x');t.style.removeProperty('--tz-y');
+      steps[i].removeAttribute('data-tz-hide');t.style.removeProperty('--tz-y');
     }
   }
   function layout(){
@@ -153,13 +153,13 @@ function room({root,steps,text,n,img,wall,unit,smooth,project}){
     if(!mount)return;
     const at=Math.min(n-1,Math.max(0,(wall.getBoundingClientRect().top-root.getBoundingClientRect().top)/H));
     if(Math.abs(at-last)<.00001)return;
-    last=at;
+    const before=last;last=at;
     const i=Math.floor(at),u=i+smooth((at-i-.13)/.74);
     const here=Math.round(u);
-    const dy=(text[here].offsetHeight-hh)*.5;
+    // Hold the top of each caption at the edge of the projection.
+    const dy=text[here].offsetHeight-hh;
     for(const [k,t] of text.entries()){
       steps[k].toggleAttribute('data-tz-hide',k!==here);
-      t.style.setProperty('--tz-x',here===k?(k-u)*5+'%':'0px');
       t.style.setProperty('--tz-y',here===k?((at-k)*H+dy)+'px':'0px');
     }
     if(u!==projected){
@@ -171,6 +171,17 @@ function room({root,steps,text,n,img,wall,unit,smooth,project}){
       chosen=here;
       // A control must never stay focused behind a different caption.
       if(previous?.contains(document.activeElement))text[here].focus({preventScroll:true});
+      // Only reveal the incoming title after a turn. Native focus and
+      // control changes stay immediate even across distant jumps.
+      wipe?.cancel();
+      const title=text[here].querySelector('h2');
+      if(!resize&&Math.abs(at-before)<.3&&title&&!title.querySelector('a,button,[tabindex]')&&
+        !root.contains(document.activeElement)&&title.animate){
+        const edge=at>before?'inset(-.12em -.2em 100%)':'inset(100% -.2em -.12em)';
+        wipe=title.animate([{clipPath:edge},{clipPath:'inset(-.12em -.2em)'}],{
+          duration:210,easing:'cubic-bezier(.23,1,.32,1)'
+        });
+      }
       root.dispatchEvent(new CustomEvent('taste:step',{detail:{section:steps[here],index:here}}));
     }
   }

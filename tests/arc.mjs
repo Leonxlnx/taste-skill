@@ -85,6 +85,8 @@ async function settle(tab,t){
     const visible=px?px.filter((a,k)=>k%4===3&&a>50).length/W:0;
     return {
       active,mounted,shown:shown.map(n=>copy.indexOf(n)),hits,visible,colors,
+      center:rect(root).left+rect(root).width/2,
+      anchor:shown.map(t=>{const r=rect(t.querySelector('h2'));return [r.left+r.width/2,r.top]}),
       focus:copy.findIndex(a=>a.contains(document.activeElement)),
       overflow:document.documentElement.scrollWidth>innerWidth,
       linear:copy.slice(1).every((p,i)=>rect(p).top>=rect(copy[i]).bottom),
@@ -102,6 +104,12 @@ async function check(browser,width){
   assert.deepEqual(start.shown,[0]);
   const a=await settle(tab,.38);
   assert.notDeepEqual(a.colors,start.colors);
+  for(const t of [.497,.503,1.497,1.503,1.497,.497]){
+    const v=await settle(tab,t),[x,y]=v.anchor[0];
+    assert.deepEqual(v.shown,[Math.round(t)]);
+    assert(Math.abs(x-v.center)<.5&&Math.abs(y-start.anchor[0][1])<=1,JSON.stringify([t,x,y,start.anchor]));
+    assert.deepEqual(v.hits,[true]);
+  }
   for(const t of [.09,.39,.61,.92,1,1.43,1.68,2,.75]){
     const v=await settle(tab,t);
     assert(v.visible>.65&&!v.overflow,JSON.stringify([t,v]));
