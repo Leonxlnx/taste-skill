@@ -1,0 +1,70 @@
+// Join a few fixed families of private helpers in the standalone ZIP. This
+// gives their repeated terms one DEFLATE dictionary. Keep readable ESM,
+// the original declaration text and every public entry point. No runtime
+// unpacker or new dependency. Rows are in dependency order, owner last.
+export const groups=[
+  ['mascot','flight swim metal forest marks fold routes'],
+  ['mascot','rig svg player stage rive source'],
+  ['poster','fit words engine page source'],
+  ['cast','shape light motion source'],
+  ['aperture','mask plate studio'],
+  ['ink','source screen board'],
+  ['sign','motion glyphs draw source'],
+  ['rates','model css view'],
+  ['pairing','art style .'],
+  ['closing','art style .'],
+  ['words','fit board source'],
+  ['carry','route . sample']
+].map(([base,list])=>list.split(' ').map(part=>base+(part==='.'?'':'-'+part)+'.mjs'));
+
+const lib='scripts/lib/';
+const owners=new Map(groups.flatMap(g=>g.map(name=>[name,g.at(-1)])));
+const member=/^import \{([\w ,]+)\} from '(\.\/(?:lib\/)?)([a-z-]+\.mjs)';$/;
+
+function rewrite(text,name,seen,local){
+  const own=owners.get(name);
+  // Only named imports in the header. Never match fragments in a string,
+  // function, comment or one of the emitted browser scripts.
+  const notice=text.match(/^#![^\n]*\n(?:\/\*[\s\S]*?\*\/\n)?/)?.[0]??'';
+  let header=true;
+  const updated=notice+text.slice(notice.length).split('\n').map(line=>{
+    if(!header||!line.trim()||line.trimStart().startsWith('//'))return line;
+    if(!/^import [^;]+;$/.test(line)){header=false;return line;}
+    const match=line.match(member);
+    if(!match)return line;
+    const [,names,dir,file]=match;
+    const to=owners.get(file);
+    if(to&&own===to){
+      if(!local.has(file)||/\bas\b/.test(names))throw Error('Check internal import in '+name);
+      return '';
+    }
+    const next=to?line.replace(dir+file,dir+to):line;
+    if(seen.has(next))return '';
+    seen.add(next);
+    return next;
+  }).join('\n');
+  for(const [,file]of updated.matchAll(/\/([\w-]+\.mjs)\b/g)){
+    if(owners.has(file)&&owners.get(file)!==file)throw Error('Check reference to '+file+' in '+name);
+  }
+  return updated;
+}
+
+export function groupScripts(entries){
+  for(const [path,s]of entries){
+    if(!path.endsWith('.mjs')||path.startsWith(lib)&&owners.has(path.slice(lib.length)))continue;
+    entries.set(path,rewrite(s,path,new Set()));
+  }
+  for(const family of groups){
+    const imports=new Set(),local=new Set();
+    const text=family.map(name=>{
+      const path=lib+name;
+      const body=entries.get(path);
+      if(!body)throw Error('Missing '+path);
+      if(name!==family.at(-1))entries.delete(path);
+      const edited=rewrite(body,name,imports,local);
+      local.add(name);
+      return '// '+name+'\n'+edited;
+    }).join('\n');
+    entries.set(lib+family.at(-1),text);
+  }
+}

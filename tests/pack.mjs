@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
 import { smallerText } from '../tools/pack-text.mjs';
+import { originals } from './pack-groups.mjs';
 import { checkMaterial } from './material.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -569,14 +570,19 @@ try {
     const interval = 'assets/intervals/'+asset;
     assert.equal(fs.readFileSync(path.join(skill,interval),'utf8'),sourceFor(interval));
   }
-  // The size budget must never silently change executable code or strip CLI help.
+  // Verify complete module bodies, including helpers inside another file.
+  const modules=new Map();
   for (const entry of entries) {
     const file = entry.slice(name.length + 1);
     if (!/\.(?:mjs|json)$/.test(file)) continue;
     const shipped = fs.readFileSync(path.join(skill, file), 'utf8');
-    const original = sourceFor(file);
-    if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(original));
-    else if (original !== shipped) {
+    if (file.endsWith('.json')) assert.deepEqual(JSON.parse(shipped), JSON.parse(sourceFor(file)));
+    else modules.set(file,shipped);
+  }
+  // The size budget must never silently change executable code or strip CLI help.
+  for (const [file,shipped] of originals(modules,sourceFor)) {
+    const original=sourceFor(file);
+    if (original !== shipped) {
       // Verify each executable byte against the checked-in source, including
       // any apparent line comments inside strings and block delimiters.
       assert.doesNotMatch(original, /[\r\u2028\u2029]|\\\n|\\\x60/);

@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { crc32, deflateRawSync } from 'node:zlib';
 import { smallerText } from './pack-text.mjs';
+import { groupScripts } from './pack-groups.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
@@ -150,6 +151,8 @@ entries.set(displayFace, readFileSync(path.join(root, 'skills/taste-skill', disp
 
 // ZIP32, one top-level folder, LF text, no platform-specific timestamps or external attributes.
 // Fixed 1980-01-01. Small inputs permit a single write through the skill's checked file API.
+groupScripts(entries);
+
 const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b; };
 const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
 function pack(entries, name = entries.get('SKILL.md')?.match(/^name: ([a-z0-9-]+)$/m)?.[1]) {
