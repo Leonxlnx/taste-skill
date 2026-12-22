@@ -531,7 +531,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         const files = await startFrames(result.picks,refine && (async (p,f)=>{
           if (art) await art.draw(p,f,tab,read);
           await refine(p,f,tab,images,photos);
-        }),art?.layout);
+        }),art?.layout,images);
         assemble(files);
         if (sheet) result.sheet = await sheet.save(tab,result.picks);
       }

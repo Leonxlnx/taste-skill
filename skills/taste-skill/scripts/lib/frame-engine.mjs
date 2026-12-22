@@ -44,7 +44,7 @@ const siteBase = {
   A: 'justify-self: start; min-inline-size: min-content; overflow-wrap: break-word;'
 };
 
-export function frame(id, position, type, button, layout) {
+export function frame(id, position, type, button, layout, size) {
   const direction=index.get(id);
   if (!direction || (position && (!canPlace(direction)||!Object.hasOwn(positions,position))))
     throw Error('Unknown opening or title position.');
@@ -54,6 +54,7 @@ export function frame(id, position, type, button, layout) {
   let design = desk ? deskFrames[id] : position ? scene(position,id) : siteFrames[id];
   if (!design) throw Error('This direction has no starter.');
   if (layout) design=layout(id,design);
+  else if (size && design.fitImage) design={...design,...design.fitImage(...size)};
   const { wide, narrow, short, roles = {}, rules = {}, small = {}, level = [], order, cue } = design;
   const root = '.ts-'+id, used = new Set((wide[1]+narrow[1]).replaceAll('/','').replaceAll('.',''));
   const keys = [...(order || 'NTCWSA')].filter(k => used.has(k));
@@ -143,10 +144,10 @@ export function frame(id, position, type, button, layout) {
   return { css, fragment, cue };
 }
 
-export async function startFrames(picks, refine, layout) {
-  const files=picks.map(({id,position,type,palette,button})=>{
+export async function startFrames(picks, refine, layout, images) {
+  const files=picks.map(({id,position,type,palette,button},i)=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
-    const start=frame(id,position,type,button,layout);
+    const start=frame(id,position,type,button,layout,images?.[i]?.size);
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     const assets=type?fontFiles(type):{};
     if(start.fragment.includes(' data-ts-menu>'))Object.assign(assets,{'menu.css':menuCSS,'menu.js':menuJS});

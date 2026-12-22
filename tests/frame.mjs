@@ -73,6 +73,18 @@ function catalogue() {
       cases.push({id,desk,position,css,fragment});
     }
   }
+  const opening=(size,layout)=>frame('salon',undefined,undefined,undefined,layout,size);
+  const base=opening();
+  for(const size of [[900,1200],[1450,1000]]){
+    const fit={...siteFrames.salon,...siteFrames.salon.fitImage(...size)};
+    assert.equal(checkMap('salon',fit),5);
+    const {css,fragment,cue}=opening(size);
+    assert.equal(cue,fit.cue);
+    assert.equal(withoutComments(fragment),withoutComments(base.fragment));
+    cases.push({id:'salon',desk:false,css,fragment});
+    assert.deepEqual(opening(size,(id,d)=>d),base);
+  }
+  for(const size of [[1200,1200],[1449,1000]])assert.deepEqual(opening(size),base);
   assert.equal(new Set(cases.map(p=>p.css)).size,cases.length);
   assert.throws(()=>frame('../file'));
   assert.throws(()=>frame('horizon','constructor'));

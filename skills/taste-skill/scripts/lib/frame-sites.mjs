@@ -29,25 +29,45 @@ const rail = 'display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2
 export const siteFrames = {
   salon: {
     portrait:true,
+    // Preserve the work. Use the lead's measured shape to place its neighbour.
+    fitImage(w,h){
+      const tall=w<h;
+      if(!tall&&w<1.45*h)return;
+      return tall?{
+        cue:'Keep the portrait whole. Put the small work below the title.',
+        wide:['5fr 6fr','NW/TW/CW/SW','auto 1fr auto 1fr'],
+        narrow:[single,'N/W/T/C/S','auto 1fr auto auto auto'],
+        rules:{
+          N:spread+up,T:quiet+down,C:up,S:down,
+          'W img':hung('88svh','right'),'S img':hung('26svh','left')
+        }
+      }:{
+        cue:'Hang both works on one baseline. Title the long view.',
+        wide:['3fr 8fr','NT/NC/SW','auto auto 1fr'],
+        narrow:[single,'N/W/S/T/C','auto 1fr auto auto auto'],
+        rules:{
+          N:vertical+up,T:quiet+down,C:up,W:down,S:down+' --print: 38svh;',
+          'W img':hung('66svh','left'),'S img':hung('41svh','right')
+        }
+      };
+    },
     cue:'Align title with small work. Hang the large one low.',
     level:[5.6,8.5],
-    wide:['5fr 1fr 4fr 2fr','N.SS/W.SS/W.TT/W.CC','auto 1fr auto auto'],
-    narrow:[flank,'NN/TS/CS/WW','auto 1fr auto auto'],
+    wide:['6fr 4fr','NS/WS/WT/WC','auto 1fr auto auto'],
+    narrow:[single,'N/S/T/C/W','auto 1fr auto auto auto'],
     order:'NTCSW',
     roles:{ S:'Whole small work', W:'Whole work and detail link' },
     rules:{
       N:vertical+up, T:quiet+down, C:up,
-      W:down, S:up+' padding-inline-end: 8%;',
-      'W img':hung('min(69svh, 54vw)','left'),
-      'S img':hung('min(43svh, 31vw)','right')
+      W:down, S:up+' --print: 36svh;',
+      'W img':hung('min(69svh, 54vw)','right'),
+      'S img':hung('min(43svh, 31vw)','left')
     },
     small:{
       N:'flex-direction: row; justify-self: stretch;'+spread,
-      T:shortName+face(500,-.016,1.03)+down,
-      C:sideTitle+up,
-      S:'padding-inline-end: 0; align-self: center;',
-      'S img':hung('34svh','right'),
-      'W img':hung('62svh','left')
+      T:quiet+down, C:up, W:'align-self: center;', S:'align-self: center;',
+      'S img':hung('var(--print, 24svh)','right'),
+      'W img':hung('53svh')
     }
   },
   proofs: {
