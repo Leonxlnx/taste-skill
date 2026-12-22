@@ -80,6 +80,7 @@ try {
     ['scripts/lib/timed-work.mjs', 2800],
     ['scripts/lib/departures.mjs', 1200],
     ['scripts/lib/question.mjs', 1770],
+    ['scripts/lib/purpose.mjs', 2680],
     ['scripts/lib/intertitle.mjs', 4790],
     ['scripts/intervals.mjs', 3650],
     ['scripts/mount.mjs', 2150],

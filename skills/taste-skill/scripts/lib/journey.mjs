@@ -3,6 +3,7 @@
 import './help.mjs';
 import { hash } from './style-random.mjs';
 import { timedSubject, timedPages } from './timed-work.mjs';
+import { purpose } from './purpose.mjs';
 
 // Distinguish paying for a job from learning to do it.
 export function workshop(s){
@@ -25,6 +26,7 @@ export const billed=s=>
 export function subject(kind,text){
   if(!text||kind==='dashboard'||kind==='portfolio')return;
   const s=storyWords(text);
+  if(purpose(kind,s))return;
   if(kind==='software'){
     const timed=timedSubject(s);
     if(timed)return timed;
@@ -45,7 +47,7 @@ export function subject(kind,text){
   if(!['place','site'].includes(kind))return;
   if(/ (software|directory|platform|job listings|lessons?|magazines?|blog|reviews|review (?:of|site|column)|hire|rental|weddings?|merchandise|tutorials?|design studio|training|verleih|vermietung|verzeichnis|hochzeit|magazin|kurse?) /.test(s))return;
   if(/ (cinemas?|movie theat\w*|playhouse|concert hall|film screenings?|film festivals?|(?:stadtteil|programm|freiluft|sommer|openair|kommunal|kinder|auto|lichtspiel)?kinos?|kino\w*programm|lichtspielhaus|filmfest\w*|aufführungen?) /.test(s)||
-    / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|passes|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm) /.test(s))return 'programme';
+    / (theatres?|theaters?|concerts?|plays|performances?|screenings?|live music|konzert\w*|bühne) /.test(s)&&/ (tickets?|passes|showtimes?|showings?|dates?|schedule|season|book|seats?|programme?|spielplan|karten|programm|wochenende|am selben tag|same day) /.test(s))return 'programme';
   const stay=/ (?:book (?:a |the )?(?:stay|rooms?)|nightly|overnight stay|zimmer buchen|übernachten) /.test(s);
   if(!stay&&/ (hikes?|hiking|walking (?:holidays?|days?|trips?|tours?)|guided (?:\w+ )?walks?|trek(?:s|king)?|guided (tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&
     / (guided|book\w*|itinerar\w*|compare|choose|reserve|reservations?|departures?|dates?|trips?|tour\w*|groups?|join|days?|geführte\w*|termin\w*|tage\w*|buchen|reservieren|gruppen\w*) /.test(s))return 'journey';

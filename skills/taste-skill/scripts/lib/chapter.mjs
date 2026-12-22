@@ -65,6 +65,9 @@ function pair(book,options){
   }
   if(!requested&&(notes||options.carry||options.scene==='off'))return;
   if(!requested&&options.left<2)return;
+  // Keep the first camera and all eight sections when a second camera
+  // would turn two independent stops into one. Explicit pairs still win.
+  if(!chapter&&book.scene&&options.autoScene&&options.summary&&steps.length<=8)return;
   const scene=book.scene?book.target:-1;
   const runs=[];
   for(let i=1;i<steps.length-2;i++){

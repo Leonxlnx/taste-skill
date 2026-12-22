@@ -3,6 +3,7 @@
 import './contexts.mjs';
 import assert from 'node:assert/strict';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
+import { direct } from '../skills/taste-skill/scripts/direct.mjs';
 import { patterns,pageFiles } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 
 const cases=[
@@ -91,6 +92,52 @@ for(const summary of [
   'Train a team. Review support tickets.',
   'Stadtkino, Spielplan und Tickets. Anreise mit Bus oder Bahn.'
 ])assert(!get('site',summary,0).steps.some(s=>s.label==='Boarding'),summary);
+// An interesting subject inside the brief can be the wrong business.
+for(const [kind,text,id,first,term,forbid] of [
+  ['site','Photo essay about the last night in a train station cinema','reading','Title','Last frame','Tickets'],
+  ['place','Eine Fotoreportage über ein Kino','local','Title','Witness','Visit'],
+  ['place','Coworking studio with meeting rooms. Book by the hour.','threshold','Place','Space','Stay'],
+  ['site','Besprechungsräume für drei Stunden mieten','service','Place','Space','Rate'],
+  ['site','Community launch party, open studios, schedule and donations','live-date','Occasion','Entry','Implication'],
+  ['site','Community radio station with a schedule. Listen to past shows.','audio','Station','Archive','Replay'],
+  ['place','A radio station, replay shows and pitch an idea.','calendar','Station','Propose','Brief'],
+  ['software','Cello lessons, exercises and videos from teachers.','first-result','Outcome','Routine','Edge case']
+]){
+  const paths=new Set();
+  for(let seed=0;seed<32;seed++){
+    const summary=text+' PrivateWord495';
+    const chosen=direct(kind,summary,{seed,variant:seed%4});
+    assert.equal(chosen.id,id,text);
+    const book=get(kind,text,seed,{task:id,autoScene:true});
+    const names=book.steps.map(s=>s.label),linked=book.steps.filter(s=>s.linked);
+    assert.equal(names[0],first,text);
+    assert(names.includes(term)&&!names.includes(forbid),names.join('/'));
+    assert.equal(new Set(names).size,names.length);
+    assert(names.length-linked.length+Number(!!linked.length)>=8);
+    assert(!book.scene||!book.steps[book.target].linked);
+    assert(!JSON.stringify({book,chosen}).includes('PrivateWord495'));
+    paths.add(names.join('/'));
+  }
+  assert(paths.size>=3,text);
+}
+assert.equal(get('place','Book a night in a hotel with two meeting rooms',1).steps[0].label,'Stay');
+assert.equal(get('place','Cinema tickets and dates. A photo essay about the venue.',1).steps[0].label,'Bill');
+assert.equal(get('site','Kino. Kein Fotoessay über die Schließung.',1).steps[0].label,'Bill');
+assert(!get('software','Tool to manage teachers and practice invoices',5).steps.some(s=>s.label==='Routine'));
+assert(!get('site','A book shop with photo essays. Order now.',2).steps.some(s=>s.label==='Witness'));
+const audio=direct('site','Radio show with an episode',{});
+assert.equal(audio.id,'audio');
+assert.equal(get('site','Radio show with an episode',0,{task:audio.id}).steps[0].label,'Piece');
+assert.equal(direct('site','Music release with audio samples and two tracks',{}).id,'audio');
+for(let variant=0;variant<8;variant++){
+  assert.notEqual(direct('site','Indie game studio, release platforms',{variant}).id,'audio');
+}
+const small={summary:'A plant nursery selling shrubs',media:'photo',views:8,task:'friction',seed:22,autoScene:true,scene:'expand'};
+const sparse=plan('site','horizon',small);
+assert.equal(sparse.steps.length,8);
+assert(sparse.scene&&!sparse.chapter);
+assert.equal(plan('site','horizon',{...small,chapter:'reel'}).chapter,'reel');
+
 const signatures=new Map();
 for(const [kind,summary,start,expected,min] of cases){
   const paths=new Set();

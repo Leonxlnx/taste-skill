@@ -10,6 +10,7 @@ import { approach } from './approach.mjs';
 import { wallPrints } from './story-routes.mjs';
 import { departures } from './departures.mjs';
 import { question } from './question.mjs';
+import { outline } from './purpose.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
@@ -51,6 +52,8 @@ function series(s,seed,drawn){
 export function develop(kind,summary,seed,drawn,draft,views,task){
   if(kind==='dashboard')return;
   const s=storyWords(summary);
+  const lead=outline(kind,s,seed,drawn,arrange);
+  if(lead)return lead;
   const prints=wallPrints(kind,s);
   let path=(prints&&arrange('prints',prints,seed,drawn))||
     (['place','site'].includes(kind)&&(series(s,seed,drawn)||departures(s,seed,drawn)))||reading(kind,summary,seed,drawn)||
@@ -80,7 +83,7 @@ export function develop(kind,summary,seed,drawn,draft,views,task){
   case 'room':
     if(/ (?:architect\w*|plans?|layout|bauweise|architekt\w*|grundriss\w*) /.test(s))
       add('Room','wide','Building','Place the room in the building. Match a real detail to the whole.');
-    if(multiple&&/ (?:rooms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
+    if(multiple&&/ (?:rooms|dorms|suite[sn]|cabins|zimmer\w*|cottages) /.test(s)){
       change('Room','Show one room at a human scale. Keep access and capacity by the room.');
       change('Difference','Match two angles or inspect a room detail. Skip amenity headings.');
       change('Rate','Show how totals change with the length of stay. Reuse dates.');
@@ -114,7 +117,7 @@ export function develop(kind,summary,seed,drawn,draft,views,task){
       else add('Flavour','spread','In use','Show one use where the choice matters.');
       change('Pack','Show unit prices and a total.');
     }
-    if(/ (?:quantit\w*|sizes|packs|bottles|cases|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
+    if(/ (?:quantit\w*|sizes|packs|bottles|cases?|cans|dosen|bag size|menge\w*|größen|flaschen|packungen|\d*\s?(?:ml|g|grams?|kg)) /.test(s))
       add('Serving','work','Amount','Show total weight or volume. For portions show uses and remainder.');
     if(/ (?:shipping|postage|delivery|versand\w*|lieferkosten) /.test(s))
       change('Contents','Include delivery in totals. Check any threshold on both sides.');

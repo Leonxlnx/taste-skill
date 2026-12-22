@@ -17,6 +17,7 @@ import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync, lstatSync } from 'node:fs';
 import { hash, ranked } from './lib/style-random.mjs';
 import { workshop } from './lib/journey.mjs';
+import { purpose } from './lib/purpose.mjs';
 import { timedSubject } from './lib/timed-work.mjs';
 import { timetable } from './lib/art-brief.mjs';
 import { typeTrial } from './lib/style-type.mjs';
@@ -478,6 +479,8 @@ function relevant(row, rows, facts) {
       return !has('repair') || !facts.includes(' walk in ');
     case 'learn':
       return !facts.includes(' learn more ');
+    case 'release':
+      return !/ (?:game|games|app|software|product|update|spiel|spiele) /.test(facts);
     case 'audio':
       return !has('service') || !/ audio guides? /.test(facts);
     case 'workshop':
@@ -614,7 +617,8 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     / (photos?|photographs?|images?|pictures?|artworks?|fotos?|bilder|bild|bildredaktion) /.test(facts) &&
     !/ (?:of crops?|crop (?:yield|disease|damage|health|forecast)) /.test(facts) &&
     facts.match(/ (crops?|cropping|reframe|focal points?|(?:set|change|edit|adjust) (?:the )?aspect ratios?|frame (?:it|them) for|zuschneiden|ausschnitte?|bildausschnitte?) /)?.[1];
-  const options = crop ? [{
+  const role = purpose(kind, facts);
+  const options = role ? [role] : crop ? [{
     id: 'detail', hits: [crop],
     idea: 'Distinguish the current edit from the chosen output. Keep changes per image and format.',
     test: 'Change one crop. Switch away and back. Check the preview and output against the original pixels.'
