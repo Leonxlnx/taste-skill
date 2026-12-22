@@ -1,4 +1,4 @@
-[English](README.md) · [한국어](README.ko.md) · **简体中文** · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](README.md) · [한국어](README.ko.md) · **简体中文** · [Français](README.fr.md) · [Deutsch](README.de.md) · [العربية](README.ar.md)
 
 <p align="center">
   <picture>
