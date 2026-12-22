@@ -51,13 +51,17 @@ export function subject(kind,text){
   const stay=/ (?:book (?:a |the )?(?:stay|rooms?)|nightly|overnight stay|zimmer buchen|übernachten) /.test(s);
   if(!stay&&/ (hikes?|hiking|walking (?:holidays?|days?|trips?|tours?)|guided (?:\w+ )?walks?|trek(?:s|king)?|guided (tours?|rides?)|expeditions?|adventure travel|safaris?|bike tours?|reisen|radreisen|wander\w*|bergführung\w*|radtour\w*|stadtführung\w*) /.test(s)&&
     / (guided|book\w*|itinerar\w*|compare|choose|reserve|reservations?|departures?|dates?|trips?|tour\w*|groups?|join|days?|geführte\w*|termin\w*|tage\w*|buchen|reservieren|gruppen\w*) /.test(s))return 'journey';
+  // Check a stay before treating breakfast as a restaurant cue.
+  if(/ (rooms|(?:doppel|gäste)?zimmern?) /.test(s)&&/ (breakfast|frühstück) /.test(s)&&
+     !/ (meeting|conference|dining|seminar|tagung) /.test(s))return 'room';
   if(/ (hotel\w*|guest ?houses?|gästehaus|lodge|rooms?|suite[sn]?|cottages?|cabins?|hostels?|apartments?|gasthof|pension|ferien\w*|zimmer\w*) /.test(s)&&
     / (overnight|stay\w*|book\w*|reserve|reservations?|buchen|accommodation|availability|sleep\w*|nights?|nightly|check in|übernacht\w*|nacht|nächte|verfügbarkeit|aufenthalt) /.test(s))return 'room';
   const job=workshop(s);
   if(job==='class')return;
   if((job||/ (barber\w*|haircut\w*|salons?|hairdressers?|tattoo studios?|repairs?|massages?|friseur\w*|reparaturcaf[ée]\w*|(?:fahrrad|kfz|auto)?werkstatt|beratung) /.test(s))&&
     / (appointments?|book\w*|reserve|visit|slots?|(?:pick|choose|select) (?:a )?time|time selector|consultation|zeitfenster|termin\w*|buchen|reservieren) /.test(s))return 'slot';
-  if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|coffee shop|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
+  if(/ (museums?|museen) /.test(s)&&/ (visit|admission|besuch|eintritt) /.test(s))return;
+  if(!/ (?:repair|reparatur) /.test(s)&&/ (restaurants?|bistros?|bakery|bakeries|cafés?|cafes?|pizzeria|dining|noodle bar|(?:coffee|espresso) (?:bar|shop)|bar and grill|bäckerei|gasthaus|kaffeehaus|speisekarte) /.test(s))return 'table';
 }
 
 // Keep dependencies intact. Vary where people enter a choice, its story
@@ -139,14 +143,14 @@ const paths={
   table:[
     'Follow a dish to a seat. Keep the menu handy.',
     ['123456','451236','312456'], '23 45',
-    'open|House|Name the place, food and neighbourhood. Give a way in.',
-    'rows|Menu|Group dishes by how people order. Keep prices and dietary details close.',
-    'wide|Dish|Describe what the photo can’t show.',
-    'detail|Kitchen|Follow an ingredient through one choice the cook makes.',
-    'spread|Room|Show where people sit and who serves them.',
-    'detail|Service|Show a real service in progress. Keep timing with it.',
-    'work|Plan|Check hours and party size. State the actual walk-in or booking policy.',
-    'finish|Visit|Keep the address and time with the next step.'
+    'open|House|Name the food and location. Show the entrance.',
+    'rows|Menu|Group dishes with prices and dietary notes.',
+    'wide|Dish|What does it taste like?',
+    'detail|Kitchen|Show how the cook uses one ingredient.',
+    'spread|Room|Show seating and staff.',
+    'detail|Service|Show a meal in progress.',
+    'work|Plan|Give hours and booking rules.',
+    'finish|Visit|Keep address and time with the action.'
   ],
   slot:[
     'Follow one service into the visit.',

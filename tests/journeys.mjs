@@ -40,6 +40,10 @@ const examples=[
   ["place","Guided tours on foot, weekly dates, sell tickets","journey","horizon"],
   ["site","Wanderungen und Radreisen buchen","journey","horizon"],
   ["place","Lake hotel, rooms and booking with rates","room","threshold"],
+  ["place","Berghaus am Arlberg mit Zimmern, Frühstück, Skitouren, Preisen, Kontakt und Anreise","room","threshold"],
+  ["site","Rooms with breakfast and a sea view","room","horizon"],
+  ["place","A family run espresso bar, daily lunch specials, fresh pastries, our suppliers and opening hours","table","horizon"],
+  ["place","Museum café. See the menu, order a cake or book a table.","table","horizon"],
   ["site","Pension und Ferienzimmer, Übernachtungen anfragen","room","horizon"],
   ["place","Guesthouse on a lake with walking trails, book rooms","room","horizon"],
   ["place","Bakery with a café, see menu and opening times","table","horizon"],
@@ -70,6 +74,10 @@ const other=[
   ["site","Hi-Fi fürs Heimkino, Lautsprecher und Beamer kaufen"],
   ["site","Stadtteilkino für eine Hochzeit mieten"],
   ["place","Hotel conference rooms for hire"],
+  ["place","A hall with meeting rooms. Breakfast included."],
+  ["site","Zimmerpflanzen und Frühstück an einem Sonntag"],
+  ["place","Old mill converted into a museum. Plan a visit. Building and café accessible by train."],
+  ["place","Eintritt ins Museum, Café und Sammlung."],
   ["place","Barbering lessons and training"],
   ["site","Restaurant reviews magazine"],
   ["place","Hotel review of a guesthouse with room booking"],
@@ -84,6 +92,11 @@ const other=[
 ];
 for(const [kind,text] of other)assert.equal(subject(kind,text),undefined,text);
 for(const [kind,text,key] of examples)assert.equal(subject(kind,text),key,text);
+for(const summary of ['A museum visit with an hour in the café.','Eintritt ins Museum, Café und Sammlung.']){
+  const tour=plan('place','horizon',{summary,seed:3,media:'photo',views:6});
+  assert(tour.steps.some(s=>s.label==='Collection'),summary);
+  assert(!tour.steps.some(s=>s.label==='Dish'),summary);
+}
 const endings={edition:'Order',lookup:'Workspace',taste:'Bag',room:'Arrival',journey:'Departure',programme:'Visit',exchange:'Start',table:'Visit',slot:'Visit'};
 // The camera can take a separate subject, but it must leave the right
 // material for the reader. A pair of convenient neighbours is not enough.
