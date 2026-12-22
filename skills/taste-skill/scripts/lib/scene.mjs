@@ -44,23 +44,30 @@ function mount(host, arrange) {
   const view=make('div',tray,'stage');
   let frame=0,clean,observer;
   const stop=()=>{ cancelAnimationFrame(frame);frame=0; };
-  const tween=(from,to,ms,draw)=>{
+  const tween=(from,to,ms,draw,done)=>{
     stop();
-    if(media.matches||from===to){draw(to);return;}
+    if(!ms||media.matches||from===to){draw(to);done?.();return;}
     const start=performance.now();
     const tick=t=>{
       const p=clamp((t-start)/ms);
+      if(p===1){frame=0;draw(to);done?.();return;}
       draw(from+(to-from)*(1-(1-p)**4));
-      frame=p<1?requestAnimationFrame(tick):0;
+      frame=requestAnimationFrame(tick);
     };
     frame=requestAnimationFrame(tick);
   };
   function drag(begin,shift,end) {
-    let origin,id,moved,ignore=false;
+    let origin,id,moved,ignore=false,x,time,speed;
     on(view,'pointerdown',e=>{
       if(!e.isPrimary || e.button!==0 || id!=null)return;
-      id=e.pointerId;origin=e.clientX;moved=ignore=false;
+      id=e.pointerId;origin=x=e.clientX;time=e.timeStamp;speed=0;moved=ignore=false;
     });
+    const sample=e=>{
+      const dt=e.timeStamp-time;
+      if(dt>0)speed=dt<100?(e.clientX-x)/dt:0;
+      x=e.clientX;time=e.timeStamp;
+      shift((x-origin)/Math.max(1,view.clientWidth));
+    };
     on(view,'pointermove',e=>{
       if(id!==e.pointerId)return;
       const dx=e.clientX-origin;
@@ -70,12 +77,20 @@ function mount(host, arrange) {
         view.setPointerCapture(id);
         begin();
       }
-      shift(dx/Math.max(1,view.clientWidth));
+      sample(e);
     });
     const up=e=>{
       if(e.pointerId!==id||e.type==='lostpointercapture'&&e.target!==view)return;
       id=null;
-      if(moved){ignore=true;end(e.type!=='pointerup');}
+      if(!moved)return;
+      ignore=true;
+      const cancel=e.type!=='pointerup';
+      if(!cancel&&x!==e.clientX)sample(e);
+      // Project the last 80ms, capped below one fifth of the stage.
+      // A hold, a tiny wobble or a cancelled drag has no momentum.
+      const coast=cancel||e.timeStamp-time>80||Math.abs(x-origin)<14?0:
+        Math.min(.19,Math.max(-.19,speed*80/Math.max(1,view.clientWidth)));
+      end(cancel,coast);
     };
     for(const event of ['pointerup','pointercancel','lostpointercapture'])on(view,event,up);
     on(view,'pointerleave',e=>{if(!moved)up(e);});
@@ -94,12 +109,24 @@ function mount(host, arrange) {
   on(host,'taste:detach',detach);
   let live=false,hooks;
   const ready=()=>{
-    if(live||life.signal.aborted||photos.some(p=>!p.complete||!p.naturalWidth))return;
-    live=true;
+    if(live||life.signal.aborted)return;
+    const waiting=photos.some(p=>!p.complete||!p.naturalWidth);
+    // The fold needs intrinsic dimensions. The galleries can reserve
+    // their exact layout while leaving the source figures accessible.
+    if(waiting&&(mode==='fold'||photos.some(p=>p.complete&&!p.naturalWidth)))return;
+    if(!waiting){
+      host.dataset.tsEnhanced='';
+      live=true;
+      tray.inert=false;
+    }
+    if(hooks){
+      if(live)hooks.source();
+      return;
+    }
+    tray.inert=waiting;
     tray.hidden=false;
     hooks=arrange({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,drag});
     clean=hooks.clean;
-    host.dataset.tsEnhanced='';
     let width=view.clientWidth;
     observer=new ResizeObserver(()=>{
       if(width!==view.clientWidth){width=view.clientWidth;hooks.resize();}
@@ -163,7 +190,8 @@ function fold({host,tray,view,photos,make,picture,on,media,clamp,tween,stop,drag
   }
   const go=to=>{ manual=true;target=to;tween(amount,to,720,paint); };
   on(button,'click',()=>go((target??amount)>.08?0:1));
-  drag(()=>{stop();manual=true;base=amount;},dx=>paint(base-dx*1.75),cancel=>go(cancel?base:Math.round(amount)));
+  drag(()=>{stop();manual=true;base=amount;},dx=>paint(base-dx*1.75),
+    (cancel,v)=>go(cancel?base:Math.round(clamp(amount-v*1.75))));
   on(window,'scroll',()=>{
     if(!queued&&!manual&&!media.matches)queued=requestAnimationFrame(scroll);
   },{passive:true});
@@ -191,7 +219,7 @@ function cut({tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,dra
     on(button,'keydown',e=>{
       const to={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1,Home:0,End:count-1}[e.key];
       if(to==null)return;
-      e.preventDefault();select(to);keys[chosen].focus();
+      e.preventDefault();select(to,true);keys[chosen].focus();
     });
     return button;
   });
@@ -215,17 +243,17 @@ function cut({tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,dra
     });
     if(value===0 || value===1){
       if(value===1)origin=next;
-      still.src=photos[origin].currentSrc;
+      still.src=photos[origin].currentSrc||photos[origin].src;
       still.alt=photos[origin].alt;
       still.style.transform='';
       for(const [part] of panels)part.hidden=true;
       p=0;
     }else still.style.transform='scale('+(1+value*.06)+')';
   }
-  function stage(to){
+  function stage(to,dir=to<origin?-1:1){
     next=(to+count)%count;
+    sign=dir;
     if(media.matches)return;
-    sign=to<origin?-1:1;
     for(const [part,ink] of panels){
       if(ink.src!==photos[next].currentSrc)ink.src=photos[next].currentSrc;
       part.hidden=false;
@@ -238,20 +266,30 @@ function cut({tray,view,photos,labels,make,picture,on,media,clamp,tween,stop,dra
   function settle(){
     stop();origin=chosen;paint(0);
   }
-  function select(to){
-    settle();stage(to);mark(next);
-    if(next===origin){settle();return;}
+  function select(to,key=false){
+    mark((to+count)%count);
+    if(key||media.matches){settle();return;}
+    // Keep the visible crop. A third choice can take over at the
+    // nearer whole frame without throwing away the current frame.
+    if(p){
+      if(chosen===next||chosen===origin)tween(p,+(chosen===next),240,paint);
+      else tween(p,+(p>=.5),110,paint,()=>select(to));
+      return;
+    }
+    if(chosen===origin)return;
+    stage(to);
     paint(.001);
-    tween(.001,1,740,paint);
+    tween(.001,1,560,paint);
   }
-  drag(settle,dx=>{
-    stage(origin+(dx<0?1:-1));
-    if(!media.matches)paint(Math.min(.999,Math.max(.001,Math.abs(dx)*1.6)));
-    else p=Math.abs(dx)*1.6;
-  },cancel=>{
-    const yes=!cancel&&p>.2;
-    if(yes)mark(next);
-    tween(p,yes?1:0,460,paint);
+  let base,previous;
+  drag(()=>{stop();base=p*sign;previous=next;},dx=>{
+    const u=base-dx*1.6;
+    const dir=u<0?-1:1;
+    if(!p||u*sign<=0)stage(base*u>0?previous:origin+dir,dir);
+    if(!media.matches)paint(Math.min(.999,Math.max(.001,Math.abs(u))));
+    else p=Math.abs(u);
+  },(cancel,v)=>{
+    select(cancel?chosen:p-v*sign*1.6>.2?next:origin);
   });
   mark(0);
   settle();
@@ -281,7 +319,7 @@ function wall({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,st
       if(to==null)return;
       e.preventDefault();
       if(open)cards[(to+n)%n].focus();
-      else show(to);
+      else show(to,false,true);
     });
     return card;
   });
@@ -326,29 +364,27 @@ function wall({host,tray,view,photos,labels,make,picture,on,media,clamp,tween,st
     toggle.textContent=open?host.dataset.one||'View one':host.dataset.all||'View all';
   }
   const move=value=>{at=value;paint();};
-  function show(i){
+  function show(i,grid=false,key=false){
     const target=i+n*Math.round((at-i)/n);
-    if(open){
-      open=false;at=target;mark(target);
-      tween(spread,0,690,v=>{spread=v;paint();});
-    }else{
-      spread=0;mark(target);tween(at,target,610,move);
-    }
+    const start=spread===1?target:at,from=spread;
+    open=grid;mark(target);
+    // Retarget both axes together, even halfway back from the index.
+    tween(0,1,key?0:from>0&&from<1?240:from!==+grid?560:290,t=>{
+      spread=from+(+grid-from)*t;
+      move(start+(target-start)*t);
+    });
   }
   on(back,'click',()=>show(dest-1));
   on(forward,'click',()=>show(dest+1));
-  on(toggle,'click',()=>{
-    open=!open;at=dest;mark(dest);
-    tween(spread,+open,680,v=>{spread=v;paint();});
-  });
-  let wanted;
-  drag(()=>{if(!open){stop();spread=0;wanted=base=at;}},
+  on(toggle,'click',()=>show(dest,!open));
+  let wanted,pace;
+  drag(()=>{if(!open){stop();wanted=base=at;pace=view.clientWidth<600?2:3.2;}},
     dx=>{
       if(open)return;
-      wanted=base-dx*(view.clientWidth<600?2:3.2);
+      wanted=base-dx*pace;
       if(!media.matches)move(wanted);
     },
-    cancel=>{if(!open)show(cancel?dest:Math.round(wanted));});
+    (cancel,v)=>{if(!open)show(cancel?dest:Math.round(wanted-v*pace));});
   mark(0);
   return {
     resize(){if(media.matches){stop();spread=+open;at=dest;}paint();},
@@ -365,6 +401,9 @@ const base=`[data-taste-scene] {
 }
 [data-taste-scene] > figure { margin: 0 0 1rem; }
 [data-taste-scene] > figure :is(img,picture) { display: block; inline-size: 100%; block-size: auto; }
+[data-taste-scene]:has(> .ts-tray[inert]) > figure {
+  position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
 [data-taste-scene] .ts-tray[hidden], [data-taste-scene] .ts-tray [hidden] { display: none; }
 [data-taste-scene] .ts-tray { isolation: isolate; }
 [data-taste-scene] .ts-tray * { box-sizing: border-box; }

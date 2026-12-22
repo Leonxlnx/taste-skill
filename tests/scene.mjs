@@ -179,12 +179,37 @@ async function example(b,mode,width){
       k.focus();k.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
     });
     assert.equal((await state()).focus,'Stereo');
+    assert.equal((await state()).visible,'Stereo study','arrow navigation is immediate');
     await tick(850);
     assert.equal((await state()).visible,'Stereo study');
+    await click('.ts-work');
+    await tick(82);
+    const ongoing=await state();
+    assert.match(ongoing.cut,/polygon/);
+    await click(start);
+    assert.equal((await state()).cut,ongoing.cut,'preserve the visible crop on a third choice');
+    assert.equal((await state()).visible,ongoing.visible);
+    await tick(250);
+    await tick(700);
+    assert.equal((await state()).visible,'Pitch study');
+    await click('.ts-work');
+    await tick(62);
+    const returning=await state();
+    await click(start);
+    assert.equal((await state()).cut,returning.cut,'reverse without a new entrance');
+    await tick(500);
+    assert.equal((await state()).visible,'Pitch study');
   }else{
     assert(halfway.height>before.height&&halfway.height<end.height,
       'resize observation must not cancel the gallery halfway');
     await click('.ts-print:nth-child(3)');
+    await tick(65);
+    const closing=await state();
+    await click('.ts-next');
+    await tick(0);
+    assert.equal((await state()).height,closing.height,'do not snap a closing index shut');
+    assert.equal((await state()).transform,closing.transform);
+    await click('.ts-back');
     await tick(850);
     await render();
     assert.equal((await state()).height,before.height);
@@ -222,6 +247,84 @@ async function example(b,mode,width){
   assert(done);
   assert.equal(await tick(1000),0);
   await tab.close();
+}
+
+async function loading(b,mode,width){
+  const f=sceneFiles(mode);
+  const html=f['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+f['scene.css']+'</style>')
+    .replace('<script defer src="scene.js"></script>',()=>'<script>'+
+      'const waitFor=document.querySelector("figure:last-of-type img");'+
+      'Object.defineProperty(waitFor,"complete",{value:false,configurable:true});'+
+      '</script><script>'+f['scene.js']+'</script>');
+  const tab=await page(b,html,width);
+  const result=await tab.evaluate(async()=>{
+    await Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode()));
+    const host=document.querySelector('[data-taste-scene]');
+    const rect=()=>host.getBoundingClientRect().height;
+    const delay=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    await delay();
+    const start=rect();
+    delete waitFor.complete;
+    waitFor.dispatchEvent(new Event('load'));
+    await delay();
+    const ready=!!host.querySelector('button')&&host.hasAttribute('data-ts-enhanced')&&
+      !host.querySelector('button').closest('[inert]');
+    const height=rect();
+    host.dispatchEvent(new Event('taste:detach'));
+    return {start,height,ready,fallback:[...host.children].every(n=>n.matches('figure')&&n.offsetHeight>0)};
+  });
+  await tab.close();
+  assert(result.ready&&result.fallback);
+  assert(Math.abs(result.height-result.start)<=1,mode+' load shifted the gallery '+JSON.stringify(result));
+}
+
+// Exercise the real event handlers with a deterministic release speed.
+// The separate swipe test covers browser capture and touch dispatch.
+async function release(b,mode){
+  const f=sceneFiles(mode);
+  const html=f['scene.html']
+    .replace('<link rel="stylesheet" href="scene.css">','<style>'+f['scene.css']+'</style>')
+    .replace('<script defer src="scene.js"></script>',()=>clock+'<script>'+f['scene.js']+'</script>');
+  const tab=await page(b,html,320);
+  const picks=await tab.evaluate(async()=>{
+    await Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode()));
+    await framesDone();
+    const stage=document.querySelector('.ts-stage');
+    stage.setPointerCapture=()=>{};
+    const send=(type,x,time)=>{
+      const e=new PointerEvent('pointer'+type,{isPrimary:true,pointerId:7,clientX:x});
+      Object.defineProperty(e,'timeStamp',{value:time});
+      stage.dispatchEvent(e);
+    };
+    if(document.querySelector('.ts-cut')){
+      // Interrupt a backward wrap, cross the origin and return to
+      // exactly the same displacement on the same incoming picture.
+      const crop=()=>document.querySelector('.ts-cut').style.clipPath;
+      send('down',100,0);
+      send('move',164,155);
+      send('up',164,155);
+      const edge=crop();
+      send('down',180,186);
+      send('move',66,216);
+      send('move',180,280);
+      if(edge!==crop())throw Error('reversing a wrap flipped the cut');
+      send('cancel',180,300);
+      advance(800);
+      document.querySelector('.ts-work').dispatchEvent(new KeyboardEvent('keydown',{key:'Home'}));
+    }
+    const test=(ms,pause=0,stop='up',x=175)=>{
+      send('down',200,0);
+      send('move',175,ms);
+      send(stop,x,ms+pause);
+      advance(800);
+      const keys=[...document.querySelectorAll('[aria-pressed]')];
+      return keys.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+    };
+    return [test(310),test(20,130),test(20,0,'cancel'),test(20),test(310,10,'up',70)];
+  });
+  await tab.close();
+  assert.deepEqual(picks,[0,0,0,1,2],mode+' distinguishes a flick, a hold and a cancellation');
 }
 
 async function responsive(b){
@@ -373,6 +476,8 @@ if(!process.argv.includes('--no-browser')){
   const b=startChrome({args:['--disable-background-networking',...(graphics?CPU_GL:[])],startMs:30000});
   try {
     await b.ready;
+    for(const mode of ['cut','wall'])for(const w of [1200,320])await loading(b,mode,w);
+    for(const mode of ['cut','wall'])await release(b,mode);
     for(const mode of modes)for(const w of [1200,320])await example(b,mode,w);
     await responsive(b);
     await water(b,false);
