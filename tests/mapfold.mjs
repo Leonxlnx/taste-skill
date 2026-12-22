@@ -19,7 +19,15 @@ for(let seed=0;seed<256;seed++){
   if(book.scene==='arch')arches++;
   if(book.scene==='mapfold'){
     folds++;
-    assert.equal(book.target,7);
+    // The full trip now includes the way back. The map belongs to
+    // the final action, including on an explicitly short page.
+    assert.equal(book.steps.length,9);
+    assert.deepEqual(book.steps.slice(-2).map(s=>s.label),['Return','Departure']);
+    assert.equal(book.target,book.steps.length-1);
+    const short=choose(seed,{summary:summary+' Short page.'});
+    assert.equal(short.scene,'mapfold');
+    assert.equal(short.target,7);
+    assert.equal(short.steps[short.target].part,'finish');
     assert(book.closing&&!book.steps.at(-1).linked);
     assert.equal(choose(seed,{summary:'Wandern, geführte Wanderungen mit Terminen'}).scene,'mapfold');
     assert.equal(choose(seed,{summary:'Hotel rooms to book'}).scene,'mapfold');
