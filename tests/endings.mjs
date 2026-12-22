@@ -57,6 +57,13 @@ for(const [name,book] of choices){
   assert(css.includes(':focus-visible'));
   assert(guide.includes('Footer'));
   assert(guide.includes('final action in just one place'));
+  const still=pageFinish({...book,still:true});
+  assert.doesNotMatch(still.css,/@keyframes|animation-timeline/);
+  assert(!still.tail.includes('data-ts-trace'));
+  if(name==='guide'){
+    assert(tail.includes('data-ts-trace'));
+    assert(css.includes('ts-route'));
+  }
   if(name==='return'){
     assert.match(tail,/only after a choice/);
     assert.match(guide,/After a choice/);
@@ -101,6 +108,10 @@ export async function inspectEndings(b,display,dimensions){
         for(const [i,f] of [...root.querySelectorAll('footer')].entries()){
           if(!i)continue;
           for(const el of f.children)el.innerHTML=content[el.dataset.end]||'<a href="#top">'+label+'</a>';
+          if(name==='guide'&&i===5){
+            const route='<svg width="800" height="420" viewBox="0 0 800 420"><path data-ts-trace pathLength="1" stroke="blue" d="M0 0L800 420"/><path d="M5 10H500"/></svg>';
+            f.querySelector('[data-end=guide] img').outerHTML=route;
+          }
           if(name==='next'&&i>1){
             const pic=f.querySelector('[data-end=next] img');
             pic.dataset.tsVia='study';
@@ -194,10 +205,29 @@ export async function inspectEndings(b,display,dimensions){
       return last[1]&&back[1]&&back[0]===last[0]&&(!move||(!cut[1]&&cut[0]!==last[0]));
     });
     assert(next,'scroll the linked cover into view and return without a permanent crop');
+    const drawn=await tab.evaluate(async()=>{
+      const frame=document.querySelector('iframe[name=guide]'),d=frame.contentDocument,w=frame.contentWindow;
+      d.documentElement.style.scrollPaddingBottom='128px';
+      const line=d.querySelector('path[data-ts-trace]'),art=line.ownerSVGElement;
+      const active=w.CSS.supports('animation-timeline:view(0px)')&&w.matchMedia('(forced-colors:none) and (prefers-reduced-motion:no-preference)').matches;
+      if(w.getComputedStyle(line.nextElementSibling).animationName!=='none')return false;
+      if(!active)return w.getComputedStyle(line).animationName==='none';
+      const progress=async y=>{
+        w.scrollTo(0,y);
+        for(let i=0;i<5;i++)await new Promise(r=>requestAnimationFrame(r));
+        return parseFloat(w.getComputedStyle(line).strokeDashoffset);
+      };
+      const last=await progress(d.documentElement.scrollHeight);
+      const b=art.getBoundingClientRect();
+      const cut=await progress(w.scrollY+b.top-w.innerHeight+.36*b.height);
+      const back=await progress(d.documentElement.scrollHeight);
+      return last===0&&back===0&&cut>.05&&cut<.96;
+    });
+    assert(drawn,'only the selected path draws, then reappears fully on return');
     await tab.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const still=await tab.evaluate(()=>[...document.querySelectorAll('iframe')].every(f=>{
       const d=f.contentDocument,w=f.contentWindow;
-      return w.matchMedia('(prefers-reduced-motion: reduce)').matches&&[...d.querySelectorAll('img,svg')].every(e=>w.getComputedStyle(e).animationName==='none');
+      return w.matchMedia('(prefers-reduced-motion: reduce)').matches&&[...d.querySelectorAll('img,svg,path')].every(e=>w.getComputedStyle(e).animationName==='none');
     }));
     assert(still,'every footer works without motion');
     console.log('ok - responsive full and partial footers with art, optional credits, long links and reduced motion');

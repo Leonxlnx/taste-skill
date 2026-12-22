@@ -63,6 +63,6 @@ export function checkFinish(){
   });
   if(art.some(e=>rect(e).width>w*.25||foot.contains(e)&&rect(e).width>w*.15)||
     art.reduce((sum,e)=>sum+rect(e).width,0)>w*.265)return notes;
-  note('flat-exit',f.top,'The footer reads as a strip of links. Can the last choice, a destination or a motif from this page lead here? Keep it compact if the previous scene already gives closure.');
+  note('flat-exit',f.top,'This looks like a strip of links. Check the last screen. If the preceding scene is plain, put the action beside the work at reading size. A small logo or graph will not carry it.');
   return notes;
 }

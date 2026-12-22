@@ -46,7 +46,7 @@ Read `sequence.txt` through the footer. Adapt `body.html` and `body.css`. Link l
 
 Base art on a real action or constraint. Avoid name puns unless asked. Cut empty slots and samples. When a picture returns, show something new in it. Use a closer view, an alternative or a consequence.
 
-Play `chapter.html` and `scene.html` when present. Adapt the best fit. On an expressive page, let a change fill the screen. Keep a landmark in view. Hold the result. Echo a smaller part on the final action. On a practical page, show what a choice changes.
+Play `chapter.html` and `scene.html` when present. Adapt the best fit. On an expressive page, let a change fill the screen. Keep a landmark in view. Hold the result. On a practical page, show what a choice changes.
 
 Keep choices through the footer. Swap only after decode. Try A, B, A before B loads. Ignore late results. Keep image, label and saved choice in sync on failure too. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
@@ -59,7 +59,7 @@ Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Kee
 
 ## Finish
 
-Hide the logo. What still identifies the last screen? Let the work or a real destination fill it. Group useful links below. Give the final action once.
+Hide the logo. What still identifies the last screen? Finish on the work, a live result or the next destination at the scale of the opening. Put the final action there once. Keep useful links close. Skip a separate CTA band.
 
 Link `font.css`. Keep `OFL.txt`. Fit accents and fallback fonts. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
 

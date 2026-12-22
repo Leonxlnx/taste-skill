@@ -2,9 +2,9 @@
 import './help.mjs';
 import { endLayout } from './end-layout.mjs';
 
-export function pageFinish({kind,steps,custom,ending,motif}){
+export function pageFinish({kind,steps,custom,ending,motif,still}){
   if(custom||kind==='dashboard'||steps.length<8||steps.at(-1)?.part!=='finish')return;
-  const [order,cols,areas,cue,detail,art,from]=endLayout(ending);
+  const [order,cols,areas,cue,detail,art,from]=endLayout(ending,still);
   const print=motif==='art/lineup/5'&&ending==='imprint';
   const fields={
     destination:'Name the place or project',
@@ -26,7 +26,7 @@ export function pageFinish({kind,steps,custom,ending,motif}){
     result:'Name the subject. Resume only after a choice',
     next:'Link the real title. Existing image optional',
     mark:'Reuse a drawing or motif from this page',
-    guide:'Link the result or help'
+    guide:'Show the current result beside a direct link'+(still?'':'. For a line draw, use a direct child SVG. Mark its stroke path with data-ts-trace and pathLength="1". Keep labels still')
   };
   const names=order.split(' ');
   const block=name=>{
@@ -46,7 +46,7 @@ export function pageFinish({kind,steps,custom,ending,motif}){
   const hidden='[hidden]:not([hidden="until-found" i])';
   const filled=':not(:empty,'+hidden+')';
   const short=scope+':is('+names.filter(k=>k!=='credits').map(k=>':not(:has(> [data-end='+k+']'+filled+'))').join(',')+')';
-  const movement=!art?'':`
+  const movement=still||!art?'':`
 @supports (animation-timeline: view(0px)) {
   @media screen and (prefers-reduced-motion: no-preference) {
     ${slot(art)} > ${art==='works'?'a > img':':is(img,svg,.ts-cut)'} {

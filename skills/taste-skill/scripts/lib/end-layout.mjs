@@ -43,7 +43,12 @@ export function selectEnding(book,{summary,media,drawn}={}){
   return pick;
 }
 
-export function endLayout(name){
+export function endLayout(name,still=false){
+  const motion=rules=>still?'':`@supports (animation-timeline: view(0px)) {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors:none) {
+${rules}
+  }
+}`;
   // Read in this order on a phone. Each grid moves whole groups only.
   const layouts={
     panorama:[
@@ -145,9 +150,7 @@ export function endLayout(name){
   & [data-end=next] a:has(> img[data-ts-via]) { grid-template-columns: minmax(0,1fr) auto; grid-auto-flow:row; }
   & [data-end=next] a > img[data-ts-via] { grid-column:1/-1; }
 }
-@supports (animation-timeline: view(0px)) {
-  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors:none) {
-    & [data-end=next] a:not(:focus-visible) > img[data-ts-via] {
+${motion(`    & [data-end=next] a:not(:focus-visible) > img[data-ts-via] {
       transform-origin: right;
       animation: ts-into cubic-bezier(.42,0,.15,1) both;
       animation-timeline: view(0px);
@@ -156,9 +159,7 @@ export function endLayout(name){
     @keyframes ts-into {
       from { clip-path: inset(0 6% 0 52%); transform: perspective(70vw) rotateY(-27deg); }
       to { clip-path: inset(0); transform: none; }
-    }
-  }
-}
+    }`)}
 & [data-end=next] img { width: min(32%,5em); height: min(36svh,4em); object-fit: contain; }
 & [data-end=routes] { flex-direction: row; }`
     ],
@@ -172,13 +173,19 @@ export function endLayout(name){
     ],
     guide:[
       'guide routes credits',
-      '1.4fr 1fr','"guide routes" "credits routes"',
-      'Lead with the result in use. Link to the next task or help. Keep code in the example.',
-      `& [data-end=guide] { font-size: clamp(1.6rem,3.5vw,4.1rem); line-height: 1.1; text-wrap: balance; }
-& [data-end=routes] { font-size: clamp(1.15rem,1.9vw,2rem); line-height: 1.25; gap: .6em; }
-& [data-end=guide] :is(img,svg) { width: 100%; height: clamp(7rem,14vw,15rem); object-fit: contain; object-position: left; margin-bottom: .65em; }
-& [data-end=credits] { align-self: end; }`,
-      'guide','translateY(7%)'
+      '2fr 1fr','"guide guide" "routes credits"',
+      'Give half the width to the working result. Update it with the demo. Attach the next action here.',
+      `& [data-end=guide] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: var(--ts-edge); align-items: center; font-size: clamp(2rem,4vw,5rem); line-height: 1.08; text-wrap: balance; }
+& [data-end=routes] { flex-direction: row; }
+& [data-end=guide] > :is(img,svg) { width: 100%; max-height: 54svh; object-fit: contain; }
+${motion(`    & [data-end=guide] > svg { view-timeline: --ts-guide; view-timeline-inset: 0px; }
+    & [data-end=guide] > svg path[data-ts-trace][pathLength="1"] {
+      stroke-dasharray: 1;
+      animation: ts-route cubic-bezier(.36,0,.2,1) both;
+      animation-timeline: --ts-guide;
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes ts-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }`)}`
     ],
     directory:[
       'routes identity credits',
