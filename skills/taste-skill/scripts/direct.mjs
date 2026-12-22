@@ -457,15 +457,15 @@ function exhibition(kind, media, facts) {
 function relevant(row, rows, facts) {
   // A music lesson still needs a way to practise.
   if (row.id === 'audio' && / (lessons?|tutorial|learn to|learn how|unterricht|lernen) /.test(facts)) return false;
+  if (row.id === 'stay' && row.hits.every(h => h === 'hotel') &&
+      / (?:restaurant|cafe|café|bar|dining room|bistro) (?:in|inside|at|im) (?:the |a |dem )?hotel /.test(facts)) return false;
+  if (row.id === 'fit' && row.hits.length === 1 && row.hits[0] === 'pocket' &&
+      / pocket (?:guide|book|map|edition) /.test(facts)) return false;
   if (row.hits.length !== 1) return true;
   const has = id => rows.some(r => r.id === id);
   switch (row.hits[0]) {
     case 'map':
       return !/ map (?:an? |the |each )?(?:issues?|tasks?|fields?|roles?|columns?|values?|tickets?) to /.test(facts);
-    case 'hotel':
-    case 'rooms':
-    case 'zimmer':
-      return row.id !== 'threshold' || !has('stay');
     case 'venue':
       return !has('calendar');
     case 'buildings':
@@ -572,10 +572,20 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   // A notification feed may have no settings.
   const inherits = kind === 'dashboard' && / (defaults?|overrides?|overridden|inherited|inheritance|standardwerte?) /.test(facts);
   const scoped = inherits || (kind === 'dashboard' && / (exceptions?|per project|per channel|ausnahmen?) /.test(facts));
-  // An enquiry draft is not work in progress. Photo credits can name collaborators.
-  const subject = kind === 'portfolio' ?
-    facts.replace(/ by (?:different|other|several) photographers /g, ' photos ')
-      .replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ') : facts;
+  // Match a publication only when the brief still contains a book
+  // after removing the booking action.
+  let subject = facts;
+  if (kind === 'product' || kind === 'portfolio')
+    subject = subject.replace(/ book (?=(?:a|an|your|me|us|now(?! (?:in|on|out|available))|online|(?:(?:the|our|my) )?(?:(?:free|quick|private|short|studio|showroom|online|initial|test) )?(?:appointments?|call|chat|consultation|demo|fitting|ride|session|shoot|slot|table|time|tour|trial|visit|viewing)) )/g, ' ');
+  if (kind === 'product') {
+    subject = subject.replace(/ (?:(?:only|just) )?(?:one|a single|the only) (?:(?:possible|fixed|available) )?finish (?!can |per |at a time |from |of )/g, ' ');
+    if (/\bno (?:other )?(?:options|variants|choices)\b/i.test(brief)) subject = subject.replace(/ finish /g, ' ');
+  }
+  if (kind === 'place' && / (?:hostels?|hotels?|dorms?|guest ?houses?|lodg(?:e|ing)|overnight) /.test(facts))
+    subject = subject.replace(/ (?:shared|self catering|communal) kitchen /g, ' ');
+  if (kind === 'portfolio')
+    subject = subject.replace(/ by (?:different|other|several) photographers /g, ' photos ')
+      .replace(/ draft (?=(?:an? )?(?:(?:project|short|brief|commission) )?(?:enquiry|inquiry|message|email) )/g, ' ');
   // A showroom and commissions point to a maker at work.
   const maker = kind === 'site' && facts.includes(' workshop ') &&
     / (showrooms?|selected work|commissions?|framing|cabinet makers?|restoration) /.test(facts) &&
@@ -591,6 +601,9 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
+    if (row.id === 'menu' && / (?:book|reserve) (?:a |your )?table | tisch reservieren /.test(facts))
+      hits.push('table reservation');
+    if (row.id === 'stay' && hits.includes('hotel') && / rooms? /.test(facts)) hits.push('rooms');
     if (row.id === timing && !hits.length) hits.push(timed);
     if (job && row.id === (kind === 'site' ? 'process-led' : 'repair')) hits.push(job);
     if (job && row.id === 'service' && hits[0] === 'service') hits.shift();
@@ -636,7 +649,11 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     row.hits.some(h => h !== 'settings' && h !== 'einstellungen'));
   const sorted = ranked(options, seed, row => row.id);
   // A phrase like "private room" beats a single generic hit like "room".
-  const score = r => scheduled(r) || r.id === timing ? 4 : r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
+  // Guests can still get a tour. Sleeping takes priority over a generic room view.
+  const room = kind === 'place' && options.some(r => r.id === 'stay');
+  const score = r => scheduled(r) || r.id === timing || r.hits.includes('table reservation') ? 4 :
+    room && r.id === 'threshold' && r.hits.every(h => ['hotel','zimmer','rooms','room'].includes(h)) ? 0.5 :
+    r.hits.length === 1 && r.hits[0].includes(' ') ? 1.5 : Math.min(3, r.hits.length);
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
     sorted.sort((a, b) => score(b) - score(a));
   const allocation = options.find(row => row.id === 'allocation');

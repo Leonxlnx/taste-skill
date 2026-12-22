@@ -208,6 +208,37 @@ assert.equal(direct('portfolio', 'Architects creating buildings and signage').id
 assert.match(angles[0].study, /margin/);
 assert.match(angles[1].study, /center/);
 
+// The booking action can share a page with a real publication. Check
+// alternate ideas as well. A stage can be the subject of design work.
+for (const [kind, brief, media, expected, exclude] of [
+  ['product', 'Walnut chair. Only one possible finish. Book a visit.', 'photo', null, ['publication','finish']],
+  ['product', 'Book a free demo of the camera.', 'photo', 'output', ['publication']],
+  ['portfolio', 'Book a quick call for beauty photography.', 'work', 'contact-sheet', ['sequence']],
+  ['portfolio', 'Set designer for live music, theatre and fashion. Finished sets and sketches.', 'work', 'commission', ['listening']],
+  ['portfolio', 'Bühnenbildnerin für Film und Musik.', 'work', 'commission', ['listening','reel']],
+  ['place', 'A hostel with a shared kitchen, two dorms and a room.', 'photo', 'stay', ['menu']],
+  ['place', 'Jugendherberge in Mainz mit Gemeinschaftsküche und Schlafsaal.', 'photo', 'stay', ['menu']],
+  ['place', 'Restaurant inside Hotel Bell. Show the dinner menu and book a table.', 'photo', 'menu', ['stay']],
+  ['place', 'Hotel with rooms and a shared kitchen. Show the rooms.', 'photo', 'stay', ['menu']],
+  ['place', 'Übernachtung im Hotel am Park. Zimmer und Preise pro Nacht.', 'photo', 'stay', []],
+  ['product', 'Just one finish. Book an in-person showroom visit.', 'photo', null, ['publication','finish']],
+  ['product', 'Walnut desk in a satin finish. No options.', 'photo', null, ['finish']],
+  ['portfolio', 'Book a photo shoot for your family. Portrait photographer.', 'work', 'contact-sheet', ['sequence']],
+  ['portfolio', 'Set and costume designer for music tours and theatre.', 'work', 'commission', ['listening']],
+  ['portfolio', "A director's reel, stage designer and lighting credits.", 'film', 'reel', []],
+  ['product', 'Book of stories. Book a visit.', 'work', 'publication', []],
+  ['portfolio', 'Book designer. Book a consultation.', 'work', 'sequence', []],
+  ['product', 'Oak chair with three finishes. Book a showroom visit.', 'photo', 'finish', ['publication']],
+  ['product', 'Pocket guide. A new book for hikers.', 'work', 'publication', ['fit']],
+  ['place', 'Bakery with a shared kitchen and a bread menu.', 'photo', 'menu', []]
+]) {
+  if (expected) assert.equal(direct(kind, brief, {media}).id, expected, brief);
+  for (let variant=0; variant<9; variant++) {
+    const row=direct(kind, brief, {media,variant});
+    for (const id of exclude) assert(![row.id,row.link?.id].includes(id), brief+' suggested '+id);
+  }
+}
+
 const portfolios = [
   ['Photographer with portraits of architects in their buildings', 'photo', 'contact-sheet'],
   ['Architekturbüro für Musik und Tanz, Film und Theater', undefined, 'built'],

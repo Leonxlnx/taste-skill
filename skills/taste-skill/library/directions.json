@@ -176,7 +176,7 @@
     {
       "id": "commission",
       "cues": ["commissions", "commissioned", "commercial", "campaigns", "identity", "branding", "auftrag", "kunden", "brand identity", "client work", "client projects", "studio work", "visual identity", "packaging", "verpackungen"],
-      "makers": ["art director", "graphic designer", "graphic designers", "packaging designer", "packaging design", "design packaging", "designs packaging", "verpackungsdesign", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
+      "makers": ["art director", "set designer", "set design", "scenic designer", "stage designer", "stage design", "set and costume designer", "production designer", "bühnenbild", "bühnenbildner", "bühnenbildnerin", "graphic designer", "graphic designers", "packaging designer", "packaging design", "design packaging", "designs packaging", "verpackungsdesign", "exhibition design", "art direction", "brand designer", "visual identity designer", "grafikdesigner", "grafikdesignerin", "grafikdesign", "kommunikationsdesign"],
       "join": "Follow a detail into use.",
       "idea": "Trace one choice from brief to final use.",
       "test": "Name roles. Can a client request similar work?"
@@ -242,7 +242,7 @@
     {
       "id": "reel",
       "cues": ["reel", "film", "animation", "motion", "moving image", "shorts", "video", "films", "directing", "short film", "short films", "documentary film", "documentary films"],
-      "makers": ["film director", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
+      "makers": ["film director", "director s reel", "filmmaker", "filmmakers", "animator", "showreel", "cinematography", "regie", "music videos", "film production", "film editor", "motion designer"],
       "join": "Match the last cut.",
       "idea": "Open on the best frame. Allow pause, seek and credits.",
       "test": "Check stills and skips. Sound on request."
@@ -438,7 +438,7 @@
     },
     {
       "id": "stay",
-      "cues": ["stay", "accommodation", "lodge", "guesthouse", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night", "guest house", "guest houses", "guesthouses", "cabins", "bed and breakfast", "gästehaus", "gästehäuser", "ferienhaus", "unterkunft", "übernachten", "übernachtungen", "pro nacht"],
+      "cues": ["stay", "accommodation", "lodge", "guesthouse", "hostel", "hostels", "jugendherberge", "hotel", "cabin", "sleep", "overnight", "ferienwohnung", "übernachtung", "pension", "room rate", "double room", "family room", "lodging", "nights", "sleeps", "per night", "guest house", "guest houses", "guesthouses", "cabins", "bed and breakfast", "gästehaus", "gästehäuser", "ferienhaus", "unterkunft", "übernachten", "übernachtungen", "pro nacht"],
       "join": "Retain the room selection.",
       "idea": "Match room angles. Show what changes for guests.",
       "test": "Group guests, room and rate basis. Never invent rates, dates or bookings."
