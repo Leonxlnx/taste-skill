@@ -114,12 +114,54 @@ async function settle(tab,value=0){
   },value);
 }
 
+async function drag(tab){
+  const {x,y,w,top}=await tab.evaluate(()=>{
+    const r=document.querySelector('.ta-bound').getBoundingClientRect();
+    return {x:r.x+r.width*.88,y:r.y+r.height*.46,w:r.width,top:scrollY};
+  });
+  const point=(type,dx=0,dy=0)=>tab.call('Input.dispatchMouseEvent',{
+    type:'mouse'+type,x:x-dx*w,y:y+dy,button:'left',buttons:type==='Released'?0:1,
+    clickCount:type==='Moved'?0:1
+  });
+  await tab.call('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});
+  await point('Pressed');
+  await point('Moved',.01,42);
+  await point('Released',.01,42);
+  const rest=await settle(tab,null);
+  assert.equal(await tab.evaluate(()=>scrollY),top,'vertical movement must not turn a page');
+  await point('Pressed');
+  await point('Moved',.26);
+  const lift=await settle(tab,null);
+  await point('Moved',.53);
+  const pull=await settle(tab,null);
+  assert.notDeepEqual(lift.pixels,rest.pixels,'lift the edge under the pointer');
+  assert.notDeepEqual(pull.pixels,lift.pixels,'follow the pointer across the seam');
+  assert.equal(await tab.evaluate(()=>scrollY),top,'do not scroll while held');
+  await point('Released',.53);
+  assert(await tab.evaluate(async()=>{
+    for(let i=0;i<120;i++){
+      await new Promise(r=>requestAnimationFrame(r));
+      if(document.querySelector('.ta-bound button')?.getAttribute('aria-disabled')==='false')return true;
+    }
+  }),'release completes the page turn');
+  await tab.evaluate(()=>scrollBy({top:0,behavior:'instant'}));
+}
+
 async function check(browser,width){
   const tab=await display(browser,sample({twin:true}),width);
   const a=await settle(tab,0);
   assert(a.active&&a.mounted&&a.width===a.max&&a.heads===3,JSON.stringify(a));
   assert.deepEqual(a.disabled,['true','false']);
   assert.deepEqual(a.labels,['Zurück','Weiter · Take the ferry back']);
+  if(width<=800){
+    const {gap,next}=await tab.evaluate(()=>{
+      const rect=e=>e.getBoundingClientRect();
+      const c=rect(document.querySelector('.ta-bound canvas'));
+      const [a,b]=document.querySelectorAll('.tc-copy h2');
+      return {gap:rect(a).top-(c.y+c.height*.86),next:rect(b).top};
+    });
+    assert(gap>=16&&gap<130&&next>800,JSON.stringify({gap,next}));
+  }
   const middle=await settle(tab,.45);
   const b=await settle(tab,1);
   const end=await settle(tab,2);
@@ -151,6 +193,7 @@ async function check(browser,width){
     await tab.call('Emulation.setEmulatedMedia',{features:[]});
     assert.deepEqual((await settle(tab,0)).pixels,a.pixels);
   }
+  await drag(tab);
   await tab.call('Emulation.setDeviceMetricsOverride',{...dimensions(width),height:480});
   assert(!(await settle(tab,1)).active);
   await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width>800?320:1300));
@@ -176,8 +219,11 @@ if(!process.argv.includes('--no-browser')){
     const long=await display(browser,sample({long:true}),320);
     const data=await settle(long,0);
     assert(data.height>2400&&data.width===320&&data.heads===3,JSON.stringify(data));
+    await long.evaluate(()=>document.documentElement.style.fontSize='28px');
+    const large=await settle(long,1);
+    assert(large.width===320&&large.heads===3&&large.height>data.height);
     await long.close();
     await download(browser,'album');
   }finally{await browser.close()}
 }
-console.log('ok - photo albums, original pages, page turns, controls, motion preferences and export');
+console.log('ok - photo albums, original pages, page turns, grabbing and releasing, controls, motion preferences and export');

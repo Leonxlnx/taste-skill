@@ -1,13 +1,13 @@
 // A photo story. Only the faces of the sheets are drawn.
 import './help.mjs';
 
-export const albumCue='Turn a spread. Use one landscape or two portraits per step. Keep faces clear of the seam.';
+export const albumCue='Turn a spread by scrolling or pulling its edge. Use one landscape or two portraits per step. Keep faces clear of the seam.';
 export const albumMatch=summary=>/\b(?:photo[ -]?(?:book|album)|picture book|printed (?:zine|publication)|look[ -]?book|scrapbook|travel journal|artist(?:['’]s)? book|fotoalbum|fotobuch|bilderbuch|bildband|reisealbum|reisetagebuch|druckausgabe)s?\b/i.test(summary);
 
 export const albumStyle=`& {
   --ta-h: max(16rem, calc(100svh - var(--tc-top,0px)));
   --ta-pad: clamp(1.25rem, 5vw, 8rem);
-  --ta-show: min(var(--ta-h) * .46, 84vw);
+  --ta-show: min(var(--ta-h) * 0.54, 84vw);
   --ta-gap: calc(var(--ta-h) * .68);
   --ta-air: calc((var(--ta-h) - var(--ta-gap)) / 2);
   position: relative; isolation: isolate;
@@ -59,16 +59,20 @@ export const albumStyle=`& {
 @media (max-width: 800px) {
   & > section { display:block; padding-block: 1.25rem; }
   & .tc-art { padding-right: var(--ta-pad); }
-  &[data-ta-run] { grid-template-columns: 100%; --ta-gap: calc((var(--ta-h) - var(--ta-show)) * .84); --ta-air: calc((var(--ta-h) - var(--ta-gap) - var(--ta-show)) / 2); }
+  &[data-ta-run] {
+    grid-template-columns: 100%; row-gap: var(--ta-air);
+    --ta-gap: min(calc((var(--ta-h) - var(--ta-show)) * .84), max(10rem, var(--ta-h) * 0.2));
+    --ta-air: calc((var(--ta-h) - var(--ta-gap) - var(--ta-show)) / 2);
+  }
   &[data-ta-run] > section:first-of-type .tc-copy { margin-top: calc(var(--ta-air) + var(--ta-show)); }
   &[data-ta-run] .tc-copy {
     grid-column: 1; min-height: var(--ta-gap); clip-path: inset(var(--ta-hide,0px) 0 0);
     mask-image: linear-gradient(transparent var(--ta-hide,0px), black calc(var(--ta-hide,0px) + 1.4rem)); padding: 1.5rem var(--ta-pad);
     scroll-margin-top: calc(var(--tc-top, 0px) + var(--ta-show) + var(--ta-air));
   }
-  &[data-ta-run] .tc-copy :is(a,button) { scroll-margin-top: calc(var(--ta-show) + var(--tc-top,0px) + 1rem); }
-  & .ta-desk { height: var(--ta-show); padding: 0 2vw; }
-  & .ta-bound { width: min(100%, var(--ta-show) * 1.18); }
+  &[data-ta-run] .tc-copy :is(a,button) { scroll-margin-top: calc(var(--ta-show) + var(--tc-top,0px) + var(--ta-air) + 1rem); }
+  & .ta-desk { height: var(--ta-show); transform: translateY(var(--ta-air)); padding: 0 2vw; }
+  & .ta-bound { width: min(100%, var(--ta-show) * 1.22); }
 }
 `.replaceAll('&','[data-taste-chapter="album"]');
 
@@ -164,11 +168,9 @@ function volume(canvas){
       }
     }
   }
-  function turn(a,b,t){
+  function project(t,n,path){
     const curl=Math.sin(pi*t),angle=pi*t;
-    const n=max(44,Math.ceil(w/2.5));
     let x=0,z=0;
-    const path=[[mid,top]];
     // Constant length along the page. Rotate the tangent, then project.
     for(let i=0;i<n;i++){
       const u=(i+.5)/n;
@@ -176,8 +178,30 @@ function volume(canvas){
       x+=Math.cos(phi)/n;
       z+=Math.sin(phi)/n;
       const p=1/(1-z*.235);
-      path.push([mid+w*x*p,top+(1-p)*h*.5,phi]);
+      path?.push([mid+w*x*p,top+(1-p)*h*.5,phi]);
     }
+    return x/(1-z*.235);
+  }
+  // Sample the projected edge once. At the ends the tip rises towards
+  // the viewer first. Leave a small ramp there so the inverse is unique.
+  let edgeAt;
+  function pull(at,travel){
+    const n=48;
+    edgeAt??=Array.from({length:n+1},(_,i)=>{
+      const t=i/n;
+      return cut((1-project(t,20))/2,.07*t,1-.07*(1-t));
+    });
+    const page=Math.floor(at),u=(at-page)*n,j=Math.floor(u);
+    const x=page+edgeAt[j]+(u-j)*(edgeAt[j+1]-edgeAt[j])+travel/.942;
+    const k=Math.floor(x),offset=x-k;
+    let i=1;
+    while(i<n&&edgeAt[i]<offset)i++;
+    return k+(i-1+(offset-edgeAt[i-1])/(edgeAt[i]-edgeAt[i-1]))/n;
+  }
+  function turn(a,b,t){
+    const curl=Math.sin(pi*t),n=max(44,Math.ceil(w/2.5));
+    const path=[[mid,top]];
+    project(t,n,path);
     const edge=path[n][0];
     const shade=w*(.028+curl*.55);
     const shadow=Math.min(.48,curl*1.3);
@@ -234,7 +258,7 @@ function volume(canvas){
       turn(a,b,t);
     }
   }
-  return {resize,paint,release(){images.clear();last=null;w=0;canvas.width=1;canvas.height=1}};
+  return {resize,paint,pull,release(){images.clear();last=null;w=0;canvas.width=1;canvas.height=1}};
 }
 
 
@@ -267,12 +291,17 @@ function bind(){
     const events=new AbortController(),opts={passive:true,signal:events.signal};
     let frame=0,near=false,live=false,offsets=[],active=-1;
     let hint=0,curl=0,began=0,start=null,swiped=false,disposed=false;
+    let position=0,shown=0,carry,last=0;
+    const clamp=n=>Math.min(arts.length-1,Math.max(0,n));
     const flip=step=>{
       const to=active+step;
       if(!live||to<0||to>=arts.length)return;
-      hint=0;curl=0;
-      const delta=offsets[to];
-      window.scrollBy({top:delta,behavior:query.matches?'instant':'smooth'});
+      // Keep any lifted edge. Hand it to the native scroll at the
+      // current angle instead of dropping the leaf to the table.
+      hint=0;
+      carry={to,from:position,rise:shown-position,since:performance.now()};
+      window.scrollBy({top:offsets[to],behavior:query.matches?'instant':'smooth'});
+      request();
     };
     const labels=words.map(w=>w.querySelector('h2')?.textContent?.trim().slice(0,90));
     const controls=[-1,1].map(step=>{
@@ -282,10 +311,10 @@ function bind(){
       const nudge=()=>{
         if(btn.getAttribute('aria-disabled')==='true'||active<0)return;
         hint=step;
-        began=performance.now();
+        last=began=performance.now();
         request();
       };
-      const rest=()=>{hint=0;request()};
+      const rest=()=>{hint=0;last=performance.now();request()};
       btn.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')nudge()},opts);
       btn.addEventListener('pointerleave',rest,opts);
       btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))nudge()},opts);
@@ -294,22 +323,44 @@ function bind(){
       return btn;
     });
     page.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0)return;
+      if(!live||!e.isPrimary||e.button!==0)return;
       swiped=false;
-      start=[e.clientX,e.clientY,e.pointerId];
+      start={x:e.clientX,y:e.clientY,id:e.pointerId};
       e.target.setPointerCapture?.(e.pointerId);
     },opts);
-    page.addEventListener('pointercancel',()=>{start=null},opts);
-    page.addEventListener('pointerup',e=>{
-      if(!start||start[2]!==e.pointerId)return;
-      const x=e.clientX-start[0],y=e.clientY-start[1];
-      swiped=Math.abs(x)>Math.max(28,Math.abs(y)*1.3);
-      if(swiped)flip(x>0?-1:1);
-      start=null;
+    page.addEventListener('pointermove',e=>{
+      if(!start||e.pointerId!==start.id)return;
+      const x=start.x-e.clientX,y=start.y-e.clientY;
+      if(!swiped&&Math.max(Math.abs(x),Math.abs(y))<6)return;
+      swiped=true;
+      if(Math.abs(y)>Math.abs(x)&&start.at==null){start=null;return}
+      if(start.at==null){
+        start.base=active;start.from=shown;
+        if(carry){
+          start.resume=carry.to;
+          window.scrollBy({top:0,behavior:'instant'});
+        }
+      }
+      // A fingertip traces the projected edge of a constant-length sheet.
+      const at=painter.pull(start.from,x/page.clientWidth);
+      start.at=clamp(Math.max(start.base-.88,Math.min(start.base+.88,at)));
+      hint=0;carry=null;request();
     },opts);
+    const release=e=>{
+      if(!start||e.pointerId!==start.id)return;
+      const x=start.x-e.clientX,y=start.y-e.clientY;
+      if(e.type==='pointerup'&&Math.abs(x)>Math.max(28,Math.abs(y)*1.3)){
+        const dest=(start.base??active)+Math.sign(x);
+        swiped=true;
+        if(start.resume!=null&&clamp(dest)!==dest)flip(0);
+        else flip(dest-active);
+      }else if(start.resume!=null&&e.type==='pointerup')flip(start.resume-active);
+      start=null;last=performance.now();request();
+    };
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])page.addEventListener(ev,release,opts);
     function select(at){
       if(at===active)return;
-      active=at;hint=0;curl=0;
+      active=at;hint=0;
       controls.forEach((btn,i)=>{
         const to=active+(i?1:-1);
         const off=to<0||to>=arts.length;
@@ -328,6 +379,7 @@ function bind(){
       }
       desk.remove();
       painter.release();live=false;active=-1;hint=0;curl=0;
+      start=carry=null;shown=position=last=0;swiped=false;
     };
     function tick(now){
       frame=0;
@@ -353,13 +405,26 @@ function bind(){
       const x=Math.min(1,Math.max(0,(-at[i]/Math.max(1,at[i+1]-at[i])-.15)/.70));
       const ready=x*x*(3-2*x);
       select(i+Math.round(ready));
+      position=i+ready;
+      const dt=Math.max(0,Math.min(50,now-last));last=now;
       const goal=hint&&now-began<1050&&(ready===0||ready===1)?hint*.119:0;
-      curl+=(goal-curl)*.23;
-      if(Math.abs(curl-goal)<.0008)curl=goal;
-      if(curl!==0||goal!==0)request();
+      if(carry){
+        const {from,to,rise,since}=carry;
+        const t=(position-from)/(to-from);
+        if(t>=0&&t<1&&now-since<850)curl=rise*(1-t);
+        else carry=null;
+        if(t>=1||t<0&&Math.abs(position-from)>.4)curl=0;
+      }
+      if(start?.at!=null)curl=start.at-position;
+      else if(!carry){
+        curl+=(goal-curl)*(1-Math.exp(-dt/57));
+        if(Math.abs(curl-goal)<.0008)curl=goal;
+      }
+      shown=clamp(position+curl);
+      if(start?.at==null&&(carry||curl||goal))request();
       try{
         painter.resize(c.clientWidth*Math.min(2,devicePixelRatio||1));
-        painter.paint(arts,Math.min(arts.length-1,Math.max(0,i+ready+curl)));
+        painter.paint(arts,shown);
       }catch{reset();return}
       if(phone.matches){
         for(const [j,w] of words.entries()){
