@@ -147,6 +147,56 @@ async function drag(tab){
   await tab.evaluate(()=>scrollBy({top:0,behavior:'instant'}));
 }
 
+// On a small screen the binding and the selected caption travel together.
+async function captions(browser){
+  const tab=await display(browser,sample(),390);
+  await tab.evaluate(()=>{
+    for(const [i,w] of [...document.querySelectorAll('.tc-copy')].entries()){
+      w.querySelector('h2').textContent=['The beach','The ferry','The pier'][i];
+      w.querySelector('p').textContent='The first view from the water.';
+    }
+  });
+  for(const t of [0,.45,.6,1.3,1.9,1,.46]){
+    const data=await settle(tab,t);
+    assert(data.active);
+    const result=await tab.evaluate(()=>{
+      const index=[],rect=e=>e.getBoundingClientRect();
+      let top=0,bottom=0;
+      for(const [i,w] of [...document.querySelectorAll('.tc-copy')].entries()){
+        if(getComputedStyle(w).clipPath!=='none')continue;
+        index.push(i);
+        top=rect(w.querySelector('h2')).top-rect(document.querySelector('.ta-desk')).bottom;
+        bottom=innerHeight-rect(w.querySelector('p')).bottom;
+      }
+      return {index,top,bottom};
+    });
+    assert.deepEqual(result.index,[Math.round(t)],'caption at '+t);
+    assert(result.top>=7&&result.bottom>0,JSON.stringify(result));
+  }
+  await tab.evaluate(()=>{
+    const a=document.createElement('a');
+    a.href='#pier';a.textContent='See the pier';
+    document.querySelectorAll('.tc-copy p')[1].append(' ',a);
+  });
+  // Focus the link at rest, below the fold and after it has moved behind
+  // the binding. A fractional inset on the row may still expose the link.
+  for(const stop of [1,.28,1.83]){
+    await settle(tab,stop);
+    const link=await tab.evaluate(async()=>{
+      const a=document.querySelector('.tc-copy a');a.focus();
+      for(let i=0;i<6;i++)await new Promise(r=>requestAnimationFrame(r));
+      const row=a.closest('.tc-copy'),edge=document.querySelector('.ta-desk').getBoundingClientRect().bottom;
+      const visible=document.activeElement===a && row.style.getPropertyValue('--ta-note')==='0px' &&
+        Array.from(a.getClientRects()).every(r=>r.top>edge&&r.bottom<=innerHeight&&
+          document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===a);
+      a.blur();
+      return visible;
+    });
+    assert(link,'reachable link in the normal reading flow at '+stop);
+  }
+  await tab.close();
+}
+
 async function check(browser,width){
   const tab=await display(browser,sample({twin:true}),width);
   const a=await settle(tab,0);
@@ -210,6 +260,7 @@ if(!process.argv.includes('--no-browser')){
   try{
     await browser.ready;
     for(const width of [1440,390,320])await check(browser,width);
+    await captions(browser);
     for(const opts of [{broken:true},{static:true},{extra:'Keep this text'},{extra:'<button>Choose</button>'}]){
       const tab=await display(browser,sample(opts),320);
       const data=await settle(tab,.3);
@@ -226,4 +277,4 @@ if(!process.argv.includes('--no-browser')){
     await download(browser,'album');
   }finally{await browser.close()}
 }
-console.log('ok - photo albums, original pages, page turns, grabbing and releasing, controls, motion preferences and export');
+console.log('ok - photo albums, whole captions, grabbing and releasing, controls, motion preferences and export');

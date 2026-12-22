@@ -23,6 +23,7 @@ export const groups=[
   ['score','read player'],
   ['paint','engine roles css source'],
   ['style','random type'],
+  ['style','folders export'],
   ['frame','desk engine'],
   ['story','sequence shift'],
   ['look','report task'],

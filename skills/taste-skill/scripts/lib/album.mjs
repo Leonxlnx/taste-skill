@@ -66,13 +66,14 @@ export const albumStyle=`& {
   }
   &[data-ta-run] > section:first-of-type .tc-copy { margin-top: calc(var(--ta-air) + var(--ta-show)); }
   &[data-ta-run] .tc-copy {
-    grid-column: 1; min-height: var(--ta-gap); clip-path: inset(var(--ta-hide,0px) 0 0);
-    mask-image: linear-gradient(transparent var(--ta-hide,0px), black calc(var(--ta-hide,0px) + 1.4rem)); padding: 1.5rem var(--ta-pad);
+    grid-column: 1; min-height: var(--ta-gap); clip-path: var(--ta-hide);
+    padding: 1.5rem var(--ta-pad);
     scroll-margin-top: calc(var(--tc-top, 0px) + var(--ta-show) + var(--ta-air));
   }
+  &[data-ta-run] .tc-copy > * { translate: 0 var(--ta-note, 0px); }
   &[data-ta-run] .tc-copy :is(a,button) { scroll-margin-top: calc(var(--ta-show) + var(--tc-top,0px) + var(--ta-air) + 1rem); }
   & .ta-desk { height: var(--ta-show); transform: translateY(var(--ta-air)); padding: 0 2vw; }
-  & .ta-bound { width: min(100%, var(--ta-show) * 1.22); }
+  & .ta-bound { translate: 0 var(--ta-note,0px); width: min(100%, var(--ta-show) * 1.22); }
 }
 `.replaceAll('&','[data-taste-chapter="album"]');
 
@@ -375,7 +376,7 @@ function bind(){
       root.style.removeProperty('--ta-n');
       for(const row of words){
         row.style.removeProperty('--ta-i');
-        row.style.removeProperty('--ta-hide');
+        for(const k of ['hide','note'])row.style.removeProperty('--ta-'+k);
       }
       desk.remove();
       painter.release();live=false;active=-1;hint=0;curl=0;
@@ -427,9 +428,17 @@ function bind(){
         painter.paint(arts,shown);
       }catch{reset();return}
       if(phone.matches){
+        // Keep short captions whole. Let longer copy and links scroll.
+        const pair=CSS.supports('translate:0 1px')&&words.every(w=>!w.querySelector(':not(h2,p),[tabindex],[contenteditable]')&&
+          [...w.childNodes].every(n=>n.nodeType!==3||!n.textContent.trim()))&&
+          bounds.every(r=>r.height<(innerHeight-fixed-box.height)*.6);
+        const y=Math.min(box.bottom,bounds.at(-1).top);
+        page.style.setProperty('--ta-note',(pair?y-box.bottom:0)+'px');
         for(const [j,w] of words.entries()){
-          const t=Math.max(0,box.bottom-bounds[j].top);
-          w.style.setProperty('--ta-hide',t+'px');
+          const t=pair?(j===Math.round(shown)?0:innerHeight):Math.max(0,box.bottom-bounds[j].top);
+          const offset=pair&&!t?y-bounds[j].top+14*(j-shown):0;
+          w.style.setProperty('--ta-note',offset+'px');
+          w.style.setProperty('--ta-hide',t?'inset('+t+'px 0 0)':'none');
         }
       }
     }
