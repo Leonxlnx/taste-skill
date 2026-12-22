@@ -103,10 +103,14 @@ export function pageFiles(book,patterns,joined) {
   const intro=kind==='dashboard'?
     'Keep controls and focus in place.':
     'Private. Set leads under titles. Group terms with choices.';
+  const group=steps.filter(s=>s.linked);
+  const paired=(!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1;
   const words=[intro,'',book.turn,
+    book.still?'Keep the page still. Skip the transition files.':
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. In carry-template.html mark text and actions with data-carry-keep. Keep a still.':
     book.ink?'Animate the drawing.':
+    paired&&steps[book.target]?.linked?'Use chapter.html here. Keep transition.html as an alternative.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   if(book.views)words.push(book.views+' views including the opening. Reuse a detail or show results.','');
   if(joined){
@@ -115,8 +119,7 @@ export function pageFiles(book,patterns,joined) {
     if(joined.light>0)words.push('Light on '+(joined.light===joined.to?'piece-'+(joined.light+1):
       'pieces '+(joined.light+1)+' and '+(joined.to+1))+'. '+book.light.split(' Use surface-')[0]+' Check contrast.','');
   }else if(book.light)words.push(book.light,'');
-  const group=steps.filter(s=>s.linked);
-  if((!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1){
+  if(paired){
     const count=steps.length-group.length+1;
     if(!book.custom&&count<8)words.push(count+' sections with this sequence. Honor shorter briefs. For eight, answer open questions or separate these views. Skip filler.','');
     words.push('Join '+group.map(s=>s.label).join(' + ')+' on one surface. '+book.thread,

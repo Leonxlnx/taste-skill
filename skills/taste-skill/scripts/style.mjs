@@ -11,7 +11,7 @@
   With --from auto or --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --views N pictures including lead
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|field|passage|planes|register|frieze|cutaway|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|dial|field|passage|planes|register|frieze|cutaway|off
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   --gsap uses existing globals
   --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story.
   --type Latin fonts unless --media type (supplied)

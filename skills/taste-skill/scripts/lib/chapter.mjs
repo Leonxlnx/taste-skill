@@ -7,6 +7,7 @@ import { passageMatch, passageCue, passageScript, passageStyle } from './passage
 import { fieldMatch, fieldCue, fieldScript, fieldStyle } from './field.mjs';
 import { arcMatch, arcCue, arcScript, arcStyle } from './arc.mjs';
 import { intertitleMatch, intertitleCue, intertitleScript, intertitleStyle } from './intertitle.mjs';
+import { dialCue, dialPair, dialFiles } from './dial.mjs';
 import { drawerMatch, drawerCue, drawerFiles } from './drawer.mjs';
 import { albumMatch, albumCue, albumScript, albumStyle } from './album.mjs';
 import { illustrated, inkPair, drawingFiles } from './illustrated.mjs';
@@ -19,6 +20,7 @@ const modes={
   field:fieldCue,
   arc:arcCue,
   intertitle:intertitleCue,
+  dial:dialCue,
   drawer:drawerCue,
   album:albumCue,
   transfer:'Mark the same short value with data-tc-key in the source and result. Show what it means in each.',
@@ -67,7 +69,7 @@ function pair(book,options){
   if(!requested&&options.left<2)return;
   // Keep the first camera and all eight sections when a second camera
   // would turn two independent stops into one. Explicit pairs still win.
-  if(!chapter&&book.scene&&options.autoScene&&options.summary&&steps.length<=8)return;
+  if(!requested&&book.scene&&(options.autoScene||options.scene==='auto')&&options.summary&&steps.length<=8)return;
   const scene=book.scene?book.target:-1;
   const runs=[];
   for(let i=1;i<steps.length-2;i++){
@@ -85,6 +87,15 @@ function pair(book,options){
   if(!run){
     if(requested)throw Error('Keep two adjacent sections free of forms, tables and a separate scene.');
     return;
+  }
+  if(!requested||chapter==='dial'){
+    const turn=dialPair(book,options,runs,requested);
+    if(turn&&(requested||!options.drawn?.has('dial')&&hash('dial/'+seed)%4===0)){
+      options.drawn?.add('dial');
+      for(const s of turn.group)s.linked=true;
+      return {chapter:'dial',thread:dialCue};
+    }
+    if(requested)throw Error('Keep two times together outside a separate scene.');
   }
   const drawing=inkPair(book,options,runs);
   if(drawing!==null)return drawing;
@@ -148,9 +159,10 @@ function preview(mode,sample,content){
       '<body><main><p>'+sample.intro+'</p>\n'+content+'<p>'+sample.close+'</p></main></body></html>\n';
 }
 
-export function chapterFiles(mode){
+export function chapterFiles(mode,kind){
   if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
   if(Object.hasOwn(illustrated,mode))return drawingFiles(mode,preview);
+  if(mode==='dial')return dialFiles(preview,kind==='software');
   if(mode==='planes')return planesFiles();
   if(mode==='drawer')return drawerFiles();
   if(mode==='transfer')return transferFiles();

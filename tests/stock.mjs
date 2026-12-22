@@ -44,6 +44,7 @@ for(const [kind,id,subject,media] of [
       const scene=chooseScene(kind,options)({task:a.task,id,seed});
       const b=plan(kind,id,{...options,scene,autoScene:true});
       assert.deepEqual(a,b);
+      assert.deepEqual(plan(kind,id,{...options,chapter:'auto'}),a);
       const used=shots(b);
       assert(used<=views,[id,views,seed,b.scene,b.chapter,used].join('/'));
       if(views>=5)assert(used<=views-(index.get(id).multiple?2:1));

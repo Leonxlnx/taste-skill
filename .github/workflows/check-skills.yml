@@ -75,6 +75,7 @@ jobs:
           node tests/drawer.mjs --no-browser
           node tests/arc.mjs --no-browser
           node tests/intertitle.mjs --no-browser
+          node tests/dial.mjs --no-browser
           node tests/field.mjs --no-browser
           node tests/lathe.mjs --no-browser
           node tests/passage.mjs --no-browser

@@ -619,7 +619,7 @@ book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path
 ${book.surface?'<a href="surface.html" style="color:var(--active)">Preview the light</a> ':''}
 ${book.chapter?'<a href="chapter.html" style="color:var(--active)">Preview the '+book.chapter+' chapter</a>':''}
 <p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
-<p>Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.</p>
+<p>${book.still?'Keep the page still. Skip the transition files.':`Use one effect per step. On a linked pair the transition is an alternative. Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.`}</p>
 <label class="check"><input id="gsap" type="checkbox"> Use GSAP${desk?'':' and ScrollTrigger'} when available</label>
 <p>Works without a library.</p>
 </details>

@@ -82,6 +82,7 @@ try {
     ['scripts/lib/question.mjs', 1770],
     ['scripts/lib/purpose.mjs', 2680],
     ['scripts/lib/intertitle.mjs', 4790],
+    ['scripts/lib/dial.mjs', 5900],
     ['scripts/intervals.mjs', 3650],
     ['scripts/mount.mjs', 2150],
     ['scripts/skyline.mjs', 3060],

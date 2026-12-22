@@ -6,7 +6,7 @@
   --notes file.txt 1–18 UTF-8 lines, name | evidence, opening first.
     Keep index.html and sequence.txt private.
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   See surface.html.
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|field|passage|planes|register|frieze|cutaway|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|dial|field|passage|planes|register|frieze|cutaway|off
   --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
     2–12 stills for cut, 3–12 for wall.
   --carry  See carry.html. Fill carry-template.html.
@@ -83,6 +83,12 @@ export function plan(kind,id,options={}) {
       (parts[i]&&parts[i].part!=='finish'?parts[i].part:filler);
     return {part,label,proof};
   }):parts;
+  // Topic matching drops exclusions. Keep a request for a still page
+  // before that pass, without mistaking "no motion blur" for a ban.
+  const still=kind!=='dashboard'&&!options.move&&!options.carry&&
+    [options.chapter,options.autoScene?null:options.scene,options.surface].every(v=>!v||v==='off'||v==='auto')&&
+    /\b(?:(?:no|without|avoid|do not use|skip) (?:any )?(?:motion|animations?|transitions?)|(?:keine?|ohne) (?:bewegung|animation(?:en)?|übergänge))(?:[ .,]*$|[.,!;\n]| (?:at all|please|on (?:this|the) (?:page|site)|bitte)\b)/i.test(options.summary);
+  if(still)options={...options,scene:'off',chapter:'off',carry:false,artSet:true,surface:'off'};
   const summary=intent(options.summary??'');
   const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task);
   const steps=composition(path?.steps??draft,id,seed);
@@ -93,8 +99,9 @@ export function plan(kind,id,options={}) {
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
+  if(still)book.still=true;
   Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
-  if(book.ink&&options.carry===undefined)book.carry=false;
+  if((book.ink||steps[book.target]?.linked)&&options.carry===undefined)book.carry=false;
   Object.assign(book,artBrief(book,path?.key,options));
   const ending=selectEnding(book,{...options,summary});
   if(ending)book.ending=ending;
@@ -106,9 +113,9 @@ export function buildStory(kind,id,options={}) {
   book.ground=ground(options,kind);
   const shift=motionFiles(book,drivers);
   const pool=book.sceneViews??options.views??options.pool;
-  const detail=detailFiles(kind,options);
+  const detail=!book.still&&detailFiles(kind,options);
   const layout={...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
-    ...(book.chapter&&chapterFiles(book.chapter)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
+    ...(book.chapter&&chapterFiles(book.chapter,kind)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const body=assemble(book,patterns,layout);
   Object.assign(layout,body.updated);
   const data={
@@ -135,10 +142,10 @@ export function buildStory(kind,id,options={}) {
     cue:kind==='dashboard'?'Test the states.':
       'Adapt body.html and body.css once. '+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
-      (book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
+      (book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
-      book.ink?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
+      book.ink||book.steps[book.target]?.linked?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
       (layout['print.js']?' Try your own lineup in print.html.':
         book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')+
       (detail?' For linked photos see via.js.':'')

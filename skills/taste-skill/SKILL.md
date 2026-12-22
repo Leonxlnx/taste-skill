@@ -46,7 +46,9 @@ Read `sequence.txt` through the footer. Adapt `body.html` and `body.css`. Link l
 
 Base art on a real action or constraint. Avoid name puns unless asked. Cut empty slots and samples. When a picture returns, show something new in it. Use a closer view, an alternative or a consequence.
 
-Carry a subject across screens. Match edges and light. Animate a choice. Keep it through the footer. Swap only after decode. Try A, B, A before B loads. Ignore late results. Keep image, label and saved choice in sync on failure too. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
+Play `chapter.html` and `scene.html` when present. Adapt the best fit. On an expressive page, let a change fill the screen. Keep a landmark in view. Hold the result. Echo a smaller part on the final action. On a practical page, show what a choice changes.
+
+Keep choices through the footer. Swap only after decode. Try A, B, A before B loads. Ignore late results. Keep image, label and saved choice in sync on failure too. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
 Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 

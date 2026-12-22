@@ -86,6 +86,7 @@ for (const file of [
   'scripts/lib/field.mjs',
   'scripts/lib/arc.mjs',
   'scripts/lib/intertitle.mjs',
+  'scripts/lib/dial.mjs',
   'scripts/lib/drawer.mjs',
   'scripts/lib/album.mjs', 'scripts/lib/assembly.mjs', 'scripts/lib/transfer.mjs', 'scripts/lib/style-offer.mjs',
   'scripts/relief.mjs', 'scripts/lib/relief-view.mjs',

@@ -60,6 +60,10 @@ function check(book){
     assert.equal((html.match(/class="tc-art"/g)||[]).length,n);
     assert(!text.includes('Replace their grids'));
     assert(text.includes('chapter.js'));
+    if(book.steps[book.target]?.linked&&!book.scene&&!book.ink&&!book.carry){
+      assert(text.includes('transition.html as an alternative.'));
+      assert(!text.includes('Try the '+book.move+' in'));
+    }
     for(const [i,s] of book.steps.entries())if(s.linked)assert(!css.includes('.piece-'+(i+1)+' '));
   }
   for(const type of ['chapter','surface','scene']){
@@ -79,6 +83,30 @@ for(const [kind,id,summary] of pages){
 }
 for(const scene of ['pairing','halftone','cut','wall','loupe','panes','expand','arch','mapfold','curtain','ripple','fold'])
   check(plan('portfolio','horizon',{seed:98,scene,surface:'pool'}));
+// Respect exclusions before extracting a subject. The editor may still
+// include the optional transition tool.
+for(const clause of ['No motion.','without animations','Bitte ohne Bewegung.','Keine Animationen','No transitions on this page.']){
+  const book=plan('portfolio','horizon',{summary:'Photographer. '+clause,media:'work',views:6,seed:27,autoScene:true,scene:'cut'});
+  assert(book.still&&!book.scene&&!book.carry&&!book.chapter&&!book.surface,clause);
+  const {text,html}=assemble(book,patterns,library(book));
+  assert(text.includes('Skip the transition files.'));
+  assert.doesNotMatch(html,/chapter\.js|scene\.css|data-taste/);
+}
+for(const clause of ['No motion blur','No animation portfolio is required','without motion sickness']){
+  const book=plan('portfolio','horizon',{summary:'A photographer. '+clause,media:'work',views:8,seed:7});
+  assert(!book.still,clause);
+}
+
+// One authored stage per change. Keep the transition as an option in the editor.
+let alternatives=0;
+for(let seed=0;seed<64;seed++){
+  const book=plan('software','instrument',{summary:'cron jobs missed alerts',media:'ui',seed});
+  if(!book.steps[book.target]?.linked)continue;
+  assert(!book.carry);
+  assert(pageFiles(book,patterns).text.includes('transition.html as an alternative.'));
+  check(book);alternatives++;
+}
+assert(alternatives>0);
 assert(sizes.has(2)&&sizes.has(3));
 for(const key of ['transfer','track','drift','prints','reel','pairing','arch','curtain'])assert(variants.has(key),key);
 for(const book of [plan('dashboard','proof',{task:'triage'}),plan('site','horizon',{chapter:'off',surface:'off'})])

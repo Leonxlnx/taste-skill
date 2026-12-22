@@ -38,7 +38,7 @@ export function question(s,steps,add){
       add('Notice','wide','Return','Pick out the next successful run. Show how to verify it. Invent no automatic resolution.');
       break;
     case 'Delay':
-      add('Wait','work','Impact','Change one duration in a labeled simulation. Recompute the reply only with known dependencies.');
+      add('Wait','work','Impact','Label the simulation. Change one duration. Show a new total only if you know which steps wait for others.');
       break;
     case 'Question':
       add('Query','wide','Source view','Open the actual record at this match. Check what precedes the excerpt.');
