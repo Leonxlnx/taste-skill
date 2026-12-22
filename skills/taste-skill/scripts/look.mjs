@@ -1,23 +1,24 @@
 #!/usr/bin/env node
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
-  Trusted builds only. Node 22+, Chrome/Edge/Chromium. File folder or --root dist
-  on 127.0.0.1, OS-assigned port. Page scripts can use the network. Loopback URLs only.
+  Trusted builds only. Node 22+, Chrome/Edge/Chromium. Loopback URLs only.
+  Serves the file folder or --root dist on 127.0.0.1. Page scripts can use the network.
   .taste-skill/look[/name]/ overview.jpg, story.jpg, report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
   --edges breakpoints. --full adds --strip, page.jpg, structure and contrast.
   Compare with --against report.json. --wait 800 ms/view (0–5000).
+  --slow on busy machines allows 60s per load, 600s total (normally 12s, 120s).
   --assets folder writes sources.jpg, fonts.json, films.json. Max 24 files, 4 MP4/WebM,
   12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
 
   Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
-  --deny-copy with --task simulates a blocked clipboard. Check the fallback after a change.
-  --at 320 also checks the final state with larger text outside motion capture.
-  --also detail.html checks another page at 320px with larger text. Up to five
-  paths relative to the first HTML file. Separate storage. No automatic clicks.
+  --deny-copy with --task simulates a blocked clipboard. Test recovery.
+  --at 320 checks large type at the end except with motion capture.
+  --also detail.html checks large type at 320px on up to five relative paths.
+  Separate storage. No automatic clicks.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Up to 24 steps, 8 checks. End with see. Visible CSS targets or radio labels.
   --full checks colors after see unless --motion task.
@@ -58,7 +59,7 @@ const local = (url) => ['http:', 'https:'].includes(url.protocol) &&
 function options() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', default: 'site' },
-    edges: { type: 'boolean' }, quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
+    slow: { type: 'boolean' }, edges: { type: 'boolean' }, quick: { type: 'boolean' }, full: { type: 'boolean' }, strip: { type: 'boolean' }, wait: { type: 'string', default: '0' },
     at: { type: 'string' }, cover: { type: 'string' }, motion: { type: 'string' },
     also: { type: 'string', multiple: true }, 'deny-copy': { type: 'boolean' },
     json: { type: 'boolean' }, against: { type: 'string' }, task: { type: 'string', multiple: true }, assets: { type: 'string' }
@@ -73,7 +74,7 @@ function options() {
     if (!values.assets || values.edges || positionals.length || values.motion !== undefined || values.strip || values.quick || values.at !== undefined || values.root !== undefined ||
         values.against !== undefined || values.task !== undefined || values.json || values.wait !== '0' || values.kind !== 'site')
       throw Error('Use --assets folder with optional --name and --cover.');
-    return { assets: values.assets, name: values.name, cover: values.cover };
+    return { slow: values.slow, assets: values.assets, name: values.name, cover: values.cover };
   }
   if (values.cover !== undefined) throw Error('Use --cover with --assets.');
   if (positionals.length !== 1 || !positionals[0]) throw Error('Name one built HTML file or local development URL. Try --help.');
@@ -254,9 +255,11 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     ]);
     const result = await call('Page.navigate', { url });
     if (result.errorText) throw Error('Navigation failed at ' + width + 'px. Check the local page or server.');
-    const end = Date.now() + 12000;
+    // Each navigation, including a subpage or a reopened task, may
+    // use a tenth of the overall budget. No extra delay on a fast page.
+    const loadMs = clock.ms / 10, end = Date.now() + loadMs;
     while (!events.loaded(result.loaderId) && Date.now() < end) await pause(40);
-    if (!events.loaded(result.loaderId)) throw Error('Page load did not finish in 12s at ' + width + 'px. Check stalled resources.');
+    if (!events.loaded(result.loaderId)) throw Error('Page load stalled at ' + width + 'px after ' + loadMs / 1000 + 's.' + (loadMs > 12000 ? '' : ' On busy machines try --slow.'));
     ({ executionContextId } = await call('Page.createIsolatedWorld', { frameId: result.frameId, worldName: 'taste.look' }));
     const ready = await run(settle, options.wait);
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
@@ -401,9 +404,10 @@ async function run(options) {
       if (note) writeSync(2, note + '\n');
     } catch { /* stderr may have closed */ }
   };
-  const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => { browser?.kill(true); hint(); } });
+  const clock = deadline({ name: 'look', page: 'the local view', ms: options.slow ? 600000 : 120000,
+    hint: options.slow ? '' : 'on busy machines try --slow', stop: () => { browser?.kill(true); hint(); } });
   try {
-    browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
+    browser = startChrome({ startMs: options.slow ? 120000 : undefined, args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
     await browser.ready;
     await browser.call('Browser.setDownloadBehavior', { behavior: 'deny' });
     if (files) {
@@ -550,6 +554,7 @@ async function run(options) {
   }
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
+  if (options.slow) report.slow = true;
   if (photos.page) report.page = 'page.jpg';
   if (options['deny-copy']) report.clipboard = 'simulated denial';
   if (pages) report.pages = pages;

@@ -289,7 +289,7 @@ try {
   const usage = await run(['--help'], 0);
   assert.match(usage, /look\.mjs/);
   assert(usage.length < 2200, 'keep default help brief');
-  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','also','at','quick','wait','json'])
+  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','also','at','quick','slow','wait','json'])
     assert(usage.includes('--' + flag), flag + ' missing from help');
   assert.match(usage, /offline HTML.*no live actions/);
   assert.match(usage, /Page scripts can use the network/);
@@ -302,7 +302,7 @@ try {
   write('demo.html', '<h1>Test</h1>');
   for (const args of [
     ['https://outside.example/'], ['http://localhost@outside.example/'], ['data:text/html,test'],
-    ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
+    ['demo.html', '--slow=30'], ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
     ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
     ['demo.html', '--kind', 'missing'], ['demo.html', 'extra'],
     ['demo.html','--also','demo.html'], ['demo.html','--also','..\\demo.html'],
@@ -461,6 +461,10 @@ try {
     assert(!range.includes('story.jpg'), 'a short page only needs the opening');
     assert(!read('range').page, 'only --full makes a compact page');
     assert.equal(read('range').overview, 'overview.jpg');
+    assert(!Object.hasOwn(read('range'),'slow'));
+    await run(['range.html','--at','320','--slow','--name','busy'],0);
+    assert.equal(read('busy').slow,true);
+    assert.deepEqual(read('busy').views[0].reflow,read('range').views.at(-1).reflow);
     images('range', ['desktop','phone','1024x768','768x1024','320x720','overview']);
 
     // Numeric text, a clipped label and a below-fold expense row. Changing
