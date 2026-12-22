@@ -7,6 +7,8 @@ import { storyWords } from '../skills/taste-skill/scripts/lib/journey.mjs';
 import { route } from '../skills/taste-skill/scripts/lib/story-routes.mjs';
 
 const examples=[
+  ['site','friction','Gemüsehof Gemüseabo Hofladen Ernte Selbstabholung Abos bestellen','Purpose','Pickup'],
+  ['site','friction','Choose when to collect your order at the shop','Purpose','Pickup'],
   ['product','output','Audio interface. Record a sample, then listen.','Object','Audition'],
   ['product','output','Gebundenes Handbuch für Kopfhörer. Leseprobe und Bestellung.','Edition','Sample'],
   ['product','output','Printed film magazine, buy a copy, read a preview.','Edition','Sample'],
@@ -47,6 +49,25 @@ for(const [kind,task,summary,first,part] of examples){
     assert.equal(new Set(list).size,list.length);
     assert(list.length<=11);
   }
+}
+// A general brief can start with an example, a test or a comparison.
+// Keep the choice by the final action. Never require art for an unknown subject.
+for(const summary of ['A small business selling local produce','Gemüseabo im Hofladen bestellen mit Selbstabholung']){
+  const paths=new Set(),drawn=new Set();
+  for(let seed=0;seed<5;seed++){
+    const options={summary,task:'friction',seed,drawn,autoScene:true};
+    const book=plan('site','horizon',options);
+    const labels=book.steps.map(s=>s.label);
+    assert.deepEqual(labels.slice(-2),['Choice','Next']);
+    assert.equal(labels.indexOf('Clue'),labels.indexOf('Proof')+1);
+    assert.equal(labels.indexOf('Limit'),labels.indexOf('Difference')+1);
+    assert.equal(labels.includes('Pickup'),summary.includes('Selbstabholung'));
+    assert.equal(!!book.ink,false);
+    assert.equal(labels.length,new Set(labels).size);
+    paths.add(labels[1]);
+    if(seed===2)assert.equal(paths.size,3);
+  }
+  assert.deepEqual([...paths].sort(),['Difference','Proof','Try']);
 }
 for(const text of ['access to films with an online only membership','annual pass for streaming shows','museum admission tickets','gym membership','museum shop gift card','fan club membership with shows'])
   assert(!membership(' '+text+' ',53),text);
@@ -91,7 +112,7 @@ for(const [kind,task,summary] of [
   const original=route(kind,task);
   assert.equal(setting(kind,' '+summary+' ',original),original,summary);
 }
-for(const summary of [' online consultations ',' planned dates ',' see the work ',' poster in the style of a comic ']){
+for(const summary of [' local pickup ',' order a copy ',' online consultations ',' planned dates ',' see the work ',' poster in the style of a comic ']){
   for(const kind of ['product','site','software','portfolio','place']){
     context(kind,summary,route('site','friction'),()=>assert.fail(summary));
   }

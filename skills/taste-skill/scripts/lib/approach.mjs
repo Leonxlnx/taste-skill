@@ -31,6 +31,10 @@ const entrances={
     'Work through one real exercise. Change one condition and try again.'],
   Making:[['123456','231456','612345'],'12 23',
     'Follow a material from the workshop into a finished piece and back.'],
+  // A dash leaves the picture choice open. Never assume a drawing
+  // is available for a subject we do not recognize.
+  Purpose:[['123456','312456','451236'],'-',
+    'Test one change. Keep the example in view.'],
   Subject:[['123456','231456','623145'],'23',
     'Inspect evidence at its true scale. Show gaps.'],
   Result:[['123456','612345','213456'],'56',

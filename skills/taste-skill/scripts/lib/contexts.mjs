@@ -23,7 +23,7 @@ export function membership(s,seed,drawn){
     ],seed,drawn);
 }
 
-const pickup=/ (?:hand ?over|pick ?up|collect (?:\w+ ){0,3}orders?|collection (?:time|slot)s?|übergabe|abhol\w*) /;
+const pickup=/ (?:hand ?over|pick ?up|collect (?:\w+ ){0,3}orders?|collection (?:time|slot)s?|übergabe|(?:selbst)?abhol\w*) /;
 
 export function setting(kind,s,draft){
   const has=re=>re.test(s);
@@ -86,7 +86,9 @@ export function context(kind,s,steps,add){
       show('Room/Surroundings','spread','A day','Show one activity.');
   }
   if(kind==='site'){
-    if(has(/ (?:feedback|comments?|consultation|responses?|beteiligung|kommentar\w*) /))
+    if(steps[0].label==='Purpose'&&has(pickup)&&has(/ (?:orders?|bestell\w*) /))
+      show('Try','work','Pickup','Keep order, time and place together.');
+    else if(has(/ (?:feedback|comments?|consultation|responses?|beteiligung|kommentar\w*) /))
       show('Try/Implication/Delivery','work','Feedback','Address a draft to the recipient.');
     else if(has(/ (?:times?|distances?|durations?|pendel\w*|messwerte|dauer) /))
       show('Evidence/Proof','pair','Range','Compare extremes on one scale. Keep units.');
