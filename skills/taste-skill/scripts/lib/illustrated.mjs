@@ -1,7 +1,7 @@
 // An illustrated sequence uses two related drawings, never a placeholder
 // photograph. The examples below are for chapter.html alone.
 import './help.mjs';
-import { hash } from './style-random.mjs';
+import { hash, rotation } from './style-random.mjs';
 
 export const illustrated={
   register:'Print in two inks. Match the layers of one drawing at the centre.',
@@ -23,8 +23,7 @@ export function inkPair({kind,seed,steps,scene},{media,autoScene,chapter,summary
     if(pool||artSet||!known.length&&!inside)return;
     const choices=['plain','register','frieze'];
     if(inside)choices.push('cutaway');
-    const fresh=choices.filter(c=>!drawn?.has(c));
-    const fit=fresh.length?fresh:choices;
+    const fit=rotation(choices,drawn);
     mode=fit[hash('ink/'+seed)%fit.length];
   }
   drawn?.add(mode);

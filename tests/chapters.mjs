@@ -59,6 +59,17 @@ assert(!plan('site','horizon',{summary:'Cinema screenings',seed:21,media:'photo'
 const drawn=new Set();
 for(let i=0;i<3;i++)plan('place','horizon',{seed:45,drawn});
 assert.equal(drawn.size,3);
+// The first option may be checked against page history. A sheet has
+// separate state and must also stay varied after using every valid mode.
+for(let seed=0;seed<64;seed++){
+  const drawn=new Set(['end/guide']);
+  const settings={task:'handoff',summary:'API for a small team',media:'ui',seed,drawn};
+  const moves=Array.from({length:5},()=>plan('software','diptych',settings).chapter);
+  assert.deepEqual(new Set(moves),new Set(['track','transfer']));
+  for(let i=1;i<moves.length;i++)assert.notEqual(moves[i],moves[i-1]);
+  assert(drawn.has('end/guide'));
+  for(let i=0;i<2;i++)assert.equal(plan('software','diptych',{...settings,chapter:'track'}).chapter,'track');
+}
 assert(!plan('dashboard','proof',{task:'triage'}).chapter);
 assert(!plan('place','horizon',{chapter:'off'}).chapter);
 assert(!plan('place','horizon',{scene:'off'}).chapter);

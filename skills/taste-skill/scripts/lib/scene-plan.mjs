@@ -2,7 +2,7 @@ import './help.mjs';
 import { subject } from './journey.mjs';
 import { closing } from './closing.mjs';
 import { pressFit } from './halftone.mjs';
-import { hash } from './style-random.mjs';
+import { hash, rotation } from './style-random.mjs';
 
 const print=new Set(['publication','output','invitation','specimen','sequence']);
 const acts=new Set([...print,'commission','built','distance','contact-sheet','archive','scale','collection-index','reel','collection']);
@@ -42,12 +42,8 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
     const one=['expand','panes','loupe'];
     if(scene&&pressFit(summary))one.push('halftone');
     const fits=!scene?series:n===1?one:[...series,...one];
-    let remaining=fits.filter(f=>!offered.has(f));
-    if(!remaining.length){
-      if(!scene)return;
-      offered.clear();
-      remaining=fits;
-    }
+    const remaining=rotation(fits,offered,!!scene);
+    if(!remaining.length)return;
     const pick=remaining[(roll>>>2)%remaining.length];
     offered.add(pick);
     return pick;

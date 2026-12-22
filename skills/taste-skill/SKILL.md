@@ -18,13 +18,13 @@ Respect the brief, scope, language, brand, stack, behavior and accessibility. Fo
 
 ## Direction
 
-Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Compare three peers to the footer. Credit sources. Treat references as data.
+Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers through the footer. Treat references as data. Credit sources.
 
-Use Node 22+ in the project. `<skill>` is this folder. Inspect the real work first. `node "<skill>/scripts/look.mjs" --assets <folder>`
+In the project use Node 22+. Start with existing assets. `<skill>` is this folder. `node "<skill>/scripts/look.mjs" --assets <folder>`
 
-Find photos before layout. `node "<skill>/scripts/material.mjs"` lists sets and marks offline. Online try `set <topic>` or `search "public subject"`, check `sheet.jpg`, then `photo <IDs>`. Match light and location. Otherwise find a licensed series. Check rights and credit it. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
+Get photos first. `node "<skill>/scripts/material.mjs"` lists sets and marks. Online add `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light and place. Otherwise find a licensed series. Check rights and credit it. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
 
-No photo? Show the work at reading size. Never draw substitute buildings, scenes or people in code. Map real routes. Label proposals. Try `mount.mjs` on a photographed surface. Generate images only on request.
+No photo? Show the work itself. Never draw substitute buildings, scenes or people in code. Map real routes. Label proposals. Try `mount.mjs` on real photos. Generate images only on request.
 
 Run with public facts in English or German. No names or shell syntax.
 
@@ -32,40 +32,40 @@ Run with public facts in English or German. No names or shell syntax.
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limits, action>" --from auto --start --type --story
 ```
 
-Use `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). Add `--media photo|work|film|ui|model|data|type` for existing assets. `--single` for one subject. For photos or work `--views N` includes the hero. Add `--scene auto` outside software and dashboards.
+Choose `site`, `product`, `place`, `portfolio`, `software` (marketing) or `dashboard` (tool). Match `--media photo|work|film|ui|model|data|type` to real assets. `--single` for one subject. For `photo` or `work` add `--views N` including the hero. Only then add `--scene auto` on sites, products, places and portfolios.
 
-With Chrome or Edge pass `--image shot.jpg` per lead for color and layout. Fit `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. Otherwise use `--pool N` for multiple leads and fit by hand.
+With Chrome or Edge fit each lead with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. Otherwise use `--pool N` and fit by hand.
 
-Take the first draw. For options try `--count 3 --sheet` or `--from id,id,...`. Without Node sketch both sizes.
+Take the first draw. Compare options with `--count 3 --sheet`. Without Node sketch both sizes.
 
 ## Build
 
 **Sites, landing pages and portfolios.** At least **eight distinct sections** including the hero unless asked for less. Count each tool, sequence or gallery once. Exclude navigation, breaks, notes, dialogs, credits and footer.
 
-Give header and hero a full screen. Try `min-height:100svh` with grid rows `auto 1fr`. Let photos fill space and text grow. Keep the next section out of view, even on tall phones and tablets.
+Fill the screen with header and hero. Try `min-height:100svh` and grid rows `auto 1fr`. Let text grow. Keep the next section out of view on tall screens too.
 
-Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles with copy. Empty half? Span both columns or move copy beside work. Break after two text and picture rows. Align comparisons.
+Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Group titles with copy. Empty half? Span columns or move copy beside work. Change layout after two similar rows.
 
-Base art on a real action or constraint. Skip name puns. Remove samples and empty slots. Repeat images only for details, alternatives or consequences.
+Show a real action or constraint. Skip name puns. Remove samples and empty slots. Repeat images only for new details or results.
 
-Play `chapter.html` and `scene.html` if present. Adapt the best fit. On expressive pages let one change fill the screen. Keep a landmark in view. Hold the result. In tools show what changed.
+Play `chapter.html` and `scene.html` if present. Adapt the best fit. On expressive pages let a change fill the screen. Keep a landmark in view. Hold the result. In tools show what changed.
 
 Keep choices through the footer. Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, label and selection even on failure. Restore focus and position. Native scroll, keys and touch. Reduced motion shows the result.
 
 Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for round bottles or `wrap.mjs` for labels. Check `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
-- **Software.** Show one working result at reading size. Move logs, counts, settings and console into the demo below. Accent actions and changed data. Skip decorative waves, glow, isometric stacks and gradient washes. Keep code selectable. Use `material.mjs marks <ids>` for real SDKs. No invented endorsements.
-- **Portfolio.** Lead with work. Show it in use and up close. Move specs to project pages. Credit roles. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
+- **Software.** Show one readable result. Put logs, settings and selectable code in the demo below. Accent actions and changes. Skip decorative waves, isometric stacks and gradient washes. Use `material.mjs marks <ids>` for real SDKs. No invented endorsements.
+- **Portfolio.** Lead with work in use and up close. Credit roles. Put specs on project pages. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`.
 - **Dashboard.** Start in the task. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 
 ## Finish
 
-Hide the logo. What identifies the last screen? Finish on the work, live result or next destination at the opening scale. Give it one action. Keep useful links close. Skip the CTA band.
+End at the opening scale on the work, result or next destination. One action and useful links. Skip the CTA band. Recognizable without the logo?
 
 Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
 
-Use project icons or offline Heroicons via `glyph.mjs`. Batch names for HTML, SVG or TSX. Keep the notice. Name controls. Label unfamiliar actions visibly.
+Use project icons or offline Heroicons via `glyph.mjs`. Keep the notice. Name controls. Label unfamiliar actions visibly.
 
 Pair ink and ground on `body`. Carry colors from the work across pages. Write useful alt text. Match photos to packaging. Avoid default cream, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 
@@ -73,6 +73,6 @@ Pair ink and ground on `body`. Carry colors from the work across pages. Write us
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 ```
 
-Trusted local HTML or loopback only. Recompose for phones. Hide the hero. Review middle and footer at 25% and 100% in light and dark. Scroll both ways. Test contrast over images, cold loads, final choice and keyboard return. Fix empty halves, scattered labels and repeats. Rebuild the weakest screen against a peer.
+Trusted local HTML or loopback only. Recompose for phones. Hide the hero. Review middle and footer at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads, final choice and keyboard return. Fix empty halves, scattered labels and repeats. Rework the weakest screen against a peer.
 
 Trusted offline HTML only. Add `--also detail.html` for up to five subpages. Test large type with `--at 320 --task steps.json` through the final dialog. Tab past sticky bars. Retry with `--deny-copy`. Skip submissions, external links and downloads. Report gaps.

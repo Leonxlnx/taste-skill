@@ -49,6 +49,16 @@ assert.equal(pick({scene:'ripple',single:true})(fixture),'ripple');
 assert.equal(plan('portfolio','horizon',{scene:'ripple'}).scene,'ripple');
 const many=pick({scene:'auto',pool:6});
 assert.deepEqual(new Set(Array.from({length:5},()=>many(fixture))),new Set(['cut','wall','expand','loupe','panes']));
+for(let seed=0;seed<64;seed++){
+  const one=pick({scene:'auto',single:true});
+  const scenes=Array.from({length:5},()=>one({...fixture,seed}));
+  assert.equal(new Set(scenes.slice(0,3)).size,3);
+  assert.equal(new Set(scenes.slice(2)).size,3);
+  // A regular draw stops suggesting unsolicited scenes when it runs out.
+  const optional=pick({pool:4});
+  const got=Array.from({length:10},()=>optional({...fixture,seed})).filter(Boolean);
+  assert.equal(got.length,new Set(got).size);
+}
 let offered=0;
 for(let seed=0;seed<512;seed++){
   const p={...fixture,seed};
