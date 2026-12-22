@@ -3,7 +3,7 @@ import './help.mjs';
 
 // One value travels between two views. The text always lives in both
 // real views, even if a browser refuses pixel reads or scripts are off.
-function transfer(){
+function transfer(press){
   if(!('IntersectionObserver' in window&&'ResizeObserver' in window&&'AbortController' in window))return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
   const limit=x=>Math.min(1,Math.max(0,x));
@@ -22,11 +22,12 @@ function transfer(){
     const on=new AbortController(),opts={passive:true,signal:on.signal};
     let frame=0,live=false,near=true,dirty=true,prev=0,progress;
     let dots=[],width,span,ax,bx,mid,unit,tone,y,last=-1;
+    let plate;
     function off(){
       live=false;
       root.removeAttribute('data-tc-run');
       sheet.remove();
-      dots=[];
+      dots=[];plate=null;
     }
     function layout(){
       dirty=false;last=-1;progress=undefined;
@@ -53,16 +54,26 @@ function transfer(){
       tone=getComputedStyle(sheet).color;
       const face=getComputedStyle(root).fontFamily;
       const stamp=document.createElement('canvas');
-      const g=stamp.getContext('2d',{willReadFrequently:true});
+      const g=press ? ink : stamp.getContext('2d',{willReadFrequently:true});
       const weight='705 172px '+face;
       g.font=weight;g.letterSpacing='-8px';
       const m=g.measureText(value);
       const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
       const w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
       if(!(h>0&&w>0))return off();
-      const scale=Math.min(width*.80/w,gap*.52/h,.30*width/h);
+      const scale=Math.min(width*.80/w,gap*(press ? .72 : .52)/h,width*(press ? .39 : .30)/h);
       // A fresh in-memory type mask, never an image or the page.
       if(h*scale<24)return off();
+      // The solid face lives on the display canvas at its final resolution.
+      if(press){
+        plate=(p,back,reach)=>{
+          const slope=4*(1-p)*Math.min(.34*p,1.24*reach*p*p/(w*scale));
+          ink.transform(p*scale,slope*scale*(back?1:-1),0,p*scale*Math.cos((1-p)*1.57),0,0);
+          ink.fillText(value,m.actualBoundingBoxLeft-w/2,m.actualBoundingBoxAscent-h/2);
+        };
+        live=true;
+        return;
+      }
       const k=Math.min(1,1550/w,320/h);
       stamp.width=Math.ceil(w*k)+6;stamp.height=Math.ceil(h*k)+6;
       g.scale(k,k);g.font=weight;g.letterSpacing='-8px';
@@ -87,16 +98,28 @@ function transfer(){
       if(!live)off();
     }
     function render(t){
-      if(t>=.32&&t<=.68)t=.5;
+      if(!press&&t>=.32&&t<=.68)t=.5;
       if(Math.abs(t-last)<.00015)return;
       last=t;
-      ink.clearRect(0,0,width,span);
+      ink.clearRect(0,0,width+3,span+3);
       if(t<=0||t>=1)return;
       const back=t>.5;
       const elapsed=back?1-t:t;
       const side=back?bx:ax,top=back?span-6:6;
       const reach=Math.min(width*.24,(mid-6)*.58,(span-mid-6)*.58);
       ink.fillStyle=tone;
+      if(press){
+        for(let i=4;i>=0;i--){
+          const p=ease((elapsed-.02*i)*3.15);
+          if(!p||i&&p===1)continue;
+          ink.save();
+          ink.globalAlpha=i ? .85*(1-i/5) : 1;
+          ink.translate(side+(width/2-side)*p,top+(mid-top)*p);
+          plate(p,back,reach);
+          ink.restore();
+        }
+        return;
+      }
       const level=ease((elapsed-.15)*7);
       for(const d of dots){
         const p=ease((elapsed-(back?1-d.phase:d.phase)*.13)*5.45);
@@ -206,26 +229,26 @@ const css=`[data-taste-chapter="transfer"] {
 }
 `.replace(/\r\n?/g,'\n');
 
-export function transferFiles(){
+export function transferFiles(seed){
   const item=(art,q,p)=>'  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy"><h2>'+q+'</h2><p>'+p+'</p></div>\n  </section>';
   const group=(a,b)=>'<div data-taste-chapter="transfer">\n'+a+'\n'+b+'\n</div>\n';
   const keep='<mark data-tc-key></mark>';
   const shown='<mark data-tc-key>18:45</mark>';
   return {
     'chapter.css':css,
-    'chapter.js':("'use strict';\n("+transfer+")();\n").replace(/\r\n?/g,'\n'),
+    'chapter.js':("'use strict';\n("+transfer+")("+(seed>>>4&1)+");\n").replace(/\r\n?/g,'\n'),
     'chapter-template.html':'<!-- Link chapter.css and defer chapter.js once. Use two sections outside .ts-flow.\n'+
       '  Mark one short, identical value in both real views. Keep the text readable in place.\n'+
       '  Set --tc-ink to a contrasting color. Dispatch taste:detach on the group before removal. -->\n'+
       group(item('<!-- Source -->'+keep,'',''),item('<!-- Destination -->'+keep,'','')),
     'chapter.html':'<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
       '<title>From an email to the calendar</title><link rel="stylesheet" href="chapter.css"><script defer src="chapter.js"></script>\n'+
-      '<style>body{margin:0;color:#142936;background:linear-gradient(25deg,#f8eaca,#adccdb,#edeada);font:110%/1.49 system-ui}'+
+      '<style>body{margin:0;color:#142936;background:#edf0f3;font:110%/1.49 system-ui}'+
       'main{padding-block:26svh}h3{margin:0 0 .65em;line-height:1.15;font-size:1.6em;letter-spacing:-.03em}'+
-      '.tc-art{background:#fffaf0;border-radius:.5rem;padding:clamp(1.3rem,4vw,5rem);box-shadow:0 1.4rem 2rem -1.2rem #172a3944}'+
+      '.tc-art{background:#fff;border-radius:.5rem;padding:clamp(1.3rem,4vw,5rem)}'+
       'section+section .tc-art{background:#132837;color:white}mark{padding:0 .2em;color:#142936;background:#ffd17e;border-radius:.23em}</style>\n'+
-      '<body><main>'+group(item('<h3>Friday’s rehearsal</h3>Can you get to the hall by '+shown+'? We’ll start with the strings.',
-        'Find the time','Select the rehearsal time in the email.'),item('<h3>String rehearsal</h3>Friday at '+shown+' in the hall',
-        'Add it to your calendar','Check the day and place before you save the event.'))+'</main></body></html>\n'
+      '<body><main>'+group(item('<h3>From Elena</h3>Please be in the hall by '+shown+'. Bring your score.',
+        'Rehearsal starts at seven','The strings need 15 minutes to tune first.'),item('<h3>String rehearsal</h3>Friday at '+shown+' in the hall',
+        'When to arrive','The calendar uses the time Elena asked for.'))+'</main></body></html>\n'
   };
 }

@@ -119,7 +119,7 @@ export function buildStory(kind,id,options={}) {
   const pool=book.sceneViews??options.views??options.pool;
   const detail=!book.still&&detailFiles(kind,options);
   const layout={...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
-    ...(book.chapter&&chapterFiles(book.chapter,kind)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
+    ...(book.chapter&&chapterFiles(book.chapter,kind,book.seed)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const body=assemble(book,patterns,layout);
   Object.assign(layout,body.updated);
   const data={

@@ -159,13 +159,13 @@ function preview(mode,sample,content){
       '<body><main><p>'+sample.intro+'</p>\n'+content+'<p>'+sample.close+'</p></main></body></html>\n';
 }
 
-export function chapterFiles(mode,kind){
+export function chapterFiles(mode,kind,seed){
   if(typeof mode!=='string'||!Object.hasOwn(modes,mode))throw Error('Unknown chapter.');
   if(Object.hasOwn(illustrated,mode))return drawingFiles(mode,preview);
   if(mode==='dial')return dialFiles(preview,kind==='software');
   if(mode==='planes')return planesFiles();
   if(mode==='drawer')return drawerFiles();
-  if(mode==='transfer')return transferFiles();
+  if(mode==='transfer')return transferFiles(seed);
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
   const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Add src. Set data-focal="55 40" at the subject’s x y % from top left. -->':['field','arc','intertitle'].includes(mode)?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';

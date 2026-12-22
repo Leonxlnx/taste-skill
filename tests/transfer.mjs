@@ -33,24 +33,45 @@ assert.throws(()=>plan('dashboard','proof',{chapter:'transfer'}));
 assert.equal(plan('site','manifest',{chapter:'transfer'}).steps.filter(s=>s.linked).length,2);
 const files=chapterFiles('transfer');
 assert.deepEqual(files,chapterFiles('transfer'));
+const plate=chapterFiles('transfer','software',16);
+assert.notEqual(plate['chapter.js'],files['chapter.js']);
+assert.deepEqual(chapterFiles('transfer','software',16),plate);
+for(const file of ['chapter.html','chapter-template.html','chapter.css'])assert.equal(plate[file],files[file]);
+const variations=new Map();
+for(let seed=0;seed<256;seed++){
+  const source=chapterFiles('transfer','software',seed)['chapter.js'];
+  variations.set(source,(variations.get(source)||0)+1);
+}
+assert.deepEqual([...variations.values()],[128,128]);
 assert.equal(Object.keys(files).length,4);
 const template=files['chapter-template.html'];
 assert.equal(template.match(/data-tc-key/g).length,2);
 for(const name of ['chapter-template.html','chapter.css','chapter.js']){
-  assert.doesNotMatch(files[name],/18:45|https?:|<script|\r|data:image|innerHTML|eval\(|addEventListener\(['"]wheel/);
+  for(const sample of [files,plate])assert.doesNotMatch(sample[name],/18:45|https?:|<script|\r|data:image|innerHTML|eval\(|addEventListener\(['"]wheel/);
 }
 function html(mode){
-  const block=files['chapter.js'];
+  const block=(mode==='solid'?plate:files)['chapter.js'];
   // Repeated pixel reads may change antialiasing when Chromium switches
   // rasterizers. Compare exact drawing commands as well as visible ink.
   const setup=mode==='private'?'CanvasRenderingContext2D.prototype.getImageData=()=>{throw new Error()}':`
     const proto=CanvasRenderingContext2D.prototype;
-    const clear=proto.clearRect,fill=proto.fillRect;
+    const clear=proto.clearRect;
     proto.clearRect=function(...a){this.trace=7;return clear.apply(this,a)};
+    const fill=proto.fillRect;
     proto.fillRect=function(...a){
       for(const v of a)this.trace=(Math.imul(this.trace,31)+Math.round(v*100))>>>0;
       return fill.apply(this,a);
-    };`;
+    };
+    for(const key of ['transform','translate','fillText']){
+      const original=proto[key];
+      proto[key]=function(...args){
+        if(this.trace!==undefined)for(const v of args){
+          if(typeof v==='number')this.trace=(Math.imul(this.trace,31)+Math.round(v*100))>>>0;
+          else for(const ch of v)this.trace=(Math.imul(this.trace,31)+ch.codePointAt(0))>>>0;
+        }
+        return original.apply(this,args);
+      }
+    }`;
   return files['chapter.html'].replace('<link rel="stylesheet" href="chapter.css">',
     '<style>'+files['chapter.css']+'body{padding-block:125svh}</style>')
     .replace('<script defer src="chapter.js"></script>','')
@@ -115,12 +136,16 @@ function fallback(state){
   assert(state.visible&&!state.active&&!state.canvas&&!state.overflow&&state.gap<120,JSON.stringify(state));
 }
 async function run(b){
-  for(const width of [320,390,780,1420]){
-    const tab=await open(b,width);
+  for(const mode of ['dots','solid'])for(const width of [320,390,780,1420]){
+    const tab=await open(b,width,mode);
     const middle=await inspect(tab,.5);
     check(middle);
     const turn=await inspect(tab,.21);
     assert(turn.count&&turn.hash!==middle.hash);
+    if(mode==='solid'){
+      const end=await inspect(tab,.85);
+      assert(end.count&&end.hash!==middle.hash&&end.left>0&&end.right>0);
+    }
     const reversed=await inspect(tab,.5);
     check(reversed);
     assert(middle.trace&&turn.trace!==middle.trace);
@@ -153,4 +178,4 @@ if(!process.argv.includes('--no-browser')){
   const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
   try{await browser.ready;await run(browser)}finally{await browser.close()}
 }
-console.log('ok - matching values, reversible type, edits, narrow screens and static choices',counts);
+console.log('ok - matching values, solid and dotted type, reverse, edits, narrow screens and static choices',counts);
