@@ -417,6 +417,28 @@ export function compareLayouts(views, previous) {
   return { matches, ...(reason && { reason }), inspect: !!reason || matches.some(m => m.width === 1440 && m.features.length >= 3) || matches.length >= 2 };
 }
 
+// A slow contact sheet can exhaust the deadline after measurement.
+// Report only counts and numbers from completed passes. No paths or labels.
+export function partial(views,pages=[]){
+  const hits=[];
+  for(const [i,v] of [...views,...pages].entries()){
+    if(!Number.isSafeInteger(v.width))continue;
+    const at=i>=views.length?'also-'+(i-views.length+1):v.width+'px';
+    for(const pass of [v,...(v.tasks||[v.task])]){
+      const samples=pass?.reflow||[];
+      const big=samples.findLast(s=>s.extra>2)||samples.find(s=>s.clipped);
+      if(!big||!Number.isSafeInteger(big.standard)||!Number.isSafeInteger(big.extra))continue;
+      const y=(big.across||big.clipped)?.y;
+      hits.push(at+' at '+big.standard+'px type '+(big.extra>2?big.extra+'px too wide':'clipped text or control')+
+        (Number.isSafeInteger(y)?' near '+y+'px':''));
+      break;
+    }
+    const fixes=v.findings.filter(f=>f.level==='fix').length;
+    if(fixes)hits.push(at+' '+fixes+' to fix');
+  }
+  return hits.length?'Partial findings only. '+hits.slice(0,5).join('. ')+'. Rerun the affected width alone, e.g. --at 320.':'';
+}
+
 export function summarize(report, out) {
   const byCode = new Map();
   for (const { width, findings, edges } of report.views.concat(report.pages || [])) {

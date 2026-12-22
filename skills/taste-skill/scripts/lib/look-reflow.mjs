@@ -27,24 +27,28 @@ function largeType(){
     text.selectNodeContents(n);
     const box=text.getBoundingClientRect();
     if(box.width<2||box.height<8||box.bottom+scrollY<0)continue;
-    const out=rtl?box.left+scrollX < -3:box.right+scrollX > width+3;
     const numeric=!split&&numbers>0&&/\d.*\d/u.test(n.data.slice(0,1000));
     const action=el.closest('button,a,summary,label,[role=button],[role=link],[role=tab],[role=option]');
     const control=action||el.closest('td,th,output')||el;
+    const side=action?.getBoundingClientRect()||box;
+    const left=Math.min(box.left,side.left)+scrollX,right=Math.max(box.right,side.right)+scrollX;
+    const out=rtl?left<-3:right>width+3;
+    const lost=action&&left<width&&right>0&&(rtl?right>width+3:left<-3);
     const local=!clipped&&control.scrollWidth>control.clientWidth+3&&control.clientWidth>8;
     const heading=el.closest('h1,h2,h3');
     const lines=(heading?!word:!label&&action)&&text.getClientRects().length>1;
     const edge=action&&box.left<width&&box.right>0&&box.bottom>0&&box.top<innerHeight&&(box.left<-3||box.right>width+3);
-    if(!numeric&&!out&&!local&&!lines&&!edge)continue;
+    if(!numeric&&!out&&!local&&!lines&&!edge&&!lost)continue;
     // Chromium can return text rectangles inside a closed disclosure.
     if(el.checkVisibility?.()===false&&getComputedStyle(el).display!=='contents')continue;
     let skip=false,masked=false,fixed=false;
     for(let p=el;p&&p!==document.body;p=p.parentElement){
       const s=getComputedStyle(p);
       if(s.position==='fixed')fixed=true;
-      if(out&&/hidden|clip/.test(s.overflowX)){
+      if((out||lost)&&/hidden|clip/.test(s.overflowX)){
         const bounds=p.getBoundingClientRect();
-        if(rtl?bounds.left+scrollX>=-3:bounds.right+scrollX<=width+3)masked=true;
+        if((!out||(rtl?bounds.left+scrollX>=-3:bounds.right+scrollX<=width+3))&&
+          (!lost||(rtl?bounds.right+scrollX<=width+3:bounds.left+scrollX>=-3)))masked=true;
       }
       if(s.visibility==='hidden'||s.clip!=='auto'||s.clipPath!=='none'||+s.opacity<.65||
          s.textOverflow==='ellipsis'||(/auto|scroll/.test(s.overflowX)&&p.scrollWidth>p.clientWidth+2)){
@@ -53,12 +57,13 @@ function largeType(){
     }
     if(skip)continue;
     if(extra>2&&out&&!masked){
-      const hit=location(el,box);
+      const hit=location(control,box);
       if(!across)across=hit;
       else if(!below&&hit.y>across.y+240)below=hit;
     }
     // A fixed action can run off the viewport without expanding the document.
     if(edge&&fixed&&!clipped)clipped={where:'fixed control',y:location(el,box).y};
+    if(lost&&!fixed&&!masked&&!clipped)clipped=location(control,box);
     if(local&&/hidden|clip/.test(getComputedStyle(control).overflowX)){
       const rect=control.getBoundingClientRect();
       if(box.left<rect.left-3||box.right>rect.right+3)clipped=location(control,box);
@@ -111,9 +116,10 @@ export async function reflow(call,run,view,photos,index){
       const sample={standard,...await run(largeType)};
       checks.push(sample);
       const overflow=standard!==16&&sample.extra>Math.max(2,checks[0].extra+2);
-      const spot=(overflow&&sample.across)||sample.clipped||sample.split||sample.word||sample.label;
+      const spot=(overflow?sample.across||sample.clipped:sample.clipped||sample.split||sample.word||sample.label);
       if(spot||overflow){
-        first??={issue:sample,spot,wide:overflow};
+        const rank=overflow?4:sample.clipped?3:sample.split?2:1;
+        if(!first||rank>first.rank)first={issue:sample,spot,wide:overflow,rank};
         const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
         sample.image=await capture(call,photos,index,'reflow',standard,clip);
       }
@@ -127,7 +133,7 @@ export async function reflow(call,run,view,photos,index){
   (view.task||view).reflow=checks;
   if(!first)return;
   const {issue,spot,wide}=first;
-  const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text may be clipped':
+  const why=wide?'page extends by '+issue.extra+'px':issue.clipped?'text or control may be clipped':
     issue.split?'a number wraps inside the digits':(issue.word?'a heading':'a control')+' breaks inside a word';
   const hint=/\bh[1-3] near/.test(spot?.where)?'Give words room. Fit display type with rem + vw or add a soft hyphen.':'Wrap the group before shrinking text.';
   const next=issue.below||(issue.label!==spot&&issue.label);

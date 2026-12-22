@@ -16,7 +16,18 @@ import { checkSpace } from '../skills/taste-skill/scripts/lib/look-space.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
 import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
-import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+import { sheet, positions, quietHolds, lightPattern, compareLayouts, partial, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+
+// Reporting a partial run should never print user content or label a pass.
+assert.equal(partial([{width:320,findings:[]}]),'');
+const incomplete=partial([
+  {width:390,findings:[{level:'fix',what:'PrivateName',where:'PrivateName'}]},
+  {width:320,findings:[],tasks:[{reflow:[{standard:32,extra:27,across:{y:1523,where:'PrivateName'}}]}]}
+],[{width:320,findings:[],reflow:[{standard:20,extra:0,clipped:{y:114}}]}]);
+assert.match(incomplete,/Partial findings only/);
+assert.match(incomplete,/320px at 32px type 27px too wide near 1523px/);
+assert.match(incomplete,/also-1 at 20px type clipped/);
+assert(!incomplete.includes('PrivateName'));
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
   for (const phone of [true, false]) for (const strip of [true, false]) {
@@ -470,6 +481,30 @@ try {
     assert(!JSON.stringify(scale).includes('487052'));
     assert.match(larger,/REVIEW reflow 320/);
     images('reflow', ['320x720','reflow-32']);
+    // The first default may split a heading. A later button partly beyond
+    // the left edge cannot be reached by scrolling to the right.
+    const extra='<style>main{display:grid;grid-template-columns:100%;justify-items:center}h2{max-width:70px;font:18px Arial;overflow-wrap:anywhere}button{width:12rem;margin-top:920px}</style>';
+    write('crosses.html',extra+'<main><h2>Brushworkletters</h2><button>Prepare</button></main>');
+    const startEdge='<style>button{margin-top:1000px;width:9rem;margin-inline-start:calc(65px - 3rem)}</style>';
+    write('left.html',startEdge+'<button>Choose</button>');
+    write('right.html',startEdge+'<button>Choose</button>');
+    const right=path.join(root,'right.html');
+    fs.writeFileSync(right,fs.readFileSync(right,'utf8').replace('<html ','<html dir="rtl" '));
+    write('masked.html','<style>div{overflow:clip}button{margin-left:-52px}</style><div><button>Read later</button></div>');
+    await run(['crosses.html','--at','320','--also','left.html','--also','right.html','--also','masked.html','--name','crosses'],0);
+    const {views:[control],pages:edges}=read('crosses');
+    assert(control.reflow[0].word);
+    assert.equal(control.reflow[2].extra,32);
+    assert.match(control.reflow[2].across.where,/button/);
+    const mainIssue=control.findings.find(f=>f.code==='reflow');
+    assert(mainIssue.what.includes('32px default')&&mainIssue.where.includes('button'));
+    for(const tab of edges.slice(0,2)){
+      assert.deepEqual(tab.reflow.map(r=>[r.extra,!!r.clipped]),[[0,false],[0,false],[0,true]]);
+      assert.match(tab.reflow[2].clipped.where,/button/);
+      assert(tab.reflow[2].clipped.y>900);
+    }
+    assert(!edges[2].reflow.some(r=>r.clipped));
+    assert(!JSON.stringify(control.reflow).includes('Prepare'));
     write('reflow-safe.html','<style>.wide{overflow:auto}div span{display:inline-block;width:42rem}</style>'+
       '<main><h1>By district</h1><div class="wide"><span>Compare many places</span></div></main>');
     await run(['reflow-safe.html','--at','320','--name','reflow-safe'],0);

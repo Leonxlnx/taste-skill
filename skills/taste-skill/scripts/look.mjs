@@ -29,7 +29,7 @@
   Exit 1 for breakage or a failed step, 2 if incomplete, otherwise 0.
 */
 import './lib/help.mjs';
-import { existsSync, readFileSync, statSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, writeSync, statSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { availableParallelism } from 'node:os';
 import { parseArgs } from 'node:util';
@@ -47,7 +47,7 @@ import { checkProse } from './lib/look-prose.mjs';
 import { reflow } from './lib/look-reflow.mjs';
 import { pageFiles, inspectPages } from './lib/look-pages.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
-import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, summarize } from './lib/look-report.mjs';
+import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, partial, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
 const sequence = (options, width) => !!options.at || width === 1440 || width === 390;
@@ -395,7 +395,13 @@ async function run(options) {
   recording.timed = [];
   passes.forEach((pass, i) => { pass.name = i ? 'task-' + pass.index : 'story'; });
   let browser, readyMs, sampledMs, pages;
-  const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => browser?.kill(true) });
+  const hint = () => {
+    try {
+      const note = partial(views, pages);
+      if (note) writeSync(2, note + '\n');
+    } catch { /* stderr may have closed */ }
+  };
+  const clock = deadline({ name: 'look', page: 'the local view', ms: 120000, stop: () => { browser?.kill(true); hint(); } });
   try {
     browser = startChrome({ args: [...CPU_GL, '--mute-audio', '--hide-scrollbars', '--disable-extensions', '--disable-background-networking'] });
     await browser.ready;
@@ -532,6 +538,9 @@ async function run(options) {
         });
       }
     }
+  } catch (error) {
+    hint();
+    throw error;
   } finally {
     try { if (browser) await browser.close(); }
     finally {
