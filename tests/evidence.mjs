@@ -101,6 +101,8 @@ for(const [kind,text,id,first,term,forbid] of [
   ['site','Community launch party, open studios, schedule and donations','live-date','Occasion','Entry','Implication'],
   ['site','Community radio station with a schedule. Listen to past shows.','audio','Station','Archive','Replay'],
   ['place','A radio station, replay shows and pitch an idea.','calendar','Station','Propose','Brief'],
+  ['software','Deployment tool. Compare commits, see which version is live, rehearse a rollback.','trigger','Release','Rollback','First edit'],
+  ['software','Deployment-Plattform. Rollback auf die letzte Version.','trigger','Release','Response','Trial'],
   ['software','Cello lessons, exercises and videos from teachers.','first-result','Outcome','Routine','Edge case']
 ]){
   const paths=new Set();
@@ -124,6 +126,20 @@ assert.equal(get('place','Book a night in a hotel with two meeting rooms',1).ste
 assert.equal(get('place','Cinema tickets and dates. A photo essay about the venue.',1).steps[0].label,'Bill');
 assert.equal(get('site','Kino. Kein Fotoessay über die Schließung.',1).steps[0].label,'Bill');
 assert(!get('software','Tool to manage teachers and practice invoices',5).steps.some(s=>s.label==='Routine'));
+{
+  const summary='Deploy commits. Compare a failed release with the last working version. Rehearse a rollback.';
+  const starts=new Set();
+  for(let seed=0;seed<128;seed++){
+    const idea=direct('software',summary,{seed,media:'ui'});
+    starts.add(idea.study);
+    const book=get('software',summary,seed,{task:idea.id});
+    const names=book.steps.map(s=>s.label);
+    assert.deepEqual(book.steps.filter(s=>s.linked).map(s=>s.label),['Request','Response']);
+    assert(names.indexOf('Rollback')>names.indexOf('Difference'));
+    assert(names.indexOf('Check')>names.indexOf('Rollback'));
+  }
+  assert(starts.size>=4);
+}
 assert(!get('site','A book shop with photo essays. Order now.',2).steps.some(s=>s.label==='Witness'));
 const audio=direct('site','Radio show with an episode',{});
 assert.equal(audio.id,'audio');
@@ -168,6 +184,10 @@ for(const [kind,summary,start,expected,min] of cases){
   signatures.set(summary,paths.size);
 }
 for(const [kind,summary,avoid] of [
+  ['software','Document editor with version history and rollback. Deploy the site on Vercel.','Release'],
+  ['software','Website to teach database migrations and rollback in CI/CD.','Release'],
+  ['software','A service that monitors deployment results. No rollback tool.','Release'],
+  ['software','Mobile games with rollback netcode. Deploy on Linux.','Release'],
   ['site','Shop for a wall clock. Cart, order, print a receipt on paper.','Print'],
   ['product','Compare frames before choosing a bicycle, buy and print the invoice.','Print'],
   ['site','Sell a paper notebook. Read the fine print before payment.','Print'],

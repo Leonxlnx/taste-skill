@@ -402,6 +402,7 @@ export function style(kind, facts, options = {}) {
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks, page?.choose);
       const item = assemble(task, row, position);
       if (plan.timed) timeHints(item,plan.timed,media);
+      if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
       // A requested configurable sample is distinct from a price, specification, default or stock fact.
       // Keep choices out of history and derive them solely from the replayable effective seed.
       if (type && !pool && !media && !invent && !options.lightForm && ['site','product','software'].includes(kind) &&

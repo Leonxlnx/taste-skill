@@ -689,7 +689,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     const prompt = invent && !choice.studies && invention(kind, project, variant, choice.id, pool, lead);
     const frame = frames[variant % frames.length];
     // Supplied material takes priority.
-    const examples = !media && choice.studies;
+    const examples = (!media || role?.studies && ['ui','data'].includes(media)) && choice.studies;
     const fold = choice.fold && / (?:paper engineer(?:ing|s)?|folded invitations|foldout|gatefold|leporello|faltkarten) /.test(facts);
     const edit = choice.id === 'sequence' && choice.hits.some(t => / editor$|^bildred/.test(t));
     const example = fold ? choice.fold : edit ? { idea: 'Swap one shot. Show how the story changes.' } :

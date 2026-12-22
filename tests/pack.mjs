@@ -81,6 +81,7 @@ try {
     ['scripts/lib/departures.mjs', 1200],
     ['scripts/lib/question.mjs', 1770],
     ['scripts/lib/purpose.mjs', 2680],
+    ['scripts/lib/rollout.mjs', 1490],
     ['scripts/lib/intertitle.mjs', 4790],
     ['scripts/lib/dial.mjs', 5900],
     ['scripts/intervals.mjs', 3650],
