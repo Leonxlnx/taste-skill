@@ -20,7 +20,10 @@ export function inkPair({kind,seed,steps,scene},{media,autoScene,chapter,summary
     ...(steps.some(s=>s.label==='Triage')?['Work']:[])]));
   let mode=chapter;
   if(!given){
-    if(pool||artSet||!known.length&&!inside)return;
+    // Missing files are not permission to draw a substitute venue.
+    // Ask for evidence of illustration before offering a pair of drawings.
+    if(pool||artSet||!known.length&&!inside||
+      !/\b(?:illustr(?:at|ier)\w*|drawings?|line art|hand[ -]drawn|screen ?prints?|zeichnungen?|siebdruck\w*)\b/i.test(summary))return;
     const choices=['plain','register','frieze'];
     if(inside)choices.push('cutaway');
     const fit=rotation(choices,drawn);

@@ -14,7 +14,7 @@ for(const [summary,cut] of [
   ['Bike repair shop. Book a service appointment.',true],
   ['Guided hikes. Compare routes and departures.',false]
 ]){
-  const opts={summary:summary+' PrivateMarker33',autoScene:true};
+  const opts={summary:summary+' Two illustrations. PrivateMarker33',autoScene:true};
   const seen=new Set(),drawn=new Set();
   for(let seed=0;seed<64;seed++){
     const book=plan('site','horizon',{...opts,seed});
@@ -39,6 +39,26 @@ for(const [summary,cut] of [
   assert.deepEqual(set,seen);
   for(const flags of [{chapter:'off'},{scene:'off'},{media:'work',views:6},{artSet:true},{media:'data'}])
     assert(!plan('site','horizon',{...opts,seed:45,...flags}).ink);
+}
+// A missing --media flag used to recommend drawings even for
+// photographic briefs. Preserve the non-image route and explicit studies.
+for(const [kind,summary,media] of [
+  ['portfolio','Wayfinding design studio, train stations and museum signage photographed in use.'],
+  ['portfolio','Architekturbüro, Wohnhäuser aus Holz, Projekte mit Fotos von innen und außen.'],
+  ['site','Guided hikes. Compare routes and departures. No illustrations.'],
+  ['site','Guided hikes. Compare routes and departures. Keine Zeichnungen.','type'],
+  ['site','Music festival with two stages. Save the timetable. Typography only.','type'],
+  ['site','Book a service appointment at a bike repair shop.']
+]){
+  for(let seed=0;seed<64;seed++){
+    const book=plan(kind,'horizon',{summary,seed,autoScene:true,media});
+    assert(!book.ink&&!modes.includes(book.chapter),summary);
+    if(book.task==='wayfinding')assert.match(book.motif,/^art\/wayfinding\//);
+  }
+}
+for(const medium of ['Illustrationen','hand-drawn','Siebdruck','screen prints','line art','drawings']){
+  const summary='Guided hikes. Compare routes and departures. '+medium;
+  assert(Array.from({length:12},(_,seed)=>plan('site','horizon',{summary,seed,autoScene:true})).some(b=>b.ink),medium);
 }
 for(const chapter of modes){
   const b=plan('portfolio','horizon',{chapter,seed:133});
