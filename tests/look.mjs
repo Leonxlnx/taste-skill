@@ -385,7 +385,9 @@ try {
     const n = flash.length;
     const get = async (range, status, expected, span = null, opts = {}) => {
       const { method, file = movie, headers } = opts;
-      const res = await fetch(local.url(file), { method, headers: { ...(range && { range }), ...headers } });
+      // These probes test independent range requests. On a busy host the
+      // previous idle socket can expire just as the client reuses it.
+      const res = await fetch(local.url(file), { method, headers: { connection: 'close', ...(range && { range }), ...headers } });
       assert.equal(res.status, status, range);
       assert.equal(res.headers.get('content-range'), span);
       if (expected) {
