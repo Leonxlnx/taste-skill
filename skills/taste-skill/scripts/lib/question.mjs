@@ -29,7 +29,8 @@ export function question(s,steps,add){
       else add('Menu','spread','Meal','Show a real combination and total for one person.');
       break;
     case 'Stay':
-      add('Dates','wide','Way in','Find the guest entrance from the street. Use real directions.');
+      if(has(/ (?:book\w*|rates?|buchen|anfrag\w*|wegbeschreibung) /))
+        add('Dates','wide','Way in','Find the guest entrance from the street. Use real directions.');
       break;
     case 'Trip':
       add('Places','edge','Return','Locate the finish. Check return travel.');

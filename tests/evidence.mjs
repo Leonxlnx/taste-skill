@@ -136,6 +136,9 @@ const small={summary:'A plant nursery selling shrubs',media:'photo',views:8,task
 const sparse=plan('site','horizon',small);
 assert.equal(sparse.steps.length,8);
 assert(sparse.scene&&!sparse.chapter);
+const hotel=summary=>get('place',summary,45).steps.some(s=>s.label==='Way in');
+assert(!hotel('Hotel stay'));
+assert(hotel('Pension am Markt, Übernachtungen anfragen'));
 assert.equal(plan('site','horizon',{...small,chapter:'reel'}).chapter,'reel');
 
 const signatures=new Map();
