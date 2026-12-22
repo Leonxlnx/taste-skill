@@ -26,7 +26,7 @@ const root=element(),events={},display={matches:true};
 let pictures=[],paper='rgb(253, 250, 245)',pseudoElement='::view-transition-group(ts-lake)';
 const context={innerWidth:390,innerHeight:844,
   document:{documentElement:root,body:{},querySelectorAll:()=>pictures,getAnimations:()=>[{effect:{pseudoElement}}]},
-  matchMedia:()=>display,getComputedStyle:el=>el===root?root.style:{backgroundColor:paper},
+  matchMedia:()=>display,getComputedStyle:el=>el===root?root.style:{backgroundColor:paper,objectFit:el.fit},
   addEventListener:(name,fn)=>{events[name]=fn}};
 runInNewContext(files['via.js'],{...context,window:{}});
 assert.deepEqual(Object.keys(events),[]);
@@ -78,6 +78,34 @@ next.finish();
 await next.finished;
 assert.equal(root.values.get('--ts-via-paper'),'white');
 root.style.removeProperty('--ts-via-paper');
+clear();
+
+// One return can contain both a thumbnail and an uncropped photograph.
+// Match geometry per pair. Respect existing properties across interrupted visits.
+assert.match(files['via.css'],/::view-transition-old\(\.ts-full\)\s*\{opacity:0/);
+assert.match(files['via.css'],/::view-transition-new\(\.ts-clip\)[^}]+385ms both/);
+const crop=element('portrait',{naturalWidth:1600,naturalHeight:1000,fit:'cover'});
+const full=element('landscape',{naturalWidth:1300,naturalHeight:900,fit:'cover'});
+const contained=element('uncut',{naturalWidth:1600,naturalHeight:1000,fit:'contain'});
+pictures=[crop,full,contained];
+paper='rgb(238, 235, 230)';
+const leaving=fire();
+assert(!crop.values.has('--ts-via-fit'));
+const returning=fire('pagereveal');
+leaving.finish();
+await leaving.finished;
+assert.equal(crop.values.get('--ts-via-fit'),'ts-clip');
+assert(!full.values.has('--ts-via-fit'));
+assert(!contained.values.has('--ts-via-fit'));
+returning.finish();
+await returning.finished;
+clear();
+crop.style.setProperty('--ts-via-fit','existing');
+const owned=fire('pagereveal');
+owned.finish();
+await owned.finished;
+assert.equal(crop.values.get('--ts-via-fit'),'existing');
+crop.style.removeProperty('--ts-via-fit');
 clear();
 
 paper='rgb(250, 248, 246)';

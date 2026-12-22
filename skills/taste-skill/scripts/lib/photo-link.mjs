@@ -8,13 +8,15 @@ export function detailFiles(kind,{scene,media,views,summary='',notes,artSet}={})
   return {'via.css':css,'via.js':js};
 }
 
-const css=`/* Use one paper color behind the moving picture. Set --ts-via-paper on
-   :root when body has a gradient, a photograph or a transparent ground. */
+// In a pair, the incoming frame sets the classes. If it's cropped, use
+// the full outgoing image until the final pixels. If it's full, show it
+// from the first frame. A crossfade of both crops produces a double edge.
+const css=`/* For complex backgrounds, give :root a solid --ts-via-paper. */
 @media (prefers-reduced-motion:no-preference) and (scripting:enabled) and (forced-colors:none) {
   @view-transition { navigation:auto }
   :root[data-ts-fly] img[data-ts-via] {
     view-transition-name:var(--ts-via,none);
-    view-transition-class:ts-via;
+    view-transition-class:ts-via var(--ts-via-fit,ts-full);
   }
   :root[data-ts-fly]::view-transition {
     pointer-events:none;
@@ -36,14 +38,19 @@ const css=`/* Use one paper color behind the moving picture. Set --ts-via-paper 
     width:100%;
     height:100%;
     object-fit:cover;
-    animation-duration:245ms;
+    animation:none;
+    overflow:clip;
+  }
+  ::view-transition-old(.ts-full) {opacity:0}
+  ::view-transition-new(.ts-clip) {
+    animation:ts-via-appear 105ms ease-out 385ms both;
   }
 }
 `;
 
 const js=`// Optional on linked pages. In both heads link via.css and load via.js once
 // as a classic script before paint. On the same photo use data-ts-via="lake"
-// on both img elements. Use a distinct key per work. Keep ordinary links.
+// on both img elements. One key per photo. Center the crop. Keep ordinary links.
 (()=>{
   if(!('onpageswap' in window && 'onpagereveal' in window))return;
   let release;
@@ -55,7 +62,7 @@ const js=`// Optional on linked pages. In both heads link via.css and load via.j
     const root=document.documentElement;
     if(!document.body||!matchMedia('(prefers-reduced-motion:no-preference)').matches)
       return vt.skipTransition();
-    const pairs=new Map();
+    const pairs=new Map(),cuts=[];
     for(const el of document.querySelectorAll('img[data-ts-via]')){
       const key=el.dataset.tsVia;
       if(!/^[a-z][a-z0-9-]{0,62}$/.test(key)||!el.complete||!el.naturalWidth)continue;
@@ -64,6 +71,8 @@ const js=`// Optional on linked pages. In both heads link via.css and load via.j
           el.checkVisibility?.({opacityProperty:true,visibilityProperty:true})===false)continue;
       if(pairs.has(key)||el.style.getPropertyValue('--ts-via'))return vt.skipTransition();
       pairs.set(key,el);
+      if(type==='pagereveal'&&el.naturalHeight&&Math.abs(w/h*el.naturalHeight/el.naturalWidth-1)>.01&&
+          getComputedStyle(el).objectFit==='cover'&&!el.style.getPropertyValue('--ts-via-fit'))cuts.push(el);
     }
     if(!pairs.size||root.hasAttribute('data-ts-fly')||root.style.getPropertyValue('--ts-via-base'))
       return vt.skipTransition();
@@ -72,6 +81,7 @@ const js=`// Optional on linked pages. In both heads link via.css and load via.j
         (base.startsWith('rgba(')||base.includes(' / ')))
       return vt.skipTransition();
     for(const [key,el] of pairs)el.style.setProperty('--ts-via','ts-'+key);
+    for(const el of cuts)el.style.setProperty('--ts-via-fit','ts-clip');
     root.setAttribute('data-ts-fly','');
     root.style.setProperty('--ts-via-base',base);
     if(type==='pagereveal')vt.ready.then(()=>{
@@ -82,6 +92,7 @@ const js=`// Optional on linked pages. In both heads link via.css and load via.j
       root.removeAttribute('data-ts-fly');
       root.style.removeProperty('--ts-via-base');
       for(const el of pairs.values())el.style.removeProperty('--ts-via');
+      for(const el of cuts)el.style.removeProperty('--ts-via-fit');
       release=null;
     };
     release=clear;
