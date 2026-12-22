@@ -4,6 +4,8 @@ import './contexts.mjs';
 import assert from 'node:assert/strict';
 import { plan } from '../skills/taste-skill/scripts/story.mjs';
 import { direct } from '../skills/taste-skill/scripts/direct.mjs';
+import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { pageDraw } from '../skills/taste-skill/scripts/lib/page-draw.mjs';
 import { patterns,pageFiles } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 
 const cases=[
@@ -128,17 +130,33 @@ assert.equal(get('site','Kino. Kein Fotoessay über die Schließung.',1).steps[0
 assert(!get('software','Tool to manage teachers and practice invoices',5).steps.some(s=>s.label==='Routine'));
 {
   const summary='Deploy commits. Compare a failed release with the last working version. Rehearse a rollback.';
+  const flags={story:true,media:'ui',from:'steps'};
+  const draw=pageDraw('software',summary,flags);
   const starts=new Set();
   for(let seed=0;seed<128;seed++){
     const idea=direct('software',summary,{seed,media:'ui'});
-    starts.add(idea.study);
-    const book=get('software',summary,seed,{task:idea.id});
+    const item=style('software',summary,{...flags,seed}).picks[0];
+    const args=draw.options(item);
+    const book=plan('software',item.id,args);
+    assert.equal(item.turn,idea.study);
+    assert.equal(book.turn,idea.study);
+    const page=pageFiles(book,patterns);
+    assert(page.text.includes(idea.study));
+    const copy=printStyles({picks:[{...item,story:{folder:'demo',cue:'',through:book.turn}}]});
+    assert.equal(copy.split(idea.study).length,2);
+    starts.add(book.turn);
     const names=book.steps.map(s=>s.label);
     assert.deepEqual(book.steps.filter(s=>s.linked).map(s=>s.label),['Request','Response']);
     assert(names.indexOf('Rollback')>names.indexOf('Difference'));
     assert(names.indexOf('Check')>names.indexOf('Rollback'));
   }
-  assert(starts.size>=4);
+  assert.equal(starts.size,5);
+  const [study]=starts;
+  const still=get('software',summary+' No animation.',1,{study});
+  assert(still.still&&!starts.has(still.turn));
+  assert(!starts.has(get('software',summary,1,{study,scene:'off'}).turn));
+  assert(!starts.has(get('software','A regular file importer for teams.',1,{study}).turn));
+  assert.doesNotMatch(get('software',summary,1,{study:'PrivateWord495'}).turn,/PrivateWord495/);
 }
 assert(!get('site','A book shop with photo essays. Order now.',2).steps.some(s=>s.label==='Witness'));
 const audio=direct('site','Radio show with an episode',{});

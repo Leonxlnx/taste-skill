@@ -32,6 +32,7 @@ import { reserve } from './lib/style-folders.mjs';
 import { directions, intent } from './direct.mjs';
 import { artBrief } from './lib/art-brief.mjs';
 import { develop } from './lib/evidence.mjs';
+import { releaseStudies } from './lib/rollout.mjs';
 import { route } from './lib/story-routes.mjs';
 import { assemble } from './lib/assembly.mjs';
 import { composition, patterns } from './lib/story-sequence.mjs';
@@ -91,6 +92,9 @@ export function plan(kind,id,options={}) {
   if(still)options={...options,scene:'off',chapter:'off',carry:false,artSet:true,surface:'off'};
   const summary=intent(options.summary??'');
   const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task);
+  // Keep the drawn action in the preview, sequence and CLI. Only library
+  // text belongs in the editor. A still page keeps the neutral summary.
+  if(path?.key==='release'&&options.scene!=='off'&&releaseStudies.includes(options.study))path.turn=options.study;
   const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));

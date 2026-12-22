@@ -26,7 +26,7 @@ export function pageDraw(kind, summary, flags) {
     surface:surface ?? off, chapter:chapter ?? off };
   const makePicker = () => chooseScene(kind,{...flags,summary:intent(summary)});
   const pick = makePicker(), drawn = new Set();
-  const options = p => ({...preset, task:p.task, seed:p.seed, scene:pick(p), drawn});
+  const options = p => ({...preset, task:p.task, study:p.turn, seed:p.seed, scene:pick(p), drawn});
 
   // Explicit seeds, sheets and opt-outs do not need a look ahead. Nothing
   // is written during a trial. Recreate scene state for every candidate.
