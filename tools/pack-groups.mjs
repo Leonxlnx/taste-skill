@@ -14,7 +14,13 @@ export const groups=[
   ['pairing','art style .'],
   ['closing','art style .'],
   ['words','fit board source'],
-  ['carry','route . sample']
+  ['carry','route . sample'],
+  ['chapter','art stage'],
+  ['sign','profile ruler'],
+  ['lettering','. files'],
+  ['button','fit shapes'],
+  ['gallery','play page'],
+  ['score','read player']
 ].map(([base,list])=>list.split(' ').map(part=>base+(part==='.'?'':'-'+part)+'.mjs'));
 
 const lib='scripts/lib/';
