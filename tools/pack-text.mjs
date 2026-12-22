@@ -87,27 +87,56 @@ export function smallerText(raw,best){
     const key=((raw[i]*251+raw[i+1])*251+raw[i+2])&65535;
     prev[i]=head[key];head[key]=i;
   }
+  // Cache the lengths added by each earlier occurrence. Price them again
+  // on each pass without walking the history of the same three bytes.
+  const begin=new Uint32Array(n+1);
+  // High bits hold length (3..258), low 16 hold distance (1..32768).
+  let pairs=new Uint32Array(2*n),end=0;
+  for(let i=0;i<n;i++){
+    begin[i]=end;
+    let seen=2,budget=128;
+    const limit=Math.min(n-i,258);
+    for(let j=prev[i];j>=0&&i-j<=32768&&budget-- > 0&&seen<limit;j=prev[j]){
+      if(raw[i+seen]!==raw[j+seen])continue;
+      let k=0;
+      while(k<limit&&raw[i+k]===raw[j+k])k++;
+      if(k<=seen)continue;
+      if(end===pairs.length){
+        const longer=new Uint32Array(2*end);
+        longer.set(pairs);pairs=longer;
+      }
+      pairs[end++]=(k<<16)|(i-j);
+      seen=k;
+    }
+  }
+  begin[n]=end;
   const cost=new Uint32Array(n+1),len=new Uint16Array(n),distance=new Uint16Array(n);
-  const matchCost=new Uint8Array(259),backCost=new Uint8Array(30);
-  let ll=new Uint8Array(286).fill(8),dd=new Uint8Array(30).fill(5);
+  const matchCost=new Uint16Array(259),backCost=new Uint16Array(30);
+  // Whole-bit lengths can leave different parses tied. Keep the first
+  // five candidates, then use a fraction of the empirical cost to break
+  // ties. Only the length of the actual, decoded stream decides the winner.
+  const scale=128;
+  function prices(counts,widths,blend){
+    const costs=new Uint16Array(counts.length);
+    const total=counts.reduce((x,k)=>x+k,0);
+    for(let i=0;i<widths.length;i++)if(widths[i]){
+      const estimate=counts[i]&&blend?Math.log2(total/counts[i]):widths[i];
+      costs[i]=Math.round(scale*(widths[i]+blend*(estimate-widths[i])));
+    }
+    return costs;
+  }
+  let literalPrices=new Uint16Array(286).fill(scale*8),backPrices=new Uint16Array(30).fill(scale*5);
   const scratch=Buffer.alloc(best.length);
-  // Match lengths 3..258, distances 1..32768. Cap chain work per position.
-  for(let pass=0;pass<5;pass++){
-    for(let i=3;i<=258;i++)matchCost[i]=(ll[lengthCode[i]]||13)+lengthBits(lengthCode[i]);
-    for(let i=0;i<30;i++)backCost[i]=(dd[i]||10)+distanceBits(i);
+  for(let pass=0;pass<9;pass++){
+    for(let i=3;i<=258;i++)matchCost[i]=(literalPrices[lengthCode[i]]||scale*13)+scale*lengthBits(lengthCode[i]);
+    for(let i=0;i<30;i++)backCost[i]=(backPrices[i]||scale*10)+scale*distanceBits(i);
     for(let i=n-1;i>=0;i--){
-      let score=cost[i+1]+(ll[raw[i]]||14),length=1,used=0,seen=2,budget=128;
-      const limit=Math.min(n-i,258);
-      // Probe nearest first. Only longer matches add more endpoints.
-      for(let j=prev[i];j>=0&&i-j<=32768&&budget-- > 0&&seen<limit;j=prev[j]){
-        if(raw[i+seen]!==raw[j+seen])continue;
-        let k=0;
-        while(k<limit&&raw[i+k]===raw[j+k])k++;
-        if(k<=seen)continue;
-        const back=backCost[distanceCode[i-j]];
+      let score=cost[i+1]+(literalPrices[raw[i]]||scale*14),length=1,used=0,seen=2;
+      for(let j=begin[i];j<begin[i+1];j++){
+        const k=pairs[j]>>>16,d=pairs[j]&65535,back=backCost[distanceCode[d]];
         for(let l=seen+1;l<=k;l++){
           const price=cost[i+l]+matchCost[l]+back;
-          if(price<score){score=price;length=l;used=i-j}
+          if(price<score){score=price;length=l;used=d}
         }
         seen=k;
       }
@@ -119,7 +148,11 @@ export function smallerText(raw,best){
       if(len[i]===1)a[raw[i]]++;
       else{a[lengthCode[len[i]]]++;b[distanceCode[distance[i]]]++}
     }
-    ll=tree(a,15);dd=tree(b,15);
+    const ll=tree(a,15),dd=tree(b,15);
+    if(pass<8){
+      const blend=pass<4?0:.35;
+      literalPrices=prices(a,ll,blend);backPrices=prices(b,dd,blend);
+    }
     let at=0,word=0,bits=0;
     function write(value,width){
       word|=value<<bits;bits+=width;

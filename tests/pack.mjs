@@ -15,12 +15,18 @@ const repo = fileURLToPath(new URL('../', import.meta.url));
 // Exercise the alternative encoder even when zlib would win. Include no
 // back-references, the longest match and a reference exactly 32 KiB away.
 const bytes256=Buffer.from(Array.from({length:256},(_,i)=>i));
-for(const raw of [bytes256,Buffer.alloc(4097,0x41),Buffer.concat([bytes256,Buffer.alloc(32768-256,0xff),bytes256])]){
+// Repeated prefixes of increasing length force the match cache to grow.
+const stair=Buffer.concat(Array.from({length:128},(_,i)=>
+  Buffer.concat([bytes256.subarray(0,i+3),Buffer.from([255])])));
+const limit=Buffer.alloc(65536);
+for(let at=0;at<limit.length;at+=stair.length)stair.copy(limit,at);
+for(const raw of [bytes256,Buffer.alloc(4097,0x41),Buffer.concat([bytes256,Buffer.alloc(32768-256,0xff),bytes256]),limit]){
   const trial=smallerText(raw,Buffer.alloc(raw.length*2));
   assert.deepEqual(inflateRawSync(trial),raw);
   const stream=deflateRawSync(raw,{level:9}),best=smallerText(raw,stream);
   assert(best.length<=stream.length);
   assert.deepEqual(inflateRawSync(best),raw);
+  if(raw===limit)assert(best.equals(smallerText(raw,stream)),'repeatable match prices');
 }
 const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-portable-'));
 const run = (script, ...args) => {
