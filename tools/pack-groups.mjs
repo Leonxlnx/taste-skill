@@ -20,7 +20,13 @@ export const groups=[
   ['lettering','. files'],
   ['button','fit shapes'],
   ['gallery','play page'],
-  ['score','read player']
+  ['score','read player'],
+  ['paint','engine roles css source'],
+  ['style','random type'],
+  ['frame','desk engine'],
+  ['story','sequence shift'],
+  ['look','report task'],
+  ['button','source board']
 ].map(([base,list])=>list.split(' ').map(part=>base+(part==='.'?'':'-'+part)+'.mjs'));
 
 const lib='scripts/lib/';
