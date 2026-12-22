@@ -349,6 +349,7 @@ function photos(kind,make,project){
       im.addEventListener('load',fit,opts);im.addEventListener('error',fit,opts);
     }
     document.addEventListener('scroll',request,{...opts,capture:true});
+    if(kind==='intertitle')document.fonts?.addEventListener('loadingdone',fit,opts);
     window.addEventListener('resize',fit,opts);motion.addEventListener('change',fit,opts);
     window.addEventListener('beforeprint',()=>{printing=true;stage.off()},opts);
     window.addEventListener('afterprint',()=>{printing=false;fit()},opts);
@@ -364,6 +365,6 @@ function photos(kind,make,project){
 }
 
 export function cameraScript(kind,make,project){
-  if(!['field','passage','arc'].includes(kind))throw Error('Unknown chapter.');
+  if(!['field','passage','arc','intertitle'].includes(kind))throw Error('Unknown chapter.');
   return ("'use strict';\n("+photos+")('"+kind+"',"+make+(project?','+project:'')+");\n").replace(/\r\n?/g,'\n');
 }

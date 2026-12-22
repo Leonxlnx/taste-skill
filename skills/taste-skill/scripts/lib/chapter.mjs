@@ -6,6 +6,7 @@ import { transferFiles } from './transfer.mjs';
 import { passageMatch, passageCue, passageScript, passageStyle } from './passage.mjs';
 import { fieldMatch, fieldCue, fieldScript, fieldStyle } from './field.mjs';
 import { arcMatch, arcCue, arcScript, arcStyle } from './arc.mjs';
+import { intertitleMatch, intertitleCue, intertitleScript, intertitleStyle } from './intertitle.mjs';
 import { drawerMatch, drawerCue, drawerFiles } from './drawer.mjs';
 import { albumMatch, albumCue, albumScript, albumStyle } from './album.mjs';
 import { illustrated, inkPair, drawingFiles } from './illustrated.mjs';
@@ -17,6 +18,7 @@ const modes={
   passage:passageCue,
   field:fieldCue,
   arc:arcCue,
+  intertitle:intertitleCue,
   drawer:drawerCue,
   album:albumCue,
   transfer:'Mark the same short value with data-tc-key in the source and result. Show what it means in each.',
@@ -101,6 +103,7 @@ function pair(book,options){
   if(kind!=='software'&&picks.includes('reel')&&
     (media==='film'||arcMatch(options.summary)))
     picks.push('arc');
+  if(!picks.includes('album')&&intertitleMatch(book,options))picks.push('intertitle');
   const count=options.views??options.pool;
   const photos=kind!=='software'&&['photo','work'].includes(media)&&!['wall','fold'].includes(book.scene)&&
     !picks.includes('album')&&!picks.includes('arc');
@@ -150,8 +153,8 @@ export function chapterFiles(mode){
   if(mode==='transfer')return transferFiles();
   const item=(art,copy)=>
     '  <section>\n    <div class="tc-art">'+art+'</div>\n    <div class="tc-copy">'+copy+'</div>\n  </section>';
-  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Add src. Set data-focal="55 40" at the subject’s x y % from top left. -->':mode==='field'||mode==='arc'?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';
-  const lines=mode==='track'?'<h2><!-- Point --></h2><p><!-- One passage --></p>':'<p><!-- One passage --></p>';
+  const template=mode==='passage'?'<img alt="" fetchpriority="low"><!-- Add src. Set data-focal="55 40" at the subject’s x y % from top left. -->':['field','arc','intertitle'].includes(mode)?'<img alt="" fetchpriority="low"><!-- Add src, width, height and useful alt text -->':mode==='track'?'<!-- Art or result. Optional data-tc-focus on the change. -->':'<img alt="" loading="lazy"><!-- Add src, width, height and useful alt text -->';
+  const lines=mode==='track'||mode==='intertitle'?'<h2><!-- Point --></h2><p><!-- One passage --></p>':'<p><!-- One passage --></p>';
   const group=rows=>'<div data-taste-chapter="'+mode+'">\n'+rows.map(row=>item(...row)).join('\n')+'\n</div>\n';
   const sample=chapterSample(mode);
   return {
@@ -160,11 +163,12 @@ export function chapterFiles(mode){
       (mode==='passage'?'  One photo each. Match --tp-stone to the wall. Check the crop halfway.\n':'')+
       (mode==='field'?'  1–3 images each. First fills the screen. Set object-position. End on picture two of the last set.\n':'')+
       (mode==='arc'?'  One still each. Set object-position in %. Controls in a div after h2.\n':'')+
+      (mode==='intertitle'?'  Use one photo per step. Short second h2 or data-title on one later h2. Contrast --tg-type with --tg-paper. Set object-position.\n':'')+
       (mode==='album'?'  Images only. Optional data-border on .tc-art. Set object-position in %. Localize data-prev and data-next on the group.\n':'')+
       '  Fixed header height in --tc-top. Send taste:detach before removal. -->\n'+
       group([[template,lines],[template,lines]]),
-    'chapter.css':mode==='passage'?passageStyle:mode==='field'?fieldStyle:mode==='arc'?arcStyle:mode==='album'?albumStyle:chapterStyle(mode),
-    'chapter.js':mode==='passage'?passageScript():mode==='field'?fieldScript():mode==='arc'?arcScript():mode==='album'?albumScript():chapterScript(mode),
+    'chapter.css':mode==='passage'?passageStyle:mode==='field'?fieldStyle:mode==='arc'?arcStyle:mode==='intertitle'?intertitleStyle:mode==='album'?albumStyle:chapterStyle(mode),
+    'chapter.js':mode==='passage'?passageScript():mode==='field'?fieldScript():mode==='arc'?arcScript():mode==='intertitle'?intertitleScript():mode==='album'?albumScript():chapterScript(mode),
     'chapter.html':preview(mode,sample,group(sample.rows))
   };
 }

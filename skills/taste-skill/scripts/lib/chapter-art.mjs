@@ -63,6 +63,7 @@ export function chapterSample(mode){
     close:audio?'A field recording study with sample waveforms.':'A study in three prints of an imagined coast.',
     style:audio?'[data-taste-chapter] { background:#e2ebdf }':'',
     rows:lines.map(([title,text,alt],i)=>{
+      if(mode==='intertitle')title=['Low tide','Ferry','Moonrise'][i];
       const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000">'+(audio?sound:inlet)(i)+'</svg>';
       return ['<img width="1500" height="1000" alt="'+alt+'" src="data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'">',
         '<h2>'+title+'</h2><p>'+text+'</p>'];

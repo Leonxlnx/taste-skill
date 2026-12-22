@@ -6,7 +6,7 @@
   --notes file.txt 1–18 UTF-8 lines, name | evidence, opening first.
     Keep index.html and sequence.txt private.
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   See surface.html.
-  --chapter reel|prints|drift|track|transfer|album|drawer|arc|field|passage|planes|register|frieze|cutaway|off
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|field|passage|planes|register|frieze|cutaway|off
   --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
     2–12 stills for cut, 3–12 for wall.
   --carry  See carry.html. Fill carry-template.html.
