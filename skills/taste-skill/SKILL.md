@@ -44,11 +44,11 @@ Take the first draw or compare `--count 3 --sheet`. Without Node sketch both siz
 
 Header and hero fill even tall screens. Try `min-height:100svh` and grid rows `auto 1fr`. Let text grow.
 
-Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Group titles with copy. Empty half? Span columns or move copy beside work. Change layout after two similar rows.
+Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles with copy. Let work span empty columns. Vary layout after two similar rows.
 
 Show a real action or limit. Drop puns, samples and empty slots. Repeat photos only for new details.
 
-Play available `chapter.html`, `scene.html` or `transition.html`. Adapt one. Let a key change fill the screen. Keep a landmark. Hold the result. In tools show what changed.
+Play `chapter.html`, `scene.html` or `transition.html` if present. Adapt one. Let a key change fill the screen. Keep a landmark and hold the result. In tools show what changed.
 
 Keep choices through the footer. Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, label and selection even on failure. Restore focus and position. Keep focus while busy. Guard repeat taps. Native scroll, keys and touch. Reduced motion shows the result.
 
@@ -75,4 +75,4 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 
 Trusted local HTML or loopback only. Try `--slow` under load. Recompose for phones. Hide the hero. Check middle and footer at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads and final choice. Fix gaps, scattered labels and repeats. Compare the weakest screen with a peer.
 
-Trusted offline HTML only. Add `--also detail.html` for up to five subpages. Test large type with `--at 320 --task steps.json` through the final dialog. After updates test `["see","#retry:focus"]` with your selector. Tab past sticky bars. Retry with `--deny-copy`. Skip submissions, external links and downloads. Report gaps.
+Trusted offline HTML only. Use `--also detail.html` up to five times. Run `--task steps.json --at 390` with motion, then `--at 320` (reduced motion, large type at end). Check `["see","#retry:focus"]` on your button after updates. Tab past sticky bars. Try `--deny-copy`. Skip submissions, external links and downloads. Report gaps.
