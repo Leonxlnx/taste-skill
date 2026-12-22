@@ -123,6 +123,8 @@ for(const [kind,summary,key,id] of examples){
     assert.equal(new Set(steps.map(s=>s.label)).size,steps.length);
     for(const s of steps.slice(1))assert.equal(patterns[s.pattern][0],s.part);
     assert(book.chapter,summary+' at '+seed);
+    const linkedCount=steps.filter(s=>s.linked).length;
+    assert(steps.length-linkedCount+1>=8,'Too few stops for '+summary+' at '+seed);
     if(book.scene)assert(!steps[book.target].linked);
     for(const s of steps.filter(p=>p.linked))assert(!['rows','work','finish'].includes(s.part));
     const linked=steps.filter(s=>s.linked).map(s=>s.label).join('/');
