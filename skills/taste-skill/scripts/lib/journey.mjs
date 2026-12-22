@@ -29,7 +29,7 @@ export function subject(kind,text){
     const timed=timedSubject(s);
     if(timed)return timed;
     if(/ (apis?|webhooks?|sdk|rest api|schnittstellen?) /.test(s)&&
-      / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|scrap\w*|json|csv|markdown|http|code|integrat\w*|endpoint\w*|payloads?|documents?|daten|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
+      / (developers?|requests?|responses?|send|returns?|events?|extract\w*|convert\w*|scrap\w*|json|csv|markdown|http|code|integrat\w*|endpoint\w*|payloads?|documents?|data sources?|daten(?:quellen?)?|anfragen?|antworten?|entwickler\w*) /.test(s))return 'exchange';
     if(/ (search\w*|look ?up|find\w*|suchen?|durchsuchen|finden) /.test(s)&&
       / (records?|documents?|archives?|articles?|pdfs?|help pages?|knowledge base|manuals?|dokument\w*|artikel\w*|archiv\w*|handbücher) /.test(s))return 'lookup';
     return;

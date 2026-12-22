@@ -122,8 +122,13 @@ function pair(book,options){
   if(mode==='passage')run=runs.find(r=>r.group.length===2&&
     r.group.some(s=>['Room','View','Outside','Venue'].includes(s.label)))??run;
   if(mode==='arc')run=runs.find(r=>r.group[0].label==='Highlight'&&r.group[1].label==='Moment')??run;
-  const brief=!requested&&steps.length<10&&mode!=='drawer'&&mode!=='arc';
-  if(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer')run=runs.find(r=>r.group.length===2);
+  // Keep the third shot for an actual third subject. A stray contribution
+  // or price after a pair should keep its own space on a short page.
+  const third=!book.scene&&(mode==='drawer'&&run.group.some(s=>['Fidelity','Trace'].includes(s.label))||
+    mode==='arc'&&run.group[2]?.label==='Other title');
+  const brief=!requested&&steps.length<10&&!third;
+  if(run.group.length!==2&&(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer'))
+    run=runs.find(r=>r.group.length===2);
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};

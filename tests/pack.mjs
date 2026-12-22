@@ -78,6 +78,8 @@ try {
     ['scripts/lib/look-dock.mjs', 2050],
     ['scripts/lib/look-clipboard.mjs', 700],
     ['scripts/lib/timed-work.mjs', 2800],
+    ['scripts/lib/departures.mjs', 1200],
+    ['scripts/lib/question.mjs', 1770],
     ['scripts/intervals.mjs', 3650],
     ['scripts/mount.mjs', 2150],
     ['scripts/skyline.mjs', 3060],

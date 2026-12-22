@@ -8,6 +8,8 @@ import { arrange, reading, workshop, billed, storyWords, prepares } from './jour
 import { publicStory } from './subjects.mjs';
 import { approach } from './approach.mjs';
 import { wallPrints } from './story-routes.mjs';
+import { departures } from './departures.mjs';
+import { question } from './question.mjs';
 
 function series(s,seed,drawn){
   if(/ (?:directory|platform|listings|merchandise|reviews|software|job|hire|blog|verzeichnis|vermietung|jobs) /.test(s))return;
@@ -51,7 +53,7 @@ export function develop(kind,summary,seed,drawn,draft,views,task){
   const s=storyWords(summary);
   const prints=wallPrints(kind,s);
   let path=(prints&&arrange('prints',prints,seed,drawn))||
-    (['place','site'].includes(kind)&&series(s,seed,drawn))||reading(kind,summary,seed,drawn)||
+    (['place','site'].includes(kind)&&(series(s,seed,drawn)||departures(s,seed,drawn)))||reading(kind,summary,seed,drawn)||
     publicStory(kind,s,seed,drawn);
   if(!path){
     const rows=redirect(kind,s,draft);
@@ -230,5 +232,6 @@ export function develop(kind,summary,seed,drawn,draft,views,task){
     }
   }
   if(!['participate','issue','occasion','onsite','apply'].includes(key))extend(kind,s,seed,steps,add,views);
+  if(steps.length===8&&summary)question(s,steps,add);
   return path;
 }

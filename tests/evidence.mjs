@@ -53,6 +53,44 @@ const options=(kind,summary,seed)=>({
   ...(kind!=='software'&&{views:6,scene:'auto'})
 });
 const get=(kind,summary,seed,patch={})=>plan(kind,kind==='software'?'instrument':'horizon',{...options(kind,summary,seed),...patch});
+// Count the assembled surfaces, not the number of frames in a camera move.
+// The footer is separate. A transition must not replace a real decision.
+for(const [kind,brief,term,options] of [
+  ['site','Night trains, dates, routes and tickets','Fare'],
+  ['place','Fähre zu den Inseln, Abfahrten und Tickets buchen','Boarding'],
+  ['site','Airport bus timetable with seat reservation','Stops'],
+  ['site','Music festival with stages, lineup, passes and entry times','Admission'],
+  ['place','Open air cinema in a botanical garden with two screenings. Showtimes and tickets.','Times',{task:'time',views:7}],
+  ['place','Sourdough bakery with opening hours and a bread menu','Loaf'],
+  ['software','Developer API, scrape web data, validate a response','Contract'],
+  ['software','Web API example. Connect a data source and check results.','Contract',{media:undefined}],
+  ['portfolio','Documentary film director, watch a trailer, commissioned work','Cut',{media:'film',task:'reel',scene:undefined}],
+  ['portfolio','Editorial photographer, portrait series, selected work and archive','Shortlist',{task:'contact-sheet'}]
+]){
+  for(let seed=0;seed<64;seed++){
+    const b=get(kind,brief,seed,options);
+    const linked=b.steps.filter(s=>s.linked);
+    const names=b.steps.map(s=>s.label);
+    assert(names.includes(term),brief+' '+names);
+    assert.equal(new Set(names).size,names.length);
+    assert(b.steps.length-linked.length+Number(!!linked.length)>=8,brief+' '+seed+' '+names);
+    assert(!b.scene||!b.steps[b.target].linked);
+    assert(!b.steps.some(s=>s.proof.includes('PrivateWord')));
+    if(names.includes('Fare')){
+      assert.equal(names.at(-1),'Ticket');
+      assert(names.indexOf('Boarding')<names.indexOf('Arrival'));
+      assert(!names.includes('Contact'));
+    }
+  }
+}
+for(const summary of [
+  'Art school for model trains. Book a class and buy tickets.',
+  'Ferry terminal museum exhibits, tickets and tour times',
+  'Travel blog on how to book train tickets',
+  'Cabin hotel near a train station. Book rooms and airport transfers.',
+  'Train a team. Review support tickets.',
+  'Stadtkino, Spielplan und Tickets. Anreise mit Bus oder Bahn.'
+])assert(!get('site',summary,0).steps.some(s=>s.label==='Boarding'),summary);
 const signatures=new Map();
 for(const [kind,summary,start,expected,min] of cases){
   const paths=new Set();

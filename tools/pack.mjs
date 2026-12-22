@@ -80,6 +80,7 @@ for (const file of [
   'scripts/lib/grounds.mjs', 'scripts/lib/contexts.mjs', 'scripts/lib/look-crop.mjs', 'scripts/lib/look-divisions.mjs', 'scripts/lib/look-space.mjs',
   'scripts/lib/look-dock.mjs', 'scripts/lib/look-clipboard.mjs',
   'scripts/lib/timed-work.mjs',
+  'scripts/lib/departures.mjs', 'scripts/lib/question.mjs',
   'scripts/lib/passage.mjs',
   'scripts/lib/lathe.mjs',
   'scripts/lib/field.mjs',
