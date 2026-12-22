@@ -105,7 +105,9 @@ function field({root,steps,text,n,pictures,img,wall,unit,smooth,mix}){
       p.style.objectPosition=getComputedStyle(im).objectPosition;
     }
     frames=pictures.map((pile,i)=>{
-      const next=i===n-1&&pile.length>1?pile[1]:pictures[(i+1)%n][0];
+      // The next spread opens on its first photograph. At the end,
+      // close on a second local detail or return to this same picture.
+      const next=pictures[i+1]?.[0]??pile[1]??pile[0];
       const local=new Set([pile[0],next]);
       for(let d=0;d<n;d++){
         const set=pictures[(i+d)%n];
@@ -141,13 +143,13 @@ function field({root,steps,text,n,pictures,img,wall,unit,smooth,mix}){
         const [x,y,w,h,angle]=places[k];
         return {idx,x:(!even&&small?1-x:x)*W,y:y*H,w:w*W,h:h*H,r:dir*angle*Math.min(1,1.9*H/W)};
       });
-      return {tiles,x:x*W};
+      return {tiles,x:x*W,exit:next===pile[0]?0:1};
     });
     mount=true;last=-3;
   }
   function camera(at){
     const i=Math.min(n-1,Math.max(0,Math.round(at)));
-    const t=at-i,d=Math.abs(t),space=frames[i].tiles,aim=space[t<0?0:1];
+    const t=at-i,d=Math.abs(t),space=frames[i].tiles,aim=space[t<0?0:frames[i].exit];
     const p=smooth((d-.15)/.33),zoom=1+(Math.max(W/aim.w,H/aim.h)-1)*p;
     const grow=p+(small ? .83 : .58)*p*(1-p);
     const cx=mix(aim.x,W*.5,p),cy=mix(aim.y,H*.5,p);

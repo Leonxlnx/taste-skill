@@ -37,7 +37,11 @@ function mount(host,arrange){
     if(!box.isConnected){dispose();return;}
     const r=box.getBoundingClientRect();
     if(!ready||!r.width||!r.height)return;
-    api.draw(r);
+    // At the foot of a document the bottom edge can arrive before the
+    // normal end of the move. Fit the entire reveal into that travel.
+    const left=api.scroll&&document.documentElement.scrollHeight-innerHeight-scrollY;
+    if(api.scroll&&left<1)api.reset();
+    else api.draw(r,Math.max(1,innerHeight-r.top+left));
   };
   const queue=()=>{if(live&&!id)id=requestAnimationFrame(update);};
   const attach=()=>{
@@ -84,8 +88,8 @@ function mount(host,arrange){
 // this reversible and handles links into the middle of the scene.
 function expand({box,media,x,y,clamp}){
   const reset=()=>{box.style.removeProperty('clip-path');};
-  function draw(r){
-    const t=clamp((innerHeight-r.top)/Math.min(innerHeight*.79,r.height*.85+innerHeight*.21));
+  function draw(r,reach){
+    const t=clamp((innerHeight-r.top)/Math.min(reach,innerHeight*.79,r.height*.85+innerHeight*.21));
     if(media.matches||t>=1){reset();return;}
     const u=t*t*(3-2*t);
     const gap=Math.min(.76,Math.max(.34,1-r.height*.55/r.width))*100;
@@ -105,8 +109,8 @@ function panes({box,layer,clamp,media,x}){
     for(const p of parts)p.hidden=true;
     box.classList.remove('ts-pieces');
   };
-  function draw(rct){
-    const t=clamp((innerHeight-rct.top)/Math.min(innerHeight*.8,rct.height+innerHeight*.23));
+  function draw(rct,reach){
+    const t=clamp((innerHeight-rct.top)/Math.min(reach,innerHeight*.8,rct.height+innerHeight*.23));
     if(media.matches||t>=1){reset();return;}
     const n=1-t*t*(3-2*t),gap=1.65*n;
     const dy=[19,-8,12];

@@ -248,6 +248,28 @@ if(!process.argv.includes('--no-browser')){
       assert.equal(whole.filter(([o])=>o==='1').length,1);
       assert(whole.every(([o,c,p])=>c==='none'&&(o==='1'?p==='auto':o==='0'&&p==='none')));
     }
+    // Compare the actual offsets on either side of the swap. Two
+    // complete panels can still jump if they use different anchors.
+    const swaps=await panels.evaluate(async()=>{
+      const read=async y=>{
+        scrollTo(0,y);
+        for(let i=0;i<3;i++)await new Promise(r=>requestAnimationFrame(r));
+        const panels=[...document.querySelectorAll('.tc-art')];
+        const chosen=panels.findIndex(p=>getComputedStyle(p).opacity==='1');
+        const pos=getComputedStyle(panels[chosen].querySelector('img')).translate;
+        return {chosen,y:parseFloat(pos.split(' ')[1])||0};
+      };
+      let a=0,b=document.scrollingElement.scrollHeight;
+      while(b-a>1){
+        const m=(a+b)>>1;
+        if((await read(m)).chosen===0)a=m;
+        else b=m;
+      }
+      return [await read(a),await read(b),await read(a)];
+    });
+    assert.deepEqual(swaps.map(s=>s.chosen),[0,1,0]);
+    assert(Math.abs(swaps[0].y-swaps[1].y)<=1,JSON.stringify(swaps));
+    assert.deepEqual(swaps[0],swaps[2]);
     await panels.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await settle(panels,.5);
     assert(await panels.evaluate(()=>[...document.querySelectorAll('.tc-art')].every(el=>getComputedStyle(el).opacity==='1')));

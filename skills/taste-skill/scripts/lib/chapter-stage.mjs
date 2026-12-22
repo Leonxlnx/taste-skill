@@ -273,7 +273,9 @@ function track(a,i,n,row,box,left,pinned,clamp){
   const set=(k,v)=>a.style.setProperty('--tc-'+k,v);
   set('live',live?1:0);
   set('hit',live?'auto':'none');
-  set('lift',Math.round(phase*28)+'px');
+  // Both panels meet at the same anchor. Shifting the outgoing and
+  // incoming results in opposite directions made the swap jump 28px.
+  set('lift',pinned?'0px':Math.round(phase*28)+'px');
   set('size',1-close*close*.04);
   set('fill',100*(1-clamp(phase*2))+'%');
 }

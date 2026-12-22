@@ -145,6 +145,26 @@ async function exercise(b,mode,w){
   assert.equal(other.bad,0);
   assert.equal(other.wide,w<600?640:200);
   assert.equal(other.overflow,0);
+  if(mode!=='loupe'){
+    // At the end of a page a short photo has less travel than the usual
+    // entrance. It still has to resolve to a single intact image.
+    await tab.evaluate(()=>{
+      document.body.style.paddingBottom='0';
+      document.querySelector('figure').style.width='170px';
+    });
+    const bottom=await settle(tab,10000);
+    assert.equal(bottom.layers,0,'no paint layers at the document bottom');
+    assert.equal(bottom.clip,'','last photo is fully visible');
+    assert.equal(bottom.opacity,'1');
+    const returning=await settle(tab,Math.round(850-dimensions(w).height+bottom.height*.42));
+    assert(mode==='panes'?returning.layers===3:returning.clip.startsWith('inset('));
+    assert.deepEqual(await settle(tab,10000),bottom);
+    await tab.evaluate(()=>{document.body.style.paddingTop='0';dispatchEvent(new Event('resize'));});
+    const short=await settle(tab,0);
+    assert.equal(short.layers,0);
+    assert.equal(short.clip,'');
+    assert.equal(short.opacity,'1');
+  }
   await tab.evaluate(()=>document.querySelector('figure').dispatchEvent(new Event('taste:detach')));
   const clean=await settle(tab,411);
   assert(!clean.ready);

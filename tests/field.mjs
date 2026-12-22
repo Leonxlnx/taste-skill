@@ -165,6 +165,16 @@ if(!process.argv.includes('--no-browser')){
     const pair=await display(browser,sample({two:true}),1240);
     const data=await settle(pair,1);
     assert(data.active&&!data.overflow&&data.shown[0]===1);
+    // The sample ends with a single photograph. At the final full-frame
+    // pose the scene must still belong to that destination.
+    const finish=await settle(pair,1.5);
+    assert(finish.coverage>.99);
+    assert(await pair.evaluate(()=>{
+      const last=document.querySelector('[data-taste-chapter] section:last-of-type .tc-art img');
+      const card=[...document.querySelectorAll('.tf-photo:not([hidden])')]
+        .sort((a,b)=>getComputedStyle(b).zIndex-getComputedStyle(a).zIndex)[0];
+      return card.currentSrc===last.currentSrc;
+    }),'last photo must not wrap to the opening');
     await pair.close();
     const photos=await display(browser,sample({sources:true,more:true}),390);
     assert((await settle(photos,0)).active);
