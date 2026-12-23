@@ -1,6 +1,7 @@
 // Public, ornamental light studies. Only the explicit colors, generated
 // shapes and their seeds ever reach light.js. No text, URLs or project code.
 import './help.mjs';
+import { fieldStudy } from './optics.mjs';
 import { optics } from './light-optics.mjs';
 import { landing } from './light-arrival.mjs';
 import { animate } from './light-motion.mjs';
@@ -86,7 +87,7 @@ async function makeArtwork(o) {
 }
 
 export async function canvasArt(tab){
-  const setup=[optics,shading,focusPoint,swatches,paint,reserve].map(f=>'globalThis.'+f.name+'='+f).join(';\n');
+  const setup=[optics,fieldStudy,shading,focusPoint,swatches,paint,reserve].map(f=>'globalThis.'+f.name+'='+f).join(';\n');
   await tab.call('Runtime.evaluate',{expression:setup});
   return o=>tab.evaluate(makeArtwork,o);
 }

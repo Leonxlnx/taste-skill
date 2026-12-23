@@ -1,5 +1,6 @@
 // Render in the tab without network, clipboard or project access. On export
 // regenerate the exact field at its target size. Preview labels stay in HTML.
+import { fieldStudy } from './optics.mjs';
 import { editorHead } from './editor-head.mjs';
 
 function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
@@ -198,7 +199,7 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
 
 export function editor(engine,recipe,sizes,positions) {
   const values = JSON.stringify([recipe,sizes,engine.forms,positions]).replaceAll('<','\\u003c');
-  const js = (['swatches','reserve','shading','paint','focusPoint','surfaceCSS']
+  const js = (fieldStudy+'\n'+['swatches','reserve','shading','paint','focusPoint','surfaceCSS']
     .map(name=>engine[name].toString()).join('\n') +
     '\n(' + run.toString() + ')(...' + values + ',paint,focusPoint,surfaceCSS);').replace(/\r\n?/g,'\n');
   return `${editorHead(js)}
