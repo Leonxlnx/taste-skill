@@ -77,7 +77,9 @@ async function start(){
         if(!src.startsWith('data:image/webp;base64,'))throw Error('This browser needs WebP support.');
         assets['bento-'+(i===files.length?'field':i+1)+'.webp']=Buffer.from(src.split(',')[1],'base64');
         entries.forEach((card,j)=>{
-          if(card.image===i+1&&kinds[j]==='auto')kinds[j]=w/h>1.3?'wide':h/w>1.2?'tall':'square';
+          if(card.image!==i+1)return;
+          if(!v.even)card.depth=Math.round(Math.max(45,Math.min(125,h*100/w)));
+          if(kinds[j]==='auto')kinds[j]=w/h>1.3?'wide':h/w>1.2?'tall':'square';
         });
       }
     });

@@ -100,7 +100,7 @@ export async function inspectTiles(b,display,dimensions,checkZip){
   const variants=[arrangeTiles(Array(4).fill('auto'),19,true),tile(book)[0].tiles,wide];
   const surfaces=variants.map((item,i)=>renderTiles(item,cards.slice(0,item.kinds.length),false,false,'test'+i));
   const photos=Array.from({length:4},(_,i)=>({
-    title:'Am Set',image:i+1,alt:'Messung',focus:[56,34],text:i===1?fixture.text:'Abend.'
+    title:'Am Set',image:i+1,alt:'Messung',focus:[56,34],depth:[124,53,80,74][i],text:i===1?fixture.text:'Abend.'
   }));
   const meters=photos.map(({title},i)=>({title,value:String(i*5),unit:'min'}));
   const images=renderTiles(variants[0],photos,false,false,'photos');
@@ -134,6 +134,8 @@ export async function inspectTiles(b,display,dimensions,checkZip){
             const pics=box.querySelectorAll('img');
             if(getComputedStyle(pics[0]).objectPosition!=='56% 34%')return 'crop focus';
             if(available>=624&&lanes!==2)return 'gallery columns';
+            if(available<624&&[...pics].some((image,i)=>
+              Math.abs(image.clientHeight-available*[1.24,.53,.8,.74][i])>1))return 'phone crop';
             if(available>=624&&Math.abs(pics[0].getBoundingClientRect().bottom-
                 pics[1].getBoundingClientRect().bottom)>1)return 'caption alignment';
           }

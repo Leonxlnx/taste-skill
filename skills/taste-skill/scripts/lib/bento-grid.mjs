@@ -211,6 +211,9 @@ ${pairs?`@container ts-bento (min-width: 22em) and (max-width: 38.99em) {
 `:''}${gallery&&!field?`${base} > ul > li { background: transparent; border-radius: 0; }
 ${base} .ts-tile-art { border-radius: var(--bento-corner, var(--seam)); overflow: clip; }
 ${base} .ts-tile-copy { padding: .9em 0; }
+@container ts-bento (width < 39em) {
+  ${base} .ts-tile-art:has(> img:only-child) { min-block-size: var(--bento-depth, 66cqi); }
+}
 `:''}@container ts-bento (min-width: 39em) {
 ${tracks(split)}
 ${assign.join('\n')}${align?`
@@ -223,7 +226,8 @@ ${assign.join('\n')}${align?`
 @container ts-bento (min-width: 58em) {
 ${tracks(high)}
 }
-`+entries.map((x,i)=>x.focus?base+' > ul > li:nth-child('+(i+1)+') { --crop: '+x.focus.join('% ')+'%; }\n':'').join('')+
+`+entries.map((x,i)=>x.focus||x.depth?base+' > ul > li:nth-child('+(i+1)+') { '+
+    (x.focus?'--crop: '+x.focus.join('% ')+'%; ':'')+(x.depth?'--bento-depth: '+Number(x.depth)+'cqi; ':'')+'}\n':'').join('')+
   (field?`${base} > ul {
   position: relative;
   --tile: var(--bento-panel, #f8f8f6);
