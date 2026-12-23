@@ -34,7 +34,7 @@ export const units=[
 // measurable boundaries so the pack test can still enforce every cap.
 export const shared=[
   'field passage intertitle arc',
-  'look-divisions look-space look-balance look-finish look-prose',
+  'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow',
   'contexts subjects approach continuation',
   'dial album drawer',
   'timed-work rollout purpose journey',
@@ -43,7 +43,6 @@ export const shared=[
   'button-actions button-ink button-shapes',
   'lettering-stack lettering-lines lettering-ink',
   'planes chapter-stage',
-  'look-dock look-reflow',
   'look-crop look-task',
   'question evidence',
   'gallery-through exchange gallery-page',
@@ -53,7 +52,7 @@ export const shared=[
   'cast-source cast-board',
   'paint-contrast paint-source',
   'sign-ruler sign-source sign-board',
-  'illustrated chapter'
+  'illustrated transfer chapter'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));
