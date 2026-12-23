@@ -47,6 +47,7 @@ import { lettering, displays, withDisplay } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { relevance } from './lib/style-offer.mjs';
+import { detailDraw } from './lib/finish-note.mjs';
 import { shots } from './lib/art-brief.mjs';
 import { withHistory } from './lib/style-history.mjs';
 import { siteFrames, scene } from './lib/frame-sites.mjs';
@@ -240,6 +241,7 @@ const drawing = seed => key(seed,'art') % 64;
 // Replay the effective seed without history to keep artwork and type in sync.
 function subject(kind, plan, options, history, seed, initial, row, batch, choose) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
+  const costOfDetail = options.details?.rate(history);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
   const headlines = options.letters?.(row);
@@ -282,7 +284,8 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
     const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
     const art = identity || shot ? drawing(trySeed) : 0;
-    const cost = (identity && marks.has(art % 8) ? 1.125 : 0) +
+    const cost = (costOfDetail ? costOfDetail(trySeed) : 0) +
+      (identity && marks.has(art % 8) ? 1.125 : 0) +
       (shot && angles.has(art >> 3) ? .875 : 0) +
       (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
       // Prefer a new color role to a fresh weight on the same font.
@@ -341,11 +344,13 @@ export function style(kind, facts, options = {}) {
   if (bins !== undefined && (!Array.isArray(bins) || bins.length!==pool || pool>24 ||
       !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
     throw Error('Check the local picture choices.');
-  const input = { media, invent, type, pool, bins, lightForm:options.lightForm,
+  const input = { media, invent, type, pool, bins, lightForm:options.lightForm, headline:!!options.story,
     tonal:options.story&&!['dashboard','software'].includes(kind)&&!options.lightForm&&!options.image&&!options.kinetic&&!invent&&options.scene!=='off' };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
+  const raw = facts;
   facts = intent(facts);
+  if (options.story && from !== undefined) input.details = detailDraw(kind, raw, facts, options);
   input.letters = lettering(kind, facts, options);
   input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
@@ -401,6 +406,8 @@ export function style(kind, facts, options = {}) {
       const page = options.judge?.(row.id,taskId(brief),history);
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks, page?.choose);
       const item = assemble(task, row, position);
+      const finish = input.details?.pick(task.seed);
+      if (finish) item.detail = finish.detail;
       if (plan.timed) timeHints(item,plan.timed,media);
       if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
       // A requested configurable sample is distinct from a price, specification, default or stock fact.
@@ -411,7 +418,7 @@ export function style(kind, facts, options = {}) {
         item.demo=[a+1,(a+1+(d>>8&3))%5+1,10+(d>>>10)%81];
       }
       picks.push(item);
-      history.push({ id:row.id, position, page:page?.record(task.seed), button:task.button, paint:task.paint, art:task.art,
+      history.push({ id:row.id, position, page:page?.record(task.seed), button:task.button, paint:task.paint, art:task.art, d:finish?.d,
         ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
         ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
       if (history.length > 10) history.shift();
@@ -434,6 +441,9 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.story?.through??p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
+    p.detail && 'Try this below the opening if it fits. ' + p.detail.cue,
+    p.detail?.color && (p.start ? 'Optional .ts-tone on the demo if unbranded. Use --mark for the active state.' :
+      'Optional demo paper, ink and active state. ' + [p.detail.color.paper,p.detail.color.ink,p.detail.color.mark].join(' ')),
     p.demo && 'Without defaults, try option '+p.demo[0]+' then '+p.demo[1]+' (wrap), '+p.demo[2]+'% on a range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'.',

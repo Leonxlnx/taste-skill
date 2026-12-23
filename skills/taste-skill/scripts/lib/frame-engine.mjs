@@ -145,10 +145,11 @@ export function frame(id, position, type, button, layout, size) {
 }
 
 export async function startFrames(picks, refine, layout, images) {
-  const files=picks.map(({id,position,type,palette,button},i)=>{
+  const files=picks.map(({id,position,type,palette,button,detail},i)=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
     const start=frame(id,position,type,button,layout,images?.[i]?.size);
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
+    else if(detail?.color)start.css+=colorCSS(detail.color,'.ts-tone');
     const assets=type?fontFiles(type):{};
     if(start.fragment.includes(' data-ts-menu>'))Object.assign(assets,{'menu.css':menuCSS,'menu.js':menuJS});
     if(id==='ledger-room')assets['table.js']=tableFocus;

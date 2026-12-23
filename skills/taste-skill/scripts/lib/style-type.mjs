@@ -9,17 +9,19 @@ const typeTrials = [
   ['Public Sans', 'public-sans', [350, 630, 760], 500, [30, 25, 20], 100, 900],
   ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460, [25, 20, 15], 400, 700]
 ];
-export function typeTrial(kind, media, project, variant, series) {
+export function typeTrial(kind, media, project, variant, series, headline) {
   const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
   const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
   const [family, folder, weights, menu, gaps] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
   // Four families and three weights line up again after twelve sites.
   const pick = series ? hash('weight\n' + project) + variant % 3 : hash('weight\n' + project + '\n' + folder);
-  const index = dense ? 1 : pick % 3;
+  // A large software heading can have a different weight from its demo.
+  const fixed = dense && !(kind === 'software' && headline);
+  const index = fixed ? 1 : pick % 3;
   // Starting points in thousandths of an em. See tests/field/type-spacing.mjs.
-  const tracking = dense ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
+  const tracking = fixed ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
   const note = 'Title weight ' + weights[index] + ', menu ' + menu + '. ' + tracking;
-  return { family, folder: 'assets/fonts/' + folder, note, title: weights[index], menu, tracking: dense ? 0 : -gaps[index] / 1000 };
+  return { family, folder: 'assets/fonts/' + folder, note, title: weights[index], menu, tracking: fixed ? 0 : -gaps[index] / 1000 };
 }
 
 export const weightBand = type => type?.tracking ? (type.title < 450 ? 1 : type.title < 650 ? 2 : 3) : undefined;

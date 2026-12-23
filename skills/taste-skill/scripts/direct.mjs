@@ -555,7 +555,7 @@ export function direct(kind, brief, options) {
   return prepare(kind, brief, options).draw();
 }
 
-export function prepare(kind, brief, { media, against, invent = false, type = false, pool, series, variant = 0, seed: frameSeed = 0 } = {}) {
+export function prepare(kind, brief, { media, against, invent = false, type = false, pool, series, variant = 0, headline = false, seed: frameSeed = 0 } = {}) {
   if (!Object.hasOwn(directions, kind)) throw new Error('Choose product, software, portfolio, place, site or dashboard.');
   if (media !== undefined && !Object.hasOwn(material, media)) throw new Error('Use photo, film, work, model, ui, data or type for --media.');
   if (typeof type !== 'boolean') throw new Error('Use --type only for an open type choice.');
@@ -669,7 +669,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) throw Error('Use an unsigned 32-bit seed.');
     const project = (series ? 'series' : seed) + '\n' + value;
     const lead = pool && (hash('lead\n' + project) % pool + variant % pool) % pool + 1;
-    return { project, lead, type: type && media !== 'type' && typeTrial(kind, media, project, variant, series) };
+    return { project, lead, type: type && media !== 'type' && typeTrial(kind, media, project, variant, series, headline) };
   }
   function draw(value) {
     const { project, lead, type: face } = sample(value);

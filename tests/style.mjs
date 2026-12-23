@@ -1,5 +1,6 @@
 // node tests/style.mjs. No browser, no network or access to a user's history.
 import assert from 'node:assert/strict';
+import './finish-note.mjs';
 import {verifyPageDraws} from './page-draw.mjs';
 import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';

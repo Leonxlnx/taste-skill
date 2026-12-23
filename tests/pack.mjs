@@ -75,6 +75,7 @@ try {
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
     ['scripts/reply.mjs', 4500],
+    ['scripts/lib/finish-note.mjs', 5100],
     ['scripts/bento.mjs', 3000],
     ['scripts/lib/bento-grid.mjs', 5350],
     ['scripts/lib/optics.mjs', 2150],
