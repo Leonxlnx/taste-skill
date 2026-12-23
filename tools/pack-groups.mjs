@@ -48,7 +48,11 @@ export const shared=[
   'question evidence',
   'gallery-through gallery-page',
   'theatre closing',
-  'aperture-command aperture-studio'
+  'aperture-command aperture-studio',
+  'mascot-source mascot-studio',
+  'cast-source cast-board',
+  'paint-contrast paint-source',
+  'sign-ruler sign-source'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));
