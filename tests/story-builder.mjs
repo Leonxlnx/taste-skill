@@ -99,6 +99,15 @@ function catalogue(){
       }
     }
   }
+  const carries=new Set();
+  for(let seed=0;seed<32;seed++){
+    const book=plan('site','sentence',{seed});
+    assert.equal(book.carry,!(book.ink||book.steps[book.target].linked));
+    carries.add(book.carry);
+    const forced=plan('site','sentence',{seed,carry:true});
+    assert(forced.carry&&!forced.steps.some(s=>s.linked));
+  }
+  assert.equal(carries.size,2,'Exercise both automatic carries and occupied chapter stops');
   const allTasks=new Set();
   for(const [kind,tasks] of Object.entries(directions))
     for(const {id} of tasks)allTasks.add(kind+'-'+id);

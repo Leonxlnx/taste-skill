@@ -797,10 +797,13 @@ try {
     '--seed', '18', '--from', 'horizon', '--story', '--scene', 'cut', '--json')).picks[0].story;
   assert.equal(scene.scene, 'cut');
   for (const ext of ['css', 'js', 'html']) assert(fs.existsSync(path.join(root, scene.folder, 'scene.' + ext)));
-  const water = JSON.parse(run(fn('story'), 'site', 'sentence', '--scene', 'ripple', '--json'));
+  const water = JSON.parse(run(fn('story'), 'site', 'sentence', '--scene', 'ripple', '--seed', '18', '--json'));
   assert.equal(water.scene, 'ripple');
   assert.match(fs.readFileSync(path.join(root,water.folder,'scene.js'),'utf8'), /function refraction/);
-  const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--json'));
+  // A chapter can occupy the same stop as an automatic carry. Check the
+  // explicit request on a seed that would otherwise yield to the chapter.
+  const sub = JSON.parse(run(fn('story'), 'site', 'sentence', '--seed', '0', '--carry', '--json'));
+  assert.match(sub.cue, /carry-template\.html/);
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));
   for (const id of ['source','optics','css','motion','layout','arrival']) assert(fs.existsSync(fn('lib/light-'+id)));
