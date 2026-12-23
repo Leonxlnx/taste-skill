@@ -945,6 +945,33 @@ for (const name of ['Spot shifts in reader engagement', 'Einstellungen für Kale
   assert(!slotFrames.has(direct('dashboard', name).study), name);
 assert(!slotFrames.has(direct('software', timetable).study));
 
+// Transferring work between people can change every affected schedule.
+for (const brief of [
+  'Reassign delivery jobs to drivers on today’s shift, filter by route, undo',
+  'Courier dispatch, unassigned orders, see rider loads',
+  'Assign visits to technicians, compare workloads',
+  'Aufträge den Fahrern zuweisen, Schicht mit offenen Lieferungen',
+  'Touren zwischen zwei Kurieren umverteilen, Fahrer und Liefertermine',
+  'Rebalance staff workloads'
+]) for (const variant of [0,1,3]) {
+  const d=direct('dashboard',brief,{variant});
+  assert.equal(d.id,'resource',brief);
+  assert(d.workload && /workloads/.test(d.idea) && /Undo/.test(d.test));
+  assert(!slotFrames.has(d.study));
+}
+for (const brief of [
+  'Map of delivery routes and drivers',
+  'Calendar, appointments, shifts, assignments and bookings',
+  'Schichten und Termine im Kalender umbuchen',
+  'Orders, assign priority to stock',
+  'Invoices by rider. No need to reassign jobs.',
+  'Track delivery routes, without reassigning stops to drivers',
+  'Task tracking for an editorial calendar'
+]) assert(!direct('dashboard',brief).workload,brief);
+assert.equal(direct('dashboard','Assign jobs to staff by stock allocation').id,'allocation');
+assert.equal(direct('dashboard','Notification preferences for workers who assign jobs').id,'preferences');
+assert(!direct('software','Assign jobs to staff').workload);
+
 // Color can vary with the point of view. Keep interface and data surfaces neutral,
 // and leave product treatments to the physical material. Compare sets because a
 // different media input deliberately changes the order of the same scenes.

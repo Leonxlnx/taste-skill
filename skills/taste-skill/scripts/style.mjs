@@ -323,7 +323,17 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
 const taskId = task => task.kind === 'site' && !task.cues.length ? 'friction' : task.id;
 
 function assemble(task, row, position) {
-  const { id, family, shape, motion, opening, turn, phone } = row;
+  const { id, family, shape, motion, turn, phone } = row;
+  const work=task.workload&&({
+    distribution:'Hold the unassigned queue in place. Compare current and proposed loads for each person beside it.',
+    roster:'Give each person a row on one time or capacity scale. Preview new work against existing commitments.',
+    inline:'Expand the selected row across the queue. Compare possible owners in place.',
+    handover:'Start with work awaiting an owner. Move a draft into the receiving column. Keep the original place until confirmed.',
+    agenda:'Run the day down a time column. Put the newly affected jobs together under their deadline.',
+    'ledger-room':'Make the main table one row per owner, current and proposed loads side by side. Expand to see the jobs.',
+    switchboard:'Switch between open work and people at full width. Keep the same selection visible in both.'
+  })[id];
+  const opening=work||row.opening;
   const nav = position ? positions[position][1] : row.nav;
   const light = id === 'spectrum' && position;
   return {

@@ -65,12 +65,24 @@ for (const kind of kinds) for (const media of materials) {
 }
 const jobs = [
   ['Shifts by room and day with conflicts', 'resource', 'roster'],
+  ['Dispatch deliveries and reassign jobs to riders', 'resource', 'roster'],
   ['Warehouse inventory to allocate stock among orders', 'allocation', 'distribution'],
   ['Set inherited notification defaults per project', 'preferences', 'layers'],
   ['Analytics for conversion by traffic source', 'investigate', 'telemetry'],
   ['Offene Tickets im Posteingang', 'triage', 'triage-desk'],
   ['Map of routes and stops', 'map', 'surveyor']
 ];
+const assignWork='Reassign jobs to technicians, see both workloads and undo';
+for (const [id,required] of Object.entries({
+  distribution:/proposed loads/,inline:/selected row/,roster:/capacity scale/,agenda:/time column/,handover:/receiving column/,
+  switchboard:/same selection/,'ledger-room':/row per owner/
+})) {
+  const pick=summary=>style('dashboard',summary,{seed:92,from:id}).picks[0];
+  const p=pick(assignWork);
+  assert.match(p.opening,required);
+  assert.doesNotMatch(pick('Room bookings, group by day').opening,required);
+  assert.equal(p.task,'resource');
+}
 for (const [facts, target, tool] of jobs) {
   const shortlist = style('dashboard', facts, { all: true, seed: 71 });
   assert.equal(shortlist.task, target, facts);

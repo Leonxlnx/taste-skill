@@ -597,10 +597,17 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const timed = kind === 'software' && timedSubject(facts);
   const timing = timed && (timed === 'heartbeat' ? 'trigger' : 'time-cost');
   const scheduled = row => bill && (row.id === 'calendar' || row.id === 'live-date');
+  // A delivery alone may be a point on a map. Moving work between
+  // people makes load the decision, even if a map is also available.
+  const owner=kind==='dashboard' &&
+    / (?:riders?|drivers?|couriers?|technicians?|engineers?|staff|workloads?|crews?|dispatch(?:ers?)?|workers?|assignees?|team members?|fahrer(?:n|innen)?|kurier(?:e|en)?|mitarbeiter(?:innen)?|techniker) /.test(facts) &&
+    / (?:jobs?|tasks?|orders?|visits?|appointments?|bookings?|stops?|deliver(?:y|ies)|workloads?|auftr(?:ag|äge)|lieferung(?:en)?|aufgaben?|termine?|einsätze|sendung(?:en)?|touren) /.test(facts) &&
+    facts.match(/ ((?:re)?assign(?:ing|ments?)?|unassigned|move|moving|swap|(?:edit|change) (?:the )?(?:riders?|drivers?|owner)|reallocate|redistribute|rebalance|zuweisen|umverteilen|zuteilen|umbuchen|neu verteilen|zuordnung) /)?.[1];
   const matches = directions[kind].map((row) => {
     const terms = row.id === 'preferences' && scoped ? [...row.cues, 'notifications', 'notification'] :
       row.makers ? [...row.makers, ...row.cues] : row.cues;
     const hits = terms.filter(cue => subject.includes(' ' + cue + ' '));
+    if (owner && row.id === 'resource' && !hits.includes(owner)) hits.unshift(owner);
     if (row.id === 'menu' && / (?:book|reserve) (?:a |your )?table | tisch reservieren /.test(facts))
       hits.push('table reservation');
     if (row.id === 'stay' && hits.includes('hotel') && / rooms? /.test(facts)) hits.push('rooms');
@@ -657,7 +664,8 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
   const order = kind === 'portfolio' ? portfolioOrder(sorted, media) :
     sorted.sort((a, b) => score(b) - score(a));
   const allocation = options.find(row => row.id === 'allocation');
-  const choice = settings || allocation || order[variant % order.length];
+  const workload = !settings && !allocation && owner && options.find(row => row.id === 'resource');
+  const choice = settings || allocation || workload || order[variant % order.length];
   // A second idea needs independent evidence.
   const other = !['preferences', 'allocation'].includes(choice.id) && choice.hits.length && order.find(row => row.id !== choice.id &&
     row.hits.some(hit => !choice.hits.some(h => (' ' + h + ' ').includes(' ' + hit + ' ') ||
@@ -681,7 +689,7 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
     const service = !media && (choice.id === 'repair' || choice.id === 'service' ||
       (choice.id === 'process-led' && choice.hits.some(h => /^repairs?$/.test(h))));
     const modes = crop ? crops : measure ? measures : event ? sessions : exhibit ? exhibits : service ? services :
-      choice.id === 'resource' ? schedules : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
+      workload ? studies.dashboard : choice.id === 'resource' ? schedules : choice.id === 'allocation' ? allocations : scopedRules ? rules : visualRevision ? revisions :
       choice.id === 'investigate' && media === 'data' ? readings :
       media === 'photo' && !['dashboard', 'software'].includes(kind) ? photos : studies[kind];
     // Keep these slots stable when their instructions change.
@@ -703,14 +711,16 @@ export function prepare(kind, brief, { media, against, invent = false, type = fa
       (media === 'data' || media === 'ui') ? frame.scene : frame.scene + ' ' + frame.surface;
     return {
       ...(lead && { lead }),
-      kind, id: choice.id, cues: choice.hits.slice(0, 3), idea: example?.idea || choice.idea,
+      kind, id: choice.id, cues: choice.hits.slice(0, 3),
+      ...(workload && {workload:true}),
+      idea: workload ? 'Preview both workloads before a move. Keep urgent and unassigned work in reach.' : example?.idea || choice.idea,
       ...(other && { link: { id: other.id, text: other.join } }),
       study: change || example?.study || study, ...(prompt && { prompt }),
       ...(media && { material: crop ? 'Keep credits and proportions. Offer a keyboard path for dragging.' :
         exhibit ? 'Use actual crops. Keep credits and proportions. Show each whole work within reach of its detail.' :
         media === 'film' && !change && frame.clip ? frame.clip : material[media] }),
       ...(face && { type: face }),
-      test: example?.test || choice.test
+      test: workload ? 'Move work. Check both totals, filters and deadlines if known. Undo and check selection.' : example?.test || choice.test
     };
   }
   return { draw, timed, trial(value) {

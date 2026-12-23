@@ -63,7 +63,7 @@ Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Kee
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for round bottles or `wrap.mjs` for labels. Check `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
 - **Software.** Show one readable result. Put logs, settings and selectable code in the demo below. Accent actions and changes. Skip decorative waves, isometric stacks and gradient washes. Use `material.mjs marks <ids>` for real SDKs. No invented endorsements.
 - **Portfolio.** Lead with work in use and up close. Credit roles. Put specs on project pages. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`. To bring one of 2–6 pictures forward, try `gallery.mjs captions.json a.jpg b.jpg --layout exchange`.
-- **Dashboard.** Start in the task. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
+- **Dashboard.** Start in the task. Keep the drawn way of working. Use counts as filters or evidence. Skip a default stats row and sidebar. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 
 ## Finish
 
