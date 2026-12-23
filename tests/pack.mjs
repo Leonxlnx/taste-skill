@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
 import { smallerText } from '../tools/pack-text.mjs';
-import { originals } from './pack-groups.mjs';
+import { originals, chargeUnits } from './pack-groups.mjs';
 import { checkMaterial } from './material.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -114,13 +114,15 @@ try {
   sameBytes(file,bytes);
   sameBytes(copyFile,standalone);
   assert(standalone.length < 4096);
+  const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
+  let saved = 0;
   function extract(bytes, prefix) {
     const end = bytes.length - 22;
     const count = bytes.readUInt16LE(end + 10);
     let pointer = bytes.readUInt32LE(end + 16);
     assert.equal(bytes.readUInt32LE(end), 0x06054b50);
     assert.equal(pointer + bytes.readUInt32LE(end + 12), end);
-    const entries = new Set();
+    const entries = new Set(), costs = new Map(), code = new Map();
     for (let i = 0; i < count; i++) {
       assert.equal(bytes.readUInt32LE(pointer), 0x02014b50);
       const len = bytes.readUInt16LE(pointer + 28);
@@ -131,186 +133,195 @@ try {
       assert(!entries.has(filename));
       entries.add(filename);
       const relative = filename.slice(prefix.length + 1);
-      if (prefix === name && optional.has(relative))
-        sizes.set(relative, 76 + 2 * len + bytes.readUInt32LE(pointer + 20));
-      if (prefix === name && filename===name+'/scripts/lib/style-offer.mjs')
-        shortlist += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      else if (prefix === name && /^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
-        styles += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?layout(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        layouts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?gradient(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        gradients += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/frame-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
-        frames += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && [name + '/scripts/wrap.mjs', name + '/scripts/lib/cylinder.mjs'].includes(filename))
-        wraps += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/shelf.mjs')
-        shelves += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/refraction.mjs')
-        refraction += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?gallery(?:-page|-play)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        gallery += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/gallery-through.mjs')
-        through += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/kinetic.mjs')
-        kinetic += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/screen.mjs')
-        screens += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/surface(?:-water)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        surfaces += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/closing(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        endings += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?score(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        scores += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/pairing(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        plates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && ['/scripts/relief.mjs','/scripts/lib/relief-view.mjs'].includes(filename.slice(name.length)))
-        relief += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/look-balance.mjs')
-        balance += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/continuation.mjs')
-        continuation += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/evidence.mjs')
-        evidence += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/page-draw.mjs')
-        pageDraw += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/subjects.mjs')
-        subjects += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/approach.mjs')
-        approach += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/aperture-command.mjs')
-        apertureCommand += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/look-finish.mjs')
-        finishReview += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/look-prose.mjs')
-        prose += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/crossing.mjs')
-        crossing += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/art-brief.mjs')
-        artBrief += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/illustrated.mjs')
-        illustrated += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/photo-link.mjs')
-        photoLink += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/contexts.mjs')
-        contexts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/grounds.mjs')
-        grounds += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/set-print.mjs')
-        setPrint += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/end-layout.mjs')
-        layoutsEnd += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/page-finish.mjs')
-        finish += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/mapfold.mjs')
-        mapfold += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/halftone.mjs')
-        halftone += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/planes.mjs')
-        planes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/ridge.mjs')
-        ridge += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/passage.mjs')
-        passage += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/lathe.mjs')
-        lathe += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/field.mjs')
-        field += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/arc.mjs')
-        arc += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/drawer.mjs')
-        drawer += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/album.mjs')
-        album += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/assembly.mjs')
-        assembly += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/transfer.mjs')
-        transfer += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/journey.mjs')
-        journeys += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/look-flow.mjs')
-        flow += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/chapter(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        chapters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/(?:scene-plan|picture-motion)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        cameras += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/scene.mjs')
-        scenes += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        stories += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?paint(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        colors += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?mascot(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        figures += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^(?:assets\/poster\/|scripts\/(?:lib\/)?poster(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
-        posters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        carry += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:button|lib\/button-(?:board|source))\.mjs$/.test(filename.slice(prefix.length + 1)))
-        press += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:cast|lib\/cast-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        casts += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        buttons += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:rates|lib\/rates-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        rates += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:ink|lib\/ink-(?:screen|source|board))\.mjs$/.test(filename.slice(prefix.length + 1)))
-        ink += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:sign|lib\/sign-[a-z]+)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        signs += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/sign-(?:profile|ruler)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        curves += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/sign-stamp.mjs')
-        stamp += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/sign-board.mjs')
-        signBoard += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/look-reflow.mjs')
-        reflow += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/light-arrival.mjs')
-        arrival += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/light-layout.mjs')
-        detail += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/button-actions.mjs')
-        gestures += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/button-layout.mjs')
-        fit += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/lettering-lines.mjs')
-        phrases += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      else if (prefix === name && /^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(filename.slice(prefix.length + 1)))
-        letters += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/button-ink.mjs')
-        swaps += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename.slice(prefix.length + 1) === 'scripts/lib/lettering-stack.mjs')
-        stack += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^assets\/lettering\/(?:tenor-sans|jost)\//.test(filename.slice(prefix.length + 1)))
-        faces += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/words-[a-z]+\.mjs$/.test(filename.slice(prefix.length + 1)))
-        words += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/light-(?:source|optics|motion|css)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        optics += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/lib\/sheet-(?:source|board)\.mjs$/.test(filename.slice(prefix.length + 1)))
-        sheet += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^assets\/paper\/paper\.(js|css)$/.test(filename.slice(prefix.length + 1)))
-        paper += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/scripts/lib/navigation.mjs')
-        nav += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && filename === name + '/assets/fan/fan.js')
-        fan += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
-      if (prefix === name && /^scripts\/(?:lib\/)?aperture(?:-(?:mask|plate|studio))?\.mjs$/.test(filename.slice(prefix.length + 1)))
-        aperture += 76 + 2 * len + bytes.readUInt32LE(pointer + 20);
       assert.equal(bytes.readUInt32LE(offset), 0x04034b50);
       assert.equal(bytes.subarray(offset + 30, offset + 30 + len).toString(), filename);
       const start = offset + 30 + len;
       const raw = inflateRawSync(bytes.subarray(start, start + bytes.readUInt32LE(pointer + 20)));
       assert.equal(raw.length, bytes.readUInt32LE(pointer + 24));
       assert.equal(crc32(raw), bytes.readUInt32LE(pointer + 16));
+      if (prefix === name) {
+        costs.set(relative, 76 + 2 * len + bytes.readUInt32LE(pointer + 20));
+        if (relative.endsWith('.mjs')) code.set(relative, raw.toString('utf8'));
+      }
       const dest = path.join(root, filename);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(dest, raw);
       pointer += 46 + len;
     }
     assert.equal(pointer, end);
+    if (prefix !== name) return entries;
+    saved = chargeUnits(costs, code, sourceFor, name);
+    assert.equal([...costs.values()].reduce((sum, size) => sum + size, 22), bytes.length + saved);
+    for (const [relative, size] of costs) {
+      if (optional.has(relative))
+        sizes.set(relative, size);
+      if (relative==='scripts/lib/style-offer.mjs')
+        shortlist += size;
+      else if (/^(?:subskills\/|library\/styles\.json$|scripts\/(?:lib\/)?style(?:-[a-z]+)?\.mjs$)/.test(relative))
+        styles += size;
+      if (/^scripts\/(?:lib\/)?layout(?:-[a-z]+)?\.mjs$/.test(relative))
+        layouts += size;
+      if (/^scripts\/(?:lib\/)?gradient(?:-[a-z]+)?\.mjs$/.test(relative))
+        gradients += size;
+      if (/^scripts\/lib\/frame-[a-z]+\.mjs$/.test(relative))
+        frames += size;
+      if (['scripts/wrap.mjs', 'scripts/lib/cylinder.mjs'].includes(relative))
+        wraps += size;
+      if (relative === 'scripts/lib/shelf.mjs')
+        shelves += size;
+      if (relative === 'scripts/lib/refraction.mjs')
+        refraction += size;
+      if (/^scripts\/(?:lib\/)?gallery(?:-page|-play)?\.mjs$/.test(relative))
+        gallery += size;
+      if (relative === 'scripts/lib/gallery-through.mjs')
+        through += size;
+      if (relative === 'scripts/lib/kinetic.mjs')
+        kinetic += size;
+      if (relative === 'scripts/lib/screen.mjs')
+        screens += size;
+      if (/^scripts\/lib\/surface(?:-water)?\.mjs$/.test(relative))
+        surfaces += size;
+      if (/^scripts\/lib\/closing(?:-[a-z]+)?\.mjs$/.test(relative))
+        endings += size;
+      if (/^scripts\/(?:lib\/)?score(?:-[a-z]+)?\.mjs$/.test(relative))
+        scores += size;
+      if (/^scripts\/lib\/pairing(?:-[a-z]+)?\.mjs$/.test(relative))
+        plates += size;
+      if (['scripts/relief.mjs','scripts/lib/relief-view.mjs'].includes(relative))
+        relief += size;
+      if (relative === 'scripts/lib/look-balance.mjs')
+        balance += size;
+      if (relative === 'scripts/lib/continuation.mjs')
+        continuation += size;
+      if (relative === 'scripts/lib/evidence.mjs')
+        evidence += size;
+      if (relative === 'scripts/lib/page-draw.mjs')
+        pageDraw += size;
+      if (relative === 'scripts/lib/subjects.mjs')
+        subjects += size;
+      if (relative === 'scripts/lib/approach.mjs')
+        approach += size;
+      if (relative === 'scripts/lib/aperture-command.mjs')
+        apertureCommand += size;
+      if (relative === 'scripts/lib/look-finish.mjs')
+        finishReview += size;
+      if (relative === 'scripts/lib/look-prose.mjs')
+        prose += size;
+      if (relative === 'scripts/lib/crossing.mjs')
+        crossing += size;
+      if (relative === 'scripts/lib/art-brief.mjs')
+        artBrief += size;
+      if (relative === 'scripts/lib/illustrated.mjs')
+        illustrated += size;
+      if (relative === 'scripts/lib/photo-link.mjs')
+        photoLink += size;
+      if (relative === 'scripts/lib/contexts.mjs')
+        contexts += size;
+      if (relative === 'scripts/lib/grounds.mjs')
+        grounds += size;
+      if (relative === 'scripts/lib/set-print.mjs')
+        setPrint += size;
+      if (relative === 'scripts/lib/end-layout.mjs')
+        layoutsEnd += size;
+      if (relative === 'scripts/lib/page-finish.mjs')
+        finish += size;
+      if (relative === 'scripts/lib/mapfold.mjs')
+        mapfold += size;
+      if (relative === 'scripts/lib/halftone.mjs')
+        halftone += size;
+      if (relative === 'scripts/lib/planes.mjs')
+        planes += size;
+      if (relative === 'scripts/lib/ridge.mjs')
+        ridge += size;
+      if (relative === 'scripts/lib/passage.mjs')
+        passage += size;
+      if (relative === 'scripts/lib/lathe.mjs')
+        lathe += size;
+      if (relative === 'scripts/lib/field.mjs')
+        field += size;
+      if (relative === 'scripts/lib/arc.mjs')
+        arc += size;
+      if (relative === 'scripts/lib/drawer.mjs')
+        drawer += size;
+      if (relative === 'scripts/lib/album.mjs')
+        album += size;
+      if (relative === 'scripts/lib/assembly.mjs')
+        assembly += size;
+      if (relative === 'scripts/lib/transfer.mjs')
+        transfer += size;
+      if (relative === 'scripts/lib/journey.mjs')
+        journeys += size;
+      if (relative === 'scripts/lib/look-flow.mjs')
+        flow += size;
+      if (/^scripts\/lib\/chapter(?:-[a-z]+)?\.mjs$/.test(relative))
+        chapters += size;
+      if (/^scripts\/lib\/(?:scene-plan|picture-motion)\.mjs$/.test(relative))
+        cameras += size;
+      if (relative === 'scripts/lib/scene.mjs')
+        scenes += size;
+      if (/^scripts\/(?:lib\/)?story(?:-[a-z]+)?\.mjs$/.test(relative))
+        stories += size;
+      if (/^scripts\/(?:lib\/)?paint(?:-[a-z]+)?\.mjs$/.test(relative))
+        colors += size;
+      if (/^scripts\/(?:lib\/)?mascot(?:-[a-z]+)?\.mjs$/.test(relative))
+        figures += size;
+      if (/^(?:assets\/poster\/|scripts\/(?:lib\/)?poster(?:-[a-z]+)?\.mjs$)/.test(relative))
+        posters += size;
+      if (/^scripts\/lib\/carry(?:-[a-z]+)?\.mjs$/.test(relative))
+        carry += size;
+      if (/^scripts\/(?:button|lib\/button-(?:board|source))\.mjs$/.test(relative))
+        press += size;
+      if (/^scripts\/(?:cast|lib\/cast-[a-z]+)\.mjs$/.test(relative))
+        casts += size;
+      if (/^scripts\/lib\/button-(?:shapes|fit)\.mjs$/.test(relative))
+        buttons += size;
+      if (/^scripts\/(?:rates|lib\/rates-[a-z]+)\.mjs$/.test(relative))
+        rates += size;
+      if (/^scripts\/(?:ink|lib\/ink-(?:screen|source|board))\.mjs$/.test(relative))
+        ink += size;
+      if (/^scripts\/(?:sign|lib\/sign-[a-z]+)\.mjs$/.test(relative))
+        signs += size;
+      if (/^scripts\/lib\/sign-(?:profile|ruler)\.mjs$/.test(relative))
+        curves += size;
+      if (relative === 'scripts/lib/sign-stamp.mjs')
+        stamp += size;
+      if (relative === 'scripts/lib/sign-board.mjs')
+        signBoard += size;
+      if (relative === 'scripts/lib/look-reflow.mjs')
+        reflow += size;
+      if (relative === 'scripts/lib/light-arrival.mjs')
+        arrival += size;
+      if (relative === 'scripts/lib/light-layout.mjs')
+        detail += size;
+      if (relative === 'scripts/lib/button-actions.mjs')
+        gestures += size;
+      if (relative === 'scripts/lib/button-layout.mjs')
+        fit += size;
+      if (relative === 'scripts/lib/lettering-lines.mjs')
+        phrases += size;
+      else if (/^(?:assets\/lettering\/|scripts\/lib\/lettering(?:-[a-z]+)?\.mjs$)/.test(relative))
+        letters += size;
+      if (relative === 'scripts/lib/button-ink.mjs')
+        swaps += size;
+      if (relative === 'scripts/lib/lettering-stack.mjs')
+        stack += size;
+      if (/^assets\/lettering\/(?:tenor-sans|jost)\//.test(relative))
+        faces += size;
+      if (/^scripts\/lib\/words-[a-z]+\.mjs$/.test(relative))
+        words += size;
+      if (/^scripts\/lib\/light-(?:source|optics|motion|css)\.mjs$/.test(relative))
+        optics += size;
+      if (/^scripts\/lib\/sheet-(?:source|board)\.mjs$/.test(relative))
+        sheet += size;
+      if (/^assets\/paper\/paper\.(js|css)$/.test(relative))
+        paper += size;
+      if (relative === 'scripts/lib/navigation.mjs')
+        nav += size;
+      if (relative === 'assets/fan/fan.js')
+        fan += size;
+      if (/^scripts\/(?:lib\/)?aperture(?:-(?:mask|plate|studio))?\.mjs$/.test(relative))
+        aperture += size;
+    }
     return entries;
   }
   const entries = extract(bytes, name);
@@ -356,7 +367,7 @@ try {
   assert(setPrint>0 && setPrint<4100,'timetable artwork, '+setPrint+' bytes');
   assert(grounds>0&&grounds<1650,'color across a page, '+grounds+' bytes');
   assert(contexts>0&&contexts<3200,'subject context, '+contexts+' bytes');
-  let original=bytes.length;
+  let original=bytes.length + saved;
   for (const [file, limit] of optional) {
     const size=sizes.get(file);
     assert(size>0 && size<limit, file+' installed size '+size);
@@ -519,7 +530,6 @@ try {
     'Keep references/writing.md identical to the standalone writing guide without its frontmatter.');
   assert(writing.length < 3200);
   // A single-skill install gets only skills/taste-skill, without its sibling.
-  const sourceFor = file => fs.readFileSync(path.join(repo, 'skills/taste-skill', file), 'utf8').replace(/\r\n/g, '\n');
   assert(sourceFor('SKILL.md').includes('](references/writing.md)'));
   assert(sourceFor('SKILL.md').includes('photos.mjs search --series'));
   assert(sourceFor('SKILL.md').includes('](assets/strip/README.md)'));
