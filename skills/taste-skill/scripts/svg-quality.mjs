@@ -10,7 +10,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import path from 'node:path';
 
-const attr=(tag,name)=>tag.match(new RegExp('\\s'+name+'\\s*=\\s*"([^"]*)"','i'))?.[1];
+const attr=(tag,name)=>{const m=tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s"\'=<>`]+))','i'));return m?(m[1]??m[2]??m[3]):undefined;};
 export function checkSvgQuality(html){
   const findings=[], pageWidths=new Set(); let drawn=0, n=0;
   const photos=[...html.matchAll(/<img\b[^>]*>/gi)].filter(m=>/\.(jpe?g|webp|avif)\b/i.test(attr(m[0],'src')??'')).length;
@@ -24,10 +24,10 @@ export function checkSvgQuality(html){
     const named=attr(open,'aria-label')?.trim()||attr(open,'aria-labelledby')||/<title>\s*\S/i.test(svg);
     if(!named)findings.push({id:'unnamed',level:'FAIL',at,msg:'the drawing does not say what it shows (aria-label or <title>)'});
     if(kind!=='mark'&&!/data-chart|data-diagram/i.test(open))drawn++;
-    const widths=new Set([...svg.matchAll(/stroke-width\s*[=:]\s*"?([\d.]+)/gi)].map(w=>Number(w[1])).filter(w=>w<=6));   // wider strokes are bands (a river, a road), not line weights
+    const widths=new Set([...svg.matchAll(/stroke-width\s*[=:]\s*["']?([\d.]+)/gi)].map(w=>Number(w[1])).filter(w=>w<=6));   // wider strokes are bands (a river, a road), not line weights
     widths.forEach(w=>pageWidths.add(w));
     if(widths.size>4)findings.push({id:'stroke-weights',level:'FAIL',at,msg:widths.size+' stroke widths in one drawing ('+[...widths].sort((a,b)=>a-b).join(', ')+'); keep three, by role'});
-    const paths=[...svg.matchAll(/\sd\s*=\s*"([^"]*)"/gi)].map(p=>p[1]);
+    const paths=[...svg.matchAll(/\sd\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(p=>p[1]??p[2]??p[3]);
     if(shapes<=5&&paths.length&&paths.every(d=>/z\s*$/i.test(d.trim())&&/[cqs]/i.test(d)&&!/[lhva]/i.test(d.replace(/^\s*m[^a-z]*/i,''))))
       findings.push({id:'blob',level:'FAIL',at,msg:'closed curves only: a blob, not a drawing of the subject'});
     for(const d of paths){
