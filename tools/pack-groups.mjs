@@ -46,13 +46,14 @@ export const shared=[
   'look-dock look-reflow',
   'look-crop look-task',
   'question evidence',
-  'gallery-through gallery-page',
+  'gallery-through exchange gallery-page',
   'theatre closing',
   'aperture-command aperture-studio',
   'mascot-source mascot-studio',
   'cast-source cast-board',
   'paint-contrast paint-source',
-  'sign-ruler sign-source'
+  'sign-ruler sign-source sign-board',
+  'illustrated chapter'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));
