@@ -67,11 +67,15 @@ function pair(book,options){
   }
   if(!requested&&(notes||options.carry||options.scene==='off'))return;
   if(!requested&&options.left<2)return;
-  // Keep the first camera and all eight sections when a second camera
-  // would turn two independent stops into one. Explicit pairs still win.
-  if(!requested&&book.scene&&(options.autoScene||options.scene==='auto')&&options.summary&&steps.length<=8)return;
+  // A pair shares one stop, including on pages without a camera.
+  if(!requested&&(options.autoScene||options.scene==='auto'||!book.scene&&media)&&options.summary&&steps.length<=8)return;
   const scene=book.scene?book.target:-1;
   const runs=[];
+  // When several real pairs compete, move to a different subject on
+  // the next draw. A bonded pair always beats two unrelated sections.
+  const join=s=>'join/'+s.label;
+  const bag=!requested&&options.summary&&options.drawn;
+  const last=bag&&[...bag].findLast(x=>typeof x==='string'&&x.startsWith('join/'));
   for(let i=1;i<steps.length-2;i++){
     for(let n=2;n<=3&&i+n<steps.length;n++){
       if(!requested&&options.left<n)continue;
@@ -79,7 +83,7 @@ function pair(book,options){
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish','shelf'].includes(s.part)))continue;
       // A third shot must not take the first half of a separate pair.
       if(!requested&&n===3&&group[2].bond&&!group[1].bond)continue;
-      const score=(group[0].bond?2:0)+(requested?(n-2)*.5:0)+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
+      const score=(group[0].bond?2:0)-(last===join(group[0])?1:0)+(requested?(n-2)*.5:0)+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
       runs.push({group,score});
     }
   }
@@ -107,6 +111,9 @@ function pair(book,options){
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
+  if(kind!=='software'&&['data','model'].includes(media)&&
+    /\b(?:compare|measur\w*|settings?|distances?|presets?|amounts?|totals?|vergleichen|mess\w*|entfernung\w*|werte|einstellungen)\b/i.test(options.summary))
+    picks.push('transfer');
   if(kind!=='software'&&!picks.includes('track')&&(!media||['photo','work'].includes(media))&&
     (pages||albumMatch(options.summary)))
     picks.push('album');
@@ -145,6 +152,7 @@ function pair(book,options){
   const brief=!requested&&steps.length<10&&!third;
   if(run.group.length!==2&&(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer'))
     run=runs.find(r=>r.group.length===2);
+  if(bag){if(last)bag.delete(last);bag.add(join(run.group[0]))}
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;
   return {chapter:mode,thread:modes[mode]};

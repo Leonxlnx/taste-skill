@@ -2,6 +2,7 @@
 // Match only the summary supplied for the draw. Emit library text alone.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { rotation } from './style-random.mjs';
 import { timedSubject, timedPages } from './timed-work.mjs';
 import { purpose } from './purpose.mjs';
 
@@ -118,7 +119,7 @@ const paths={
   ],
   journey:[
     'Show the effort of one route.',
-    ['123456','341256','134256'], '34',
+    ['123456','341256','213456'], '34',
     'open|Trip|Name destination, activity and guide.',
     'wide|Destination|Show a local landmark. With clear sky, try skyline.mjs to pass the name behind a ridge.',
     'rows|Options|Align duration, effort and price by route.',
@@ -166,11 +167,11 @@ const paths={
   ],
   exchange:[
     'Show who uses one result and what it costs.',
-    ['132456','213456','241356'], '13',
+    ['132456','213456','321456'], '13 34 14',
     'open|Result|Name the job and user. Link to the trial.',
     'pair|Example|Locate one field in the source. Keep code in the trial.',
     'work|Trial|Run a labeled sample. Allow edits and retries.',
-    'wide|Use|Render the output. Update on input changes.',
+    'wide|Use|Show the result in use. Link to its editable input.',
     'detail|Exception|Keep a partial result beside its recovery.',
     'spread|Integration|Show the handoff. Keep setup with the trial.',
     'rows|Usage|Show cost per run, usage and allowance.',
@@ -204,10 +205,10 @@ export function reading(kind,summary,seed,drawn){
 
 export function arrange(key,lines,seed,drawn){
   const [turn,orders,pairs,opening,...body]=lines;
-  const rest=orders.filter(order=>!drawn?.has(key+'/'+order));
-  const options=rest.length?rest:orders;
-  const order=options[hash(key+'/'+seed)%options.length];
-  drawn?.add(key+'/'+order);
+  const options=rotation(orders.map(o=>key+'/'+o),drawn);
+  const pick=options[hash(key+'/'+seed)%options.length];
+  drawn?.add(pick);
+  const order=pick.slice(key.length+1);
   const steps=[opening,...[...order].map(i=>body[i-1]),body.at(-1)].map(line=>{
     const [part,label,proof]=line.split('|');
     return {part,label,proof};

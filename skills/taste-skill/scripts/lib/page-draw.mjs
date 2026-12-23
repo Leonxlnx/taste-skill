@@ -9,9 +9,15 @@ import { hash } from './style-random.mjs';
 function signature(book) {
   const layouts = book.steps.slice(1,-1).filter((s,i) =>
     !s.linked && (!book.scene || i+1 !== book.target));
-  return [book.ending, book.scene, book.chapter,
+  const id=[book.ending, book.scene, book.chapter,
     book.motif || book.surface || book.steps.map(s => s.part).join('/'),
     layouts[0]?.pattern, layouts.at(-1)?.pattern].map(id => id ? 1 + hash(id) % 65535 : 0);
+  // Two bytes for each end. Keep the grid and the subject comparable
+  // separately without storing a label, path or piece of user input.
+  [book.steps[1],book.steps.find(s=>s.linked)].forEach((s,i)=>{
+    id[i+4]=(id[i+4]%256)*256+(s?1+hash(s.label)%255:0);
+  });
+  return id;
 }
 
 export function pageDraw(kind, summary, flags) {
@@ -51,11 +57,13 @@ export function pageDraw(kind, summary, flags) {
       let best, low = Infinity;
       for (const candidate of candidates) {
         const next = record(candidate[0]);
-        const weights = [9,5,6,motifs.has(candidate[0]) ? 9 : 2,4,4];
+        const weights = [9,5,6,motifs.has(candidate[0]) ? 9 : 2,3,3];
         let cost = 0;
         for (const [age,row] of prior.entries()) {
           for (let i=0; i<next.length; i++) {
-            if (next[i] === row.page[i]) cost += weights[i] / (age+1)**(i===0 || i===3 ? 1 : 2);
+            const a=next[i],b=row.page[i];
+            if(i>3&&a%256&&a%256===b%256)cost+=5/(age+1)**2;
+            if (i<4?a===b:a>>8===b>>8) cost += weights[i] / (age+1)**(i===0 || i===3 ? 1 : 2);
           }
         }
         if (cost < low) { best = candidate; low = cost; }

@@ -364,3 +364,26 @@ const work=plan('dashboard','proof',{summary:'Book a guesthouse with three rooms
 assert.equal(work.steps.length,4);
 assert(!work.scene&&!work.chapter);
 console.log('ok -',signatures.size*32,'seeded story expansions, task constraints, adjacent subjects and controls');
+
+// A proofing site has a decision about a photo of its own. It still
+// needs work between the opening and the close on a live UI brief.
+for(const summary of [
+  'Photography proofing albums favorites feedback client gallery compare and review details of photos',
+  'Bildauswahl für Kunden. Bilder in einer Kundengalerie vergleichen und die Auswahl übertragen.'
+]){
+  for(let seed=0;seed<28;seed++){
+    const {steps}=plan('software','diptych',{summary,seed,task:'handoff',media:'ui'});
+    assert(steps.some(s=>s.label==='Selection'&&!s.linked&&s.part==='work'),summary);
+    const count=steps.filter(s=>s.linked).length;
+    assert(steps.length-count+Number(!!count)>=8);
+  }
+}
+for(const [kind,media,summary] of [
+  ['site','data','Museum guides science exhibit distances compare the planets and their orbits education'],
+  ['product','model','Synthesizer audio sampling music loops pads oscillator tone compare performance orders presets']
+]){
+  const drawn=new Set();
+  const picks=Array.from({length:6},(_,seed)=>plan(kind,'horizon',{seed,summary,media,drawn}).chapter);
+  assert(picks.includes('transfer')&&picks.includes('track'),picks.join('/'));
+}
+console.log('ok - proofing decisions and shared values in data and model studies');

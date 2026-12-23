@@ -32,6 +32,8 @@ export function extend(kind,s,seed,steps,add,views){
     if(at)options.push({at,part,label,proof,rank:hash('follow/'+seed+'/'+label)});
   };
   if(kind==='software'){
+    if(has(/ (?:proofing|client gallery|fotoauswahl|bildauswahl|kundengalerie) /))
+      offer('Source/First edit','work','Selection','Compare two frames. Keep the chosen filename.');
     if(billed(s)&&!known('Usage'))
       offer(last,'rows','Plan','Cost for the example with units, allowance and limit.');
     if(has(/ (?:import\w*|migrat\w*|convert\w*|transfer\w*|umzug|umsteigen|konvertier\w*) /))

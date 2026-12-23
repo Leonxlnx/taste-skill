@@ -25,7 +25,7 @@ export function purpose(kind,s){
     test:'Read the pictures without captions. Check credits.',key:'essay',
     path:[
       'Follow one detail through the photographs.',
-      ['1234567','3124567','1236457'],'12 45',
+      ['1234567','3124567','4512367'],'12 45',
       'open|Title|Lead with one frame and the title.',
       'wide|Scene|Locate the subject.',
       'detail|Trace|Find a recurring detail.',

@@ -23,6 +23,7 @@ for(const [summary,cut] of [
     if(!book.chapter)continue;
     assert.equal(book.steps.filter(s=>s.linked).length,2);
     assert(book.ink&&!book.carry&&book.motif);
+    assert(book.steps.length>=9,summary+' keeps eight stops including the illustrated pair');
     const files=chapterFiles(book.chapter);
     const body=assemble(book,patterns,files);
     assert.match(body.html,/class="tc-art"/);

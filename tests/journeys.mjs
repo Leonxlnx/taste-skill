@@ -107,10 +107,20 @@ const evidence={
   journey:['Day out/Terrain'],
   slot:['Example/Work','Work/People'],
   table:['Dish/Kitchen','Room/Service'],
-  exchange:['Example/Use'],
+  exchange:['Example/Use','Use/Exception','Example/Exception'],
   lookup:['Record/Passage'],
   edition:['Spread/Page']
 };
+// After three draws the next round begins. The previous lead cannot start it.
+for(const [kind,summary,key] of examples){
+  for(let seed=0;seed<12;seed++){
+    const drawn=new Set(['other']);
+    const first=Array.from({length:8},()=>reading(kind,summary,seed,drawn).steps[1].label);
+    assert(new Set(first).size===3,key+' '+first);
+    for(let i=1;i<first.length;i++)assert.notEqual(first[i],first[i-1],key);
+    assert(drawn.has('other'));
+  }
+}
 const variants=new Map(),seen=new Map();
 for(const [kind,summary,key,id] of examples){
   const endingsSeen=new Set(),drawn=new Set();
@@ -124,6 +134,7 @@ for(const [kind,summary,key,id] of examples){
     const base=reading(kind,summary,seed).steps.map(s=>s.label);
     const kept=steps.map(s=>s.label).filter(label=>base.includes(label));
     if(key==='exchange'){
+      if(base[1]==='Use')assert(base.indexOf('Example')<base.indexOf('Exception'));
       assert(base.indexOf('Trial')<base.indexOf('Exception'),base.join('/'));
       assert(base.indexOf('Trial')<base.indexOf('Integration'),base.join('/'));
     }
