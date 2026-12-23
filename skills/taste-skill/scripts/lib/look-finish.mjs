@@ -17,6 +17,23 @@ export function checkFinish(){
     return css.backgroundImage!=='none'&&Number(css.opacity)>.14&&(!p||css.content!=='none');
   });
 
+  // A single short heading beside a column of closed questions can
+  // leave the entire screen without an answer. Don't flag open examples.
+  if(w>=960)for(const title of Array.from(document.querySelectorAll('h2')).slice(0,100)){
+    if(!shown(title)||title.closest(skip+',footer,[role=contentinfo]'))continue;
+    const s=title.closest(nest);
+    if(!s||s.querySelector('h2')!==title||s.querySelector('h1,details[open],[aria-expanded=true],img,video,form,pre,table')||
+      [...s.querySelectorAll('p')].some(shown))continue;
+    const items=[...s.querySelectorAll('details > summary,button[aria-controls][aria-expanded=false]')].filter(shown);
+    if(items.length<4||items.length>16||items.filter(e=>/[?？]/.test(e.innerText)).length<3)continue;
+    const a=rect(title),b=rect(items[0]),end=rect(items.at(-1));
+    if(a.top+scrollY>h*.55&&Math.abs(a.top-b.top)<h*.13&&b.width>=w*.28&&
+      (a.right<=b.left+1||b.right<=a.left+1)&&Math.abs(b.left-end.left)<12&&end.bottom-b.top>h*.2){
+      note('closed-answers',a.top,'Only the title sits beside the closed questions. Show one useful answer. Try a readable column or explain the limit beside the control.');
+      break;
+    }
+  }
+
   // Three subdivisions of one short paragraph can easily pass a count
   // of sections. Keep comparisons and editorial side notes together.
   const groups=new Map();

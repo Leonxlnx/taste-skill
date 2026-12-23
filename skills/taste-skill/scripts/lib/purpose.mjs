@@ -3,6 +3,7 @@
 import './help.mjs';
 import { route } from './story-routes.mjs';
 import { rollout } from './rollout.mjs';
+import { editing } from './editing.mjs';
 
 export function purpose(kind,s){
   if(!['site','place','software'].includes(kind))return;
@@ -15,7 +16,7 @@ export function purpose(kind,s){
       idea:'Try part of a real lesson.',
       test:'Repeat it and find the next exercise.'
     };
-    return rollout(s);
+    return rollout(s)||editing(s);
   }
   if(has(/ (?:software|directory|listings|for hire|design studio|verzeichnis) /))return;
   if(has(/ (?:photo(?:graphic)? essays?|(?:photo|picture) stor(?:y|ies)|foto(?:essay|reportage|strecke)\w*|fotografische\w* (?:essays?|reportagen?|serien?)) /)&&

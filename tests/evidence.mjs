@@ -56,6 +56,42 @@ const options=(kind,summary,seed)=>({
   ...(kind!=='software'&&{views:6,scene:'auto'})
 });
 const get=(kind,summary,seed,patch={})=>plan(kind,kind==='software'?'instrument':'horizon',{...options(kind,summary,seed),...patch});
+// A creation tool should not be sold through reports about its users.
+// The first interaction and the destination of the work should agree.
+for(const [brief,id,first,part,last] of [
+  ['Program drum loops in the browser, change the tempo, save a beat and compare plans.','canvas','Instrument','Parts','Keep'],
+  ['Beats bauen, Tempo ändern und einen Rhythmus speichern. Preise und Hilfe.','canvas','Instrument','Bar','Keep'],
+  ['Step sequencer for making music with pads. Edit one part.','canvas','Instrument','Pace','Keep'],
+  ['Client proofing for photographers. Select favorites and compare images. Prices.','handoff','Set','Inspection','Review'],
+  ['Kundengalerie für Fotos mit Bildauswahl und Favoriten. Tarife.','handoff','Set','Selection','Review'],
+  ['Clients pick photos and leave notes for the photographer.','handoff','Set','Photographer','Review']
+]){
+  const drawn=new Set(),starts=new Set();
+  for(let seed=0;seed<25;seed++){
+    const task=direct('software',brief,{variant:seed%3,media:'ui'});
+    assert.equal(task.id,id,brief);
+    const book=get('software',brief,seed,{task:id,drawn});
+    const names=book.steps.map(p=>p.label);
+    assert.equal(names[0],first,brief);
+    assert.equal(names.at(-1),last);
+    assert(names.includes(part)&&names.length>=8);
+    assert.equal(names.includes('Plans'),/plans|prices|preise|tarife/i.test(brief));
+    assert(!JSON.stringify(book).includes('PrivateWord495'));
+    starts.add(names[1]);
+  }
+  assert(starts.size>=4,brief);
+}
+for(const brief of [
+  'Music analytics. Measure beats per minute and report anomalies.',
+  'Heartbeat API for background jobs. Schedule every 30 minutes.',
+  'Save time by browsing the latest reviews of drum machine hardware.',
+  'A shop for beat makers to buy drum machines with pads and change tempo.',
+  'Client invoicing software for a photo studio. Select billing terms.',
+  'Bildauswahl im Archiv. Nach Fotos suchen.',
+  'Save the opening hours of each shop. A delivery team that beats the traffic.'
+])assert(!['Instrument','Set'].includes(get('software',brief,17).steps[0].label),brief);
+console.log('ok - sound editing and client selection keep their own story, limits and alternatives');
+
 // Count the assembled surfaces, not the number of frames in a camera move.
 // The footer is separate. A transition must not replace a real decision.
 for(const [kind,brief,term,options] of [

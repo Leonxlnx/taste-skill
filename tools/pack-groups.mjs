@@ -37,7 +37,7 @@ export const shared=[
   'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow',
   'contexts subjects approach continuation',
   'dial album drawer',
-  'timed-work rollout purpose journey',
+  'timed-work rollout editing purpose journey',
   'end-layout page-finish trail story-shift',
   'surface-water ridge surface',
   'button-actions button-ink button-shapes',

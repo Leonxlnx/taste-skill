@@ -44,13 +44,13 @@ Try the first draw or compare `--count 3 --sheet`. Without Node sketch both size
 
 Header and hero fill even tall screens. Try `min-height:100svh` and grid rows `auto 1fr`. Let text grow.
 
-Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles beside their own copy. Let work span empty columns. Change pace after two similar rows. Answer short questions in place. In an FAQ, lead with an open answer. No empty title column.
+Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles beside their own copy. Let work span empty columns. Change pace after two similar rows. Teach the first move on the control. Explain limits where they apply. Add a separate FAQ only on request. Put the first answer in view and keep questions with answers. No empty title column.
 
-Show a real action or limit. Repeat photos only to reveal a detail. In the middle, carry one identifying feature from the work into the next choice through crop, lettering or behavior.
+Show a real action or limit. Repeat photos only to reveal a detail. Try the page with the hero hidden. Carry a real feature into a later choice through crop, lettering or behavior. Change it with the visitor’s input.
 
 Optional tools in `scripts/`
 
-- **Bento.** For comparable features try `bento.mjs 4 --even`. Fit different views with `bento.mjs wide,tall,square,short`. Show one thing per tile. Share a picture with `--field scene.jpg`.
+- **Bento.** For comparable features try `bento.mjs 4 --even`. Fit different views with `bento.mjs wide,tall,square,short`. Give each tile its own useful view. Share a picture with `--field scene.jpg`.
 - **Detail.** `peek.mjs case.jpg "brass hinge" "Open case" --focus 64,28` links a detail in a sentence to its photo.
 - **Background.** Try `gradient.mjs --image shot.jpg --sheet` for light from a photo. Check both crops. Keep the seed. Replace `--sheet` with `--shape NAME`.
 - **State.** Use `reply.mjs "Play" "Pause" "Resume"` with real states. Keep the button still as the label changes.

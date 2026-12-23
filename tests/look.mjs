@@ -11,6 +11,7 @@ import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { checkBalance } from '../skills/taste-skill/scripts/lib/look-balance.mjs';
+import { checkFinish } from '../skills/taste-skill/scripts/lib/look-finish.mjs';
 import { checkDivisions } from '../skills/taste-skill/scripts/lib/look-divisions.mjs';
 import { checkSpace } from '../skills/taste-skill/scripts/lib/look-space.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
@@ -933,6 +934,35 @@ try {
         distant.replace('<p ','<p hidden ')
       ])assert.deepEqual(await headlineArt(quiet),[]);
       assert.deepEqual(await headlineArt(distant,700),[]);
+
+      // An entire empty column next to closed questions. Keep this a review
+      // hint. Leave open answers, single columns and working disclosures alone.
+      const answerHints = async (target, width = 1440) => {
+        await readOpening('<main><div style="height:100vh"></div>'+target+'</main>', { width });
+        const reply = await call('Runtime.evaluate', {expression:'(' + checkFinish.toString() + ')()',returnByValue:true});
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'closed-answers');
+      };
+      const nextTo = rows => '<section style="display:grid;grid-template-columns:40% 60%;padding:0;min-height:0">' +
+        '<h2 style="margin:0">More</h2><div>'+rows+'</div></section>';
+      const questions = '<details><summary style="display:block;min-height:72px">Private question?</summary>' +
+        '<p>Private answer</p></details>';
+      const emptySide = nextTo(questions.repeat(5));
+      for(const rows of [emptySide, nextTo('<button style="width:100%;height:72px" aria-controls="a" aria-expanded="false">Private question?</button>'.repeat(4))]){
+        const found = await answerHints(rows);
+        assert.equal(found.length,1);
+        assert.equal(found[0].level,'review');
+        assert(!JSON.stringify(found).includes('Private'));
+      }
+      for(const rows of [
+        emptySide.replace('display:grid','display:block'),
+        emptySide.replace('<details>', '<details open>'),
+        emptySide.replace('<h2','<p>First answer</p><h2'),
+        emptySide.replaceAll('?', '.'),
+        nextTo(questions.repeat(3))
+      ])assert.deepEqual(await answerHints(rows),[]);
+      assert.deepEqual(await answerHints(emptySide,390),[]);
+      console.log('ok - a bare desktop column next to unanswered questions prompts a private review');
 
       // A three-quarter detail and a landscape view can still sit beside
       // identical text columns. A gallery or a spread in between breaks the run.
