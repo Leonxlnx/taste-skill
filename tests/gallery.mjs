@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkExchange } from './exchange.mjs';
 import { runCheck } from './run-check.mjs';
 import { picture, sentinel } from './fixture-picture.mjs';
 import { openTab, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';
@@ -40,6 +41,7 @@ async function input(){
   }
   save('c.json',JSON.stringify(captions));
   for(const args of [[files[0]],[...files,'--layout','constructor'],[...files,'--output','here'],
+    [...Array(7).fill(files[0]),'--layout','exchange'],
     [files[0],files[1],files[0]],[files[0],files[1],'https://example.test/work.jpg']]){
     await run(['c.json',...args],1);
   }
@@ -62,7 +64,9 @@ async function build(layout){
   assert(html.includes('Rose &amp; Reed &lt;work&gt;') && !html.includes(alt));
   assert.equal(html.split('<script').length,2);
   assert.equal(html.split('<a href="work-').length,4);
-  for(const name of ['chevron-left','chevron-right','bars-3','x-mark','arrows-pointing-out'])
+  const icons=['x-mark','arrows-pointing-out'];
+  if(layout!=='exchange')icons.push('chevron-left','chevron-right','bars-3');
+  for(const name of icons)
     assert(html.includes('data-glyph="'+name+'"'),name);
   assert(String(read('gallery.css')).includes('Copyright (c) Tailwind Labs, Inc.'));
   assert(!html.includes('http:')&&!html.includes('https:'));
@@ -129,6 +133,10 @@ async function check(browser,layout,folder){
   await call('Page.navigate',{url:'about:blank'});
   await call('Emulation.setScriptExecutionDisabled',{value:false});
   await visit('index.html');
+  if(layout==='exchange'){
+    await checkExchange({ev,paint,media,size,click,key,text,alt});
+    return close();
+  }
   assert.equal(await ev(()=>document.querySelector('h1').textContent),text);
   assert.equal(await ev(()=>document.querySelector('.ts-album').dataset.show),layout==='index'?'index':'cover');
   if(layout==='index')await click('.ts-toggle');
@@ -351,12 +359,12 @@ async function check(browser,layout,folder){
 try{
   await input();
   const variants=new Map();
-  for(const layout of ['slash','corners','index','through'])variants.set(layout,await build(layout));
-  assert.equal(new Set(variants.values()).size,4);
+  for(const layout of ['slash','corners','index','through','exchange'])variants.set(layout,await build(layout));
+  assert.equal(new Set(variants.values()).size,5);
   const browser=startChrome({args:['--disable-background-networking'],startMs:33000});
   try{
     await browser.ready;
     for(const [layout,path] of variants)await check(browser,layout,path);
   }finally{await browser.close();}
-  console.log('ok - local photo exports, text and metadata boundaries, 4 layouts, 80 views, scroll through type, drag, keys, no script and reduced motion');
+  console.log('ok - local photo exports, text and metadata boundaries, 5 layouts, 90 views, photo exchange, scroll through type, drag, keys, no script and reduced motion');
 }finally{rmSync(root,{recursive:true,force:true});}

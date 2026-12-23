@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Build an interactive photographic opening from 2–12 local stills. Node 22+ and Chrome or Edge.
+  Build an interactive photo gallery from 2–12 local stills. Node 22+ and Chrome or Edge.
     node <skill>/scripts/gallery.mjs captions.json first.jpg second.png --layout corners
 
   Captions are a local UTF-8 JSON file up to 32 KiB. Match the picture order.
@@ -12,6 +12,7 @@
   --layout slash   A cut through the title. Choose a centered subject.
            corners Two views in opposite corners. Try a detail and a wide shot.
            through Scroll through a short title into the full photo. By request.
+           exchange  Swap a detail with the main print. Use 2–6 photos.
            index   Browse by name with a moving preview. Use distinct names.
   Use --serif only when requested or supplied with the identity.
   Default picks by the first aspect ratio. --json prints the output folder and layout.
@@ -57,7 +58,8 @@ async function run(){
     json:{type:'boolean'},serif:{type:'boolean'},layout:{type:'string'}
   }});
   if(files.length<2 || files.length>12)throw Error('Supply captions.json and two to twelve local stills. See --help.');
-  if(values.layout!==undefined && !['slash','corners','index','through'].includes(values.layout))throw Error('Choose slash, corners, index or through.');
+  if(values.layout!==undefined && !['slash','corners','index','through','exchange'].includes(values.layout))throw Error('Choose slash, corners, index, through or exchange.');
+  if(values.layout==='exchange'&&files.length>6)throw Error('Use 2 to 6 pictures for exchange.');
   const copy=captions(path,files.length);
   const paths=files.map(f=>realpathSync(picture(f).file));
   if(new Set(paths).size!==files.length)throw Error('Use different pictures.');

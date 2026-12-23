@@ -76,6 +76,7 @@ try {
   const optional = new Map([
     ['scripts/reply.mjs', 4500],
     ['scripts/lib/finish-note.mjs', 5100],
+    ['scripts/lib/exchange.mjs', 3850],
     ['scripts/bento.mjs', 3000],
     ['scripts/lib/bento-grid.mjs', 5350],
     ['scripts/lib/optics.mjs', 2150],

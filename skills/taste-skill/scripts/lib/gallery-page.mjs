@@ -5,6 +5,7 @@ import { heroicons } from '../glyph.mjs';
 import { fontFiles } from './lettering-files.mjs';
 import { withDisplay } from './lettering.mjs';
 import { through, throughCss } from './gallery-through.mjs';
+import { exchange, printCSS, printSwap } from './exchange.mjs';
 import { play } from './gallery-play.mjs';
 
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -13,7 +14,7 @@ const arrows='<button type="button" aria-label="Previous photo" data-step="-1">'
   '</button><button type="button" aria-label="Next photo" data-step="1">'+icon('chevron-right')+'</button>';
 
 export function gallery(copy,layout,serif){
-  const dive=layout==='through';
+  const dive=layout==='through',tray=layout==='exchange';
   const {colors}=copy.images[0];
   const title=escape(copy.title);
   const type={family:'Instrument Sans',folder:'assets/fonts/instrument-sans',tracking:-.03,title:layout==='corners'?440:dive?700:680,menu:530};
@@ -25,7 +26,7 @@ export function gallery(copy,layout,serif){
   });
   const letters='<span class="ts-letter ts-title">'+title+'</span>';
   const pane='<div class="ts-pane"><img alt="">'+letters+'</div>';
-  const fragment=`<section class="ts-album" data-layout="${layout}" style="--sheet:${colors.paper};--type:${colors.ink}">
+  const fragment=tray?exchange(title,links,icon):`<section class="ts-album" data-layout="${layout}" style="--sheet:${colors.paper};--type:${colors.ink}">
   <div class="ts-heading">
     <h1 class="ts-title">${title}</h1>
     <button type="button" class="ts-toggle" hidden>${icon('bars-3')}<span>All photos</span></button>
@@ -62,9 +63,10 @@ export function gallery(copy,layout,serif){
 ${fragment}
 </main></body></html>\n`;
   const fonts=fontFiles(face);
-  fonts['font.css']=fonts['font.css'].replace(':root','.ts-album').replace('.ts-title','.ts-album .ts-title');
-  return {...fonts,'index.html':page,'gallery.html':fragment+'\n','gallery.css':css+(dive?throughCss:''),
-    'gallery.js':'('+play.toString()+')('+(dive?through.toString():'')+');\n'};
+  const host=tray?'.ts-tray':'.ts-album';
+  fonts['font.css']=fonts['font.css'].replace(':root',host).replace('.ts-title',host+' .ts-title');
+  return {...fonts,'index.html':page,'gallery.html':fragment+'\n','gallery.css':tray?'/*!\n'+notice+'\n*/\n'+printCSS:css+(dive?throughCss:''),
+    'gallery.js':tray?'('+printSwap.toString()+')();\n':'('+play.toString()+')('+(dive?through.toString():'')+');\n'};
 }
 
 const css=`/*!
