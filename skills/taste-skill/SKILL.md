@@ -22,7 +22,7 @@ Read [Taste Copywriting](references/writing.md). Show purpose and action in thre
 
 Node 22+ in the project. `<skill>` is this folder. Check assets. `node "<skill>/scripts/look.mjs" --assets <folder>`
 
-Get photos first. `node "<skill>/scripts/material.mjs"` lists sets and marks. Online add `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light and place. Check rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
+Get photos first. `node "<skill>/scripts/material.mjs"` lists sets and marks. If a demo needs photos and has no subject, run `material.mjs shoot` first. Find a matching series. Online add `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light and place. Check rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
 
 No photo? Show the work. Never fake places or people in code. Map real routes. Try `mount.mjs` on photos. Label proposals. Generate images only on request.
 

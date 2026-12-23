@@ -41,8 +41,19 @@ export async function checkMaterial(skill,root){
   try{
     process.chdir(root);
     console.log=()=>{};
-    const {material,candidate}=await import(pathToFileURL(join(skill,'scripts/material.mjs')));
+    const {material,candidate,shoots}=await import(pathToFileURL(join(skill,'scripts/material.mjs')));
     await material([]);
+    assert(shoots.length>=16);
+    assert.equal(new Set(shoots).size,shoots.length);
+    assert(shoots.every(x=>/^[a-z]+(?: [a-z]+){1,3}$/.test(x)));
+    const suggestions=[];
+    console.log=(...args)=>suggestions.push(args);
+    await material(['shoot']);
+    console.log=()=>{};
+    assert.equal(suggestions.length,1);
+    assert.equal(suggestions[0].length,1);
+    assert(shoots.includes(suggestions[0][0]));
+    await assert.rejects(material(['shoot','private client brief']));
     for(const input of [['set','constructor'],['marks','github','../curl'],['marks','__proto__'],['photo','0'],
       ['photo','1','2','3','4','5','6','7','8','9'],['search','https://foo.test'],['search','A\nB'],
       ['search','coffee','--page','0'],['series','Category:Name'],['anything']]){

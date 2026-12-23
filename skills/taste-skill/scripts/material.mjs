@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
   node material.mjs                         list sets and brand IDs offline
+  node material.mjs shoot                   draw one subject for an open photo demo offline
   node material.mjs set coffee
   node material.mjs marks python typescript curl
   node material.mjs search "railway station hall"
@@ -24,7 +25,7 @@
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, randomInt } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 import { request } from './lib/net.mjs';
@@ -186,13 +187,17 @@ async function contact(items){
   return canvas.toDataURL('image/jpeg',.91).split(',')[1];
 }
 
+// A search lead only when the brief leaves the demo subject open.
+export const shoots='dance rehearsal|surf contest|tailor fitting|ceramic studio|wedding portraits|running campaign|chef at work|concert soundcheck|museum interior|type foundry|climbing session|sneaker campaign|floral still life|jazz concert|bicycle race|furniture showroom'.split('|');
+
 export async function material([mode,...args]){
   if(!mode||mode==='--list'&&!args.length){
     console.log('Photo sets\n'+Object.keys(sets).sort().join(' ')+'\nMarks available online\n'+Object.keys(brands).sort().join(' ')+'\nSee --help for photos and terms.');
     return;
   }
+  if(mode==='shoot'&&!args.length)return console.log(shoots[randomInt(shoots.length)]);
   if(mode==='marks')return marks(args);
-  if(!['search','series','photo','set'].includes(mode))fail('Use set, search, series, photo or marks. See --help.');
+  if(!['search','series','photo','set'].includes(mode))fail('Use set, search, series, photo, marks or shoot. See --help.');
   if(mode==='set'){
     if(args.length!==1||!Object.hasOwn(sets,args[0]))fail('Choose one listed set.');
     args=sets[args[0]].map(String);
