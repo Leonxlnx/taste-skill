@@ -83,6 +83,11 @@ for(let i=0;i<24;i++){
     assert.deepEqual(same.picks,[item]);
     const out=printStyles(same);
     assert(out.includes(item.detail.cue));
+    const withFiles=printStyles({picks:[{...item,start:{folder:'test',cue:''}}]});
+    for(const word of ['paper','ink','active state',item.detail.art,...Object.values(item.detail.color)]){
+      assert(out.includes(word)&&withFiles.includes(word));
+    }
+    assert(withFiles.includes('.ts-tone'));
     assert(!item.type.display);
     assert(item.type.menu>=400&&item.type.menu<=500);
     heavy.add(item.type.title);

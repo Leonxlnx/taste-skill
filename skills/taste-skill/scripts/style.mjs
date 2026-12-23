@@ -276,8 +276,10 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   const minimum = options.pool ? Math.min(...costs.slice(1)) : 0;
   const ties = choose && [], cap = 14;
   let best, paint, display, button, penalty = Infinity;
-  // Compare tied openings. After a clean one, try at most 512 more seeds.
+  // For a return visit, reserve alternatives for the body as well as
+  // the opening. Stop early once there are enough clean choices.
   let limit = (identity || shot) && old.length >= 2 ? 3072 : colors.length > 1 ? 1024 : 256;
+  if (choose && costOfDetail) limit *= 3;
   for (let i = 0; i < limit; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
@@ -306,7 +308,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
     if (ties && repeated === penalty && ties.length < cap) ties.push([trySeed,role,candidate,control]);
     if (penalty === minimum) {
       if (!ties || ties.length === cap) break;
-      limit = Math.min(limit, i + 513);
+      if (!costOfDetail || ties.length >= 9) limit = Math.min(limit, i + (costOfDetail ? 257 : 513));
     }
   }
   if (ties?.length > 1) [best,paint,display,button] = choose(ties);
@@ -441,9 +443,10 @@ export function printStyles(result) {
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.story?.through??p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
-    p.detail && 'Try this below the opening if it fits. ' + p.detail.cue,
-    p.detail?.color && (p.start ? 'Optional .ts-tone on the demo if unbranded. Use --mark for the active state.' :
-      'Optional demo paper, ink and active state. ' + [p.detail.color.paper,p.detail.color.ink,p.detail.color.mark].join(' ')),
+    p.detail?.cue,
+    p.detail?.color && 'If unbranded, start with ' + p.detail.color.paper + ' paper, ' +
+      p.detail.color.ink + ' ink and ' + p.detail.color.mark + ' for the active state.' +
+      (p.start ? ' See .ts-tone.' : '') + ' ' + p.detail.art,
     p.demo && 'Without defaults, try option '+p.demo[0]+' then '+p.demo[1]+' (wrap), '+p.demo[2]+'% on a range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'.',

@@ -36,7 +36,7 @@ Kinds are `site`, `product`, `place`, `portfolio`, `software` (marketing) and `d
 
 In Chrome or Edge fit the hero with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. Otherwise use `--pool N` and fit by hand.
 
-Try the first draw or compare `--count 3 --sheet`. Without Node sketch both sizes. Drop suggestions the brief can’t support.
+Try the first draw or compare `--count 3 --sheet`. Without Node sketch both sizes. For a new identity, build the first view in the suggested colors if given. Preserve the defining shape or behavior of the draw. Test the actual controls. Replace a choice if the work, contrast or brief calls for it. Drop suggestions the brief can’t support.
 
 ## Build
 
@@ -73,7 +73,7 @@ Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at na
 
 Project icons or Heroicons via `glyph.mjs`. Keep the notice. Name controls. Label unfamiliar actions.
 
-Pair ink and ground on `body`. Take color from the work. Keep one role per accent across pages. Write useful alt text. Match photos to packaging. Avoid default cream, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
+Pair ink and ground on `body`. Take color from the work. Keep one role per accent across pages. Write useful alt text. Match photos to packaging. Avoid default cream with orange, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full

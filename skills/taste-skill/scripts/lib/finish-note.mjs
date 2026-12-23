@@ -167,6 +167,16 @@ export function detailDraw(kind,raw,text,flags){
       if(free){
         const [paper,ink,mark]=swatches[(n>>7)-1].split(' ').map(v=>'#'+v);
         result.color={paper,ink,mark,next:mark,other:paper};
+        result.art=[
+          'Use a live sample as the main graphic.',
+          'Set the working controls flush with the page.',
+          'Enlarge a real output into a two-ink print.',
+          'Keep one large control in sharp relief.',
+          'Draw the identity from a change of state.',
+          'Take a shape from the result into the lettering.',
+          'Use one active color with several values of ink.',
+          'Give the working area one continuous surface.'
+        ][(n>>7)%8];
       }
       return {detail:result,d:n};
     }

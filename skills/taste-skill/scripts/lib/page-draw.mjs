@@ -57,12 +57,12 @@ export function pageDraw(kind, summary, flags) {
       let best, low = Infinity;
       for (const candidate of candidates) {
         const next = record(candidate[0]);
-        const weights = [9,5,6,motifs.has(candidate[0]) ? 9 : 2,3,3];
+        const weights = [9,7,8,motifs.has(candidate[0]) ? 17 : 2,3,3];
         let cost = 0;
         for (const [age,row] of prior.entries()) {
           for (let i=0; i<next.length; i++) {
             const a=next[i],b=row.page[i];
-            if(i>3&&a%256&&a%256===b%256)cost+=5/(age+1)**2;
+            if (i>3 && a%256 && a%256===b%256) cost += (i===4 ? 12 : 5) / (age+1)**3;
             if (i<4?a===b:a>>8===b>>8) cost += weights[i] / (age+1)**(i===0 || i===3 ? 1 : 2);
           }
         }
