@@ -5,6 +5,7 @@ import { editorHead } from './editor-head.mjs';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
 import { endLayout } from './end-layout.mjs';
+import { renderTiles } from './bento-grid.mjs';
 import { pageFinish } from './page-finish.mjs';
 import { assemble } from './assembly.mjs';
 import { patterns, pageFiles } from './story-sequence.mjs';
@@ -97,7 +98,9 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
       node.textContent=dash?String(index+1):'';
       return node;
     }
-    const grid=patterns[step.pattern][small?3:2].split('/');
+    const grid=step.pattern==='bento'?
+      small?[...'abcdefgh'.slice(0,step.tiles?.kinds.length??4)]:step.tiles?.rows??['ab','cd']:
+      patterns[step.pattern][small?3:2].split('/');
     const length=grid[0].length;
     node.style.gridTemplateColumns='repeat('+length+',1fr)';
     node.style.gridTemplateRows='repeat('+grid.length+',1fr)';
@@ -105,7 +108,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
       const arr=[...row];
       if(!small&&step.mirror)arr.reverse();
       for(const token of arr){
-        const cell=make('span',token==='.'?'space':token);
+        const cell=make('span',token==='.'?'space':/[a-h]/.test(token)?'WDTCDEWT'[token.charCodeAt(0)-97]:token);
         node.append(cell);
       }
     }
@@ -545,7 +548,7 @@ export function storyboard(book,layout){
   const options=Object.entries(moves).map(([id,[label]])=>'<option value="'+id+'">'+label+'</option>').join('');
   const functions=Object.entries(poses).map(([id,fn])=>id+':'+String(fn)).join(',\n');
   const start=[
-    "'use strict';",bundle,position,endLayout,pageFinish,pageFiles,assemble,motionFiles,carryScript,editor,
+    "'use strict';",bundle,position,endLayout,pageFinish,renderTiles,pageFiles,assemble,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
     'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');

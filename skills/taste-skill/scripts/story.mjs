@@ -45,6 +45,7 @@ import { pairChapters, chapterFiles } from './lib/chapter.mjs';
 import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
 import { setPrint } from './lib/set-print.mjs';
+import { featureGrid } from './lib/bento-grid.mjs';
 import { ground } from './lib/grounds.mjs';
 import { detailFiles } from './lib/photo-link.mjs';
 
@@ -109,6 +110,7 @@ export function plan(kind,id,options={}) {
   Object.assign(book,artBrief(book,path?.key,options));
   const ending=selectEnding(book,{...options,summary});
   if(ending)book.ending=ending;
+  featureGrid(book,summary,options.summary,options.drawn);
   return book;
 }
 
@@ -144,7 +146,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:kind==='dashboard'?'Test the states.':
-      'Adapt body.html and body.css once. '+(book.chapter?book.thread+' ':'')+
+      'Adapt body.html and body.css once. '+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
       (book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):

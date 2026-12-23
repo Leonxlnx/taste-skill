@@ -11,7 +11,7 @@ export function assemble(book,patterns,layout={}){
   const surface=layout['surface-template.html'];
   const hasScene=scene&&target>0;
   const group=chapter&&links.length>=2&&links.at(-1)-links[0]===links.length-1&&
-    links.every(i=>!(hasScene&&i===target)&&!['work','rows','shelf','finish'].includes(steps[i].part));
+    links.every(i=>!(hasScene&&i===target)&&!['work','rows','shelf','finish','bento'].includes(steps[i].part));
   if(!group&&!hasScene&&!surface)return pageFiles(book,patterns);
   const use={},parts={},markers=i=>'<!-- piece-'+(i+1)+' -->';
   // A chapter can lose a step when the reader edits the running order.
@@ -26,7 +26,7 @@ export function assemble(book,patterns,layout={}){
     for(const i of links)use[i]=i===links[0]?'Open the chapter.':i===links.at(-1)?'Finish the chapter.':'Stay in the chapter.';
   }
   const whole=book.closing&&target===steps.length-1&&steps[target].part==='finish'?book.closing:
-    book.inset&&!['work','rows','finish'].includes(steps[target].part)?book.inset:null;
+    book.inset&&!['work','rows','finish','bento'].includes(steps[target].part)?book.inset:null;
   // A regular scene occupies the artwork slot. A complete scene includes
   // its own words and controls and must stay outside the grid.
   if(hasScene&&whole){
@@ -34,7 +34,7 @@ export function assemble(book,patterns,layout={}){
     parts[target]=markers(target)+'\n<!-- scene-template.html -->\n'+scene;
   }
   const connected=new Set(Object.keys(use).map(Number));
-  const free=i=>i>0&&!connected.has(i)&&(!hasScene||i!==target);
+  const free=i=>i>0&&steps[i]?.part!=='bento'&&!connected.has(i)&&(!hasScene||i!==target);
   let light=-1,to=-1;
   const seam=book.seam&&surface;
   if(surface&&!seam){

@@ -1,9 +1,11 @@
 // Layouts for the middle and end of a page. An opening belongs to --start.
 // No generated public text. Each row says how a piece of evidence is viewed.
 import './help.mjs';
+import { renderTiles } from './bento-grid.mjs';
 import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
+  bento:['bento','One bento. Give each item a real view or value. Resize with bento.mjs.','TTTTTT/WWWWWW','T/W'],
   offset:['wide','Align title and wide view.','TTTTTT/WWWWWW','T/W'],
   sweep:['wide','Bleed both edges. Inset the fact.','WWWWWW/.CCCC.','WWWWWW/.CCCC.'],
   plate:['wide','Full width result.','WWWWWW','W'],
@@ -214,6 +216,8 @@ export function pageFiles(book,patterns,joined) {
     const placement=joined?.use[i];
     words.push(step.label+' ('+cls+')',step.proof,placement||advice,'');
     if(placement)continue;
+    const tiles=step.pattern==='bento'&&renderTiles(step.tiles,[],step.mirror,false,String(i));
+    if(tiles)styles.push(tiles.css);
     const start=body.length;
     const order=[...new Set(small.replace(/[./]/g,''))];
     const tag=order.includes('T')?'section':'div';
@@ -221,7 +225,8 @@ export function pageFiles(book,patterns,joined) {
     for(const slot of order) {
       const [name,element,hint]=slots[slot];
       const note=!end&&book.scene&&i===book.target&&slot==='W'?'Insert scene-template.html':hint;
-      body.push('    <'+element+' class="'+name+'"><!-- '+note+' --></'+element+'>');
+      const inside=tiles&&slot==='W'?'\n'+tiles.html.trimEnd().replace(/^/gm,'      ')+'\n    ':'<!-- '+note+' -->';
+      body.push('    <'+element+' class="'+name+'">'+inside+'</'+element+'>');
     }
     body.push('  </'+tag+'>','');
     if(joined)pieces[i]=body.slice(start,-1).join('\n');

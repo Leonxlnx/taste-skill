@@ -74,6 +74,8 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
+    ['scripts/bento.mjs', 3000],
+    ['scripts/lib/bento-grid.mjs', 5350],
     ['scripts/lib/optics.mjs', 2150],
     ['scripts/lib/lens-sheet.mjs', 1430],
     ['scripts/material.mjs', 5200],
@@ -783,6 +785,17 @@ try {
   for (const id of ['source','optics','css','motion','layout','arrival']) assert(fs.existsSync(fn('lib/light-'+id)));
   const shade = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--at', 'low-left', '--seed', '86', '--json'));
   assert(shade.views.phone.safe.contrast >= 4.5);
+  const study = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--sheet', '--seed', '86', '--name', 'shapes', '--json'));
+  assert.equal(new Set(study.order.flat()).size,16);
+  fs.writeFileSync(path.join(root,'cards.json'), '\uFEFF'+JSON.stringify(Array.from({length:4},(_,i)=>
+    ({title:'Run <'+i+'>',value:String(i+1),unit:'min'}))));
+  const grid = JSON.parse(run(fn('bento'), '--items', 'cards.json', '--even', '--json'));
+  assert.deepEqual(grid.rows,['aaaaaabbbbbb','ccccccdddddd']);
+  const tiles = fs.readFileSync(path.join(root,grid.folder,'bento.html'),'utf8');
+  assert.equal((tiles.match(/<li>/g)||[]).length,4);
+  assert.match(tiles,/Run &#60;0&#62;/);
+  assert.match(tiles,/<small>min<\/small>/);
+  assert.match(fs.readFileSync(path.join(root,grid.folder,'bento.css'),'utf8'),/@container ts-bento/);
   const figure = JSON.parse(run(fn('mascot'), '--from', 'hoopoe', '--seed', '18', '--rive', '--tap', '--json'));
   assert.equal(figure.id, 'hoopoe');
   assert(entries.has(name + '/subskills/character/drawing.md'));
