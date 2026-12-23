@@ -115,23 +115,30 @@ export async function inspectTiles(b,display,dimensions,checkZip){
     for(const width of [1340,1024,928,927,624,623,390,352,351,320]){
       await tab.call('Emulation.setDeviceMetricsOverride',dimensions(width));
       const result=await tab.evaluate(()=>{
-        for(const box of document.querySelectorAll('.ts-bento')){
+        // The breakpoints apply to the container. A classic scrollbar
+        // changes its size. Also exercise both sides at exact CSS widths.
+        for(const box of document.querySelectorAll('.ts-bento'))for(const width of
+          innerWidth>=1300?[928,927,624,623,352,351,320,0]:[0]){
+          box.style.width=width?width+'px':'';
+          const available=box.clientWidth;
+          if(width&&available!==width)return 'container width';
           const rects=[...box.querySelectorAll('li')].map(li=>li.getBoundingClientRect());
           for(const [i,r] of rects.entries()){
-            if(r.left<-.1||r.right>innerWidth+.1||r.height<20)return 'extent';
+            if(r.left<-.1||r.right>available+.1||r.height<20)return 'extent';
             if(rects.slice(i+1).some(q=>r.bottom>q.top&&q.bottom>r.top&&r.left<q.right&&q.left<r.right))return 'collision';
           }
           const values=box.classList.contains('ts-bento-values');
           const lanes=new Set(rects.map(r=>Math.round(r.left))).size;
-          if(innerWidth<620&&lanes!==(values&&innerWidth>=352?2:1))return 'phone order';
+          if(available<624&&lanes!==(values&&available>=352?2:1))return 'phone order';
           if(box.classList.contains('ts-bento-photos')){
             const pics=box.querySelectorAll('img');
             if(getComputedStyle(pics[0]).objectPosition!=='56% 34%')return 'crop focus';
-            if(innerWidth>=624&&Math.abs(pics[0].getBoundingClientRect().bottom-
+            if(available>=624&&lanes!==2)return 'gallery columns';
+            if(available>=624&&Math.abs(pics[0].getBoundingClientRect().bottom-
                 pics[1].getBoundingClientRect().bottom)>1)return 'caption alignment';
           }
           if(values&&box.querySelectorAll('small').length!==4)return 'units';
-          if(innerWidth>=928&&box.classList.contains('ts-bento-test0')&&
+          if(available>=928&&box.classList.contains('ts-bento-test0')&&
              (rects[1].top!==rects[0].top||rects[2].top===rects[1].top))return 'equal pairs';
         }
         return document.documentElement.scrollWidth>innerWidth?'width':'ok';

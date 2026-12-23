@@ -74,6 +74,7 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
+    ['scripts/reply.mjs', 4500],
     ['scripts/bento.mjs', 3000],
     ['scripts/lib/bento-grid.mjs', 5350],
     ['scripts/lib/optics.mjs', 2150],
@@ -606,6 +607,7 @@ try {
     else modules.set(file,shipped);
   }
   // The size budget must never silently change executable code or strip CLI help.
+  const probes=[];
   for (const [file,shipped] of originals(modules,sourceFor)) {
     const original=sourceFor(file);
     if (original !== shipped) {
@@ -616,7 +618,7 @@ try {
       assert.deepEqual(shipped.match(/\/\*[\s\S]*?\*\//g), original.match(/\/\*[\s\S]*?\*\//g), file+' block comments');
       const full = original.split('\n'), lines = shipped.split('\n');
       // In an actual comment the parser ignores this marker. Inside a
-      // multiline template its invalid interpolation must fail --check.
+      // multiline template its invalid interpolation must fail the module parse.
       const probe = full.slice();
       assert.equal(lines.length, full.length, file);
       for (let i = 0; i < full.length; i++) {
@@ -626,12 +628,29 @@ try {
         assert(full[i].trimStart().startsWith('//'), file);
         assert(!full[i].includes('/*') && !full[i].includes('*/'), file);
       }
-      const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
-        cwd: root, windowsHide: true, input: probe.join('\n'), encoding: 'utf8', timeout: 10000
-      });
-      assert.equal(result.status, 0, file + ' includes an unsafe comment change: ' + result.stderr);
+      probes.push([file,probe.join('\n')]);
     }
   }
+  // One Node process, one independent module parse per file. No linking,
+  // imports or evaluation. Starting a process per file swamps slow laptops.
+  assert(probes.length>0);
+  const parseModules=`
+    import assert from 'node:assert/strict';
+    import {readFileSync} from 'node:fs';
+    import {SourceTextModule} from 'node:vm';
+    const parse=(src,id)=>new SourceTextModule(src,{identifier:id});
+    const marker='//\x24{0+}';
+    parse(marker,'control.mjs');
+    assert.throws(()=>parse('const a=\x60'+marker+'\x60','literal.mjs'),SyntaxError);
+    for(const [file,text] of JSON.parse(readFileSync(0,'utf8'))){
+      try{parse(text,file)}catch(error){console.error(file);throw error}
+    }
+  `;
+  const parsed = spawnSync(process.execPath,['--experimental-vm-modules','--input-type=module','-e',parseModules],{
+    cwd:root,windowsHide:true,input:JSON.stringify(probes),encoding:'utf8',timeout:30000
+  });
+  if(parsed.error)throw parsed.error;
+  assert.equal(parsed.status,0,'Unsafe comment change: '+parsed.stderr);
   // The optional, offline examples stay separate from the installable skills.
   const demos = path.join(root, '.taste-skill', 'taste-demos-' + version + '.zip');
   assert(!fs.existsSync(demos));
@@ -789,6 +808,9 @@ try {
   assert.equal(new Set(study.order.flat()).size,16);
   fs.writeFileSync(path.join(root,'cards.json'), '\uFEFF'+JSON.stringify(Array.from({length:4},(_,i)=>
     ({title:'Run <'+i+'>',value:String(i+1),unit:'min'}))));
+  const states = JSON.parse(run(fn('reply'),'Save 1 file','Save 2 files','--json'));
+  assert.equal(states.count,2);
+  assert.match(fs.readFileSync(path.join(root,states.folder,'reply.mjs'),'utf8'),/^export const tasteReply=/);
   const grid = JSON.parse(run(fn('bento'), '--items', 'cards.json', '--even', '--json'));
   assert.deepEqual(grid.rows,['aaaaaabbbbbb','ccccccdddddd']);
   const tiles = fs.readFileSync(path.join(root,grid.folder,'bento.html'),'utf8');
