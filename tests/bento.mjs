@@ -43,6 +43,15 @@ for(const bad of [[],['wide','tall'],['tall','short','toString'],Array(9).fill('
   assert.throws(()=>arrangeTiles(bad,5));
 const wide=arrangeTiles(['wide','short','short'],97);
 assert.equal(wide.rows[0],'a'.repeat(12));
+// Six views can alternate a wide context shot with a supporting detail
+// instead of forcing the three wide ones into narrow columns.
+for(let seed=0;seed<48;seed++){
+  const views=['wide','square','square','wide','wide','square'];
+  const crop=arrangeTiles(views,seed);
+  verify(crop);
+  assert.deepEqual(crop.rows,['aaaaaaaabbbb','ccccdddddddd','eeeeeeeeffff']);
+  assert.deepEqual(arrangeTiles(views,seed,true).rows,['aaaabbbbcccc','ddddeeeeffff']);
+}
 const offset=Array.from({length:32},(_,i)=>arrangeTiles(['tall','short','tall','short'],i));
 assert(offset.some(plan=>plan.rows.length===3&&plan.rows[0].length===12));
 const items=[

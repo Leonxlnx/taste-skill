@@ -49,6 +49,12 @@ export function arrangeTiles(kinds,seed,even=false){
     add(['ab','ac','dc'],true);
     add(['ab','cb','cd'],true);
   }
+  if(n===6&&!even){
+    for(const a of ['84','48']){
+      const b=a==='84'?'48':'84';
+      add([a,b,a]);add([a,'66',b]);
+    }
+  }
   if(n===4&&even)add(['66','66']);
   else{
     for(const a of bars[12])for(const b of bars[12]){

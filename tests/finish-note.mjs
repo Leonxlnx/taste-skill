@@ -56,6 +56,37 @@ for(const [kind,text,subject]of [
 }
 assert.equal(seen.size,cues.size);
 assert.equal(palette.size,16);
+// The swatches can stand in for ink when drawing original event artwork.
+// Give them up for a supplied palette, identity, photograph or image pool.
+for(const [kind,text,subject] of [
+  ['site','Concerts, doors and start times','show'],
+  ['place','Schrift und Siebdruck, Einlass und Tickets an der Abendkasse','show'],
+  ['site','Letterpress and book editions','print'],
+  ['portfolio','Siebdruck, Schrift und Magazine','print']
+]){
+  const art=new Set(),ink=new Set();
+  for(let seed=0;seed<128;seed++){
+    const d=detailDraw(kind,text,text,{type:true,media:'work'}).pick(seed).detail;
+    assert(d.id.startsWith(subject+'-'));
+    assert(d.art && d.color);
+    art.add(d.art);
+    ink.add(d.color.mark);
+    assert(palette.has(d.color.mark));
+  }
+  assert.equal(art.size,4);
+  assert.equal(ink.size,16);
+  for(const opt of [{type:true},{media:'type'}]){
+    const pick=style(kind,text,{story:true,from:'auto',seed:80,...opt}).picks[0];
+    assert(pick.detail?.color);
+    assert(printStyles({picks:[pick]}).includes(pick.detail.color.mark));
+  }
+  for(const opt of [{media:'photo'},{media:'work',pool:5},{media:'work',views:4},{image:['stage.jpg']},{media:'data'},{lightForm:()=>1}]){
+    assert(!detailDraw(kind,text,text,{type:true,...opt}).pick(42).detail.color);
+  }
+  for(const word of ['brand','no blue','Logo','Farbe','keep existing','dunkelgrün']){
+    assert(!detailDraw(kind,text+' '+word,text,{type:true}).pick(42).detail.color);
+  }
+}
 const input='Try a request with an API';
 for(const term of ['blue','dark mode','preserve existing styling','Theme','No color changes','No red',
   'Corporate identity','keep brand','Monochrom','ohne grün','Hellgrau','Schwarz und Weiß','Farbton',

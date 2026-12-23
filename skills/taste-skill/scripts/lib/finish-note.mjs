@@ -126,12 +126,12 @@ function subject(kind,text){
   if(kind==='dashboard')return 'desk';
   if(/(?<![\p{L}\d])(?:proofing|photos?|photo[ -]?galler\p{L}*|proofs|bildauswahl|photo[ -]?proofing|kundengalerie|fotograf\p{L}*)(?![\p{L}\d])/iu.test(text)&&
     /(?<![\p{L}\d])(?:favou?rites?|clients?|select\p{L}*|reviews?|approv\p{L}*|proofing|kunde\p{L}*|auswahl|bildauswahl)(?![\p{L}\d])/iu.test(text))return 'review';
-  if(kind!=='software'&&/(?<![\p{L}\d])(?:festivals?|timetables?|concerts?|screenings?|line[ -]?up|cinema|spielplan|programm|konzert\p{L}*|kino\p{L}*)(?![\p{L}\d])/iu.test(text))return 'show';
+  if(kind!=='software'&&/(?<![\p{L}\d])(?:festivals?|einlass|abendkasse|timetables?|concerts?|screenings?|line[ -]?up|cinema|spielplan|programm|konzert\p{L}*|kino\p{L}*)(?![\p{L}\d])/iu.test(text))return 'show';
   if(/(?<![\p{L}\d])(?:music\p{L}*|sounds?|recordings?|audio\p{L}*|drums?|podcasts?|musik\p{L}*|klang\p{L}*|beats?)(?![\p{L}\d])/iu.test(text))return 'listen';
   if(kind==='software')
     return /(?<![\p{L}\d])(?:apis?|endpoints?|webhooks?|sdk|json|requests?|anfragen|schnittstelle\p{L}*)(?![\p{L}\d])/iu.test(text)?'request':'tool';
   if(/(?<![\p{L}\d])(?:caff?[eéè]s?|restaurant\p{L}*|coffees?|roaster\p{L}*|rösterei\p{L}*|bakery|bäckerei|kaffee\p{L}*|speisekarte)(?![\p{L}\d])/iu.test(text))return 'table';
-  if(/(?<![\p{L}\d])(?:books?|edition\p{L}*|typeface\p{L}*|printmaking|letterpress|magazines?|bücher|buch\p{L}*|druck\p{L}*|schrift\p{L}*)(?![\p{L}\d])/iu.test(text))return 'print';
+  if(/(?<![\p{L}\d])(?:books?|edition\p{L}*|typeface\p{L}*|printmaking|letterpress|siebdruck\p{L}*|magazines?|bücher|buch\p{L}*|druck\p{L}*|schrift\p{L}*)(?![\p{L}\d])/iu.test(text))return 'print';
   return ({product:'object',portfolio:'work',place:'visit'})[kind]||'page';
 }
 
@@ -145,9 +145,9 @@ function fixedColor(raw){
 export function detailDraw(kind,raw,text,flags){
   const key=subject(kind,text),list=studies[key],offset=Object.keys(studies).indexOf(key)*8;
   const {media,image,type,invent,lightForm,kinetic,scene}=flags;
-  const free=kind==='software'&&type&&!image&&!invent&&!kinetic&&!lightForm&&scene!=='off'&&
-    (media==='ui'||media==='data')&&key!=='review'&&
-    !fixedColor(raw);
+  const print=(key==='print'||key==='show')&&(!media||media==='work'||media==='type')&&!flags.pool&&!flags.views;
+  const free=(print||kind==='software'&&(media==='ui'||media==='data')&&key!=='review')&&
+    (type||media==='type')&&!image&&!invent&&!kinetic&&!lightForm&&scene!=='off'&&!fixedColor(raw);
   // Low seven bits hold a study (up to 8 per subject). High bits
   // select one of 16 swatches, where 0 means no color suggestion.
   const roll=seed=>offset+1+seed%list.length+(free?128*(1+(Math.imul(seed,0x9e3779b9)>>>28)):0);
@@ -167,7 +167,12 @@ export function detailDraw(kind,raw,text,flags){
       if(free){
         const [paper,ink,mark]=swatches[(n>>7)-1].split(' ').map(v=>'#'+v);
         result.color={paper,ink,mark,next:mark,other:paper};
-        result.art=[
+        result.art=print?[
+          'Cut a letter from the title into the next shape.',
+          'Mix two inks only where they overlap.',
+          'Let the spacing change with the scale.',
+          'Bring one printed edge up close.'
+        ][(n>>7)%4]:[
           'Use a live sample as the main graphic.',
           'Set the working controls flush with the page.',
           'Enlarge a real output into a two-ink print.',
