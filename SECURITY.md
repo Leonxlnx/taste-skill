@@ -10,7 +10,7 @@ Taste Skill contains instructions and local Node scripts. The scripts need no pa
 
 In Claude Code the full kit registers a **Stop hook** in `skills/taste-skill/SKILL.md`. It runs `scripts/gate.mjs --hook claude` when the agent finishes a turn. The compact ZIP has no hook.
 
-- It looks for the gate only in the skill's own install places (`$CLAUDE_SKILL_DIR`, `$CLAUDE_PLUGIN_ROOT`, `~/.claude/skills`, `~/.agents/skills`) and, last, in the project's own `.claude/skills` or `.agents/skills` copy for a skill installed only there. No project file names code for it to run: an older `build.json` that names a `gate.mjs` is ignored, and the scripts start node only on files inside the skill's own folder (`scripts/lib/proc.mjs`).
+- It looks for the gate only in the skill's own install places (`$CLAUDE_SKILL_DIR`, `$CLAUDE_PLUGIN_ROOT`, `~/.claude/skills`, `~/.agents/skills`). It never runs a `gate.mjs` from the open project's `.claude/skills` or `.agents/skills` copy, so a cloned repository cannot run code at every Stop. No project file names code for it to run: an older `build.json` that names a `gate.mjs` is ignored, and the scripts start node only on files inside the skill's own folder (`scripts/lib/proc.mjs`).
 - In a folder where no build is armed, it exits at once: it starts no browser, sends nothing and writes nothing.
 - A build is armed only by the skill's own start step (`gate.mjs --start`, or `start.mjs deal` and `plan`, which write `.taste-skill/build.json`). In an armed folder the hook runs the checks below on the armed page, at most 9.5 minutes, and records the result in that folder's `.taste-skill/`.
 
