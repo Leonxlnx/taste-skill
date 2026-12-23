@@ -93,7 +93,7 @@ for (const file of [
   'scripts/score.mjs', 'scripts/lib/score-read.mjs', 'scripts/lib/score-player.mjs',
   'scripts/aperture.mjs', 'scripts/lib/aperture-command.mjs', 'scripts/lib/aperture-mask.mjs', 'scripts/lib/aperture-plate.mjs', 'scripts/lib/aperture-studio.mjs',
   ...['source', 'optics', 'motion', 'css', 'layout', 'arrival'].map(s => 'scripts/lib/light-' + s + '.mjs'),
-  'scripts/lib/exchange.mjs', 'scripts/reply.mjs', 'scripts/lib/finish-note.mjs',
+  'scripts/lib/exchange.mjs', 'scripts/peek.mjs', 'scripts/reply.mjs', 'scripts/lib/finish-note.mjs',
   'scripts/bento.mjs', 'scripts/lib/bento-grid.mjs',
   'scripts/lib/optics.mjs', 'scripts/lib/lens-sheet.mjs',
   'scripts/gradient.mjs', 'scripts/lib/gradient-engine.mjs', 'scripts/lib/gradient-board.mjs',

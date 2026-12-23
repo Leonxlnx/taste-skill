@@ -74,6 +74,7 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
+    ['scripts/peek.mjs', 3200],
     ['scripts/reply.mjs', 4500],
     ['scripts/lib/finish-note.mjs', 5100],
     ['scripts/lib/exchange.mjs', 3850],
@@ -813,6 +814,7 @@ try {
   assert.equal(new Set(study.order.flat()).size,16);
   fs.writeFileSync(path.join(root,'cards.json'), '\uFEFF'+JSON.stringify(Array.from({length:4},(_,i)=>
     ({title:'Run <'+i+'>',value:String(i+1),unit:'min'}))));
+  assert.match(run(fn('peek'),'--help'),/--focus/);
   const states = JSON.parse(run(fn('reply'),'Save 1 file','Save 2 files','--json'));
   assert.equal(states.count,2);
   assert.match(fs.readFileSync(path.join(root,states.folder,'reply.mjs'),'utf8'),/^export const tasteReply=/);

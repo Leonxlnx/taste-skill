@@ -72,7 +72,12 @@ export function proofPhotos(picks, images, files, read) {
 }
 
 export async function pictureLab(use) {
-  const browser = startChrome({ args: ['--mute-audio', '--disable-gpu', '--disable-webgl', '--disable-extensions', '--disable-background-networking'] });
+  // This blank tab only decodes stills and paints 2D canvases. Starting a
+  // fallback GL device can stall even image.decode() on a busy machine.
+  const browser = startChrome({ args: [
+    '--mute-audio', '--disable-gpu', '--disable-software-rasterizer',
+    '--disable-webgl', '--disable-extensions', '--disable-background-networking'
+  ] });
   try {
     await browser.ready;
     const tab = await openTab(browser);

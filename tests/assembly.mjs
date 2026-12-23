@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import './stock.mjs';
 import './photo-link.mjs';
+import {inspectPeek} from './peek.mjs';
 import {inspectReplies} from './reply.mjs';
 import {inspectTiles} from './bento.mjs';
 import {inspectPrint} from './set-print.mjs';
@@ -332,6 +333,7 @@ if(!process.argv.includes('--no-browser')){
     await inspectEndings(b,display,dimensions);
     await inspectPrint(b,display,dimensions,checkZip);
     await inspectReplies(b,display,dimensions);
+    await inspectPeek(b,display,dimensions);
     await inspectTiles(b,display,dimensions,checkZip);
     for(const sample of cases)await browser(b,sample);
   }finally{await b.close()}
