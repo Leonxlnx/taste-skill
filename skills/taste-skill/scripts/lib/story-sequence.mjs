@@ -104,7 +104,7 @@ export function pageFiles(book,patterns,joined) {
   const {kind,steps}=book;
   const intro=kind==='dashboard'?
     'Keep controls and focus in place.':
-    'Private. Set leads under titles. Group terms with choices.';
+    'Private. Keep this order unless specified. Group terms with choices.';
   const group=steps.filter(s=>s.linked);
   const paired=(!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1;
   const words=[intro,'',book.turn,

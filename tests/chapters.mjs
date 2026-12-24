@@ -70,6 +70,19 @@ for(let seed=0;seed<64;seed++){
   assert(drawn.has('end/guide'));
   for(let i=0;i<2;i++)assert.equal(plan('software','diptych',{...settings,chapter:'track'}).chapter,'track');
 }
+// A team as audience implies no receiving workflow. A developer handoff
+// can check a request against the live edit without inventing teammates.
+for(const summary of ['API for a small team','Schnittstelle für kleine Teams','An SDK for one person']){
+  const book=plan('software','diptych',{task:'handoff',media:'ui',summary,seed:4});
+  const names=book.steps.map(s=>s.label);
+  assert(!names.includes('Recipient'));
+  assert.equal(names.indexOf('Call'),names.indexOf('Trial')+1);
+  assert.equal(book.steps.filter(s=>!s.linked).length+1,8);
+}
+for(const summary of ['A small team','API for a small team, short page','Schnittstelle für kleine Teams, kurze Seite']){
+  const book=plan('software','diptych',{task:'handoff',media:'ui',summary,seed:4});
+  assert(!book.steps.some(s=>s.label==='Call'||s.label==='Recipient'));
+}
 assert(!plan('dashboard','proof',{task:'triage'}).chapter);
 assert(!plan('place','horizon',{chapter:'off'}).chapter);
 assert(!plan('place','horizon',{scene:'off'}).chapter);

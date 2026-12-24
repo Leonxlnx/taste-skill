@@ -180,11 +180,11 @@ export function develop(kind,summary,seed,drawn,draft,views,task,edit=x=>x){
     break;
   case 'exchange':
     if(/ (?:formats?|markdown|csv|pdf|documents?|articles?|dokument\w*|artikel\w*) /.test(s)){
-      if(flip('document'))add('Use','pair','Fidelity','Show where the exact value ends up. Skip code.');
-      else add('Use','wide','Trace','Trace a link from result to source.');
+      if(flip('document'))add('Use','pair','Fidelity','Pair the source and final line. Skip code.');
+      else add('Use','wide','Trace','Follow one link back to its source. Skip code.');
     }
     if(/ (json|markdown|csv) (?:and|or|und|oder) (?!\1 )(?:json|markdown|csv) /.test(s))
-      add('Trial','pair','Formats','Show one task per output format. Sync the trial.');
+      add('Trial','pair','Formats','Use each format for a different task. Sync edits.');
     if(/ (?:events?|webhooks?|callbacks?|ereignisse) /.test(s))
       add('Trial','rows','Delivery','Show attempts and final status for one real event.');
     break;

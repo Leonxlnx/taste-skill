@@ -166,17 +166,17 @@ const paths={
     'finish|Visit|Review time, cost and address. State booking status.'
   ],
   exchange:[
-    'Show who uses one result and what it costs.',
+    'Follow a value out of the app and into use. Show its cost.',
     // The animation needs a source followed by its use. Vary the opening
     // (source, trial, scope) without feeding errors into the result.
     ['132456','213456','613245'], '13',
-    'open|Result|Name the job and user. Link to the trial.',
-    'pair|Example|Locate one field in the source. Keep code in the trial.',
-    'work|Trial|Run a labeled sample. Allow edits and retries.',
-    'wide|Use|Show the result in use. Link to its editable input.',
-    'detail|Exception|Keep a partial result beside its recovery.',
-    'spread|Integration|Show the handoff. Keep setup with the trial.',
-    'rows|Usage|Show cost per run, usage and allowance.',
+    'open|Result|Show the answer. Link to the trial.',
+    'pair|Example|Enlarge one source field. Remove toolbars.',
+    'work|Trial|One workspace. Run a labeled sample. Edit and retry.',
+    'wide|Use|Fill the page with what the user made. Link to input.',
+    'detail|Exception|Pair one failed item with its fix.',
+    'spread|Integration|Show how to use this result. Setup code once.',
+    'rows|Usage|Compare usage with allowance and cost.',
     'finish|Start|Keep the selected result.'
   ]
 };

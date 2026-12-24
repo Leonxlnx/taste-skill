@@ -68,6 +68,8 @@ export function question(s,steps,add){
     case 'Handoff':
       if(has(/ (?:assign\w*|inbox|reply|comments?|antworten) /))
         add('Destination','wide','Reply','Show who can read the reply.');
+      else if(has(/ (?:apis?|sdk|schnittstellen?) /))
+        add('Trial','rows','Call','Match the call to the edited sample.');
       break;
     case 'Edition':
       if(has(/ (?:photo\w*|books?|foto\w*|buch\w*|bildband) /))
