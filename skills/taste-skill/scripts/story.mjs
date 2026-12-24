@@ -23,6 +23,7 @@
 import './lib/help.mjs';
 import { colorCSS } from './lib/paint-css.mjs';
 import { series } from './lib/series.mjs';
+import { stageFiles } from './lib/stage.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -128,7 +129,7 @@ export function buildStory(kind,id,options={}) {
   const shift=motionFiles(book,drivers);
   const pool=book.sceneViews??options.views??options.pool;
   const detail=!book.still&&detailFiles(kind,options);
-  const layout={...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
+  const layout={...stageFiles(book.series),...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter,kind,book.seed)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
   const body=assemble(book,patterns,layout);
   Object.assign(layout,body.updated);
@@ -155,6 +156,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:kind==='dashboard'?'Test the states.':
+      (book.series?.show?'Start in sequence.txt and stage.html. ':'')+
       'Adapt body.html and body.css once. '+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
       (book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+

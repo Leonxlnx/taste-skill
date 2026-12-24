@@ -116,7 +116,7 @@ export function pageFiles(book,patterns,joined) {
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   const route=book.series;
   if(route)words.push('Follow '+route.thread+' through the site. Keep the chosen subject. '+
-    (route.show?'Connect these changes. Hold between them.':'Use only where helpful.')+' Skip conflicts and redundant demos.','');
+    (route.show?'Connect changes. Hold results. See stage.html. Use Stage.tsx or stage-run.mjs + stage.css for short runs. Build real actions.':'Use only where helpful.')+' Skip conflicts and redundant demos.','');
   if(book.views)words.push(book.views+' views including the opening. Reuse a detail or show results.','');
   if(joined){
     words.push('Use body.html once. '+joined.head,'');

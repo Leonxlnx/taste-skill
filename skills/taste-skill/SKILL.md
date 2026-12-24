@@ -48,7 +48,7 @@ One identity across routes. Use the first draw’s palette for a new identity. U
 
 Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles with copy. Let work span empty columns. Change pace after two similar rows. Teach the first move on the control. Keep limits with choices. Separate FAQ only on request.
 
-For ambitious motion aim for 10–15 major changes across the site. Follow an object or choice from the opening through the middle to the final action. An early choice should change a later view. Change scale, depth, function and viewpoint. Overlap foreground, type and setting. Hold results. Count no filler, dust, fades or repeated reveals. Keep quieter briefs quiet.
+For ambitious motion aim for 10–15 major changes across the site. Follow an object or choice from the opening through the middle to the final action. An early choice should change a later view. Change scale, depth, function and viewpoint. Overlap foreground, type and setting. Hold results. Count no filler, dust, fades or repeated reveals. In `stage.html` test short runs for `Stage.tsx` or `stage-run.mjs` + `stage.css`. Replace study shapes. Build the actual interaction.
 
 Optional tools in `scripts/`
 
