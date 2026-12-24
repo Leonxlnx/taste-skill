@@ -775,6 +775,7 @@ try {
       assert.deepEqual(photoNotes.result.value, [[['review','#tall'],['review','#squashed']],[]]);
       console.log('ok - source height under a thumbnail, stretched image and custom crops');
 
+      await (await import('./field/visual-edge.mjs')).inspectArtwork(call,frameTree.frame.id);
       const divisions = async (rows, width = 1440, inspect) => {
         await readOpening(rows,{width});
         const reply=await call('Runtime.evaluate',{expression:'('+checkDivisions.toString()+')()',returnByValue:true});

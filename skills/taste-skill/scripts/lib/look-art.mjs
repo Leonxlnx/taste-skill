@@ -1,0 +1,114 @@
+// Optional review for public-facing pages in the full kit. The same code
+// runs in an isolated browser world. Return fixed questions and positions,
+// never text, CSS, URLs, element IDs or the visitor's work.
+import './help.mjs';
+
+export function checkArtwork(kind){
+  if(kind==='dashboard')return [];
+  const w=innerWidth,h=innerHeight;
+  const reports=new Map(),lines=[],prints=[];
+  const note=(code,y,what)=>{
+    if(!reports.has(code))reports.set(code,{level:'review',code,where:'scroll '+Math.max(0,Math.round(y+scrollY))+'px',what});
+  };
+  const omit='[hidden],dialog,table,svg,form,pre,code,[role=slider],[role=grid],[role=application],[role=meter],[role=progressbar],[role=scrollbar],[contenteditable=true]';
+  const skip=el=>el.closest(omit)||!el.checkVisibility({opacityProperty:true,visibilityProperty:true});
+  const clear=value=>value==='transparent'||value==='rgba(0, 0, 0, 0)';
+  const rect=el=>el.getBoundingClientRect();
+  const upright='sideways-copy';
+  const latin=/\p{Script=Latin}{3}/u;
+  const label=el=>{
+    if(!latin.test(el.textContent.slice(0,120)))return false;
+    for(let i=0;i<5&&el&&el!==document.body;i++,el=el.parentElement){
+      const s=getComputedStyle(el);
+      if(/^(?:vertical|sideways)/.test(s.writingMode))return true;
+      if(s.transform!=='none'){
+        const m=new DOMMatrixReadOnly(s.transform);
+        if(Math.abs(m.b)>.1&&Math.abs(m.a)<Math.abs(m.b)*.22)return true;
+      }
+      if(s.rotate!=='none'&&/^-?(90|270)deg$/.test(s.rotate))return true;
+      if(el.matches('section,header,footer,main'))break;
+    }
+    return false;
+  };
+  // Do not mistake thin controls, drawing details, framed photos, or an
+  // individual tall portrait for ornament. A hairline needs a companion.
+  const nodes=document.querySelectorAll('body *:not(svg *)');
+  for(let i=0;i<Math.min(nodes.length,3300);i++){
+    const el=nodes[i];
+    if(!(el instanceof HTMLElement))continue;
+    const r=rect(el);
+    if(!r.height||!r.width||r.right<2||r.left>w-2||
+       r.height<Math.min(62,h*.25)||skip(el))continue;
+    if(!reports.has(upright)&&r.width*2.15<r.height&&r.width<155&&r.height>=62&&
+       el.childElementCount<6&&label(el)){
+      note(upright,r.top,'Read this label at a glance. Set it horizontally beside the subject.');
+    }
+    if(r.height<Math.max(115,h*.31))continue;
+    const s=getComputedStyle(el);
+    if(el.matches('img,video')&&r.width/r.height<.47&&s.objectFit==='cover'&&
+       !el.closest('[role=slider]')&&
+       (el.tagName==='IMG'?el.naturalWidth/Math.max(1,el.naturalHeight):el.videoWidth/Math.max(1,el.videoHeight))>r.width/r.height*1.7)
+      prints.push(r);
+    if(el.closest('button,a,input,figure,[role=button],[role=img],[role=separator][aria-valuenow],[role=separator][tabindex]'))continue;
+    const add=(x,top=r.top,bottom=r.bottom)=>{
+      if(x<=4||x>=w-4||bottom-top<Math.max(115,h*.31)||lines.length>90)return;
+      if(!lines.some(b=>Math.abs(x-b.x)<3&&Math.abs(top-b.top)<5))lines.push({x,top,bottom});
+    };
+    if(r.width<=4&&(!clear(s.backgroundColor)||s.backgroundImage!=='none'))add(r.x);
+    const edge=k=>parseFloat(s['border'+k+'Width'])>0&&parseFloat(s['border'+k+'Width'])<=3&&!clear(s['border'+k+'Color']);
+    // A selector with a neighbouring detail view is a product boundary.
+    // Preserve free-standing rules and continue looking at pseudo-elements.
+    const tool=kind==='software'&&(edge('Left')||edge('Right'))&&el.querySelector('button,[role="tree"],[role="listbox"]')&&el.parentElement?.querySelector(
+      'button[aria-pressed],button[aria-selected],[role="group"][aria-label] button,[role="tab"],[role="tree"]'
+    );
+    if(!edge('Top')&&!edge('Bottom')&&!tool){
+      if(edge('Left'))add(r.x);
+      if(edge('Right'))add(r.right);
+    }
+    if(i>1600||!el.matches('div,section,header,main,article,aside,li,span'))continue;
+    for(const side of ['::before','::after']){
+      const p=getComputedStyle(el,side);
+      if(p.content==='none'||p.display==='none'||p.visibility==='hidden'||Number(p.opacity)<.1||
+        p.transform!=='none'||!['absolute','fixed'].includes(p.position))continue;
+      const width=parseFloat(p.width),height=parseFloat(p.height),offset=parseFloat(p.left);
+      if(width>0&&width<=3&&height>0&&Number.isFinite(offset)&&!clear(p.backgroundColor)){
+        const top=r.y+(parseFloat(p.top)||0);
+        add(r.x+offset,top,top+height);
+      }
+    }
+  }
+  for(const a of prints)if(prints.some(b=>b!==a&&Math.abs(a.x-b.x)>Math.min(a.width,b.width)*.8&&
+    Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>=.67*Math.min(a.height,b.height))){
+    note('photo-slits',a.y,'Several photos show only a sliver. Keep the lead broad and group the others at their own proportions.');
+    break;
+  }
+  for(const a of lines)if(lines.some(b=>b!==a&&Math.abs(a.x-b.x)>w*.065&&
+    Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>Math.max(100,h*.28))){
+    note('vertical-rules',a.top,'Try this view without the vertical rules. Align the edges and control the gap.');
+    break;
+  }
+  // A second useful snippet is common. Three different parts of a
+  // marketing page each giving roughly the same space to a code window
+  // often mean that the product's result never gets its own view.
+  if(kind==='software'&&!document.querySelector('[role=document],[role=doc-toc],article nav a[href^="#"],main article [itemtype$="/TechArticle"]')){
+    const areas=new Map();
+    const seen=new Set();
+    for(const pre of Array.from(document.querySelectorAll('pre')).slice(0,64)){
+      const owner=pre.closest('section,article,[role=region],header,main');
+      if(!owner||areas.has(owner)||pre.closest('details,[hidden],[role=dialog],form,footer,aside')||
+         !pre.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+      const r=rect(pre);
+      if(r.width<Math.min(290,w*.32)||r.height<h*.14||r.left>=w||r.right<=0)continue;
+      // Several examples inside a single reading article or a single
+      // interactive playground make one composition.
+      const article=pre.closest('article,[role=tabpanel],[role=application]')||owner;
+      if(seen.has(article))continue;
+      seen.add(article);
+      areas.set(owner,r.top);
+    }
+    const y=[...areas.values()].sort((a,b)=>a-b);
+    if(y.length>=3&&y.at(-1)-y[0]>h*1.15)
+      note('repeat-code',y[1],'Code leads three parts of this page. Keep setup clear and show a result in use at full size.');
+  }
+  return [...reports.values()];
+}

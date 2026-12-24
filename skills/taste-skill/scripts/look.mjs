@@ -281,8 +281,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const opening = !!options.full && !task;
     const view = await run(inspectPage, { width, kind: options.kind, offline,
       opening, full: opening && shots });
-    const review = async fn => {
-      if (!opening || !shots || options.kind === 'dashboard' || (width < 960 && fn !== checkDivisions)) return;
+    const review = async (fn, phone) => {
+      if (!opening || !shots || options.kind === 'dashboard' || (width < 960 && !phone)) return;
       for (const finding of await run(fn,options.kind)) {
         view.findings.push(finding);
         view.counts[finding.code] = 1;
@@ -290,7 +290,9 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     };
     await review(checkBalance);
     await review(checkSpace);
-    await review(checkDivisions);
+    await review(checkDivisions, true);
+    const art = new URL('./lib/look-art.mjs',import.meta.url);
+    if (opening && shots && existsSync(art)) await review((await import(art)).checkArtwork,true);
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
