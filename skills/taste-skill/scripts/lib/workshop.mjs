@@ -65,6 +65,24 @@ export function workshop(pick,options) {
   if (media==='ui'||media==='data'){
     if (matches('revision transaction pipeline history')&&subject==='request')
       return local('typeset.mjs --mode proof','Keep one real phrase from source to output. Animate the excerpt only. Leave the complete code selectable.');
+    if (matches('tiles exception tileset field signal repeat proofsheet')) {
+      // Only count discrete, identified objects. A price, a time series
+      // or a large total has no honest one-mark-per-record treatment.
+      const copy=options.summary||'';
+      const countable=/\b(?:screenings|showings|concerts|tickets|seats|runs|jobs|tasks|entries|records|events|samples|specimens|plants|vorstellungen|termine|konzerte|sitzplätze|veranstaltungen|einträge|exponate|pflanzen|aufgaben|proben)\b/i;
+      const skip=/%|\b(?:percent\w*|prozent\w*|rates?|trends?|prices?|trading|time[- ]?series|(?:hundreds|thousands|millions|billions) of|millionen|tausende|zeitreihen?|preise?|no (?:charts?|graphs?)|ohne (?:grafik|diagramm)\w*)\b/i;
+      const sized=copy.match(/\b\d[\d.,]*\s+\S+/g)||[];
+      const outside=sized.some(s=>{
+        const n=parseInt(s.replace(/[.,]/g,''),10);
+        return countable.test(s)&&(!n||n>240);
+      });
+      if (countable.test(copy)&&!skip.test(copy)&&!outside) {
+        const film=/\b(?:screenings|showings|tickets|seats|vorstellungen|sitzplätze)\b/i.test(copy);
+        const args=film?'seats --mark ticket':name==='field'||name==='signal'?'block':'rows --mark page';
+        return local('units.mjs --layout '+args+' --seed '+pick.seed,
+          'Replace the sample with 1 to 240 public records, one mark each. Regroup by a real property and keep the selected record visible.');
+      }
+    }
     if (matches('tiles exception tileset field proofsheet'))
       return local('bento.mjs wide,tall,square','Give the result most space. Use the other views to locate its input and verify its effect. Keep data shared.');
     if (matches('console signal instrument history'))

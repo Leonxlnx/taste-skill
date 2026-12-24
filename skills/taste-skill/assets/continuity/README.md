@@ -4,6 +4,8 @@ Pick a specific link between two views. A stack of proof prints can open at the 
 
 Copy only the modules you need and the matching `.d.mts` declarations for TypeScript. They work in the browser without packages. The full Git install includes them.
 
+For a set of records grouped two ways, try [one mark per item](../units/README.md). Select a record before regrouping. Its mark follows the same record into the new view.
+
 ## Drive several things with the same scroll position
 
 Measure a stationary container. Move its children. The first pair below means “start as the top of the drawing reaches the bottom of the viewport”. The second ends with the middle of the drawing 55% down the screen.

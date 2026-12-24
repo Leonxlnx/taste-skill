@@ -1,0 +1,39 @@
+/* All columns keep the same width, even on the last row. The brand
+   supplies --unit-paper, --unit-accent and --unit-ink (or color).
+   Let the moving marks travel between columns without clipping them. */
+.unit-chart { margin:0; min-width:0; container-type:inline-size; color:var(--unit-ink,inherit) }
+.unit-plots { display:grid; gap:var(--unit-gap,1.5rem); grid-template-columns:minmax(0,1fr) }
+.unit-plot { min-width:0; margin:0; display:grid; grid-template-rows:auto 1fr; align-items:start }
+.unit-plot>svg { display:block; margin-inline:auto; width:100%; height:auto; max-height:var(--unit-height,52svh); overflow:visible; fill:currentColor; pointer-events:none }
+.unit-plot [data-unit-current] { color:var(--unit-accent,currentColor); fill:currentColor }
+.unit-plot circle { fill:var(--unit-paper,Canvas); stroke:currentColor; stroke-width:7 }
+.unit-plot>p { font:inherit; margin:.75em 0 0; display:flex; flex-wrap:wrap; gap:.3em .55em; align-items:baseline; justify-content:center; text-align:center; overflow-wrap:anywhere; text-wrap:balance }
+.unit-plot>p b { font:inherit; font-weight:650; font-variant-numeric:tabular-nums }
+.unit-chart>figcaption { font:inherit; margin:1.25em 0 0; text-align:center; overflow-wrap:anywhere; text-wrap:balance }
+.unit-plot:has([data-unit-current]) > svg { position:relative; z-index:1 }
+@media (prefers-reduced-motion:no-preference) {
+  .unit-chart[data-unit-moving] .unit-plot>p { opacity:0 }
+  .unit-chart:not([data-unit-moving]) .unit-plot>p { transition:opacity .12s }
+}
+.unit-chart>figcaption { position:relative; z-index:2; justify-self:center; padding:.15em .35em; background:var(--unit-paper,transparent) }
+@container (min-width:28rem) {
+  .unit-plots:not([data-unit-columns="1"]) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@container (min-width:41rem) {
+  .unit-plots:is([data-unit-columns="3"],[data-unit-columns="5"],[data-unit-columns="6"]) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@container (min-width:54rem) {
+  .unit-plots:is([data-unit-columns="4"],[data-unit-columns="7"],[data-unit-columns="8"]) { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@container (min-width:70rem) {
+  .unit-plots[data-unit-columns="5"] { grid-template-columns:repeat(5,minmax(0,1fr)) }
+}
+@media (forced-colors:active){
+  .unit-plot>svg { fill:CanvasText }
+  .unit-plot [data-unit-current] { color:Highlight; fill:Highlight }
+  .unit-plot circle { fill:Canvas; stroke:CanvasText }
+}
+@media print {
+  .unit-plot>svg, .unit-plot [data-unit-current] { fill:currentColor }
+  .unit-chart { break-inside:avoid }
+}

@@ -49,6 +49,25 @@ assert(actions.size>=12);
 assert(modes.size>=44);
 console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.size,'directions and',actions.size,'working files');
 
+{
+  const pick={kind:'site',story:{edition:'field'},detail:{id:'work-1'},seed:0};
+  const text=(summary,media='data',pace='showcase')=>workshop(pick,{media,pace,summary})||'';
+  assert.match(text('48 screenings by day'),/units\.mjs --layout seats --mark ticket --seed 0/);
+  assert.match(text('Jobs by status','ui'),/units\.mjs --layout block --seed 0/);
+  assert.match(text('240 Exponate nach Fundort'),/units\.mjs/);
+  for (const summary of ['jobs, no charts','runs per day, trend','tickets by price','jobs total 25%','241 Exponate','17,000 records','0 runs','millions of jobs','sales figures','events ohne Diagramme']){
+    assert(!text(summary).includes('units.mjs'),summary);
+  }
+  for(const media of ['work','photo','type','film','model'])assert(!text('12 events',media).includes('units.mjs'));
+  for(const pace of ['calm','normal','still'])assert(!text('12 events','data',pace));
+  for(const edition of ['tiles','field','signal','exception','repeat','proofsheet']){
+    pick.story.edition=edition;
+    const hint=text('26 samples by species');
+    assert(hint.length<=228&&hint.includes('units.mjs')&&!hint.includes('species'));
+  }
+  console.log('ok - actual grouped records only, in compatible stories');
+}
+
 const path=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-tool-'));
 try{

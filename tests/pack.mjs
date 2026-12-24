@@ -551,7 +551,7 @@ try {
   assert(sourceFor('SKILL.md').includes('](assets/strip/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/continuity/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/prints/README.md)'));
-  for (const id of ['exhibit','typeset']) {
+  for (const id of ['exhibit','typeset','units']) {
     assert(sourceFor('SKILL.md').includes('](assets/'+id+'/README.md)'));
     assert(!prompt.includes(id+'.mjs'));
   }
