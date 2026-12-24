@@ -1,6 +1,6 @@
 # Solid lettering
 
-Give a short word or the silhouette of a real mark a front, edge and back. Use it when the lettering itself belongs in the work, for instance on a title card, a record cover or a product launch. Keep the rest of the text live. If a static print would do, use just the PNG.
+Give a short word or the silhouette of a real mark a front, edge and back. Use it when the lettering itself belongs in the work. Show it at the size and in the setting the audience will actually see. Keep the rest of the text live. If a static print would do, use just the PNG.
 
 ## From your project
 

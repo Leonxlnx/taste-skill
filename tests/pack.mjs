@@ -555,9 +555,11 @@ try {
   assert(!prompt.includes('contour.mjs'));
   assert(!prompt.includes('panels.mjs'));
   assert(!prompt.includes('solid.mjs'));
+  assert(!prompt.includes('decal.mjs'));
   assert(sourceFor('SKILL.md').includes('](assets/contours/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/panels/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/solid/README.md)'));
+  assert(sourceFor('SKILL.md').includes('](assets/prints/placement.md)'));
   assert(!prompt.includes('layers.mjs'));
   assert(sourceFor('SKILL.md').includes('](assets/layers/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/mat/README.md)'));
