@@ -1783,17 +1783,24 @@ try {
 
     // Copy echoes compare the prose alone. Dynamic room details can be
     // the source, but control labels and reminders are not the target.
-    const proseHints = file => read(file).views.flatMap(v=>v.findings.filter(f=>['repeated-point','loose-lines'].includes(f.code)));
+    const proseHints = file => read(file).views.flatMap(v=>v.findings.filter(f=>['repeated-point','loose-lines','command-headings'].includes(f.code)));
     const proseLines = ['Open on request','North wing','Along the canal','Dark room','Second floor','Rotating shows'];
     const bits = tag => '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10rem 4rem">'+
       proseLines.map(t=>'<'+tag+'>'+t+'</'+tag+'>').join('')+'</div>';
     const earlier = '<section><div aria-live="polite"><h3>Privatgarten</h3><p>Dieses Zimmer erreichen Sie stufenlos.</p></div></section>';
     const echo = '<h2>Der Eingang</h2><p>Das Zimmer mit Privatgarten ist stufenlos erreichbar.</p>';
+    const prompts=labels=>labels.map(s=>'<section><h2>'+s+'</h2></section>').join('');
+    const chain=prompts(['<span>Pick</span> a size','Open your print','Check the edges','Save a copy','Choose a store']);
+    const guide=prompts(['Wähle ein Motiv','Öffne die Vorschau','Sieh dir das Papier an','Finde einen Laden']);
+    const mixed=prompts(['Choose a date','Open a seat map','Ticket prices','Get directions','Check the hours']);
     const cases = [
+      ['prose-commands','site',chain,['command-headings']],
+      ['prose-steps','site',guide,['command-headings']],
+      ['prose-titles','site',mixed,[]],
       ['prose','site','<section>'+echo+'</section><section>'+bits('p')+'</section>',['loose-lines','repeated-point']],
       ['prose-control','site','<section>'+echo+'<button>Prüfen</button></section><section>'+bits('button')+'</section>',[]],
-      ['prose-hide','site','<section hidden>'+echo+'</section><section><p>'+proseLines.map(t=>'<span>'+t+'</span>').join(' ')+'</p></section>',[]],
-      ['prose-tool','dashboard','<section>'+echo+'</section><section>'+bits('p')+'</section>',[]]
+      ['prose-hide','site','<section hidden>'+echo+chain+'</section><section><p>'+proseLines.map(t=>'<span>'+t+'</span>').join(' ')+'</p></section>',[]],
+      ['prose-tool','dashboard',chain+'<section>'+echo+'</section><section>'+bits('p')+'</section>',[]]
     ];
     for(const [id,kind,html,expected] of cases){
       write(id+'.html',endIntro+earlier+html+'</main>');
@@ -1801,7 +1808,7 @@ try {
       const review=proseHints(id);
       assert.deepEqual(review.map(x=>x.code).sort(),expected,id);
       assert(review.every(x=>x.level==='review'&&/^scroll \d+px$/.test(x.where)));
-      assert(!/Privatgarten|stufenlos|Rotating shows/i.test(JSON.stringify(read(id))));
+      assert(!/Privatgarten|stufenlos|Rotating shows|Motiv|Ticket prices|your print/i.test(JSON.stringify(read(id))));
     }
     console.log('ok - short repeated points and loose prose, excluding buttons, inline words, dashboards and hidden copy');
 

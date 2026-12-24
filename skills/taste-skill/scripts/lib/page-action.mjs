@@ -36,12 +36,12 @@ const examples={
     'the start of the evening|Let each choice assemble part of a personal running order. Turn the result into a single take-home programme.'
   ],
   request:[
-    'a missing title|Start at the failing output. Jump to the responsible input. Show the correction in place, then carry it into the example call.',
-    'a second request that changes just one field|Keep the request in one short line. Give the answer the width of the page. Put the control over the field it changes.',
-    'a batch with one exception|Use one large batch view. Open the exception where it sits and show how the overall result changes after a retry.',
-    'a tiny answer inside a long response|Begin with the useful fragment at reading size. Open the surrounding data on demand and keep the fragment selected.',
-    'one record in two formats|Keep one result on screen as its format changes. Let the same field set the alignment and keep the chosen format on copy.',
-    'an input with accented names|Start with the destination app. Work backwards to the call that fills it. Let one input update both.'
+    'a missing title|Lead with the data people need to keep. Jump from a missing value to its source. Carry the fix into the call.',
+    'a second request that changes just one field|Name the task in the headline. Use one line for input. Give its answer the full width. Edit a field in place.',
+    'a batch with one exception|Lead with what runs in bulk. Open one exception in place. Update the total on retry.',
+    'a tiny answer inside a long response|Name the answer people came for. Start with that fragment. Keep it selected when opening the rest.',
+    'one record in two formats|Tell readers what goes in and what comes back. Hold one field still across formats. Copy the chosen format.',
+    'an input with accented names|Lead with the use in the receiving app. Work back to the call. Let one input update both.'
   ],
   table:[
     'one order as served|Show the assembled order at a glance. Pick an item to see what goes into it. Keep the chosen portion with the price.',
@@ -76,12 +76,12 @@ const examples={
     'a single item in a familiar space|Use the real setting as a scale. Compare compatible options in place. Keep the selected object beside its measurements.'
   ],
   tool:[
-    'a project midway through|Start inside a real draft. Make the first action produce the visual for the next screen. Open the completed version at full size.',
-    'an awkward input|Give the input the full stage. Let the user correct a real problem in place. Show that change again at delivery.',
-    'two versions|Use the output as a switch between revisions. Put the control at the changed edge. Keep the chosen version on export.',
-    'one unusually large job|Enter through the whole project. Open one piece without losing its position. Show the effect on the whole when closing.',
-    'a changed setting|Put the setting directly on a live result. Take its value into the next use case. Keep the result readable before any click.',
-    'a real result in use|Open on a finished example. Peel back one decision at a time. Let the visitor make a different version from the same material.'
+    'a project midway through|Name the finished piece. Start inside the draft. Carry the first edit into the next view. Open the result at full size.',
+    'an awkward input|Say what the tool can fix. Give the input the full stage. Correct it in place. Keep the change through delivery.',
+    'two versions|Name the choice. Switch versions right at the changed edge. Keep the chosen version on export.',
+    'one unusually large job|Name the whole job. Open one piece in place. Show the effect on the whole when closing.',
+    'a changed setting|Say what the user controls. Put that setting on the result. Take its value into the next use. Show a result before any click.',
+    'a real result in use|Describe the use. Start with the finished piece. Trace one decision back. Make a new version from the same material.'
   ],
   page:[
     'two close alternatives|Hold the scene still. Swap just the differing part. Bring the chosen one back in the next full view.',

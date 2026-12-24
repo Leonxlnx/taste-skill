@@ -42,10 +42,15 @@ export function checkProse(){
   // over treating short UI words, prices or numbers as repeated prose.
   const terms=s=>[...new Set((s.toLowerCase().match(/\p{L}{5,}/gu)||[]).map(w=>w.slice(0,6)))];
   const prior=[];
+  let chain=0;
   for(const [s,group] of groups){
     if(!visible(s))continue;
     const {width,height,top}=rect(s),y=top+scrollY;
     const bits=[...group.values()],head=bits.find(a=>a.tag==='H2'),body=bits.filter(a=>a.tag==='P');
+    if(head){
+      chain=/^(?:pick|choose|start|see|open|make|try|set|save|move|build|find|keep|take|get|let|use|check|add|give|place|shape|wähle|starte|finde|probiere|entdecke|sieh|öffne|erstelle|mach)\s/iu.test(head.text.trim())?chain+1:0;
+      if(chain===4)note('command-headings',y,'Four headings give instructions. Outside a walkthrough, name the choices or results. Keep actions on buttons.');
+    }
     const words=new Set(terms(bits.filter(a=>/^(H[1-3]|P)$/.test(a.tag)).map(a=>a.text).join(' ')));
     if(y>=innerHeight*.6&&width>innerWidth*.32&&!s.closest('[aria-live]')&&!s.querySelector('h1')){
       const small=bits.filter(a=>!/^H/.test(a.tag)&&a.text.trim().length<72&&a.size<19&&/\p{L}{3}/u.test(a.text));
