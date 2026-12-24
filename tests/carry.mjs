@@ -74,14 +74,17 @@ function geometry(){
   const old=plan('site','sentence',{seed:1,move:'slide'});
   assert(!old.carry);
   assert(plan('site','sentence',{seed:1}).carry);
+  let kept=0;
   for(let seed=0;seed<32;seed++){
     const simple=plan('site','sentence',{seed});
-    assert(simple.carry&&!simple.steps[simple.target]?.linked);
+    if(simple.carry)kept++;
+    assert.equal(simple.carry,!simple.ink&&!simple.steps[simple.target].linked);
     const explicit=plan('site','sentence',{seed,chapter:'track'});
     assert.equal(explicit.chapter,'track');
     assert(!(explicit.steps[explicit.target].linked&&explicit.carry));
     assert(!plan('site','sentence',{seed,pace:'still'}).carry);
   }
+  assert(kept>16&&kept<32,'Prefer a free pair without excluding an occupied stop.');
   assert(plan('site','horizon',{seed:1,carry:true}).carry);
   assert.throws(()=>plan('dashboard','inline',{carry:true}),/two sections/);
   console.log('ok - '+poses+' clear poses on '+passed+' routes, '+(512-passed)+' still pairs');
