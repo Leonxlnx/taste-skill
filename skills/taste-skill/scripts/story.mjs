@@ -22,6 +22,7 @@
 */
 import './lib/help.mjs';
 import { colorCSS } from './lib/paint-css.mjs';
+import { pageAction } from './lib/page-action.mjs';
 import { series } from './lib/series.mjs';
 import { stageFiles } from './lib/stage.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
@@ -120,6 +121,7 @@ export function plan(kind,id,options={}) {
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
   book.series=series(book,options);
+  if(!book.custom&&kind!=='dashboard')book.action=pageAction(options.actionId,options.specimen)?.pageAction;
   // A suggested print or UI identity already has two contrast-checked
   // pairs. Reuse those even when no photo supplied a measured palette.
   book.ground=options.tone&&!options.palette&&kind!=='dashboard' ? {

@@ -38,11 +38,11 @@ For campaigns, interactive stories or Awwwards briefs add `--pace showcase`. For
 
 Fit real photos in Chrome or Edge with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. `--pool N` only for multiple candidates. Never with `--single`.
 
-Build the first fit. For an open sample let its example shape the art, text and action. Drop conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
+Build the first fit. Adapt its action to real content. Skip conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
 
 ## Build
 
-One identity across routes. Use the first draw’s palette for a new identity. Use the existing stack. For rich new sites prefer React components, shared state and real detail routes. Set the type scale, spacing, edges, control shapes and color roles once. Stay in the same medium and light. No stray typeface or stock photo in an illustrated world.
+One identity across routes. For a new one use the drawn palette. Keep the stack. For rich new sites prefer React components, shared state and real detail routes. Set the type scale, spacing, edges, control shapes and color roles once. Keep the same medium and light. No stray fonts or stock photos in drawn scenes.
 
 **Sites, landing pages and portfolios.** At least eight distinct sections unless asked for less. Count a gallery or tool once. Exclude nav, breaks and footer. Fill the first view with header and hero. Try `min-height:100svh` and `auto 1fr`. Let text grow.
 
@@ -70,13 +70,13 @@ Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Kee
 
 ## Finish
 
-End at opening scale with the selected result, one action and useful links. Test without the logo.
+Give the result or final action room. Group links by task. Hide the logo. Still the same site?
 
-Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Try `menu.css`, deferred `menu.js` and `.ts-button`. Show focus.
+Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Use `.ts-button` geometry for main actions. Try `menu.css` with deferred `menu.js`. Show focus.
 
 Project icons or Heroicons via `glyph.mjs`. Keep the notice. Name controls. Label unfamiliar actions.
 
-Pair ink and ground on `body`. Take color from the work. Write useful alt text. Match photos to packaging. Avoid default cream with orange, unrelated tints, solid bands, split heading rows, repeated rules, giant names, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
+Pair ink and ground on `body`. Take color from the work. Write useful alt text. Match photos to packaging. Avoid default cream with orange, unrelated tints, solid bands, split heading rows, repeated rules, logo walls, fanned sheets, accent italics, eyebrows, numbered labels, card trios, badges, glow and routine arrows. Serif only for identity or request.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full

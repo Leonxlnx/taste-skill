@@ -114,6 +114,7 @@ export function pageFiles(book,patterns,joined) {
     book.ink?'Animate the drawing.':
     paired&&steps[book.target]?.linked?'Use chapter.html here. Keep transition.html as an alternative.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
+  if(book.action)words.push('Adapt the action to the brief. '+book.action,'');
   const route=book.series;
   if(route)words.push('Follow '+route.thread+' through the site. Keep the chosen subject. '+
     (route.show?'Connect changes. Hold results. See stage.html. Use Stage.tsx or stage-run.mjs + stage.css for short runs. Build real actions.':'Use only where helpful.')+' Skip conflicts and redundant demos.','');

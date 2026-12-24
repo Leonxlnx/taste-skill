@@ -55,6 +55,7 @@ export const shared=[
   'illustrated transfer chapter',
   'cylinder shelf',
   'series style-offer art-brief grounds set-print',
+  'finish-note page-action',
   'button-layout frame-engine',
   'stage photo-link refraction picture-motion scene'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
