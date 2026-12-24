@@ -567,7 +567,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     function assemble(files) {
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];
-        if (stories) p.story=story.build(p.kind,p.id,{...stories[i],paint:p.paint,palette:p.palette,tone:p.detail?.color,pace:values.pace});
+        if (stories) p.story=story.build(p.kind,p.id,{...stories[i],paint:p.paint,palette:p.palette,tone:p.detail?.color,pace:values.pace,bindings:studies?.bindings});
         if (p.story?.motif) delete p.shot;
         if (studies) studies.annotate(p,stories[i]);
       });

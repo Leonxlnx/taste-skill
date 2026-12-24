@@ -7,6 +7,7 @@ import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.
 import { storyboard } from '../skills/taste-skill/scripts/lib/story-board.mjs';
 import { illustratedChecks } from './illustrated.mjs';
 import { unpack } from './stored-zip.mjs';
+import './chapter-react.mjs';
 
 const modes=['reel','drift','prints','track'];
 const counts={reel:0,drift:0,prints:0};

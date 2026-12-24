@@ -110,3 +110,5 @@ export function annotate(pick,options){
   const tool=workshop(pick,options);
   if(tool)pick.tool=tool;
 }
+
+export { bindings } from '../../assets/continuity/chapter.mjs';

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { studies, research } from '../skills/taste-skill/scripts/lib/studies.mjs';
 import { printStyles, style } from '../skills/taste-skill/scripts/style.mjs';
 import { tmpdir } from 'node:os';
-import { mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { mkdtempSync, rmSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allowedHost } from '../skills/taste-skill/scripts/lib/net.mjs';
@@ -93,6 +93,17 @@ try{
   assert(!rendered.includes('privateWordZ'));
   assert.equal(readdirSync(root).length,1);
   assert(!style(...args,{seed:218,from:'auto'}).picks[0].research);
+  const chapters=await runCheck([script,...args,...settings.filter(f=>f!=='calm'&&f!=='--pace'),
+    '--pace','showcase','--chapter','track'],root,70000);
+  assert.equal(chapters.status,0,chapters.error||chapters.stderr);
+  const {story}=JSON.parse(chapters.stdout).picks[0];
+  assert.equal(story.chapter,'track');
+  const files=join(root,story.folder);
+  for(const name of ['Chapter.tsx','chapter.css','chapter-run.mjs','chapter-run.d.mts','chapter.js']){
+    const source=readFileSync(join(files,name),'utf8');
+    assert(source.length&&!source.includes('privateWordZ'));
+  }
+  assert(readFileSync(join(files,'sequence.txt'),'utf8').includes('Chapter.tsx'));
 }finally{
   rmSync(root,{recursive:true,force:true});
 }

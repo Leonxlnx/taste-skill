@@ -6,6 +6,40 @@ Copy only the modules you need and the matching `.d.mts` declarations for TypeSc
 
 For a set of records grouped two ways, try [one mark per item](../units/README.md). Select a record before regrouping. Its mark follows the same record into the new view.
 
+## Reuse a chapter on another route
+
+When `style.mjs --story` selects a chapter, the full Git install includes a React component alongside the HTML example. To try the two-view comparison from a project folder, run this once.
+
+```sh
+node "<skill>/scripts/style.mjs" software "Compare a print proof with its revision." --media ui --from auto --chapter track --seed 218 --pace showcase --story
+```
+
+Open the story folder printed by the command. Copy `Chapter.tsx`, `chapter.css`, `chapter-run.mjs` and `chapter-run.d.mts` together. In `chapter-template.html`, replace the outer div with `<Chapter>` and convert its children to JSX. Keep the classes and data attributes. The selected mode sets the structure. For the track above, each view has a picture or result and the paragraph that explains it.
+
+```tsx
+import { Chapter } from './Chapter'
+
+type View = { id: string, title: string, note: string, image: string, alt: string }
+type Job = { id: string, views: View[] }
+
+export function Proofs({ job }: { job: Job }) {
+  return (
+    <Chapter key={job.id}>
+      {job.views.map(view => (
+        <section key={view.id}>
+          <div className="tc-art"><img src={view.image} alt={view.alt} /></div>
+          <div className="tc-copy"><h2>{view.title}</h2><p>{view.note}</p></div>
+        </section>
+      ))}
+    </Chapter>
+  )
+}
+```
+
+Keep a stable key while a visitor changes a setting. Give a replacement collection a fresh key. Two chapters can appear on one route. Each owns its events and releases them on removal. Test the back button, interrupted navigation and reduced motion.
+
+For another router, import `attach` from `chapter-run.mjs` and load `chapter.css`. Call `const release = attach(node)` once the outer element is in the document. Call `release()` on removal. Use only one mounting method per group. Plain HTML can keep the original deferred `chapter.js`.
+
 ## Drive several things with the same scroll position
 
 Measure a stationary container. Move its children. The first pair below means “start as the top of the drawing reaches the bottom of the viewport”. The second ends with the middle of the drawing 55% down the screen.
