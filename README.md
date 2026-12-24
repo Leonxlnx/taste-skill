@@ -349,7 +349,7 @@ The links stay visible when they fit. On phones a crowded group opens beside the
 
 On a public page, leave one main link or button in `.action`. [The available width](tests/field/action-placement.md) sets the padding. A narrow slot drops a decorative icon to make room for the label. Check the actual words with text enlarged.
 
-**Choose icons for controls.** Use the project's set first. [Glyph](skills/taste-skill/scripts/glyph.mjs) includes 72 outlines from [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) by Tailwind Labs. It works offline. Run it without names for the list, then give it all the names you need in one call.
+**Choose icons for controls.** Use the project's set first. [Glyph](skills/taste-skill/scripts/glyph.mjs) includes 323 outlines from [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) by Tailwind Labs. The portable ZIP has 80. Search offline with `glyph.mjs --find book`, or use `--list` to see every name. Give it all the names you need in one call.
 
 ```bash
 node "<skill>/scripts/glyph.mjs" play pause speaker-wave speaker-x-mark

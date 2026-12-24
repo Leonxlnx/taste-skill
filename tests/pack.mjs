@@ -569,6 +569,8 @@ try {
     const hash = createHash('sha256');
     const names = new Set();
     for (const set of Object.values(groups)) for (const [id, paths] of Object.entries(set)) {
+      if (names.size === 72) assert.equal(hash.copy().digest('hex'),
+        '79be3b17b6cabf166645ec59dcc2fe7b6541a4ebc9d3847e01405ac5ee91c45b');
       assert.match(id, /^[a-z][a-z0-9-]*$/);
       assert(!names.has(id));
       names.add(id);
@@ -576,8 +578,10 @@ try {
       for (const d of paths) hash.update('  <path stroke-linecap="round" stroke-linejoin="round" d="' + d + '"/>\n');
       hash.update('</svg>\n');
     }
-    assert.equal(names.size, 72);
-    assert.equal(hash.digest('hex'), '79be3b17b6cabf166645ec59dcc2fe7b6541a4ebc9d3847e01405ac5ee91c45b');
+    assert.equal(names.size, 80);
+    assert.equal(hash.digest('hex'), '5d1f7363ac6e9255e0ba962a443805b710152190aaec130214d1c54e8de0ed80');
+    assert(!fs.existsSync(path.join(skill, 'assets/glyphs/extra.json')));
+    assert.equal(run(fn('glyph'), '--find', 'book-open').trim(), 'book-open');
     const notice = fs.readFileSync(path.join(skill, 'assets/glyphs/LICENSE.txt'), 'utf8');
     assert.equal(createHash('sha256').update(notice.slice(notice.indexOf('MIT License'))).digest('hex'),
       '60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985');

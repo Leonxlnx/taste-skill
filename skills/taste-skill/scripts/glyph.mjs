@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
   node <skill>/scripts/glyph.mjs
-    List the local Heroicons 24px outlines. Prefer a project's existing set.
+    List the local Heroicons 24px outlines. Use --find book to filter.
   node <skill>/scripts/glyph.mjs play pause speaker-wave speaker-x-mark
     Give all names in one call. Rewrites three files in .taste-skill/glyphs/.
     Use one output. Keep its notice. Name the control around the icon.
@@ -15,10 +15,12 @@ import { writeFile } from './lib/files.mjs';
 
 const source = name => readFileSync(new URL('../assets/glyphs/' + name, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const groups = JSON.parse(source('heroicons.json'));
+if (existsSync(new URL('../assets/glyphs/extra.json', import.meta.url)))
+  groups.More = JSON.parse(source('extra.json'));
 const icons = Object.fromEntries(Object.values(groups).flatMap(group => Object.entries(group)));
 export function heroicons(names) {
-  if (names.some(name => !/^[a-z][a-z0-9-]*$/.test(name) || !Object.hasOwn(icons, name)))
-    throw Error('Unknown icon. Run glyph.mjs without names for the available set.');
+  const bad = names.flatMap((n,i) => /^[a-z][a-z0-9-]*$/.test(n) && Object.hasOwn(icons,n) ? [] : [i+1]);
+  if (bad.length) throw Error('Unknown icon at ' + bad.join(', ') + '. Run glyph.mjs --find word or --list.');
   const selected = Object.fromEntries(names.map(name => [name, icons[name]]));
   for (const shapes of Object.values(selected)) {
     if (!Array.isArray(shapes) || !shapes.length ||
@@ -58,8 +60,11 @@ function exportIcons(names) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) &&
     realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   const names = [...new Set(process.argv.slice(2))];
-  if (!names.length || names.length === 1 && names[0] === '--list') {
-    for (const [group, set] of Object.entries(groups)) console.log(group, Object.keys(set).join(' '));
+  if (names.length === 2 && names[0] === '--find' && /^[a-z0-9-]+$/.test(names[1])) {
+    console.log(Object.keys(icons).filter(n => n.includes(names[1])).join(' ') || 'No match. See --list.');
+  } else if (!names.length || names.length === 1 && names[0] === '--list') {
+    for (const [group,set] of Object.entries(groups))
+      console.log(group,group === 'More' && !names.length ? '--list or --find word' : Object.keys(set).join(' '));
   } else {
     try { exportIcons(names); }
     catch (error) { console.error(error.message); process.exitCode = 2; }
