@@ -69,7 +69,9 @@ Serve modules over local HTTP. The bundled `index.html` also works offline by it
 - Reuse the handle for the life of the stage. Call `refresh()` after changing inherited styles. Font load, size and text changes refresh automatically. Call `destroy()` on removal. Remount if adding or removing views.
 - A reduced motion or forced colour preference switches immediately. Both passages are readable with no JavaScript and in print.
 
-In React, copy `Typeset.tsx`, `typeset.mjs`, `typeset.d.mts` and `typeset.css` together. Give the component an `index` from page state or drive its ref on a timeline. Use a single controller per scene.
+In React, copy `TypesetView.tsx`, `typeset.mjs`, `typeset.d.mts` and `typeset.css` together. Give the component an `index` from page state or drive its ref on a timeline. Use a single controller per scene.
+
+Import `Typeset` from `./TypesetView`. This name is distinct from the JavaScript entry even on case-insensitive drives.
 
 ```tsx
 <Typeset views={[fullText, shortText]} index={short ? 1 : 0} mode="proof" duration={800} />

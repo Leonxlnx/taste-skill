@@ -55,7 +55,7 @@ function settings({layout='table',ratio='1:1',fit='contain',seed=randomInt(2**32
   return {layout,ratio:frameRatio(ratio),frame:ratio,seed,fit};
 }
 function sources() {
-  const names=['Exhibit.tsx','exhibit.mjs','exhibit.d.mts','exhibit.css'];
+  const names=['ExhibitView.tsx','exhibit.mjs','exhibit.d.mts','exhibit.css'];
   return Object.fromEntries(names.map(name=>[name,readFileSync(new URL('../assets/exhibit/'+name,import.meta.url),'utf8').replace(/\r\n?/g,'\n')]));
 }
 

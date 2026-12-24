@@ -43,7 +43,7 @@ export function starter(assets, collection, setting) {
     '',
     'For React, copy the component, driver, styles, types and data. Put the pictures with your public assets. Adjust src in works.json to their URLs.',
     '',
-    '    import { Exhibit } from "./Exhibit"',
+    '    import { Exhibit } from "./ExhibitView"',
     '    import collection from "./works.json"',
     '    <Exhibit {...collection} layout="'+layout+'" ratio={'+ratio+'} seed={'+seed+'} />',
     '',

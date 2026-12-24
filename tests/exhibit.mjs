@@ -18,7 +18,7 @@ for (const p of [['wall',1,1,100,100],['table',25,1,800,400],['ring',4,0,320,500
   assert.throws(()=>exhibition(...p));
 assert.equal(pictureKind(Buffer.from([0xff,0xd8,0xff])),'jpg');
 for (const chunk of ['<svg>', '<html>', 'JPEG', 'RIFF1234WAV ']) assert.throws(()=>pictureKind(Buffer.from(chunk)));
-for (const k of ['Other.tsx','../Exhibit.tsx','/exhibit.d.mts','a/exhibit.d.mts','..\\photo.jpg'])
+for (const k of ['Other.tsx','../ExhibitView.tsx','Exhibit.tsx','/exhibit.d.mts','a/exhibit.d.mts','..\\photo.jpg'])
   assert.throws(()=>bundle({[k]:'text'}));
 assert.throws(()=>bundle({'portrait.svg':new Uint8Array(4)}));
 const page=preview({seed:438,layout:'ring'})['index.html'];
@@ -74,6 +74,13 @@ try {
   assert.equal((built['index.html'].match(/<script>/g)||[]).length,1);
   assert(!built['index.html'].includes(hostile));
   assert(built['index.html'].includes('Blue &amp; &quot;green&quot;'));
+  // Vite resolves .mjs before .tsx. Assert that extensionless React imports
+  // also resolve on case-insensitive volumes.
+  const entries=Object.keys(built).filter(key=>/\.(?:mjs|tsx|js|jsx|ts)$/.test(key)&&!key.endsWith('.d.ts'));
+  const bases=entries.map(k=>k.toLowerCase().replace(/\.[^.]+$/,''));
+  assert.equal(new Set(bases).size,bases.length);
+  assert.match(built['ExhibitView.tsx'],/export (?:function|const) Exhibit\b/);
+  assert(Object.values(built).some(v=>typeof v==='string'&&v.includes('from "./ExhibitView"')));
   const box=unpack(Buffer.from(await bundle(built).arrayBuffer()),{binary:true});
   assert(box['piece-2-back.png'].equals(bytes));
   assert.equal(JSON.parse(box['works.json']).works[1].name,hostile);

@@ -39,7 +39,7 @@ for(let n=0;n<128;n++){
 const page=preview(config)['index.html'];
 checkProgram(page);
 assert.equal(hash(page),hash(preview(config)['index.html']));
-for(const path of ['Typeset.ts','./Typeset.tsx','../typeset.d.mts','Another.tsx','new.d.mts'])
+for(const path of ['Typeset.ts','./TypesetView.tsx','Typeset.tsx','../typeset.d.mts','Another.tsx','new.d.mts'])
   assert.throws(()=>bundle({[path]:'code'}));
 const box=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-typeset-'));
 const input=join(box,'passages.json');
@@ -54,6 +54,13 @@ try{
   assert.throws(()=>render(input),/8192/);
   make({from,to,...config});
   built=render(input);
+  // Vite resolves .mjs before .tsx. Assert that extensionless React imports
+  // also resolve on case-insensitive volumes.
+  const entries=Object.keys(built).filter(key=>/\.(?:mjs|tsx|js|jsx|ts)$/.test(key)&&!key.endsWith('.d.ts'));
+  const bases=entries.map(k=>k.toLowerCase().replace(/\.[^.]+$/,''));
+  assert.equal(new Set(bases).size,bases.length);
+  assert.match(built['TypesetView.tsx'],/export (?:function|const) Typeset\b/);
+  assert(Object.values(built).some(v=>typeof v==='string'&&v.includes('from "./TypesetView"')));
   const archive=unpack(Buffer.from(await bundle(built).arrayBuffer()));
   assert.equal(Object.keys(archive).length,10);
   for(const [key,value] of Object.entries(built))assert.equal(hash(archive[key]),hash(value),key);

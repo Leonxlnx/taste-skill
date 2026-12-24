@@ -34,7 +34,7 @@ Use local PNG, JPEG or WebP up to 8 MB and 24 megapixels each, 40 MB total. The 
 
 ## Wire it to another section
 
-Copy `Exhibit.tsx`, `exhibit.css`, `exhibit.mjs`, `exhibit.d.mts` and `works.json` from the generated folder. Serve the photos at the paths in the data. In a React client component, pass the current work into the rest of the page.
+Copy `ExhibitView.tsx`, `exhibit.css`, `exhibit.mjs`, `exhibit.d.mts` and `works.json` from the generated folder. Serve the photos at the paths in the data. In a React client component, pass the current work into the rest of the page.
 
 ```tsx
 const [choice, setChoice] = useState<Selection>({ index: 0, side: 'index', layout: 'table', back: false })
@@ -45,7 +45,7 @@ return <>
 </>
 ```
 
-Import `useState` from React, `Exhibit` from `./Exhibit`, `type Selection` from `./exhibit.mjs` and `collection` from `./works.json`. Provide a detail URL for each work. Change the frame with `--te-size`, `--te-fit`, `--te-point`, `--te-mount`, `--te-shadow` and `--te-focus` on the section. Translate previous, next, flip and all with the `labels` prop.
+Import `useState` from React, `Exhibit` from `./ExhibitView`, `type Selection` from `./exhibit.mjs` and `collection` from `./works.json`. Provide a detail URL for each work. Change the frame with `--te-size`, `--te-fit`, `--te-point`, `--te-mount`, `--te-shadow` and `--te-focus` on the section. Translate previous, next, flip and all with the `labels` prop.
 
 For plain HTML, copy the section and CSS from the starter. Mount `exhibit(section, options)` once. Call `show(index, 'front')`, `flip()`, `close()` or `arrange('ring')` to link a selection. Use `onError(index, side)` for a failed image and `destroy()` on removal. Each front remains a normal link without the driver.
 

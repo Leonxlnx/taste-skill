@@ -50,7 +50,7 @@ export function settings(input={}){
 function surface(){
   const local=(path)=>readFileSync(new URL('../assets/'+path,import.meta.url));
   const text=(path)=>local(path).toString('utf8').replace(/\r\n?/g,'\n');
-  const names=['typeset.mjs','typeset.d.mts','typeset.css','Typeset.tsx','specimen.css'];
+  const names=['typeset.mjs','typeset.d.mts','typeset.css','TypesetView.tsx','specimen.css'];
   const assets=Object.fromEntries(names.map(name=>[name,text('typeset/'+name)]));
   const fonts=Object.fromEntries(Object.entries(faces).map(([id,[path,name,range]])=>{
     const base=local(path+'/latin.woff2').toString('base64');

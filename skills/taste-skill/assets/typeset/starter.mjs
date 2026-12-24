@@ -41,6 +41,6 @@ export function starter(assets,config,words,fonts,script,head) {
   return {...assets,'index.html':html,'font.css':css+'\n','OFL.txt':notice,
     'passages.json':JSON.stringify({...config,...words},null,2)+'\n',
     'readme.txt':'Open index.html locally. Select the text at rest.\n'+
-      'For a site, copy typeset.css and typeset.mjs together. For React also copy Typeset.tsx and typeset.d.mts. Use your own type and spacing. Keep OFL.txt if using font.css.\n'+
-      'Use the settings and plain copy in passages.json. In React, import { Typeset } from "./Typeset" and use <Typeset views={[data.from, data.to]} index={page} mode="'+mode+'" seed={'+seed+'} duration={'+ms+'} />. Place controls outside. For plain HTML use two data-typeset-view paragraphs in a div and call typeset(div, options). API methods are go(index), seek(fraction), refresh() and destroy().\n'};
+      'For a site, copy typeset.css and typeset.mjs together. For React also copy TypesetView.tsx and typeset.d.mts. Use your own type and spacing. Keep OFL.txt if using font.css.\n'+
+      'Use the settings and plain copy in passages.json. In React, import { Typeset } from "./TypesetView" and use <Typeset views={[data.from, data.to]} index={page} mode="'+mode+'" seed={'+seed+'} duration={'+ms+'} />. Place controls outside. For plain HTML use two data-typeset-view paragraphs in a div and call typeset(div, options). API methods are go(index), seek(fraction), refresh() and destroy().\n'};
 }
