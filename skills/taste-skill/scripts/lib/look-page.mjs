@@ -864,6 +864,35 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   const spread = row.length >= 2 && row.length <= 5 && row.every(([x], i) => !i || x >= row[i - 1][0] + row[i - 1][2] - 1) &&
     Math.min(...row.map(r => r[1] + r[3])) - Math.max(...row.map(r => r[1])) >= 20;
   const sections = rendered('main > section, body > section, main > article');
+  // Compare peers within a page. An isolated title or a third strong
+  // ground can be art direction, so suggest a review without blocking it.
+  if (full && !ui && sections.length >= 4) {
+    const families = new Map(), hues = [];
+    const familyOf = h => css(face.get(h) || h).fontFamily.split(',')[0].toLowerCase();
+    for (const section of sections.slice(0, 40)) {
+      const r = rect(section);
+      if (r.width < .7 * width || r.height < Math.min(160, height / 3)) continue;
+      const h = section.querySelector('h2,[role="heading"][aria-level="2"]');
+      if (visible(h) && typeSize(h) >= 24 && !h.isContentEditable && text(h) && !h.closest('[aria-hidden="true"]')) {
+        const name = familyOf(h);
+        if (!families.has(name)) families.set(name, []);
+        families.get(name).push(h);
+      }
+      const c = css(section);
+      const paint = c.backgroundImage === 'none' && rgb(c.backgroundColor);
+      if (!paint || Math.max(...paint) - Math.min(...paint) < 70) continue;
+      const [red, green, blue] = paint;
+      const angle = Math.atan2(1.732 * (green - blue), 2 * red - green - blue);
+      if (hues.every(a => Math.cos(angle - a) < .5)) {
+        hues.push(angle);
+        if (hues.length === 3) review('color-roles', section, 'Three strong background hues. Check their roles against the opening.');
+      }
+    }
+    const groups = Array.from(families.values()).sort((a,b) => b.length - a.length);
+    const lone = groups.find(g => g.length === 1 && (!title || familyOf(g[0]) !== familyOf(title)));
+    if (lone && groups[0].length >= 3 && (groups.length >= 3 || groups[0].length >= 4))
+      review('heading-family', lone[0], 'Only one section title uses this face. Is that a deliberate change?');
+  }
   const headline = title && text(title);
   // Compare treatments across projects, without recording copy or font names.
   // A large clickable image can be the main action. Look for filled text
