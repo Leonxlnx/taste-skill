@@ -21,6 +21,7 @@
   Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
 import './lib/help.mjs';
+import { colorCSS } from './lib/paint-css.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -116,7 +117,12 @@ export function plan(kind,id,options={}) {
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
-  book.ground=ground(options,kind);
+  // A suggested print or UI identity already has two contrast-checked
+  // pairs. Reuse those even when no photo supplied a measured palette.
+  book.ground=options.tone&&!options.palette&&kind!=='dashboard' ? {
+    hint:'If unbranded, put .ts-tone around the page. Keep --mark for the same action throughout.',
+    css:colorCSS(options.tone,'.ts-tone')
+  } : ground(options,kind);
   const shift=motionFiles(book,drivers);
   const pool=book.sceneViews??options.views??options.pool;
   const detail=!book.still&&detailFiles(kind,options);

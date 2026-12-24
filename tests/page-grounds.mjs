@@ -58,6 +58,30 @@ export async function pages(cli,read){
     for(const text of [css,steps,printStyles(result)])assert.equal(text.includes('data-ts-ground'),!skip);
     if(!skip)assert(css.includes(spec(paint).css));
   }
+  // These two draws used to give the agent one set of inks above the
+  // fold and a generic (or absent) color specification for the rest.
+  for(const [kind,text,media] of [
+    ['software','Try a request with an API','ui'],
+    ['portfolio','Siebdruck, Schrift und Magazine','work']
+  ]){
+    const args=[kind,text,'--media',media,'--from','auto','--seed','80','--story','--start','--type','--json'];
+    const [item]=JSON.parse(await cli('style',args)).picks;
+    const {paper,ink,mark,next,other}=item.detail.color;
+    const body=read(item.story.folder,'body.css');
+    const start=read(item.start.folder,'opening.css');
+    for(const css of [start,body]){
+      for(const [name,value] of Object.entries({paper,ink,mark,'next-paper':next,'next-ink':other})){
+        assert(css.includes('--'+name+': '+value+';'),kind+' '+name);
+      }
+    }
+    assert(!body.includes('--ts-dye'));
+    assert(read(item.story.folder,'sequence.txt').includes('.ts-tone'));
+    assert(read(item.story.folder,'index.html').includes(mark));
+    args[1]+=' with an existing palette';
+    const [fixed]=JSON.parse(await cli('style',args)).picks;
+    assert(!fixed.detail?.color);
+    assert(!read(fixed.story.folder,'body.css').includes('.ts-tone'));
+  }
   console.log('ok - page color advice, exclusions and seeded replay');
 }
 
