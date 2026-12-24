@@ -9,7 +9,7 @@ import { forms, engineCode } from './poster-engine.mjs';
 import { printContrast, wording } from './poster-words.mjs';
 import { printHTML, mountTastePoster, press, posterCSS, webPrint } from './poster-page.mjs';
 
-function workbench(input,actor) {
+function workbench(input,actor,alphabet,arrange) {
   const {picture,media,initial,order,settings,labels}=input;
   const {contrast}=paintTools();
   const el=id=>document.getElementById(id);
@@ -179,7 +179,7 @@ export function studio(data,options,rows,key,order) {
   const safe=JSON.stringify(input).replaceAll('<','\\u003c');
   const js=[
     '(()=>{',measuringCode(),engineCode(),paintTools,printContrast,wording,printHTML,mountTastePoster,
-    press,posterCSS,webPrint,media.js,bundle,`(${workbench})(${safe},${media.name||'null'});`,'})();'
+    press,posterCSS,webPrint,media.js,bundle,`(${workbench})(${safe},${media.name||'null'},alphabet,arrange);`,'})();'
   ].join('\n').replaceAll('</script','<\\/script').replaceAll('\r\n','\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

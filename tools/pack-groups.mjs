@@ -34,6 +34,10 @@ export const units=[
 // measurable boundaries so the pack test can still enforce every cap.
 export const shared=[
   'field passage intertitle arc',
+  'poster-source poster-studio',
+  'style-type style-catalogue',
+  'optics gradient-board',
+  'browser style-picture',
   'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow look-flow',
   'departures contexts subjects approach continuation question evidence',
   'dial album drawer',
