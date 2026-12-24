@@ -226,5 +226,5 @@ export function arrange(key,lines,seed,drawn){
     'Offer the chosen format. Let the control name it.',
     'Take the selection into the next task.'
   ][orders.indexOf(order)];
-  return {steps,turn,key};
+  return {steps,turn,key,order,pairs};
 }

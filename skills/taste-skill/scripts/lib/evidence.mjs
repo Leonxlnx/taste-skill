@@ -51,11 +51,11 @@ function series(s,seed,drawn){
   }
 }
 
-export function develop(kind,summary,seed,drawn,draft,views,task){
+export function develop(kind,summary,seed,drawn,draft,views,task,edit=x=>x){
   if(kind==='dashboard')return;
   const s=storyWords(summary);
   const lead=outline(kind,s,seed,drawn,arrange);
-  if(lead)return lead;
+  if(lead)return edit(lead);
   const prints=wallPrints(kind,s);
   let path=(prints&&arrange('prints',prints,seed,drawn))||
     (['place','site'].includes(kind)&&(series(s,seed,drawn)||departures(s,seed,drawn)))||reading(kind,summary,seed,drawn)||
@@ -64,6 +64,7 @@ export function develop(kind,summary,seed,drawn,draft,views,task){
     const rows=redirect(kind,s,draft);
     path=approach(kind,s,seed,drawn,rows)||{steps:rows};
   }
+  path=edit(path);
   const {key,steps}=path;
   const find=name=>steps.find(step=>step.label===name);
   const change=(name,proof,part)=>{

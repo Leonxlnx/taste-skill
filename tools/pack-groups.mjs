@@ -58,7 +58,7 @@ export const shared=[
   'sign-ruler sign-source sign-board',
   'illustrated transfer chapter',
   'cylinder shelf',
-  'series style-offer art-brief grounds set-print',
+  'progression series style-offer art-brief grounds set-print',
   'finish-note page-action',
   'button-layout frame-engine',
   'stage photo-link refraction picture-motion scene'

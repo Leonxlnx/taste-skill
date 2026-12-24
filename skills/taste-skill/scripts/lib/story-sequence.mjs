@@ -34,8 +34,8 @@ export const patterns = {
   facingPage:['spread','Name the detail beside the work.','WWWTTT/WWWDDD','W/T/D'],
   step:['spread','Keep detail and note together.','DDWWWW/CCWWWW','D/W/C'],
   rise:['spread','Join equal frames on the horizon.','WWWDDD','W/D'],
-  contents:['rows','Group by day or kind. Separate with space.','TTTTTT/LLLLLL','T/L'],
-  ledger:['rows','Inset together. Align prices or times.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
+  contents:['rows','Group related entries with space.','TTTTTT/LLLLLL','T/L'],
+  ledger:['rows','Align related values.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
   reading:['rows','Bring related facts close together.','.LLLL.','L'],
   entries:['rows','Group entries with their action.','.LLLL./.AAAA.','L/A'],
   shelf:['shelf','Let a small choice change the whole view.','.LLLL./WWWWWW','L/W'],
@@ -43,7 +43,7 @@ export const patterns = {
   strip:['shelf','Spread options. Name a difference.','LLLLLL/CCCC..','L/C'],
   stack:['shelf','Preview above related choices.','WWWCCC/LLLLLL','WW./CCC/LLL'],
   close:['finish','Center terms beside the action.','.CCAA.','C/A'],
-  receipt:['finish','Stack title, total and action.','.TTTT./.LLLL./.AAAA.','T/L/A'],
+  receipt:['finish','Stack title, outcome and action.','.TTTT./.LLLL./.AAAA.','T/L/A'],
   return:['finish','Keep choice beside next step.','WWWCCC/WWWAAA','W/C/A'],
   signature:['finish','Action below one short passage.','.TTTT./.CCCC./.AAAA.','T/C/A']
 };
@@ -108,7 +108,7 @@ export function pageFiles(book,patterns,joined) {
   const group=steps.filter(s=>s.linked);
   const paired=(!joined||joined.group)&&book.chapter&&group.length>1&&steps.indexOf(group.at(-1))-steps.indexOf(group[0])===group.length-1;
   const words=[intro,'',book.turn,
-    book.still?'Keep the page still. Skip the transition files.':
+    book.calm?'Only animate replies to input. Skip the transition files.':book.still?'Keep the page still. Skip the transition files.':
     book.scene?'Try '+book.scene+' in “'+steps[book.target].label+'”. See scene.html. Use your own art.':
     book.carry?'See carry.html. In carry-template.html mark text and actions with data-carry-keep. Keep a still.':
     book.ink?'Animate the drawing.':
@@ -116,6 +116,8 @@ export function pageFiles(book,patterns,joined) {
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
   if(book.action)words.push('Adapt the action to the brief. '+book.action,'');
   const route=book.series;
+  const art=steps.filter(s=>!['rows','aside','finish'].includes(s.part)&&!['Rights','Terms','Access','Day','Arrival','Plan','Price','Fees','Rates'].includes(s.label));
+  const hosts=art.length?art:steps;
   if(route)words.push('Follow '+route.thread+' through the site. Keep the chosen subject. '+
     (route.show?'Connect changes. Hold results. See stage.html. Use Stage.tsx or stage-run.mjs + stage.css for short runs. Build real actions.':'Use only where helpful.')+' Skip conflicts and redundant demos.','');
   if(book.views)words.push(book.views+' views including the opening. Reuse a detail or show results.','');
@@ -208,8 +210,8 @@ export function pageFiles(book,patterns,joined) {
   const areas=s=>s.split('/').map(row=>'"'+[...row].map(c=>c==='.'?c:slots[c][0]).join(' ')+'"').join(' ');
   for(const [i,step] of steps.entries()){
     // Assign in the current reading order, including after edits.
-    const size=route?.cues.length/steps.length;
-    const changes=route?.cues.slice(Math.round(i*size),Math.round((i+1)*size))||[];
+    const at=hosts.indexOf(step),size=route?.cues.length/hosts.length;
+    const changes=at<0?[]:route?.cues.slice(Math.round(at*size),Math.round((at+1)*size))||[];
     const notes=changes.length?[changes.join(' '),'']:[''];
     if(!step.pattern){
       words.push(step.label,step.proof,...notes);

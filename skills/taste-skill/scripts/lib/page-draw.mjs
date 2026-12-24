@@ -27,7 +27,7 @@ export function pageDraw(kind, summary, flags) {
       !Number.isSafeInteger(views) || views < Math.max(1,pool ?? 0,image?.length ?? 0)))
     throw Error('Count all photos or works with --views N. Include opening options. Use --story and --media photo or work on a page.');
   const off = scene === 'off' ? 'off' : undefined;
-  const preset = { summary, media, artSet:!!(flags.invent||flags.kinetic||flags.light||off), gsap:!!gsap, autoScene:!scene || scene === 'auto',
+  const preset = { summary, media, pace:flags.pace, artSet:!!(flags.invent||flags.kinetic||flags.light||off), gsap:!!gsap, autoScene:!scene || scene === 'auto',
     pool:single ? 1 : image?.length ?? pool, views:views ?? (single ? 1 : undefined),
     surface:surface ?? off, chapter:chapter ?? off };
   const makePicker = () => chooseScene(kind,{...flags,summary:intent(summary)});

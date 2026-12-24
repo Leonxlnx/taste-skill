@@ -102,7 +102,7 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
   const guide=kind==='software'?
     'Teach the first move in place. Put plan limits by the affected control. Save a separate FAQ for explicit requests. For code, one readable editor and Copy by the command.':
     kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
-    kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
+    kind==='product'?'Check scale and colour in use. Show what the buyer gets.':
     kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';
   return {tail,css,guide:guide+'\n\nFooter\n'+(print?'Use print.html only on the page with real set controls. Link print.css and defer print.js. Add data-ts-set to existing choices.':cue)+' Use .ts-end from body.html and body.css with the last section. Keep the final action in just one place. Test it after a change.'};
 }

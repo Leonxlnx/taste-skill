@@ -23,7 +23,8 @@
 import './lib/help.mjs';
 import { colorCSS } from './lib/paint-css.mjs';
 import { pageAction } from './lib/page-action.mjs';
-import { series } from './lib/series.mjs';
+import { expressive, series } from './lib/series.mjs';
+import { replay } from './lib/progression.mjs';
 import { stageFiles } from './lib/stage.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
@@ -91,12 +92,14 @@ export function plan(kind,id,options={}) {
   }):parts;
   // Topic matching drops exclusions. Keep a request for a still page
   // before that pass, without mistaking "no motion blur" for a ban.
-  const still=options.pace==='still'||kind!=='dashboard'&&!options.move&&!options.carry&&
+  const calm=options.pace==='calm';
+  const still=calm||options.pace==='still'||kind!=='dashboard'&&!options.move&&!options.carry&&
     [options.chapter,options.autoScene?null:options.scene,options.surface].every(v=>!v||v==='off'||v==='auto')&&
     /\b(?:(?:no|without|avoid|do not use|skip) (?:any )?(?:motion|animations?|transitions?)|(?:keine?|ohne) (?:bewegung|animation(?:en)?|übergänge))(?:[ .,]*$|[.,!;\n]| (?:at all|please|on (?:this|the) (?:page|site)|bitte)\b)/i.test(options.summary);
   if(still)options={...options,scene:'off',chapter:'off',carry:false,artSet:true,surface:'off'};
   const summary=intent(options.summary??'');
-  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task);
+  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task,
+    !still&&expressive(options)?p=>replay(p,seed):undefined);
   // Keep the drawn action in the preview, sequence and CLI. Only library
   // text belongs in the editor. A still page keeps the neutral summary.
   if(path?.key==='release'&&options.scene!=='off'&&releaseStudies.includes(options.study))path.turn=options.study;
@@ -109,6 +112,7 @@ export function plan(kind,id,options={}) {
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
   const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
   if(still)book.still=true;
+  if(calm)book.calm=true;
   Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
   if((book.ink||steps[book.target]?.linked)&&options.carry===undefined)book.carry=false;
   Object.assign(book,artBrief(book,path?.key,options));
@@ -162,7 +166,7 @@ export function buildStory(kind,id,options={}) {
       (book.series?.show?'Start in sequence.txt and stage.html. ':'')+
       'Adapt body.html and body.css once. '+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
-      (book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
+      (book.calm?'Only animate replies to input.':book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
       book.ink||book.steps[book.target]?.linked?'See chapter.html.':moves[book.move][2]+' See transition.html.')+

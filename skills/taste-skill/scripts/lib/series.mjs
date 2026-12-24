@@ -132,14 +132,20 @@ export function editionFor(kind,{media,views,pool,image,single,scene,pace}){
   return seed=>ids[hash('site/'+seed)%ids.length];
 }
 
+const quiet=/\b(?:quiet|subdued|no effects|restrained|low motion|zurückhaltend\w*|dezent\w*|ruhig\w*)\b/i;
+
+export function expressive({pace,summary=''}){
+  return pace==='showcase'||(!pace&&!quiet.test(summary)&&/\b(?:awwwards?|immersive|cinematic|experimental motion|bold motion|scroll story|motion.rich|aufwendig\w* animation\w*|krasse? animation\w*)\b/i.test(summary));
+}
+
 export function series(book,options){
   const {pace,summary=''}=options;
   if(book.custom||book.still||!summary&&!pace)return;
-  if(!pace&&/\b(?:quiet|subdued|no effects|restrained|low motion|zurückhaltend\w*|dezent\w*|ruhig\w*)\b/i.test(summary))return;
+  if(!pace&&quiet.test(summary))return;
   const id=editionFor(book.kind,options)?.(book.seed);
   if(!id)return;
   const [ ,name,thread,line]=editions[id-1];
-  const show=pace==='showcase'||(!pace&&/\b(?:awwwards?|immersive|cinematic|experimental motion|bold motion|scroll story|motion.rich|aufwendig\w* animation\w*|krasse? animation\w*)\b/i.test(summary));
+  const show=expressive(options);
   const order=line.split(' ');
   const keys=show?order:[order[0],order[3],order.at(-4),order.at(-1)];
   return {name,thread,show,keys,cues:keys.map(k=>changes[k])};
