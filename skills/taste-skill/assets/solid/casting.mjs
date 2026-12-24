@@ -26,6 +26,12 @@ export function recipe(input={}){
   if(!pigment(tint)&&!(Number.isInteger(tint)&&tint>=0&&tint<surfaces.length))throw Error('Check the finish.')
   if(!Number.isInteger(size)||size<256||size>2400)throw Error('Use a size from 256 to 2400.')
   const result={text:word,cut,tint,face,size}
+  if(input.wire!==undefined){
+    if(!pigment(input.wire))throw Error('Use six hexadecimal digits for the contour lines.')
+    const {wire,reveal=0}=input
+    if(!Number.isFinite(reveal)||reveal<0||reveal>1)throw Error('Use reveal between 0 and 1.')
+    Object.assign(result,{wire,reveal})
+  }else if(input.reveal!==undefined)throw Error('Choose a wire color before using reveal.')
   for(const [key,[low,high,start]] of Object.entries(axes)){
     const value=input[key]===undefined?start:input[key]
     if(!Number.isFinite(value)||value<low||value>high)throw Error('Use '+key+' between '+low+' and '+high+'.')

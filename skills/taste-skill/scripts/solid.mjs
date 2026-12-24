@@ -3,6 +3,7 @@
   Turn one word or a transparent mark into a reusable 3D object.
     node <skill>/scripts/solid.mjs "Ola" --ink 2868F1 --render
     node <skill>/scripts/solid.mjs "R" --finish silver --cut press
+    node <skill>/scripts/solid.mjs "Forma" --wire 214BE9 --reveal 0.6
     node <skill>/scripts/solid.mjs --mask emblem.png --turn=-24 --render
 
   --render saves mark.png, mark.glb and a React and JS starter. It
@@ -14,6 +15,9 @@
   --cut cast (default), press, foil or record
   --finish silver (default), gold, vermilion, midnight, pearl, violet,
            lemon or prism. Or use --ink RRGGBB for your own enamel.
+  --wire RRGGBB draws fine cross sections on the surface in the editor,
+    PNG and JS. --reveal 0 to 1 sets how much of the finish is visible.
+    The GLB always carries just the material.
   --turn and --light in degrees (-180 to 180)
   --lift and --lean in degrees (-65 to 65)
   --depth 0.4 to 2.2, --size 256 to 2400 pixels on the long side
@@ -74,7 +78,7 @@ function loadPNG(path){
 }
 
 export function options(argv){
-  const strings=['mask','face','cut','ink','finish','size',...Object.keys(axes)]
+  const strings=['mask','face','cut','ink','finish','size','wire','reveal',...Object.keys(axes)]
   const {positionals,values:v}=parseArgs({args:argv,allowPositionals:true,options:{
     ...Object.fromEntries(strings.map(k=>[k,{type:'string'}])),render:{type:'boolean'},json:{type:'boolean'}
   }})
@@ -84,7 +88,8 @@ export function options(argv){
   const finish=v.finish===undefined?1:surfaces.findIndex(x=>x.toLowerCase()===v.finish)
   const tint=v.ink===undefined?finish:'#'+v.ink.replace(/^#/,'')
   const input={text:positionals[0],face:v.face,cut:v.cut,tint}
-  for(const key of ['size',...Object.keys(axes)])if(v[key]!==undefined){
+  if(v.wire!==undefined)input.wire='#'+v.wire.replace(/^#/,'')
+  for(const key of ['size','reveal',...Object.keys(axes)])if(v[key]!==undefined){
     if(!/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v[key]))throw Error('Give a number for '+key+'.')
     input[key]=Number(v[key])
   }

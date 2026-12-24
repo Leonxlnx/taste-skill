@@ -41,8 +41,8 @@ onmessage=({data})=>{
 }
 
 export function codeFor(settings,stencil,width,height,source){
-  const {depth,tint,cut,turn,lift,lean,light}=settings
-  return source+'\nconst start='+JSON.stringify({depth,tint,cut,turn,lift,lean,light})+
+  const {depth,tint,cut,turn,lift,lean,light,wire,reveal}=settings
+  return source+'\nconst start='+JSON.stringify({depth,tint,cut,turn,lift,lean,light,wire,reveal})+
     '\nconst stencil='+JSON.stringify(stencil)+
     '\nexport const width='+Number(width)+', height='+Number(height)+'\n'
 }
@@ -69,6 +69,10 @@ export function project(settings,art,assets){
         'Reduced motion leaves the PNG in place. Keep the surrounding text and controls usable with that still alone.','',
       'In a native module call attach(canvas, img) with the two elements in the same frame. Give the canvas a CSS size. '+
         'Call set({turn, lift, lean, light, depth}) on the returned control. Use destroy() on unmount.','',
+      ...(settings.wire?[
+        'This mark includes contour lines. Animate pose={{reveal:progress}} from 0 to 1 to go from the drawing to the finish. '+
+        'Use the same value to reverse it. Set the desired still in the editor for reduced motion.',''
+      ]:[]),
       'The project includes only rendered pixels and code. Check permission for the original artwork before publishing.',''
     ].join('\n')
   }

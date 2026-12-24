@@ -15,6 +15,7 @@ Open the printed `index.html`. Turn the object, try the finish against light and
 * **Words** take up to 12 Latin letters or numbers with common punctuation. The fonts are Anybody, Bricolage Grotesque and Anton, with the OFL notices in the editor. Keep the actual spelling. Don't remove necessary accents to get a result. For a different alphabet, a supplied typeface or custom lettering, export the shape from your design app as a transparent PNG.
 * **Marks** use the alpha channel only. Use your own clean silhouette with bold strokes. A transparent ground and opaque ink give a sharp contour. The maximum is 12 MiB and 16 megapixels. A solid rectangle, a photograph or hairline artwork is a poor fit. Inspect counters and narrow gaps in the result. Keep the local editor private. With `--mask` it embeds your original PNG.
 * **Shape** sets the cross-section. Try `cast` for soft lettering, `press` for a bevel, `record` for grooves or `foil` for a pressed surface. Use `--ink RRGGBB` for enamel in a brand color. Reflections change the apparent color. Keep flat brand colors for text and controls.
+* **Contour lines** follow the actual surface. Give `--wire 2138DD` the color of the lines. Move the Reveal slider from the drawing to the material, or start midway with `--reveal 0.5`. The shape stays in place. The GLB always uses the finish alone.
 * **Output** includes only the design at export time. The PNG has a clear background with baked light. The GLB has closed surfaces and a basic material for relighting, in the unrotated object frame. It carries the shape, color and thickness. Highlights, the studio, the camera angle and prism reflections stay with the image and the browser version. Keep large files out of the initial page load.
 
 ## Use the starter
@@ -31,6 +32,8 @@ export function Letter({ angle }: { angle: number }) {
   )
 }
 ```
+
+For a drawn-to-finished transition, enable contour lines before exporting. Save the finished view with `--wire 2138DD --reveal 1` for readers who prefer a still. Pass `pose={{ reveal: progress }}` with a value between 0 and 1 while the same mark travels from a drawing to the product. In JS use `control.set({ reveal: progress })`. Keep the camera still if the drawing already explains the change.
 
 For plain JS, place the canvas over the poster with the same CSS dimensions and absolute positioning. Mark the canvas `aria-hidden="true"`. Give the poster the word as alt text or an empty alt if the same wording is already adjacent.
 

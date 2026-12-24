@@ -6,6 +6,8 @@ export type Pose = {
   light?: number
   /** Thickness, clamped to 0.4 through 2.2. */
   depth?: number
+  /** When the mark has a wire color, 0 shows lines and 1 shows material. */
+  reveal?: number
   /** Scale inside the frame. Defaults to 0.968. */
   size?: number
   /** Centre point as fractions of the frame. */

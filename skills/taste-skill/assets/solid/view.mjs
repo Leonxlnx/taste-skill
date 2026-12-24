@@ -57,11 +57,12 @@ export function view(canvas,poster,stencil,start,workshop){
     set(next={}){
       if(closed)return
       const value={}
-      for(const field of ['turn','lift','lean','light','depth','size','x','y']){
+      for(const field of ['turn','lift','lean','light','depth','size','x','y','reveal']){
         const n=next[field]
         if(n===undefined)continue
         if(!Number.isFinite(n))throw Error('Use finite numbers for the pose.')
-        value[field]=field==='depth'?Math.max(.4,Math.min(2.2,n)):n
+        if(field==='reveal')value.reveal=Math.max(0,Math.min(1,n))
+        else value[field]=field==='depth'?Math.max(.4,Math.min(2.2,n)):n
       }
       value.lock=next.lock===true
       pose=value

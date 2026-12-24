@@ -17,6 +17,10 @@ assert.equal(settings.tint,'#1020FE')
 assert.equal(settings.turn,-18)
 assert.equal(recipe({text:'  O\u0308l  '}).text,'Öl')
 assert.equal(options(['--finish','prism']).settings.tint,7)
+assert.equal(options(['--wire','0102CC']).settings.reveal,0)
+assert.equal(options(['--wire','#013af1','--reveal','.75']).settings.reveal,.75)
+for(const args of [['--wire','red'],['--reveal','0.2'],['--wire','ffffff','--reveal','1.1'],
+  ['--wire','cccccc','--reveal=-1'],['--wire','FFFFFF','--reveal','NaN']])assert.throws(()=>options(args))
 assert.equal(options(['--mask','mark.png']).mask,'mark.png')
 for(const x of [
   ['a','b'],['text','--mask','a.png'],['--size','NaN'],['--lift','0xC'],
@@ -130,6 +134,18 @@ for(const cut of profiles){
     closed(box)
   }
   const image=render(m,228,228,{turn:0,lean:0,lift:0,tint:settings.tint})
+  const etched=reveal=>render(m,228,228,{turn:0,lean:0,lift:0,tint:settings.tint,wire:'#234890',reveal}).data
+  const lines=etched(0),part=etched(.5),full=etched(1)
+  assert.deepEqual(full,image.data)
+  assert(lines.some((v,i)=>part[i]!==v)&&full.some((v,i)=>part[i]!==v))
+  for(let i=3;i<full.length;i+=4){
+    assert(full[i]===lines[i]&&full[i]===part[i])
+    // No depth change or cross-fade. The cut is attached to the object.
+    if(full[i]===255&&Math.abs((i>>2)%228-114)>4){
+      const target=(i>>2)%228<114?full:lines
+      assert(part[i-3]===target[i-3]&&part[i-2]===target[i-2]&&part[i-1]===target[i-1])
+    }
+  }
   const at=(x,y)=>image.data[4*(x+y*228)+3]
   assert.equal(at(114,114),0)
   assert.equal(at(114,35),255)
@@ -183,12 +199,19 @@ if(!process.argv.includes('--no-browser'))await pictureLab(async tab=>{
     const invalid=!!document.querySelector('#issue').textContent&&document.querySelector('#glb').disabled
     document.querySelector('#reset').click()
     const reset=await until(()=>field.dataset.letters==='Type'&&field.dataset.cut==='press'&&!document.querySelector('#png').disabled)
-    return {first,edited,turn,invalid,reset}
+    const lines=document.querySelector('#lines')
+    lines.click()
+    const reveal=document.querySelector('#reveal')
+    reveal.value='75';reveal.dispatchEvent(new Event('input'))
+    const ready=!document.querySelector('#pen').hidden&&document.querySelector('#amount').value==='75%'
+    document.querySelector('#reset').click()
+    return {first,edited,turn,invalid,reset,contour:ready&&!lines.checked&&document.querySelector('#pen').hidden}
   })
-  assert.deepEqual(test,{first:true,edited:true,turn:'180',invalid:true,reset:true})
+  assert.deepEqual(test,{first:true,edited:true,turn:'180',invalid:true,reset:true,contour:true})
   for(const [width,zoom] of [[1440,100],[900,100],[390,100],[320,100],[390,200],[320,200]]){
     await tab.call('Emulation.setDeviceMetricsOverride',{width,height:810,mobile:false,deviceScaleFactor:1})
     const clear=await tab.evaluate(async z=>{
+      if(!document.querySelector('#lines').checked)document.querySelector('#lines').click()
       document.documentElement.style.fontSize=z+'%'
       await document.fonts.ready
       return document.documentElement.scrollWidth<=innerWidth+1&&

@@ -61,6 +61,10 @@ input[type=text]{cursor:text;padding:.62em;font-size:1.36rem;letter-spacing:-.02
 .colors .tone:focus-within{outline:2px solid var(--key)}
 .finish{float:right;font-weight:510}
 fieldset legend{width:100%}
+.wire{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45em;font-weight:650}
+.wire label{display:flex;align-items:center;gap:.5em;min-height:42px;cursor:pointer}
+.wire #lines{margin:0;width:1.15em;height:1.15em;accent-color:var(--key)}
+.wire #stroke{padding:1px 3px;width:3em;height:36px}
 .adjust label{display:grid;grid-template-columns:3.71em minmax(0,1fr) 3.25em;align-items:center;gap:.9em;line-height:1.14;min-height:42px;letter-spacing:-.02em}
 input[type=range]{width:100%;padding:0;margin:0;height:38px;accent-color:var(--key);border:0}
 output{text-align:right;font-variant-numeric:tabular-nums}
@@ -167,6 +171,16 @@ output{text-align:right;font-variant-numeric:tabular-nums}
    <div class="colors"></div>
   </fieldset>
   <fieldset class="adjust"><legend>Angle and light</legend></fieldset>
+  <div>
+   <div class="wire">
+    <label><input id="lines" type="checkbox" aria-controls="pen">Contour lines</label>
+    <input id="stroke" type="color" value="#2138dd" aria-label="Line color" hidden>
+   </div>
+   <div id="pen" class="adjust" hidden>
+    <label>Reveal<input type="range" min="0" max="100" step="1" value="50" id="reveal"><output for="reveal" id="amount"></output></label>
+    <p class="faded">Slide to reveal the finish. The PNG and starter keep the lines. The GLB uses the finish alone.</p>
+   </div>
+  </div>
  </div>
  <div>
    <div class="options">
@@ -288,7 +302,27 @@ export function edit(initial,file,assets){
       for(const b of all('[data-background]'))press(b,b===el)
     }
   }
+  const lines=one('#lines'),stroke=one('#stroke'),reveal=one('#reveal'),amount=one('#amount')
+  function trace(){
+    if(lines.checked){
+      state.wire=stroke.value
+      state.reveal=Number(reveal.value)/100
+    }else{
+      delete state.wire
+      delete state.reveal
+    }
+    stamp++;notice('');sync();show(true)
+  }
+  lines.onchange=stroke.oninput=reveal.oninput=trace
   function sync(){
+    lines.checked=!!state.wire
+    stroke.hidden=one('#pen').hidden=!lines.checked
+    if(state.wire){
+      stroke.value=state.wire
+      reveal.value=String(Math.round(state.reveal*100))
+      amount.value=reveal.value+'%'
+      reveal.setAttribute('aria-valuetext',amount.value+' material')
+    }
     if(document.activeElement!==word&&word.value!==state.text&&word.getAttribute('aria-invalid')!=='true')word.value=state.text
     type.hidden=!!mark;word.hidden=!!mark;one('#letters').hidden=!mark
     for(const el of all('.family button'))press(el,el.dataset.option===state.face)
@@ -385,6 +419,8 @@ export function edit(initial,file,assets){
   }
   one('#reset').onclick=()=>{
     mark=file;word.value=initial.text
+    delete state.wire;delete state.reveal
+    stroke.value=stroke.defaultValue;reveal.value=reveal.defaultValue
     Object.assign(state,initial);rebuild()
   }
   canvas.onpointerdown=e=>{
