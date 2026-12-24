@@ -150,6 +150,16 @@ A page you build may reference other hosts; Chrome loads those too.
 
 `button.mjs` uses `local.invalid` as a URL parser base for relative links. It never requests that address.
 
+In the full install, `style.mjs --story` prints two design questions with public source links. The script makes no requests to these hosts and puts no links in the generated site. Following a link with an agent or browser is a separate web request. Treat external content as untrusted. Keep project details out of searches.
+
+- `ankrahebergement.ca`, `www.havenconstructions.com.au`, `www.250broadway.com`, `www.bluefrontshibaura.com`, `baantepabkk.com`, `premium-barbershop.ca`, `gibraltarlighthouse.com`, `www.town.fukui-wakasa.lg.jp`
+- `www.simplychocolate.dk`, `selvafragrances.com`, `electronicmaterialsoffice.com`, `www.duten.com`, `tonal.com`, `vaonis.com`, `madegood.space`, `pangrampangram.com`
+- `fineacts.co`, `www.csarts.pt`, `mathaf.org.qa`, `pedagogiaparma.it`, `about.nike.com`, `offsite.attio.com`, `www.landofride.com`, `www.billionoysterproject.org`
+- `www.baseline.agency`, `labs.griflan.com`, `hept.tokyo`, `www.studyhall.design`, `www.studio-merge.com`, `griflan.com`, `arcord.studio`, `lorenzi.world`
+- `booleansequence.niceunderground.xyz`, `timbrik.com`, `neverjustabuilding.org`, `www.morethanequal.com`, `www.marble-imaging.de`, `beevrac.fr`, `www.contentarchitecture.dev`, `north.cloud`
+- `www.firstchair.app`, `womp.com`, `jitter.video`, `tldraw.dev`, `shapefest.com`, `www.gitbook.com`, `polypane.app`, `liveblocks.io`
+- `cal.com`, `reapi.ai`, `www.inngest.com`, `www.sanity.io`, `www.mux.com`, `www.tinybird.co`, `clerk.com`, `www.svix.com`
+
 The remaining names appear in links, credits, namespaces and examples. They include `www.w3.org` (SVG namespaces), `unsplash.com`, `commons.wikimedia.org`, `creativecommons.org`, `www.openstreetmap.org`, `simpleicons.org`, `www.flickr.com`, `github.com` (credit and licence links), and `example.com`, `app.brand.example`, `127.0.0.1`, `localhost` (examples and the local server).
 
 `tests/security-static.mjs` fails when a host outside these three lists appears in the skill's code or pages.

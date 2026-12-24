@@ -470,7 +470,7 @@ export function printStyles(result) {
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
-    p.example,p.pageAction,
+    p.research,p.example,p.pageAction,
     p.face && 'Only for an open type demo without a supplied face, try node face.mjs '+p.face+' online. Test proof.html. Keep the real name and OFL.txt.',
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
@@ -559,6 +559,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       }
     }
     const result = style(...positionals, { ...values, title, action, lightForm:art?.pick, judge:story?.judge });
+    // The full install has a private set of page studies. Never fetch
+    // them from the CLI. Keep the compact distribution self-contained.
+    if(values.story&&existsSync(new URL('./lib/studies.mjs',import.meta.url))){
+      const { research }=await import('./lib/studies.mjs');
+      for(const p of result.picks)p.research=research(p,values);
+    }
     const stories = story && result.picks.map(story.options);
     function assemble(files) {
       result.picks.forEach((p,i)=>{
