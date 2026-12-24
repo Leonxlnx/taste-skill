@@ -368,22 +368,17 @@ export const siteFrames = {
   },
   threshold:{
     portrait:true,
-    cue:'Long name? Set horizontally above.',
-    // Cap vertical type by viewport height. Keep its one-word measure
-    // proportional to the face when a phone turns sideways.
-    level:[5.6,9],heightLimit:10,order:'TWNCA',breakpoint:900,
-    wide:['auto 1fr 1.85fr','TCW/TAW/.NN','1fr 1fr auto'],
-    narrow:['auto 1fr 1fr','TCC/TWW/AAA/NNN','auto 1fr auto auto'],
-    roles:{W:'Entrance visible. For uncropped phone view add data-whole to img.', A:'Step inside'},
+    cue:'Keep the entrance in the crop. Put the name below it.',
+    level:[6.5,10.8],heightLimit:10.5,order:'NWTCA',breakpoint:900,
+    wide:['1fr 2.45fr 1fr','NNN/WWW/CTA','auto 1fr auto'],
+    narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
+    roles:{W:'Entrance visible. For the whole view add data-whole to img.', A:'Step inside'},
     rules:{
-      page:'row-gap: 1.25rem;',T:quiet+down+' writing-mode: vertical-rl; transform: rotate(.5turn); max-inline-size: 7em;',
-      N:spread,W:down,'W :is(img,svg,video)':film+' max-block-size: 77svh; object-fit: contain; object-position: left bottom;', C:down,A:up
+      N:spread,W:bleed,'W :is(img,svg,video):not([data-whole])':cover,
+      'W [data-whole]':hung('74svh'),T:quiet+middle,A:right
     },
     small:{
-      page:'padding-inline-end: 0;',T:up, A:up+'padding-right: var(--space);',
-      'W :is(img,svg,video)':'max-block-size: 59svh; object-position: right bottom;',
-      'W img:not([data-whole])':'block-size: min(58svh,121vw); object-fit: cover; object-position: center;',
-      C:up+'padding-right: var(--space);', N:'padding-right: var(--space);'
+      W:'min-block-size: min(58svh,121vw);',T:up,C:middle,A:'justify-self: center;'
     }
   },
   section:{
@@ -560,16 +555,16 @@ export const siteFrames = {
   },
   playbill:{
     cue:'Place date and time under name.',
-    level:[12,13.4],order:'CTWAN',
-    wide:['auto 3fr 1fr','CTT/CWA/CNN','1fr auto auto'],
-    narrow:[single,'C/T/W/A/N','auto auto auto auto auto'],
+    level:[12,13.4],order:'NCTWA',
+    wide:['1.4fr 2fr 1fr','CNN/TTT/WWA','auto 1fr auto'],
+    narrow:[single,'N/C/T/W/A','auto 1fr auto auto auto'],
     roles:{C:'Organizer if different',T:'Event name',W:'Date, place and time'},
     rules:{
       page:'column-gap: var(--space);',
-      C:'writing-mode: vertical-rl; transform: rotate(180deg); max-block-size: 14rem; justify-self: start; font-size: clamp(1.25rem, 2.4vw, 3.8rem);',
+      C:'font-size: clamp(1.25rem, 2.4vw, 3.8rem);',
       T:face(775,-.032,.945)+down,W:rail+'font-size: clamp(1.15rem, 2vw, 2rem);',A:right,N:spread
     },
-    small:{C:'writing-mode: horizontal-tb; transform: none;',A:'justify-self: start;'}
+    small:{C:down,A:'justify-self: start;'}
   },
   manifest:{
     portrait:true,

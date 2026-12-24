@@ -301,34 +301,12 @@ async function render(source, view, ink, fit, fold, stack) {
     change.textContent=patch;
     return count?candidate:'';
   }
-  function horizontal(data) {
-    if(id!=='threshold'||!data.some(r=>r.lines>1 || r.broken))return '';
-    return [
-      '.ts-threshold {',
-      '  grid-template-columns: 2fr 1fr;',
-      '  grid-template-areas: "title title" "work context" "work action" "menu menu";',
-      '  grid-template-rows: auto 1fr 1fr auto;',
-      '}',
-      selector+' { writing-mode: horizontal-tb; transform: none; max-inline-size: 100%; }',
-      '@media '+screen(true)+' {',
-      '  .ts-threshold {',
-      '    grid-template-columns: 1fr;',
-      '    grid-template-areas: "title" "work" "context" "action" "menu";',
-      '    grid-template-rows: repeat(5, auto);',
-      '  }',
-      '  '+selector+' { padding-inline-end: var(--space); }',
-      '}',''
-    ].join('\n');
-  }
   function test(widths,expose) {
     change.textContent='';
     const measure=()=>widths.map(w=>review(w));
     const before=measure();
-    const turn=horizontal(before);
-    change.textContent=turn;
-    const initial=turn?measure():before;
     const both=(fn,data)=>fn(true,data.filter(r=>r.width<=edge))+fn(false,data.filter(r=>r.width>edge));
-    let patch=turn+both(solve,initial);
+    let patch=both(solve,before);
     change.textContent=patch;
     let after=patch?measure():before;
     function update(extra) {

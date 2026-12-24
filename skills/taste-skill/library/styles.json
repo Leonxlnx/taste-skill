@@ -205,10 +205,10 @@
     "shape": "axis",
     "nav": "pair",
     "motion": "reframe",
-    "hint": "Door with a short name along the jamb",
-    "opening": "Set the name on the jamb. Link along the sill.",
-    "turn": "Turn the sill into the floor plan.",
-    "phone": "Lift long names above the frame."
+    "hint": "Name under the entrance",
+    "opening": "Place the name below a wide view of the entrance.",
+    "turn": "Continue inside at eye level.",
+    "phone": "Keep the doorway in view."
   },
   {
     "id": "section",
@@ -416,7 +416,7 @@
     "nav": "local",
     "motion": "draw",
     "hint": "Event led by name, date or place",
-    "opening": "Give the event name the scale of a poster. Use the edge for a separate host.",
+    "opening": "Give the event name the scale of a poster. Put the host above it.",
     "turn": "Open the programme on that date.",
     "phone": "Keep names horizontal and times beside them."
   },
@@ -536,7 +536,7 @@
     "nav": "rail",
     "motion": "dock",
     "hint": "Archive by a meaningful key",
-    "opening": "Give the index a spine. Size by importance.",
+    "opening": "Size entries by importance.",
     "turn": "Keep the key with its group. Restore choice.",
     "phone": "Vary column widths. Keep reading order."
   },

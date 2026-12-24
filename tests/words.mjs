@@ -280,7 +280,20 @@ async function changedAction(){
     assert.deepEqual(output.series.map(row=>row.map(([,on])=>on)),symbol.map(v=>[v,v]));
     assert.deepEqual(output.files.map(css=>css.includes('rotateY')),symbol);
     assert(output.files[0]===original&&output.files[4]===original);
-    assert(output.files[3].includes('.ts-button:focus-visible'));
+    // Check both actual keyboard targets after a change. The portable
+    // selector can group names without repeating every :focus-visible.
+    await setPage(tab,'<!doctype html><meta charset="utf-8"><style>'+output.files[3]+'</style>'+
+      '<section class="ts-portrait"><div class="action"><button class="ts-button">Anreise planen</button></div></section>'+
+      '<a class="ts-main-solid" href="#plan">Anreise planen</a>');
+    for (const selector of ['.ts-button','.ts-main-solid']) {
+      await tab.call('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await tab.call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      const focus=await tab.evaluate(()=>{
+        const el=document.activeElement,css=getComputedStyle(el);
+        return [el.className,el.matches(':focus-visible'),css.outlineStyle,parseFloat(css.outlineWidth)>=2];
+      });
+      assert.deepEqual(focus,[selector.slice(1),true,'solid',true]);
+    }
   });
   console.log('ok - changed command retires a door in both previews and the exported CSS, undo restores it');
 }
@@ -345,13 +358,12 @@ async function browser() {
   // Each exported editor has its own script hash and file-download mocks.
   const gallery=picks.find(p=>p.id==='salon');
   await pictureLab(tab=>priorityLink(tab,f=>fs.readFileSync(join(root,gallery.start.folder,f),'utf8')));
-  // A single vertical word can fit at portrait height, then split between
-  // letters when the user turns the phone without crossing the breakpoint.
+  // Keep the place name readable when the phone turns sideways.
   const short={title:'Palmenhaus',context:'Offen bis 18 Uhr.',menu:['Park','Anfahrt'],action:'Eintritt'};
   fs.writeFileSync(join(root,'labels.json'),JSON.stringify({...short,lang:'de'}));
-  const vertical=JSON.parse(await run([...args,'--from','threshold','--words','labels.json','--json'])).picks[0];
-  const read=f=>fs.readFileSync(join(root,vertical.start.folder,f),'utf8');
-  assert.doesNotMatch(read('opening.css'),/horizontal-tb/);
+  const entrance=JSON.parse(await run([...args,'--from','threshold','--words','labels.json','--json'])).picks[0];
+  const read=f=>fs.readFileSync(join(root,entrance.start.folder,f),'utf8');
+  assert.doesNotMatch(read('opening.css'),/writing-mode:\s*(?:vertical|sideways)|rotate\(\.5turn/);
   await pictureLab(tab=>measure(tab,read,[[320,700],[680,320],[900,460],[901,380],[1180,340],[1680,550]],short));
   // Three different reasons for allocating another row. Check the
   // exported page with real controls, including widths the fitter never saw.
@@ -405,7 +417,7 @@ async function browser() {
   assert.match(fragment,/>Page views by source<\/h1>/);
   for(const name of ['menu.js','menu.css'])assert(!fs.existsSync(join(root,ledger.start.folder,name)));
   assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
-  console.log('ok - 14 page checks at 29 widths, six vertical type checks, editor, downloads, dashboard');
+  console.log('ok - 14 page checks at 29 widths, six orientation checks, editor, downloads, dashboard');
 }
 try{
   await plain();

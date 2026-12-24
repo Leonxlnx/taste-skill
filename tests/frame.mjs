@@ -51,6 +51,7 @@ function catalogue() {
     for (const position of slots) {
       const plan = position ? scene(position,id) : (desk ? deskFrames : siteFrames)[id];
       const size=checkMap(id,plan);
+      assert.doesNotMatch(JSON.stringify(plan),/writing-mode:\s*(?:vertical|sideways)|rotate\(\s*-?(?:90deg|\.25turn)/i,id+' uses a sideways label');
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
       assert.equal(css.includes('--ts-opening'), !desk, id);

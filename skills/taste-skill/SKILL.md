@@ -48,7 +48,7 @@ For rich sites prefer React, shared state and real routes. Set grid, type, spaci
 
 Map the brief to `sequence.txt`. Keep the drawn order unless the user sets one. Example lists can move. Replace internal labels. Use `body.html` and `body.css` through the footer. Build both ends together. Give the final result or action real space. Skip routine back-to-top links.
 
-Link listed files. Keep headings with copy. External header? Use `data-ts-start` and remove `.menu`. Let work span gaps. Vary scale. Break the rhythm before a third similar row. Teach in place. FAQ by request.
+Link listed files. Keep headings with copy. Read type upright. External header? Use `data-ts-start` and remove `.menu`. Let work span gaps. Vary scale. Break the rhythm before a third similar row. Teach in place. FAQ by request.
 
 For showcase, build 10–15 major changes to one story. Carry early choices forward. Change depth, purpose and viewpoint. Overlap foreground, type and setting. Hold results. Dust, fades and repeated reveals don't count. In `stage.html` test short runs for `Stage.tsx` or `stage-run.mjs` + `stage.css`. Replace study shapes with real content.
 
@@ -80,7 +80,7 @@ Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at na
 
 Project icons or Heroicons via `glyph.mjs`. Keep the notice. Name controls. Label unfamiliar actions.
 
-Pair ink and ground on `body`. Write useful alt text. Match photos to packaging. Avoid default cream with orange, unrelated tints, solid bands, split heading rows, repeated rules, logo walls, fanned sheets, accent italics, eyebrows, numbered labels, card trios, badges, and glow. Serif only for identity or request.
+Pair ink and ground on `body`. Write useful alt text. Match photos to packaging. Avoid default cream with orange, unrelated tints, solid bands, split heading rows, decorative verticals, slit crops, repeated rules, logo walls, fanned sheets, accent italics, eyebrows, numbered labels, card trios, badges, and glow. Serif only for identity or request.
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
