@@ -67,7 +67,7 @@ function compose(key,i,n,lead,narrow) {
   case 'window': return primary?[0,0,1.18,0,0,0,1,16,24,16,24]:[0,0,.93,0,0,0,-rank*2];
   case 'scan': return primary?[0,0,1,0,0,0,1,0,29,0,40]:[0,0,1,0,0,0,-rank];
   case 'edge': return primary?[26,0,1.1,0,0,0,1,0,0,0,8]:[0,0,1,0,0,0,-rank];
-  case 'compare': return primary?[0,0,1,0,0,0,1,0,50,0,0]:[0,0,1,0,0,0,-rank];
+  case 'compare': return primary?[0,0,1,0,0,0,1,0,50]:rank===1?[0,0,1,0,0,0,0,0,0,0,50]:off();
   case 'reveal': return primary?[0,0,1,0,0,0,1,75,0,0,0]:[0,0,1,0,0,0,-rank];
   case 'match': return [0,0,1,0,0,0,rank===1?1:-rank];
   case 'measure': return [x*.8,y*.7,size*.64];
@@ -82,7 +82,7 @@ function compose(key,i,n,lead,narrow) {
   case 'poster': case 'frame': return primary?[0,0,key==='poster' ? .9 : .7]:off(Math.sign(d));
   case 'shadow': return [t*30,14,.77,58,-8,32,index*5];
   case 'title': return [x,y*.68,size*1.14,0,0,-8,index];
-  case 'pull': return [x*.63,y*.63,size*.52];
+  case 'pull': return [x*.93,y*.93,size*.86];
   case 'horizon': return [0,t*33,.95,0,0,0,-rank*2,22,0,22,0];
   case 'enter': return [t*65,9,.55,-24,24,0,-rank*4];
   case 'rewind': return [t*-64,t*-27,.52,0,-22,0,-rank*3];
@@ -118,7 +118,7 @@ function stage(host,manual=false) {
       style.removeProperty('--ts-cut');
     }
   };
-  let frame=0,dead=false,visible=true,start=0,last=0,pinned=false;
+  let frame=0,dead=false,visible=true,start=0,last=0,pinned=false,inset=0;
   let cache,poses,origin,previous=-1,lead=-1,progress=0;
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=t=>t*t*(3-2*t);
@@ -182,9 +182,10 @@ function stage(host,manual=false) {
         (index-1+(center-mid[index-1])/Math.max(1,mid[index]-mid[index-1]))/(mid.length-1),time);
     }else{
       const r=panel.getBoundingClientRect();
-      const span=Math.max(innerHeight*.46,innerHeight-r.height*.64);
+      const rail=pinned&&!steps.length?host.offsetHeight-panel.offsetHeight:0;
+      const span=rail>0?rail*.84:Math.max(innerHeight*.16,innerHeight*.76-r.height);
       // Reach both endpoints even at the top and bottom of the document.
-      const start=scrollY+r.top+(r.height-span)/2-center;
+      const start=scrollY+(rail>0?host.getBoundingClientRect().top-inset+rail*.08:r.top+(r.height-span)/2-center);
       const left=Math.max(0,start);
       const end=Math.min(document.documentElement.scrollHeight-innerHeight,start+span);
       seek(end>left?(scrollY-left)/(end-left):.5+(center-r.top-r.height/2)/span,time);
@@ -199,7 +200,14 @@ function stage(host,manual=false) {
       clear();previous=lead=-1;poses=origin=null;
     }else{
       host.dataset.tsLive='';
-      pinned=getComputedStyle(panel).position==='sticky';
+      // A sticky plane cannot follow the page through an intermediate scrollport.
+      let hold=!manual&&order.length>1&&!steps.length&&panel.offsetHeight>innerHeight*.42;
+      for(let n=host;hold&&n&&n!==document.body;n=n.parentElement)
+        hold=/^(visible|clip)$/.test(getComputedStyle(n).overflowY);
+      if(hold)host.dataset.tsLive='hold';
+      const style=getComputedStyle(panel);
+      pinned=style.position==='sticky';
+      inset=parseFloat(style.top)||0;
       schedule();
     }
   }
@@ -233,7 +241,7 @@ const styles=`:where([data-ts-track]) { min-inline-size:0; isolation:isolate; }
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));
   grid-auto-rows:minmax(0,1fr);
-  align-content:center; min-inline-size:0; overflow:clip;
+  min-inline-size:0; overflow:clip;
   aspect-ratio:var(--ts-ratio, 4/3);
 }
 :where([data-ts-planes] > *) { min-inline-size:0; min-block-size:0; margin:0; }
@@ -254,6 +262,10 @@ const styles=`:where([data-ts-track]) { min-inline-size:0; isolation:isolate; }
   position:absolute; inset:0; margin:0;
   transform:var(--ts-pose); clip-path:var(--ts-cut);
 }
+[data-ts-live=hold] > [data-ts-planes] {
+  position:sticky; top:var(--ts-top,12svh); max-height:76svh; width:100%;
+}
+[data-ts-live=hold]::after { content:''; display:block; height:var(--ts-run,64svh); }
 :where([data-ts-track]:has(> [data-ts-stops])) {
   display:grid;
   grid-template-columns:minmax(0,1.55fr) minmax(16rem,1fr);
@@ -358,16 +370,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <section data-ts-track="${order.join(' ')}"><div data-ts-planes>${plates}</div></section>
 <div class="scrub"><input type="range" min="0" max="${order.length-1}" step=".01" value="0" aria-label="Position"><output></output>
 <select aria-label="Subject">${Array.from({length:5},(_,i)=>'<option value="'+i+'">Print '+(i+1)+'</option>').join('')}</select></div>
-<p>Study the spacing of two or three moves. Replace the prints with your own layers. Carry one selection across scenes. Build each action in the product.</p>
+<p>Try 2–3 moves with your own art. Keep the selection. Build real actions.</p>
 <details><summary>Wire it up</summary><pre>&lt;Stage path="${order.slice(0,3).join(' ')}" art={views} lead={index}&gt;
   {chapters}
-&lt;/Stage&gt;</pre><p>Each view is a React element. Chapters are optional sibling blocks. Use a short run per track.</p>
+&lt;/Stage&gt;</pre><p>Use React elements. Chapters optional. For tall solo tracks adjust --ts-top and --ts-run.</p>
 <pre>&lt;section data-ts-track="${order.slice(-3).join(' ')}" data-ts-lead="0"&gt;
   &lt;div data-ts-planes&gt;...layers...&lt;/div&gt;
   &lt;div data-ts-stops&gt;...chapters...&lt;/div&gt;
 &lt;/section&gt;</pre>
-<p>On a server link stage.css and import { stage } from './stage-run.mjs'. Call stage(section), then destroy() on its return value before removal. For a timeline use stage(section, true) and seek(0…1). Keep controls and essential text outside the planes.</p>
-<p>The host emits taste:frame with progress, from, to, mix and lead in event.detail. Use this to draw the actual subject, e.g. reveal a section of a model. taste:step carries index and key. For static layouts show the final state.</p></details>
+<p>Link stage.css. Import { stage } from './stage-run.mjs'. Use const run=stage(section), then run.destroy() before removal. For a timeline pass true and use run.seek(0…1). Keep controls outside.</p>
+<p>Read event.detail on the host. taste:frame gives progress, from, to, mix, lead. taste:step gives index and key. Provide a still.</p></details>
 <script>${script}</script>
 </body></html>`;
 }

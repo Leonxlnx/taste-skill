@@ -43,6 +43,15 @@ for(const name of Object.keys(changes)){
     }
   }
 }
+// A transparent image on one side must not show through the other.
+for(let lead=0;lead<2;lead++){
+  const first=compose('compare',lead,2,lead,false);
+  const next=compose('compare',1-lead,2,lead,false);
+  assert.equal(first[8],50);
+  assert.equal(next[10],50);
+  const [x,,size]=compose('pull',0,2,lead,false);
+  assert(size>.4&&size*50<Math.abs(x)&&Math.abs(x)+size*50<=50);
+}
 console.log('ok - source files, privacy, script policy and all stage positions');
 
 if(!process.argv.includes('--no-browser')){
@@ -122,6 +131,56 @@ if(!process.argv.includes('--no-browser')){
     await live.evaluate(()=>{run.destroy();run.destroy();run.seek(.3);window.scrollTo(0,0)});
     await live.evaluate(settle);
     assert.deepEqual((await pose()).slice(2,4),[null,'none']);
+    // A standalone two-picture feature used to lose both ends of a
+    // comparison beyond the viewport, particularly under a fixed header.
+    await display(1280,800);
+    await live.evaluate(()=>{
+      const sample='<section data-ts-track="compare hinge pull" style="--ts-ratio:1.9"><div data-ts-planes><b>Front</b><b>Back</b></div></section>';
+      document.body.innerHTML='<header style="height:120vh"></header>'+sample+
+        '<footer style="height:120vh"></footer><aside style="overflow:hidden">'+sample+'</aside>'+sample;
+      const staticView=document.createElement('style');
+      staticView.textContent='section:not([data-ts-live]) [data-ts-planes]{grid-template-columns:repeat(2,1fr);aspect-ratio:2}section:not([data-ts-live]) b{position:relative;aspect-ratio:auto}section b img{position:absolute;inset:0;max-height:100%}';
+      document.head.append(staticView);
+      window.solo=document.querySelector('section');
+      for(const b of solo.firstElementChild.children)b.replaceChildren(document.createElement('img'));
+      window.observed=[];
+      solo.addEventListener('taste:frame',e=>observed.push(e.detail.progress));
+      window.free=stage(solo);
+      window.nested=stage(document.querySelector('aside section'));
+      window.manual=stage(document.body.lastElementChild,true);
+      scrollTo(0,884);
+    });
+    await live.evaluate(settle);
+    const reviewScroll=()=>live.evaluate(()=>{
+      const panel=solo.firstElementChild,box=panel.getBoundingClientRect();
+      return [observed.at(-1),box.top,box.bottom,solo.dataset.tsLive];
+    });
+    const first=await reviewScroll();
+    assert.equal(first[3],'hold');
+    assert.equal(first[0],0);
+    await live.evaluate(()=>scrollTo(0,1120));
+    await live.evaluate(settle);
+    const half=await reviewScroll();
+    assert(Math.abs(half[0]-.5)<.01,half);
+    await live.evaluate(()=>scrollTo(0,1360));
+    await live.evaluate(settle);
+    const last=await reviewScroll();
+    assert.equal(last[0],1);
+    for(const [,top,bottom] of [first,half,last]){
+      assert(top>=80&&bottom<=800,[top,bottom]);
+      assert(Math.abs(first[1]-top)<1);
+    }
+    assert(await live.evaluate(()=>document.querySelectorAll('[data-ts-live=hold]').length===1));
+    await media('reduce');
+    await live.evaluate(settle);
+    assert(await live.evaluate(()=>!document.querySelector('[data-ts-live]')));
+    assert(await live.evaluate(()=>[...solo.querySelectorAll('img')].every(e=>e.clientHeight>=600)));
+    await media('no-preference');
+    await display(390,844);
+    await live.evaluate(settle);
+    assert.notEqual((await reviewScroll())[3],'hold');
+    await live.evaluate(()=>{free.destroy();nested.destroy();manual.destroy()});
+    assert(await live.evaluate(()=>!document.querySelector('[data-ts-live]')));
     await live.close();
     console.log('ok - real scroll, fixed view, changed selection, protected controls, reduced motion and cleanup');
   }finally{await browser.close()}
