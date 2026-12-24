@@ -17,6 +17,8 @@ import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.
 const cli = fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(),'taste-start-'));
 const cases = [], faces=[];
+const outside=new Set(('instrument afterimage field library section pairing track terrain mosaic '+
+  'panorama register broadside measure light foldout shelf-life').split(' '));
 function checkMap(id, plan) {
   const used = new Set();
   for (const [columns,map,rows] of [plan.wide,plan.narrow,plan.short].filter(Boolean)) {
@@ -63,7 +65,7 @@ function catalogue() {
       assert.match(css,/:where\([^{]*img[^{]*\) \{[^}]*max-inline-size: 100%;[^}]*block-size: auto;/,id);
       assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
       assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
-      assert.equal((css.match(/grid-template-areas:/g)||[]).length,plan.short?3:2);
+      assert.equal((css.match(/grid-template-areas:/g)||[]).length,(plan.short?3:2)+Number(outside.has(id)),id);
       assert.equal((fragment.match(/class="/g)||[]).length,size+1);
       assert.equal((fragment.match(/<h1 /g)||[]).length,1);
       assert.equal(textOnly(withoutComments(fragment)).trim(), '', 'no placeholder copy');
@@ -119,6 +121,10 @@ async function files() {
     assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id,undefined,undefined,button).fragment);
     assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id,undefined,undefined,button).css);
   }
+  const api=JSON.parse(await call(['software','Deep green API','--media','ui','--from','afterimage','--seed','436','--start','--type','--story','--json'])).picks[0];
+  const preview=fs.readFileSync(join(root,api.start.folder,'opening.html'),'utf8');
+  assert(api.detail.art&&preview.includes(api.detail.art));
+  assert(preview.includes('remove this nav'));
   const desk=['dashboard','Compare rows','--from','ledger-room','--seed','14','--start','--json'];
   const {picks:[ledger]}=JSON.parse(await call(desk));
   const table=fs.readFileSync(join(root,ledger.start.folder,'table.js'),'utf8');
@@ -607,6 +613,41 @@ async function firstScreen(tab) {
   }
 }
 
+// A separate site header must not leave the old nav column reserved
+// for an illustration. Test both a real local nav and an external one.
+async function movedMenus(tab) {
+  const examples=[...outside].map(id=>({id,...frame(id),breakpoint:siteFrames[id].breakpoint||760}));
+  for(const [width,height] of [[1440,900],[1024,840],[761,660],[390,844],[320,760]]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const errors=await tab.evaluate(examples=>{
+      const errors=[];
+      for(const {id,fragment,css,breakpoint} of examples){
+        document.body.style='margin:0; font:16px/1.35 Arial,sans-serif';
+        document.body.innerHTML='<style>'+css+'</style><div data-ts-start><header>Home</header>'+fragment+'</div><main>Next</main>';
+        const $=sel=>document.querySelector(sel),holder=$('[data-ts-start]'),page=$('section');
+        const nodes=[...page.children];
+        const nav=$('.menu'),grid=()=>getComputedStyle(page).gridTemplateAreas;
+        for(const node of nodes)node.textContent=({title:'Weekly news',work:'Result',other:'Source',menu:'Home',action:'Read',context:'This week'})[node.className];
+        const first=grid();
+        nav.remove();
+        if(innerWidth>breakpoint){
+          if(!first.includes('menu')||grid().includes('menu'))errors.push([id,'reserved area',grid()]);
+          if(!grid().includes('work')||!grid().includes('title'))errors.push([id,'missing area',grid()]);
+          const a=$('.work').getBoundingClientRect(),b=$('.title').getBoundingClientRect();
+          if(id==='afterimage'&&!(a.left<b.left&&a.top<b.bottom))errors.push([id,'source left']);
+          if(id==='instrument'&&!(b.left<innerWidth*.2&&a.top>=b.bottom))errors.push([id,'title left']);
+        }
+        if(holder.scrollWidth>innerWidth+1||$('main').getBoundingClientRect().top<innerHeight-1)
+          errors.push([id,'bounds',holder.scrollWidth]);
+        page.prepend(nav);
+        if(first!==grid())errors.push([id,'moved back']);
+      }
+      return errors;
+    },examples);
+    assert.deepEqual(errors,[],width+'px '+JSON.stringify(errors.slice(0,5)));
+  }
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -660,6 +701,8 @@ async function browserChecks() {
     await shortViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
     await firstScreen(tab);
+    await movedMenus(tab);
+    console.log('ok - opening reclaims the menu track under a separate header');
     console.log('ok - opening shares the first screen with an external header and grows with its content');
   } finally { await b.close(); }
 }

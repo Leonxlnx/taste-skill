@@ -19,7 +19,7 @@ const siteParts = {
   C:['context','p','Only if needed. One fact the title and work leave out.'],
   W:['work','div','The actual subject or result'],
   S:['other','div','Related material'],
-  N:['menu','nav','Direct links. Link menu.css and defer menu.js. Home first with rel=home. Wire data-ts-keep as the last link.'],
+  N:['menu','nav','Links only. If moved above, remove this nav. Link menu.css and defer menu.js. Home first with rel=home. Wire data-ts-keep as the last link.'],
   A:['action','div','One next step']
 };
 
@@ -100,6 +100,17 @@ export function frame(id, position, type, button, layout, size) {
   // On a tall tablet give the lead the same priority it has on a phone.
   const phoneWidth=design.portrait?'('+narrowWidth+' or ('+portrait+'))':narrowWidth;
   const view=(hide,show)=>target('W')+':has(> svg[data-ts-'+show+']) > svg[data-ts-'+hide+']';
+  // When the real navigation has moved to the header, give its slot to
+  // the existing subject or title. Keep the original reading order,
+  // phone rules, responsive rows and independent screenshot plans.
+  const room=!desk&&!layout&&!position&&({
+    instrument:'TTC/TTC/TTA/WWW',afterimage:'WTT/WCA/WSS',field:'TWW/TWW/SWW',
+    library:'TW/TW/CW/AW',section:'WWW/TTT/CCA',pairing:'TT/CS/WS/.A',
+    track:'TTC/TT./WWA/SSS',terrain:'TTT/CCA/WWW',mosaic:'WWW/TTT/CSS',
+    panorama:'TTT/CCC/WWW/..A',register:'TTT/.CC/WWW/..A',broadside:'TT/CA/WW',
+    measure:'TTTT/WWWW/.CA./....',light:'WWT/WWC/WWA',foldout:'TTT/CCC/AAA/WWW',
+    'shelf-life':'TTT/CCC/WWW/..A'
+  })[id];
   const css = [
     '/* '+cue+' */',
     // An external header can wrap to any height. Share the opening with
@@ -119,6 +130,7 @@ export function frame(id, position, type, button, layout, size) {
     block(':where('+root+' :is(img, video, svg, canvas))','display: block; max-inline-size: 100%; block-size: auto; object-fit: contain;'),
     ...main, ...extra(rules),
     ...(desk?[]:['@media not all and '+phoneWidth+' {\n  '+root+' > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }\n'+
+      (room?block('[data-ts-start] > '+root+':not(:has(> .menu:not([hidden])))',grid([wide[0],room,wide[2]],parts))+'\n':'')+
       (design.fit?'  '+root+' > .title { min-inline-size: auto; max-inline-size: min('+design.fit+'em,68vw); overflow-wrap: break-word; }\n':'')+'}']),
     '@media '+phoneWidth+' {\n'+phone.join('\n').replace(/^/gm,'  ')+'\n}',
     ...(short?[
@@ -148,6 +160,7 @@ export async function startFrames(picks, refine, layout, images) {
   const files=picks.map(({id,position,type,palette,button,detail},i)=>{
     const base=join('.taste-skill','start',id+(position?'-'+position:''));
     const start=frame(id,position,type,button,layout,images?.[i]?.size);
+    if(detail?.art)start.fragment='<!-- '+detail.art+' -->\n'+start.fragment;
     if(palette)start.css+=colorCSS(palette.colors,'.ts-'+id,index.get(id).shape==='cover');
     else if(detail?.color)start.css+=colorCSS(detail.color,'.ts-tone');
     const assets=type?fontFiles(type):{};

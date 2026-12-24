@@ -94,7 +94,9 @@ export function smallerText(raw,best){
   let pairs=new Uint32Array(2*n),end=0;
   for(let i=0;i<n;i++){
     begin[i]=end;
-    let seen=2,budget=128;
+    // Identical prefixes recur across the combined opening styles.
+    // Look past short recent runs but bound work on repetitive text.
+    let seen=2,budget=512;
     const limit=Math.min(n-i,258);
     for(let j=prev[i];j>=0&&i-j<=32768&&budget-- > 0&&seen<limit;j=prev[j]){
       if(raw[i+seen]!==raw[j+seen])continue;
