@@ -39,12 +39,12 @@ export function exhibition(layout, count, ratio, width, height, seed=0) {
     }
     return centres.map(p=>({...p,x:p.x*radius,y:p.y*radius}));
   }
-  function frame(rows,aspect) {
+  function frame(rows,aspect,steepness=1) {
     const gap=.065+draw(5)*.064;
     const turn=(.072+draw(4)*.06)*(seed%2===0?1:-1);
     const cols=Math.ceil(count/rows);
     const gapX=(1+gap)*ratio, gapY=1+gap;
-    const tilt=(.43+.32*draw(7))*Math.min(1,1.3*width/height);
+    const tilt=steepness*(.43+.32*draw(7))*Math.min(1,1.3*width/height);
     // A circular room faces the reader. Each row has an integral
     // number of works. Centre the short rows on the same axis.
     const arc=Math.min(.57,(1.25+.92*draw(3))/cols);
@@ -100,16 +100,23 @@ export function exhibition(layout, count, ratio, width, height, seed=0) {
     }))));
     return {layout,minSide,poses,boxes,h,w,ox,oy,perspective:camera*h,rows,cols,score};
   }
-  let best=layout==='ring'?frame(1,width/height):null;
-  // Do not exclude a long single row on a panoramic stage.
-  for (let rows=1;layout!=='ring'&&rows<=count;rows++) {
-    if (Math.ceil(count/Math.ceil(count/rows))!==rows) continue;
-    const set=frame(rows);
-    if (!best || set.score>best.score) best=set;
+  if (layout==='ring') {
+    const ring=frame(1,width/height);
+    return ring.minSide<36?exhibition('wall',count,ratio,width,height,seed):ring;
   }
-  // A steep view should never make a distant print too small to hit.
-  return best.minSide<36 && layout!=='wall'?
-    exhibition('wall',count,ratio,width,height,seed):best;
+  // Prefer a table you can still tap. Before switching it to a wall,
+  // try a shorter stack of rows and then a less oblique view.
+  let best;
+  for (const steepness of layout==='table'?[1,.8,.58,.36]:[1]) {
+    for (let rows=1;rows<=count;rows++) {
+      if (Math.ceil(count/Math.ceil(count/rows))!==rows) continue;
+      const set=frame(rows,0,steepness);
+      if (layout==='table'&&set.minSide<36) continue;
+      if (!best||set.score>best.score)best=set;
+    }
+    if(best)return best;
+  }
+  return exhibition('wall',count,ratio,width,height,seed);
 }
 
 // Everything still links to the originals without this driver. Mount one

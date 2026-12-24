@@ -28,7 +28,7 @@ To skip the editor, put `works.json` next to trusted photos. Keep paths relative
 node <skill>/scripts/exhibit.mjs --set works.json --layout wall --ratio 4:3 --fit contain
 ```
 
-Choose the table to see prints in rows, the wall to browse a panorama or the ring to encircle a short name. The camera falls back to the wall if distant targets shrink too much. A seed fixes the angle. The frame accepts 1:2 through 9:4. Fit with `contain` to preserve edges or `cover` for full frames. Inspect the crop and put any essential details in text.
+Choose the table to see prints in rows, the wall to browse a panorama or the ring to encircle a short name. On small stages the table tries different row counts and a shallower angle to keep the back row usable. If distant targets still shrink too much, the camera falls back to the wall. Use the actual layout in `data-exhibit-layout` when labeling a switch. A seed fixes the angle. The frame accepts 1:2 through 9:4. Fit with `contain` to preserve edges or `cover` for full frames. Inspect the crop and put any essential details in text.
 
 Use local PNG, JPEG or WebP up to 8 MB and 24 megapixels each, 40 MB total. The browser editor accepts up to 120 megapixels in one selection. **The starter includes original files and their metadata.** Check rights, credits and privacy before sharing. Only use images you can redistribute with the site.
 

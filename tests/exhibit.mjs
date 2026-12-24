@@ -41,6 +41,15 @@ function overlap(a,b) {
   }
   return !gap(a)&&!gap(b);
 }
+// A 12-piece pocket gallery should keep a recognisable and usable table.
+for (const width of [268,284,308,320,350,390]) {
+  const view=exhibition('table',12,1.28,width,304,76429);
+  assert.equal(view.layout,'table');
+  assert(view.minSide>=36);
+  assert(view.poses.every(p=>p.rx>.15&&p.rz!==0));
+  for (const [i,c] of view.boxes.entries()) for (let j=i+1;j<12;j++)
+    assert(!overlap(c,view.boxes[j]));
+}
 let grids=0,pairs=0,rescued=0;
 for (const layout of ['table','wall','ring']) for (const [width,height] of [[320,532],[1440,810],[1120,440],[600,980]]) {
   for (const ratio of [.5,.8,1,1.5,2.25]) for (let count=3;count<=24;count++) for (const seed of [0,7,0xffffffff]) {
