@@ -15,10 +15,11 @@ import { runCheck } from './run-check.mjs';
 const files=chapterFiles('planes');
 const summary='Web data API for developers. Extract JSON fields from invoices. MarkerNoShow.';
 const choose=(seed,options={})=>plan('software','instrument',{summary,seed,media:'ui',...options});
-const counts=new Map();
+const counts=new Map(), firstSteps=new Set();
 for(let seed=0;seed<256;seed++){
   const book=choose(seed);
   assert.deepEqual(book,choose(seed));
+  firstSteps.add(book.steps[1].label);
   const mode=book.chapter;
   counts.set(mode,(counts.get(mode)||0)+1);
   assert.notEqual(mode,choose(seed,{drawn:new Set([mode])}).chapter);
@@ -38,6 +39,7 @@ for(let seed=0;seed<256;seed++){
   assert.equal(choose(seed,{chapter:'transfer'}).chapter,'transfer');
   assert(!choose(seed,{chapter:'off'}).chapter);
 }
+assert.deepEqual([...firstSteps].sort(),['Example','Trial','Usage']);
 for(const mode of ['transfer','track','planes'])assert(counts.get(mode)>30&&counts.get(mode)<142,mode);
 const german=Array.from({length:64},(_,i)=>choose(i,{summary:'Schnittstelle für Entwickler. Daten als JSON extrahieren.'}));
 assert(german.some(b=>b.chapter==='planes'));

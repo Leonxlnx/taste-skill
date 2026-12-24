@@ -167,7 +167,9 @@ const paths={
   ],
   exchange:[
     'Show who uses one result and what it costs.',
-    ['132456','213456','321456'], '13 34 14',
+    // The animation needs a source followed by its use. Vary the opening
+    // (source, trial, scope) without feeding errors into the result.
+    ['132456','213456','613245'], '13',
     'open|Result|Name the job and user. Link to the trial.',
     'pair|Example|Locate one field in the source. Keep code in the trial.',
     'work|Trial|Run a labeled sample. Allow edits and retries.',

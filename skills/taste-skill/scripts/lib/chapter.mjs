@@ -152,6 +152,12 @@ function pair(book,options){
   const brief=!requested&&steps.length<10&&!third;
   if(run.group.length!==2&&(brief||pages||catalog||mode==='track'&&has('Use')&&has('Example')||mode==='planes'||mode==='transfer'))
     run=runs.find(r=>r.group.length===2);
+  // A tracked comparison can also follow an exception into the fix.
+  if(mode==='track'&&!notes&&has('Example')&&has('Use')&&has('Exception')){
+    const pairs=runs.filter(r=>r.group.length===2&&['Use/Exception','Exception/Integration','Example/Use'].includes(r.group.map(x=>x.label).join('/')));
+    const next=pairs.filter(r=>join(r.group[0])!==last);
+    if(next.length)run=next[hash('fix/'+seed)%next.length];
+  }
   if(bag){if(last)bag.delete(last);bag.add(join(run.group[0]))}
   options.drawn?.add(mode);
   for(const part of run.group)part.linked=true;

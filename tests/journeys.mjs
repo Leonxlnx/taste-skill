@@ -107,7 +107,7 @@ const evidence={
   journey:['Day out/Terrain'],
   slot:['Example/Work','Work/People'],
   table:['Dish/Kitchen','Room/Service'],
-  exchange:['Example/Use','Use/Exception','Example/Exception'],
+  exchange:['Example/Use','Use/Exception','Exception/Integration'],
   lookup:['Record/Passage'],
   edition:['Spread/Page']
 };
@@ -134,7 +134,7 @@ for(const [kind,summary,key,id] of examples){
     const base=reading(kind,summary,seed).steps.map(s=>s.label);
     const kept=steps.map(s=>s.label).filter(label=>base.includes(label));
     if(key==='exchange'){
-      if(base[1]==='Use')assert(base.indexOf('Example')<base.indexOf('Exception'));
+      assert.equal(base.indexOf('Use'),base.indexOf('Example')+1);
       assert(base.indexOf('Trial')<base.indexOf('Exception'),base.join('/'));
       assert(base.indexOf('Trial')<base.indexOf('Integration'),base.join('/'));
     }
@@ -154,6 +154,7 @@ for(const [kind,summary,key,id] of examples){
     const linked=steps.filter(s=>s.linked).map(s=>s.label).join('/');
     const pair=evidence[key].find(value=>linked.includes(value));
     assert(pair,summary+' at '+seed+' linked '+linked);
+    if(key==='exchange'&&book.chapter!=='track')assert.equal(pair,'Example/Use');
     if(!seen.has(key))seen.set(key,new Set());
     seen.get(key).add(pair);
     const {text}=pageFiles(book,patterns);
