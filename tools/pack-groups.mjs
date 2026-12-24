@@ -33,6 +33,8 @@ export const units=[
 
 // A row can share space across size budgets. Keep the units above as
 // measurable boundaries so the pack test can still enforce every cap.
+// Independent siblings are ordered for the size of their shared stream.
+// Only internal dependencies constrain their order. The owner stays last.
 export const shared=[
   'editor-head style-export',
   'field passage intertitle arc',
@@ -40,30 +42,30 @@ export const shared=[
   'style-type style-catalogue',
   'optics gradient-board',
   'browser style-picture',
-  'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow look-flow',
-  'departures contexts subjects approach continuation question evidence',
-  'dial album drawer',
+  'look-pages look-balance look-space look-finish look-divisions look-prose look-dock look-reflow look-flow',
+  'approach contexts subjects departures continuation question evidence',
+  'album dial drawer',
   'timed-work rollout artwork editing purpose journey',
   'story-routes end-layout page-finish trail story-shift assembly',
   'crossing surface-water ridge surface',
   'button-actions button-ink button-shapes button-board',
-  'lettering-stack lettering-lines lettering-ink lettering-files navigation words-source',
+  'lettering-files lettering-stack lettering-lines lettering-ink navigation words-source',
   'halftone planes chapter-stage',
   'look-crop look-task',
-  'carry-sample story-board',
-  'gallery-through exchange gallery-page',
+  'story-art carry-sample story-board',
+  'exchange gallery-through gallery-page',
   'pairing theatre closing mapfold',
   'lathe aperture-command aperture-studio',
   'mascot-source mascot-studio',
   'cast-source cast-board',
   'paint-contrast paint-source',
   'sign-ruler sign-source sign-board',
-  'illustrated transfer chapter',
+  'transfer illustrated chapter',
   'cylinder shelf',
   'progression series style-offer art-brief grounds set-print',
   'finish-note page-action',
   'button-layout frame-engine',
-  'stage photo-link refraction picture-motion scene'
+  'photo-link refraction stage picture-motion scene'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));

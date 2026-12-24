@@ -1,6 +1,7 @@
 // node tests/stage.mjs [--no-browser]
 // Exercise the exact files an agent receives, including the inline study.
 import assert from 'node:assert/strict';
+import { inspectPage } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
 import { unpack } from './stored-zip.mjs';
@@ -175,6 +176,28 @@ if(!process.argv.includes('--no-browser')){
     await live.evaluate(settle);
     assert(await live.evaluate(()=>!document.querySelector('[data-ts-live]')));
     assert(await live.evaluate(()=>[...solo.querySelectorAll('img')].every(e=>e.clientHeight>=600)));
+    // Exercise the inspection used by look --full against real decoded
+    // photos, the previous auto-row collapse and a hidden alternate.
+    await live.evaluate(async()=>{
+      await Promise.all([...solo.querySelectorAll('img')].map(img=>{
+        img.style.cssText='width:100%;height:100%';
+        img.src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M0 0H100V100Z"/></svg>';
+        return img.decode();
+      }));
+    });
+    const check=async(full=true)=>(await live.evaluate(inspectPage,{width:1280,kind:'site',full})).findings
+      .filter(f=>f.code==='image-size');
+    assert.equal((await check()).length,0);
+    await live.evaluate(()=>{solo.firstElementChild.style.alignContent='center'});
+    assert(await live.evaluate(()=>[...solo.querySelectorAll('img')].every(e=>!e.clientHeight)));
+    assert.equal((await check(false)).length,0);
+    const [blank]=await check();
+    assert.equal(blank?.level,'review');
+    assert.match(blank.what,/grid cells/);
+    await live.evaluate(()=>{solo.hidden=true});
+    assert.equal((await check()).length,0);
+    await live.evaluate(()=>{solo.hidden=false;solo.firstElementChild.style.alignContent=''});
+    assert.equal((await check()).length,0);
     await media('no-preference');
     await display(390,844);
     await live.evaluate(settle);

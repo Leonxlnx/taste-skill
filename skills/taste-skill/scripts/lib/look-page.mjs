@@ -71,6 +71,13 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       review('empty', null, 'Empty page.');
     if (!document.title.trim()) review('title', null, 'Name the page.');
     if (!document.documentElement.lang) review('language', null, 'Set the page language.');
+    // Absolute children do not size an auto grid row. During a motion
+    // fallback the frame can be visible even when all photos have collapsed.
+    if (full) for (const field of rendered('[data-ts-planes]')) {
+      const photos = list('img', field).filter(el => el.checkVisibility({ visibilityProperty: true }));
+      if (photos.length && photos.every(img => img.naturalWidth && !(img.clientHeight && img.clientWidth)))
+        review('image-size', field, 'Empty stage. Set a size for the grid cells.');
+    }
     for (const img of rendered('img')) {
       if (img.complete && !img.naturalWidth && (img.currentSrc || img.hasAttribute('src')))
         fail('image', img, 'Check image path and format.');
