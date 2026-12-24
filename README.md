@@ -513,6 +513,8 @@ The full Git install also includes [tools for moving between sections](skills/ta
 
 **Fold your own artwork.** In the full install, run `node "<skill>/scripts/paper.mjs"` to [open a print in seven shapes](skills/taste-skill/assets/prints/README.md). Try your own text or a local picture. Export a transparent PNG or use the same print in a moving scene with the included JavaScript and TypeScript declarations. The editor works offline.
 
+**Animate a word in your own font.** Run `node "<skill>/scripts/contour.mjs"` in the full install. The [lettering editor](skills/taste-skill/assets/contours/README.md) traces a short word, including the spaces inside the letters. Save a transparent SVG or PNG, or export the outlines once and drive them with scroll progress or a recording.
+
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
 ```bash

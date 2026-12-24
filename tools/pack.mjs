@@ -51,7 +51,7 @@ const entries = new Map([
   ['references/writing.md', skill('references/writing.md')],
   ['LICENSE', read('LICENSE')]
 ]);
-if (/^hooks:|photos\.mjs|assets\/(?:mat|strip|continuity|prints|layers)\/|references\/(?:kit|photos|type-elements)\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
+if (/^hooks:|photos\.mjs|assets\/(?:mat|strip|continuity|prints|layers|contours)\/|references\/(?:kit|photos|type-elements)\.md/m.test(entries.get('SKILL.md'))) throw Error('Check the portable instructions.');
 // Install the chosen directions offline. Leave the older kit and the field
 // studies in the repository. New families need a deliberate addition here.
 for (const family of [
