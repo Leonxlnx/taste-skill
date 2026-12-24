@@ -1,0 +1,76 @@
+// A single build suggestion in the Git install. Select it from the
+// existing sequence and material. Do not invent a second art direction,
+// use the summary as copy or read any image files here.
+import './help.mjs';
+import { expressive } from './series.mjs';
+
+export function workshop(pick,options) {
+  const name=pick.story?.edition;
+  if (!name||pick.kind==='dashboard'||options.scene==='off'||!expressive(options)) return;
+  const {media=pick.kind==='software'?'ui':null}=options;
+  const count=options.views??options.pool??1;
+  const matches=names=>names.split(' ').includes(name);
+  const local=(file,why)=>'If it fits, try scripts/'+file+'. '+why;
+  const movement=(file,why)=>'See '+file+'.mjs in assets/continuity/README.md. '+why;
+  const subject=pick.detail.id.split('-')[0];
+  const print=subject==='print';
+  const sound=subject==='listen';
+  const page=media==='photo'||media==='work';
+
+  if (page) {
+    if (count>=3&&matches('archive album table wall screening negatives')) {
+      const layout=name==='table'||name==='album'?'table':name==='archive'||name==='wall'?'wall':'ring';
+      return local('exhibit.mjs --layout '+layout+' --seed '+pick.seed,
+        'Open one real work in place. Keep that choice on the next page. Use a back only if it exists.');
+    }
+    if (matches('aperture horizon cutout figures layers stencil markings')){
+      return local('layers.mjs photo.jpg','Supply your file. Trace one edge. Pass the title behind the subject. Check both crops.');
+    }
+    if (matches('postcard distance scale focus window')){
+      return movement('handoff','Move the same photograph into a new setting. Carry the chosen side. Keep its path clear of controls.');
+    }
+    if (matches('facade proofsheet diptych bench')){
+      return local('panels.mjs --seed '+pick.seed,'Cut one picture at real landmarks. Open one detail, then resolve the full view without losing the crop.');
+    }
+    if (matches('press imprint proof signature')&&print) {
+      return local('decal.mjs','On a real surface, pin the chosen design by its four corners. Offer the same flat artwork to read.');
+    }
+    if (matches('lens specimen drawing instrument')){
+      return local('peek.mjs photo.jpg "detail" "Full view"','Supply the file and real labels. Point the link at the exact detail the words describe.');
+    }
+    if (media==='work'&&matches('field tileset repeat tiles section surface')){
+      return movement('bend','Use adjacent pieces of one artwork. Straighten the chosen piece before opening it at full size.');
+    }
+  }
+
+  if (media==='type'||media==='work'&&matches('typeset alphabet imprint register')) {
+    if (matches('press imprint stencil')&&print)
+      return local('paper.mjs '+(name==='imprint'?'sleeve':'turn'),'Put the real setting on the surface. Keep type and scale when the reader opens it flat.');
+    if (matches('alphabet cutout signature stencil'))
+      return local('solid.mjs --mask mark.png --render','Supply a transparent cut of your actual lettering. Take it from relief to a flat print in the same ink.');
+    if (matches('focus signal tiles repeat tileset proofsheet'))
+      return local('contour.mjs '+(name==='tiles'?'bank':name==='signal'?'wake':'hinge'),'Select the same face. Use one real word. Keep it readable at rest.');
+    const mode=({field:'orbit',window:'reel',register:'proof',typeset:'press'})[name]||'swell';
+    return local('typeset.mjs --mode '+mode,'Try two real lines of copy. Keep the final wording in HTML and match the site font.');
+  }
+
+  if (media==='film')
+    return movement('cue',sound?
+      'Use playback time for the playhead. Let scrolling frame the shot. Leave playback under user control.':
+      'Let the frame and the surrounding type move together. Leave playback under user control. Use the poster at rest.');
+  if (media==='model')
+    return movement('cue',matches('axis flight assembly bench')?
+      'Link one camera move to the real joint or part. Let direct manipulation take over before it can jump.':
+      'Move from the whole model to one working detail. Bind a mark to that point through the camera change.');
+  if (media==='ui'||media==='data'){
+    if (matches('revision transaction pipeline history')&&subject==='request')
+      return local('typeset.mjs --mode proof','Keep one real phrase from source to output. Animate the excerpt only. Leave the complete code selectable.');
+    if (matches('tiles exception tileset field proofsheet'))
+      return local('bento.mjs wide,tall,square','Give the result most space. Use the other views to locate its input and verify its effect. Keep data shared.');
+    if (matches('console signal instrument history'))
+      return local('reply.mjs "Start" "Running" "Done"','Replace these with real states. Let the same action change the result, its description and the final total.');
+    return movement('cue','Connect two views of one working sample. Keep its selection. Stop the sequence as soon as the visitor edits either view.');
+  }
+  if (matches('register signal')&&sound)
+    return local('typeset.mjs --mode reel','Connect the chosen track title to its credit. Keep playback independent of the transition.');
+}

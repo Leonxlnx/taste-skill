@@ -3,6 +3,7 @@
 // remain usable offline and do not prescribe its color, type or imagery.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { workshop } from './workshop.mjs';
 
 // Sector, visual relationship, page, spatial question, continuity question.
 export const studies=[
@@ -102,4 +103,10 @@ export function research(pick,{pace,media}={}){
     second=choose(focused.length>1?focused:other,'connection');
   }
   return 'Layout  '+first[2]+'  '+first[3]+'\nSequence  '+second[2]+'  '+second[4];
+}
+
+export function annotate(pick,options){
+  pick.research=research(pick,options);
+  const tool=workshop(pick,options);
+  if(tool)pick.tool=tool;
 }

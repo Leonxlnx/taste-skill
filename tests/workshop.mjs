@@ -1,0 +1,71 @@
+// node tests/workshop.mjs
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { workshop } from '../skills/taste-skill/scripts/lib/workshop.mjs';
+import { editions } from '../skills/taste-skill/scripts/lib/series.mjs';
+import { annotate } from '../skills/taste-skill/scripts/lib/studies.mjs';
+import { printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { runCheck } from './run-check.mjs';
+
+const media={p:'photo',w:'work',u:'ui',m:'model',d:'data',t:'type',f:'film',x:undefined};
+const actions=new Set(),modes=new Set();
+let total=0,helped=0;
+for(const [set,name] of editions)for(const letter of set.replace(/\d/g,'')){
+  assert(letter in media);
+  for(const subject of ['request','listen','work','print','object']){
+    const opts={media:media[letter],pace:'showcase',views:Math.max(3,Number(set.match(/\d/)?.[0]??1))};
+    const pick={seed:2432775843,kind:'site',story:{edition:name},detail:{id:subject+'-2'}};
+    for(const pace of ['calm','still','normal',undefined])
+      assert.equal(workshop(pick,{...opts,pace}),undefined);
+    assert.equal(workshop({...pick,kind:'dashboard'},opts),undefined);
+    assert.equal(workshop(pick,{...opts,scene:'off'}),undefined);
+    assert.equal(workshop({...pick,story:{}},opts),undefined);
+    total++;
+    const help=workshop(pick,opts);
+    annotate(pick,opts);
+    assert.equal(help,pick.tool);
+    assert.equal(help,workshop(pick,{...opts,pace:undefined,summary:'immersive Awwwards launch'}));
+    assert.equal(workshop(pick,{...opts,pace:undefined,summary:'quiet website'}),undefined);
+    if(!help)continue;
+    helped++;modes.add(name);
+    assert(help.length<=228&&help.length>55&&!/[\n;<>]/.test(help));
+    const file=help.match(/\b([a-z]+\.mjs)\b/g);
+    assert.equal(file?.length,1);
+    const path=(help.includes('scripts/')?'scripts/':'assets/continuity/')+file[0];
+    assert(existsSync(new URL('../skills/taste-skill/'+path,import.meta.url)),path);
+    actions.add(path);
+    if(/layers|decal|peek|panels|exhibit|handoff/.test(path))assert('pw'.includes(letter));
+    if(/paper|solid|contour/.test(path))assert('tw'.includes(letter));
+    if(/exhibit/.test(path)){
+      for(const size of [1,2])assert(!workshop(pick,{...opts,views:size})?.includes('exhibit'));
+    }
+    if(letter==='u'||letter==='d')assert(!/mark\.png|photo\.jpg/.test(help));
+  }
+}
+assert(actions.size>=12);
+assert(modes.size>=44);
+console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.size,'directions and',actions.size,'working files');
+
+const path=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
+const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-tool-'));
+try{
+  const args=[path,'portfolio','Print archive for twelve photographic works testWord117','--media','work','--views','12','--from','auto','--seed','709','--story','--pace','showcase','--count','3','--json'];
+  const run=await runCheck(args,root,70000);
+  assert.equal(run.status,0,run.error?.message||run.stderr);
+  const output=JSON.parse(run.stdout),rendered=printStyles(output);
+  assert.equal(output.picks.length,3);
+  assert(output.picks.some(p=>p.tool),JSON.stringify(output.picks.map(p=>p.story?.edition)));
+  for(const p of output.picks) {
+    assert(p.research&&p.story?.edition);
+    assert.equal(p.tool,workshop(p,{media:'work',views:12,pace:'showcase'}));
+    if(p.tool)assert(rendered.includes(p.tool));
+  }
+  assert(!rendered.includes('testWord117'));
+  assert.equal(readdirSync(root).length,1);
+  console.log('ok - one recommendation at most per generated story, selected from the final edition');
+}finally{
+  rmSync(root,{recursive:true,force:true});
+}
