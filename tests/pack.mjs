@@ -551,6 +551,10 @@ try {
   assert(sourceFor('SKILL.md').includes('](assets/strip/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/continuity/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/prints/README.md)'));
+  for (const id of ['exhibit','typeset']) {
+    assert(sourceFor('SKILL.md').includes('](assets/'+id+'/README.md)'));
+    assert(!prompt.includes(id+'.mjs'));
+  }
   assert(!prompt.includes('paper.mjs'));
   assert(!prompt.includes('contour.mjs'));
   assert(!prompt.includes('panels.mjs'));
