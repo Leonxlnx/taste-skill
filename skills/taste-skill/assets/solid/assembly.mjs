@@ -1,6 +1,7 @@
 // Build a standalone editor and a smaller project module from the same
 // local sources. The only application inputs are JSON values and pixels.
 // Use static script bytes with a CSP hash. No run-time code generation.
+import '../../scripts/lib/help.mjs';
 import { readFileSync } from 'node:fs'
 import { field } from '../contours/contour.mjs'
 import { surface,imprint } from '../../scripts/lib/cast-shape.mjs'

@@ -1,6 +1,7 @@
 // The command, local editor and component use the same geometry.
 // No paths, original photo bytes or markup from the project go into
 // the exported JavaScript.
+import '../../scripts/lib/help.mjs';
 import {readFileSync} from 'node:fs'
 import {field} from '../contours/contour.mjs'
 import {live} from './decal-view.mjs'

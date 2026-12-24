@@ -1,6 +1,7 @@
 // The command, the local editor and the exported starter all use these
 // same settings. The mark carries coverage, including the holes between
 // strokes. None of the original picture or font has to go to a visitor.
+import '../../scripts/lib/help.mjs';
 import { blank,pattern,solid } from './shape.mjs'
 import { surfaces,pigment } from './booth.mjs'
 import { fit,render } from './raster.mjs'

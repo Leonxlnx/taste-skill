@@ -23,7 +23,7 @@
   --depth 0.4 to 2.2, --size 256 to 2400 pixels on the long side
   --json prints paths and dimensions. Run inside your project.
 */
-import './lib/help.mjs'
+import './lib/help.mjs';
 import { existsSync,realpathSync,readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'

@@ -23,7 +23,7 @@
   --json prints paths, output size and corner positions when available.
   Use trusted local stills you may share. Label mockups as proposals.
 */
-import './lib/help.mjs'
+import './lib/help.mjs';
 import {existsSync,realpathSync,readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'

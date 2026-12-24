@@ -1,3 +1,4 @@
+import '../../scripts/lib/help.mjs';
 import {bundle} from '../../scripts/lib/style-export.mjs';
 import {marks,layouts} from './units.mjs';
 import {papers,article,theme,escapeText,attach,dataOnly,standalone} from './starter.mjs';

@@ -2,6 +2,7 @@
 // Keep the task path and seed fixed. Inspect rendered order separately from
 // plan variety. This checks structure in the plans, not finished site quality.
 import assert from 'node:assert/strict';
+import { featureGrid } from '../../skills/taste-skill/scripts/lib/bento-grid.mjs';
 import { route } from '../../skills/taste-skill/scripts/lib/story-routes.mjs';
 import { composition, patterns } from '../../skills/taste-skill/scripts/lib/story-sequence.mjs';
 
@@ -57,7 +58,22 @@ for(const [kind,tasks] of Object.entries(paths)){
     leastPhone=Math.min(leastPhone,phone.size);
   }
 }
-console.table({plans,layouts:used.size,leastWide,leastPhone,...counts,sameReading,largeLists});
+// The feature grid is placed after composition. Exercise that real path
+// separately so an unavailable optional grid still fails this coverage test.
+const gridSizes=new Set();
+for(let count=3;count<=8;count++){
+  const steps=composition(route('software','handoff'),'study-features',count);
+  const brief='Bento with '+count+' features';
+  featureGrid({kind:'software',steps,target:1,seed:count},brief,brief);
+  const grids=steps.filter(step=>step.tiles);
+  assert.equal(grids.length,1);
+  const grid=grids[0];
+  assert.equal(grid.pattern,'bento');
+  assert.equal(new Set(grid.tiles.rows.join('')).size,count);
+  gridSizes.add(count);
+  used.add(grid.pattern);
+}
+console.table({plans,gridSizes:gridSizes.size,layouts:used.size,leastWide,leastPhone,...counts,sameReading,largeLists});
 if(process.argv.includes('--check')){
   // A run of project spreads used to force three images at half width.
   // A detail could never start with its finding on a phone, regardless of seed.

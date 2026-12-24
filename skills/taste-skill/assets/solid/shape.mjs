@@ -1,5 +1,6 @@
 // Make a closed pair of moulds from the actual font coverage. The relief
 // solver supplies the crown. Distances locate the rim independently of it.
+import '../../scripts/lib/help.mjs';
 import {imprint,surface} from '../../scripts/lib/cast-shape.mjs'
 import {field} from '../contours/contour.mjs'
 
