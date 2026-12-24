@@ -194,7 +194,12 @@ export function panels(host,options={}){
     host.setAttribute('data-ts-panes',layout.small?'compact':'full');
     draw();
   }
-  function refresh(){fit(host.clientWidth)}
+  let reflow=0;
+  function cancelFit(){
+    if(reflow)win.cancelAnimationFrame(reflow);
+    reflow=0;
+  }
+  function refresh(){cancelFit();fit(host.clientWidth)}
   function stop(){
     if(frameId)win.cancelAnimationFrame(frameId);
     frameId=0;tween=null;
@@ -281,7 +286,12 @@ export function panels(host,options={}){
   host.setAttribute('data-ts-panes',layout?.small?'compact':'full');
   const observer=new win.ResizeObserver(entries=>{
     const r=entries[entries.length-1];
-    if(r)fit(r.contentRect.width);
+    // A compact sheet can change its own height. Writing that height
+    // inside its resize callback loses notifications in WebKit.
+    cancelFit();
+    const width=r?.contentRect.width;
+    if(width>=1&&width!==layout?.width)
+      reflow=win.requestAnimationFrame(()=>{reflow=0;fit(width)});
   });
   observer.observe(host);
   listen(host,'keydown',e=>{
@@ -291,7 +301,10 @@ export function panels(host,options={}){
   });
   for(const [i,b] of control.entries())if(b){
     b.setAttribute('aria-pressed','false');
-    listen(b,'click',()=>select(current===i?-1:i));
+    listen(b,'click',event=>{
+      if(event.detail)b.focus({preventScroll:true});
+      select(current===i?-1:i);
+    });
   }
   listen(host,'pointerdown',e=>{if(e.isPrimary&&e.button===0)pointer=e.pointerId},true);
   listen(win,'pointerup',unpin,true);
@@ -301,7 +314,7 @@ export function panels(host,options={}){
   listen(host.ownerDocument,'visibilitychange',visibility);
   function destroy(){
     if(stopped)return;
-    stopped=true;stop();observer.disconnect();
+    stopped=true;stop();cancelFit();observer.disconnect();
     for(const off of listeners)off();
     for(const undo of saved)undo();
     host.removeAttribute('data-ts-panes');

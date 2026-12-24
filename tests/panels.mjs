@@ -144,8 +144,9 @@ if(!process.argv.includes('--no-browser')) {
       const crop=one.style.getPropertyValue('--ts-crop');
       p.view(1,[.74,.5,2]);
       const changed=crop!==one.style.getPropertyValue('--ts-crop');
-      panes[2].firstChild.click();button.click();
-      button.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      panes[2].firstChild.click();button.blur();
+      button.dispatchEvent(new MouseEvent('click',{detail:1,bubbles:true,cancelable:true}));
+      document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
       const escaped=p.current===-1&&one.offsetWidth===initial&&button.getAttribute('aria-pressed')==='false';
       p.release();p.seek(0);
       const reset=p.progress===0;
@@ -156,11 +157,18 @@ if(!process.argv.includes('--no-browser')) {
       return {events,larger,kept,changed,escaped,reset,clean,input:input.value};
     });
     assert.deepEqual(result,{events:[1,2,1,-1],larger:true,kept:true,changed:true,escaped:true,reset:true,clean:true,input:'Selection'});
-    for(const width of [1440,815,390,320]){
+    await tab.evaluate(()=>{
+      window.resizeFailures=[];
+      window.addEventListener('error',e=>window.resizeFailures.push(e.message));
+      return true;
+    });
+    for(const width of [1440,815,390,320,1392]){
       await screen(width,760);await settle();
       const ok=await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelectorAll('#art .pane').length===5);
       assert(ok,'Check panel editor at '+width);
     }
+    await settle();
+    assert.deepEqual(await tab.evaluate(()=>window.resizeFailures),[]);
     await tab.close();
     console.log('ok - keyboard, press takeover, responsive layout, A/B/A and detach');
   }finally{await browser.close()}
