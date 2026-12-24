@@ -6,6 +6,40 @@ Copy only the modules you need and the matching `.d.mts` declarations for TypeSc
 
 For a set of records grouped two ways, try [one mark per item](../units/README.md). Select a record before regrouping. Its mark follows the same record into the new view.
 
+## Open a photo in place
+
+Give each photo in the group a unique, stable key such as `<img data-reframe="bay" alt="Boats moored at low tide" ...>`. The two layouts can use different aspect ratios and focal points. Put padding, borders, hover and focus styles on the surrounding buttons. The photos must be loaded, unfiltered, untransformed stills. Use `object-fit: cover` or `contain`, two percentages for `object-position` and an optional uniform pixel radius on a cover crop.
+
+```js
+import { reframe } from './reframe.mjs';
+
+const play = reframe(album, { lead: selectedKey, arc: .06, tilt: -3 });
+choosePhoto(selectedKey); // update the real layout now
+const stop = play();      // after the update, before the next paint
+```
+
+In a React client component, take the snapshot in the handler and start it in a layout effect after the state changes. Keep the same root mounted. Call the hooks unconditionally.
+
+```tsx
+const root = useRef<HTMLDivElement>(null);
+const pending = useRef<ReturnType<typeof reframe> | null>(null);
+const [active, setActive] = useState('bay');
+function choose(key: string) {
+  if (key === active || !root.current) return;
+  pending.current = reframe(root.current, { lead: key });
+  setActive(key);
+}
+useLayoutEffect(() => {
+  const play = pending.current;
+  pending.current = null;
+  return play?.();
+}, [active]);
+```
+
+A new selection starts at the current cut. Use `stop()` to cancel before removal. A resize, scroll, print or reduced motion change restores the real layout. Unmatched, clipped or ambiguous photos change directly. Up to eight moving photos share a five megapixel budget. Keep controls clear of the moving photos and set `layer` below menus. Use identical sources, or put the same `data-reframe-source` on different sizes of one identical composition. A different crop needs a new key.
+
+Adjust `duration` (0–1800 ms), `stagger` (0–120 ms per picture), `arc` (−.5 to .5 of travel) and `tilt` (−20 to 20 degrees on the lead). Start with a straight path. Use a short arc only to separate crossing paths. On a constrained page make a direct selection instead.
+
 ## Reuse a chapter on another route
 
 When `style.mjs --story` selects a chapter, the full Git install includes a React component alongside the HTML example. To try the two-view comparison from a project folder, run this once.
