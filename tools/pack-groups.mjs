@@ -34,6 +34,7 @@ export const units=[
 // A row can share space across size budgets. Keep the units above as
 // measurable boundaries so the pack test can still enforce every cap.
 export const shared=[
+  'editor-head style-export',
   'field passage intertitle arc',
   'poster-source poster-studio',
   'style-type style-catalogue',
@@ -42,7 +43,7 @@ export const shared=[
   'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow look-flow',
   'departures contexts subjects approach continuation question evidence',
   'dial album drawer',
-  'timed-work rollout editing purpose journey',
+  'timed-work rollout artwork editing purpose journey',
   'story-routes end-layout page-finish trail story-shift assembly',
   'crossing surface-water ridge surface',
   'button-actions button-ink button-shapes button-board',

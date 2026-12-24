@@ -79,6 +79,7 @@ try {
     ['scripts/lib/progression.mjs', 1600],
     ['scripts/lib/page-action.mjs', 5300],
     ['scripts/lib/stage.mjs', 7900],
+    ['scripts/lib/artwork.mjs', 1390],
     ['scripts/lib/editing.mjs', 1920],
     ['scripts/peek.mjs', 3200],
     ['scripts/reply.mjs', 4500],

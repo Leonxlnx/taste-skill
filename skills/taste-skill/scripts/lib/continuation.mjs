@@ -40,7 +40,7 @@ export function extend(kind,s,seed,steps,add,views){
       offer('Problem/Source/Scope','pair','Mapping','Follow an original value through the change. Show what stays compatible.');
     if(has(/ (?:download\w*|export\w*|print\w*|pdf|csv|herunterladen|druck\w*) /))
       offer(['Real input','Consequence'].includes(steps[1].label)?last:'Real input/Transfer/Consequence','spread','File','Open the saved file at reading size. Check units or formatting.');
-    if(has(/ (?:teams?|people|collabor\w*|share\w*|invite\w*|colleague\w*|teilen|einladen) /))
+    if(has(/ (?:collabor\w*|shar(?:es?|ing)|invit\w*|team ?mates?|co ?workers?|colleague\w*|teilen|einlad\w*) /))
       offer('Coverage/Alternative/Requirements','pair','Recipient','Show the same work from the receiving side. Use only supported permissions.');
     if(has(/ (?:version\w*|history|changes?|undo|revisions?|restore|verlauf|änderung\w*) /))
       offer('Coverage/Transfer/Alternative','work','Recovery','Revisit an earlier state of the sample. Show exactly what a return would change.');

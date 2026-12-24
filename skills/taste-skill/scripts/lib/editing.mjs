@@ -1,6 +1,7 @@
 // Authoring tools. Distinguish making something from reviewing analytics
 // about it or shopping for an instrument. Return library text only.
 import './help.mjs';
+import { artwork } from './artwork.mjs';
 
 export function editing(s){
   if(/ (?:api|analytics|monitor\w*|stock|deliveries|warehouse|manufactur\w*|hire|rent|inventory|reports?|dashboard|billing|unterricht|shop|lager|auswertung|bestell\w*) /.test(s))return;
@@ -10,10 +11,10 @@ export function editing(s){
   const proof=/ (?:proofing|photos?|photo\w*|pictures?|images?|fotograf\w*|foto\w*|bilder\w*|bildauswahl|kundengalerie) /.test(s)&&
     / (?:client\w*|proofing|kund(?:e|in)\w*) /.test(s)&&
     / (?:picks?|favou?rites?|selections?|shortlist\w*|select|auswahl\w*|bildauswahl|markier\w*|favoriten) /.test(s);
-  if(!sound&&!proof)return;
   const paid=/ (?:pricing|prices?|plans|fees?|free tier|subscriptions?|per month|preis\w*|tarif\w*|abo|abos) /.test(s);
   const compare=paid?'rows|Plans|Put a real limit by the action it affects. Show what changes on the next plan.':
     'detail|Return|Explain where to find the work again. Keep storage limits here.';
+  if(!sound&&!proof)return artwork(s,compare);
   return sound?{
     id:'canvas',hits:['rhythm'],key:'rhythm',
     idea:'Play a pattern. Let a beginner change one note.',
