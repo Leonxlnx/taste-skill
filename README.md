@@ -127,6 +127,8 @@ For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.
 
 **On the development branch**, run `node <skill>/scripts/material.mjs` to list photo sets and brand IDs offline. Try `set espresso` to compare photographs, `photo 99398571` to get one or `marks python typescript` for language tabs. These choices may go online. Keep the credits and review the [network details](SECURITY.md#requests-the-scripts-send).
 
+**Try a typeface with your own words.** Run `node "<skill>/scripts/face.mjs"` for the offline list of variable fonts. Pick one ID, for example `node "<skill>/scripts/face.mjs" archivo`. This downloads the pinned Latin WOFF2 and license. Use `proof.html` to fit a real heading, check the narrow version and keep the license with the font.
+
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
 
 To try the two working examples without installing a skill, add `--demos` to the build command. Unzip `.taste-skill/taste-demos-2.6.0.zip` and open either [demo](examples/v2.6/README.md#try-both-demos-offline) in a browser.
@@ -198,7 +200,7 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Write the first sentence before the layout.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
+**Write the opening for the chosen subject.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
 
 [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
 
@@ -496,6 +498,16 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
 The draw remembers up to ten sets of [design choices](SECURITY.md) for sites and ten for dashboards on this device. When several openings fit equally well, a single `--story` draw can use the rest of the page to break the tie. It checks recent sections, artwork, motion and footers. Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. To repeat a result, keep the same facts, material and flags and use the printed ID, seed and position.
+
+**Carry one choice through the whole site.** On the development branch, make a draw with `--story --pace showcase` for an ambitious campaign. A visitor could pick a camera angle, zoom in on a joint, change its material and open a project sheet showing that exact choice. Try it with a model or your own work.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "Prototypes, rotating desk lamp, joint detail, finishes and specifications" --from auto --media model --single --type --start --story --pace showcase
+```
+
+Open `sequence.txt` for the full plan and `stage.html` to scrub through it. Test two or three moves together. Bring the shipped `Stage.tsx`, `stage-run.mjs`, type declaration and CSS into React, or load the module and CSS in plain HTML. Replace the study prints with your own layers and build the actual control. Use `--pace calm` for restraint or `--pace still` for a static design. A dashboard starts with the task and skips the sequence.
+
+The full Git install also includes [scroll and camera helpers](skills/taste-skill/assets/continuity/README.md). Drive several changes with the same scroll position, hand control to the visitor and keep labels in sync with a sequence of real frames.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
