@@ -519,6 +519,20 @@ The full Git install also includes [tools for moving between sections](skills/ta
 
 **Open a picture into a grid.** Run `node "<skill>/scripts/panels.mjs" wide,tall,square,short` in the full install. In the [panel editor](skills/taste-skill/assets/panels/README.md), pick a local photo, choose the cuts and frame each detail. The neighbouring panels give it room when selected. Save a working HTML example and a typed React component. For an ordinary responsive grid use `bento.mjs`.
 
+**Keep the selected film in view.** For a festival site, choose the interaction that fits the material. The full Git install includes three local editors. Run one command from your project and open the HTML file it prints.
+
+* [Exhibit](skills/taste-skill/assets/exhibit/README.md) lets visitors browse posters and turn one over to read the programme on its back. Supply both sides.
+* [Typeset](skills/taste-skill/assets/typeset/README.md) moves a line from the programme into the title of the chosen film. Enter the two texts and drag to check the transition.
+* [Units](skills/taste-skill/assets/units/README.md) gives each screening one ticket. Pick a screening, then switch from day to cinema and follow the same ticket.
+
+```bash
+node "<skill>/scripts/exhibit.mjs" --layout ring --seed 38
+node "<skill>/scripts/typeset.mjs" --mode orbit --seed 41
+node "<skill>/scripts/units.mjs" --layout seats --mark ticket --seed 56832
+```
+
+Connect the result to the film page by ID. With motion off, the same film should still be selected.
+
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
 ```bash
