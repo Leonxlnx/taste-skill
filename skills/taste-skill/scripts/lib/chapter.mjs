@@ -106,13 +106,14 @@ function pair(book,options){
   const has=name=>steps.some(s=>s.label===name);
   const catalog=has('Record')&&has('Passage');
   const pages=has('Spread')&&has('Page');
-  const picks=kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
-    kind==='software'||['ui','data','model','type'].includes(media)||!media&&options.autoScene?['track']:
+  const picks=media==='model'||media==='film'&&kind==='software'?['reel','drift','track']:
+    kind==='software'&&(!media||['ui','data','work'].includes(media))?['track','transfer']:
+    kind==='software'||['ui','data','type'].includes(media)||!media&&options.autoScene?['track']:
     media==='film'||['audio','reel','listening','live-date'].includes(task)?['reel','drift']:
     ['publication','output','archive','specimen'].includes(task)?['prints','drift']:
     ['reel','prints','drift'];
-  if(kind!=='software'&&['data','model'].includes(media)&&
-    /\b(?:compare|measur\w*|settings?|distances?|presets?|amounts?|totals?|vergleichen|mess\w*|entfernung\w*|werte|einstellungen)\b/i.test(options.summary))
+  if((media==='model'||media==='data'&&kind!=='software')&&
+    /\b(?:compare|measur\w*|settings?|distances?|presets?|extrusion|lighting|amounts?|totals?|vergleichen|mess\w*|entfernung\w*|werte|einstellungen)\b/i.test(options.summary))
     picks.push('transfer');
   if(kind!=='software'&&!picks.includes('track')&&(!media||['photo','work'].includes(media))&&
     (pages||albumMatch(options.summary)))

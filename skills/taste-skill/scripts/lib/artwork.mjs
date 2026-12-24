@@ -5,11 +5,12 @@ import './help.mjs';
 export function artwork(s,compare){
   const has=re=>re.test(s);
   const known=has(/ (?:photo|image|logo|icon|video|animation|vector|typography|lettering|motion graphics|3d (?:model\w*|design)|poster) (?:editor|maker|designer|generator|tool|software) | (?:bild|foto|video|grafik|schrift|vektor|animations?|plakat)editor /);
-  if(!known&&(!has(/ (?:lettering|typography|illustrations?|icons?|logos?|posters?|graphics?|pictures?|photos?|textures?|schrift(?:en|zug|züge|art|arten)?|buchstaben|typografie|plakate?|grafik\w*|bilder|fotos) /)||
-    !has(/ (?:editor|editing|edit|draw|type|rotate|(?:re)?shape|crop|paint|maker|gestalten|drehen|bearbeiten|ein(?:tippen|geben)) /)||
-    !has(/ (?:png|svg|webp|gif|mp4|glb|renders?|export\w*|zuschneiden|save as) /)))return;
+  const relief=has(/ (?:extrud\w*|extrusion\w*) /)&&has(/ (?:word|text|letters?|wort|schrift\w*|logos?) /);
+  if(!known&&((!relief&&(!has(/ (?:lettering|typography|illustrations?|icons?|logos?|posters?|graphics?|pictures?|photos?|textures?|schrift(?:en|zug|züge|art|arten)?|buchstaben|typografie|plakate?|grafik\w*|bilder|fotos) /)||
+    !has(/ (?:editor|editing|edit|draw|type|rotate|(?:re)?shape|crop|paint|maker|gestalten|drehen|bearbeiten|ein(?:tippen|geben)) /)))||
+    !has(/ (?:png|svg|webp|gif|mp4|glb|stl|renders?|export\w*|zuschneiden|save as) /)))return;
   if(has(/ (?:storage|recognition|approval|approve|review|analyse|analyze|extract\w*|detection|erkennung|freigabe|auslesen) /))return;
-  const file=has(/ (?:download\w*|export\w*|png|svg|gif|mp4|webp|glb|save as|herunterladen) /);
+  const file=has(/ (?:download\w*|export\w*|png|svg|gif|mp4|webp|glb|stl|save as|herunterladen) /);
   return {
     id:'canvas',hits:['artwork'],key:'artwork',
     idea:'Open on an example people can change.',

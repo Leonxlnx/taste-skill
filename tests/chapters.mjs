@@ -56,6 +56,30 @@ for(const summary of ['Cinema screenings of one film','Kino mit zwei Vorstellung
   assert(!plan('site','horizon',{summary,seed:21}).steps.some(s=>s.label==='Other title'));
 assert(!plan('site','horizon',{summary:'Cinema screenings',seed:21,media:'photo',views:1})
   .steps.some(s=>s.label==='Other title'));
+// A model can supply both a detail and a wide shot without asking for
+// photographs. Only a value-bearing brief can carry a setting across.
+for(const [media,summary,modes] of [
+  ['model','Try a 3D form.','drift reel track'],
+  ['film','Cut a recorded performance.','drift reel track'],
+  ['model','Adjust lighting and extrusion for one word. Save a PNG.','drift reel track transfer']
+]){
+  const expected=modes.split(' ');
+  for(let seed=0;seed<32;seed++){
+    const args={summary,media,task:'focus',seed,drawn:new Set(),pace:'showcase'};
+    const pick=()=>plan('software','manifest',args);
+    const group=expected.map(pick);
+    assert.deepEqual(group.map(r=>r.chapter).sort(),expected);
+    for(const book of group){
+      const ids=book.steps.flatMap((s,i)=>s.linked?[i]:[]);
+      assert(ids.length>=2&&ids.at(-1)-ids[0]===ids.length-1);
+      assert(chapterFiles(book.chapter,'software',seed)['chapter-template.html']);
+    }
+    assert.equal(pick().steps.filter(s=>s.linked).length,2);
+    assert.equal(plan('software','manifest',{...args,chapter:'track'}).chapter,'track');
+    for(const pace of ['calm','still'])
+      assert(!plan('software','manifest',{...args,pace}).chapter);
+  }
+}
 const drawn=new Set();
 for(let i=0;i<3;i++)plan('place','horizon',{seed:45,drawn});
 assert.equal(drawn.size,3);

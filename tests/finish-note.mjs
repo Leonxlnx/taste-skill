@@ -180,7 +180,8 @@ for(const media of ['ui','data']){
     ]){
       const b=describe(text,extra);
       assert(!b.detail.color);
-      assert.equal(b.d,a.d%128,'Do not store color IDs for fixed colors.');
+      assert.equal(b.d%128,a.d%128);
+      assert(b.d>>7>0&&b.d>>7<=8,'Keep just the drawing slot when the palette is fixed.');
       assert.equal(b.detail.art,a.detail.art);
       assert.doesNotMatch(b.detail.art,/animate|scroll|rotate|playback|hover|autoplay/i);
       const opts={...flags,media,seed,...extra};
@@ -201,3 +202,28 @@ for(const media of ['ui','data']){
   assert.equal(frames.size,8);
 }
 console.log('ok - fixed colors and quiet pages keep all eight software treatments');
+
+// A new detail cannot conceal the same picture. Check rotation
+// without asking for a second palette or saving its color ID.
+for(const [kind,text,media,slots] of [
+  ['software','A green API','ui',8],['software','Map data in teal','data',8],
+  ['site','Concerts in blue','work',4]
+]){
+  const drawer=detailDraw(kind,text,intent(text),{media,type:true});
+  const picks=Array.from({length:256},(_,i)=>drawer.pick(i));
+  for(let i=0;i<32;i++){
+    const prev=picks[i];
+    assert(!prev.detail.color);
+    const score=drawer.rate([{d:prev.d}]);
+    let hits=0,misses=0;
+    for(const [j,pick] of picks.entries()){
+      assert.equal(pick.d>>7===prev.d>>7,pick.detail.art===prev.detail.art);
+      assert(pick.d>>7<=slots);
+      if(pick.detail.id===prev.detail.id)continue;
+      if(pick.detail.art===prev.detail.art){assert(score(j)>0);hits++;}
+      else {assert.equal(score(j),0);misses++;}
+    }
+    assert(hits&&misses);
+  }
+}
+console.log('ok - artwork rotates independently of the detail on branded sites');

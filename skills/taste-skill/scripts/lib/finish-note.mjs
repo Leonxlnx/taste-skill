@@ -4,27 +4,27 @@ import './help.mjs';
 
 const studies={
   listen:[
-    'When comparing takes, keep the same beat under the playhead. Match gain before switching.',
+    'For two takes, keep the same beat under the playhead. Match gain.',
     'Set the track number and duration on the title baseline. Let playback fill the existing time scale.',
-    'Let the spacing reflect the musical phrasing. Keep the beat clear through rests.',
+    'Space by phrase. Keep the beat clear through rests.',
     'Keep the last play position visible on pause. Offer a distinct replay state at the end.',
     'Draw the selected sound from its samples. Let the played section change ink in time with playback.',
     'On a sound change, let the old name give way inside a fixed button. Size both states with reply.mjs.'
   ],
   review:[
-    'Set the selected file name against its picture edge. Carry the exact name into the final selection.',
+    'Align the file name to its image. Keep the same name at selection.',
     'Keep one landmark in the same place across a comparison. Switching versions should preserve zoom.',
-    'Move the mark to the picked frame. Keep the image full strength and repeat its crop in the selection.',
+    'Mark the frame without dimming the image. Keep its crop at selection.',
     'Set shot names flush to the crop. Give the differing end of a long filename room before shortening the middle.',
     'Return from a close view to the same shot and focus. Keep the next frame within reach.',
     'Pair the selected crop with its note. Keep both together when moving from a grid into a single frame.'
   ],
   show:[
-    'Set the start against the first line of the title. Align digits. Separate days with space, never a rule per act.',
+    'Align times to first title lines. Space between days. Skip rules per act.',
     'Take one cutout from the event artwork. Let the date tuck into its shape without covering a digit.',
     'Give a real break extra space. Distinguish doors, start and finish by the words beside the time.',
     'Show any overlap on a shared time scale. Keep both titles readable when choosing a time.',
-    'Carry the chosen date and act to the next action. Keep the time still as availability changes.',
+    'Carry date and act into booking. Hold the time still when seats change.',
     'Align start times with the first line even when a title wraps. Show a new day once for the group.'
   ],
   request:[
@@ -40,7 +40,7 @@ const studies={
     'Show one measure at its real scale beside a familiar object. Carry the unit into the order.',
     'Group the day and its hours like a line on the door. Give exceptions a line directly beneath it.',
     'Take an identifying detail from the package into the selector. Keep the name with each option.',
-    'If ordering, crop the chosen item again at receipt scale. Keep it beside the name.',
+    'Crop to receipt scale. Keep the item with its name.',
     'Group by what changes. Set serving and price once per choice, with exceptions beside the dish.'
   ],
   print:[
@@ -57,10 +57,10 @@ const studies={
     'Let an object run out of frame. Hold the same edge still while the next view reveals its purpose.',
     'Match a detail to its original place in the whole. Return to the same point after inspection.',
     'At the next project, let a shape in one work meet a corresponding edge in the next.',
-    'Let the dimensions of the work decide the thumbnail proportions. Align the images by one physical edge.'
+    'Keep work proportions in thumbnails. Align by one physical edge.'
   ],
   visit:[
-    'When showing a route, pair the final turn with a photo of what the visitor will see.',
+    'Show the last turn as the visitor will see it.',
     'Keep the exact entrance with the directions link. Use its local name in the link.',
     'Align opening times by day. Make the next exception as easy to find as the usual hours.',
     'Match a close view to the same detail in the space. Let a doorway or window set the crop.',
@@ -77,7 +77,7 @@ const studies={
   ],
   desk:[
     'Reserve the widest total. Align decimals and keep the unit out of the digit column.',
-    'For a pending change, show its effect on the actual rows. Reconcile both totals before commit.',
+    'Preview edits in place. Reconcile both totals before commit.',
     'Use one quieter weight for unchanged figures. Mark a change by shape as well as color.',
     'In a filtered view, show the matching count next to the filter. Keep the overall total in place.',
     'Return from detail to the same record. Keep the active edge visible beneath sticky headings.',
@@ -92,11 +92,11 @@ const studies={
     'Carry the same sample from input to finished output. Reserve contrast for the edited part.'
   ],
   page:[
-    'Pick an edge in the work. Align a short title to it at desktop and find the edge again on a phone.',
+    'Align a short title with an edge in the work. Find it again on a phone.',
     'Echo one distinctive cut in the main image at the close. Keep the surrounding controls plain.',
     'Keep a short heading and one surprising fact together. Give the evidence the rest of the width.',
-    'Fit the longest genuine label first. Size the remaining controls to their text around that baseline.',
-    'Keep a number and its unit on one baseline. Repeat their alignment when the value changes.',
+    'Fit the longest real label. Align the other controls on that baseline.',
+    'Keep the number and unit on one baseline when the value changes.',
     'Use the local name of the destination in the link itself. Keep its icon inside the hit area.'
   ]
 };
@@ -149,18 +149,22 @@ export function detailDraw(kind,raw,text,flags){
   const graphic=(print||kind==='software'&&(media==='ui'||media==='data')&&key!=='review')&&
     (type||media==='type')&&!image&&!invent&&!kinetic&&!lightForm;
   const free=graphic&&scene!=='off'&&!fixedColor(raw);
-  // Low seven bits hold a study (up to 8 per subject). High bits
-  // select one of 16 swatches, where 0 means no color suggestion.
-  const variation=seed=>1+(Math.imul(seed,0x9e3779b9)>>>28);
-  const roll=seed=>offset+1+seed%list.length+(free?128*variation(seed):0);
+  // Low seven bits hold a detail. Keep a drawing slot above it. A fixed
+  // palette only needs the slot, so no specific ink can be inferred.
+  const slots=print?4:8;
+  const roll=seed=>{
+    const v=Math.imul(seed,0x9e3779b9)>>>28;
+    return offset+1+seed%list.length+(graphic?128*(1+(free?v:v%slots)):0);
+  };
+  const slot=n=>(n>>7)%slots;
   return {
     rate(history){
       const ids=history.slice(-4).flatMap(p=>p.d?[p.d]:[]);
       if(!ids.length)return;
-      const used=new Set(ids.map(i=>i%128)),shade=new Set(ids.map(i=>i>>7));
+      const used=ids.map(i=>i%128),art=ids.filter(i=>i>127).slice(1-slots).map(slot);
       return seed=>{
         const n=roll(seed);
-        return (used.has(n%128)?2.5:0)+(free&&shade.has(n>>7)?2:0);
+        return (used.includes(n%128)?2.5:0)+(graphic&&art.includes(slot(n))?2:0);
       };
     },
     pick(seed){
@@ -177,7 +181,7 @@ export function detailDraw(kind,raw,text,flags){
           'Mix two inks only where they overlap.',
           'Let the spacing change with the scale.',
           'Bring one printed edge up close.'
-        ][variation(seed)%4]:[
+        ][slot(n)]:[
           'Set one result at poster size.',
           'Inset a control in the result.',
           'Build a mosaic from the output.',
@@ -186,7 +190,7 @@ export function detailDraw(kind,raw,text,flags){
           'Cut the result into the title.',
           'Align the input and output on a shared edge.',
           'Fill the page with a close crop of the result.'
-        ][variation(seed)%8];
+        ][slot(n)];
       }
       return {detail:result,d:n};
     }

@@ -120,12 +120,16 @@ const draft=brief=>purpose('software',storyWords(brief))?.key;
 for(const brief of [
   'Design a launch site and working editor for a tool that turns a word into 3D lettering. Let people try a word and export a transparent PNG.',
   'Werkzeug für 3D-Schrift. Buchstaben drehen und als PNG exportieren.',
+  'Set metal, lighting and extrusion for a word, save a PNG or send to a 3D app. No login.',
+  'Wort extrudieren, als STL speichern.',
   'A free photo editor for teams. Show the paid plans.',
   'Video editor for mobile. Cut and arrange clips.',
   'Ein Bildeditor für den Browser.'
 ])assert.equal(draft(brief),'artwork',brief);
 for(const brief of [
   'Design a landing page for a storage tool that accepts PNG photos.',
+  'Aluminium extrusion for factory signs. Download a logo.',
+  '3D word processing with PNG templates.',
   'Photo recognition API for developers. Upload PNG images.',
   'Photo editor analytics dashboard. Track selected filters.',
   'Animate SVG icons on a product page for printers.',
