@@ -2,7 +2,7 @@
 // visitor's text, link destinations and image URLs. Never gate on taste.
 import './help.mjs';
 
-export function checkFinish(){
+export function checkFinish(kind){
   const notes=[],w=innerWidth,h=innerHeight;
   const rect=e=>e.getBoundingClientRect();
   const shown=e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})&&
@@ -17,6 +17,25 @@ export function checkFinish(){
     return css.backgroundImage!=='none'&&Number(css.opacity)>.14&&(!p||css.content!=='none');
   });
 
+  // A large, explicitly decorative picture next to the heading can push
+  // a working example out of the opening. Leave product images alone.
+  if(kind==='software'&&w>=960){
+    const title=document.querySelector('h1'),hero=title?.closest(nest+',header,main');
+    const code=hero?.querySelector('pre');
+    if(code&&shown(title)&&shown(code)&&(!hero.matches('main')||!code.closest(nest+',header'))&&
+        rect(code).top+scrollY>h*.55&&rect(code).top+scrollY<h*1.35&&rect(code).width>w*.25){
+      const a=rect(title);
+      for(const img of [...hero.querySelectorAll('img[alt=""]')].slice(0,40)){
+        const r=rect(img);
+        if(shown(img)&&r.top+scrollY<h*.5&&r.width>w*.22&&r.height>h*.22&&r.top<a.bottom&&r.bottom>a.top&&
+          (r.right<=a.left+w*.01||r.left>=a.right-w*.01)&&!img.closest('button,a,pre')){
+          note('sample-space',a.top,'Try the result in place of the decorative image. Can you see what changes before scrolling?');
+          break;
+        }
+      }
+    }
+  }
+
   // A single short heading beside a column of closed questions can
   // leave the entire screen without an answer. Don't flag open examples.
   if(w>=960)for(const title of Array.from(document.querySelectorAll('h2')).slice(0,100)){
@@ -29,7 +48,7 @@ export function checkFinish(){
     const a=rect(title),b=rect(items[0]),end=rect(items.at(-1));
     if(a.top+scrollY>h*.55&&Math.abs(a.top-b.top)<h*.13&&b.width>=w*.28&&
       (a.right<=b.left+1||b.right<=a.left+1)&&Math.abs(b.left-end.left)<12&&end.bottom-b.top>h*.2){
-      note('closed-answers',a.top,'Only the title sits beside the closed questions. Show one useful answer. Try a readable column or explain the limit beside the control.');
+      note('closed-answers',a.top,'Closed questions beside a lone title. Try a readable column or show an answer.');
       break;
     }
   }
@@ -54,7 +73,7 @@ export function checkFinish(){
         Math.max(Math.abs(a.left-b.left),Math.abs(a.left-c.left))<20;
     });
     if(run){
-      note('short-notes',run.top,'Three small notes read as one stop. Count them together. Keep the useful facts with the decision. For more depth show the next real consequence.');
+      note('short-notes',run.top,'Three short notes read as one. Group the facts and show the next consequence.');
       break;
     }
   }
@@ -80,6 +99,6 @@ export function checkFinish(){
   });
   if(art.some(e=>rect(e).width>w*.25||foot.contains(e)&&rect(e).width>w*.15)||
     art.reduce((sum,e)=>sum+rect(e).width,0)>w*.265)return notes;
-  note('flat-exit',f.top,'This looks like a strip of links. Check the last screen. If the preceding scene is plain, put the action beside the work at reading size. A small logo or graph will not carry it.');
+  note('flat-exit',f.top,'A strip of links ends the page. If the last scene is plain, put the action beside the work at reading size.');
   return notes;
 }

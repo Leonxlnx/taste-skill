@@ -182,14 +182,14 @@ export function detailDraw(kind,raw,text,flags){
           'Let the spacing change with the scale.',
           'Bring one printed edge up close.'
         ][slot(n)]:[
-          'Set one result at poster size.',
-          'Inset a control in the result.',
-          'Build a mosaic from the output.',
-          'Model a control in relief.',
-          'Use the change itself as a stencil.',
-          'Cut the result into the title.',
-          'Align the input and output on a shared edge.',
-          'Fill the page with a close crop of the result.'
+          'Set a real answer at poster size. Keep its source on the same baseline.',
+          'Inset a working selector where it changes the output.',
+          'Let the results set tile sizes. Open one at reading size.',
+          'Give one real control depth. Show its setting in the result.',
+          'Cut the changed part out of the original. Keep both in register.',
+          'Fit a live result into the line break of the title.',
+          'Align input and output on a repeated value. Keep that value still.',
+          'Crop the output to one legible detail. Open the full result there.'
         ][slot(n)];
       }
       return {detail:result,d:n};

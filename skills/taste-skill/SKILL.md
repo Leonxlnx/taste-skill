@@ -48,7 +48,7 @@ For rich sites prefer React, shared state and real routes. Set grid, type, spaci
 
 Map the brief to `sequence.txt`. Keep the drawn order unless the user sets one. Example lists can move. Replace internal labels. Use `body.html` and `body.css` through the footer. Build both ends together. Give the final result or action real space. Skip routine back-to-top links.
 
-Link listed files. Keep headings with copy. Let work span empty columns. Vary scale. Break the rhythm before a third similar row. Teach in place. FAQ by request.
+Link listed files. Keep headings with copy. External header? Use `data-ts-start` and remove `.menu`. Let work span gaps. Vary scale. Break the rhythm before a third similar row. Teach in place. FAQ by request.
 
 For showcase, build 10–15 major changes to one story. Carry early choices forward. Change depth, purpose and viewpoint. Overlap foreground, type and setting. Hold results. Dust, fades and repeated reveals don't count. In `stage.html` test short runs for `Stage.tsx` or `stage-run.mjs` + `stage.css`. Replace study shapes with real content.
 
@@ -59,7 +59,7 @@ Optional tools in `scripts/`
 - **Light.** Use `gradient.mjs --image shot.jpg --sheet` for light from a photo. Check both crops. Keep the seed. Replace `--sheet` with `--shape NAME`.
 - **State.** Use `reply.mjs "Play" "Pause" "Resume"` with real states. Keep its width.
 
-One subject leads at thumbnail size. Reuse its material at a new scale.
+One subject leads at small size. Reuse it up close.
 
 Adapt `chapter.html`, `scene.html` or `transition.html` if present. Keep landmarks through cuts. In tools show what changed.
 
@@ -68,7 +68,7 @@ Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, 
 Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [exhibit.mjs](assets/exhibit/README.md) to browse 3 to 24 works with optional reverse views, [solid.mjs](assets/solid/README.md) for a 3D word or brand silhouette (`--render` gives PNG, GLB and React), [decal.mjs](assets/prints/placement.md) to fit artwork to a photographed surface, [panels.mjs](assets/panels/README.md) to open a photo into a bento with HTML and React, [contour.mjs](assets/contours/README.md) for a moving word in the brand face, [paper.mjs](assets/prints/README.md) to bend a print or wrap type, [bend.mjs, scroll and camera frames](assets/continuity/README.md) to unfold a real grid or connect views, [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for round bottles or `wrap.mjs` for labels. Check `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
-- **Software.** Try the demo before naming it. Lead with its result. Make the output the artwork. Skip unrelated scenery. One full workspace. Group features there or on subpages. Follow a value into use outside the UI. Keep code with setup. Try `material.mjs marks <ids>` for SDKs. No fake endorsements, waves or washes.
+- **Software.** Try the product. Name the result. Use the sample itself as hero art. Change it. Does the art change too? Keep one workspace. Show one value in use outside it. Code with setup. Try `material.mjs marks <ids>` for SDKs. No fake endorsements, scenery, waves or washes.
 - **Portfolio.** Lead with work in use and up close. Credit roles. Put specs on project pages. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`. For 2–6 pictures try `gallery.mjs captions.json a.jpg b.jpg --layout exchange`.
 - **Dashboard.** Start in the task. Use the drawn workflow. Use counts as filters or evidence. Skip a default stats row and sidebar. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 

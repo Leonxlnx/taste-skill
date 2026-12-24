@@ -935,6 +935,34 @@ try {
       ])assert.deepEqual(await headlineArt(quiet),[]);
       assert.deepEqual(await headlineArt(distant,700),[]);
 
+      // A software sample can lose its place to an unrelated illustration.
+      // Keep this advisory and avoid copying page content into the report.
+      {
+        const sampleHints = async (target, kind = 'software', width = 1440) => {
+          await readOpening(target, {width, kind});
+          const reply = await call('Runtime.evaluate', {
+            expression:'(' + checkFinish.toString() + ')('+JSON.stringify(kind)+')',returnByValue:true
+          });
+          assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+          return reply.result.value.filter(f => f.code === 'sample-space');
+        };
+        const frame = '<section style="position:relative;min-height:100vh;padding:0">'+
+          photoBox('private-picture','position:absolute;left:2vw;top:6vh;width:32vw;height:34vh')+
+          '<h1 style="position:absolute;left:45vw;top:10vh;margin:0">Private title</h1>'+
+          '<pre style="position:absolute;top:68vh;left:3vw;width:60vw;height:180px">Private result</pre></section>';
+        const hint = await sampleHints(frame);
+        assert.equal((await sampleHints(frame.replace('left:45vw','left:33.7vw'))).length, 1);
+        assert.equal(hint.length, 1);
+        assert.equal(hint[0].level, 'review');
+        assert.doesNotMatch(JSON.stringify(hint), /private/i);
+        for (const example of [frame.replace('alt=""','alt="The result"'), frame.replace('34vh','8vh'),
+          frame.replace('68vh','28vh'), frame.replace('2vw;top','46vw;top'),
+          frame.replace('<pre','</section><section><pre'), frame.replace('<h1','<h1 hidden')])
+          assert.deepEqual(await sampleHints(example), []);
+        assert.deepEqual(await sampleHints(frame, 'portfolio'), []);
+        assert.deepEqual(await sampleHints(frame, 'software', 390), []);
+      }
+
       // An entire empty column next to closed questions. Keep this a review
       // hint. Leave open answers, single columns and working disclosures alone.
       const answerHints = async (target, width = 1440) => {
