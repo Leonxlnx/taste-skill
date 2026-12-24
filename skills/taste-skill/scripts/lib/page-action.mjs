@@ -36,12 +36,12 @@ const examples={
     'the start of the evening|Let each choice assemble part of a personal running order. Turn the result into a single take-home programme.'
   ],
   request:[
-    'a missing title|Name the field that matters in the headline. Jump from a missing value to its source. Carry the fix into the call.',
-    'a second request that changes just one field|Name the change in the headline. Use one line for input. Give its answer the full width. Edit a field in place.',
-    'a batch with one exception|Name what one call can process. Open one exception in place. Update the total on retry.',
-    'a tiny answer inside a long response|Lead with the answer a visitor needs. Start with that fragment. Keep it selected when opening the rest.',
-    'one record in two formats|Name the input and output in the headline. Hold one field still across formats. Copy the chosen format.',
-    'an input with accented names|Say where the result will land. Work back to the call. Let one input update both.'
+    'a missing title|Name the field. Put a cursor in the gap. Find it in the source, then repair the same record inside the app that needs it. Keep code with the call.',
+    'two inputs that differ by one field|Name what changes. Edit one line above a full-width answer. Pin the first result and replace only the line that changed. Copy the revision.',
+    'a batch with one exception|Lead with the finished batch. Open the failed item in its row, retry there and watch it rejoin the result. Update the count and carry the batch into the next task.',
+    'one answer in a long response|Lead with the answer someone needs. Open the full response around it. Use that exact passage in a working search result and link it to its original.',
+    'one record in two formats|Name the input and output. Hold a selected field in place while the rest becomes the chosen format. Let the working view double as the setup example.',
+    'an input with accented names|Name the destination. Show a completed entry in its real layout. Open it to reveal the call behind it. Edit the input and check the same entry in context.'
   ],
   table:[
     'one order as served|Show the assembled order at a glance. Pick an item to see what goes into it. Keep the chosen portion with the price.',

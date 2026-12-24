@@ -166,16 +166,16 @@ const paths={
     'finish|Visit|Review time, cost and address. State booking status.'
   ],
   exchange:[
-    'Follow a value out of the app and into use. Show its cost.',
+    'Follow a result into use. Show its cost.',
     // The animation needs a source followed by its use. Vary the opening
     // (source, trial, scope) without feeding errors into the result.
-    ['132456','213456','613245'], '13',
+    ['132465','213456','625134'], '13',
     'open|Result|Show the answer. Link to the trial.',
-    'pair|Example|Enlarge one source field. Remove toolbars.',
-    'work|Trial|One workspace. Run a labeled sample. Edit and retry.',
-    'wide|Use|Fill the page with what the user made. Link to input.',
-    'detail|Exception|Pair one failed item with its fix.',
-    'spread|Integration|Show how to use this result. Setup code once.',
+    'pair|Example|Enlarge one source field.',
+    'work|Trial|Run a labeled sample. Edit and retry.',
+    'wide|Use|Show the result at work. Link to input.',
+    'detail|Exception|Fix a failed item in place. Keep good results.',
+    'spread|Integration|Use that result in the app. Setup code once.',
     'rows|Usage|Compare usage with allowance and cost.',
     'finish|Start|Keep the selected result.'
   ]
@@ -221,10 +221,11 @@ export function arrange(key,lines,seed,drawn){
     const i=order.indexOf(pair)+1;
     if(i)steps[i].bond=pairs.startsWith(pair)?2:1;
   }
-  if(key==='exchange')steps.at(-1).proof=[
-    'Let people keep the result with its source.',
-    'Offer the chosen format. Let the control name it.',
-    'Take the selection into the next task.'
-  ][orders.indexOf(order)];
+  if(key==='exchange'){
+    const n=orders.indexOf(order);
+    steps[order.indexOf('4')+1].part=['aside','detail','edge'][n];
+    steps[order.indexOf('5')+1].part=['wide','spread','detail'][n];
+    steps.at(-1).proof=['Keep result and source.','Offer the chosen format by name.','Use the selection in the next task.'][n];
+  }
   return {steps,turn,key,order,pairs};
 }

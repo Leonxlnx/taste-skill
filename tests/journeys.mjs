@@ -170,6 +170,25 @@ assert.equal(variants.size,12);
 for(const [key,pairs] of seen)assert.deepEqual(pairs,new Set(evidence[key]),key);
 for(const orders of variants.values())assert.equal(orders.size,3);
 
+// Six independent builds repeated the same two bottom sections. Keep
+// dependencies, but let the middle, its space and the final task all vary.
+{
+  const summary='Developer API for web data. Trial, JSON and Markdown, price by request.';
+  const starts=new Set(),ends=new Set(),repair=new Set(),setup=new Set(),next=new Set();
+  for(let seed=0;seed<64;seed++){
+    const steps=plan('software','instrument',{summary,seed,media:'ui'}).steps;
+    const main=steps.filter(s=>['Example','Trial','Use','Exception','Integration','Usage'].includes(s.label));
+    assert.equal(main.length,6);
+    starts.add(main[0].label);
+    ends.add(main.at(-1).label);
+    const i=main.findIndex(s=>s.label==='Exception');
+    repair.add(main[i].part);
+    setup.add(main.find(s=>s.label==='Integration').part);
+    next.add(main[i+1]?.label||'Start');
+  }
+  for(const set of [starts,ends,repair,setup,next])assert.equal(set.size,3,[...set].join('/'));
+}
+
 for(const [kind,id,summary,style,start,end] of [
   ['product','cinema','Photobook in two covers, look through spreads, order a copy','album','Spread','Page'],
   ['software','viewport','Search product help articles, extract a passage','drawer','Record','Passage']
