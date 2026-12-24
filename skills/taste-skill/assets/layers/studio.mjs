@@ -71,6 +71,11 @@ details[open]>*+*{margin-top:.7rem}
 summary{font-weight:550;cursor:pointer}
 textarea{display:block;font: .85rem/1.42 ui-monospace,monospace;resize:vertical;min-height:6rem}
 #export .controls{gap:.65rem}
+#straight{display:grid;gap:.8rem}
+#straight button{width:100%}
+label.fit{justify-content:flex-start;gap:.55rem;align-items:center;font-weight:550}
+#pick{padding:.52rem .6rem;width:100%;font-size:1rem}
+#trial-info {margin-top:.5rem}
 #export #status{min-height:2rem}
 @media(min-width:1450px){header,aside{padding-inline:1.65rem}}
 @media(max-width:850px){
@@ -134,14 +139,22 @@ textarea{display:block;font: .85rem/1.42 ui-monospace,monospace;resize:vertical;
    </div>
    <div id="placing" class="controls" hidden>
     <h2>Check the crop</h2>
-    <div><label for="word">Test lettering<input id="ink" aria-label="Letter colour" type="color" value="#faff91"></label>
+    <div><label for="word">Test lettering<input id="ink" aria-label="Letter colour" type="color" value="#ffffff"></label>
      <input type="text" id="word" maxlength="24" value="SAMPLE" autocomplete="off"></div>
+    <label class="fit"><input type="checkbox" id="arc">Fit word and include in HTML</label>
+    <div id="art" hidden>
+      <label for="pick">Placement</label>
+      <select id="pick"><option value="0">First fit</option><option value="1">Second fit</option><option value="2">Third fit</option></select>
+      <p class="help" id="trial-info" role="status"></p>
+    </div>
+    <div id="straight">
     <div><label for="level">Height<output id="level-value" for="level"></output></label><input id="level" type="range" min="-10" max="110" value="29"></div>
     <button id="sweep">Move through the frame</button>
     <div><label for="scale">Type size<output id="scale-value" for="scale"></output></label><input id="scale" type="range" min="4" max="56" value="24"></div>
+    </div>
     <div><label for="x">Crop X<output id="x-value" for="x"></output></label><input id="x" type="range" min="0" max="100" step="any"></div>
     <div><label for="y">Crop Y<output id="y-value" for="y"></output></label><input id="y" type="range" min="0" max="100" step="any"></div>
-    <p class="help">Test the lettering at different heights. The CSS saves only the crop and outline.</p>
+    <p class="help">Use the fitted word as decoration. Keep a readable heading and links in front. With fitting off, the test word stays here.</p>
    </div>
    <details>
     <summary>Guide points and keyboard</summary>
@@ -181,7 +194,8 @@ export async function editor(config){
   ctx.drawImage(img,0,0);
   const {data}=ctx.getImageData(0,0,width,height);
   raw.width=raw.height=0;
-  let paths=config.paths.length?config.paths:[[]],active=0,point=0,drag,mode='edit',files,shapes=[];
+  let paths=config.paths.length?config.paths:[[]],active=0,point=0,drag,mode='edit',base,files,shapes=[];
+  let cache,queued=0;
   const undo=[],views=[],limit=t=>Math.max(0,Math.min(100,t));
   const len=()=>paths.reduce((sum,p)=>sum+p.length,0);
   const round=n=>Number(n.toFixed(3));
@@ -191,6 +205,12 @@ export async function editor(config){
     undo.push({paths:paths.map(p=>p.slice()),active,point});
   };
   el('size').textContent=width+' × '+height;
+  if(config.word){
+    el('word').value=config.word;
+    if(config.ink)el('ink').value=config.ink;
+    el('arc').checked=true;
+    el('pick').value=String(config.index||0);
+  }
   el('reach').value=config.reach;
   el('x').value=config.x;el('y').value=config.y;
   for(let i=0;i<2;i++){
@@ -200,7 +220,7 @@ export async function editor(config){
     fig.setAttribute('data-ts-layers',config.name);
     mask.setAttribute('data-ts-behind',''); mask.setAttribute('aria-hidden','true');
     mask.append(word); fig.append(photo,mask); trial.append(fig);
-    views.push({fig,word});
+    views.push({fig,word,mask});
   }
   function size(target,w,h){
     target.style.width=w+'px';target.style.height=h+'px';
@@ -287,22 +307,54 @@ export async function editor(config){
     draw();
   }
   function proof(){
-    el('preview-css').textContent=files?.css??'';
-    for(let b of [...save,el('preview'),el('pair')])b.disabled=!files;
+    clearTimeout(queued);
+    files=base;
+    const arc=el('arc').checked,rank=Number(el('pick').value);
+    const word=el('word').value,info=el('trial-info');
+    el('art').hidden=!arc;
+    el('straight').hidden=arc;
+    for(const v of views){v.mask.replaceChildren(v.word);v.word.hidden=arc}
+    if(base&&arc){
+      const x=+el('x').value,y=+el('y').value;
+      try{
+        if(!cache||cache.shapes!==shapes||cache.word!==word||cache.x!==x||cache.y!==y){
+          cache={shapes,word,x,y,fits:fitWord({width,height,loops:shapes,word,x,y})};
+        }
+        const spec={name:config.name,word,index:rank,ink:el('ink').value,options:cache.fits};
+        const line=setWord(spec);
+        const limit=Math.max(...line.choice.map(f=>f.most));
+        files={...base,css:base.css+line.css,html:base.html.replace(/<!-- Move .*?-->/,()=>line.html)};
+        for(const [i,v] of views.entries())setWord({...spec,proof:i+1},v.mask);
+        info.textContent=limit>35?'A letter may be hard to read. Try another fit or crop.':
+          'The files include wide, square and upright layouts. Check the word in each crop.';
+      }catch(error){
+        files=undefined;
+        info.textContent=error.message;
+      }
+    }
+    el('preview-css').textContent=files?.css??base?.css??'';
+    for(const b of save)b.disabled=!files;
+    for(const b of [el('preview'),el('pair')])b.disabled=!base;
+  }
+  function queue(){
+    if(!base||!el('arc').checked)return;
+    for(const b of save)b.disabled=true;
+    clearTimeout(queued);
+    queued=setTimeout(proof,220);
   }
   function update(){
-    files=undefined;
+    base=undefined;
     const completed=paths.filter(a=>a.length>=3);
     shapes=[];
     try{
       shapes=trace({width,height,data,paths:completed,reach:Number(el('reach').value)});
       if(completed.length===paths.length){
-        files=stencil({width,height,name:config.name,loops:shapes,x:+el('x').value,y:+el('y').value});
+        base=stencil({width,height,name:config.name,loops:shapes,x:+el('x').value,y:+el('y').value});
         message('Check the edges in both crops.');
       }else message('Mark at least three points on each outline.');
     }catch(error){message(error.message,true)}
     proof();refresh();
-    if(!files&&mode!=='edit')change('edit');
+    if(!base&&mode!=='edit')change('edit');
   }
   el('magnify').onchange=draw;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -330,7 +382,7 @@ export async function editor(config){
   };
   function change(key){
     stop();
-    if(key!=='edit'&&!files)return;
+    if(key!=='edit'&&!base)return;
     mode=key;
     for(let id of ['edit','preview','pair'])el(id).setAttribute('aria-pressed',String(id===key));
     host.hidden=el('markers').hidden=mode!=='edit';
@@ -350,9 +402,14 @@ export async function editor(config){
   }
   for(let id of ['x','y','word','ink','level','scale','reach'])el(id).oninput=paint;
   for(let id of ['x','y'])el(id).onchange=()=>{
-    if(files)files=stencil({width,height,name:config.name,loops:shapes,x:+el('x').value,y:+el('y').value});
+    if(base)base=stencil({width,height,name:config.name,loops:shapes,x:+el('x').value,y:+el('y').value});
     proof();
   };
+  el('arc').onchange=()=>{stop();proof()};
+  el('pick').onchange=proof;
+  el('word').addEventListener('input',queue);
+  el('word').addEventListener('change',proof);
+  el('ink').addEventListener('input',()=>{if(el('arc').checked)proof()});
   el('reach').onchange=update;
   function location(event){
     const r=c.getBoundingClientRect();
@@ -387,7 +444,7 @@ export async function editor(config){
     if(select>=0)point=select;
     else{
       remember();point=insert<0?current().length:insert;current().splice(point,0,p);
-      files=undefined;proof();
+      base=undefined;proof();
     }
     refresh();
   };
@@ -395,7 +452,7 @@ export async function editor(config){
     if(drag?.id!==e.pointerId)return;
     if(!drag.changed){
       if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<2)return;
-      remember();drag.changed=true;files=undefined;proof();
+      remember();drag.changed=true;base=undefined;proof();
     }
     current()[point]=location(e);draw();
   };
@@ -460,4 +517,5 @@ export async function editor(config){
   };
   new ResizeObserver(layout).observe(frame);
   paint();update();layout();
+  if(config.word&&files)change('pair');
 }

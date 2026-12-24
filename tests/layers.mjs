@@ -45,6 +45,9 @@ for(const config of [{reach:NaN},{reach:6},{width:0},{height:2001},{data:data.sl
   assert.throws(()=>trace({...input,...config}));
 for(const args of [[],['x','--name','../photo'],['x','--name','con'],['x','--edge','15,20 10,25'],['x','--edge','5,2 0,10 1e1,20'],['x','--reach','9'],['x','--focus','5,101'],['https://example.test/a.jpg']])
   assert.throws(()=>options(args));
+for(const flags of [['--word',''],['--word','C\nD'],['--word','z'.repeat(25)],['--arc','2'],['--word','Sky','--arc','4'],
+                    ['--ink','ffffff'],['--word','Sky','--ink','fff'],['--word','Sky','--ink','red;']])
+  assert.throws(()=>options(['pic.jpg',...flags]),/word|arc|ink|line/);
 const square=[[20,20],[80,20],[80,80],[20,80]];
 const hole=[[44,44],[44,56],[56,56],[56,44]];
 const loops=trace({...input,paths:[square,hole],reach:0});
@@ -80,7 +83,7 @@ if(!process.argv.includes('--no-browser')){
       g.fillStyle='blue';g.fillRect(281.6,176,76.8,48);
       return a.toDataURL('image/webp',1);
     });
-    const create=paths=>makeLayers(tab,async()=>({src}),{file:'unused',config:{name:'frame-a',reach:0,paths,x:50,y:50}});
+    const create=(paths,extra={})=>makeLayers(tab,async()=>({src}),{file:'unused',config:{name:'frame-a',reach:0,paths,x:50,y:50,...extra}});
     const fresh=await create([]);
     assert.deepEqual(Object.keys(fresh.files),['index.html','photo.webp']);
     const {files,report}=await create([square,hole]);
@@ -135,6 +138,35 @@ if(!process.argv.includes('--no-browser')){
       },{bytes,w,h,x,y});
       assert.equal(wrong,0,'photo and mask at '+w+'px');
     }
+    // Exported type stays selectable in code. The optional treatment is
+    // decorative and must never introduce active markup or repeated IDs.
+    const styled=await create([square],{word:'Sea & Sky',index:1,ink:'#fff606'});
+    const placed=styled.files['fragment.html'];
+    assert.equal(styled.report.maxHiddenLetterPercent.length,3);
+    assert(styled.report.maxHiddenLetterPercent.every(n=>Number.isFinite(n)&&n>=0&&n<=100));
+    assert.equal(placed.match(/Sea &amp; Sky/g)?.length,3);
+    assert(!placed.includes('script')&&!placed.includes('style='));
+    await doc('<!doctype html><meta charset="utf-8"><style>body{margin:0}'+styled.files['layers.css']+
+      '[data-ts-layers]{height:100vh;width:100vw}</style>'+placed.replace('photo.webp',src));
+    for(const [w,h,index] of [[800,500,0],[420,420,1],[390,844,2]]){
+      await view(w,h);await settle();
+      const layout=await tab.evaluate(()=>{
+        const all=[...document.querySelectorAll('[data-ts-letters] > svg')];
+        return all.map(svg=>{
+          const text=svg.querySelector('text'),rect=text.getBoundingClientRect();
+          return [getComputedStyle(svg).display!=='none',getComputedStyle(text).fill,
+            rect.width>innerWidth*.34,svg.closest('[aria-hidden]')?.getAttribute('aria-hidden')];
+        });
+      });
+      assert.equal(layout.length,3);
+      assert.equal(layout.filter(a=>a[0]).length,1);
+      assert.deepEqual(layout[index],[true,'rgb(255, 246, 6)',true,'true']);
+    }
+    const literal=await create([square],{word:'</script><img src=x>'});
+    assert.equal((literal.files['index.html'].match(/<\/script>/g)||[]).length,1);
+    assert(!literal.files['fragment.html'].includes('<img src=x>'));
+    assert(literal.files['fragment.html'].includes('&lt;img src=x&gt;'));
+    console.log('ok - curved lettering in three crops with no page script, safe text and opt-in colour');
     await tab.close();
     console.log('ok - offline editor, recovery, crop alignment and real masked pixels at multiple sizes');
   }finally{await browser.close()}

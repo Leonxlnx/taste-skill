@@ -22,7 +22,7 @@ Read [Taste Copywriting](references/writing.md). Make the offer clear in three s
 
 Node 22+ in the project. `<skill>` is this folder. Check assets. `node "<skill>/scripts/look.mjs" --assets <folder>`
 
-For photos and marks use `material.mjs`. For an open brief try `shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. Place art behind a subject with [layers.mjs](assets/layers/README.md). See [photo checks](references/photos.md).
+For photos and marks use `material.mjs`. For an open brief try `shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. Slip art behind a subject with [layers.mjs](assets/layers/README.md), optionally fit curved type with `--word "Name"`. See [photo checks](references/photos.md).
 
 Show real work. Never fake places or people in code. Map real routes. Try `mount.mjs` on photos. Label proposals. Generate images only on request.
 
