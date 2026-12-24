@@ -171,7 +171,7 @@ function artwork(seed,ferry,day){
   return '.ts-wake {\n  --tw-on: block;\n'+Object.entries(parts).map(([k,v])=>'  --tw-'+k+': '+v+';').join('\n')+'\n}\n';
 }
 
-const css=`@import 'surface-art.css';
+const crossingCSS=`@import 'surface-art.css';
 .ts-wake {
   display:var(--tw-on,none);
   --tw-ink: var(--wake-ink,#113936);
@@ -291,7 +291,7 @@ export function crossing(seed,mode){
   const content='<div data-taste-surface="'+(ferry?'crossing':'shore')+'">\n  <!-- Content -->\n  '+layer+'\n</div>\n';
   return {
     'surface-art.css':artwork(seed,ferry,day),
-    'surface.css':css.replace('MIRROR',flip).replace('HORIZON',49+(seed%23)).replace('VESSEL',ferry?'240/150':'200/150'),
+    'surface.css':crossingCSS.replace('MIRROR',flip).replace('HORIZON',49+(seed%23)).replace('VESSEL',ferry?'240/150':'200/150'),
     'surface-template.html':'<!-- '+(ferry?crossingNote:shoreNote)+' Keep surface-art.css beside surface.css.\n'+
       '  On body match --wake-sky to the page, --wake-ink to the text.'+(day?' Optionally set --wake-sun to a brand color.':'')+'\n'+
       '  If the footer has another background, set --wake-base to that color.\n'+

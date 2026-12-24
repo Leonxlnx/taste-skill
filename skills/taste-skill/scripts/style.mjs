@@ -11,6 +11,7 @@
   With --from auto or --from id,id,...
   --start HTML + CSS under .taste-skill/start
   --story under .taste-skill/story   --views N pictures including lead
+  --pace calm|normal|showcase|still   whole-page direction with --story
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|dial|field|passage|planes|register|frieze|cutaway|off
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   --gsap uses existing globals
   --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story.
@@ -41,6 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { intent, prepare } from './direct.mjs';
 import { timeHints } from './lib/timed-work.mjs';
 import { hash } from './lib/style-random.mjs';
+import { editionFor } from './lib/series.mjs';
 import { weightBand, font as bundled } from './lib/style-type.mjs';
 import { buttonFit, buttonNames } from './lib/button-fit.mjs';
 import { lettering, displays, withDisplay } from './lib/lettering.mjs';
@@ -242,6 +244,7 @@ const drawing = seed => key(seed,'art') % 64;
 function subject(kind, plan, options, history, seed, initial, row, batch, choose) {
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const costOfDetail = options.details?.rate(history);
+  const recentSites = recent(history, 4, entry => entry.edition);
   const fonts = recent(history, dense ? 2 : 3, x => x.font);
   const weights = recent(history, 2, x => x.weight);
   const headlines = options.letters?.(row);
@@ -287,6 +290,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
     const art = identity || shot ? drawing(trySeed) : 0;
     const cost = (costOfDetail ? costOfDetail(trySeed) : 0) +
+      (options.edition && recentSites.has(options.edition(trySeed)) ? 10 : 0) +
       (identity && marks.has(art % 8) ? 1.125 : 0) +
       (shot && angles.has(art >> 3) ? .875 : 0) +
       (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
@@ -362,7 +366,10 @@ export function style(kind, facts, options = {}) {
   const brief = plan.draw();
   const raw = facts;
   facts = intent(facts);
-  if (options.story && from !== undefined) input.details = detailDraw(kind, raw, facts, options);
+  if (options.story && from !== undefined) {
+    input.details = detailDraw(kind, raw, facts, options);
+    input.edition = editionFor(kind,options);
+  }
   input.letters = lettering(kind, facts, options);
   input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
@@ -430,7 +437,7 @@ export function style(kind, facts, options = {}) {
         item.demo=[a+1,(a+1+(d>>8&3))%5+1,10+(d>>>10)%81];
       }
       picks.push(item);
-      history.push({ id:row.id, position, page:page?.record(task.seed), button:task.button, paint:task.paint, art:task.art, d:finish?.d,
+      history.push({ id:row.id, position, edition:input.edition?.(task.seed), page:page?.record(task.seed), button:task.button, paint:task.paint, art:task.art, d:finish?.d,
         ...(task.lead && { lead:task.lead, bin:bins?.[task.lead-1] }),
         ...(task.type && { font:fontId(task), weight:weightBand(task.type), display:task.type.display?.role }) });
       if (history.length > 10) history.shift();
@@ -473,7 +480,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface'];
+    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface', 'pace'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
@@ -486,6 +493,15 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       values[k] = Number(values[k]);
     }
     if ((values.start||values.story) && values.from===undefined && !values.kinetic) throw Error('Use --from with --start or --story.');
+    if (values.pace !== undefined) {
+      if (!values.story || !['calm','normal','showcase','still'].includes(values.pace))
+        throw Error('Use --pace calm, normal, showcase or still with --story.');
+      if (['calm','still'].includes(values.pace)) {
+        if (['chapter','surface','scene'].some(k=>values[k]&&!['off','auto'].includes(values[k])))
+          throw Error('Drop the explicit animation or change --pace.');
+        values.scene='off';
+      }
+    }
     const story = (values.story || ['chapter','surface','scene','views','gsap'].some(k=>values[k]!==undefined)) &&
       (await import('./lib/page-draw.mjs')).pageDraw(...positionals,values);
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
@@ -529,7 +545,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     function assemble(files) {
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];
-        if (stories) p.story=story.build(p.kind,p.id,{...stories[i],paint:p.paint,palette:p.palette,tone:p.detail?.color});
+        if (stories) p.story=story.build(p.kind,p.id,{...stories[i],paint:p.paint,palette:p.palette,tone:p.detail?.color,pace:values.pace});
         if (p.story?.motif) delete p.shot;
       });
     }

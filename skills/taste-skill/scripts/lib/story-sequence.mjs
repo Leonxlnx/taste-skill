@@ -114,6 +114,9 @@ export function pageFiles(book,patterns,joined) {
     book.ink?'Animate the drawing.':
     paired&&steps[book.target]?.linked?'Use chapter.html here. Keep transition.html as an alternative.':
     'Try the '+book.move+' in “'+steps[book.target].label+'”. Pivot on the subject. Keep a still.',''];
+  const route=book.series;
+  if(route)words.push('Follow '+route.thread+' through the site. Keep the chosen subject. '+
+    (route.show?'Connect these changes. Hold between them.':'Use only where helpful.')+' Skip conflicts and redundant demos.','');
   if(book.views)words.push(book.views+' views including the opening. Reuse a detail or show results.','');
   if(joined){
     words.push('Use body.html once. '+joined.head,'');
@@ -203,8 +206,12 @@ export function pageFiles(book,patterns,joined) {
   }
   const areas=s=>s.split('/').map(row=>'"'+[...row].map(c=>c==='.'?c:slots[c][0]).join(' ')+'"').join(' ');
   for(const [i,step] of steps.entries()){
+    // Assign in the current reading order, including after edits.
+    const size=route?.cues.length/steps.length;
+    const changes=route?.cues.slice(Math.round(i*size),Math.round((i+1)*size))||[];
+    const notes=changes.length?[changes.join(' '),'']:[''];
     if(!step.pattern){
-      words.push(step.label,step.proof,'');
+      words.push(step.label,step.proof,...notes);
       continue;
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
@@ -214,7 +221,7 @@ export function pageFiles(book,patterns,joined) {
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
     const placement=joined?.use[i];
-    words.push(step.label+' ('+cls+')',step.proof,placement||advice,'');
+    words.push(step.label+' ('+cls+')',step.proof,placement||advice,...notes);
     if(placement)continue;
     const tiles=step.pattern==='bento'&&renderTiles(step.tiles,[],step.mirror,false,String(i));
     if(tiles)styles.push(tiles.css);

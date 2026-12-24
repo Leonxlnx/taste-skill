@@ -22,6 +22,7 @@
 */
 import './lib/help.mjs';
 import { colorCSS } from './lib/paint-css.mjs';
+import { series } from './lib/series.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -88,7 +89,7 @@ export function plan(kind,id,options={}) {
   }):parts;
   // Topic matching drops exclusions. Keep a request for a still page
   // before that pass, without mistaking "no motion blur" for a ban.
-  const still=kind!=='dashboard'&&!options.move&&!options.carry&&
+  const still=options.pace==='still'||kind!=='dashboard'&&!options.move&&!options.carry&&
     [options.chapter,options.autoScene?null:options.scene,options.surface].every(v=>!v||v==='off'||v==='auto')&&
     /\b(?:(?:no|without|avoid|do not use|skip) (?:any )?(?:motion|animations?|transitions?)|(?:keine?|ohne) (?:bewegung|animation(?:en)?|übergänge))(?:[ .,]*$|[.,!;\n]| (?:at all|please|on (?:this|the) (?:page|site)|bitte)\b)/i.test(options.summary);
   if(still)options={...options,scene:'off',chapter:'off',carry:false,artSet:true,surface:'off'};
@@ -117,6 +118,7 @@ export function plan(kind,id,options={}) {
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
+  book.series=series(book,options);
   // A suggested print or UI identity already has two contrast-checked
   // pairs. Reuse those even when no photo supplied a measured palette.
   book.ground=options.tone&&!options.palette&&kind!=='dashboard' ? {
@@ -147,6 +149,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
     ...(book.motif&&{motif:book.motif}),
+    ...(book.series&&{edition:book.series.name}),
     ...(book.ground&&{ground:book.ground.hint}),
     ...(book.ending&&{ending:book.ending}),
     ...(book.scene&&{scene:book.scene}),

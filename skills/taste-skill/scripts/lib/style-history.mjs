@@ -20,8 +20,9 @@ function load(file, valid) {
   for (const key of ['sites', 'dashboards']) {
     if (!Array.isArray(data[key])) throw Error();
     result[key] = data[key].slice(-10).filter(item => item && valid(item, key))
-      .map(({ id, font, weight, display, button, position, lead, paint, bin, art, d, page }) =>
+      .map(({ id, font, weight, display, button, position, lead, paint, bin, art, d, page, edition }) =>
         ({ id, font, weight, display, button, position, lead, paint, bin, art,
+          edition: key === 'sites' && Number.isInteger(edition) && edition > 0 && edition <= 50 ? edition : undefined,
           d: Number.isInteger(d) && d > 0 && d < 2176 ? d : undefined,
           page: key === 'sites' && Array.isArray(page) && page.length === 6 &&
             page.every(n => Number.isInteger(n) && n >= 0 && n <= 65535) ? page : undefined }));

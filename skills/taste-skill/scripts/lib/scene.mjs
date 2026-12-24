@@ -1,11 +1,11 @@
 import './help.mjs';
-export { chooseScene, sceneStep } from './scene-plan.mjs';
 import { ripple } from './refraction.mjs';
 import { pairing } from './pairing.mjs';
 import { mapfold } from './mapfold.mjs';
 import { ending } from './closing.mjs';
 import { still } from './picture-motion.mjs';
 import { press } from './halftone.mjs';
+export { chooseScene, sceneStep } from './scene-plan.mjs';
 
 // Keep the source figures as a fallback.
 function mount(host, arrange) {

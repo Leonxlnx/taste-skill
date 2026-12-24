@@ -34,6 +34,8 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limit
 
 Kinds are `site`, `product`, `place`, `portfolio`, `software` (marketing) and `dashboard` (tool). Match `--media photo|work|film|ui|model|data|type` to assets. Use `--single` for one subject. For `photo` or `work` add `--views N` including the hero. Only then add `--scene auto` on sites, products, places and portfolios.
 
+For a rich campaign, interactive story or an Awwwards brief add `--pace showcase`. For restraint use `--pace calm`, for no motion `--pace still`. Both replace scene options. Keep practical pages easy to scan.
+
 In Chrome or Edge fit the hero with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. Otherwise use `--pool N` and fit by hand.
 
 Build the first fit. For options try `--count 3 --sheet`. Without Node sketch both sizes. Keep the defining shape or behavior. Drop conflicts.

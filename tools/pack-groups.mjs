@@ -35,24 +35,27 @@ export const units=[
 export const shared=[
   'field passage intertitle arc',
   'look-pages look-divisions look-space look-balance look-finish look-prose look-dock look-reflow',
-  'contexts subjects approach continuation',
+  'departures contexts subjects approach continuation question evidence',
   'dial album drawer',
   'timed-work rollout editing purpose journey',
-  'end-layout page-finish trail story-shift',
-  'surface-water ridge surface',
-  'button-actions button-ink button-shapes',
-  'lettering-stack lettering-lines lettering-ink',
+  'story-routes end-layout page-finish trail story-shift assembly',
+  'crossing surface-water ridge surface',
+  'button-actions button-ink button-shapes button-board',
+  'lettering-stack lettering-lines lettering-ink lettering-files words-source',
   'planes chapter-stage',
   'look-crop look-task',
-  'question evidence',
+  'carry-sample story-board',
   'gallery-through exchange gallery-page',
-  'theatre closing',
-  'aperture-command aperture-studio',
+  'pairing theatre closing mapfold',
+  'lathe aperture-command aperture-studio',
   'mascot-source mascot-studio',
   'cast-source cast-board',
   'paint-contrast paint-source',
   'sign-ruler sign-source sign-board',
-  'illustrated transfer chapter'
+  'illustrated transfer chapter',
+  'cylinder shelf',
+  'art-brief grounds set-print',
+  'refraction picture-motion'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));

@@ -1,6 +1,6 @@
 // Read only the text the caller supplies. Keep labels out of the style log.
 import './help.mjs';
-import { lstatSync, readFileSync } from 'node:fs';
+import { lstatSync, readFileSync as readWordsFile } from 'node:fs';
 import { printCount } from './style-picture.mjs';
 import { expose } from './paint-contrast.mjs';
 import { makeProof, openingWords, widths, checkWords } from './words-fit.mjs';
@@ -13,7 +13,7 @@ export function readWords(file,title) {
     if(!file || !/\.json$/i.test(file) || file.includes('://') || /^[/\\]{2}/.test(file))throw Error();
     const st=lstatSync(file);
     if(!st.isFile() || st.size>8192)throw Error();
-    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(file)));
+    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readWordsFile(file)));
   } catch {
     throw Error('Use local UTF-8 JSON up to 8 KiB for --words.');
   }

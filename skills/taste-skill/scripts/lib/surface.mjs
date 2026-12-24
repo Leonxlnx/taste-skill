@@ -46,11 +46,11 @@ export function lightPlan({kind,seed,scene},{surface,drawn,summary='',notes:cust
   return {surface,light:notes[surface]+' Use surface-template.html once near the decision. Check ink in motion.'};
 }
 
-const pt=(x,y)=>Math.round(x)+' '+Math.round(y);
+const pointText=(x,y)=>Math.round(x)+' '+Math.round(y);
 const rad=angle=>angle*Math.PI/180;
 const offset=([x,y],a,l)=>[x+l*Math.cos(rad(a)),y+l*Math.sin(rad(a))];
-const point=p=>pt(...p);
-const path=(d,attrs='')=>'<path d="'+d+'"'+attrs+'/>';
+const point=p=>pointText(...p);
+const surfacePath=(d,attrs='')=>'<path d="'+d+'"'+attrs+'/>';
 const rnd=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 
 function branches(r,soft){
@@ -60,7 +60,7 @@ function branches(r,soft){
     const m=offset(p,a,h*(.35+.3*r()));
     const bend=(r()-.5)*w*1.6;
     const c1=offset(m,a+90,w+bend),c2=offset(m,a-90,w-bend);
-    bits.push(path('M'+point(p)+'Q'+point(c1)+' '+point(offset(p,a,h))+'Q'+point(c2)+' '+point(p)+'Z'));
+    bits.push(surfacePath('M'+point(p)+'Q'+point(c1)+' '+point(offset(p,a,h))+'Q'+point(c2)+' '+point(p)+'Z'));
   }
   function twig(p,angle,len,weight,n){
     const end=offset(p,angle,len);
@@ -68,7 +68,7 @@ function branches(r,soft){
     const at=t=>p.map((c,i)=>c*(1-t)*(1-t)+2*mid[i]*(1-t)*t+end[i]*t*t);
     const side=angle+90;
     const thick=(q,f)=>point(offset(q,side,weight*f));
-    bits.push(path('M'+thick(p,1)+'Q'+thick(mid,.49)+' '+point(end)+'Q'+thick(mid,-.65)+' '+thick(p,-1)+'Z'));
+    bits.push(surfacePath('M'+thick(p,1)+'Q'+thick(mid,.49)+' '+point(end)+'Q'+thick(mid,-.65)+' '+thick(p,-1)+'Z'));
     const count=n>0?5:7;
     for(let i=0;i<count;i++){
       const sign=i%2?1:-1;
@@ -104,7 +104,7 @@ function panes(r){
     const a=i/panes+.012,b=(i+1)/panes-.015;
     for(const [u,v] of [[0,.54],[.563,1]])d+=' M'+pt(a,u)+'L'+pt(b,u)+' '+pt(b,v)+' '+pt(a,v)+'Z';
   }
-  return path(d,' fill-rule="evenodd"');
+  return surfacePath(d,' fill-rule="evenodd"');
 }
 
 function projector(r,soft){
@@ -113,7 +113,7 @@ function projector(r,soft){
   if(soft){
     for(let i=0;i<5;i++){
       const angle=150+r()*50;
-      d+=path('M'+point(pivot)+' L'+point(offset(pivot,angle,2480))+' '+point(offset(pivot,angle+8+r()*14,2480))+'Z',' opacity="'+(.15+r()*.36).toFixed(2)+'"');
+      d+=surfacePath('M'+point(pivot)+' L'+point(offset(pivot,angle,2480))+' '+point(offset(pivot,angle+8+r()*14,2480))+'Z',' opacity="'+(.15+r()*.36).toFixed(2)+'"');
     }
     return d;
   }
