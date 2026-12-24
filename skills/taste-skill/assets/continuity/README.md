@@ -31,6 +31,36 @@ const flight = cue(drawing, progress => {
 - Use `still` (default 1) for the meaningful resting state. Reduced motion, forced colors and printing go there directly. Start with that result in markup. Keep text readable throughout.
 - Never hide a route behind the sequence. Keep controls in flow and give a sticky sequence a skip link. On small screens try a direct choice instead.
 
+## Carry a photo into a second composition
+
+Use `handoff.mjs` when a visitor can follow the **same photograph** between two real places. A full-size product may settle onto an angled proof sheet. A selected print can leave a wall and land in an album. Give it a clear route, including halfway through. Let the title, controls and credits stay put.
+
+```html
+<div class="mount"><img id="photo" src="edition.jpg" alt="The blue edition"></div>
+<!-- Later in the normal scroll, inside the destination. -->
+<div class="mount"><img id="proof" src="edition.jpg" alt="Blue edition on the proof"></div>
+```
+
+```css
+.mount { position: relative; aspect-ratio: 5 / 4 }
+.mount img { display: block; width: 100%; height: 100%; object-fit: contain }
+canvas[data-handoff] { filter: drop-shadow(0 calc(12px * var(--air)) 18px rgb(0 0 0 / calc(.15 * var(--air)))) }
+```
+
+```js
+import { handoff } from './handoff.mjs';
+
+const photo = document.querySelector('#photo');
+const proof = document.querySelector('#proof');
+const ride = handoff(photo, proof, { minWidth: 820, arc: -.05, roll: -8, pitch: 12 });
+// ride.finish() on user takeover. ride.refresh() after moving the layout.
+// ride.destroy() on unmount or before replacing either image.
+```
+
+- Use two borderless images in positioned, padding-free mounts. Transform the **whole mount** or its ancestors. When using a picture element or a nested image, pass the two mounts as `start` and `end`. Keep their inner size equal to each image box. Use a matching aspect ratio or centered `contain`. Both files should be the same still. For separate resolutions of the same crop give both images a matching `data-handoff-key` and update it on selection.
+- `from` and `to` are vertical fractions of the viewport, adjusted to avoid two visible copies at the ends. `arc` is a sideways bend in viewport heights. `roll` and `pitch` are degrees. `lift` changes the scale at the midpoint. Set `layer` below the site navigation. Scrub backwards too.
+- While in flight one fixed, noninteractive canvas covers the path. The original images stay accessible. `--air` goes from 0 to 1 and back. Keep the route away from clipped panes and sticky UI. Missing images, close placements, reduced motion, forced colors and printing keep the two ordinary views.
+
 ## Fold a working grid or curve a gallery
 
 Use `bend.mjs` when adjacent pieces make a single surface. For instance, a set of print blocks can unfold into an editable cover. Keep the final pattern on the downloadable programme. On a gallery wall, turn toward a selected project and take its crop into the detail page. Keep labels and prices legible while the art moves.
