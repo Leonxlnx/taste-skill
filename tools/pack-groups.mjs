@@ -42,7 +42,7 @@ export const shared=[
   'crossing surface-water ridge surface',
   'button-actions button-ink button-shapes button-board',
   'lettering-stack lettering-lines lettering-ink lettering-files words-source',
-  'planes chapter-stage',
+  'halftone planes chapter-stage',
   'look-crop look-task',
   'carry-sample story-board',
   'gallery-through exchange gallery-page',
@@ -55,7 +55,7 @@ export const shared=[
   'illustrated transfer chapter',
   'cylinder shelf',
   'series style-offer art-brief grounds set-print',
-  'refraction picture-motion'
+  'refraction picture-motion scene'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));

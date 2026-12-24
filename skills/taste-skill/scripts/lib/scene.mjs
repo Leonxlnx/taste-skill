@@ -478,7 +478,7 @@ const rules={
 };
 
 const samples=['Current','Pitch','Stereo','Arc','Radiant','Loop','Stream','Interval'];
-function print(i,wide){
+function printSample(i,wide){
   const [ink,paper]=['13b.ff7','f53.411','fef.50c','111.cfb',
     'd12.fed','ffe.02a','032.fce','cbf.111'][i].split('.');
   let bands='';
@@ -504,7 +504,7 @@ function gallery(mode,pool,stills){
   const markup=sample=>'<div data-taste-scene="'+mode+'">\n'+Array.from({length:sample?count:slots},(_,i)=>{
     const label=sample?(stills?'Picture '+(i+1):samples[i]):'';
     const alt=sample&&!stills?label+' study':label;
-    const src=sample?stills?.[i]??print(i,mode==='cut'):'art-'+(i+1)+'.jpg';
+    const src=sample?stills?.[i]??printSample(i,mode==='cut'):'art-'+(i+1)+'.jpg';
     return '  <figure><img alt="'+alt+'" src="'+src+'">'+
       (mode==='fold'?'':'<figcaption>'+(label||'<!-- Work name -->')+'</figcaption>')+'</figure>\n';
   }).join('')+'</div>\n';
@@ -518,8 +518,8 @@ export function sceneFiles(mode,pool,stills,seed){
   if(mode==='pairing')return pairing(pool,stills,seed);
   if(mode==='arch'||mode==='curtain')return ending(mode,pool,stills,seed);
   const camera=['expand','panes','loupe','halftone'].includes(mode);
-  const {css,markup,script,hint}=mode==='halftone'?press(stills?.[0]??print(2,true),seed):
-    camera?still(mode,stills?.[0]??print(2,true)):mode==='ripple'?ripple(stills?.[0]??print(3,true),!!stills):gallery(mode,pool,stills);
+  const {css,markup,script,hint}=mode==='halftone'?press(stills?.[0]??printSample(2,true),seed):
+    camera?still(mode,stills?.[0]??printSample(2,true)):mode==='ripple'?ripple(stills?.[0]??printSample(3,true),!!stills):gallery(mode,pool,stills);
   const page=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${mode} study</title>

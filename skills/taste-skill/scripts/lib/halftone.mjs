@@ -110,7 +110,7 @@ function halftone(){
   }
 }
 
-const css=`[data-taste-scene="halftone"] {
+const halftoneCSS=`[data-taste-scene="halftone"] {
   --tp-ready: 1;
   --tp-paper: var(--ts-paper,#fff7df);
   --tp-print: var(--ts-ink,#102328);
@@ -200,5 +200,5 @@ export function press(src,seed=0){
     '  <img alt="'+(sample?'Print study':'')+'" src="'+(sample?src:'art-1.jpg')+'">\n</div>\n';
   const script=lf("'use strict';\n("+halftone+")();\n");
   const hint='Scroll to roll back the print. Set --ts-ink, --ts-paper and --ts-crop on the wrapper. Toggle data-left to reverse.';
-  return {css:lf(css),script,markup,hint};
+  return {css:lf(halftoneCSS),script,markup,hint};
 }

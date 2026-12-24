@@ -2,7 +2,7 @@
 // normal flow and carries the alternative text. Paint layers are inert.
 import './help.mjs';
 
-function mount(host,arrange){
+const mountDetail = function mount(host,arrange){
   if(host.hasAttribute('data-ts-mounted')||!window.ResizeObserver||
     !getComputedStyle(host).getPropertyValue('--ts-still'))return;
   const box=host.querySelector(':scope > .ts-window');
@@ -81,7 +81,7 @@ function mount(host,arrange){
     }
   }
   observer.observe(box);attach();
-}
+};
 
 // The leading edge moves first. The same point stays visible from the
 // narrow crop through to the wide shot. Reading the scroll position makes
@@ -195,7 +195,7 @@ function loupe({box,on,media,make,layer,clamp,x,y}){
   },reset,remove(){button.remove();ring.remove();}};
 }
 
-const base=`
+const detailBase=`
 figure[data-taste-scene] { --ts-still: 1; margin: 0; min-width: 0; }
 [data-taste-scene] > .ts-window {
   position: relative; overflow: clip; isolation: isolate;
@@ -210,7 +210,7 @@ figure[data-taste-scene] { --ts-still: 1; margin: 0; min-width: 0; }
 }
 [data-taste-scene] > .ts-window [hidden] { display: none; }
 `;
-const rules={
+const detailRules={
   expand:'',
   panes:`
 [data-taste-scene=panes] .ts-pieces > :is(img:not(.ts-paint),picture) { opacity: 0; }
@@ -244,12 +244,12 @@ const rules={
 
 export function still(mode,src){
   const fx={expand,panes,loupe}[mode];
-  const script="(()=>{\n'use strict';\n"+mount+'\n'+fx+
+  const script="(()=>{\n'use strict';\n" + mountDetail + '\n'+fx+
     '\nfor(const el of document.querySelectorAll(\'figure[data-taste-scene="'+mode+'"]\'))mount(el,'+mode+');\n})();\n';
   const markup=sample=>'<figure data-taste-scene="'+mode+'" data-focus="50 50"'+
     (mode==='loupe'?' data-label="Magnify"':'')+'>\n  <div class="ts-window">\n    <img alt="'+
     (sample?'Study':'')+'" src="'+(sample?src:'art-1.jpg')+'">\n  </div>\n</figure>\n';
   const hint=mode==='loupe'?'Tap the image or use the arrow keys to inspect a detail.':
     'Scroll down and back up. Set data-focus to the subject’s horizontal and vertical percentages.';
-  return {css:base+rules[mode],markup,script:script.replace(/\r\n?/g,'\n'),hint};
+  return {css:detailBase+detailRules[mode],markup,script:script.replace(/\r\n?/g,'\n'),hint};
 }
