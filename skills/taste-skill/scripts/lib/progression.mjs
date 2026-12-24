@@ -22,6 +22,10 @@ export const cuts={
   // Show the changed record first, follow its source back to the trial,
   // or start with a constraint and test the same case against it.
   exchange:'132546 132645 213645 213546 621345 613254',
+  // A missed check only makes sense next to the expected run.
+  // Read two spans on one clock before diagnosing a wait.
+  heartbeat:'341256 351246 123546 125436 412536 453126',
+  latency:'125346 124536 351246 341256 431256 451236',
   lookup:'124356 341256 451326',
   Decision:'123645 126345 312645 361245 631245',
   Result:'123645 126345 213645 216345 612435',

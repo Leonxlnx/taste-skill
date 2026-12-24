@@ -46,6 +46,8 @@ const prompts=[
  ['site','photo','Guided photography trips, two tours, choose a departure and save a packing list.','Day out','Terrain'],
  ['site','photo','Six archival recordings of whales. Library of sounds, listen, compare and pick a track.','Observation','Context'],
  ['product','type','First variable font from independent type foundry, test, choose a style and buy a licence for desktop or web.','Use','Source'],
+ ['software','ui','Cron job monitoring with alerts for missing runs, failures and unusual duration.','Window','Silence'],
+ ['software','ui','An open source request tracer for parallel calls with overlapping spans.','Request','Overlap'],
  ['software','ui','Analysis and budget planning with optional payment frequencies, change a filter.'],
  ['portfolio','work','Architecture and graphic design portfolio. Describe a museum project, show photos and get in touch with the studio.']
 ];
