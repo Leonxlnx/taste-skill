@@ -15,7 +15,7 @@ export const HOSTS = {
   'upload.wikimedia.org': 'photos.mjs fetch: a Commons photograph the build chose',
   'picsum.photos': "photos.mjs fetch: a photograph of the skill's library (Unsplash photographs served by Lorem Picsum)",
   'fastly.picsum.photos': 'the same: where picsum.photos redirects',
-  'cdn.jsdelivr.net': 'icons.mjs fetch and scan: brand and file icons from npm and GitHub packages at pinned versions',
+  'cdn.jsdelivr.net': 'Pinned icons and brand marks. face.mjs gets one pinned Fontsource family and its licence.',
   'overpass-api.de': 'assets/components/fx-map/bake.mjs: the streets around one place, from OpenStreetMap (a build step for a map)',
   'overpass.kumi.systems': 'the same, the other Overpass server bake.mjs can be pointed at (--endpoint)',
   'fonts.googleapis.com': 'type.mjs wordmark and features: the Google Fonts stylesheet of one face (family, weight, axes)',

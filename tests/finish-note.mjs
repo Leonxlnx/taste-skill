@@ -1,6 +1,7 @@
 // Public guidance needs to fit the task and survive a replay.
 import assert from 'node:assert/strict';
 import { style, printStyles } from '../skills/taste-skill/scripts/style.mjs';
+import { faces } from '../skills/taste-skill/scripts/face.mjs';
 import { detailDraw } from '../skills/taste-skill/scripts/lib/finish-note.mjs';
 import { colorCSS } from '../skills/taste-skill/scripts/lib/paint-css.mjs';
 import { direct, intent } from '../skills/taste-skill/scripts/direct.mjs';
@@ -141,9 +142,25 @@ for(const brief of ['Variable type foundry','Display type family','A variable fo
   assert.match(pick.example,/station names|dance|species|poetry|film|museum/);
   assert(printStyles({picks:[pick]}).includes(pick.example));
   const {id,position,seed}=pick;
-  assert.equal(style('product',brief,{...options,seed,from:id,at:position}).picks[0].example,pick.example);
+  assert(faces.some(([name])=>name===pick.face));
+  assert(printStyles({picks:[pick]}).includes('face.mjs '+pick.face));
+  const other=style('product',brief,{...options,seed,from:id,at:position}).picks[0];
+  assert.equal(other.example,pick.example);
+  assert.equal(other.face,pick.face);
 }
 assert.equal(style('dashboard','Assign shifts',{from:'auto',story:true,seed:1}).picks[0].example,undefined);
 assert.equal(style('site','A book fair',{from:'auto',seed:1}).picks[0].example,undefined);
 assert.throws(()=>style('product','One subject',{from:'auto',media:'type',single:true,pool:8}),/Drop --pool/);
 console.log('ok - examples fit the subject, replay and stay off desks');
+
+const facesSeen=new Set();
+for(let seed=0;seed<128;seed++){
+  const flags={seed,story:true,media:'type',from:'auto'};
+  const pick=style('portfolio','A variable type foundry',flags).picks[0];
+  assert(faces.some(([id])=>id===pick.face));
+  facesSeen.add(pick.face);
+  for(const [kind,subject] of [['site','Open book exhibition'],['dashboard','Schedule a class'],['product','Kitchen equipment']])
+    assert(!style(kind,subject,{seed,story:true,from:'auto'}).picks[0].face);
+}
+assert(facesSeen.size>=8);
+console.log('ok -',facesSeen.size,'specimen faces with fixed source IDs');

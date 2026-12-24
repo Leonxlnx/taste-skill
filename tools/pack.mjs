@@ -63,7 +63,7 @@ for (const family of [
 for (const file of [
   'library/directions.json', 'library/styles.json',
   'scripts/glyph.mjs', 'assets/glyphs/heroicons.json', 'assets/glyphs/LICENSE.txt', 'scripts/mount.mjs', 'scripts/skyline.mjs',
-  'scripts/material.mjs', 'scripts/lib/net.mjs', 'assets/glyphs/brands.json', 'assets/photos/sets.json',
+  'scripts/face.mjs', 'scripts/material.mjs', 'scripts/lib/net.mjs', 'assets/glyphs/brands.json', 'assets/photos/sets.json',
   'scripts/direct.mjs', 'scripts/look.mjs', 'scripts/style.mjs', 'scripts/lib/series.mjs', 'scripts/lib/stage.mjs',
   'subskills/character/drawing.md', 'scripts/mascot.mjs',
   ...['source', 'rig', 'svg', 'player', 'stage', 'studio', 'rive', 'routes',

@@ -124,7 +124,7 @@ Only on an explicit command; never from the Stop hook.
 | `upload.wikimedia.org` | `photos.mjs fetch` gets a selected photograph. An online `material.mjs` selection gets up to 12 JPEG previews or eight chosen JPEGs. |
 | `picsum.photos` | `photos.mjs fetch`: a photograph of the skill's library (Unsplash photographs served by Lorem Picsum) |
 | `fastly.picsum.photos` | the same, where `picsum.photos` redirects |
-| `cdn.jsdelivr.net` | `icons.mjs fetch`, `scan` and `check` use pinned packages. `material.mjs marks` gets up to eight SVGs from the pinned SVG Logos collection and checks each file against a bundled SHA-256 digest before writing. |
+| `cdn.jsdelivr.net` | `icons.mjs fetch`, `scan` and `check` use pinned packages. `material.mjs marks` gets up to eight SVGs from the pinned SVG Logos collection and checks each file against a bundled SHA-256 digest before writing. An exact `face.mjs` ID gets one pinned Fontsource Latin WOFF2 and its licence. A size check and a SHA-256 check over both files run before writing. Listing IDs stays offline. |
 | `overpass-api.de` | `assets/components/fx-map/bake.mjs`: the streets around one place from OpenStreetMap, for a map (the coordinates are sent) |
 | `overpass.kumi.systems` | the same, the other Overpass server `bake.mjs --endpoint` may name |
 | `fonts.googleapis.com` | `type.mjs wordmark`, `features`: the Google Fonts stylesheet of one face (the family name, weight and axes are sent) |

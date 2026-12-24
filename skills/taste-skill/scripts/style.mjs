@@ -530,6 +530,13 @@ export function style(kind, facts, options = {}) {
         item.detail = finish.detail;
         const prompt=exampleFor(item.detail);
         if(prompt)item.example=prompt;
+        if(prompt&&item.detail.id.startsWith('print-')&&
+           /(?:typeface|type (?:foundr|famil)|variable font|schrift(?:art|familie|gießerei))/iu.test(facts)) {
+          const fits=['archivo encode-sans','anybody geologica','noto-serif-display roboto-serif',
+            'bodoni-moda playfair','geologica recursive','archivo roboto-serif'];
+          const set=fits[+item.detail.id.slice(6)-1];
+          if(set)item.face=set.split(' ')[key(task.seed,'specimen')%2];
+        }
       }
       if (plan.timed) timeHints(item,plan.timed,media);
       if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
@@ -560,6 +567,7 @@ export function printStyles(result) {
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
     p.example,
+    p.face && 'Only for an open type demo without a supplied face, try node face.mjs '+p.face+' online. Test proof.html. Keep the real name and OFL.txt.',
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),

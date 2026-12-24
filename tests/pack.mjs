@@ -8,6 +8,7 @@ import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
 import { smallerText } from '../tools/pack-text.mjs';
 import { originals, chargeUnits } from './pack-groups.mjs';
 import { checkMaterial } from './material.mjs';
+import { checkFaces } from './face.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -86,6 +87,7 @@ try {
     ['scripts/lib/optics.mjs', 2150],
     ['scripts/lib/lens-sheet.mjs', 1430],
     ['scripts/material.mjs', 5200],
+    ['scripts/face.mjs', 3700],
     ['scripts/lib/net.mjs', 2200],
     ['assets/glyphs/brands.json', 3650],
     ['assets/photos/sets.json', 1500],
@@ -550,6 +552,7 @@ try {
   assert.match(run(fn('material')),/\bcurl\b/);
   assert.match(run(fn('material'),'--help'),/\bsheet\.jpg\b/);
   await checkMaterial(skill,root);
+  await checkFaces(skill,root);
   {
     // Reconstruct the exact selected SVG files in group order from
     // heroicons@2.2.0, package/24/outline/. No network or npm install.
