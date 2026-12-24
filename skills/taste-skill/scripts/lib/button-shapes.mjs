@@ -78,6 +78,8 @@ export function buttonKit(surfaces=inkPress,actions=actionPress){
     if(typeof name!=='string'||!Object.hasOwn(treatments,name))throw Error('Unknown button style.');
     if(typeof root!=='string'||!/^\.ts-button(?:-[a-z][a-z0-9-]{0,30})?$/.test(root)&&!/^\.ts-[a-z-]+ > \.actions? > \.ts-button$/.test(root))throw Error('Check the button selector.');
     if([surface,letter].some(s=>s!==undefined&&(typeof s!=='string'||!/^#[a-f0-9]{6}$/i.test(s))))throw Error('Use six-digit hex.');
+    // Keep the action usable verbatim after the site leaves the starter grid.
+    if(!dense&&root.includes(' > '))root=':is('+root+',.ts-main-'+name+')';
     const t=treatments[name];
     const scale=dense?'1rem':'clamp(1rem, 1.2vw, 1.25rem)';
     const surfaceColor=surface||'var(--button-color, var(--mark, var(--ink, #18191c)))';

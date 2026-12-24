@@ -76,7 +76,7 @@ Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Kee
 
 Group links by task. Hide the logo. Still one brand?
 
-Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Use the drawn `.ts-button` shape and motion. Skip routine arrows. Try `menu.css` with deferred `menu.js`. Show focus.
+Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Keep the `.ts-button` shape and motion. Outside its grid use the supplied `.ts-main-*` class. Skip routine arrows. Try `menu.css` with deferred `menu.js`. Show focus.
 
 Project icons or Heroicons via `glyph.mjs`. Keep the notice. Name controls. Label unfamiliar actions.
 

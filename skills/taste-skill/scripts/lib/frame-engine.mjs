@@ -64,7 +64,7 @@ export function frame(id, position, type, button, layout, size) {
   // both drawings optional, with a single set of controls outside them.
   const tall=design.tall;
   const span = needsSpan(button);
-  const hint = button && used.has('A') ? ' Use .ts-button on the main link or button.'+(span?' Wrap the label in one span.':'') : '';
+  const hint = button && used.has('A') ? (desk?' Use .ts-button on the main link or button.':' Use .ts-button here or .ts-main-'+button+' elsewhere. Keep the shape and label alone.')+(span?' Wrap the label in one span.':'') : '';
   const content = (k) => {
     const [cls,slot,note]=parts[k];
     const tag=id==='sampler'&&k==='W'?'taste-fan':slot;
