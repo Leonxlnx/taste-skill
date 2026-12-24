@@ -140,9 +140,18 @@ if (!process.argv.includes('--no-browser')) {
       key('Escape');
       const returned=tiles.every(e=>!e.inert)&&root.dataset.exhibitSide==='index'&&flip.hidden&&
         !root.hasAttribute('data-exhibit-moving');
-      return {end,inside,back,wrapped,returned};
+      // Simulate engines that do not focus buttons on pointer activation.
+      const click=el=>{
+        document.activeElement.blur();
+        el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}));
+        return document.activeElement===el;
+      };
+      const entry=click(tiles[2]),reverse=click(flip);
+      key('Escape');
+      const exit=root.dataset.exhibitSide==='index'&&document.activeElement===tiles[2];
+      return {end,inside,back,wrapped,returned,entry,reverse,exit};
     });
-    assert.deepEqual(result,{end:true,inside:true,back:true,wrapped:true,returned:true});
+    assert.deepEqual(result,{end:true,inside:true,back:true,wrapped:true,returned:true,entry:true,reverse:true,exit:true});
     const late=await tab.evaluate(async()=>{
       const root=document.createElement('section'),view=document.createElement('div');
       root.append(view);

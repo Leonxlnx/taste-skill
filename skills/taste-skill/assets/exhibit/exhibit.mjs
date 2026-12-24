@@ -441,7 +441,12 @@ export function exhibit(root,options={}) {
   };
   for (const el of controls) {
     const job=el.dataset.exhibitDo;
-    if (Object.hasOwn(actions,job)) listen(el,'click',actions[job]);
+    if (Object.hasOwn(actions,job)) listen(el,'click',event=>{
+      // WebKit can leave pointer focus on the document. Escape belongs
+      // to this gallery only while focus is inside it.
+      if (event.detail) el.focus({preventScroll:true});
+      actions[job]();
+    });
   }
   // With the full index in view, move to the nearest work in the
   // indicated direction, including across the opening in a ring.
@@ -465,6 +470,7 @@ export function exhibit(root,options={}) {
       if (event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0) return;
       event.preventDefault();
       if (event.detail&&win.performance.now()<swallow) return;
+      if (event.detail) tile.focus({preventScroll:true});
       activate(k);
     });
     listen(tile,'keydown',event=>{
