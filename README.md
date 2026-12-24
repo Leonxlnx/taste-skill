@@ -515,6 +515,8 @@ The full Git install also includes [tools for moving between sections](skills/ta
 
 **Animate a word in your own font.** Run `node "<skill>/scripts/contour.mjs"` in the full install. The [lettering editor](skills/taste-skill/assets/contours/README.md) traces a short word, including the spaces inside the letters. Save a transparent SVG or PNG, or export the outlines once and drive them with scroll progress or a recording.
 
+**Open a picture into a grid.** Run `node "<skill>/scripts/panels.mjs" wide,tall,square,short` in the full install. In the [panel editor](skills/taste-skill/assets/panels/README.md), pick a local photo, choose the cuts and frame each detail. The neighbouring panels give it room when selected. Save a working HTML example and a typed React component. For an ordinary responsive grid use `bento.mjs`.
+
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
 ```bash

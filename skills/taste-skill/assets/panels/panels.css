@@ -1,0 +1,60 @@
+/* Put the decoration on an inner layer. Labels and controls stay live. */
+[data-panels]{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap:var(--ts-grid-gap,12px);
+  position:relative;
+  isolation:isolate;
+  padding:0;
+}
+[data-panels]>[data-pane]{
+  position:relative;
+  min-width:0;
+  min-height:10rem;
+  overflow:hidden;
+  isolation:isolate;
+  box-sizing:border-box;
+}
+[data-panels]>[data-pane]>[data-field]{
+  position:absolute;
+  inset:0 auto auto 0;
+  width:100%;
+  height:100%;
+  background:var(--ts-picture,transparent) center/cover no-repeat;
+  pointer-events:none;
+  object-fit:cover;
+  transform-origin:0 0;
+  z-index:-1;
+}
+@media screen{
+  [data-panels][data-ts-panes]{
+    display:block;
+    height:var(--ts-sheet-height,auto);
+  }
+  [data-panels][data-ts-panes]>[data-pane]{
+    position:absolute;
+    left:var(--ts-left);
+    top:var(--ts-top);
+    width:var(--ts-width);
+    height:var(--ts-height);
+    min-height:0;
+    margin:0;
+    border:0;
+    border-radius:calc(var(--ts-radius,0px) * var(--ts-corner));
+  }
+  [data-panels][data-ts-panes]>[data-pane]>[data-field]{
+    width:var(--ts-sheet-width);
+    height:var(--ts-field-height);
+    transform:var(--ts-crop);
+    max-width:none;
+    max-height:none;
+  }
+  [data-panels] [data-panel-toggle]:focus-visible{
+    outline:3px solid currentColor;
+    outline-offset:-4px;
+  }
+  @media(forced-colors:active){
+    [data-panels]>[data-pane]{outline:1px solid CanvasText;outline-offset:-1px}
+    [data-panels] [data-panel-toggle]:focus-visible{outline-color:Highlight}
+  }
+}
