@@ -43,6 +43,33 @@ for(let seed=0;seed<48;seed++){
   const concert=plan('site','horizon',{seed,media:'work',views:1,summary:'Music festival timetable with two stages'});
   assert(!['panorama','selection','postcard'].includes(concert.ending));
 }
+// A physical show with archival material still needs a visit plan.
+// Online-only viewers and a virtual collection have no entrance to find.
+const shows=[
+  'Touring exhibition of archival photographs. Opening times and admission. Save a visit.',
+  'A museum exhibition of archival prints. Read a mission and save a visit plan.',
+  'Exhibition with works from our archive. Opening hours for visitors.',
+  'Fotoausstellung im Museum. Bilder aus dem Archiv. Plane einen Besuch.',
+  'Galerie mit einer Ausstellung der Archivbilder. Öffnungszeiten und Eintritt.'
+];
+for(const summary of shows){
+  const ends=new Set();
+  for(let seed=0;seed<64;seed++){
+    const b=plan('site','horizon',{summary,seed,media:'photo',views:8});
+    assert.equal(b.steps.at(-1).label,'Visit',summary);
+    assert(b.steps.some(s=>s.label==='Day'),summary);
+    ends.add(b.ending);
+  }
+  for(const name of ['return','visit','date'])assert(ends.has(name),summary+' needs '+name);
+  assert(ends.size>=5);
+}
+for(const summary of ['A virtual museum exhibition with archival photographs and a visitor guide.',
+  'Online exhibition of archival prints. Visit any time.',
+  'An archive of exhibition photographs from a museum. Browse by year.',
+  'Fotoarchiv einer Galerie. Virtuelle Ausstellung. Besuch online.']){
+  const b=plan('site','horizon',{summary,seed:4,media:'photo',views:8});
+  assert(!b.steps.some(s=>s.label==='Day'),summary);
+}
 const base=choices.get('directory');
 for(const ending of ['constructor','__proto__','</style><script>1</script>']){
   assert.deepEqual(pageFinish({...base,ending}),pageFinish(base));

@@ -9,6 +9,7 @@ export function selectEnding(book,{summary,media,drawn}={}){
   const has=(...labels)=>steps.some(p=>labels.includes(p.label));
   const event=has('Timetable','Tickets','Lessons','Programme','Attend');
   const visit=kind==='place'||has('Departure','Visit')||event;
+  const outing=visit&&has('Day')&&has('Work','Collection','Activity','Stalls');
   const purchase=kind==='product'||has('Copies','Pack');
   const studio=kind==='portfolio';
   const listening=has('Playback','Listen');
@@ -21,7 +22,7 @@ export function selectEnding(book,{summary,media,drawn}={}){
     if(views>=3&&(studio||purchase||has('Collection','Selection')||event))local.push('selection');
   }
   if(media==='model'||(purchase&&(picture||has('Pack','Copies','Object'))))local.push('object');
-  if(event||has('Departure','Time'))local.push('date');
+  if(event||outing||has('Departure','Time'))local.push('date');
   if(visit)local.push('visit');
   if(studio||has('Contact','Enquiry','Commission','Service'))local.push('address');
   else if(has('Arrival'))common.push('address');
@@ -35,6 +36,7 @@ export function selectEnding(book,{summary,media,drawn}={}){
   // index. Draw without replacement within a sheet. The effective seed
   // still reproduces the first result on its own.
   const pool=book.seam?['directory',...local.concat(common).filter(k=>['date','address','next'].includes(k))]:[...local,...common,...local];
+  if(outing&&!book.seam)pool.push('date','visit','return');
   const fresh=pool.filter(key=>!drawn?.has('end/'+key));
   const options=fresh.length?fresh:pool;
   const pick=book.motif==='art/lineup/5'&&!drawn?.has('end/imprint')?'imprint':

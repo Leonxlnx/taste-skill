@@ -88,17 +88,19 @@ export function publicStory(kind,s,seed,drawn){
     ]);
   }
   if(has(/ (?:hotels?|inn|lodge|guest ?house\w*|hostels?|unterkunft|hotel\w*|gästehaus|pension) /))return;
-  if(has(/ (?:virtual|online only|digital exhibition|archives?|online exhibition|digital\w* ausstellung|virtuell\w*|archiv\w*) /))return;
-  const exhibits=has(/ (?:exhibitions?|exhibits?|museums?|galleries|gallery|ausstellung\w*|galerie\w*|museen) /);
+  if(has(/ (?:virtual|online only|(?:digital|online) exhibition|digital\w* ausstellung|virtuell\w*) /))return;
+  const visit=has(/ (?:visits?|admission|opening (?:hours|times)|öffnungs\w*|besuch|eintritt\w*) /);
+  if(!visit&&has(/ (?:archives?|archiv\w*) /))return;
+  const exhibits=has(/ (?:exhibitions?|exhibits?|museums?|galleries|gallery|\w*ausstellung\w*|galerie\w*|museen) /);
   const market=has(/ (?:(?:street |farmers? |food |indoor |covered )markets?|market halls?|food halls?|independent kitchens|market stalls?|markthalle\w*|wochenmärkte|marktstände) /);
   if(market&&has(/ (?:finance|financial|stock|real estate|trading|analytics|research) /))return;
-  const timed=has(/ (?:dates?|hours|times?|season\w*|weekends?|monthly|weather|slots?|tickets?|admission|öffnungs\w*|zeiten|tage|wochenende\w*|jahreszeit\w*|eintritt\w*) /);
+  const timed=visit||has(/ (?:dates?|hours|times?|season\w*|weekends?|monthly|weather|slots?|tickets?|zeiten|tage|wochenende\w*|jahreszeit\w*) /);
   if((!market&&!local)||!(exhibits||market||timed&&has(/ (?:baths?|swimming|pools?|gardens?|nursery|telescope\w*|parks?|observator\w*|stargazing|schwimmb(?:ad|äder)\w*|schwimmen|bäder|gärten|garten\w*|sternwarte\w*) /)))return;
   return choose('onsite',[
     'Plan a day around one reason to visit.',
     ['1234567','3124567','4512367'],'12 45',
     'open|Place|Show what is here, where and when.',
-    exhibits?'wide|Work|Give one object the floor. Keep the credit and room together.':
+    exhibits?'wide|Work|Show one work at scale with its credit.':
       market?'wide|Counter|See what one person makes or sells. Locate their stall.':
       'wide|Activity|Let a visitor picture doing one specific thing here.',
     exhibits?'detail|Observation|Get close to a feature of that work. Show its scale.':
@@ -106,14 +108,14 @@ export function publicStory(kind,s,seed,drawn){
       'detail|Condition|Show when the activity is possible. Use real conditions or a dated example.',
     timed?'work|Day|Choose a day or time. Show what is open then, including exceptions.':
       'rows|Hours|Put opening days and exceptions by the relevant entrance or room.',
-    'spread|Orientation|Match a landmark on plan and view. Keep text directions.',
-    'detail|Arrival|Follow one way in. Put access details where they matter.',
+    'spread|Orientation|Match a view to its place.',
+    'detail|Arrival|Give directions and known access details.',
     exhibits?'shelf|Collection|Locate other works. Mark what is on view.':
       market?'shelf|Stalls|Keep offerings, location and hours together.':
       'shelf|Choice|Compare another spot or time. Show restrictions.',
     has(/ (?:weather|rain|wetter\w*) /)?'rows|Conditions|Use the actual weather policy. Show what can change.':
       market?'rows|Route|Tour the chosen stalls during open hours.':
       'rows|Terms|Keep entry, duration, prices and exceptions together.',
-    'finish|Visit|Take destination, time and route along.'
+    'finish|Visit|Keep the date, place and any fee.'
   ]);
 }
