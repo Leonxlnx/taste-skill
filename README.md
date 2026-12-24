@@ -292,6 +292,8 @@ If a short project name is part of the art direction, try `--layout through`. As
 
 Open `.taste-skill/gallery/index.html`. Each run makes a new folder. The standalone page and `gallery.html` share `gallery.js`, `gallery.css`, `font.css` and the numbered WebP files. Keep `OFL.txt` with the fonts. Keep the output private until the photos and text are cleared for publication. The list also works with scripts disabled.
 
+**Pass behind part of a photograph.** Mark a foreground subject in the [layers editor](skills/taste-skill/assets/layers/README.md) or give it rough points. It follows nearby edges and exports a responsive CSS mask. Move an illustration or lettering behind the subject while the page uses a single photo. Compare phone and desktop crops offline.
+
 **Reveal a room through its windows.** The [aperture editor](skills/taste-skill/scripts/aperture.mjs) can pick out a strong silhouette or bright panes in one photograph. Use a still you trust with a clear difference between the subject and its surroundings.
 
 ```sh
