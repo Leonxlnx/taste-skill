@@ -18,6 +18,10 @@ export function workshop(pick,options) {
   const page=media==='photo'||media==='work';
 
   if (page) {
+    if(count>=3&&count<=8&&matches('album diptych negatives horizon')){
+      return local('spread.mjs --mode '+(name==='negatives'?'strip':'spread')+' --seed '+pick.seed,
+        'Mark what must stay visible in each photo. Open a full view without losing the selection.');
+    }
     if (count>=3&&matches('archive album table wall screening negatives')) {
       const layout=name==='table'||name==='album'?'table':name==='archive'||name==='wall'?'wall':'ring';
       return local('exhibit.mjs --layout '+layout+' --seed '+pick.seed,

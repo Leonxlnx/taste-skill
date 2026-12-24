@@ -1,0 +1,24 @@
+/* Frame height belongs to the page. It must stay stable on activation. */
+[data-spread-frame]{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(32%,14rem),1fr));gap:.5rem;min-height:12rem;height:clamp(22rem,63svh,60rem);border:0;padding:0}
+[data-spread-item]{display:block;position:relative;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;color:inherit;background:transparent;cursor:pointer}
+[data-spread-item] img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+[data-spread-ready] [data-spread-item]{position:absolute;left:var(--spread-x);top:var(--spread-y);width:var(--spread-w);height:var(--spread-h)}
+[data-spread-ready] [data-spread-item] img{object-fit:var(--spread-fit);object-position:var(--spread-focal)}
+[data-spread-item]:focus-visible{outline:3px solid currentColor;outline-offset:1px;z-index:1}
+[data-spread-item]:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px #151515}
+[data-spread-controls]{display:none}
+[data-spread-ready] [data-spread-controls]{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+[data-spread-controls] button{font:inherit;color:inherit;background:none;padding:.55em .9em;min-height:44px;min-width:44px;border:1px solid currentColor;cursor:pointer;border-radius:1.75em}
+[data-spread-controls] [aria-pressed=true]{color:var(--spread-bg,#fff);background:var(--spread-ink,#151515);border-color:var(--spread-ink,#151515)}
+[data-spread-status]{margin-inline-end:auto}
+[data-spread-status]{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){
+  [data-spread-ready] [data-spread-controls]:has(>[data-spread-step]):has(>[data-spread-mode]){
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem
+  }
+  [data-spread-controls]>[data-spread-step]{grid-column:span 3}
+  [data-spread-controls]>[data-spread-mode]{grid-column:span 2}
+  [data-spread-controls]>[data-spread-status]{grid-area:1/1/2/-1}
+  [data-spread-controls] button{min-width:0;padding-inline:.35em;overflow-wrap:anywhere}
+}
+@media print{[data-spread-ready] [data-spread-controls]{display:none!important}}

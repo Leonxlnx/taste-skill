@@ -84,11 +84,14 @@ function label(value,n=120) {
   return value.trim();
 }
 
-export function collection(file,options={}) {
-  const config=settings(options), root=realpathSync(dirname(resolve(file)));
+// Both the exhibition and the flat album accept the same confined inputs.
+export function readWorks(file,{album=false}={}) {
+  const root=realpathSync(dirname(resolve(file)));
   const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(local(file,65536)));
   if (!Array.isArray(input?.works)||input.works.length<3||input.works.length>24)
     throw Error('Provide three to 24 works.');
+  if(album&&(input.works.length>8||input.works.some(w=>w?.second!=null)))
+    throw Error('Use three to eight photographs with one view each.');
   const title=label(input.title,80), pictures={};
   let used=0;
   function one(entry,id) {
@@ -113,8 +116,15 @@ export function collection(file,options={}) {
     return {name,alt,src};
   }
   const works=input.works.map((w,i)=>({
-    ...one(w,i+1),...(w.second!=null&&{second:one(w.second,(i+1)+'-back')})
+    ...one(w,i+1),...(album&&w.keep!=null&&{keep:w.keep}),
+    ...(w.second!=null&&{second:one(w.second,(i+1)+'-back')})
   }));
+  return {title,works,pictures};
+}
+
+export function collection(file,options={}) {
+  const config=settings(options);
+  const {title,works,pictures}=readWorks(file);
   return {...starter(sources(),{title,works},config),...pictures};
 }
 if (import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url)) {

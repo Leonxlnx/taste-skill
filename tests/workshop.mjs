@@ -37,12 +37,21 @@ for(const [set,name] of editions)for(const letter of set.replace(/\d/g,'')){
     const path=(help.includes('scripts/')?'scripts/':'assets/continuity/')+file[0];
     assert(existsSync(new URL('../skills/taste-skill/'+path,import.meta.url)),path);
     actions.add(path);
-    if(/layers|decal|peek|panels|exhibit|handoff/.test(path))assert('pw'.includes(letter));
+    if(/layers|decal|peek|panels|exhibit|handoff|spread/.test(path))assert('pw'.includes(letter));
     if(/paper|solid|contour/.test(path))assert('tw'.includes(letter));
     if(/exhibit/.test(path)){
       for(const size of [1,2])assert(!workshop(pick,{...opts,views:size})?.includes('exhibit'));
     }
     if(letter==='u'||letter==='d')assert(!/mark\.png|photo\.jpg/.test(help));
+  }
+}
+assert(actions.has('scripts/spread.mjs'));
+for(const name of ['album','diptych','negatives','horizon']){
+  const pick={kind:'site',story:{edition:name},detail:{id:'work-1'},seed:7};
+  for(const views of [1,2,3,5,8,9,24]){
+    const hint=workshop(pick,{media:'photo',pace:'showcase',views});
+    assert.equal(!!hint?.includes('scripts/spread.mjs'),views>=3&&views<=8);
+    if(views===5)assert(hint.includes(name==='negatives'?'--mode strip':'--mode spread'));
   }
 }
 assert(actions.size>=12);

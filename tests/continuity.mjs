@@ -1,5 +1,6 @@
 // node tests/continuity.mjs [--no-browser]
 import './reframe.mjs';
+import './spread.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { openTab, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';

@@ -6,6 +6,43 @@ Copy only the modules you need and the matching `.d.mts` declarations for TypeSc
 
 For a set of records grouped two ways, try [one mark per item](../units/README.md). Select a record before regrouping. Its mark follows the same record into the new view.
 
+## Rearrange real photographs
+
+Use this for three to eight photographs that belong together. Pick a detail the viewer should be able to follow. Mark its extent on the original. A room photo might need the whole window, while a lighthouse on the horizon might need a single point. Open the resulting album, change pictures quickly, then look at the same shot in the strip and the full view.
+
+```sh
+node "<skill>/scripts/spread.mjs" --seed 35
+node "<skill>/scripts/spread.mjs" --set works.json --active 1 --gap 9 --mode strip --seed 35
+```
+
+The first command prints the path to a local editor. Choose the photos, mark each area with the mouse or enter percentages, add captions and descriptions, then save the starter. The second builds the starter directly. Open its `index.html`. Use the original files only with permission and include their credits. The files retain their metadata.
+
+Put this JSON beside trusted images for the second command. Indexes start at zero. The optional `keep` box is left, top, right, bottom from 0 to 1 after image orientation. Repeat one point for an anchor. An unmarked shot may be cropped on either side.
+
+```json
+{"title":"Elgol","works":[
+  {"name":"Mooring","src":"pier.jpg","alt":"A white boat beside the stone pier","keep":[0.60,0.31,0.71,0.46]},
+  {"name":"Harbour","src":"harbour.webp","alt":"Fishing boats off the coast"},
+  {"name":"Cloud","src":"ridge.jpg","alt":"The ridge above the bay","keep":[0.37,0.45,0.37,0.45]}
+]}
+```
+
+Use the exported section as a component inside your own page. Its links still open the originals without JavaScript. Keep the surrounding controls, spacing, colour and type in the site's design system. For React use `SpreadView.tsx` with the supplied modules, declarations and CSS. Change the image URLs in `works.json` to match the public folder. Carry the selected item into the next part of the page with `onChange`. The library also works on its own.
+
+```js
+import { spread } from './spread.mjs';
+const gallery = spread(section, {
+  seed: 35, active: 1, mode: 'strip',
+  onchange({ active }) { selectProject(active); }
+});
+gallery.choose({ mode: 'single' });
+// gallery.destroy() on removal
+```
+
+The layout tries different groupings before falling back to showing an entire photograph. `spread` builds a mosaic, `strip` gives the selection room between narrower views and `single` shows it uncropped. An index stays with a photo even if it changes sides. The same seed, frame, selection and pictures give the same result. Very constrained sizes can converge on one safe arrangement. Keep the measured frame free of padding, borders and transforms. The controls need room to wrap. A missing picture keeps the simple links.
+
+For a custom renderer, `compose(width, height, photos, settings)` accepts `{width, height, keep?}` records. It returns a slot per photo in input order with CSS pixel bounds, `fit` and two `position` fractions. Use ordinary image links if it returns `null`. Set `motion: false` on the driver for direct changes even when the browser allows motion.
+
 ## Open a photo in place
 
 Give each photo in the group a unique, stable key such as `<img data-reframe="bay" alt="Boats moored at low tide" ...>`. The two layouts can use different aspect ratios and focal points. Put padding, borders, hover and focus styles on the surrounding buttons. The photos must be loaded, unfiltered, untransformed stills. Use `object-fit: cover` or `contain`, two percentages for `object-position` and an optional uniform pixel radius on a cover crop.
