@@ -131,7 +131,7 @@ function subject(kind,text){
   if(kind==='software')
     return /(?<![\p{L}\d])(?:apis?|endpoints?|webhooks?|sdk|json|requests?|anfragen|schnittstelle\p{L}*)(?![\p{L}\d])/iu.test(text)?'request':'tool';
   if(/(?<![\p{L}\d])(?:caff?[eéè]s?|restaurant\p{L}*|coffees?|roaster\p{L}*|rösterei\p{L}*|bakery|bäckerei|kaffee\p{L}*|speisekarte)(?![\p{L}\d])/iu.test(text))return 'table';
-  if(/(?<![\p{L}\d])(?:books?|edition\p{L}*|typeface\p{L}*|printmaking|letterpress|siebdruck\p{L}*|magazines?|bücher|buch\p{L}*|druck\p{L}*|schrift\p{L}*)(?![\p{L}\d])/iu.test(text))return 'print';
+  if(/(?<![\p{L}\d])(?:books?|edition\p{L}*|typeface\p{L}*|type (?:foundr\p{L}+|famil\p{L}+)|variable fonts?|printmaking|letterpress|siebdruck\p{L}*|magazines?|bücher|buch\p{L}*|druck\p{L}*|schrift\p{L}*)(?![\p{L}\d])/iu.test(text))return 'print';
   return ({product:'object',portfolio:'work',place:'visit'})[kind]||'page';
 }
 

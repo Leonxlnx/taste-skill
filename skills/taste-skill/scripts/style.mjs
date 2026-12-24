@@ -5,7 +5,7 @@
     Add --from auto --start --type.
   product | site | portfolio | place | software (marketing) | dashboard (tool)
   --media photo|work|film|ui|model|data|type    --single one subject
-  --pool 2–100 except dashboards   --all   --json   --count 1–8   --at low-left
+  --pool 2–100 choices, never with --single or on dashboards   --all   --json   --count 1–8   --at low-left
   --invent only for open products, neutral software demos or requested studies
 
   With --from auto or --from id,id,...
@@ -353,6 +353,106 @@ function assemble(task, row, position) {
   };
 }
 
+// Tie the art direction to one thing a visitor could actually try.
+// The existing detail index is replayable and already rotates on return.
+// These are prompts for an unspecified example, never product facts.
+const exampleSubjects={
+  print:[
+    'a night train timetable. Test wide station names at pocket size',
+    'a dance programme. Move the same title from poster to ticket',
+    'a field guide. Fit a long species name beside one close-up',
+    'a poetry reading. Keep a difficult line intact at two sizes',
+    'film titles. Match a single opening credit to the full cast',
+    'a museum catalogue. Take a wall title down to a caption'
+  ],
+  listen:[
+    'two phrases that almost line up. Let the listener close the gap',
+    'a late entrance. Show where the second part joins the first',
+    'a quiet detail inside a dense passage. Let it play alone',
+    'one repeated phrase. Make the last pass sound different',
+    'a strong downbeat. Let its accents set the spacing',
+    'a short rest. Compare the sound on either side'
+  ],
+  review:[
+    'a tight crop and its wider shot. Preserve the subject',
+    'two near-identical frames. Set the changed detail at actual size',
+    'a marked area. Carry its position into the revision',
+    'one undecided selection. Return to it from the shortlist',
+    'a pair that must stay together in the final selection',
+    'a new edit of an approved frame. Keep the earlier choice visible'
+  ],
+  show:[
+    'a short gap between acts. Fit it to the real schedule',
+    'the same work at two different times. Keep the chosen time',
+    'one performer. Trace their work from the programme to a seat',
+    'a first visit. Start with the work and end at the right door',
+    'a late arrival. Show what remains on the programme',
+    'the start of the evening. Bring its key image into the booking'
+  ],
+  request:[
+    'a missing title. Keep its exact location in the result',
+    'a second request that changes just one field',
+    'a batch with one exception. Inspect only that item',
+    'a tiny answer inside a long response. Isolate its source',
+    'one record in two formats. Match their fields',
+    'an input with accented names. Check the returned text'
+  ],
+  table:[
+    'one order as served. Let its proportions guide the menu',
+    'two sizes shown at the same scale',
+    'one item at the counter. Show the inside in a close view',
+    'a real ingredient. Locate it again in the finished order',
+    'the smallest thing on the menu at its actual serving size',
+    'a favourite in its usual setting. Show the whole table'
+  ],
+  work:[
+    'what someone sees from across the room, then within reach',
+    'a finished detail matched to the decision that shaped it',
+    'what stays fixed across two editions or applications',
+    'the part people touch most and how it holds up in use',
+    'one piece seen by its maker and by its audience',
+    'an awkward constraint. Show where the solution sits'
+  ],
+  visit:[
+    'the view from the entrance. Follow a landmark inside',
+    'the same spot in two different lights',
+    'the quietest space and its position in the whole place',
+    'the last stretch of a real visit in reverse',
+    'a detail at eye level. Reveal its surroundings',
+    'the moment of arrival. Pair it with a practical choice'
+  ],
+  object:[
+    'the surface that meets the hand. Show the grip in use',
+    'the smallest moving joint. Reveal the range it allows',
+    'one object at two distances. Keep scale legible',
+    'the reverse side. Use a hidden detail to explain the front',
+    'an edge where two materials meet. Match it to a choice',
+    'a single item in a familiar space. Show exactly how it fits'
+  ],
+  tool:[
+    'a project midway through. Resume it and finish one change',
+    'an awkward input. Carry it through to a clean result',
+    'two versions. Show what the second kept from the first',
+    'one unusually large job. Work on a small part in place',
+    'a changed setting. Follow its effect into the output',
+    'a real result in use. Work back to the action that made it'
+  ],
+  page:[
+    'two close alternatives. Show the smallest decisive difference',
+    'a real object the visitor takes away',
+    'a first attempt. Show what changes after one decision',
+    'a specific moment the visitor can recognise immediately',
+    'one constraint that shapes the result',
+    'a familiar task at an unfamiliar scale'
+  ]
+};
+
+function exampleFor(detail) {
+  const [subject,n]=detail.id.split('-');
+  const prompt=exampleSubjects[subject]?.[n-1];
+  return prompt && 'If the example is open, try '+prompt+'. Use evidence or label a concept.';
+}
+
 export function style(kind, facts, options = {}) {
   const { count = 1, all = false, from, at, single = false, fresh = false, media, invent, type, pool } = options;
   const seed = options.seed === undefined ? random() : options.seed;
@@ -373,7 +473,7 @@ export function style(kind, facts, options = {}) {
   input.letters = lettering(kind, facts, options);
   input.buttons = buttonFit(kind, facts, options.action);
   if (![single, all, fresh].every(x => typeof x === 'boolean')) throw Error('Use --single, --all and --fresh as flags.');
-  if (single && (!media || pool || invent)) throw Error('Use --single for one subject.');
+  if (single && (!media || pool || invent)) throw Error('Use --single with --media for one subject. Drop --pool and --invent.');
   if (!Number.isInteger(count) || count < 1 || count > 8) throw Error('Use a count from 1 to 8.');
   const list = compatible(brief, { media, single:single||from==='auto'&&options.views===1 });
   if (!list.length) throw Error('Check kind and media.');
@@ -426,7 +526,11 @@ export function style(kind, facts, options = {}) {
       const task = subject(kind, plan, input, history, nonce, i ? null : brief, row, picks, page?.choose);
       const item = assemble(task, row, position);
       const finish = input.details?.pick(task.seed);
-      if (finish) item.detail = finish.detail;
+      if (finish) {
+        item.detail = finish.detail;
+        const prompt=exampleFor(item.detail);
+        if(prompt)item.example=prompt;
+      }
       if (plan.timed) timeHints(item,plan.timed,media);
       if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
       // A requested configurable sample is distinct from a price, specification, default or stock fact.
@@ -455,6 +559,7 @@ export function printStyles(result) {
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
+    p.example,
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),

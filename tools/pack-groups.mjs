@@ -54,7 +54,7 @@ export const shared=[
   'sign-ruler sign-source sign-board',
   'illustrated transfer chapter',
   'cylinder shelf',
-  'art-brief grounds set-print',
+  'series style-offer art-brief grounds set-print',
   'refraction picture-motion'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 

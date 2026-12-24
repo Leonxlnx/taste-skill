@@ -18,15 +18,15 @@ Respect the brief, scope, language, brand, stack, behavior and accessibility. Fo
 
 ## Direction
 
-Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers to the footer. Rebuild a useful sequence with original content. Credit sources.
+Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers to the footer. Rebuild a sequence with original content. Credit sources.
 
 Node 22+ in the project. `<skill>` is this folder. Check assets. `node "<skill>/scripts/look.mjs" --assets <folder>`
 
-Check `material.mjs` for photos and marks. No subject yet? Try `material.mjs shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
+For photos and marks use `material.mjs`. No subject? Try `material.mjs shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
 
 Show real work. Never fake places or people in code. Map real routes. Try `mount.mjs` on photos. Label proposals. Generate images only on request.
 
-Run with public facts in English or German. No names or shell syntax.
+Draw before inventing examples or headlines. English or German public facts. No names or shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limits, action>" --from auto --start --type --story
@@ -34,11 +34,11 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limit
 
 Kinds are `site`, `product`, `place`, `portfolio`, `software` (marketing) and `dashboard` (tool). Match `--media photo|work|film|ui|model|data|type` to assets. Use `--single` for one subject. For `photo` or `work` add `--views N` including the hero. Only then add `--scene auto` on sites, products, places and portfolios.
 
-For a rich campaign, interactive story or an Awwwards brief add `--pace showcase`. For restraint use `--pace calm`, for no motion `--pace still`. Both replace scene options. Keep practical pages easy to scan.
+For campaigns, interactive stories or Awwwards briefs add `--pace showcase`. For restraint use `--pace calm`, for no motion `--pace still`. Both replace scene options.
 
-In Chrome or Edge fit the hero with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. Otherwise use `--pool N` and fit by hand.
+Fit real photos in Chrome or Edge with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. `--pool N` only for multiple candidates. Never with `--single`.
 
-Build the first fit. For options try `--count 3 --sheet`. Without Node sketch both sizes. Keep the defining shape or behavior. Drop conflicts.
+Build the first fit. For an open sample let its example shape the art, text and action. Drop conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
 
 ## Build
 

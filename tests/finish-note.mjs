@@ -133,3 +133,17 @@ for(const kind of ['software','dashboard']){
   if(kind==='dashboard')assert.deepEqual(style(kind,input,flags).picks[0].type,base);
 }
 console.log('ok -',seen.size,'local details,',palette.size,'contrast pairs, software title range and replay');
+
+for(const brief of ['Variable type foundry','Display type family','A variable font for posters','Foundry for type families','Typefaces for schools']){
+  const options={seed:14,story:true,media:'type',single:true,from:'auto',pace:'showcase'};
+  const pick=style('product',brief,options).picks[0];
+  assert.match(pick.detail.id,/^print-/);
+  assert.match(pick.example,/station names|dance|species|poetry|film|museum/);
+  assert(printStyles({picks:[pick]}).includes(pick.example));
+  const {id,position,seed}=pick;
+  assert.equal(style('product',brief,{...options,seed,from:id,at:position}).picks[0].example,pick.example);
+}
+assert.equal(style('dashboard','Assign shifts',{from:'auto',story:true,seed:1}).picks[0].example,undefined);
+assert.equal(style('site','A book fair',{from:'auto',seed:1}).picks[0].example,undefined);
+assert.throws(()=>style('product','One subject',{from:'auto',media:'type',single:true,pool:8}),/Drop --pool/);
+console.log('ok - examples fit the subject, replay and stay off desks');
