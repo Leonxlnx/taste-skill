@@ -120,8 +120,12 @@ export async function reflow(call,run,view,photos,index){
       if(spot||overflow){
         const rank=overflow?4:sample.clipped?3:sample.split?2:1;
         if(!first||rank>first.rank)first={issue:sample,spot,wide:overflow,rank};
-        const clip={x:0,y:Math.max(0,(spot?.y||0)-210),width:320,height:540,scale:1};
-        sample.image=await capture(call,photos,index,'reflow',standard,clip);
+        const move=y=>{const old=scrollY;scrollTo({top:y,behavior:'instant'});return old};
+        const old=await run(move,(spot?.y||0)-210);
+        try{
+          await wait(95);
+          sample.image=await capture(call,photos,index,'reflow',standard);
+        }finally{await run(move,old)}
       }
       if(view.task&&!checks.some(c=>c.dock))await reviewDock(run,view,sample,photos,index,call);
     }

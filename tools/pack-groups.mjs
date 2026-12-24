@@ -27,6 +27,7 @@ export const units=[
   ['frame','desk engine'],
   ['story','sequence shift'],
   ['look','report task'],
+  ['look','page motion'],
   ['button','source board']
 ].map(([base,list])=>list.split(' ').map(part=>base+(part==='.'?'':'-'+part)+'.mjs'));
 

@@ -219,6 +219,37 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   const swatches = [], exposed = new Set();
   const layers = media.slice(0, 240).map(el => [el, rect(el)]).filter(([, r]) =>
     r.width > 40 && r.height > 32 && r.bottom > 0 && r.top < height);
+  // A corner cut only counts as a fill if the label lies inside every
+  // edge. Keep unusual masks and partial highlights out of this fast path.
+  function covers(shape, p, nodes) {
+    if (shape === 'none') return true;
+    if (!shape.startsWith('polygon(') || shape.length > 720) return false;
+    const b = rect(p), corners = shape.slice(8, -1).replace(/calc\(100% - ([\d.]+)px\)/g, '~$1px')
+      .split(',').map(pair => pair.trim().split(/\s+/).map((token, i) => {
+        const d = i ? b.height : b.width;
+        if (token[0] === '~') return d - parseFloat(token.slice(1));
+        const n = parseFloat(token);
+        if (token.endsWith('%')) return d * n / 100;
+        if (token.endsWith('px')) return n;
+      }));
+    if (corners.length < 3 || corners.length > 16 || nodes.length > 10) return false;
+    let sign;
+    for (const n of nodes) {
+      copy.selectNodeContents(n);
+      const t = copy.getBoundingClientRect();
+      if (!t.width || !t.height) continue;
+      for (let i = 0; i < corners.length; i++) {
+        const [x,y] = corners[i], [u,v] = corners[(i+1) % corners.length];
+        if (x === u && y === v) continue;
+        for (const l of [t.left,t.right]) for (const a of [t.top,t.bottom]) {
+          const cross = (u-x)*(a-b.top-y) - (v-y)*(l-b.left-x);
+          if (!Number.isFinite(cross) || sign * cross < 0) return false;
+          if (!sign && cross) sign = Math.sign(cross);
+        }
+      }
+    }
+    return !!sign;
+  }
   const contrast = (el, nodes) => {
     const style = css(el);
     const foreground = rgb(style.webkitTextFillColor || style.color);
@@ -228,6 +259,22 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     for (let p = el; p; p = p.parentElement) {
       const s = css(p);
       if (s.opacity !== '1' || s.filter !== 'none' || s.mixBlendMode !== 'normal' || s.clip !== 'auto' || s.clipPath !== 'none') return;
+      // An isolated control can paint a solid plate behind its text while
+      // its own computed background remains completely transparent.
+      if (s.isolation === 'isolate' && s.position !== 'static' && p.matches('button,a,[role=button],label,summary')) {
+        for (const side of ['::after','::before']) {
+          const f = getComputedStyle(p, side);
+          if (f.content !== '""' || f.position !== 'absolute' || !(+f.zIndex < 0) ||
+              f.inset !== '0px' || f.visibility !== 'visible' || f.display === 'none' ||
+              f.opacity !== '1' || f.transform !== 'none' || f.translate !== 'none' || f.scale !== 'none' || f.rotate !== 'none' || f.maskImage !== 'none' ||
+              f.filter !== 'none' || f.mixBlendMode !== 'normal' || f.backgroundImage !== 'none' ||
+              Math.abs(parseFloat(f.width) - p.clientWidth) > 1 || Math.abs(parseFloat(f.height) - p.clientHeight) > 1 ||
+              !covers(f.clipPath, p, nodes)) continue;
+          background = rgb(f.backgroundColor);
+          if (background) break;
+        }
+        if (background) { surface = p; break; }
+      }
       if (s.backgroundImage !== 'none') {
         surface = p;
         break;
