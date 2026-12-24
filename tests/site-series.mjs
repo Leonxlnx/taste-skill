@@ -13,6 +13,7 @@ const paths=new Set();
 const headings=new Set();
 const endings=new Set();
 const turns=new Set();
+const lastTwo=new Set(),uses=new Map();
 for(const [allowed,name,thread,cut] of editions){
   const words=cut.split(' ');
   assert.match(allowed,/^[pwfmtudx]+[2-9]?$/);
@@ -28,12 +29,18 @@ for(const [allowed,name,thread,cut] of editions){
   assert(!paths.has(cut));
   paths.add(cut);
   headings.add(words[0]);
-  endings.add(words.at(-1));
+  const tail=words.at(-1);
+  endings.add(tail);
+  uses.set(tail,(uses.get(tail)||0)+1);
+  lastTwo.add(words.slice(-2).join(' '));
   turns.add(words.slice(3,6).join(' '));
 }
 assert.deepEqual(moves,new Set(Object.keys(changes)));
 assert.equal(new Set(editions.map(r=>r[1])).size,editions.length);
 assert(editions.length>=40);
+// A diverse list of names can still send every site back to the hero.
+assert(Math.max(...uses.values())<=Math.ceil(editions.length/10));
+assert(lastTwo.size>=editions.length*.95);
 assert(headings.size>=15&&endings.size>=8&&turns.size>=editions.length*.85);
 const brief='A ceramic studio with visiting hours. Do not copy PrivateNameHere.';
 const first={kind:'portfolio',seed:42};
@@ -43,6 +50,16 @@ for(const media of ['photo','work','film','model','type','ui','data',undefined])
     const pick=editionFor(first.kind,opts);
     const fits=editions.filter(([set])=>set.includes(media?.[0]??'x')&&Number(set.match(/\d/)?.[0]??1)<=views);
     assert(fits.length>=5);
+    const tails=new Map();
+    const short=new Set();
+    for(const row of fits){
+      const keys=row[3].split(' ');
+      const last=keys.at(-1);
+      tails.set(last,1+(tails.get(last)??0));
+      short.add([keys[0],keys[3],keys.at(-4),last].join(' '));
+    }
+    assert(Math.max(...tails.values())<=Math.ceil(fits.length/4),media+' '+views);
+    assert.equal(short.size,fits.length,media+' repeats a short sequence');
     const found=new Set();
     for(let i=0;i<512;i++){
       const seed=Math.imul(i+1,0x9e3779b9)>>>0;
