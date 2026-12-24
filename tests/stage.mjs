@@ -202,6 +202,19 @@ if(!process.argv.includes('--no-browser')){
     await display(390,844);
     await live.evaluate(settle);
     assert.notEqual((await reviewScroll())[3],'hold');
+    // A CMS, grid or photo load can change just the panel's height.
+    // The resulting change of scroll length must not trigger a resize loop.
+    await live.evaluate(()=>{
+      window.resizeMessages=[];
+      addEventListener('error',e=>{if(/ResizeObserver/.test(e.message))resizeMessages.push(e.message)});
+    });
+    for(const ratio of ['.6','1.9','.8','2']){
+      await live.evaluate(value=>solo.style.setProperty('--ts-ratio',value),ratio);
+      await live.evaluate(settle);
+      await live.evaluate(settle);
+      assert.equal((await reviewScroll())[3],+ratio<1?'hold':'');
+    }
+    assert.deepEqual(await live.evaluate(()=>window.resizeMessages),[]);
     await live.evaluate(()=>{free.destroy();nested.destroy();manual.destroy()});
     assert(await live.evaluate(()=>!document.querySelector('[data-ts-live]')));
     await live.close();

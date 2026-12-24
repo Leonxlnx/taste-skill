@@ -216,7 +216,12 @@ function stage(host,manual=false) {
   reduce.addEventListener('change',resize,options);
   if(!manual)document.addEventListener('scroll',schedule,{...options,capture:true});
   for(const name of ['resize','pageshow'])window.addEventListener(name,resize,options);
-  const observer=new ResizeObserver(resize);
+  // A change in the available height can add or remove the sticky run
+  // on the observed track itself. Commit after the current layout pass.
+  let measure=0;
+  const observer=new ResizeObserver(()=>{
+    if(!measure)measure=requestAnimationFrame(()=>{measure=0;if(!dead)resize()});
+  });
   [host,panel,...steps].forEach(n=>observer.observe(n));
   const selection=new MutationObserver(schedule);
   selection.observe(host,{attributes:true,attributeFilter:['data-ts-lead']});
@@ -231,6 +236,7 @@ function stage(host,manual=false) {
     dead=true;
     abort.abort();
     observer.disconnect();selection.disconnect();watch.disconnect();
+    cancelAnimationFrame(measure);
     cancelAnimationFrame(frame);
     clear();
   }};
