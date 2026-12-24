@@ -214,8 +214,13 @@ function mount(mode,paint){
     const resize=new ResizeObserver(request);
     resize.observe(root);
     for(const c of copy)resize.observe(c);
-    const fit=mode==='track'?new ResizeObserver(layout):null;
-    if(fit)for(const a of art)for(const el of a.children)fit.observe(el);
+    // A taller work can release the track and change its own width.
+    // Wait for this round of size observations to finish first.
+    let measure=0;
+    const fit=mode==='track'?new ResizeObserver(()=>{
+      if(!measure)measure=requestAnimationFrame(()=>{measure=0;layout()});
+    }):null;
+    if(fit)for(const a of art)for(const el of a.querySelectorAll(':scope > *, :scope > picture > img'))fit.observe(el);
     const events=new AbortController();
     const opts={passive:true,signal:events.signal};
     document.addEventListener('scroll',request,{...opts,capture:true});
@@ -226,6 +231,7 @@ function mount(mode,paint){
       live=false;
       events.abort();
       onView.disconnect();resize.disconnect();fit?.disconnect();
+      cancelAnimationFrame(measure);
       cancelAnimationFrame(frame);
       reset();
       root.removeAttribute('data-tc-mounted');

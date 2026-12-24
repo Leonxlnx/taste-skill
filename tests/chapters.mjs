@@ -318,6 +318,21 @@ if(!process.argv.includes('--no-browser')){
     assert.deepEqual(swaps.map(s=>s.chosen),[0,1,0]);
     assert(Math.abs(swaps[0].y-swaps[1].y)<=1,JSON.stringify(swaps));
     assert.deepEqual(swaps[0],swaps[2]);
+    // A responsive insert gets narrower when it no longer fits the
+    // fixed view. Try both routes without resizing the browser.
+    await panels.evaluate(()=>{
+      window.resizeMessages=[];
+      addEventListener('error',e=>{if(/ResizeObserver/.test(e.message))resizeMessages.push(e.message)});
+      const sheet=document.createElement('style');
+      sheet.textContent='[data-taste-chapter] .tc-art picture img{width:80%}[data-taste-chapter][data-tc-run] .tc-art picture img{width:100%}';
+      document.head.append(sheet);
+    });
+    assert((await settle(panels,.5)).active);
+    for(const large of [true,false,true,false]){
+      await panels.evaluate(tall=>{document.querySelector('.tc-art picture img').style.minHeight=tall?'980px':''},large);
+      assert.equal((await settle(panels,.5)).active,!large);
+    }
+    assert.deepEqual(await panels.evaluate(()=>resizeMessages),[]);
     await panels.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await settle(panels,.5);
     assert(await panels.evaluate(()=>[...document.querySelectorAll('.tc-art')].every(el=>getComputedStyle(el).opacity==='1')));
