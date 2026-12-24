@@ -49,4 +49,16 @@ Import `useState` from React, `Exhibit` from `./Exhibit`, `type Selection` from 
 
 For plain HTML, copy the section and CSS from the starter. Mount `exhibit(section, options)` once. Call `show(index, 'front')`, `flip()`, `close()` or `arrange('ring')` to link a selection. Use `onError(index, side)` for a failed image and `destroy()` on removal. Each front remains a normal link without the driver.
 
+For a gallery of large photographs, pass `preview` and `src` on each side in the React app. Both files should use the same crop. Keep the original in `src`. The grid uses the smaller file until someone opens a side, then upgrades that view when the full image decodes. Only two images retain their large sources. Existing `picture` and `srcset` sources keep their native behaviour.
+
+```tsx
+const print = {
+  name: item.title,
+  src: item.highRes, preview: item.thumb, alt: item.description,
+  second: { name: item.reverseTitle, src: item.back, preview: item.backThumb, alt: item.reverseDescription }
+}
+```
+
+With plain HTML, set the small URL in `src` and the corresponding full URL in `data-exhibit-full` on the image. Use trusted local files. A failed upgrade leaves its preview visible and calls `onError`. These optional fields belong to the component. The offline editor and the local JSON importer export self-contained files as before.
+
 Check arrows, Enter, Escape, swipe, the reverse and reduced motion. Run `node tests/exhibit.mjs` from the repository root for offline browser and projection checks.

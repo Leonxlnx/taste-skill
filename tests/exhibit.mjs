@@ -161,6 +161,49 @@ if (!process.argv.includes('--no-browser')) {
       return {loading,cancelled,events,quiet,clean};
     });
     assert.deepEqual(late,{loading:true,cancelled:true,events:[2,'back 1'],quiet:true,clean:true});
+    const files=await tab.evaluate(async()=>{
+      const root=document.createElement('section'),view=document.createElement('div');
+      root.append(view);
+      view.dataset.exhibitView='';
+      const src=i=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+(30+i)+'" height="25"></svg>');
+      for(let k=0;k<4;k++){
+        const tile=document.createElement('button'),sheet=document.createElement('span'),img=document.createElement('img');
+        tile.dataset.exhibitPiece='';img.dataset.exhibitFront='';
+        img.src=src(k);img.dataset.exhibitFull=src(k+4);
+        sheet.append(img);tile.append(sheet);view.append(tile);
+      }
+      document.body.append(root);
+      const html=root.outerHTML;
+      const imgs=[...view.querySelectorAll('img')];
+      const native=window.Image,waiting=[],errors=[];
+      class Deferred extends native {
+        decode(){return new Promise((ok,no)=>waiting.push({ok,no,src:this.src}))}
+      }
+      try {
+        window.Image=Deferred;
+        const settle=()=>Promise.all(imgs.map(img=>img.decode()));
+        await settle();
+        const api=exhibit(root,{onError:(k,side)=>errors.push([k,side])});
+        if(waiting.length)throw Error('Large image requested on index.');
+        const full=()=>imgs.flatMap((img,k)=>img.src===src(k+4)?[k]:[]);
+        api.show(0);api.show(1);waiting[0].ok();waiting[1].ok();await Promise.resolve();await settle();
+        const race=full();
+        api.show(2);waiting[2].no();await Promise.resolve();
+        const status=api.state.index;
+        api.show(2);waiting[3].ok();await Promise.resolve();await settle();
+        api.show(1);api.show(3);waiting[4].ok();await Promise.resolve();await settle();
+        const pair=full();
+        api.show(0);api.destroy();waiting[5].ok();await Promise.resolve();
+        const clean=html===root.outerHTML;
+        const second=exhibit(root,{index:2,side:'front'});
+        await settle();waiting[6].ok();await Promise.resolve();
+        const linked=full();
+        second.destroy();
+        return {race,errors,status,pair,linked,clean};
+      } finally {window.Image=native;root.remove()}
+    });
+    assert.deepEqual(files,{race:[1],errors:[[2,'front']],status:2,pair:[1,3],linked:[2],clean:true});
+    console.log('ok - small index files, sharper links, latest selection, decode errors, two mounted full images and restoration');
     for (const width of [1440,815,390,320]) {
       await screen(width,760);await settle();
       const ok=await tab.evaluate(()=>{

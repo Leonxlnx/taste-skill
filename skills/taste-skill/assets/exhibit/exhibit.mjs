@@ -148,7 +148,9 @@ export function exhibit(root,options={}) {
       restore.push(()=>{
         if (was!==null) node.setAttribute(prop,was);
         else {
-          if (prop==='style') node.style.cssText='';
+          // Flush pending CSSOM changes before removing a previously absent
+          // style. Otherwise a later serialization can insert style="".
+          if (prop==='style') node.getAttribute('style');
           node.removeAttribute(prop);
         }
       });
@@ -165,7 +167,10 @@ export function exhibit(root,options={}) {
   for (const [i,tile] of tiles.entries()) {
     save(tile,'style','tabindex','aria-hidden','aria-label','aria-description','role','inert','data-exhibit-current');
     save(pages[i],'style');
-    for (const img of tile.querySelectorAll('img')) save(img,'loading');
+    for (const img of tile.querySelectorAll('img')) {
+      save(img,'loading');
+      if (img.hasAttribute('data-exhibit-full')) save(img,'src');
+    }
   }
   const names=tiles.map(tile=>tile.getAttribute('data-exhibit-name')||tile.getAttribute('aria-label')||
     tile.querySelector('img')?.alt||tile.textContent.trim());
@@ -328,6 +333,53 @@ export function exhibit(root,options={}) {
     fitTitle();
     move(get(),animate);
   }
+  function picture(k,face) {
+    const holder=tiles[k].querySelector('[data-exhibit-'+face+']');
+    return holder?.matches('img')?holder:holder?.querySelector('img');
+  }
+  // With separate thumbnails the overview only needs small files. A sharper
+  // image is optional. Decode it offscreen so the printed side stays visible.
+  // Leave native responsive sources and picture elements to the browser.
+  const pending=new WeakSet(),recent=new Map();
+  function sharpen(k,face) {
+    if (face==='index') return;
+    const img=picture(k,face),url=img?.dataset.exhibitFull;
+    if (!url||img.hasAttribute('srcset')||img.closest('picture')||pending.has(img)) return;
+    const preview=img.getAttribute('src');
+    if (!preview||preview===url) {
+      if (recent.has(img)) {
+        const first=recent.get(img);
+        recent.delete(img);recent.set(img,first);
+      }
+      return;
+    }
+    const next=new win.Image();
+    if (!next.decode) return;
+    for (const prop of ['crossorigin','referrerpolicy'])
+      if (img.hasAttribute(prop)) next.setAttribute(prop,img.getAttribute(prop));
+    pending.add(img);
+    next.src=url;
+    const current=()=>!gone&&k===index&&side===face&&img.dataset.exhibitFull===url&&
+      img.getAttribute('src')===preview&&root.contains(img);
+    next.decode().then(()=>{
+      pending.delete(img);
+      if (!current()) return;
+      img.loading='eager';
+      img.setAttribute('src',url);
+      // A quick turn should keep the opposite side sharp. Do not retain a
+      // full-resolution texture on every tile as the visitor explores.
+      recent.set(img,preview);
+      while (recent.size>2) {
+        const oldest=recent.keys().next().value;
+        if (oldest.getAttribute('src')===oldest.dataset.exhibitFull)
+          oldest.setAttribute('src',recent.get(oldest));
+        recent.delete(oldest);
+      }
+    },()=>{
+      pending.delete(img);
+      if (current()) options.onError?.(k,face);
+    });
+  }
   // A slow reverse cannot replace a newer selection. Keep the last complete
   // image and its name visible until the chosen file has decoded.
   let serial=0;
@@ -338,8 +390,7 @@ export function exhibit(root,options={}) {
     const id=++serial;
     root.removeAttribute('aria-busy');
     if (face!=='index') {
-      const holder=tiles[k].querySelector('[data-exhibit-'+face+']');
-      const img=holder?.matches('img')?holder:holder?.querySelector('img');
+      const img=picture(k,face);
       if (img?.decode&&(!img.complete||!img.naturalWidth)) {
         root.setAttribute('aria-busy','true');
         img.loading='eager';
@@ -365,6 +416,7 @@ export function exhibit(root,options={}) {
       if (side!==old.side) fitTitle();
       if (old.side!==side || side!=='index'&&old.index!==index || !animate) move(old,animate);
     }
+    sharpen(index,side);
     if (old.index!==index||old.side!==side) onChange?.(get());
   }
   function step(n) {
@@ -503,6 +555,7 @@ export function exhibit(root,options={}) {
     destroy(){
       if (gone) return;
       gone=true;cn.abort();stop();cancelDrag();resize?.disconnect();
+      recent.clear();
       for (const undo of restore) undo();
       mounted.delete(root);
     }
@@ -510,5 +563,6 @@ export function exhibit(root,options={}) {
   root.setAttribute('data-exhibit-ready','');
   mounted.set(root,api);
   sync(true);
+  sharpen(index,side);
   return api;
 }

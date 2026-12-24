@@ -5,10 +5,12 @@ import './exhibit.css';
 
 export type Work={
   src:string;
+  /** Optional smaller copy for the index. The selected side loads src. */
+  preview?:string;
   name:string;
   alt:string;
   link?:string;
-  second?:{src:string; name:string; alt:string};
+  second?:{src:string; preview?:string; name:string; alt:string};
 };
 
 type Props={
@@ -37,7 +39,7 @@ export function Exhibit({
   const last=useRef(selection);
   const index=selection?.index, side=selection?.side;
   // Do not tear down the camera when another component updates the caption.
-  const signature=JSON.stringify(works.map(w=>[w.src,w.name,w.link,w.second?.src,w.second?.name]));
+  const signature=JSON.stringify(works.map(w=>[w.src,w.preview,w.name,w.link,w.second?.src,w.second?.preview,w.second?.name]));
   useEffect(()=>{notify.current=onChange;fail.current=onError;mode.current=layout},[onChange,onError,layout]);
   useEffect(()=>{
     if (index!==undefined && side) last.current={index,side};
@@ -71,11 +73,11 @@ export function Exhibit({
     <section ref={section} aria-label={title} className={className}>
       <div data-exhibit-view="">
         <div data-exhibit-title="" aria-hidden="true"><b>{title}</b></div>
-        {works.map(({link,src,name,alt,second},i)=>(
+        {works.map(({link,src,preview,name,alt,second},i)=>(
           <a data-exhibit-piece="" key={i+':'+src} href={link||src} data-exhibit-name={name} data-exhibit-reverse={second?.name}>
             <span data-exhibit-sheet="">
-              <img data-exhibit-front="" alt={alt} src={src} loading="lazy" decoding="async" />
-              {second&&<img data-exhibit-back="" alt={second.alt} src={second.src} loading="lazy" decoding="async" />}
+              <img data-exhibit-front="" alt={alt} src={preview||src} data-exhibit-full={preview?src:undefined} loading="lazy" decoding="async" />
+              {second&&<img data-exhibit-back="" alt={second.alt} src={second.preview||second.src} data-exhibit-full={second.preview?second.src:undefined} loading="lazy" decoding="async" />}
             </span>
           </a>
         ))}
