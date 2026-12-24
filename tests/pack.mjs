@@ -530,7 +530,7 @@ try {
   assert.match(prompt, /^---\nname: design-taste-frontend\n/);
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(!/photos\.mjs|references\/photos\.md/.test(prompt));
-  assert(!/assets\/(?:mat|strip|continuity)\/|references\/type-elements\.md/.test(prompt));
+  assert(!/assets\/(?:mat|strip|continuity|prints)\/|references\/type-elements\.md/.test(prompt));
   assert(prompt.length < 7000);
   assert(prompt.includes('](references/writing.md)'));
   const writing = fs.readFileSync(path.join(skill, 'references/writing.md'), 'utf8');
@@ -547,6 +547,8 @@ try {
   assert(sourceFor('SKILL.md').includes('photos.mjs search --series'));
   assert(sourceFor('SKILL.md').includes('](assets/strip/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/continuity/README.md)'));
+  assert(sourceFor('SKILL.md').includes('](assets/prints/README.md)'));
+  assert(!prompt.includes('paper.mjs'));
   assert(sourceFor('SKILL.md').includes('](assets/mat/README.md)'));
   assert(sourceFor('SKILL.md').includes('](references/type-elements.md)'));
   assert.equal(writing, sourceFor('references/writing.md'));

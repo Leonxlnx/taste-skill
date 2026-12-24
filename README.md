@@ -509,6 +509,8 @@ Open `sequence.txt` for the full plan and `stage.html` to scrub through it. Test
 
 The full Git install also includes [scroll and camera helpers](skills/taste-skill/assets/continuity/README.md). Drive several changes with the same scroll position, hand control to the visitor and keep labels in sync with a sequence of real frames.
 
+**Fold your own artwork.** In the full install, run `node "<skill>/scripts/paper.mjs"` to [open a print in seven shapes](skills/taste-skill/assets/prints/README.md). Try your own text or a local picture. Export a transparent PNG or use the same print in a moving scene with the included JavaScript and TypeScript declarations. The editor works offline.
+
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
 ```bash
