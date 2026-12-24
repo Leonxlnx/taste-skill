@@ -507,7 +507,7 @@ node "<skill>/scripts/style.mjs" portfolio "Prototypes, rotating desk lamp, join
 
 Open `sequence.txt` for the full plan and `stage.html` to scrub through it. Test two or three moves together. Bring the shipped `Stage.tsx`, `stage-run.mjs`, type declaration and CSS into React, or load the module and CSS in plain HTML. Replace the study prints with your own layers and build the actual control. Use `--pace calm` for restraint or `--pace still` for a static design. A dashboard starts with the task and skips the sequence.
 
-The full Git install also includes [scroll and camera helpers](skills/taste-skill/assets/continuity/README.md). Drive several changes with the same scroll position, hand control to the visitor and keep labels in sync with a sequence of real frames.
+The full Git install also includes [tools for moving between sections](skills/taste-skill/assets/continuity/README.md). Drive several changes with one scroll position, keep labels in sync with camera frames or unfold a live grid of buttons. A visitor can take over without losing the item they clicked.
 
 **Fold your own artwork.** In the full install, run `node "<skill>/scripts/paper.mjs"` to [open a print in seven shapes](skills/taste-skill/assets/prints/README.md). Try your own text or a local picture. Export a transparent PNG or use the same print in a moving scene with the included JavaScript and TypeScript declarations. The editor works offline.
 

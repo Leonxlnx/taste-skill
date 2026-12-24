@@ -87,9 +87,10 @@ export function cue(element, update, options = {}) {
   const local = new win.AbortController();
   const events = { signal: local.signal, capture: true, passive: true };
   const observer = new win.ResizeObserver(bus.queue);
-  let last, dead = false;
+  let last, held, dead = false;
   function measure(quiet) {
     if (quiet || !element.isConnected) return still;
+    if (held !== undefined && last !== undefined) return last;
     const box = element.getBoundingClientRect();
     const origin = root ? root.getBoundingClientRect().top + root.clientTop : 0;
     const height = root ? root.clientHeight : win.innerHeight;
@@ -117,10 +118,28 @@ export function cue(element, update, options = {}) {
   }
   const track = { measure, write, destroy };
   if (protect) {
-    for (const type of ['input','change','focusin']) element.addEventListener(type, finish, events);
-    element.addEventListener('pointerdown', event => {
-      if (event.target.closest?.('input,button,select,textarea,summary,a,[role=slider],[data-takeover]')) finish();
+    const activate = protect === 'activate';
+    const control = event => event.target.closest?.('input,button,select,textarea,summary,a,[role=slider],[data-takeover]');
+    for (const type of ['input','change']) element.addEventListener(type, finish, events);
+    element.addEventListener('focusin', () => {
+      if (held === undefined) finish();
     }, events);
+    element.addEventListener('pointerdown', event => {
+      if (!control(event)) return;
+      if (!activate) return finish();
+      // A moving target must stay under the pointer until the browser has
+      // resolved the click. Settling now can activate a different item.
+      if (event.isPrimary && event.button === 0) held = event.pointerId;
+    }, events);
+    if (activate) {
+      const release = event => {
+        if (held === undefined || (event.type === 'blur' ? event.target !== win : held !== event.pointerId)) return;
+        held = undefined;
+        bus.queue();
+      };
+      for (const type of ['pointerup','pointercancel','blur']) win.addEventListener(type, release, events);
+      element.addEventListener('click', event => { if (control(event)) finish(); }, events);
+    }
   }
   observer.observe(element);
   if (root) observer.observe(root);

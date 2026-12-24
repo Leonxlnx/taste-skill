@@ -61,7 +61,7 @@ Use relevant parts of `chapter.html`, `scene.html` and `transition.html` if pres
 
 Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, label and selection even on failure. Preserve focus and position. Guard repeat taps. Native scroll, keys and touch. Reduced motion shows the result.
 
-Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [paper.mjs](assets/prints/README.md) to bend a print or wrap type, [scroll and camera frames](assets/continuity/README.md) for connected views, [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
+Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [paper.mjs](assets/prints/README.md) to bend a print or wrap type, [bend.mjs, scroll and camera frames](assets/continuity/README.md) to unfold a real grid or connect views, [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for round bottles or `wrap.mjs` for labels. Check `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
 - **Software.** Show one readable result. Move settings, logs and code below. Skip decorative waves, isometric stacks and gradient washes. Use `material.mjs marks <ids>` for real SDKs. No invented endorsements.

@@ -2,7 +2,7 @@
 
 Pick a specific link between two views. A stack of proof prints can open at the selected image. A reading on a chart can move the same marker on the map. A camera can turn toward the room the visitor picked. Use the actual work, data or geometry. Keep a stable poster, labels, controls and normal scrolling without animation.
 
-Copy only the modules you need and the matching `.d.mts` declarations for TypeScript. Both work in the browser without packages. The full Git install includes them.
+Copy only the modules you need and the matching `.d.mts` declarations for TypeScript. They work in the browser without packages. The full Git install includes them.
 
 ## Drive several things with the same scroll position
 
@@ -30,6 +30,52 @@ const flight = cue(drawing, progress => {
 - For a nested scrolling element set `root` to that ancestor. Scroll and resize are automatic. After a layout shift with no size change call `flight.refresh()`.
 - Use `still` (default 1) for the meaningful resting state. Reduced motion, forced colors and printing go there directly. Start with that result in markup. Keep text readable throughout.
 - Never hide a route behind the sequence. Keep controls in flow and give a sticky sequence a skip link. On small screens try a direct choice instead.
+
+## Fold a working grid or curve a gallery
+
+Use `bend.mjs` when adjacent pieces make a single surface. For instance, a set of print blocks can unfold into an editable cover. Keep the final pattern on the downloadable programme. On a gallery wall, turn toward a selected project and take its crop into the detail page. Keep labels and prices legible while the art moves.
+
+Place one face inside each direct child. Keep the outer boxes flat. Their measurements and DOM order stay intact when a face turns. Let the faces receive pointer events. An empty wrapper in front of a folded column can block its neighbours.
+
+```html
+<div class="wall">
+  <div><button type="button">Cover</button></div>
+  <div><button type="button">Fold</button></div>
+  <div><button type="button">Index</button></div>
+</div>
+```
+
+```css
+.wall { display: grid; grid-template-columns: repeat(3, 1fr); perspective: 130vw }
+.wall > div { transform-style: preserve-3d; pointer-events: none }
+.wall > div > * {
+  display: block; width: 100%; aspect-ratio: 1;
+  pointer-events: auto; transform: var(--ts-bend, none);
+  filter: brightness(var(--ts-light, 1));
+}
+```
+
+```js
+import { bend } from './bend.mjs';
+import { cue } from './cue.mjs';
+
+const wall = document.querySelector('.wall');
+const panels = bend(wall, { shape: 'pleat', angle: 62 });
+const scroll = cue(wall, t => panels.seek((1 - t) ** 2), {
+  from: [0, 1], to: [.5, .6], protect: 'activate'
+});
+
+// On unmount
+// scroll.destroy();
+// panels.destroy();
+```
+
+- Connect the buttons to real choices. `protect: 'activate'` holds a moving target under the pointer until the browser resolves the click. Keyboard focus opens the grid immediately. For a drag handle, use the default protection on stationary controls or own the gesture yourself.
+- `seek(amount, focus)` bends from flat at 0 to a full turn at 1. Negative amounts turn away. `focus` is a fraction of the surface, initially 0.5. A `pleat` alternates directions and ignores focus. An `arc` curves around it. A `wave` follows it. A `roll` turns the part before it.
+- `angle` limits each turn in degrees, up to 85. Set `axis: 'y'` for rows. `anchor` keeps a fraction of the span in place as it shortens. Try 0 for a bound left edge or 1 for the right.
+- A wide tile keeps all columns it spans together. `panels.count` gives the number of independent groups. Put `data-bend-skip` on a full-width header. Call `refresh()` after changing positions or the skip attribute. Resizing and child changes are automatic.
+- Use an unscaled container. Keep complex transforms and hover transitions on art inside the face. Let origin stay at the centre. Reduced motion, forced colours and print restore the flat layout.
+- For custom rendering, `hinges([[left, width], ...], options).frame(amount, focus)` returns one pose per span in the original order. Each has a centre shift, depth, turn in radians, brightness and CSS transform. For rows pass top and height.
 
 ## Show real camera angles or rendered frames
 

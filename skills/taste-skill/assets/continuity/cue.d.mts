@@ -6,8 +6,8 @@ export type CueOptions = {
   root?: HTMLElement | null;
   /** State to present on direct interaction, for print and in reduced motion. */
   still?: number;
-  /** Finish on control interaction. Set false only if the graphic has no controls. */
-  protect?: boolean;
+  /** 'activate' keeps a moving target still from pointer down to click. False leaves control to the caller. */
+  protect?: boolean | 'activate';
 };
 export function position(top: number, height: number, port: number, from: Stop, to: Stop): number;
 export function cue(element: Element, update: (progress: number) => void, options?: CueOptions): {
