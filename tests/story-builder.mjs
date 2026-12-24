@@ -262,7 +262,8 @@ async function cliChecks(){
   assert(combo.start&&combo.story);
   assert.equal(combo.story.task,combo.task);
   assert.equal(combo.story.seed,combo.seed);
-  assert(combo.story.ending&&combo.story.cue.includes('Plan the footer'));
+  assert(combo.story.ending&&combo.story.cue.startsWith('Plan the footer with the opening.'));
+  assert(read(combo.story.folder,'sequence.txt').includes('Use .ts-end from body.html and body.css'));
   assert([desk,first].every(v=>!v.ending&&!v.cue.includes('footer')));
   await files(['site','market','--story'],1,'style');
   await files(['site','market','--gsap'],1,'style');

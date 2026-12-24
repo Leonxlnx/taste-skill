@@ -56,6 +56,12 @@ for(const [name,book] of choices){
   assert(!/undefined|href=| src=|<script|<img|<h[12]|<a[ >]/.test(tail));
   assert(css.includes(':focus-visible'));
   assert(guide.includes('Footer'));
+  // Keep the plan actionable. A generic brand block loses the selected layout.
+  assert.match(guide,/\.ts-end from body\.html and body\.css/);
+  const family={panorama:'view',postcard:'picture',selection:'works',object:'object',
+    date:'when',visit:'landmark',address:'contact',return:'review',next:'next',
+    imprint:'mark',guide:'guide',directory:'routes'};
+  assert(tail.includes('data-end="'+family[name]+'"'), name);
   assert(guide.includes('final action in just one place'));
   const still=pageFinish({...book,still:true});
   assert.doesNotMatch(still.css,/@keyframes|animation-timeline/);

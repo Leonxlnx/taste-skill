@@ -18,37 +18,39 @@ Respect the brief, scope, language, brand, stack, behavior and accessibility. Fo
 
 ## Direction
 
-Read [Taste Copywriting](references/writing.md). Show purpose and action in three seconds. Study three peers to the footer. Rebuild a sequence with original content. Credit sources.
+Read [Taste Copywriting](references/writing.md). Make the offer clear in three seconds. Study three peers to the footer. Adapt one sequence. Use original work. Credit sources.
 
 Node 22+ in the project. `<skill>` is this folder. Check assets. `node "<skill>/scripts/look.mjs" --assets <folder>`
 
-For photos and marks use `material.mjs`. No subject? Try `material.mjs shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
+For photos and marks use `material.mjs`. For an open brief try `shoot`. Online use `set <topic>` or `search "public subject"`, inspect `sheet.jpg`, then `photo <IDs>`. Match light, place and rights. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. See [photo checks](references/photos.md).
 
 Show real work. Never fake places or people in code. Map real routes. Try `mount.mjs` on photos. Label proposals. Generate images only on request.
 
-Draw before inventing examples or headlines. English or German public facts. No names or shell syntax.
+Run before writing examples or titles. Public facts in English or German. No names or shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limits, action>" --from auto --start --type --story
 ```
 
-Kinds are `site`, `product`, `place`, `portfolio`, `software` (marketing) and `dashboard` (tool). Match `--media photo|work|film|ui|model|data|type` to assets. Use `--single` for one subject. For `photo` or `work` add `--views N` including the hero. Only then add `--scene auto` on sites, products, places and portfolios.
+Use `site`, `product`, `place`, `portfolio`, `software` (marketing) and `dashboard` (tool). Match `--media photo|work|film|ui|model|data|type` to assets (`type` assumes a supplied font). Use `--single` for one subject. For photo or work add `--views N` including the hero. Only then try `--scene auto` on sites, products, places or portfolios.
 
-For campaigns, interactive stories or Awwwards briefs add `--pace showcase`. For restraint use `--pace calm`, for no motion `--pace still`. Both replace scene options.
+For campaigns, immersive or Awwwards briefs add `--pace showcase`. For restraint use `--pace calm`, for no motion `--pace still`. Calm and still replace scene options.
 
-Fit real photos in Chrome or Edge with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. `--pool N` only for multiple candidates. Never with `--single`.
+Fit photos in Chrome or Edge with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. `--pool N` only for multiple candidates. Never with `--single`.
 
-Build the first fit. Adapt its action to real content. Skip conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
+Build the first fit. Skip conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
 
 ## Build
 
-One identity across routes. For a new one use the drawn palette. Keep the stack. For rich new sites prefer React components, shared state and real detail routes. Set the type scale, spacing, edges, control shapes and color roles once. Keep the same medium and light. No stray fonts or stock photos in drawn scenes.
+For rich new sites prefer React, shared state and real detail routes. One identity across routes. Use the drawn palette unless branded. Set type scale, spacing, edges, controls and color roles once. Match medium and light. No stray fonts. Keep photos out of drawn scenes.
 
 **Sites, landing pages and portfolios.** At least eight distinct sections unless asked for less. Count a gallery or tool once. Exclude nav, breaks and footer. Fill the first view with header and hero. Try `min-height:100svh` and `auto 1fr`. Let text grow.
 
-Read `sequence.txt`. Adapt `body.html` and `body.css`. Link listed files. Keep titles with copy. Let work span empty columns. Change pace after two similar rows. Teach the first move on the control. Keep limits with choices. Separate FAQ only on request.
+Read `sequence.txt`. Build the opening and ending together. Use the Footer layout in `body.html` and `body.css`. Give the result, place or action the most space. Keep the logo secondary unless it does real work. Skip routine back-to-top links.
 
-For ambitious motion aim for 10–15 major changes across the site. Follow an object or choice from the opening through the middle to the final action. An early choice should change a later view. Change scale, depth, function and viewpoint. Overlap foreground, type and setting. Hold results. Count no filler, dust, fades or repeated reveals. In `stage.html` test short runs for `Stage.tsx` or `stage-run.mjs` + `stage.css`. Replace study shapes. Build the actual interaction.
+Adapt the middle to real content. Link listed files. Keep titles with copy. Let work span empty columns. Change pace after two similar rows. Teach on the control. Keep limits by choices. FAQ by request.
+
+For ambitious motion aim for 10–15 major changes to one story. Let an early choice change a later view. Change scale, depth, function and viewpoint. Overlap foreground, type and setting. Hold results. Count no filler, dust, fades or repeated reveals. In `stage.html` test short runs for `Stage.tsx` or `stage-run.mjs` + `stage.css`. Replace study shapes. Build the actual interaction.
 
 Optional tools in `scripts/`
 
@@ -57,7 +59,7 @@ Optional tools in `scripts/`
 - **Light.** Use `gradient.mjs --image shot.jpg --sheet` for light from a photo. Check both crops. Keep the seed. Replace `--sheet` with `--shape NAME`.
 - **State.** Use `reply.mjs "Play" "Pause" "Resume"` with real states. Keep its width.
 
-Use relevant parts of `chapter.html`, `scene.html` and `transition.html` if present. Keep landmarks through cuts. In tools show what changed.
+Adapt `chapter.html`, `scene.html` or `transition.html` if present. Keep landmarks through cuts. In tools show what changed.
 
 Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, label and selection even on failure. Preserve focus and position. Guard repeat taps. Native scroll, keys and touch. Reduced motion shows the result.
 
@@ -70,7 +72,7 @@ Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Kee
 
 ## Finish
 
-Give the result or final action room. Group links by task. Hide the logo. Still the same site?
+Group links by task. Hide the logo. Still the same site?
 
 Link `font.css`. Keep `OFL.txt`. Fit accents and fallbacks. Menu near 16px at native spacing. Use `.ts-button` geometry for main actions. Try `menu.css` with deferred `menu.js`. Show focus.
 
@@ -82,6 +84,6 @@ Pair ink and ground on `body`. Take color from the work. Write useful alt text. 
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 ```
 
-Trusted local HTML or loopback only. Try `--slow` under load. Recompose for phones. Hide the hero. Check middle and footer at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads and final choice. Fix stray gaps, scattered labels and repeats. Compare the weakest screen with a peer. Check type edges, active states and the final click.
+Trusted local HTML or loopback only. Try `--slow` under load. Recompose for phones. Hide the hero. Check middle and footer at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads and final choice. Fix stray gaps, scattered labels and repeats. Compare the weakest screen with a peer. Check type, states and the final click.
 
 Trusted offline HTML only. Use `--also detail.html` up to five times. Run `--task steps.json --at 390` with motion, then `--at 320` (reduced motion, large type at end). Check `["see","#retry:focus"]` on your button after updates. Tab past sticky bars. Try `--deny-copy`. Skip submissions, external links and downloads. Report gaps.

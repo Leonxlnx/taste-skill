@@ -54,7 +54,7 @@ ${rules}
     panorama:[
       'destination routes credits view',
       '4fr 2fr 1.7fr','"destination routes credits" "view view view"',
-      'Pull back. End on an existing wide view of the place or work, at a new scale.',
+      'Pull back from a detail. Run the full scene edge to edge under the links. Leave the picture clear to the bottom.',
       `& [data-end=view]:where(:has(img,svg)) { margin: 0 calc(-1 * var(--ts-edge)) calc(-1 * var(--ts-base)); overflow: clip; }
 & [data-end=view] :is(img,svg) { width: 100%; height: clamp(16rem,31vw,36rem); object-fit: cover; object-position: var(--focus,50% 56%); }`,
       'view','scale(1.12) translateY(3%)'
@@ -62,7 +62,7 @@ ${rules}
     postcard:[
       'picture address routes credits',
       '1.1fr 1fr','"picture address" "picture routes" "picture credits"',
-      'Pair a close view of the place or person with a direct route there.',
+      'Set a vertical crop beside the way there. Let the address or map link open the route.',
       `& [data-end=picture] { align-self: stretch; }
 & [data-end=picture] :is(img,svg) { width: 100%; height: clamp(18rem,36vw,41rem); object-fit: cover; object-position: var(--focus,center); }
 & [data-end=address] { align-self: end; }
@@ -73,7 +73,7 @@ ${rules}
     selection:[
       'works contact routes credits',
       '2fr 1fr 1fr','"works works works" "contact routes credits"',
-      'Use existing work as navigation. Each view opens its own project or selection.',
+      'Make a picture index of real work. Let each frame open its own project or selection. Give the first twice the width.',
       `& [data-end=works] { display: flex; flex-wrap: wrap; gap: .75rem; }
 & [data-end=works] a { flex: 1 1 min(100%,11rem); font-size: clamp(1rem,1.4vw,1.5rem); }
 & [data-end=works] a:first-child { flex-grow: 2; }
@@ -88,7 +88,7 @@ ${rules}
     object:[
       'object support routes credits',
       '1fr 1.25fr 1fr','"support object routes" "credits credits credits"',
-      'Match the product and ground above. Try aperture.mjs with mask.css.',
+      'Between the price and links, stand the selected product at display size. Match the finish. Try aperture.mjs with mask.css.',
       `& [data-end=object] { --size: clamp(17rem,34vw,36rem); align-self: center; text-align: center; }
 & [data-end=object] > :is(img,svg) { width: 100%; height: var(--size); object-fit: contain; }
 & [data-end=object] > .ts-cut { width: min(100%,calc(var(--size) * var(--ts-cut-ratio,.8))); margin: auto; }
@@ -100,7 +100,7 @@ ${rules}
     date:[
       'when where routes credits',
       '1.35fr 1fr','"when where" "routes credits"',
-      'End with the actual date or time next to its place. Reflect changes in the schedule.',
+      'Make the chosen date or time the largest type. Pair it with the place. Update both with the schedule.',
       `& [data-end=when] { font-size: clamp(2.4rem,7vw,7.5rem); font-variant-numeric: tabular-nums; line-height: 1; text-wrap: balance; }
 & [data-end=where] { align-self: center; font-size: clamp(1.45rem,3vw,3.8rem); line-height: 1.15; }
 & [data-end=where] :is(svg,img) { width: 2.25em; margin-bottom: .4em; }
@@ -110,7 +110,7 @@ ${rules}
     visit:[
       'address hours landmark routes credits',
       '1.2fr 1.25fr','"landmark address" "landmark hours" "landmark routes" "credits credits"',
-      'Show an arrival detail at the scale of a sign. Place directions and times beside it once.',
+      'Show the exact entrance at the scale of a sign. Place directions and times beside it once.',
       `& [data-end=hours] { font-size: clamp(1.125rem,1.8vw,2rem); font-variant-numeric: tabular-nums; }
 & [data-end=hours] dl { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45em 1em; }
 & [data-end=hours] dd { margin: 0; }
@@ -123,7 +123,7 @@ ${rules}
     address:[
       'contact identity routes credits',
       '1.5fr 1fr 1fr','"contact contact contact" "identity routes credits"',
-      'Give contact the scale of a signature. Pair it with a detail of the work.',
+      'Set a working contact link across the top. Pair a detail from the work with the enquiry below.',
       `& [data-end=contact] { font-size: clamp(2.3rem,6.6vw,7.5rem); line-height: 1.06; text-wrap: balance; }
 & [data-end=contact] a { text-decoration-thickness: .045em; text-underline-offset: .12em; }
 & [data-end=identity] { display: flex; align-items: center; gap: .5em; font-size: clamp(1.3rem,2vw,2.5rem); }
@@ -132,7 +132,7 @@ ${rules}
     return:[
       'review result routes credits',
       '2.1fr 1fr','"review review" "result routes" "credits credits"',
-      'Show the source in context. After a choice, show its result here instead. Link to the exact place to edit it.',
+      'Give the preview a full row. After a choice, put the actual result there. Link straight back to edit it.',
       `& [data-end=review] :is(img,svg) { width: 100%; height: clamp(14rem,31vw,30rem); object-fit: cover; object-position: var(--focus,center); }
 & [data-end=result] output { font: inherit; }
 & [data-end=routes] { align-self: center; }
@@ -141,7 +141,7 @@ ${rules}
     next:[
       'next routes credits',
       '2fr 1fr','"next next" "routes credits"',
-      'Link the next title. For a shared cover put img[data-ts-via] inside. Match the destination. See via.js if present.',
+      'Use the next work as a large link. For a shared cover put img[data-ts-via] inside. Match the destination. See via.js if present.',
       `& [data-end=next] { font-size: clamp(2.25rem,6.5vw,7.5rem); line-height: 1.04; text-wrap: balance; }
 & [data-end=next] a { display: flex; align-items: center; gap: .6em; }
 & [data-end=next] a:has(> img[data-ts-via]) { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); grid-auto-flow:column; gap:3vw; }
@@ -166,7 +166,7 @@ ${motion(`    & [data-end=next] a:not(:focus-visible) > img[data-ts-via] {
     imprint:[
       'destination routes mark credits',
       '1.8fr 1fr','"destination routes" "mark mark" "credits credits"',
-      'Carry an existing shape from the work across the base. Match the paper to its edges. No motif? Let the links carry it.',
+      'Extend a motif from the work below the links. Let it meet the bottom edge. No motif? Let the links carry it.',
       `& [data-end=mark] :is(svg,img) { width: 100%; max-height: 38svh; object-fit: contain; color: inherit; }
 & [data-end=credits] { justify-content: space-between; }`,
       'mark','translateY(6%) scale(.97)'
@@ -190,7 +190,7 @@ ${motion(`    & [data-end=guide] > svg { view-timeline: --ts-guide; view-timelin
     directory:[
       'routes identity credits',
       '2fr 1fr','"routes identity" "routes credits"',
-      'Give the main destinations the scale of a title. Group links by task. Skip the section index.',
+      'Make the main destinations the largest type. Group links by task. Skip the section index.',
       `& [data-end=routes] { font-size: clamp(1.6rem,4vw,4.5rem); line-height: 1.1; gap: .35em; }
 & [data-end=identity] { font-size: clamp(1.4rem,2.5vw,3rem); }
 & [data-end=identity] :is(img,svg) { max-height: clamp(6rem,14vw,12rem); margin-bottom: .35em; }

@@ -158,6 +158,7 @@ export function buildStory(kind,id,options={}) {
     ...(book.scene&&{scene:book.scene}),
     ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
     cue:kind==='dashboard'?'Test the states.':
+      (book.ending&&!layout['print.js']?'Plan the footer with the opening. '+endLayout(book.ending)[3]+' ':'')+
       (book.series?.show?'Start in sequence.txt and stage.html. ':'')+
       'Adapt body.html and body.css once. '+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
@@ -165,8 +166,7 @@ export function buildStory(kind,id,options={}) {
       (book.target?'':' Add scene-template.html at the opening.'):
       book.carry?'Use carry-template.html, carry.css and carry.js.':
       book.ink||book.steps[book.target]?.linked?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
-      (layout['print.js']?' Try your own lineup in print.html.':
-        book.ending?' Plan the footer early. '+endLayout(book.ending)[3]:'')+
+      (layout['print.js']?' Try your own lineup in print.html.':'')+
       (detail?' For linked photos see via.js.':'')
   };
 }

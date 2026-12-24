@@ -34,7 +34,7 @@ export function pageFinish({kind,steps,custom,ending,motif,still}){
     if(print&&name==='mark')return '  <div data-end="mark" data-ts-print><!-- For existing set controls only. See print.js --></div>';
     return `  <${tag} data-end="${name}"><!-- ${fields[name]} --></${tag}>`;
   };
-  const tail='<!-- Outside main. Share one lead and action with the close. Remove unused slots. -->\n'+
+  const tail='<!-- Outside main. Use this grid for the final view. Remove unused slots. -->\n'+
     '<footer class="ts-end">\n'+names.map(block).join('\n')+'\n</footer>\n';
   const scope='.ts-end',slot=key=>scope+' > [data-end='+key+']';
   const assigned=names.map(k=>slot(k)+' { grid-area: '+k+'; }').join('\n');
@@ -104,5 +104,5 @@ ${short} > [data-end] { grid-area: auto; margin: 0; }
     kind==='place'?'Align prices or times. Keep choices on review, return and keyboard edits.':
     kind==='product'?'Match label, type and color at actual size. Keep lettering on the pack.':
     kind==='portfolio'?'Credit roles. Keep the project in the enquiry.':'Keep proof with the claim.';
-  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'Use print.html only on the page with real set controls. Link print.css and defer print.js. Add data-ts-set to existing choices.':cue)+' Compose with the last section. One surface, one full-size lead. Keep the final action in just one place. Check contrast and links.'};
+  return {tail,css,guide:guide+'\n\nFooter\n'+(print?'Use print.html only on the page with real set controls. Link print.css and defer print.js. Add data-ts-set to existing choices.':cue)+' Use .ts-end from body.html and body.css with the last section. Keep the final action in just one place. Test it after a change.'};
 }
