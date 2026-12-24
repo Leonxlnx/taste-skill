@@ -81,6 +81,9 @@ function pair(book,options){
       if(!requested&&options.left<n)continue;
       const group=steps.slice(i,i+n);
       if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish','shelf'].includes(s.part)))continue;
+      // Keep a built-in carry at its own step. Only a supplied medium,
+      // an explicit chapter or a real pair gets to displace it.
+      if(!requested&&book.carry&&!media&&!group[0].bond&&group.includes(steps[book.target]))continue;
       // A third shot must not take the first half of a separate pair.
       if(!requested&&n===3&&group[2].bond&&!group[1].bond)continue;
       const score=(group[0].bond?2:0)-(last===join(group[0])?1:0)+(requested?(n-2)*.5:0)+hash('pair/'+id+'/'+seed+'/'+i+'/'+n)/2**32;
