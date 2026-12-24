@@ -164,3 +164,40 @@ for(let seed=0;seed<128;seed++){
 }
 assert(facesSeen.size>=8);
 console.log('ok -',facesSeen.size,'specimen faces with fixed source IDs');
+
+// A brief can set all the colors and allow no choreography. That still
+// leaves the size, edge and picture quality of a software result open.
+for(const media of ['ui','data']){
+  const frames=new Set();
+  for(let seed=0;seed<64;seed++){
+    const describe=(text,extra)=>detailDraw('software',text,intent(text),{...flags,media,...extra}).pick(seed);
+    const a=describe('Show an API response',{});
+    assert(a.detail.color);
+    for(const [text,extra] of [
+      ['Show an API response in green',{}],
+      ['Show an API response',{pace:'calm',scene:'off'}],
+      ['Dunkelgrün, JSON aus einer Schnittstelle',{pace:'still',scene:'off'}]
+    ]){
+      const b=describe(text,extra);
+      assert(!b.detail.color);
+      assert.equal(b.d,a.d%128,'Do not store color IDs for fixed colors.');
+      assert.equal(b.detail.art,a.detail.art);
+      assert.doesNotMatch(b.detail.art,/animate|scroll|rotate|playback|hover|autoplay/i);
+      const opts={...flags,media,seed,...extra};
+      const {picks}=style('software',text,opts);
+      const c=picks[0];
+      assert(!c.detail.color);
+      const lines=printStyles({picks});
+      assert(lines.includes(c.detail.art)&&!lines.includes('If unbranded'));
+      const replay=style('software',text,{...opts,from:c.id,seed:c.seed,at:c.position}).picks[0];
+      assert.equal(replay.detail.art,c.detail.art);
+      frames.add(c.detail.art);
+    }
+    for(const opt of [{image:['a.png']},{media:'photo'},{type:false},{kinetic:true},{lightForm:()=>1}]){
+      assert(!describe('Show an API response',opt).detail.art);
+    }
+    assert(!describe('Approve photos from a client photo gallery',{}).detail.art);
+  }
+  assert.equal(frames.size,8);
+}
+console.log('ok - fixed colors and quiet pages keep all eight software treatments');

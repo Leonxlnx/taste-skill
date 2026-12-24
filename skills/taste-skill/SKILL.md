@@ -18,7 +18,7 @@ Honor scope, language, brand, stack, behavior and accessibility. For an existing
 
 ## Direction
 
-Read [Taste Copywriting](references/writing.md). Study three peers through the footer. Borrow a spatial idea from one and a transition from another. Make original work. Credit sources.
+Read [Taste Copywriting](references/writing.md). After the draw, study one peer for the task and two other fields for composition and transitions. Include footers. Credit sources. Make original work.
 
 From the project in Node 22+ (`<skill>` is this folder) run `node "<skill>/scripts/look.mjs" --assets <folder>`
 
@@ -26,7 +26,7 @@ For photos and marks run `material.mjs`. For an open demo try `shoot`. Online tr
 
 Use real work. Never fake people or places in code. Try `mount.mjs` on photos. Label concepts. Generate images only on request.
 
-Run before copy with public English or German facts. No names or shell syntax.
+Run before copy. Public English or German facts only. No names or shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, choices, units, limits, action>" --from auto --start --type --story
@@ -38,7 +38,7 @@ Immersive or Awwwards? Add `--pace showcase`. For restraint use `--pace calm` or
 
 Fit photos in Chrome or Edge with `--image shot.jpg` and `--title "Heading"` or `--words labels.json`. Separate `brand` and `menu`. Keep `--embed` private. `--pool N` only for multiple candidates. Never with `--single`.
 
-Build the first fit. Skip conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
+Use the first fit. Skip conflicts. Compare via `--count 3 --sheet`. Without Node sketch both sizes.
 
 ## Build
 
@@ -59,16 +59,16 @@ Optional tools in `scripts/`
 - **Light.** Use `gradient.mjs --image shot.jpg --sheet` for light from a photo. Check both crops. Keep the seed. Replace `--sheet` with `--shape NAME`.
 - **State.** Use `reply.mjs "Play" "Pause" "Resume"` with real states. Keep its width.
 
-At thumbnail size one subject leads. Use its material again at a new scale.
+One subject leads at thumbnail size. Reuse its material at a new scale.
 
 Adapt `chapter.html`, `scene.html` or `transition.html` if present. Keep landmarks through cuts. In tools show what changed.
 
 Swap after decode. Try A, B, A before B loads. Ignore late results. Sync image, label and selection even on failure. Preserve focus and position. Guard repeat taps. Native scroll, keys and touch. Reduced motion shows the result.
 
-Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [solid.mjs](assets/solid/README.md) for a 3D word or brand silhouette (`--render` gives PNG, GLB and React), [decal.mjs](assets/prints/placement.md) to fit artwork to a photographed surface, [panels.mjs](assets/panels/README.md) to open one photo into a working bento with an HTML and React export, [contour.mjs](assets/contours/README.md) for a moving word in the brand face, [paper.mjs](assets/prints/README.md) to bend a print or wrap type, [bend.mjs, scroll and camera frames](assets/continuity/README.md) to unfold a real grid or connect views, [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
+Try `assets/flap/flap.js` for changing times. Let a photo uncover one title. Keep practical text still. In this kit, see [solid.mjs](assets/solid/README.md) for a 3D word or brand silhouette (`--render` gives PNG, GLB and React), [decal.mjs](assets/prints/placement.md) to fit artwork to a photographed surface, [panels.mjs](assets/panels/README.md) to open a photo into a bento with HTML and React, [contour.mjs](assets/contours/README.md) for a moving word in the brand face, [paper.mjs](assets/prints/README.md) to bend a print or wrap type, [bend.mjs, scroll and camera frames](assets/continuity/README.md) to unfold a real grid or connect views, [live lines](references/type-elements.md) for a heading or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 - **Product.** Try `aperture.mjs pack.jpg --mode studio --largest`, `--mode bottle` for round bottles or `wrap.mjs` for labels. Check `turn.html` if present. For print sizes use a [fixed wall](assets/mat/README.md).
-- **Software.** One readable result first. One full workspace. Group features there or in subpages. Follow a value into its destination. Show an actual outcome outside the UI at page scale. Cut to a detail. Keep code with setup. Try `material.mjs marks <ids>` for SDKs. No fake endorsements, waves or washes.
+- **Software.** Try the demo before naming it. Lead with its result. Make the output the artwork. Skip unrelated scenery. One full workspace. Group features there or on subpages. Follow a value into use outside the UI. Keep code with setup. Try `material.mjs marks <ids>` for SDKs. No fake endorsements, waves or washes.
 - **Portfolio.** Lead with work in use and up close. Credit roles. Put specs on project pages. Try `gallery.mjs` or `score.mjs clip.mp3 --title Name`. For 2–6 pictures try `gallery.mjs captions.json a.jpg b.jpg --layout exchange`.
 - **Dashboard.** Start in the task. Use the drawn workflow. Use counts as filters or evidence. Skip a default stats row and sidebar. Pair edits with results. Group labels, values and units. Reconcile filtered totals. For shares see `rates.mjs`. No section quota.
 
@@ -86,6 +86,6 @@ Pair ink and ground on `body`. Write useful alt text. Match photos to packaging.
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 ```
 
-Trusted local HTML or loopback only. Try `--slow` under load. Recompose for phones. Hide the hero. Check middle and end at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads, type and final click. Review the full scroll as thumbnails. If you see the same box at every stop, rebuild the middle around the work inside it. Compare the weakest screen with a peer. Fix gaps and loose labels.
+Trusted local HTML or loopback only. Try `--slow` under load. Recompose for phones. Hide the hero. Check middle and end at 25% and 100% in light and dark. Scroll both ways. Check contrast, cold loads, type and final click. Scan thumbnails. Same box every time? Rebuild the middle around the work inside it. Compare the weakest screen with a peer. Fix gaps and loose labels.
 
 Trusted offline HTML only. Use `--also detail.html` up to five times. Run `--task steps.json --at 390` with motion, then `--at 320` (reduced motion, large type at end). Check `["see","#retry:focus"]` on your button after updates. Tab past sticky bars. Try `--deny-copy`. Skip submissions, external links and downloads. Report gaps.

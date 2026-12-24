@@ -146,11 +146,13 @@ export function detailDraw(kind,raw,text,flags){
   const key=subject(kind,text),list=studies[key],offset=Object.keys(studies).indexOf(key)*8;
   const {media,image,type,invent,lightForm,kinetic,scene}=flags;
   const print=(key==='print'||key==='show')&&(!media||media==='work'||media==='type')&&!flags.pool&&!flags.views;
-  const free=(print||kind==='software'&&(media==='ui'||media==='data')&&key!=='review')&&
-    (type||media==='type')&&!image&&!invent&&!kinetic&&!lightForm&&scene!=='off'&&!fixedColor(raw);
+  const graphic=(print||kind==='software'&&(media==='ui'||media==='data')&&key!=='review')&&
+    (type||media==='type')&&!image&&!invent&&!kinetic&&!lightForm;
+  const free=graphic&&scene!=='off'&&!fixedColor(raw);
   // Low seven bits hold a study (up to 8 per subject). High bits
   // select one of 16 swatches, where 0 means no color suggestion.
-  const roll=seed=>offset+1+seed%list.length+(free?128*(1+(Math.imul(seed,0x9e3779b9)>>>28)):0);
+  const variation=seed=>1+(Math.imul(seed,0x9e3779b9)>>>28);
+  const roll=seed=>offset+1+seed%list.length+(free?128*variation(seed):0);
   return {
     rate(history){
       const ids=history.slice(-4).flatMap(p=>p.d?[p.d]:[]);
@@ -167,21 +169,24 @@ export function detailDraw(kind,raw,text,flags){
       if(free){
         const [paper,ink,mark]=swatches[(n>>7)-1].split(' ').map(v=>'#'+v);
         result.color={paper,ink,mark,next:mark,other:paper};
+      }
+      // A color brief or a static page still leaves room for art direction.
+      if(graphic){
         result.art=print?[
           'Cut a letter from the title into the next shape.',
           'Mix two inks only where they overlap.',
           'Let the spacing change with the scale.',
           'Bring one printed edge up close.'
-        ][(n>>7)%4]:[
-          'Use a live sample as the main graphic.',
-          'Set the working controls flush with the page.',
-          'Enlarge a real output into a two-ink print.',
-          'Keep one large control in sharp relief.',
-          'Draw the identity from a change of state.',
-          'Take a shape from the result into the lettering.',
-          'Use one active color with several values of ink.',
-          'Give the working area one continuous surface.'
-        ][(n>>7)%8];
+        ][variation(seed)%4]:[
+          'Set one result at poster size.',
+          'Inset a control in the result.',
+          'Build a mosaic from the output.',
+          'Model a control in relief.',
+          'Use the change itself as a stencil.',
+          'Cut the result into the title.',
+          'Align the input and output on a shared edge.',
+          'Fill the page with a close crop of the result.'
+        ][variation(seed)%8];
       }
       return {detail:result,d:n};
     }

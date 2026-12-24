@@ -36,12 +36,12 @@ const examples={
     'the start of the evening|Let each choice assemble part of a personal running order. Turn the result into a single take-home programme.'
   ],
   request:[
-    'a missing title|Lead with the data people need to keep. Jump from a missing value to its source. Carry the fix into the call.',
-    'a second request that changes just one field|Name the task in the headline. Use one line for input. Give its answer the full width. Edit a field in place.',
-    'a batch with one exception|Lead with what runs in bulk. Open one exception in place. Update the total on retry.',
-    'a tiny answer inside a long response|Name the answer people came for. Start with that fragment. Keep it selected when opening the rest.',
-    'one record in two formats|Tell readers what goes in and what comes back. Hold one field still across formats. Copy the chosen format.',
-    'an input with accented names|Lead with the use in the receiving app. Work back to the call. Let one input update both.'
+    'a missing title|Name the field that matters in the headline. Jump from a missing value to its source. Carry the fix into the call.',
+    'a second request that changes just one field|Name the change in the headline. Use one line for input. Give its answer the full width. Edit a field in place.',
+    'a batch with one exception|Name what one call can process. Open one exception in place. Update the total on retry.',
+    'a tiny answer inside a long response|Lead with the answer a visitor needs. Start with that fragment. Keep it selected when opening the rest.',
+    'one record in two formats|Name the input and output in the headline. Hold one field still across formats. Copy the chosen format.',
+    'an input with accented names|Say where the result will land. Work back to the call. Let one input update both.'
   ],
   table:[
     'one order as served|Show the assembled order at a glance. Pick an item to see what goes into it. Keep the chosen portion with the price.',

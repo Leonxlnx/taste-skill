@@ -480,7 +480,8 @@ export function printStyles(result) {
     p.detail?.cue,
     p.detail?.color && 'If unbranded, start with ' + p.detail.color.paper + ' paper, ' +
       p.detail.color.ink + ' ink and ' + p.detail.color.mark + ' for the active state.' +
-      (p.start ? ' See .ts-tone.' : '') + ' ' + p.detail.art,
+      (p.start ? ' See .ts-tone.' : ''),
+    p.detail?.art,
     p.demo && 'Without defaults, try option '+p.demo[0]+' then '+p.demo[1]+' (wrap), '+p.demo[2]+'% on a range. Skip conflicts.',
     p.shot && 'If you control the view, '+p.shot[0].toLowerCase()+p.shot.slice(1),
     p.identity && 'For a new wordmark, '+p.identity+'. Skip stock slashes and bars.',
