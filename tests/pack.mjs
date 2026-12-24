@@ -533,7 +533,7 @@ try {
   assert.match(prompt, /^---\nname: design-taste-frontend\n/);
   assert(!/^hooks:|references\/kit\.md/m.test(prompt));
   assert(!/photos\.mjs|references\/photos\.md/.test(prompt));
-  assert(!/assets\/(?:mat|strip|continuity|prints|layers|contours|panels)\/|references\/type-elements\.md/.test(prompt));
+  assert(!/assets\/(?:mat|strip|continuity|prints|layers|contours|panels|solid)\/|references\/type-elements\.md/.test(prompt));
   assert(prompt.length < 7000);
   assert(prompt.includes('](references/writing.md)'));
   const writing = fs.readFileSync(path.join(skill, 'references/writing.md'), 'utf8');
@@ -554,8 +554,10 @@ try {
   assert(!prompt.includes('paper.mjs'));
   assert(!prompt.includes('contour.mjs'));
   assert(!prompt.includes('panels.mjs'));
+  assert(!prompt.includes('solid.mjs'));
   assert(sourceFor('SKILL.md').includes('](assets/contours/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/panels/README.md)'));
+  assert(sourceFor('SKILL.md').includes('](assets/solid/README.md)'));
   assert(!prompt.includes('layers.mjs'));
   assert(sourceFor('SKILL.md').includes('](assets/layers/README.md)'));
   assert(sourceFor('SKILL.md').includes('](assets/mat/README.md)'));

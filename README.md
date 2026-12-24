@@ -388,6 +388,8 @@ Use the chosen `sign.html` inside a heading or home link with a defined width. L
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
 
+**Bring a word into 3D.** The full Git install includes [Solid](skills/taste-skill/assets/solid/README.md). Run `node "<skill>/scripts/solid.mjs" "Echo" --ink 233BDB --render`. It gives you a transparent PNG, a model you can light in a 3D scene, and a React or JavaScript version you can turn as the page changes. Use `--mask mark.png` instead of a word to start with your own silhouette.
+
 **Show a proposal in place.** For a poster, cover or sign, [Mount](skills/taste-skill/scripts/mount.mjs) fits your artwork to a flat surface in a photo you may use. It prints CSS and leaves the photo intact. Measure the full image and the artwork in pixels. Trace the four corners of the blank area clockwise from the top left. For an 800 × 500 photo and a 360 × 540 poster, try
 
 ```sh
