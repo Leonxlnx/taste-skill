@@ -61,6 +61,19 @@ for(const [w,h] of [[288,284],[320,460],[390,606],[414,334],[549,775],[670,228],
   }
 }
 assert(contained>0&&contained<posesChecked/2);
+// A flanking image used to be just 132px wide and 1080px tall.
+for(const [w,h] of [[1920,1080],[390,606],[300,1000],[1354,617],[812,187]]){
+  for(const mode of ['spread','strip','single'])for(let n=3;n<=8;n++){
+    const subjects=Array.from({length:n},(_,i)=>({width:i%3?1500:700,height:1000}));
+    for(let i=0;i<n;i++){
+      const slots=compose(w,h,subjects,{mode,active:i,seed:i*127,gap:9});
+      assert(!slots.some(t=>t.height>h*.5&&t.width<t.height*.46),
+        [mode,w,h,n,i,'tall sliver'].join(' '));
+      if(mode==='strip')assert(slots.every(t=>t.width*t.height<=slots[i].width*slots[i].height),
+        [w,h,n,i,'lost focus'].join(' '));
+    }
+  }
+}
 const layouts=new Set(),leads=new Set();
 for(let seed=0;seed<128;seed++){
   const five=Array.from({length:5},()=>({width:1500,height:1000}));

@@ -79,9 +79,15 @@ export function compose(width,height,photos,settings={}) {
   }
 
   let best=null,low=Infinity,state=(seed^0x9e3779b9)>>>0;
+  // Rank real photographs ahead of slits. On extreme screens where
+  // every choice needs one, keep the controls usable.
+  const slit=s=>s.height>h*.46&&s.width<s.height*.5||
+    s.width>w*.5&&s.width>s.height*2.7;
   function offer(slots,order,priority=0,family=0){
     state=(Math.imul(state,1664525)+1013904223)>>>0;
     if(slots.some(s=>Math.min(s.width,s.height)<44))return;
+    const slits=slots.filter(slit).length;
+    if(slits)priority+=120+slits*25;
     const out=[];
     let cost=priority+(state/4294967296)*(mode==='spread'? .54:.04);
     if(mode==='spread'&&family===fav)cost-=family===4?3.5:1.55;
@@ -94,7 +100,11 @@ export function compose(width,height,photos,settings={}) {
       // A missed keep box or an overly thin strip costs more than moving a
       // split. A quiet photograph may still occupy a small secondary frame.
       if(cut.fit==='contain'&&!lock)cost+=(lead?18:6)+loss;
-      cost+=loss*loss*(lock?32:lead?3.5:1)*(mode==='strip'? .5:1);
+      cost+=loss*loss*(lock?32:lead?3.5:1);
+      // A sliver of a landscape is not a second view. Penalise a narrow
+      // frame only where it cuts across the direction of the photograph.
+      const narrow=Math.min(frame,1/frame);
+      if(narrow<.51&&loss>.52)cost+=Math.min(.51-narrow,loss-.52)*14;
       const min=Math.min(s.width,s.height);
       if(min<66)cost+=(66-min)/90;
       if(lead){
@@ -108,35 +118,32 @@ export function compose(width,height,photos,settings={}) {
   }
 
   if(mode==='strip'){
-    const len=side(paper,wide)-gap*(n-1);
-    if(len>=n*44){
-      const large=near(len*.5,44,len-44*(n-1));
-      offer(divide(paper,wide,each.map(i=>i===active?large:(len-large)/(n-1))),each);
-      // Where the marked subject needs extra room, borrow it from the
-      // other strips before switching to a whole photograph.
-      const need=photos.map(({keep},i)=>{
-        if(!keep)return 44;
-        const axis=wide?0:1;
-        const span=Math.min(1,keep[axis+2]+.025)-Math.max(0,keep[axis]-.025);
-        return Math.max(44,Math.ceil(span*(wide?h*ratios[i]:w/ratios[i])));
-      });
-      const spare=len-need.reduce((a,b)=>a+b,0);
-      if(spare>=0){
-        const grow=near(large-need[active],0,spare);
-        offer(divide(paper,wide,need.map((v,i)=>v+(i===active?grow:(spare-grow)/(n-1)))),each,.08);
-      }
-      if(best&&best.every(s=>s.fit==='cover'))return best;
-    }
-    // A tall subject or a short screen can force a letterbox in every
-    // slice. Fold the strip at the lead before letting that happen.
+    // Keep 'strip' as the file format name for older sets. The middle
+    // print now has two groups of neighbours. A small group can keep its
+    // own ratio instead of stretching to the full length of the page.
     const left=others.slice(0,Math.ceil(others.length/2)),right=others.slice(left.length);
-    for(const across of [wide,!wide])for(const fraction of [.45,.55,.63]){
-      const flank=(1-fraction)/2;
-      const [a,b,c]=divide(paper,across,[flank,fraction,flank]);
-      const first=divide(a,!across,left.map(()=>1)),last=divide(c,!across,right.map(()=>1));
-      offer([...first,b,...last],[...left,active,...right],.22);
+    const order=[...left,active,...right];
+    for(const across of [wide,!wide]){
+      const group=(s,ids)=>{
+        const ideal=ids.map(i=>side(s,across)*(across?1/ratios[i]:ratios[i]));
+        const room=side(s,!across)-gap*(ids.length-1);
+        const length=ideal.reduce((a,b)=>a+b,0);
+        const inset=Math.floor(Math.max(0,room-Math.max(length,.49*room))/2);
+        // Give the edges of a photo wall breathing room. Centre the
+        // neighbours as one group, so all visual gaps are deliberate.
+        const area=across?{...s,y:s.y+inset,height:s.height-2*inset}
+          :{...s,x:s.x+inset,width:s.width-2*inset};
+        return divide(area,!across,ideal.map(v=>near(v,room/ids.length*.78,room/ids.length*1.22)));
+      };
+      for(const focus of [.38,.45,.52,.59,.65])for(const equal of [true,false]){
+        const before=(1-focus)*(equal? .5:left.length/others.length);
+        const [l,center,r]=divide(paper,across,[before,focus,1-focus-before]);
+        const slots=[...group(l,left),center,...group(r,right)];
+        const openness=1-slots.reduce((t,s)=>t+s.width*s.height,0)/area;
+        offer(slots,order,openness*.65+(across===wide?0:.14));
+      }
     }
-    if(best)return best;
+    if(best&&!best.some(slit))return best;
   }
   const front=[active,...others];
   if(mode==='spread'&&n===5){
@@ -193,7 +200,7 @@ export function compose(width,height,photos,settings={}) {
       }
     }
   }
-  if(!best)for(let k=1;k<=n;k++){
+  if(!best||best.some(slit))for(let k=1;k<=n;k++){
     offer(cells(paper,wide,each,k),each);
     offer(cells(paper,!wide,each,k),each);
   }

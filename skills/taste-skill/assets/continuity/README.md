@@ -39,7 +39,7 @@ gallery.choose({ mode: 'single' });
 // gallery.destroy() on removal
 ```
 
-The layout tries different groupings before falling back to showing an entire photograph. `spread` builds a mosaic, `strip` gives the selection room between narrower views and `single` shows it uncropped. An index stays with a photo even if it changes sides. The same seed, frame, selection and pictures give the same result. Very constrained sizes can converge on one safe arrangement. Keep the measured frame free of padding, borders and transforms. The controls need room to wrap. A missing picture keeps the simple links.
+The layout tries different groupings before falling back to showing an entire photograph. `spread` builds a mosaic, `strip` (Focus) places the selection between two groups, sized to keep the photographs readable and `single` shows it uncropped. An index stays with a photo even if it changes sides. The same seed, frame, selection and pictures give the same result. Very constrained sizes can converge on one safe arrangement. Keep the measured frame free of padding, borders and transforms. The controls need room to wrap. A missing picture keeps the simple links.
 
 For a custom renderer, `compose(width, height, photos, settings)` accepts `{width, height, keep?}` records. It returns a slot per photo in input order with CSS pixel bounds, `fit` and two `position` fractions. Use ordinary image links if it returns `null`. Set `motion: false` on the driver for direct changes even when the browser allows motion.
 

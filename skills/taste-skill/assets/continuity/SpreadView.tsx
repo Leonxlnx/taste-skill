@@ -10,7 +10,7 @@ export type Photograph={
   /** [left, top, right, bottom] from 0 to 1 in the displayed original. */
   keep?:readonly number[];
 };
-const words={spread:'Mosaic',strip:'Strip',single:'Full photo',back:'Previous',next:'Next'};
+const words={spread:'Mosaic',strip:'Focus',single:'Full photo',back:'Previous',next:'Next'};
 type Props={
   title:string;
   works:readonly Photograph[];

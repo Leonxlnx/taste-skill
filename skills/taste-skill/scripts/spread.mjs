@@ -16,7 +16,7 @@
   keep is optional. Give [left, top, right, bottom] from 0 to 1.
   Use the same point twice for a focal point. Full original if it won't fit.
   JPEG, PNG or WebP up to 8 MB and 24 MP each, 40 MB in total.
-  --mode spread, strip or single. --active starts at zero.
+  --mode spread (Mosaic), strip (Focus) or single (Full photo). --active starts at zero.
   --gap 0 to 64. --seed 0 to 4294967295. No dependencies or network.
 */
 import './lib/help.mjs';

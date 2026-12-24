@@ -73,7 +73,7 @@ input:invalid{border-color:#b01c04}
 <button type="button" data-spread-step="next">Next</button>
 <span data-spread-status aria-live="polite" aria-atomic="true"></span>
 <button type="button" data-spread-mode="spread">Mosaic</button>
-<button type="button" data-spread-mode="strip">Strip</button>
+<button type="button" data-spread-mode="strip">Focus</button>
 <button type="button" data-spread-mode="single">Full photo</button>
 </div>
 </section>
