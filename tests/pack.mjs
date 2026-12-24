@@ -778,7 +778,7 @@ try {
     assert.match(fs.readFileSync(path.join(root,start.folder,'menu.css'),'utf8'), /ts-routes/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'menu.js'),'utf8'), /popoverTargetElement/);
     const openingSheet=fs.readFileSync(path.join(root,start.folder,'opening.css'),'utf8');
-    const focus=':is(.ts-horizon > .action > .ts-button,.ts-main-'+button+'):focus-visible';
+    const focus=':is(:where(.ts-horizon > .action > .ts-button),.ts-main-'+button+'):focus-visible';
     assert(openingSheet.includes(focus));
     assert.match(openingSheet.split(focus)[1].split('}')[0],/outline:\s*2px solid/);
     assert.match(fs.readFileSync(path.join(root,start.folder,'opening.html'),'utf8'), /class="ts-horizon"/);

@@ -302,7 +302,22 @@ async function moved(tab){
     assert.notEqual(free[0][0],data.unrelated);
     assert.deepEqual(free,original,buttonNames[i]);
   }
-  console.log('ok -',data.rows.length,'main actions retain shape and brand color when moved outside the grid');
+  // A positioned link belongs to the project. Its pseudo-elements should
+  // still use that link as their containing block, even with no starter grid.
+  const relocated=await evaluate(()=>{
+    const style=document.createElement('style');
+    style.textContent='.turn.live{display:inline-flex;position:absolute;bottom:15px;right:11px}aside{position:relative;min-height:84px}';
+    document.head.append(style);
+    return [...document.querySelectorAll('section aside a')].map(b=>{
+      b.classList.add('turn','live');
+      const s=getComputedStyle(b),edge=b.parentElement.getBoundingClientRect(),r=b.getBoundingClientRect();
+      return [s.display,s.position,Math.round(edge.right-r.right),Math.round(edge.bottom-r.bottom),s.color];
+    });
+  });
+  assert.equal(relocated.length,buttonNames.length);
+  for(const [i,state] of relocated.entries())
+    assert.deepEqual(state,['flex','absolute',11,15,data.rows[i][0][0][0]],buttonNames[i]);
+  console.log('ok -',data.rows.length,'main actions keep their colors and accept placement outside the starter grid');
 }
 selection();
 if(!process.argv.includes('--no-browser'))await pictureLab(inspect);
