@@ -121,3 +121,31 @@ try{
   assert.equal(readFileSync(file,'utf8'),before);
 }finally{rmSync(root,{recursive:true,force:true})}
 console.log('ok - '+total+' seeded shortlists, replay, scoped selection, custom artwork and recent history');
+
+// A "tour" of a typeface or a two-day print festival needs no survey,
+// stereo visualization or assembly drawing. Keep explicit choices valid.
+for(const [kind,facts,media] of [
+  ['site','Poster festival. Two inks, printed matter, free entry, screen printing lessons.','type'],
+  ['product','Type family for print. A tour of the variable font and a specimen.','type'],
+  ['portfolio','Grafikdesign für Bühnen, Plakate und Bücher.','work'],
+  ['site','An independent museum of ceramics. Timetable and ticket sales.',undefined]
+]){
+  const choices=new Set();
+  for(let seed=0;seed<64;seed++){
+    const menu=style(kind,facts,{seed:seed*239+47,media});
+    for(const id of menu.mix){
+      assert(!['terrain','model-table','spectrum','exploded'].includes(id),facts+' '+id);
+      choices.add(id);
+    }
+  }
+  assert(choices.size>9);
+  assert.equal(style(kind,facts,{seed:7,media,from:'terrain'}).picks[0].id,'terrain');
+  assert(style(kind,facts+' Layout terrain.',{seed:7,media}).mix.includes('terrain'));
+}
+assert(style('site','A concertina invitation',{media:'type',seed:22}).mix.includes('foldout'));
+for(const [id,facts] of [['terrain','Relief map'],['model-table','Choose a floor plan'],
+  ['spectrum','A colour swatch collection'],['exploded','Take apart a hinge']]){
+  const row=index.get(id);
+  assert(relevance([row],facts,{kind:'site',cues:[]}).score.get(row)>=0);
+}
+console.log('ok - reserve specialist media for matching subjects or explicit directions');
