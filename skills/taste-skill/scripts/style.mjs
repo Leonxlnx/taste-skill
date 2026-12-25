@@ -520,8 +520,12 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
         values.scene='off';
       }
     }
+    // The full install has a private set of page studies. Never fetch
+    // them from the CLI. Keep the compact distribution self-contained.
+    const studies=values.story&&existsSync(new URL('./lib/studies.mjs',import.meta.url))&&
+      await import('./lib/studies.mjs');
     const story = (values.story || ['chapter','surface','scene','views','gsap'].some(k=>values[k]!==undefined)) &&
-      (await import('./lib/page-draw.mjs')).pageDraw(...positionals,values);
+      (await import('./lib/page-draw.mjs')).pageDraw(...positionals,values,studies?.pages);
     const sheet=values.sheet && (await import('./lib/sheet-source.mjs')).sheet(values);
     let refine, title, action, art, lang;
     const ui=values.image && values.media==='ui' && positionals[0]==='software';
@@ -559,10 +563,6 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
       }
     }
     const result = style(...positionals, { ...values, title, action, lightForm:art?.pick, judge:story?.judge });
-    // The full install has a private set of page studies. Never fetch
-    // them from the CLI. Keep the compact distribution self-contained.
-    const studies=values.story&&existsSync(new URL('./lib/studies.mjs',import.meta.url))&&
-      await import('./lib/studies.mjs');
     const stories = story && result.picks.map(story.options);
     function assemble(files) {
       result.picks.forEach((p,i)=>{

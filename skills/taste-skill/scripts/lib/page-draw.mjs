@@ -20,19 +20,19 @@ function signature(book) {
   return id;
 }
 
-export function pageDraw(kind, summary, flags) {
+export function pageDraw(kind, summary, flags, pages) {
   const { single, image, pool, views, scene, media, gsap, surface, chapter } = flags;
   if (!flags.story) throw Error('Use --chapter, --scene, --surface, --views and --gsap with --story.');
   if (views !== undefined && (!['photo','work'].includes(media) || kind === 'dashboard' ||
       !Number.isSafeInteger(views) || views < Math.max(1,pool ?? 0,image?.length ?? 0)))
-    throw Error('Count all photos or works with --views N. Include opening options. Use --story and --media photo or work on a page.');
+    throw Error('Count all photos or works with --views N, including the opening. Use --story and --media photo or work.');
   const off = scene === 'off' ? 'off' : undefined;
-  const preset = { summary, media, pace:flags.pace, artSet:!!(flags.invent||flags.kinetic||flags.light||off), gsap:!!gsap, autoScene:!scene || scene === 'auto',
+  const preset = { pages, summary, media, pace:flags.pace, artSet:!!(flags.invent||flags.kinetic||flags.light||off), gsap:!!gsap, autoScene:!scene || scene === 'auto',
     pool:single ? 1 : image?.length ?? pool, views:views ?? (single ? 1 : undefined),
     surface:surface ?? off, chapter:chapter ?? off };
   const makePicker = () => chooseScene(kind,{...flags,summary:intent(summary)});
-  const pick = makePicker(), drawn = new Set();
-  const options = p => ({...preset, task:p.task, study:p.turn, seed:p.seed, scene:pick(p), drawn,
+  const pick = makePicker(), drawn = new Set(),cuts=new Map();
+  const options = p => ({...preset, task:p.task, study:p.turn, seed:p.seed, scene:pick(p), drawn,cuts,
     actionId:p.detail?.id, specimen:!!p.face});
 
   // Explicit seeds, sheets and opt-outs do not need a look ahead. Nothing
@@ -47,6 +47,7 @@ export function pageDraw(kind, summary, flags) {
       if (!seen.has(seed)) {
         const chosen = makePicker()({id,task,seed});
         const book = plan(kind,id,{...preset,task,seed,scene:chosen});
+        pages?.(book,undefined,preset);
         if (book.motif) motifs.add(seed);
         seen.set(seed, signature(book));
       }

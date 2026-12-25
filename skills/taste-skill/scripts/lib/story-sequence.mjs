@@ -5,7 +5,7 @@ import { renderTiles } from './bento-grid.mjs';
 import { pageFinish } from './page-finish.mjs';
 
 export const patterns = {
-  bento:['bento','One bento. Give each item a real view or value. Resize with bento.mjs.','TTTTTT/WWWWWW','T/W'],
+  bento:['bento','Real views in bento.mjs.','TTTTTT/WWWWWW','T/W'],
   offset:['wide','Align title and wide view.','TTTTTT/WWWWWW','T/W'],
   sweep:['wide','Bleed both edges. Inset the fact.','WWWWWW/.CCCC.','WWWWWW/.CCCC.'],
   plate:['wide','Full width result.','WWWWWW','W'],
@@ -15,7 +15,7 @@ export const patterns = {
   diagonal:['edge','Pair detail and fact above the view.','DDDCCC/WWWWWW','DDD/CCC/WWW'],
   match:['edge','Join unequal views.','WWDDDD/CCDDDD','WWDD/CCCC'],
   facing:['pair','Align title with the pair.','TTTT../WWWDDD','TT/WD'],
-  hinge:['pair','Compare on one scale.','WWWDDD/..CC..','W/D/C'],
+  hinge:['pair','Compare at one scale.','WWWDDD/..CC..','W/D/C'],
   proof:['pair','State one difference.','TTTTTT/WWWDDD/CCCC..','T/W/D/C'],
   interval:['pair','Center a pair at one scale.','.WWDD.','WW./.DD'],
   lens:['detail','Detail and note beside the whole.','WWWDDD/WWWCCC','WWWW/DDDD/CCCC'],
@@ -34,12 +34,12 @@ export const patterns = {
   facingPage:['spread','Name the detail beside the work.','WWWTTT/WWWDDD','W/T/D'],
   step:['spread','Keep detail and note together.','DDWWWW/CCWWWW','D/W/C'],
   rise:['spread','Join equal frames on the horizon.','WWWDDD','W/D'],
-  contents:['rows','Group related entries with space.','TTTTTT/LLLLLL','T/L'],
+  contents:['rows','Group by spacing.','TTTTTT/LLLLLL','T/L'],
   ledger:['rows','Align related values.','.TTTT./.LLLL.','TTTTT./LLLLLL'],
   reading:['rows','Bring related facts close together.','.LLLL.','L'],
   entries:['rows','Group entries with their action.','.LLLL./.AAAA.','L/A'],
-  shelf:['shelf','Let a small choice change the whole view.','.LLLL./WWWWWW','L/W'],
-  index:['shelf','Fit live choices beside one large view.','WWWWLL','W/L'],
+  shelf:['shelf','Change the view on selection.','.LLLL./WWWWWW','L/W'],
+  index:['shelf','Choices beside a large view.','WWWWLL','W/L'],
   strip:['shelf','Spread options. Name a difference.','LLLLLL/CCCC..','L/C'],
   stack:['shelf','Preview above related choices.','WWWCCC/LLLLLL','WW./CCC/LLL'],
   close:['finish','Center terms beside the action.','.CCAA.','C/A'],
@@ -218,7 +218,7 @@ export function pageFiles(book,patterns,joined) {
       continue;
     }
     if(!Object.hasOwn(patterns,step.pattern)) throw Error('Unknown section layout.');
-    const [part,guide,grid,small]=patterns[step.pattern];
+    const [part,guide,grid,small,css]=patterns[step.pattern];
     const end=!joined&&i===book.target&&(book.closing||book.inset);
     const advice=end?end+' Replace this grid with scene-template.html outside .ts-flow.':guide;
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
@@ -246,6 +246,7 @@ export function pageFiles(book,patterns,joined) {
       ['margin','footnote'].includes(step.pattern)?'\n  align-items: end;':
       part==='rows'||part==='work'?'\n  align-items: start;':'';
     styles.push(root+' > .'+cls+' {\n  margin-block-start: '+space+';\n  grid-template-areas: '+areas(wide)+';'+extras+'\n}');
+    if(css)styles.push(css.replaceAll('&',root+' > .'+cls));
     if(step.pattern==='rise'){
       const photo=name=>':has(> .'+name+' > :is(img,picture):only-child)';
       styles.push(root+' > .'+cls+photo('work')+photo('other')+' { padding-inline: 0; gap: 0; align-items: end; }');

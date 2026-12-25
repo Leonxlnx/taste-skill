@@ -12,12 +12,12 @@
   --carry  See carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
   --focus 63,22  x,y % from top left.
-  --gsap  Use existing GSAP and ScrollTrigger.
+  --gsap  Reuse GSAP and ScrollTrigger.
   --seed 0–4294967295 repeats. --json for paths.
 
   Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
-  Fill body.html and body.css. Dashboards get state notes.
-  Set art and --shift-ratio in transition.html. Load its CSS and JS once.
+  Fill body.html and body.css or use dashboard notes.
+  Set art and --shift-ratio in transition.html. Link CSS and JS once.
   Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
 import './lib/help.mjs';
@@ -137,7 +137,10 @@ export function buildStory(kind,id,options={}) {
   const detail=!book.still&&detailFiles(kind,options);
   const layout={...stageFiles(book.series),...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
     ...(book.chapter&&chapterFiles(book.chapter,kind,book.seed)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
-  const body=assemble(book,patterns,layout);
+  // A full installation can use an alternate set of compatible grids.
+  // Limit it to this book so the editor and export agree across replays.
+  const table=options.pages?.(book,patterns,options)??patterns;
+  const body=assemble(book,table,layout);
   Object.assign(layout,body.updated);
   const data={
     ...layout,
@@ -145,7 +148,7 @@ export function buildStory(kind,id,options={}) {
     ...(kind!=='dashboard'&&{'body.html':body.html,'body.css':body.css}),
     'transition.html':shift.html,'transition.css':shift.css,'transition.js':shift.js,
     ...(book.carry&&{...sample,'carry.js':carryScript(book.gsap,code)}),
-    'index.html':storyboard(book,layout)
+    'index.html':storyboard(book,layout,table)
   };
   // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
   if(book.scene&&options.stills)

@@ -539,7 +539,7 @@ ol{list-style:none;padding:0;margin-block:16px}
 @media(max-width:375px){.brand svg{display:none}header{padding-inline:11px}h1{font-size:19px}#download{padding-inline:10px}.edit{padding-inline:8px}.edit .tools{gap:5px}}
 `;
 
-export function storyboard(book,layout){
+export function storyboard(book,layout,table=patterns){
   if(Buffer.isBuffer(layout?.['surface.png']))layout={...layout,'surface.png':layout['surface.png'].toString('base64')};
   const desk=book.kind==='dashboard';
   const picture=key=>'data:image/svg+xml;base64,'+Buffer.from(coast(key)).toString('base64');
@@ -550,7 +550,7 @@ export function storyboard(book,layout){
   const start=[
     "'use strict';",bundle,position,endLayout,pageFinish,renderTiles,pageFiles,assemble,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
-    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
+    'poses:{'+functions+'},...'+safe({moves,patterns:table,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
 
   return `${editorHead(start,{image:'blob',drawn:true})}
@@ -567,9 +567,9 @@ export function storyboard(book,layout){
 <p role="status" id="status"></p>
 ${book.scene?'<a href="scene.html" style="color:var(--active)">Try the '+book.scene+' layout</a>':
 book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
-<button id="download" title="Save the edited storyboard, notes and code">Download ZIP</button>
+<button id="download" title="Save storyboard and code">Download ZIP</button>
 </header>
-<noscript>Open sequence.txt and the transition files in this folder. Enable JavaScript here for the editor.</noscript>
+<noscript>Read sequence.txt. Enable JavaScript to edit.</noscript>
 <main>
 <article aria-label="Transition">
 <div class="stage">

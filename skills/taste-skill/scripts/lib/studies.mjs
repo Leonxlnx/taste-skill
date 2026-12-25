@@ -63,6 +63,48 @@ export const studies=[
   ['data','evidence','https://www.tinybird.co/','Compare one prominent quantity with the full set of results.','Track one field from the query to the chart it supplies.'],
   ['data','evidence','https://clerk.com/','Which fields make the form recognisable at a glance?','Compare the small form with how it sits in the complete workspace.'],
   ['data','evidence','https://www.svix.com/','Which columns remain readable beside a detailed payload?','Follow one event from a delivery list into its content.'],
+  ['studio','scene','https://www.infinity9.com/','Can the first picture set the scale of the whole page?','Give the final scene something new to show in the same world.'],
+  ['object','evidence','https://gross-zerkleinerer.de/','What is the smallest detail that still identifies the whole machine?','Go from a close view to actual use, then show what fits around it.'],
+  ['place','scene','https://www.akrich-savary-avocats.com/','Which side of the room can hold a changing line without a panel?','Keep the view in place as the question changes. Reuse its darkest tone at contact.'],
+  ['tools','instrument','https://almosthuman.tech/','Can a real group of results introduce the product before any description?','Use the same examples to explain the process. Change the ground at that turn.'],
+  ['object','scene','https://sailracing.com/de-de','How much space does the garment need beside its surroundings?','Keep the light from the outdoor scene on the construction detail.'],
+  ['tools','evidence','https://www.centerseat.ai/','What can the customer verify in a single product view?','Set up the question before the working example. Let the result end the explanation.'],
+  ['culture','scene','https://ente.com/rewind/','Which part of the illustration can extend past its own scene?','Use a shared contour to cross a change in colour without changing medium.'],
+  ['culture','type','https://aim.obys.agency/','Which shapes in the name are already present in the work?','Keep that proportion when a title gives way to one complete work.'],
+  ['studio','editorial','https://proartfilms.co/','What could pass behind the type while the person stays in front?','Move through the work and give the name an equally large role at the close.'],
+  ['studio','type','https://jozue.fr/','How can the title and selected project use the same space?','Compare the identifying detail at the start with the one that signs the page.'],
+  ['studio','catalog','https://www.chetwoods.com/','Which edges of the composition stay fixed across unlike projects?','Carry the meaning of each colour from overview to individual work.'],
+  ['object','instrument','https://snapa.sites.uprock.pro/','How does the scale of a product change when one control takes the lead?','Follow the device into use. Carry the housing colour into the companion view.'],
+  ['place','editorial','https://dcspaces.co.uk/','Can two photographs share a direction of light even at different sizes?','Try changing distance instead of changing the palette between rooms.'],
+  ['place','catalog','https://www.terakawaoffice.com/en/','Which still deserves a whole wall, and which two make sense together?','Move from one complete project to smaller choices at the same scale.'],
+  ['studio','scene','https://www.aaronbrimhall.com/','What reference point survives a wide crop and a much closer view?','Keep a single accent on controls as the photographs change in scale.'],
+  ['culture','editorial','https://intraprenoer.de/en/','What gives the drawings and portraits a similar outline?','Let that outline return in a contact action the visitor can use.'],
+  ['studio','scene','https://pre-stealth.com/','Where can the prompt sit without covering the important part of the scene?','Let one setting carry a change of time. Keep fine details clear of the form.'],
+  ['tools','instrument','https://beamy.xyz/','What becomes easier to see when one layer moves away from the others?','Let the selected layer identify the result after the view comes back together.'],
+  ['place','editorial','https://structureengineering.com.au/','Where can the surface itself explain what a technical service does?','Use the same structural detail at reading distance behind a short invitation.'],
+  ['object','type','https://baarro.com/','Which useful diagram shares a shape with the name?','Give open space a purpose when the visitor asks for the next detail.'],
+  ['tools','type','https://indx.co/','Which distinctive feature stays visible when the result gets smaller?','Connect a selection in one view to its precise effect in the next.'],
+  ['studio','catalog','https://randolphscottbell.com/','How does the work show which service a visitor needs?','Open the relevant example before asking someone to choose a service.'],
+  ['culture','evidence','https://altamedfoundation.org/','Can you see how far the current project has come?','Relate the specific need to the next event and the way to take part.'],
+  ['place','scene','https://citadelgroup.org/','Which detail of the location is worth seeing up close?','Let one place establish scale, supply evidence and return for directions.'],
+  ["culture","catalog","https://inkfishnyc.com/","Can a moving image and its title share a single selectable area?","Go from choosing a work to one scene, then offer a related work at the same scale."],
+  ["tools","scene","https://terminal-industries.com/","What piece of equipment tells you who the product is for?","Follow the same job from the physical setting into a decision in the product."],
+  ["studio","type","https://grids03.obys.agency/","Which part of the name is wide enough to set the margins for the images?","Keep one gap recognizable even when the subject and background switch places."],
+  ["place","editorial","https://azimuteresidencial.com.br/","What can a visitor learn from the walk between two spaces?","Show how light changes from the outside to an interior and back into the garden."],
+  ["object","evidence","https://relevovinco.com/","How little contrast can a real surface carry and still reveal what it is made of?","Start with a finished detail. Show the tool that made it and the result in use."],
+  ["tools","instrument","https://www.kerny.io/","How much of a product can be left out while the result is still clear?","Carry one value from its context into the next question. Keep the controls nearby."],
+  ["studio","scene","https://mindmarket.com/","Where does an area of color become a shape someone can recognize?","Let the original edge reveal the first real project. Pick up its color at the close."],
+  ["culture","editorial","https://alexandracapitanescu.com/en","Which changes in light separate the artist from the audience?","Let work made by the audience lead back to the date and place of the next event."],
+  ["object","catalog","https://www.idealworks.com/en","What needs to be in the frame to make a product's scale clear?","Change from a single tool to a whole room. Keep one point of comparison in view."],
+  ["place","scene","https://www.bcgbuildingdesign.com.au/","How much of the room does one opening in the facade explain?","Use the same window to place the visitor outside, then inside."],
+  ["studio","editorial","https://endcap.design/","Can one picture explain what is being offered before a list of services?","Return to the first location at a new distance for the contact area."],
+  ["tools","instrument","https://superlist.craftedbygc.com/","Which objects can the visitor arrange with a single action?","Bring separate results together at the point where they can be used."],
+  ["object","scene","https://nualt.fr/","How does one small part make the scale of the larger system legible?","Expand a working part and let its proportions guide the final set of links."],
+  ["studio","type","https://velourproductions.com/","Which pieces of a project can sit directly against the weight of the name?","Move the images into a selection. Use the same width for the next action."],
+  ["place","evidence","https://www.miljofyrtarn.no/","Can you keep the horizon stable while explaining changes in a place?","Keep distance and light consistent while moving between different jobs."],
+  ["studio","catalog","https://www.paragonproductions.co/","How can the title frame the width of the films?","Let an object from production carry the final mark at the same scale."],
+  ["culture","evidence","https://fundaacps.org/","Which choice is easiest to explain with one real example?","Connect a specific piece of work with a way for someone to take part."],
+  ["place","editorial","https://www.streathersdaynessmith.co.uk/","Do staff and place belong in the same kind of light?","Let the surroundings lead to someone who can answer the next question."],
 ];
 
 const topics={
@@ -87,7 +129,7 @@ export function research(pick,{pace,media}={}){
     // Use real working surfaces and data hierarchies. Keep campaign
     // transitions and dramatic art direction off operational screens.
     first=choose(studies.filter(([group])=>group==='data'),'records');
-    second=choose(studies.filter(([group])=>group==='tools'),'use');
+    second=choose(studies.filter(([group,role])=>group==='tools'&&['instrument','editorial','catalog'].includes(role)),'use');
   }else{
     // Six recent action IDs already survive replay and history. Give each
     // a disjoint shelf. This keeps the same reference pair on exact replays
@@ -112,3 +154,5 @@ export function annotate(pick,options){
 }
 
 export { bindings } from '../../assets/continuity/chapter.mjs';
+
+export { pages } from '../../assets/sequence/pages.mjs';

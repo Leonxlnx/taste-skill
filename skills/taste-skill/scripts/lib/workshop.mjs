@@ -24,6 +24,8 @@ export function workshop(pick,options) {
   if (page) {
     if (/\b(?:text over (?:an? |the )?(?:photo|image)|(?:photo|image) overlay|visible subject|focal (?:point|area)|avoid covering|text auf dem (?:foto|bild)|bildausschnitt)\b/i.test(options.summary))
       return movement('focus','Keep the marked details clear of the actual controls. If a crop cannot fit, move the action alongside.');
+    if(count>=3&&/\b(?:photo (?:essay|sequence|story|series)|fixed (?:image|photo) order|same (?:images|photographs|photos)|bildfolge|fotoreihe|fotoreportage|bildstrecke|gleiche fotos)\b/i.test(options.summary))
+      return 'Use photoEditions in assets/sequence/pages.mjs. Pass photo ratios in reading order. Keep the same work and words. Compare five arrangements. See assets/sequence/README.md.';
     if(count>=3&&count<=8&&matches('album diptych negatives horizon')){
       return local('spread.mjs --mode '+(name==='negatives'?'strip':'spread')+' --seed '+pick.seed,
         'Mark what must stay visible in each photo. Open a full view without losing the selection.');

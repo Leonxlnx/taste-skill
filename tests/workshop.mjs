@@ -34,7 +34,7 @@ for(const [set,name] of editions)for(const letter of set.replace(/\d/g,'')){
     assert(help.length<=228&&help.length>55&&!/[\n;<>]/.test(help));
     const file=help.match(/\b([a-z]+\.mjs)\b/g);
     assert.equal(file?.length,1);
-    const path=(help.includes('scripts/')?'scripts/':'assets/continuity/')+file[0];
+    const path=(help.includes('scripts/')?'scripts/':help.includes('assets/sequence/')?'assets/sequence/':'assets/continuity/')+file[0];
     assert(existsSync(new URL('../skills/taste-skill/'+path,import.meta.url)),path);
     actions.add(path);
     if(/layers|decal|peek|panels|exhibit|handoff|spread/.test(path))assert('pw'.includes(letter));
@@ -90,6 +90,13 @@ console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.si
     assert.doesNotMatch(trial(s),/focus\.mjs/);
   assert.doesNotMatch(trial('image overlay','ui'),/focus\.mjs/);
   assert.doesNotMatch(trial('lunar orbit','type'),/globe\.mjs/);
+  const album=(summary,views=5,media='photo')=>workshop(pick,{media,views,pace:'showcase',summary});
+  for(const name of ['photo essay','Photo series','Fotoreportage','Use the same photos']){
+    assert.match(album(name),/photoEditions/);
+    assert.doesNotMatch(album(name,2),/photoEditions/);
+    assert.doesNotMatch(album(name,4,'ui')||'',/photoEditions/);
+  }
+  assert.doesNotMatch(album('time series of stars'),/photoEditions/);
 }
 
 const path=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
