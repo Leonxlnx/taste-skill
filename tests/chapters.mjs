@@ -9,6 +9,32 @@ import { illustratedChecks } from './illustrated.mjs';
 import { unpack } from './stored-zip.mjs';
 import './chapter-react.mjs';
 
+// A previous museum run put a magnifier over the directions to the building.
+// Admission and access must survive even on the most animated version.
+{
+  const summary='Touring photography exhibition on space exploration, historic journey from lunar orbit to surface, photographs and a saved museum visit, view and compare frames';
+  const skip=/^(Rights|Terms|Access|Day|Arrival|Plan|Prices?|Fees|Rates?|Hours|Contact|Booking|Tickets|Location)$/;
+  const opts={summary,pace:'showcase',media:'work',views:17};
+  let loupe=0,joined=0;
+  for(let i=0;i<80;i++){
+    const seed=1099350211+i;
+    const scene=i%3===0?'loupe':i%3===1?'wall':'auto';
+    const b=plan('site','salon',{...opts,seed,scene});
+    if(b.scene==='loupe')loupe++;
+    if(b.scene&&b.target!==b.steps.length-1)
+      assert.doesNotMatch(b.steps[b.target].label,skip,scene+' '+seed);
+    for(const s of b.steps.filter(s=>s.linked)){
+      joined++;
+      assert.doesNotMatch(s.label,skip,scene+' '+seed);
+    }
+    if(i===0){
+      assert(b.steps.some(s=>s.label==='Arrival'));
+      assert(b.target>0,'An exhibit was available in the body');
+    }
+  }
+  assert(loupe>20&&joined>20);
+}
+
 const modes=['reel','drift','prints','track'];
 const counts={reel:0,drift:0,prints:0};
 for(const [kind,id,task] of [['place','horizon','stay'],['site','horizon','live-date'],

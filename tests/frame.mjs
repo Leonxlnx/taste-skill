@@ -51,6 +51,9 @@ function catalogue() {
     for (const position of slots) {
       const plan = position ? scene(position,id) : (desk ? deskFrames : siteFrames)[id];
       const size=checkMap(id,plan);
+      // A workspace may use a proper sidebar with room for its tools.
+      if(!desk)for(const row of [plan.rules,plan.align,plan.small])
+        assert.doesNotMatch(row?.N||'',/flex-direction:\s*column/,id+' forces a vertical menu');
       assert.doesNotMatch(JSON.stringify(plan),/writing-mode:\s*(?:vertical|sideways)|rotate\(\s*-?(?:90deg|\.25turn)/i,id+' uses a sideways label');
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
@@ -718,5 +721,5 @@ try {
     console.log('ok - CSS, tracks, visible slots, eight title positions, bounds at nine widths and unbroken German words across four fonts');
   }
 } finally {
-  fs.rmSync(root,{recursive:true,force:true,maxRetries:3});
+  fs.rmSync(root,{recursive:true,force:true,maxRetries:10});
 }

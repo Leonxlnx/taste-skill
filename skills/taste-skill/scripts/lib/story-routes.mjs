@@ -132,7 +132,7 @@ const arcs = {
   ],
   visit: [
     'open|Place|Show where and why to visit.',
-    'wide|Arrival|Show the first landmark.',
+    'wide|Landmark|Show the first landmark.',
     'edge|Activity|Step inside.',
     'shelf|Choice|Compare real choices.',
     'aside|Access|Show access at the relevant point.',
@@ -146,7 +146,7 @@ const arcs = {
     'shelf|Choice|Compare rooms on one feature.',
     'rows|Rates|Show nightly rate and total for these guests.',
     'wide|Surroundings|Follow the view outside.',
-    'aside|Arrival|Pair directions with arrival times.',
+    'pair|Entrance|Show the door. Give directions and check-in times.',
     'work|Request|Check dates and guests. Explain unavailable dates.',
     'finish|Enquiry|Review room, dates, guests and total.'
   ],

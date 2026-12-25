@@ -1,4 +1,5 @@
 import './help.mjs';
+import { visual } from './scene-plan.mjs';
 import { hash, rotation } from './style-random.mjs';
 import { chapterStyle, chapterScript } from './chapter-stage.mjs';
 import { planesMatch, planesCue, planesFiles } from './planes.mjs';
@@ -80,7 +81,8 @@ function pair(book,options){
     for(let n=2;n<=3&&i+n<steps.length;n++){
       if(!requested&&options.left<n)continue;
       const group=steps.slice(i,i+n);
-      if(i<=scene&&scene<i+n||group.some(s=>['rows','work','finish','shelf'].includes(s.part)))continue;
+      // Venue and its actual entrance form one photographic pair in a programme.
+      if(i<=scene&&scene<i+n||group.some(s=>!requested&&!visual(s)&&!(s.label==='Access'&&group[0].label==='Venue')||['rows','work','finish','shelf'].includes(s.part)))continue;
       // Prefer a free pair when a built-in carry already uses this stop.
       // Keep a competing cut possible and allow the only available pair.
       const conflict=!requested&&book.carry&&!media&&!group[0].bond&&group.includes(steps[book.target]);

@@ -50,6 +50,9 @@ export function chooseScene(kind,{scene,story,media,single,pool,image,views,summ
   };
 }
 
+// Keep travel, terms and admission outside the picture sequence.
+export const visual=s=>!/^(Rights|Terms|Access|Getting there|Day|Arrival|Plan|Prices?|Fees|Rates?|Hours|Contact|Booking|Tickets|Location)$/.test(s.label);
+
 export function sceneStep(kind,steps,options){
   const scene=chooseScene(kind,{...options,story:true})(options);
   if(!scene)return;
@@ -68,11 +71,11 @@ export function sceneStep(kind,steps,options){
   const order=scene==='fold'||scene==='ripple'?['spread','detail','wide','edge','pair']:
     scene==='loupe'?['detail','edge',...wide]:
     ['expand','panes','halftone'].includes(scene)?wide:['shelf','wide','spread','pair','edge','detail'];
-  const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part?[i]:[]));
+  const possible=order.flatMap(part=>steps.flatMap((s,i)=>s.part===part&&(options.notes||visual(s))?[i]:[]));
   const protect=i=>(steps[i].bond||0)+(steps[i-1]?.bond||0);
   const connect=options.chapter!=='off'&&!options.notes;
   if(connect)possible.sort((a,b)=>protect(a)-protect(b));
-  const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&!['work','rows','shelf','finish'].includes(steps[i].part);
+  const free=(i,at)=>i>0&&i!==at&&i<steps.length-1&&visual(steps[i])&&!['work','rows','shelf','finish'].includes(steps[i].part);
   const target=(connect?
     possible.find(at=>steps.some((_,i)=>free(i,at)&&free(i+1,at))):undefined)??possible[0];
   if(target!==undefined){

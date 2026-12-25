@@ -9,14 +9,13 @@ const fittedEdge = '--space: clamp(.75rem, 50vw - 9.4rem, max(1.25rem, 3.8vw)); 
 const flank = 'minmax(min-content,4fr) 6fr';
 // Let a name take the space it needs up to a short measure. Leave room
 // for the portrait or sample even if the longest word is wider.
-const sideMenu = 'overflow-wrap: break-word; max-inline-size: 32vw;';
 const sideTitle = 'overflow-wrap: break-word; max-inline-size: 56vw;';
 const shortName = 'overflow-wrap: break-word; inline-size: max-content; max-inline-size: min(6.75em,56vw);';
 const face = (weight,spacing,leading=.98) => 'font-weight: '+weight+'; letter-spacing: '+spacing+'em; line-height: '+leading+';';
 const quiet = face(415,-.013,1.05), strong = face(635,-.024,.99);
 const down = 'align-self: end;', up = 'align-self: start;', right = 'justify-self: end; text-align: end;';
 const middle = 'justify-self: center; text-align: center;';
-const vertical = 'flex-direction: column; align-items: start; justify-self: start;';
+const cluster = 'justify-self: start;';
 const spread = 'justify-content: space-between;';
 const bleed = 'align-self: stretch; position: relative; min-block-size: 15rem;';
 const cover = 'position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover;';
@@ -46,7 +45,7 @@ export const siteFrames = {
         wide:['3fr 8fr','NT/NC/SW','auto auto 1fr'],
         narrow:[single,'N/W/S/T/C','auto 1fr auto auto auto'],
         rules:{
-          N:vertical+up,T:quiet+down,C:up,W:down,S:down+' --print: 38svh;',
+          N:cluster+up,T:quiet+down,C:up,W:down,S:down+' --print: 38svh;',
           'W img':hung('66svh','left'),'S img':hung('41svh','right')
         }
       };
@@ -58,7 +57,7 @@ export const siteFrames = {
     order:'NTCSW',
     roles:{ S:'Whole small work', W:'Whole work and detail link' },
     rules:{
-      N:vertical+up, T:quiet+down, C:up,
+      N:cluster+up, T:quiet+down, C:up,
       W:down, S:up+' --print: 36svh;',
       'W img':hung('min(69svh, 54vw)','right'),
       'S img':hung('min(43svh, 31vw)','left')
@@ -84,7 +83,7 @@ export const siteFrames = {
       'W > [aria-current="true"]':'flex: 3;',
       'W img':film+' max-block-size: 56svh; object-fit: contain; object-position: center bottom;',
       T:strong+down+right, C:down,
-      N:vertical+down+right+' align-items: end;'
+      N:cluster+down+right+' align-items: end;'
     },
     small:{
       W:'display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); align-items: center; gap: .45rem .8rem;',
@@ -124,7 +123,7 @@ export const siteFrames = {
     cue:'Name at eye level. Bleed one edge.',
     fit:6, level:[7.4,14],
     wide:['7fr 5fr','WN/WT/WC/WA','1fr auto auto 1fr'],
-    narrow:['minmax(0,1fr) fit-content(32vw)','WN/TT/CC/AA','1fr auto auto auto'],
+    narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
     roles:{W:'Keep eyes visible. For uncropped use data-whole on img.'},
     rules:{
       page:'column-gap: var(--space); padding: 0 var(--space) 0 0;',
@@ -133,8 +132,8 @@ export const siteFrames = {
       T:strong,N:up+' padding-top: var(--space);',A:up+' padding-bottom: var(--space);'
     },
     small:{
-      page:'padding: var(--space);',N:vertical+sideMenu+' justify-self: end; padding-top: 0;',
-      W:'margin: calc(-1 * var(--space)) 0 0 calc(-1 * var(--space)); min-block-size: min(54svh,102vw);',
+      page:'padding: var(--space);',N:spread+' padding-top: 0;',
+      W:'margin-inline: calc(-1 * var(--space)); min-block-size: min(54svh,102vw);',
       'W img[data-whole]':hung('64svh','left'), T:right,C:right,A:right+' padding-bottom: 0;'
     }
   },
@@ -214,7 +213,7 @@ export const siteFrames = {
     narrow:[single,'N/T/C/W','auto auto auto 1fr'],
     roles:{W:'Named links sized by order.'},
     rules:{
-      page:'column-gap: var(--space);',T:quiet, C:up,N:vertical+down,
+      page:'column-gap: var(--space);',T:quiet, C:up,N:cluster+down,
       W:'display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 2rem 1rem;',
       'W > :first-child':'grid-row: span 2; grid-column: span 2;',
       'W img':film+' max-block-size: 29svh; object-fit: contain; object-position: left bottom;',
@@ -234,7 +233,7 @@ export const siteFrames = {
     wide:['2.5fr 4fr 3fr','TTT/CWS/NWS/...','auto auto 1fr .4fr'],
     narrow:[single,'T/C/N/W/S','auto auto auto auto auto'],
     roles:{W:'Current issue and title',S:'Past issues in order'},
-    rules:{T:strong,N:vertical+down,W:down,S:down+'display: flex; align-items: end; gap: 1vw;',
+    rules:{T:strong,N:cluster+down,W:down,S:down+'display: flex; align-items: end; gap: 1vw;',
       'S > *':'min-inline-size: 0; flex: 1;','S > :first-child':'flex: 2.2;',
       'S img':film,'W img':hung('57svh','right')},
     small:{N:'flex-direction: row; justify-self: stretch;'+spread,'W img':hung('52svh','left'),C:up,S:'gap: .8rem;'}
@@ -245,7 +244,7 @@ export const siteFrames = {
     wide:['2.7fr 3.15fr 5fr','NSW/.SW/TTW/CC.','auto 1fr auto auto'],
     narrow:[single,'N/T/C/W/S','auto auto auto auto auto'],
     roles:{W:'Largest work',S:'Up to five linked miniatures'},
-    rules:{T:quiet+down,N:vertical+up,W:up,'W img':hung('76svh','right'),
+    rules:{T:quiet+down,N:cluster+up,W:up,'W img':hung('76svh','right'),
       S:'display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 1.25rem;',
       'S > :nth-child(even)':'translate: 0 20%;','S img':hung('17svh')},
     small:{N:'flex-direction: row; justify-self: stretch;'+spread,
@@ -260,7 +259,7 @@ export const siteFrames = {
     narrow:[single,'N/T/C/W/S/.','auto 1fr 1fr auto auto .45fr'],
     roles:{W:'Next date, time, price if any and action',S:'Other times in order'},
     rules:{
-      T:strong+down,C:up,N:vertical+right+' align-items: end;',
+      T:strong+down,C:up,N:cluster+right+' align-items: end;',
       W:rail+' justify-content: space-between; padding-block: 1rem; font-size: clamp(1.7rem, 3.6vw, 4.5rem);',
       S:rail+' font-size: clamp(1.125rem,1.6vw,1.5rem); font-variant-numeric: tabular-nums; align-self: start;'
     },
@@ -274,7 +273,7 @@ export const siteFrames = {
     roles:{W:'Crop with full view link',S:'Related detail or second piece'},
     rules:{
       page:'gap: 0; padding: 0;',T:middle+strong+' padding: 1.25vw var(--space);',
-      C:up+' padding: var(--space);',N:right+up+' padding: var(--space); flex-direction: column; align-items: end;',
+      C:up+' padding: var(--space);',N:right+up+' padding: var(--space);',
       W:bleed,S:bleed,'W :is(img,video)':cover,'S :is(img,video)':cover
     },
     small:{T:'padding: var(--space);',C:middle+' padding-top: 0;',N:'justify-self: stretch; flex-direction: row; align-items: center;'+spread,W:'min-block-size: 0; margin-right: 14vw;',S:'min-block-size: 0; margin-left: 21vw;'}
@@ -287,7 +286,7 @@ export const siteFrames = {
     roles:{W:'Original high-contrast silhouette'},
     rules:{
       page:'padding-inline: 0;',T:face(715,-.032,.94)+' padding-left: var(--space);',
-      C:'padding-left: var(--space);',N:vertical+up,A:right+' padding-right: var(--space);',
+      C:'padding-left: var(--space);',N:cluster+up,A:right+' padding-right: var(--space);',
       W:down,'W :is(svg,img)':film+' max-block-size: 47svh; object-fit: contain; object-position: center bottom;'
     },
     small:{
@@ -302,7 +301,7 @@ export const siteFrames = {
     narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
     roles:{W:'Wrap 2–12 links in <taste-paper>. One img per link with alt, width and height. For one wide image use <taste-paper panels="auto"> with one link.',A:'Link to the inside'},
     rules:{
-      N:vertical,T:middle+quiet,C:middle,
+      N:cluster,T:middle+quiet,C:middle,
       W:'display: flex; justify-content: center; align-items: center; perspective: 110vw;',
       'W > *':'min-inline-size: 0; max-inline-size: 50%; transform-origin: right center; transform: rotateY(23deg);',
       'W > :last-child':'transform-origin: left center; transform: rotateY(-23deg);',
@@ -349,7 +348,7 @@ export const siteFrames = {
     narrow:[single,'N/T/C/W/A','auto auto auto 1fr auto'],
     roles:{W:'2–3 transparent layers as direct children'},
     rules:{
-      N:vertical+right+' align-items: end;',T:quiet+middle,C:middle,W:'display: flex; align-items: end; justify-content: center; padding-top: 4svh; gap: 2vw;',
+      N:cluster+right+' align-items: end;',T:quiet+middle,C:middle,W:'display: flex; align-items: end; justify-content: center; padding-top: 4svh; gap: 2vw;',
       'W > *':'min-inline-size: 0; max-inline-size: 30%;',
       'W > :first-child':'rotate: -12deg;','W > :nth-child(2)':'translate: 0 -12%;','W > :last-child':'rotate: 13deg;',
       'W :is(img,svg)':'max-block-size: 35svh; object-fit: contain;',A:right
@@ -388,7 +387,7 @@ export const siteFrames = {
     narrow:['3fr 2fr','WW/TT/CN/AA','auto auto auto auto'],
     roles:{W:'Site photo or supplied section'},
     rules:{
-      N:vertical,W:down,'W :is(img,svg)':film+' max-block-size: 67svh; object-fit: contain; object-position: center bottom;',
+      N:cluster,W:down,'W :is(img,svg)':film+' max-block-size: 67svh; object-fit: contain; object-position: center bottom;',
       T:quiet,A:right
     },
     small:{
@@ -414,7 +413,7 @@ export const siteFrames = {
     roles:{W:'Lit object or room. Cut along the light.'},
     rules:{
       page:'background: var(--shade, #121414); color: var(--lit, white); padding-block: 0;',
-      T:quiet+up+' padding-top: var(--space);',N:vertical+up+' padding-top: var(--space);',
+      T:quiet+up+' padding-top: var(--space);',N:cluster+up+' padding-top: var(--space);',
       W:bleed+' overflow: clip; clip-path: polygon(12% 0, 100% 0, 73% 100%, 0 100%);','W :is(img,video)':cover,
       C:up,A:up+' margin-bottom: var(--space);'
     },
@@ -450,7 +449,7 @@ export const siteFrames = {
     roles:{W:'Preserve sight lines.'},
     rules:{
       page:'padding: 0; gap: 0;', W:bleed+' z-index: -1;','W img':cover,
-      N:vertical+up+right+' align-items: end; padding: var(--space) min(var(--space),3vw);',
+      N:cluster+up+right+' align-items: end; padding: var(--space) min(var(--space),3vw);',
       T:strong+' padding-left: var(--space);',C:'padding: 1rem 0 var(--space) var(--space);',A:middle
     },
     small:{
@@ -547,7 +546,7 @@ export const siteFrames = {
     narrow:['minmax(min-content,4fr) minmax(0,1.3fr)','NN/TW/CC/AA','auto 1fr auto .84fr'],
     roles:{T:'Plain sentence with optional inline object',W:'Small example'},
     rules:{
-      page:'align-content: center;',T:face(490,-.021,1.035),N:vertical+right+' align-items: end;',
+      page:'align-content: center;',T:face(490,-.021,1.035),N:cluster+right+' align-items: end;',
       'T :is(img,svg)':'display: inline-block; vertical-align: middle; inline-size: 1.8em; block-size: .83em; object-fit: contain;',
       'W :is(img,svg)':hung('33svh'),A:right,C:up
     },
@@ -728,7 +727,7 @@ export const siteFrames = {
     narrow:['2fr 3fr 3fr','NNN/TTT/CCC/WW./.SS/AAA','auto auto auto auto auto auto'],
     roles:{W:'Original courier at handoff',S:'Item or sample',A:'Action at destination'},
     rules:{
-      T:strong,N:vertical+up,C:up,W:'padding-block-start: 5svh;',S:down,A:right,
+      T:strong,N:cluster+up,C:up,W:'padding-block-start: 5svh;',S:down,A:right,
       'W :is(img,svg)':hung('29svh','right'),'S :is(img,svg)':hung('60svh','right')
     },
     small:{N:'flex-direction: row;'+spread, W:'padding-block-start: 0;', 'W :is(img,svg)':hung('28svh','left'),'S :is(img,svg)':hung('31svh','right')}
@@ -741,7 +740,7 @@ export const siteFrames = {
     narrow:[single,'N/T/C/W/A','auto auto auto auto auto'],
     roles:{W:'Contact pose. Fit all limbs.',A:'Button near hand'},
     rules:{
-      N:vertical+up,T:strong,C:up,A:up,W:'align-self: end;',
+      N:cluster+up,T:strong,C:up,A:up,W:'align-self: end;',
       'W :is(img,svg)':hung('81svh','right')
     },
     small:{N:'flex-direction: row;', A:middle,'W :is(img,svg)':hung('40svh')}
@@ -765,7 +764,7 @@ export const siteFrames = {
     wide:['4fr 1fr 2fr','WWT/WWC/WWN/A..','auto auto 1fr auto'],
     narrow:[single,'T/C/N/W/A','auto auto auto auto auto'],
     roles:{W:'2–3 pieces on one surface',A:'Support both buttons and drag'},
-    rules:{T:quiet,N:vertical+down,C:up,A:rail, 'W :is(img,svg)':hung('72svh','left')},
+    rules:{T:quiet,N:cluster+down,C:up,A:rail, 'W :is(img,svg)':hung('72svh','left')},
     small:{N:'flex-direction: row;','W :is(img,svg)':hung('51svh')}
   },
   stage:{
@@ -788,7 +787,7 @@ export const siteFrames = {
     narrow:['minmax(0,1fr) 3fr','NN/SS/TT/WC/AA','auto auto auto auto auto'],
     roles:{W:'Observer at edge',S:'Target of the gaze',A:'Action on target'},
     rules:{
-      N:vertical+up,T:quiet+middle+down,A:middle,C:middle+up,W:down,S:up,
+      N:cluster+up,T:quiet+middle+down,A:middle,C:middle+up,W:down,S:up,
       'W :is(img,svg)':hung('18svh','left'),'S :is(img,svg)':hung('39svh','right')
     },
     small:{N:'flex-direction: row; justify-self: stretch;'+spread,T:middle,C:middle,A:middle,S:fill,
@@ -817,7 +816,7 @@ const anchors = {
   },
   'high-right': {
     map:['2fr 2fr 1fr','NTT/.CC/.AA','auto auto 1fr'],
-    align:{N:vertical+up,T:right+up,C:right+up,A:right+down}
+    align:{N:cluster+up,T:right+up,C:right+up,A:right+down}
   },
   'low-center': {
     map:['1fr 4fr 1fr','NNN/.T./.C./.A.','1fr auto auto auto'],
