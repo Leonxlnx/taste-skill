@@ -60,6 +60,24 @@ export function checkArtwork(kind){
   };
   // Do not mistake thin controls, drawing details, framed photos, or an
   // individual tall portrait for ornament. A hairline needs a companion.
+  // A single repeated background can draw a whole grid. Only consider
+  // hard vertical strokes, well apart, on a surface large enough to
+  // divide the page. A pattern inside an illustration can be the work.
+  const vertical=(el,r,s)=>{
+    if(reports.has('vertical-rules')||r.width<w*.57||r.height<h*.38||
+       !el.matches('html,body,header,main,footer,section,div,article')||
+       el.closest('[role=img],[role=figure],figure,canvas,button,[role=tablist]'))return;
+    if(!/^(repeating-)?linear-gradient\((?:to (?:right|left)|(?:90|270)deg), /.test(s.backgroundImage))return;
+    const bg=s.backgroundImage.replace(/rgba?\([^)]*\)/g,c=>clear(c)?'_':'#');
+    const m=bg.match(/, # ([\d.]+)px, _ ([\d.]+)px(?:, _ ([\d.]+)(px|%))?\)$/);
+    if(!m||+m[1]<=0||+m[1]>3||+m[2]>+m[1]+.1)return;
+    const repeat=bg.startsWith('repeating-');
+    if(repeat?!m[3]:/^(?:no-repeat|repeat-y)/.test(s.backgroundRepeat))return;
+    const fit=repeat?m[3]+m[4]:s.backgroundSize.split(' ')[0];
+    const pitch=fit.endsWith('%')?parseFloat(fit)*r.width/100:fit.endsWith('px')?parseFloat(fit):NaN;
+    if(pitch>=Math.max(28,w*.05)&&pitch<=r.width*.48)
+      note('vertical-rules',r.top,'Check the background guides. Try aligning the content without drawing the grid.');
+  };
   const nodes=document.querySelectorAll('body *:not(svg *)');
   for(let i=0;i<Math.min(nodes.length,3300);i++){
     const el=nodes[i];
@@ -73,6 +91,7 @@ export function checkArtwork(kind){
     }
     if(r.height<Math.max(115,h*.31))continue;
     const s=getComputedStyle(el);
+    vertical(el,r,s);
     if(el.matches('img,video'))clipped(el,r);
     if(el.matches('img,video')&&r.width/r.height<.47&&s.objectFit==='cover'&&
        !el.closest('[role=slider]')&&
@@ -100,6 +119,7 @@ export function checkArtwork(kind){
       if(p.content==='none'||p.display==='none'||p.visibility==='hidden'||Number(p.opacity)<.1||
         p.transform!=='none'||!['absolute','fixed'].includes(p.position))continue;
       const width=parseFloat(p.width),height=parseFloat(p.height),offset=parseFloat(p.left);
+      if(width>0&&height>0)vertical(el,{width,height,top:r.top},p);
       if(width>0&&width<=3&&height>0&&Number.isFinite(offset)&&!clear(p.backgroundColor)){
         const top=r.y+(parseFloat(p.top)||0);
         add(r.x+offset,top,top+height);
@@ -145,6 +165,50 @@ export function checkArtwork(kind){
     const y=[...areas.values()].sort((a,b)=>a-b);
     if(y.length>=3&&y.at(-1)-y[0]>h*1.15)
       note('repeat-code',y[1],'Code leads three parts of this page. Keep setup clear and show a result in use at full size.');
+  }
+  // A large lead photograph can give way to a long stack of explanations.
+  // Suggest another view only if imagery already matters to the page.
+  if(['site','place','product','portfolio'].includes(kind)&&
+    !document.querySelector('[role=document],[role=doc-toc],article nav a[href^="#"],[itemtype$="/Article"]')){
+    const photo=Array.from(document.querySelectorAll('img,video')).slice(0,40).find(el=>{
+      const r=rect(el);
+      return r.top<h*.8&&r.bottom>h*.25&&r.width>w*.35&&r.height>h*.24&&
+        r.width*r.height>w*h*.16&&r.right>w*.1&&r.left<w*.9&&!skip(el)&&
+        !el.closest('footer,dialog,aside,nav')&&getComputedStyle(el).position!=='fixed';
+    });
+    if(photo){
+      const start=rect(photo).bottom;
+      let first,last,count=0;
+      for(const row of Array.from(document.querySelectorAll('section,[role=region]')).slice(0,64)){
+        const r=rect(row);
+        if(skip(row)||r.top<start-32||r.right<2||r.left>w-2)continue;
+        if(!last||last.parentElement!==row.parentElement||r.top<rect(last).bottom-12||r.top-rect(last).bottom>h*.3)count=0;
+        // Pricing, support, dates, forms and demonstrations can be useful
+        // without pictures. A headline can be the art in its own right.
+        const title=row.querySelector('h2,h3');
+        if(!title||r.width<w*.52||r.height<h*.29||row.closest('footer,nav,aside,article')||
+           row.querySelector('table,details,form,input,select,textarea,time,pre,button,[contenteditable=true],[aria-controls],iframe,[role=application],[role=tablist],section,dialog')||
+           parseFloat(getComputedStyle(title).fontSize)>Math.max(76,w*.087)||
+           !row.querySelector('p')||row.textContent.trim().length<56){count=0;continue}
+        const parts=row.querySelectorAll('*:not(svg *)');
+        let art=parts.length>140;
+        for(let i=-1;!art&&i<parts.length;i++){
+          const el=i<0?row:parts[i];
+          const b=rect(el);
+          if(b.width<Math.min(135,w*.32)||b.height<h*.13||b.right<0||b.left>w||el.closest('[hidden]'))continue;
+          art=el.matches('img,video,picture,svg,canvas,figure,[role=img]')||
+            parseFloat(getComputedStyle(el).fontSize)>Math.max(76,w*.087)||
+            [null,'::before','::after'].some(p=>getComputedStyle(el,p).backgroundImage.includes('url('));
+        }
+        if(art){count=0;continue}
+        if(!count)first=r;
+        last=row;
+        if(++count>=3&&r.bottom-first.top>h*1.26){
+          note('lost-subject',first.top,'Three explanations follow the opening photograph. Try showing a close view, the work in use, or a result in place of one paragraph.');
+          break;
+        }
+      }
+    }
   }
   return [...reports.values()];
 }

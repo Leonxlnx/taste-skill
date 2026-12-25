@@ -65,5 +65,40 @@ export async function inspectArtwork(call, frameId) {
   assert.deepEqual(await see('<article>'+code.repeat(3)+'</article>','software'),[]);
   assert.deepEqual(await see('<nav role="doc-toc"></nav>'+code.repeat(3),'software'),[]);
   assert.deepEqual(await see(code.repeat(3).replace('<pre ','<pre hidden '),'software'),[]);
+  {
+    const rule='linear-gradient(to right,#bbb 1px, transparent 1px)';
+    const wall='<section style="height:61vh;background-image:'+rule+';background-size:20% 100%"></section>';
+    assert.deepEqual(await see(wall),['vertical-rules']);
+    assert.deepEqual(await see(wall,'place',390),['vertical-rules']);
+    assert.deepEqual(await see(wall,'dashboard'),[]);
+    assert.deepEqual(await see(wall.replace(rule,'repeating-linear-gradient(90deg,black 2px,transparent 2px,transparent 110px)').replace('20%','100%')),['vertical-rules']);
+    assert.deepEqual(await see('<style>header::before{content:"";position:absolute;inset:0;background:'+rule+';background-size:18%}</style><header style="height:85vh"></header>'),['vertical-rules']);
+    for(const piece of [
+      wall.replace('20%','2%'),wall.replace('20%','100%'),wall.replace('right','bottom'),
+      wall.replace('20% 100%','20% 100%;background-repeat:no-repeat'),
+      wall.replaceAll('1px','8px'),wall.replace('transparent 1px','transparent 89px'),'<figure>'+wall+'</figure>'
+    ])assert.deepEqual(await see(piece),[]);
+    const opening=img.replace('100px','100vw').replace('540px','100vh');
+    const pitch='<section style="height:60vh"><h2>Private title</h2><p>An explanation of the entire project. Some more information about it.</p></section>';
+    assert.deepEqual(await see(opening+pitch.repeat(3)),['lost-subject']);
+    assert.deepEqual(await see(opening+pitch.repeat(3),'portfolio',390),['lost-subject']);
+    assert.deepEqual(await see(opening+pitch.repeat(3),'software'),[]);
+    assert.deepEqual(await see(opening+pitch.repeat(3),'dashboard'),[]);
+    for(const piece of [
+      pitch.repeat(4),opening+pitch.repeat(2),opening+pitch.repeat(4).replaceAll('60vh','25vh'),
+      opening+pitch.repeat(3).replaceAll('<h2>','<h2 style="font-size:10vw">'),
+      opening+pitch+pitch.replace('</p>','</p>'+still)+pitch,
+      opening+pitch+pitch.replace('</p>','</p><form></form>')+pitch,
+      opening+pitch+pitch.replace('</p>','</p><input type="range">')+pitch,
+      opening+pitch+pitch.replace('</p>','</p><div style="font-size:260px">Aa</div>')+pitch,
+      opening+pitch+pitch.replace('</p>','</p><button>Next print</button>')+pitch,
+      opening+pitch+pitch.replace('</p>','</p><p contenteditable="true">Try the type</p>')+pitch,
+      opening+pitch+pitch.replace('</p>','</p><svg width="500" height="180"></svg>')+pitch,
+      opening+pitch+pitch.replace('height:60vh','height:60vh;background-image:url(data:,x)')+pitch,
+      opening+'<article>'+pitch.repeat(4)+'</article>',
+      opening+pitch.repeat(4).replaceAll('<p>','<details><summary>Private</summary></details><p>')
+    ])assert.deepEqual(await see(piece),[]);
+    console.log('ok - repeated background guides and runs of copy below a large photograph');
+  }
   console.log('ok - upright type, dividers, photo crops and repeated code with controls and phone checks');
 }
