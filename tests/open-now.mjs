@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // [data-open-now] in assets/system.js reads the hours list (dl.hours[data-tz]) at a pinned clock: hours that run past
-// midnight ("18 to 2") read as open in the evening and in the small hours after (PR #221), and plain hours keep their
-// old lines. Runs openNow() itself in a vm with a small stand-in document; no browser.
+// midnight ("18 to 2") read as open in the evening and in the small hours after (PR #221), split hours ("8 to 12 and
+// 14 to 18") count every span, and plain hours keep their old lines. Runs openNow() itself in a vm with a small stand-in document; no browser.
 //   node tests/open-now.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -44,6 +44,13 @@ const cases = [
   [[['Tuesday', '18 to 2']], TUE + 'T01:11:00Z', 'Closed, opens today at 18'],
   [[['Mon to Fri', '9 to 17']], '2024-01-06T12:00:00Z', 'Closed, opens Monday at 9'],
   [[['Mon to Fri', '9 to 17']], TUE + 'T16:59:00Z', 'Open now, until 17:00'],
+  // split hours: every span in the row counts, not only the first
+  [daily('8 to 12 and 14 to 18'), TUE + 'T15:10:00Z', 'Open now, until 18:00'],
+  [daily('8 to 12 and 14 to 18'), TUE + 'T10:10:00Z', 'Open now, until 12:00'],
+  [daily('8 to 12 and 14 to 18'), TUE + 'T13:00:00Z', 'Closed, opens today at 14'],
+  [daily('8 to 12 and 14 to 18'), TUE + 'T19:00:00Z', 'Closed, opens tomorrow at 8'],
+  [daily('12:00–15:00, 18:00–1:00'), TUE + 'T23:30:00Z', 'Open now, until 1:00'],
+  [daily('12:00–15:00, 18:00–1:00'), TUE + 'T00:30:00Z', 'Open now, until 1:00'],
 ];
 const bad = [];
 for (const [rows, iso, want] of cases) {
