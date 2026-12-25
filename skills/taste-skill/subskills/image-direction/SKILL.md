@@ -5,30 +5,27 @@ description: Compose local photographs into an editorial sequence for a place, p
 
 # Image direction
 
-A photograph is composed, not placed. The moves are in `references/craft.md` under Photographs, each shown as first built and finished in `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html` and `photo-grade.html`. Open the pair of your kind first.
+Open the actual files at full size. What does the visitor need to see to choose, understand or trust this work? Mark the smallest detail that answers that question. A hinge and its joint may matter more than the whole cabinet. A portrait may need the direction of a gaze and the space it points into.
 
-1. **Read the pictures.** Open every file. Write one line for each: the subject in three words, where it sits, where the quiet area is (sky, wall, dark slope, empty table), and what the picture proves. A library photograph stands in for a reference, a material or a process, never for the client's room, product or people.
-2. **Choose the one that carries it.** One photograph leads: it fills its section edge to edge or at least 60% of it and is cut by the frame on two sides (**One picture carries it**). Never a strip across the top, never a rounded box at 40% of the width beside the heading. A product stands on its own surface at the section's full height.
-3. **Crop each one for its subject.** Set `object-position` on every image so the subject sits on a third and is whole (**Crop for the subject**). In a set, the same kind of thing is the same size in every frame.
-4. **Put the words in the quiet area.** Set live type where the crop has least detail and break the lines so they stop before the subject (**The quiet area**). No flat veil: where small text crosses a bright part, one gradient of 120 to 160 px from 50 to 60% to nothing, under that text only (**Scrim only where needed**). If the crop has no quiet area, crop again or move the words beside the picture.
-5. **Compose a set as one group.** Three to six pictures get three sizes, about four, two and one in area, on one grid with one gutter and shared outer lines (**Rhythm of sizes**). Grade all of them into one light with `scripts/photos.mjs grade` (fetch runs it), then check that whites and darks agree (**One light across a set**). Next to a whole room, building or dish set one picture three to four times closer, laid across the large one's edge (`data-overlap` on it), and the facts as a table (**Detail beside the whole**). People share one frame, scale, tone and baseline (**One series**).
-6. **Tie each picture to a fact.** The road beside the directions, the drink on its row of the menu. Write one or two facts onto the thing itself with a ring and a hairline (**The picture proves a fact**; **Leaders to the part**). If the picture could be swapped with no change of text, remove it.
-7. **Crop again for the phone.** Use `picture` with a source under 700 px: a frame of 3 to 4 or 4 to 5, the smaller file with the large one at 2x, its own position (**The phone crop**). Find the quiet areas again, since they move. Keep the subject free of text, labels on their things, and lead and detail different in size. Motion is transform or opacity on the kit's `--dur` and `--ease`, still under reduced motion.
+## Choose a sequence
 
-Build with plain `<img>` in ratio-reserved boxes, intrinsic `width` and `height` from the file, `object-fit: cover`, the page's grid, spacing, ink and type tokens. Keep material colour when the colour is the evidence.
+- Look at the first view, a middle view and the close together. Make a change in what the viewer can see. An empty auditorium can show scale. The view from one real seat answers a different question. Let the visitor choose that seat from its view.
+- Continue the same light, material and point of view where the subject continues. Switch at a genuine change of place or time. Grade photographs as a set only when permitted. Preserve the colours that people use to compare products.
+- With one strong photograph, make one strong image. A closer crop earns another appearance if it reveals something new. With several, choose scale according to the work. Give comparable subjects like products or portraits equal weight. For a changing scene, keep a recognisable detail as the point of reference through the cut.
+- When placing a detail photograph across a larger one, mark the overlapping inset with `data-overlap` for the kit check. Keep it clear of the subject, links and copy. On a narrow screen, let it take its own row if necessary.
+- Use captions for essential identification, authorship or information the picture cannot convey. Move specifications to the detail view. Skip ornamental rules, labels on every image and groups of thin upright slivers.
 
-**Stagger.** Three to five editorial pictures take two or three ratios on a shared top line; each caption follows its own picture by 12px. Comparable goods share a ratio.
+## Set the crop
 
-**Near.** One to three photographs inset 8px from the viewport, 8px apart, each heading and action on a quiet corner of its crop.
+1. Place an accurate local `img` with intrinsic dimensions, a reserved box and appropriate `alt`. Use empty alt text for a decorative repeat. Check `object-fit` and `object-position` against the real subject. A centered subject can stay centered.
+2. Fit the live heading and controls at their longest useful lengths. Keep the essential detail and the viewer's way into the picture clear. A small local scrim can help on an uneven ground. If a button covers the subject, change the crop or put the action outside the picture.
+3. For an overlay in the full kit, see `focus.mjs` in [the framing guide](../../assets/continuity/README.md#protect-the-subject). Mark the detail once on the uncropped image. Pass the rectangles of the real controls. If no position fits, change the arrangement. A new source or angle needs its own marks.
+4. Compose the phone view with the picture in place. If moving the focal point loses the story, use an alternate source with `picture`. Select a suitable file for each device density. Watch the entire transition in both directions. Keep a complete resting view with reduced motion.
 
-**Edge.** The words stay on the wrap and the image reaches one screen edge. Reverse sides on a repeat.
+## Check the result
 
-**Shot test.** For reach, fit, size or movement, name the two reference points that let the eye judge the claim and keep both in the frame. For an accessory, show the part the buyer receives and its connection to the host.
+Use a supplied photograph of the actual work. Where stock is appropriate, get a licensed photograph of the right material or process. Never present an unrelated property, person or product as the client's. If a needed photograph is missing, design around the available evidence and state the missing shot in the handoff.
 
-Until the photographs arrive, a frame holds a library photograph of the same subject (`scripts/photos.mjs pick` or `search`) or the section is built type-led; never a grey box and never a drawing, since this page is photographic (house rule 6). The file to shoot is named in the build report, never on the page.
+Run `node check.mjs path/to/index.html` here for local images, alt text and dimensions. View the page at 1440 and 390 CSS pixels and immediately on both sides of any layout change. Try larger type, a slower image load and a rapid selection change. Verify the caption, visible detail and selected image always agree. Remove a picture whose absence changes nothing.
 
-**Reject** a strip of photograph as a hero, equal boxes for pictures that are not goods to compare, a picture cropped at its centre, a small photograph in a grey panel, several colour casts side by side, a veil over the whole picture, an inset covering the reason for the main picture, and a stock interior or face presented as the client's own.
-
-**Deliver** a figure or section with scoped CSS and local images, alt text about the visible subject (empty for a decorative repeat), text assets below 60 KB and a credits line naming author and licence, with "adapted" after a graded picture. `example/` holds a studio layout with the shot brief for each slot.
-
-**Check** with `node check.mjs path/to/index.html` for local paths, alt attributes and intrinsic dimensions. Then render at 1440 and 390 at device pixel ratio 2, crop each picture to itself and set it beside the finished half of its pair: is the subject whole, is the type on a quiet area, do the whites agree, is one picture clearly the largest? Remove a picture whose absence changes nothing.
+Keep image credits and the licence with the project. Note adaptations. Use scoped CSS. The examples in `assets/craft/pairs/photo-*.html` in the full kit illustrate changes of scale, placement and light. For a shot list, see `example/` here.

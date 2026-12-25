@@ -280,3 +280,36 @@ label.style.top = (p.y * 100) + '%'
 Position the label and canvas in the **same square**. Longitude increases eastward. Start with a useful poster and independent controls. Keep the date, site and credit in HTML. Update the view when a place changes. To turn smoothly, take the shortest angle. With reduced motion or the canvas fallback, draw the destination once. Replace a lost WebGL canvas before mounting again. There is no background loop.
 
 For measured relief, supply `{field: normals({width, height, samples, step, offset, radius})}` as the third argument to `globe`. Pixel centres are half a sample from the edges. Radius plus offset plus sample times step is the local radius, all in the same units. Slopes affect diffuse lighting. The silhouette stays round. Set `sun: [x,y,z]` in the view for a chosen light direction (right, up, towards you). The light is illustrative. For accurate observation times, use a measured orientation and light direction.
+
+## Protect the subject
+
+When a title or a working control covers the photograph, mark what must remain visible. Inspect the uncropped photograph. Measure each rectangle as fractions of the original width and height in left, top, right, bottom order. Two separate details may leave room for a control between them.
+
+```js
+import { frameSubject, protectSubject } from './focus.mjs';
+
+const detail = [[.32, .36, .51, .62]];
+const frame = photo.getBoundingClientRect();
+const result = frameSubject(frame, photo.naturalWidth / photo.naturalHeight, detail, {
+  avoid: [booking.getBoundingClientRect()],
+  prefer: [.5, .45],
+  padding: [12, 16, 16, 12],
+  gap: 12
+});
+```
+
+Call after the image decodes. A result gives the nearest valid `position` as two fractions and `css` for `object-position`. When the preferred position works, it stays. An impossible fit returns `null`. Change the breakpoint or put the control beside the picture. The helper never moves text.
+
+For a changing layout use the same coordinates with live elements.
+
+```js
+const crop = protectSubject(photo, detail, { avoid: [booking], gap: 12 });
+// After a position-only change
+crop.refresh();
+// On unmount or before replacing an image with another subject
+crop.destroy();
+```
+
+Use a borderless, unpadded `img` with `object-fit: cover` and a good fallback crop in CSS. The adapter tracks image loads, window resizing and changes to the measured boxes. It restores the initial inline position when the subject cannot fit or the binding ends. A new binding replaces the old one. Supply new marks when `picture` changes the composition. Keep overlay geometry independent of the chosen crop.
+
+Pass up to 64 subjects and 64 overlays. Boxes are axis-aligned in one coordinate system. Insets and gaps use CSS pixels. The solver handles rectangular crops and obstructions. Check masks, rounded corners, animated transforms and the actual picture by eye. No image upload, dependency or automatic recognition is involved.

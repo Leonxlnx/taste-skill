@@ -84,6 +84,11 @@ console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.si
     assert.match(trial(s),/globe\.mjs/);
   for(const s of ['sustainable global fashion','Moon Festival','An API for maps','Blue planet','Earth Day'])
     assert.doesNotMatch(trial(s),/globe\.mjs/);
+  for(const s of ['text over the photo','stable focal point','Bildausschnitt prüfen','avoid covering the handle'])
+    assert.match(trial(s),/focus\.mjs/);
+  for(const s of ['photography book','focus on pricing','product comparison','photo and description'])
+    assert.doesNotMatch(trial(s),/focus\.mjs/);
+  assert.doesNotMatch(trial('image overlay','ui'),/focus\.mjs/);
   assert.doesNotMatch(trial('lunar orbit','type'),/globe\.mjs/);
 }
 

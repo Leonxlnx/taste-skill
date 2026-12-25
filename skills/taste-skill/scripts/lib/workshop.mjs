@@ -22,6 +22,8 @@ export function workshop(pick,options) {
     return movement('globe','With a 2:1 global map, turn the surface to a real place. Keep a still and a locator. Use measured heights only.');
 
   if (page) {
+    if (/\b(?:text over (?:an? |the )?(?:photo|image)|(?:photo|image) overlay|visible subject|focal (?:point|area)|avoid covering|text auf dem (?:foto|bild)|bildausschnitt)\b/i.test(options.summary))
+      return movement('focus','Keep the marked details clear of the actual controls. If a crop cannot fit, move the action alongside.');
     if(count>=3&&count<=8&&matches('album diptych negatives horizon')){
       return local('spread.mjs --mode '+(name==='negatives'?'strip':'spread')+' --seed '+pick.seed,
         'Mark what must stay visible in each photo. Open a full view without losing the selection.');
