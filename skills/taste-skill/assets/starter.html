@@ -457,9 +457,9 @@
        (system.js shows it, sets aria-invalid and moves the focus to the first field to fix). data-endpoint: the
        address the client's form service gives, the only thing that may show data-sent; without one, action is a
        mailto: on .example (a stand-in the report lists) and no success line is shown. data-sent names what was sent
-       in the button's own words ("Request a table" -> "Your table request is in. We reply within a day."). Six fields
+       in the button's own words ("Request a table" -> "Your table request is in."; a reply time only when the brief gives one). Six fields
        at most; never a modal. -->
-  <form data-part="form-states" class="form" action="mailto:[hello@brand.example]" method="post" enctype="text/plain" data-endpoint="" data-sent="[Your table request is in. We reply within a day.]" novalidate>
+  <form data-part="form-states" class="form" action="mailto:[hello@brand.example]" method="post" enctype="text/plain" data-endpoint="" data-sent="[Your table request is in.]" novalidate>
     <div class="field"><label for="f-name">[Name]</label>
       <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
       <p class="field__error" id="f-name-err" hidden>[Write the name the booking is under.]</p></div>

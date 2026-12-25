@@ -210,7 +210,7 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
   [form-send]. Never a modal.
 - **The button names the action:** with `data-endpoint` the button is the main action word for
   word ("Request a table"), and the sent line names what was sent in the button's own words ("Your
-  table request is in. We reply within a day."). A mailto stand-in's button says the main action
+  table request is in."; a reply time only when the brief gives one). A mailto stand-in's button says the main action
   by email ("Request a table by email"), with no sent line and no line under the form.
 
 ## Access
