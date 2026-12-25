@@ -30,6 +30,34 @@ export function checkArtwork(kind){
     }
     return false;
   };
+  // A full-size sibling that only shows up as a tall fragment is easy to
+  // miss in the source. Compare the *painted* width with the lead in that
+  // same mask. Exclude browsable strips, zoom controls and one-off bleeds.
+  const masks=new Map();
+  const clipped=(el,r)=>{
+    if(r.width<w*.28||el.closest('[role=slider],[role=tabpanel],[aria-roledescription="carousel" i]'))return;
+    if(el.tagName==='IMG'&&(!el.naturalWidth||!el.naturalHeight))return;
+    const sx=getComputedStyle(el);
+    if(sx.objectFit==='contain'||sx.objectFit==='scale-down'||+sx.opacity<.12)return;
+    let left=0,right=w,group=null;
+    for(let n=el.parentElement,i=0;n&&n!==document.body&&i<8;i++,n=n.parentElement){
+      const s=getComputedStyle(n);
+      if(s.overflowX==='auto'||s.overflowX==='scroll'||s.scrollSnapType!=='none'||n.scrollLeft)return;
+      if(s.overflowX!=='clip'&&s.overflowX!=='hidden')continue;
+      const frame=rect(n);
+      if(!group&&frame.width>=w*.64&&frame.height>=r.height*.64)group=n;
+      left=Math.max(left,frame.left);
+      right=Math.min(right,frame.right);
+    }
+    const start=Math.max(left,r.left),end=Math.min(right,r.right);
+    if(!group||end-start<7)return;
+    const visible=end-start;
+    const lead=visible>=w*.51&&visible>=r.width*.62;
+    if(!lead&&(visible>Math.min(w*.16,r.width*.21,r.height*.23)))return;
+    const batch=masks.get(group)||[];
+    batch.push({r,start,end,lead});
+    masks.set(group,batch);
+  };
   // Do not mistake thin controls, drawing details, framed photos, or an
   // individual tall portrait for ornament. A hairline needs a companion.
   const nodes=document.querySelectorAll('body *:not(svg *)');
@@ -45,6 +73,7 @@ export function checkArtwork(kind){
     }
     if(r.height<Math.max(115,h*.31))continue;
     const s=getComputedStyle(el);
+    if(el.matches('img,video'))clipped(el,r);
     if(el.matches('img,video')&&r.width/r.height<.47&&s.objectFit==='cover'&&
        !el.closest('[role=slider]')&&
        (el.tagName==='IMG'?el.naturalWidth/Math.max(1,el.naturalHeight):el.videoWidth/Math.max(1,el.videoHeight))>r.width/r.height*1.7)
@@ -81,6 +110,13 @@ export function checkArtwork(kind){
     Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>=.67*Math.min(a.height,b.height))){
     note('photo-slits',a.y,'Several photos show only a sliver. Keep the lead broad and group the others at their own proportions.');
     break;
+  }
+  for(const batch of masks.values()){
+    const lead=batch.find(x=>x.lead);
+    if(!lead||reports.has('photo-slits'))continue;
+    const edge=batch.find(x=>!x.lead&&(x.end<=lead.start+2||x.start>=lead.end-2)&&
+      Math.min(x.r.bottom,lead.r.bottom)-Math.max(x.r.top,lead.r.top)>.72*Math.min(x.r.height,lead.r.height));
+    if(edge)note('photo-edge',lead.r.top,'The next picture leaves a narrow strip at the edge. Show its subject or take it fully out of view. Check the controls at both sizes.');
   }
   for(const a of lines)if(lines.some(b=>b!==a&&Math.abs(a.x-b.x)>w*.065&&
     Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>Math.max(100,h*.28))){
