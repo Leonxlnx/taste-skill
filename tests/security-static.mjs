@@ -281,6 +281,8 @@ try {
   fs.writeFileSync(path.join(sibling, 's.txt'), 'sibling');
   fs.writeFileSync(path.join(secret, 'key.txt'), 'secret');
   fs.mkdirSync(path.join(site, '.git')); fs.writeFileSync(path.join(site, '.git', 'config'), 'hidden');
+  fs.mkdirSync(path.join(site, '.env-dir')); fs.writeFileSync(path.join(site, '.env-dir', 'secret.txt'), 'SECRET_TOKEN');
+  const inRootLink = link(path.join(site, '.env-dir'), path.join(site, 'public-link'));
   const linked = link(secret, path.join(site, 'leak'));
   const { serveFolder } = await import(pathToFileURL(path.join(LIB, 'serve.mjs')).href);
   const srv = await serveFolder(site, { from: 0, page: path.join(site, 'index.html') });
@@ -292,6 +294,8 @@ try {
     check((await ask('/index.html')).status === 200, 'the server serves a file inside its folder');
     if (linked) { const r = await ask('/leak/key.txt'); check(r.status !== 200 && !r.body.includes('secret'), `a link out of the served folder is refused (${r.status})`); }
     else console.log('skip - no link could be made here (the link case is checked where links are allowed)');
+    if (inRootLink) { const r = await ask('/public-link/secret.txt'); check(r.status === 404 && !r.body.includes('SECRET_TOKEN'), `an in-root link into a hidden folder is refused (${r.status})`); }
+    else console.log('skip - no in-root link could be made here (the in-root hidden-link case is checked where links are allowed)');
     for (const p of ['/../site-private/s.txt', '/..%2fsite-private/s.txt', '/%2e%2e/site-private/s.txt', '/%2e%2e%2fsecret%2fkey.txt', '/..%5csecret%5ckey.txt', '/.git/config', '/index.html%00.txt']) {
       const r = await ask(p);
       check(r.status !== 200 && !/sibling|secret|hidden/.test(r.body), `${p} is refused (${r.status})`);

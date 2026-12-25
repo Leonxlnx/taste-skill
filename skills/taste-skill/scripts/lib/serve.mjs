@@ -79,9 +79,17 @@ export function servedFolder(root, { page = null, extraRoots = [] } = {}) {
   // the folders on the page's own path, in order: a hidden name is served only there (a page in sub/.env/ never opens the
   // project's own .env, nor one in x/.ssh/ any other .ssh)
   const pageDirs = page ? path.relative(lex, path.dirname(path.resolve(page))).split(path.sep).filter(Boolean) : [];
-  return { lex, real, roots, dots, pageDirs };
+  const realPageFile = page ? realOf(path.resolve(page)) : null;
+  const realPage = realPageFile ? path.dirname(realPageFile) : (page ? realOf(path.dirname(path.resolve(page))) : null);
+  const realPageDirs = realPage && inside(realPage, real) ? path.relative(real, realPage).split(path.sep).filter(Boolean) : [];
+  return { lex, real, roots, dots, pageDirs, realPageDirs };
 }
 const sameName = (a, b) => (WIN ? String(a).toLowerCase() === String(b).toLowerCase() : a === b);
+const rootAllowsRealPath = (folder, root, real) => {
+  const rsegs = path.relative(root, real).split(path.sep).filter(Boolean);
+  const realDirs = root === folder.real ? (folder.realPageDirs || []) : [];
+  return !rsegs.some((s, i) => s.startsWith('.') && s !== '.well-known' && !rsegs.slice(0, i + 1).every((x, j) => sameName(x, realDirs[j])));
+};
 
 // the real file a URL path names inside the served folder, or { status } (400 a bad path, 403 outside, 404 none)
 export function locate(folder, urlPath) {
@@ -97,11 +105,13 @@ export function locate(folder, urlPath) {
   let real = realOf(lexical);
   if (!real) return { status: 404 };
   if (!folder.roots.some((r) => inside(real, r))) return { status: 403 };
+  if (!folder.roots.some((r) => inside(real, r) && rootAllowsRealPath(folder, r, real))) return { status: 404 };
   let st; try { st = fs.statSync(real); } catch { return { status: 404 }; }
   if (st.isDirectory()) {
     real = realOf(path.join(real, 'index.html'));
     if (!real) return { status: 404 };
     if (!folder.roots.some((r) => inside(real, r))) return { status: 403 };
+    if (!folder.roots.some((r) => inside(real, r) && rootAllowsRealPath(folder, r, real))) return { status: 404 };
   }
   return { file: real };
 }
