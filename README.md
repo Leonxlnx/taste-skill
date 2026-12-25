@@ -91,11 +91,6 @@ npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
     <td align="center" width="104"><a href="https://www.sent.dm"><img src="assets/sponsors/sentdm.png" alt="Sent.dm" width="52" height="52" /></a></td>
     <td><sub><a href="https://www.sent.dm"><strong>Sent.dm</strong></a> · messaging APIs for SMS, WhatsApp, and RCS</sub></td>
   </tr>
-  <!-- sponsor: BrandPush.co (GitHub: vfrago) · started 2026-11-24 · paid through ~2026-12-24 (first paid month) · do not auto-extend -->
-  <tr>
-    <td align="center" width="104"><a href="https://www.brandpush.co/?utm_source=tasteskill&utm_medium=sponsor"><img src="assets/sponsors/brandpush-icon.svg" alt="BrandPush.co" width="52" height="52" /></a></td>
-    <td><sub><a href="https://www.brandpush.co/?utm_source=tasteskill&utm_medium=sponsor"><strong>BrandPush.co</strong></a> · Launching what you built? Get it published on news sites ChatGPT and Google cite.</sub></td>
-  </tr>
 </table>
 
 <p align="center"><sub>Want to sponsor? Send an inquiry to <a href="mailto:leon@tasteskill.dev">leon@tasteskill.dev</a></sub></p>
