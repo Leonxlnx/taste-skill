@@ -259,3 +259,24 @@ Use a range from 0 to `last` with step 1. Put it outside the measured container 
 `seek(i)` requests a frame without queuing a whole film. The latest request wins. The player decodes up to two at a time and retains up to seven (change `keep` for large frames). A failed frame leaves the previous image intact. Handle its label, slider and retry state together. Set `warm: false` to skip fetching a neighbor. Keep the final view available on the page even if a request fails.
 
 Test rapid forward and reverse input, a missing frame, changing a choice halfway, leaving and coming back, a short phone, keyboard and reduced motion. Check the visible image against its label including while decoding.
+
+## Turn a map toward a place
+
+Use [globe.mjs](globe.mjs) when selecting a place means something, for example to compare the near and far sides of the Moon. It needs a genuine 2:1 equirectangular colour map, north at the top, zero longitude in the centre. Use a same-origin file. For a regional map or a normal photograph, keep the image flat.
+
+```js
+import { globe, locate } from './globe.mjs'
+
+const view = { longitude: 30, latitude: -8 }
+const disk = globe(canvas, decodedMap)
+disk.draw(view, 720)
+const p = locate(23, 1, view)
+label.hidden = p.depth <= 0
+label.style.left = (p.x * 100) + '%'
+label.style.top = (p.y * 100) + '%'
+// Call disk.destroy() on unmount.
+```
+
+Position the label and canvas in the **same square**. Longitude increases eastward. Start with a useful poster and independent controls. Keep the date, site and credit in HTML. Update the view when a place changes. To turn smoothly, take the shortest angle. With reduced motion or the canvas fallback, draw the destination once. Replace a lost WebGL canvas before mounting again. There is no background loop.
+
+For measured relief, supply `{field: normals({width, height, samples, step, offset, radius})}` as the third argument to `globe`. Pixel centres are half a sample from the edges. Radius plus offset plus sample times step is the local radius, all in the same units. Slopes affect diffuse lighting. The silhouette stays round. Set `sun: [x,y,z]` in the view for a chosen light direction (right, up, towards you). The light is illustrative. For accurate observation times, use a measured orientation and light direction.

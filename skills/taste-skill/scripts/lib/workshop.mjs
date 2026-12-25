@@ -17,6 +17,10 @@ export function workshop(pick,options) {
   const sound=subject==='listen';
   const page=media==='photo'||media==='work';
 
+  if ((page||media==='data'||media==='model')&&
+      /\b(?:equirectangular|lunar (?:surface|orbit|map)|moon map|globe projection|planetary map|mondoberfläche|mondkarte|weltkugel)\b/i.test(options.summary))
+    return movement('globe','With a 2:1 global map, turn the surface to a real place. Keep a still and a locator. Use measured heights only.');
+
   if (page) {
     if(count>=3&&count<=8&&matches('album diptych negatives horizon')){
       return local('spread.mjs --mode '+(name==='negatives'?'strip':'spread')+' --seed '+pick.seed,

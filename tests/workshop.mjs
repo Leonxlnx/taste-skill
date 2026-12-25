@@ -77,6 +77,16 @@ console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.si
   console.log('ok - actual grouped records only, in compatible stories');
 }
 
+{
+  const pick={kind:'site',story:{edition:'layers'},detail:{id:'work-1'}};
+  const trial=(summary,media='work')=>workshop(pick,{media,pace:'showcase',summary});
+  for(const s of ['lunar orbit','projection of a planetary map','Mondoberfläche','equirectangular relief'])
+    assert.match(trial(s),/globe\.mjs/);
+  for(const s of ['sustainable global fashion','Moon Festival','An API for maps','Blue planet','Earth Day'])
+    assert.doesNotMatch(trial(s),/globe\.mjs/);
+  assert.doesNotMatch(trial('lunar orbit','type'),/globe\.mjs/);
+}
+
 const path=fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-tool-'));
 try{
@@ -95,5 +105,5 @@ try{
   assert.equal(readdirSync(root).length,1);
   console.log('ok - one recommendation at most per generated story, selected from the final edition');
 }finally{
-  rmSync(root,{recursive:true,force:true});
+  rmSync(root,{recursive:true,force:true,maxRetries:10});
 }
