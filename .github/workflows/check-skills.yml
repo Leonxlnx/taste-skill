@@ -95,9 +95,18 @@ jobs:
             const fs = require("node:fs"), path = require("node:path"), { execFileSync } = require("node:child_process");
             const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
               const p = path.join(d, e.name);
-              return e.isDirectory() ? walk(p) : /\.(mjs|js)$/i.test(e.name) ? [p] : [];
+              if (e.isDirectory()) return [".git", ".taste-skill"].includes(e.name) ? [] : walk(p);
+              return /\.(mjs|js)$/i.test(e.name) ? [p] : [];
             });
-            for (const f of [...walk("skills/taste-skill/scripts"), ...walk("skills/taste-skill/assets")]) {
+            // Cover every checked-in script: skills, assets, tools, subskills, tests and examples.
+            const roots = ["skills", "tools", "tests", "examples"];
+            const listed = roots.flatMap(walk).sort();
+            const all = walk(".").sort();
+            if (listed.join("\n") !== all.join("\n")) {
+              const missed = all.filter(f => !listed.includes(f));
+              throw Error("Scripts parse walk misses checked-in scripts: " + missed.join(", "));
+            }
+            for (const f of listed) {
               execFileSync(process.execPath, ["--check", f], { stdio: "inherit" });
             }
           '
