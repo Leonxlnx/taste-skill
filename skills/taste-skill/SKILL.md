@@ -69,4 +69,4 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 
 Trusted local HTML or loopback only. Try `--slow` under load. Hide the logo. Could you pick the middle and ending out of a lineup? Rebuild the weakest stretch against the peer.
 
-At 320, 390 and desktop check contrast, type, crops, focus and last click. Can you read the key result without zooming? Scroll both ways. Test keys, touch and reduced motion. Swap after decode. Ignore late replies. Preserve focus and selection through errors. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.
+Test at 320, 390 and desktop. Fit grid tracks with `minmax(0,1fr)` and shrink their contents. Contain moving art locally. Check contrast, legibility, focus, keys, touch and reduced motion. Scroll both ways. Swap after decode. Ignore late replies. Preserve selections. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.

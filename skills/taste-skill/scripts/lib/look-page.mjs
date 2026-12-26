@@ -55,16 +55,28 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     // A mobile viewport can expand to the widest box. The root client width
     // stays at the requested size. Stay outside clipped images and scrollers.
     const rtl = css(page).direction === 'rtl';
-    const over = list('body *').slice(0, 3000).find(el => {
+    const extra = page.scrollWidth - page.clientWidth;
+    let over, far = 2;
+    // A heading may be the first item to cross the edge even when a sibling
+    // image sizes the grid. Report the item reaching the actual scroll limit.
+    boxes: for (const el of list('body *').slice(0, 3000)) {
       const r = rect(el);
-      if ((rtl ? -r.left - page.scrollLeft : r.right + page.scrollLeft - page.clientWidth) <= 2 ||
-          !visible(el) || css(el).position === 'fixed') return false;
+      const n = rtl ? -r.left - page.scrollLeft : r.right + page.scrollLeft - page.clientWidth;
+      if (n <= far || !visible(el) || css(el).position === 'fixed') continue;
       for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-        if (css(p).overflowX !== 'visible' || css(p).position === 'fixed') return false;
+        if (css(p).overflowX !== 'visible' || css(p).position === 'fixed') continue boxes;
       }
-      return true;
-    });
-    fail('overflow', over, (page.scrollWidth - page.clientWidth) + 'px too wide. Fix the box before clipping.');
+      far = n;
+      over = el;
+      if (n >= extra - 1) break;
+    }
+    const parent = over?.parentElement;
+    const hint = over && css(over).transform !== 'none' ?
+      'Contain the moving layer inside a stationary frame. Keep controls outside it.' :
+      parent && css(parent).display.endsWith('grid') && rect(over).width > parent.clientWidth + 2 ?
+      'Grid item wider than its container. Try minmax(0,1fr) on the parent and min-width:0 on its children. Fit the media inside.' :
+      'Fix the box before clipping.';
+    fail('overflow', over, extra + 'px too wide. ' + hint);
   }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))

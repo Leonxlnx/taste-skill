@@ -1628,6 +1628,19 @@ try {
     assert.doesNotMatch(JSON.stringify(rendered), /Privateheading|Privatemenu/);
     console.log('ok - find the lost heading on canvas and the missing mobile menu on a gradient');
 
+    write('intrinsic.html', '<style>body{margin:0}section{display:grid;grid-template-columns:1fr;margin:20px;padding:0}' +
+      'article{width:420px}button{padding:0;border:0;width:100%;overflow:hidden}img{height:218px;width:auto}</style>' +
+      '<div style="overflow:auto"><div style="width:1200px">Scroller</div></div>' +
+      '<section><article>Narrow copy</article><div id="preview">' +
+      '<button aria-label="Inspect"><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22710%22 height=%22218%22/%3E"></button>' +
+      '</div></section>');
+    await run(['intrinsic.html', '--quick', '--name', 'intrinsic'], 1);
+    const intrinsic = read('intrinsic').views.flatMap(v => v.findings.filter(f => f.code === 'overflow'));
+    assert.equal(intrinsic.length, 1);
+    assert.equal(intrinsic[0].where, '#preview');
+    assert.match(intrinsic[0].what, /340px too wide.*minmax/);
+    console.log('ok - identify the over-wide grid item after text and a contained horizontal scroller');
+
     write('turn.html', `<main style="height:410svh">
         <div id="wheel" style="position:sticky;top:80px;width:78vw;height:78vw;margin:auto;background:#134"></div>
         <div style="overflow:auto"><div style="width:125vw">Scrollable details</div></div>
