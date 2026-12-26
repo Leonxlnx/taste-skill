@@ -81,6 +81,15 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
     }else pool=fresh(pool,t=>!repeated(recent,t.form,1,1))
     pool=fresh(pool,t=>!repeated(recent,t.layoutId,6,2))
   }else{
+    if(spec.finish){
+      // Use the substance declared for the ending before optimizing rhythm.
+      // Prefer a real result or useful details over a solitary headline.
+      if(['ui','data','model'].includes(source))
+        pool=fresh(pool,t=>/[dt]/.test(t.order))
+      else if(spec.views>1)
+        pool=fresh(pool,t=>(t.order.match(/[mnoq]/g)||[]).length===spec.views)
+      if(!spec.views)pool=fresh(pool,t=>/[tflr]/.test(t.order))
+    }
     pool=fresh(pool,t=>!chosen.slice(-4).some(o=>o.shape===t.shape))
     pool=fresh(pool,t=>t.form!==chosen.at(-1)?.form)
     pool=fresh(pool,t=>!repeated(recent,t.layoutId,3))

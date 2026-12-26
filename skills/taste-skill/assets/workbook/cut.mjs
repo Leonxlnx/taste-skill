@@ -65,6 +65,7 @@ export function formOf(row) {
 export function fitBlock(row, partSpec, brief) {
   const {role,goal,source,views}=partSpec
   const opening=role==='hero', ending=role==='end'
+  const finish=!!partSpec.finish
   const local=goal+' '+(opening?brief.action:'')
   const interactive=['ui','data','model'].includes(source)
   const wall=source==='photo'||source==='work'||source==='film'
@@ -74,9 +75,11 @@ export function fitBlock(row, partSpec, brief) {
   if(row.back && !wall)return
   if(!views&&row.pictures&&role!=='people'&&role!=='gallery')return
   const need=key=>capabilities[key].test(local)
+  const wantsForm=ending&&/\b(newsletter|contact form|subscribe|email address|signup|sign up|buchungsformular|anmeldeformular|anfrageformular|registrier\w*)\b/i.test(local)
   const practical=role==='pricing'||role==='visit'
   for(const key of ['f','r','t','c','l']){
     if(!keys.has(key))continue
+    if(key==='f'&&wantsForm)continue
     if(key==='t'&&(role==='pricing'||role==='workspace'))continue
     if(key==='r'&&practical)continue
     if(key==='l'&&['help','people','workspace','gallery'].includes(role))continue
@@ -89,9 +92,9 @@ export function fitBlock(row, partSpec, brief) {
   // removing an unrelated seat later in the cut.
   const adjacent=(a,b)=>row.wide.split('/').some(s=>s.includes(a)&&s.includes(b))
   if(keys.has('p')&&(keys.has('i')||keys.has('h')&&adjacent('h','p')))del('p')
-  if(ending&&!/\b(newsletter|contact form|subscribe|email address|signup|sign up|buchungsformular|anmeldeformular|anfrageformular|registrier\w*)\b/i.test(local))del('f')
+  if(ending&&!wantsForm)del('f')
   if(!opening&&!ending&&!['action','visit','pricing'].includes(role)&&!need('f')&&!need('c'))del('a')
-  if(keys.has('f')&&role!=='action'&&role!=='workspace'&&!need('f'))del('f')
+  if(keys.has('f')&&!wantsForm&&role!=='action'&&role!=='workspace'&&!need('f'))del('f')
 
   // When the product is the interface, a filmstrip or a single picture
   // seat can host that product. A second seat must add a second state.
@@ -124,7 +127,15 @@ export function fitBlock(row, partSpec, brief) {
     }
     if(keys.has('i')){del('a');del('p')}
   }
-  if(ending&&(!have('iaf')||!have('ihlmn')))return
+  if(finish){
+    // A credit or a schedule can be complete in its own right. Conversely
+    // a final working result cannot silently become another title.
+    if(!have('iafdltm'))return
+    if(interactive&&!have('dm')&&!(source==='data'&&have('tl')))return
+    if(wall&&!have('m'))return
+    if(wantsForm&&!have('f')&&source==='type')return
+    if(source==='type'&&keys.size===1&&!keys.has('i'))return
+  }else if(ending&&(!have('iaf')||!have('ihlmn')))return
   if(role==='pricing'&&!have('ftrld'))return
   if(role==='help'&&!have('l'))return
   if(role==='action'&&!have('fia'))return
@@ -138,7 +149,7 @@ export function fitBlock(row, partSpec, brief) {
   // The missing seat must not silently turn an inline switch, single
   // number or CTA into a giant neighbouring panel.
   if(role!=='workspace'&&wide.split('/').some(s=>/[hi]/.test(s)&&
-    ['a','c','r'].some(k=>s.split(k).length-1>.35*s.length)))return
+    ['a','c','r'].some(k=>s.split(k).length-1>(finish&&k==='r'?.43:.35)*s.length)))return
   if(role!=='workspace'&&wide.split('/').some(s=>/[hi]/.test(s)&&s.includes('p')))return
   const projected={id:row.id,wide,phone,...row.back&&{back:row.back},...row.anchor&&{anchor:row.anchor}}
   if([...keys].some(k=>part(projected,k)<(min[k]??.19)))return

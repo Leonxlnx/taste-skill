@@ -2,10 +2,6 @@
 
 Start in the project. Use local, public facts. The workbook is an editing tool. It never writes a homepage or chooses a narrative for the visitor.
 
-```sh
-node "<skill>/scripts/workbook.mjs" software brief.json
-```
-
 Write the job in the words of the project. Give the first view real evidence. For each further decision specify the material visitors will actually see. Here is a deliberately short example for a product feature page.
 
 ```json
@@ -18,20 +14,29 @@ Write the job in the words of the project. Give the first view real evidence. Fo
   "media": "ui",
   "views": 2,
   "brand": true,
+  "carry": ["approved text", 0, 2, 3, 4],
   "sections": [
     ["feature", "Which sentences changed?"],
     ["process", "Can I keep a paragraph from the earlier version?"],
     ["proof", "Compare the approved draft with its export", "work", 2],
-    ["action", "Try it on a copy of my document", "type", 0]
+    ["end", "Save the current document with its accepted edits", "ui", 1]
   ]
 }
+```
+
+Save this as `brief.json`. Replace `<skill>` with the installed design skill directory. With Node 22 or later run the following in the project.
+
+```sh
+node "<skill>/scripts/workbook.mjs" software brief.json
 ```
 
 Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace.
 
 ## Fit the material
 
-A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. The footer can return to a second photograph or piece of work. If none fit, use the result or tool itself.
+A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. For an authored ending make the final row `["end", decision, media, views]`. It replaces the automatic footer. It counts as a carry destination. Use the same state through the last change. If the preceding view already fulfills that job, finish on it and place only the useful routes beneath. Omit the row for a plain footer and always omit it on dashboards.
+
+For a deliberately short profile use `site`, `"media":"type"`, `"views":0`, `"motion":"still"` and `"sections":[]`. Merge the contact route into the bio if it exists. Let the whole composition fit its content.
 
 The tool cuts unsupported regions first. For the opening, every way of seeing the evidence gets one vote. Six different grids with a title over a demo still have the same silhouette at reading distance. The tool draws among up to five plausible arrangements and remembers that reading as well as shapes and fonts. With only one view, two presentations can share the same underlying tracks. The same view never gets copied into a fictitious second state. Recent choices influence the draw when available. `--seed 17` controls the draw. `--replay .taste-skill/workbook/pick.json` reuses IDs with the same brief. Changing the brief may invalidate the ticket. Set `TASTE_SKILL_RECENT=off` to skip local memory. `--json` prints a preview without reserving it.
 

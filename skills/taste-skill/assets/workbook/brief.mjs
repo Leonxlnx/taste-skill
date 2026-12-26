@@ -45,21 +45,23 @@ export function readBrief(kind, input) {
   const parts=sections.map((line,i)=>{
     const label='section '+(i+1)
     if(!Array.isArray(line)||line.length<2||line.length>4)throw Error('Use [role, decision, optional media, optional views] for '+label+'.')
-    const declared=one(line[0],[...roles,'faq'],'role')
+    const declared=one(line[0],[...roles,'faq','end'],'role')
+    if(declared==='end'&&(kind==='dashboard'||i!==sections.length-1))
+      throw Error('Use end only for the last row of a public page. A dashboard ends inside the task.')
     const role=declared==='faq'?'help':declared
     const goal=words(line[1],280,'the question or decision at '+label)
     // The total in the brief describes the material available at the start.
     // Reusing it for every chapter used to give a three-shot FAQ, a second
     // gallery at checkout, or pictures to an otherwise textual timetable.
-    const desk=['help','pricing','action','visit'].includes(role)
+    const desk=['help','pricing','action','visit','end'].includes(role)
     const source=one(line[2]??(desk?'type':main),media,'material')
-    const all=['gallery','people'].includes(role)||!!line[2]
+    const all=role!=='end'&&(['gallery','people'].includes(role)||!!line[2])
     const n=count(line[3]??(source==='type'?0:source===main&&all?views:1),'views')
     if((source==='type')!==!n)throw Error('Check material and number of views in '+label+'.')
-    return {role,goal,source,views:n,...(declared==='faq'?{faq:true}:{})}
+    return {role,goal,source,views:n,...(declared==='faq'?{faq:true}:declared==='end'?{finish:true}:{})}
   })
   // Use indices into sections, not arbitrary IDs or selectors from the page.
-  // Zero is the opening. The automatic footer is never a separate step.
+  // An authored end can finish the journey. No implicit step is added to it.
   let carry
   if(input.carry!==undefined){
     const chain=input.carry
@@ -73,6 +75,6 @@ export function readBrief(kind, input) {
   }
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
   const tail=['photo','work'].includes(main)&&views>1?main:'type'
-  const close=kind==='dashboard'?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
+  const close=kind==='dashboard'||parts.at(-1)?.finish?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
   return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,...(carry?{carry}:{}),parts:[start,...parts,...close]}
 }

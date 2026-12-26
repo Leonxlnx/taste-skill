@@ -13,7 +13,8 @@
      "media":"ui","views":1,"motion":"normal","sections":[["feature","..."]]}
   Each section is [role, decision, optional media, optional view count].
   Optional carry: [subject, first row, next row, ...] in increasing order. Row 0 is the opening.
-  Omit the opening and footer. For dashboards the opening is the workspace.
+  The opening is automatic. Name the last useful view with a final ["end", decision, media, views].
+  An end can be the last carry row. Omit for a plain footer. Dashboards have no end row.
   Roles: feature, process, proof, gallery, people, workspace, visit, pricing, action. Use faq only for a requested FAQ.
   Put a one-off condition beside the choice it affects.
   Media: ui, photo, work, data, film, model, type (no asset). Motion: still, calm, normal, showcase.

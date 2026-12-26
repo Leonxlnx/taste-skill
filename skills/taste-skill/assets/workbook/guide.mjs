@@ -5,6 +5,7 @@ import { faces, typeProof, ground } from './type.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
 import { recommend } from './components.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
+import { finishNote } from './closing.mjs'
 import { parchment } from './surface.mjs'
 
 const material = {
@@ -31,9 +32,11 @@ const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u20
 function section(row,i,pieces,spec,turn) {
   const ordinary=row.role==='help'&&!spec.faq
   const label=spec.faq?'faq':ordinary?'details':row.role
+  const finish=finishNote(row,spec,turn)
   const regions=Object.entries(row.seats).map(([k,v])=>k+'='+v)
   return [String(i+1)+'. '+label+' '+note(row.goal),
     ...(turn?['   '+turn.note]:[]),
+    ...(finish?['   '+finish]:[]),
     ...(ordinary?['   Keep this visible beside the choice it affects. Combine them in one scene.']:[]),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
     ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),
@@ -90,7 +93,7 @@ export function blueprint(brief,selection) {
   ].join('\n')
   const css=[proof?.fonts,proof?.css,colors?.css,layoutCSS(entries),stageCSS(head),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
   const html='<div class="wb-page">\n'+entries.map((row,i)=>{
-    const minor=app||path[i]?.joined||['end','help','action'].includes(row.role)
+    const minor=app||path[i]?.joined||['help','action'].includes(row.role)||(row.role==='end'&&!brief.parts[i].finish)
     const html=linkHTML(template(row,!i?'title':minor?'short':'chapter'),path[i])
     if(i===0&&!app)return '<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+html+'\n</div>'
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
