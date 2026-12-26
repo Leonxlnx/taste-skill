@@ -9,7 +9,7 @@
 // 5. the CLI lists, writes a file, writes a CSS tile for a mark, and refuses an unknown preset.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -56,6 +56,16 @@ const sceneSvg = kinds.scene.generate({ preset: 'shore', palette: light, seed: 1
 assert.ok(ids(sceneSvg + '<img src="img/harbour.jpg" alt="The harbour">').includes('drawing-with-photo'), 'a scene beside a photograph is caught');
 assert.deepEqual(ids(markSvg + '<img src="img/harbour.jpg" alt="The harbour">'), [], 'a mark pattern may accompany photographs');
 assert.equal(checkSvgQuality('<svg viewBox="0 0 24 24"><path d="M2 2C9 2 9 9 2 9Z"/><path d="M4 4h4"/></svg>').drawings, 0, 'icons are not drawings');
+// Attributes may be single-quoted or unquoted, as hand-written HTML often is.
+const single = weights.replaceAll('"', "'");
+assert.equal(checkSvgQuality(single).drawings, 1, 'single-quoted attributes: read as one drawing');
+assert.ok(ids(single).includes('stroke-weights'), 'single-quoted attributes: six stroke widths are caught');
+const singleBlob = blob.replaceAll('"', "'");
+assert.ok(ids(singleBlob).includes('blob'), 'single-quoted attributes: a blob is caught');
+assert.ok(ids(singleBlob.replace(" aria-label='A stone on the shore'", '')).includes('unnamed'), 'single-quoted attributes: an unnamed drawing is caught');
+const unquoted = '<svg width=300 height=200 aria-label=Workshop><path d="M10 20H290"/><path d="M10 40C40 40 60 60 10 80"/></svg>';
+assert.equal(checkSvgQuality(unquoted).drawings, 1, 'unquoted attributes: read as one drawing');
+assert.deepEqual(ids(unquoted.replace(' aria-label=Workshop', '')), ['unnamed'], 'unquoted attributes: an unnamed drawing is caught');
 
 // the CLI
 const base = process.env.TASTE_SKILL_TMP || tmpdir(); mkdirSync(base, { recursive: true });
@@ -70,6 +80,10 @@ try {
   assert.match(readFileSync(join(dir, 'mark.css'), 'utf8'), /^\.draw-mark-mirror\{background:url\("data:image\/svg\+xml,/);
   const bad = spawnSync(process.execPath, [cli, 'make', 'scene', '--preset', 'nope', '--palette', 'linen-harbour'], { encoding: 'utf8' });
   assert.equal(bad.status, 1); assert.match(bad.stderr, /Unknown scene preset/);
+  const quoted = join(dir, 'quoted.svg');
+  writeFileSync(quoted, single);
+  const sq = spawnSync(process.execPath, [join(skill, 'scripts', 'svg-quality.mjs'), quoted], { encoding: 'utf8' });
+  assert.equal(sq.status, 1); assert.match(sq.stdout, /stroke-weights/); assert.match(sq.stdout, /SVG-QUALITY: 1 drawing/);
 } finally { rmSync(dir, { recursive: true, force: true }); }
 
 console.log(`drawing: ${count} drawings from ${Object.values(kinds).reduce((n, m) => n + m.presets.length, 0)} presets, checks and CLI pass`);
