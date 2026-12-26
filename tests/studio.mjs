@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readWords, makeIdentity } from '../skills/taste-skill/assets/identity/build.mjs';
 import { assign } from '../skills/taste-skill/assets/identity/direction.mjs';
 import { pair, studio } from '../skills/taste-skill/assets/identity/studio.mjs';
-import { annotate } from '../skills/taste-skill/scripts/lib/studies.mjs';
+import { annotate, light as prepare } from '../skills/taste-skill/scripts/lib/studies.mjs';
 import { printStyles, style } from '../skills/taste-skill/scripts/style.mjs';
 
 const linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
@@ -88,3 +88,39 @@ annotate(selected,{...opts,summary:opts.summary+' privateWordX'});
 assert(!printStyles(output).includes('privateWordX'));
 assert(printStyles(output).includes('identity.mjs words.json --studio'));
 console.log('studio:',total,'surfaces,',distributions.size,'light sequences, 7 subjects, brand overrides and replay');
+
+// Keep one palette from the layout through the proof and the reading page.
+for(const [kind,text,media] of [
+  ['software','Inference provider serving open models priced by input tokens and length, compare performance and control cost','ui'],
+  ['site','A three-day print festival, workshops and exhibitions, studio visits, posters, book a talk','type']
+]) {
+  const plans=new Set();
+  for(let seed=14;seed<26;seed++) {
+    const flags={seed,media,pace:'showcase',from:'auto',story:true,type:true};
+    const out=style(kind,text,flags), p=out.picks[0], args={...flags,summary:text};
+    assert(p.detail.color);
+    for(const override of [{summary:'Use mauve'+' #302048'},{pace:'still'},{media:'work'},{image:['original.jpg']},{pool:5},{artSet:true},{scene:'off'}]) {
+      const idle=structuredClone(p);
+      prepare(idle,{...args,...override});
+      assert.deepEqual(idle,p);
+    }
+    const original=p.detail;
+    prepare(p,args);
+    assert.notEqual(p.detail,original);
+    const chosen=p.detail;
+    prepare(p,args);
+    assert.equal(p.detail,chosen);
+    const plan=assign(p,args);
+    const {paper,ink,mark}=chosen.color;
+    const sample=makeIdentity(words,{study:plan.studio}).settings.find(x=>x.key===chosen.proof);
+    assert.deepEqual([sample.paper,sample.ink,sample.accent],[paper,ink,mark]);
+    plans.add(chosen.proof);
+    annotate(p,args);
+    const msg=printStyles(out);
+    assert(msg.includes('--studio '+plan.studio));
+    assert(msg.includes('match '+chosen.proof+'.'));
+    assert(!msg.includes('If unbranded, start with'));
+  }
+  assert(plans.size>1);
+}
+console.log('studio: scaffold and identity agree on 24 graphic briefs');

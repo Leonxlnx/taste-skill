@@ -493,7 +493,7 @@ export function printStyles(result) {
     p.opening, p.placement, p.navigation, p.story?.through??p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),
     p.link, p.prompt || p.material,
     p.detail?.cue,
-    p.detail?.color && 'If unbranded, start with ' + p.detail.color.paper + ' paper, ' +
+    p.detail?.color && !p.detail.proof && 'If unbranded, start with ' + p.detail.color.paper + ' paper, ' +
       p.detail.color.ink + ' ink and ' + p.detail.color.mark + ' for the active state.' +
       (p.start ? ' See .ts-tone.' : ''),
     p.detail?.art,
@@ -579,6 +579,7 @@ if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realp
     }
     const result = style(...positionals, { ...values, title, action, lightForm:art?.pick, judge:story?.judge });
     const stories = story && result.picks.map(story.options);
+    if(studies)result.picks.forEach((p,i)=>studies.light(p,stories[i]));
     function assemble(files) {
       result.picks.forEach((p,i)=>{
         if (files) p.start=files[i];

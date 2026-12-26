@@ -5,6 +5,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { assign } from '../../assets/identity/direction.mjs';
 import { workshop } from './workshop.mjs';
+import { studio, pair } from '../../assets/identity/studio.mjs';
 
 // Sector, visual relationship, page, spatial question, continuity question.
 export const studies=[
@@ -149,11 +150,25 @@ export function research(pick,{pace,media}={}){
   return 'Layout  '+first[2]+'  '+first[3]+'\nSequence  '+second[2]+'  '+second[4];
 }
 
+// An open graphic brief may already have fallback inks. Match the first
+// scaffold to one of the three proofs before creating either set of files.
+export function light(pick,options) {
+  const d=pick.detail;
+  if (!d?.color||d.proof) return;
+  const trial=assign({...pick,detail:{...d,color:undefined}},options);
+  if (!trial?.studio) return;
+  const proof=['spread','cover','imprint'][hash(pick.seed+'/stock')%3];
+  const {base}=pair(studio(trial.studio)[proof]);
+  const {paper,ink,action:mark}=base;
+  pick.detail={...d,proof,color:{paper,ink,mark,next:mark,other:paper}};
+}
+
 export function annotate(pick,options){
   pick.research=research(pick,options);
   const study=assign(pick,options);
   if(study)pick.direction=study.move+(study.studio?
-    '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+' with just copy. Choose one lighting study.':'');
+    '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+
+    ' with just copy. '+(pick.detail?.proof?'The starting colors match '+pick.detail.proof+'.':'Choose one lighting study.'):'');
   const tool=workshop(pick,options);
   if(tool)pick.tool=tool;
 }
