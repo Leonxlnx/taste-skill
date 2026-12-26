@@ -168,7 +168,7 @@ export function buildStory(kind,id,options={}) {
     cue:kind==='dashboard'?'Test the states.':
       (book.ending&&!layout['print.js']?'Plan the footer with the opening. '+endLayout(book.ending)[3]+' ':'')+
       (book.series?.show?'Start in sequence.txt and stage.html. ':'')+
-      'Adapt body.html and body.css once. '+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
+      'Adapt body.html and body.css once. '+(body.preview.length?'\n'+body.preview.join('\n')+'\n':'')+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
       (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
       (book.calm?'Only animate replies to input.':book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
       (book.target?'':' Add scene-template.html at the opening.'):

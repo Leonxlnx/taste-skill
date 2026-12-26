@@ -143,7 +143,7 @@ export function pageFiles(book,patterns,joined) {
   };
   const page=kind==='dashboard'?'Update one surface in place.':'After opening. Trim slots and grid.';
   const body=['<!-- '+page+' -->'];
-  const styles=[],pieces=[];
+  const styles=[],pieces=[],preview=[];
   if(book.ground){styles.push(book.ground.css);words.push(book.ground.hint,'')}
   const root='.ts-flow';
   const narrow=[],tight=[];
@@ -226,6 +226,7 @@ export function pageFiles(book,patterns,joined) {
     const placement=joined?.use[i];
     words.push(step.label+' ('+cls+')',step.proof,placement||advice,...notes);
     if(placement)continue;
+    if(!end&&part!=='finish'&&preview.length<3)preview.push(cls+'  '+guide);
     const tiles=step.pattern==='bento'&&renderTiles(step.tiles,[],step.mirror,false,String(i));
     if(tiles)styles.push(tiles.css);
     const start=body.length;
@@ -267,5 +268,5 @@ export function pageFiles(book,patterns,joined) {
     if(tight.length)styles.push('@media (width > 47.5em) {',...tight,'}');
     styles.push('@media (max-width: 47.5em) {',...narrow,'}');
   }
-  return {...(joined&&{pieces,tail:end?.tail}),text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
+  return {preview,...(joined&&{pieces,tail:end?.tail}),text:words.join('\n'),html:body.join('\n')+'\n',css:styles.join('\n')+'\n'};
 }

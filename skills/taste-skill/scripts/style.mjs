@@ -487,6 +487,7 @@ export function printStyles(result) {
     p.research,p.example,p.pageAction,p.tool,
     p.face && 'Only for an open type demo without a supplied face, try node face.mjs '+p.face+' online. Test proof.html. Keep the real name and OFL.txt.',
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
+    p.story && p.start && p.type && p.kind!=='dashboard' && 'Use .ts-subhead for ordinary sections (about 41–50px at 1440). Keep display type for the big reveal. Let the work lead some pieces without a large heading.',
     p.start && p.start.folder + '/opening.html and opening.css. ' + p.start.cue,
     (p.lead ? 'Lead with choice ' + p.lead + '. ' : '') + (p.aim || ''),
     p.opening, p.placement, p.navigation, p.story?.through??p.turn, 'On a phone, ' + p.phone[0].toLowerCase() + p.phone.slice(1),

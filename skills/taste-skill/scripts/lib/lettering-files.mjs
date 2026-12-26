@@ -79,6 +79,7 @@ export function fontFiles(type) {
 }
 .ts-subhead {
   ${heading(type,null,true).join('\n  ')}
+  font-size: var(--ts-subhead-size, clamp(1.75rem, 1rem + 2.35vw, 4rem));
   text-wrap: balance;
 }
 .ts-reading {

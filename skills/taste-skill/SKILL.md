@@ -29,17 +29,17 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 ## Make one world
 
-For an open concept, take a real detail from the work. What would have to change in the picture if a product fact changed? Imagine the owner in the middle of using it. Try a second route around a different subject, action and middle. Choose the one that would be hardest for a competitor to borrow.
+Choose a detail that would visibly change if a product fact changed. Imagine the owner in mid-task. Try another subject and action. Which could only belong here?
 
-Set the opening, strongest interior view and close side by side. Carry one physical or graphic decision between them. Change distance, function and composition. Give the visitor’s choice a visible consequence later. Repeating the hero picture is a weak ending.
+Set the opening, strongest interior view and close side by side. Keep the same world. Change distance, function and composition. Give the visitor’s choice a visible consequence in the ending.
 
 **Type and color.** Try the actual title and a longer subhead together. Preserve the word spaces. Start with the font’s own spacing. Below `-.04em` inspect joined letters before keeping it. Repeat a distinctive feature at smaller sizes. Keep menus near 16px. Use brand colors or pull one deliberate ink from the work. Test the same roles against every ground. Match medium, light and scale. In this kit, compare [three proofs](assets/identity/README.md) with `identity.mjs words.json` before coding. Use your real title, subhead, paragraph, action and name.
 
 **Page.** At least eight distinct sections on full sites, landing pages and portfolios unless asked for less. Exclude nav, breaks and footer. Count a gallery or tool once. Header and hero fill the first view together (`min-height:100svh`, `auto 1fr`). Let text grow.
 
-**Rhythm.** Make the point in three seconds. Let one subject dominate. Group title and explanation. If one side is stranded, combine them or let the work fill the space. Interrupt repeated rows before the third. For parallel material build a bento around a clear lead. Give the result and final action space.
+**Rhythm.** Make the point in three seconds. Let one subject dominate. Inside, start from the work at a useful scale. Fit type around it. Give ordinary heads a smaller voice. Some views need no visible heading. A mirrored split is the same layout. Never build every section with one split component. Use a bento for parallel material. Leave room for the last action.
 
-**Motion.** For immersive or Awwwards work, build 10–15 major changes in one story. Stage a sequence. Layer foreground, lettering and setting. Let one action change the subject, camera and outcome. Show what starts moving, what holds, where it lands. Hold the arrival. Dust, fades and repeated entrances don't count. Quiet tasks deserve quiet feedback.
+**Motion.** For immersive or Awwwards work, build 10–15 major changes in one story. Stage a sequence. Layer foreground, lettering and setting. Let one action change the subject, camera and outcome. Let the audience see where it lands. Dust, fades and repeated entrances don't count. Quiet tasks deserve quiet feedback.
 
 ## Tools
 
@@ -55,9 +55,9 @@ node "<skill>/scripts/style.mjs" <kind> "<trade, material, change, limit, action
 
 Use `site`, `product`, `place`, `portfolio`, `software` or `dashboard`. Use `--sample` only for an open coding, citation or sound demo. Skip conflicts. Match `--media photo|work|film|ui|model|data|type` to assets. For photos or work add `--views N` including the opening. With `--type`, add `--voice open|quiet|sharp|printed|technical` if the brief calls for it. Use `--pace showcase`, `calm` or `still` as appropriate. Fit a title with `--title "Heading"` in Chrome or Edge. Try `--count 3 --sheet` for more alternatives.
 
-Use `sequence.txt`, `body.css` and `stage.html` where they help. For a custom order use `story.mjs <kind> <id> --notes file.txt` with one `name | evidence` line per section. Replace all study labels and shapes. For rich sites prefer React with shared state and real routes.
+Read `sequence.txt`. Carry the changing arrangements from `body.html` and `body.css` into your components. Adapt or drop conflicts. For a custom order use `story.mjs <kind> <id> --notes file.txt` with one `name | evidence` line per section. Replace all study labels and shapes. For rich sites prefer React with shared state and real routes.
 
-Try `.ts-title`, `.ts-subhead`, `.ts-reading` and `.ts-code` from `font.css`. Keep `OFL.txt`. Use project icons or `glyph.mjs` with the notice. Name controls. In `scripts/` see `bento.mjs` for uneven grids, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for stateful buttons. In this kit, see [typeset.mjs](assets/typeset/README.md) for changing lines, [contour.mjs](assets/contours/README.md) for one word or [solid.mjs](assets/solid/README.md) for 3D type. Regroup records with [units.mjs](assets/units/README.md). Arrange photos in a [bento](assets/panels/README.md), [folding grid](assets/continuity/README.md) or [spatial gallery](assets/exhibit/README.md). The [motion tools](assets/continuity/README.md) also let you compare sound takes, hinge cutouts, turn a photo or reformat a poster. Print on [paper](assets/prints/README.md) or [real surfaces](assets/prints/placement.md). Try [live lines](references/type-elements.md) for headings or [frame playback](assets/strip/README.md) for a burst or contact sheet.
+Reuse `.ts-title`, `.ts-subhead`, `.ts-reading` and `.ts-code` from `font.css`. Keep `OFL.txt`. Use project icons or `glyph.mjs` with the notice. Name controls. In `scripts/` see `bento.mjs` for uneven grids, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for stateful buttons. In this kit, see [typeset.mjs](assets/typeset/README.md) for changing lines, [contour.mjs](assets/contours/README.md) for one word or [solid.mjs](assets/solid/README.md) for 3D type. Regroup records with [units.mjs](assets/units/README.md). Arrange photos in a [bento](assets/panels/README.md), [folding grid](assets/continuity/README.md) or [spatial gallery](assets/exhibit/README.md). The [motion tools](assets/continuity/README.md) also let you compare sound takes, hinge cutouts, turn a photo or reformat a poster. Print on [paper](assets/prints/README.md) or [real surfaces](assets/prints/placement.md). Try [live lines](references/type-elements.md) for headings or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 ## Check in use
 

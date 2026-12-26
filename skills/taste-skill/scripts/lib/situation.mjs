@@ -8,7 +8,7 @@ function activity(kind, s) {
   s=s.replace(/ (?:but|please|with) no code (?:editor|review|example|changes?) /g,' ')
     .replace(/ (?:built|made|implemented) (?:with|using|in) (?:an? )?(?:coding|development) environment /g,' ');
   const match = re => re.test(s);
-  const study = match(/ (?:(?:ai|ki|ml|model|research|machine learning) labs?|ai research|research (?:groups?|institut\w*)|forschungs(?:gruppe|labor\w*|institut\w*)|ki labor\w*) /);
+  const study = match(/ (?:(?:ai|ki|ml|model|research|machine learning) labs?|ai research|(?:sound|audio|foley) research|(?:klang|audio|ton)forschung|research (?:groups?|institut\w*)|forschungs(?:gruppe|labor\w*|institut\w*)|ki labor\w*) /);
   if (kind === 'site' && !study) return;
   if (match(/ (?:apis?|sdk|webhooks?|uptime|monitors?|monitoring|observability|cron\w*|profiling|(?:distributed|request) trac(?:e[rs]?|ing)|latency|staging|hosting|überwach\w*) /) && !study) return;
   if (match(/ (?:foley|sound effects?|soundtracks?|silent (?:short )?(?:films?|clips?|video\w*)|audio generation|geräusch\w*|verton\w*|stummfilm\w*) /) &&

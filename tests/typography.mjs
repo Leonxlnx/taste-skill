@@ -84,6 +84,7 @@ export async function check(base) {
     const face=withDisplay(t,display);
     const files=fontFiles(face), css=files['font.css'];
     const n=display?2:1;
+    assert(css.includes('font-size: var(--ts-subhead-size, clamp(1.75rem, 1rem + 2.35vw, 4rem))'));
     assert.equal(css.match(/@font-face\s*{/g).length,n);
     assert.equal(files['OFL.txt'].match(/SIL OPEN FONT LICENSE Version 1\.1/g).length,n);
     assert.doesNotMatch(css,/https?:|@import/);

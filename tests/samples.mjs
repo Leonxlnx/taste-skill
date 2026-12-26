@@ -44,6 +44,21 @@ for (const [cue,en,de] of briefs) {
   console.log(cue,topics.size,'different examples across 140 seeds');
 }
 assert.equal(samples.size,96);
+// A lab can describe its work without calling itself an AI company.
+for(const kind of ['site','software']){
+  const opts={type:true,from:'auto',story:true,media:'film',seed:42};
+  for(const text of [
+    'Sound research, silent film, recover missing foley, local examples, edit a sound cue',
+    'Klangforschung, Geräusche für einen Stummfilm'
+  ]){
+    const sample=style(kind,text,{...opts,sample:true}).picks[0].sample;
+    assert(Array.from({length:32},(_,i)=>sampleFor('use/sync',i)).includes(sample),kind+' '+text);
+    assert.equal(style(kind,text,opts).picks[0].sample,undefined);
+  }
+  for(const text of ['Sound research results on acoustics','Film festival with a foley session','Klangforschung zu Musikinstrumenten']){
+    assert.equal(style(kind,text,{...opts,sample:true}).picks[0].sample,undefined,text);
+  }
+}
 for(const [kind,facts] of [
   ['place','A hotel with a reading room'],
   ['software','New AI research lab'],
