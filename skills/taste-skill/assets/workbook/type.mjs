@@ -68,7 +68,7 @@ export function typeProof(sheet, title, px=1040, limit=Infinity) {
       '.wb-page { font-family: '+reading+'; font-size: '+size/16+'rem; line-height: '+line+'; font-weight: '+weight+'; font-synthesis: none; }',
       '.wb-heading { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; container-type: inline-size; }',
       '.wb-title, .wb-chapter, .wb-subhead { text-wrap: balance; overflow-wrap: anywhere; margin-block: 0; }',
-      '.wb-title { font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+leading+'; letter-spacing: '+space+'em;',
+      '.wb-title { --wb-proof-tracking: '+space+'; font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+leading+'; letter-spacing: '+space+'em;',
       '  font-size: '+floor/16+'rem; font-size: clamp('+floor/16+'rem, '+start/16+'rem + '+fluid+'cqi, '+ceiling/16+'rem); }',
       '.wb-chapter { font: inherit; font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+Math.max(1.05,leading)+'; letter-spacing: '+Number((space*.75).toFixed(3))+'em;',
       '  font-size: '+small/16+'rem; font-size: clamp('+small/16+'rem, '+bottom+'rem + '+scale+'cqi, '+chapter/16+'rem); }',

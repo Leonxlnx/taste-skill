@@ -58,6 +58,18 @@ try{
       if(current[0][3]===original[0][3])assert.deepEqual(current[0],original[0])
     }
   }
+  await width(1440)
+  for(const [extra,review] of [
+    ['letter-spacing: -.08em',true],
+    ['letter-spacing: normal',false],
+    ['--wb-proof-tracking: -.075; letter-spacing: -.08em',false],
+    ['--wb-proof-tracking: initial; letter-spacing: -.08em',false]
+  ]){
+    await put('<style>.wb-title{font-size:60px;'+extra+'}</style>'+sample)
+    const result=await evaluate(labelScan,{})
+    assert.equal(result.some(x=>x.check==='title-spacing'),review)
+    assert(!JSON.stringify(result).includes(title))
+  }
   await width(390)
   await put('<style>.wb-heading{inline-size:auto}</style>'+sample)
   assert.equal(await evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0)

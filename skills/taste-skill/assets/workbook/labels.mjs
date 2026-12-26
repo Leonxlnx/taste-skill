@@ -155,6 +155,14 @@ export function labelScan(options = {}) {
     if (!title || title.size < 22 || utility(title.text) || price.test(title.text) || schedule.test(title.text)) continue;
     const { runs, size, left, right, top, bottom } = title;
     const main = runs.find(r => r.em >= size * .8);
+    // Compare with this particular face at its measured spacing. Arbitrary
+    // negative tracking on a wordmark or an unrelated heading is not a fault.
+    if (h.matches('h1.wb-title') && size >= 32) {
+      const printed = parseFloat(css(h).getPropertyValue('--wb-proof-tracking'));
+      const actual = parseFloat(css(main.owner).letterSpacing) / main.em;
+      if (Number.isFinite(printed) && printed >= -.1 && printed <= .1 && actual < -.036 && actual < printed - .012)
+        note('title-spacing', h, 'The title is considerably tighter than the measured face. Compare it at the original spacing before changing the width.', top);
+    }
     for (const el of [peer(h, 'previousElementSibling'), runs[0].owner]) {
       if (!candidate(el) || el.contains(main.n) || el.closest(action) || el.matches('figcaption,header,section,article') ||
           el.querySelector(action + ',img,video,canvas,input,time,select,' + heading)) continue;
