@@ -63,7 +63,7 @@ Try `.ts-title`, `.ts-subhead`, `.ts-reading` and `.ts-code` from `font.css`. Ke
 
 ## Check in use
 
-Keep type upright. Skip decorative verticals, slit crops, repeated rules, split heading rows, numbered eyebrows, badges, logo walls, stock arrows, random serif accents and generic color washes. No default card trio or back-to-top. Keep menu text near 16px. Pair ink and ground on body.
+Keep type upright. Skip decorative verticals, slit crops, repeated rules, split heading rows, numbered eyebrows, badges, logo walls, stock arrows, random serif accents and generic color washes. No default card trio or back-to-top. Keep menu text near 16px. Pair ink and ground on body. Fit brand colors to buttons, text and focus with `pigment.mjs PAPER INK [ACCENT]` (six hex digits each, no #).
 
 ```sh
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full

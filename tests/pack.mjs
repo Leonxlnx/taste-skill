@@ -8,6 +8,7 @@ import { inflateRawSync, deflateRawSync, crc32 } from 'node:zlib';
 import { smallerText } from '../tools/pack-text.mjs';
 import { originals, chargeUnits } from './pack-groups.mjs';
 import { checkMaterial } from './material.mjs';
+import { checkPigment } from './pigment-cli.mjs';
 import { checkFaces } from './face.mjs';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -98,6 +99,8 @@ try {
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],
     ['scripts/lib/look-demo.mjs', 4300],
+    ['scripts/lib/pigment.mjs', 2650],
+    ['scripts/pigment.mjs', 1170],
     ['scripts/lib/look-space.mjs', 2520],
     ['scripts/lib/look-dock.mjs', 2050],
     ['scripts/lib/look-clipboard.mjs', 700],
@@ -871,6 +874,7 @@ try {
     if(leaf.endsWith('.txt'))assert.equal(fs.readFileSync(path.join(skill,rel),'utf8'),sourceFor(rel));
     else assert.deepEqual(fs.readFileSync(path.join(skill,rel)),fs.readFileSync(path.join(repo,'skills/taste-skill',rel)));
   }
+  checkPigment(fn('pigment'));
   assert.match(run(fn('paint'), '--help'), /--mode/);
   assert.match(run(fn('layout'), '--help'), /--keep/);
   assert.match(run(fn('look'), '--help'), /--against/);
