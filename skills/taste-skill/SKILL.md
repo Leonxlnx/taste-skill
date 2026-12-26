@@ -22,18 +22,18 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 **Build the convincing part first.** What will the visitor be able to judge?
 
-- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep the product’s own identity. For AI let them check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
+- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep its branding separate. For AI let them check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
 - **Dashboard.** Start inside the task. Reconcile filters, counts and totals after an edit. No marketing page or section quota.
 - **Portfolio.** Show work in use and the decision behind it. Credit roles. Give projects detail pages.
 - **Product or place.** Make scale, material or the view tangible. Put the deciding difference beside the choice. Keep terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
 
 ## Make one world
 
-Choose a detail that would visibly change if a product fact changed. Imagine the owner in mid-task. Try another subject and action. Which could only belong here?
+Choose a detail that would visibly change if a product fact changed. A setting needs a reason to be here. Drop stock scenery, even if drawn by hand. For ambitious work, make a scene from the product’s own material. Try the staging from the study.
 
 Set the opening, strongest interior view and close side by side. Keep the same world. Change distance, function and composition. Give the visitor’s choice a visible consequence in the ending.
 
-**Type and color.** Try the actual title and a longer subhead together. Preserve the word spaces. Start with the font’s own spacing. Below `-.04em` inspect joined letters before keeping it. Repeat a distinctive feature at smaller sizes. Keep menus near 16px. Use brand colors or pull one deliberate ink from the work. Test the same roles against every ground. Match medium, light and scale. In this kit, compare [three proofs](assets/identity/README.md) with `identity.mjs words.json` before coding. Use your real title, subhead, paragraph, action and name.
+**Type and color.** Try the actual title and a longer subhead together. Preserve the word spaces. Start with the font’s own spacing. Below `-.04em` inspect joined letters before keeping it. Repeat a distinctive feature at smaller sizes. Keep menus near 16px. Use brand colors or pull one deliberate ink from the work. Test the same roles against every ground. Match medium, light and scale. In this kit, compare [three proofs](assets/identity/README.md) with `identity.mjs words.json`. Supply only established colors. With an open palette use the `--studio` code from `style.mjs`. Keep one lighting plan through the close. Compare your actual title, subhead, paragraph, action and name.
 
 **Page.** At least eight distinct sections on full sites, landing pages and portfolios unless asked for less. Exclude nav, breaks and footer. Count a gallery or tool once. Header and hero fill the first view together (`min-height:100svh`, `auto 1fr`). Let text grow.
 

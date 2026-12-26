@@ -39,7 +39,7 @@ function channel(v) {
   const x = v <= .0031308 ? 12.92*v : 1.055*v**(1/2.4) - .055;
   return Math.round(255*Math.max(0, Math.min(1, x))).toString(16).padStart(2, '0');
 }
-function display(L, a, b) {
+export function display(L, a, b) {
   if (L <= 0) return black;
   if (L >= 1) return white;
   const at = k => {
@@ -109,7 +109,7 @@ function roles(paper, fixed, accent) {
   return {paper, ink, muted, action, label, link, edge, focus: edge, hover, active};
 }
 
-function cssFor(base, alternate) {
+export function cssFor(base, alternate) {
   function block(scope, colors) {
     const rules = Object.entries({...colors, accent: colors.action})
       .map(([k, v]) => '    --ts-' + k + ': ' + v + ';');

@@ -3,6 +3,7 @@
 // remain usable offline and do not prescribe its color, type or imagery.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { assign } from '../../assets/identity/direction.mjs';
 import { workshop } from './workshop.mjs';
 
 // Sector, visual relationship, page, spatial question, continuity question.
@@ -150,6 +151,9 @@ export function research(pick,{pace,media}={}){
 
 export function annotate(pick,options){
   pick.research=research(pick,options);
+  const study=assign(pick,options);
+  if(study)pick.direction=study.move+(study.studio?
+    '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+' with just copy. Choose one lighting study.':'');
   const tool=workshop(pick,options);
   if(tool)pick.tool=tool;
 }

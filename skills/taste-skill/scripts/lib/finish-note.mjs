@@ -137,7 +137,7 @@ function subject(kind,text){
 }
 
 // Check raw terms as "no blue" is also a direction.
-function fixedColor(raw){
+export function fixedColor(raw){
   return /#|\b(?:[a-f0-9]{6}|brand\w*|identity|existing|redesign|palette|colou?r\w*|logos?|dark|light|mono(?:chrom\w*)?|theme|corporate|preserve|screenshot\w*|photo\w*|hsl\w*|rgb\w*|okl\w*)\b/i.test(raw)||
     /\b(?:black|white|cream|gr[ea]y|coral|aqua|turquoise|mint|cyan|teal|violet|burgundy|brick|yellow|taupe|olive|pastel|lavender|charcoal|plum|ruby|slate|rose|navy|blue|red|orange|green|pink|gold|purple|brown|indigo|amber|magenta|lime)\b/i.test(raw)||
     /\b(?:identität|beibehalten|dunk|hell|besteh|marke|farb|schwarz|grau|rot|blau|grün|gelb|weiss|weiß|lila|türkis|braun|violett)/i.test(raw);

@@ -3,6 +3,7 @@ import { voices } from '../../scripts/lib/style-type.mjs';
 import { pigment } from '../../scripts/lib/pigment.mjs';
 import { paintTools } from '../../scripts/lib/paint-engine.mjs';
 import { trials } from './fit.mjs';
+import { studio, pair } from './studio.mjs';
 import { render } from './print.mjs';
 
 export function readWords(value) {
@@ -93,12 +94,17 @@ export function typography(roles,unit='vw',prefix='') {
   return out.join('\n')+'\n';
 }
 
-export function makeIdentity(input,{samples,still,screen=false}={}) {
+export function makeIdentity(input,{samples,still,screen=false,study}={}) {
   const files={},settings=[],notes=new Set();
+  const fixed=input.ink||input.paper||input.alt||input.accent||samples?.length;
+  const cast=study===undefined?null:studio(study);
+  if(cast&&fixed)notes.add('Kept your colors or source image. Studio colors skipped.');
   const options=trials(input,screen);
   for (const t of options) {
     const {layout:key,roles,fonts}=t;
-    const swatches=colors(input,samples,key);
+    const light=(!fixed&&cast)?.[key];
+    const swatches=light?pair(light):colors(input,samples,key);
+    if(light) t.turn=light.turn;
     t.swatches=swatches;
     t.sheet=typography(roles,'cqi','.'+key+' ');
     const {base,alternate}=swatches;
@@ -113,6 +119,7 @@ export function makeIdentity(input,{samples,still,screen=false}={}) {
     const preview=t.fit;
     settings.push({key,head,body,paper:base.paper,ink:base.ink,accent:base.action,
       alternate:alternate.paper,sizes:roles.title.sizes,
+      ...(light&&{direction:light.move,inverse:light.turn}),
       lines:[preview.desktop.title.lines?.length??null,preview.phone.title.lines?.length??null]});
     for(const n of t.notes)notes.add(n);
     if(input.ink && base.ink!==input.ink)
@@ -121,7 +128,7 @@ export function makeIdentity(input,{samples,still,screen=false}={}) {
   if(still) notes.add('A preview of the picture is in proof.html. Check usage rights before publishing.');
   if(screen) notes.add('Check the smaller control and its result separately on a phone.');
   if(!input.family) notes.add('Keep OFL.txt with the fonts.');
-  if(!samples && !input.paper && !input.ink && !input.accent)
+  if(!fixed && !cast)
     notes.add('Monochrome proof. Supply brand colors to test them.');
   files['proof.html']=render(input,options,still,screen);
   return {files,settings,notes:[...notes]};

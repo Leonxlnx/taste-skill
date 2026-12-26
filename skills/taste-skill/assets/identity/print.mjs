@@ -119,15 +119,16 @@ export function render(input,options,still,screen) {
   const choice=(key,name)=>'<label><input id="'+key+'" name="view" type="radio"'+(key==='compare'?' checked':'')+'>'+name+'</label>';
   const header=options.map(({layout})=>choice(layout,label(layout))).join('');
   function label(layout) {return layout[0].toUpperCase()+layout.slice(1);}
-  function sheet({layout:k,swatches,roles}) {
+  function sheet({layout:k,swatches,roles,turn}) {
+    const inverse=turn??(k==='cover'?'inside':k==='spread'?'close':'');
     const {paper,ink,action:accent}=swatches.base;
     const chips=[paper,ink,accent].map(c=>'<span title="'+c+'" style="background:'+c+'"></span>').join('');
     const cover='<div class="opener">'+mark+'<h3 class="ts-title">'+safe(title)+
       '</h3><span class="ts-action">'+safe(action)+'</span></div>';
-    const core='<div class="inside'+(k==='cover'?' ts-inverse':'')+'">'+
+    const core='<div class="inside'+ (inverse==='inside'?' ts-inverse':'')+'">'+
       (k==='imprint'?picture:'')+'<div><h4 class="ts-subhead">'+safe(heading)+'</h4>'+
       '<p class="ts-reading">'+safe(body)+'</p></div></div>';
-    const end='<div class="close'+(k==='spread'?' ts-inverse':'')+'">'+mark+'</div>';
+    const end='<div class="close'+ (inverse==='close'?' ts-inverse':'')+'">'+mark+'</div>';
     const names=roles.title.family+' '+roles.title.weight+' / '+roles.paragraph.family;
     return '<section class="sheet '+k+'"><header><div><h2>'+label(k)+'</h2><p>'+safe(names)+
       '</p></div><div class="patches" aria-hidden="true">'+chips+'</div></header>'+

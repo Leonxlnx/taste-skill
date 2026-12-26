@@ -52,3 +52,21 @@ The trial creates a new directory under `.taste-skill/identity/`. Each variant h
 A small regression gives a desktop starting size from the title length, available width and whether the subject is software. The inputs come from measurements of 234 readable headings on public sites across multiple fields at 1376px. The model uses log size, robust reweighting and a ridge penalty. Five folds grouped by domain gave mean absolute log errors of 0.297 for the fit and 0.352 for a training-fold median. On 19 further headings in a different mix of fields, the median did better (0.331 versus 0.432 for the fit). Use a real example in the same medium to set the final scale. These measurements cannot predict how much somebody will like a page.
 
 The three proofs test different measures and sizes. The fitter reads local font advances and weight or width variations for the actual words. It tries short line breaks around punctuation and numbers. Phone estimates use a smaller column with their own limits. Kerning, shaping, browser balancing and fallback fonts can change the final breaks. Check a rendered page with the real controls before shipping.
+
+## When there is no palette yet
+
+Leave all color fields out of `words.json`. For an expressive site, try the `--studio` code from `style.mjs --story`. It selects the treatment of the whole page. Keep one proof’s typography and colors together. For a known brand or an existing photo, omit this option. An explicit color or a sampled image wins.
+
+```sh
+node "<skill>/scripts/identity.mjs" words.json --studio product-7
+```
+
+You can replace `product` with `software`, `type`, `image`, `revision`, `sync` or `citation` and 7 with an integer from 0 through 4294967295. The same code repeats the three lighting choices. They give each part of the site a job. A colored opening can be a large picture on a quiet background. Treat the size of the picture as part of the color decision. Check that the selected action still stands out on the busiest screen.
+
+Each folder has `pigment.css`. Use `.ts-pigment` around the page and `.ts-inverse` inside it where the selected proof changes light. The preview places the second surface on a reading passage or a closing signature. In the actual design move it to the relevant change in purpose. Keep a known brand's controls and test them at both light levels.
+
+### Method
+
+The eight rows in `studio.mjs` summarize a local study of 340 individually reviewed public sites. Nine positions per site were taken from the opening down to the last view. Each frame was sampled on a 60 by 36 grid. Weighted k-means grouped the sequences by OKLab lightness, colored area, dominant tone, edge density and change between views. The shipped values are rounded averages for five of these measurements on the first frame, the inner seven and the last frame. A pixel with chroma above 0.065 counted as colored. Photos, shadows, text and browser rendering all affect the result.
+
+The groupings capture how large the light and colored areas were. The interpretation, subject fits and hue selection are design choices. No site's palette, image, copy, domain or individual measurements are needed to run it. The sample favors design galleries and technical products. It includes no labels for quality or visitors' preferences.

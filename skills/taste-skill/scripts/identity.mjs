@@ -14,6 +14,8 @@
   Optional --image is one local, public JPEG, WebP, PNG or AVIF. It needs
   Chrome or Edge. It supplies colors if missing. Only --embed includes
   a preview and the focal crop in proof.html. Add "focus":[x,y] in percent.
+  Without existing colors or imagery, try --studio product-7 or use the
+  --studio code from style.mjs. Supplied colors or image take precedence.
   Use --screen to keep a full app shot in view. Verify key UI at its real size.
   Three folders under a new .taste-skill/identity/trial. Take the type and
   color CSS from ONE folder, with OFL.txt. Supply any custom font separately.
@@ -29,7 +31,7 @@ import { readWords, makeIdentity } from '../assets/identity/build.mjs';
 
 try {
   const { values, positionals } = parseArgs({allowPositionals:true,options:{
-    json:{type:'boolean'}, image:{type:'string'}, embed:{type:'boolean'}, screen:{type:'boolean'}
+    studio:{type:'string'}, json:{type:'boolean'}, image:{type:'string'}, embed:{type:'boolean'}, screen:{type:'boolean'}
   }});
   const file=positionals[0];
   if (positionals.length!==1 || extname(file).toLowerCase()!=='.json' ||
@@ -42,7 +44,11 @@ try {
   try { data=JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'')); }
   catch { throw Error('Check the JSON in your copy file.'); }
   const input=readWords(data);
-  const { image, embed, screen }=values;
+  const { image, embed, screen, studio:study }=values;
+  if(study!==undefined){
+    const {code}=await import('../assets/identity/studio.mjs');
+    code(study);
+  }
   if (!image && (image!==undefined || embed || screen || input.focus))
     throw Error('Use --image with --embed, --screen or focus.');
   if (!embed && (screen || input.focus))
@@ -56,14 +62,16 @@ try {
     samples=result.samples;
     if (embed) still=result.still;
   }
-  const {files,settings,notes}=makeIdentity(input,{samples,still,screen});
+  const {files,settings,notes}=makeIdentity(input,{samples,still,screen,study});
   const folder=reserve('.taste-skill/identity/trial');
   for(const [name,value] of Object.entries(files)) writeNew(folder+'/'+name,value);
   if(values.json) console.log(JSON.stringify({folder,settings,notes}));
   else {
     console.log(folder+'/proof.html');
-    for (const {key,head,body,paper,ink,accent} of settings)
+    for (const {key,head,body,paper,ink,accent,direction,inverse} of settings) {
       console.log(key+'   '+head+' / '+body+'   '+ink+' on '+paper+'   action '+accent);
+      if(direction) console.log('  '+direction+' Use .ts-inverse for the '+inverse+'.');
+    }
     for(const note of notes)console.log(note);
   }
 } catch (error) {

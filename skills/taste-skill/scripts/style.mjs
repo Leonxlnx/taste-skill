@@ -484,7 +484,7 @@ export function printStyles(result) {
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
     p.sample && 'Only for an open demo, use this fictional case inside the product. '+p.sample,
-    p.research,p.example,p.pageAction,p.tool,
+    p.direction,p.research,p.example,p.pageAction,p.tool,
     p.face && 'Only for an open type demo without a supplied face, try node face.mjs '+p.face+' online. Test proof.html. Keep the real name and OFL.txt.',
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
     p.story && p.start && p.type && p.kind!=='dashboard' && 'Use .ts-subhead for ordinary sections (about 41–50px at 1440). Keep display type for the big reveal. Let the work lead some pieces without a large heading.',
