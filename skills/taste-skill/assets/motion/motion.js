@@ -324,37 +324,92 @@ function reveals() {
 }
 
 /* ---------------------------------------------------------------- swatches that change the photograph */
-// [data-m-swatches="<selector of the img>"] holding buttons with data-src (and data-alt): a click or tap crossfades the
-// photograph to that source in 180ms; the pressed swatch is aria-pressed="true"
+// [data-m-swatches="<img selector>"] holds buttons with data-src and data-alt.
+// The visible photo, its accessible name and its selection change together.
+const photoLoads = new WeakMap();
 function swatches() {
   document.querySelectorAll('[data-m-swatches]').forEach(group => {
     if (group.__mSw) return;
     group.__mSw = 1;
     group.addEventListener('click', e => {
-      const b = e.target.closest('[data-src]');
-      const img = document.querySelector(group.dataset.mSwatches || '') || group.closest('section, article, .card')?.querySelector('img');
-      if (!b || !img || !group.contains(b)) return;
-      group.querySelectorAll('[data-src]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      swapPhoto(img, b.dataset.src, b.dataset.alt);
+      const button = e.target.closest('[data-src]');
+      if (!button?.dataset.src || button.closest('[data-m-swatches]') !== group) return;
+      const target = group.dataset.mSwatches.trim();
+      let img;
+      if (target) {
+        try { img = document.querySelector(target); } catch { return; }
+      } else img = group.closest('section, article, .card')?.querySelector('img');
+      if (img instanceof HTMLImageElement) swapPhoto(img, button, group);
     });
   });
 }
-function swapPhoto(img, src, alt) {
-  if (!src || img.getAttribute('src') === src) return;
-  const set = () => { img.removeAttribute('srcset'); img.src = src; if (alt) img.alt = alt; };
-  const pre = new Image();
-  pre.src = src;
-  (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
+async function swapPhoto(img, button, group) {
+  // Cancel even when the visitor returns to the photo still on screen.
+  photoLoads.get(img)?.();
+  const { src, alt } = button.dataset;
+  const error = group.querySelector('[data-m-swatch-error]');
+  if (error) error.hidden = true;
+  function show() {
+    if (img.getAttribute('src') !== src) {
+      img.removeAttribute('srcset');
+      img.src = src;
+    }
+    if (alt !== undefined) img.alt = alt;
+    for (const b of group.querySelectorAll('[data-src]')) {
+      if (b.closest('[data-m-swatches]') === group) b.setAttribute('aria-pressed', String(b === button));
+    }
+  }
+  if (img.getAttribute('src') === src && img.naturalWidth) return show();
+
+  const over = new Image();
+  let flight, restore;
+  const active = () => photoLoads.get(img) === cancel;
+  function cancel() {
+    photoLoads.delete(img);
+    group.removeAttribute('aria-busy');
+    flight?.cancel();
+    over.remove();
+    restore?.();
+  }
+  photoLoads.set(img, cancel);
+  group.setAttribute('aria-busy', 'true');
+  try {
+    const loaded = !over.decode && new Promise((resolve, reject) => {
+      over.onload = resolve;
+      over.onerror = reject;
+    });
+    over.src = src;
+    await (loaded || over.decode());
+    if (!active() || !img.isConnected || !group.contains(button)) return;
     const box = img.parentElement;
-    if (reduced() || !box) return set();
-    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-    const over = img.cloneNode();
-    over.removeAttribute('id'); over.removeAttribute('srcset'); over.src = src; over.alt = ''; over.setAttribute('aria-hidden', 'true');
-    Object.assign(over.style, { position: 'absolute', left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, margin: '0', pointerEvents: 'none' });
-    box.append(over);
-    over.animate([{ opacity: 0 }, { opacity: 1 }], { duration: time('--m-state'), easing: ease() }).finished
-      .then(() => { set(); return img.decode ? img.decode().catch(() => {}) : null; }).then(() => over.remove(), () => over.remove());
-  });
+    const duration = time('--m-state');
+    if (!reduced() && box && img.offsetWidth && duration > 0 && over.animate) {
+      if (getComputedStyle(box).position === 'static') {
+        const original = box.style.position;
+        box.style.position = 'relative';
+        restore = () => { if (box.style.position === 'relative') box.style.position = original; };
+      }
+      const style = getComputedStyle(img);
+      over.alt = '';
+      over.setAttribute('aria-hidden', 'true');
+      Object.assign(over.style, {
+        position: 'absolute', left: img.offsetLeft + 'px', top: img.offsetTop + 'px',
+        width: img.offsetWidth + 'px', height: img.offsetHeight + 'px', margin: '0',
+        pointerEvents: 'none', objectFit: style.objectFit, objectPosition: style.objectPosition,
+        borderRadius: style.borderRadius
+      });
+      box.append(over);
+      flight = over.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: ease() });
+      await flight.finished;
+      if (!active() || !img.isConnected || !group.contains(button)) return;
+    }
+    show();
+    if (flight && img.decode) await img.decode().catch(() => {});
+  } catch {
+    if (active() && error) error.hidden = false;
+  } finally {
+    if (active()) cancel();
+  }
 }
 
 /* ---------------------------------------------------------------- open now */

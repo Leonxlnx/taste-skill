@@ -20,8 +20,10 @@
 **Taste Skill 2.6** helps your coding agent design and build websites, portfolios and dashboards. Give it a brief and your assets. It picks a layout, writes the copy and checks the result in a browser.
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+Choose `design-taste-frontend` for design. It includes the writing guide. Choose `taste-copywriting` for writing on its own.
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell pairs a question about a slow request with a folded glass graphic" />
@@ -118,6 +120,10 @@ node tools/pack.mjs
 
 For a new project, unpack the resulting `.taste-skill/design-taste-frontend-2.6.0.zip` and point your agent at its `SKILL.md`. This small build contains the current instructions, writing guide, style selector, ten short design guides, offline design tools, local browser review, optional fonts and licenses. No global installation, account, API key or package install is required. The full clone also contains the earlier kit, assets, sub-skills and Claude Stop hook. You can point an agent directly at `skills/taste-skill/SKILL.md` there. Existing 2.5 kit builds should use the full clone.
 
+**On the development branch**, run `node <skill>/scripts/material.mjs` to list photo sets and brand IDs offline. Try `set espresso` to compare photographs, `photo 99398571` to get one or `marks python typescript` for language tabs. These choices may go online. Keep the credits and review the [network details](SECURITY.md#requests-the-scripts-send).
+
+**Try a typeface with your own words.** Run `node "<skill>/scripts/face.mjs"` for the offline list of variable fonts. Pick one ID, for example `node "<skill>/scripts/face.mjs" archivo`. This downloads the pinned Latin WOFF2 and license. Use `proof.html` to fit a real heading, check the narrow version and keep the license with the font.
+
 For writing on its own, unpack `.taste-skill/taste-copywriting-2.6.0.zip` and point your agent at the included `SKILL.md`. This package contains [Taste Copywriting](skills/taste-copywriting/SKILL.md) and its license. It needs no browser or scripts. The design package already includes the same writing guide.
 
 To try the two working examples without installing a skill, add `--demos` to the build command. Unzip `.taste-skill/taste-demos-2.6.0.zip` and open either [demo](examples/v2.6/README.md#try-both-demos-offline) in a browser.
@@ -189,9 +195,22 @@ Already have the skill? Run the install command again; the install name did not 
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.
 
-**Write the first sentence before the layout.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
+**Write the opening for the chosen subject.** On a public page, keep the heading and any explanation together. A guesthouse can show one room and link to a comparison. A software page can show one result and lead to the working sample. Keep prices with their terms and controls with the result they change. See [the opening tests](tests/field/hero.md).
 
 [Taste Copywriting](skills/taste-copywriting/SKILL.md) works on its own for web copy, navigation and product states. The design skill includes the full [writing guide](skills/taste-skill/references/writing.md) in both the repository and the compact package.
+
+**Build the middle first.** A guest looking at a room wants to know what they can see from the window. Take them through the door, then let them choose that room. A developer deciding whether to use an API can follow the same three values from an email to a JSON response. Let them change the email and copy the new result.
+
+Try either brief from a project folder. Replace `<skill>` with your local skill path. These commands create files in `.taste-skill/`. You can preview the motion with the included artwork before adding your own.
+
+```sh
+node "<skill>/scripts/style.mjs" place "Small hotel with room bookings, a garden and a lake" --from auto --media photo --views 8 --pool 2 --start --type --story --scene auto --seed 31
+node "<skill>/scripts/style.mjs" software "API for developers extracting fields as JSON" --from auto --media ui --start --type --story --seed 16
+```
+
+Open `chapter.html` in the story folder the command prints. Scroll slowly in both directions. The first example moves through two views of a place. The second picks up matching fields and leaves behind the rest of the message. Drop `--seed` for a new draw.
+
+`--from auto` draws from up to five compatible directions. Use `--views 8` when you have eight usable pictures on the whole page. Here just two could lead, so `--pool 2` keeps the opening choice between them. To supply the two candidates, replace `--pool 2` with two `--image` flags.
 
 <details>
 <summary>Commands, design tools and browser checks</summary>
@@ -229,6 +248,46 @@ node "<skill>/scripts/layout.mjs" hill.webp --keep 42,20,56,82 --title "Field wo
 ```
 
 Open `.taste-skill/layout/study/pairs.jpg` or the adjacent `index.html`. Edit the type, switch sizes, show the subject bounds or inspect a view at full resolution. Save one placement to JSON. Crop CSS includes the picture frame and any contrast fades. Position the live text in your own layout. Check legibility in the page, including between sizes. A solid margin keeps text off an unsuitable picture. The local board contains a preview of your image. Keep client work private.
+
+**Make a moving poster from a headline.** Try this for a concert, print fair or type specimen without photos. The three colors set the paper, lettering and accent. The title stays selectable.
+
+```bash
+node "<skill>/scripts/style.mjs" site "Live percussion in Bristol" --start --type --title "Night Shift" --kinetic 161529,fffbef,ff482c --count 5 --sheet
+```
+
+To try just one layout, use `--from playbill` and omit `--count 5 --sheet`. Try `broadside` for folded paper, `register` for overlapping lines, `specimen` for an initial or `manifest` to move the print behind the words.
+
+For all five, open the comparison sheet in `.taste-skill/start/`, choose **Edit words** and try **Move the poster**. The slider drives the desktop and phone layouts together. You can also move the pointer over either one. In `specimen`, draw again to change the initial.
+
+Use `opening.html` with its CSS and fonts, keep `OFL.txt` and defer `kinetic.js` on your page. Keep `kinetic.webp` beside it when present. Wire up your own links and action. The artwork reacts to pointer movement, focus and native scrolling. With reduced motion or scripts off you get the still.
+
+For a control that changes the print, dispatch a `taste:kinetic` event on the section with `detail: { x, y }`. Both values range from −1 to 1. Send zero on both axes at rest.
+
+**Turn a photo series into a working opening.** Use the [gallery](skills/taste-skill/scripts/gallery.mjs) when browsing the work is the main action. Keep booking, checkout or a software demo in front if that's what people came to do.
+
+Save `captions.json` with a short title, one name and an image description per photo. The optional focus point is a percentage from the left and top of the original.
+
+```json
+{
+  "title": "Swimming pools",
+  "images": [
+    { "name": "Outside", "alt": "Blue tiles in the sun", "focus": [30, 45] },
+    { "name": "Inside", "alt": "A diver at the deep end" }
+  ]
+}
+```
+
+```bash
+node "<skill>/scripts/gallery.mjs" captions.json outside.jpg inside.jpg --layout corners
+```
+
+Pass 2 to 12 trusted local photos in the same order. Add `"credit"` to individual entries. Use `corners` for two contrasting views, `slash` for a centered subject or `index` to choose work by name. The cut in the cover turns the letters white over the photo. It moves with the image as you change shots. Open the full photo to check the crop. Try dragging, arrow keys and Escape on desktop, then check the vertical scroll on a phone.
+
+If a short project name is part of the art direction, try `--layout through`. As you scroll, the letters grow until you see the whole photo. The opening uses the first photo’s `focus` coordinates to decide which side of the title to leave clear. Use percentages from the left and top. Check the crop on a phone. Reduced motion keeps the opening still and removes the extra scroll distance. Short windows and long titles can switch to standard text over the photo.
+
+Open `.taste-skill/gallery/index.html`. Each run makes a new folder. The standalone page and `gallery.html` share `gallery.js`, `gallery.css`, `font.css` and the numbered WebP files. Keep `OFL.txt` with the fonts. Keep the output private until the photos and text are cleared for publication. The list also works with scripts disabled.
+
+**Pass behind part of a photograph.** Mark a foreground subject in the [layers editor](skills/taste-skill/assets/layers/README.md) or give it rough points. It follows nearby edges and exports a responsive CSS mask. Move an illustration or lettering behind the subject while the page uses a single photo. Compare phone and desktop crops offline.
 
 **Reveal a room through its windows.** The [aperture editor](skills/taste-skill/scripts/aperture.mjs) can pick out a strong silhouette or bright panes in one photograph. Use a still you trust with a clear difference between the subject and its surroundings.
 
@@ -285,6 +344,14 @@ The links stay visible when they fit. On phones a crowded group opens beside the
 
 On a public page, leave one main link or button in `.action`. [The available width](tests/field/action-placement.md) sets the padding. A narrow slot drops a decorative icon to make room for the label. Check the actual words with text enlarged.
 
+**Choose icons for controls.** Use the project's set first. [Glyph](skills/taste-skill/scripts/glyph.mjs) includes 323 outlines from [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) by Tailwind Labs. The portable ZIP has 80. Search offline with `glyph.mjs --find book`, or use `--list` to see every name. Give it all the names you need in one call.
+
+```bash
+node "<skill>/scripts/glyph.mjs" play pause speaker-wave speaker-x-mark
+```
+
+In `.taste-skill/glyphs/` choose `inline.html` for a local page, `Glyph.tsx` for React or `glyphs.svg` for a same-origin sprite. Keep the [notice](skills/taste-skill/assets/glyphs/LICENSE.txt) with the artwork. The icons inherit text color. Give the button its own name, such as `aria-label="Pause"`, and change it with the player state. Keep unfamiliar actions in words. For brand marks check the actual integration and the brand's guidelines.
+
 **Try one control on its own.** Use [Button press](skills/taste-skill/scripts/button.mjs) to test a label at several widths or pause the movement. Pass public text and six-digit colors. Omit `--href` for a command.
 
 ```sh
@@ -316,6 +383,16 @@ Use the chosen `sign.html` inside a heading or home link with a defined width. L
 
 **Turn a name into artwork.** If the material matters, try [Cast](skills/taste-skill/scripts/cast.mjs) on one short display word. For a knitwear label, use `node "<skill>/scripts/cast.mjs" "Merino" --material wool`. Chrome, lacquer and glass can also react to the pointer with `--motion`. Open `index.html` in Chrome or Edge to change the material, shape the type and save the web files together. Check the proof at phone size against the real background. Keep the text in `mark.html` and use the included CSS and transparent WebP. The moving version adds one optional script. Leave ordinary headings and controls as live type.
 
+**Bring a word into 3D.** The full Git install includes [Solid](skills/taste-skill/assets/solid/README.md). Run `node "<skill>/scripts/solid.mjs" "Echo" --ink 233BDB --render`. It gives you a transparent PNG, a model you can light in a 3D scene, and a React or JavaScript version you can turn as the page changes. Use `--mask mark.png` instead of a word to start with your own silhouette.
+
+**Show a proposal in place.** For a poster, cover or sign, [Mount](skills/taste-skill/scripts/mount.mjs) fits your artwork to a flat surface in a photo you may use. It prints CSS and leaves the photo intact. Measure the full image and the artwork in pixels. Trace the four corners of the blank area clockwise from the top left. For an 800 × 500 photo and a 360 × 540 poster, try
+
+```sh
+node "<skill>/scripts/mount.mjs" hall 800x500 360x540 92,41,231,69,223,399,98,422
+```
+
+Save the output in your stylesheet. Put the uncropped image inside `<div data-ts-mount="hall">`. Follow the image with `<div data-face="1" inert aria-hidden="true">` containing the poster at its design size. Repeat the last argument for more panels on the same photo, numbering them from 1. Keep the crop identical at all sizes. Give the piece a readable flat view and identify it as a proposal. Browsers without the required transforms show the original photo. The overlay needs no JavaScript.
+
 **Give the heading its own voice.** With `--type`, a short title in a wide scene has more room to spread. A narrow column or a long word can use a narrower face. The draw takes the brief and available space into account. Navigation keeps the reading font. Dashboards keep a single family. For an explicit direction, use `--display wide`, `condensed`, `stacked`, `rounded`, `poster`, `contrast` or `geometric`. Use `same` to keep one family. Use `serif` only on request. Omit `--type` for an existing identity. The included subsets cover common Latin characters. Check the actual names in your language.
 
 For a two-line event name, try `--display stacked --title "NORTH SEA"` with `--start --type`. Or give the title one line break in `--words`. The [fitter](tests/field/stacked.mjs) measures the outer edges of the letters. It changes the width and weight of each line in Anybody when both fit. The result is a single heading in HTML and CSS. Keep `.title` and its `.line` in `opening.css`. After changing the name, refit it in `proof.html`.
@@ -335,7 +412,37 @@ For a two-line event name, try `--display stacked --title "NORTH SEA"` with `--s
 
 Open `proof.html` in Chrome or Edge. It checks 15 widths and lets you change the words, compare line breaks and download the HTML and CSS. The proof checks for touching accents and descenders on adjacent lines. It also tries to keep [names and quantities together](tests/field/headings.md) on short headings. That can change the width of the adjacent photo. Check the crop after fitting. To specify a break, put `\n` in the title in JSON. With Anybody it can try a [narrower width](tests/field/width.mjs) before shrinking the type. The proof keeps all the labels. The HTML includes the title plus context and brand where those have a slot. Add your own image, links and working controls. With a supplied face, pass `--media type` and omit `--type`. That preview uses a system font. Check again in your face.
 
-**Compare fitted openings.** If three ideas fit, add `--count 3 --sheet` with `--title` or `--words`. The command prints a new folder. Look at `sheet.jpg` to judge what reads first at both sizes. Open `index.html` to put any two choices side by side, inspect the type at 100% or edit one set of words. These are stills from the original draw. They show up to 900 px at desktop width and 844 px on the phone. For photos add `--embed` and keep the entire folder private. Skip `--sheet` for a faster single draw.
+**Compare fitted openings.** If three ideas fit, add `--count 3 --sheet` with `--title` or `--words`. The command prints a new folder. Look at `sheet.jpg` to judge what reads first at both sizes. Open `index.html` to put any two choices side by side, inspect the type at 100% or edit one set of words. The stills show up to 900 px at desktop width and 844 px on the phone. For an eligible photo layout, add `--story --scene auto`. Choose **Try motion** below each pair to open that scene. Keep the `start` and `story` folders together. For photos add `--embed` and keep the entire folder private. Skip `--sheet` for a faster single draw.
+
+**Turn a flat label into a product preview.** For a cylindrical tin or a drink can, start with the actual wrap artwork. Put the front in the center. Use an opaque print between 1.2 and 4.5 times as wide as it is tall, without crop marks.
+
+```sh
+node "<skill>/scripts/wrap.mjs" label.png --form tin
+```
+
+Open `index.html`. Drag to turn it, inspect the seam and use **View label** to unroll the whole print. For a drink can, use `--form can`. Add `--lang de` for German controls. The shape follows the aspect ratio of the label. Compare the proportions, appearance and text with the real product before publishing.
+
+Use `wrap.html`, `wrap.css` and deferred `wrap.js` with the two WebP files. Describe the product and keep important information in page text. Without scripts, the viewer shows a still and a link to the artwork. For a configurator, pass a canvas to update the design as someone types. See the example in `use.txt`. Keep the original file for printing.
+
+**Let someone choose a product.** Supply two to four flat labels and one name for each. The first file sets the opening. Use a short heading.
+
+```sh
+node "<skill>/scripts/wrap.mjs" mint.png rose.png --form tin --shelf "Tea for two" --name Mint --name Rose
+```
+
+Open `index.html`. Scroll down to choose a design, then inspect it from all sides or open the flat print. Try another choice and scroll back up. The moving product leaves room for the name and the other products. When there is too little space or reduced motion is on, both views stay still.
+
+Use `shelf.html` with its local files and font notices. Each product links to its flat label when scripts are off. Keep the labels and names private until cleared. This builds the opening and selection for a larger page.
+
+**Show the app at work.** For a software page, use a real screenshot and a title that says what someone can do. Redact private data first. Use one or more of these five layouts.
+
+```sh
+node "<skill>/scripts/style.mjs" software "Edit audio loops" --media ui --image editor.webp --embed --from window,instrument,showcase,measure,viewport --start --type --title "Cut a loop by ear" --count 5 --sheet
+```
+
+Add a second `--image phone.webp` for narrow screens. Use `--words labels.json` in place of `--title` for the whole message. The layout samples colors from the first shot. To use brand colors, add `--light fbfcfd,ce401c,ff926e,e2e8ed,13191e`. The gradient sits behind the full screenshot and leaves controls visible.
+
+In `opening.html`, connect the menu and action, describe the screenshot and keep the link to the larger image. Load `screen.js` with `defer` for zoom, keyboard controls and Escape. Check the real page on both screens. Keep the output private. It contains copies of the captures.
 
 **Draw with two to six colors.** For an abstract idea such as the rhythm of a loop, try a light study. The first color is the page background. Supply public words, leave media flags off and use an opening that fits the idea.
 
@@ -377,6 +484,8 @@ For your own data, follow the JSON in `--help`. Put the earlier pair of counts f
 
 **Use a picture in the draw.** If the color is open, add `--image hill.webp` to a `--start` draw with `--media photo` or `--media work` outside dashboards. Repeat `--image` for up to 24 equally strong subjects in source order. The number of pictures sets the pool. A small file size bucket helps recognize repeat picks when order changes. Different files can share a bucket and a new export may change it. Only the chosen lead determines the colors. Use trusted JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. The colors go in `opening.css`. The opening HTML and CSS omit the picture and its filename. For a full scene, apply the colors alongside or after it. Keep supplied brand colors.
 
+**Carry one color through the page.** With `--story`, check `body.css` for optional `data-ts-ground` rules. Put the empty attribute on `body` and `data-ts-ground="turn"` around a change of scale, for instance where a printed detail fills the page. With `--image` both color pairs come from the chosen picture. Otherwise set `--ts-dye` to one opaque sRGB color from the work. Use the same source on detail pages. Keep the existing identity on a redesign. Check links, forms and text over images after styling.
+
 With `--title` or `--words`, a full photo layout can also test text colors against the centered crop at 20 screen sizes. By default, the proof uses the lead photo’s dimensions. Load the photo in `proof.html` to check the crop. Verify it again after adding controls.
 
 For a private offline proof, add `--embed`. This saves up to four re-encoded photos inside `proof.html`, including areas outside the crop. The chosen lead appears in the main position. Other prints follow the supplied order. **Try a picture** replaces the lead for both screen sizes. **Restore** brings it back. The two download buttons export the opening HTML and CSS without photos.
@@ -387,7 +496,37 @@ node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo 
 
 If you have equally suitable subjects but no files yet, give `style.mjs` their count in source order with `--pool 3` (2–100, outside dashboards). Separate draws favor leads outside the last four picks when possible. Within one `--count` run, both `--pool` and `--image` favor using every available position before repeating one. Keep these numbers off the page.
 
-The local draw keeps up to ten sets of style, position, lead, size bucket, color role, button, drawing, reading font, weight and headline style IDs each for sites and dashboards in the [temporary folder](SECURITY.md). Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. A seed such as `--seed 17` also skips recent choices and repeats a run. Keep the same facts, material and flags.
+The draw remembers up to ten sets of [design choices](SECURITY.md) for sites and ten for dashboards on this device. When several openings fit equally well, a single `--story` draw can use the rest of the page to break the tie. It checks recent sections, artwork, motion and footers. Use `--fresh` or `TASTE_SKILL_RECENT=off` to skip this. To repeat a result, keep the same facts, material and flags and use the printed ID, seed and position.
+
+**Carry one choice through the whole site.** On the development branch, make a draw with `--story --pace showcase` for an ambitious campaign. A visitor could pick a camera angle, zoom in on a joint, change its material and open a project sheet showing that exact choice. Try it with a model or your own work.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "Prototypes, rotating desk lamp, joint detail, finishes and specifications" --from auto --media model --single --type --start --story --pace showcase
+```
+
+Open `sequence.txt` for the full plan and `stage.html` to scrub through it. Test two or three moves together. Bring the shipped `Stage.tsx`, `stage-run.mjs`, type declaration and CSS into React, or load the module and CSS in plain HTML. Replace the study prints with your own layers and build the actual control. Use `--pace calm` for restraint or `--pace still` for a static design. A dashboard starts with the task and skips the sequence.
+
+The full Git install also includes [tools for moving between sections](skills/taste-skill/assets/continuity/README.md). Drive several changes with one scroll position, keep labels in sync with camera frames or unfold a live grid of buttons. A visitor can take over without losing the item they clicked.
+
+**Fold your own artwork.** In the full install, run `node "<skill>/scripts/paper.mjs"` to [open a print in seven shapes](skills/taste-skill/assets/prints/README.md). Try your own text or a local picture. Export a transparent PNG or use the same print in a moving scene with the included JavaScript and TypeScript declarations. The editor works offline.
+
+**Animate a word in your own font.** Run `node "<skill>/scripts/contour.mjs"` in the full install. The [lettering editor](skills/taste-skill/assets/contours/README.md) traces a short word, including the spaces inside the letters. Save a transparent SVG or PNG, or export the outlines once and drive them with scroll progress or a recording.
+
+**Open a picture into a grid.** Run `node "<skill>/scripts/panels.mjs" wide,tall,square,short` in the full install. In the [panel editor](skills/taste-skill/assets/panels/README.md), pick a local photo, choose the cuts and frame each detail. The neighbouring panels give it room when selected. Save a working HTML example and a typed React component. For an ordinary responsive grid use `bento.mjs`.
+
+**Keep the selected film in view.** For a festival site, choose the interaction that fits the material. The full Git install includes three local editors. Run one command from your project and open the HTML file it prints.
+
+* [Exhibit](skills/taste-skill/assets/exhibit/README.md) lets visitors browse posters and turn one over to read the programme on its back. Supply both sides.
+* [Typeset](skills/taste-skill/assets/typeset/README.md) moves a line from the programme into the title of the chosen film. Enter the two texts and drag to check the transition.
+* [Units](skills/taste-skill/assets/units/README.md) gives each screening one ticket. Pick a screening, then switch from day to cinema and follow the same ticket.
+
+```bash
+node "<skill>/scripts/exhibit.mjs" --layout ring --seed 38
+node "<skill>/scripts/typeset.mjs" --mode orbit --seed 41
+node "<skill>/scripts/units.mjs" --layout seats --mark ticket --seed 56832
+```
+
+Connect the result to the film page by ID. With motion off, the same film should still be selected.
 
 **Plan the rest of the page.** Add `--story` to a draw or run the [story builder](skills/taste-skill/scripts/story.mjs) on its own.
 
@@ -398,12 +537,119 @@ node "<skill>/scripts/story.mjs" dashboard inline --task triage
 
 Open the new `.taste-skill/story/<id>/index.html`. Edit the sequence, try a different arrangement and check how it reads on a phone. Use the editor’s download button to save your changes and the editor in a ZIP file. To begin with your own notes, add `--notes notes.txt` with one `short name | what visitors can see or do` per line. Start with the opening. The editor accepts up to 18 lines. Keep private details out of shared copies.
 
+- With no art yet, pass only the facts of the task. For some subjects the plan suggests a way to draw with the content. The durations of festival sets might shape a print of the visitor’s own evening. Keep existing artwork and brand instructions first.
 - Read `sequence.txt` as a plan. Replace guesses with things the visitor can actually see or use. Write the public copy separately.
 - For a site, adapt `body.html` and `body.css` after the opening. The builder draws from 40 layouts. It [compares picture sizes on wide screens and reading order on phones](tests/field/sequence.md). Use `sequence.txt` to check what each section shows. Full sites start with at least eight sections. A dashboard gets four states to test on the same screen. A custom notes file sets its own length.
+- Plan the last screen with the footer. The [builder](skills/taste-skill/scripts/lib/end-layout.mjs) can pair a festival date with its venue, bring a selected product back into view or use finished work as navigation. Keep the lead element visible when you fill in the links. A visit might end with a landmark from the route beside the opening hours. If credits are unnecessary, removing that slot preserves the layout. The footer is separate from the eight sections.
 - For motion, try the preview with one or two local images. Set a pivot or draw a route. The pictures stay in the tab. Put your own art in `transition.html`, set the aspect ratio in `transition.css` and load `transition.js` once with `defer`. Keep text, controls and essential information outside the moving layers.
 - A site follows native scroll. A dashboard follows `data-state="before"` or `"after"` on the illustrated result. Reduced motion shows the current result immediately. For a route change, dispatch a `taste:detach` event on the section before unmounting it.
 - To move a subject from one section into another, run `story.mjs` with `--carry`. A few site directions include it automatically. Try `carry.html`, then adapt `carry-template.html`. Mark text and controls with `data-carry-keep`. Include both stills for narrow spaces and reduced motion.
 - Add `--gsap` to reuse GSAP and, on sites, [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) if your project exposes them on `window`. The builder includes a native fallback and downloads no libraries.
+
+**Let the timetable draw the closing artwork.** Try this draw for a festival that already lets people save sets.
+
+```sh
+node "<skill>/scripts/style.mjs" site "Music festival, two stages and a personal timetable" --from auto --story --seed 7
+```
+
+Open `print.html` in the story folder. Pick two acts and watch the marks change. Each set occupies its own time on the page. A longer set gets a wider mark. Overlapping sets share the paper.
+
+Link `print.css` and defer `print.js` once. Keep the empty `data-ts-print` slot in the footer. For each set, tag one existing checkbox or one button that uses `aria-pressed`. For example, `data-ts-set="1 1110 1150"` means stage 1 from 18:30 to 19:10 in minutes after midnight. Use a fixed bill of 2 to 32 sets on up to four stages. Times after midnight can continue past 1440. A checkbox needs a `change` event when updated in code. Keep the schedule, choices and conflict warnings usable without the drawing. To match the page, set `--ts-print-ink` and `--ts-print-accent` or inherit the text colour.
+
+**Join sections.** A chapter keeps one subject in view while its purpose changes. The story builder leaves forms and checkout outside the moving artwork. Open `chapter.html` to see the example. In the page, use the markup already in `body.html` once. The comment at the top lists the CSS and scripts it needs. Replace empty image slots, labels and example data. The separate templates are for adapting one part on its own.
+
+| What visitors follow | Chapter | What to supply |
+| --- | --- | --- |
+| The view through a doorway | `passage` | One photo per section. Set `data-focal="55 40"` to aim at a point 55% across and 40% down. |
+| A shoot or collection | `field`, `reel`, `prints` | Give every crop a different job. In a field, group up to three related pictures around a main view. |
+| A sequence of uncropped pictures | `drift` | Set each image’s real width and height. The next picture can enter over the first. Each settles into full view in turn. |
+| A performance or a book | `arc`, `album` | Put the stills or spreads in reading order. Keep credits with the work. |
+| A result or a source | `track`, `drawer` | Use a real example. Let someone check the original behind the answer. |
+| Two inks in a print | `register` | Use two transparent SVG layers with one shared viewBox. At rest they form one image. |
+| A route or process | `frieze` | Draw each half as a complete view. Join their edges at desktop width. Mark one stroke per SVG with `pathLength="1" data-tc-line`. |
+| The inside of an object | `cutaway` | Draw the outside and a section through the same silhouette. Make the second layer opaque. Show both states separately when motion is reduced. |
+| An extracted value or set of fields | `transfer`, `planes` | Mark the same short text at both ends. Use `data-tc-key` for one value or `data-tc-value` for two to four. |
+
+The three drawing modes use two consecutive sections. The sample print, route and watch appear only in the preview. Fill the empty art slots with your own work. Keep controls and descriptions outside the moving parts. To sync a detail, `--ti-out` on each `.tc-art` falls from 1 to 0 as the view settles. Default to 0 for the still. Send `taste:detach` to the group before removing it.
+
+Use `--chapter off` to keep sections independent. For a shared background, `--surface window` or `canopy` casts light on a pale page. Try `beam` or `pool` on a dark one. The `ridge` option draws a fictional landscape in layers. Check the moving light behind live text in `surface.html` and again on the page. Use `--surface off` to skip it.
+
+For a real ferry trip try `--surface crossing`. On an open coast, `--surface shore` follows a sailboat. The drawing sits between the last action and the footer. Copy `surface-art.css` beside `surface.css`. Set `--wake-sky`, `--wake-ink` and `--wake-base` to the page, text and footer colors. For a sunny sky the optional `--wake-sun` takes an existing accent. Check the join at phone size and with motion off. These decorative masks use local SVG data URLs. If your site blocks them, leave out the drawing. Keep real directions in text.
+
+```sh
+node "<skill>/scripts/story.mjs" place horizon --chapter passage --surface window --seed 20
+node "<skill>/scripts/style.mjs" portfolio "Concert photography for a festival" --media photo --from horizon --views 6 --story --scene halftone --chapter field --seed 16
+```
+
+**Use the original material.** Keep credits, instructions and essential facts in readable text.
+
+- A round bottle on a plain background can turn a little as you scroll. Run `aperture.mjs bottle.jpg --mode studio --largest`. If a side shadow sticks to the base, try `--mode bottle` on one upright front view. It keeps the largest piece and can trim one flared edge near the base using the opposite edge. Check the original beside the cutout. Keep studio mode for handles, asymmetric objects and real details that protrude. If the outline fits, inspect `turn.html` and the label edges. A front photo only shows one side. Use `turn-template.html` with `mask.css`, `turn.css`, `photo.webp` and deferred `turn.js`.
+- For music, [score.mjs](skills/taste-skill/scripts/score.mjs) measures an excerpt and draws a form that follows the recording. Keep the player and a text alternative. Regenerate after editing the sound.
+- For places, [relief.mjs](skills/taste-skill/scripts/relief.mjs) draws a view of two to four stops. The example uses an invented island. For a real one, pass a local area file with coordinates and heights as described in `--help`. Credit the source and explain that the height is exaggerated. Never use this illustration for navigation.
+
+```sh
+node "<skill>/scripts/score.mjs" chimes.wav --title "Train chime" --shape shell --tint ffa667
+node "<skill>/scripts/relief.mjs" --example
+```
+
+For sound and terrain, open the new `index.html`. Use `section.html` and the setup in `use.txt` for your own site. Check playback or the last stop on a phone, with keys and with reduced motion.
+
+**Let the work change shape.** Try one of these layouts on a portfolio, product, place or general site.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "photography for print" --media photo --pool 8 --from horizon --story --scene auto --seed 18
+node "<skill>/scripts/story.mjs" portfolio horizon --task built --scene wall
+```
+
+| Use | When | What visitors can do |
+| --- | --- | --- |
+| `--scene expand` | A view that explains where the subject sits | Scroll from a close crop to the full landscape. |
+| `--scene panes` | One still with a strong line through it | Bring three offset pieces together as one photograph. |
+| `--scene loupe` | A label, print or fine detail | Tap, hover or use the arrow keys to inspect the picture. Escape closes the lens. |
+| `--scene halftone` | Concert poster or film still | Roll the print off a photograph to see it in color. |
+| `--scene pairing` | An ingredient and a dish | Change the meal and see which pack to use. |
+| `--scene arch` | A place to visit | Look through an opening onto the final view. |
+| `--scene mapfold` | Arrival or meeting details | Fold a panorama beside the chosen visit. On phones the picture opens above the details. |
+| `--scene curtain` | A performance | Part the curtain and carry the selected show into the last action. |
+| `--scene fold` | Explicit requests for a paper fold only | Never selected automatically. |
+| `--scene cut` | 2 to 12 related views | Choose a title or swipe to cut from one picture to the next. Set `--crop` to fit the subject. |
+| `--scene wall` | 3 to 12 works | Turn a curved row of prints into a contact sheet. Pick one and return to it. |
+| `--scene ripple` | One underwater image or print | Make small waves with a pointer or a tap. Switch back to the still. |
+
+For `mapfold`, choose a wide image with the subject on one half. Put it on the left or add `data-right` to the section for the right half. Check the folded crop and adjust `--tm-crop`. Keep the actual time, place and action in `.tm-notes`. Tab to the action during the fold to check its focus. A page with little room to scroll keeps the final layout.
+
+```sh
+node "<skill>/scripts/style.mjs" place "Guided hikes with departures from the harbour" --media photo --views 6 --from horizon --story --scene mapfold --seed 8
+```
+
+For `halftone`, set `--ts-ink`, `--ts-paper` and `--ts-crop` on the wrapper. Add `data-left` to reverse the roll.
+
+For `expand`, `panes` and `loupe`, start with one still. Use `data-focus="36 50"` on the figure to put the subject 36% across and halfway down. The exact crop can change with `--crop` and `--position`. For the loupe, translate `data-label` into the language of the page. A normal photograph stays whole when animation is off.
+
+The water effect is by request only. It needs WebGL and a same-origin image. Preview on localhost or embed the image for an offline file. The still remains available when motion is reduced or the image cannot be used as a texture.
+
+With `--story`, the style tool occasionally suggests one for a matching visual brief with a known image count. Use `--scene auto` to request one, or `--scene off` to skip these layouts. Check the fit before using it. Keep booking, forms and checkout separate.
+
+**Try your pictures in motion.** Add `--image`, `--title` or `--words` for the text, and `--embed` to a `--start --type --story` draw with an explicit `--scene` choice. The private `scene.html` can show the chosen lead. Cut, wall, curtain and pairing can use up to three additional images. If you supply too few, the preview keeps the sample art. The storyboard ZIP omits your pictures.
+
+```bash
+node "<skill>/scripts/style.mjs" portfolio "Coastal photo essays" --media photo --image beach.webp --image cliff.webp --image port.webp --from horizon --start --type --title "Atlantic coast" --story --scene cut --embed
+```
+
+Try `scene.html`. Look for `data-taste-scene` in `body.html`. If the sequence assigns it to the opening, put `scene-template.html` there. For cut and wall, fill each figure with an image, alt text and a short plain-text caption. Keep links outside. Swap a wide poster for a tall one with a `<picture>` and a media query. To start a print partly folded in the first screen, set `data-crease="0.5"` on the fold container. Link `scene.css` and defer `scene.js` once. The figures work without scripts. Keys and touch work with reduced motion. For a route change, dispatch `taste:detach` on the element with `data-taste-scene`.
+
+**Keep a photo in view when opening a project.** A `--story` draw for photos, work or linked detail pages can include `via.css` and `via.js`. Use these only for separate HTML pages on the same origin. On both pages put this in the head, before the first paint.
+
+```html
+<link rel="stylesheet" href="/via.css">
+<script src="/via.js"></script>
+```
+
+Keep the normal link to the project. Give its thumbnail and the large image the same `data-ts-via="lake"` on the two `img` elements. Use a short lowercase slug per work. Set dimensions and load the destination photo eagerly. Preload just that lead photo before the stylesheets when its URL is known. Match any responsive sources. If it is still loading, keep the normal navigation. Choose one opaque `--ts-via-paper` on `:root` if either page has a transparent body or a busy background.
+
+For a `next` footer, place that same `img[data-ts-via]` first inside the project link, followed by its title. Use an existing cover with the original proportions. On entry the picture opens into the next work. The title stays still. Tab reveals the complete image. Following the link is always a choice.
+
+Check the link with Enter and the browser’s Back button on a phone. A matching image travels while the rest of the page changes. Navigation still works with reduced motion, late images, missing keys or no support. Skip this effect if the site already handles page transitions.
 
 **Draw a character that reacts to a control.** The [motion editor](skills/taste-skill/scripts/mascot.mjs) comes with six original drawings. Each has a different action. The first command lists them. The second draws from a shortlist. The third uses [your own art](skills/taste-skill/subskills/character/drawing.md).
 
@@ -494,15 +740,21 @@ Open **Type and color** to compare heading size, weight, line height, letter spa
 
 For a side-by-side preview add `--screens` before the report paths. Keep each original set of JPEGs next to its report. The output now contains reduced screenshots, so keep it private. Switch between the photos and measured boxes or use Reveal to slide one opening over the other. The tool also compares color and detail inside the measured pictures. It can catch one photograph that moved across the page. A different crop can escape this check. Review the pictures yourself, especially when several openings use the same material.
 
+To compare the rest of the site, use `--pages` in place of `--screens`. Each report needs its original `--full` set including `page.jpg`. Open **Below the opening** and try the same pair halfway down and at the end. You can also see both full lengths. The joined screenshots are for judging composition. A pinned item can appear twice and missing stretches leave gaps. Check the original sites for motion and small type.
+
+Look for a repeated arrangement of light and dark areas below the first screen, even on opposite sides. Either screenshot option can flag recurring fine diagonal textures across several desktop openings. A photo of water or fabric may trigger this. Check whether the designs really repeat before changing them.
+
 An `image-text` hint points to a line that may be hard to read over a picture or gradient. The check compares the text color with small patches of the first screenshot at each size. Open that image and look for the letters crossing a busy or similarly colored edge. Shadows, transparency, clipped text and later scroll positions can need a separate check. This hint gives no measured contrast ratio.
 
 A `tracking` hint means two large Latin letters may overlap. The checker draws a sample of tightly spaced pairs using the font on the page and the measured distance between letters. Look at the full-size word before changing it. An intentional join in a logo can be fine. A `word-gap` hint concerns the space between words.
 
 A `covered` hint means a different layer received hit tests at five points on a visible control. Check stacking and positioning, then try the control on a phone. An open dialog or a custom gesture may need separate testing.
 
+A `keyboard` hint can flag a link with `display: contents`. Its children can register a tap even when Tab skips the link. Keep a box on the control. Try a subgrid to align its contents with adjacent rows. Check the focus outline and press Enter at phone width.
+
 The full check also saves the opening at each remaining size as `1024x768.jpg`, `768x1024.jpg` and `320x720.jpg`. Use the filenames in `views[].image` from the current report. To inspect just one size and run any tasks there, replace `--quick` with `--at 320` or specify an exact size like `--at 820x1180`. Use a preset width listed above or a width of 280–1920 and a height of 320–1440. Widths under 600 use touch input. A width of 320 also requests reduced motion.
 
-At 320px an ordinary run also tries larger [browser font settings](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-setFontSizes) after saving the opening. Use `--at 320` to repeat. Check `views[].reflow` and open any `reflow-*.jpg` named there. A price may split between digits even if the page fits. Wrap the row or move a control before reducing type. Keep long tables in their own scroll region. The samples use 16, 20 and 32px default type when supported. Fixed pixel sizes may stay unchanged. These samples skip task and motion runs. Also [check browser zoom](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and try the controls.
+At 320px an ordinary run also tries larger [browser font settings](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-setFontSizes) after saving the opening. Use `--at 320` to repeat. Check `views[].reflow` and open any `reflow-*.jpg` named there. A price may split between digits even if the page fits. Wrap the row or move a control before reducing type. Keep long tables in their own scroll region. The samples use 16, 20 and 32px default type when supported. Fixed pixel sizes may stay unchanged. Use `--at 320 --task steps.json` to check the final state of a completed task too. Try ending just after a selection reveals its price options. See `task.reflow` or `tasks[].reflow` in that view. Motion runs skip these samples. Also [check browser zoom](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and try the controls.
 
 For gaps between previews, add `--edges` to the default or quick run. After the desktop capture the checker resizes that tab at 900px height. It tries up to 36 widths from 320 to 1920px, including values either side of readable CSS media queries in px, em and rem. `views[0].edges` holds pairs of width and extra horizontal pixels. A `resize` hint gives a width to recheck with `--at`. Try a fresh load and a real resize there. Late layout changes, container queries and inaccessible stylesheets can escape this sample.
 
@@ -516,9 +768,15 @@ For a complete website, landing page or portfolio, add `--full` to the browser c
 
 Open `page.jpg` first to compare the scroll on desktop and phone. Look for an identical split repeated down the page or a choice that visitors keep having to make. Check whether each return to the subject changes what they know. This contact sheet reuses the scroll frames. A dark gap separates areas with missing coverage. A sticky header, moving image or late layout change can show up twice at a join. Use `story.jpg` to verify the individual views.
 
+On a desktop `repeated-split` asks about three consecutive picture and text rows. Mirroring a row or cropping its picture can leave the same composition. Try a different scale or connect two steps through one object. Keep a consistent grid when people need it to compare items. The check looks at headings and media boxes, so inspect layered or moving work in the browser.
+
 On public pages `--full` flags small text groups spread across the opening, including on phones. Inspect a `scattered-copy` finding at full size. Try one readable paragraph beside the heading, then put the detailed example where visitors can use it. Look inside artwork and diagrams too. The counter reads page text.
 
 At desktop widths `--full` also calls attention to a large rounded inset beside a heading, many small labels in a prominent view or a dense opening. The estimate uses rendered geometry. Hidden or clipped text can still affect it. Inspect the actual picture before making changes. A real device may need a frame. A visitor may need the price and its conditions together. Keep the detail available even if it moves down the page.
+
+`loose-lines` looks for short pieces of prose scattered through a desktop section. `repeated-point` checks whether a short section starts with terms already used together. Read it beside the earlier passage. Keep useful labels, safety reminders and facts needed at the point of choice. If the second passage adds nothing, bring a real view, result or comparison forward. Only a scroll position and a suggestion enter these findings.
+
+At the end of a full desktop check, `short-notes` asks whether several short sections are really one passage. Leave useful facts together. `flat-exit` asks about a small group of links at the foot of a long page. View it with the scene above. If the scene already closes the story, keep the links compact. Otherwise try bringing the chosen work, destination or result into the footer. Adding height alone changes very little. Both findings are suggestions.
 
 Compare [598 openings at two widths](tests/field/paired.md) to see how a subject, menu or caption can change position on phones. In the [study of 640 first screens](tests/field/first-views.md), composition varied by subject. Try replacing the product in a screenshot with another client's. Which part of the layout would have to move?
 

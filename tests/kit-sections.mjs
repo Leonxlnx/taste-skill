@@ -15,6 +15,7 @@
 //                         edge-split and closing-band sections hold one .wrap (container-edges)
 //   node tests/kit-sections.mjs [--no-browser]   (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder; one
 //   headless Chrome at a time)
+import { withoutCode } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -40,7 +41,7 @@ const CODE_FACE = /(?:^|[\s>+~])(?:[\w-]*\.(?:term|terminal|code|cmd)|pre|code|k
 const WORDMARK = /^(?:&\s*)?(?:[\w.\-\[\]="]+\s+)*\.[nwm]\d\b[^,{}]*$/;
 export function auditSection(id, html) {
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((x) => x[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-  const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, html])[1].replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+  const body = withoutCode((html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, html])[1]);
   const words = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter((w) => /\p{L}|\d/u.test(w));
   const hits = [];
   for (const sec of body.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/gi)) {

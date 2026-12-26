@@ -779,7 +779,12 @@ export const motionRuleMod = {
             // without one WARNs, as does a hold over 4
             for (const s of B.stages) {
               if (s.screens < 1.9) continue;
-              const at = await tab.eval(`(() => { const e = document.querySelector(${JSON.stringify(s.sel)}); const sc = e && e.closest('[data-big-scene]'); const own = e && (e.closest('[data-ar-track], [data-big]') || e.querySelector('[data-ar-track], [data-big]')); return { id: sc ? sc.dataset.bigScene : '', own: own ? (own.matches('[data-ar-track]') ? 'the architecture track' : 'the big piece') : '' }; })()`).catch(() => ({ id: '', own: '' })) || { id: '', own: '' };
+              const at = await tab.call(selector => {
+                const e = document.querySelector(selector);
+                const scene = e?.closest('[data-big-scene]');
+                const own = e?.closest('[data-ar-track], [data-big]') || e?.querySelector('[data-ar-track], [data-big]');
+                return { id: scene?.dataset.bigScene || '', own: own ? (own.matches('[data-ar-track]') ? 'the architecture track' : 'the big piece') : '' };
+              }, s.sel).catch(() => ({ id: '', own: '' }));
               if (['route-journey', 'room-walk-track'].includes(at.id)) continue;
               if (at.own && s.screens <= 4.25) {
                 const beat = await ctx.safe('motion beats', () => holdBeats({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, s, { vw: B.vw, vh: B.vh }));

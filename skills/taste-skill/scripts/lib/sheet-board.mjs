@@ -1,14 +1,14 @@
 // Static stills and sibling links work without a project server.
 // Keep the two columns independent when replacing one candidate.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 
 function compare(){
   const el=id=>document.getElementById(id);
-  const items=Array.from(document.querySelectorAll('article'));
+  const items=[...document.querySelectorAll('article')];
   const all=el('all'), pair=el('pair'), dialog=el('zoom'), image=el('detail');
-  const sides=[el('first'),el('second')];
-  let selected=[0,1], current=0, size='wide';
+  const sides=[el('first'),el('second')], selected=[0,1];
+  let current=0,size='wide';
   function arrange(){
     if(!el('compare')?.checked){
       all.replaceChildren(...items);
@@ -51,17 +51,15 @@ function compare(){
     current=(current+items.length+step)%items.length;
     show();
   }
-  for(const [i,item]of items.entries()){
-    for(const button of item.querySelectorAll('button')){
-      button.disabled=false;
-      button.onclick=()=>{
-        current=i;
-        size=button.className;
-        el('actual').checked=false;
-        show();
-        dialog.showModal();
-      };
-    }
+  for(const [i,item] of items.entries())for(const button of item.querySelectorAll('button')){
+    button.disabled=false;
+    button.onclick=()=>{
+      current=i;
+      size=button.className;
+      el('actual').checked=false;
+      show();
+      dialog.showModal();
+    };
   }
   if(items.length>1){
     el('prev').onclick=()=>next(-1);
@@ -83,13 +81,12 @@ function compare(){
 
 export function board(rows){
   const script=('('+compare+')();').replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(script).digest('base64');
   const multi=rows.length>1;
   const group=(title,name,options)=>'<div role="group" aria-label="'+title+'">'+
     Object.entries(options).map(([id,text],i)=>`<label><input id="${id}" type="radio" name="${name}" value="${id}"${i?'':' checked'}><span>${text}</span></label>`).join('')+'</div>';
   const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
   function card(row){
-    const {wide,phone,letter,href}=row;
+    const {wide,phone,letter,href,scene}=row;
     const label=letter+'   '+safe(row.label);
     function shot(id,name,{width,height,src}){
       return `<button class="${id}" type="button" disabled aria-label="Enlarge ${letter} on ${name}"><img width="${width}" height="${height}" src="${src}" alt="${label} on ${name}"></button>`;
@@ -97,14 +94,11 @@ export function board(rows){
     return `<article>
 <div class="cap"><h2>${label}</h2><a href="${safe(href)}" aria-label="Edit words for ${letter}">Edit words</a></div>
 <div class="shots">${shot('wide','desktop',wide)}${shot('phone','phone',phone)}</div>
-<p>${safe(row.family)} <span>${wide.size} px desktop, ${phone.size} px phone</span>${wide.check||phone.check?' <strong>Check fit</strong>':''}</p>
+<p>${safe(row.family)} <span>${wide.size} px desktop, ${phone.size} px phone</span>${wide.check||phone.check?' <strong>Check fit</strong>':''}${scene?` <a href="${safe(scene)}" aria-label="Try motion for ${letter}">Try motion</a>`:''}</p>
 </article>`;
   }
   const slot=(id,label)=>`<div class="slot"><div><select id="${id}" aria-label="${label}"></select></div><div></div></div>`;
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script,{image:true})}
 <title>Openings</title>
 <style>
 ${css}
@@ -119,7 +113,7 @@ ${group('Screen','view',{both:'Both',desktop:'Desktop',mobile:'Phone'})}
 <div id="all"${multi?'':' class="solo"'}>${rows.map(card).join('\n')}</div>
 <div id="pair" hidden>${multi?slot('first','First opening')+slot('second','Second opening'):''}</div>
 </main>
-<footer>Still previews at 1440 and 390 px. Edit the words to check other widths. Keep private.</footer>
+<footer>Previews at 1440 and 390 px. Keep private.</footer>
 <dialog id="zoom" aria-labelledby="name">
 <div id="bar">
 <div id="step">${multi?'<button id="prev" aria-label="Previous opening">‹</button><button id="next" aria-label="Next opening">›</button>':''}
@@ -137,7 +131,7 @@ ${group('Screen','view',{both:'Both',desktop:'Desktop',mobile:'Phone'})}
 const css=`
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--ground:#e7e9ed;--ink:#17202e;--accent:#1c45b1;--space:clamp(16px,3vw,60px);font:500 100%/1.35 system-ui,sans-serif;background:var(--ground);color:var(--ink)}
+:root,header,main,footer{--ground:#e7e9ed;--ink:#17202e;--accent:#1c45b1;--space:clamp(16px,3vw,60px);font:500 100%/1.35 system-ui,sans-serif;background:var(--ground);color:var(--ink)}
 body{margin:0 auto;max-width:2300px}
 button,input,select{font:inherit;color:inherit}
 h1,h2,p{margin:0}
@@ -157,7 +151,7 @@ label input:checked+span,#close{background:var(--ink);color:white}
 main{padding:var(--space);padding-top:clamp(16px,2.2vw,36px)}
 #all,#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px var(--space)}
 #all.solo{grid-template-columns:100%;margin:auto;max-width:1640px}
-article{min-width:0}
+article,.slot>div{min-width:0}
 .cap{justify-content:space-between;gap:0 14px;padding-bottom:7px}
 h2{font-weight:650;font-size:1.13rem;letter-spacing:-.015em;white-space:pre-wrap;overflow-wrap:anywhere}
 article p{padding:12px 0;gap:3px 1em;color:#364456}
@@ -166,21 +160,20 @@ strong{color:#922f05}
 .shots button{cursor:zoom-in;display:block;width:100%;box-shadow:0 1px 5px #17202e17}
 .shots button:disabled{cursor:default}
 .shots img{display:block;width:100%;height:auto}
-[data-view=desktop] .shots,[data-view=mobile] .shots{grid-template-columns:100%}
+body:not([data-view=both]) .shots{grid-template-columns:100%}
 [data-view=desktop] .phone,[data-view=mobile] .wide{display:none}
 [data-view=mobile] #all:not(.solo){grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 [data-view=mobile] article,[data-view=mobile] .slot{max-width:390px;width:100%;margin-inline:auto}
 [data-view=mobile] #pair{max-width:850px;margin:auto}
 .slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-content:start}
-.slot>div{min-width:0}
 .slot>div+div,.slot article,.slot .cap{display:contents}
 .slot .shots,.slot p{grid-column:span 2}
-.slot a{max-width:6em}
+.slot .cap a{max-width:6em}
 select{background:white;max-width:100%;font-weight:620;padding-right:6px;border-right:9px solid white}
 .slot h2{display:none}
-footer{padding:0 var(--space) var(--space);color:#445360;max-width:70ch}
+footer{padding:0 var(--space) var(--space)}
 body:has(dialog[open]){overflow:hidden}
-dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:var(--ground)}
+dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:var(--ground)}
 dialog[open]{display:flex;flex-direction:column}
 #bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 16px;padding:12px 20px;background:white}
 #tools{gap:8px 15px}
@@ -195,10 +188,10 @@ dialog:has(#actual:checked) #detail{max-width:none;max-height:none}
 @media (hover:hover) and (pointer:fine){
   a:hover{color:var(--accent)}
   label:hover input:not(:checked)+span{background:#d6dbe0}
-  .shots button:hover{outline:2px solid #78869c;outline-offset:2px}
+  .shots button:hover{outline:2px solid var(--accent)}
 }
 @media (prefers-reduced-motion:no-preference){
-  :is(button,label span){transition:background-color .15s ease-out,color .15s ease-out}
+  label span{transition:background .15s,color .15s}
 }
 @media(max-width:62rem){
   #bar{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
@@ -222,7 +215,7 @@ dialog:has(#actual:checked) #detail{max-width:none;max-height:none}
   label input:checked+span{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media print{
-  header,footer,.cap a{display:none}
+  header,footer,article a{display:none}
   article{break-inside:avoid}
 }
 `;

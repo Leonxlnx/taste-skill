@@ -1,0 +1,115 @@
+// Grid strings are data, never CSS from the brief. Only the shipped one-letter
+// slots are legal. Repeated tracks set proportions and don't imply variety.
+export const slots = {
+  i:'heading group', h:'heading', p:'support', a:'action', m:'main work', n:'second view',
+  o:'third view', q:'fourth view', d:'working view', c:'controls', l:'collection',
+  t:'comparison', f:'form', r:'price or fact'
+}
+export function order(row) {
+  return [...new Set((row.phone+(row.back||'')).replaceAll('/',''))]
+}
+export function part(row,key) {
+  if (!Object.hasOwn(slots,key)) throw Error('Unknown layout part')
+  if (row.back===key) return 1
+  const lines=row.wide.split('/')
+  return (lines.find(line=>line.includes(key))?.split(key).length-1||0)/lines[0].length
+}
+const compact = rows => rows.filter((s,i)=>s!==rows[i-1])
+const transpose = rows => [...rows[0]].map((_,x)=>rows.map(s=>s[x]).join(''))
+export function silhouette(row) {
+  const clean=transpose(compact(transpose(compact(row.wide.split('/')))))
+  // Make both reflections of a layout share a history key.
+  const norm=grid=>{
+    const names=[]
+    return grid.join('/').replace(/[a-z]/g,k=>{
+      if(!names.includes(k))names.push(k)
+      return names.indexOf(k)
+    })
+  }
+  const mirror=clean.map(s=>[...s].reverse().join(''))
+  return (row.back?'*':'')+[norm(clean),norm(mirror),norm(clean.reverse()),norm(mirror.reverse())].sort()[0]
+}
+
+export function paired(row) {
+  if(row.family==='split')return true
+  if(row.back)return false
+  let lines=row.wide.split('/')
+  let text=/[hip]/, art=/[mnoqd]/
+  if(!lines.some(s=>text.test(s)&&art.test(s)))return false
+  // A title bracketed by two pictures does not read as a split.
+  if(lines.some(s=>/^[mnoqd]+[hip]+[mnoqd]+$/.test(s)))return false
+  return !lines.some(s=>/^[mnoqd]+$/.test(s)||/^[hi]+$/.test(s))
+}
+
+/**
+ * A projected register, form or group of controls can take over one
+ * side even when none of the original media occupy a column. Count
+ * that as the same composition as a conventional image/text split.
+ * A full-width title over a workspace still reads as one surface.
+ */
+export function opposing(row) {
+  if(paired(row))return true
+  if(row.back)return false
+  const lines=row.wide.split('/')
+  if(!lines.some(s=>/[ih]/.test(s))||lines.some(s=>/^[hi]+$/.test(s)))return false
+  const side=(line,key,width)=>line.startsWith(key.repeat(width))||line.endsWith(key.repeat(width))
+  for(const k of 'fctlra'){
+    const n=lines[0].split(k).length-1
+    if(!n||n<.29*lines[0].length)continue
+    if(lines.every(s=>side(s,k,n))&&lines.some(s=>/[hi]/.test(s)&&s.includes(k)))return true
+  }
+  return lines.some(s=>/^[hi]+[p]+$|^p+[hi]+$/.test(s))
+}
+
+function grid(source) {
+  if(!/^[a-z]{1,12}(?:\/[a-z]{1,12}){0,9}$/.test(source))throw Error('Invalid template')
+  const rows=source.split('/')
+  return 'grid-template-columns: repeat('+rows[0].length+',minmax(0,1fr)); grid-template-areas: '+
+    rows.map(line=>'"'+[...line].join(' ')+'"').join(' ')+';'
+}
+
+// Each HTML wrapper is a query container. A small preview or embedded
+// component therefore responds to actual room, even on a large desktop.
+export function layoutCSS(rows) {
+  const rules = [
+    '.wb-region { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; container: wb / inline-size; }',
+    '.wb-frame { margin-inline: auto; max-inline-size: var(--wb-width, 88rem); display: grid; align-items: center; position: relative; isolation: isolate; min-inline-size: 0;',
+    '  gap: var(--wb-gap, clamp(1.25rem, 3cqi, 3.75rem)); box-sizing: border-box; padding-block: var(--wb-space, clamp(3rem, 7cqi, 8rem)); padding-inline: var(--wb-gutter, clamp(1.125rem, 5cqi, 6rem)); }',
+    '.wb-frame > [data-slot] { min-inline-size: 0; max-inline-size: 100%; margin: 0; overflow-wrap: anywhere; }',
+    '.wb-frame :where(img,video,svg,canvas) { max-inline-size: 100%; }',
+    '.wb-frame :is(button,input,select,textarea) { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; }',
+    '.wb-frame :is(button,a) { touch-action: manipulation; }',
+    '.wb-frame > [data-slot="t"] { overflow: auto; }',
+    '.wb-frame > [data-slot="a"] { justify-self: start; }',
+    '.wb-cover { display: grid; grid-template-rows: auto 1fr; min-block-size: 100svh; }',
+    '.wb-cover > .wb-region { display: grid; }',
+    '.wb-cover .wb-frame { inline-size: 100%; align-content: center; }',
+    '.wb-next { margin-block-start: var(--wb-gap, 1.5rem); }'
+  ]
+  const wide=[]
+  for(const key of Object.keys(slots))rules.push('.wb-frame > [data-slot="'+key+'"] { grid-area: '+key+'; }')
+  for(const row of new Map(rows.map(r=>[r.id,r])).values()){
+    if(!/^[a-z][a-z0-9-]+$/.test(row.id)||!['start','center','end'].includes(row.anchor||'center'))throw Error('Invalid layout id')
+    const css='.wb-frame[data-grid="'+row.id+'"]'
+    let extra=row.anchor?' align-content: '+row.anchor+';':''
+    if(row.back)extra+=' max-inline-size: none;'
+    rules.push(css+' { '+grid(row.phone)+extra+' }')
+    if(row.back){
+      rules.push(css+' > [data-slot="m"] { position: absolute; grid-area: auto; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }')
+      rules.push(css+' > [data-slot="m"] :where(img,video), '+css+' > :is(img,video)[data-slot="m"] { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }')
+    }
+    wide.push('  '+css+' { '+grid(row.wide)+' }')
+  }
+  return [...rules,'@container wb (min-width: 62rem) {',...wide,'}',''].join('\n')
+}
+
+// Deliberately empty regions. Actual copy belongs to the project. Supplying
+// complete sections of placeholder text is an invitation to ship them.
+export function template(row) {
+  const tags={m:'figure',n:'figure',o:'figure',q:'figure',p:'p'}
+  const cells=order(row).map(s=>{
+    const k=tags[s]||'div'
+    return '    <'+k+' data-slot="'+s+'"><!-- '+slots[s]+' --></'+k+'>'
+  })
+  return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,'  </div>','</section>'].join('\n')
+}

@@ -20,8 +20,10 @@
 **Taste Skill 2.6** hilft deinem Coding-Agenten, Websites, Portfolios und Dashboards zu gestalten und umzusetzen. Aus deinem Briefing und deinen Bildern entwickelt er ein Layout, schreibt die Texte und prüft das Ergebnis im Browser.
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+Wähle `design-taste-frontend` für Design mit Textleitfaden oder `taste-copywriting` allein für Texte.
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell mit einer Frage zur Antwortzeit und einer gefalteten Glasform" />
@@ -208,6 +210,14 @@ Wenn das Layout einen Bereich für die Hauptaktion hat, bekommt der Link oder Bu
 
 Auf einer öffentlichen Seite sollte in `.action` nur der wichtigste Link oder Button stehen. Bei [wenig Platz](tests/field/action-placement.md) wird der Innenabstand kleiner. Ein dekoratives Symbol entfällt, damit der Text Platz hat. Prüfe die Beschriftung auch mit vergrößerter Schrift.
 
+Nutze die Icons des Projekts. Wenn sie fehlen, listet [Glyph](skills/taste-skill/scripts/glyph.mjs) ohne Argumente 72 Symbole aus [Heroicons 2.2.0](https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0) von Tailwind Labs auf. Gib alle benötigten Namen zusammen an.
+
+```bash
+node "<skill>/scripts/glyph.mjs" play pause speaker-wave speaker-x-mark
+```
+
+Unter `.taste-skill/glyphs/` findest du `inline.html` für lokale Seiten, `Glyph.tsx` für React und `glyphs.svg` als Sprite für dieselbe Domain. Behalte den [Lizenzhinweis](skills/taste-skill/assets/glyphs/LICENSE.txt) bei. Die Icons übernehmen die Textfarbe. Gib dem Button selbst einen Namen, der zum Zustand passt. Bei ungewohnten Aktionen sollte er sichtbar sein.
+
 Eine einzelne Aktion lässt sich mit [Button press](skills/taste-skill/scripts/button.mjs) testen.
 
 ```sh
@@ -285,7 +295,7 @@ Prüfe die fertige Seite im Projektordner.
 node "<skill>/scripts/look.mjs" index.html --kind dashboard
 ```
 
-Mit `--at 320` kannst du die schmalste Standardansicht wiederholen. Nach der Aufnahme prüft der Browser nach Möglichkeit auch eine Standardschrift von 20 und 32 Pixeln. Schau dir bei einem Hinweis `reflow` den genannten Ausschnitt an. Bleiben die Ziffern einer Zahl zusammen? Lass bei Platzmangel die Zeile mit dem Preis oder der Auswahl umbrechen. Bei festen Pixelgrößen kann der Text gleich bleiben. Teste auch den Browserzoom. Bei `--task` und `--motion` entfällt diese Zusatzprüfung.
+Mit `--at 320` kannst du die schmalste Standardansicht wiederholen. Nach der Aufnahme prüft der Browser nach Möglichkeit auch eine Standardschrift von 20 und 32 Pixeln. Schau dir bei einem Hinweis `reflow` den genannten Ausschnitt an. Bleiben die Ziffern einer Zahl zusammen? Lass bei Platzmangel die Zeile mit dem Preis oder der Auswahl umbrechen. Bei festen Pixelgrößen kann der Text gleich bleiben. Teste auch den Browserzoom. Mit `--at 320 --task steps.json` prüfst du den letzten Zustand eines erfolgreichen Ablaufs. Beende ihn zum Beispiel direkt nach der Platzwahl, wenn zum ersten Mal die Preise erscheinen. Bei `--motion` entfällt die Zusatzprüfung.
 
 Mit `--cover 1:15,10,75,90` siehst du, wie sich Bild 1 zuschneiden lässt. Gib links, oben, rechts und unten jeweils die Position des Motivrandes in Prozent an. `--full` zeigt den Seitenverlauf in `page.jpg`, `--edges` prüft die Breiten direkt an den CSS-Breakpoints. Mit `--against pfad/zu/report.json` vergleichst du den Aufbau zweier Seiten.
 

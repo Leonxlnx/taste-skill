@@ -26,9 +26,13 @@ jobs:
         run: |
           node tests/direct.mjs
           node tests/style.mjs
+          node tests/shortlist.mjs
           node tests/field/subjects.mjs
           node tests/lettering.mjs --no-browser
           node tests/rates.mjs --no-browser
+          node tests/intervals.mjs --no-browser
+          node tests/mount.mjs --no-browser
+          node tests/skyline.mjs --no-browser
           node tests/sign.mjs --no-browser
           node tests/sign-board.mjs --no-browser
           node tests/button.mjs --no-browser
@@ -39,6 +43,10 @@ jobs:
           node tests/navigation.mjs --no-browser
           node tests/paper.mjs --no-browser
           node tests/fan.mjs --no-browser
+          node tests/flap.mjs --no-browser
+          node tests/strip.mjs --no-browser
+          node tests/mat.mjs --no-browser
+          node tests/swatches.mjs
           node tests/words.mjs --no-browser
           node tests/exposure.mjs --no-browser
           node tests/light.mjs --no-browser
@@ -53,6 +61,37 @@ jobs:
           node tests/mascot.mjs --no-browser
           node tests/poster.mjs --no-browser
           node tests/look.mjs --no-browser
+          node tests/preview-contrast.mjs
+          node tests/editor-contrast.mjs
+          node tests/scene.mjs
+          node tests/picture-motion.mjs
+          node tests/chapters.mjs
+          node tests/transfer.mjs
+          node tests/surfaces.mjs
+          node tests/journeys.mjs
+          node tests/timed-work.mjs
+          node tests/assembly.mjs --no-browser
+          node tests/album.mjs --no-browser
+          node tests/drawer.mjs --no-browser
+          node tests/arc.mjs --no-browser
+          node tests/intertitle.mjs --no-browser
+          node tests/dial.mjs --no-browser
+          node tests/field.mjs --no-browser
+          node tests/lathe.mjs --no-browser
+          node tests/passage.mjs --no-browser
+          node tests/ridge.mjs --no-browser
+          node tests/planes.mjs --no-browser
+          node tests/halftone.mjs --no-browser
+          node tests/mapfold.mjs --no-browser
+          node tests/closing.mjs
+          node tests/pairing.mjs
+          node tests/score.mjs
+          node tests/relief.mjs
+          node tests/gallery.mjs
+          node tests/screen.mjs
+          node tests/kinetic.mjs
+          node tests/wrap.mjs
+          node tests/shelf.mjs
           node tests/look-task.mjs --no-browser
           node tests/look-motion.mjs --no-browser
           node tests/lineup.mjs --no-browser
@@ -76,7 +115,9 @@ jobs:
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)
-        run: node tests/security-static.mjs
+        run: |
+          node tests/security-static.mjs
+          node tests/source-checks.mjs
       - name: The craft gallery (pairs, moves, no network; no browser)
         run: node tests/craft.mjs --no-browser
       - name: Static toolbox exports
@@ -89,6 +130,8 @@ jobs:
         run: node tests/round-10.mjs --no-browser
       - name: The photo search for an interior studio asks for rooms (no network)
         run: node tests/photos-search.mjs
+      - name: Local icon exports include their notices
+        run: node tests/icon-notices.mjs
       - name: Scripts parse
         run: |
           node -e '

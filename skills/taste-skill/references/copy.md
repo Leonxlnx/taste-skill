@@ -211,8 +211,8 @@ answers). Label each draft line with its part (`H1:`, `Lead:`, `Button:`) and li
   may carry one `.fact-line` (name, place, size, year or price, 60 characters at most).
 - **Credits:** one line at the end of the footer naming only the sources, as `photos.mjs credits`
   prints it ("Photographs via Unsplash and Wikimedia Commons", 110 characters at most), linking the
-  credits list; never a credit link per photograph. A page with real logos adds "Product names and
-  logos are trademarks of their owners".
+  credits list. Respect any attribution required with the image. For real logos check the brand's
+  guidelines and keep the notices described in [Icons](icons.md).
 
 ## Contacts the brief does not give
 

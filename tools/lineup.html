@@ -108,6 +108,17 @@ footer p{flex:1 1 270px}
  .options{gap:10px}
  .options label{padding:0}
 }
+#chapters{margin-top:clamp(36px,6vh,64px)}
+#chapters p{max-width:76ch;color:var(--muted);margin:10px 0 16px}
+#parts,#position{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#along{height:42px;width:min(35rem,76%);margin:0;cursor:ew-resize}
+#progress{font-variant-numeric:tabular-nums}
+#slices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;max-width:1400px;margin:12px auto 0}
+#slices[data-phone]{max-width:720px}
+#slices figcaption{font-size:17px;font-weight:650;margin-bottom:8px}
+#slices div{overflow:hidden;background:#dce1e4}
+#slices img{display:block;width:100%;height:auto}
+@media(max-width:580px){#slices:not([data-phone]){grid-template-columns:minmax(0,1fr)}#parts button{font-size:.94rem;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -163,6 +174,21 @@ footer p{flex:1 1 270px}
     <p id="hint">Drag the slider to isolate either layout. At the center, overlapping titles turn dark. Use Light to see the balance of light and dark areas.</p>
    </div>
   </div>
+ </section>
+ <section id="chapters" hidden aria-labelledby="body-head">
+  <h2 id="body-head">Below the opening</h2>
+  <p id="pages-note"></p>
+  <div id="parts" role="group" aria-label="Page position">
+   <button data-part="start" aria-pressed="false">Second screen</button>
+   <button data-part="middle" aria-pressed="true">Middle</button>
+   <button data-part="end" aria-pressed="false">Ending</button>
+   <button data-part="all" aria-pressed="false">Full length</button>
+  </div>
+  <div id="position">
+   <input type="range" min="0" max="100" step="1" value="50" id="along" aria-label="Progress after the first screen">
+   <output for="along" id="progress"></output>
+  </div>
+  <div id="slices"></div>
  </section>
  <section id="collection" aria-labelledby="all">
   <h2 id="all">All openings</h2>
@@ -323,6 +349,52 @@ function start({reports,pairs,patterns=[]}){
  window.addEventListener('pagehide',stop);
  reduced.addEventListener('change',stop);
 
+ let whole=false;
+ const along=$('#along');
+ function setPosition(){
+  const slides=[$('#sliceA'),$('#sliceB')];
+  if(!slides.every(Boolean))return;
+  const ratio=Number(along.value)/100;
+  const part=whole?'all':ratio===0?'start':ratio===.5?'middle':ratio===1?'end':'';
+  for(const btn of document.querySelectorAll('#parts button'))
+   btn.setAttribute('aria-pressed',String(btn.dataset.part===part));
+  $('#position').hidden=whole;
+  $('#progress').textContent=along.value+'%';
+  slides.forEach((img,n)=>{
+   const {w,h,v}=viewAt(n?j:i,size).page;
+   const clamp=Math.max(0,h-v),top=Math.min(v,clamp);
+   img.parentNode.style.aspectRatio=whole?'auto':w+' / '+v;
+   img.style.transform=whole?'none':'translateY('+(-100*(top+(clamp-top)*ratio)/h)+'%)';
+  });
+ }
+ for(const btn of document.querySelectorAll('#parts button'))btn.onclick=()=>{
+  const part=btn.dataset.part;
+  whole=part==='all';
+  if(!whole)along.value=String({start:0,middle:50,end:100}[part]);
+  setPosition();
+ };
+ along.oninput=setPosition;
+ function comparePages(){
+  const views=[viewAt(i,size),viewAt(j,size)];
+  const ready=showing&&views.every(v=>v?.page);
+  $('#chapters').hidden=!ready;
+  $('#slices').replaceChildren();
+  if(!ready)return;
+  const gaps=views.some(v=>v.page.gaps);
+  $('#slices').toggleAttribute('data-phone',views[0].width<600);
+  $('#pages-note').textContent='These are stills joined from a scroll review. The slider follows both pages after the first screen. Sticky elements can appear twice.'+(gaps?' Dark gaps mark missing views.':'');
+  $('#slices').replaceChildren(...views.map(({page},n)=>{
+   const fig=document.createElement('figure'),box=document.createElement('div'),label=document.createElement('figcaption');
+   const img=new Image(page.w,page.h);
+   label.textContent=name(n?j:i)+' · '+size;
+   img.alt='Scroll preview of layout '+name(n?j:i);
+   img.id=n?'sliceB':'sliceA';
+   img.src='data:image/jpeg;base64,'+page.strip;
+   box.append(img);fig.append(label,box);
+   return fig;
+  }));
+  setPosition();
+ }
  function pick(a,b){
   stop();
   const p=available(a,b);
@@ -411,7 +483,7 @@ function start({reports,pairs,patterns=[]}){
   $('#both').textContent=showing?'Split':'Overlay';
   $('#mix').setAttribute('aria-label',showing?'Reveal second screenshot':'Blend layouts');
   $('#hint').textContent=side?'Choose a screenshot to inspect it. Use Reveal to move between the two pages. Measured boxes show how the title, picture and navigation line up.':showing?'Move the slider to reveal the other page. Choose either letter for the complete opening. Switch to measured boxes to check the alignment.':'Drag the slider to isolate either layout. At the center, overlapping titles turn dark.'+($('#light').disabled?'':' Use Light to see the balance of light and dark areas.');
-  change(50);grid();
+  change(50);grid();comparePages();
  }
  function grid(){
   const repeats=patterns.filter(p=>p.size===size);

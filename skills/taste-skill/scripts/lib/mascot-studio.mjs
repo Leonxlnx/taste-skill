@@ -317,7 +317,7 @@ export function studio(bank,initial){
 <title>Motion studio · Taste</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.35 Arial,Helvetica,sans-serif;background:#fff;color:#16161a}
+body,header,main{margin:0;font:16px/1.35 Arial,Helvetica,sans-serif;background:#fff;color:#16161a}
 button,input,select{font:inherit;color:inherit;min-width:0}
 button,select{cursor:pointer;min-height:42px}
 button{border:none;background:none;padding:0 6px;touch-action:manipulation}

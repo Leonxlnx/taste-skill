@@ -1,5 +1,6 @@
 // node tests/frame.mjs [--no-browser]. Validate the vocabulary first. Then
 // render every exported layout, including all title anchors, in isolation.
+import { withoutComments, textOnly } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,6 +17,8 @@ import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.
 const cli = fileURLToPath(new URL('../skills/taste-skill/scripts/style.mjs',import.meta.url));
 const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(),'taste-start-'));
 const cases = [], faces=[];
+const outside=new Set(('instrument afterimage field library section pairing track terrain mosaic '+
+  'panorama register broadside measure light foldout shelf-life').split(' '));
 function checkMap(id, plan) {
   const used = new Set();
   for (const [columns,map,rows] of [plan.wide,plan.narrow,plan.short].filter(Boolean)) {
@@ -48,8 +51,13 @@ function catalogue() {
     for (const position of slots) {
       const plan = position ? scene(position,id) : (desk ? deskFrames : siteFrames)[id];
       const size=checkMap(id,plan);
+      // A workspace may use a proper sidebar with room for its tools.
+      if(!desk)for(const row of [plan.rules,plan.align,plan.small])
+        assert.doesNotMatch(row?.N||'',/flex-direction:\s*column/,id+' forces a vertical menu');
+      assert.doesNotMatch(JSON.stringify(plan),/writing-mode:\s*(?:vertical|sideways)|rotate\(\s*-?(?:90deg|\.25turn)/i,id+' uses a sideways label');
       const {css,fragment,cue}=frame(id,position);
       assert.equal(cue,plan.cue);
+      assert.equal(css.includes('--ts-opening'), !desk, id);
       if(id==='library'){
         assert.match(fragment,/class="action"><!-- Link to collection/);
         assert.match(fragment,/class="work"><!-- Featured work/);
@@ -61,16 +69,28 @@ function catalogue() {
       assert.match(css,/:where\([^{]*img[^{]*\) \{[^}]*max-inline-size: 100%;[^}]*block-size: auto;/,id);
       assert.equal(fragment.includes('data-ts-tall'),!!plan.tall);
       assert.equal(css.includes('svg[data-ts-wide]'),!!plan.tall);
-      assert.equal((css.match(/grid-template-areas:/g)||[]).length,plan.short?3:2);
+      assert.equal((css.match(/grid-template-areas:/g)||[]).length,(plan.short?3:2)+Number(outside.has(id)),id);
       assert.equal((fragment.match(/class="/g)||[]).length,size+1);
       assert.equal((fragment.match(/<h1 /g)||[]).length,1);
-      assert.equal(fragment.replace(/<!--.*?-->|<[^>]+>|\s/g,''),'','no placeholder copy');
+      assert.equal(textOnly(withoutComments(fragment)).trim(), '', 'no placeholder copy');
       assert(!/undefined|NaN|https?:|@import|!important/.test(css+fragment),id);
       assert(!/<!--.*--.*-->/.test(fragment),id);
       assert.match(fragment,new RegExp('<section class="ts-'+id+'">'));
       cases.push({id,desk,position,css,fragment});
     }
   }
+  const opening=(size,layout)=>frame('salon',undefined,undefined,undefined,layout,size);
+  const base=opening();
+  for(const size of [[900,1200],[1450,1000]]){
+    const fit={...siteFrames.salon,...siteFrames.salon.fitImage(...size)};
+    assert.equal(checkMap('salon',fit),5);
+    const {css,fragment,cue}=opening(size);
+    assert.equal(cue,fit.cue);
+    assert.equal(withoutComments(fragment),withoutComments(base.fragment));
+    cases.push({id:'salon',desk:false,css,fragment});
+    assert.deepEqual(opening(size,(id,d)=>d),base);
+  }
+  for(const size of [[1200,1200],[1449,1000]])assert.deepEqual(opening(size),base);
   assert.equal(new Set(cases.map(p=>p.css)).size,cases.length);
   assert.throws(()=>frame('../file'));
   assert.throws(()=>frame('horizon','constructor'));
@@ -105,6 +125,10 @@ async function files() {
     assert.equal(fs.readFileSync(join(dir,'opening.html'),'utf8'),frame(id,undefined,undefined,button).fragment);
     assert.equal(fs.readFileSync(join(dir,'opening.css'),'utf8'),frame(id,undefined,undefined,button).css);
   }
+  const api=JSON.parse(await call(['software','Deep green API','--media','ui','--from','afterimage','--seed','436','--start','--type','--story','--json'])).picks[0];
+  const preview=fs.readFileSync(join(root,api.start.folder,'opening.html'),'utf8');
+  assert(api.detail.art&&preview.includes(api.detail.art));
+  assert(preview.includes('remove this nav'));
   const desk=['dashboard','Compare rows','--from','ledger-room','--seed','14','--start','--json'];
   const {picks:[ledger]}=JSON.parse(await call(desk));
   const table=fs.readFileSync(join(root,ledger.start.folder,'table.js'),'utf8');
@@ -204,6 +228,8 @@ function inspect() {
     const areas=[...g.gridTemplateAreas.matchAll(/"([^"]+)"/g)];
     if(!areas.length||rows!==areas.length||areas.some(([,s])=>s.split(' ').length!==cols)) fail('implicit tracks',cols,rows,areas.length);
     if(root.scrollWidth>innerWidth+1)fail('overflow',root.scrollWidth);
+    if(!node.hasAttribute('data-desk')&&root.offsetHeight<innerHeight-1)
+      fail('unintended next section',innerHeight-root.offsetHeight);
     for(const photo of root.querySelectorAll('img')){
       const {clientWidth:w,clientHeight:h}=photo;
       const fit=getComputedStyle(photo).objectFit;
@@ -454,6 +480,17 @@ async function turnViews(tab){
       first=false;
     }
   }
+  // A near-square artboard used to reserve 60svh even when the actual
+  // drawing was much shorter. Keep the spare height available for text.
+  await tab.call('Emulation.setDeviceMetricsOverride',{width:390,height:844,mobile:false,deviceScaleFactor:1});
+  const excess=await tab.evaluate(()=>{
+    const root=document.querySelector('[data-key="section"]').shadowRoot;
+    const drawing=root.querySelector('[data-ts-tall]');
+    drawing.setAttribute('viewBox','1000 148 560 553');
+    const r=drawing.getBoundingClientRect();
+    return r.height-r.width*553/560;
+  });
+  assert(Math.abs(excess)<1,'portrait drawing added '+excess+'px of unused space');
   console.log('ok - shared state and one drawing across rotation, including either drawing alone');
 }
 
@@ -548,6 +585,73 @@ async function withPhoto(tab) {
   console.log('ok - opposite picture edges, portrait and doorway crops and the full-frame option');
 }
 
+// A two-line header with unknown height still shares the first screen.
+// Check the actual boundary, not just the presence of a viewport unit.
+async function firstScreen(tab) {
+  const {css,fragment}=frame('script');
+  for(const [width,height] of [[1440,900],[390,844]]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const result=await tab.evaluate(({css,fragment})=>{
+      document.head.replaceChildren();
+      document.body.style='margin:0; font:16px/1.35 Arial,sans-serif';
+      document.body.innerHTML='<style>'+css+'</style><div data-ts-start><header>Home</header>'+fragment+'</div><main>Programme</main>';
+      scrollTo(0,0);
+      const get=s=>document.querySelector(s), title=get('h1'), lead=get('.context');
+      get('.menu').remove();
+      title.textContent='Exhibition';
+      lead.textContent='Prints from home.';
+      get('.action').innerHTML='<button>View prints</button>';
+      const main=get('main'),work=get('.work'),header=get('header');
+      const result=[];
+      for(const size of [57,118]){
+        header.style.height=size+'px';
+        result.push(Math.round(main.getBoundingClientRect().top));
+      }
+      result.push(parseFloat(getComputedStyle(title).fontSize)>2*parseFloat(getComputedStyle(lead).fontSize));
+      work.style.height='135svh';
+      const bottom=main.getBoundingClientRect().top;
+      result.push(bottom>innerHeight*1.35 && bottom>=work.getBoundingClientRect().bottom);
+      return result;
+    },{css,fragment});
+    assert.deepEqual(result,[height,height,true,true],width+'px external header, type and content growth');
+  }
+}
+
+// A separate site header must not leave the old nav column reserved
+// for an illustration. Test both a real local nav and an external one.
+async function movedMenus(tab) {
+  const examples=[...outside].map(id=>({id,...frame(id),breakpoint:siteFrames[id].breakpoint||760}));
+  for(const [width,height] of [[1440,900],[1024,840],[761,660],[390,844],[320,760]]){
+    await tab.call('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
+    const errors=await tab.evaluate(examples=>{
+      const errors=[];
+      for(const {id,fragment,css,breakpoint} of examples){
+        document.body.style='margin:0; font:16px/1.35 Arial,sans-serif';
+        document.body.innerHTML='<style>'+css+'</style><div data-ts-start><header>Home</header>'+fragment+'</div><main>Next</main>';
+        const $=sel=>document.querySelector(sel),holder=$('[data-ts-start]'),page=$('section');
+        const nodes=[...page.children];
+        const nav=$('.menu'),grid=()=>getComputedStyle(page).gridTemplateAreas;
+        for(const node of nodes)node.textContent=({title:'Weekly news',work:'Result',other:'Source',menu:'Home',action:'Read',context:'This week'})[node.className];
+        const first=grid();
+        nav.remove();
+        if(innerWidth>breakpoint){
+          if(!first.includes('menu')||grid().includes('menu'))errors.push([id,'reserved area',grid()]);
+          if(!grid().includes('work')||!grid().includes('title'))errors.push([id,'missing area',grid()]);
+          const a=$('.work').getBoundingClientRect(),b=$('.title').getBoundingClientRect();
+          if(id==='afterimage'&&!(a.left<b.left&&a.top<b.bottom))errors.push([id,'source left']);
+          if(id==='instrument'&&!(b.left<innerWidth*.2&&a.top>=b.bottom))errors.push([id,'title left']);
+        }
+        if(holder.scrollWidth>innerWidth+1||$('main').getBoundingClientRect().top<innerHeight-1)
+          errors.push([id,'bounds',holder.scrollWidth]);
+        page.prepend(nav);
+        if(first!==grid())errors.push([id,'moved back']);
+      }
+      return errors;
+    },examples);
+    assert.deepEqual(errors,[],width+'px '+JSON.stringify(errors.slice(0,5)));
+  }
+}
+
 async function browserChecks() {
   const b=startChrome({args:['--disable-gpu','--disable-extensions','--disable-background-networking']});
   try {
@@ -600,6 +704,10 @@ async function browserChecks() {
     await turnViews(tab);
     await shortViews(tab);
     await inspectWorkspaces(tab,cases,tableFocus);
+    await firstScreen(tab);
+    await movedMenus(tab);
+    console.log('ok - opening reclaims the menu track under a separate header');
+    console.log('ok - opening shares the first screen with an external header and grows with its content');
   } finally { await b.close(); }
 }
 
@@ -613,5 +721,5 @@ try {
     console.log('ok - CSS, tracks, visible slots, eight title positions, bounds at nine widths and unbroken German words across four fonts');
   }
 } finally {
-  fs.rmSync(root,{recursive:true,force:true,maxRetries:3});
+  fs.rmSync(root,{recursive:true,force:true,maxRetries:10});
 }

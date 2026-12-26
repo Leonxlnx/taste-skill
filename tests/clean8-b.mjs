@@ -379,7 +379,7 @@ body{background:var(--p-bg);color:var(--p-ink)} main>section{min-height:70vh;pad
       const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
       return rep.widths.flatMap((w) => w.findings);
     };
-    const t = await open('btn.html', darkPage('#1b34b0').replace(/assets\//g, 'assets/'));
+    const t = await open('btn.html', darkPage('#1b34b0'));
     let fills;
     try { fills = await t.ev(`[...document.querySelectorAll('.btn--primary')].map((b) => getComputedStyle(b).backgroundColor)`); } finally { await t.close(); }
     assert(fills.length === 2 && new Set(fills).size === 1 && fills[0].startsWith('oklab(0.87'), 'a deep accent on a dark page is lifted in the nav and the scenes alike: ' + JSON.stringify(fills));

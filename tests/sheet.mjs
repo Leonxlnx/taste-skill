@@ -1,11 +1,12 @@
 // Compare one draw without giving the browser the user's project or other files.
 // node tests/sheet.mjs [--no-browser]
+import { checkEditorPolicy } from './lib/inline-program.mjs';
+import { exposedLabels } from './lib/preview-surfaces.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 import { runCheck } from './run-check.mjs';
 import { picture,sentinel } from './fixture-picture.mjs';
 import { pictureLab } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
@@ -30,10 +31,7 @@ const command=async(args,code=0)=>{
 };
 
 function inspect(html,n){
-  const scripts=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
-  assert.equal(scripts.length,1);
-  assert(html.includes('sha256-'+createHash('sha256').update(scripts[0][1]).digest('base64')));
-  assert.match(html,/default-src 'none'; img-src data:/);
+  checkEditorPolicy(html,['img-src data:'],'comparison sheet');
   assert.doesNotMatch(html,/https?:|script src|localStorage|fetch\(|\.innerHTML/);
   assert.equal((html.match(/<article>/g)||[]).length,n);
   assert.equal((html.match(/src="data:image\/webp/g)||[]).length,2*n);
@@ -117,6 +115,7 @@ async function interactive(tab,folder,html,n){
       focus:document.activeElement===trigger,dialog:el('zoom').open};
   },{jpeg,n});
   assert.equal(actual.original,'ABCDEFGH'.slice(0,n));
+  assert.deepEqual(await tab.evaluate(exposedLabels,['header h1','article h2','.cap a','article p','footer','dialog #name']),[]);
   assert.equal(actual.restored,actual.original);
   if(n>1){
     assert.equal(actual.swap,'BA');
@@ -141,6 +140,17 @@ async function draw(args,count) {
   const html=fs.readFileSync(join(folder,'index.html'),'utf8');
   inspect(html,count);
   for(const s of [title,labels.context,photo,words,sentinel,root,'data:image/png'])assert(!html.includes(s));
+  const expected=picks.filter(p=>p.story?.scene).map(({story})=>{
+    const link='../../story/'+story.folder.split('/').at(-1)+'/scene.html';
+    const target=join(folder,link);
+    assert.equal(target,join(root,story.folder,'scene.html'));
+    const src=fs.readFileSync(target,'utf8');
+    assert(src.includes('data-taste-scene="'+story.scene+'"'));
+    if(args.includes('--embed'))assert(src.includes('data:image/webp'));
+    return link;
+  });
+  const sceneLinks=[...html.matchAll(/<a href="([^"]+)" aria-label="Try motion for [A-H]">Try motion<\/a>/g)];
+  assert.deepEqual(sceneLinks.map(m=>m[1]),expected);
   for (const {start} of picks) {
     const path='../'+start.folder.split('/').at(-1)+'/proof.html';
     assert(html.includes('href="'+path+'"'));
@@ -157,12 +167,19 @@ try{
     fs.writeFileSync(join(root,photo),picture(312,198));
     fs.writeFileSync(join(root,words),JSON.stringify(labels));
     const a=await draw([...pictures,'--embed'],3);
-    const b=await draw(['software','Audio loops','--from','instrument,spectrum,track','--count','3',
+    const b=await draw(['software','Audio loops','--story','--scene','off','--from','instrument,spectrum,track','--count','3',
       '--light','0a142a,0da5df,ecf5f3','--words',words],3);
     assert.notEqual(a.sheet.folder,b.sheet.folder);
     const c=await draw(['portfolio','Essays','--media','work','--from','portrait','--title',title],1);
     assert.notEqual(c.sheet.folder,b.sheet.folder);
     await draw(['dashboard','Studio room bookings','--media','data','--from','roster,agenda','--count','2','--words',words],2);
+    // Reserve story and start directories independently. A repeat draw must
+    // link to the current scene even when the folder suffixes differ.
+    fs.mkdirSync(join(root,'.taste-skill/story/horizon'),{recursive:true});
+    const live=await draw([...pictures,'--embed','--story','--scene','fold'],3);
+    assert(live.picks.every(p=>p.story.scene==='fold'));
+    assert(live.picks.some(p=>p.story.folder.endsWith('horizon-2')));
+    assert(live.picks.some(p=>p.start.folder.endsWith('-2')&&!p.story.folder.endsWith('-2')));
     // Compare a second rendering of the same words without capturing a sheet.
     const control=await command([...pictures,'--embed',...base.filter(flag=>flag!=='--sheet')]);
     assert(!control.sheet);
@@ -175,6 +192,6 @@ try{
         assert.equal(read(p),read(saved),p.id+' '+file);
       }
     }
-    console.log('ok - captures, photos, art, one or several drawings, replace either, zoom, focus and byte-identical starts');
+    console.log('ok - captures, linked private scenes, photos, art, one or several drawings, replace either, zoom, focus and byte-identical starts');
   }
 }finally{fs.rmSync(root,{recursive:true,force:true,maxRetries:3})}

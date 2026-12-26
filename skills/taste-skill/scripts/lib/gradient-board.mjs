@@ -1,6 +1,7 @@
 // Render in the tab without network, clipboard or project access. On export
 // regenerate the exact field at its target size. Preview labels stay in HTML.
-import { createHash } from 'node:crypto';
+import { fieldStudy } from './optics.mjs';
+import { editorHead } from './editor-head.mjs';
 
 function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
   const el = id => document.getElementById(id);
@@ -198,19 +199,14 @@ function run(initial, sizes, forms, positions, paint, focusPoint, surfaceCSS) {
 
 export function editor(engine,recipe,sizes,positions) {
   const values = JSON.stringify([recipe,sizes,engine.forms,positions]).replaceAll('<','\\u003c');
-  const js = (['swatches','reserve','shading','paint','focusPoint','surfaceCSS']
+  const js = (fieldStudy+'\n'+['swatches','reserve','shading','paint','focusPoint','surfaceCSS']
     .map(name=>engine[name].toString()).join('\n') +
     '\n(' + run.toString() + ')(...' + values + ',paint,focusPoint,surfaceCSS);').replace(/\r\n?/g,'\n');
-  const hash = createHash('sha256').update(js).digest('base64');
-  return `<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${editorHead(js)}
 <title>Gradient editor</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#1a1c1b;background:#eef0ef;font:15px/1.42 system-ui,sans-serif;--muted:#565d5c;--green:#09513d;--pad:clamp(16px,2.4vw,48px)}
+:root,header,main{color:#1a1c1b;background:#eef0ef;font:15px/1.42 system-ui,sans-serif;--muted:#565d5c;--green:#09513d;--pad:clamp(16px,2.4vw,48px)}
 body{margin:auto;max-width:2300px}
 header,aside,.row,#previews,#colors,#shapes,.tools,.fields,summary{display:flex;align-items:center;gap:12px}
 header{padding:16px var(--pad);background:white;justify-content:space-between}
@@ -320,10 +316,10 @@ details p{max-width:67ch;margin:12px 0}
 <div class="row"><p id="seed"></p><button id="vary">New variation</button></div>
 <p role="status" id="status"></p>
 <details><summary>Use on a page</summary>
-<p>Download both PNGs and the CSS to the same folder. Link the stylesheet and give a full screen section the class <code>taste-surface</code>. Choose a text position to get the bounds in CSS. The section needs its own height.</p>
+<p>Save both PNGs with the CSS. Link the CSS, set a height and add <code>taste-surface</code> to the section. Pick a text position to include its bounds.</p>
 <textarea id="css" readonly rows="9" spellcheck="false" aria-label="CSS"></textarea>
-<p>Set the image by section shape if it differs from the viewport. Keep text within the marked area and check the final contrast at each size. Sample words and guides stay out of the images.</p>
-<p>To reproduce the files, replace &lt;skill&gt; with your installed folder. Run in a new directory to keep the first set.</p>
+<p>Match the image to the section shape. Keep text inside the guides and check contrast at each size. The PNGs contain no words or guides.</p>
+<p>To make another copy, replace &lt;skill&gt; with the skill folder and run in a new directory.</p>
 <textarea id="recipe" readonly rows="4" spellcheck="false" aria-label="Command"></textarea></details>
 </article>
 <aside aria-label="Edit the gradient">

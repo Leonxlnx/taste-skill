@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { crc32 } from 'node:zlib';
 
-export function unpack(bytes) {
+export function unpack(bytes,{binary=false}={}) {
   const end=bytes.length-22;
   const u32=n=>bytes.readUInt32LE(n),u16=n=>bytes.readUInt16LE(n);
   assert.equal(u32(end),0x06054b50);
@@ -20,7 +20,7 @@ export function unpack(bytes) {
     const content=bytes.subarray(local+30+length,local+30+length+size);
     assert.equal(crc32(content),u32(pt+16),file);
     assert.equal(crc32(content),u32(local+14),file);
-    result[file]=content.toString('utf8');
+    result[file]=binary?content:content.toString('utf8');
     pt+=46+length;
   }
   assert.equal(pt,end);

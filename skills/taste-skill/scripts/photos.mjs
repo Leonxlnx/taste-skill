@@ -11,6 +11,8 @@
                                     [--band low,warm | day,neutral]   (the plan's one light: frames outside it are left out)
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
+    node <skill>/scripts/photos.mjs search --file "File:Example.jpg" [--out .]   check a public Commons JPEG title directly
+    node <skill>/scripts/photos.mjs search --series "Category:Public place" [--count 6] [--out .]   one named credit and date, up to 50 files checked
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs pair "Toppila brewery Oulu" [--out .]   a before-after's pair: searches Commons for the building (as
@@ -72,7 +74,8 @@
   never the lead and never dealt to a trade that has the client's own room, counter or product.
   --commons-only: Wikimedia Commons files only (--detail-only is accepted and does nothing: it is the default).
   fetch copies a library file (assets/photos/img: WebP, always a 1200, some also 1600, 1800, 2144 or 2400) or downloads
-  the older ones (500, 960 and 1280 wide, the --hero one 1920; WebP when ffmpeg is on the path, else JPEG), keeps every
+  JPEGs at 500, 960 and 1280 wide. Use --big id for a full-width section. It also asks for 1920 or the largest
+  library frame, subject to the 250 KB cap. Only --hero requests a phone crop and eager loading. Fetch keeps every
   file inside the weight caps (a hero 400 KB, any other 250 KB: a larger one is left out of the srcset; the page's
   images together stay under 2,400 KiB at 1440, the figure perf.mjs FAILs above: fetch prints the estimate), writes
   credits.json and prints the <img> to paste, with data-source="library-057" (a search result: data-source="stand-in")
@@ -110,6 +113,7 @@ import { imageSize } from './image-size.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
+import { categoryName, sameFile, captured, oneSeries } from './lib/photo-series.mjs';
 import { MUSEUM_WORDS as SHARED_MUSEUM } from './lib/photo-subject.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { lightOf, outOfBand, parseBand, bandWords, bandArg, coldOdd } from './lib/photo-band.mjs';
@@ -877,8 +881,23 @@ export const wholeQuery = (q) => (WHOLE_WORDS.test(q) ? q : q + ' building');
 export const partOnly = (title) => PART_ONLY.test(title) && !BUILDING_KIND.test(title) && !/\bbuilding\b/i.test(title);
 const DRAWN = `rather than a photograph of the wrong room, build the section type-led (or around the product's UI) and list the photograph to shoot under Client must supply; never a drawing in a photograph's place (house rule 6)`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// Accept one public file title. The only endpoint remains the Commons API.
+function commonsTitle(value, words) {
+  const title = typeof value === 'string' && value.trim().replace(/^file:/i, '').replace(/[_ ]+/g, ' ').trim();
+  if (!title || words || argv.indexOf('--file') !== argv.lastIndexOf('--file') || Buffer.byteLength(title) > 240 ||
+      !/^[\p{L}\d][\p{L}\p{M}\d ,.'()’_+–-]*\.jpe?g$/iu.test(title))
+    die('Use --file with one public Commons JPEG title, e.g. "File:Example.jpg". No URLs or search terms.');
+  return 'File:' + title;
+}
 async function searchCmd() {
   const words = positional().join(' ').trim();
+  const file = opt('file') === undefined ? null : commonsTitle(opt('file'), words);
+  const category = categoryName(opt('series'));
+  if (opt('series') !== undefined && (!category || file || words || cmd !== 'search' ||
+      argv.indexOf('--series') !== argv.lastIndexOf('--series')))
+    die('Use --series with one public Commons category name. Leave out URLs, --file and search terms.');
+  if (category && opt('count') !== undefined && !/^(?:[2-9]|[1-4]\d|50)$/.test(opt('count')))
+    die('Use --count 2 to 50 for a series.');
   const tradeWord = typeof opt('trade') === 'string' ? opt('trade') : '';
   const out = typeof opt('out') === 'string' ? opt('out') : '.';
   // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
@@ -891,7 +910,7 @@ async function searchCmd() {
   // a yoga studio, a cafe or a hotel room keeps its words)
   const named = namedItems(brief), forProject = (q) => (!!opt('whole') || named.some((it) => itemsIn(q, [it]).length > 0)) && !partOnly(q);
   let parts = 0;
-  const queries = words ? [words] : termsFor(trade);
+  const queries = category ? [category] : file ? [file] : words ? [words] : termsFor(trade);
   if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
   const per = Math.max(3, Math.ceil(count / queries.length));
@@ -902,9 +921,10 @@ async function searchCmd() {
   let offRooms = 0;
   for (const [qi, q] of queries.entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
-      action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
-      // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker),
+      action: 'query', format: 'json', formatversion: '2',
+      ...(category ? { generator: 'categorymembers', gcmtitle: category, gcmtype: 'file', gcmlimit: '50' } :
+        file ? { titles: file } : { generator: 'search', gsrnamespace: '6', gsrlimit: '50',
+        gsrsearch: searchText(forProject(q) ? wholeQuery(q) : q, trade, maker) }),
       prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories|DateTimeOriginal|Credit',
     });
     let data = null, err = '';
@@ -914,19 +934,37 @@ async function searchCmd() {
         if (r.status === 429 || r.status >= 500) { err = 'HTTP ' + r.status; await sleep(2000 * 2 ** attempt); continue; }
         if (!r.ok) { err = 'HTTP ' + r.status; break; }
         const text = await r.text();
-        try { data = JSON.parse(text); } catch { err = 'busy (' + text.slice(0, 40).trim() + ')'; await sleep(2000 * 2 ** attempt); }
+        try { data = JSON.parse(text); } catch { err = 'invalid Commons response'; await sleep(2000 * 2 ** attempt); }
       } catch (e) { err = e.message; await sleep(1500); }
     }
     if (!data) { failed.push(`"${q}": ${err}`); continue; }
-    const pages = ((data.query || {}).pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+    // MediaWiki can return an API error with HTTP 200. Never describe
+    // a service failure as a lack of suitable material or echo remote text.
+    if (data.error || data.errors?.length || (data.query?.pages !== undefined && !Array.isArray(data.query.pages))) {
+      const code = data.error?.code ?? data.errors?.[0]?.code;
+      const busy = ['cirrussearch-too-busy-error', 'maxlag', 'ratelimited'].includes(code);
+      failed.push('"' + q + '": ' + (busy ? 'Commons busy. Try again later.' : 'Commons lookup failed.'));
+      continue;
+    }
+    const pages = (data.query?.pages || []).filter(Boolean).sort((a, b) => (a.index || 0) - (b.index || 0));
     const mine = [];
     for (const pg of pages) {
+      if (file && (typeof pg.title !== 'string' || pg.title.normalize('NFC').toLowerCase() !== file.normalize('NFC').toLowerCase())) continue;
+      if (category && pg.ns !== 6) continue;
       const ii = (pg.imageinfo || [])[0]; if (!ii) continue;
       const md = ii.extmetadata || {}, val = (k) => stripHtml((md[k] || {}).value);
       const id = 'f' + pg.pageid, title = String(pg.title || '').replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ');
       const licence = val('LicenseShortName');
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
-      if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
+      // Signs can be the subject of a specific documentary photograph.
+      // Keep generic searches clear of signboards and retain the rights filters.
+      if (/personality|trademark|insignia/i.test(val('Restrictions')) ||
+          NOT_A_PHOTO.test(file ? title.replace(/\bsign(?:age|board)?\b/ig, '') : title)) continue;
+      if ((file || category) && (!Number.isSafeInteger(pg.pageid) || pg.pageid < 1 || pg.pageid > 999999999999 ||
+          !Number.isInteger(ii.width) || !Number.isInteger(ii.height) || ii.height < 1 || ii.width > 1e5 || ii.height > 1e5 ||
+          !okUrl(ii.url, ['upload.wikimedia.org'], true) || !okUrl(ii.descriptionurl, LINK_HOSTS.commons.page, true) ||
+          !/^\/wikipedia\/commons\/\w\/\w\w\/[^/]+\.jpe?g$/i.test(new URL(ii.url).pathname) ||
+          !sameFile(pg.title,ii.url,ii.descriptionurl))) continue;
       if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
       if (forProject(q) && partOnly(title + ' ' + val('ObjectName'))) { parts++; continue; }
       // a file whose title or categories take the other side of the brief's words (a modern stoneware shop, a museum's
@@ -941,19 +979,21 @@ async function searchCmd() {
       if (orient && orient !== true && orientation !== orient) continue;
       // one file of a series (the same place shot five times: "Hotel X, room (1)", "(2)"...), so the candidates differ
       const series = title.toLowerCase().replace(/[\d()[\]_.,-]+/g, ' ').split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
-      if (mine.some((m) => m.series === series)) continue;
+      if (!category && mine.some((m) => m.series === series)) continue;
+      const taken = category && captured(val('DateTimeOriginal'));
+      if (category && (!taken || noAuthor(val('Artist')))) continue;
       seen.add(id);
       // the plain file URL (Commons adds tracking words after "?"): fetch makes its 500, 960 and 1280 thumbnails from it
       mine.push({ id, source: 'commons', url: String(ii.url).split('?')[0], width: ii.width, height: ii.height, ratio, orientation, by: commonsBy(val('Artist')), licence,
         licenceUrl: okUrl(val('LicenseUrl'), LINK_HOSTS.commons.licence) ? val('LicenseUrl') : (/public domain|pd/i.test(licence) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : ''), page: String(ii.descriptionurl).split('?')[0],
         alt: val('ObjectName') || title, subject: typeof opt('subject') === 'string' ? opt('subject') : 'stand-in', tone: 'mid', calm: 'none',
-        standIn: true, query: q, series, ...(tradeWord ? { trade: tradeWord } : {}), ...(Math.max(ii.width, ii.height) < 1600 ? { small: true } : {}),
+        standIn: true, query: q, series, ...(taken ? { taken } : {}), ...(tradeWord ? { trade: tradeWord } : {}), ...(Math.max(ii.width, ii.height) < 1600 ? { small: true } : {}),
         ...(maker ? { inUse: inUse(title + ' ' + val('ObjectName') + ' ' + val('Categories')), year: parseInt((val('DateTimeOriginal').match(/\b(?:19|20)\d\d\b/) || [])[0], 10) || null } : {}), at: new Date().toISOString() });
     }
     // fresh first: a file another build fetched lately goes behind the others of its query
     // a maker's: in use or in the studio first, then the recent photographs (2010 on)
     mine.sort((a, b) => (recent.has(a.id) ? 1 : 0) - (recent.has(b.id) ? 1 : 0) || (maker ? (b.inUse ? 1 : 0) - (a.inUse ? 1 : 0) || ((b.year || 0) >= 2010) - ((a.year || 0) >= 2010) : 0));
-    results.push(...mine.slice(0, per));
+    results.push(...(category ? oneSeries(mine, count) : mine.slice(0, per)));
     if (qi < queries.length - 1) await sleep(1200);   // Commons answers 429 to quick runs
   }
   const keep = results.slice(0, Math.max(count, queries.length * 3));
@@ -966,7 +1006,36 @@ async function searchCmd() {
     writeJson(file, store);
   }
   const rooms = queries.some((q) => homeRoom(q, trade));
-  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length ? { drawn: DRAWN } : {}) }, null, 1)); return; }
+  const unavailable = failed.length === queries.length;
+  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length && !unavailable ? { drawn: DRAWN } : {}) }, null, 1)); return; }
+  if (unavailable) {
+    console.log('not searched: ' + failed.join(', '));
+    if (!file) console.log('Already found a public Commons JPEG? Verify it with photos.mjs search --file "File:Example.jpg".');
+    return;
+  }
+  if (category) {
+    if (!keep.length) {
+      console.log('No set with the same credit and date in the first batch. Check a more specific category or look up a title with --file.');
+      return;
+    }
+    console.log(category + ' · ' + keep[0].by + ' · ' + keep[0].taken.slice(0,10));
+    for (const p of keep)
+      console.log(p.id + ' ' + p.width + ' × ' + p.height + ' ' + p.licence + ' ' + p.page);
+    console.log('Inspect the actual light, location, permission and credit. Keep a wide view and a distinct detail. Label proposals.');
+    console.log('node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' fetch ' + keep.map(p => p.id).join(',') + ' --out ' + (out === '.' ? '.' : cmdPath(out)));
+    return;
+  }
+  if (file && !keep.length) {
+    console.log('No suitable photograph at that title. Check the exact file name, rights, resolution and subject on Commons.');
+    return;
+  }
+  if (file) {
+    const p = keep[0];
+    console.log(p.id + ' ' + p.width + ' × ' + p.height + ' ' + p.licence + ' ' + p.by + '\n' + p.page);
+    console.log('Inspect the photograph, permissions and credit. Label proposals. Never imply a client relationship.');
+    console.log('node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' fetch ' + p.id + ' --out ' + (out === '.' ? '.' : cmdPath(out)));
+    return;
+  }
   console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0 or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
   for (const p of keep) {
     console.log(`${p.id.padEnd(11)} ${String(p.width + 'x' + p.height).padEnd(10)} ${p.orientation.padEnd(9)} ${p.licence.padEnd(13)} ${p.by.slice(0, 40)}${recent.has(p.id) ? '  [another build used it lately]' : ''}`);
@@ -1122,10 +1191,11 @@ function scaleFile(from, to, w) {
   try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
   return fs.existsSync(to);
 }
-function sizesFor(p, hero) {
+function sizesFor(p, hero, wide) {
   const r = Math.max(1, Math.round(p.ratio * 100) / 100);
   // a hero without its phone crop: on a phone the file must cover a 4:5 box (the place hero grows to it), so its width there is the box's height times the ratio
   if (hero) return hero === 'crop' ? '100vw' : `(max-width: 639px) ${Math.ceil(r * 125)}vw, 100vw`;
+  if (wide) return 'auto, 100vw';
   // any other picture is lazy: sizes auto (its own laid-out width picks the file; system.js sets that width in px before
   // it fetches the lazy ones), the list after it for a browser without auto
   if (p.orientation === 'landscape' && !p.wide) return `auto, (max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
@@ -1226,11 +1296,19 @@ async function fetchCmd() {
           if (scaleFile(fileIn(dir, files[0].file), fileIn(dir, name), w)) files.unshift({ file: name, w, kb: kb(fileIn(dir, name)) });
         }
       } else {
-        const big = Math.min(isHero ? 1920 : 1280, p.width || 1920);
+        const big = Math.min(isHero || bigger.has(id) ? 1920 : 1280, p.width || 1920);
         const sizes = [...STEPS.filter((w) => w < big), big];
         fileIn(dir, 'photo-' + id + '.webp'); // the id makes the file names: refused before anything is downloaded
         for (const w of sizes) {
-          let buf = await download(fileUrl(p, w));
+          let buf;
+          try { buf = await download(fileUrl(p, w)); }
+          catch (error) {
+            // If a server lacks just the extra rendition, preserve the
+            // previous full set. All regular download checks still apply.
+            if (isHero || !bigger.has(id) || files.at(-1)?.w !== 1280 || error.message !== 'HTTP 404') throw error;
+            console.warn(id + ': ' + w + ' unavailable (HTTP 404). Retained sizes up to 1280.');
+            continue;
+          }
           const webp = toWebp(buf); // WebP when ffmpeg is on the path (PH-27), else the JPEG as served
           if (webp) buf = webp;
           const ext = webp ? '.webp' : '.jpg';
@@ -1263,7 +1341,7 @@ async function fetchCmd() {
     srcW = dimensions?.[0] || srcW;
     const srcset = files.map((f) => rel + '/' + f.file + ' ' + f.w + 'w').join(', ');
     const style = [p.focus ? 'object-position: ' + p.focus : '', lqip && p.lqip ? 'background: center / cover url(' + p.lqip + ')' : ''].filter(Boolean).join('; ');
-    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (p.soft ? ' data-soft' : '') + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
+    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole'), bigger.has(id)) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (p.soft ? ' data-soft' : '') + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
     const marks = isHero ? heroMarks(out, p) : { attrs: '', note: '' };
     if (crop) { const i = tags.length - 1; tags[i] = '<picture' + marks.attrs + ' data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
     else if (marks.attrs) tags[tags.length - 1] = tags[tags.length - 1].replace(/^<img /, '<img' + marks.attrs + ' ');
@@ -1303,7 +1381,7 @@ async function fetchCmd() {
     console.log('\npage images at 1440 (the file each of the ' + wt.length + ' photograph' + (wt.length === 1 ? '' : 's') + ' in this folder loads, the hero at 2x): about ' + n(total) + ' KiB of ' + n(PAGE_KIB.fail) + ' - ' + verdict);
     if (total > PAGE_KIB.warn) console.log('  heaviest: ' + [...wt].sort((a, b) => b.kb - a.kb).slice(0, 3).map((r) => r.n + ' ' + r.kb + ' KiB').join(', '));
   }
-  if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture carries sizes="auto, ..." and a 300, 600 and 1200 file, so its own box picks the file (keep it lazy; a picture a scene grows to the full screen keeps the list after auto); the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row keeps loading="lazy" too: system.js turns every lazy picture eager once the page has loaded (without system.js, load that row eagerly with fetchpriority="low"; references/photos.md); data-source and data-subject stay on every picture):\n' + tags.join('\n'));
+  if (tags.length) console.log('\nKeep data-source, data-subject and any data-phone-fill. Let only the hero load eagerly. Leave other pictures lazy with sizes="auto, ...". --big gives a full-width fallback. For hidden rows without system.js see references/photos.md.\n' + tags.join('\n'));
   console.log('\n' + slash(credFile) + '\nonce the page\'s markup uses these files (credits reads the page for them, so not before): node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (rel !== 'assets/img' ? ' --dir ' + rel : '') + ' prints the footer credits for the photographs it uses');
   if (offBand.length) console.log('\noutside the page\'s one light (' + bandWords(band) + '): ' + offBand.join(', ') + ': the gate FAILs a photograph outside it (photo-band)' + (grading ? '; the grade could not bring it in' : ''));
   if (failed.length) { console.log('\nnot saved:\n' + failed.join('\n')); process.exitCode = 1; }

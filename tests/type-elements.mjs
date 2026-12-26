@@ -96,7 +96,7 @@ ok(ref.includes('type.mjs wordmark') && !/—/.test(ref), 'type-elements.md expl
 ok(fs.readFileSync(path.join(skill, 'references/kit.md'), 'utf8').includes('type-elements.md'), 'references/kit.md points to it');
 ok(T.googleCss('Bricolage Grotesque', { weight: 800, opsz: 96 }).endsWith('family=Bricolage+Grotesque:opsz,wght@96,800'), 'Google Fonts axes in order');
 // 5. check: a page in headless Chrome (skipped without a browser or a system face)
-const { findBrowser } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'browser.mjs')).href);
+const { findBrowser, startChrome, openTab } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'browser.mjs')).href);
 let checked = false;
 if (findBrowser() && face) {
   const os = await import('node:os');
@@ -120,5 +120,126 @@ h1{font:400 64px/1.05 Probe;max-width:10ch}h2{font:400 32px/1.1 Probe}.wide{widt
     ok(kinds.length === (smcp ? 6 : 7), 'check: nothing else reported (' + kinds.join(',') + ')');
     checked = true;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+// Keep the actual nodes while a below-fold heading enters. The author can
+// change a date mid-animation without a delayed restoration undoing the edit.
+if (findBrowser()) {
+  const chrome = startChrome({args: ['--disable-background-networking', '--disable-extensions', '--mute-audio']});
+  try {
+    await chrome.ready;
+    const { call, evaluate } = await openTab(chrome);
+    await call('Emulation.setDeviceMetricsOverride', { width: 820, height: 640, deviceScaleFactor: 1, mobile: false });
+    await call('Emulation.setEmulatedMedia', { features: [{name:'prefers-reduced-motion', value:'no-preference'}, {name:'forced-colors',value:'none'}] });
+    const report = await evaluate(async ({js,css}) => {
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const sheet = document.createElement('style');
+      sheet.textContent = css + 'h2{font:40px/1.1 sans-serif;margin:0}main{padding:105vh 0 160vh}';
+      document.head.append(sheet);
+      document.body.innerHTML = '<h2 class="tt-lines">At the<br>top</h2><main>' +
+        '<h2 class="tt-lines"><em>Friday</em><br>at the park</h2>' +
+        '<h2 class="tt-lines">See the <a href="#dates">Friday tickets</a><br>and prices</h2>' +
+        '<h2 class="tt-lines">Saturday</h2></main>';
+      const headings = [...document.querySelectorAll('h2')], [,title,link] = headings;
+      const original = title.firstElementChild, anchor = link.querySelector('a');
+      let heard = 0, later;
+      anchor.addEventListener('test', () => heard++);
+      const height = document.querySelector('main').offsetHeight;
+      const play = title.animate.bind(title);
+      title.animate = (...args) => { later = play(...args); later.pause(); return later; };
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.head.append(script);
+      await document.fonts.ready;
+      await frame();
+      const ready = original === title.firstElementChild && original.isConnected;
+      title.scrollIntoView({block:'center'});
+      for(let i=0; i<10 && !later; i++) await frame();
+      anchor.focus({preventScroll:true});
+      link.querySelector('a').dispatchEvent(new Event('test'));
+      const moving = headings.map(el => el.getAnimations({subtree:true}).length);
+      const during = document.querySelector('main').offsetHeight;
+      const masked = later?.effect.getKeyframes().some(k=>k.clipPath?.startsWith('polygon('));
+      original.textContent = 'Sunday';
+      await frame();
+      return {ready, changed:title.innerText, moving, stable:during===height, masked,
+        active:document.activeElement===anchor, heard, stopped:title.getAnimations().length===0};
+    }, {js,css});
+    ok(report.ready && report.stable, 'heading retains markup, line breaks and section height');
+    ok(report.masked && report.moving.join()==='0,1,0,0', 'reveal only the lower multiline title without a control');
+    ok(report.active && report.heard===1, 'heading link keeps focus and listeners');
+    ok(report.stopped && report.changed==='Sunday\nat the park', 'a live edit wins during motion');
+
+    const navigation = await evaluate(async ({js}) => {
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.scrollTo(0,0);
+      document.body.innerHTML = '<main><section id="film"><h2 class="tt-lines">First<br>screening</h2></section>' +
+        '<section id="late" style="margin-top:130vh"><h2 class="tt-lines">Late<br>screening</h2></section></main>';
+      const [first,second] = document.querySelectorAll('h2');
+      const started = [];
+      for (const el of [first,second]) {
+        const play = el.animate.bind(el);
+        el.animate = (...args) => {
+          started.push(el.parentNode.id);
+          const effect = play(...args);
+          effect.pause();
+          return effect;
+        };
+      }
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.head.append(script);
+      await frame();
+      await frame();
+      location.hash = 'film';
+      await frame();
+      await frame();
+      const landed = document.querySelector(':target') === first.parentNode && first.getBoundingClientRect().top < innerHeight;
+      second.scrollIntoView({block:'center'});
+      for(let i=0; i<10 && !started.includes('late'); i++) await frame();
+      const active = second.getAnimations().length;
+      location.hash = 'late';
+      await frame();
+      await frame();
+      return {landed, started, active, end:second.getAnimations().length};
+    }, {js});
+    ok(navigation.landed && navigation.started.join() === 'late', 'a link to a section leaves its title readable on arrival');
+    ok(navigation.active===1 && !navigation.end, 'a direct jump finishes a reveal already in progress');
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const pictures = await evaluate(async ({js}) => {
+      // Keep the actual width and height attributes. The full scan used to
+      // occupy all 1195 pixels of height in a narrow row.
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1195"/>');
+      document.body.innerHTML = '<ul class="tt-index" data-follow style="width:350px">' +
+        ['Cat','Cockatoo','Kangaroo','Elephant'].map(name =>
+          '<li><a href="#'+name+'"><span>'+name+'</span><img src="'+src+'" class="tt-index__pic" width="1500" height="1195" alt=""><span class="tt-index__meta">1887</span></a></li>'
+        ).join('') + '</ul>';
+      const script = document.createElement('script');
+      script.textContent = js;
+      document.head.append(script);
+      await frame();
+      const list = document.querySelector('ul');
+      const small = [...document.images].every(img =>
+        getComputedStyle(img).opacity==='1' && img.offsetHeight>0 && img.offsetHeight<100);
+      list.style.width = '790px';
+      window.scrollTo(0,0);
+      const safe = [];
+      for(const i of [1,3,0]) {
+        document.links[i].focus();
+        await frame();
+        const pic = document.images[i], a = pic.getBoundingClientRect();
+        const b = list.getBoundingClientRect();
+        const clear = [...list.querySelectorAll('span')].every(label => {
+          const r = label.getBoundingClientRect();
+          return r.bottom<=a.top || r.top>=a.bottom || r.left>=a.right || r.right<=a.left;
+        });
+        safe.push(getComputedStyle(pic).opacity==='1' && document.activeElement===document.links[i] && clear &&
+          a.top>=b.top-1 && a.bottom<=b.bottom+1 && a.right<=b.right+1 && a.left>=b.left-1);
+      }
+      return {small,safe};
+    }, {js});
+    ok(pictures.small, 'narrow lists resize the scan in both dimensions');
+    ok(pictures.safe.every(Boolean), 'focused picture stays inside the list clear of names, including the last row');
+  } finally { await chrome.close(); }
 }
 console.log(`type-elements: ${n} checks passed${face ? '' : ' (wordmark skipped)'}${checked ? '' : ' (check skipped: no browser)'}`);

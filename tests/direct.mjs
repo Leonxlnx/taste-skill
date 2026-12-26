@@ -10,9 +10,20 @@ import { direct, directions, prepare, printDirection } from '../skills/taste-ski
 const script = fileURLToPath(new URL('../skills/taste-skill/scripts/direct.mjs', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
 const briefs = [
+  ['portfolio', 'Independent studio designs packaging. Two editions and case studies', 'commission'],
+  ['portfolio', 'Studio für Verpackungsdesign und Etiketten', 'commission'],
+  ['product', 'Mikrofone und Audiointerface. Hörprobe abspielen und Anschlüsse erklären', 'output'],
+  ['place', 'Fahrradreparatur. Termin auswählen', 'repair'],
+  ['place', 'Touring bicycle workshop, 30 minute safety check or 90 minute service, choose a time', 'repair'],
+  ['site', 'Bike workshop, service and maintenance, choose a time', 'process-led'],
+  ['site', 'DIY bicycle workshop, learn to service a bike. Book a place', 'learning'],
+  ['place', 'Fahrradwerkstatt mit Reparaturkursen. Reparaturkurse für Kinder. Plätze buchen', 'membership'],
   ['place', 'Bicycle workshop for walk-in puncture repairs', 'repair'],
   ['place', 'Fahrradwerkstatt für Reparaturen', 'repair'],
   ['site', 'Clock repairs at a local workshop', 'process-led'],
+  ['site', 'Framing workshop with a showroom and selected work', 'process-led'],
+  ['site', 'Restoration workshop for commissioned work', 'process-led'],
+  ['site', 'Framing workshop for students learning to frame prints', 'learning'],
   ['site', 'Two translators writing museum wall texts and audio guides', 'service'],
   ['software', 'Find the slowest span of a trace in queues and databases', 'time-cost'],
   ['software', 'Fast keyboard launcher with a single command for every action', 'command'],
@@ -149,12 +160,12 @@ assert.match(feld.test, /Label it a study/);
 assert.match(feld.study, /fill a screen/);
 const model = direct('portfolio', studio, { seed: 71 });
 const centered = direct('portfolio', studio, { seed: 36 });
-assert.match(centered.test, /open-top scale model/);
+assert.match(centered.test, /photos of the approach and door at one site/);
 assert.match(centered.study, /center/);
 assert.notEqual(centered.study, feld.study);
 assert.equal(model.study, feld.study);
 assert.equal(model.idea, feld.idea);
-assert.match(model.test, /open-top scale model/);
+assert.match(model.test, /photos of the approach and door at one site/);
 assert.match(direct('portfolio', studio, { seed: 3 }).study, /opposite sides/);
 
 // Exercise the use of space when the studio has no material. One choice
@@ -166,6 +177,8 @@ for (let seed = 0; seed < 180; seed++) {
   const d = direct('portfolio', studio, { seed });
   const entry = built.studies.find(s => s.test === d.test);
   assert(entry && /stud(y|ies)/i.test(d.test));
+  assert.match(d.test,/photo/i);
+  assert.doesNotMatch(d.test,/\bdraw\b|scale model/i);
   assert.equal(d.idea, entry.idea || built.idea);
   if (entry.study) assert.equal(d.study, entry.study);
   const note = printDirection(d);
@@ -194,6 +207,37 @@ for (const brief of ['Sign designer for public buildings', 'Leitsystem für öff
 assert.equal(direct('portfolio', 'Architects creating buildings and signage').id, 'built');
 assert.match(angles[0].study, /margin/);
 assert.match(angles[1].study, /center/);
+
+// The booking action can share a page with a real publication. Check
+// alternate ideas as well. A stage can be the subject of design work.
+for (const [kind, brief, media, expected, exclude] of [
+  ['product', 'Walnut chair. Only one possible finish. Book a visit.', 'photo', null, ['publication','finish']],
+  ['product', 'Book a free demo of the camera.', 'photo', 'output', ['publication']],
+  ['portfolio', 'Book a quick call for beauty photography.', 'work', 'contact-sheet', ['sequence']],
+  ['portfolio', 'Set designer for live music, theatre and fashion. Finished sets and sketches.', 'work', 'commission', ['listening']],
+  ['portfolio', 'Bühnenbildnerin für Film und Musik.', 'work', 'commission', ['listening','reel']],
+  ['place', 'A hostel with a shared kitchen, two dorms and a room.', 'photo', 'stay', ['menu']],
+  ['place', 'Jugendherberge in Mainz mit Gemeinschaftsküche und Schlafsaal.', 'photo', 'stay', ['menu']],
+  ['place', 'Restaurant inside Hotel Bell. Show the dinner menu and book a table.', 'photo', 'menu', ['stay']],
+  ['place', 'Hotel with rooms and a shared kitchen. Show the rooms.', 'photo', 'stay', ['menu']],
+  ['place', 'Übernachtung im Hotel am Park. Zimmer und Preise pro Nacht.', 'photo', 'stay', []],
+  ['product', 'Just one finish. Book an in-person showroom visit.', 'photo', null, ['publication','finish']],
+  ['product', 'Walnut desk in a satin finish. No options.', 'photo', null, ['finish']],
+  ['portfolio', 'Book a photo shoot for your family. Portrait photographer.', 'work', 'contact-sheet', ['sequence']],
+  ['portfolio', 'Set and costume designer for music tours and theatre.', 'work', 'commission', ['listening']],
+  ['portfolio', "A director's reel, stage designer and lighting credits.", 'film', 'reel', []],
+  ['product', 'Book of stories. Book a visit.', 'work', 'publication', []],
+  ['portfolio', 'Book designer. Book a consultation.', 'work', 'sequence', []],
+  ['product', 'Oak chair with three finishes. Book a showroom visit.', 'photo', 'finish', ['publication']],
+  ['product', 'Pocket guide. A new book for hikers.', 'work', 'publication', ['fit']],
+  ['place', 'Bakery with a shared kitchen and a bread menu.', 'photo', 'menu', []]
+]) {
+  if (expected) assert.equal(direct(kind, brief, {media}).id, expected, brief);
+  for (let variant=0; variant<9; variant++) {
+    const row=direct(kind, brief, {media,variant});
+    for (const id of exclude) assert(![row.id,row.link?.id].includes(id), brief+' suggested '+id);
+  }
+}
 
 const portfolios = [
   ['Photographer with portraits of architects in their buildings', 'photo', 'contact-sheet'],
@@ -901,6 +945,33 @@ for (const name of ['Spot shifts in reader engagement', 'Einstellungen für Kale
   assert(!slotFrames.has(direct('dashboard', name).study), name);
 assert(!slotFrames.has(direct('software', timetable).study));
 
+// Transferring work between people can change every affected schedule.
+for (const brief of [
+  'Reassign delivery jobs to drivers on today’s shift, filter by route, undo',
+  'Courier dispatch, unassigned orders, see rider loads',
+  'Assign visits to technicians, compare workloads',
+  'Aufträge den Fahrern zuweisen, Schicht mit offenen Lieferungen',
+  'Touren zwischen zwei Kurieren umverteilen, Fahrer und Liefertermine',
+  'Rebalance staff workloads'
+]) for (const variant of [0,1,3]) {
+  const d=direct('dashboard',brief,{variant});
+  assert.equal(d.id,'resource',brief);
+  assert(d.workload && /workloads/.test(d.idea) && /Undo/.test(d.test));
+  assert(!slotFrames.has(d.study));
+}
+for (const brief of [
+  'Map of delivery routes and drivers',
+  'Calendar, appointments, shifts, assignments and bookings',
+  'Schichten und Termine im Kalender umbuchen',
+  'Orders, assign priority to stock',
+  'Invoices by rider. No need to reassign jobs.',
+  'Track delivery routes, without reassigning stops to drivers',
+  'Task tracking for an editorial calendar'
+]) assert(!direct('dashboard',brief).workload,brief);
+assert.equal(direct('dashboard','Assign jobs to staff by stock allocation').id,'allocation');
+assert.equal(direct('dashboard','Notification preferences for workers who assign jobs').id,'preferences');
+assert(!direct('software','Assign jobs to staff').workload);
+
 // Color can vary with the point of view. Keep interface and data surfaces neutral,
 // and leave product treatments to the physical material. Compare sets because a
 // different media input deliberately changes the order of the same scenes.
@@ -951,6 +1022,8 @@ for (const [kind, job] of [
     assert.deepEqual(rest, facts);
     assert.equal(printDirection(d).split('\n')[0], study);
     assert.match(d.material, /once.*phone.*credit.*previews.*srcset/);
+    assert.match(d.material, /look\.mjs --assets.*--cover/);
+    assert.doesNotMatch(study, /two shots|align shots/i, 'the study should work with one photo');
     counts.set(study, (counts.get(study) || 0) + 1);
     photos.add(study);
   }

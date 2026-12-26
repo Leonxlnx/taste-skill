@@ -1,7 +1,7 @@
 // Compare the native control in context, then seek through the browser's
 // transitions. Only the small fragment and its CSS leave the workbench.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { actionPress } from './button-actions.mjs';
 import { inkPress } from './button-ink.mjs';
 import { buttonKit } from './button-shapes.mjs';
@@ -237,17 +237,13 @@ export function pressBoard(config,explicit){
     '(()=>{const purpose='+purpose+';const kit=('+buttonKit+')('+inkPress+','+actionPress+');\n'+
     '('+workbench+')('+json+','+!!explicit+',('+pressTools+')(kit,('+paintTools+')()),'+buttonFit+',purpose,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
-  const hash=createHash('sha256').update(script).digest('base64');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script)}
 <title>Button press</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#1d2123;background:#fff;font:16px/1.36 system-ui,sans-serif;--line:#d5d9db;--deep:#202426;--muted:#525b62;--acid:#fe5e2c}
+:root,.board{color:#1d2123;background:#fff;font:16px/1.36 system-ui,sans-serif;--line:#d5d9db;--deep:#202426;--muted:#525b62;--acid:#fe5e2c}
 body,h1,p,fieldset{margin:0}
-body{max-width:1840px;margin:auto;padding:0 clamp(16px,3.8vw,72px)}
+.board{min-height:100svh;max-width:1840px;margin:auto;padding:0 clamp(16px,3.8vw,72px)}
 [hidden],p:empty{display:none!important}
 :focus-visible{outline:3px solid #166cca;outline-offset:3px}
 header,.pair,.bar,.flow,.rail,footer,.caps{display:flex;align-items:center}
@@ -330,7 +326,7 @@ small{display:block;margin-top:9px}
  .tool{padding-inline:13px}
 }
 @media(max-width:930px){
- body{max-width:760px;padding-bottom:38px}
+ .board{max-width:760px;padding-bottom:38px}
  main{grid-template-columns:minmax(0,1fr);gap:26px}
  #display{min-height:0}
  #stage{min-height:clamp(220px,32vh,410px)}
@@ -340,7 +336,7 @@ small{display:block;margin-top:9px}
  #fields>.tabs{align-self:end}
 }
 @media(max-width:640px){
- body{padding-inline:15px}
+ .board{padding-inline:15px}
  header{height:78px;gap:8px}
  .pair{gap:9px}
  h1{font-size:23px}
@@ -381,7 +377,7 @@ small{display:block;margin-top:9px}
  #swatch{border:1px solid}
 }
 </style><style id="style"></style></head>
-<body>
+<body><div class="board">
 <header>
  <div class="pair">
  <svg width="48" height="42" viewBox="0 0 48 42" aria-hidden="true">
@@ -453,7 +449,7 @@ small{display:block;margin-top:9px}
     </details>
  </div>
 </main>
-<script>${script}</script>
+</div><script>${script}</script>
 </body></html>
 `;
 }

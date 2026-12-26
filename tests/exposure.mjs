@@ -72,9 +72,16 @@ async function draw(name,id='horizon',at='low-left') {
   const args=[cli,'portfolio','photo essays','--media','photo','--seed','127','--type','--start','--json',
     '--from',id,'--words','words.json','--image',name+'.png'];
   if(id==='horizon')args.push('--at',at);
+  if(name==='night')args.push('--story','--scene','ripple');
   const r=await runCheck(args,root,40000);
   assert.equal(r.status,0,r.stderr);
   const {picks}=JSON.parse(r.stdout);
+  if(name==='night'){
+    const dir=join(root,picks[0].story.folder);
+    assert(!picks[0].story.cue.includes('private'));
+    for(const file of fs.readdirSync(dir))
+      assert.doesNotMatch(fs.readFileSync(join(dir,file),'utf8'),/data:image\/(?:png|webp);base64,|night\.png/);
+  }
   const folder=join(root,picks[0].start.folder);
   const read=file=>fs.readFileSync(join(folder,file),'utf8');
   for(const file of [r.stdout,...fs.readdirSync(folder).map(read)]){
@@ -173,15 +180,17 @@ async function embedded() {
     fs.writeFileSync(join(root,name),picture(sources[i],183));
   const names={salon:2,proofs:4,library:1,horizon:1,foldout:2,sampler:4,pinboard:4,edition:4};
   const command=[cli,'portfolio','photo essays','--media','photo','--seed','851','--type','--start','--json',
-    '--from',Object.keys(names).join(','),'--count',String(sources.length),'--title',words.title,'--embed',
+    '--from',Object.keys(names).join(','),'--count',String(sources.length),'--title',words.title,'--embed','--story','--scene','auto',
     ...images.flatMap(name=>['--image',name])];
   const r=await runCheck(command,root,60000);
   assert.equal(r.status,0,r.stderr);
   assert(!r.stdout.includes(words.title));
   const {picks}=JSON.parse(r.stdout);
   assert.equal(new Set(picks.map(p=>p.lead)).size,sources.length);
+  assert.deepEqual(new Set(picks.map(p=>p.story.scene)),new Set(['expand','panes','loupe','cut','wall']));
+  assert(!r.stdout.includes('data:image/'));
   await pictureLab(async tab=>{
-    for(const {id,start,lead} of picks) {
+    for(const {id,start,lead,story} of picks) {
       const folder=join(root,start.folder);
       const read=file=>fs.readFileSync(join(folder,file),'utf8');
       const proof=read('proof.html');
@@ -191,6 +200,34 @@ async function embedded() {
       }
       const embedded=[...proof.matchAll(/data:image\/webp;base64,([a-zA-Z0-9+/=]+)/g)];
       assert.equal(embedded.length,names[id],id);
+      const dir=join(root,story.folder);
+      assert.match(story.cue,/private scene\.html/);
+      for(const file of fs.readdirSync(dir)){
+        const html=fs.readFileSync(join(dir,file),'utf8');
+        for(const token of [root,...images,sentinel,'data:image/png;base64,'])assert(!html.includes(token),file);
+        if(file!=='scene.html'){
+          assert(!html.includes('data:image/webp;base64,'),file);
+          continue;
+        }
+        assert.match(html,/Private preview/);
+        const pictures=[...html.matchAll(/data:image\/webp;base64,([a-zA-Z0-9+/=]+)/g)].map(m=>m[1]);
+        assert.equal(pictures[0],embedded[0][1],'same selected lead');
+        for(const b64 of pictures)assert(!Buffer.from(b64,'base64').includes(sentinel));
+        const series=['wall','cut'].includes(story.scene);
+        const dims=await tab.evaluate(async data=>Promise.all(data.map(async raw=>{
+          const image=new Image();
+          image.src='data:image/webp;base64,'+raw;
+          await image.decode();
+          return image.naturalWidth;
+        })),pictures);
+        const order=[sources[lead-1],...sources.filter((_,i)=>i!==lead-1)];
+        assert.deepEqual(dims,order.slice(0,series?4:1),story.scene+' order');
+        // A four-photo preview must not truncate an eight-photo template.
+        if(series){
+          const blanks=fs.readFileSync(join(dir,'scene-template.html'),'utf8');
+          assert.equal(blanks.match(/<figure>/g).length,sources.length);
+        }
+      }
       for(const [,raw] of embedded) {
         const bytes=Buffer.from(raw,'base64');
         assert.equal(bytes.toString('ascii',8,12),'WEBP');
@@ -305,6 +342,8 @@ async function localOrder() {
   assert.deepEqual(await select({id:'proofs',lead:2},primary),['B','OAK','C','MAPLE']);
   assert.deepEqual(await select({id:'sampler',lead:2},pair),['B','OAK','C','MAPLE']);
   assert.deepEqual(await select({id:'dispatch',lead:2},pair),['B','OAK','C']);
+  assert.deepEqual(await select({id:'foldout',lead:2},null,1),['B']);
+  assert.deepEqual(await select({id:'horizon',lead:3},null,4),['C','OAK','B','MAPLE']);
   assert.deepEqual(calls,['oak','maple']);
 }
 try{

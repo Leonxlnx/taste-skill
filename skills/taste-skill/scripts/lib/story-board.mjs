@@ -1,16 +1,21 @@
 // An offline editing view, never part of site output. The preview runs
 // the same pose and easing functions as the selected site export.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { coast, crossing } from './story-art.mjs';
 import { moves, poses, drivers, position, motionFiles } from './story-shift.mjs';
+import { endLayout } from './end-layout.mjs';
+import { renderTiles } from './bento-grid.mjs';
+import { pageFinish } from './page-finish.mjs';
+import { assemble } from './assembly.mjs';
 import { patterns, pageFiles } from './story-sequence.mjs';
 import { carryScript, code } from './carry.mjs';
 import { sample } from './carry-sample.mjs';
 import { bundle } from './style-export.mjs';
 
-function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
+function editor({book,patterns,moves,drivers,poses,art,crossing,extra,layout}) {
   const snapshot=document.documentElement.cloneNode(true);
+  if(layout?.['surface.png'])layout['surface.png']=Uint8Array.from(atob(layout['surface.png']),c=>c.charCodeAt(0));
   const el=id=>document.getElementById(id);
   const make=(tag,cls,text)=>{
     const node=document.createElement(tag);
@@ -93,7 +98,9 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
       node.textContent=dash?String(index+1):'';
       return node;
     }
-    const grid=patterns[step.pattern][small?3:2].split('/');
+    const grid=step.pattern==='bento'?
+      small?[...'abcdefgh'.slice(0,step.tiles?.kinds.length??4)]:step.tiles?.rows??['ab','cd']:
+      patterns[step.pattern][small?3:2].split('/');
     const length=grid[0].length;
     node.style.gridTemplateColumns='repeat('+length+',1fr)';
     node.style.gridTemplateRows='repeat('+grid.length+',1fr)';
@@ -101,7 +108,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
       const arr=[...row];
       if(!small&&step.mirror)arr.reverse();
       for(const token of arr){
-        const cell=make('span',token==='.'?'space':token);
+        const cell=make('span',token==='.'?'space':/[a-h]/.test(token)?'WDTCDEWT'[token.charCodeAt(0)-97]:token);
         node.append(cell);
       }
     }
@@ -411,10 +418,11 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
       el('point').focus();
       return;
     }
-    const body=pageFiles(book,patterns);
+    const body=assemble(book,patterns,layout);
     const shift=motionFiles(book,drivers,poses);
     snapshot.querySelector('#project').textContent=JSON.stringify(book).replaceAll('<','\\u003c');
     const blob=bundle({
+      ...layout,
       'index.html':'<!doctype html>\n'+snapshot.outerHTML,
       'sequence.txt':body.text,
       ...(!dash&&{'body.html':body.html,'body.css':body.css}),
@@ -437,7 +445,7 @@ function editor({book,patterns,moves,drivers,poses,art,crossing,extra}) {
 
 const sheet=`
 
-:root{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root,header,main,noscript{color-scheme:light;--bg:#f4f5f4;--ink:#17211e;--muted:#52605c;--active:#095c49;--tone:#e3f2ea;--line:#d5dad6;--pad:clamp(16px,3vw,54px);font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}
 body,h1,h2,p,ol,figure{margin:0}
 [hidden]{display:none!important}
@@ -531,7 +539,8 @@ ol{list-style:none;padding:0;margin-block:16px}
 @media(max-width:375px){.brand svg{display:none}header{padding-inline:11px}h1{font-size:19px}#download{padding-inline:10px}.edit{padding-inline:8px}.edit .tools{gap:5px}}
 `;
 
-export function storyboard(book){
+export function storyboard(book,layout,table=patterns){
+  if(Buffer.isBuffer(layout?.['surface.png']))layout={...layout,'surface.png':layout['surface.png'].toString('base64')};
   const desk=book.kind==='dashboard';
   const picture=key=>'data:image/svg+xml;base64,'+Buffer.from(coast(key)).toString('base64');
   const art=Object.fromEntries(['day','night','base','beam'].map(k=>[k,picture(k)]));
@@ -539,18 +548,12 @@ export function storyboard(book){
   const options=Object.entries(moves).map(([id,[label]])=>'<option value="'+id+'">'+label+'</option>').join('');
   const functions=Object.entries(poses).map(([id,fn])=>id+':'+String(fn)).join(',\n');
   const start=[
-    "'use strict';",bundle,position,pageFiles,motionFiles,carryScript,editor,
+    "'use strict';",bundle,position,endLayout,pageFinish,renderTiles,pageFiles,assemble,motionFiles,carryScript,editor,
     'editor({book:JSON.parse(document.getElementById("project").textContent),',
-    'poses:{'+functions+'},...'+safe({moves,patterns,drivers,art,crossing,extra:book.carry?{code,sample}:null})+'});'
+    'poses:{'+functions+'},...'+safe({moves,patterns:table,drivers,art,crossing,layout,extra:book.carry?{code,sample}:null})+'});'
   ].join('\n').replace(/\r\n?/g,'\n');
-  const hash=createHash('sha256').update(start).digest('base64');
 
-  return `<!doctype html>
-<html lang="en" data-drawn>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  return `${editorHead(start,{image:'blob',drawn:true})}
 <title>Storyboard</title>
 <style>${sheet}</style>
 </head>
@@ -562,10 +565,11 @@ export function storyboard(book){
 <span>${book.kind[0].toUpperCase()+book.kind.slice(1)} · ${book.id}</span>
 </div>
 <p role="status" id="status"></p>
-${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
-<button id="download" title="Save the edited storyboard, notes and code">Download ZIP</button>
+${book.scene?'<a href="scene.html" style="color:var(--active)">Try the '+book.scene+' layout</a>':
+book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll path</a>':''}
+<button id="download" title="Save storyboard and code">Download ZIP</button>
 </header>
-<noscript>Open sequence.txt and the transition files in this folder. Enable JavaScript here for the editor.</noscript>
+<noscript>Read sequence.txt. Enable JavaScript to edit.</noscript>
 <main>
 <article aria-label="Transition">
 <div class="stage">
@@ -613,12 +617,14 @@ ${book.carry?'<a href="carry.html" style="color:var(--active)">Try the scroll pa
 <p id="notice" class="muted"></p>
 <details class="extras">
 <summary>Use the files</summary>
-<p>Edit the sequence. Replace guesses with things you can actually show. Click Download ZIP to keep a copy of your work. Open its index.html to edit again.</p>
-<p>Select a PNG, JPEG or WebP under 12 MiB. For two layers, select both files together. The first is underneath. Use equal proportions. The pictures stay in memory while this page is open.</p>
-<p>${desk?'Keep the task in the same workspace. Use these states to test what happens.':'Place body.html after your opening. Fill the marked areas with real content. Customize body.css and remove unused slots.'}</p>
-<p>Put your own art in transition.html and check the ratio in transition.css. Include transition.js once. ${desk?'Switch data-state between before and after when the edit takes effect.':'Keep the section in normal page flow with enough room to scroll before and after it.'} Keep meaningful text and controls outside the moving layers. Test the still view and reduced motion.</p>
+<p>Use facts you can show. Download ZIP saves your edits. Reopen index.html to continue.</p>
+<p>Try a PNG, JPEG or WebP under 12 MiB. For layers, select both at the same ratio, bottom first. The ZIP omits your images.</p>
+${book.surface?'<a href="surface.html" style="color:var(--active)">Preview the light</a> ':''}
+${book.chapter?'<a href="chapter.html" style="color:var(--active)">Preview the '+book.chapter+' chapter</a>':''}
+<p>${desk?'Test each state in the same workspace.':'Add body.html after the opening. Fill the slots you need, remove the rest and adjust body.css.'}</p>
+<p>${book.calm?'Only animate replies to input. Skip the transition files.':book.still?'Keep the page still. Skip the transition files.':`Use one effect per step. On a linked pair the transition is an alternative. Add art to transition.html. Match its ratio in transition.css. Load transition.js once. ${desk?'Set data-state to before or after as you edit.':'Leave room to scroll on both sides.'} Keep text and controls still. Test without JS and with reduced motion.`}</p>
 <label class="check"><input id="gsap" type="checkbox"> Use GSAP${desk?'':' and ScrollTrigger'} when available</label>
-<p>No library is included. The code can run on its own.</p>
+<p>Works without a library.</p>
 </details>
 </div>
 </article>

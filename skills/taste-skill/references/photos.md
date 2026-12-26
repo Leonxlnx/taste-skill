@@ -50,11 +50,29 @@ language a page.
 
 ## Live search (stand-ins for what the library lacks)
 
+In the full kit, if you already found a specific photo on Wikimedia Commons, use its public JPEG title.
+
+~~~sh
+node "<skill>/scripts/photos.mjs" search --file "File:Example.jpg" --out .
+~~~
+
+Paste the title from the file page. Leave out the URL and search terms. The command checks the file metadata directly. A busy search service is reported separately from a search with no suitable photos. With JSON, check `failed` before interpreting an empty list. A direct lookup allows a photo of a sign as the subject of a study. The same source, rights, resolution and subject checks still apply. Inspect the picture and the source page before using its ID. Credit the photographer and distinguish a proposal from commissioned work.
+
+When a place needs several views, find a **specific public Commons category** for the setting. Check its first batch of up to 50 files in one metadata query.
+
+~~~sh
+node "<skill>/scripts/photos.mjs" search --series "Category:Footbridge at March railway station" --count 4 --out .
+~~~
+
+This keeps one group of at least two eligible JPEGs with matching artist credits and capture dates. Numbered views of one subject can stay together. The limit is 12 by default and `--count` takes 2 to 50. Try a narrower category or a known `--file` if no set qualifies. Only use public titles. The API receives the category name.
+
+Check each original. A matching credit and date can still give you two locations or nearly identical frames. Read the file description for corrections to the title. Choose a view that establishes the place and a closer one that shows something new. Check the light, subjects and credits. Then run `fetch` with the IDs you kept. No pictures download during search.
+
 A living maker (handmade goods, a studio, a workshop) gets today's pieces in use: on a table, in hands, on the wheel, in the kiln room, a shelf of the range. Museum catalogue shots (museum, dynasty, period, accession, century or an old year in the file's title, categories or credit) are left out unless the brief is a museum or antiques; a bleed or stage picture is 1600 px or more on its long side.
 Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece: the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
 
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
-CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
+CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out, one file of a series in ordinary keyword searches) and keeps the
 results in `.taste-skill/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
 library ids. `fetch` reads an entry only as `search` wrote it (an `f` id, a Commons file and its Commons page, no
 `files`): an entry made or changed by hand is skipped with a warning, and `credits` skips a credit whose links are not

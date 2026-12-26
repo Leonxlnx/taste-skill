@@ -17,6 +17,20 @@ Run `node tests/field/sequence.mjs`. To compare older code, run the same file ag
 
 All 40 layouts appeared. The smallest number of distinct phone plans for any task rose from 162 to 238 out of 256. The test changes the layouts and selection together. It measures the plans before an agent fills or edits them. Other seeds and handwritten sequences may repeat. The dashboard path keeps one working surface.
 
+## Check what repeats at reading size
+
+A different grid can still give a reader the same sequence of text and pictures. The latest check counts a main picture and adjacent detail as one view. It counts a heading or a paragraph as text, while choices and actions keep their own roles. A separate count looks for a second list occupying all six columns on desktop. A roster of titles and the totals in the final booking may both be necessary.
+
+Run the same study file with the modules from `edb7d289` and the current checkout. Use `--check` only with the latter. These are counts of plans out of 4,864, before adding content.
+
+| What the reader encounters | Earlier draw | With the new checks |
+| --- | ---: | ---: |
+| Two neighbors in the same phone reading order | 1,690 | 25 |
+| More than one full-width list on desktop | 534 | 0 |
+| Three side-by-side layouts in a row | 0 | 0 |
+
+The least varied task produced 230 different phone layouts in 256 draws, up from 228. All 40 patterns still appeared. Both the project path and the selection rules changed. An edited order or a different task can still repeat.
+
 ## Check the result with material in place
 
 `node tests/story-builder.mjs` fills wide and mirrored grids with a long heading, a caption and an image with intrinsic width and height. It measures both sides of the phone breakpoint. On a real site, check the following by eye too.
@@ -24,3 +38,5 @@ All 40 layouts appeared. The smallest number of distinct phone plans for any tas
 - Read the last line of one section and the first line of the next. Can you tell what each image belongs to?
 - Try a high portrait where the drawing had a short landscape. The action should stay with its label.
 - In a comparison, preserve the common scale or point of reference, even if that means repeating a layout.
+- Compare day and weekend prices for three age groups in a native table. Follow a row with your eyes. Check the first heading against the first entry. Try a much wider table at 320 pixels. The final price must remain reachable without scrolling the whole page sideways.
+- Put a control before its answer on a phone. Keep its label, focus and last selection visible when a longer answer arrives.

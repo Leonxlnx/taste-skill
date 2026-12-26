@@ -1,6 +1,7 @@
 // Public, ornamental light studies. Only the explicit colors, generated
 // shapes and their seeds ever reach light.js. No text, URLs or project code.
 import './help.mjs';
+import { fieldStudy } from './optics.mjs';
 import { optics } from './light-optics.mjs';
 import { landing } from './light-arrival.mjs';
 import { animate } from './light-motion.mjs';
@@ -9,7 +10,7 @@ import { artCSS } from './light-css.mjs';
 import { paintTools } from './paint-engine.mjs';
 import { swatches, paint, forms, reserve, shading, focusPoint } from './gradient-engine.mjs';
 
-const formats = {
+export const formats = {
   instrument:[1672,562,'comb turn bridge'],
   track:[1080,754,'turn bridge comb'],
   window:[1024,1060,'iris stack fan'],
@@ -19,18 +20,22 @@ const formats = {
   spectrum:[1640,1025]
 };
 
+export function colorsOf(light){
+  const colors = typeof light==='string' && light.split(',').map(s=>s.trim().replace(/^#/,'').toLowerCase());
+  if (!colors || colors.length>6 || new Set(colors).size<2 || colors.some(c=>!/^[0-9a-f]{6}$/.test(c)))
+    throw Error('Use --light with 2–6 comma-separated hex colors (RRGGBB), two distinct.');
+  return colors;
+}
+
 export function lighting(options, kind, facts) {
   const { light, from, start, words, title } = options;
   if (!start || (!words && !title) || kind==='dashboard' ||
       ['media','invent','image','single','pool'].some(k=>options[k]!==undefined))
-    throw Error('Use --light with --start --type and --words or --title on public pages. Skip other media.');
+    throw Error('Use --light on public pages with --start --type and --words or --title.');
   const ids = from?.split(',').map(s=>s.trim());
   if (!ids?.length || ids.some(id=>!Object.hasOwn(formats,id)))
     throw Error('Use --light with '+Object.keys(formats).join(', ')+'.');
-  const colors = typeof light==='string' && light.split(',').map(s=>s.trim().replace(/^#/,'').toLowerCase());
-  if (!colors || colors.length>6 || new Set(colors).size<2 || colors.some(c=>!/^[0-9a-f]{6}$/.test(c)))
-    throw Error('Give --light 2–6 six-digit hex colors separated by commas. Use two distinct colors.');
-
+  const colors=colorsOf(light);
   const audio=/\b(sound|audio\w*|music\w*|noise|voice|rhythm\w*|beat[s]?|podcast\w*|drum\w*|musik\w*|klang\w*|stimme\w*|tonspur)\b/iu.test(facts);
   const print=/\b(books?|zine\w*|pages?|paper|editions?|ink[s]?|print\w*|riso\w*|bücher|buch\w*|seite\w*|druck\w*|papier)\b/iu.test(facts);
   const focus=/\b(search\w*|scan\w*|cameras?|lenses|lens|photo\w*|film\w*|zoom|suche|kamera\w*|foto\w*)\b/iu.test(facts);
@@ -81,16 +86,21 @@ async function makeArtwork(o) {
   return canvas.toDataURL('image/webp',.94);
 }
 
-async function illustrate(picks,files,tab,arrange){
-  const setup=[optics,shading,focusPoint,swatches,paint,reserve].map(f=>'globalThis.'+f.name+'='+f).join(';\n');
+export async function canvasArt(tab){
+  const setup=[optics,fieldStudy,shading,focusPoint,swatches,paint,reserve].map(f=>'globalThis.'+f.name+'='+f).join(';\n');
   await tab.call('Runtime.evaluate',{expression:setup});
+  return o=>tab.evaluate(makeArtwork,o);
+}
+
+async function illustrate(picks,files,tab,arrange){
+  const render=await canvasArt(tab);
   const {ink}=paintTools();
   for(const [i,p]of picks.entries()){
     const file=files[i],{id,seed}=p;
     const plans=arrange(p), first=plans[0], colors=first.colors;
     const assets={},moving=[];
     async function record(name,spec){
-      const url=await tab.evaluate(makeArtwork,spec);
+      const url=await render(spec);
       if(!url?.startsWith('data:image/webp;base64,'))throw Error('Check WebP support.');
       assets[name]=url;
       file.assets[name]=Buffer.from(url.slice(url.indexOf(',')+1),'base64');
@@ -124,14 +134,14 @@ async function illustrate(picks,files,tab,arrange){
     file.art=file.fragment.replace(/"(light[-a-z]*\.webp)"/g,(_,name)=>'"'+assets[name]+'"');
     if(moving.length)file.assets['light.js']='('+animate+')('+JSON.stringify(moving)+','+optics+','+swatches+link.script+');\n';
     if(id==='track')Object.assign(p,{
-      opening:'Keep the action by the name. Show the same movement in close-up below.',
-      phone:'Keep the center of the close view.',
-      turn:'Follow with a real example. Keep controls by that example.'
+      opening:'Keep the action by the name. Repeat in close-up.',
+      phone:'Center the close-up.',
+      turn:'Put controls by the example.'
     });
     if(id==='afterimage')Object.assign(p,{
-      opening:'Compare the flat and lit versions. Keep one action beside the words.',
-      phone:'Stack the studies below the action.',
-      turn:'Show the real change on a single example.'
+      opening:'Compare flat and lit. Put the action by the title.',
+      phone:'Stack below the action.',
+      turn:'Show one real change.'
     });
     p.light=first.shape?{shape:first.shape}:{shape:first.kind,finish:moving.at(-1).finish};
     delete p.gradient;

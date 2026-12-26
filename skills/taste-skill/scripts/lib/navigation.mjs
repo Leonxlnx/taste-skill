@@ -6,7 +6,7 @@ export function routes(nav,preview=false) {
   const items=[...nav.children], links=items.slice();
   const home=items[0]?.matches('[data-ts-home],a[rel~=home],a[data-ts-keep]')?links.shift():null;
   // A priority link can stay outside the disclosure if there is space.
-  const keep=links.length>2 && links.at(-1).matches('a[data-ts-keep]')?links.at(-1):null;
+  const keep=links.length>2 && links.at(-1).matches('[data-ts-keep]')?links.at(-1):null;
   const doc=nav.ownerDocument, win=doc.defaultView;
   if(items.length<2)return;
   const trigger=doc.createElement('button'), panel=doc.createElement('div');
@@ -136,8 +136,9 @@ nav[data-ts-menu] :where(a) {
   text-decoration: none;
   text-underline-offset: .21em;
 }
-nav[data-ts-menu] :where(a:is(:hover, :focus-visible, [aria-current=page])) {
+nav[data-ts-menu] :where([data-ts-keep],a:is(:hover, :focus-visible, [aria-current=page])) {
   text-decoration: underline;
+  text-underline-offset: .21em;
 }
 @media (pointer:coarse) {
   nav[data-ts-menu] > :is(a,span), nav > .ts-routes:not([popover]) > :is(a,span) {
@@ -155,6 +156,9 @@ nav[data-ts-menu] :where(a:is(:hover, :focus-visible, [aria-current=page])) {
   line-height: 1.06;
 }
 @media (width > 760px) {
+  .ts-courtyard > nav[data-ts-menu] > :is([rel~=home],[data-ts-home]) {
+    flex-basis: 100%; justify-content: center; text-align: center;
+  }
   :where(.ts-portrait, .ts-horizon, .ts-spectrum) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
     margin-inline-end: auto;
   }

@@ -54,12 +54,41 @@ try {
     assert.match(result.stderr, /local HTML file/);
   }
   const plan = ['--task', file];
+  const missing = await test(['index.html','--deny-copy'],2);
+  assert.match(missing.stderr,/with --task/);
+  const live = await test(['http://127.0.0.1:5532','--deny-copy',...plan],2);
+  assert.match(live.stderr,/local HTML file/);
   const tooMany = await test(['index.html', ...plan, ...plan, ...plan, ...plan], 2);
   assert.match(tooMany.stderr, /at most three/);
   const later = await test(['index.html', ...plan, '--task', 'bad.txt'], 2);
   assert.match(later.stderr, /JSON file/);
   console.log('ok - bounded tasks and checkpoints, offline files only, validate the full batch before launch');
   if (!process.argv.includes('--no-browser')) {
+    // Never call a native clipboard in this test, even if the setup is missing.
+    // The branch under test must be present in a fresh document after reopen.
+    fs.writeFileSync(path.join(root,'copy.html'), [
+      '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>Pick a day</title><style>body{font:18px Arial}button{padding:10px;font:inherit}</style>',
+      '<h1>Visit</h1><button id="copy">Copy date</button><button id="other">Next day</button>',
+      '<p id="date">April 25</p><p id="help" hidden>Select the date to copy it</p>',
+      '<script>',
+      'const q = s => document.querySelector(s);',
+      'if (!Object.hasOwn(navigator,"clipboard") || !Object.hasOwn(document,"execCommand")) throw Error("No rehearsal");',
+      'q("#copy").onclick = async () => {',
+      '  try { await navigator.clipboard.writeText(q("#date").textContent) }',
+      '  catch (e) { if (e.name==="NotAllowedError" && !document.execCommand("Copy")) q("#help").hidden=false }',
+      '};',
+      'q("#other").onclick = () => { q("#date").textContent="April 26"; q("#help").hidden=true };',
+      '</script>'
+    ].join('\n'));
+    write([['tap','#copy'],['see','#help','Select the date'],['tap','#other'],
+      ['see','body:has(#help[hidden]) #date','April 26'],['reopen'],['tap','#copy'],['see','#help']]);
+    const denied = await test(['copy.html','--deny-copy','--at','390','--json',...plan],0);
+    const copyReport = JSON.parse(denied.stdout);
+    assert.equal(copyReport.clipboard,'simulated denial');
+    assert.equal(copyReport.views[0].task.completed,7);
+    console.log('ok - rehearse blocked clipboard after a change and in a new tab');
+    write(valid);
     const page = '<!doctype html><html lang="en"><title>Materials</title>' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<style>body{margin:0;padding:20px;font:18px Arial}button,input{padding:10px}#cut{height:2px;overflow:hidden}' +
@@ -136,6 +165,179 @@ try {
       fs.writeFileSync(fixture, JSON.stringify(steps));
       return ['--task', fixture];
     };
+    // The old lead keeps its box during the exit animation. Only its crop
+    // snaps. At phone size the source happens to fit the box exactly.
+    fs.writeFileSync(path.join(root, 'private-subject.svg'),
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><circle cx="150" cy="155" r="95"/></svg>');
+    fs.writeFileSync(path.join(root, 'crop.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>
+        img{display:block;width:300px;height:200px;object-fit:cover;object-position:50% 40%}
+        img[data-current],img.hold{object-position:50% 55%}
+        @media(max-width:600px){img{height:300px}}
+      </style>
+      <button id="swap">Next photo</button><button id="hold">Keep crop</button><button id="pan">Pan</button>
+      <img src="private-subject.svg" alt="" data-current>
+      <script>
+        document.addEventListener('click', e => {
+          const img = document.querySelector('img');
+          img.className = e.target.id;
+          if (e.target.id === 'pan') img.style.transition = 'object-position 250ms';
+          img.getBoundingClientRect();
+          img.removeAttribute('data-current');
+          if (e.target.id !== 'pan') img.setAttribute('aria-hidden', 'true');
+          img.animate([{opacity:1},{opacity:0}], 360).onfinish = () => img.remove();
+        });
+      </script>`);
+    const crop = await test(['crop.html', '--quick', '--json',
+      ...another('lost', [['key','Tab'],['key','Enter'],['see','#swap']]),
+      ...another('held', [['tap','#hold'],['see','#hold']]),
+      ...another('panned', [['tap','#pan'],['see','#pan']])
+    ], 0);
+    for (const v of JSON.parse(crop.stdout).views) {
+      const hints = v.findings.filter(f => f.code === 'crop-jump');
+      assert.equal(hints.length, v.width === 1440 ? 1 : 0);
+      if (hints.length) {
+        assert.equal(hints[0].level, 'review');
+        assert.equal(hints[0].where, 'task 1 step 2');
+        assert.match(hints[0].what, /15px/);
+      }
+    }
+    assert(!crop.stdout.includes('private-subject'));
+    console.log('ok - outgoing picture snap, stable exit crop, intentional pan and uncropped phone view');
+    // At rest every size fits. A price switch appears only after choosing
+    // a seat. The second flow in the same run wraps that switch instead.
+    fs.writeFileSync(path.join(root, 'seats.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}output{width:13rem}output:not([hidden]){display:block}
+        output.wrap{max-width:100%}button{padding:10px}</style>
+      <button id="fixed">Select</button><button id="wrap">Select and wrap</button>
+      <output hidden>Regular or reduced</output>
+      <script>
+        document.addEventListener('click',e=>{
+          const label=document.querySelector('output');
+          label.className=e.target.id;
+          label.hidden=false;
+        });
+      </script>`);
+    const seats = await test(['seats.html','--at','320','--json',
+      ...another('fixed', [['tap','#fixed'],['see','output','reduced']]),
+      ...another('wrap', [['tap','#wrap'],['see','output','reduced']])
+    ],0);
+    const final = JSON.parse(seats.stdout).views[0];
+    assert.deepEqual(final.tasks.map(t => [t.completed,t.reflow.map(c=>c.extra)]), [[2,[0,0,96]],[2,[0,0,0]]]);
+    const resize = final.findings.filter(f => f.code==='reflow');
+    assert.equal(resize.length,1);
+    assert.match(resize[0].where,/^task 1 step 2 /);
+    assert.match(resize[0].what,/task-1-reflow-32\.jpg/);
+    assert(fs.statSync(path.join(root,'.taste-skill','look','task-1-reflow-32.jpg')).size>500);
+    assert(!seats.stdout.includes('Regular or reduced'));
+    console.log('ok - larger text on the final task state, isolated from other flows and their captures');
+    // A sticky selection only appears after a tap. At 2x, the focused
+    // slot is behind its lower bar. A normal summary and a menu are fine.
+    fs.writeFileSync(path.join(root, 'times.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}main{padding-top:26rem;padding-bottom:1020px}
+        aside{position:sticky;bottom:0;height:14rem;background:#fff}
+        aside.flow{position:static}button{padding:10px}
+        @media(min-width:15em){aside.hold{height:6rem}}</style>
+      <main><button id="hold">Reserve</button><button id="flow">Show</button><button id="menu">Menu</button><button id="early">Pay</button></main>
+      <aside hidden><button>private-booking-details</button></aside>
+      <script>
+        document.addEventListener('click',e=>{
+          const panel=document.querySelector('aside');
+          panel.className=e.target.id;
+          if(e.target.id==='menu')panel.setAttribute('role','navigation');
+          panel.hidden=false;
+        });
+      </script>`);
+    const times = await test(['times.html','--at','320','--json',
+      ...another('hold', [['tap','#hold'],['see','#hold']]),
+      ...another('flow', [['tap','#flow'],['see','#flow']]),
+      ...another('menu', [['tap','#menu'],['see','#menu']])
+    ],0);
+    const results = JSON.parse(times.stdout).views[0];
+    assert.deepEqual(results.tasks.map(t=>t.reflow.map(c=>!!c.dock)), [[false,false,true],[false,false,false],[false,false,false]]);
+    const [bar] = results.findings.filter(f=>f.code==='covered-action');
+    assert.equal(bar.level,'review');
+    assert.equal(bar.where,'task 1 step 2');
+    assert.match(bar.what,/bottom bar takes 448 of 720px.*focused control.*task-1-dock-32\.jpg/);
+    const cover = results.tasks[0].reflow[2].dock;
+    assert.deepEqual(cover,{edge:'bottom',depth:448,screen:720,focus:true,image:'task-1-dock-32.jpg'});
+    assert(fs.statSync(path.join(root,'.taste-skill','look',cover.image)).size>500);
+    assert(!times.stdout.includes('private-booking-details'));
+    // With no compact layout at 20px, report that first obstruction once.
+    const early = await test(['times.html','--at','320','--json',
+      ...another('early', [['tap','#early'],['see','#early']])
+    ],0);
+    const middle = JSON.parse(early.stdout).views[0];
+    assert.deepEqual(middle.task.reflow.map(c=>!!c.dock), [false,true,false]);
+    assert.deepEqual(middle.task.reflow[1].dock,{edge:'bottom',depth:280,screen:720,focus:true,image:'task-1-dock-20.jpg'});
+    assert.equal(middle.findings.filter(f=>f.code==='covered-action').length,1);
+    console.log('ok - sticky summary covers an action only after selection with larger text');
+    // The total bar can be short and never enlarge the page while
+    // both a label in it and the active control below it are cut off.
+    fs.writeFileSync(path.join(root, 'short.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}main{padding-top:18rem;min-height:1100px}button{padding:10px}
+       aside{position:fixed;inset:auto 0 0;height:6rem;background:white}
+       aside a{display:block;width:max-content;margin-left:6rem;font:1rem Arial;white-space:nowrap}
+       .scroll{overflow-x:auto;height:2rem}.closed{transform:translateX(100%)}</style>
+      <main><button id="open">Select</button><button id="scroll">List</button><button id="closed">Other</button></main>
+      <aside hidden><a href="#open">Review private seats</a></aside>
+      <script>
+        document.addEventListener('click',e=>{
+          const panel=document.querySelector('aside');
+          panel.className=e.target.id;
+          panel.hidden=false;
+        });
+      </script>`);
+    const brief = await test(['short.html','--at','320','--json',
+      ...another('short-open', [['tap','#open'],['see','#open']]),
+      ...another('short-scroll', [['tap','#scroll'],['see','#scroll']]),
+      ...another('short-closed', [['tap','#closed'],['see','#closed']])
+    ],0);
+    const detail = JSON.parse(brief.stdout).views[0];
+    const check = detail.tasks.map(t=>t.reflow.map(c=>[c.extra,c.dock?.depth,c.clipped?.where]));
+    const fine = [0,undefined,undefined];
+    assert.deepEqual(check,[[fine,fine,[0,192,'fixed control']],[fine,fine,fine],[fine,fine,fine]]);
+    assert.equal(detail.tasks[0].reflow[2].dock.focus,true);
+    assert(!brief.stdout.includes('Review private seats'));
+    console.log('ok - fixed control and keyboard obstruction at 2x, including a bar below one third of the screen');
+    // Shop dialogs can fill the phone or sit away from its edges. A
+    // summary can cover a selected option while the page itself still fits.
+    fs.writeFileSync(path.join(root, 'basket.html'), `<!doctype html>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>body{margin:0}button{padding:9px}
+        dialog{width:280px;height:560px;border:0;padding:0}
+        header{position:sticky;top:0;height:4rem;background:white;z-index:2}
+        #size{position:absolute;left:40px;top:92px;height:34px;width:175px}
+        article{height:1050px}.deep #size{top:220px}
+      </style>
+      <button id="buy">Add</button><button id="keep">Leave focus</button><button id="deep">See details</button>
+      <dialog><header><button autofocus>Close</button></header><article>
+      <button id="size">Private format</button></article></dialog>
+      <script>
+        document.addEventListener('click',e=>{
+          const dlg=document.querySelector('dialog');
+          dlg.className=e.target.id;
+          dlg.showModal();
+          if(e.target.id!=='keep')document.querySelector('#size').focus();
+        });
+      </script>`);
+    const basket=await test(['basket.html','--at','320','--json',
+      ...another('basket-buy',[['tap','#buy'],['see','#size:focus']]),
+      ...another('basket-keep',[['tap','#keep'],['see','header button:focus']]),
+      ...another('basket-room',[['tap','#deep'],['see','#size:focus']])
+    ],0);
+    const baskets=JSON.parse(basket.stdout).views[0].tasks;
+    assert.deepEqual(baskets.map(t=>t.reflow.map(c=>!!c.dock)),[[false,false,true],[false,false,false],[false,false,false]]);
+    const onTop=baskets[0].reflow[2].dock;
+    assert.equal(onTop.edge,'top');
+    assert.equal(onTop.depth,128);
+    assert.equal(onTop.focus,true);
+    assert(!basket.stdout.includes('Private format'));
+    console.log('ok - a dialog only reports an action under its own sticky bar when that action has focus');
     const layered = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<div style="position:relative;width:240px;height:80px">' +
       '<button id="picture" style="position:absolute;inset:0"></button>' +
@@ -224,7 +426,14 @@ try {
       ['task 1 step 2 p:nth-of-type(1) > a:nth-of-type(1)']);
     assert(tinted.findings.some(f => f.code === 'overflow' && f.where.startsWith('task 2 step 2 ')));
     assert.doesNotMatch(themeResult.stdout, /secretExample|Unpublished author/);
-    console.log('ok - changed states catch new contrast and overflow issues at the first visible checkpoint');
+    // A choice above the fold can also recolor copy in a distant section.
+    // Keep the regular quick check scoped to the current viewport.
+    const allColors = await test(['tint.html','--at','320','--full',...color,'--json'], 0);
+    const allIssues = JSON.parse(allColors.stdout).views[0].findings;
+    assert.deepEqual(allIssues.filter(f => f.code === 'contrast').map(f => f.where),
+      ['step 2 p:nth-of-type(1) > a:nth-of-type(1)', 'step 2 footer:nth-of-type(1) > p:nth-of-type(1)']);
+    assert.doesNotMatch(allColors.stdout, /secretExample|Unpublished author|Offscreen/);
+    console.log('ok - checkpoints catch changed colors, including lower sections with --full, and new overflow');
 
     const later = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<button id="first">Start</button><div style="height:130vh"></div>' +

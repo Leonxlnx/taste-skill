@@ -60,6 +60,10 @@ function selection(){
     const calm=buttonFit(kind,'Quiet medical practice',labels.bag)(row);
     assert(calm.every(v=>['solid','quiet','key','cuff'].includes(v)));
   }
+  const loose=frame('horizon',undefined,undefined,'door');
+  assert.match(loose.fragment,/\.ts-main-door /);
+  assert.match(loose.css,/\.ts-main-door\)/);
+  assert(!buttonCSS('key',{root:'.ts-task > .actions > .ts-button',dense:true}).includes('.ts-main-'));
   const opts={from:'horizon',media:'photo',type:true,count:5,action:'Zimmer ansehen'};
   let variety=0, matched=0;
   for(let seed=0;seed<100;seed++){
@@ -227,6 +231,7 @@ async function inspect(tab){
   });
   assert.deepEqual(edge,[]);
   await surroundings(tab);
+  await moved(tab);
   console.log('ok -',buttonNames.length,'stable labels and targets through hover, press, return, reduced motion and system colors');
 }
 // A stand-alone export may be pasted into a page with broad link states.
@@ -270,6 +275,49 @@ async function surroundings(tab) {
     assert.deepEqual(await read(true),[true,...expected],key+' focus');
   }
   console.log('ok -',items.length,'standalone links and buttons retain their colors over document state rules');
+}
+async function moved(tab){
+  const c=tab.call, evaluate=tab.evaluate;
+  const {frameTree}=await c('Page.getFrameTree');
+  const sections=buttonNames.map(key=>{
+    const css=buttonCSS(key,{root:'.ts-'+key+' > .action > .ts-button'});
+    const tag=needsSpan(key)?'<span>Open</span>':'Open';
+    return '<style>'+css+'</style><section class="ts-'+key+'"><div class="action"><a href="#x" class="ts-button">'+tag+'</a></div>'+
+      '<aside><a href="#x" class="ts-main-'+key+'">'+tag+'</a></aside></section>';
+  });
+  const html='<!doctype html><meta charset="utf-8"><style>body{--paper:white;--mark:#173e53}a:any-link{color:hotpink}section{display:grid;grid-template-columns:repeat(2,1fr)}</style>'+sections.join('')+
+    '<aside><a id="other" class="ts-button" href="#x">Cancel</a></aside>';
+  await c('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+  const data=await evaluate(()=>{
+    const read=n=>['','::before','::after'].map(p=>{
+      const s=getComputedStyle(n,p||null);
+      return [s.color,s.backgroundColor,s.display,s.clipPath,s.borderRadius,s.border,s.padding,s.position,s.boxShadow,s.content,s.transform];
+    });
+    return {unrelated:getComputedStyle(document.getElementById('other')).color,
+      rows:[...document.querySelectorAll('section')].map(e=>[...e.querySelectorAll('a')].map(read))};
+  });
+  assert.equal(data.unrelated,'rgb(255, 105, 180)');
+  assert.equal(data.rows.length,buttonNames.length);
+  for(const [i,[original,free]] of data.rows.entries()){
+    assert.notEqual(free[0][0],data.unrelated);
+    assert.deepEqual(free,original,buttonNames[i]);
+  }
+  // A positioned link belongs to the project. Its pseudo-elements should
+  // still use that link as their containing block, even with no starter grid.
+  const relocated=await evaluate(()=>{
+    const style=document.createElement('style');
+    style.textContent='.turn.live{display:inline-flex;position:absolute;bottom:15px;right:11px}aside{position:relative;min-height:84px}';
+    document.head.append(style);
+    return [...document.querySelectorAll('section aside a')].map(b=>{
+      b.classList.add('turn','live');
+      const s=getComputedStyle(b),edge=b.parentElement.getBoundingClientRect(),r=b.getBoundingClientRect();
+      return [s.display,s.position,Math.round(edge.right-r.right),Math.round(edge.bottom-r.bottom),s.color];
+    });
+  });
+  assert.equal(relocated.length,buttonNames.length);
+  for(const [i,state] of relocated.entries())
+    assert.deepEqual(state,['flex','absolute',11,15,data.rows[i][0][0][0]],buttonNames[i]);
+  console.log('ok -',data.rows.length,'main actions keep their colors and accept placement outside the starter grid');
 }
 selection();
 if(!process.argv.includes('--no-browser'))await pictureLab(inspect);

@@ -1,0 +1,81 @@
+:where(details[data-disclosure-ui]) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:where(details[data-disclosure-ui]) > summary {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  align-content: center;
+  padding-inline-end: 1.8em;
+  cursor: pointer;
+  list-style: none;
+}
+:where(details[data-disclosure-ui]) > summary::-webkit-details-marker { display: none }
+:where(details[data-disclosure-ui]) > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+[data-disclosure-sign] {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: .9em;
+  height: .9em;
+  pointer-events: none;
+}
+[data-disclosure-sign] > span {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+[data-disclosure-sign] > [data-bar="stem"] { width: 2px; height: 80% }
+[data-disclosure-sign] > [data-bar="margin"] {
+  position: absolute;
+  top: 120%;
+  width: 2px;
+  height: .45em;
+}
+[data-disclosure-sign="css"] > [data-bar="margin"] { display: none }
+[data-disclosure-sign="css"] > [data-bar="crossbar"] { transform: scaleX(.8) }
+details[open] > summary > [data-disclosure-sign="css"] > [data-bar="stem"] { transform: scaleY(0) }
+details[open] > summary > [data-disclosure-sign="css"] > [data-bar="crossbar"] { transform: scaleX(1) }
+
+@media (forced-colors: active) {
+  [data-disclosure-sign] > span { forced-color-adjust: none; background: CanvasText }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-disclosure-sign="css"] > span { transition: transform 165ms cubic-bezier(.2,.72,.24,1) }
+
+  /* Let the UA keep owning content-visibility, including find-in-page reveals. */
+  @supports selector(::details-content) and (transition-behavior: allow-discrete) {
+    @supports (interpolate-size: allow-keywords) {
+      details[data-disclosure-ui]::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        block-size: 0;
+        transition: block-size 240ms cubic-bezier(.2,.72,.24,1), content-visibility 240ms allow-discrete;
+      }
+      details[data-disclosure-ui][open]::details-content { block-size: auto }
+    }
+    @supports not (interpolate-size: allow-keywords) {
+      details[data-disclosure-ui="single"]::details-content {
+        display: grid;
+        grid-template-rows: minmax(0, 0fr);
+        grid-template-columns: minmax(0, 1fr);
+        overflow: clip;
+        transition: grid-template-rows 240ms cubic-bezier(.2,.72,.24,1), content-visibility 240ms allow-discrete;
+      }
+      details[data-disclosure-ui="single"][open]::details-content { grid-template-rows: minmax(0, 1fr) }
+    }
+    details[data-disclosure-ui]:has(> :not(summary):focus-within)::details-content {
+      overflow: visible;
+      transition: none;
+    }
+  }
+}

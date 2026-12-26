@@ -78,6 +78,10 @@ export function buttonKit(surfaces=inkPress,actions=actionPress){
     if(typeof name!=='string'||!Object.hasOwn(treatments,name))throw Error('Unknown button style.');
     if(typeof root!=='string'||!/^\.ts-button(?:-[a-z][a-z0-9-]{0,30})?$/.test(root)&&!/^\.ts-[a-z-]+ > \.actions? > \.ts-button$/.test(root))throw Error('Check the button selector.');
     if([surface,letter].some(s=>s!==undefined&&(typeof s!=='string'||!/^#[a-f0-9]{6}$/i.test(s))))throw Error('Use six-digit hex.');
+    // Keep the action usable verbatim after the site leaves the starter grid.
+    // The starter has three classes. Do not lend that weight to a portable
+    // button and prevent its owner from positioning the button with normal CSS.
+    if(!dense&&root.includes(' > '))root=':is(:where('+root+'),.ts-main-'+name+')';
     const t=treatments[name];
     const scale=dense?'1rem':'clamp(1rem, 1.2vw, 1.25rem)';
     const surfaceColor=surface||'var(--button-color, var(--mark, var(--ink, #18191c)))';
@@ -116,7 +120,7 @@ export function buttonKit(surfaces=inkPress,actions=actionPress){
         side&&'--ts-shift: clamp(-.8em, 24px - 1.42em, 0px); padding-'+side+': calc('+(t.icon||t.end)+' + var(--ts-shift));'
       ].filter(Boolean).join(' ')),
       // Standalone links can otherwise inherit the site's link color on their own fill.
-      ...(root.includes(' > ')?[]:[media('screen and (forced-colors: none)',[
+      ...(dense&&root.includes(' > ')?[]:[media('screen and (forced-colors: none)',[
         rule(root+':is(:any-link,:hover,:focus,:active)',colors)
       ])]),
       rule(root+before,pseudo+t.face),

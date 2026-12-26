@@ -1,11 +1,8 @@
-// Choose a headline for the actual space and subject. Body text and controls
-// keep the reading face. The same font never has to play every role.
 import './help.mjs';
-import { weightBand } from './style-type.mjs';
+import { latin, typeVoice, weightBand } from './style-type.mjs';
 
 const designs = {
-  // Gaps in thousandths of an em. Check the contours, counters, spaces and
-  // accents in tests/field/lettering.mjs. Use true width masters only.
+  // Tracking in thousandths. Widths require real variation axes.
   condensed: ['Anybody', [490,610,720], [-10,-5,0], 1.04, [75,78,79]],
   stacked: ['Anybody', [480,595,730], [-18,-15,-12], 1.04],
   wide: ['Anybody', [390,515,700], [-40,-40,-30], 1.04, [129,123,116]],
@@ -35,12 +32,13 @@ export function withDisplay(type, role) {
   return { ...type, display, note };
 }
 
-// Test the Latin subset, then Tenor's smaller set below. Never save the title.
-function latin(text) {
-  return !/[^\u0020-\u007e\u00a0-\u00a3\u00a5-\u00ac\u00ae-\u00ffŒœı–—‘’‚“”„•…‹›€™−\n]/u.test(text.normalize('NFC'));
+export function headingKey(role,font,weight) {
+  return (role || font)+'/'+(designs[role]?.[1].length===1 ? 0 : weight || 2);
 }
 
-export function lettering(kind, facts, { type, media, display, title }) {
+export function lettering(kind, facts, options) {
+  const { type, media, display, title }=options;
+  const voice=typeVoice(kind,facts,options);
   const skip = !type || media === 'type' || kind === 'dashboard';
   if (display !== undefined && (skip || !['same',...displays].includes(display)))
     throw Error('Use --display same, '+displays.join(', ')+' with --type on public pages without supplied type.');
@@ -56,6 +54,7 @@ export function lettering(kind, facts, { type, media, display, title }) {
   const urgent = /\b(?:race|racing|sport\w*|football|soccer|basketball|baseball|rugby|tennis|hockey|fu(?:ß|ss)ball\w*|cycle|cycling|bikes?|running|marathon|skate\w*|streetwear|sneakers?|shoes?|footwear|festival\w*|posters?|concerts?|gig|band|album|tour dates|theatre|theater|konzert\w*|lauf|plakat\w*|radrennen|fahrrad\w*|schuhe?)\b/u.test(subject);
   const friendly = /\b(?:toys?|playful|bakery|bread|coffee|cooking|kitchen|recipes?|children|kids|games?|illustrat\w*|friendly|cartoon\w*|pastry|cafe|lernen|schule|kaffee|brot|spiel\w*|kinder\w*|kochen|rezepte?)\b/u.test(subject);
   const formal = /\b(?:formal|lawyer\w*|legal|medical|insurance|hospital|clinic|clinical|accounting|praxis|klinik|kanzlei)\b/u.test(subject);
+  const precise = /\b(?:precise|precision|technical|engineering|architect\w*|plans?|präzise\w*|technisch\w*|architekt\w*|grundriss\w*)\b/u.test(subject);
   const quiet = /\b(?:quiet|calm|restrained|ruhig\w*|schlicht\w*)\b/u.test(subject);
   const place = (kind==='place' && /\b(?:rooms?|zimmer)\b/u.test(subject)) || /\b(?:guest\s?house\w*|lodg(?:e|ing)s?|hotels?|inn|chalets?|cabins?|retreats?|gardens?|guest rooms?|g[äa]ste(?:haus|zimmer)|hütte\w*|unterkunft|garten|ferien(?:haus|wohnung|zimmer))\b/u.test(subject);
   const detail = /\b(?:perfume|weddings?|jewell?ery|ceramics?|florist\w*|flowers?|textiles?|interiors?|furniture|wines?|fine art|schmuck|keramik|möbel\w*|blumen\w*|hochzeit\w*)\b/u.test(subject);
@@ -68,29 +67,36 @@ export function lettering(kind, facts, { type, media, display, title }) {
   const dense = media === 'ui' || media === 'data';
 
   return ({ family, shape, id }) => {
-    // A vertical word, a working screen or a long sentence needs room
-    // for the original reading rhythm. A serif requires an explicit brief.
-    if (id === 'threshold' || long || formal || dense) return [];
+    if (id === 'threshold' || long || formal || (dense && !voice)) return [];
     const small = !length || length <= 34;
+    const broad = ['cover','cap','caption','center','type','spread'].includes(shape);
+    if (voice) {
+      const pool=[null];
+      if (voice==='technical' || voice==='sharp') pool.push('condensed');
+      if (voice==='open') pool.push('rounded');
+      if (voice==='printed' && small && !fractions) pool.push('contrast');
+      if (voice==='quiet' || voice==='printed' || (voice==='technical' && longest<11)) pool.push('geometric');
+      if (short && broad && (voice==='sharp' || voice==='open')) pool.push('wide');
+      if (short && broad && voice==='sharp' && !dense) pool.push('poster');
+      return pool;
+    }
     const portrait = family === 'photographic' || family === 'space';
     const refined = small && !urgent && !fractions && (place || detail || (studio && portrait));
     const geometric = studio && !urgent;
     if (quiet && !refined && !geometric) return [];
     const playful = friendly || family === 'character';
     const print = family === 'print' || family === 'type';
-    const broad = ['cover','cap','caption','center','type','spread'].includes(shape);
     const narrow = ['bracket','axis','side','column','inset','offset'].includes(shape);
-    const pool = [null,null];
+    const pool = [null];
     if (refined) pool.push('contrast');
     if (geometric) pool.push('geometric');
-    if (quiet) return pool.slice(1);
+    if (quiet) return pool;
     if (urgent || print || (narrow && !refined) || longest >= 10) pool.push('condensed');
     if (short && broad && !(place && refined)) pool.push('wide');
     if (pair && kind!=='software' && (['broadside','playbill','manifest'].includes(id) ||
         ((urgent || studio) && ['cutout','register','stencil'].includes(id)))) pool.push('stacked');
     if (urgent || id === 'broadside' || id === 'playbill') pool.push('poster');
-    if (playful || ['objects','index','signal'].includes(family)) pool.push('rounded');
-    if (playful || urgent || refined || geometric) pool.shift();
+    if (friendly || !precise && (playful || ['objects','index','signal'].includes(family))) pool.push('rounded');
     return pool.some(Boolean) ? pool : [];
   };
 }

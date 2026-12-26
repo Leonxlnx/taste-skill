@@ -318,6 +318,7 @@
 // not named index.html, so two pages in one folder keep their own), or to a temp folder for a URL: never into the current
 // directory.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { callPage } from './lib/page-call.mjs';
 import { existsSync, statSync, readdirSync, unlinkSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
@@ -4875,21 +4876,8 @@ class Tab {
     if (r.exceptionDetails) throw new Error('page: ' + String(r.exceptionDetails.exception?.description || r.exceptionDetails.text).slice(0, 500));
     return r.result?.value;
   }
-  async call(fn, ...args) {
-    const { result: { objectId } } = await this.send('Runtime.evaluate', { expression: 'globalThis' });
-    try {
-      const r = await this.send('Runtime.callFunctionOn', {
-        objectId,
-        functionDeclaration: fn.toString(),
-        arguments: args.map(value => ({ value })),
-        awaitPromise: true,
-        returnByValue: true,
-      });
-      if (r.exceptionDetails) throw new Error('page: ' + r.exceptionDetails.text);
-      return r.result.value;
-    } finally {
-      await this.send('Runtime.releaseObject', { objectId }).catch(() => {});
-    }
+  call(fn, ...args) {
+    return callPage(this.send.bind(this), fn, ...args);
   }
   async shot(q = 85) { const { data } = await this.send('Page.captureScreenshot', { format: 'jpeg', quality: q }, 45000); return data; }
   async close() { try { await this.cdp.send('Target.closeTarget', { targetId: this.targetId }, undefined, 5000); } catch {} }

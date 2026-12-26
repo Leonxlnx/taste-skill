@@ -1,5 +1,7 @@
 // Optional proof with real text. The fit itself only needs HTML and CSS.
 // node tests/words.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
+import { exposedLabels } from './lib/preview-surfaces.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -49,16 +51,25 @@ async function plain(){
   const sample=frame('steps');
   const tricky=checkWords({title:literal+'\nSecond line',brand:'A & B $& <svg>',lang:'de-AT',context:'Nice <svg>&#60;'});
   const fragment=openingWords(sample.fragment,tricky);
-  assert.doesNotMatch(fragment,/<(?:b>|svg|script)/);
+  assert.doesNotMatch(fragment,/<(?:b\b|svg|script)/i);
   assert.ok(fragment.includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
   assert.ok(fragment.includes('lang="de-AT"'));
   assert.ok(fragment.includes(' <span class="line">Second line</span>'));
   assert.match(fragment,/<span data-ts-home>A &amp; B \$&amp; &lt;svg&gt;<\/span>/);
   assert.match(fragment,/&lt;svg&gt;&amp;#60;/);
+  const link=checkWords({title:'Open water',action:'Fish & <svg> $&'});
+  for(const id of ['salon','proofs','diptych','dispatch','catalogue','edition','pinboard','calendar','mosaic','field']){
+    const source=frame(id).fragment;
+    const out=openingWords(source,link);
+    assert.match(out,/<span data-ts-keep>Fish &amp; &lt;svg&gt; \$&amp;<\/span><\/nav>/);
+    assert.doesNotMatch(out,/<(?:a |svg|button|script)/i);
+    assert(!openingWords(source,{title:'Sea'}).includes('<span data-ts-keep>'));
+  }
+  assert(!openingWords(sample.fragment,link).includes('<span data-ts-keep>'));
   const proof=proofBoard({...sample,words:tricky},'OFL <body>');
   assert.equal(proof.match(/<\/script>/gi).length,1);
   assert.ok(!proof.includes(literal));
-  const js=proof.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const js=inlineProgram(proof);
   assert.ok(proof.includes("'sha256-"+createHash('sha256').update(js).digest('base64')+"'"));
   assert.match(proof,/default-src 'none'/);
   assert.match(proof,/OFL &lt;body&gt;/);
@@ -164,6 +175,8 @@ async function editor(tab,read) {
     return document.getElementById('report').textContent;
   });
   assert.equal(ready,true);
+  assert.deepEqual(await tab.evaluate(exposedLabels,['header h1','aside label','label:has(#actual)','#wideNote','figcaption','#report']),[]);
+  assert(await tab.evaluate(()=>!document.querySelector('label input[type=range]')));
   const out=await tab.evaluate(async text=>{
     const get=id=>document.getElementById(id);
     const heading=id=>get(id).contentDocument.querySelector('h1');
@@ -222,7 +235,7 @@ async function editor(tab,read) {
   assert.equal(out.unsafe,false);
   assert.equal(out.restored,words.title);
   assert.match(out.files[0],/&lt;\/script&gt;/);
-  assert.doesNotMatch(out.files[0],/<script|<b>/);
+  assert.doesNotMatch(out.files[0],/<script|<b\b/i);
   assert.match(out.files[1],/\.ts-portrait/);
 }
 
@@ -267,9 +280,63 @@ async function changedAction(){
     assert.deepEqual(output.series.map(row=>row.map(([,on])=>on)),symbol.map(v=>[v,v]));
     assert.deepEqual(output.files.map(css=>css.includes('rotateY')),symbol);
     assert(output.files[0]===original&&output.files[4]===original);
-    assert(output.files[3].includes('.ts-button:focus-visible'));
+    // Check both actual keyboard targets after a change. The portable
+    // selector can group names without repeating every :focus-visible.
+    await setPage(tab,'<!doctype html><meta charset="utf-8"><style>'+output.files[3]+'</style>'+
+      '<section class="ts-portrait"><div class="action"><button class="ts-button">Anreise planen</button></div></section>'+
+      '<a class="ts-main-solid" href="#plan">Anreise planen</a>');
+    for (const selector of ['.ts-button','.ts-main-solid']) {
+      await tab.call('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await tab.call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      const focus=await tab.evaluate(()=>{
+        const el=document.activeElement,css=getComputedStyle(el);
+        return [el.className,el.matches(':focus-visible'),css.outlineStyle,parseFloat(css.outlineWidth)>=2];
+      });
+      assert.deepEqual(focus,[selector.slice(1),true,'solid',true]);
+    }
   });
   console.log('ok - changed command retires a door in both previews and the exported CSS, undo restores it');
+}
+
+async function priorityLink(tab,read){
+  await setPage(tab,read('proof.html'));
+  const result=await tab.evaluate(async()=>{
+    const el=id=>document.getElementById(id);
+    const ready=async()=>{
+      for(let i=0;i<120;i++){
+        if(!el('css').disabled)return;
+        await new Promise(resolve=>setTimeout(resolve,35));
+      }
+      throw Error(el('report').textContent);
+    };
+    await ready();
+    const label=el('action');
+    const visible=!!label.offsetWidth;
+    const preview=()=>['wide','phone'].map(id=>{
+      const menu=el(id).contentDocument.querySelector('.menu');
+      return [...menu.querySelectorAll('span')].filter(s=>s.textContent===label.value)
+        .map(s=>[s.hasAttribute('data-ts-keep'),s.offsetWidth>0]);
+    });
+    const first=preview();
+    el('menu').value='Info\nSave';
+    label.value='Save';
+    label.dispatchEvent(new Event('input'));
+    await ready();
+    const changed=preview();
+    let output;
+    URL.createObjectURL=blob=>{output=blob;return 'blob:null/test'};
+    HTMLAnchorElement.prototype.click=()=>{};
+    el('html').click();
+    label.value='';
+    label.dispatchEvent(new Event('input'));
+    await ready();
+    return {visible,first,changed,html:await output.text(),cleared:!el('phone').contentDocument.querySelector('[data-ts-keep]')};
+  });
+  assert(result.visible);
+  assert.deepEqual(result.first,[[[true,true]],[[true,true]]]);
+  assert.deepEqual(result.changed,result.first);
+  assert.match(result.html,/<span data-ts-keep>Save<\/span><\/nav>/);
+  assert(result.cleared);
 }
 
 async function browser() {
@@ -283,18 +350,20 @@ async function browser() {
       assert.doesNotMatch(start.cue,/ Check .+ at \d+(?:, \d+)*px\./);
       assert.doesNotMatch(read('opening.html'),/<script|<style/);
       assert.match(read('opening.html'),/lang="de"/);
-      await measure(tab,read,[...widths,...more]);
+      await measure(tab,read,[...widths,...more,[768,1024],[1024,1366]]);
     }
     const pick=picks.find(p=>p.id==='portrait');
     await editor(tab,f=>fs.readFileSync(join(root,pick.start.folder,f),'utf8'));
   });
-  // A single vertical word can fit at portrait height, then split between
-  // letters when the user turns the phone without crossing the breakpoint.
+  // Each exported editor has its own script hash and file-download mocks.
+  const gallery=picks.find(p=>p.id==='salon');
+  await pictureLab(tab=>priorityLink(tab,f=>fs.readFileSync(join(root,gallery.start.folder,f),'utf8')));
+  // Keep the place name readable when the phone turns sideways.
   const short={title:'Palmenhaus',context:'Offen bis 18 Uhr.',menu:['Park','Anfahrt'],action:'Eintritt'};
   fs.writeFileSync(join(root,'labels.json'),JSON.stringify({...short,lang:'de'}));
-  const vertical=JSON.parse(await run([...args,'--from','threshold','--words','labels.json','--json'])).picks[0];
-  const read=f=>fs.readFileSync(join(root,vertical.start.folder,f),'utf8');
-  assert.doesNotMatch(read('opening.css'),/horizontal-tb/);
+  const entrance=JSON.parse(await run([...args,'--from','threshold','--words','labels.json','--json'])).picks[0];
+  const read=f=>fs.readFileSync(join(root,entrance.start.folder,f),'utf8');
+  assert.doesNotMatch(read('opening.css'),/writing-mode:\s*(?:vertical|sideways)|rotate\(\.5turn/);
   await pictureLab(tab=>measure(tab,read,[[320,700],[680,320],[900,460],[901,380],[1180,340],[1680,550]],short));
   // Three different reasons for allocating another row. Check the
   // exported page with real controls, including widths the fitter never saw.
@@ -348,7 +417,7 @@ async function browser() {
   assert.match(fragment,/>Page views by source<\/h1>/);
   for(const name of ['menu.js','menu.css'])assert(!fs.existsSync(join(root,ledger.start.folder,name)));
   assert.ok(fs.existsSync(join(root,ledger.start.folder,'table.js')));
-  console.log('ok - 14 page checks at 29 widths, six vertical type checks, editor, downloads, dashboard');
+  console.log('ok - 14 page checks at 29 widths, six orientation checks, editor, downloads, dashboard');
 }
 try{
   await plain();

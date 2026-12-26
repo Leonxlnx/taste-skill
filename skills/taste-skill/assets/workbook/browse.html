@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; font-src data:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Taste Library</title>
+  <link rel="icon" href="data:,">
+  <style>/* local styles */</style>
+</head>
+<body>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M1 1h14v9H1zM17 1h14v19H17zM1 12h14v19H1zM17 22h14v9H17z"/></svg> Taste Library</h1>
+    <nav aria-label="Collections">
+      <button value="layouts" aria-pressed="true">Layouts</button>
+      <button value="motion" aria-pressed="false">Motion</button>
+      <button value="type" aria-pressed="false">Type</button>
+    </nav>
+    <small id="range"></small>
+  </header>
+  <main>
+    <aside aria-label="Browse examples">
+      <form role="search">
+        <input id="query" type="search" aria-label="Search this collection" placeholder="Search examples">
+        <select id="group" aria-label="Filter by group"></select>
+      </form>
+      <div id="matches" aria-live="polite"></div>
+      <div id="list"></div>
+    </aside>
+    <article id="detail" aria-label="Current example">
+      <div class="tools">
+        <button id="all" type="button">All results</button>
+        <span id="position"></span>
+        <button id="back" type="button" aria-label="Previous example"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button>
+        <button id="next" type="button" aria-label="Next example"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div>
+      <h2 tabindex="-1"></h2>
+      <div id="view"></div>
+      <p id="comment"></p>
+      <div id="notes"></div>
+      <div id="export"></div>
+    </article>
+    <p id="empty" hidden>No matches in this collection. Try another word or group.</p>
+  </main>
+  <script type="application/json" id="datasets"><!-- local data --></script>
+  <script type="module">/* local modules */</script>
+</body>
+</html>

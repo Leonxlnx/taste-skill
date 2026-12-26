@@ -74,7 +74,7 @@ ${selector} > .line { ${face(b)} margin-block-start: ${round(gap-lead)}em; text-
   const room={manifest:[82,35],broadside:[52,22],playbill:[64,27],register:[53,23],cutout:[30,18],stencil:[26,19]}[id];
   if(room){
     const available=`(100vw - 2 * var(--space) - .8rem) / ${round(a.ink+a.left+a.right)}`;
-    const scale=(w,h)=>`${selector} { font-size: clamp(1.25rem, min(${round(w/target)}vw, ${h}svh, ${available}), 27rem); }`;
+    const scale=(w,h)=>`${selector} { font-size: clamp(1.25rem, min(${round(w/target)}vw, ${h}svh, var(--ts-cap,100svh), ${available}), 27rem); }`;
     const large=scale(...room);
     const small=scale(78,id==='manifest'?26:19);
     const fitted=attempt(css+large+'\n@media (max-width: 760px) { '+small+' }\n');

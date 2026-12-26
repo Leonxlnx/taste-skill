@@ -1,29 +1,31 @@
 #!/usr/bin/env node
 /*
-  Plan a page or a task, with one optional transition. Node 22+, offline.
+  Node 22+. Also via style.mjs --story.
     node <skill>/scripts/story.mjs portfolio horizon --task built --seed 17
     node <skill>/scripts/story.mjs dashboard inline --task triage
-  Supply the kind, style ID and optional task ID from style.mjs --json.
-  Or add --story to a style.mjs draw to use the chosen task and seed.
-
-  --notes file.txt  Replace the suggested sections with 1–18 local UTF-8 lines.
-    Start with the opening. Use one short name | visible evidence per line.
-    Keep the output private. These editing notes appear in the board and sequence.txt.
+  --notes file.txt 1–18 UTF-8 lines, name | evidence, opening first.
+    Keep index.html and sequence.txt private.
+  --surface canopy|window|beam|pool|ridge|crossing|shore|off   See surface.html.
+  --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|dial|field|passage|planes|register|frieze|cutaway|off
+  --scene pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple
+    2–12 stills for cut, 3–12 for wall.
+  --carry  See carry.html. Fill carry-template.html.
   --move reframe|slide|reveal|dock|stack|hinge|draw|orbit
-  --carry  Add a scroll path between two site sections. Automatic for a few
-    styles, e.g. sentence. See carry.html and use carry-template.html.
-  --focus 63,22  Horizontal,vertical percentages from the top left of your art.
-  --gsap  Reuse GSAP and ScrollTrigger if loaded by the host. Native fallback.
-  --seed 0–4294967295 repeats the combinations. --json for a short record.
+  --focus 63,22  x,y % from top left.
+  --gsap  Reuse GSAP and ScrollTrigger.
+  --seed 0–4294967295 repeats. --json for paths.
 
-  Open the new .taste-skill/story/<id>/index.html locally. Edit and download
-  a fresh ZIP. Images selected in the editor are previews only.
-  Fill body.html and body.css after your opening. A dashboard has state notes
-  instead. Add your art to transition.html. Set --shift-ratio for its proportions.
-  Load transition.css and transition.js once. Keep the equivalent content outside.
-  To unmount, send a taste:detach event to the data-taste-shift element.
+  Edit .taste-skill/story/<id>/index.html. ZIP omits photos.
+  Fill body.html and body.css or use dashboard notes.
+  Set art and --shift-ratio in transition.html. Link CSS and JS once.
+  Keep text outside. Send taste:detach to data-taste-shift before removal.
 */
 import './lib/help.mjs';
+import { colorCSS } from './lib/paint-css.mjs';
+import { pageAction } from './lib/page-action.mjs';
+import { expressive, series } from './lib/series.mjs';
+import { replay } from './lib/progression.mjs';
+import { stageFiles } from './lib/stage.mjs';
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -32,13 +34,25 @@ import { fileURLToPath } from 'node:url';
 import { writeNew } from './lib/files.mjs';
 import { index } from './lib/style-catalogue.mjs';
 import { reserve } from './lib/style-folders.mjs';
-import { directions } from './direct.mjs';
+import { directions, intent } from './direct.mjs';
+import { artBrief } from './lib/art-brief.mjs';
+import { develop } from './lib/evidence.mjs';
+import { releaseStudies } from './lib/rollout.mjs';
 import { route } from './lib/story-routes.mjs';
-import { composition, patterns, pageFiles } from './lib/story-sequence.mjs';
+import { assemble } from './lib/assembly.mjs';
+import { composition, patterns } from './lib/story-sequence.mjs';
 import { moves, drivers, motionFiles } from './lib/story-shift.mjs';
 import { carryScript, code } from './lib/carry.mjs';
 import { sample } from './lib/carry-sample.mjs';
+import { selectEnding, endLayout } from './lib/end-layout.mjs';
+import { sceneStep, sceneFiles } from './lib/scene.mjs';
+import { pairChapters, chapterFiles } from './lib/chapter.mjs';
+import { lightPlan, surfaceFiles } from './lib/surface.mjs';
 import { storyboard } from './lib/story-board.mjs';
+import { setPrint } from './lib/set-print.mjs';
+import { featureGrid } from './lib/bento-grid.mjs';
+import { ground } from './lib/grounds.mjs';
+import { detailFiles } from './lib/photo-link.mjs';
 
 export function notes(file) {
   const stat=lstatSync(file);
@@ -57,7 +71,7 @@ export function notes(file) {
 
 export function plan(kind,id,options={}) {
   const row=index.get(id);
-  if(!row||!row.kinds.includes(kind)) throw Error('Choose a compatible kind and style ID from style.mjs.');
+  if(!row||!row.kinds.includes(kind)) throw Error('Check kind and ID in style.mjs.');
   const ids=directions[kind].map(d=>d.id);
   if(kind==='place')ids.push('scale');
   const fit=ids.filter(key=>!row.tasks||row.tasks.includes(key));
@@ -76,39 +90,99 @@ export function plan(kind,id,options={}) {
       (parts[i]&&parts[i].part!=='finish'?parts[i].part:filler);
     return {part,label,proof};
   }):parts;
-  const steps=composition(draft,id,seed);
+  // Topic matching drops exclusions. Keep a request for a still page
+  // before that pass, without mistaking "no motion blur" for a ban.
+  const calm=options.pace==='calm';
+  const still=calm||options.pace==='still'||kind!=='dashboard'&&!options.move&&!options.carry&&
+    [options.chapter,options.autoScene?null:options.scene,options.surface].every(v=>!v||v==='off'||v==='auto')&&
+    /\b(?:(?:no|without|avoid|do not use|skip) (?:any )?(?:motion|animations?|transitions?)|(?:keine?|ohne) (?:bewegung|animation(?:en)?|übergänge))(?:[ .,]*$|[.,!;\n]| (?:at all|please|on (?:this|the) (?:page|site)|bitte)\b)/i.test(options.summary);
+  if(still)options={...options,scene:'off',chapter:'off',carry:false,artSet:true,surface:'off'};
+  const summary=intent(options.summary??'');
+  const path=!own&&develop(kind,summary,seed,options.drawn,draft,options.views,task,
+    !still&&expressive(options)?p=>replay(p,seed):undefined);
+  // Keep the drawn action in the preview, sequence and CLI. Only library
+  // text belongs in the editor. A still page keeps the neutral summary.
+  if(path?.key==='release'&&options.scene!=='off'&&releaseStudies.includes(options.study))path.turn=options.study;
+  const steps=composition(path?.steps??draft,id,seed);
   const target=kind==='dashboard'?Math.min(steps.length-1,2):
     Math.max(0,steps.findIndex(s=>['edge','work','detail','pair'].includes(s.part)));
-  const carry=options.carry??(!options.move&&kind!=='dashboard'&&
+  const scene=options.scene!==undefined&&sceneStep(kind,steps,{...options,id,task,seed,summary});
+  const carry=options.carry??(!scene&&!options.move&&kind!=='dashboard'&&
     ['cinema','feature','model-table','shelf-life','sentence','stage'].includes(id));
   if(typeof carry!=='boolean'||carry&&kind==='dashboard')throw Error('Use --carry on a site with two sections.');
-  return {kind,id,task,seed,move,focus,gsap,steps,turn:row.turn,target,carry};
+  const book={kind,id,task,seed,move,focus,gsap,steps,...(own&&{custom:true}),turn:path?.turn??row.turn,target,carry,...scene};
+  if(still)book.still=true;
+  if(calm)book.calm=true;
+  Object.assign(book,pairChapters(book,{...options,summary,multiple:row.multiple}),lightPlan(book,{...options,summary}));
+  if((book.ink||steps[book.target]?.linked)&&options.carry===undefined)book.carry=false;
+  Object.assign(book,artBrief(book,path?.key,options));
+  const ending=selectEnding(book,{...options,summary});
+  if(ending)book.ending=ending;
+  featureGrid(book,summary,options.summary,options.drawn);
+  return book;
 }
 
 export function buildStory(kind,id,options={}) {
   const book=plan(kind,id,options);
-  const body=pageFiles(book,patterns),shift=motionFiles(book,drivers);
+  book.series=series(book,options);
+  if(!book.custom&&kind!=='dashboard')book.action=pageAction(options.actionId,options.specimen)?.pageAction;
+  // A suggested print or UI identity already has two contrast-checked
+  // pairs. Reuse those even when no photo supplied a measured palette.
+  book.ground=options.tone&&!options.palette&&kind!=='dashboard' ? {
+    hint:'If unbranded, put .ts-tone around the page. Keep --mark for the same action throughout.',
+    css:colorCSS(options.tone,'.ts-tone')
+  } : ground(options,kind);
+  const shift=motionFiles(book,drivers);
+  const pool=book.sceneViews??options.views??options.pool;
+  const detail=!book.still&&detailFiles(kind,options);
+  const layout={...stageFiles(book.series),...detail,...setPrint(book),...(book.scene&&sceneFiles(book.scene,pool,undefined,book.seed)),
+    ...(book.chapter&&chapterFiles(book.chapter,kind,book.seed)),...(book.surface&&surfaceFiles(book.surface,book.seed))};
+  // A full installation can use an alternate set of compatible grids.
+  // Limit it to this book so the editor and export agree across replays.
+  const table=options.pages?.(book,patterns,options)??patterns;
+  const body=assemble(book,table,layout);
+  Object.assign(layout,body.updated);
   const data={
+    ...layout,
     'sequence.txt':body.text,
     ...(kind!=='dashboard'&&{'body.html':body.html,'body.css':body.css}),
     'transition.html':shift.html,'transition.css':shift.css,'transition.js':shift.js,
     ...(book.carry&&{...sample,'carry.js':carryScript(book.gsap,code)}),
-    'index.html':storyboard(book)
+    'index.html':storyboard(book,layout,table)
   };
+  // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
+  if(book.scene&&options.stills)
+    data['scene.html']=sceneFiles(book.scene,pool,options.stills,book.seed)['scene.html'];
+  if(book.chapter||book.series?.show)options.bindings?.(data,book);
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
+    ...(book.turn!==index.get(id).turn&&{through:book.turn}),
     folder:path.replaceAll('\\','/'),task:book.task,seed:book.seed,move:book.move,steps:book.steps.length,
-    cue:(kind==='dashboard'?'Check the task states.':'Adapt body.html and body.css.')+
-      (book.carry?' Move the subject into the next example. Use carry-template.html, carry.css and carry.js.':
-      ' '+moves[book.move][2]+' See transition.html.')
+    ...(book.motif&&{motif:book.motif}),
+    ...(book.series&&{edition:book.series.name}),
+    ...(book.ground&&{ground:book.ground.hint}),
+    ...(book.ending&&{ending:book.ending}),
+    ...(book.scene&&{scene:book.scene}),
+    ...(book.chapter&&{chapter:book.chapter}),...(book.surface&&{surface:book.surface}),
+    cue:kind==='dashboard'?'Test the states.':
+      (book.ending&&!layout['print.js']?'Plan the footer with the opening. '+endLayout(book.ending)[3]+' ':'')+
+      (book.series?.show?'Start in sequence.txt and stage.html. ':'')+
+      'Adapt body.html and body.css once. '+(body.preview.length?'Reading order. Keep visible headings where needed.\n'+body.preview.join('\n')+'\n':'')+(book.steps.some(s=>s.tiles)?'Bento inside. Fit with bento.mjs. ':'')+(book.chapter?book.thread+' ':'')+
+      (book.inset?book.inset+' ':book.closing?book.closing+' ':'')+
+      (book.calm?'Only animate replies to input.':book.still?'Keep the page still.':book.scene?'Preview '+book.scene+(options.stills?' in private scene.html.':' in scene.html.')+
+      (book.target?'':' Add scene-template.html at the opening.'):
+      book.carry?'Use carry-template.html, carry.css and carry.js.':
+      book.ink||book.steps[book.target]?.linked?'See chapter.html.':moves[book.move][2]+' See transition.html.')+
+      (layout['print.js']?' Try your own lineup in print.html.':'')+
+      (detail?' For linked photos see via.js.':'')
   };
 }
 
 if(import.meta.main??(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url)))){
   try{
     const flags=['json','gsap','carry'];
-    const strings=['notes','focus','seed','task','move'];
+    const strings=['notes','focus','seed','task','move','scene','chapter','surface'];
     const {positionals,values}=parseArgs({
       allowPositionals:true,options:Object.fromEntries([...flags,...strings].map(k=>[k,{type:flags.includes(k)?'boolean':'string'}]))
     });

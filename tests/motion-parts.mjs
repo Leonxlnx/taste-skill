@@ -124,6 +124,36 @@ try {
           file + ' image',
         );
         assert.equal(await evaluate('location.href'), target);
+        if (file === 'index.html') {
+          const state = await evaluate(`(() => {
+            const book = document.querySelector('taste-spread');
+            return {
+              parts: new Set([...document.querySelectorAll('[data-part]')].map(e => e.dataset.part)).size,
+              links: [...document.querySelectorAll('.mast .wordmark, .bottom a')].map(a => a.offsetHeight),
+              books: book.querySelectorAll('img').length,
+              active: book.hasAttribute('data-turn'),
+              staticSpread: !!book.querySelector('[data-pages] img'),
+              nav: [...document.querySelectorAll('header nav')].filter(n => n.getBoundingClientRect().height > 0).length,
+            };
+          })()`);
+          assert.equal(state.links.length, 5, 'home and footer links');
+          assert(state.links.every(h => h >= 44), 'link heights at '+width+' in '+mode+': '+state.links);
+          assert.equal(state.parts, 16, 'all interactions are present');
+          assert.equal(state.books, 2, 'one cover, one spread');
+          assert.equal(state.active, mode === 'normal', 'a moving cover only with room and motion enabled');
+          assert.equal(state.staticSpread, mode !== 'normal', 'plain image fallback');
+          if (mode === 'static') assert.equal(state.nav, 1, 'one visible no-script navigation');
+          if (mode === 'normal') {
+            await evaluate('document.querySelector("[data-book-intro] a").click()');
+            const turned = `document.querySelector('.ts-lid').style.transform === 'rotateY(-180deg)' &&
+              Math.abs(document.querySelector('[data-pages]').getBoundingClientRect().top) < 1.5`;
+            for (let i=0; i<70 && !await evaluate(turned); i++) await sleep(50);
+            assert(await evaluate(turned), 'the native link opens the printed spread at '+width);
+            await evaluate('window.scrollTo({top:0,behavior:"instant"})');
+            await sleep(120);
+            assert.equal(await evaluate('document.querySelector(".ts-lid").style.transform'), 'rotateY(0deg)');
+          }
+        }
         if (mode === 'static')
           assert(
             await evaluate(
@@ -198,6 +228,36 @@ try {
     await evaluate('document.querySelector("[aria-selected=true]").textContent'),
     'Drivetrain',
   );
+  for (const id of ['logo-row', 'feature-tabs']) {
+    await open(id);
+    await evaluate('document.querySelector(".pause").focus()');
+    await key('Enter', 'Enter', 13);
+    assert(await evaluate('document.querySelector(".part-frame").dataset.running==="false"'), id + ' pauses');
+    await key('Enter', 'Enter', 13);
+    assert(await evaluate('document.querySelector(".part-frame").dataset.running==="true"'),
+      id + ' resumes while its own play button keeps focus');
+  }
+  await open('lightbox');
+  const crops = await evaluate(`(async () => {
+    const link = document.querySelector('.plate-detail a'), thumb = link.querySelector('img');
+    await thumb.decode();
+    thumb.style.cssText = 'object-fit: cover; width: 140px; height: 140px; object-position: 70% 50%';
+    link.focus();
+    link.click();
+    const large = document.querySelector('dialog img'), flight = large.getAnimations()[0];
+    flight.pause();
+    flight.currentTime = 0;
+    const css = getComputedStyle(large), transform = new DOMMatrixReadOnly(css.transform);
+    const start = [transform.a, transform.d, css.clipPath];
+    flight.currentTime = 70;
+    document.querySelector('dialog button').click();
+    return start;
+  })()`);
+  assert.equal(crops[0], crops[1], 'A square detail expands without stretching');
+  assert.match(crops[2], /^inset\(/, 'Only the cropped part starts visible');
+  await sleep(450);
+  assert(await evaluate('!document.querySelector("dialog").open && document.activeElement===document.querySelector(".plate-detail a")'),
+    'Early close reverses the opening and returns focus');
   await open('accordion');
   await evaluate('document.querySelector(".fold button").focus()');
   await key('Enter', 'Enter', 13);
@@ -210,6 +270,26 @@ try {
   await evaluate('document.querySelector("input").focus()');
   await key('ArrowRight', 'ArrowRight', 39);
   assert.equal(await evaluate('document.querySelector("input").value'), '51');
+  assert.equal(await evaluate('document.querySelector("input").getAttribute("aria-valuetext")'), '51% monochrome');
+  const box = await evaluate(`(() => {
+    const stage = document.querySelector('.tonal-stack');
+    stage.scrollIntoView({ block: 'center' });
+    const {x,y,width,height} = stage.getBoundingClientRect();
+    return { x, y, width, height, images: stage.querySelectorAll('img').length };
+  })()`);
+  assert.equal(box.images, 1, 'a tonal proof uses one photograph');
+  const pointer = (type, x, y) => send('Input.dispatchMouseEvent', {
+    type, x: box.x + box.width * x, y: box.y + box.height * y,
+    button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1,
+  });
+  await pointer('mousePressed', .25, .6);
+  await pointer('mouseMoved', .25, .25);
+  await pointer('mouseReleased', .25, .25);
+  assert.equal(await evaluate('document.querySelector("input").value'), '51', 'vertical movement keeps the proof');
+  await pointer('mousePressed', .25, .6);
+  await pointer('mouseMoved', .72, .6);
+  await pointer('mouseReleased', .72, .6);
+  assert.equal(await evaluate('document.querySelector("input").value'), '72', 'horizontal movement compares the proof');
   await open('price-toggle');
   await evaluate('document.querySelector("input").focus()');
   await key(' ', 'Space', 32);
@@ -218,6 +298,15 @@ try {
       'document.querySelector("input").checked && !document.querySelector(".rates p:last-child").inert',
     ),
   );
+  await open('nav-highlight');
+  // Simulate engines that dispatch a click without moving focus first.
+  assert(await evaluate(`(() => {
+    const trigger = document.querySelector('.desk-nav > button');
+    trigger.click();
+    return trigger === document.activeElement && !document.querySelector('.desk-panel').inert;
+  })()`));
+  await key('Escape', 'Escape', 27);
+  assert(await evaluate('document.querySelector(".desk-panel").inert'), 'Escape closes a pointer-opened tool menu');
   await open('menu-sheet');
   await evaluate('document.querySelector("button").focus()');
   await key('Enter', 'Enter', 13);
@@ -235,6 +324,15 @@ try {
       '!document.querySelector("dialog").open && document.activeElement===document.querySelector("button")',
     ),
   );
+  // A phone sheet hidden by desktop CSS must not leave the page inert.
+  await evaluate(`(() => {
+    const trigger = document.querySelector('[data-part=menu-sheet] button');
+    trigger.click();
+    trigger.parentElement.style.display = 'none';
+  })()`);
+  await sleep(250);
+  assert(await evaluate('!document.querySelector("dialog").open && document.querySelector("[data-part=menu-sheet] button").getAttribute("aria-expanded")==="false"'),
+    'Losing the trigger releases the modal');
   await open('demo-loop');
   assert(await evaluate('document.querySelector(".proof").dataset.running==="true"'));
   await evaluate('document.body.style.paddingBottom="220vh";scrollTo(0,document.body.scrollHeight)');

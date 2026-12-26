@@ -1,0 +1,219 @@
+// Fit first, then draw. Select one representative per silhouette before
+// randomizing, so a common family gains no extra votes from its catalog size.
+import {catalog} from './catalog.mjs'
+import {intent} from './intent.mjs'
+import {openings} from './opening.mjs'
+import {fitBlock} from './cut.mjs'
+import {question} from './match.mjs'
+import {hash,repeated} from './record.mjs'
+import {part,silhouette,slots} from './grid.mjs'
+
+const jitter=(seed,id)=>(hash(seed+'/'+id)+.5)/4294967296
+const fresh=(list,predicate)=>{
+  const keep=list.filter(predicate)
+  return keep.length?keep:list
+}
+function distinct(list,key){
+  const found=new Set()
+  return list.filter(x=>{
+    const v=key(x)
+    if(found.has(v))return false
+    found.add(v)
+    return true
+  })
+}
+function draw(list,seed,key,score){
+  if(!list.length)throw Error('No matching workbook material.')
+  return list.map(item=>{
+    const ticket=jitter(seed,key(item))
+    return {item,score:score(item)-Math.log(-Math.log(ticket))}
+  }).sort((a,b)=>b.score-a.score).map(t=>t.item)
+}
+
+// A body section can use the same structure as a different chapter.
+// It cannot borrow its content or move an unrelated prop into the story.
+function choices(brief,spec,index,seed,recent,chosen,exact){
+  const {kind}=brief,{role,source,goal}=spec
+  const head=!index
+  const match=question((head?brief.offer+' ':'')+goal)
+  const {layouts}=catalog()
+  let pool=layouts[role].map(row=>{
+    const result=fitBlock(row,spec,brief)
+    if(!result)return
+    const relevance=match(row)
+    const subject=row.fit.includes(kind)
+    const material=row.media.includes(source)
+    // An operation or claim from a different domain can never be an instruction.
+    return {...result,rank:(subject?1.8:0)+(material?1.7:0)+Math.min(relevance*.7,3.8)-
+      .38*result.removed-(result.order.length>5?.7:0)}
+  }).filter(Boolean)
+  if(!pool.length){
+    // No suitable supplied evidence. Give the agent a truthful single
+    // working area rather than guessing another material or adding imagery.
+    const area=({people:'l',gallery:'l',help:'l',workspace:'d',pricing:'t'})[role]||'i'
+    pool=[{id:'flow-'+area,layoutId:'flow-'+area,wide:area,phone:area,order:area,role,
+      family:'column',form:area==='i'?'type':'surface',paired:false,shape:silhouette({wide:area}),
+      seats:{[area]:slots[area]},removed:0,rank:0,basic:true}]
+  }
+  const cover=head&&role==='hero'
+  if(cover)pool=openings(pool,spec,brief)
+  if(exact){
+    const same=pool.find(c=>c.id===exact.id&&(!exact.reading||exact.reading===c.reading))
+    if(!same)throw Error('The saved selection no longer fits. Start a new workbook.')
+    return [same]
+  }
+  // Opposite edges still make one split. The allowance belongs to the
+  // whole page, and recent *visual forms* count even if seeds change.
+  const allowPair=!chosen.some(r=>r.paired)&&!repeated(recent,'pair',7,1)&&
+    (head?jitter(seed,'pair')<.07:chosen.length>1&&jitter(seed,'opposite')<.14)
+  if(!allowPair)pool=fresh(pool,t=>!t.paired)
+  pool=fresh(pool,t=>!chosen.some(old=>old.layoutId===t.layoutId))
+  if(head) {
+    // Prevent a repeating introductory band even when underlying area
+    // names, number of product states, control counts and crops differ.
+    const limited=cover&&spec.views<=1
+    if(!limited)pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
+    if(cover){
+      pool=fresh(pool,t=>t.reading!=='top'||!repeated(recent,'read/top',3))
+      for(const depth of [1,2,3])
+        pool=fresh(pool,t=>!repeated(recent,'read/'+t.reading,depth))
+      if(limited)pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
+    }else pool=fresh(pool,t=>!repeated(recent,t.form,1,1))
+    pool=fresh(pool,t=>!repeated(recent,t.layoutId,6,2))
+  }else{
+    pool=fresh(pool,t=>!chosen.slice(-4).some(o=>o.shape===t.shape))
+    pool=fresh(pool,t=>t.form!==chosen.at(-1)?.form)
+    pool=fresh(pool,t=>!repeated(recent,t.layoutId,3))
+  }
+  if(cover){
+    const ranked=draw(pool,seed+'-role',x=>x.layoutId+'/'+x.reading,x=>x.rank*.8)
+    // Only one vote per way of seeing the work. If a family has six
+    // times more drawings, it should still only get one chance in five.
+    const options=distinct(ranked,x=>x.reading).slice(0,5)
+    return draw(options,seed+'-opening',x=>x.reading,x=>x.rank*.14)
+  }
+  const byUse=draw(pool,seed+'-content',x=>x.id,x=>x.rank*.95)
+  const profiles=distinct(byUse,x=>x.shape)
+  const byShape=draw(profiles,seed+'-shape',x=>x.shape,x=>x.rank*.52)
+  const reps=distinct(byShape,x=>x.form)
+  const finalists=distinct([...reps,...byShape],x=>x.shape).slice(0,5)
+  return draw(finalists,seed+'-final',x=>x.shape,x=>x.rank*.32)
+}
+
+function chooseSheet(brief,recent,first,seed,exact) {
+  if(brief.brand)return null
+  const {type}=catalog()
+  const all=Object.values(type).flat()
+  if(exact){
+    const sheet=all.find(s=>s.id===exact)
+    if(!sheet)throw Error('This edition has no matching type study.')
+    return sheet
+  }
+  const narrow=part(first,first.order.includes('i')?'i':'h')<.65
+  const match=question([brief.offer,brief.reader,brief.proof].join(' '))
+  let pool=fresh(all,s=>s.fit.includes(brief.kind))
+  if(brief.voice)pool=fresh(pool,s=>s.voice===brief.voice)
+  else if(['software','dashboard'].includes(brief.kind))pool=fresh(pool,s=>s.voice!=='printed')
+  if(narrow||brief.title.length>36) pool=fresh(pool,s=>s.title[2]<=103 && s.title[1]<800)
+  pool=fresh(pool,s=>!repeated(recent,s.id,10,4))
+  pool=fresh(pool,s=>!repeated(recent,s.title[0],3,3))
+  const options=distinct(draw(pool,seed+'-type',s=>s.id,s=>match(s)*.7),s=>s.title[0]).slice(0,5)
+  return draw(options,seed+'-font',s=>s.id,s=>match(s)*.38)[0]
+}
+
+function effectRequest(brief,spec,slot,index,used) {
+  const {role,source,goal}=spec
+  const has=key=>slot.order.includes(key)
+  const field=['photo','work','film'].includes(source)
+  const layers=slot.order.match(/[mnoq]/g)?.length??0
+  if(role==='help')return ['disclose']
+  if(role==='pricing')return has('t')?['data','compare']:['response','compare']
+  if(role==='action'||has('f'))return ['response']
+  if(role==='gallery'&&field)return ['gallery']
+  if(role==='workspace')return source==='data'?['data','state']:['state','group']
+  if(role==='end')return has('a')||has('f')?['response']:['marks']
+  if(has('t'))return ['data']
+  if(/compar|before and after|unterschied|vergleich/i.test(goal))return ['compare']
+  if(field&&layers>1)return ['gallery','group']
+  if(has('l')&&!has('d'))return ['group']
+  if(source==='data')return ['data','state']
+  if(source==='ui')return ['state','compare']
+  if(field&&layers)return ['scene','gallery']
+  if(!index&&!used.has('marks'))return ['marks']
+  return ['type']
+}
+
+function choreography(brief,entries,recent,seed,record){
+  const {motion}=catalog()
+  const used=new Set(), packets=new Set()
+  const levels={still:0,calm:2,normal:5,showcase:14}
+  const limit=levels[brief.motion]
+  const count=entries.length
+  const rich=brief.motion==='showcase'
+  const all=Object.values(motion).flat()
+  const allowed=entries.map((_,i)=>intent(brief,i))
+  for(let i=0;i<count;i++){
+    entries[i].effects=[]
+    if(!record)continue
+    for(const id of record[i]?.effects??[]){
+      const value=all.find(m=>m.id===id)
+      if(!value||!allowed[i](id)||!limit||used.has(id)||used.size>=limit)
+        throw Error('A saved motion no longer fits the task. Draw again.')
+      used.add(id)
+      entries[i].effects.push(value)
+    }
+  }
+  if(record||!limit)return
+  function add(i,groups,explicit=false) {
+    if(used.size>=limit||entries[i].effects.length>=2)return
+    let ask=question(brief.parts[i].goal+' '+(i===0?brief.offer:''))
+    let bag=groups.flatMap(g=>motion[g].map(e=>({group:g,e}))).filter(x=>!used.has(x.e.id)&&allowed[i](x.e.id))
+    if(!rich)bag=bag.filter(x=>['toggle','act','hover','swap'].includes(x.e.event))
+    if(brief.motion==='calm')bag=bag.filter(x=>['toggle','act'].includes(x.e.event))
+    if(groups.includes('marks'))bag=bag.filter(x=>x.e.event==='hover')
+    if(groups.includes('disclose'))bag=bag.filter(x=>x.e.event==='toggle')
+    if(!bag.length)return
+    if(!explicit)bag=fresh(bag,x=>!repeated(recent,x.e.id,3))
+    const {group,e}=draw(bag,seed+'-track-'+i+'-'+used.size,x=>x.e.id,x=>{
+      const fit=ask(x.e)
+      const purposeful=x.e.id==='show-faq-minus'&&brief.parts[i].role==='help'
+      return fit+Number(!packets.has(x.group))*.75+Number(purposeful)*8
+    })[0]
+    entries[i].effects.push(e)
+    used.add(e.id)
+    packets.add(group)
+  }
+  const order=entries.map((_,i)=>i)
+  const priority=['help','action','workspace']
+  // First reserve input and state feedback. A campaign may then extend
+  // the same subject across whole scenes, with one quiet reading interval.
+  if(brief.motion!=='calm'&&brief.kind!=='dashboard')add(0,['marks'])
+  for(const i of order.filter(i=>priority.includes(entries[i].role)))add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets),true)
+  for(const i of order.filter(i=>!priority.includes(entries[i].role)))add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets))
+  if(rich&&brief.kind!=='dashboard') {
+    for(const i of order.slice(1))if(i%2&&entries[i].role!=='help'&&entries[i].role!=='action')add(i,['scene'])
+  }
+}
+
+// A replay ticket contains only catalog IDs and the draw seed. No client
+// facts. A seed alone never waives recency or evidence requirements.
+export function plan(brief,{seed,recent=[],replay}={}) {
+  if(replay) {
+    if(replay.v!==1||!Array.isArray(replay.rows)||replay.rows.length!==brief.parts.length||
+      !replay.rows.every(r=>r&&typeof r.id==='string'&&(r.reading===undefined||typeof r.reading==='string')&&Array.isArray(r.effects)&&r.effects.length<=2&&r.effects.every(id=>typeof id==='string')))
+      throw Error('This replay file does not describe the same number of chapters.')
+    seed=replay.seed
+  }
+  if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw Error('Use an unsigned 32-bit seed.')
+  const entries=[]
+  for(const [index,spec]of brief.parts.entries()){
+    const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index])[0]
+    const {rank,id,layoutId,...item}=pick
+    // Never pass a source-specific prop or metaphor through a class name.
+    entries.push({...item,id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
+  }
+  const type=chooseSheet(brief,recent,entries[0],seed,replay?.type)
+  choreography(brief,entries,recent,seed,replay?.rows)
+  const ticket={v:1,seed,type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
+  return {seed,entries,type,ticket}
+}

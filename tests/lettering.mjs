@@ -20,6 +20,9 @@ function choices(){
   const roles=new Set(), friendly=new Set(), narrow=new Set(), gallery=new Set();
   for(let seed=0;seed<256;seed++){
     roles.add(draw({seed}));
+    const model={from:'showcase',media:'model',single:true,seed};
+    assert.notEqual(pick(model,'Precise architecture tools','software').type.display?.role,'rounded');
+    assert.equal(pick({...model,display:'rounded'},'Technical model','software').type.display?.role,'rounded');
     friendly.add(pick({seed,from:'courier'},'A bakery for kids').type.display?.role);
     narrow.add(pick({seed,from:'portrait',media:'photo',title:'Gästehaus am See'},'A guesthouse','place').type.display?.role);
     assert.equal(draw({seed,title:'Lange Wörter in einer Überschrift mit deutlich mehr als fünfzig Zeichen'}),'same');

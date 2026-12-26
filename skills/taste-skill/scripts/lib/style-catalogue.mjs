@@ -8,9 +8,9 @@ export const index = new Map(styles.map(row => [row.id, row]));
 export const menus = {
   pair: 'Name and key link at opposite ends. Move other links to the content.',
   center: 'Center the name. Balance links on its sides.',
-  corner: 'Stack short links in a quiet corner, clear of the action.',
-  rail: 'Narrow side index. Keep the current link and a way back on phones.',
-  inset: 'Group links near the name. Leave the far edge open.',
+  corner: 'Keep links together in one corner, clear of the action.',
+  rail: 'Group links by the title. Collapse on phones.',
+  inset: 'Group related links near the name. Put the main destination at the far edge.',
   edge: 'Align the menu with a strong edge of the subject.',
   local: 'Let the title identify the page. Put links at the choice.',
   quiet: 'One menu control. Show a lone link directly.',

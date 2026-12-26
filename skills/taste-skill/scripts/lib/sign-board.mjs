@@ -2,7 +2,7 @@
 import './help.mjs';
 import { signProfile } from './sign-profile.mjs';
 import { ruler, rulerCSS, rulerHTML } from './sign-ruler.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { alphabet } from './sign-glyphs.mjs';
 import { stamp } from './sign-stamp.mjs';
 import { signMaker } from './sign-draw.mjs';
@@ -198,7 +198,6 @@ export function signBoard(initial){
     '(()=>{const stamp='+stamp+';const signProfile='+signProfile+';const ruler='+ruler+';const move='+signMotion+';const maker=('+signMaker+')('+alphabet+');\n'+
     '('+workbench+')('+first+',('+signTools+')(maker,('+paintTools+')(),move),move,'+bundle+');})();'
   ).replaceAll('\r\n','\n');
-  const key=createHash('sha256').update(script).digest('base64');
   const {css,cuts}=signTools(signMaker(alphabet),paintTools(),signMotion);
   const tile=id=>'<label class="choice"><input type="radio" name="cut" value="'+id+'"><span>'+id[0].toUpperCase()+id.slice(1)+'</span>'+
     '<span class="sample" id="tile-'+id+'" aria-hidden="true"></span></label>';
@@ -206,16 +205,13 @@ export function signBoard(initial){
     '<svg width="26" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h22M'+small+' 11h14M2 19h22"/></svg></label>';
   const color=(id,word)=>'<div class="color"><input type="color" aria-label="Choose '+id+'" id="'+id+'">'+
     '<label>'+word+'<input id="'+id+'Hex" class="hex" required pattern="#?[a-fA-F0-9]{6}" autocapitalize="off" spellcheck="false" aria-describedby="colorIssue"></label></div>';
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${key}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script)}
 <title>Lettering</title>
 <style>
 ${css}
 ${buttonCSS('tray',{root:'.ts-button',surface:'#171916',letter:'#ffffff'})}
 *{box-sizing:border-box}
-:root{color:#1c1e19;background:#fff;font:1rem/1.35 system-ui,sans-serif;--line:#d3d5cf;--muted:#565b52;--focus:#0d5ed7;--inset:clamp(16px,2.4vw,48px)}
+:root,form,noscript{color:#1c1e19;background:#fff;font:1rem/1.35 system-ui,sans-serif;--line:#d3d5cf;--muted:#565b52;--focus:#0d5ed7;--inset:clamp(16px,2.4vw,48px)}
 body,h1,p,fieldset,legend{margin:0;padding:0}
 body{container: editor / inline-size}
 form{max-width:122rem;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(22rem,28vw,28rem);grid-template-rows:auto 1fr;min-height:100svh}
@@ -390,9 +386,9 @@ ${rulerCSS}</style></head>
       <label class="switch"><input type="checkbox" id="motion">Widen letters under the pointer</label>
     </div>
     <details><summary>Use the files</summary>
-      <p>Put <b>sign.html</b> inside a heading or home link. Give it room and keep the original name. Link <b>sign.css</b> once. The drawing follows the text color.</p>
-      <p>For motion, load <b>sign.js</b> with <b>defer</b>. Visitors who prefer reduced motion get the still version.</p>
-      <p>The SVGs use the chosen ink on a transparent background. A second SVG is included if the words break differently in a narrow space.</p>
+      <p>Put <b>sign.html</b> in a heading or home link. Keep the name. Link <b>sign.css</b> once. The mark uses the text color.</p>
+      <p>For motion, load <b>sign.js</b> with <b>defer</b>. Reduced motion keeps the still.</p>
+      <p>The SVGs use your ink on a transparent background. A second file covers narrow layouts with different line breaks.</p>
     </details>
   </aside>
 </form>

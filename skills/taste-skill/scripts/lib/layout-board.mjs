@@ -1,6 +1,6 @@
 // An offline workbench. Use textContent for every user label, including text
 // typed after the page opens. The subject coordinates are always source space.
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 
 async function workbench(make, data) {
   const item = id => document.getElementById(id);
@@ -194,17 +194,13 @@ export function board(makeStudy, config, notice) {
   const values = JSON.stringify(config).replaceAll('<', '\\u003c').replaceAll('&', '\\u0026');
   const js = ('(' + workbench.toString() + ')(' + makeStudy.toString() + ',' + values +
     ').catch(()=>document.getElementById("current").textContent="Open pairs.jpg to see the study.");').replaceAll('\r\n', '\n');
-  const hash = createHash('sha256').update(js).digest('base64');
   const licence = notice ? '<details><summary>Font license</summary><pre>' +
     notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</pre></details>' : '';
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${editorHead(js,{font:true,image:true})}
 <title>Photo layout</title>
 <style>
 *{box-sizing:border-box}
-:root{color:#182322;background:#f1f3f2;font:15px/1.35 system-ui,sans-serif;--accent:#0d5645;--gutter:clamp(16px,3vw,56px)}
+:root,header,main{color:#182322;background:#f1f3f2;font:15px/1.35 system-ui,sans-serif;--accent:#0d5645;--gutter:clamp(16px,3vw,56px)}
 body,h1,h2,figure,p{margin:0}
 header,.row,.tools,.fields,.fields label{display:flex;align-items:center;gap:12px}
 header,.row{justify-content:space-between}
@@ -294,10 +290,10 @@ dialog .row{padding:9px 14px}
 <div class="foot">
 <div class="notes">
 <details><summary>Crop CSS</summary>
-<p>Use one example at a time. Place the picture in .frame. Put that frame, the fades and your own live text inside .study. Keep the fades behind the text. Recheck the real labels and cropping between sizes.</p>
+<p>Use one layout. Inside .study, put the picture in .frame, then add the fades behind your text. Check the crop and labels between sizes.</p>
 <textarea id="css" readonly aria-label="Sample CSS" spellcheck="false"></textarea></details>
 <details><summary>Placement data</summary>
-<p>Each view uses CSS pixels from the top left. The image and frame use x, y, width and height. Boxes use left, top, right and bottom. Text y is the baseline. The outline shows what stays in frame and clear of type. Save layout downloads this selection in JSON.</p>
+<p>CSS pixels start at the top left. Images and frames use x, y, width and height. Boxes use left, top, right and bottom. Text y marks the baseline. The outline stays clear of text. Save layout downloads the JSON.</p>
 <textarea id="spec" readonly aria-label="Layout JSON" spellcheck="false"></textarea></details>
 ${licence}</div><button id="save-sheet">Save comparison</button>
 </div></article>

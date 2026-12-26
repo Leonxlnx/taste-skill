@@ -6,16 +6,17 @@ import { writeFile } from '../skills/taste-skill/scripts/lib/files.mjs';
 import { compareLayouts } from '../skills/taste-skill/scripts/lib/look-report.mjs';
 
 const help = [
-  'node tools/lineup.mjs [--screens] first/report.json second/report.json [more reports]',
+  'node tools/lineup.mjs [--screens | --pages] first/report.json second/report.json [more reports]',
   'Compare 2 to 26 trusted local look reports. Order sets the letters A to Z.',
   'Use the same viewport sizes. Open .taste-skill/lineup.html offline.',
   'By default only measurements, comparisons and letters go into the page.',
   '--screens reads the matching JPEGs beside each trusted report in a blank local',
-  'browser tab and includes smaller copies. Keep the resulting page private.'
+  'browser tab and includes smaller copies. Keep the resulting page private.',
+  '--pages also includes the page.jpg strips from --full reports, including the end.'
 ].join('\n');
 
 const label = i => String.fromCharCode(65 + i);
-function read(file, index, screens) {
+function read(file, index, screens, pages) {
   const fail = () => { throw Error('Expected a local look report under 2 MB for ' + label(index) + '.'); };
   let report;
   try {
@@ -28,6 +29,7 @@ function read(file, index, screens) {
 
   // An allowlist matters here. Reports can include form values and instructions
   // from the page. Shape fields can also be malformed, even on a trusted disk.
+  if(pages&&report.page!=='page.jpg')fail();
   const numbers = (a, max, length, min = 0) => Array.isArray(a) && a.length === length &&
     a.every(n => Number.isSafeInteger(n) && n >= min && n <= max);
   const box = a => numbers(a, 100000, 4, -100000) && a[2] > 0 && a[3] > 0 ? a : null;
@@ -47,7 +49,13 @@ function read(file, index, screens) {
     if (Array.isArray(a.menu) && a.menu.length >= 1 && a.menu.length <= 12 && a.menu.every(box)) shape.menu = a.menu;
     if (Array.isArray(a.spread) && a.spread.length >= 2 && a.spread.length <= 5 && a.spread.every(box)) shape.spread = a.spread;
     if (Array.isArray(a.rhythm) && a.rhythm.length <= 6 && numbers(a.rhythm, 100000, a.rhythm.length)) shape.rhythm = a.rhythm;
-    return { width, height, shape, ...(screens && { image: v.image }) };
+    const view={width,height,shape,...(screens&&{image:v.image})};
+    if(pages&&v.frames!==undefined){
+      if(!Array.isArray(v.frames)||!v.frames.length||v.frames.length>100||v.frames[0]!==0||
+        !numbers(v.frames,1e7,v.frames.length)||v.frames.some((n,k)=>k&&n<v.frames[k-1]))fail();
+      view.frames=v.frames;
+    }
+    return view;
   });
 }
 
@@ -93,6 +101,7 @@ function recurring(reports) {
       groups.get(bucket).pages.push(i);
     };
     const { heading: h, media: m, action: a, menu } = shape;
+    if(shape.strokes)add('Fine diagonal patterns recur. Compare the artwork at full size. Textures in photographs can also register.');
     if (shape.type && h) {
       const [size,,leading,tracking] = shape.type;
       if (size >= .078 * width && size >= 48 && leading && leading < 100 && tracking <= -28)
@@ -126,10 +135,10 @@ function recurring(reports) {
 
 async function run(files) {
   if (files.length === 1 && files[0] === '--help') return console.log(help);
-  const screens=files[0]==='--screens';
+  const pages=files[0]==='--pages',screens=pages||files[0]==='--screens';
   if(screens)files=files.slice(1);
   if (files.length < 2 || files.length > 26) throw Error(help);
-  const reports = files.map((file,i)=>read(file,i,screens));
+  const reports = files.map((file,i)=>read(file,i,screens,pages));
   const pairs = [];
   for (let i = 0; i < reports.length; i++) {
     for (let j = i + 1; j < reports.length; j++) {
@@ -145,8 +154,8 @@ async function run(files) {
   if (missing.length) throw Error('No matching viewport for ' + missing.join(', ') + '. Run look with the same sizes.');
   if (screens) {
     const {pictures}=await import('./lineup-screens.mjs');
-    await pictures(reports,files,pairs);
-    console.log('Private review includes reduced copies of the opening screenshots.');
+    await pictures(reports,files,pairs,pages);
+    console.log('Private review includes reduced copies of the opening screenshots.'+(pages?' Includes full-page strips.':''));
   }
   pairs.sort((a, b) => b.inspect - a.inspect || Number(!!b.reason) - Number(!!a.reason) || b.matches.length - a.matches.length);
   const patterns = recurring(reports);

@@ -5,14 +5,18 @@ description: Use for type directions in Taste Skill and pages led by lettering.
 
 # Typography as structure
 
-Compare a sentence at three sizes. Try placing the example where line one ends.
+For posters try `--words labels.json --kinetic RRGGBB,RRGGBB,RRGGBB` (paper, ink, accent). Defer `kinetic.js`. Refit supplied type with `--media type`.
 
-For a new logotype run `node "<skill>/scripts/sign.mjs" "Name"`. Match one letter to the subject. Check `proof.html` wide and narrow. Keep the text in `sign.html` with `sign.css`. Preserve supplied marks.
+Keep existing marks. For new ones try `sign.mjs "Name"`. Shape one letter around the subject. Check both proofs. Use `sign.html` and `sign.css`.
 
-For short names try `--display stacked` with `--title` or a break in `--words`. Check `proof.html`. Keep both fitted lines in `opening.css`.
+Two words? Try `--display stacked` in `opening.css`.
 
-Fit Latin type around a cutout with `node "<skill>/scripts/poster.mjs" "Title" --image object.webp --alt "description"`. See `use.txt`.
+Wrap a cutout with `poster.mjs "Title" --image object.webp --alt "description"`.
 
-If a material defines the name, try `node "<skill>/scripts/cast.mjs" "Name" --material wool`. Chrome, lacquer and glass also take `--motion`. Keep the HTML text. Skip accent fonts.
+Use `mount.mjs` for a proof on a blank facade. Label concepts. Show the print flat too.
 
-At 320px and high zoom test translations, prices, accents and menu labels. Remove indents before shrinking type.
+With clear sky, `skyline.mjs --help` takes a title behind a real roof or ridge as you scroll.
+
+Try `cast.mjs "Name" --material wool`. Chrome, lacquer and glass take `--motion`. Keep HTML text.
+
+At 320px and high zoom check prices, translations, accents and links. Drop indents before shrinking.
