@@ -14,9 +14,10 @@
   includes its navigation. Later tiles scroll content below the fixed header and crop at the section
   boundary; a short section makes a short tile. Larger sections get a tile for each screen of
   content, including their last visible part. They go to --tiles,
-  else tiles/ beside --out, as desktop-sec-NN-a.jpg (-b, -c in order down the section) or mobile-sec-NN-a.jpg, with
-  sections.json (each section's top, its height in screens, its tiles; both views of one page kept, whatever port
-  served it). Each tile waits for the screen to settle (fonts
+  else tiles/ beside --out, as desktop-sec-NN-a.jpg (-b, -c in order down the section) or
+  mobile-<width>-sec-NN-a.jpg for phone widths (each width kept apart in the same folder), with
+  sections.json (each section's top, its height in screens, its tiles; desktop and each phone width
+  of one page kept, whatever port served it). Each tile waits for the screen to settle (fonts
   ready, no picture loading, the boxes still over three reads 300 ms apart, at most 6 s, then 800 ms for canvases and
   shaders). --no-tiles skips them. Nothing is judged here: consistency.mjs judges (hero-screen, section-height,
   one-section and the rest).
@@ -56,6 +57,7 @@ import { fileURLToPath } from 'node:url';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
 import { createStaticServer, listenLocal, pageRoot } from './lib/serve.mjs';
 import { writeFile, ensureDir } from './lib/files.mjs';
+import { tileView, tileName, staleTile, mergeSections } from './lib/shoot-tiles.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
@@ -230,10 +232,11 @@ async function shootTiles(page, outDir, o = {}) {
 async function tilesOf(page, outDir, o) {
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   const W = o.width || (await page.eval('innerWidth'));
-  const view = o.view || (W < 600 ? 'mobile' : W === 1440 ? 'desktop' : null);
+  const view = o.view || tileView(W);
   if (!view) return null;
   const out = ensureDir(path.resolve(outDir));
-  for (const f of fs.readdirSync(out)) if (new RegExp(`^${view}-sec-\\d{2,}-[a-z]\\.jpg$`).test(f)) fs.rmSync(path.join(out, f), { force: true });
+  const stale = staleTile(view);
+  for (const f of fs.readdirSync(out)) if (stale.test(f)) fs.rmSync(path.join(out, f), { force: true });
   // one pass down the page so lazy images and load-on-view content arrive, then back to the top
   // one screen is exactly o.height (900 at 1440x900, 844 at 390x844: the unit consistency.mjs section-height measures in); a
   // tab that reports another height is put back on it, and a tile is never cut at a different one
@@ -251,7 +254,6 @@ async function tilesOf(page, outDir, o) {
   const maxY = Math.max(0, info.scrollHeight - info.H);
   const sections = [];
   for (const [i, s] of info.sections.entries()) {
-    const nn = String(i + 1).padStart(2, '0');
     // Content can be shorter than a screen. Leave room for the fixed navigation
     // while scrolling, then capture only this section's visible pixels.
     const header = i === 0 ? 0 : info.navH;
@@ -273,7 +275,7 @@ async function tilesOf(page, outDir, o) {
       await page.eval(call(jumpTo, y));
       const at = await page.eval('Math.round(scrollY)');
       await page.eval(call(settleProbe, { max: 6000, tail: 800 }));
-      const file = `${view}-sec-${nn}-${String.fromCharCode(97 + k)}.jpg`;
+      const file = tileName(view, i + 1, k);
       // clip in page coordinates: from the section's top (or the screen's) to the screen's bottom or the section's end
       const cut = y0 > at + 1 ? Math.round(y0 - at) : 0;
       const clipH = Math.min(info.H - cut, Math.max(1, s.top + s.h - (at + cut)));
@@ -286,16 +288,14 @@ async function tilesOf(page, outDir, o) {
     sections.push({ n: i + 1, ...s, hScreens: Math.round((s.h / info.H) * 100) / 100, offGrid: Math.round(((s.h / info.H) % 1) * info.H), tiles });
   }
   await page.eval(call(jumpTo, 0));
-  // sections.json holds both views: this run's view is set, the other kept when it is of the same page
+  // sections.json holds desktop and each phone width: this run's view is set, the others kept when of the same page
   const url = await page.eval('location.href'), jf = path.join(out, 'sections.json');
-  // the same page is the same path on any local port (a served file gets a free port each run), so the other view stays
+  // the same page is the same path on any local port (a served file gets a free port each run), so the other views stay
   const pageKey = (u) => { try { const x = new URL(u); return (/^(127\.0\.0\.1|localhost|\[::1\])$/.test(x.hostname) ? 'local' : x.protocol + '//' + x.host) + x.pathname + x.search; } catch { return String(u); } };
   let report = null;
   try { report = JSON.parse(fs.readFileSync(jf, 'utf8')); } catch { /* the first view */ }
-  if (!report || !report.views || pageKey(report.url) !== pageKey(url)) report = { url, views: {} };
-  report.url = url;
-  report.at = new Date().toISOString();
-  report.views[view] = { width: W, height: info.H, navH: info.navH, scrollHeight: info.scrollHeight, screens: Math.round((info.scrollHeight / info.H) * 100) / 100, sections, consoleErrors: (o.logs || []).slice(0, 10) };
+  const current = { width: W, height: info.H, navH: info.navH, scrollHeight: info.scrollHeight, screens: Math.round((info.scrollHeight / info.H) * 100) / 100, sections, consoleErrors: (o.logs || []).slice(0, 10) };
+  report = mergeSections(report, current, url, view, pageKey);
   writeFile(jf, JSON.stringify(report, null, 1));
   const v = report.views[view];
   return { view, ...v, line: `${view}: ${v.sections.length} sections, ${v.screens} screens, navH ${v.navH}, tiles ${v.sections.reduce((a, s) => a + s.tiles.length, 0)}; heights ${v.sections.map((s) => s.hScreens).join(' ')}` };
