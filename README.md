@@ -134,7 +134,6 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.
 
-
 <details>
 <summary>Claude Code plugin</summary>
 
