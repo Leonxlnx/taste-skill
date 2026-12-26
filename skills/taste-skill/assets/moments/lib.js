@@ -203,7 +203,9 @@ export const fontsReady = (ms = 900) => Promise.race([document.fonts ? document.
                        in whole. Returns { list, measure, set, release }:
     list      [{ el, l, t, r, b }] with the box of each block in root's own coordinates (set by measure)
     measure() reads the boxes again (call when the root's size changes or the fonts arrive)
-    set(fn)   fn(block) -> opacity 0-1 for every block; 1 puts the element's own inline opacity back
+    set(fn)   fn(block) -> opacity 0-1 for every block; 1 puts the element's own inline opacity back.
+              A block holding keyboard focus stays visible (focusin/focusout reapply fn), so a
+              visitor can never tab onto a control the moment has not uncovered yet.
     release() every block as it was
   skip: elements (the moment's own layers) that are never a block.
 */
@@ -227,7 +229,32 @@ export function blocks(root, skip = []) {
     }
   };
   measure();
-  const set = fn => { for (const b of list) { const o = fn(b); b.el.style.opacity = o >= 0.999 ? b.was : (o <= 0 ? '0' : o.toFixed(3)); } };
-  const release = () => { for (const b of list) b.el.style.opacity = b.was; };
+  let last = null, listening = false;
+  const apply = () => { if (last) set(last); };
+  const onOut = () => queueMicrotask(apply);
+  // set() listens again after release(): a moment releases at is-done and sets again when it reverses.
+  const listen = () => {
+    if (listening) return;
+    listening = true;
+    root.addEventListener('focusin', apply);
+    root.addEventListener('focusout', onOut);
+  };
+  const set = fn => {
+    last = fn;
+    listen();
+    const active = document.activeElement;
+    for (const b of list) {
+      const focused = active && (b.el === active || b.el.contains(active));
+      const o = focused ? 1 : fn(b);
+      b.el.style.opacity = o >= 0.999 ? b.was : (o <= 0 ? '0' : o.toFixed(3));
+    }
+  };
+  const release = () => {
+    last = null;
+    listening = false;
+    root.removeEventListener('focusin', apply);
+    root.removeEventListener('focusout', onOut);
+    for (const b of list) b.el.style.opacity = b.was;
+  };
   return { list, measure, set, release };
 }
