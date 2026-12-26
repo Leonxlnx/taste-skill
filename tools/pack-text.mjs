@@ -1,5 +1,5 @@
 // Optional, build-time DEFLATE candidate for the small distribution.
-// Use a single dynamic block (RFC 1951 §3.2). No reader or runtime dependency.
+// Use up to two dynamic blocks (RFC 1951 §3.2). No reader or runtime dependency.
 // For each byte choose the cheapest suffix, then price the next pass with
 // the actual code lengths. Accept a stream only after a zlib round trip.
 import { inflateRawSync } from 'node:zlib';
@@ -56,7 +56,7 @@ function alphabet(widths,write){
   return i=>write(values[i],widths[i]);
 }
 
-function header(lit,dist,write){
+function header(lit,dist,write,last=true){
   const order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
   const widths=[...lit,...dist],counts=new Uint16Array(19),codes=[];
   const push=(id,value=0,bits=0)=>{codes.push([id,value,bits]);counts[id]++};
@@ -71,7 +71,7 @@ function header(lit,dist,write){
   }
   const sizes=tree(counts,7),send=alphabet(sizes,write);
   const used=Math.max(4,1+order.findLastIndex(i=>sizes[i]));
-  write(5,3); // BFINAL=1, BTYPE=10
+  write(last?5:4,3); // BFINAL, BTYPE=10
   write(lit.length-257,5);
   write(dist.length-1,5);
   write(used-4,4);
@@ -79,9 +79,43 @@ function header(lit,dist,write){
   for(const [id,value,bits] of codes){send(id);write(value,bits)}
 }
 
+// Compare two alphabets with one. Boundaries are between complete
+// matches. The distances, extra bits and 32 KiB dictionary do not change.
+function block(a,b){
+  const ll=tree(a,15),dd=tree(b,15);
+  let bits=0;
+  header(ll,dd,(_,width)=>bits+=width);
+  for(let i=0;i<ll.length;i++)bits+=ll[i]*a[i];
+  for(let i=0;i<dd.length;i++)bits+=dd[i]*b[i];
+  return {ll,dd,bits};
+}
+
+function split(raw,len,distance,a,b){
+  const left=new Uint32Array(286),back=new Uint32Array(30);
+  // a and b are the remaining counts. Each block needs its own end marker.
+  left[256]=1;
+  let next=2048,best=block(a,b).bits,choice;
+  for(let i=0;i<raw.length-2048;i+=len[i]){
+    const x=len[i]===1?raw[i]:lengthCode[len[i]];
+    left[x]++;a[x]--;
+    if(len[i]>1){
+      const y=distanceCode[distance[i]];
+      back[y]++;b[y]--;
+    }
+    if(i<next)continue;
+    next+=2048;
+    const first=block(left,back),last=block(a,b);
+    if(first.bits+last.bits<best){
+      best=first.bits+last.bits;
+      choice={at:i+len[i],first,last};
+    }
+  }
+  return choice;
+}
+
 export function smallerText(raw,best){
   const n=raw.length;
-  if(n<256||n>65536)return best;
+  if(n<256||n>96*1024)return best;
   const head=new Int32Array(65536).fill(-1),prev=new Int32Array(n).fill(-1);
   for(let i=0;i<n-2;i++){
     const key=((raw[i]*251+raw[i+1])*251+raw[i+2])&65535;
@@ -163,17 +197,25 @@ export function smallerText(raw,best){
         at++;word>>>=8;bits-=8;
       }
     }
-    header(ll,dd,write);
-    const literal=alphabet(ll,write),dist=alphabet(dd,write);
-    for(let i=0;i<n;i+=len[i]){
-      if(len[i]===1)literal(raw[i]);
-      else{
-        const l=lengthCode[len[i]],d=distanceCode[distance[i]];
-        literal(l);write(len[i]-lengthBase[l-257],lengthBits(l));
-        dist(d);write(distance[i]-distanceBase[d],distanceBits(d));
+    function emit(start,end,{ll,dd}){
+      header(ll,dd,write,end===n);
+      const literal=alphabet(ll,write),dist=alphabet(dd,write);
+      for(let i=start;i<end;i+=len[i]){
+        if(len[i]===1)literal(raw[i]);
+        else{
+          const l=lengthCode[len[i]],d=distanceCode[distance[i]];
+          literal(l);write(len[i]-lengthBase[l-257],lengthBits(l));
+          dist(d);write(distance[i]-distanceBase[d],distanceBits(d));
+        }
       }
+      literal(256);
     }
-    literal(256);
+    // Try a split only on the last pass. Use the existing decoded-stream check.
+    const pair=pass===8&&n>=8192&&split(raw,len,distance,a,b);
+    if(pair){
+      emit(0,pair.at,pair.first);
+      emit(pair.at,n,pair.last);
+    }else emit(0,n,{ll,dd});
     if(bits)write(0,8-bits);
     if(at<best.length){
       const candidate=Buffer.from(scratch.subarray(0,at));
