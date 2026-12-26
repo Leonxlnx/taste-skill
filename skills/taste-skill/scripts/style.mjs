@@ -43,6 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { intent, prepare } from './direct.mjs';
 import { timeHints } from './lib/timed-work.mjs';
 import { hash } from './lib/style-random.mjs';
+import { evidenceFit, makeExample } from './lib/situation.mjs';
 import { pageAction } from './lib/page-action.mjs';
 import { editionFor } from './lib/series.mjs';
 import { weightBand, typeVoice, font as bundled } from './lib/style-type.mjs';
@@ -115,6 +116,8 @@ export function compatible(task, { media, single = false } = {}) {
 function propose(pool, task, options, history, seed, facts) {
   if (options.all) return { shown: pool };
   const {named,score:scores,matches,desk}=relevance(pool,facts,task,options.media);
+  const use=task.cues[0]?.startsWith('use/');
+  const evidence = use && new Map(pool.map(row => [row, evidenceFit(row,task.cues[0])]));
   const seen = recent(history, 10, byId);
   const old = recent(history, 4, shape);
   const selected = [], families = new Set(), shapes = new Set();
@@ -129,10 +132,10 @@ function propose(pool, task, options, history, seed, facts) {
     for (const r of pool) {
       if (selected.includes(r)) continue;
       const score = (named.has(r) && i < 3 ? 128 : 0)
-        + (mix ? scores.get(r) : i < 7 && matches(r) ? 4 : 0)
+        + (mix ? scores.get(r) + (use?evidence.get(r):0) : i < 7 && matches(r) ? 4 : 0)
         - (seen.has(r.id) ? 32 : 0) - (old.has(r.shape) ? 2 : 0)
-        - (shapes.has(r.shape) ? (mix ? 28 : 8) : 0) - (families.has(r.family) ? 2 : 0)
-        - (phones.has(phone(r)) ? (mix ? 18 : 2) : 0)
+        - (shapes.has(r.shape) ? (mix ? use ? 16 : 28 : 8) : 0) - (families.has(r.family) ? 2 : 0)
+        - (phones.has(phone(r)) ? (mix ? use ? 7 : 18 : 2) : 0)
         - (mix && menus.has(r.nav) ? 4 : 0) - (mix && moves.has(r.motion) ? 5 : 0);
       best = Math.max(best, score);
       if (score > best - range) ranks.set(r, score);
@@ -160,7 +163,7 @@ function recency(history) {
   return row => (tail.lastIndexOf(row.id) + 1) * 64 + (seen.has(row.id) ? 32 : 0);
 }
 
-function priority(pool, history, seed) {
+function priority(pool, history, seed, cue) {
   const cost = recency(history);
   const shapes = recent(history, 4, shape);
   const phones = recent(history, 4, phone);
@@ -168,7 +171,7 @@ function priority(pool, history, seed) {
   const menus = recent(history, 4, menu);
   const moves = recent(history, 4, move);
   return ordered(pool, seed + '/pick', r =>
-    -cost(r) -
+    evidenceFit(r,cue)/95 - cost(r) -
     (shapes.has(r.shape) ? 16 : 0) - (phones.has(phone(r)) ? 8 : 0) -
     (families.has(r.family) ? 3 : 0) - (menus.has(r.nav) ? 3 : 0) - (moves.has(r.motion) ? 1 : 0), shape);
 }
@@ -373,7 +376,7 @@ export function style(kind, facts, options = {}) {
   const raw = facts;
   facts = intent(facts);
   if (options.story && from !== undefined) {
-    input.details = detailDraw(kind, raw, facts, options);
+    if (!brief.cues[0]?.startsWith('use/')) input.details = detailDraw(kind, raw, facts, options);
     input.fixed = /\b(?:redesign|existing|supplied|logo|wordmark|preserve|brand (?:book|guide|rules|asset)|bestehend|vorhanden|beibehalten|wortmarke)/i.test(raw);
     input.edition = editionFor(kind,options);
   }
@@ -422,7 +425,7 @@ export function style(kind, facts, options = {}) {
       const choices = auto && !i ? rows.slice(0,5) : rows;
       const available = choices.filter(r => !picks.some(p => r.id === p.id));
       const other = available.filter(r => !picks.some(p => r.shape === p.shape));
-      const ranked = fixed ? rows : priority(other.length ? other : available, history, nonce);
+      const ranked = fixed ? rows : priority(other.length ? other : available, history, nonce, brief.cues[0]);
       // Keep the first draw identical to a single draw with the same seed.
       const required = i && count === rows.length ? available : [];
       const order = (i ? ranked : [ranked[0]])
@@ -445,6 +448,7 @@ export function style(kind, facts, options = {}) {
         const treatment=pageAction(item.detail.id,!!item.face);
         if(treatment)Object.assign(item,treatment);
       }
+      if (options.story) makeExample(item,task.cues[0]);
       if (plan.timed) timeHints(item,plan.timed,media);
       if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
       // A requested configurable sample is distinct from a price, specification, default or stock fact.

@@ -2,6 +2,7 @@
 // A place may be the subject of a photograph.
 import './help.mjs';
 import { route } from './story-routes.mjs';
+import { situation } from './situation.mjs';
 import { rollout } from './rollout.mjs';
 import { editing } from './editing.mjs';
 
@@ -16,7 +17,11 @@ export function purpose(kind,s){
       idea:'Try part of a real lesson.',
       test:'Repeat it and find the next exercise.'
     };
-    return rollout(s)||editing(s);
+    return rollout(s)||editing(s)||situation(kind,s);
+  }
+  if(kind==='site'){
+    const study=situation(kind,s);
+    if(study)return study;
   }
   if(has(/ (?:software|directory|listings|for hire|design studio|verzeichnis) /))return;
   if(has(/ (?:photo(?:graphic)? essays?|(?:photo|picture) stor(?:y|ies)|foto(?:essay|reportage|strecke)\w*|fotografische\w* (?:essays?|reportagen?|serien?)) /)&&

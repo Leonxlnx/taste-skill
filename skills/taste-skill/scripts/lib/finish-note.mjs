@@ -61,11 +61,11 @@ const studies={
   ],
   visit:[
     'Show the last turn as the visitor will see it.',
-    'Keep the exact entrance with the directions link. Use its local name in the link.',
-    'Align opening times by day. Make the next exception as easy to find as the usual hours.',
-    'Match a close view to the same detail in the space. Let a doorway or window set the crop.',
+    'Name the entrance in the directions link.',
+    'Align hours by day. Show exceptions alongside.',
+    'Match detail and wide views at a doorway or window.',
     'Pair each choice with the practical difference a photo misses. Give the selected one a distinct edge.',
-    'Take one real feature from the place through to the visit action. Keep the practical details together.'
+    'Carry a feature of the place into the booking. Group the practical details.'
   ],
   object:[
     'Take the shape of the actual finish sample into the selector. Keep the selected name legible.',
@@ -131,6 +131,7 @@ function subject(kind,text){
   if(kind==='software')
     return /(?<![\p{L}\d])(?:apis?|endpoints?|webhooks?|sdk|json|requests?|anfragen|schnittstelle\p{L}*)(?![\p{L}\d])/iu.test(text)?'request':'tool';
   if(/(?<![\p{L}\d])(?:caff?[eéè]s?|restaurant\p{L}*|coffees?|roaster\p{L}*|rösterei\p{L}*|bakery|bäckerei|kaffee\p{L}*|speisekarte)(?![\p{L}\d])/iu.test(text))return 'table';
+  if(/\b(?:hotel\w*|book (?:a |an |the |your )?(?:rooms?|stays?|nights?|visits?|tickets?|appointments?|tours?)|zimmer buchen|unterkunft)\b/iu.test(text))return 'visit';
   if(/(?<![\p{L}\d])(?:books?|edition\p{L}*|typeface\p{L}*|type (?:foundr\p{L}+|famil\p{L}+)|variable fonts?|printmaking|letterpress|siebdruck\p{L}*|magazines?|bücher|buch\p{L}*|druck\p{L}*|schrift\p{L}*)(?![\p{L}\d])/iu.test(text))return 'print';
   return ({product:'object',portfolio:'work',place:'visit'})[kind]||'page';
 }
