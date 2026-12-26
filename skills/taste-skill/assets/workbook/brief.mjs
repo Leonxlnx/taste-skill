@@ -23,7 +23,7 @@ const count=(n,label)=>{
 
 export function readBrief(kind, input) {
   one(kind,kinds,'kind')
-  object(input,'offer reader action proof title media views sections carry colors brand voice motion language'.split(' '),'The workbook')
+  object(input,'offer reader action proof title media views sections carry colors swatch brand voice motion language'.split(' '),'The workbook')
   const offer=words(input.offer,360,'the offer'), reader=words(input.reader,180,'the reader')
   const action=words(input.action,140,'the real next action'), proof=words(input.proof,420,'something the reader can inspect')
   const title=words(input.title||offer,360,'a provisional title')
@@ -36,6 +36,15 @@ export function readBrief(kind, input) {
   object(colors,['ink','paper','accent','dark'],'Colors')
   for(const [k,v] of Object.entries(colors)){
     if(k==='dark'?typeof v!=='boolean':!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)||typeof v!=='string')throw Error('Use #RGB or #RRGGBB colors and a boolean dark flag.')
+  }
+  // A single color observed in the work is a material, not a finished palette.
+  let swatch=input.swatch
+  if(swatch!==undefined){
+    if(brand||colors.ink||colors.accent||colors.paper)
+      throw Error('Use swatch only for a new identity without fixed colors.')
+    if(typeof swatch!=='string'||!/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(swatch))
+      throw Error('Use one #RGB or #RRGGBB swatch from the subject.')
+    swatch=(swatch.length===4?swatch.replace(/[\da-f]/gi,d=>d+d):swatch).toLowerCase()
   }
   const voice=input.voice&&one(input.voice,['open','quiet','sharp','printed','technical'],'voice')
   const motion=one(input.motion??(kind==='dashboard'?'calm':'normal'),['still','calm','normal','showcase'],'motion')
@@ -76,5 +85,5 @@ export function readBrief(kind, input) {
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
   const tail=['photo','work'].includes(main)&&views>1?main:'type'
   const close=kind==='dashboard'||parts.at(-1)?.finish?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
-  return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,...(carry?{carry}:{}),parts:[start,...parts,...close]}
+  return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,...(swatch?{swatch}:{}),...(carry?{carry}:{}),parts:[start,...parts,...close]}
 }

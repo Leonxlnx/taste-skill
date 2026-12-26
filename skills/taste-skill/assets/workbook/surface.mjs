@@ -47,7 +47,7 @@ export function sampleColors(samples,kind,dark) {
 }
 
 export async function fromPicture(brief,name) {
-  if(brief.brand||['paper','ink','accent'].some(k=>brief.colors[k]))
+  if(brief.swatch||brief.brand||['paper','ink','accent'].some(k=>brief.colors[k]))
     throw Error('Keep the supplied brand or colors. Use --image only to derive a new palette.')
   if(typeof name!=='string'||!name||/^[/\\]{2}|:(?![/\\])|:\/\//.test(name))
     throw Error('Name one local photo or screen for --image.')

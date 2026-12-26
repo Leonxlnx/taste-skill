@@ -32,6 +32,12 @@ node "<skill>/scripts/workbook.mjs" software brief.json
 
 Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace.
 
+## Use color from the work
+
+With an existing brand, use `"brand":true` and the real design tokens. Only supply `colors.paper`, `colors.ink` and `colors.accent` for an established palette. For new work, use one local reference with `--image`, or supply one `swatch` value such as the hex color of an ink used in a print. Choose a color you can point to on the work. The draw varies how much of the page carries it. It can become the writing, the working controls or the surface itself. Keep that role through the last action.
+
+The workbook can use the same material for quiet or immersive pages. Dense dashboards stay on neutral or low-chroma grounds. Use `"colors":{"dark":false}` with the swatch for a project requiring a light background. The replay ticket stores the role and needs the original brief for the actual color. It never includes the swatch itself.
+
 ## Fit the material
 
 A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. For an authored ending make the final row `["end", decision, media, views]`. It replaces the automatic footer. It counts as a carry destination. Use the same state through the last change. If the preceding view already fulfills that job, finish on it and place only the useful routes beneath. Omit the row for a plain footer and always omit it on dashboards.

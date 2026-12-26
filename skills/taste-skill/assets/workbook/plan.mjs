@@ -1,5 +1,6 @@
 // Fit first, then draw. Select one representative per silhouette before
 // randomizing, so a common family gains no extra votes from its catalog size.
+import {assign} from './pigment-role.mjs'
 import {catalog} from './catalog.mjs'
 import {intent} from './intent.mjs'
 import {openings} from './opening.mjs'
@@ -223,6 +224,8 @@ export function plan(brief,{seed,recent=[],replay}={}) {
   }
   const type=chooseSheet(brief,recent,entries[0],seed,replay?.type)
   choreography(brief,entries,recent,seed,replay?.rows)
-  const ticket={v:1,seed,type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
-  return {seed,entries,type,ticket}
+  const paint=assign(brief,seed,recent,replay?.surface)
+  if(paint)entries[0].surface=paint.name
+  const ticket={v:1,seed,...(paint?{surface:paint.name}:{}),type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
+  return {seed,entries,type,ticket,...(paint?{paint}:{})}
 }

@@ -19,7 +19,9 @@
   Put a one-off condition beside the choice it affects.
   Media: ui, photo, work, data, film, model, type (no asset). Motion: still, calm, normal, showcase.
   Optional voice: quiet, open, printed, sharp, technical. Set "brand":true to retain existing styles.
-  Or set "colors":{"paper":"#fff","ink":"#151519","accent":"#104feb"} from real source material.
+  For an existing palette give "colors" with paper, ink and accent.
+  For a new one use --image or "swatch" with one #RRGGBB color from the subject.
+  Only use one source. An optional colors.dark boolean can constrain a swatch.
 
   Produces a new .taste-skill/workbook folder per run. --json previews without reserving
   a folder or updating history. --replay uses a saved selection. --seed still considers

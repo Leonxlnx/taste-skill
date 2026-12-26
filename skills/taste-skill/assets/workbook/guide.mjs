@@ -50,9 +50,9 @@ export function blueprint(brief,selection) {
   const width=Math.round(1312*span-36)
   const compact=['below','nest','across'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
-  const colors=!brief.brand||Object.keys(brief.colors).length?ground(brief.colors):null
+  const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??brief.colors):null
   const palette=colors?.base
-  const source=Object.keys(brief.colors).some(k=>k!=='dark')
+  const source=brief.swatch||Object.keys(brief.colors).some(k=>k!=='dark')
   const face=proof&&!proof.fit.fallback
   const effects=entries.flatMap(r=>r.effects)
   const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
@@ -70,6 +70,7 @@ export function blueprint(brief,selection) {
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
       (source?'Use image and work for contrast between chapters.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
+    ...(selection.paint?['Sample '+brief.swatch+'. '+selection.paint.note]:[]),
     ...(brief.basis?['Derived from '+brief.basis.sample+' with detail '+brief.basis.accent+'. Check both crops against the original.']:[]),
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
