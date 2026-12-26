@@ -67,6 +67,8 @@ For rich sites prefer React with shared state and real routes when the stack is 
 See `--help` in `scripts/`. Use `glyph.mjs` with its notice, `bento.mjs` for related choices, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for action feedback.
 
 <!-- full -->
+**Make a second pass on new public pages.** Run the full check below before polishing. Open `values.jpg` when available. Compare the first, middle and last crops at thumbnail size. Where do you look first in each? In gray, can you still distinguish the main work from its controls? Where does the identity disappear? Recompose the weakest area with a real crop or change in scale, then render the same views again. Keep the edit only if the task reads better on desktop and phone. A clean console is not evidence of good composition.
+
 Optional tools for a specific need. [Type proofs](assets/identity/README.md), [live lines](references/type-elements.md), [changing text](assets/typeset/README.md), [contour](assets/contours/README.md), [solid type](assets/solid/README.md), [regroup records](assets/units/README.md). [Replay](assets/strip/README.md), [panels](assets/panels/README.md), [motion](assets/continuity/README.md), [gallery](assets/exhibit/README.md), [paper](assets/prints/README.md), [placement](assets/prints/placement.md), [layers](assets/layers/README.md) or `photos.mjs search --series "Category:Name"` with [source checks](references/photos.md).
 <!-- /full -->
 

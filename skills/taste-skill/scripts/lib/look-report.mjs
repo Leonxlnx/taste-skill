@@ -466,6 +466,7 @@ export function summarize(report, out) {
     'Looked at ' + report.views.map(v => v.width).join(', ') + 'px in ' + (report.elapsedMs / 1000).toFixed(1) +
       's. Open ' + out.replaceAll('\\', '/') + '/' + first + (story && first !== 'story.jpg' ? ' and story.jpg.' : '.'),
     report.page && 'Open page.jpg. Cover the hero and check the rest.',
+    report.values && 'Open values.jpg. Compare visual weight across the page.',
     report.pages && 'At 320px in argument order · ' + report.pages.map(p => p.image).join(', '),
     ...tasks,
     ...report.views.filter(v => v.motion?.file).map(({ motion: m }) =>

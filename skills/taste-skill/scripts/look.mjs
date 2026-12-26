@@ -522,6 +522,10 @@ async function run(options) {
     for (const pass of passes) {
       clock.step(pass.name + ' sheet');
       if (options.full && !pass.task) pass.frames[0].full = true;
+      if (options.full && !pass.task && options.kind !== 'dashboard') {
+        const file = new URL('../assets/workbook/values.mjs', import.meta.url);
+        if (existsSync(file)) await (await import(file)).study(empty, pass.frames, photos);
+      }
       const result = await empty.evaluate(sheet, pass.frames);
       if (result.page) photos.page = Buffer.from(result.page, 'base64');
       photos[pass.name] = Buffer.from(result.jpeg, 'base64');
@@ -571,6 +575,7 @@ async function run(options) {
   const similarity = options.previous ? compareLayouts(views, options.previous.views) : undefined;
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
   if (options.slow) report.slow = true;
+  if (photos.values) report.values = 'values.jpg';
   if (photos.page) report.page = 'page.jpg';
   if (options['deny-copy']) report.clipboard = 'simulated denial';
   if (pages) report.pages = pages;

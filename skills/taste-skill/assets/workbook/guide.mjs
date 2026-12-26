@@ -69,6 +69,7 @@ export function blueprint(brief,selection) {
     '',
     material[head.source],stageNote(head)??picture[head.form],
     'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
+    ...(!app?['Before refining controls, render the whole page. Cover the first screen. Name one visual decision from it still visible in the middle and at the end. Keep that decision while changing scale. A repeated fill alone does not count.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):

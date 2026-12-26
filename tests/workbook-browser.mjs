@@ -6,6 +6,7 @@ import {mkdtempSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
+import {studyFrames,renderStudy} from '../skills/taste-skill/assets/workbook/values.mjs'
 import {travel} from '../skills/taste-skill/assets/workbook/travel.mjs'
 import {labelScan} from '../skills/taste-skill/assets/workbook/labels.mjs'
 import {reviewer} from '../skills/taste-skill/assets/workbook/check.mjs'
@@ -57,6 +58,36 @@ try{
   assert.equal(routine.counts['display-label'],2)
   assert.equal(routine.counts['italic-title'],2)
   assert(routine.findings.every(x=>x.level==='fix'))
+  const pixel=await evaluate(()=>{
+    const canvas=document.createElement('canvas')
+    canvas.width=48
+    canvas.height=30
+    const ctx=canvas.getContext('2d')
+    ctx.fillStyle='#c92241'
+    ctx.fillRect(0,0,48,30)
+    return canvas.toDataURL('image/jpeg').split(',')[1]
+  })
+  const stops=[0,800,1600,2400,3200,4000,1600,0].map(y=>({width:1440,height:900,y,data:pixel}))
+  const phones=[0,844].map(y=>({width:390,height:844,y,data:pixel}))
+  const slots=studyFrames([...stops,...phones,{...stops[0],step:1,y:8000},{...phones[0],ms:90,y:3000}])
+  assert.deepEqual(slots.map(r=>r.y),[0,1600,2400,4000,0,844])
+  assert.deepEqual(studyFrames([phones[0],stops[0]]),[])
+  const image=await evaluate(renderStudy,slots)
+  const check=await evaluate(async data=>{
+    const img=new Image()
+    img.src='data:image/jpeg;base64,'+data
+    await img.decode()
+    const c=document.createElement('canvas')
+    c.width=img.width
+    c.height=img.height
+    const ctx=c.getContext('2d')
+    ctx.drawImage(img,0,0)
+    return [img.width,...[100,315,650].map(y=>{
+      const [r,g,b]=ctx.getImageData(90,y,1,1).data
+      return Math.max(r,g,b)-Math.min(r,g,b)
+    })]
+  },image)
+  assert(check[0]===1436 && check[1]>100 && check[2]<6 && check[3]>100,JSON.stringify(check))
   // A low placement used to replace every title curve with the same
   // unrelated size. Compare the rendered title with its own local proof.
   for(const name of ['top','across','nest','below']){
