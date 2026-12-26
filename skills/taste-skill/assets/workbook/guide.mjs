@@ -43,7 +43,8 @@ export function blueprint(brief,selection) {
   const head=entries[0], app=brief.kind==='dashboard'
   const span=part(head,head.order.includes('i')?'i':'h')||1
   const width=Math.round(1312*span-36)
-  const proof=type?typeProof(type,brief.title,width):null
+  const compact=['below','nest','across'].includes(head.reading)
+  const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(brief.colors):null
   const palette=colors?.base
   const source=Object.keys(brief.colors).some(k=>k!=='dark')
@@ -58,7 +59,7 @@ export function blueprint(brief,selection) {
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
     material[head.source],stageNote(head)??picture[head.form],
-    face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. Test at '+proof.fit.px+'px of room. '+
+    face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
@@ -68,7 +69,7 @@ export function blueprint(brief,selection) {
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
-    ...(face?['Preserve the proof through the first real screen. Use wb-page at the root, wb-heading around wb-title, wb-subhead for chapters, wb-prose for copy and wb-control for actions. Resize the group before squeezing its letters.']:[]),
+    ...(face?['Render the supplied type before overriding it. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control for buttons, wb-link for links. Widen the group before squeezing letters.']:[]),
     'Build in reading order. Left shows wide tracks, right phone tracks. Repeated letters describe one region.',
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',
     ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i])),
@@ -84,11 +85,12 @@ export function blueprint(brief,selection) {
     ''
   ].join('\n')
   const css=[proof?.fonts,proof?.css,colors?.css,layoutCSS(entries),stageCSS(head)].filter(Boolean).join('\n')
-  const html=entries.map((row,i)=>{
-    const html=template(row)
+  const html='<div class="wb-page">\n'+entries.map((row,i)=>{
+    const minor=app||['end','help','action'].includes(row.role)
+    const html=template(row,!i?'title':minor?'short':'chapter')
     if(i===0&&!app)return '<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+html+'\n</div>'
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
     return html
-  }).join('\n\n')+'\n'
+  }).join('\n\n')+'\n</div>\n'
   return {response,css,html,proof,palette,effects,disclosures,pieces}
 }

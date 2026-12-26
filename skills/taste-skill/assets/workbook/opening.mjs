@@ -102,8 +102,7 @@ export function stageCSS(row) {
   if(key==='top'){
     css.push(frame+' { padding-block-start: var(--wb-inset, clamp(1.25rem, 3.5svh, 4rem)); }')
   }else if(key==='below'||key==='nest'||key==='across'){
-    css.push(frame+' { --wb-space: clamp(1rem, 2.4svh, 2rem); --wb-gap: clamp(.85rem, 2.5svh, 2rem); max-inline-size: none; }',
-      group+' .wb-title { font-size: clamp(2rem, 5cqi, 4.65rem); }')
+    css.push(frame+' { --wb-space: clamp(1rem, 2.4svh, 2rem); --wb-gap: clamp(.85rem, 2.5svh, 2rem); max-inline-size: none; }')
     if(key!=='across'){
       css.push(work+' { inline-size: 100%; box-sizing: border-box; }',
         work+' > :where(img:only-child,video:only-child) { display: block; inline-size: 100%; block-size: clamp(12rem, min(55svh, 60cqi), 56rem); object-fit: cover; object-position: var(--wb-focus-point, center); }')

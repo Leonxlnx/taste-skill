@@ -105,11 +105,19 @@ export function layoutCSS(rows) {
 
 // Deliberately empty regions. Actual copy belongs to the project. Supplying
 // complete sections of placeholder text is an invitation to ship them.
-export function template(row) {
+export function template(row,level='') {
   const tags={m:'figure',n:'figure',o:'figure',q:'figure',p:'p'}
   const cells=order(row).map(s=>{
     const k=tags[s]||'div'
-    return '    <'+k+' data-slot="'+s+'"><!-- '+slots[s]+' --></'+k+'>'
+    if(level&&/[hi]/.test(s)) {
+      const first=level==='title'
+      const tag=first?'h1':'h2'
+      const title='<'+tag+' class="wb-'+(first?'title':level==='short'?'subhead':'chapter')+'"><!-- '+slots.h+' --></'+tag+'>'
+      return '    <div data-slot="'+s+'" class="wb-heading">'+title+(s==='i'?'<!-- group related copy or action here -->':'')+'</div>'
+    }
+    const prose=level&&s==='p'?' class="wb-prose"':''
+    const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':slots[s]
+    return '    <'+k+' data-slot="'+s+'"'+prose+'><!-- '+note+' --></'+k+'>'
   })
   return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,'  </div>','</section>'].join('\n')
 }

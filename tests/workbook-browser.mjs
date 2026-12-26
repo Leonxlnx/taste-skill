@@ -8,7 +8,8 @@ import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
 import {labelScan} from '../skills/taste-skill/assets/workbook/labels.mjs'
 import {reviewer} from '../skills/taste-skill/assets/workbook/check.mjs'
-import {layoutCSS} from '../skills/taste-skill/assets/workbook/grid.mjs'
+import {stageCSS} from '../skills/taste-skill/assets/workbook/opening.mjs'
+import {layoutCSS,template} from '../skills/taste-skill/assets/workbook/grid.mjs'
 import {typeProof} from '../skills/taste-skill/assets/workbook/type.mjs'
 import {catalog} from '../skills/taste-skill/assets/workbook/catalog.mjs'
 
@@ -35,6 +36,27 @@ try{
     const actual=await evaluate(()=>document.querySelector('.wb-heading').getBoundingClientRect().width)
     assert(actual>px*.72,px+' collapsed to '+actual)
     assert.deepEqual(await evaluate(labelScan,{typesetOnly:true}),[])
+  }
+  // A low placement used to replace every title curve with the same
+  // unrelated size. Compare the rendered title with its own local proof.
+  for(const name of ['top','across','nest','below']){
+    const row={id:'focus',wide:'hh/dd',phone:'h/d',reading:name}
+    const part=level=>template(row,level).replace('<!-- heading -->',title)
+    const actual='<div class="wb-cover">'+part('title')+'</div>'+part('chapter')
+    for (const x of [390,1440]){
+      await width(x)
+      await put(actual)
+      const measure=()=>evaluate(()=>[...document.querySelectorAll('h1,h2')].map(e=>{
+        const f=getComputedStyle(e)
+        return [parseFloat(f.fontSize),f.letterSpacing,f.fontWeight,e.parentNode.clientWidth]
+      }))
+      const original=await measure()
+      await put('<style>'+stageCSS(row)+'</style>'+actual)
+      const current=await measure()
+      assert.deepEqual(current[1],original[1])
+      assert(current[1][0]<=current[0][0],name+' chapter size')
+      if(current[0][3]===original[0][3])assert.deepEqual(current[0],original[0])
+    }
   }
   await width(390)
   await put('<style>.wb-heading{inline-size:auto}</style>'+sample)
