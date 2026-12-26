@@ -723,7 +723,7 @@ const ONCE_A_PAGE = ['bleed-panel', 'mirrored'];
 const sectionsArg = opt('sections', 7);
 let sections = Number(sectionsArg);
 // the page's main action. link: a store, download or app link (Buy on Steam, the App Store, Install): a link button,
-// never a form (SKILL.md step 2). With no --action, the armed gate's --primary is read: a primary that names a store,
+// never a form (kit.md step 2). With no --action, the armed gate's --primary is read: a primary that names a store,
 // a download, an install, a wishlist or a sign-up is a link action, so the deal never makes it a form (r8: a Steam
 // purchase was dealt close-form)
 const LINK_ACTIONS = ['trial', 'visit', 'link'];
@@ -1223,7 +1223,7 @@ if (cmd === 'deal') {
   const frameHistory = readHistory(histFile);
   const forcedStory = opt('story');
   if (forcedStory === true) throw new Error('--story needs a shape id from library/stories.json');
-  // the copy notes' ## Story (SKILL.md step 2, written before the deal): its Shape is the page's story unless --story names
+  // the copy notes' ## Story (kit.md step 2, written before the deal): its Shape is the page's story unless --story names
   // another, and its Turn line names the row and the kind of change the big moment shows (references/story.md, The turn).
   // (r13: the notes of seamline said work-path and halde two-part-promise; the plan dealt other shapes and its scene
   // ignored the turn)
@@ -2251,11 +2251,11 @@ if (cmd === 'deal') {
   console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes (the story only: every other dealt part is kept), and say why on plan line 3. Write the ## Story block in the copy notes first.');
   // (no invitation to --view wide: the model took it on 7 of 28 pages and it forced the headline above the window; the
   // flag still shapes the centred hero's window when the deal gives that hero)
-  // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
+  // the signature move is written before the deal (kit.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   // copy.md still holding an earlier page's signature asks for a new one (item 7); the build's own re-deal never does
   if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
-  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (sigNames && String(big?.row || '').split(/\s/)[0] === signatureRow ? ' It names the move\'s fact: it is the page\'s one held stage, the ' + move.id + ' move (the move line) on ' + signatureRow + '.' : '') + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && !sigNames && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
+  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (sigNames && String(big?.row || '').split(/\s/)[0] === signatureRow ? ' It names the move\'s fact: it is the page\'s one held stage, the ' + move.id + ' move (the move line) on ' + signatureRow + '.' : '') + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && !sigNames && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: kit.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   // a face of another kind's list (a type-led hero on a kind with no face of character) is given to css with --force
   const typeForce = suits(type, page) ? '' : ' --force';
@@ -2534,7 +2534,7 @@ if (cmd === 'deal') {
     { const bm = String(get('big moment')?.first || ''), ar = /^(the architecture \S+ \(the architecture line above\)[^:]*: the page's one held stage and its peak)/.exec(bm);
       put('big moment', ar ? ar[1] + '; nothing else pins beside it; build it first, after the hero' : cut(bm, 260)); }
     put('second', cut(get('second')?.first, 200));
-    put('signature', cut(String(get('signature')?.first || '').replace('SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in', 'write it now, before any section (SKILL.md step 3), as one line in')
+    put('signature', cut(String(get('signature')?.first || '').replace('kit.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in', 'write it now, before any section (kit.md step 3), as one line in')
       .replace(/<the one thing a visitor will remember[^>]*>/, '<the one thing a visitor will remember>').replace(/<how: [^>]*>/, '<how>'), 220));
     // each section in one line: its scene role (data-bleed where dealt), heading size, ground, what builds it, its picture
     const H = { display: 'display line', statement: 'statement heading', quiet: 'quiet heading' };

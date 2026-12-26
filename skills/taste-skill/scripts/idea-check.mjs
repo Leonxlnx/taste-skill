@@ -21,7 +21,7 @@
       --kind  software | gaming | tech | product | service | place (default: idea.md's Kind: line, else plan.json)
       --json  print idea.json instead of the report
 
-  idea.md, in your own words, before the deal (SKILL.md step 3):
+  idea.md, in your own words, before the deal (kit.md step 3):
     Kind: place
     Idea: <the concept in one sentence>
     #room | form: <what you would build> | motion: <how it moves>      (one line a row)
@@ -110,7 +110,7 @@ L.push('');
 if (result.signature) {
   const s = result.signature;
   L.push(`Signature #${s.id || '?'}: ${s.verdict === 'own' ? 'own' : s.verdict === 'generic' ? 'GENERIC (' + s.generic + ', ' + pct(s.share) + ' of studied sites): the signature is never generic' : 'NOT OWN (' + s.verdict + '): the signature is your own idea, never a library pick'}${s.missingRow ? ' (no row #' + s.id + ' in sections.txt)' : ''}`);
-} else L.push('Signature: none in copy.md. Write "Signature: #<id> | <what they remember> | <how>" (SKILL.md step 3).');
+} else L.push('Signature: none in copy.md. Write "Signature: #<id> | <what they remember> | <how>" (kit.md step 3).');
 const stay = result.rows.filter(r => r.verdict === 'generic').length;
 L.push(`Rows that stay generic: ${stay} of ${c.rows} (at most ${Math.floor(c.rows / 3)}; the footer, a FAQ and the close may be among them).`);
 for (const v of verdicts) L.push('OPEN: ' + v.msg + '. ' + v.fix + '.');

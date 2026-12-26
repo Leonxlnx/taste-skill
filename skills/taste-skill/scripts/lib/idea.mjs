@@ -498,7 +498,7 @@ export async function ideaGateChecks(dot, skillDir, html = '') {
   const read = f => { try { return fs.readFileSync(path.join(dot, f), 'utf8'); } catch { return null; } };
   const sections = read('sections.txt');
   if (sections === null || !parseRows(sections).length) return [];
-  const fix = 'write your idea in .taste-skill/idea.md, then run node <skill>/scripts/idea-check.mjs and act on what it prints (SKILL.md step 3)';
+  const fix = 'write your idea in .taste-skill/idea.md, then run node <skill>/scripts/idea-check.mjs and act on what it prints (kit.md step 3)';
   let rec = null;
   try { rec = JSON.parse(read('idea.json') || 'null'); } catch { rec = null; }
   const copy = read('copy.md') || '';
