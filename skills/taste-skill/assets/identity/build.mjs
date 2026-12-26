@@ -8,7 +8,7 @@ import { render } from './print.mjs';
 export function readWords(value) {
   const limits={brand:72,title:180,heading:134,body:480,action:68};
   const fixed=['paper','ink','accent','alt'];
-  const options=new Set([...Object.keys(limits),...fixed,'lang','voice','family','focus']);
+  const options=new Set([...Object.keys(limits),...fixed,'lang','voice','family','focus','seed']);
   if(!value || typeof value!=='object' || Array.isArray(value) ||
       Object.keys(value).some(k=>!options.has(k)))
     throw Error('Use the fields in identity.mjs --help only.');
@@ -39,6 +39,10 @@ export function readWords(value) {
   if(Object.hasOwn(value,'voice')){
     if(!voices.includes(value.voice))throw Error('Use a known voice.');
     result.voice=value.voice;
+  }
+  if(Object.hasOwn(value,'seed')){
+    if(!Number.isSafeInteger(value.seed)||value.seed<0)throw Error('Use a nonnegative integer for seed.');
+    result.seed=value.seed;
   }
   if(Object.hasOwn(value,'focus')){
     if(!Array.isArray(value.focus)||value.focus.length!==2||

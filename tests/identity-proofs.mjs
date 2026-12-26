@@ -16,6 +16,7 @@ const input=readWords(actual);
 assert.equal(input.accent,'#33ddff');
 for(const [field,value] of [
   ['title',' \t  '], ['body',8], ['heading','x'.repeat(135)], ['body','bad\u0000line'],
+  ['seed',-1],['seed',2.4],['seed','2'],['seed',false],['seed',Number.MAX_SAFE_INTEGER+1],
   ['voice','forward'],['family','";color:red;'],['lang','"<>'],['lang',2],['face','#abcdef'],
   ['accent','var(--hot)'],['focus',[.2,null]],['focus',[5,-1]],['focus',[5,101]],['focus',{}],
   ['family','a\nb'],['ink','#112233ff'],['lang','auto'],['action','\u202eOpen'],['constructor',1]
@@ -54,10 +55,33 @@ for(const [title,voice] of [
     assert(p.roles.title.tracking>=-.04);
   }
 }
+const sets=new Set(),families=new Set();
+for(let i=0;i<48;i++){
+  const settings=readWords({...actual,brand:'Lab '+i,voice:'technical',title:'Review a change and share your work',seed:i});
+  const pages=trials(settings,true);
+  const faces=pages.map(x=>x.roles.title.family);
+  assert.equal(new Set(faces).size,3);
+  assert(pages.some(x=>x.roles.title.weight<550));
+  assert(pages.some(x=>x.roles.title.weight>=650));
+  sets.add(pages.map(x=>x.key).sort().join(' '));
+  for (const name of faces)families.add(name);
+}
+assert(sets.size>=12);
+assert(families.size>=6);
+const cut=input=>trials(readWords({...actual,voice:'technical',...input}),true).map(p=>[p.key,p.layout]);
+assert.deepEqual(cut({}),cut({seed:0,body:'Ändere den Winkel des Lichts.'}));
+assert(new Set(Array.from({length:6},(_,seed)=>JSON.stringify(cut({seed})))).size>=4);
+for(const context of ['quiet','open','sharp','printed','technical','clinic','festival','book','hotel','bakery','unknown']){
+  for(const label of ['Wow','Die Zukunft ist nicht vorhersehbar.']){
+    const pages=trials(readWords({...actual,brand:context,title:label}),false);
+    assert.equal(new Set(pages.map(p=>p.roles.title.family)).size,3);
+  }
+}
 const proof=makeIdentity(input);
 const html=proof.files['proof.html'];
 assert(JSON.stringify(proof)===JSON.stringify(makeIdentity(input)),'Replay changed');
 assert(!/<script|https?:|@import/i.test(html));
+assert(html.includes('id="plain"') && html.includes('Type only'));
 assert(html.includes('Content-Security-Policy')&&html.includes("default-src 'none'"));
 assert.equal(html.split(actual.title).length,4);
 for(const {key,paper,accent,ink} of proof.settings) {

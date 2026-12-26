@@ -10,6 +10,7 @@
   Supply all five text fields. Colors are optional (#rgb or #rrggbb). Add
   "alt" for your second ground, "family" to keep a project font, "lang" for
   language, "voice" to favor technical, open, printed, sharp or quiet type.
+  Add "seed":7 or another nonnegative integer for a fresh set of trials.
   Optional --image is one local, public JPEG, WebP, PNG or AVIF. It needs
   Chrome or Edge. It supplies colors if missing. Only --embed includes
   a preview and the focal crop in proof.html. Add "focus":[x,y] in percent.

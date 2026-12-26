@@ -34,7 +34,7 @@ fieldset{min-width:0;border:0;padding:0;margin:0}
 .pic{display:block;inline-size:100%;aspect-ratio:1.24;background-image:var(--picture);background-position:var(--point);background-size:cover;background-repeat:no-repeat}
 .screen .pic{aspect-ratio:var(--ratio);background-size:contain;background-position:50%}
 .close{overflow-wrap:anywhere;padding-block:9cqi;display:flex;align-items:center;justify-content:center;text-align:center}
-.close .ts-brand{font-size:clamp(1.5rem,var(--stamp),42rem);max-width:100%;text-wrap:balance;line-height:1.1}
+.work .close .ts-brand{font-size:clamp(1.5rem,var(--stamp),42rem);max-width:100%;text-wrap:balance;line-height:1.1}
 @media print,(forced-colors:active){.ts-action{border:1px solid}}
 .spread .opener h3{max-width:23ch}
 .spread .ts-action{border-radius:100em}
@@ -77,6 +77,18 @@ fieldset:has(#spread:checked) .sheet:not(.spread),
 fieldset:has(#cover:checked) .sheet:not(.cover),
 fieldset:has(#imprint:checked) .sheet:not(.imprint){display:none}
 fieldset:has(#small:checked) .sheet{width:min(390px,100%);margin-inline:auto}
+/* Compare the same words at the same size, with pictures and palette removed. */
+fieldset:has(#plain:checked) .sheet {
+ .work, .inside {background:white;color:#141414}
+ .patches, .sample, .close {display:none}
+ .opener,.inside {display:block;text-align:start;padding:6cqi;max-width:none}
+ .opener h3,.inside h4,.inside p {max-width:none;margin-inline:0;text-wrap:balance}
+ .opener h3 {margin-top:1.75rem;font-size:clamp(2rem,10cqi,5rem)}
+ .opener .ts-brand {font-size:1.5rem}
+ .inside h4 {font-size:clamp(1.75rem,7cqi,3rem)}
+ .inside p {font-size:1.125rem;text-wrap:pretty;max-inline-size:30em}
+ .opener .ts-action {background:#141414;color:white;font-size:1rem;border-radius:.375em;padding-inline:1.2em}
+}
 @media(max-width:550px){
  .bar{gap:4px}
  .bar label{padding:6px;gap:6px}
@@ -128,7 +140,7 @@ export function render(input,options,still,screen) {
     '<title>'+safe(brand)+' | Type and color</title><style>'+[...fonts,paper,image,...optionsCSS].join('\n')+
     '</style></head><body><main><fieldset><legend class="clip">Compare proofs</legend>'+
     '<div class="bar"><strong>Type and color</strong><div class="controls">'+choice('compare','All')+
-    header+'</div><label><input id="small" type="checkbox">Phone width</label></div>'+
+    header+'</div><label><input id="plain" type="checkbox">Type only</label><label><input id="small" type="checkbox">Phone width</label></div>'+
     '<div class="sheets">'+options.map(sheet).join('')+'</div></fieldset>'+
     '<p class="notes">Check the opening, a reading passage and the closing name. The action shows its actual size. '+
     'Use the font and color files from the same folder. Recheck after fitting the full page.</p></main></body></html>\n';

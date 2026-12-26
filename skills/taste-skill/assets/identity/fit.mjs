@@ -1,7 +1,7 @@
 // Measure only the known local Latin families. The project can name another
 // face, but then the browser, not the table, must check its available glyphs.
 import { readFileSync } from 'node:fs';
-import { hash } from '../../scripts/lib/style-random.mjs';
+import { hash, ranked } from '../../scripts/lib/style-random.mjs';
 import { readAdvances } from './advances.mjs';
 
 const fonts = new Map([
@@ -21,6 +21,10 @@ const fonts = new Map([
 // The second half of a row is an optional displayFace(role, type).
 const cuts = {
   direct:    ['Instrument Sans',700,-.010,470],
+  book:      ['Instrument Sans',455,-.018,470],
+  civic:     ['Public Sans',710,-.023,500],
+  soft:      ['Figtree',450,-.014,480],
+  compact:   ['Familjen Grotesk',660,-.018,460],
   light:     ['Public Sans',350,-.030,500],
   human:     ['Familjen Grotesk',500,-.020,460],
   strong:    ['Figtree',815,-.010,480],
@@ -37,29 +41,45 @@ function brief(copy,context) {
   const title=copy.title.normalize('NFC'), words=title.split(/\s+/u);
   const long=words.some(w=>w.length>=12) || title.length>46;
   const short=!long && title.length<=23 && words.length<=4;
-  const wide=short?'wide':long?'condensed':'human';
+  const letter=long?'condensed':'wide';
   const options=[
-    ['quiet', /^(?:quiet)$/u,['light','human','geometric']],
-    ['open', /^(?:open)$/u,['human','rounded',wide]],
-    ['sharp', /^(?:sharp)$/u,['direct',long?'condensed':'wide','strong']],
-    ['printed', /^(?:printed)$/u,['serif',long?'condensed':'human','contrast']],
-    ['formal', /\b(?:clinic|medical|insurance|legal|lawyer|kanzlei|klinik|praxis|gesundheit|verwaltung|versicherung)/u, ['light','direct','geometric']],
+    ['quiet', /^quiet$/u,'light soft','human compact book','geometric contrast'],
+    ['open', /^open$/u,'human soft','rounded compact',letter+' geometric'],
+    ['sharp', /^sharp$/u,'direct compact','strong civic',letter],
+    ['printed', /^printed$/u,'book human soft','serif',long?'condensed contrast':'contrast wide'],
+    ['formal', /\b(?:clinic|medical|insurance|legal|lawyer|kanzlei|klinik|praxis|gesundheit|verwaltung|versicherung)/u, 'light soft','direct civic','geometric book'],
     ['technical', /\b(?:ai\b|ki\b|browser|software|tech|data|api\b|sdk\b|cli\b|dev(?:eloper|ops)|terminal|deploy|debug|cloud|code|engineering|database|entwickl|quellcode|daten|programmier|schnittstelle|werkzeug)/u,
-      long?['condensed','direct','geometric']:['direct','geometric','condensed']],
+      'book soft light human','direct civic compact strong',short?'wide geometric':'condensed geometric'],
     ['event', /\b(?:festival|concert|tour dates|sport|running|race|cycling|band\b|gig\b|poster|theater|tanz|konzert|rennen|lauf|plakat|bühne|fußball)/u,
-      long?['condensed','strong','poster']:['poster',wide,'strong']],
+      'strong civic compact','poster rounded',letter],
     ['reading', /\b(?:books?|readers?|journal|essay|author|editorial|magazine|publishing|publication|research|buch|bücher|verlag|zeitschrift|forschung|literatur|lesung|texte)/u,
-      ['serif','human',long?'light':'contrast']],
+      'human light soft','serif',long?'book contrast':'contrast compact'],
     ['craft', /\b(?:ceramic|design|gallery|architecture|architect|photo|textile|furniture|hotel|garden|studio|florist|keramik|atelier|galerie|architekt|möbel|garten|gäste|blumen|schmuck)/u,
-      [long?'light':'contrast','geometric','serif']],
+      'book light human','geometric contrast',long?'condensed serif':'serif compact'],
     ['warm', /\b(?:food|bakery|bread|coffee|café|cafe|kids|school|education|toy|cook|friendly|bäck|brot|kaffee|schule|lernen|kinder|spiel|küche|kochen|rezepte)/u,
-      ['rounded',wide,'geometric']]
+      'soft human book','rounded compact',letter+' geometric']
   ];
   // Explicit field first. Copy can refine an otherwise open brief.
   const match=s=>options.find(([,re])=>re.test(s.normalize('NFC').toLowerCase()));
-  const [profile,,order]=match(context) || match(Object.values(copy).join(' ')) ||
-    ['general',null,[long?'condensed':'direct','geometric',short?'wide':'rounded']];
-  return {profile,order,long,short,caps:/\p{Lu}/u.test(title)&&! /\p{Ll}/u.test(title)};
+  const [profile,,...sets]=match(context) || match(Object.values(copy).join(' ')) ||
+    ['general',null,'light book human soft','direct civic strong compact',letter+' rounded geometric'];
+  return {profile,sets,long,short,caps:/\p{Lu}/u.test(title)&&! /\p{Ll}/u.test(title)};
+}
+
+// Hold the project still across text edits. Pick one candidate from each
+// compatible group, keeping three distinct title faces when no face is fixed.
+// The same identity can have a quiet proof even in a very technical field.
+function orderFor(plan,seed) {
+  const name=k=>cuts[k][4]??cuts[k][0];
+  const groups=plan.sets.map((s,i)=>ranked(s.split(' '),seed+'#'+i,k=>k));
+  const options=[];
+  for(const a of groups[0]) for(const b of groups[1]) for(const c of groups[2]) {
+    const row=[a,b,c];
+    if (new Set(row.map(name)).size===3) options.push(row);
+  }
+  const first=options[hash(seed+'#faces')%options.length];
+  const second=groups.flat().filter(k=>!first.includes(k));
+  return [...ranked(first,seed+'#show',k=>k),...second];
 }
 
 function typeFor(key,fixed) {
@@ -84,7 +104,7 @@ const round=x=>Math.round(x*100)/100;
 function rolesFor(type,copy,plan,key,read) {
   const {family,title,menu,tracking,display:d}=type;
   const big=['poster','strong','wide','rounded'].includes(key);
-  const light=['light','contrast','geometric','serif'].includes(key);
+  const light=['light','soft','book','contrast','geometric','serif'].includes(key);
   const prose=plan.profile==='reading' || copy.paragraph.length>160;
   const stamp=!!d && copy.brand.length<=11 && !plan.long && !['serif','contrast'].includes(key);
   const headline={family:d?.family??family,weight:d?.weight??title,tracking:d?.tracking??tracking,
@@ -198,10 +218,11 @@ export function trials(input, screen) {
   const {brand,title,heading,body:paragraph,action,family,voice}=input;
   const copy={brand,title,paragraph,action};
   const subject=Object.values(copy).join(' ');
+  const seed=brand+'\n'+(input.seed??0);
   const plan=brief(copy,voice || (screen?'technical':''));
   const tech=!!screen || plan.profile==='technical' || /\b(?:browser|app|software|api|coding|modell?|ki|ai)\b/iu.test(subject);
   const bag=family ? ['direct','light','strong'] :
-    [...new Set([...plan.order,'human','light','strong','geometric','direct','rounded'])];
+    [...new Set([...orderFor(plan,seed),'human','light','strong','geometric','direct','rounded'])];
   const cache=new Map();
   function local(name) {
     if(!cache.has(name))cache.set(name,source(name));
@@ -226,7 +247,7 @@ export function trials(input, screen) {
     if (result.filter(t=>!t.loss).length===3) break;
   }
   const best=result.sort((a,b)=>a.loss-b.loss).slice(0,3);
-  const sequence=hash(subject)%3;
+  const sequence=hash(seed+'#layout')%3;
   const layouts=['spread','cover','imprint'];
   const offsets=[.0041,-.3233,.3175];
   return best.map(({key,fonts,roles},i)=>{
