@@ -198,7 +198,10 @@ if (!process.argv.includes('--core')) {
     }finally{
       if(lstatSync(scratch).isSymbolicLink())rmSync(scratch)
     }
-    run(['software','task.json','--seed','8'])
+    const summary=run(['software','task.json','--seed','8'])
+    assert.match(summary,/revision\/README\.md/)
+    assert(preview.pieces.some(d=>d.name==='revision'))
+    assert.deepEqual(readdirSync(resolve(parent,first,'revision')).sort(),['README.md','revision.css','revision.mjs'])
     const ticket=JSON.parse(read(f))
     assert.equal(ticket.seed,8)
     const memory=readdirSync(parent).find(k=>k.startsWith('taste-book-'))

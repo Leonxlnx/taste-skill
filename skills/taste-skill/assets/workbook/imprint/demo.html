@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arco | Motif ceramic tiles</title>
+  <link rel="stylesheet" href="./imprint.css">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 1rem/1.35 Arial, sans-serif }
+    h1, p, figure { margin: 0 }
+    button, input { font: inherit; color: inherit; cursor: pointer }
+    svg { display: block }
+    .catalogue {
+      --paper: #eff2fe;
+      --ink: #13245c;
+      --glaze: #183cb7;
+      --chalk: #fcfcfa;
+      --slip: #93aff6;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(345px, 42fr) 58fr;
+    }
+    [data-finish="paprika"] { --paper: #fff0ef; --ink: #611e1a; --glaze: #cd3e21; --slip: #ffa58c }
+    [data-finish="juniper"] { --paper: #eaf5ef; --ink: #0c4038; --glaze: #0c6a5a; --slip: #7bc2aa }
+    [data-finish="plum"] { --paper: #faf0fa; --ink: #461c46; --glaze: #75336d; --slip: #d3a6cd }
+    .source { position: absolute; width: 0; height: 0 }
+    .sheet {
+      --space: clamp(32px, 4vw, 90px);
+      container-type: inline-size;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      position: relative;
+      padding: var(--space);
+      gap: clamp(36px, 5vh, 68px);
+      min-height: max(475px, 33vw);
+    }
+    .sheet [data-imprint-trigger] {
+      position: relative;
+      z-index: 2;
+      inline-size: 100%;
+      font-size: 16cqi;
+      color: var(--ink);
+      transition: color .12s .18s;
+    }
+    .sheet [data-imprint-trigger][aria-expanded="true"] { color: var(--paper); transition-delay: .07s }
+    .sheet .imprint-words { inline-size: 4.57em }
+    .imprint-words svg { flex: none; width: auto; height: 1em; fill: currentColor; fill-rule: evenodd }
+    .sheet nav {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 2.7vh, 34px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: var(--space);
+    }
+    [data-imprint-ready] nav {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding-top: calc(var(--space) + 16cqi + 24px);
+    }
+    .sheet nav a {
+      gap: .45em;
+      font: 400 min(15cqi, 9.5vh)/1.08 Georgia, 'Times New Roman', serif;
+      text-decoration: none;
+      letter-spacing: -.055em;
+    }
+    nav .tile { inline-size: .82em; block-size: .82em }
+    nav .tick { margin-left: auto; inline-size: .44em; opacity: 0 }
+    nav [aria-current] .tick { opacity: 1 }
+    nav a:is(:hover, :focus-visible) .tile { transform: rotate(90deg) }
+    .product { align-self: center }
+    .product h1 {
+      font: 400 min(33cqi, 25vh)/1 Georgia, 'Times New Roman', serif;
+      letter-spacing: -.075em;
+      margin-left: -.035em;
+    }
+    .product p {
+      margin-top: .95em;
+      font-size: clamp(16px, 4.35cqi, 24px);
+      letter-spacing: -.02em;
+    }
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: .5rem;
+      font-size: clamp(15px, 4cqi, 20px);
+    }
+    .options[hidden] { display: none }
+    .swatches { display: flex; margin: 8px 0 0 -7px }
+    .swatches label {
+      position: relative;
+      width: clamp(44px, 12cqi, 66px);
+      height: clamp(44px, 12cqi, 66px);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .swatches input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0 }
+    .swatches span { background: var(--sample); border-radius: 50%; width: 68%; aspect-ratio: 1 }
+    .swatches :checked + span { outline: 2px solid currentColor; outline-offset: 3px }
+    .swatches :focus-visible + span { outline: 3px double currentColor; outline-offset: 5px }
+    .turn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      background: none;
+      border: none;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+    .turn svg { height: clamp(44px, 12cqi, 66px); width: auto; padding: 6px }
+    .turn:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+    .wall { position: relative; overflow: hidden; background: var(--glaze) }
+    .wall > svg { position: absolute; width: 100%; height: 100%; inset: 0 }
+    #field use { transform-origin: 60px 60px }
+    @media (prefers-reduced-motion: no-preference) {
+      nav .tile, .turn svg { transition: transform .38s cubic-bezier(.27,0,.1,1) }
+      .turn:is(:hover, :focus-visible) svg { transform: rotate(28deg) }
+      #field use { transition: transform .45s cubic-bezier(.3,0,.1,1) }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet [data-imprint-trigger] { transition: none }
+    }
+    @media (max-width: 740px) {
+      .catalogue { grid-template-columns: 100%; grid-template-rows: auto 1fr }
+      .sheet {
+        --space: clamp(20px, 6.2vw, 40px);
+        gap: clamp(20px, 4vh, 38px);
+        min-height: max(332px, 77vw);
+      }
+      .sheet [data-imprint-trigger] { font-size: min(16cqi, 66px) }
+      .sheet nav { gap: max(6px, 1.8cqi); padding-block-end: 15px }
+      [data-imprint-ready] nav { padding-top: calc(var(--space) + min(16cqi, 66px) + 14px) }
+      .sheet nav a { font-size: min(12cqi, 59px) }
+      .product h1 { font-size: min(26cqi, 105px) }
+      .product p { margin-top: .48em }
+      .swatches, .turn { gap: 0 }
+      .swatches { margin-top: 0 }
+      .wall { min-height: min(74vw, 365px) }
+    }
+    @media (forced-colors: active) {
+      .swatches span { forced-color-adjust: none; color: CanvasText }
+      .wall svg, nav .tile { forced-color-adjust: none }
+    }
+  </style>
+</head>
+<body>
+  <main class="catalogue" data-finish="ultramarine">
+    <svg class="source" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <g id="art-arco">
+          <rect width="120" height="120" fill="var(--glaze)"/>
+          <path fill="none" stroke="var(--chalk)" stroke-width="46" d="M60 0A60 60 0 0 1 0 60M60 120A60 60 0 0 1 120 60"/>
+          <path fill="none" stroke="var(--glaze)" stroke-width="7" d="M60 0A60 60 0 0 1 0 60M60 120A60 60 0 0 1 120 60"/>
+        </g>
+        <g id="art-riga">
+          <rect width="120" height="120" fill="var(--chalk)"/>
+          <path fill="var(--glaze)" d="M0 0H44L0 44ZM0 72 72 0H120L0 120ZM120 76V120H76Z"/>
+          <path fill="var(--slip)" d="M120 32V48L48 120H32Z"/>
+        </g>
+        <g id="art-scala">
+          <rect width="120" height="120" fill="var(--glaze)"/>
+          <path fill="var(--chalk)" d="M0 0H40V40H80V80H120V120H80V80H40V40H0ZM0 80H40V120H0ZM80 0H120V40H80Z"/>
+          <path fill="var(--slip)" d="M0 40H40V80H0ZM40 80H80V120H40Z"/>
+        </g>
+        <g id="art-luna">
+          <rect width="120" height="120" fill="var(--chalk)"/>
+          <path fill="var(--glaze)" d="M0 0H120A120 120 0 0 1 0 120Z"/>
+          <path fill="var(--slip)" d="M0 0H80A80 80 0 0 1 0 80Z"/>
+          <path fill="var(--chalk)" d="M0 0H40A40 40 0 0 1 0 40Z"/>
+        </g>
+        <path id="check" d="m3 13 6 6L22 5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      </defs>
+    </svg>
+
+    <div class="sheet">
+      <header data-wb-imprint>
+        <button type="button" data-imprint-trigger aria-label="Motif index" aria-expanded="false"
+          aria-controls="collection" data-imprint-close="Close Motif index">
+          <span class="imprint-words" aria-hidden="true">
+            <span>
+              <svg viewBox="0 0 52 48"><path d="M0 48V0H16L26 21 36 0H52V48H39V20L30 39H22L13 20V48Z"/></svg>
+              <svg viewBox="0 0 48 48"><path d="M24 0C9 0 0 10 0 24S9 48 24 48 48 38 48 24 39 0 24 0ZM24 12C31 12 34 17 34 24S31 36 24 36 14 31 14 24 17 12 24 12Z"/></svg>
+              <svg viewBox="0 0 42 48"><path d="M0 0H42V12H28V48H14V12H0Z"/></svg>
+              <svg viewBox="0 0 14 48"><path d="M0 0H14V48H0Z"/></svg>
+              <svg viewBox="0 0 38 48"><path d="M0 0H38V12H14V20H34V31H14V48H0Z"/></svg>
+            </span>
+            <span>
+              <svg viewBox="0 0 14 48"><path d="M0 0H14V48H0Z"/></svg>
+              <svg viewBox="0 0 45 48"><path d="M0 48V0H13L32 25V0H45V48H32L13 23V48Z"/></svg>
+              <svg viewBox="0 0 45 48"><path d="M0 0H20C36 0 45 9 45 24S36 48 20 48H0ZM14 12V36H20Q31 36 31 24T20 12Z"/></svg>
+              <svg viewBox="0 0 38 48"><path d="M0 0H38V11H14V18.5H34V29.5H14V37H38V48H0Z"/></svg>
+              <svg viewBox="0 0 46 48"><path d="M0 0H16L23 13 30 0H46L31 23 46 48H30L23 34 16 48H0L15 23Z"/></svg>
+            </span>
+            <span>
+              <svg viewBox="0 0 47 48"><path d="M47 19H33Q31 12 24 12C17 12 14 17 14 24S17 36 24 36Q31 36 33 29H47Q43 48 24 48C9 48 0 38 0 24S9 0 24 0Q43 0 47 19Z"/></svg>
+              <svg viewBox="0 0 34 48"><path d="M0 0H14V36H34V48H0Z"/></svg>
+              <svg viewBox="0 0 48 48"><path d="M24 0C9 0 0 10 0 24S9 48 24 48 48 38 48 24 39 0 24 0ZM24 12C31 12 34 17 34 24S31 36 24 36 14 31 14 24 17 12 24 12Z"/></svg>
+              <svg viewBox="0 0 41 48"><path d="M40 15H27Q27 10 20 10Q14 10 14 14C14 20 41 15 41 32Q41 48 20 48T0 32H13Q13 38 20 38T27 34C27 28 1 33 1 15Q1 0 20 0T40 15Z"/></svg>
+              <svg viewBox="0 0 38 48"><path d="M0 0H38V11H14V18.5H34V29.5H14V37H38V48H0Z"/></svg>
+            </span>
+          </span>
+          <span class="imprint-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <nav id="collection" aria-label="Tile collection" data-imprint-panel>
+          <a href="#arco">
+            <svg class="tile" viewBox="0 0 120 120" aria-hidden="true"><use href="#art-arco"/></svg>
+            Arco
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+          </a>
+          <a href="#riga">
+            <svg class="tile" viewBox="0 0 120 120" aria-hidden="true"><use href="#art-riga"/></svg>
+            Riga
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+          </a>
+          <a href="#scala">
+            <svg class="tile" viewBox="0 0 120 120" aria-hidden="true"><use href="#art-scala"/></svg>
+            Scala
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+          </a>
+          <a href="#luna">
+            <svg class="tile" viewBox="0 0 120 120" aria-hidden="true"><use href="#art-luna"/></svg>
+            Luna
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg>
+          </a>
+        </nav>
+      </header>
+
+      <div class="product" aria-live="polite">
+        <article id="arco"><h1>Arco</h1><p>Glazed ceramic, 15 × 15 cm</p></article>
+        <article id="riga"><h1>Riga</h1><p>Satin porcelain, 20 × 20 cm</p></article>
+        <article id="scala"><h1>Scala</h1><p>Matt porcelain, 18 × 18 cm</p></article>
+        <article id="luna"><h1>Luna</h1><p>Glazed ceramic, 12 × 12 cm</p></article>
+      </div>
+
+      <div class="options" hidden>
+        <div role="radiogroup" aria-label="Glaze">
+          <output id="finish" aria-live="off">Ultramarine</output>
+          <div class="swatches">
+            <label style="--sample:#183cb7"><input type="radio" name="glaze" value="ultramarine" aria-label="Ultramarine" checked><span></span></label>
+            <label style="--sample:#cd3e21"><input type="radio" name="glaze" value="paprika" aria-label="Paprika"><span></span></label>
+            <label style="--sample:#0c6a5a"><input type="radio" name="glaze" value="juniper" aria-label="Juniper"><span></span></label>
+            <label style="--sample:#75336d"><input type="radio" name="glaze" value="plum" aria-label="Plum"><span></span></label>
+          </div>
+        </div>
+        <button type="button" class="turn">
+          Turn tiles
+          <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 3a15 15 0 1 1-13.6 8.6M11 3h7v7"/>
+            <path fill="currentColor" stroke="none" d="M12 12h5v5h-5zM19 12h5v5h-5zM12 19h5v5h-5zM19 19h5v5h-5z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <figure class="wall">
+      <svg viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="wall-title">
+        <title id="wall-title">Ultramarine Arco tiles</title>
+        <defs>
+          <pattern id="joints" patternUnits="userSpaceOnUse" width="120" height="120">
+            <path d="M119 1H1V119" fill="none" stroke="#fff" stroke-opacity=".33" stroke-width=".85"/>
+            <rect width="120" height="120" fill="none" stroke="#283249" stroke-width="1.5" opacity=".36"/>
+          </pattern>
+          <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <pattern id="enamel" patternUnits="userSpaceOnUse" width="120" height="120">
+            <rect width="120" height="120" filter="url(#grain)"/>
+          </pattern>
+          <pattern id="sample" patternUnits="userSpaceOnUse" width="120" height="120"><use href="#art-arco"/></pattern>
+        </defs>
+        <rect width="480" height="480" fill="url(#sample)"/>
+        <g id="field"></g>
+        <rect width="480" height="480" fill="url(#enamel)" opacity=".28" style="mix-blend-mode:multiply"/>
+        <rect width="480" height="480" fill="url(#joints)"/>
+      </svg>
+    </figure>
+  </main>
+
+  <script type="module">
+    import { mount } from './imprint.mjs'
+
+    const catalogue = document.querySelector('.catalogue')
+    const menu = document.getElementById('collection')
+    const articles = [...document.querySelectorAll('article')]
+    const links = [...menu.querySelectorAll('a')]
+    const field = document.getElementById('field')
+    const finish = document.getElementById('finish')
+    const wallTitle = document.getElementById('wall-title')
+    const arrangements = ['0011101011000101', '0101101001011010', '0000000000000000']
+    let layout = 0
+    let current = articles[0]
+
+    const tiles = Array.from(arrangements[0], (turn, index) => {
+      const viewport = document.createElementNS(field.namespaceURI, 'svg')
+      viewport.setAttribute('viewBox', '0 0 120 120')
+      viewport.setAttribute('width', 120)
+      viewport.setAttribute('height', 120)
+      viewport.setAttribute('x', index % 4 * 120)
+      viewport.setAttribute('y', Math.floor(index / 4) * 120)
+      const tile = document.createElementNS(field.namespaceURI, 'use')
+      tile.style.transform = 'rotate(' + turn * 90 + 'deg)'
+      viewport.append(tile)
+      field.append(viewport)
+      return tile
+    })
+    field.previousElementSibling.setAttribute('fill', 'var(--glaze)')
+
+    function show(article) {
+      const name = article.querySelector('h1').textContent
+      wallTitle.textContent = finish.value + ' ' + name + ' tiles, layout ' + (layout + 1)
+      for (const tile of tiles) tile.setAttribute('href', '#art-' + article.id)
+    }
+
+    function route() {
+      current = articles.find(item => '#' + item.id === location.hash) || articles[0]
+      articles.forEach(article => { article.hidden = article !== current })
+      for (const link of links) {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page')
+        else link.removeAttribute('aria-current')
+      }
+      document.title = current.querySelector('h1').textContent + ' | Motif ceramic tiles'
+      show(current)
+    }
+
+    function chooseGlaze() {
+      const choice = document.querySelector('[name="glaze"]:checked')
+      catalogue.dataset.finish = choice.value
+      finish.value = choice.getAttribute('aria-label')
+      show(current)
+    }
+
+    document.querySelector('.turn').addEventListener('click', () => {
+      layout = (layout + 1) % arrangements.length
+      tiles.forEach((tile, index) => {
+        tile.style.transform = 'rotate(' + arrangements[layout][index] * 90 + 'deg)'
+      })
+      show(current)
+    })
+    document.querySelector('.swatches').addEventListener('change', chooseGlaze)
+    document.querySelector('.options').hidden = false
+
+    for (const link of links) {
+      const preview = () => show(document.getElementById(link.hash.slice(1)))
+      link.addEventListener('pointerenter', event => {
+        if (!menu.inert && event.pointerType !== 'touch') preview()
+      })
+      link.addEventListener('focus', preview)
+    }
+    menu.addEventListener('pointerleave', () => show(current))
+    menu.addEventListener('focusout', event => {
+      if (!menu.contains(event.relatedTarget)) show(current)
+    })
+
+    mount(document.querySelector('[data-wb-imprint]'), {
+      onChange(open) { if (!open) show(current) }
+    })
+    window.addEventListener('hashchange', route)
+    chooseGlaze()
+    route()
+  </script>
+</body>
+</html>

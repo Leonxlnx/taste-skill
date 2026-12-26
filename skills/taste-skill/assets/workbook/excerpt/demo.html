@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift, the size of the edition</title>
+  <link rel="stylesheet" href="./excerpt.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      --paper: #f7f8f6;
+      --ink: #131617;
+      --signal: #ff6546;
+      --print: #f64325;
+      --excerpt-stroke: #ff9174;
+      --digit: clamp(3.35rem, min(6.85vw, 14vh), 7rem);
+      display: grid;
+      grid-template-columns: 46% 54%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 34rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .answer {
+      align-self: center;
+      justify-self: center;
+      width: min(79%, 40rem);
+      padding-block: 1.25rem;
+    }
+    h1, h2, h3, figure, p { margin: 0; }
+    h1 {
+      font-size: clamp(1.8rem, min(4.3vw, 9vh), 4.75rem);
+      line-height: 1.02;
+      font-weight: 500;
+      letter-spacing: -.061em;
+    }
+    h1 i {
+      font: italic 1.13em/.9 'Times New Roman', serif;
+      letter-spacing: -.066em;
+    }
+    .answer > p {
+      max-width: 29ch;
+      margin-top: 1.4em;
+      font-size: clamp(1.04rem, min(1.63vw, 3.3vh), 1.65rem);
+      line-height: 1.43;
+      color: #bfc2c2;
+      letter-spacing: -.014em;
+      text-wrap: pretty;
+    }
+    .answer strong { color: var(--paper); font-weight: 600; }
+    .equation {
+      margin-top: clamp(1.75rem, 7vh, 5rem);
+      display: grid;
+      row-gap: clamp(.3rem, 1.4vh, 1.1rem);
+    }
+    .equation button {
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: .2rem;
+      display: grid;
+      grid-template-columns: calc(var(--digit) * .44) calc(var(--digit) * 1.07) 1fr 2.4rem;
+      column-gap: clamp(.5rem, 1vw, 1.5rem);
+      align-items: center;
+      text-align: left;
+    }
+    .operator {
+      font-size: calc(var(--digit) * .43);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--signal);
+      text-align: center;
+    }
+    .quantity {
+      font: var(--digit)/.96 'Times New Roman', Times, serif;
+      letter-spacing: -.06em;
+      text-align: right;
+      padding-right: .06em;
+    }
+    .description {
+      padding-inline-start: .4em;
+      font-size: clamp(.98rem, 1.53vw, 1.48rem);
+      letter-spacing: -.022em;
+    }
+    .reference {
+      color: var(--signal);
+      font: 500 clamp(.95rem, 1.15vw, 1.2rem)/2.3rem 'Courier New', monospace;
+      letter-spacing: -.06em;
+      text-align: center;
+    }
+    .equation button[aria-pressed="true"] .quantity { color: var(--signal); }
+    .equation button[aria-pressed="true"] .reference {
+      background: var(--signal);
+      color: var(--ink);
+    }
+    @media (hover: hover) {
+      .equation button:hover .description {
+        text-decoration: underline;
+        text-underline-offset: .23em;
+        text-decoration-color: var(--signal);
+      }
+    }
+
+    .reader {
+      background: var(--paper);
+      color: var(--ink);
+      scrollbar-width: thin;
+      scrollbar-color: #9c9e9d transparent;
+    }
+    article {
+      width: min(79%, 44rem);
+      margin: 0 auto;
+      padding-block: clamp(2.4rem, 6.3vh, 6rem) 13vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    h2 {
+      font: italic clamp(4.5rem, 8.5vw, 9.5rem)/.87 'Times New Roman', Times, serif;
+      letter-spacing: -.075em;
+    }
+    header p {
+      font: clamp(.8rem, 1.06vw, 1rem)/1.4 Arial, Helvetica, sans-serif;
+      letter-spacing: -.01em;
+      text-align: right;
+    }
+    header b { font-size: 1.16em; }
+    figure { margin: clamp(1.4rem, 3.8vh, 3.5rem) 0 clamp(1.6rem, 4.8vh, 4rem); }
+    svg { display: block; width: 100%; }
+    figcaption {
+      margin-top: .9rem;
+      font: italic clamp(.88rem, 1.16vw, 1.1rem)/1.3 Georgia, serif;
+      text-align: right;
+      color: #545759;
+    }
+    .entry {
+      font: clamp(1.125rem, 1.64vw, 1.56rem)/1.54 Georgia, 'Times New Roman', serif;
+      letter-spacing: -.011em;
+    }
+    .entry p { position: relative; margin-bottom: 1em; }
+    .entry h3 {
+      font: italic 1.68em/1.1 'Times New Roman', Times, serif;
+      margin: 1.3em 0 .45em;
+      letter-spacing: -.04em;
+    }
+    .entry p[data-note]::before {
+      content: attr(data-note);
+      position: absolute;
+      right: calc(100% + .8rem);
+      top: .42em;
+      font: bold .7em/1.35 'Courier New', monospace;
+      color: #a9331c;
+    }
+    @media (max-width: 749px) and (min-height: 501px), (max-width: 569px) {
+      main {
+        --digit: clamp(2.4rem, 9vw, 3.2rem);
+        grid-template-columns: 100%;
+        grid-template-rows: max-content minmax(0, 1fr);
+        min-height: 32rem;
+      }
+      .answer { width: min(88%, 31rem); padding-block: clamp(1rem, 3vh, 1.8rem); }
+      h1 { font-size: clamp(1.75rem, 7.8vw, 2.5rem); }
+      .answer > p { font-size: .99rem; margin-top: .72em; line-height: 1.32; max-width: 34ch; }
+      .equation { margin-top: clamp(.72rem, 2.1vh, 1.5rem); row-gap: 0; }
+      .equation button { padding: .15rem 0; }
+      article { width: min(83%, 31rem); padding-top: 1.6rem; }
+      .entry { font-size: clamp(1.04rem, 4.4vw, 1.2rem); margin-left: .55rem; }
+      .entry p[data-note]::before { right: calc(100% + .43rem); }
+      h2 { font-size: clamp(3.7rem, 14vw, 5rem); }
+      header p { font-size: .765rem; }
+      figure { margin: 1.25rem 0 1.65rem; }
+      figcaption { margin-top: .65rem; font-size: .82rem; }
+    }
+    @media (min-width: 570px) and (max-height: 625px) {
+      main { min-height: 19rem; --digit: clamp(2.3rem, 10vh, 3.95rem); }
+      .answer { width: 86%; padding-block: 1rem; }
+      h1 { font-size: min(4.2vw, 7.4vh); }
+      .answer > p { margin-top: .7rem; font-size: clamp(.85rem, 3.2vh, 1.1rem); }
+      .equation { margin-top: .85rem; row-gap: 0; }
+      .description { font-size: clamp(.84rem, 1.65vw, 1.12rem); padding: 0; }
+      .equation button { column-gap: .35rem; padding: 0; }
+      article { width: 76%; padding-top: 1.4rem; }
+      .entry { font-size: 1.05rem; }
+      .entry p[data-note]::before { right: calc(100% + .35rem); }
+      h2 { font-size: min(8vw, 4rem); }
+      header p { font-size: .75rem; }
+    }
+    @media (min-width: 570px) and (max-width: 749px) and (min-height: 501px) {
+      main { min-height: 32rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main data-wb-excerpt>
+    <section class="answer" aria-labelledby="question">
+      <h1 id="question">Is <i>Swift</i> an edition<br>of 90 or 96?</h1>
+      <p><strong>The edition is 90.</strong> Mara Vale’s studio total includes six proofs.</p>
+      <div class="equation" role="group" aria-label="Citations from Vale’s journal">
+        <button type="button" data-excerpt-cite aria-controls="numbered" aria-label="90 numbered prints, citation 1">
+          <span class="operator" aria-hidden="true"></span>
+          <span class="quantity">90</span><span class="description">numbered prints</span>
+          <span class="reference">[1]</span>
+        </button>
+        <button type="button" data-excerpt-cite aria-controls="proofs" aria-label="Plus 6 artist’s proofs, citation 2">
+          <span class="operator" aria-hidden="true">+</span>
+          <span class="quantity">6</span><span class="description">artist’s proofs</span>
+          <span class="reference">[2]</span>
+        </button>
+        <button type="button" data-excerpt-cite aria-controls="signed" aria-label="Equals 96 signed sheets, citation 3">
+          <span class="operator" aria-hidden="true">=</span>
+          <span class="quantity">96</span><span class="description">signed sheets</span>
+          <span class="reference">[3]</span>
+        </button>
+      </div>
+      <div data-excerpt-status role="status" aria-atomic="true"></div>
+    </section>
+    <div class="reader" data-excerpt-reader role="region" aria-label="Mara Vale’s studio journal" tabindex="0">
+      <article aria-labelledby="print-title">
+        <header>
+          <h2 id="print-title">Swift</h2>
+          <p><b>Mara Vale</b><br>Studio journal<br><time datetime="2024-10-17">17 October 2024</time></p>
+        </header>
+        <figure>
+          <svg viewBox="0 0 640 314" role="img" aria-labelledby="swift-title">
+            <title id="swift-title">A black swift banking across a vermilion sun. Sharp cuts of light pick out the long sickle feathers.</title>
+            <defs>
+              <mask id="gouge" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="314">
+                <rect width="640" height="314" fill="white"/>
+                <g fill="black">
+                  <!-- Long cuts in the flight feathers of the far wing. -->
+                  <path d="M92 13Q206 22 283 58Q177 23 92 13M126 26Q230 44 300 78Q208 43 126 26M150 39Q234 54 310 95Q227 56 150 39M186 54Q257 72 319 108Q269 76 186 54M208 68Q267 85 310 111Q274 85 208 68"/>
+                  <path d="M290 46Q339 63 394 108Q345 72 290 46M283 53Q344 81 387 116Q339 82 283 53M307 71Q354 94 379 121Q343 92 307 71M326 87L340 97L376 127Q341 99 326 87M300 93Q330 104 351 124Q333 110 300 93"/>
+                  <path d="M132 137L254 158L201 152ZM122 194Q215 163 275 163Q208 169 122 194M114 201L232 176L194 181ZM217 178L281 168L257 174Z"/>
+                  <!-- A hooked contour on each near primary. -->
+                  <path d="M57 305Q221 267 298 217Q223 274 57 305M108 301Q247 266 327 216Q247 273 108 301M168 292Q306 252 337 217Q310 251 168 292M201 289Q294 265 359 213Q301 265 201 289M256 277Q319 251 371 211Q330 251 256 277M292 263Q338 241 384 207Q349 239 292 263M166 271Q269 239 303 201Q270 235 166 271"/>
+                  <path d="M343 230Q376 197 407 182Q387 193 343 230M381 223Q402 197 436 177Q418 190 381 223M408 209L433 184L423 197ZM296 223Q327 189 351 185Q330 196 296 223M322 214Q353 181 366 185Q352 187 322 214M357 200Q381 177 395 179Q382 181 357 200"/>
+                  <!-- Short, uneven cuts follow the shoulder and back. -->
+                  <path d="M326 139Q382 120 415 127Q368 125 326 139M343 143Q383 131 402 134Q386 135 343 143M314 151L359 142L350 146ZM354 155L389 141L374 149ZM375 162L396 151L387 158ZM386 171L402 161L399 166ZM285 159L313 153L303 157ZM288 169L333 156L319 163ZM302 177L360 157L340 167ZM344 173L366 161L361 166Z"/>
+                  <path d="M425 123Q475 110 521 112Q465 113 425 123M463 121L517 114L488 116ZM460 127L488 122L476 126ZM488 117L523 114L502 117Z"/>
+                  <!-- Eye, pale throat and the edge of the bill. -->
+                  <path d="M539 120Q553 110 568 118Q556 127 539 120M545 113Q557 108 565 114L554 112ZM576 125L597 128L579 128ZM576 133Q560 150 515 151L528 145L504 149L513 143L504 145L518 137L508 137Q534 131 549 135Q565 137 576 133M469 156L503 146L488 153ZM462 164L502 150L478 161Z"/>
+                </g>
+                <circle cx="554" cy="118.6" r="5.1" fill="white"/>
+                <circle cx="556" cy="117" r="1.6" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="410" cy="157" r="152" fill="var(--print)"/>
+            <path fill="currentColor" mask="url(#gouge)" d="
+              M616 128L586 118Q571 100 540 102
+              C514 101 467 109 428 103
+              C351 36 201 1 43 7
+              Q120 19 174 44L162 41Q205 54 232 76L225 74
+              Q257 93 270 109L270 105Q288 127 309 135
+              C253 154 162 133 65 124L186 162L55 214
+              Q154 191 214 188Q278 187 306 182
+              Q288 201 275 210L277 210Q237 244 187 261L196 259
+              Q139 283 79 296L93 296L21 311
+              C219 310 365 260 454 177
+              Q475 166 508 157Q557 156 575 144L587 134Z"/>
+          </svg>
+          <figcaption>Two-block linocut on cotton rag, 38 × 56 cm</figcaption>
+        </figure>
+
+        <div class="entry">
+          <p data-note="[1]"><span id="numbered">I closed the edition of <i>Swift</i> at ninety today, numbering the sheets in pencil from 1/90 to 90/90.</span> It took longer to write the titles than it did to pull the black block.</p>
+          <p>In June I would sit on the back step at seven and wait for the birds to come round the corner of the mill. I kept drawing the wings too short. It helped to draw the little wedge of sky between the tail and the nearer wing instead.</p>
+          <p>That wedge was the first cut I made. The second was the long line down the leading edge. There is a nick just before the tip where my hand caught on the bench hook. I decided to keep it.</p>
+
+          <h3>Off the press</h3>
+          <p>We printed the red well before the black. For three days the drying rack looked like a cupboard full of suns. On Friday, Leila came in to lay the paper while I rolled the second block.</p>
+          <p data-note="[2]"><span id="proofs">I kept six more impressions outside the numbered edition. I signed each one and wrote A/P for artist’s proof in the left margin.</span></p>
+          <p>One will go to Leila, who noticed the first little crescent of red showing through the bird’s eye. I had meant to plug that cut with a sliver of lino. She persuaded me to leave it open.</p>
+
+          <h3>Counting up</h3>
+          <p>I counted the numbered sheets into nine folders of ten. The proofs went into their own shallow drawer. There is an old blue pencil mark on the front of it from the summer we printed the boats.</p>
+          <p data-note="[3]"><span id="signed">The studio register shows 96 signed sheets for <i>Swift</i>. That figure includes the six proofs.</span> I counted the folders again before turning out the light.</p>
+          <p>The colour trials are still pinned to the wall above the sink. I left them unsigned. Tomorrow I’ll cut through both blocks and send the first folder to the gallery.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script type="module">
+    import { mount } from './excerpt.mjs'
+    mount(document.querySelector('[data-wb-excerpt]'))
+  </script>
+</body>
+</html>

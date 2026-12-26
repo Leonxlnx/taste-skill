@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit rug</title>
+  <link rel="stylesheet" href="stock.css">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      color: #22162e;
+      background: #e8e5f6;
+      font: clamp(16px, 1.15vw, 21px)/1.35 Arial, sans-serif;
+      letter-spacing: -.025em;
+    }
+    button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 5vh 5vw;
+    }
+    form {
+      --stock-radius: .65em;
+      --stock-focus: #7e0084;
+      display: grid;
+      grid-template-columns: minmax(0, 1.47fr) minmax(330px, 1fr);
+      width: min(100%, 83em);
+      align-items: center;
+      gap: 5vw;
+    }
+    .studio { display: grid; place-items: center; padding: 1.7em 0; min-width: 0 }
+    .rug {
+      width: min(100%, 73vh, 36em);
+      width: min(100%, 73svh, 36em);
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 .15em .16em #2814314d) drop-shadow(.4em 1.1em 1.1em #48214327);
+    }
+    .wool { --ground: #f74c31; --ink: #27152e; --light: #ffd1ed }
+    .cotton { --ground: #2343d0; --ink: #d3f062; --light: #c3d6fc }
+    .hemp { --ground: #bccd69; --ink: #163f38; --light: #ff5833 }
+    .order { width: min(100%, 25em); justify-self: center }
+    h1 { font: 400 5.2em/.98 Georgia, serif; margin: 0; letter-spacing: -.078em }
+    .offer { display: flex; gap: 1.25em; align-items: baseline; margin-top: 1.1em }
+    [data-stock-price] { font-size: 1.65em; letter-spacing: -.055em }
+    [data-stock-count] { font-size: .95em }
+    #detail { min-height: 2.8em; margin: .55em 0 .4em; max-width: 23em }
+    .order fieldset { margin-block-end: 1.35em }
+    .order legend { font-weight: 600 }
+    .order i {
+      display: block;
+      width: 1.32em;
+      aspect-ratio: 1;
+      background: var(--ground);
+      border-radius: 50%;
+      overflow: hidden;
+      transform: rotate(-34deg);
+    }
+    .order i::before {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 60%;
+      border-bottom: .35em solid var(--light);
+      border-left: .56em solid var(--ink);
+      border-radius: 50%;
+      transform: translate(10%, -26%);
+    }
+    .order [data-stock-add] {
+      border: none;
+      min-height: 3.45em;
+      background: #25172f;
+      color: #fff3ff;
+      font-size: 1.08em;
+      margin-top: 1.7em;
+      gap: .65em;
+    }
+    .order [data-stock-add]:enabled:hover { background: #492751 }
+    .order [data-stock-add]:disabled { opacity: .76 }
+    .bag-space { min-height: 3.3em }
+    summary, .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      gap: .5em;
+    }
+    summary { cursor: pointer; list-style: none }
+    summary::-webkit-details-marker { display:none }
+    summary::after { content: '+'; font-size: 1.3em }
+    details[open] summary::after { content: '−' }
+    summary:focus-visible { outline: 3px solid var(--stock-focus); outline-offset: 3px }
+    .line { font-size: .92em }
+    .line button { border: 0; padding: 0; min-height: 44px; background: none; text-decoration: underline }
+    .line span { margin-right: auto }
+    @media (max-width: 860px) {
+      main { padding-inline: 3vw }
+      form { gap: 3vw }
+      .order { font-size: .94em }
+    }
+    @media (max-width: 720px) {
+      main { padding: .8em 5vw .1em }
+      form { display: block; max-width: 28em }
+      .studio { padding: .75em 0 1.6em }
+      .rug { width: min(76vw, 39vh, 22em); width: min(76vw, 39svh, 22em) }
+      .order { width: 100%; font-size: clamp(14px, 4vw, 16px) }
+      h1 { font-size: 3.35em }
+      .offer { margin: 0; gap: .68em; flex-direction: column; align-items: end; line-height: 1 }
+      [data-stock-price] { font-size: 1.45em }
+      [data-stock-count] { font-size: .9em }
+      .headline { display: flex; justify-content: space-between; gap: .3em; align-items: center }
+      #detail { min-height: 0; max-width: none; margin: .6em 0 1.15em }
+      .order fieldset { margin-block-end: .84em }
+      .order legend { margin-bottom: .42em }
+      .order [data-stock-add] { margin-top: 1.12em }
+    }
+    @media (max-width: 345px) {
+      form { --stock-gap: .3em }
+      h1 { font-size: 2.85em }
+      .order i { width: 1.13em }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="edge" d="M1 0 86 1 173 0 238 1 390 0 518 1 600 0 599 150 600 214 599 376 600 469 599 521 600 600 530 599 454 600 263 599 210 600 115 599 1 600 0 509 1 421 0 326 1 172 0 94Z"/>
+      <pattern id="pile" width="9" height="6" patternUnits="userSpaceOnUse">
+        <path stroke="#1b092b" opacity=".34" d="M0 .5H9M0 3.5H9M1 0V3M5 0V3M3 3V6M7.5 3V6"/>
+        <path stroke="#fff9f9" opacity=".28" stroke-width="1.25" d="M2 1.6h2.5m1.5 0H8M0 4.5H2M4 4.5H6.5"/>
+      </pattern>
+      <pattern id="plain" width="4" height="4" patternUnits="userSpaceOnUse">
+        <path stroke="#190527" opacity=".32" d="M0 1.5H4M0 3.5H4M1 0v1M3 2v1"/>
+        <path stroke="#fff" opacity=".24" d="M0 .5H2M2 2.5H4"/>
+      </pattern>
+      <pattern id="rib" width="7" height="8" patternUnits="userSpaceOnUse">
+        <path stroke="#180b24" opacity=".24" d="M0 1H7M0 5H7M1 0v8M4 0v8"/>
+        <path stroke="#fff" stroke-width="1.3" opacity=".36" d="M2.4 1v4M5.5 0v2M5.5 4v4"/>
+      </pattern>
+      <path id="yarn" d="M2 1 0 -19M5 0 4 -23M7 0 5 -21M10 1 11 -24M13 1 14 -21M16 0 18 -25M20 0 19 -23M23 1 24 -22M26 1 27 -24M29 0 28 -21M32 1 31 -21M35 0 34 -25M38 0 38 -23M41 1 42 -26M44 0 46 -20M47 0 49 -24M50 0 49 -22M53 1 54 -25M56 0 57 -24M59 1 59 -21"/>
+      <g id="row">
+        <use href="#yarn"/><use href="#yarn" x="60"/><use href="#yarn" x="120"/>
+        <use href="#yarn" x="180"/><use href="#yarn" x="240"/>
+      </g>
+      <g id="fringe" fill="none" stroke="var(--ground)" stroke-width="2.5" stroke-linecap="round">
+        <use href="#row"/><use href="#row" x="300"/>
+        <path d="M0 -3H600" stroke="#180821" opacity=".32" stroke-width="5" stroke-dasharray="3 3"/>
+      </g>
+      <path id="coil" d="M30 300a240 240 0 0 1 480 0 180 180 0 0 1 -360 0 120 120 0 0 1 240 0 60 60 0 0 1 -120 0"/>
+      <g id="orbit">
+        <use href="#fringe"/>
+        <use href="#fringe" transform="rotate(180 300 300)"/>
+        <use href="#edge" fill="var(--ground)"/>
+        <g transform="rotate(-32 300 300)" fill="none" stroke-linecap="round" stroke-width="44">
+          <use href="#coil" stroke="var(--ink)"/>
+          <use href="#coil" stroke="var(--light)" transform="rotate(180 300 300)"/>
+        </g>
+        <circle cx="92" cy="82" r="44" fill="var(--light)"/>
+        <circle cx="508" cy="518" r="44" fill="var(--ink)"/>
+        <path d="M4 7H596M4 593H596" stroke="#1c1323" stroke-width="3" opacity=".18"/>
+        <path d="M4 3H596M4 597H596" stroke="#fff" stroke-width="3" opacity=".28"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <form data-wb-stock aria-labelledby="name">
+      <div class="studio">
+        <div class="rug">
+          <div data-stock-art>
+            <svg data-layer="wool" class="wool" viewBox="-5 -30 610 660" role="img" aria-label="Vermilion wool rug with interlocking plum and pink spirals">
+              <use href="#orbit"/><use href="#edge" fill="url(#pile)" opacity=".72"/>
+            </svg>
+            <svg data-layer="cotton" class="cotton" viewBox="-5 -30 610 660" role="img" aria-label="Cobalt cotton rug with interlocking citron and blue spirals" data-covered>
+              <use href="#orbit"/><use href="#edge" fill="url(#plain)" opacity=".5"/>
+            </svg>
+            <svg data-layer="hemp" class="hemp" viewBox="-5 -30 610 660" role="img" aria-label="Moss hemp rug with interlocking pine and orange spirals" data-covered>
+              <use href="#orbit"/><use href="#edge" fill="url(#rib)" opacity=".69"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="order">
+        <div class="headline">
+          <h1 id="name">Orbit rug</h1>
+          <div class="offer" role="status" aria-atomic="true">
+            <span data-stock-price>$480</span>
+            <span data-stock-count>3 available</span>
+          </div>
+        </div>
+        <p id="detail">Soft, hand-knotted pile in vermilion.</p>
+        <fieldset>
+          <legend>Material</legend>
+          <div data-choices>
+            <label><input type="radio" name="material" value="wool" checked><i class="wool"></i>Wool</label>
+            <label><input type="radio" name="material" value="cotton"><i class="cotton"></i>Cotton</label>
+            <label><input type="radio" name="material" value="hemp"><i class="hemp"></i>Hemp</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Size (cm)</legend>
+          <div data-choices>
+            <label><input type="radio" name="size" value="120" data-scale=".7">120 × 120</label>
+            <label><input type="radio" name="size" value="150" data-scale=".86" checked>150 × 150</label>
+            <label><input type="radio" name="size" value="180" data-scale="1">180 × 180</label>
+          </div>
+        </fieldset>
+        <button data-stock-add type="submit">
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2.8 6.6h14.4l1.5 14H1.3zM6.3 9.5V5a3.7 3.7 0 0 1 7.4 0v4.5"/>
+          </svg>
+          Add to bag
+        </button>
+        <div class="bag-space">
+          <details hidden>
+            <summary><span aria-live="polite"></span></summary>
+            <div id="lines"></div>
+          </details>
+        </div>
+      </div>
+    </form>
+  </main>
+  <script type="module">
+    import { mount } from './stock.mjs'
+
+    const form = document.querySelector('form')
+    const detail = form.querySelector('#detail')
+    const bag = form.querySelector('details')
+    const lines = form.querySelector('#lines')
+    const notes = {
+      wool: 'Soft, hand-knotted pile in vermilion.',
+      cotton: 'Light, flat-woven cotton in cobalt.',
+      hemp: 'Firm, ribbed weave in moss green.'
+    }
+    const variants = [
+      ['wool', 120, 330, 5], ['wool', 150, 480, 3], ['wool', 180, 640, 1],
+      ['cotton', 120, 190, 4], ['cotton', 150, 280, 2], ['cotton', 180, 390, 0],
+      ['hemp', 120, 230, 0], ['hemp', 150, 340, 4], ['hemp', 180, 450, 2]
+    ].map(([material, size, price, stock]) => ({ material, size: String(size), price, stock, units: 0 }))
+
+    mount(form, {
+      variants, locale: 'en-US',
+      onChange(row) { detail.textContent = notes[row.material] }
+    })
+
+    function reserve(row, units) {
+      row.units += units
+      row.stock -= units
+      form.dispatchEvent(new Event('stockupdate'))
+      const items = variants.filter(v => v.units)
+      const n = items.reduce((sum, v) => sum + v.units, 0)
+      const total = items.reduce((sum, v) => sum + v.units * v.price, 0)
+      bag.hidden = !n
+      bag.querySelector('summary span').textContent =
+        'Bag (' + n + ') · $' + total.toLocaleString('en-US')
+      lines.replaceChildren(...items.map(item => {
+        const line = document.createElement('div')
+        line.className = 'line'
+        const text = document.createElement('span')
+        text.textContent = item.units + ' × ' + item.material + ', ' + item.size + ' cm'
+        const remove = document.createElement('button')
+        remove.type = 'button'
+        remove.textContent = 'Remove'
+        remove.setAttribute('aria-label', 'Remove one ' + item.material + ' rug, ' + item.size + ' cm')
+        remove.addEventListener('click', () => reserve(item, -1))
+        line.append(text, remove)
+        return line
+      }))
+      if (units < 0 || form.querySelector('[data-stock-add]').disabled) {
+        const focus = n ? bag.querySelector('summary') : form.querySelector('input[name="size"]:checked')
+        focus.focus()
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      if (event.defaultPrevented) return
+      event.preventDefault()
+      const { material, size } = Object.fromEntries(new FormData(form))
+      const item = variants.find(v => v.material === material && v.size === size)
+      if (item?.stock > 0) reserve(item, 1)
+    })
+  </script>
+</body>
+</html>

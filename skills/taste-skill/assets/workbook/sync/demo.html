@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improv workshop registration preview</title>
+  <link rel="stylesheet" href="./sync.css">
+  <style>
+    * { box-sizing:border-box }
+    :root {
+      --ink:#141415;
+      --paper:#fdfdfa;
+      --violet:#3622e3;
+      --acid:#d6ff36;
+      color:var(--ink);
+      background:#e9e9ee;
+      font:16px/1.3 Arial,Helvetica,sans-serif;
+    }
+    body { margin:0; min-height:100svh; display:grid; place-items:center }
+    button,select { border:0; border-radius:0 }
+    svg { display:block }
+    .defs,.live { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+    main {
+      width:min(92%,1620px);
+      padding-block:4vh;
+      --gutter:clamp(12px,1.9vw,36px);
+      --code:Consolas,'Courier New',monospace;
+    }
+    header, .actions, h1, .actions button, .line, .field { display:flex; align-items:center }
+    header {
+      gap:1.5em;
+      justify-content:space-between;
+      margin-bottom:clamp(24px,5vh,80px);
+      font-size:clamp(14px,1.2vw,20px);
+    }
+    h1 { margin:0; gap:.45em; font:600 1.1em var(--code); letter-spacing:-.04em }
+    h1 svg { width:1.4em; height:auto }
+    .source { font:1em var(--code) }
+    .line { gap:.6em; white-space:nowrap }
+    .sign { font-weight:bold; font-size:1.3em }
+    .before { color:#666674; min-height:1.7em; margin-bottom:.16em }
+    .after .sign { color:var(--violet) }
+    .field { gap:.25em }
+    .choice { position:relative }
+    .choice::after {
+      position:absolute;
+      content:"";
+      width:.39em;
+      height:.39em;
+      right:.8em;
+      top:40%;
+      border-bottom:2px solid;
+      border-right:2px solid;
+      transform:rotate(45deg);
+      pointer-events:none;
+    }
+    .choice select[data-sync-action] {
+      appearance:none;
+      padding:.35em 2em .35em .65em;
+      background:var(--paper);
+      border-radius:.3em;
+      font-weight:bold;
+    }
+    .choice select:hover { box-shadow:inset 0 0 0 2px var(--violet) }
+    .before .seat { min-width:3.3em; padding-left:.65em }
+    .before .policy { min-width:6.25em; padding-left:.65em }
+    .actions { gap:.4em; font-weight:bold }
+    .actions button { gap:.5em; border-radius:.35em; padding:.75em 1em; background:var(--paper) }
+    .actions button[aria-disabled=true] { color:#6b6b77; background:#dddde4 }
+    .actions svg { width:1.15em; height:auto }
+    .actions button:active, .book:active { transform:scale(.97) }
+    .actions button[aria-disabled=false]:hover, .book[aria-disabled=false]:hover { color:white; background:var(--violet) }
+    .stage { display:grid; grid-template-columns:1.65fr .9fr .5fr; gap:var(--gutter) }
+    figure { min-width:0; margin:0; display:flex; flex-direction:column; container-type:inline-size }
+    figcaption { margin:0 0 .85em; font:clamp(13px,1.05vw,17px) var(--code); color:#535361 }
+    .sheet {
+      background:var(--paper);
+      display:grid;
+      flex:auto;
+      font-size:clamp(8px,var(--unit),15px);
+      grid-template-columns:minmax(0,1fr);
+    }
+    .desktop .sheet {
+      --unit:1.52cqi;
+      --pad:2.8em;
+      min-height:65cqi;
+      grid-template-columns:53% minmax(0,1fr);
+      grid-template-areas:"art brand" "art info";
+      grid-template-rows:auto 1fr;
+    }
+    .tablet .sheet {
+      --unit:2.82cqi;
+      --pad:2.05em;
+      grid-template-areas:"brand" "art" "info";
+      grid-template-rows:auto minmax(40cqi,1fr) auto;
+    }
+    .phone .sheet {
+      --unit:4.8cqi;
+      --pad:1.65em;
+      grid-template-areas:"art" "brand" "info";
+      grid-template-rows:minmax(75cqi,1fr) auto auto;
+    }
+    .art { grid-area:art }
+    .art [data-sync-panel] { background:var(--stock); display:grid; place-items:center }
+    [data-sync-panel=open] { --stock:var(--acid); --front:var(--violet); --back:var(--ink) }
+    [data-sync-panel=wait] { --stock:var(--violet); --front:var(--acid); --back:var(--ink) }
+    [data-sync-panel=full] { --stock:var(--ink); --front:var(--paper); --back:#634dff }
+    .art svg {
+      width:90%; height:92%; position:absolute; inset:0; margin:auto;
+      transform:skew(-3deg);
+      fill:var(--front);
+    }
+    .art .shadow { fill:var(--back) }
+    .tablet .art svg { width:94%; height:87% }
+    .brand {
+      display:flex;
+      align-items:center;
+      padding:var(--pad) var(--pad) 0;
+      gap:.65em;
+      grid-area:brand;
+    }
+    .brand svg { width:2.55em; height:2.25em }
+    .brand b { font-size:2.26em; letter-spacing:-.07em; line-height:1 }
+    .tablet .brand { padding-block:1.6em }
+    .info {
+      grid-area:info;
+      display:flex;
+      flex-direction:column;
+      padding:var(--pad);
+      min-width:0;
+    }
+    h2 { margin:0; font-size:5.54em; letter-spacing:-.078em; line-height:.89 }
+    .desktop h2 { margin-top:auto; max-width:4.5em }
+    .tablet h2 { font-size:4.65em }
+    .phone h2 { font-size:4.18em }
+    .when { font-size:1.5em; line-height:1.32; margin:1em 0 1.8em; letter-spacing:-.016em }
+    .stock { margin:auto 0 0; font-weight:600; font-size:1.4em; letter-spacing:-.02em }
+    .book[data-sync-action] {
+      background:var(--ink); color:white;
+      margin-top:.62em;
+      font-size:1.6em;
+      font-weight:bold;
+      min-height:max(44px,3.35em);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:.2em;
+      padding:.7em 1em;
+    }
+    .book svg { width:1.25em; flex:none }
+    .book[aria-disabled=true] { color:#555560; background:#dddde4 }
+    .book[aria-disabled=true] svg { visibility:hidden }
+    .book:focus-visible { outline-color:var(--violet) }
+    .phone .when, .tablet .when { margin:.85em 0 1.1em }
+    .phone .when { font-size:1.38em }
+    .phone .stock { font-size:1.29em }
+    .phone .book[data-sync-action] { font-size:1.45em; padding-inline:.82em }
+
+    @container (max-width: 485px) {
+      .desktop .sheet { --pad:1.9em; grid-template-columns:48% minmax(0,1fr) }
+      .desktop h2 { font-size:4.7em }
+      .desktop .when { margin-block:.85em 1.1em }
+    }
+    @container (max-width: 340px) {
+      .desktop .sheet { --pad:1.4em; grid-template-columns:45% minmax(0,1fr) }
+      .desktop h2 { font-size:3.45em }
+      .when { font-size:1.4em }
+      .desktop .stock { font-size:1.28em }
+      .tablet .sheet { --pad:1.65em }
+    }
+    @container (max-width: 242px) {
+      .tablet h2 { font-size:3.65em }
+      .brand b { font-size:1.95em }
+      .brand svg { width:2.2em; height:1.95em }
+      .tablet .stock { font-size:1.29em }
+    }
+    @container (max-width: 178px) {
+      .phone .sheet, .tablet .sheet { --pad:1.35em }
+      .phone h2 { font-size:3.7em }
+      .book[data-sync-action] { font-size:1.45em; padding-inline:.8em }
+    }
+    @container (max-width: 145px) {
+      .phone .sheet { --pad:1.15em }
+      .phone h2 { font-size:3.17em }
+      .phone .book svg { display:none }
+      .phone .book[data-sync-action] { justify-content:center; padding-inline:.4em }
+      .phone .stock { line-height:1.15; min-height:2.3em }
+    }
+    @media (max-width:970px) {
+      header { gap:.7em }
+      .actions button { padding:.65em }
+      .actions { gap:.3em }
+    }
+    @media (max-width:790px) {
+      main { width:min(580px,93%); padding-block:16px }
+      header { flex-wrap:wrap; gap:.5em; margin-bottom:1.45em }
+      h1 { font-size:1em }
+      .source { order:3; width:100%; display:grid; justify-content:center }
+      .line { gap:.48em }
+      .stage { grid-template-columns:1.42fr 1fr; row-gap:18px }
+      .desktop { grid-column:1/-1 }
+      .desktop .sheet { min-height:54cqi }
+      figcaption { margin-bottom:.45em }
+      .actions button { gap:.35em }
+      .actions button svg { width:1.06em }
+      .before { margin:0 }
+    }
+    @media (max-width:390px) {
+      .source { font-size:13px }
+      .actions button { padding:.6em; font-size:13px }
+      h1 { font-size:13px }
+    }
+  </style>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <path id="O" fill-rule="evenodd" d="M50 0C11 0 0 17 0 50S11 100 50 100 100 83 100 50 89 0 50 0ZM50 23C59 23 60 28 60 50S59 77 50 77 40 72 40 50 41 23 50 23Z"/>
+      <path id="P" fill-rule="evenodd" d="M0 0H60Q100 0 100 37T60 74H40V100H0ZM40 23V51H48Q60 51 60 37T48 23Z"/>
+      <path id="E" d="M0 0H100V26H40V37H92V62H40V74H100V100H0Z"/>
+      <path id="N" d="M0 0H40L66 48 62 0H100V100H60L34 52 38 100H0Z"/>
+      <path id="W" d="M0 0H27L30 52 38 0H62L70 52 73 0H100L87 100H58L50 57 42 100H13Z"/>
+      <path id="A" fill-rule="evenodd" d="M0 100 19 0H81L100 100H61L59 86H41L39 100ZM43 64H57L50 21Z"/>
+      <path id="I" d="M0 0H100V25H72V75H100V100H0V75H28V25H0Z"/>
+      <path id="T" d="M0 0H100V34H71V100H29V34H0Z"/>
+      <path id="F" d="M0 0H100V29H40V43H92V70H40V100H0Z"/>
+      <path id="U" d="M0 0H40V65Q40 76 50 76T60 65V0H100V62Q100 100 50 100T0 62Z"/>
+      <path id="L" d="M0 0H42V69H100V100H0Z"/>
+      <path id="bend" d="M9 5 3 11l6 6M4 11h10c5 0 7 3 7 8"/>
+    </defs>
+  </svg>
+
+  <main data-wb-sync aria-label="Local workshop preview">
+    <header>
+      <h1>
+        <svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m9 6-6 6 6 6M21 6l6 6-6 6M18 2l-6 20"/></svg>
+        workshop.ts
+      </h1>
+      <div class="source" role="group" aria-label="Registration settings">
+        <div class="line before" aria-hidden="true">
+          <span class="sign">−</span>
+          <span class="field">seats: <span class="seat"></span></span>
+          <span class="field">list: <span class="policy"></span></span>
+        </div>
+        <div class="line after">
+          <span class="sign" aria-hidden="true">+</span>
+          <label class="field">seats:
+            <span class="choice">
+              <select data-sync-action="seats" aria-label="Seats left">
+                <option>0</option><option selected>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">list:
+            <span class="choice">
+              <select data-sync-action="list" aria-label="Waitlist">
+                <option>open</option><option>closed</option><option disabled>joined</option>
+              </select>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" data-sync-action="undo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><use href="#bend"/></svg>
+          Undo
+        </button>
+        <button type="button" data-sync-action="redo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><use href="#bend" transform="translate(24 0) scale(-1 1)"/></svg>
+          Redo
+        </button>
+      </div>
+    </header>
+    <div class="stage">
+      <figure class="desktop"><figcaption>Desktop</figcaption></figure>
+      <figure class="tablet"><figcaption>Tablet</figcaption></figure>
+      <figure class="phone"><figcaption>Phone</figcaption></figure>
+    </div>
+    <span class="live" role="status"></span>
+  </main>
+
+  <template id="preview">
+    <article class="sheet">
+      <div class="brand">
+        <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 0h9L9 24H0zM17 0h2Q30 0 27 12T13 24h-2Z"/>
+        </svg>
+        <b>Duplex</b>
+      </div>
+      <div class="art" data-sync-track aria-hidden="true"></div>
+      <div class="info">
+        <h2>Improv basics</h2>
+        <p class="when">19 Sep, 2–5 pm<br>Bristol Old Vic</p>
+        <p class="stock"></p>
+        <button class="book" type="button" data-sync-action="reserve">
+          <span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12h21M14 4l8 8-8 8"/></svg>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module">
+    import { mount } from './sync.mjs'
+
+    const root = document.querySelector('[data-wb-sync]')
+    const find = (selector, node = root) => node.querySelector(selector)
+    const views = Array.from(root.querySelectorAll('figure'))
+    const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag)
+
+    function poster(word, columns) {
+      const panel = document.createElement('div')
+      panel.dataset.syncPanel = word
+      const image = svg('svg')
+      image.setAttribute('viewBox', columns === 2 ? '0 0 210 210' : '0 0 418 106')
+      image.setAttribute('preserveAspectRatio', 'none')
+      const plate = svg('g')
+      for (const [i, letter] of Array.from(word.toUpperCase()).entries()) {
+        const glyph = svg('use')
+        glyph.setAttribute('href', '#' + letter)
+        glyph.setAttribute('x', i % columns * 104)
+        glyph.setAttribute('y', Math.floor(i / columns) * 104)
+        plate.append(glyph)
+      }
+      const shadow = plate.cloneNode(true)
+      shadow.setAttribute('class', 'shadow')
+      shadow.setAttribute('transform', 'translate(6 6)')
+      image.append(shadow, plate)
+      panel.append(image)
+      return panel
+    }
+
+    for (const view of views) {
+      view.append(document.querySelector('#preview').content.cloneNode(true))
+      for (const word of ['open', 'wait', 'full']) {
+        find('.art', view).append(poster(word, view.matches('.tablet') ? 4 : 2))
+      }
+    }
+
+    const seatsControl = find('[data-sync-action=seats]')
+    const listControl = find('[data-sync-action=list]')
+    mount(root, {
+      history: [{seats:0, list:'open'}, {seats:1, list:'open'}],
+      reduce(state, action, field) {
+        const {seats, list} = state
+        if (action === 'list') return {seats, list:field.value}
+        if (action === 'seats') {
+          return {seats:Number(field.value), list:list === 'joined' ? 'open' : list}
+        }
+        if (seats > 0) return {seats:seats - 1, list}
+        if (list === 'closed') return state
+        return {seats, list:list === 'joined' ? 'open' : 'joined'}
+      },
+      render({seats, list}, old, action) {
+        find('.seat').textContent = old.seats
+        find('.policy').textContent = old.list
+        seatsControl.value = seats
+        listControl.value = list
+        const word = seats ? 'open' : list === 'closed' ? 'full' : 'wait'
+        const available = seats + (seats === 1 ? ' seat' : ' seats')
+        const message = seats ? available + (list === 'open' ? ', then waitlist' : ' left')
+          : list === 'closed' ? 'Registration closed'
+          : list === 'joined' ? 'First on the waitlist' : 'No seats left'
+        const label = seats ? 'Reserve one' : list === 'closed' ? 'Sold out'
+          : list === 'joined' ? 'Leave list' : 'Join waitlist'
+        for (const view of views) {
+          const button = find('.book', view)
+          find('.stock', view).textContent = message
+          find('span', button).textContent = label
+          button.setAttribute('aria-disabled', String(word === 'full'))
+        }
+        const prefix = action === 'undo' ? 'Undone. ' : action === 'redo' ? 'Redone. ' : ''
+        find('.live').textContent = prefix + message + '. ' + label + '.'
+        return word
+      }
+    })
+  </script>
+</body>
+</html>

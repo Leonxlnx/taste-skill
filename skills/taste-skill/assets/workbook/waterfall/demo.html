@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice PDF request</title>
+  <link rel="stylesheet" href="./waterfall.css">
+  <style>
+    html {
+      --wf-surface: #edf2fb;
+      --wf-accent: #342ed4;
+      color: #101935;
+      background: var(--wf-surface);
+      font: 500 100%/1.3 "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+    }
+    #trace {
+      width: min(88%, 98rem);
+      max-width: max(57rem, 145svh);
+      padding-block: clamp(1.5rem, 4vh, 4rem);
+    }
+    @media (max-width: 700px) {
+      #trace { width: 90% }
+    }
+  </style>
+</head>
+<body style="margin:0">
+  <main><div id="trace"></div></main>
+  <script type="module">
+    import { mount } from './waterfall.mjs'
+
+    const german = new URLSearchParams(location.search).get('lang') === 'de'
+    if (german) {
+      document.documentElement.lang = 'de'
+      document.title = 'PDF-Rechnung abrufen'
+    }
+    mount(document.getElementById('trace'), german ? {
+      locale: 'de',
+      setup: [['Anmelden', 72]],
+      input: ['Rechnung lesen', 248],
+      source: ['Schrift laden', 728, 24],
+      finish: [['PDF erstellen', 232], ['Komprimieren', 64], ['Antwort senden', 104]],
+      choices: ['Externe Schrift', 'Lokale Schrift'],
+      group: 'Schriftquelle',
+      waitText: 'Wartezeit',
+      savedText: 'gespart',
+      describe: ({ earlier, saved, ready, wait }) => earlier
+        ? `Die Schrift lädt ${earlier} ms schneller. Wegen der Rechnungsdaten spart die Anfrage nur ${saved} ms.`
+        : `Die Rechnung liegt nach ${ready} ms vor. Die PDF-Erstellung wartet noch ${wait} ms auf die Schrift.`
+    } : {
+      describe: ({ earlier, saved, ready, wait }) => earlier
+        ? `The font loads ${earlier} ms sooner. Waiting for the invoice limits the saving to ${saved} ms.`
+        : `The invoice is ready at ${ready} ms. Rendering waits another ${wait} ms for the font.`
+    })
+  </script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 /*
   Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
+         node workbook.mjs --components | --component <name>
          node workbook.mjs --library
 
   Kinds: site, software, product, portfolio, place, dashboard.
@@ -20,6 +21,8 @@
   recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
   --image derives colors from one trusted local JPEG, PNG, AVIF or WebP up to 12 MiB.
   Only this option needs local Chromium. With --replay supply the same material.
+  --components lists actions. --component <name> exports a working local example.
+  --library builds a searchable offline catalog with interactive previews.
   No API key or network required. See assets/workbook/README.md.
 */
 import './lib/help.mjs'
@@ -45,8 +48,17 @@ function json(file) {
 }
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
-    image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
+  if(v.components||v.component!==undefined) {
+    if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <name> alone.')
+    if(v.components){
+      const {components}=await import('../assets/workbook/components.mjs')
+      return console.log(components().map(({name,summary})=>name+'   '+summary).join('\n'))
+    }
+    const {example}=await import('../assets/workbook/examples.mjs')
+    return console.log(example(v.component))
+  }
   if(v.inspect!==undefined||v.library){
     if(args.length||Object.keys(v).length!==1)throw Error('Use --inspect <id> or --library alone.')
     if(!v.library)return console.log(JSON.stringify(inspect(v.inspect),null,2))
@@ -66,8 +78,8 @@ async function run(){
   }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
-  const {css,html,proof,palette,effects,disclosures,response}=blueprint(brief,selection)
-  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response},null,2))
+  const {css,html,proof,palette,effects,disclosures,response,pieces}=blueprint(brief,selection)
+  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces},null,2))
   const folder=reserve('.taste-skill/workbook')
   const add=(name,data)=>writeNew(folder+'/'+name,data)
   const extra=(name,dir='')=>add(name,readFileSync(new URL('../assets/workbook/'+dir+name,import.meta.url)))
@@ -79,6 +91,10 @@ async function run(){
   if(effects.length){
     extra('timeline.mjs')
     add('selected.json',JSON.stringify(effects,null,2)+'\n')
+  }
+  if(pieces.length){
+    const {attach}=await import('../assets/workbook/examples.mjs')
+    for(const {name}of pieces)attach(folder+'/'+name,name)
   }
   if(disclosures){
     extra('disclosure.mjs','disclose/')

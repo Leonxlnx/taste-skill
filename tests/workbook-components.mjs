@@ -1,0 +1,96 @@
+// node tests/workbook-components.mjs
+// A library item has to exist as code, run independently of a project
+// and stay out of an unrelated project. Browser checks live separately.
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { components, identify, recommend } from '../skills/taste-skill/assets/workbook/components.mjs'
+import { liveExamples, standalone } from '../skills/taste-skill/assets/workbook/examples.mjs'
+
+const items=components()
+const ids=items.map(x=>x.name).sort()
+assert.equal(ids.length,23)
+assert.equal(new Set(ids).size,ids.length)
+const examples=liveExamples()
+assert.deepEqual(examples.map(x=>x.id).sort(),ids)
+for(const {id,html,photo}of examples){
+  assert.match(photo,/^data:image\/webp;base64,UklGR/)
+  assert.match(html,/default-src 'none'/,id)
+  assert.match(html,/form-action 'none'/,id)
+  assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]+rel=["']?stylesheet|import\s*\{\s*(mount|disclosures)/i,id)
+  assert.equal(standalone(id),html)
+  assert.match(html,/<style>[\s\S]+?<\/style>/)
+}
+for(const name of ['..','../press','subtitle/foo','unknown','constructor','prototype','__proto__','',null]){
+  assert.throws(()=>identify(name))
+  assert.throws(()=>standalone(name))
+}
+const sample={
+  sync:'Synchronize two live previews',
+  reframe:'Switch between desktop and phone',
+  measure:'Change the grid gap',
+  revision:'Apply the proposed edit',
+  subtitle:'Untertitel in der Szene bearbeiten',
+  records:'Extract three fields from receipts',
+  excerpt:'Compare two claims with conflicting sources',
+  evidence:'Open a citation in the report',
+  waterfall:'Compare the latency of parallel requests',
+  compare:'Inspect two scans with the loupe',
+  cutout:'Bend the headline over the cutout',
+  specimen:'Enter your own text in the typeface',
+  imprint:'Wortmarke mit dem Menü verbinden',
+  signet:'Let the logo animate on focus',
+  stock:'Check which sizes are still available in this fabric',
+  press:'Zwei Druckfarben mischen',
+  edition:'Choose inks before adding to cart',
+  merge:'Combine alternate routes',
+  isolate:'Explore the anatomy of a leaf',
+  programme:'Choose a concert from the programme',
+  route:'Return to a chapter from the index',
+  folio:'Open project details from the portfolio'
+}
+const actions=(goals,motion='normal',role='feature')=>
+  recommend({motion,parts:goals.map(goal=>({goal,role}))}).map(t=>t.name)
+assert.deepEqual(Object.keys(sample).sort(),ids.filter(s=>s!=='disclose'))
+for(const [id,title] of Object.entries(sample)) {
+  assert.deepEqual(actions([title]),[id],title)
+  assert.deepEqual(actions(['Avoid this action '+title]),[],title)
+  assert.deepEqual(actions([title],'still'),[])
+  assert.deepEqual(actions([title],'normal','end'),[])
+}
+for(const goal of [
+  'Show the price of an API request','Compare external links','Choose quick links',
+  'Which ink cartridge is compatible?', 'Test whether this phone runs the app',
+  'Select an item located between chapters', 'Undo one preview without changing the others',
+  'View resources','Browse the food index','Compare pink paper with green paper',
+  "Don't animate the logo on hover", 'Skip the font preview', 'Das Wort bitte nicht auf eine Grundlinie biegen',
+  'Logo ohne Animation','Try an example','Show the forecast and open the FAQ'
+])assert.deepEqual(actions([goal]),[],goal)
+
+assert.deepEqual(actions([sample.signet,sample.signet,sample.records]),['signet','records'])
+for(const [motion,n] of Object.entries({still:0,calm:1,normal:2,showcase:3}))
+  assert.equal(actions(Object.values(sample),motion).length,n)
+const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-parts-'))
+const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
+const run=(args,success=true)=>{
+  const p=spawnSync(process.execPath,[cli,...args],{cwd:temp,windowsHide:true,encoding:'utf8',timeout:120000})
+  if(p.error)throw p.error
+  assert.equal(p.status,success?0:1,p.stderr||p.stdout?.slice(0,200))
+  return p.stdout.trim()
+}
+try {
+  assert.equal(run(['--components']).split('\n').length,items.length)
+  run(['--component','../press'],false)
+  run(['--component','unknown'],false)
+  run(['--component','press','--json'],false)
+  assert.deepEqual(readdirSync(temp),[])
+  const demo=run(['--component','press'])
+  assert.equal(demo,'.taste-skill/press/demo.html')
+  assert.equal(readFileSync(join(temp,demo),'utf8'),standalone('press'))
+  assert.deepEqual(readdirSync(join(temp,'.taste-skill','press')).sort(),['README.md','demo.html','press.css','press.mjs'])
+  assert.equal(run(['--component','press']),'.taste-skill/press-2/demo.html')
+} finally {rmSync(temp,{recursive:true,force:true})}
+console.log('Workbook components, offline exports, isolation, recommendation limits and opt-outs OK')

@@ -1,0 +1,80 @@
+[data-wb-route] {
+  container: wb-route / inline-size;
+  color: inherit;
+  isolation: isolate;
+}
+[data-wb-route] :is([data-route-index] a, [data-route-back]) {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+[data-wb-route] [data-route-index] a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: var(--route-gap, 1em);
+}
+[data-wb-route] [data-route-back] {
+  background: none;
+  padding: 0;
+  border: none;
+}
+[data-wb-route] [hidden] { display: none !important }
+[data-wb-route] :focus-visible { outline: 3px solid currentColor; outline-offset: -3px }
+[data-wb-route] [data-route-index] a:focus-visible { z-index: 3; position: relative }
+[data-wb-route] :is([data-route-art], [data-route-key], [data-route-name], [data-route-title]) {
+  display: block;
+  transform-origin: left top;
+}
+[data-wb-route] [data-route-name] {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0;
+}
+[data-wb-route] [data-route-page] > [data-route-name] { z-index: 2 }
+[data-wb-route][data-route-view] [data-route-stage] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  block-size: var(--route-height, 100svh);
+  min-block-size: var(--route-min, 30rem);
+}
+[data-wb-route][data-route-view] [data-route-index] {
+  display: grid;
+  grid-auto-rows: minmax(44px, 1fr);
+}
+[data-wb-route][data-route-view] [data-route-page] {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+[data-wb-route][data-route-view] [data-route-copy] {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  overflow-anchor: none;
+}
+[data-wb-route][data-route-view="read"] [data-route-stage] {
+  grid-template-columns: var(--route-rail, 35%) minmax(0, 1fr);
+}
+[data-wb-route][data-route-view="read"] [data-route-page] {
+  grid-area: 1 / 2 / -1 / 3;
+}
+@container wb-route (width < 46rem) {
+  [data-wb-route][data-route-view="read"] [data-route-stage] {
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  [data-wb-route][data-route-view="read"] [data-route-page] {
+    grid-area: auto;
+  }
+  [data-wb-route][data-route-view="read"] [data-route-index] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  [data-wb-route][data-route-view="read"] [data-route-index] a {
+    flex: 1 1 44px;
+    justify-content: center;
+  }
+}

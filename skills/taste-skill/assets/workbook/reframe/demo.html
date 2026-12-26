@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marina to Forte · Cable railway</title>
+  <link rel="stylesheet" href="./reframe.css">
+  <style>
+    :root {
+      --night: #09273a;
+      --sea: #1d4052;
+      --sky: #ffda4e;
+      --sun: #fff0c1;
+      --muted: #c1d9e2;
+      background: #d7e3e5;
+      color: var(--night);
+      font: 16px/1.2 'Helvetica Neue', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, p, input { margin: 0 }
+    button, label, input, a { cursor: pointer; touch-action: manipulation }
+    button { background: none; border: 0; color: inherit; font: inherit; padding: 0 }
+    svg { display: block }
+    main {
+      max-width: 1540px;
+      margin: auto;
+      padding-top: clamp(14px, (100svh - 722px) / 2, 148px);
+    }
+    .preview, .modes, .modes button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview { font-weight: 600; gap: 18px }
+    .modes { background: #f7fbfb; padding: 4px; border-radius: 12px }
+    [data-wb-reframe] .modes button {
+      gap: 9px;
+      padding: 0 16px;
+      border-radius: 8px;
+      letter-spacing: -.025em;
+    }
+    [data-wb-reframe] .modes button:hover { background: #deeaec }
+    [data-wb-reframe] .modes button[aria-pressed=true] {
+      background: var(--night);
+      color: white;
+      box-shadow: none;
+    }
+    [data-wb-reframe] .modes button:focus-visible { outline-color: #b83e12 }
+    .modes svg, .save svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    [data-rf-readout] { min-width: 7ch; font: 16px/1.2 Consolas, monospace }
+    [data-rf-viewport] { padding-block: 20px 26px }
+    [data-rf-page] {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--night);
+      color: #fff;
+      box-shadow: 0 9px 18px -8px #112c4440;
+    }
+    [data-rf-page] > * { min-width: 0 }
+    [data-rf-moving] > * { overflow: clip }
+    .sky {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: clamp(231px, 31.25cqi, 350px);
+      overflow: clip;
+      background: var(--sky);
+      color: var(--night);
+      --sand: #ffae44;
+      --fire: #f27d34;
+      --rust: #bc4835;
+      --red: #f73522;
+      --maroon: #9d281e;
+      --shade: #123f55;
+      --glass: #317684;
+      --gleam: #92d1cc;
+      --paper: #fffced;
+    }
+    .sun, .mountains, .port, .fort, .cable, .wire, .gondola { position: absolute }
+    .scene { pointer-events: none }
+    .sun {
+      width: max(68px, 14.3%);
+      aspect-ratio: 1;
+      left: 82.5%;
+      top: 34%;
+      translate: -50% -50%;
+      background: var(--sun);
+      border-radius: 50%;
+    }
+    .mountains, .wire { width: 100%; height: 100%; inset: 0 }
+    .port { width: max(143px, 34.643%); left: 0; bottom: 0 }
+    .fort { width: max(252px, 60.268%); right: 0; bottom: 0 }
+    .cable { inset: clamp(0px, 108px - 12cqi, 54px) 0 0 }
+    .gondola {
+      --along: 59%;
+      width: clamp(118px, 22cqi, 246px);
+      overflow: visible;
+      left: var(--along);
+      top: calc(60% - var(--along) * .6);
+      translate: -50% 0;
+    }
+    .sky[data-back] .gondola { --along: 44% }
+    .gondola[data-car="02"] { --red: #007b79; --maroon: #005161 }
+    .gondola[data-car="02"] .one, .gondola[data-car="01"] .two { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      .gondola {
+        transition: left .72s cubic-bezier(.36,0,.18,1), top .72s cubic-bezier(.36,0,.18,1);
+      }
+    }
+    .direction, h1, .reverse { display: flex; align-items: center }
+    .direction {
+      position: absolute;
+      top: clamp(12px, 2.45cqi, 28px);
+      left: clamp(16px, 3.65cqi, 42px);
+      gap: clamp(12px, 2.4cqi, 28px);
+    }
+    h1 {
+      font-size: clamp(30px, 6cqi, 68px);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1;
+      gap: .27em;
+    }
+    h1 svg { width: .87em; height: .72em; fill: currentColor }
+    .reverse {
+      border-radius: 50%;
+      background: var(--night);
+      color: var(--sky);
+      width: clamp(44px, 5cqi, 56px);
+      aspect-ratio: 1;
+      justify-content: center;
+    }
+    .reverse svg { width: 57%; fill: none; stroke: currentColor; stroke-width: 2.5 }
+    .reverse:hover { background: var(--sea) }
+    [data-wb-reframe] .reverse:focus-visible { outline-color: var(--night) }
+    .schedule, .booking { background: var(--night) }
+    .schedule {
+      width: 58%;
+      padding: 0 2cqi 3cqi 3.65cqi;
+      container: times / inline-size;
+    }
+    .headings, .ride {
+      display: grid;
+      align-items: center;
+      text-align: center;
+      grid-template-columns: .37fr 1fr .44fr 1fr .88fr;
+    }
+    .headings {
+      height: clamp(32px, 6.5cqi, 40px);
+      color: var(--muted);
+      font-size: clamp(15px, 3.2cqi, 19px);
+      letter-spacing: -.015em;
+    }
+    .headings :first-child { grid-column: 2 }
+    .headings :nth-child(2) { grid-column: 4 }
+    .ride {
+      min-height: clamp(46px, 8.95cqi, 54px);
+      font-size: clamp(23px, 5.25cqi, 32px);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      border-radius: 4px;
+    }
+    .ride:hover { background: var(--sea) }
+    .ride:has(input:checked) { background: var(--sky); color: var(--night) }
+    .ride input {
+      appearance: none;
+      justify-self: center;
+      border: 2px solid #97b5c3;
+      width: clamp(17px, 3.4cqi, 21px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+    .ride input:checked {
+      border-color: var(--night);
+      background: var(--night);
+      box-shadow: inset 0 0 0 3px var(--sky);
+    }
+    .ride svg { width: .9em; margin: auto; fill: currentColor }
+    .ride .car { font-size: .84em }
+    .booking {
+      width: 42%;
+      padding: 3.2cqi 3.65cqi 3cqi 2.8cqi;
+      display: flex;
+      container: booking / inline-size;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      gap: 18px;
+    }
+    .fare, .riders, .checkout, .save, .step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fare, .riders, .save {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+    .fare {
+      background: var(--sea);
+      padding: 4px;
+      gap: 2px;
+      border-radius: 7px;
+    }
+    .fare label {
+      position: relative;
+      border-radius: 4px;
+      flex: 1;
+      text-align: center;
+      line-height: 46px;
+      white-space: nowrap;
+    }
+    .fare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+    .fare label:hover, .step button:hover:enabled { background: #32576c }
+    .fare label:has(input:checked) { background: #fff; color: var(--night) }
+    .ride:has(:focus-visible), .fare label:has(:focus-visible) {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+    [data-wb-reframe] .ride input:focus-visible { outline: none }
+    .step button, .step output { min-width: 48px; height: 46px; text-align: center }
+    .step button { background: var(--sea); border-radius: 5px; font-size: 26px }
+    .step button:disabled { opacity: .53; cursor: default }
+    .step output { display: grid; place-items: center; font-size: 23px }
+    .step svg { display: none }
+    .amount {
+      font-size: clamp(34px, 12cqi, 48px);
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    .save {
+      gap: 18px;
+      padding: 0 20px;
+      min-height: 54px;
+      text-decoration: none;
+      border-radius: 6px;
+      color: var(--night);
+      background: var(--sky);
+      white-space: nowrap;
+    }
+    .save:hover { background: #ffed90 }
+    [data-wb-reframe] .save:focus-visible { outline-color: white }
+    @container reframe (width < 980px) {
+      .schedule, .booking { width: 100%; padding: 0 clamp(14px, 4cqi, 32px) }
+      .booking { padding-block: 22px 26px }
+      .controls { display: grid; grid-template-columns: 1fr auto; gap: 18px 12px }
+      .checkout { grid-column: 1 / -1 }
+      .riders > span { display: none }
+      .fare, .riders, .save { font-size: 16px }
+      .step button, .step output { min-width: 44px }
+      .step svg { width: 15px; fill: currentColor; display: block }
+      .step output { display: flex; justify-content: center; gap: 4px; font-size: 18px }
+      .save { min-height: 48px; padding: 0 16px; gap: 12px }
+      .fare label { line-height: 44px }
+    }
+    @container booking (width > 590px) {
+      .controls { display: flex; flex-direction: row; align-items: center }
+      .riders > span { display: inline }
+      .riders { gap: 8px }
+      .step svg { display: none }
+      .checkout { gap: 18px }
+      .amount { font-size: 34px }
+      .fare label { min-width: 96px }
+    }
+    @container booking (width < 320px) {
+      .fare { font-size: 14px }
+      .controls { column-gap: 8px }
+      .save { padding-inline: 12px }
+    }
+    @media (max-width: 550px) {
+      .modes span { display: none }
+      .preview { gap: 14px }
+      [data-wb-reframe] .modes button { padding: 0 17px }
+      [data-rf-viewport] { padding-block: 14px 0 }
+    }
+    @media (forced-colors: active) {
+      .ride input { appearance: auto }
+      .fare label:has(input:checked) { outline: 3px solid Highlight }
+    }
+  </style>
+</head>
+<body>
+  <main data-wb-reframe>
+    <div class="preview">
+      <div class="modes" role="group" aria-label="Preview width">
+        <button type="button" data-rf-width="1120" aria-label="Desktop">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="14" rx="1.5"/><path d="M12 17v4M7 21h10"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button type="button" data-rf-width="768" aria-label="Tablet">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="1.5" width="16" height="21" rx="2"/><path d="M10 19h4"/></svg>
+          <span>Tablet</span>
+        </button>
+        <button type="button" data-rf-width="390" aria-label="Phone">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M11 5h2"/></svg>
+          <span>Phone</span>
+        </button>
+      </div>
+      <output data-rf-readout aria-label="Page width" aria-live="off"></output>
+    </div>
+
+    <div data-rf-viewport role="region" aria-label="Cable railway timetable" tabindex="0">
+      <article data-rf-page>
+        <header class="sky" data-rf-part>
+          <div class="scene" role="img" aria-label="A red cabin above Marina harbour and the citadel of Forte">
+            <div class="sun"></div>
+            <svg class="mountains" aria-hidden="true" viewBox="0 0 1120 350" preserveAspectRatio="none">
+              <path fill="var(--sand)" d="M0 169 L110 188 L196 173 L271 192 L328 185 L403 215 L498 192 L602 140 L657 152 L751 117 L783 126 L825 101 L861 121 L886 116 L986 190 L1120 93 L1120 350 L0 350 Z"/>
+              <path fill="var(--fire)" d="M0 183 L72 164 L115 193 L170 180 L239 230 L369 207 L449 231 L566 239 L674 186 L726 200 L862 138 L911 162 L1030 94 L1120 62 L1120 350 L0 350 Z"/>
+              <path fill="var(--rust)" d="M0 236 L45 229 L155 249 L268 224 L308 228 L435 272 L536 285 L674 240 L781 221 L842 205 L921 207 L993 177 L1120 105 L1120 350 L0 350 Z"/>
+              <path fill="var(--sun)" d="M0 280 L828 280 L828 350 L0 350 Z"/>
+              <path fill="var(--sand)" d="M0 288 L555 288 L559 294 L416 294 L388 301 L259 301 L292 307 L370 307 L384 310 L333 314 L0 315 Z M408 306 L507 306 L514 312 L401 312 Z"/>
+              <path fill="var(--night)" d="M0 288 L142 284 L257 306 L388 323 L458 322 L554 300 L589 310 L695 310 L818 316 L1120 315 L1120 350 L0 350 Z"/>
+            </svg>
+            <svg class="fort" aria-hidden="true" viewBox="445 0 675 350" fill-rule="evenodd">
+              <path fill="var(--night)" d="M445 328 L554 300 L589 310 L695 284 L818 256 L853 215 L922 209 L956 181 L1078 146 L1120 133 L1120 350 L445 350 Z"/>
+              <path fill="var(--night)" d="M804 267 L845 239 L860 208 L888 201 L896 188 L923 184 L960 149 L981 147 L986 116 L991 115 L991 108 L999 108 L999 115 L1007 115 L1007 108 L1015 108 L1015 115 L1023 115 L1023 108 L1031 108 L1031 115 L1036 115 L1036 191 L816 271 Z"/>
+              <path fill="var(--night)" d="M915 200 L915 152 L911 147 L911 137 L918 137 L918 143 L925 143 L925 137 L932 137 L932 143 L939 143 L939 137 L946 137 L946 147 L942 152 L942 189 Z M1031 191 L1031 128 L1078 128 L1078 149 L1103 153 L1111 168 Z"/>
+              <path fill="var(--night)" d="M1010 78 L1013 78 L1013 116 L1010 116 Z M1071 141 L1071 102 L1077 102 L1077 107 L1082 107 L1082 102 L1088 102 L1088 107 L1093 107 L1093 102 L1099 102 L1099 141 Z"/>
+              <path fill="var(--red)" d="M1013 78 L1046 85 L1013 92 Z"/>
+              <path fill="var(--fire)" d="M991 121 L1002 121 L1002 163 L991 168 Z M916 155 L922 155 L922 181 L916 186 Z M1075 113 L1081 113 L1081 135 L1075 135 Z"/>
+              <path fill="var(--sky)" d="M1015 129 L1019 129 L1019 138 L1015 138 Z M927 155 L930 155 L930 161 L927 161 Z M962 171 Q962 155 977 155 L977 169 Z"/>
+              <path fill="var(--night)" d="M856 239 Q853.2 215.8 864 181 Q874.8 215.8 872 239 Z"/>
+              <path fill="var(--night)" d="M876 222 Q873.2 193.2 884 150 Q894.8 193.2 892 222 Z"/>
+              <path fill="var(--night)" d="M893 209 Q890.9 190.6 899 163 Q907.1 190.6 905 209 Z"/>
+              <path fill="var(--night)" d="M924 265 Q920.5 243.4 934 211 Q947.5 243.4 944 265 Z"/>
+              <path fill="var(--night)" d="M1039 156 Q1036.2 125.6 1047 80 Q1057.8 125.6 1055 156 Z"/>
+              <path fill="var(--night)" d="M1053 145 Q1050.9 123.4 1059 91 Q1067.1 123.4 1065 145 Z"/>
+              <path fill="var(--night)" d="M1098 141 Q1094.85 107.8 1107 58 Q1119.15 107.8 1116 141 Z"/>
+              <path fill="var(--night)" d="M1111 139 Q1107.85 94.19 1120 27 Q1132.15 94.19 1129 139 Z"/>
+              <path fill="var(--shade)" d="M681 320 L794 298 L837 265 L942 214 L986 209 L1036 178 L1072 190 L1120 154 L1120 265 L1094 236 L1056 225 L1021 254 L967 242 L895 271 L884 292 L815 294 L782 316 Z"/>
+            </svg>
+            <svg class="port" aria-hidden="true" viewBox="0 0 388 350" fill-rule="evenodd">
+              <path fill="var(--night)" d="M0 223 L28 208 L56 223 L56 317 L0 317 Z"/>
+              <path fill="var(--fire)" d="M4 228 L8 228 L8 236 L4 236 Z M12 228 L16 228 L16 236 L12 236 Z"/>
+              <path fill="var(--night)" d="M50 233 L71 225 L92 233 L92 304 L50 304 Z"/>
+              <path fill="var(--fire)" d="M54 238 L58 238 L58 246 L54 246 Z M62 238 L66 238 L66 246 L62 246 Z"/>
+              <path fill="var(--night)" d="M81 218 L105.5 210 L130 218 L130 302 L81 302 Z"/>
+              <path fill="var(--fire)" d="M85 223 L89 223 L89 231 L85 231 Z M93 223 L97 223 L97 231 L93 231 Z"/>
+              <path fill="var(--night)" d="M129 248 L146.5 240 L164 248 L164 301 L129 301 Z"/>
+              <path fill="var(--fire)" d="M133 253 L137 253 L137 261 L133 261 Z M141 253 L145 253 L145 261 L141 261 Z"/>
+              <path fill="var(--night)" d="M159 246 L179 238 L199 246 L199 305 L159 305 Z"/>
+              <path fill="var(--fire)" d="M163 251 L167 251 L167 259 L163 259 Z M171 251 L175 251 L175 259 L171 259 Z"/>
+              <path fill="var(--night)" d="M190 260 L208 252 L226 260 L226 299 L190 299 Z"/>
+              <path fill="var(--fire)" d="M194 265 L198 265 L198 273 L194 273 Z M202 265 L206 265 L206 273 L202 273 Z"/>
+              <path fill="var(--night)" d="M222 248 L236.5 240 L251 248 L251 303 L222 303 Z"/>
+              <path fill="var(--fire)" d="M226 253 L230 253 L230 261 L226 261 Z M234 253 L238 253 L238 261 L234 261 Z"/>
+              <path fill="var(--night)" d="M246 265 L266.5 257 L287 265 L287 311 L246 311 Z"/>
+              <path fill="var(--fire)" d="M250 270 L254 270 L254 278 L250 278 Z M258 270 L262 270 L262 278 L258 278 Z"/>
+              <path fill="var(--night)" d="M270 278 L283.5 270 L297 278 L297 312 L270 312 Z"/>
+              <path fill="var(--fire)" d="M274 283 L278 283 L278 291 L274 291 Z M282 283 L286 283 L286 291 L282 291 Z"/>
+              <path fill="var(--night)" d="M105 235 L105 178 L100 173 L102 169 L111 169 L118 143 L124 169 L135 169 L137 173 L133 178 L133 235 Z M113 185 Q119 174 125 185 L125 199 L113 199 Z M114 169 L118 148 L122 169 Z"/>
+              <path fill="var(--night)" d="M0 266 L165 269 L228 283 L315 301 L388 329 L0 339 Z M16 258 L16 195 L31 187 L49 198 L49 239 Z"/>
+              <path fill="var(--night)" d="M320 284 L341 252 L341 284 Z M345 234 L345 285 L366 285 Z M314 289 L372 289 L362 296 L321 296 Z"/>
+              <path fill="var(--shade)" d="M0 264 L98 274 L212 282 L297 307 L0 289 Z"/>
+            </svg>
+            <div class="cable">
+              <svg aria-hidden="true" class="wire" viewBox="0 0 1120 350" preserveAspectRatio="none">
+                <path d="M0 210 1120 0M0 217 1120 7" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <svg aria-hidden="true" class="gondola" data-car="01" viewBox="0 0 256 196" fill-rule="evenodd">
+                <path fill="var(--night)" d="M83 3 L176 -14 L181 -1 L88 17 Z"/>
+                <path fill="var(--night)" d="M123 6 L108 38 L121 54 L155 54 L129 34 L146 4 Z"/>
+                <path fill="var(--shade)" d="M127 7 L115 36 L128 48 L137 48 L122 35 L137 6 Z"/>
+                <path fill="var(--night)" d="M97 46 L111 40 L158 40 L170 46 L170 58 L97 58 Z"/>
+                <path fill="var(--night)" d="M27 169 L223 169 L211 190 Q207 194 188 194 L58 194 Q45 194 39 187 Z"/>
+                <path fill="var(--maroon)" d="M25 51 L226 51 Q239 52 243 76 L251 135 Q249 183 211 186 L40 186 Q10 181 6 144 L11 80 Q15 53 25 51 Z"/>
+                <path fill="var(--red)" d="M26 51 L197 51 Q211 59 213 86 L219 142 Q218 181 196 186 L40 186 Q10 181 6 144 L11 80 Q15 53 26 51 Z"/>
+                <path fill="var(--night)" d="M8 121 L12 79 Q12 59 32 59 L220 59 Q239 59 241 76 L247 121 Z"/>
+                <path fill="var(--glass)" d="M19 113 L22 79 Q23 67 34 67 L61 67 L61 113 Z M68 67 L107 67 L107 113 L68 113 Z M115 67 L154 67 L154 113 L115 113 Z M161 67 L192 67 Q201 67 202 79 L205 113 L161 113 Z M211 67 L222 67 Q230 67 233 79 L239 113 L216 113 Z"/>
+                <path fill="var(--gleam)" d="M23 77 Q24 67 34 67 L61 67 L61 73 L19 110 Z M68 67 L80 67 L68 78 Z M79 113 L105 67 L107 67 L107 96 L97 113 Z M115 67 L124 67 L115 82 Z M161 67 L180 67 L161 96 Z M211 67 L222 67 Q230 67 233 79 L234 87 L216 108 Z"/>
+                <path fill="var(--night)" d="M23 115 Q27 103 37 102 L47 102 Q58 103 60 115 Z M73 115 Q72 94 86 94 L94 94 Q104 95 104 115 Z M119 115 Q123 103 132 103 L141 103 Q153 104 154 115 Z M167 115 Q168 97 185 97 Q200 98 202 115 Z"/>
+                <circle cx="42" cy="98" r="8" fill="var(--night)"/>
+                <circle cx="88" cy="90" r="9" fill="var(--night)"/>
+                <circle cx="137" cy="100" r="7" fill="var(--night)"/>
+                <circle cx="184" cy="92" r="9" fill="var(--night)"/>
+                <path fill="var(--paper)" d="M5 122 L248 122 L249 130 L5 130 Z M10 158 L122 158 L122 162 L11 162 Z M14 167 L122 167 L122 169 L15 169 Z M187 158 L217 158 L216 162 L187 162 Z M187 167 L215 167 L214 169 L187 169 Z"/>
+                <path fill="var(--night)" d="M12 53 Q12 46 22 46 L226 46 Q235 46 235 53 L233 57 L12 57 Z"/>
+                <path fill="var(--paper)" d="M145 139 C128 139 128 175 145 175 C162 175 162 139 145 139 Z M145 146 C151 146 151 168 145 168 C139 168 139 146 145 146 Z"/>
+                <path fill="var(--paper)" class="one" d="M163 144 L171 139 L177 139 L177 174 L169 174 L169 149 L163 153 Z"/>
+                <path fill="var(--paper)" class="two" d="M159 150 C160 134 184 135 183 150 Q183 155 177 160 L170 167 L184 167 L184 174 L159 174 L159 168 L173 154 Q178 146 171 146 Q168 146 167 150 Z"/>
+                <circle cx="93" cy="5" r="9" fill="var(--night)"/>
+                <circle cx="93" cy="5" r="4" fill="var(--sun)"/>
+                <circle cx="113" cy="1" r="9" fill="var(--night)"/>
+                <circle cx="113" cy="1" r="4" fill="var(--sun)"/>
+                <circle cx="147" cy="-5" r="9" fill="var(--night)"/>
+                <circle cx="147" cy="-5" r="4" fill="var(--sun)"/>
+                <circle cx="167" cy="-9" r="9" fill="var(--night)"/>
+                <circle cx="167" cy="-9" r="4" fill="var(--sun)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="direction">
+            <h1 aria-live="polite"><span id="from">Marina</span><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M0 18h39L26 5l6-5 23 22-23 22-6-5 13-13H0Z"/></svg><span id="to">Forte</span></h1>
+            <button type="button" class="reverse" aria-label="Reverse direction">
+              <svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 9h21l-6-6M25 19H4l6 6"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="schedule" data-rf-part role="radiogroup" aria-label="Departure">
+          <div class="headings" aria-hidden="true">
+            <span>Depart</span><span>Arrive</span><span>Cabin</span>
+          </div>
+          <label class="ride">
+            <input type="radio" name="departure" value="0" checked>
+            <time>17:10</time><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M0 18h39L26 5l6-5 23 22-23 22-6-5 13-13H0Z"/></svg><time>17:18</time><span class="car">01</span>
+          </label>
+          <label class="ride">
+            <input type="radio" name="departure" value="1">
+            <time>17:25</time><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M0 18h39L26 5l6-5 23 22-23 22-6-5 13-13H0Z"/></svg><time>17:33</time><span class="car">02</span>
+          </label>
+          <label class="ride">
+            <input type="radio" name="departure" value="2">
+            <time>17:40</time><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M0 18h39L26 5l6-5 23 22-23 22-6-5 13-13H0Z"/></svg><time>17:48</time><span class="car">01</span>
+          </label>
+          <label class="ride">
+            <input type="radio" name="departure" value="3">
+            <time>17:55</time><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M0 18h39L26 5l6-5 23 22-23 22-6-5 13-13H0Z"/></svg><time>18:03</time><span class="car">02</span>
+          </label>
+        </div>
+
+        <div class="booking" data-rf-part>
+          <div class="controls">
+            <div class="fare" role="radiogroup" aria-label="Fare">
+              <label><input type="radio" name="fare" value="320" checked><span>One way</span></label>
+              <label><input type="radio" name="fare" value="500"><span>Return</span></label>
+            </div>
+            <div class="riders" role="group" aria-label="Riders">
+              <span>Riders</span>
+              <div class="step">
+                <button type="button" id="less" aria-label="Remove rider" disabled>−</button>
+                <output aria-label="Riders">
+                  <svg aria-hidden="true" viewBox="0 0 16 21"><circle cx="8" cy="5" r="4.5"/><path d="M0 20q0-9 8-9t8 9Z"/></svg>
+                  <span id="count">1</span>
+                </output>
+                <button type="button" id="more" aria-label="Add rider">+</button>
+              </div>
+            </div>
+            <div class="checkout">
+              <output class="amount" aria-label="Total fare">€3.20</output>
+              <a class="save" download>
+                <span>Save plan</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <template id="takeaway">
+    <svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" font-family="Arial, Helvetica, sans-serif" fill="#09273a">
+      <path fill="#ffda4e" d="M0 0h720v600H0Z"/>
+      <path d="M0 238 720 100M0 244 720 106" stroke="#09273a" stroke-width="3"/>
+      <text x="36" y="86" font-weight="700" font-size="61" letter-spacing="-2"></text>
+      <path d="M0 342H720V600H0Z"/>
+      <g fill="#c1d9e2" font-size="25">
+        <text x="36" y="399">Depart</text>
+        <text x="276" y="399">Arrive</text>
+        <text x="530" y="399">Cabin</text>
+      </g>
+      <g fill="#fff" font-weight="700" font-size="58">
+        <text x="36" y="467"></text>
+        <text x="276" y="467"></text>
+        <text x="530" y="467"></text>
+      </g>
+      <g fill="#ffda4e" font-size="35">
+        <text x="36" y="552"></text>
+        <text x="684" y="552" text-anchor="end" font-weight="700"></text>
+      </g>
+    </svg>
+  </template>
+  <script type="module">
+    import { mount } from './reframe.mjs'
+
+    const root = document.querySelector('[data-wb-reframe]')
+    const find = selector => root.querySelector(selector)
+    const rows = [...root.querySelectorAll('.ride')]
+    const labels = [...root.querySelectorAll('.headings span')]
+    const car = find('.gondola')
+    const save = find('.save')
+    const reverse = find('.reverse')
+    const de = (new URL(location.href).searchParams.get('lang') || navigator.language).startsWith('de')
+    const euro = new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' })
+    let back = false, riders = 1
+
+    if (de) {
+      document.documentElement.lang = 'de'
+      const translate = (selector, label) => find(selector).setAttribute('aria-label', label)
+      translate('.modes', 'Vorschaubreite')
+      translate('[data-rf-readout]', 'Seitenbreite')
+      translate('[data-rf-viewport]', 'Fahrplan der Seilbahn')
+      translate('.reverse', 'Richtung wechseln')
+      translate('.schedule', 'Abfahrt')
+      translate('.fare', 'Fahrkarte')
+      translate('.riders', 'Personen')
+      translate('.step output', 'Personen')
+      translate('#more', 'Person hinzufügen')
+      translate('#less', 'Person entfernen')
+      translate('.amount', 'Gesamtpreis')
+      labels.forEach((label, index) => label.textContent = ['Abfahrt', 'Ankunft', 'Kabine'][index])
+      find('.riders > span').textContent = 'Personen'
+      find('.fare label:first-child span').textContent = 'Einfach'
+      find('.fare label:last-child span').textContent = 'Hin + rück'
+      find('.save span').textContent = 'Speichern'
+    }
+
+    function clock(minutes) {
+      return Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0')
+    }
+
+    function makePlan(stops, departure, arrival, number, fare, price) {
+      const plan = document.querySelector('#takeaway').content.firstElementChild.cloneNode(true)
+      const fields = [stops, ...labels.map(n => n.textContent), departure, arrival, number, fare, price]
+      plan.querySelectorAll('text').forEach((line, i) => line.textContent = fields[i])
+      const icon = car.cloneNode(true)
+      const style = getComputedStyle(car)
+      icon.querySelector(number === '01' ? '.two' : '.one').remove()
+      for (const shape of icon.children) {
+        const color = shape.getAttribute('fill').slice(4, -1)
+        shape.setAttribute('fill', style.getPropertyValue(color).trim())
+      }
+      const placement = { x: 350, y: 150, width: 220, height: 168.44, overflow: 'visible' }
+      for (const [attr, value] of Object.entries(placement)) icon.setAttribute(attr, value)
+      plan.append(icon)
+      const image = new XMLSerializer().serializeToString(plan)
+      save.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image)
+      save.download = stops.replace(' → ', '-') + '-' + departure.replace(':', '') + '.svg'
+    }
+
+    function update() {
+      const from = back ? 'Forte' : 'Marina'
+      const to = back ? 'Marina' : 'Forte'
+      find('#from').textContent = from
+      find('#to').textContent = to
+      const route = from + (de ? ' nach ' : ' to ') + to
+      find('h1').setAttribute('aria-label', route)
+      document.title = route + (de ? ' · Seilbahn' : ' · Cable railway')
+      find('.sky').toggleAttribute('data-back', back)
+      rows.forEach((row, i) => {
+        const start = 17 * 60 + (back ? 20 : 10) + 15 * i
+        const departure = clock(start)
+        const arrival = clock(start + 8)
+        row.querySelector('time').textContent = departure
+        row.querySelector('time:last-of-type').textContent = arrival
+        const title = departure + (de ? ' bis ' : ' to ') + arrival + ', ' + labels[2].textContent
+        row.querySelector('input').setAttribute('aria-label', title + ' ' + row.querySelector('.car').textContent)
+      })
+      const row = find('[name=departure]:checked').parentElement
+      const [leave, arrive] = [...row.querySelectorAll('time')].map(t => t.textContent)
+      const number = row.querySelector('.car').textContent
+      car.dataset.car = number
+      find('.scene').setAttribute('aria-label', de
+        ? 'Kabine ' + number + ' über dem Hafen und der Festung'
+        : 'Cabin ' + number + ' above Marina harbour and the citadel of Forte')
+
+      const ticket = find('[name=fare]:checked')
+      const price = euro.format(riders * Number(ticket.value) / 100)
+      find('#count').textContent = riders
+      find('#less').disabled = riders === 1
+      find('#more').disabled = riders === 8
+      find('.amount').textContent = price
+      makePlan(from + ' → ' + to, leave, arrive, number,
+        riders + ' × ' + ticket.nextElementSibling.textContent, price)
+    }
+
+    reverse.addEventListener('click', () => { back = !back; update() })
+    find('#more').addEventListener('click', () => { riders++; update() })
+    find('#less').addEventListener('click', () => { riders--; update() })
+    root.addEventListener('change', update)
+    update()
+    mount(root, { duration: 580 })
+  </script>
+</body>
+</html>

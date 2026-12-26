@@ -1,0 +1,13 @@
+[data-wb-signet] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  color: inherit;
+}
+
+[data-wb-signet]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}

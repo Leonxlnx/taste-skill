@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The lido | A two-ink screenprint</title>
+  <link rel="stylesheet" href="./press.css">
+  <style>
+    :root {
+      --jade: #00ad91;
+      --violet: #7549d9;
+      --paper: #fcfcff;
+      color: #141734;
+      background: var(--paper);
+      font: 100% Arial, Helvetica, sans-serif;
+    }
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      margin: 0;
+    }
+    main {
+      width: min(94%, 126rem, max(55rem, 161svh));
+      padding: clamp(1rem, 2.4svh, 3.5rem) 0;
+      display: grid;
+      grid-template-areas: "print print print" "title controls note";
+      grid-template-columns: 1fr 1.26fr 1fr;
+      gap: clamp(1.3rem, 3.6svh, 3.5rem) 4%;
+      align-items: center;
+    }
+    figure[data-press-art] {
+      position: relative;
+      margin: 0;
+      grid-area: print;
+      overflow: hidden;
+      aspect-ratio: 24/11;
+      width: 100%;
+      background: var(--paper);
+    }
+    [data-wb-press] figure[data-press-art] svg {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+    .paper {
+      opacity: .46;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+    header { grid-area: title; }
+    h1 {
+      font-size: clamp(3rem, min(6.6vw, 11svh), 8.5rem);
+      line-height: .96;
+      font-weight: 600;
+      letter-spacing: -.083em;
+      margin: 0 0 .11em -.035em;
+    }
+    p { margin: 0; }
+    header p { font: italic clamp(1.15rem, 1.84vw, 2.4rem)/1.2 Georgia, serif; }
+    [data-press-controls] { grid-area: controls; font-size: clamp(.9rem, 1.24vw, 1.4rem); }
+    [data-press-stop] svg { width: 100%; height: clamp(34px, min(3.55vw, 6svh), 68px); }
+    [data-press-stop] svg path + path { mix-blend-mode: multiply; }
+    [data-press-stop]:hover { color: #4a2b9e; }
+    [data-press-notes] {
+      grid-area: note;
+      font-size: clamp(1rem, 1.53vw, 1.95rem);
+      line-height: 1.35;
+      letter-spacing: -.025em;
+      text-wrap: pretty;
+    }
+    [data-press-note] { align-self: center; }
+    @media (min-width: 861px) and (max-height: 48rem) and (min-aspect-ratio: 8/5) {
+      main {
+        width: min(94%, max(49rem, 157svh));
+        row-gap: 2.4svh;
+        padding-block: 2svh;
+      }
+      figure[data-press-art] { max-height: 70svh; }
+    }
+    @media (max-aspect-ratio: 4/3) {
+      figure[data-press-art] { aspect-ratio: 1.77; }
+    }
+    @media (max-width: 860px), (max-aspect-ratio: 1/1) {
+      main {
+        width: min(92%, 49rem);
+        grid-template-areas: "title" "print" "controls" "note";
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(.75rem, 2.5svh, 1.625rem);
+      }
+      header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3em .85em; }
+      h1 { font-size: clamp(2.6rem, 11.6vw, 5.3rem); margin-bottom: 0; }
+      header p { font-size: clamp(.98rem, 4vw, 1.65rem); }
+      figure[data-press-art] { aspect-ratio: auto; height: clamp(43vw, 52svh, min(98vw, 48rem)); }
+      [data-press-controls] { width: min(100%, 30rem); justify-self: center; font-size: 1rem; }
+      [data-press-notes] { width: min(100%, 35rem); justify-self: center; font-size: clamp(1rem, 3.9vw, 1.3rem); }
+      [data-press-stop] svg { height: clamp(32px, 9.5vw, 44px); }
+    }
+  </style>
+</head>
+<body>
+  <main data-wb-press>
+    <header>
+      <h1>The lido</h1>
+      <p>A two-ink screenprint</p>
+    </header>
+    <figure data-press-art role="img" aria-label="The lido. A white sun hangs above the sea. Steps lead up to a row of arches, with deep blue shadows where violet ink crosses jade.">
+      <svg data-press-layer viewBox="0 0 1920 880" preserveAspectRatio="xMidYMid slice" fill="var(--jade)" aria-hidden="true">
+        <defs>
+          <!-- The treads run away from us. Each riser advances 22 units and drops 14. -->
+          <path id="flight" d="M900 435L1038 499V723H686L548 659V645H570V631H592V617H614V603H636V589H658V575H680V561H702V547H724V533H746V519H768V505H790V491H812V477H834V463H856V449H878V435Z"/>
+          <path id="cheek" d="M1038 499V723H686V709H708V695H730V681H752V667H774V653H796V639H818V625H840V611H862V597H884V583H906V569H928V555H950V541H972V527H994V513H1016V499Z"/>
+          <path id="opening" d="M0 499V296a92 92 0 0 1 184 0V499Z"/>
+          <g id="arches">
+            <use href="#opening" x="1078"/>
+            <use href="#opening" x="1302"/>
+            <use href="#opening" x="1526"/>
+            <use href="#opening" x="1750"/>
+          </g>
+          <g id="vents">
+            <path d="M867 266l14-5v111l-14-4ZM901 254l16-6v132l-16-4ZM941 240l19-7v157l-19-5ZM987 224l23-8v186l-23-6Z"/>
+          </g>
+          <g id="roundels">
+            <circle cx="1168" cy="636" r="37"/>
+            <circle cx="1392" cy="636" r="37"/>
+            <circle cx="1616" cy="636" r="37"/>
+            <circle cx="1840" cy="636" r="37"/>
+          </g>
+          <path id="hull" transform="translate(-54 -38)" d="M616 573H729L712 584H630ZM623 567L683 427V567ZM692 457L727 567H692Z"/>
+          <g id="pier">
+            <path d="M0 651H548L686 715V723H0Z"/>
+            <path d="M0 723H1920V759H0Z"/>
+          </g>
+          <path id="glints" d="M0 517H221L60 523H0ZM415 512l165-2-29 4-142 2ZM724 526l116-4-9 5-105 2ZM113 551l144-2-13 6H89ZM461 556l98-3 19 3-139 3ZM388 585h196l-23 4H400ZM696 595l115-5 24 6-100 2ZM384 609l93-1-18 4-87 2ZM52 619l214 5-89 2H31ZM484 633h48l8 3-82 2ZM0 774l232 2-17 5-113 1-24 5H0ZM263 788l213 3-34 5-151-2ZM557 775l126-2-14 4-157 2ZM799 792l236-1 35 4-90 4-139-1ZM1410 780l88-3 34 3-45 3ZM1691 773l229 2v6h-120l-47 4ZM0 824l183-2-56 4 89 4-32 4-184-3ZM435 815l166 1-36 5-185 2ZM708 832l75-4 125 3-146 5ZM1048 813l133 2-29 4-139-3ZM1334 820l169-4-32 7 62 3-25 3-154-1ZM1732 804l111-4-14 5-136 5ZM210 854l139-5 39 5-113 2-40 3ZM588 864l214-4-61 8-66-1ZM892 858l140-4 35 3-87 5ZM1493 864l185-4-31 6-107 3ZM1775 849l145-2v7l-43 3-50-4Z"/>
+          <pattern id="engraving" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+            <path d="M0 0H2.2V6H0Z" fill="white"/>
+          </pattern>
+          <mask id="jade-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="880">
+            <rect width="1920" height="880" fill="white"/>
+            <g fill="black">
+              <circle cx="690" cy="211" r="129"/>
+              <path d="M0 498H849V503H0ZM0 191l240-11 38 5 168 5-231 3-16 4H0ZM455 377l161 4-225 2ZM496 394l69 2-151 2Z"/>
+              <use href="#glints"/>
+              <use href="#hull"/>
+              <use href="#pier"/>
+              <path d="M846 241L1038 152H1920V723H1038V499L846 411Z"/>
+              <use href="#flight"/>
+            </g>
+            <g fill="white">
+              <path d="M846 241L1038 152V499L846 411Z" fill="url(#engraving)"/>
+              <use href="#vents"/>
+              <use href="#arches"/>
+              <use href="#roundels"/>
+              <use href="#cheek"/>
+              <path d="M1038 517H1920V541H1061ZM0 655H548L686 719H0Z"/>
+            </g>
+            <path fill="black" d="M0 661H536L655 716H0Z"/>
+          </mask>
+        </defs>
+        <rect width="1920" height="880" mask="url(#jade-cut)"/>
+      </svg>
+      <svg data-press-layer viewBox="0 0 1920 880" preserveAspectRatio="xMidYMid slice" fill="var(--violet)" aria-hidden="true">
+        <defs>
+          <path id="riser" d="M878 435L1016 499V513L878 449Z"/>
+          <g id="four">
+            <use href="#riser"/>
+            <use href="#riser" x="-22" y="14"/>
+            <use href="#riser" x="-44" y="28"/>
+            <use href="#riser" x="-66" y="42"/>
+          </g>
+          <g id="portico">
+            <path fill-rule="evenodd" d="M0 499V296a92 92 0 0 1 184 0V499ZM0 305C49 262 118 283 118 350V463H0Z"/>
+            <path d="M0 430H118V436H0ZM0 456H118V476H0Z"/>
+            <path d="M0 432h4v24H0ZM31 432h4v24h-4ZM62 432h4v24h-4ZM93 432h4v24h-4Z"/>
+          </g>
+          <path id="shore" d="M0 343L28 348L63 371L111 382L138 393L162 392L216 418L247 409L311 419L342 428L375 427L405 435L440 431L456 436L489 438L505 445L524 446L561 455L587 469L626 474L651 488L690 498H0Z"/>
+          <path id="village" d="M0 470H32V454H52V470H71V481H142V468H159V479H200V457H228V481H243V474H264V483H331V478H344V468H370V479H378V462H396V475H418V479H428V447L434 430L440 447V473H457V483H467V478H476V469H489V481H519V476H546V490H570V486H584V499H0Z"/>
+          <path id="cypress" d="M151 656L148 614Q112 611 109 574L104 579L106 550L98 557L103 519L99 519Q98 473 106 451L100 457L109 408L103 417Q102 380 117 342L110 350L118 317L112 322Q120 298 123 263L119 269L129 223L125 226Q135 193 141 140L144 146L156 79L164 149L168 145L177 210L181 205L180 229Q194 275 191 304L195 296L197 347L200 340L204 396L210 390L207 441L215 430Q212 472 218 505L213 501L214 553L207 548Q211 598 169 614L168 656Z"/>
+          <path id="sprigs" d="M131 319L146 269L137 321L151 302L132 356ZM126 404L146 363L129 419L145 407L120 446ZM113 501L128 467L121 509L145 476L114 538ZM137 589L126 546L149 576L147 547L158 604ZM173 417L190 383L180 436ZM151 238L156 168L159 212Z"/>
+          <g id="coast">
+            <use href="#cypress"/>
+            <use href="#cypress" transform="translate(151 155) scale(.86 .77)"/>
+            <use href="#cypress" transform="translate(284 337) scale(.59 .49)"/>
+          </g>
+          <mask id="violet-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="880">
+            <rect width="1920" height="880" fill="white"/>
+            <g fill="black">
+              <use href="#village"/>
+              <use href="#flight"/>
+              <use href="#hull"/>
+            </g>
+            <use href="#coast" fill="white"/>
+            <g fill="black">
+              <use href="#sprigs"/>
+              <use href="#sprigs" transform="translate(151 155) scale(.86 .77)"/>
+              <use href="#sprigs" transform="translate(284 337) scale(.59 .49)"/>
+            </g>
+          </mask>
+          <g id="handrail">
+            <path d="M0 154V112H224V154M56 112V154M112 112V154M168 112V154" stroke-width="4" fill="none" stroke="var(--violet)"/>
+          </g>
+          <g id="window">
+            <circle r="37"/>
+            <path d="M-50 47H52V51H-50Z"/>
+          </g>
+          <path id="pipe" d="M0 706V676a23 23 0 0 1 46 0V811" fill="none" stroke="var(--violet)" stroke-width="10"/>
+        </defs>
+
+        <!-- The distant headland is cut away at the village and the sails. -->
+        <g mask="url(#violet-cut)">
+          <use href="#shore"/>
+          <use href="#coast"/>
+          <path d="M0 504H547L445 510H0ZM0 534L257 531L263 535L218 539H0ZM526 539L666 536L629 542H556ZM382 570L470 566L453 571L369 573ZM0 597L60 592L128 593L99 598ZM526 605L580 601L616 605L600 608L517 610ZM693 618L759 616L802 620L680 622Z"/>
+        </g>
+        <path transform="translate(-54 -38)" d="M616 573H729L712 584H630ZM683 427V574H688V423ZM692 457L698 567H692ZM638 590H721L682 594L611 596ZM645 601L688 598L699 602L673 605Z"/>
+
+        <!-- A thin roof rail and recessed openings sit on the same elevation. -->
+        <g>
+          <use href="#handrail" x="1038"/>
+          <use href="#handrail" x="1262"/>
+          <use href="#handrail" x="1486"/>
+          <use href="#handrail" x="1710"/>
+          <path d="M846 241V209L1038 112V152M885 191V223M929 168V204M980 141V181" stroke="var(--violet)" stroke-width="4" fill="none"/>
+          <path d="M846 241L1038 152V499L846 411ZM1038 152H1920V161H1038ZM1038 170H1920V174H1038Z"/>
+          <use href="#portico" x="1078"/>
+          <use href="#portico" x="1302"/>
+          <use href="#portico" x="1526"/>
+          <use href="#portico" x="1750"/>
+          <path d="M1038 499H1920V503H1038ZM1038 517H1920V541H1061ZM1038 517L1228 723H1038Z"/>
+          <use href="#window" x="1168" y="636"/>
+          <use href="#window" x="1392" y="636"/>
+          <use href="#window" x="1616" y="636"/>
+          <use href="#window" x="1840" y="636"/>
+          <path d="M1038 714H1920V723H1038Z"/>
+        </g>
+
+        <use href="#four"/>
+        <use href="#four" x="-88" y="56"/>
+        <use href="#four" x="-176" y="112"/>
+        <use href="#four" x="-264" y="168"/>
+        <use href="#cheek"/>
+        <path d="M0 656H542L675 718H0ZM0 723H1920V727H0ZM0 750H1920V759H0Z"/>
+        <path d="M161 651H340L411 656H161ZM283 651H380L454 656H284ZM371 651H412L485 656H371Z"/>
+
+        <!-- Broken reflections and the two rails of the pool ladder. -->
+        <path d="M0 759H643L562 766L403 768L340 773L272 771L206 767H0ZM676 759H1105L1164 765L1045 768L912 765L844 773L727 771ZM1191 759H1920V769L1717 765L1644 773L1562 768L1441 767L1345 773L1210 770Z"/>
+        <path d="M30 794L170 791L316 795L294 798H180L149 802L0 800ZM333 813L419 808L547 812L502 815L380 816ZM600 792L684 785L781 788L741 796L695 794L643 799ZM718 816L808 807L870 809L841 816L958 814L927 819L781 822ZM954 780L1002 775L1177 777L1129 784ZM1049 829L1175 825L1218 831L1131 837ZM1311 794L1410 792L1464 799L1583 793L1551 802L1391 805ZM1449 849L1650 842L1627 852L1507 855ZM1566 786L1705 780L1773 787L1634 790ZM1711 826L1920 818V837L1846 842L1869 831ZM0 850L115 847L94 853H0ZM251 871L356 867L396 871L295 875ZM498 845L739 842L726 847L596 850ZM854 875L1019 868L1093 875L977 879ZM1247 865L1342 856L1401 862L1362 869ZM1679 874L1767 867L1820 873L1736 876Z"/>
+        <use href="#pipe" x="1299"/>
+        <use href="#pipe" x="1402"/>
+        <path d="M1344 784H1449V792H1344ZM1331 818L1361 815L1377 821L1350 826L1317 823ZM1424 814L1467 816L1481 821L1447 826Z"/>
+      </svg>
+      <svg class="paper" viewBox="0 0 1920 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="fibres" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" seed="12" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="3.2" intercept="-1.1"/>
+              <feFuncG type="linear" slope="3.2" intercept="-1.1"/>
+              <feFuncB type="linear" slope="3.2" intercept="-1.1"/>
+              <feFuncA type="linear" slope="0" intercept="1"/>
+            </feComponentTransfer>
+          </filter>
+          <pattern id="tooth" width="182" height="182" patternUnits="userSpaceOnUse">
+            <rect width="182" height="182" filter="url(#fibres)"/>
+          </pattern>
+        </defs>
+        <rect width="1920" height="880" fill="url(#tooth)"/>
+      </svg>
+    </figure>
+
+    <div data-press-controls role="group" aria-label="Ink separations">
+      <button type="button" data-press-stop aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 80 54">
+          <path fill="var(--jade)" d="M19 54V22a21 21 0 0 1 42 0V54Z"/>
+        </svg>
+        Jade
+      </button>
+      <button type="button" data-press-stop aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 80 54">
+          <path fill="var(--jade)" d="M8 54V22a21 21 0 0 1 42 0V54Z"/>
+          <path fill="var(--violet)" d="M30 54V22a21 21 0 0 1 42 0V54Z"/>
+        </svg>
+        Overprint
+      </button>
+      <button type="button" data-press-stop aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 80 54">
+          <path fill="var(--violet)" d="M19 54V22a21 21 0 0 1 42 0V54Z"/>
+        </svg>
+        Violet
+      </button>
+      <input data-press-range type="range" min="0" max="200" step="1" value="100" aria-label="Portion of each screen printed">
+    </div>
+
+    <div data-press-notes aria-live="polite" aria-atomic="true">
+      <p data-press-note aria-hidden="true">The first screen prints the sky and the sea in jade. The sun is a circle of bare paper.</p>
+      <p data-press-note aria-hidden="false">Look inside the arches. Where violet falls over jade, two inks make a third colour, deep blue.</p>
+      <p data-press-note aria-hidden="true">Violet picks out each stair riser. The thin strips of bare paper between them catch the light.</p>
+    </div>
+  </main>
+  <script type="module">
+    import { mount } from './press.mjs'
+    mount(document.querySelector('[data-wb-press]'))
+  </script>
+</body>
+</html>

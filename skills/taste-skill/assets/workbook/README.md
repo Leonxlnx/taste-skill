@@ -66,6 +66,17 @@ player.destroy()
 
 A hover trigger handles focus too. The host owns the change, labels and state. No layout or text should depend on animations completing. For questions with answers see [native disclosures](disclose/README.md).
 
+## Reuse a working interaction
+
+Start with something the visitor wants to do. Each match in `plan.txt` points to a folder containing a module, CSS and a short usage guide. Adapt the behavior with your own inputs, spacing, type and assets. Keep the existing app in charge of state. Mount after the markup exists and use the documented cleanup when a view changes. Try keyboard, touch, reversal and reduced motion. A similar-looking example with a different outcome is a poor match.
+
+```sh
+node "<skill>/scripts/workbook.mjs" --components
+node "<skill>/scripts/workbook.mjs" --component records
+```
+
+The first command lists available actions without writing files. The second writes a fresh local example folder. Open its self-contained `demo.html` to see a complete example. Use the adjacent source files to integrate it. The standalone preview has its own embedded copy of the code. No network or build step is required.
+
 ## Browse without a project
 
 ```sh
@@ -73,4 +84,4 @@ node "<skill>/scripts/workbook.mjs" --library
 node "<skill>/scripts/workbook.mjs" --inspect show-faq-minus
 ```
 
-The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. View desktop and phone layouts, scrub individual motion tracks, or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.
+The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. Try complete interactions under **Try it**, view desktop and phone layouts, scrub individual motion tracks or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.

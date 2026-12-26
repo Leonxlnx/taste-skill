@@ -1,0 +1,134 @@
+[data-wb-measure] {
+  container: wb-measure / inline-size;
+  --wm-accent: var(--measure-accent, Highlight);
+  --wm-ink: var(--measure-ink, HighlightText);
+}
+
+[data-wb-measure] > [data-measure-grid] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wm-gap);
+}
+
+.wm-seam {
+  position: absolute;
+  z-index: 1;
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  inset: 0 100% 0 auto;
+  width: var(--wm-gap);
+  cursor: ew-resize;
+  color: var(--wm-accent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: inset 1px 0, inset -1px 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.wm-handle {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  translate: -50% -50%;
+  color: var(--wm-ink);
+  background: var(--wm-accent);
+  border-radius: .55em;
+  min-height: 44px;
+  min-width: 5.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  box-shadow: 0 2px 6px #0002;
+  font-size: .9em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wm-handle::before {
+  content: "";
+  width: 3px;
+  height: 1em;
+  border-inline: 1.5px solid;
+}
+.wm-seam:focus-visible { outline: none }
+.wm-seam:focus-visible .wm-handle,
+.wm-bar button:focus-visible {
+  outline: 3px solid CanvasText;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px Canvas, 0 0 0 8px Canvas;
+}
+
+.wm-bar {
+  position: sticky;
+  z-index: 2;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 7px;
+  background: var(--measure-panel, Canvas);
+  color: var(--measure-text, CanvasText);
+  box-shadow: 0 5px 25px #0003, 0 1px 4px #0002;
+  border-radius: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.wm-bar button {
+  min-height: 44px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.wm-status { padding: 0 .7em; min-width: 4.7em }
+.wm-reading {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 3.2em;
+}
+.wm-bar .wm-step { width: 44px; font-size: 1.35em }
+.wm-compare { min-width: 6.1em }
+.wm-bar .wm-save {
+  background: var(--wm-accent);
+  color: var(--wm-ink);
+  min-width: 6.2em;
+}
+.wm-bar button:disabled { opacity: .48; cursor: default }
+@media (hover: hover) {
+  .wm-bar button:enabled:hover {
+    box-shadow: inset 0 0 0 44px color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+@container wb-measure (width < 640px) {
+  [data-wb-measure] > [data-measure-grid] { grid-template-columns: minmax(0, 1fr) }
+  .wm-seam {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    inset: auto 0 100%;
+    width: auto;
+    height: var(--wm-gap);
+    box-shadow: inset 0 1px, inset 0 -1px;
+    cursor: ns-resize;
+  }
+  .wm-handle { top: 100%; left: 50% }
+  .wm-handle::before { rotate: 90deg }
+}
+@container wb-measure (width < 470px) {
+  .wm-bar { font-size: .84em; padding: 5px }
+  .wm-bar:has(.wm-step:not([hidden])) .wm-status {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .wm-reading { min-width: 3.5em }
+  .wm-compare, .wm-bar .wm-save { min-width: 5.5em }
+}

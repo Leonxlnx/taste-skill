@@ -1,0 +1,66 @@
+[data-wb-edition] {
+  --wb-axis: x;
+  --wb-time: 0s;
+  --wb-ease: cubic-bezier(.43, .03, .14, 1);
+  position: relative;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-edition]:not([data-wb-drag]) {
+    --wb-time: var(--wb-duration, 620ms);
+  }
+}
+
+[data-wb-edition] > [data-ink] {
+  --wb-edge: 100%;
+  --wb-row: 28%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-wb-edition] > [data-ink] + [data-ink] {
+  --wb-edge: 0%;
+  --wb-row: 72%;
+}
+
+[data-wb-edition] [data-plate] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  clip-path: inset(0 calc(100% - var(--wb-edge)) 0 0);
+  transition: clip-path var(--wb-time) var(--wb-ease);
+}
+
+[data-wb-edition] [data-ink] + [data-ink] [data-plate] {
+  clip-path: inset(0 0 0 var(--wb-edge));
+}
+
+[data-wb-edition] [data-tab] {
+  position: absolute;
+  z-index: 2;
+  top: var(--wb-row);
+  left: var(--wb-edge);
+  translate: -50% -50%;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: var(--wb-touch, pan-y pinch-zoom);
+  cursor: grab;
+  transition: left var(--wb-time) var(--wb-ease);
+}
+
+[data-wb-edition] [data-tab]:active {
+  cursor: grabbing;
+}
+
+[data-wb-edition] [data-tab]:focus-visible {
+  z-index: 3;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}

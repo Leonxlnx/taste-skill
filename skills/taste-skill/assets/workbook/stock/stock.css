@@ -1,0 +1,89 @@
+[data-wb-stock] [data-stock-art] {
+  display: grid;
+  transform: scale(var(--stock-scale, 1));
+  isolation: isolate;
+}
+[data-wb-stock] [data-layer] {
+  display: block;
+  width: 100%;
+  height: auto;
+  grid-area: 1 / 1;
+  clip-path: inset(0);
+}
+[data-wb-stock] [data-layer][data-covered] {
+  clip-path: inset(0 0 100% 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-stock] [data-stock-art][data-ready] {
+    transition: transform 540ms cubic-bezier(.22,.8,.23,1);
+  }
+  [data-wb-stock] [data-ready] [data-layer] {
+    transition: clip-path 650ms cubic-bezier(.69,0,.2,1);
+  }
+}
+[data-wb-stock] fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+[data-wb-stock] legend {
+  padding: 0;
+  margin-block-end: .65em;
+}
+[data-wb-stock] [data-choices] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--stock-gap, .5em);
+}
+[data-wb-stock] [data-choices] label,
+[data-wb-stock] [data-stock-add] {
+  box-sizing: border-box;
+  min-height: 48px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  position: relative;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: var(--stock-radius, .35em);
+}
+[data-wb-stock] [data-choices] input {
+  position: absolute;
+  margin: 0;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+[data-wb-stock] [data-choices] label:has(:checked) {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+[data-wb-stock] [data-choices] label:has([data-empty]) {
+  text-decoration: line-through;
+}
+@media (hover: hover) {
+  [data-wb-stock] [data-choices] label:hover { border-color: currentColor }
+}
+[data-wb-stock] [data-stock-add] { width: 100% }
+[data-wb-stock] [data-stock-add]:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+[data-wb-stock] [data-choices] label:has(:focus-visible),
+[data-wb-stock] button:focus-visible {
+  outline: 3px solid var(--stock-focus, currentColor);
+  outline-offset: 4px;
+}
+@media (forced-colors: active) {
+  [data-wb-stock] [data-choices] label:has(:checked) { border: 3px solid Highlight }
+}

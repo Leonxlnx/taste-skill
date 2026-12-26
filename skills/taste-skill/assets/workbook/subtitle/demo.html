@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squall Line | Subtitle editor</title>
+  <link rel="stylesheet" href="./subtitle.css">
+  <style>
+    body {margin:0;background:#081521;color:#f4fcff;font:16px/1.25 "Segoe UI",Arial,sans-serif}
+    main {
+      --desk:#081521;--rail:#20394b;--key:#91f5dd;--focus:white;
+      height:100vh;height:100svh;min-height:500px;
+    }
+    #scene {grid-area:1/1;min-height:0;position:relative;overflow:hidden;background:#173645}
+    #film {display:block;width:100%;height:100%;position:absolute;inset:0}
+    header {
+      display:flex;align-items:center;justify-content:space-between;position:relative;
+      padding:clamp(12px,2.1cqi,36px) clamp(18px,3.5cqi,80px);
+      text-shadow:0 2px 6px #041327;
+    }
+    h1 {margin:0;font:italic 400 clamp(23px,2.4cqi,40px)/1.1 Georgia,serif;letter-spacing:-.03em}
+    #save {
+      display:inline-flex;align-items:center;gap:8px;min-height:44px;
+      color:white;text-decoration:none;font-size:clamp(14px,1.3cqi,20px);font-weight:600;
+    }
+    #save svg {width:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    #save:hover {text-decoration:underline;text-underline-offset:5px}
+    #save:focus-visible {outline:3px solid;outline-offset:4px}
+    main[data-wb-subtitle] .st-clock {font-family:Consolas,monospace}
+    main[data-wb-subtitle] .st-line {
+      margin-bottom:clamp(20px,5svh,56px);
+      font-size:clamp(24px,min(4.5cqi,7.3svh),72px);
+      line-height:1.2;color:white;text-shadow:0 2px 5px #021220,0 6px 20px #021220;
+    }
+    main[data-wb-subtitle] .st-line:focus-within {background:#081521cf}
+    main[data-wb-subtitle] .st-line svg {top:50%;transform:translateY(-50%);filter:drop-shadow(0 1px 5px #051524)}
+    main[data-wb-subtitle] :is(.st-line,.st-face)[data-face="0"] {font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.025em}
+    main[data-wb-subtitle] :is(.st-line,.st-face)[data-face="1"] {font-family:Georgia,serif;font-style:italic}
+    main[data-wb-subtitle] :is(.st-line,.st-face)[data-face="2"] {font-family:Consolas,"Courier New",monospace;font-weight:700}
+    main[data-wb-subtitle] .st-face[aria-pressed=true] {box-shadow:inset 0 -3px var(--key)}
+    main[data-wb-subtitle] .st-strip {background:var(--desk)}
+    main[data-wb-subtitle] .st-clip {box-shadow:inset 0 0 0 2px var(--desk)}
+    @container (width < 560px) {
+      main[data-wb-subtitle] .st-line {font-size:clamp(24px,7.4cqi,36px);margin-bottom:clamp(20px,6svh,48px)}
+      main[data-wb-subtitle] .st-clip {padding-inline:7px}
+      main[data-wb-subtitle] .st-face {padding-inline:4px}
+    }
+    @container (width < 350px) {
+      main[data-wb-subtitle] .st-clock {font-size:12px}
+      main[data-wb-subtitle] .st-face {font-size:13px}
+    }
+  </style>
+</head>
+<body>
+<main data-wb-subtitle aria-label="Subtitle editor">
+  <div id="scene">
+    <canvas id="film" role="img" aria-label="A sloop pitches through breaking waves in a squall. The crew shortens the mainsail, then sails towards a gap in the clouds."></canvas>
+    <header>
+      <h1>Squall Line</h1>
+      <a id="save" download="squall-line.srt" title="Download text and timing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V16M6 10L12 16L18 10M3 16V21H21V16"/></svg>
+        Save SRT
+      </a>
+    </header>
+  </div>
+</main>
+<script type="module">
+  import { mount } from './subtitle.mjs'
+
+  const { sin, cos, floor, abs, min, max } = Math
+  const unit = x => x < 0 ? 0 : x > 1 ? 1 : x
+  const smooth = x => x * x * (3 - 2 * x)
+  const ease = x => smooth(unit(x))
+  let seed = 794
+  const random = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296
+  const grain = Float32Array.from({ length: 65536 }, random)
+  function noise(x, y) {
+    const i = floor(x), j = floor(y)
+    const u = smooth(x - i), v = smooth(y - j)
+    const a = i + 257 * j
+    return (grain[a & 65535] * (1-u) + grain[a+1 & 65535] * u) * (1-v)
+      + (grain[a+257 & 65535] * (1-u) + grain[a+258 & 65535] * u) * v
+  }
+
+  // A wind-sheared cloud bank. Paint a wide plate once, then track across it.
+  function weather(image, h, beam) {
+    const { width, height, data } = image
+    for (let j = 0, p = 0; j < height; j++) {
+      const y = j/h
+      for (let i = 0; i < width; i++) {
+        const x = (i-beam)/h
+        const u = x*2.7+12, v = y*4.8-1.6
+        const curl = noise(u, v)
+        let a = u*1.72+curl*1.35, b = 1.8*v + noise(u+4,v-3)*1.3 + .75*u
+        let n = 0, gain = .45
+        for (let k=0; k<7; k++) {
+          const s = noise(a,b)
+          n += gain*s
+          gain *= .6
+          const c = 1.93*a-.64*b
+          b = .64*a+1.93*b
+          a = c
+        }
+        const edge = y - .445 - .102*sin(3*x) + .13*cos(4.5*x) + .3*(n-.53) + .08*(curl-.5)
+        const slit = 1/(1+3*x*x)
+        const glow = ease(11*edge)*slit
+        const mist = ease((y-.37)*6)
+        const shade = .018 + y*.17 + .55*(n-.39) + .09*curl
+        const l = unit(shade + .6*glow + .33*mist + .14*ease(13*edge+1)*slit)
+        const speck = 7*(grain[(i*3+j*241)&65535]-.5)
+        data[p++] = 10 + 64*l + 161*l*l + speck
+        data[p++] = 23 + 206*l + 21*glow + speck
+        data[p++] = 43 + 192*l + 14*glow + speck
+        data[p++] = 255
+      }
+    }
+  }
+
+  // Sample the surface from back to front so a crest hides the trough beyond.
+  function sea(image, h, beam, t) {
+    const { width, height, data } = image
+    const base = Math.round(.609*h)
+    const calm = ease((t-8)/4)
+    data.fill(0)
+    const waterline = new Float32Array(width)
+    const water = new Int32Array(width)
+    const back = Math.floor(.46*h)
+    water.fill(back)
+    for (let j = back; j < h*1.46; j++) {
+      const y = j/h
+      const scale = (y-.434)/.186
+      const fog = .61*ease((.58-y)*8)
+      const fade = .2 + .8*ease((.935-y)*4)
+      const z = 1-1/scale
+      const py = 3.3*z + .28*t
+      const qy = 9*z - .32*t
+      const ry = 27*z + .69*t
+      const sy = 97*z - .87*t
+      for (let i=0; i<width; i++) {
+        const x = (i-width*.5)/h
+        const u = x/scale
+        const a = noise(3.2*u-.87*t,py)
+        const b = noise(10.3*u-1.6*t,qy)
+        const c = noise(29*u-2.1*t,ry)
+        const d = noise(93*u-2.8*t,sy)
+        const crest = (a-.46)*.114 + (b-.5)*.052 + (c-.5)*.017 + (d-.5)*.008
+        const top = j - crest*scale*h*(1-.42*calm)
+        if (j===base) waterline[i] = top
+        const prev = water[i]
+        const row = floor(top)
+        water[i] = row
+        if (row === prev || row >= height && prev >= height) continue
+        const ray = 1/(1+6*((i-beam)/h)**2)
+        const slope = 1/(1+abs(row-prev))
+        const rim = unit(3*slope-1)
+        const foam = ease((crest + .041*(c-.6) + .058*(d-.5)-.042-.02*calm)*47)
+        const glow = .08 + .32*a + .1*b + .1*c + .05*d + .35*rim + .14*ray
+        const l = unit(glow * (.51+.4*ray) + .52*fog)
+        const r = 3 + fade*(63*l*l + 137*foam + 61*fog)
+        const g = 13 + fade*(153*l + 103*foam + 24*fog)
+        const blue = 27 + fade*(167*l + 76*foam + 11*fog)
+        const limit = min(row, height-1)
+        for (let k=min(row,prev); k<=limit; k++) {
+          const p = 4*(k*width+i)
+          const line = grain[(i*3+j*241+k)&65535]*7-4
+          data[p] = min(255,r+line)
+          data[p+1] = min(255,g+line)
+          data[p+2] = min(255,blue+line)
+          data[p+3] = 255
+        }
+      }
+    }
+    const mid = floor(width*.5 + min(width*.094, h*.14)*(t/6-1))
+    const radius = max(1, min(floor(h*.108),floor(width*.19)))
+    let aft = 0, fore = 0
+    for (let k=1; k<=radius; k++) {
+      aft += waterline[mid-k]
+      fore += waterline[mid+k]
+    }
+    const pitch = .53*(fore-aft)/(radius*radius) - .11 + .045*sin(t*3)
+    return { x:mid, y:(aft+fore)/(2*radius), pitch }
+  }
+
+  const film = document.querySelector('#film')
+  const pen = film.getContext('2d', {alpha:false})
+  function paint(d, fill, stroke, weight=1) {
+    const path = new Path2D(d)
+    if (fill) { pen.fillStyle=fill; pen.fill(path) }
+    if (stroke) { pen.lineWidth=weight; pen.strokeStyle=stroke; pen.stroke(path) }
+  }
+  function sloop(t, pose, scale) {
+    const { x, y, pitch } = pose
+    const reef = ease((t-1.6)/3.2)
+    const gust = 1 - .75*ease((t-8)/4)
+    const ink = '#061728', rope = '#12273b', light = '#ddfffa'
+    pen.save()
+    pen.translate(x,y)
+    pen.rotate(pitch)
+    pen.scale(scale,scale)
+
+    // Shrouds, stays and a short pennant flying off the mast.
+    paint('M-122-24L6-263 125-24 M-11-25L6-259 24-25 M-21-150H27',null,rope,1.3)
+    paint('M2-24L4-276H7L9-24Z',ink)
+    paint('M7-273L8-32',null,'#b7dce5',1)
+    const flap = sin(t*17)*3
+    paint(`M7-275Q22 ${-280+flap} 41 ${-276+flap*2}L7-264Z`,'#64fbe0')
+    // As the main comes down the cloth gathers at the boom.
+    pen.save()
+    pen.translate(0,-57)
+    pen.scale(1-.14*reef+.018*gust*sin(7*t), 1-.34*reef)
+    paint('M1-203C-23-135-67-49-119-10Q-70 2 0 0Z','#f4ffff',rope,1.6)
+    paint('M-119-10Q-55-53 1-203Q-23-96-61-32Q-35-16 0 0Q-85 0-119-10Z','#9fc5d6')
+    paint('M-55-11Q-19-60-1-190L-1-4Z','#d4eaf1')
+    paint('M-3-186Q-22-66-34-21L-8-4Z','#ffffff')
+    paint('M-70-61Q-33-46 0-42V-25Q-57-33-85-44Z','#195a85')
+    paint('M-85-44Q-49-31 0-25V-20Q-63-31-90-39Z','#52dacb')
+    paint('M-99-29Q-47-11 0-11M-59-76Q-34-60 0-58M-41-106Q-20-94 0-92M-22-146L0-133M-119-10L-63-30M-115-9L-51-20',null,'#3e74967d',1.25)
+    paint('M-126-12L4 0',null,ink,4)
+    pen.restore()
+    if (reef>0) {
+      pen.save()
+      pen.translate(0,-57)
+      pen.scale(1,reef)
+      paint('M-111-10Q-103-22-77-15Q-57-21-49-13Q-21-21-6-10L0 0Q-44 0-111-10','#b3dcdf',rope)
+      paint('M-74-16L-69-5M-31-14L-27-2',null,rope,2)
+      pen.restore()
+    }
+    // The headsail bellies out and luffs in the gusts.
+    pen.save()
+    pen.translate(11,-37)
+    pen.transform(1,0,.027*gust*sin(7*t),1,0,0)
+    paint('M-1-211Q83-94 110 4Q64 2 15-14Q31-95-1-211','#f6ffff',rope,1.45)
+    paint('M-1-211Q66-109 91-1L15-14Q35-91-1-211','#c2e0eb')
+    paint('M-1-211Q40-105 33-27L15-14Q29-99-1-211','#7aa6bb')
+    paint('M15-14L51-32L110 4L42-4Z','#e7faf9')
+    paint('M11-167Q51-96 67-28L42-43Q34-111 11-167Z','#f7ffff')
+    paint('M16-21Q62-11 102-10M21-59Q50-51 88-49M19-92L68-86M13-131L45-124M19-14L105 3',null,'#5b87a57d',1.25)
+    pen.restore()
+
+    paint('M-119-21L-119-39Q-10-29 126-47L126-27M-81-36V-21M-42-34V-20M40-38V-21M84-41V-23M-117-25L-74-61M-78-24L26-51',null,rope,1.6)
+    // Deckhouse, helm and a sailor leaning into the wind.
+    paint('M-64-20L-45-39L5-44L37-41L67-21Z','#bad0d9',rope,2)
+    paint('M-47-28L-41-35L-23-37L-27-28ZM-21-28L-16-37L-4-38V-28ZM11-39L31-37L44-28L11-28Z',ink)
+    paint('M-103-17L-99-31L-97-45Q-100-55-92-54Q-86-52-90-46L-79-39L-71-41L-80-34L-88-37L-87-26L-74-20Z',ink)
+    paint('M-100-34L-97-46L-88-42L-91-31Z','#73efd5')
+    paint('M-129-25Q-2-14 136-36L108-1Q80 13-98 11L-119 0Z',ink,rope)
+    paint('M-128-25Q0-15 136-36L132-30Q21-12-124-20Z',light)
+    paint('M-120-12Q-10-4 127-24L122-18Q18 1-119-9Z','#51d3c7')
+    paint('M-93 1Q22 9 115-10L108 2L-96 12Z','#1d4e6b')
+    // Breaking water at the bow and a feathered wake along the hull.
+    for (let i=0;i<470;i++) {
+      const u = grain[6*i], v = grain[6*i+1]
+      const life = (grain[6*i+2]+t*(.82+grain[6*i+3]))%1
+      const bow = i<205
+      const px = bow ? 114 + (u-.66)*life*114 : 115-life*327
+      const py = bow ? -2 - 129*life*(1-life)*v*gust + life*life*21
+                     : 6 + (v-.45)*(9+life*31) + 2*sin(20*u+3*t)
+      pen.globalAlpha = (1-life)*(.4+grain[6*i+4]*.6)
+      pen.fillStyle = i%3 ? '#e2fffd' : '#81cddd'
+      pen.fillRect(px,py, (bow?1.6:8)*(1+u),1+grain[6*i+5]*2)
+    }
+    pen.restore()
+  }
+
+  const sky = document.createElement('canvas')
+  const waves = document.createElement('canvas')
+  const ocean = waves.getContext('2d')
+  const scene = document.querySelector('#scene')
+  let image, beam, margin, time, last, size
+
+  function draw() {
+    const rect = scene.getBoundingClientRect()
+    const detail = min(devicePixelRatio, 2, 2300/rect.width, 2400/rect.height)
+    const w = Math.round(rect.width*detail)
+    const h = Math.round(rect.height*detail)
+    if (!w || !h) return
+    const key = w + '/' + h
+    if (size === key && time === last) return
+    if (key !== size) {
+      size=key
+      film.width=w
+      film.height=h
+      const ratio = min(1, Math.sqrt(390000/(w*h)), 680/h)
+      waves.width = Math.round(w*ratio)
+      waves.height = Math.round(h*ratio)
+      margin = Math.ceil(.28*waves.height)
+      sky.width = waves.width+margin
+      sky.height = Math.ceil(.51*waves.height)
+      beam = waves.width*.75 + .11*waves.height + margin
+      const context = sky.getContext('2d')
+      const plate = context.createImageData(sky.width, sky.height)
+      weather(plate,waves.height,beam)
+      context.putImageData(plate,0,0)
+      image = ocean.createImageData(waves.width,waves.height)
+    }
+    last=time
+    const t=time
+    const drift = margin*(1-t/12)
+    const pose = sea(image,waves.height,beam-drift,t)
+    ocean.putImageData(image,0,0)
+    pen.setTransform(w/waves.width,0,0,h/waves.height,0,0)
+    pen.fillStyle = '#081521'
+    pen.fillRect(0,0,waves.width,waves.height)
+    pen.drawImage(sky,-drift,0)
+    pen.drawImage(waves,0,0)
+    sloop(t,pose,min(waves.height*.00155,waves.width*.0024))
+    // Fine, near-horizontal rain across the lens. The squall passes in the last shot.
+    const wind = 1-ease((t-7)/4.3)
+    if (wind>0) {
+      pen.lineWidth=.68
+      pen.strokeStyle='rgba(197,243,255,'+.23*wind+')'
+      pen.beginPath()
+      for (let i=0;i<320;i++) {
+        const speed = grain[i+943]
+        const x = ((grain[i+2458]+t*(.33+.36*speed))%1)*waves.width
+        const y = ((grain[i+1774]+t*(.14+.15*speed))%1)*waves.height*.82
+        const length = (.011+.07*speed)*waves.height
+        pen.moveTo(x,y)
+        pen.lineTo(x+length,y+length*.23)
+      }
+      pen.stroke()
+    }
+  }
+
+  const save = document.querySelector('#save')
+  const stamp = seconds => '00:00:' + seconds.toFixed(3).replace('.',',').padStart(6,'0')
+  mount(document.querySelector('main'), {
+    cues: [
+      {start:0, text:'Reef the main.'},
+      {start:4, text:'Hold her steady.'},
+      {start:8, text:'We’re through.'}
+    ],
+    duration:12,
+    time:1.2,
+    styles:['Bold','Italic','Mono'],
+    holdForReducedMotion:true,
+    onFrame(seconds) {
+      time = seconds
+      draw()
+    },
+    onChange(cues) {
+      const blocks = cues.map(({start,end,text},index) =>
+        [index+1, stamp(start)+' --> '+stamp(end), text].join('\r\n')
+      )
+      save.href = 'data:application/x-subrip;charset=utf-8,' + encodeURIComponent(blocks.join('\r\n\r\n')+'\r\n')
+    }
+  })
+  new ResizeObserver(draw).observe(scene)
+</script>
+</body>
+</html>
