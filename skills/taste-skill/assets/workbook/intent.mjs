@@ -1,0 +1,17 @@
+// Intent is local to a chapter. A noun on another part of the site must
+// never bring an unrelated prop into this one. Fit all groups or abstain.
+import { readFileSync } from 'node:fs'
+let rules
+export function needs() {
+  return rules??=JSON.parse(readFileSync(new URL('triggers.json',import.meta.url),'utf8'))
+}
+const clear = s=>' '+s.normalize('NFC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim()+' '
+export function intent(brief,index) {
+  const part=brief.parts[index]
+  const faq=part.role==='help'
+  // Only a visitor action or inspectable evidence can nominate a track.
+  // Never score mention of a subject in the reader, title or category.
+  const text=clear(part.goal+(index===0?' '+brief.action:'')+(faq?' FAQ':''))
+  const rules=needs()
+  return id=>Object.hasOwn(rules,id)&&rules[id].every(group=>group.some(phrase=>text.includes(' '+phrase+' ')))
+}

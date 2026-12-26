@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the print room</title>
+<link rel="stylesheet" href="./disclosure.css">
+<style>
+  body { margin: 0; color: #14171c; background: white; font: 1.08rem/1.55 system-ui, sans-serif }
+  main { inline-size: min(41rem, 86%); margin: clamp(3rem, 12vh, 8rem) auto }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.65rem); line-height: 1.04; letter-spacing: -.05em; margin: 0 0 .85em }
+  summary { padding-block: 1rem; font-size: 1.2rem; font-weight: 600; line-height: 1.4; letter-spacing: -.018em }
+  p { color: #424a56; max-inline-size: 53ch; margin: 0; padding-block-end: 1.5rem }
+  a, [data-disclosure-sign] { color: #1745cf }
+  a { text-underline-offset: .15em }
+</style>
+<main>
+  <h1>Using the print room</h1>
+  <details name="print-room" open>
+    <summary>Do I need to book a press?</summary>
+    <div><p>Yes. Write your name next to a free two-hour slot on the board by the sink. Leave the last 20 minutes for cleanup.</p></div>
+  </details>
+  <details name="print-room">
+    <summary>What should I bring for my first linocut?</summary>
+    <div><p>Bring a pencil and a drawing that fits on a postcard. We supply the block, cutters, ink and paper. Reverse any lettering before you trace it onto the block.</p></div>
+  </details>
+  <details name="print-room">
+    <summary>Can I leave wet prints overnight?</summary>
+    <div><p>Use the drying rack beside the window. Clip a slip with your name and the date to the shelf. See <a href="#collection">collection times</a> before you leave.</p></div>
+  </details>
+  <details name="print-room">
+    <summary>When can I collect my prints?</summary>
+    <div><p id="collection">The room opens at 10 am Tuesday through Saturday. After a week, look for your work in the flat files under the drying rack.</p></div>
+  </details>
+</main>
+<script type="module">
+  import { disclosures } from './disclosure.mjs'
+  disclosures(document.querySelector('main'))
+</script>
+</html>

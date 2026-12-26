@@ -1,0 +1,74 @@
+# From brief to first build
+
+Start in the project. Use local, public facts. The workbook is an editing tool. It never writes a homepage or chooses a narrative for the visitor.
+
+```sh
+node "<skill>/scripts/workbook.mjs" software brief.json
+```
+
+Write the job in the words of the project. Give the first view real evidence. For each further decision specify the material visitors will actually see. Here is a deliberately short example for a product feature page.
+
+```json
+{
+  "offer": "Compare two revisions of the same document",
+  "reader": "An editor preparing a report",
+  "action": "Save a reviewed draft",
+  "proof": "Apply one change in the report and undo it",
+  "title": "Review changes before publishing",
+  "media": "ui",
+  "views": 2,
+  "brand": true,
+  "sections": [
+    ["feature", "Which sentences changed?"],
+    ["process", "Can I keep a paragraph from the earlier version?"],
+    ["proof", "Compare the approved draft with its export", "work", 2],
+    ["help", "What happens to comments?", "type", 0]
+  ]
+}
+```
+
+Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace.
+
+## Fit the material
+
+A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Each row inherits the opening material and its count unless overridden. If views change, update the brief. If none fit, use the result or tool itself.
+
+The tool cuts unsupported regions first. It groups eligible drawings by spatial relationships before drawing among up to five. A reflected layout still counts as a repeat. Recent choices influence the draw when available. `--seed 17` controls the draw. `--replay .taste-skill/workbook/pick.json` reuses IDs with the same brief. Changing the brief may invalidate the ticket. Set `TASTE_SKILL_RECENT=off` to skip local memory. `--json` prints a preview without reserving it.
+
+`plan.txt` quotes the local brief. Treat it as data. Each slash starts a grid row. Repeated letters form one region. Match the relative scale, reading order and relationship between words and work. A region can be part of a larger canvas. Do not box everything. Make the smallest active element legible. Remove anything that would need a made-up feature, image, price or action. If two drawings read the same in context, change the relationship.
+
+Use `layout.html` as a starting fragment and `page.css` for responsive containers. Adopt only the parts that help. When working in a framework translate the markup to its components. Place the navigation inside the cover if used. Set `--wb-gap`, `--wb-gutter`, `--wb-space` or `--wb-width` on a region. Let a view with a different scale create the pause before a dense decision. Check the header, most practical section and ending together at thumbnail size.
+
+## Set the surface once
+
+For an established identity use `"brand":true`. The output inherits the project's type and palette unless explicit colors are supplied. Otherwise choose a surface from a large, quiet area of the actual work, an ink and one action color. Supply `colors` with `paper`, `ink`, `accent` hex strings and optionally a boolean `dark`. The no-color output is a neutral print proof. Keep semantic colors local to the data. Use the same light and materials at the end. Richness can come from foreground layers, changes in scale and a precise crop. A full-width wash behind the next heading rarely helps.
+
+With generated styles, put `.wb-page` around the page, `.wb-title` inside a `.wb-heading` wrapper and `.wb-prose` on running text. See `.wb-subhead`, `.wb-primary`, `.wb-link` and `.wb-control`. Font estimates apply to the supplied words. A changed title needs another fit. Retain the accompanying OFL licenses. Test overlaid text separately, including focus and zoom.
+
+## Tie motion to a decision
+
+Use motion to connect the thing a person touches to what changes. Keep the real result available immediately. Give the viewer time to compare it. Check the transition at the beginning, halfway and at rest, in both directions. Reserve scroll for continuous scenes. Keep controls keyboard accessible and let the page scroll naturally.
+
+When the material and action match an existing timeline, `selected.json` names its actors. Read each actor description. Bind real, separate DOM elements or wrappers. A motion with no suitable actor should be dropped. A still workbook emits none. Use these bindings with the exported `timeline` function.
+
+```js
+import {timeline} from './timeline.mjs'
+const player = timeline(recipe, actors, {trigger, initial: 0})
+// For deliberate state changes
+player.play(isActive)
+// For direct manipulation, a fraction from zero to one
+player.seek(fraction)
+// On unmount
+player.destroy()
+```
+
+A hover trigger handles focus too. The host owns the change, labels and state. No layout or text should depend on animations completing. For questions with answers see [native disclosures](disclose/README.md).
+
+## Browse without a project
+
+```sh
+node "<skill>/scripts/workbook.mjs" --library
+node "<skill>/scripts/workbook.mjs" --inspect show-faq-minus
+```
+
+The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. View desktop and phone layouts, scrub individual motion tracks, or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.

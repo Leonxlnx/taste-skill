@@ -1,0 +1,32 @@
+import { labelScan } from './labels.mjs'
+import { frameScan } from './shape.mjs'
+
+// Supplemental review in look.mjs. Never capture words or element IDs.
+// One marked location per finding in the report, with a count for repeats.
+// A composition is a fact to review in context, never a quality score.
+export async function reviewer(run,view,previous) {
+  const seen=new Set()
+  const wide=view.width>=960
+  const mark=(code,where,what)=>{
+    const total=view.counts[code]=(view.counts[code]??0)+1
+    if(total===1)view.findings.push({level:'review',code,where,what})
+  }
+  if(wide){
+    const first=await run(frameScan,{})
+    view.opening=first
+    const old=previous?.views.find(v=>v?.width===view.width)?.opening
+    if(first.pair && (old?.pair||first.body.some(s=>s.pair)))
+      mark('repeat-split','opening','Copy and work sit side by side again. Compare the subjects at thumbnail size. Moving the words to the other edge repeats the same opening.')
+    else if(first.pair)
+      mark('split','opening','Two columns carry the first view. Could the work lead the whole frame? Check that a narrow heading or an empty half did not force the choice.')
+  }
+  return async()=>{
+    const found=await run(labelScan,{})
+    for(const result of found) {
+      const key=result.check+' '+result.selector
+      if(seen.has(key))continue
+      seen.add(key)
+      mark(result.check,'scroll '+Math.max(0,result.y)+'px',result.message)
+    }
+  }
+}

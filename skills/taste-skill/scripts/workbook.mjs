@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+/*
+  Usage: node workbook.mjs <kind> brief.json [--seed 17 | --replay pick.json] [--json]
+         node workbook.mjs --inspect <entry-id>
+         node workbook.mjs --library
+
+  Kinds: site, software, product, portfolio, place, dashboard.
+  Write a small JSON file in your project. Use project data you may store locally.
+    {"offer":"...","reader":"...","action":"...","proof":"...","title":"...",
+     "media":"ui","views":1,"motion":"normal","sections":[["feature","..."]]}
+  Each section is [role, decision, optional media, optional view count].
+  Omit the opening and footer. For dashboards the opening is the workspace.
+  Roles: feature, process, proof, gallery, people, workspace, visit, pricing, help, action.
+  Media: ui, photo, work, data, film, model, type (no asset). Motion: still, calm, normal, showcase.
+  Optional voice: quiet, open, printed, sharp, technical. Set "brand":true to retain existing styles.
+  Or set "colors":{"paper":"#fff","ink":"#151519","accent":"#104feb"} from real source material.
+
+  Produces a new .taste-skill/workbook folder per run. --json previews without reserving
+  a folder or updating history. --replay uses a saved selection. --seed still considers
+  recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
+  No API key, installation, browser or network required. See assets/workbook/README.md.
+*/
+import './lib/help.mjs'
+import { parseArgs } from 'node:util'
+import { randomInt } from 'node:crypto'
+import { lstatSync, readFileSync } from 'node:fs'
+import { extname, resolve } from 'node:path'
+import { writeNew } from './lib/files.mjs'
+import { reserve } from './lib/style-folders.mjs'
+import { readBrief } from '../assets/workbook/brief.mjs'
+import { inspect } from '../assets/workbook/catalog.mjs'
+import { blueprint } from '../assets/workbook/guide.mjs'
+import { recentDraw } from '../assets/workbook/memory.mjs'
+import { plan } from '../assets/workbook/plan.mjs'
+
+function json(file) {
+  if(typeof file!=='string'||extname(file).toLowerCase()!=='.json'||/^[/\\]{2}|:\/\/|:(?![/\\])/.test(file))
+    throw Error('Name one local JSON file.')
+  const stat=lstatSync(resolve(file),{throwIfNoEntry:false})
+  if(!stat?.isFile()||!stat.size||stat.size>65536)throw Error('Use a regular JSON file up to 64 KiB.')
+  try {return JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))}
+  catch {throw Error('Check the JSON syntax of the local input.')}
+}
+async function run(){
+  const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
+    inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+  }})
+  if(v.inspect!==undefined||v.library){
+    if(args.length||Object.keys(v).length!==1)throw Error('Use --inspect <id> or --library alone.')
+    if(!v.library)return console.log(JSON.stringify(inspect(v.inspect),null,2))
+    const {library}=await import('../assets/workbook/library.mjs')
+    return console.log(library())
+  }
+  if(args.length!==2)throw Error('Use node workbook.mjs <kind> brief.json. See --help.')
+  if(v.seed!==undefined&&(v.replay!==undefined||!/^(0|[1-9]\d{0,9})$/.test(v.seed)))
+    throw Error('Use --replay pick.json or --seed with a single unsigned 32-bit integer.')
+  const [kind,file]=args
+  const brief=readBrief(kind,json(file))
+  const replay=v.replay===undefined?undefined:json(v.replay)
+  if(v.replay!==undefined&&(!replay||typeof replay!=='object'))throw Error('Invalid workbook ticket.')
+  const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
+  const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
+  const {css,html,proof,palette,effects,disclosures,response}=blueprint(brief,selection)
+  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response},null,2))
+  const folder=reserve('.taste-skill/workbook')
+  const add=(name,data)=>writeNew(folder+'/'+name,data)
+  const extra=(name,dir='')=>add(name,readFileSync(new URL('../assets/workbook/'+dir+name,import.meta.url)))
+  add('pick.json',JSON.stringify(selection.ticket,null,2)+'\n')
+  add('plan.txt',response)
+  add('layout.html',html)
+  add('page.css',css)
+  if(proof?.license)add('OFL.txt',proof.license+'\n')
+  if(effects.length){
+    extra('timeline.mjs')
+    add('selected.json',JSON.stringify(effects,null,2)+'\n')
+  }
+  if(disclosures){
+    extra('disclosure.mjs','disclose/')
+    extra('disclosure.css','disclose/')
+  }
+  console.log(folder+'/plan.txt\n'+response)
+}
+run().catch(e=>{console.error('workbook: '+e.message);process.exitCode=1})

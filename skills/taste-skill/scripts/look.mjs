@@ -293,6 +293,9 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     await review(checkDivisions, true);
     const art = new URL('./lib/look-art.mjs',import.meta.url);
     if (opening && shots && existsSync(art)) await review((await import(art)).checkArtwork,true);
+    const book = new URL('../assets/workbook/check.mjs',import.meta.url);
+    const reviewWords = opening && shots && options.kind !== 'dashboard' && !options.motion && existsSync(book)
+      ? await (await import(book)).reviewer(run, view, options.previous) : null;
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
@@ -332,6 +335,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
         frames.push({ width, height, y, data, hold, ink, ...(task && { step: 0 }) });
         view.frames.push(y);
+        if (reviewWords) await reviewWords();
         // Record before other scroll positions have triggered a one-time entrance.
         if (!point && (task ? options.motion === 'task' : Array.isArray(options.motion))) {
           clock.step(width + 'px motion');

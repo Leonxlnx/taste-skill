@@ -1,0 +1,159 @@
+// node tests/workbook.mjs
+// Test material, not just the number of records. A successful draw must
+// stay useful when given different input material or run on another site.
+import assert from 'node:assert/strict'
+import { readFileSync, mkdtempSync, lstatSync, writeFileSync, readdirSync, rmSync, symlinkSync, mkdirSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { tmpdir } from 'node:os'
+import { spawnSync } from 'node:child_process'
+import { readBrief } from '../skills/taste-skill/assets/workbook/brief.mjs'
+import { catalog } from '../skills/taste-skill/assets/workbook/catalog.mjs'
+import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
+import { trace } from '../skills/taste-skill/assets/workbook/record.mjs'
+import { intent, needs } from '../skills/taste-skill/assets/workbook/intent.mjs'
+import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
+import { part } from '../skills/taste-skill/assets/workbook/grid.mjs'
+
+const task={
+  reader:'Developers working on local projects',
+  offer:'A desktop editor for coding agents',
+  proof:'Apply one edit in a running local preview and compare two agents on the same project',
+  action:'Get the beta for Mac or Windows',
+  media:'ui',views:3,motion:'showcase',
+  title:'Review edits before you merge',
+  sections:[['feature','What will change when I apply one edit?'],['process','Review a mobile build'],
+    ['workspace','Inspect parallel diffs in two files'],['proof','See which agent made the edit'],
+    ['action','Choose my provider'],['pricing','What does it cost to use my own plans?'],
+    ['help','Which installer do I need?']]
+}
+const input=(base={})=>readBrief('software',{...task,...base})
+const data=input()
+assert.equal(data.parts.length,9)
+for(const invalid of [{proof:''},{foo:1},{views:0},{media:'type'},{media:'something'},{media:'type',views:-1},
+  {colors:{paper:'var(--bad)'}},{offer:'a\u0000x'},{offer:'x'.repeat(361)},{brand:'red'},{voice:42},
+  {sections:[['feature','']]},{sections:[['help','Use','type',1]]},{sections:[['nothing','Use']]},
+  {sections:Array(25).fill(['feature','Use'])},{sections:2},{sections:['just text']}])assert.throws(()=>input(invalid))
+assert.throws(()=>readBrief('hero',task))
+assert.throws(()=>plan(data,{seed:1.5}))
+const all=Object.values(catalog().motion).flat()
+const rules=needs()
+assert.deepEqual(Object.keys(rules).sort(),all.map(a=>a.id).sort())
+let probes=0
+for(const [id,groups]of Object.entries(rules)){
+  assert(groups.length>=1&&groups.length<=3,id)
+  for(const g of groups){
+    assert(new Set(g).size===g.length&&g.length>=2&&g.length<=9,id)
+    for(const word of g)assert(/^[\p{L}\d]+(?: [\p{L}\d]+)*$/u.test(word)&&word===word.normalize('NFC').toLowerCase(),id)
+  }
+  const sample=groups.map(g=>g[0]).join(' / ')
+  const mention=proof=>intent(input({proof}),0)(id)
+  assert(mention(sample),id)
+  assert(!mention('Use our software to take notes.'),id)
+  assert(!mention('Install the desktop application on two computers.'),id)
+  probes+=3
+}
+assert(intent(input({proof:'Das Zeichen mit dem Fuchs im Logo'}),0)('mark-fox-listens'))
+assert(!intent(input({proof:'Install Firefox. Replace the logo.'}),0)('mark-fox-listens'))
+assert(intent(input({proof:'Accept changes with tracked changes.'}),0)('pass-revision-spine'))
+const recent=[],forms=new Set(),faces=new Set(),seen=[]
+let pages=0
+for(let seed=7;seed<23;seed++){
+  const result=plan(data,{seed,recent}),head=result.entries[0]
+  assert(!seen.slice(-4).includes(head.shape),'repeat opening '+head.shape)
+  forms.add(head.shape)
+  faces.add(result.type.title[0])
+  seen.push(head.shape)
+  assert.equal(result.entries.filter(row=>row.paired).length<=1,true)
+  for(const [i,row] of result.entries.entries()){
+    const views=[...row.order].filter(s=>'mnoqd'.includes(s)).length
+    assert(views<=data.parts[i].views)
+    if(i===0)assert(/[ih]/.test(row.order)&&!row.back&&views)
+    if(i===1)assert(!row.order.includes('f'),'applying an edit does not need a form')
+    for(const k of row.order)assert(part(row,k)>.17)
+    assert.deepEqual(row.effects.map(v=>v.id),row.role==='help'?['show-faq-minus']:[])
+  }
+  recent.push(trace(result.entries,result.type))
+  recent.splice(0,Math.max(0,recent.length-10))
+  assert(!JSON.stringify(recent).includes('editor'))
+  assert(!JSON.stringify(result.ticket).includes(task.reader))
+  if(seed===7)assert.deepEqual(plan(data,{recent,replay:result.ticket}),result)
+  pages++
+}
+assert(forms.size>=5&&faces.size>=4)
+const primary=plan(data,{seed:7}),bad=structuredClone(primary.ticket)
+bad.rows[1].effects.push('test-bent-flange')
+assert.throws(()=>plan(data,{replay:bad}),/motion/)
+assert.throws(()=>plan(data,{replay:{}}))
+assert.throws(()=>plan(input({motion:'still'}),{replay:primary.ticket}),/motion/)
+const other=readBrief('dashboard',{...task,sections:[]})
+assert.deepEqual(other.parts.map(s=>s.role),['workspace'])
+const simple=input({brand:true,sections:[],motion:'still'})
+const quiet=blueprint(simple,plan(simple,{seed:99}))
+assert(!quiet.proof&&!quiet.palette&&!quiet.effects.length&&!quiet.disclosures)
+assert(!quiet.css.includes('font-family'))
+const note=input({offer:'<img src=sample>',title:'<plain> & "quotes"',colors:{paper:'#0d1421',ink:'#fefefe',accent:'#55e1bd'}})
+const typed=blueprint(note,plan(note,{seed:8}))
+assert(!typed.html.includes('<img src=sample>')&&!typed.html.includes('<plain>'))
+assert(!typed.css.includes('<plain>'))
+assert(!typed.response.match(/paint sheen|flange|clock face|weft crossing|Firefox/i))
+assert.match(typed.css,/\.wb-primary/)
+assert.match(typed.css,/--wb-paper: #0d1421/i)
+console.log(pages+' related site draws, '+forms.size+' geometry groups, '+faces.size+' display faces, '+probes+' intent checks')
+
+if (!process.argv.includes('--core')) {
+  const parent=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-test-'))
+  const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
+  const run=(args,success=true)=>{
+    const r=spawnSync(process.execPath,[cli,...args],{cwd:parent,encoding:'utf8',timeout:120000,
+      windowsHide:true,env:{...process.env,TASTE_SKILL_RECENT:'on',TASTE_SKILL_TMP:parent}})
+    if(r.error)throw r.error
+    assert.equal(r.status,success?0:1,r.stderr||r.stdout?.slice(0,300))
+    return r.stdout
+  }
+  const read=f=>readFileSync(resolve(parent,f),'utf8')
+  try {
+    assert.match(run(['--help']),/brief\.json/)
+    assert.equal(readdirSync(parent).length,0)
+    writeFileSync(join(parent,'task.json'),JSON.stringify(task))
+    writeFileSync(join(parent,'long.json'),'x'.repeat(65537))
+    run(['software','long.json'],false)
+    run(['software','//remote/task.json'],false)
+    run(['software','task.json','--seed','-8'],false)
+    run(['software','task.json','--seed','Infinity'],false)
+    run(['software','task.json','--replay','task.json','--seed','8'],false)
+    assert.equal(JSON.parse(run(['--inspect','show-faq-minus'])).area,'motion')
+    const preview=JSON.parse(run(['software','task.json','--seed','8','--json']))
+    assert.equal(preview.ticket.seed,8)
+    assert.deepEqual(readdirSync(parent).sort(),['long.json','task.json'])
+    const first='.taste-skill/workbook',f=first+'/pick.json'
+    const scratch=join(parent,'.taste-skill')
+    const reserved=join(parent,'outside')
+    mkdirSync(reserved)
+    symlinkSync(reserved,scratch,process.platform==='win32'?'junction':'dir')
+    try{
+      run(['software','task.json','--seed','8'],false)
+      assert(!readdirSync(reserved).length)
+    }finally{
+      if(lstatSync(scratch).isSymbolicLink())rmSync(scratch)
+    }
+    run(['software','task.json','--seed','8'])
+    const ticket=JSON.parse(read(f))
+    assert.equal(ticket.seed,8)
+    const memory=readdirSync(parent).find(k=>k.startsWith('taste-book-'))
+    const records=read(memory+'/site.json')
+    assert(!records.includes('Mac')&&!records.includes('Windows')&&!records.includes('developer'))
+    assert(JSON.parse(records).recent.flat().every(Number.isInteger))
+    run(['software','task.json','--replay',f])
+    for(const file of ['pick.json','plan.txt','page.css','OFL.txt','layout.html','timeline.mjs','selected.json','disclosure.mjs','disclosure.css'])
+      assert(read(first+'/'+file)===read(first+'-2/'+file),file)
+    assert.equal(read(memory+'/site.json'),records)
+    const p=run(['--library']).trim()
+    const library=read(p)
+    assert(!library.includes(task.reader))
+    assert(!library.includes('<!-- local data -->'))
+    assert.match(library,/show-faq-minus/)
+    assert.match(library,/base64,/)
+    console.log('Workbook CLI, memory, no-write preview, links, ticket replay and offline library OK')
+  }finally{rmSync(parent,{recursive:true,force:true})}
+}
