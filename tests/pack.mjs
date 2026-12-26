@@ -76,6 +76,7 @@ try {
   // Optional checks travel with the ZIP. Keep every earlier ceiling below
   // and account for both headers as well as payload in each new file.
   const optional = new Map([
+    ['scripts/lib/samples.mjs', 3450],
     ['scripts/lib/situation.mjs', 4900],
     ['scripts/lib/series.mjs', 4600],
     ['scripts/lib/progression.mjs', 1600],

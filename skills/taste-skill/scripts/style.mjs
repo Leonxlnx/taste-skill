@@ -10,6 +10,7 @@
 
   With --from auto or --from id,id,...
   --start HTML + CSS under .taste-skill/start
+  --sample with --story for an open coding, source or sound demo
   --story under .taste-skill/story   --views N pictures including lead
   --pace calm|normal|showcase|still   whole-page direction with --story
   --chapter reel|prints|drift|track|transfer|album|drawer|arc|intertitle|dial|field|passage|planes|register|frieze|cutaway|off
@@ -43,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { intent, prepare } from './direct.mjs';
 import { timeHints } from './lib/timed-work.mjs';
 import { hash } from './lib/style-random.mjs';
+import { sampleFor } from './lib/samples.mjs';
 import { evidenceFit, makeExample } from './lib/situation.mjs';
 import { pageAction } from './lib/page-action.mjs';
 import { editionFor } from './lib/series.mjs';
@@ -278,6 +280,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   const shot = !options.media && !options.invent && !options.lightForm && ['site','place','product'].includes(kind) &&
     ['spectrum','sampler','feature','afterimage','showcase','broadside','cutout','pairing','light','tabletop','stage'].includes(row.id);
   const old = history.filter(r => r.art !== undefined);
+  const shown = options.sample && recent(old,7,r=>r.art % 32);
   const marks = recent(old,4,r=>r.art % 8), angles = recent(old,4,r=>r.art >> 3);
   const costs = [0];
   for (let lead = 1; lead <= options.pool; lead++)
@@ -296,9 +299,10 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
     const candidate = headlines?.length ? headlines[key(trySeed,options.voice?'display/'+options.voice:'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
-    const art = identity || shot ? drawing(trySeed) : 0;
+    const art = identity || shot || shown ? drawing(trySeed) : 0;
     const cost = (costOfDetail ? costOfDetail(trySeed) : 0) +
       (options.edition && recentSites.has(options.edition(trySeed)) ? 10 : 0) +
+      (shown && shown.has(art % 32) ? 18 : 0) +
       (identity && marks.has(art % 8) ? 1.125 : 0) +
       (shot && angles.has(art >> 3) ? .875 : 0) +
       (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
@@ -326,7 +330,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   }
   if (ties?.length > 1) [best,paint,display,button] = choose(ties);
   const chosen = best === seed && initial ? initial : plan.draw(best);
-  const art = identity || shot ? drawing(best) : undefined;
+  const art = identity || shot || shown ? drawing(best) : undefined;
   return { ...chosen, art, identity:identity && namesForPrint[art % 8], shot:shot && shots[art >> 3],
     ...(display && { type: withDisplay(chosen.type, display) }), seed: best, paint, button };
 }
@@ -378,6 +382,7 @@ export function style(kind, facts, options = {}) {
   if (options.story && from !== undefined) {
     if (!brief.cues[0]?.startsWith('use/')) input.details = detailDraw(kind, raw, facts, options);
     input.fixed = /\b(?:redesign|existing|supplied|logo|wordmark|preserve|brand (?:book|guide|rules|asset)|bestehend|vorhanden|beibehalten|wortmarke)/i.test(raw);
+    input.sample = options.sample && !invent && !!sampleFor(brief.cues[0],0);
     input.edition = editionFor(kind,options);
   }
   input.letters = lettering(kind, facts, options);
@@ -448,6 +453,7 @@ export function style(kind, facts, options = {}) {
         const treatment=pageAction(item.detail.id,!!item.face);
         if(treatment)Object.assign(item,treatment);
       }
+      if (input.sample) item.sample=sampleFor(task.cues[0],task.art);
       if (options.story) makeExample(item,task.cues[0]);
       if (plan.timed) timeHints(item,plan.timed,media);
       if (task.cues[0] === 'deployment' && (!media || ['ui', 'data'].includes(media))) item.turn = task.study;
@@ -477,6 +483,7 @@ export function printStyles(result) {
   ].join('\n');
   return result.picks.map(p => [
     p.guide + '   --from ' + p.id + ' --seed ' + p.seed + (p.position ? ' --at ' + p.position : ''),
+    p.sample && 'Only for an open demo, use this fictional case inside the product. '+p.sample,
     p.research,p.example,p.pageAction,p.tool,
     p.face && 'Only for an open type demo without a supplied face, try node face.mjs '+p.face+' online. Test proof.html. Keep the real name and OFL.txt.',
     p.story && p.story.folder + '/sequence.txt. ' + p.story.cue,
@@ -504,7 +511,7 @@ export function printStyles(result) {
 
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
-    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
+    const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'sample', 'gsap', 'embed', 'sheet'];
     const strings = ['voice', 'display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface', 'pace'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {

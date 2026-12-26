@@ -82,7 +82,7 @@ for (const file of [
   'scripts/pigment.mjs', 'scripts/lib/pigment.mjs', 'scripts/lib/look-space.mjs',
   'scripts/lib/look-dock.mjs', 'scripts/lib/look-clipboard.mjs',
   'scripts/lib/timed-work.mjs',
-  'scripts/lib/artwork.mjs', 'scripts/lib/editing.mjs', 'scripts/lib/departures.mjs', 'scripts/lib/question.mjs', 'scripts/lib/situation.mjs', 'scripts/lib/purpose.mjs', 'scripts/lib/rollout.mjs',
+  'scripts/lib/artwork.mjs', 'scripts/lib/editing.mjs', 'scripts/lib/departures.mjs', 'scripts/lib/question.mjs', 'scripts/lib/samples.mjs', 'scripts/lib/situation.mjs', 'scripts/lib/purpose.mjs', 'scripts/lib/rollout.mjs',
   'scripts/lib/passage.mjs',
   'scripts/lib/lathe.mjs',
   'scripts/lib/field.mjs',

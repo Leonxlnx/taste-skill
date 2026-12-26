@@ -22,7 +22,7 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 **Build the convincing part first.** What will the visitor be able to judge?
 
-- **Software.** Show an input becoming something the visitor can use. Make one example work. For AI let them check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
+- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep the product’s own identity. For AI let them check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
 - **Dashboard.** Start inside the task. Reconcile filters, counts and totals after an edit. No marketing page or section quota.
 - **Portfolio.** Show work in use and the decision behind it. Credit roles. Give projects detail pages.
 - **Product or place.** Make scale, material or the view tangible. Put the deciding difference beside the choice. Keep terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
@@ -47,15 +47,15 @@ Run Node 22+ in the project. `<skill>` is this folder. Read `--help` as needed. 
 
 `scripts/look.mjs --assets <folder>` inspects local work. For missing photos and marks try `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Match light, place and rights. Use genuine photography for real people and places. Generate images only on request. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. Slip art behind a subject with [layers.mjs](assets/layers/README.md), optionally fit curved type with `--word "Name"`. See [photo checks](references/photos.md).
 
-For a second direction, use public English or German facts. Omit names and shell syntax.
+For a design study, use public English or German facts. Omit names and shell syntax.
 
 ```sh
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, change, limit, action>" --from auto --start --type --story
 ```
 
-Use `site`, `product`, `place`, `portfolio`, `software` or `dashboard`. Match `--media photo|work|film|ui|model|data|type` to assets. For photos or work add `--views N` including the opening. With `--type`, add `--voice open|quiet|sharp|printed|technical` if the brief calls for it. Use `--pace showcase`, `calm` or `still` as appropriate. Fit a title with `--title "Heading"` in Chrome or Edge. Try `--count 3 --sheet` for more alternatives.
+Use `site`, `product`, `place`, `portfolio`, `software` or `dashboard`. Use `--sample` only for an open coding, citation or sound demo. Skip conflicts. Match `--media photo|work|film|ui|model|data|type` to assets. For photos or work add `--views N` including the opening. With `--type`, add `--voice open|quiet|sharp|printed|technical` if the brief calls for it. Use `--pace showcase`, `calm` or `still` as appropriate. Fit a title with `--title "Heading"` in Chrome or Edge. Try `--count 3 --sheet` for more alternatives.
 
-Discard conflicts. Use `sequence.txt`, `body.css` and `stage.html` where they help. For a custom order use `story.mjs <kind> <id> --notes file.txt` with one `name | evidence` line per section. Replace all study labels and shapes. For rich sites prefer React with shared state and real routes.
+Use `sequence.txt`, `body.css` and `stage.html` where they help. For a custom order use `story.mjs <kind> <id> --notes file.txt` with one `name | evidence` line per section. Replace all study labels and shapes. For rich sites prefer React with shared state and real routes.
 
 Try `.ts-title`, `.ts-subhead`, `.ts-reading` and `.ts-code` from `font.css`. Keep `OFL.txt`. Use project icons or `glyph.mjs` with the notice. Name controls. In `scripts/` see `bento.mjs` for uneven grids, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for stateful buttons. In this kit, see [typeset.mjs](assets/typeset/README.md) for changing lines, [contour.mjs](assets/contours/README.md) for one word or [solid.mjs](assets/solid/README.md) for 3D type. Regroup records with [units.mjs](assets/units/README.md). Arrange photos in a [bento](assets/panels/README.md), [folding grid](assets/continuity/README.md) or [spatial gallery](assets/exhibit/README.md). Print on [paper](assets/prints/README.md) or [real surfaces](assets/prints/placement.md). Try [live lines](references/type-elements.md) for headings or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
