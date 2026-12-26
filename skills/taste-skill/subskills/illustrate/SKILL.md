@@ -25,4 +25,4 @@ For a drawn page only: a game world, a mascot app or an illustrated brand, marke
 
 Draw the still first. A small canvas scene can play one action and its consequence by itself, with a pause control and click or keyboard input to take over. Keep the still for reduced motion and without script.
 
-On a drawn page, when a physical product lacks a photograph, draw the object itself in the hero before showing its companion app; on a photographic page, show the companion UI and output instead and list the product shots under Client must supply. Mark the bought part with `data-subject` inside its named figure. At 390×844 check that the actual item and its connection remain visible.
+On a drawn page, when a physical product lacks a photograph, draw the object itself in the hero before showing its companion app; on a photographic page, take the hero from `references/photos.md` (A product without photographs) and list the product shots under Client must supply. Mark the bought part with `data-subject` inside its named figure. At 390×844 check that the actual item and its connection remain visible.

@@ -21,14 +21,14 @@ For a project case, show the client’s photograph when supplied. Otherwise use 
 
 ## A product without photographs (PH-04)
 
-Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
+Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, follow the plan's picture and big lines. When they call for the product in 3D, photographs show only use and setting, never the same goods. For a photographic hero, use a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
 
-**A shop whose brief gives no photographs of its goods** (a potter's plates, a roaster's bags; a shop with a door and a product page alike) never stands in for them
+**A shop whose brief gives no photographs of its goods** (a roaster's bags, a weaver's blankets; a shop with a door and a product page alike) never stands in for them
 with generated textures, noise, glaze swatches, gradients or drawn squares: a grid of those reads as placeholder
-swatches, not products. Do one of these:
+swatches, not products. Follow the plan's picture and big lines first. When they call for the product in 3D, use photographs only for use and setting, never of the same goods. Otherwise do one of these:
 
-1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
-   where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
+1. **Photographs of the same kind of goods as marked stand-ins**: plain linen bedding for a linen shop, from the library
+   where it holds them or a live search (`photos.mjs search "linen bedding" --out .`), unbranded, each
    looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
    "Client must supply" with the photograph of the client's own piece to shoot in its place. On a tech or software
 page they carry sections, never the hero. On a shop's or a physical product's page the hero shows the product (the
@@ -51,7 +51,7 @@ language a page.
 ## Live search (stand-ins for what the library lacks)
 
 A living maker (handmade goods, a studio, a workshop) gets today's pieces in use: on a table, in hands, on the wheel, in the kiln room, a shelf of the range. Museum catalogue shots (museum, dynasty, period, accession, century or an old year in the file's title, categories or credit) are left out unless the brief is a museum or antiques; a bleed or stage picture is 1600 px or more on its long side.
-Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece: the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
+Thrown and turned goods (pottery, stoneware, porcelain, turned wood, blown glass) without the client's own photographs are dealt the three kit's thrown piece on a product page (a place keeps photographs): the open collections hold no right stand-in for one studio's pieces, so photographs there show only use and setting, and only where a right one exists.
 
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
 CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
@@ -279,4 +279,4 @@ prints the same line and list as plain text for a report. Every word on a page i
 - A live search result used without looking at it full size, with another business's name or logo readable, or left
   out of the report's stand-ins.
 
-When a physical product lacks a photograph, the hero shows a stand-in photograph of the right kind of product (unbranded, at least 60% of its frame, listed under “Client must supply”) before its companion app; never a drawing of the object on a photographic page (house rule 6; a drawn page draws it to `craft.md`). At 390×844 check that the item and its connection remain visible.
+When a physical product lacks a photograph, follow the plan's picture and big lines. When they call for the product in 3D, use photographs only for use and setting, never of the same goods. For a photographic hero, show a stand-in photograph of the right kind of product (unbranded, at least 60% of its frame, listed under “Client must supply”) before its companion app; never a drawing of the object on a photographic page (house rule 6; a drawn page draws it to `craft.md`). At 390×844 check that the item and its connection remain visible.

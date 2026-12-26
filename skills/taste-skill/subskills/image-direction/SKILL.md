@@ -29,6 +29,6 @@ Until the photographs arrive, a frame holds a library photograph of the same sub
 
 **Reject** a strip of photograph as a hero, equal boxes for pictures that are not goods to compare, a picture cropped at its centre, a small photograph in a grey panel, several colour casts side by side, a veil over the whole picture, an inset covering the reason for the main picture, and a stock interior or face presented as the client's own.
 
-**Deliver** a figure or section with scoped CSS and local images, alt text about the visible subject (empty for a decorative repeat), text assets below 60 KB and a credits line naming author and licence, with "adapted" after a graded picture. `example/` holds a studio layout with the shot brief for each slot.
+**Deliver** a figure or section with scoped CSS and local images, alt text about the visible subject (empty for a decorative repeat), text assets below 60 KB and the one credits line `scripts/photos.mjs credits` prints (the sources only; authors, licences and `adapted` go on the credits page, `references/photos.md`, Credits and words). `example/` holds a studio layout with the shot brief for each slot.
 
 **Check** with `node check.mjs path/to/index.html` for local paths, alt attributes and intrinsic dimensions. Then render at 1440 and 390 at device pixel ratio 2, crop each picture to itself and set it beside the finished half of its pair: is the subject whole, is the type on a quiet area, do the whites agree, is one picture clearly the largest? Remove a picture whose absence changes nothing.
