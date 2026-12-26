@@ -9,7 +9,7 @@ export async function reviewer(run,view,previous,typesetOnly=false) {
   const wide=view.width>=960
   const mark=(code,where,what)=>{
     const total=view.counts[code]=(view.counts[code]??0)+1
-    if(total===1)view.findings.push({level:code==='collapsed-copy'?'fix':'review',code,where,what})
+    if(total===1)view.findings.push({level:['collapsed-copy','eyebrow','display-label','italic-title'].includes(code)?'fix':'review',code,where,what})
   }
   if(wide&&!typesetOnly){
     const first=await run(frameScan,{})

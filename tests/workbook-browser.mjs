@@ -38,6 +38,25 @@ try{
     assert(actual>px*.72,px+' collapsed to '+actual)
     assert.deepEqual(await evaluate(labelScan,{typesetOnly:true}),[])
   }
+  await width(1440)
+  await put('<section><small>Research project</small><p style="font:14px monospace">FIELD NOTE / 02</p>'+
+    '<h2 style="margin:10px 0">Checked <em>towel</em></h2>'+
+    '<p style="font:16px monospace;text-transform:uppercase">Awaiting your pick</p></section>'+
+    '<section><h2 style="font:36px cursive">Poster sizes</h2></section>'+
+    '<pre><code>CREATE TABLE MATERIAL</code></pre><output style="font:14px monospace">IN PROGRESS</output>'+
+    '<span style="font:13px monospace" hidden>HIDDEN LETTERS</span><button style="font:14px monospace">RUN TEST</button>')
+  const labels=await evaluate(labelScan,{})
+  for (const tag of ['eyebrow','italic-title','display-label'])
+    assert.equal(labels.filter(x=>x.check===tag).length,2,JSON.stringify(labels))
+  assert(!JSON.stringify(labels).includes('FIELD NOTE'))
+  assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
+  const routine={width:1440,counts:{},findings:[]}
+  const scanRoutine=await reviewer(evaluate,routine,null,true)
+  await scanRoutine()
+  await scanRoutine()
+  assert.equal(routine.counts['display-label'],2)
+  assert.equal(routine.counts['italic-title'],2)
+  assert(routine.findings.every(x=>x.level==='fix'))
   // A low placement used to replace every title curve with the same
   // unrelated size. Compare the rendered title with its own local proof.
   for(const name of ['top','across','nest','below']){

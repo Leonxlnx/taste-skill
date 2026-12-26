@@ -68,12 +68,15 @@ export function blueprint(brief,selection) {
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
     material[head.source],stageNote(head)??picture[head.form],
+    'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
+    'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
       (source?'Use image and work for contrast between chapters.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
+    ...(!app?['Compare a blurred thumbnail of each chapter. Keep code, previews and map comparisons in the same light as their surroundings. Use one accent to track what matters. Keep artwork colors inside the artwork.']:[]),
     ...(selection.paint?['Sample '+brief.swatch+'. '+selection.paint.note]:[]),
     ...(brief.basis?['Derived from '+brief.basis.sample+' with detail '+brief.basis.accent+'. Check both crops against the original.']:[]),
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
@@ -90,6 +93,7 @@ export function blueprint(brief,selection) {
     ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
+    ...(['normal','showcase'].includes(brief.motion)&&!app?['Show a real change in the first interactive view. Keep the affected object in sight from input to result. Allow immediate takeover, reversal and reduced motion.']:[]),
     ...(brief.motion==='showcase'&&!app?['Carry one subject through related turns. Sketch the midpoint and result of each. Use the actual work for bespoke transitions.']:[]),
     ...(brief.motion==='still'?['Use immediate feedback without movement.']:[]),
     ...(app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:

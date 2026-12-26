@@ -22,7 +22,7 @@ Hide the logo and cover the small print. Can a newcomer name the offer, the diff
 
 ## Edit in the layout
 
-Read the headings in order. Each should name a new choice or result. Replace a slogan or a staged question with the answer. If the small line above a heading names the topic better, promote it and delete the other. No eyebrows, numbered or otherwise.
+Read the headings in order. Each should name a new choice or result. Replace a slogan or a staged question with the answer. Choose one heading. Delete every small line above it, including a second label inside the title. Promote a clearer line if needed. No eyebrows, numbered or otherwise. Omit idle messages. After an action say what changed next to it in ordinary sentence case.
 
 Say the thought once. Drop paired fragments, comma slogans, parallel punchlines, em dashes and generic commands. Join scattered facts into normal speech. Cut captions that repeat the image. Let the browser wrap. Try a wider line or shorter wording before shrinking type. Keep a qualifier when removing it changes the promise.
 

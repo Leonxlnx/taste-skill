@@ -101,6 +101,42 @@ export function labelScan(options = {}) {
       if (!scrollable) note(proseBlock ? 'clipped-copy' : 'clipped-title', el, 'Text extends past its visible edge. Check the track size and any ancestor hiding overflow.', first);
     }
   }
+  // Inspect the painted type, including inline fragments. The marketing
+  // label can sit below a demo, nowhere near a heading. Keep live output,
+  // controls, code, legal notices and data out of this check.
+  if (!options.bindingsOnly) {
+    const flagged = new WeakSet();
+    for (const el of doc.querySelectorAll(heading + ',h5,h6,span,div,small,p,dt,figcaption,b,strong,i,em,mark')) {
+      if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && /\p{L}/u.test(n.data))) continue;
+      if (!candidate(el) || el.closest(action + ',kbd,samp,var,textarea')) continue;
+      const title = el.closest(heading + ',h5,h6'), style = css(el);
+      const first = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      const italic = title && (/^(italic|oblique)/.test(style.fontStyle) ||
+        /cursive|script|handwriting|^brush |^dancing |^pacifico$|^lobster$/i.test(first));
+      if (italic && !flagged.has(title)) {
+        const run = Array.from(el.childNodes).find(n => n.nodeType === 3 && /\p{L}/u.test(n.data));
+        range.selectNodeContents(run);
+        const box = ink(el)[0];
+        if (box) {
+          flagged.add(title);
+          note('italic-title', el, 'Set the whole heading upright. Remove a script face or an italic accent unless the supplied identity requires it.', box.top);
+        }
+      }
+      if (title || parseFloat(style.fontSize) > 24 ||
+          !/mono|consolas|courier|menlo|andale|inconsolata|^source code|^fira code/i.test(first)) continue;
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || n.data.length > 120) continue;
+        const s = n.data.trim(), letters = s.replace(/[^\p{L}]/gu, '');
+        if (letters.length < 4 || !/[^\s]/.test(s) || utility(s) || price.test(s) || schedule.test(s) ||
+            !/[\p{Lu}\p{Ll}]/u.test(letters) || (style.textTransform !== 'uppercase' && /\p{Ll}/u.test(letters))) continue;
+        range.selectNodeContents(n);
+        const r = ink(el)[0];
+        if (!r) continue;
+        note('display-label', el, 'Remove the uppercase mono caption. If a result changed, put it next to the control in plain sentence case.', r.top);
+        break;
+      }
+    }
+  }
   if (options.typesetOnly) return findings;
   // Only compare values the implementer marked as equivalent. Different
   // units and multiple independent carts should use different keys.
@@ -186,15 +222,23 @@ export function labelScan(options = {}) {
       if (Number.isFinite(printed) && printed >= -.1 && printed <= .1 && actual < -.036 && actual < printed - .012)
         note('title-spacing', h, 'The title is considerably tighter than the measured face. Compare it at the original spacing before changing the width.', top);
     }
-    for (const el of [peer(h, 'previousElementSibling'), runs[0].owner]) {
+    const before = peer(h, 'previousElementSibling');
+    const beforeThat = before?.previousElementSibling;
+    for (const el of new Set([before, beforeThat, runs[0].owner])) {
       if (!candidate(el) || el.contains(main.n) || el.closest(action) || el.matches('figcaption,header,section,article') ||
           el.querySelector(action + ',img,video,canvas,input,time,select,' + heading)) continue;
       const a = read(el);
       if (!a || a.size > Math.min(bodySize, size * .77) || a.text.length > 65 || a.bottom - a.top > a.size * 2.6 ||
           !/[\p{L}\d]/u.test(a.text) || utility(a.text) || prose(el, a.text) || price.test(a.text) || schedule.test(a.text) ||
-          a.bottom > main.first.top + size * .18 || main.first.top - a.bottom > 58 ||
+          a.bottom > main.first.top + size * .18 || main.first.top - a.bottom > (el === beforeThat ? 104 : 58) ||
           Math.max(a.left - right, left - a.right) > a.size) continue;
-      note('eyebrow', el, 'Does this short line add anything? Keep the clearer wording in the heading.', a.top);
+      if (el === beforeThat) {
+        const near = read(before);
+        if (!near || near.text.length > 65 || near.size > bodySize || near.top < a.bottom - 3 ||
+            near.bottom > main.first.top + 2 || near.top - a.bottom > 36 || before.closest(action) ||
+            before.matches(heading) || before.querySelector(action + ',' + heading)) continue;
+      }
+      note('eyebrow', el, 'Remove the line above this heading. Move a necessary fact into the title or the action it qualifies.', a.top);
     }
     if (width < 960) continue;
     const broken = runs.some((b, i) => {
