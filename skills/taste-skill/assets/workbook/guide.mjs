@@ -69,13 +69,13 @@ export function blueprint(brief,selection) {
     '',
     material[head.source],stageNote(head)??picture[head.form],
     'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
-    ...(!app?['Before refining controls, render the whole page. Cover the first screen. Name one visual decision from it still visible in the middle and at the end. Keep that decision while changing scale. A repeated fill alone does not count.']:[]),
+    ...(!app?['Render a draft. Cover the first screen. If the identity disappears, recompose the weakest stretch around a distinct view of the work. Compare both renders on desktop and phone.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
-      (source?'Use image and work for contrast between chapters.':'Neutral proof only. Source final color from the work or the brand.'):
+      (source?'Let the work fill the frame at a turning point. Return to the same ground for choices.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
     ...(!app?['Compare a blurred thumbnail of each chapter. Keep code, previews and map comparisons in the same light as their surroundings. Use one accent to track what matters. Keep artwork colors inside the artwork.']:[]),
     ...(selection.paint?['Sample '+brief.swatch+'. '+selection.paint.note]:[]),
@@ -83,7 +83,7 @@ export function blueprint(brief,selection) {
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
-    ...(face?['Render the supplied type before overriding it. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Widen the group before squeezing letters.']:[]),
+    ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Widen the group before squeezing letters.']:[]),
     'Build in reading order. Left shows wide tracks, right phone tracks. Repeated letters describe one region.',
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),

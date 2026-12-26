@@ -52,6 +52,7 @@ export function typeProof(sheet, title, px=1040, limit=Infinity) {
   // Secondary titles stay in the same family. Scale to the space
   // in the actual chapter, including when it sits inside a narrow grid.
   const chapter = Math.max(26,Math.min(Math.round(ceiling*.82),Math.max(sub,Math.round(max*.59))))
+  const chapterSpace = Number((space*.75).toFixed(3))
   const small = Math.min(chapter,Math.round(sub*.94),32)
   const scale = Math.round((chapter-small)/8*100)/100
   const bottom = Number(((small-scale*2.88)/16).toFixed(3))
@@ -70,7 +71,7 @@ export function typeProof(sheet, title, px=1040, limit=Infinity) {
       '.wb-title, .wb-chapter, .wb-subhead { text-wrap: balance; overflow-wrap: anywhere; margin-block: 0; }',
       '.wb-title { --wb-proof-tracking: '+space+'; font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+leading+'; letter-spacing: '+space+'em;',
       '  font-size: '+floor/16+'rem; font-size: clamp('+floor/16+'rem, '+start/16+'rem + '+fluid+'cqi, '+ceiling/16+'rem); }',
-      '.wb-chapter { font: inherit; font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+Math.max(1.05,leading)+'; letter-spacing: '+Number((space*.75).toFixed(3))+'em;',
+      '.wb-chapter { --wb-proof-tracking: '+chapterSpace+'; font: inherit; font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+Math.max(1.05,leading)+'; letter-spacing: '+chapterSpace+'em;',
       '  font-size: '+small/16+'rem; font-size: clamp('+small/16+'rem, '+bottom+'rem + '+scale+'cqi, '+chapter/16+'rem); }',
       '.wb-subhead { font-family: '+reading+'; font-weight: '+section+'; font-size: clamp('+Math.min(sub,27)/16+'rem, 1.15rem + 1.7vw, '+sub/16+'rem); line-height: 1.14; letter-spacing: '+Number(accent.toFixed(3))+'em; }',
       '.wb-prose { max-inline-size: '+ch+'ch; text-wrap: pretty; overflow-wrap: anywhere; }',

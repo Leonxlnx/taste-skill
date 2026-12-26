@@ -231,13 +231,27 @@ export function labelScan(options = {}) {
     if (!title || title.size < 22 || utility(title.text) || price.test(title.text) || schedule.test(title.text)) continue;
     const { runs, size, left, right, top, bottom } = title;
     const main = runs.find(r => r.em >= size * .8);
-    // Compare with this particular face at its measured spacing. Arbitrary
-    // negative tracking on a wordmark or an unrelated heading is not a fault.
-    if (h.matches('h1.wb-title') && size >= 32) {
+    // Prefer the actual type proof. A wordmark's tight fit, or a single
+    // display face without a proof, says little about the rest of the site.
+    if (size >= 32 && h.matches('h1,h2,.wb-title,.wb-chapter') && !h.closest(skip)) {
       const printed = parseFloat(css(h).getPropertyValue('--wb-proof-tracking'));
       const actual = parseFloat(css(main.owner).letterSpacing) / main.em;
-      if (Number.isFinite(printed) && printed >= -.1 && printed <= .1 && actual < -.036 && actual < printed - .012)
-        note('title-spacing', h, 'The title is considerably tighter than the measured face. Compare it at the original spacing before changing the width.', top);
+      const em = n => Number(n.toFixed(3)) + 'em';
+      if (Number.isFinite(printed) && printed >= -.1 && printed <= .1) {
+        if (actual < -.032 && actual < printed - .012)
+          note('title-spacing', h, 'This heading uses ' + em(actual) + ' spacing. Restore the measured ' + em(printed) + ' and compare the same words at both widths. Widen the slot before tightening the letters.', top);
+      } else if (h.matches('h1') && actual < -.045 && /\p{L}\s+\p{L}/u.test(title.text)) {
+        const face = css(main.owner).fontFamily;
+        for (const other of Array.from(doc.querySelectorAll('h2')).slice(0,32)) {
+          if (other.closest(skip + ',' + action) || !painted(other)) continue;
+          const style = css(other), px = parseFloat(style.fontSize);
+          if (px < 32 || style.fontFamily !== face || !/\p{L}\s+\p{L}/u.test(other.textContent)) continue;
+          if (parseFloat(style.letterSpacing) / px < -.045) {
+            note('title-spacing', h, 'Very close spacing repeats across heading levels. Compare this title at ' + em(actual) + ' with the font default. Inspect word gaps at phone width. Preserve a specified identity.', top);
+            break;
+          }
+        }
+      }
     }
     const before = peer(h, 'previousElementSibling');
     const beforeThat = before?.previousElementSibling;

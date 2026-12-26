@@ -15,6 +15,9 @@ export async function reviewer(run,view,previous,typesetOnly=false) {
     const first=await run(frameScan,{})
     view.opening=first
     const old=previous?.views.find(v=>v?.width===view.width)?.opening
+    const stacked=f=>['header-demo','demo-header'].includes(f?.family)&&f.confidence>=.7
+    if(stacked(first)&&stacked(old))
+      mark('repeat-stack','opening','A separate heading and wide preview repeat across pages. Reversing their order keeps the same composition. Test a closer view of the actual subject, with room for its action.')
     if(first.pair && (old?.pair||first.body.some(s=>s.pair)))
       mark('repeat-split','opening','Copy and work sit side by side again. Compare the subjects at thumbnail size. Moving the words to the other edge repeats the same opening.')
     else if(first.pair)

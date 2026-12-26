@@ -158,6 +158,26 @@ try{
     assert.equal(result.some(x=>x.check==='title-spacing'),review)
     assert(!JSON.stringify(result).includes(title))
   }
+  for (const [markup,flag] of [
+    ['<h1>Review the branch</h1><h2>Review the changes</h2>',true],
+    ['<h1>Wordmark</h1><h2>Review the changes</h2>',false],
+    ['<h1>Review the branch</h1><h2 hidden>Private title here</h2>',false],
+    ['<h1>Review the branch</h1><h2 style="font-family:monospace">Review the changes</h2>',false],
+    ['<h2 class="wb-chapter">Review the changes</h2>',true]
+  ]) {
+    await put('<style>h1,h2,h2.wb-chapter{font-size:64px;letter-spacing:-.061em}</style>'+markup)
+    const result=await evaluate(labelScan,{})
+    const tracked=result.find(x=>x.check==='title-spacing')
+    assert.equal(!!tracked,flag,markup)
+    if(tracked)assert.match(tracked.message,/\-0\.061em/)
+    assert(!JSON.stringify(result).includes('Review the'))
+  }
+  for(const [prior,current,flag] of [['header-demo','header-demo',true],['header-demo','demo-header',true],['poster','header-demo',false],['demo-header','work',false]]){
+    const sample={width:1200,counts:{},findings:[]}
+    const frame=family=>({family,body:[],confidence:.9})
+    await reviewer(async()=>frame(current),sample,{views:[{width:1200,opening:frame(prior)}]})
+    assert.equal(!!sample.counts['repeat-stack'],flag)
+  }
   await width(390)
   await put('<style>.wb-heading{inline-size:auto}</style>'+sample)
   assert.equal(await evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0)
