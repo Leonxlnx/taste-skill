@@ -113,7 +113,7 @@ export function cssFor(base, alternate) {
   function block(scope, colors) {
     const rules = Object.entries({...colors, accent: colors.action})
       .map(([k, v]) => '    --ts-' + k + ': ' + v + ';');
-    return ['  :where(' + scope + ') {', ...rules,
+    return ['  ' + scope + ' {', ...rules,
       '    background-color: var(--ts-paper); color: var(--ts-ink);', '  }'].join('\n');
   }
   return [
@@ -121,13 +121,13 @@ export function cssFor(base, alternate) {
     '@media screen and (forced-colors: none) {',
     block('.ts-pigment', base),
     block('.ts-pigment .ts-inverse', alternate),
-    '  :where(.ts-pigment .ts-link) { color: var(--ts-link); text-decoration: underline; }',
-    '  :where(.ts-pigment .ts-action) {',
+    '  .ts-pigment .ts-link { color: var(--ts-link); text-decoration: underline; }',
+    '  .ts-pigment .ts-action {',
     '    background-color: var(--ts-action); color: var(--ts-label); border: 1px solid var(--ts-edge);',
     '  }',
-    '  @media (hover: hover) { :where(.ts-pigment .ts-action:hover) { background-color: var(--ts-hover); } }',
-    '  :where(.ts-pigment .ts-action:active) { background-color: var(--ts-active); }',
-    '  :where(.ts-pigment :is(.ts-action,.ts-link):focus-visible) {',
+    '  @media (hover: hover) { .ts-pigment .ts-action:hover { background-color: var(--ts-hover); } }',
+    '  .ts-pigment .ts-action:active { background-color: var(--ts-active); }',
+    '  .ts-pigment :is(.ts-action,.ts-link):focus-visible {',
     '    outline: 2px solid var(--ts-focus); outline-offset: 3px;',
     '  }',
     '}', ''

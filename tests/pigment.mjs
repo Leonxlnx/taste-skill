@@ -61,8 +61,15 @@ assert.notEqual(yellow.base.edge, yellow.accent);
 assert.notEqual(yellow.base.ink, '#eeeeee');
 assert.match(yellow.css, /@media screen and \(forced-colors: none\)/);
 assert(!yellow.css.includes(':root'));
+// A later reset such as :where(button, a) { color: inherit } must not
+// separate a solid control from the color computed for its label.
+for (const name of ['.ts-link','.ts-action','.ts-action:hover','.ts-action:active',
+  ':is(.ts-action,.ts-link):focus-visible']) {
+  assert(yellow.css.includes(' .ts-pigment '+name+' {'),name);
+}
+assert(!yellow.css.includes(':where(.ts-pigment'));
 for (const [view, scope] of [[yellow.base, '.ts-pigment'], [yellow.alternate, '.ts-pigment .ts-inverse']]) {
-  const css = yellow.css.split(':where(' + scope + ') {')[1].split('}')[0];
+  const css = yellow.css.split(scope + ' {')[1].split('}')[0];
   for (const [name, value] of Object.entries(view)) assert(css.includes('--ts-' + name + ': ' + value + ';'));
 }
 for (const dark of [true, false]) {
@@ -92,3 +99,50 @@ for (let i = 0; i < 2000; i++) {
   if (i % 100 === 0) assert.deepEqual(result, pigment(opts));
 }
 console.log('ok - 2,000 deterministic cases, grayscale sweep, vivid fills, preserved inputs, ' + surfaces + ' surfaces');
+
+// Optional, offline browser regression. Run node tests/pigment.mjs --browser.
+async function cascade() {
+  const {startChrome, openTab} = await import('../skills/taste-skill/scripts/lib/browser.mjs');
+  const browser = startChrome({args:['--disable-gpu','--mute-audio','--disable-extensions','--disable-background-networking']});
+  try {
+    await browser.ready;
+    const tab = await openTab(browser);
+    await tab.call('Runtime.enable');
+    await tab.call('Network.enable');
+    await tab.call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+    const {frameTree} = await tab.call('Page.getFrameTree');
+    const reset = 'body {background:white;color:black} :where(button,a,select,input) {color:inherit} ' +
+      'button {background:none} a:any-link {color:inherit} button:focus-visible, a:focus-visible {outline:3px solid currentColor}';
+    const controls = '<a class="ts-action" href="#detail">Get it</a><button class="ts-action">Choose</button>' +
+      '<a class="ts-link" href="#detail">Details</a>';
+    const theme = pigment({paper:'#ffb499',ink:'#211d1d',accent:'#001c1c',alt:'#121212'});
+    for (const style of [theme.css+reset, reset+theme.css]) {
+      const html = '<!doctype html><meta charset="UTF-8"><style>'+style+'</style>' +
+        '<body class="ts-pigment">'+controls+'<div class="ts-inverse">'+controls+'</div></body>';
+      await tab.call('Page.setDocumentContent',{frameId:frameTree.frame.id,html});
+      const data = await tab.evaluate(()=>{
+        const hex = s=>'#'+s.match(/[0-9]+/g).slice(0,3).map(n=>Number(n).toString(16).padStart(2,'0')).join('');
+        return [...document.querySelectorAll('a,button')].map(e=>{
+          e.focus();
+          const style=getComputedStyle(e);
+          return [hex(style.color),hex(style.backgroundColor),hex(style.outlineColor),e.matches(':focus-visible'),
+            hex(getComputedStyle(e.parentElement).backgroundColor)];
+        });
+      });
+      for(const [i,[text,bg,outline,focused,surface]] of data.entries()){
+        const {paper,ink,label,action,link,focus}=i<3?theme.base:theme.alternate;
+        assert.equal(surface,paper);
+        assert.equal(text,i%3===2?link:label);
+        if(i%3!==2) assert.equal(bg,action);
+        assert(focused);
+        assert.equal(outline,focus);
+        assert(ratio(outline,surface)>=3 && ratio(text,i%3===2?surface:bg)>=4.5);
+      }
+      assert.equal(data.length,6);
+    }
+    await tab.close();
+    console.log('ok - anchor, button and link, both surfaces, keyboard focus, reset before and after');
+  } finally { await browser.close(); }
+}
+
+if (process.argv.includes('--browser')) await cascade();
