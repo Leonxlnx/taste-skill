@@ -5,7 +5,7 @@ import {intent} from './intent.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
 import {hash,repeated} from './record.mjs'
-import {part,silhouette} from './grid.mjs'
+import {part,silhouette,slots} from './grid.mjs'
 
 const jitter=(seed,id)=>(hash(seed+'/'+id)+.5)/4294967296
 const fresh=(list,predicate)=>{
@@ -49,10 +49,10 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
   if(!pool.length){
     // No suitable supplied evidence. Give the agent a truthful single
     // working area rather than guessing another material or adding imagery.
-    const area=role==='people'||role==='gallery'?'l':role==='action'?'f':'i'
+    const area=({people:'l',gallery:'l',help:'l',workspace:'d',pricing:'t'})[role]||'i'
     pool=[{id:'flow-'+area,layoutId:'flow-'+area,wide:area,phone:area,order:area,role,
       family:'column',form:area==='i'?'type':'surface',paired:false,shape:silhouette({wide:area}),
-      seats:{[area]:area==='l'?'collection':area==='i'?'heading group':'form'},removed:0,rank:0,basic:true}]
+      seats:{[area]:slots[area]},removed:0,rank:0,basic:true}]
   }
   if(exact){
     const same=pool.find(c=>c.id===exact)

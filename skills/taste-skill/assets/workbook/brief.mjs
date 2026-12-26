@@ -47,12 +47,18 @@ export function readBrief(kind, input) {
     if(!Array.isArray(line)||line.length<2||line.length>4)throw Error('Use [role, decision, optional media, optional views] for '+label+'.')
     const role=one(line[0],roles,'role')
     const goal=words(line[1],280,'the question or decision at '+label)
-    const source=one(line[2]??main,media,'material')
-    const n=count(line[3]??(source==='type'?0:source===main?views:1),'views')
+    // The total in the brief describes the material available at the start.
+    // Reusing it for every chapter used to give a three-shot FAQ, a second
+    // gallery at checkout, or pictures to an otherwise textual timetable.
+    const desk=['help','pricing','action','visit'].includes(role)
+    const source=one(line[2]??(desk?'type':main),media,'material')
+    const all=['gallery','people'].includes(role)||!!line[2]
+    const n=count(line[3]??(source==='type'?0:source===main&&all?views:1),'views')
     if((source==='type')!==!n)throw Error('Check material and number of views in '+label+'.')
     return {role,goal,source,views:n}
   })
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
-  const close=kind==='dashboard'?[]:[{role:'end',goal:action,source:main,views}]
+  const tail=['photo','work'].includes(main)&&views>1?main:'type'
+  const close=kind==='dashboard'?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
   return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,parts:[start,...parts,...close]}
 }

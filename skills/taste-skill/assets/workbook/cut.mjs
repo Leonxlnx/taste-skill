@@ -1,6 +1,6 @@
 // Fit around the materials available for this chapter. A missing input,
 // second photograph or chart removes its seat. Never invent filler.
-import {order,part,paired,silhouette,slots} from './grid.mjs'
+import {order,part,opposing,silhouette,slots} from './grid.mjs'
 
 const transpose = rows => [...rows[0]].map((_,x)=>rows.map(s=>s[x]).join(''))
 const clean = rows=>rows.filter(s=>!/^\.+$/.test(s))
@@ -63,17 +63,16 @@ export function formOf(row) {
 }
 
 export function fitBlock(row, partSpec, brief) {
-  const {kind}=brief
   const {role,goal,source,views}=partSpec
   const opening=role==='hero', ending=role==='end'
-  const local=goal+' '+(opening?brief.action+' '+brief.offer:'')
+  const local=goal+' '+(opening?brief.action:'')
   const interactive=['ui','data','model'].includes(source)
   const wall=source==='photo'||source==='work'||source==='film'
   const title=!!(row.slots.i||row.slots.h)
   const keys=new Set(order(row))
   const del=k=>keys.delete(k)
   if(row.back && !wall)return
-  if(!views&&row.pictures) return
+  if(!views&&row.pictures&&role!=='people'&&role!=='gallery')return
   const need=key=>capabilities[key].test(local)
   const practical=role==='pricing'||role==='visit'
   for(const key of ['f','r','t','c','l']){
@@ -85,6 +84,12 @@ export function fitBlock(row, partSpec, brief) {
     if(!need(key))del(key)
   }
   if(!interactive)del('d')
+  if(role==='help'){del('t');del('r')}
+  // Keep the explanation with the title. Do not lose the action when
+  // removing an unrelated seat later in the cut.
+  const adjacent=(a,b)=>row.wide.split('/').some(s=>s.includes(a)&&s.includes(b))
+  if(keys.has('p')&&(keys.has('i')||keys.has('h')&&adjacent('h','p')))del('p')
+  if(ending&&!/\b(newsletter|contact form|subscribe|email address|signup|sign up|buchungsformular|anmeldeformular|anfrageformular|registrier\w*)\b/i.test(local))del('f')
   if(!opening&&!ending&&!['action','visit','pricing'].includes(role)&&!need('f')&&!need('c'))del('a')
   if(keys.has('f')&&role!=='action'&&role!=='workspace'&&!need('f'))del('f')
 
@@ -96,6 +101,12 @@ export function fitBlock(row, partSpec, brief) {
   let room=views-(keys.has('d')?1:0)
   for(const k of ['m','n','o','q'])if(keys.has(k)&&room--<=0)del(k)
   if(row.back && !keys.has('m'))return
+  // Large controls belong to a real surface. They cannot fill a column
+  // on the basis of an ordinary verb like “try” or “inspect”.
+  if(keys.has('c')&&keys.has('d')&&role!=='workspace'&&
+    !/\b(filter|filtering|sort|configure|settings|customize|sliders?|filters?|dimensions|parameters?|fields|einstellungen|filtern|sortieren|regler)\b/i.test(local)){
+    if(adjacent('c','d')||adjacent('c','i')||adjacent('c','h')) del('c')
+  }
   const have=group=>[...keys].some(k=>group.includes(k))
   if(opening){
     if(!have('ih'))return
@@ -111,20 +122,24 @@ export function fitBlock(row, partSpec, brief) {
       if(keys.has('n')&&keys.has('c'))del('c')
       if(keys.has('m')&&keys.has('t')&&source!=='data')del('t')
     }
-    if(keys.has('h')&&keys.has('p')&&row.wide.split('/').some(s=>s.includes('h')&&s.includes('p')))del('p')
     if(keys.has('i')){del('a');del('p')}
   }
-  if(ending&&!title&&!have('faltd'))return
+  if(ending&&(!have('iaf')||!have('ihlmn')))return
   if(role==='pricing'&&!have('ftrld'))return
-  if(role==='help'&&!have('ltf'))return
+  if(role==='help'&&!have('l'))return
   if(role==='action'&&!have('fia'))return
-  if(role==='gallery'&&!have('m'))return
+  if(role==='gallery'&&!have(views?'m':'l'))return
   if(role==='workspace'&&!have('dtlf'))return
   if(!['end','hero','help','action'].includes(role)&&!have('mdlftnr')&&!(source==='type'&&keys.has('p')&&title))return
   if(!keys.size)return
   if(keys.size===1&&headers.has([...keys][0])&&!['type'].includes(source)&&!ending)return
   const wide=trim(row.wide,keys), phone=trim(row.phone,keys)
   if(!wide||!phone)return
+  // The missing seat must not silently turn an inline switch, single
+  // number or CTA into a giant neighbouring panel.
+  if(role!=='workspace'&&wide.split('/').some(s=>/[hi]/.test(s)&&
+    ['a','c','r'].some(k=>s.split(k).length-1>.35*s.length)))return
+  if(role!=='workspace'&&wide.split('/').some(s=>/[hi]/.test(s)&&s.includes('p')))return
   const projected={id:row.id,wide,phone,...row.back&&{back:row.back},...row.anchor&&{anchor:row.anchor}}
   if([...keys].some(k=>part(projected,k)<(min[k]??.19)))return
   const stack=order(projected).join('')
@@ -132,7 +147,7 @@ export function fitBlock(row, partSpec, brief) {
   if(opening&&wall&&stack.includes('d'))return
   if(opening&&stack.includes('h')&&/^p/.test(stack))return
   if(opening&&/^[ca]/.test(stack))return
-  const pair=paired({...projected,family:row.family==='split'&&keys.size===row.order.length?'split':null})
+  const pair=opposing({...projected,family:row.family==='split'&&keys.size===row.order.length?'split':null})
   const base={...projected,order:stack,paired:pair,shape:silhouette(projected)}
   return {...base,form:formOf(base),layoutId:row.id,role,
     removed:row.order.length-stack.length,family:row.family,

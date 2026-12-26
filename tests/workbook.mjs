@@ -13,7 +13,7 @@ import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
 import { trace } from '../skills/taste-skill/assets/workbook/record.mjs'
 import { intent, needs } from '../skills/taste-skill/assets/workbook/intent.mjs'
 import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
-import { part } from '../skills/taste-skill/assets/workbook/grid.mjs'
+import { part, opposing } from '../skills/taste-skill/assets/workbook/grid.mjs'
 
 const task={
   reader:'Developers working on local projects',
@@ -56,6 +56,17 @@ for(const [id,groups]of Object.entries(rules)){
 assert(intent(input({proof:'Das Zeichen mit dem Fuchs im Logo'}),0)('mark-fox-listens'))
 assert(!intent(input({proof:'Install Firefox. Replace the logo.'}),0)('mark-fox-listens'))
 assert(intent(input({proof:'Accept changes with tracked changes.'}),0)('pass-revision-spine'))
+// A form in the empty half of a hero is still a split. Flanking
+// work and a full-width header above a real tool read differently.
+for (const wide of ['hhhhcccc/ddddcccc','hhhhfff/ttttfff','iiilll/mmnlll','tthh','hhhhpppp'])
+  assert(opposing({wide}),wide)
+for (const wide of ['mmhhhhnn/mmppppnn','hhhhhhhh/dddccccc','mmmm/hhhh','i/d/c'])
+  assert(!opposing({wide}),wide)
+const concert=readBrief('place',{...task,media:'photo',views:4,
+  sections:[['feature','Get to the venue'],['pricing','Compare prices'],['help','Ticket changes'],
+    ['gallery','See the view from each seat'],['action','Pick a show'],['proof','See both rooms','photo',2]]})
+assert.deepEqual(concert.parts.map(s=>s.views),[4,1,0,0,4,0,2,1])
+assert.deepEqual(data.parts.map(s=>s.views),[3,1,1,1,1,0,0,0,0])
 const recent=[],forms=new Set(),faces=new Set(),seen=[]
 let pages=0
 for(let seed=7;seed<23;seed++){
@@ -70,6 +81,9 @@ for(let seed=7;seed<23;seed++){
     assert(views<=data.parts[i].views)
     if(i===0)assert(/[ih]/.test(row.order)&&!row.back&&views)
     if(i===1)assert(!row.order.includes('f'),'applying an edit does not need a form')
+    if(row.role==='help')assert(row.order.includes('l')&&!views)
+    if(row.role==='end')assert(!row.order.includes('f')&&/[ai]/.test(row.order))
+    assert(!row.wide.split('/').some(r=>/[hi]/.test(r)&&r.includes('p')))
     for(const k of row.order)assert(part(row,k)>.17)
     assert.deepEqual(row.effects.map(v=>v.id),row.role==='help'?['show-faq-minus']:[])
   }

@@ -41,6 +41,26 @@ export function paired(row) {
   return !lines.some(s=>/^[mnoqd]+$/.test(s)||/^[hi]+$/.test(s))
 }
 
+/**
+ * A projected register, form or group of controls can take over one
+ * side even when none of the original media occupy a column. Count
+ * that as the same composition as a conventional image/text split.
+ * A full-width title over a workspace still reads as one surface.
+ */
+export function opposing(row) {
+  if(paired(row))return true
+  if(row.back)return false
+  const lines=row.wide.split('/')
+  if(!lines.some(s=>/[ih]/.test(s))||lines.some(s=>/^[hi]+$/.test(s)))return false
+  const side=(line,key,width)=>line.startsWith(key.repeat(width))||line.endsWith(key.repeat(width))
+  for(const k of 'fctlra'){
+    const n=lines[0].split(k).length-1
+    if(!n||n<.29*lines[0].length)continue
+    if(lines.every(s=>side(s,k,n))&&lines.some(s=>/[hi]/.test(s)&&s.includes(k)))return true
+  }
+  return lines.some(s=>/^[hi]+[p]+$|^p+[hi]+$/.test(s))
+}
+
 function grid(source) {
   if(!/^[a-z]{1,12}(?:\/[a-z]{1,12}){0,9}$/.test(source))throw Error('Invalid template')
   const rows=source.split('/')
