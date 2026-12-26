@@ -229,9 +229,19 @@ export function blocks(root, skip = []) {
     }
   };
   measure();
-  let last = null;
+  let last = null, listening = false;
+  const apply = () => { if (last) set(last); };
+  const onOut = () => queueMicrotask(apply);
+  // set() listens again after release(): a moment releases at is-done and sets again when it reverses.
+  const listen = () => {
+    if (listening) return;
+    listening = true;
+    root.addEventListener('focusin', apply);
+    root.addEventListener('focusout', onOut);
+  };
   const set = fn => {
     last = fn;
+    listen();
     const active = document.activeElement;
     for (const b of list) {
       const focused = active && (b.el === active || b.el.contains(active));
@@ -239,12 +249,9 @@ export function blocks(root, skip = []) {
       b.el.style.opacity = o >= 0.999 ? b.was : (o <= 0 ? '0' : o.toFixed(3));
     }
   };
-  const apply = () => { if (last) set(last); };
-  const onOut = () => queueMicrotask(apply);
-  root.addEventListener('focusin', apply);
-  root.addEventListener('focusout', onOut);
   const release = () => {
     last = null;
+    listening = false;
     root.removeEventListener('focusin', apply);
     root.removeEventListener('focusout', onOut);
     for (const b of list) b.el.style.opacity = b.was;

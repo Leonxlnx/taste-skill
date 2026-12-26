@@ -75,9 +75,20 @@ bl.release();
 assert.equal(hidden1.style.opacity, '');
 assert.equal(hidden2.style.opacity, '');
 assert.deepEqual(section.listeners, { focusin: [], focusout: [] });
-bl.set(() => 0);
 document.activeElement = link;
 section.fire('focusin');
-assert.equal(hidden1.style.opacity, '0', 'released blocks ignore focus events');
+assert.equal(hidden1.style.opacity, '', 'a released moment ignores focus before it runs again');
+
+// A moment that reverses calls set() again after release(): the handlers must come back.
+document.activeElement = document;
+bl.set(() => 0);
+assert.equal(hidden1.style.opacity, '0');
+assert.equal(section.listeners.focusin.length, 1, 'set() reinstalls the focus handlers');
+document.activeElement = link;
+section.fire('focusin');
+assert.equal(hidden1.style.opacity, '', 'focus shows a block again after release() + set()');
+assert.equal(hidden2.style.opacity, '0');
+bl.release();
+assert.deepEqual(section.listeners, { focusin: [], focusout: [] });
 
 console.log('ok - moments keep keyboard-focused blocks visible');
