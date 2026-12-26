@@ -2,6 +2,7 @@
 // this document. The current workbook and its history are never read.
 import { readFileSync } from 'node:fs'
 import { liveExamples } from './examples.mjs'
+import { phrases } from './motion-search.mjs'
 import { catalog } from './catalog.mjs'
 import { faces } from './type.mjs'
 import { localFace } from '../identity/fit.mjs'
@@ -18,14 +19,15 @@ function data(live) {
     }
   }
   for(const entry of live)records.push(entry)
-  return JSON.stringify({records,faces}).replaceAll('<','\\u003c')
+  const motion={words:phrases(),runtime:source('timeline.mjs'),adapter:source('mount.txt')}
+  return JSON.stringify({records,faces,motion}).replaceAll('<','\\u003c')
 }
 
 export function library(){
   const pages=Object.values(faces).map(name=>localFace(name))
   const folder=reserve('.taste-skill/library')
   const live=liveExamples()
-  const bundle=[source('grid.mjs'),source('timeline.mjs'),source('browse.mjs')].join('\n')
+  const bundle=[source('grid.mjs'),source('timeline.mjs'),source('track-source.mjs'),source('browse.mjs')].join('\n')
   if(/<\/script/i.test(bundle))throw Error('Check library source')
   const styles=pages.map(r=>r.css).join('\n')+'\n'+source('browse.css')
   const html=source('browse.html')

@@ -1,7 +1,7 @@
 // Browser entry for the offline viewer. Grid and timeline modules are
 // bundled by library.mjs as first-party code. Examples are plain JSON.
 {
-  const {records,faces}=JSON.parse(document.getElementById('datasets').textContent)
+  const {records,faces,motion}=JSON.parse(document.getElementById('datasets').textContent)
   const el=id=>document.getElementById(id)
   const text=(tag,container,value,cls)=>{
     const node=document.createElement(tag)
@@ -197,10 +197,13 @@
     heading.textContent=row.job
     el('comment').textContent=row.detail||''
     const out=el('export')
-    text('code',text('span',out),(area==='live'?'--component ':'--inspect ')+row.id)
+    text('code',text('span',out),(area==='live'?'--component ':area==='motion'?'--track ':'--inspect ')+row.id)
     let data=row.actors??row.slots
     if(area==='layouts')showLayout(row)
-    if(area==='motion')showMotion(row)
+    if(area==='motion'){
+      showMotion(row)
+      action(out,'Save JS',()=>download(row.id+'.mjs',trackSource(row,motion.runtime,motion.adapter)))
+    }
     if(area==='type')data=showType(row)
     if(area==='live')data=showLive(row)
     const dl=text('dl',el('notes'))
@@ -224,7 +227,7 @@
     const find=query.value.trim().toLowerCase().split(/\s+/)
     pool=records.filter(r=>{
       if(r.area!==area||(group.value&&r.category!==group.value))return false
-      const chars=[r.id,r.name,r.job,r.move,r.detail,...(r.fit||[]),...(r.media||[]),r.event,...Object.values(r.actors||r.slots||{}),
+      const chars=[r.id,r.name,...(motion.words[r.id]||[]),r.job,r.move,r.detail,...(r.fit||[]),...(r.media||[]),r.event,...Object.values(r.actors||r.slots||{}),
          ...(r.title?[faces[r.title[0]],faces[r.text[0]]]:[])].join(' ').toLowerCase()
       return find.every(v=>chars.includes(v))
     })

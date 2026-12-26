@@ -66,6 +66,34 @@ player.destroy()
 
 A hover trigger handles focus too. The host owns the change, labels and state. No layout or text should depend on animations completing. For questions with answers see [native disclosures](disclose/README.md).
 
+### Find one specific change
+
+```sh
+node "<skill>/scripts/workbook.mjs" --find "copy link"
+node "<skill>/scripts/workbook.mjs" --find "FAQ" --event toggle
+node "<skill>/scripts/workbook.mjs" --track show-faq-minus
+```
+
+Search returns up to three options with their required parts. It matches short phrases in English and German. Use an exact ID only if those parts make sense for your project. You can also use **Save JS** on a motion in the offline library. Both routes give you the same standalone module.
+
+Use a separate wrapper for each part. For example, put `data-motion="stem"`, `data-motion="crossbar"` and `data-motion="margin"` on the three decorative strokes inside a single FAQ disclosure. Omit the motion if you have no rule below the sign.
+
+```js
+import {mount} from './show-faq-minus.mjs'
+
+function enhance(details) {
+  const sign = mount(details, {initial: Number(details.open)})
+  const sync = () => sign?.play(details.open)
+  details.addEventListener('toggle', sync)
+  return () => {
+    details.removeEventListener('toggle', sync)
+    sign?.destroy()
+  }
+}
+```
+
+`hover` uses the root or your `trigger` for hover and focus. `toggle` follows a boolean. `scrub` uses `seek(fraction)`. Call `play()` on `act`, `swap` or `enter` when the corresponding action really happens. These three start in their finished state. A success mark belongs to a successful operation. Keep it out of the initial state. `mount` returns null for missing or duplicate parts or an unavailable animation API.
+
 ## Reuse a working interaction
 
 Start with something the visitor wants to do. Each match in `plan.txt` points to a folder containing a module, CSS and a short usage guide. Adapt the behavior with your own inputs, spacing, type and assets. Keep the existing app in charge of state. Mount after the markup exists and use the documented cleanup when a view changes. Try keyboard, touch, reversal and reduced motion. A similar-looking example with a different outcome is a poor match.

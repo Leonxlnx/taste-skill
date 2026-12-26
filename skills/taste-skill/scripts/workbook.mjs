@@ -3,6 +3,8 @@
   Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --components | --component <name>
+         node workbook.mjs --find "copy link" [--event act] [--json]
+         node workbook.mjs --track <motion-id>
          node workbook.mjs --library
 
   Kinds: site, software, product, portfolio, place, dashboard.
@@ -22,6 +24,8 @@
   --image derives colors from one trusted local JPEG, PNG, AVIF or WebP up to 12 MiB.
   Only this option needs local Chromium. With --replay supply the same material.
   --components lists actions. --component <name> exports a working local example.
+  --find returns up to three motion ideas without changing a project.
+  --track exports a single self-contained module for an explicit motion ID.
   --library builds a searchable offline catalog with interactive previews.
   No API key or network required. See assets/workbook/README.md.
 */
@@ -48,8 +52,20 @@ function json(file) {
 }
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
+    find:{type:'string'},event:{type:'string'},track:{type:'string'},
     component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
+  if(v.find!==undefined||v.event!==undefined||v.track!==undefined){
+    const {search,describe,exportTrack}=await import('../assets/workbook/motion-search.mjs')
+    if(v.track!==undefined){
+      if(args.length||Object.keys(v).length!==1)throw Error('Use --track with a motion ID alone.')
+      return console.log(exportTrack(v.track))
+    }
+    if(v.find===undefined||args.length||Object.keys(v).some(k=>!['find','event','json'].includes(k)))
+      throw Error('Use --find "interaction" with optional --event and --json.')
+    const hits=search(v.find,v.event)
+    return console.log(v.json?JSON.stringify(hits,null,2):describe(hits))
+  }
   if(v.components||v.component!==undefined) {
     if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <name> alone.')
     if(v.components){
