@@ -36,11 +36,11 @@ export const units=[
 // Independent siblings are ordered for the size of their shared stream.
 // Only internal dependencies constrain their order. The owner stays last.
 export const shared=[
-  'editor-head style-export',
+  'files style-history editor-head style-export',
   'field passage intertitle arc',
   'poster-source poster-studio',
-  'style-type style-catalogue',
-  'optics gradient-board',
+  'finish-note style-type style-catalogue',
+  'optics gradient-board gradient-engine',
   'browser style-picture',
   'look-pages look-balance look-space look-finish look-divisions look-prose look-dock look-reflow look-flow',
   'approach contexts subjects departures continuation question evidence',
@@ -51,7 +51,7 @@ export const shared=[
   'button-actions button-ink button-shapes button-board',
   'lettering-files lettering-stack lettering-lines lettering-ink navigation words-source',
   'halftone planes chapter-stage',
-  'look-crop look-task',
+  'deadline look-crop look-task',
   'story-art carry-sample story-board',
   'exchange gallery-through gallery-page',
   'pairing theatre closing mapfold',
@@ -62,10 +62,14 @@ export const shared=[
   'sign-ruler sign-source sign-board',
   'transfer illustrated chapter',
   'cylinder shelf',
-  'progression series style-offer art-brief grounds set-print',
-  'finish-note page-action',
+  'page-action progression series style-offer art-brief grounds set-print',
   'button-layout frame-engine',
-  'photo-link refraction stage picture-motion scene'
+  'photo-link refraction stage picture-motion scene',
+  'serve look-clipboard',
+  'paint-board layout-board',
+  'ink-board sheet-board',
+  'bento-grid rates-view light-motion',
+  'relief-view score-player light-arrival'
 ].map(row=>row.split(' ').map(key=>key+'.mjs'));
 
 const children=new Map(units.map(group=>[group.at(-1),group]));
