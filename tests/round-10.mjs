@@ -148,6 +148,18 @@ if (want('relaxed')) {
 @media (prefers-reduced-motion:reduce){*{animation:none}}`);
   for (const id of ['hover-shift', 'reveal-heavy', 'entrance-heavy', 'motion-stagger']) assert.ok(over.includes(id), id + ' still WARNs past the contract: ' + over);
   ok('motion-lint: hover motion, a 24px rise, a heading by line, a picture by clip or scale and a 60-90ms stagger pass; a tilt, 120px of travel, a blur and a 400ms stagger still WARN');
+
+  const site = path.join(TMP, 'built-site'), about = path.join(site, 'about', 'index.html');
+  fs.mkdirSync(path.join(site, 'css'), { recursive: true });
+  fs.mkdirSync(path.dirname(about));
+  fs.writeFileSync(path.join(site, 'css', 'site.css'), '.panel{transition:all .3s ease-out}');
+  const html = '<!doctype html><link rel="stylesheet" href="/css/site.css"><h1>Hours</h1>';
+  fs.writeFileSync(path.join(site, 'index.html'), html);
+  fs.writeFileSync(about, html);
+  const linked = (...args) => JSON.parse(node([path.join(SKILL, 'scripts/motion-lint.mjs'), ...args, '--json']).stdout).files[0].findings.map((x) => x.id);
+  assert.ok(linked(path.join(site, 'index.html')).includes('motion-transition-all'), 'a /css/site.css link is read from the page\'s folder');
+  assert.ok(linked(about, '--root', site).includes('motion-transition-all'), 'a /css/site.css link is read from --root');
+  ok('motion-lint: a stylesheet linked from the site root is read');
 }
 
 // ---------------------------------------------------------------- the r10 builders' notes on the deal (fix-16a)

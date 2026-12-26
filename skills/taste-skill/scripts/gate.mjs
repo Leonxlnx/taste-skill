@@ -1013,7 +1013,7 @@ function lintChecks(L, P, kind, html, rendered) {
     const root = opts.root || (P.file ? path.dirname(P.file) : projDir);
     const page = P.file || path.join(root, new URL(P.url).pathname.replace(/\/$/,'/index.html'));
     assets.push('--asset-root',root,'--asset-page',page);
-  }
+  } else if (opts && opts.root) assets.push('--root', opts.root);
   const r = runNode(path.join(here, L.script), [file, '--json', ...(k ? ['--kind', k] : []), ...cat, ...assets], { encoding: 'utf8', timeout: 30000, maxBuffer: 1 << 24 });
   const rep = parseJson(r.stdout || '');
   if (r.error || !rep || !Array.isArray(rep.files) || !rep.files[0]) { res.crashed.push(`${L.script} could not run (exit ${r.status}${errLine(r.stderr || (r.error && r.error.message))})`); return res; }
