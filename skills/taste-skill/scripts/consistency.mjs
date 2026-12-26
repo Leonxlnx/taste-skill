@@ -7509,6 +7509,9 @@ function lib(itemContext) {
     // picture, effect or mock") and a code block are visuals; an empty frame is visual-empty's to tell
     const VIS = 'img, video, canvas, iframe, picture, object, embed, svg, [data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted], [data-part="demo-loop"] .part-frame, .frame, pre';
     const lastMain = S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
+    // when a footer.closing holds the close (sectionsList adds it), the last section of main is judged like any other:
+    // it is not the closing call, so a price list or FAQ that happens to sit last in main is not failed as a close
+    const closeMain = S.some((s) => s.matches && s.matches('footer.closing')) ? null : lastMain;
     // a utility page (a privacy policy, terms, an imprint, the credits page), by its file name or its h1, is text by its
     // nature: none of its sections is held to the picture count (no-visual, text-only); its holes are still read
     const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(é|e)gales|credits|cookies?( policy)?)$/i;
@@ -7522,8 +7525,8 @@ function lib(itemContext) {
       // quiet: a section not judged for a visual (prices, questions, quotes, the closing call), told when it is text only
       let judge = r.height >= vh * 0.35, quiet = false;
       if ((placeLike ? EXEMPT_PLACE : EXEMPT).test(name) || s.querySelectorAll('details').length >= 3 || s.querySelector('blockquote')) { judge = false; quiet = true; }
-      if (s === lastMain && (s.matches('[data-big-scene][data-big-scene-mounted]') || s.querySelector('[data-big-scene][data-big-scene-mounted]'))) { judge = false; quiet = false; }
-      else if (s === lastMain && r.height < vh * 0.9) { judge = false; quiet = true; } // the closing call
+      if (s === closeMain && (s.matches('[data-big-scene][data-big-scene-mounted]') || s.querySelector('[data-big-scene][data-big-scene-mounted]'))) { judge = false; quiet = false; }
+      else if (s === closeMain && r.height < vh * 0.9) { judge = false; quiet = true; } // the closing call
       const own = CS(s); if (own.backgroundImage && own.backgroundImage !== 'none') { judge = false; quiet = false; } // on a picture or an effect ground
       // A statement hero is type on its own ground. A page may also use one thin section for its main claim;
       // a text moment normally rides a heading already in the content or close.
@@ -7593,9 +7596,9 @@ function lib(itemContext) {
         // text only: no picture, icon, mock or effect of 24px or more anywhere in it
         const icon = [...s.querySelectorAll(VIS)].some((e) => { if (isSvgPart(e)) return false; const q = e.getBoundingClientRect(); return q.width >= 24 && q.height >= 24 && shown(e, q); });
         // a closing call drawn as one great button (figma.com's full-width black slab) is its own picture
-        const slab = s === lastMain && [...s.querySelectorAll('a[href], button')].some((e) => { const q = e.getBoundingClientRect(); if (q.width < 600 || q.height < 64 || !shown(e, q) || e.closest('details, summary, [role="tablist"]')) return false; const c = CS(e); return rgba(c.backgroundColor).a >= 0.3 || (c.backgroundImage && c.backgroundImage !== 'none'); });
-        const typeClose = s === lastMain && s.matches('[data-family="closing-action"]') && s.querySelector('.closing__cta h2') && s.querySelector('.closing__cta .btn[href]') && !s.querySelector('article,ul,ol,table');
-        if (cover < 0.05 && !icon && !slab && !typeClose) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), textOnly: true, quote: !!s.querySelector('blockquote, figure.quote, [class*="quote"], [class*="testimonial"]'), close: s === lastMain, doc: D({ left: r.left, top, width: r.width, height: H }) });
+        const slab = s === closeMain && [...s.querySelectorAll('a[href], button')].some((e) => { const q = e.getBoundingClientRect(); if (q.width < 600 || q.height < 64 || !shown(e, q) || e.closest('details, summary, [role="tablist"]')) return false; const c = CS(e); return rgba(c.backgroundColor).a >= 0.3 || (c.backgroundImage && c.backgroundImage !== 'none'); });
+        const typeClose = s === closeMain && s.matches('[data-family="closing-action"]') && s.querySelector('.closing__cta h2') && s.querySelector('.closing__cta .btn[href]') && !s.querySelector('article,ul,ol,table');
+        if (cover < 0.05 && !icon && !slab && !typeClose) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), textOnly: true, quote: !!s.querySelector('blockquote, figure.quote, [class*="quote"], [class*="testimonial"]'), close: s === closeMain, doc: D({ left: r.left, top, width: r.width, height: H }) });
         continue;
       }
       if (cover < 0.25) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), slot: ph, doc: D({ left: r.left, top, width: r.width, height: H }) });
