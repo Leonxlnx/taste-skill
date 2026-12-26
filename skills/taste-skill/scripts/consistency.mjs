@@ -4612,6 +4612,7 @@ const KNOWN = has('known-brand');
 // the page's type (SKILL.md step 1): software, product, place or service; without --type, read from --category or the title
 // (--page is its documented name, CK-03; --type is kept)
 const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE_FLAG || TYPE_ONLY;
+const ASK_IDS = String(opt('ask-ids', '')).split(',').filter(Boolean);
 const target = argv[0];
 const specimen = partFixture(target);
 if (!target) {
@@ -11071,7 +11072,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     held = (await safe('held', () => tab.eval('window.__cc.findHeld()'))) || [];
     if (PROBE) console.log(`probe @${width}:`, JSON.stringify(await tab.eval(PROBE).catch((e) => e.message), null, 1));
     // the page as a whole: headings, actions, prices, links and the copy (placed on a screen once the walk is done)
-    PG = await safe('page', () => tab.eval('window.__cc.pageInfo(' + JSON.stringify(String(opt('ask-ids','')).split(',').filter(Boolean)) + ')', 60000));
+    PG = await safe('page', () => tab.eval('window.__cc.pageInfo(' + JSON.stringify(ASK_IDS) + ')', 60000));
     const finish = await safe('still finish', () => checkFinish(tab, width, visualMod.decodePng));
     if (finish) later.push(...finish);
     // the crude kinds of references/craft.md (craft-checks.mjs): WARNs at 1440
