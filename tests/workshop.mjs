@@ -54,6 +54,29 @@ for(const name of ['album','diptych','negatives','horizon']){
     if(views===5)assert(hint.includes(name==='negatives'?'--mode strip':'--mode spread'));
   }
 }
+{
+  const pick={kind:'software',story:{edition:'field'},seed:0};
+  const cues=[
+    ['film','Foley demo for a silent short','takes'],
+    ['ui','Kurze Szenen vertonen','takes'],
+    ['work','Articulated cut-outs','hinge'],
+    ['work','Papierfigur mit Flügeln','hinge'],
+    ['photo','Rotate the horizon in a photograph','roll'],
+    ['photo','Die Kamera um einen festen Drehpunkt drehen','roll'],
+    ['ui','Reformat a poster for three aspect ratios','reflow'],
+    ['type','Plakat in zwei Formaten','reflow'],
+  ];
+  for (const [media,summary,name] of cues) {
+    const hint=workshop(pick,{media,pace:'showcase',summary});
+    assert(hint?.startsWith('See '+name+'.mjs in assets/continuity/README.md.')&&hint.length<=228,hint);
+    assert.equal(workshop(pick,{media,pace:'calm',summary}),undefined);
+    assert(existsSync(new URL('../skills/taste-skill/assets/continuity/'+name+'.md',import.meta.url)));
+  }
+  for(const summary of ['Album of music recordings','Paper poster','Without audio, a foley studio','Foley lab, ohne Ton','Pilot turns towards the terminal','Publish a book in two formats']) {
+    assert(!/\b(?:takes|roll|hinge|reflow)\.mjs/.test(workshop(pick,{media:'work',pace:'showcase',summary})||''));
+  }
+}
+
 assert(actions.size>=12);
 assert(modes.size>=44);
 console.log('ok -',helped,'of',total,'pairings suggest one tool across',modes.size,'directions and',actions.size,'working files');

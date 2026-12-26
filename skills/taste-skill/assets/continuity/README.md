@@ -4,6 +4,13 @@ Pick a specific link between two views. A stack of proof prints can open at the 
 
 Copy only the modules you need and the matching `.d.mts` declarations for TypeScript. They work in the browser without packages. The full Git install includes them.
 
+## Follow one thing through the change
+
+- **[takes.mjs](takes.md)** keeps short soundtracks on one clock. Switch at the exact moment you want to compare. Play only after a gesture.
+- **[hinge.mjs](hinge.md)** moves rigid pieces around real joints. A pin at the shoulder carries the whole wing. Draw its parts separately.
+- **[roll.mjs](roll.md)** turns a photograph about a visible detail while text passes behind a foreground cutout. Use it when orientation matters.
+- **[reflow.mjs](reflow.md)** fits a single picture and heading to a new format. Show the difference in crop and line breaks while the artwork stays in place.
+
 For a set of records grouped two ways, try [one mark per item](../units/README.md). Select a record before regrouping. Its mark follows the same record into the new view.
 
 ## Rearrange real photographs

@@ -21,6 +21,19 @@ export function workshop(pick,options) {
       /\b(?:equirectangular|lunar (?:surface|orbit|map)|moon map|globe projection|planetary map|mondoberfläche|mondkarte|weltkugel)\b/i.test(options.summary))
     return movement('globe','With a 2:1 global map, turn the surface to a real place. Keep a still and a locator. Use measured heights only.');
 
+  // Match a specific operation. A record shop needn't become a sequencer.
+  const brief=(options.summary||'').toLowerCase().replace(/[-\u2013\u2014]/g,' ');
+  if (!/\b(?:no|without|omit|ohne|kein(?:e|en)?)\s+(?:sound|audio|motion|animation\w*|ton|bild\w*|foto\w*|music|musik|video\w*|foley)\b/.test(brief)) {
+    if (/\b(?:foley|sound effects? for (?:silent )?(?:films?|clips?)|sound takes?|verton\w*|geräuschspuren?)\b/.test(brief))
+      return movement('takes','Let the listener switch sound takes over a short clip without losing the frame. Start on request.');
+    if (page&&/\b(?:rotate|roll|turn|drehen|drehbar\w*)\b/.test(brief)&&/\b(?:horizon|orientation|fotografie|photograph|camera|horizont|drehpunkt|pivot)\b/.test(brief))
+      return movement('roll','Turn one real photograph about a fixed detail. Choose the visible point and check the crop at both ends.');
+    if (/\b(?:jointed paper|paper (?:puppets?|automata|automaton|cut ?outs?|marionettes?)|articulated (?:drawing|cut ?outs?)|hampelmann|papierfigur\w*|gelenkfigur\w*)\b/.test(brief))
+      return movement('hinge','Draw each rigid part separately. Pin them at the actual joints and move a chain with one control.');
+    if ((page||media==='type'||media==='ui')&&/\b(?:poster|print|artwork|layout|plakat\w*|anzeige\w*)\b/.test(brief)&&/\b(?:formats?|formate\w*|aspect ratios?|resize|reflow|reformat\w*|seitenverhältni\w*)\b/.test(brief))
+      return movement('reflow','Change the format in place. Keep the subject in view as the same headline finds its new lines.');
+  }
+
   if (page) {
     if (/\b(?:text over (?:an? |the )?(?:photo|image)|(?:photo|image) overlay|visible subject|focal (?:point|area)|avoid covering|text auf dem (?:foto|bild)|bildausschnitt)\b/i.test(options.summary))
       return movement('focus','Keep the marked details clear of the actual controls. If a crop cannot fit, move the action alongside.');
