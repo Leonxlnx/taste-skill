@@ -133,6 +133,24 @@ if (want('copy')) {
   ok('copy-lint: a 20-word lead FAILs (18 at most); neighbouring headings that share a noun WARN copy-heading-echo');
 }
 
+// Both linters must finish writing large JSON reports to the pipe the gate reads.
+if (want('lint-json')) {
+  const count = 4096;
+  for (const [script, file, line, id, status] of [
+    ['motion-lint.mjs', 'large.css', '.item:hover{transition:opacity 500ms ease}', 'motion-slow-ui', 0],
+    ['copy-lint.mjs', 'large.txt', 'Seamless integration for everyone.', 'copy-slop-word', 1],
+  ]) {
+    fs.writeFileSync(path.join(TMP, file), (line + '\n').repeat(count));
+    const r = node([path.join(SKILL, 'scripts', script), file, '--json']);
+    assert.ifError(r.error);
+    assert.equal(r.status, status, script + ': ' + r.stderr);
+    assert.ok(Buffer.byteLength(r.stdout) > 64 * 1024, script + ': expected more than 64 KiB');
+    const { findings } = JSON.parse(r.stdout).files[0];
+    assert.equal(findings.find(f => f.id === id)?.hits.length, count, script);
+    ok(script + ': full JSON report through a pipe, exit ' + status);
+  }
+}
+
 // ---------------------------------------------------------------- the old motion checks, relaxed to the contract
 if (want('relaxed')) {
   const ml = (name, css) => { const f = path.join(TMP, name + '.css'); fs.writeFileSync(f, css); const r = node([path.join(SKILL, 'scripts/motion-lint.mjs'), f, '--json']); return JSON.parse(r.stdout).files[0].findings.map((x) => x.id); };
