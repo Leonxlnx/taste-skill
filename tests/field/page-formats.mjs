@@ -257,3 +257,36 @@ console.log('ok - five choices in one draw share only temporary layout data, nev
   }
   console.log('ok -',printed,'measured sets,',before,'unfitted and',after,'fitted size warnings,',measured.size,'distinct arrangements');
 }
+
+// Compare the visible openings after the hero. A mirror, different
+// margins or a different title on the same arrangement is not a new idea.
+{
+ const silhouette=span=>{
+   const rows=span.split('/');
+   const width=Math.max(...Array.from(span.matchAll(/W+|D+/g),m=>m[0].length),0);
+   const paired=rows.some(r=>r.includes('D')&&r.includes('W'))?2:+span.includes('D');
+   const side=rows.some(r=>/[WD]/.test(r)&&/[TCA]/.test(r));
+   return [Math.round(4*width/rows[0].length),paired,side,/[WD]/.test(rows[0]),/[WD]/.test(rows.at(-1))].join(':');
+ };
+ let repeats=0,repeatPair=0,sets=0;
+ for(const [kind,media,,layout]of probes){
+  const parts=layout.split(' ').map(part=>({part}));
+  for(let i=0;i<16;i++){
+   const cuts=new Map(),first=new Set(),second=new Set();
+   for(let j=0;j<5;j++){
+    const seed=(Math.imul(i+79,16387)+j)>>>0;
+    const steps=composition(parts,kind,seed);
+    const table=pages({kind,seed,steps},patterns,{media,cuts,views:6,pace:'showcase'})||patterns;
+    const [a,b]=steps.slice(1,3).map(s=>silhouette(table[s.pattern][2]));
+    first.add(a);
+    second.add(a+' '+b);
+   }
+   if(first.size<5)repeats++;
+   if(second.size<5)repeatPair++;
+   sets++;
+  }
+ }
+ assert(repeats<sets*.65,'the first flexible arrangements still look alike');
+ assert(repeatPair<sets*.11,'the same two arrangements keep leading the page');
+ console.log('ok -',sets,'sets of five, repeated starts in',repeats,'repeated first pairs in',repeatPair);
+}

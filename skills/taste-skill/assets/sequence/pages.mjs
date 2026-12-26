@@ -381,6 +381,14 @@ function likeness(proposal,earlier){
 function select(decisions,seed,cuts){
  const prior=cuts?.get(seed);
  const earlier=prior?.earlier||(!cuts?[]:[...cuts.values()].slice(-4).reverse().map(v=>v.result));
+ // If the photographer has supplied real proportions, let those determine
+ // the crop. Only vary the first flexible arrangement of an unmeasured set.
+ const flexible=earlier.length?decisions.find(row=>row.length>1):null;
+ const head=flexible&&!flexible.some(p=>p.proportion!==undefined)?flexible:null;
+ const openingCost=head&&new Map(head.map(p=>{
+    const near=earlier.reduce((n,view)=>n+Math.max(0,(proximity(p.profile,view[0])-.78)/.22),0);
+    return [p,2.4*Math.min(near,1.5)];
+ }));
  const random=from(seed^0x9e3779b9);
  // One preference per task stays fixed across alternatives. Otherwise
  // one mathematically easy grid can win for every possible seed.
@@ -395,7 +403,7 @@ function select(decisions,seed,cuts){
      const probability=last?transitions[phase][last.state]:opening;
      let value=-Infinity,chosen,expense;
      for(const p of options){
-       const rule=repeat(last,p,prior,prints)+(seen.has(p.id)?4:0)+(p.proportion||0);
+       const rule=repeat(last,p,prior,prints)+(seen.has(p.id)?4:0)+(p.proportion||0)+(options===head?openingCost.get(p):0);
        const fit=Math.log(Math.max(.02,probability[p.state]/1024));
        const priorWork=p===preference[i] ? 1.55 : p.original ? .42 : 0;
        const chance=fit*.47-rule*.95+priorWork-Math.log(-Math.log(.0001+.9998*random()));
