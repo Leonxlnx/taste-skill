@@ -5,6 +5,7 @@ export const hash = value=>digest('sha256',value,'buffer').readUInt32BE()
 export function trace(entries,head) {
   const opening=entries[0]
   return [opening.shape,opening.form,opening.layoutId,head?.title[0]??'',head?.id??'',
+    ...(opening.reading?['read/'+opening.reading]:[]),
     ...entries.slice(1).map(t=>t.layoutId),...entries.flatMap(t=>t.effects.map(e=>e.id))].map(s=>hash(s))
 }
 export function repeated(recent, key, n=4, index=-1) {

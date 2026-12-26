@@ -2,6 +2,7 @@
 // names, motives and copy from other domains stay in the optional library.
 import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
+import { stageNote, stageCSS } from './opening.mjs'
 import { parchment } from './surface.mjs'
 
 const material = {
@@ -50,7 +51,7 @@ export function blueprint(brief,selection) {
     'Offer '+note(brief.offer)+'   Reader '+note(brief.reader),
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
-    material[head.source],picture[head.form],
+    material[head.source],stageNote(head)??picture[head.form],
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. Test at '+proof.fit.px+'px of room. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
@@ -74,7 +75,7 @@ export function blueprint(brief,selection) {
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''
   ].join('\n')
-  const css=[proof?.fonts,proof?.css,colors?.css,layoutCSS(entries)].filter(Boolean).join('\n')
+  const css=[proof?.fonts,proof?.css,colors?.css,layoutCSS(entries),stageCSS(head)].filter(Boolean).join('\n')
   const html=entries.map((row,i)=>{
     const html=template(row)
     if(i===0&&!app)return '<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+html+'\n</div>'

@@ -119,6 +119,27 @@ for(let seed=7;seed<23;seed++){
   pages++
 }
 assert(forms.size>=5&&faces.size>=4)
+// Projecting a large catalog onto a single usable view should not
+// produce a routine of statement above screenshot on every draw.
+for(const views of [1,3]){
+  const brief=input({views})
+  const history=[],appearances=[]
+  for(let seed=1;seed<25;seed++){
+    const draft=plan(brief,{seed,recent:history})
+    const first=draft.entries[0]
+    assert(first.reading)
+    assert.equal(first.reading,draft.ticket.rows[0].reading)
+    assert.deepEqual(plan(brief,{replay:draft.ticket}),draft)
+    assert([...first.order].filter(k=>'mnoqd'.includes(k)).length<=views)
+    const result=blueprint(brief,draft)
+    assert(result.html.includes('data-opening="'+first.reading+'"'))
+    assert(result.css.includes('[data-opening="'+first.reading+'"]'))
+    appearances.push(first.reading)
+    history.push(trace(draft.entries,draft.type))
+  }
+  assert(new Set(appearances).size>=(views===1?3:5),appearances.join(' '))
+  assert(appearances.filter(k=>k==='top').length<=8,appearances.join(' '))
+}
 const primary=plan(data,{seed:7}),bad=structuredClone(primary.ticket)
 bad.rows[1].effects.push('test-bent-flange')
 assert.throws(()=>plan(data,{replay:bad}),/motion/)

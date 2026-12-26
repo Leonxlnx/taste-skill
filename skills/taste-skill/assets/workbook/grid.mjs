@@ -111,5 +111,5 @@ export function template(row) {
     const k=tags[s]||'div'
     return '    <'+k+' data-slot="'+s+'"><!-- '+slots[s]+' --></'+k+'>'
   })
-  return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'">',...cells,'  </div>','</section>'].join('\n')
+  return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,'  </div>','</section>'].join('\n')
 }

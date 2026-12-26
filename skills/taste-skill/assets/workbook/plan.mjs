@@ -2,6 +2,7 @@
 // randomizing, so a common family gains no extra votes from its catalog size.
 import {catalog} from './catalog.mjs'
 import {intent} from './intent.mjs'
+import {openings} from './opening.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
 import {hash,repeated} from './record.mjs'
@@ -54,8 +55,10 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
       family:'column',form:area==='i'?'type':'surface',paired:false,shape:silhouette({wide:area}),
       seats:{[area]:slots[area]},removed:0,rank:0,basic:true}]
   }
+  const cover=head&&role==='hero'
+  if(cover)pool=openings(pool,spec,brief)
   if(exact){
-    const same=pool.find(c=>c.id===exact)
+    const same=pool.find(c=>c.id===exact.id&&(!exact.reading||exact.reading===c.reading))
     if(!same)throw Error('The saved selection no longer fits. Start a new workbook.')
     return [same]
   }
@@ -66,13 +69,28 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
   if(!allowPair)pool=fresh(pool,t=>!t.paired)
   pool=fresh(pool,t=>!chosen.some(old=>old.layoutId===t.layoutId))
   if(head) {
-    pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
-    pool=fresh(pool,t=>!repeated(recent,t.form,1,1))
+    // Prevent a repeating introductory band even when underlying area
+    // names, number of product states, control counts and crops differ.
+    const limited=cover&&spec.views<=1
+    if(!limited)pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
+    if(cover){
+      pool=fresh(pool,t=>t.reading!=='top'||!repeated(recent,'read/top',3))
+      for(const depth of [1,2,3])
+        pool=fresh(pool,t=>!repeated(recent,'read/'+t.reading,depth))
+      if(limited)pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
+    }else pool=fresh(pool,t=>!repeated(recent,t.form,1,1))
     pool=fresh(pool,t=>!repeated(recent,t.layoutId,6,2))
   }else{
     pool=fresh(pool,t=>!chosen.slice(-4).some(o=>o.shape===t.shape))
     pool=fresh(pool,t=>t.form!==chosen.at(-1)?.form)
     pool=fresh(pool,t=>!repeated(recent,t.layoutId,3))
+  }
+  if(cover){
+    const ranked=draw(pool,seed+'-role',x=>x.layoutId+'/'+x.reading,x=>x.rank*.8)
+    // Only one vote per way of seeing the work. If a family has six
+    // times more drawings, it should still only get one chance in five.
+    const options=distinct(ranked,x=>x.reading).slice(0,5)
+    return draw(options,seed+'-opening',x=>x.reading,x=>x.rank*.14)
   }
   const byUse=draw(pool,seed+'-content',x=>x.id,x=>x.rank*.95)
   const profiles=distinct(byUse,x=>x.shape)
@@ -182,20 +200,20 @@ function choreography(brief,entries,recent,seed,record){
 export function plan(brief,{seed,recent=[],replay}={}) {
   if(replay) {
     if(replay.v!==1||!Array.isArray(replay.rows)||replay.rows.length!==brief.parts.length||
-      !replay.rows.every(r=>r&&typeof r.id==='string'&&Array.isArray(r.effects)&&r.effects.length<=2&&r.effects.every(id=>typeof id==='string')))
+      !replay.rows.every(r=>r&&typeof r.id==='string'&&(r.reading===undefined||typeof r.reading==='string')&&Array.isArray(r.effects)&&r.effects.length<=2&&r.effects.every(id=>typeof id==='string')))
       throw Error('This replay file does not describe the same number of chapters.')
     seed=replay.seed
   }
   if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw Error('Use an unsigned 32-bit seed.')
   const entries=[]
   for(const [index,spec]of brief.parts.entries()){
-    const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index].id)[0]
+    const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index])[0]
     const {rank,id,layoutId,...item}=pick
     // Never pass a source-specific prop or metaphor through a class name.
     entries.push({...item,id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
   }
   const type=chooseSheet(brief,recent,entries[0],seed,replay?.type)
   choreography(brief,entries,recent,seed,replay?.rows)
-  const ticket={v:1,seed,type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,effects:x.effects.map(e=>e.id)}))}
+  const ticket={v:1,seed,type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
   return {seed,entries,type,ticket}
 }
