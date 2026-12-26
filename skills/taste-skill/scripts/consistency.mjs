@@ -246,7 +246,7 @@
 //              pulse, started by its own observer, is no reveal
 //   copy       copy-fact also takes the platforms, a game's genre or a place after in, at, near or from
 //   basics     (its own block, --no-basics: the professional basics the 44-site test found missing)
-//              access: a11y-name, img-alt, field-label, heading-order, tabindex, focus-ring, menu-toggle FAIL,
+//              access: a11y-name, img-alt, img-control, field-label, heading-order, tabindex, focus-ring, menu-toggle FAIL,
 //              skip-link WARN; keyboard (a Tab walk at the first width through the first screen and the main action):
 //              focus-visible (no change, under 3:1 or nothing to see FAIL, a ring that fades in WARN), focus-hidden (under
 //              the fixed header or bar); head: lang, page-meta, share-meta; claims: action-repeat (one action 3+ times on
@@ -3920,7 +3920,8 @@ const basicsMod = (() => {
 // it can be used by keyboard and screen reader, its forms say what went wrong, its head names it
 // when it is shared, and its words claim nothing the brief did not give.
 //   access     a11y-name (a link, button, tab or toggle with no accessible name), img-alt (a content picture with no alt,
-//              a role="img" with no label), field-label (a field without a label you can see: a placeholder or an
+//              a role="img" with no label), img-control (a control inside a role="img" picture: a screen reader never
+//              reaches it, axe's nested-interactive), field-label (a field without a label you can see: a placeholder or an
 //              aria-label alone is none), heading-order (a heading level skipped: FAIL in main, WARN in the header and
 //              footer), tabindex (a tabindex above 0), focus-ring (a stylesheet rule that removes the outline on focus and
 //              puts nothing in its place), menu-toggle (the phone menu button without aria-expanded, or one that never
@@ -3949,6 +3950,7 @@ const phase = 'width';
 const checks = [
   { id: 'a11y-name', sev: 'FAIL', what: 'a link, button, tab, switch or other control with no accessible name' },
   { id: 'img-alt', sev: 'FAIL', what: 'a content picture with no alt (a decorative one takes alt=""), or a role="img" with no label' },
+  { id: 'img-control', sev: 'FAIL', what: 'a button, link or field inside a role="img" picture (a kit pause button included), which a screen reader never reaches' },
   { id: 'field-label', sev: 'FAIL', what: 'a form field without a label you can see (a placeholder or an aria-label alone)' },
   { id: 'heading-order', sev: 'FAIL', what: 'a heading level skipped (h2 to h4): FAIL in main, WARN in the header or footer' },
   { id: 'tabindex', sev: 'FAIL', what: 'a tabindex above 0, which takes the element out of the reading order' },
@@ -3972,6 +3974,7 @@ const checks = [
 const fixes = {
   'a11y-name': 'give the control words: its text, or an aria-label in the page\'s language for an icon-only button',
   'img-alt': 'write alt saying what the photograph shows (alt="" for a decorative one); a drawn picture with role="img" takes an aria-label',
+  'img-control': 'put role="img" and its aria-label on the drawing inside the box, so the pause button or control is the drawing\'s sibling',
   'field-label': 'put a <label for> with the field\'s name above it (references/system.md, Forms); a placeholder is no label',
   'heading-order': 'step down one level at a time (h1, h2, h3): change the tag, not the look; a footer\'s column heads are h3',
   'tabindex': 'remove the positive tabindex: the order of the markup is the order of the Tab key',
@@ -3993,7 +3996,7 @@ const fixes = {
   'form-send': 'send the form to the client\'s address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report',
 };
 const summary = [
-  '  access     a11y-name, img-alt, field-label, heading-order (FAIL in main, WARN in header and footer), tabindex, focus-ring,',
+  '  access     a11y-name, img-alt, img-control, field-label, heading-order (FAIL in main, WARN in header and footer), tabindex, focus-ring,',
   '             menu-toggle (aria-expanded on the phone menu button, changed on a click), each FAIL; skip-link (WARN)',
   '  keyboard   focus-visible (a control reached with Tab that shows no change, under 3:1, or nothing you can see, FAIL; a',
   '             ring that fades in WARN), focus-hidden (under the fixed header or bar: wholly FAIL, partly WARN); first width',
@@ -4090,7 +4093,8 @@ function pageProbe() {
     if (nameOf(el)) continue;
     out.names.push({ sel: sel(el), what: el.tagName.toLowerCase() + (el.getAttribute('role') ? '[role=' + el.getAttribute('role') + ']' : '') + (el.getAttribute('href') ? ' to ' + el.getAttribute('href').slice(0, 40) : ''), doc: doc(el) });
   }
-  // img-alt
+  // img-alt, img-control
+  let held;
   for (const el of document.querySelectorAll('img, [role="img"]')) {
     const ph = el.closest('[aria-hidden="true"], [inert]'); if (ph) continue;
     const up = el.parentElement && el.parentElement.closest('[role="img"]'); if (up) continue;
@@ -4099,6 +4103,8 @@ function pageProbe() {
       const r = el.getBoundingClientRect(); if (r.width && r.width < 4 && r.height < 4) continue;
       if (!el.hasAttribute('alt')) out.alts.push({ sev: 'FAIL', sel: sel(el), src: /^data:/.test(el.getAttribute('src') || '') ? 'a data: picture' : (el.currentSrc || el.getAttribute('src') || '').split('/').pop().slice(0, 50), why: 'has no alt', doc: doc(el) });
       else if (/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(el.alt.trim()) || /^(image|photo|picture|img|bild|foto)\s*\d*$/i.test(el.alt.trim())) out.alts.push({ sev: 'WARN', sel: sel(el), src: (el.getAttribute('src') || '').split('/').pop().slice(0, 50), why: 'has alt "' + el.alt.trim().slice(0, 40) + '", a file name or a bare word, not what it shows', doc: doc(el) });
+    } else if ((held = [...el.querySelectorAll(CTL + ', input, select, textarea')].find((c) => c.checkVisibility({ visibilityProperty: true }) && !c.closest('[inert]')))) {
+      out.alts.push({ check: 'img-control', sev: 'FAIL', sel: sel(el), src: '', why: 'is a role="img" that holds a ' + held.tagName.toLowerCase() + (nameOf(held) ? ' "' + nameOf(held).slice(0, 40) + '"' : '') + ': a screen reader never reaches a control inside a picture', doc: doc(el) });
     } else if (!squash(el.getAttribute('aria-label')) && !squash(el.getAttribute('aria-labelledby') && nameOf(el)) && !el.querySelector(':scope > title') && el.getClientRects().length) {
       out.alts.push({ sev: 'FAIL', sel: sel(el), src: '', why: 'is a role="img" picture with no aria-label', doc: doc(el) });
     }
@@ -4382,7 +4388,8 @@ async function run(ctx) {
   const P = await ctx.safe('basics', () => tab.eval(call(pageProbe), 60000));
   if (P) {
     for (const x of P.names.slice(0, 6)) F.push(put({ check: 'a11y-name', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `a ${x.what} with no accessible name: a screen reader says only "link" or "button"${P.names.length > 6 ? ` (${P.names.length} like it)` : ''}` }, x.doc));
-    for (const x of P.alts.slice(0, 6)) F.push(put({ check: 'img-alt', sev: x.sev, id: 0, sel: x.sel, text: x.src, msg: `a picture${x.src ? ' (' + x.src + ')' : ''} ${x.why}` }, x.doc));
+    // each check keeps its own six, so alt warnings never crowd out an img-control FAIL
+    for (const k of ['img-alt', 'img-control']) for (const x of P.alts.filter((a) => (a.check || 'img-alt') === k).slice(0, 6)) F.push(put({ check: k, sev: x.sev, id: 0, sel: x.sel, text: x.src, msg: `a picture${x.src ? ' (' + x.src + ')' : ''} ${x.why}` }, x.doc));
     for (const x of P.labels.slice(0, 6)) F.push(put({ check: 'field-label', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `a ${x.what} without a label you can see: ${x.why}` }, x.doc));
     for (const x of P.heads.slice(0, 4)) F.push(put({ check: 'heading-order', sev: x.sev, id: 0, sel: x.sel, text: x.text, msg: `"${x.text}" is an h${x.to} after an h${x.from}: a level is skipped${x.sev === 'WARN' ? ' (in the header or footer)' : ''}` }, x.doc));
     for (const x of P.tabidx.slice(0, 4)) F.push(put({ check: 'tabindex', sev: 'FAIL', id: 0, sel: x.sel, text: '', msg: `tabindex="${x.n}" puts this first in the Tab order, ahead of the page's reading order` }, x.doc));
