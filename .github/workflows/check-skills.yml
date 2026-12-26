@@ -58,6 +58,7 @@ jobs:
           node tests/lineup.mjs --no-browser
           node tests/field/paired.mjs
           node tests/field/gestures.mjs
+          node tests/moment-blocks.mjs
           node tests/field/rotation.mjs --check
           node tests/field/sequence.mjs --check
           node tests/pack.mjs
