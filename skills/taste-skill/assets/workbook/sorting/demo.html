@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Show costs | Meridian Hall</title>
+  <link rel="stylesheet" href="./sorting.css">
+  <style>
+    [data-wb-sorting] {
+      --paper: #f6f7f5;
+      --ink: #191a1d;
+      --signal: #ff693c;
+      --quiet: #65686d;
+      --gap: clamp(24px, 3.7vw, 88px);
+      --edge: clamp(28px, 5svh, 84px);
+      display: grid;
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr);
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.3 Arial, Helvetica, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-rendering: optimizeLegibility;
+    }
+    [data-wb-sorting] * { box-sizing: border-box }
+    [data-wb-sorting] :is(h1,h2,p) { margin: 0 }
+    [data-wb-sorting] svg {
+      width: 21px;
+      height: 21px;
+      flex: none;
+      vertical-align: middle;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .show-sheet, .show-proof {
+      padding: var(--edge) var(--gap);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .show-top, .show-controls, .show-proof h2, .show-focus, .show-proof [data-copy] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .show-top h1 {
+      font-size: clamp(40px, 5.2vw, 104px);
+      letter-spacing: -.071em;
+      display: flex;
+      align-items: center;
+      gap: .25em;
+      line-height: 1;
+    }
+    .show-top svg {
+      width: .96em;
+      height: .86em;
+      stroke: none;
+      fill: var(--signal);
+    }
+    .show-top p {
+      text-align: right;
+      letter-spacing: -.024em;
+      font-size: clamp(15px, 1.36vw, 23px);
+      font-weight: 700;
+    }
+    .show-top time {
+      display: block;
+      font-size: .86em;
+      font-weight: 400;
+      margin-top: 2px;
+      color: var(--quiet);
+    }
+    .show-controls {
+      margin: clamp(30px, 5.5svh, 78px) 0 clamp(12px, 2svh, 28px);
+      font-size: clamp(14px, 1.15vw, 19px);
+    }
+    .show-filters {
+      display: flex;
+      background: #e7e9e7;
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .show-filters button {
+      border-radius: 9px;
+      padding: 0 clamp(14px, 1.6vw, 32px);
+      font-weight: 600;
+    }
+    .show-filters button:hover { background: #dadcdb }
+    .show-filters [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+    .show-filters span { font-size: .91em; margin-left: .35em; opacity: .8 }
+    .show-controls [data-restore] {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-inline: 5px;
+      font-weight: 600;
+    }
+    .show-controls [data-restore]:hover { text-decoration: underline }
+    .show-controls svg { width: 17px; height: 17px }
+    .show-sheet table { text-align: left; font-size: clamp(15px, 1.36vw, 23px) }
+    .show-sheet th, .show-sheet td { padding: 0 5px }
+    .show-sheet tr > :first-child { width: clamp(48px, 4.8vw, 90px); padding: 0; text-align: center }
+    .show-sheet tr > :nth-child(2) { width: 15% }
+    .show-sheet tr > :nth-child(4) { width: 17% }
+    .show-sheet tr > :last-child { width: 23%; padding-right: 1em; text-align: right }
+    .show-sheet thead {
+      font-size: .84em;
+      color: var(--quiet);
+      letter-spacing: -.01em;
+    }
+    .show-sheet thead th { font-weight: 500 }
+    .show-sheet [data-sort] { white-space: nowrap; text-align: inherit }
+    .show-sheet [aria-sort], .show-sheet [data-sort]:hover { color: var(--ink); font-weight: 700 }
+    .show-sheet [data-sort]::after { display: inline-block; font-size: 1.1em }
+    .show-sheet tbody tr {
+      height: clamp(59px, calc((100svh - 19svh - 5.2vw - 106px) / 8), 96px);
+      --row: var(--paper);
+    }
+    .show-sheet tbody tr > * { background: var(--row) }
+    .show-sheet tbody tr > :first-child { border-radius: 9px 0 0 9px }
+    .show-sheet tbody tr > :last-child { border-radius: 0 9px 9px 0; font-weight: 700; letter-spacing: -.025em }
+    .show-sheet tbody [data-selected] { --row: var(--signal); --quiet: #421e12 }
+    .show-sheet [data-pin] { color: #777b80 }
+    .show-sheet [data-pin]:is(:focus-visible,:hover,[aria-pressed="true"]) { color: var(--ink) }
+    .show-sheet [data-pin] svg { transform: rotate(32deg); width: 19px; height: 19px }
+    .show-sheet [data-pin][aria-pressed="true"] svg, .show-focus svg { fill: currentColor }
+    .show-sheet time { font-size: .92em }
+    .show-sheet tbody th { letter-spacing: -.02em }
+    .show-sheet small {
+      display: block;
+      margin-top: 2px;
+      color: var(--quiet);
+      font-size: .79em;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .show-sheet .show-narrow { display: none }
+    .show-status { font-size: .87em; white-space: nowrap }
+    .show-status svg { width: 1.08em; height: 1.08em; margin: -.12em .25em 0 0 }
+    .show-sheet tr[data-status="Due"]:not([data-selected]) .show-status svg { color: #c6390c }
+    .show-proof {
+      color: var(--paper);
+      background: var(--ink);
+      font-size: clamp(14px, 1.18vw, 20px);
+    }
+    .show-proof h2 { font-size: 1.4em; font-weight: 600; letter-spacing: -.034em }
+    .show-proof h2 svg { width: 1.14em; height: 1.14em; stroke-width: 1.55 }
+    .show-proof [data-total] {
+      display: block;
+      font-size: clamp(48px, 5.55vw, 115px);
+      font-weight: 600;
+      letter-spacing: -.068em;
+      line-height: 1.08;
+      margin: .23em 0 .11em;
+      color: var(--signal);
+    }
+    .show-proof p { color: #c5c6c8; display: flex; justify-content: space-between; gap: .75em; flex-wrap: wrap }
+    .show-proof [data-preview] {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      margin: clamp(16px, 2.45svh, 32px) 0;
+    }
+    .show-proof [data-preview] li { flex: 1; background: var(--ink); max-height: 6.7em }
+    .show-proof [data-preview] button {
+      height: 100%;
+      padding-block: 7px;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+    }
+    .show-proof [data-preview] button:focus-visible { outline-offset: 3px }
+    .show-proof [data-preview] span:first-child { font-size: .85em; color: #aaaeb4 }
+    .show-proof [data-preview] i { height: .51em; background: #d7d9d7 }
+    .show-proof [data-preview] li:is(:hover,[data-selected]) { color: var(--signal) }
+    .show-proof [data-preview] li:is(:hover,[data-selected]) i { background: currentColor }
+    .show-proof [data-preview] [data-selected] span:first-child { color: inherit; font-weight: bold }
+    .show-focus { margin: 5px 0 1.25em; font-size: 1.04em }
+    .show-focus svg { width: 1.2em; height: 1.2em; color: var(--signal); transform: rotate(32deg); margin-right: .4em }
+    .show-focus [data-position] { color: #c5c6c8; font-size: .91em }
+    .show-proof [data-copy] {
+      background: var(--paper);
+      color: var(--ink);
+      min-height: max(54px, 3.4em);
+      font-size: 1.08em;
+      padding: .8em 1.2em;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+    .show-proof [data-copy]:hover { background: var(--signal) }
+    .show-proof [data-message] { margin-left: auto; font-size: .86em; font-weight: 500 }
+    .show-proof [data-csv] {
+      min-height: 135px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px;
+      margin-top: 14px;
+      resize: vertical;
+    }
+    @media (max-width: 1040px) {
+      [data-wb-sorting] { --gap: 24px }
+      .show-sheet tr > :last-child { padding-right: .75em }
+    }
+    @media (max-width: 895px) {
+      [data-wb-sorting] { grid-template-columns: minmax(0, 1fr); --edge: 28px; --gap: clamp(12px,4.7vw,34px) }
+      .show-top h1 { font-size: clamp(36px, 7.6vw, 58px) }
+      .show-controls { margin: 24px 0 8px }
+      .show-sheet table { font-size: clamp(15px, 2.45vw, 18px) }
+      .show-sheet tbody tr { height: 62px }
+      .show-proof { font-size: 16px; padding-inline: max(22px,var(--gap)) }
+      .show-proof [data-total] { font-size: clamp(50px, 12vw, 82px) }
+      .show-proof [data-preview] li { min-height: 52px }
+    }
+    @media (max-width: 540px) {
+      .show-top { flex-wrap: wrap; gap: 10px }
+      .show-top h1 { font-size: 11.6vw }
+      .show-top p { width: 100%; text-align: left; font-size: 14px; display: flex; justify-content: space-between }
+      .show-top time { font-size: 1em; margin: 0 }
+      .show-controls { font-size: 13px; gap: 5px; margin: 19px 0 6px }
+      .show-controls [data-restore] { gap: 4px }
+      .show-filters button { padding: 0 clamp(9px, 3vw, 16px) }
+      .show-filters span { margin-left: 1px }
+      .show-sheet tr > :nth-child(4), .show-sheet .show-detail { display: none }
+      .show-sheet .show-narrow { display: block }
+      .show-sheet td, .show-sheet th { padding-inline: 2px }
+      .show-sheet tr > :first-child { width: 44px }
+      .show-sheet tr > :nth-child(2) { width: 17% }
+      .show-sheet tr > :last-child { width: 29%; padding-right: 7px }
+      .show-sheet tbody tr { height: 55px }
+      .show-sheet tbody time { font-size: .86em }
+      .show-sheet table { font-size: clamp(13px, 4vw, 16px) }
+      .show-sheet [data-pin] svg { width: 17px; height: 17px }
+      .show-sheet [data-sort]::after { margin-left: 2px }
+      .show-proof { font-size: clamp(14px, 4.1vw, 16px) }
+    }
+    @media (forced-colors: active) {
+      [data-wb-sorting] [data-selected], [data-wb-sorting] [aria-pressed="true"] { outline: 2px solid Highlight }
+      .show-proof [data-preview] i { background: CanvasText }
+    }
+  </style>
+</head>
+<body style="margin:0">
+<main data-wb-sorting>
+  <section class="show-sheet" aria-label="Meridian Hall accounts">
+    <header class="show-top">
+      <h1>
+        <svg aria-hidden="true" viewBox="0 0 64 58">
+          <path d="M0 22h7v14H0zm11-11h7v36h-7zM22 0h8v58h-8zm12 16h7v26h-7zM45 6h8v46h-8zm12 13h7v20h-7z"/>
+        </svg>
+        Show costs
+      </h1>
+      <p>Meridian Hall<time datetime="2025-08-16">Sat 16 Aug 2025</time></p>
+    </header>
+    <div class="show-controls">
+      <div class="show-filters" role="group" aria-label="Payment status">
+        <button type="button" data-filter="" aria-pressed="true">All <span>8</span></button>
+        <button type="button" data-filter="Paid" aria-pressed="false">Paid <span>5</span></button>
+        <button type="button" data-filter="Due" aria-pressed="false">Due <span>3</span></button>
+      </div>
+      <button type="button" data-restore>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2.5 3.5v5h5m-4.8-.2a7.5 7.5 0 1 1 1.1 6"/></svg>
+        Reset
+      </button>
+    </div>
+    <table aria-label="Itemised show costs">
+      <thead>
+        <tr>
+          <th scope="col">Pin</th>
+          <th scope="col" aria-sort="ascending"><button type="button" data-sort="time">Time</button></th>
+          <th scope="col"><button type="button" data-sort="item">Cost item</button></th>
+          <th scope="col">Status</th>
+          <th scope="col"><button type="button" data-sort="cost">Amount</button></th>
+        </tr>
+      </thead>
+      <tbody data-records>
+          <tr data-cents="231000" data-status="Paid">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Hall hire"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="07:00">07:00</time></td>
+            <th scope="row"><span data-item>Hall hire</span><small class="show-detail">14 hours × £165</small><small class="show-narrow">Paid</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.6 10 2.2 2.3 4.7-4.9"/></svg> Paid</td>
+            <td>£2,310.00</td>
+          </tr>
+          <tr data-cents="58000" data-status="Paid">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Stagehands"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="08:30">08:30</time></td>
+            <th scope="row"><span data-item>Stagehands</span><small class="show-detail">4 shifts × £145</small><small class="show-narrow">Paid</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.6 10 2.2 2.3 4.7-4.9"/></svg> Paid</td>
+            <td>£580.00</td>
+          </tr>
+          <tr data-cents="126000" data-status="Due">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Lighting rig"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="10:00">10:00</time></td>
+            <th scope="row"><span data-item>Lighting rig</span><small class="show-detail">Fixtures, truss and desk</small><small class="show-narrow">Due</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5.5V10l2.8 1.6"/></svg> Due</td>
+            <td>£1,260.00</td>
+          </tr>
+          <tr data-cents="70500" data-status="Paid">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Sound crew"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="11:00">11:00</time></td>
+            <th scope="row"><span data-item>Sound crew</span><small class="show-detail">3 shifts × £235</small><small class="show-narrow">Paid</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.6 10 2.2 2.3 4.7-4.9"/></svg> Paid</td>
+            <td>£705.00</td>
+          </tr>
+          <tr data-cents="57750" data-status="Due">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Catering"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="14:00">14:00</time></td>
+            <th scope="row"><span data-item>Catering</span><small class="show-detail">42 meals × £13.75</small><small class="show-narrow">Due</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5.5V10l2.8 1.6"/></svg> Due</td>
+            <td>£577.50</td>
+          </tr>
+          <tr data-cents="96000" data-status="Due">
+            <td><button type="button" data-pin aria-pressed="true" aria-label="Pin Security"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="17:00">17:00</time></td>
+            <th scope="row"><span data-item>Security</span><small class="show-detail">8 shifts × £120</small><small class="show-narrow">Due</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 5.5V10l2.8 1.6"/></svg> Due</td>
+            <td>£960.00</td>
+          </tr>
+          <tr data-cents="22000" data-status="Paid">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Box office"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="18:30">18:30</time></td>
+            <th scope="row"><span data-item>Box office</span><small class="show-detail">2 shifts × £110</small><small class="show-narrow">Paid</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.6 10 2.2 2.3 4.7-4.9"/></svg> Paid</td>
+            <td>£220.00</td>
+          </tr>
+          <tr data-cents="25200" data-status="Paid">
+            <td><button type="button" data-pin aria-pressed="false" aria-label="Pin Cleaning"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg></button></td>
+            <td><time datetime="23:30">23:30</time></td>
+            <th scope="row"><span data-item>Cleaning</span><small class="show-detail">6 hours × £42</small><small class="show-narrow">Paid</small></th>
+            <td class="show-status"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.6 10 2.2 2.3 4.7-4.9"/></svg> Paid</td>
+            <td>£252.00</td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+  <aside class="show-proof" aria-label="Export preview">
+    <h2>Export preview
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v5h5M8.5 11h7m-7 3.5h7m-7 3.5h4"/></svg>
+    </h2>
+    <div aria-live="polite" aria-atomic="true">
+      <strong data-total></strong>
+      <p><span data-count></span><span><span data-subtotal="Due"></span> due</span></p>
+    </div>
+    <ol data-preview aria-label="CSV row order"></ol>
+    <div class="show-focus" aria-live="polite" aria-atomic="true">
+      <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v2l-1.6 1.5v4.1l3.6 3.1V16H5v-2.3l3.6-3.1V6.5L7 5zM12 16v5"/></svg><span data-pinned></span></strong>
+      <span data-position></span>
+    </div>
+    <button type="button" data-copy>
+      Copy CSV
+      <span data-message role="status"></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h1"/></svg>
+    </button>
+    <textarea data-csv hidden readonly aria-label="CSV text"></textarea>
+  </aside>
+</main>
+<script type="module">
+  import { mount } from './sorting.mjs';
+  mount(document.querySelector('[data-wb-sorting]'));
+</script>
+</body>
+</html>

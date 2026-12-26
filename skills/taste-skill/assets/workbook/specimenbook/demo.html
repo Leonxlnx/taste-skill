@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type studies · Six volumes</title>
+<link rel="stylesheet" href="./specimenbook.css">
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #d3d5d6;
+  color: #141412;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main[data-wb-specimenbook] {
+  --wb-height: clamp(245px, min(max(49vw, min(122vw, 470px)), 100svh - 155px), 920px);
+  width: min(96vw, 1840px);
+  padding-block: 34px 20px;
+}
+[data-stage] {
+  filter: drop-shadow(0 1px 1px #05080c36) drop-shadow(0 1.6cqw 1.6cqw #20242b24);
+  isolation: isolate;
+}
+main[data-wb-specimenbook] [data-shelf] > button {
+  height: var(--h);
+  background: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  transition: transform 230ms cubic-bezier(.2,.8,.2,1);
+}
+main [data-shelf] > [aria-current] { transform: translateY(-2cqh) }
+[data-shelf] button::after, [data-spread] > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 1px 0 #fff5, inset -2px 0 1px #0003,
+    inset -7px 0 8px -5px #0004, inset 7px 0 8px -5px #0002;
+}
+[data-shelf] button[data-face]::after {
+  box-shadow: inset 1px 1px #fff3, inset -1px -1px #0003,
+    inset 9px 0 6px -9px #0008, inset 20px 0 2px -19px #0003;
+}
+main [data-shelf] > button:focus-visible { outline: 4px solid var(--ink) }
+[data-spread] > div:first-child::after {
+  box-shadow: inset -26px 0 26px -25px #0f0d0a6b, inset -1px 0 #0002;
+}
+[data-spread] > div:nth-child(2)::after {
+  box-shadow: inset 28px 0 28px -26px #0f0d0a54;
+}
+[data-stage] svg { width: 100%; height: 100%; display: block }
+nav {
+  position: relative;
+  z-index: 2;
+  margin: clamp(22px, 5svh, 52px) auto 0;
+  width: min(100% - 24px, 1.88 * var(--wb-height));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  font-size: clamp(16px, 1.3vw, 21px);
+}
+h1 {
+  margin: 0 auto 0 0;
+  font-size: clamp(26px, 2.8vw, 54px);
+  font-weight: 500;
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+h1 sup { font-size: .4em; letter-spacing: -.025em; vertical-align: top; margin-left: .4em }
+main nav button {
+  display: inline-flex;
+  gap: .45em;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: inherit;
+  letter-spacing: -.03em;
+}
+main nav button[data-open] { margin-right: .9em; border-radius: 0 }
+[data-open] [data-name] { font-family: Georgia, serif; font-style: italic; font-size: 1.16em }
+main nav button[data-back], main nav button[data-fit] { border-radius: 0 }
+main nav button:enabled:hover:not([aria-disabled=true]) { background-color: #0001 }
+main nav button[data-open]:hover, main nav button[data-back]:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65 }
+nav button:is([data-prev],[data-earlier],[data-back]) svg { transform: rotate(180deg) }
+nav [data-open] svg { transform: rotate(-45deg) }
+nav [data-count] { margin-right: .5em; white-space: nowrap; font-variant-numeric: tabular-nums }
+nav[data-tools] { width: min(100% - 24px, 1.42857 * var(--wb-height)) }
+nav[data-tools] [data-name] {
+  margin: 0 auto;
+  font-size: clamp(24px, 2.1vw, 44px);
+  letter-spacing: -.04em;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+main nav [data-back] { padding-right: .6em }
+main nav [data-fit][aria-pressed=true] { box-shadow: inset 0 -2px currentColor }
+@media (max-width: 710px) {
+  main[data-wb-specimenbook] { width: 100vw }
+  nav { width: calc(100% - 36px); flex-wrap: wrap; gap: 4px }
+  nav[data-tools] { width: calc(100% - 36px) }
+  h1, nav[data-tools] [data-name] { flex-basis: 100%; order: -1; margin-bottom: 5px; font-size: 29px }
+  main nav button[data-open], main nav button[data-back] { margin-right: auto }
+  main nav button[data-fit] { margin-right: 8px }
+  nav [data-count] { margin-right: 0; font-size: 14px }
+  [data-shelf] { padding-inline: 5vw }
+}
+@media (max-height: 490px) {
+  main[data-wb-specimenbook] { --wb-height: max(215px, 100svh - 94px); padding-block: 7px }
+  nav { margin-top: 11px }
+  h1, nav[data-tools] [data-name] { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  main [data-shelf] > button { transition: none }
+}
+</style>
+</head>
+<body>
+<main data-wb-specimenbook aria-label="Type studies">
+  <div data-stage>
+    <div data-shelf role="group" aria-label="Volumes"></div>
+    <div data-reader hidden></div>
+  </div>
+  <nav data-index aria-label="Browse volumes">
+    <h1>Type studies<sup>(6)</sup></h1>
+    <button data-open>Open <span data-name></span></button>
+    <button data-earlier aria-label="Previous volume"></button>
+    <button data-later aria-label="Next volume"></button>
+  </nav>
+  <nav data-tools aria-label="Read volume" hidden>
+    <button data-back>Shelf</button>
+    <span data-name></span>
+    <button data-fit aria-pressed="false" aria-label="Fit both pages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22V19H2ZM12 5V19"/></svg>
+    </button>
+    <output data-count aria-live="polite"></output>
+    <button data-prev aria-label="Previous spread"></button>
+    <button data-next aria-label="Next spread"></button>
+  </nav>
+</main>
+<script type="module">
+import { mount } from './specimenbook.mjs';
+
+const root = document.querySelector('main')
+const shelf = root.querySelector('[data-shelf]')
+const desk = root.querySelector('[data-reader]')
+const paper = '#f6f5ed', black = '#151516', red = '#ff4524', blue = '#203bdf', yellow = '#e5f348'
+const serif = 'Georgia, Times New Roman, serif'
+const sans = 'Arial, Helvetica, sans-serif'
+const ns = 'http://www.w3.org/2000/svg'
+function add(parent, tag, attrs = {}) {
+  const node = tag === 'svg' || parent.namespaceURI === ns ?
+    document.createElementNS(ns, tag) : document.createElement(tag)
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v)
+  parent.append(node)
+  return node
+}
+for (const b of root.querySelectorAll('nav button:not([data-fit])')) {
+  const arrow = add(b, 'svg', {viewBox:'0 0 24 24','aria-hidden':true})
+  add(arrow,'path',{d:'M2 12H21M13 4L21 12L13 20'})
+  if (b.hasAttribute('data-back')) b.prepend(arrow)
+}
+
+const rect = (p,x,y,width,height,fill) => add(p, 'rect', {x,y,width,height,fill})
+const path = (p,d,fill) => add(p, 'path', {d,fill,'fill-rule':'evenodd'})
+const group = (p,transform) => add(p,'g',{transform})
+function label(p, value, x, y, size, fill, style = '', width) {
+  const text = add(p, 'text', {
+    x, y, fill, 'font-size':size,
+    'font-family':style.includes('s') ? serif : sans,
+    'font-weight':style.includes('b') ? 700 : 400,
+    'font-style':style.includes('i') ? 'italic' : 'normal',
+    'letter-spacing':style.includes('t') ? '-.065em' : '-.025em',
+    'text-anchor':style.includes('r') ? 'end' : 'start'
+  })
+  if (width) {
+    text.setAttribute('textLength', width)
+    text.setAttribute('lengthAdjust','spacingAndGlyphs')
+  }
+  text.textContent = value
+}
+function art(parent, viewBox, desc) {
+  const surface = add(parent,'svg',{viewBox, role:'img','aria-label':desc})
+  add(surface,'title').textContent = desc
+  return surface
+}
+
+const studies = [
+  {
+    title:'Stack', sub:'Built from bars', bg:paper, ink:blue, h:92,
+    heading:['A five-part','letter.'],
+    note:['Three beams set the width. Two','shorter pieces change sides at','the waist. The eye supplies the','bends that turn bars into an S.'],
+    print:'Four columns of blue S forms set in tight pairs.',
+    proof:['Stacking','sheets','of steel'], detail:'A square end keeps the rhythm of the row.'
+  },
+  {
+    title:'Counterform', sub:'Inside the bowl', bg:red, ink:black, h:96,
+    heading:['Inside','the a'],
+    note:['Follow the white shape inside','the lower bowl. Its pointed top','tucks beneath the arch. Its heel','rests just above the baseline.'],
+    print:'An enlarged lowercase a with an ivory opening, split across the fold.',
+    proof:['A palace','made','of air'], detail:'The enclosed space changes with the weight.'
+  },
+  {
+    title:'Cursiva', sub:'An italic hand', bg:black, ink:paper, h:90,
+    heading:['Past the','baseline'],
+    note:['An italic f leans into the next','letter. The long tail curls back','beneath the word, returning the','stroke to its starting angle.'],
+    print:'A cascade of interlaced italic f shapes, each drawn with a curled descender.',
+    proof:['A flicker','of flame','at four'], detail:'The cross stroke reaches into the next letter.'
+  },
+  {
+    title:'Bitmap', sub:'Seven rows', bg:yellow, ink:black, h:97,
+    heading:['One cell','at a time'],
+    note:['A five by seven grid has room','for a bowl and a tail. Take one','cell from the lower left and the','g opens up to the light.'],
+    print:'Three overlapping pixel letters g printed in black and chartreuse.',
+    proof:['Going','going','gone'], detail:'The smallest step measures one whole pixel.'
+  },
+  {
+    title:'Duplex', sub:'Line and weight', bg:blue, ink:paper, h:94,
+    heading:['Double','exposure'],
+    note:['Two D forms share an outer','curve. As one moves sideways,','the gaps fill in. At the join, a','line becomes a solid stem.'],
+    print:'Two sets of open D contours intersect across an ultramarine spread.',
+    proof:['Deep','down','double'], detail:'A second impression makes a wider stroke.'
+  },
+  {
+    title:'Octave', sub:'A cut corner', bg:paper, ink:red, h:93,
+    heading:['Eight','straight cuts'],
+    note:['The curve of an O can be built','from eight straight segments.','Lengthen the diagonal cuts and','the corners begin to disappear.'],
+    print:'Alternating bands of concentric, eight-sided O shapes.',
+    proof:['From','one to','octave'], detail:'The inner and outer corners line up in pairs.'
+  }
+]
+
+const glyphA = 'M22 123C22 45 100 0 202 0C322 0 380 42 380 151V354C380 383 390 392 410 382L416 403C398 422 364 436 324 436C280 436 253 417 241 384C209 419 172 442 118 442C44 442 0 402 0 333C0 250 64 222 239 174V99C239 45 215 27 168 27C126 27 90 43 85 64C137 61 163 90 163 127C163 164 132 193 92 193C48 193 22 161 22 123Z'
+const eye = 'M239 201C163 228 141 259 141 318C141 366 153 390 184 390C202 390 225 378 239 356Z'
+const italicF = 'M100 149L167 149C192 46 246 0 332 0C391 0 423 29 411 68C401 98 369 105 350 91C333 78 339 51 358 38C353 15 311 9 287 38C265 65 255 110 247 149H342L337 166H243L192 387C175 457 134 504 65 504C19 504 -7 475 2 445C10 420 41 415 55 430C69 446 63 465 46 475C56 501 88 491 101 460C112 434 116 400 126 353L163 166H95Z'
+const pixels = {
+  B:[30,17,17,30,17,17,30], I:[31,4,4,4,4,4,31], T:[31,4,4,4,4,4,4],
+  M:[17,27,21,21,17,17,17], A:[14,17,17,31,17,17,17], P:[30,17,17,30,16,16,16],
+  g:[15,27,27,15,3,19,14]
+}
+function pixel(p, ch, x, y, step, ink) {
+  pixels[ch].forEach((bits, j) => {
+    for (let k=0;k<5;k++) if (bits & (16>>k)) rect(p,x+k*step,y+j*step,step+.1,step+.1,ink)
+  })
+}
+function letter(p, i, x, y, scale, ink, bg, accent = bg) {
+  const g = group(p,'translate('+x+' '+y+') scale('+scale+')')
+  if (i===0) {
+    for (let j=0;j<3;j++) rect(g,0,180*j,410,84,ink)
+    rect(g,0,83,135,98,ink)
+    rect(g,275,263,135,98,ink)
+  } else if (i===1) {
+    path(g,glyphA,ink)
+    path(g,eye,accent)
+  } else if (i===2) {
+    path(g,italicF,ink)
+  } else if (i===3) {
+    pixel(g,'g',34,0,65,ink)
+  } else if (i===4) {
+    for (let j=0; j<12;j++) {
+      const t = 17*j
+      path(g,'M'+t+' '+t+'H192A'+(222-t)+' '+(222-t)+' 0 0 1 192 '+(444-t)+'H'+t+'Z',j%2 ? bg : ink)
+    }
+  } else {
+    for (let j=0;j<7;j++) {
+      const t = j*22, a = 117+t*.42
+      path(g,'M'+a+' '+t+'H'+(410-a)+'L'+(410-t)+' '+a+'V'+(444-a)+'L'+(410-a)+' '+(444-t)+'H'+a+'L'+t+' '+(444-a)+'V'+a+'Z',j%2 ? bg : ink)
+    }
+  }
+}
+
+function jacket(button, i, v) {
+  const wrap = add(button, 'span', {'data-cover':''})
+  const p = art(wrap,'0 0 500 700',v.title+', '+v.sub)
+  const {title, sub, ink, bg} = v
+  rect(p,0,0,500,700,bg)
+  if (i===0) {
+    label(p,'STACK',25,115,137,ink,'bt',445)
+    letter(p,0,25,142,1.08,ink,bg)
+  } else if (i===1) {
+    label(p,title,25,82,84,ink,'st',451)
+    letter(p,1,28,125,1.065,ink,bg,paper)
+  } else if (i===2) {
+    label(p,title,26,118,160,ink,'sit',426)
+    letter(p,2,42,146,.96,ink,bg)
+  } else if (i===3) {
+    for (const [k,ch] of [...'BITMAP'].entries()) pixel(p,ch,23+k*78,30,13,ink)
+    letter(p,3,30,148,1.05,ink,bg)
+  } else if (i===4) {
+    const d = group(p,'translate(25 99)')
+    letter(d,4,0,0,1.11,ink,bg)
+    label(p,'DUPLEX',21,676,114,ink,'bt',453)
+  } else {
+    label(p,'Octave',24,139,161,ink,'bt',452)
+    letter(p,5,39,168,1.02,ink,bg)
+  }
+  const capY = i===4 ? 52 : 667
+  label(p,sub,29,capY,27,ink,i===1 || i===2 ? 'si':'')
+  label(p,'0'+(i+1),469,capY,27,ink,'r')
+}
+
+function spine(button,i,v) {
+  const p = art(button,'0 0 100 700',v.title)
+  const {title, ink, bg} = v
+  rect(p,0,0,100,700,bg)
+  const horizontal = group(p,'translate(100 0) rotate(90)')
+  if (i===0) {
+    ;[...'STACK'].forEach((ch,j) => label(p,ch,9,119+j*101,116,ink,'bt',81))
+  } else if (i===2) {
+    label(horizontal,title,19,80,106,ink,'sit',389)
+    letter(p,2,14,491,.18,ink,bg)
+  } else if (i===3) {
+    ;[...'BITMAP'].forEach((ch,k)=>pixel(horizontal,ch,25+k*72,8,12,ink))
+    pixel(p,'g',25,508,10,ink)
+  } else {
+    label(horizontal,title,14,82,98,ink,'bt',356)
+    for (let j=0; j<3; j++) letter(p,5,12,382+j*70,.18,ink,bg)
+  }
+  label(p,'0'+(i+1),21,671,45,ink,'t',57)
+}
+
+function first(p, i, v) {
+  const {bg, ink, heading, note} = v
+  rect(p,0,0,500,700,bg)
+  rect(p,500,0,500,700,paper)
+  letter(p,i,52,i===2?95:125,.95,ink,bg,i===1?paper:bg)
+  const style = i===2?'sit':i===1?'st':'bt'
+  heading.forEach((s,j) => {
+    const size = s.length>9?79:98
+    label(p,s,535,151+j*92,size,black,style,s.length>8?421:undefined)
+  })
+  note.forEach((line,j)=>label(p,line,539,409+j*36,28,black))
+}
+function centerfold(p,i,v) {
+  const {bg,ink} = v
+  if (i===0) {
+    rect(p,0,0,1000,700,bg)
+    for (let j=0;j<4;j++) for (let k=0;k<2;k++)
+      letter(p,0,38+j*235,48+k*283,.54,ink,bg)
+  } else if (i===1) {
+    rect(p,0,0,1000,700,red)
+    letter(p,1,69,-182,2.1,black,red,paper)
+  } else if (i===2) {
+    rect(p,0,0,1000,700,bg)
+    for (let j=0;j<4;j++) letter(p,2,-187+j*257,-60,1.44,ink,bg)
+  } else if (i===3) {
+    rect(p,0,0,1000,700,bg)
+    for (let j=0;j<3;j++) {
+      const field = j===1?black:bg
+      rect(p,333*j,0,334,700,field)
+      letter(p,3,333*j-21,j===1?193:44,.91,j===1?bg:ink,field)
+    }
+  } else if (i===4) {
+    rect(p,0,0,1000,700,bg)
+    letter(p,4,0,-13,1.63,ink,bg)
+    const reflected = group(p,'translate(1000 0) scale(-1 1)')
+    letter(reflected,4,0,-13,1.63,ink,bg)
+  } else {
+    rect(p,0,0,1000,700,ink)
+    for (let j=0;j<4;j++) for (let k=0;k<3;k++)
+      letter(p,5,-12+258*j,-72+280*k,.64,(j+k)%2?black:bg,ink)
+  }
+}
+function last(p,i,v) {
+  const {ink,bg,proof,detail} = v
+  rect(p,0,0,500,700,paper)
+  rect(p,500,0,500,700,i===0 || i===5?ink:bg)
+  const fg = i===0 || i===5?bg:ink
+  const style = i===1?'st':i===2?'sit':'bt'
+  proof.forEach((word,j) => {
+    const size = word.length<=4?170:138
+    label(p,word,27,186+j*154,size,black,style,word.length>4?434:undefined)
+  })
+  const split = detail.indexOf(' ',Math.floor(detail.length*.44))
+  ;[detail.slice(0,split),detail.slice(split+1)].forEach((line,j) =>
+    label(p,line,535,502+j*36,29,fg))
+  const field = i===0 || i===5?ink:bg
+  for (let k=0;k<3;k++) {
+    const g = group(p,'translate('+(538+k*144)+' 164) scale(.285)')
+    if (i===1) {
+      path(g,glyphA,fg)
+      const t = 1.14-k*.2
+      path(group(g,'translate(190 290) scale('+t+') translate(-190 -290)'),eye,paper)
+    } else {
+      letter(g,i,0,0,1,fg,field)
+      if (i===3 && k===0) rect(g,34,4*65,65,65,fg)
+      if (i===4 && k) {
+        const d = group(g,'translate('+(k*6)+' 0)')
+        for (let j=0;j<6;j++) {
+          const t = 34*j
+          const line = path(d,'M'+t+' '+t+'H192A'+(222-t)+' '+(222-t)+' 0 0 1 192 '+(444-t)+'H'+t+'Z','none')
+          line.setAttribute('stroke',fg)
+          line.setAttribute('stroke-width',3+k*3)
+        }
+      }
+    }
+  }
+}
+function leaves(book, i, v, j) {
+  const spread = add(book,'div',{'data-spread':'', hidden:''})
+  const desc = [
+    [v.title+', '+v.sub, v.heading.join(' ')+' '+v.note.join(' ')],
+    [v.print, 'Right half of the same print.'],
+    [v.proof.join(' '),v.detail]
+  ]
+  for (let side=0;side<2;side++) {
+    const page = add(spread,'div')
+    const p = art(page,(side*500)+' 0 500 700',desc[j][side])
+    ;[first,centerfold,last][j](p,i,v)
+    if (j===1) continue
+    const n = 2*j+side+1
+    const color = j===0 ? (side?black:v.ink) : (side?(i===0 || i===5?v.bg:v.ink):black)
+    label(p,'0'+n,side?968:32,661,23,color,side?'r':'')
+    label(p,v.title,side?539:464,661,23,color,side?'si':'sir')
+  }
+}
+
+studies.forEach((v,i) => {
+  const button = add(shelf,'button',{'aria-label':v.title})
+  button.style.setProperty('--ink',v.ink)
+  button.style.setProperty('--paper',v.bg)
+  button.style.setProperty('--h',v.h+'%')
+  if (i===1 || i===4) button.setAttribute('data-face','')
+  else spine(button,i,v)
+  jacket(button,i,v)
+  const book = add(desk,'article',{'data-book':'','aria-label':v.title, hidden:''})
+  for (let j=0;j<3;j++) leaves(book,i,v,j)
+})
+mount(root,{initial:1})
+</script>
+</body>
+</html>

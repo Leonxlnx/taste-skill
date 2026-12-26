@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room tone · Leonie Park</title>
+  <link rel="stylesheet" href="./passage.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      --passage-ink: #141414;
+      --passage-paper: #f7f7f7;
+      height: 100vh;
+      height: 100dvh;
+      color: var(--passage-ink);
+      background: var(--passage-paper);
+      font-family: "Times New Roman", Times, serif;
+      text-rendering: optimizeLegibility;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      padding: 5vh 5.85cqw;
+    }
+    article > div { margin-block: auto; }
+    h1 {
+      font-size: 13.4cqw;
+      line-height: .9;
+      font-weight: normal;
+      letter-spacing: -.078em;
+      word-spacing: -.04em;
+      margin: 0 0 0 -.035em;
+    }
+    h1 i { letter-spacing: -.069em; }
+    address {
+      font: normal clamp(14px, 1.25cqw, 21px)/1.4 Arial, sans-serif;
+      letter-spacing: -.02em;
+      margin: 1.65cqw 0 3.7cqw;
+    }
+    article p {
+      font-size: clamp(20px, 2.14cqw, 42px);
+      line-height: 1.32;
+      letter-spacing: -.018em;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    p + p { margin-top: .8em; }
+    [data-wb-passage] [data-save] {
+      vertical-align: baseline;
+      font: 500 clamp(14px, 1.15cqw, 19px)/1 Arial, sans-serif;
+    }
+    [data-save] [data-number] { font: 1.36em/1 "Times New Roman", Times, serif; letter-spacing: -.07em; }
+    [data-save] svg { width: .96em; height: 1.18em; }
+    [data-save][aria-pressed="true"] svg { fill: currentColor; }
+    [data-action] { min-width: 2.85em; text-align: left; }
+    [data-save]:hover [data-action], [data-list] button:hover {
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+    aside {
+      color: var(--passage-paper);
+      background: var(--passage-ink);
+      padding-inline: 3.8cqw;
+      color-scheme: dark;
+    }
+    h2 {
+      margin: 0;
+      padding: 7.5vh 0;
+      font: normal clamp(18px, 1.72cqw, 32px)/1.12 Arial, sans-serif;
+      letter-spacing: -.035em;
+    }
+    sup { font: italic 1em/0 "Times New Roman", Times, serif; }
+    [data-stack] {
+      margin-block: auto;
+      scrollbar-width: thin;
+      margin-inline: -.65em;
+      padding: .5em .65em 9vh;
+    }
+    [data-list] li:not([hidden]) ~ li { margin-top: 4.6vh; }
+    [data-list] [data-number] {
+      display: block;
+      font-size: 5.85cqw;
+      line-height: 1;
+      letter-spacing: -.07em;
+      margin: 0 0 .24em -.025em;
+    }
+    [data-list] blockquote, [data-empty] {
+      font-size: clamp(22px, 2.12cqw, 40px);
+      line-height: 1.14;
+      letter-spacing: -.022em;
+      text-wrap: pretty;
+    }
+    [data-list] div {
+      display: flex;
+      gap: 1.6em;
+      margin-top: .75em;
+      font: 500 clamp(14px, 1.15cqw, 19px)/1 Arial, sans-serif;
+      letter-spacing: -.015em;
+    }
+    [data-list] svg { width: .9em; margin-right: .4em; vertical-align: -.04em; }
+    [data-toggle] svg { width: 1.2em; }
+    [data-toggle][aria-expanded="true"] svg { transform: rotate(180deg); }
+    @container wb-passage (max-width: 51rem) {
+      article { padding: clamp(24px, 5svh, 52px) 6.2cqw; }
+      h1 { font-size: 22cqw; }
+      address { margin: 3.5cqw 0 7cqw; }
+      article p { font-size: clamp(18px, 5.6cqw, 28px); }
+      aside { padding: 0 6.2cqw env(safe-area-inset-bottom); }
+      h2 { padding: 21px 0; }
+      [data-stack] { margin-block: 0; padding-bottom: 3vh; }
+      [data-list] [data-number] { font-size: clamp(36px, 10.5cqw, 60px); }
+      [data-list] li:not([hidden]) ~ li { margin-top: 2.5vh; }
+    }
+  </style>
+</head>
+<body>
+  <main data-wb-passage>
+    <div data-reader>
+      <article aria-labelledby="title">
+        <div>
+          <h1 id="title">Room <i>tone</i></h1>
+          <address>By Leonie Park, sound editor</address>
+          <p>At the end of a take I ask the actors to stay where they are. I keep the tape running for one more minute.</p>
+          <p data-citation>
+            The fridge clicks off. A bus changes gear two streets away.
+            <mark>This is how a kitchen sounds when two people have nothing left to say.</mark>&nbsp;<button type="button" data-save aria-label="Save passage 1" aria-pressed="false">
+              <span data-number>[1]</span>
+              <svg viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 1.5h12v17l-6-4-6 4Z"/></svg>
+              <span data-action>Save</span>
+            </button>
+          </p>
+          <p data-citation>
+            Later, I lay that minute under the cuts.
+            <mark>I can lift a word out of a sentence. Take the air with it and you hear the scissors.</mark>&nbsp;<button type="button" data-save aria-label="Save passage 2" aria-pressed="true">
+              <span data-number>[2]</span>
+              <svg viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 1.5h12v17l-6-4-6 4Z"/></svg>
+              <span data-action>Saved</span>
+            </button>
+          </p>
+        </div>
+      </article>
+      <aside aria-labelledby="list-title">
+        <h2 id="list-title">Reading list <sup data-count aria-live="polite">1</sup>
+          <button type="button" data-toggle aria-label="Reading list" aria-expanded="false" aria-controls="excerpts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 16 9-9 9 9"/></svg>
+          </button>
+        </h2>
+        <div data-stack id="excerpts">
+          <ol data-list aria-label="Saved excerpts"></ol>
+          <p data-empty hidden>No saved passages.</p>
+        </div>
+      </aside>
+    </div>
+    <template data-note>
+      <li>
+        <span data-number></span>
+        <blockquote></blockquote>
+        <div>
+          <button type="button" data-return><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M14 2 2 14M2 3v11h11"/></svg>Back to text</button>
+          <button type="button" data-remove>Remove</button>
+        </div>
+      </li>
+    </template>
+  </main>
+  <script type="module">
+    import { mount } from './passage.mjs';
+    mount(document.querySelector('[data-wb-passage]'))
+  </script>
+</body>
+</html>

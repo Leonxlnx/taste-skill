@@ -1,0 +1,88 @@
+[data-wb-lens] :is([data-lens-stage], [data-lens-map]) {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: var(--wb-lens-ratio, 1);
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-wb-lens] :is([data-lens-stage], .wb-lens-copy) {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-wb-lens] [data-lens-stage] { cursor: zoom-in; }
+[data-wb-lens][data-lens-open] [data-lens-stage] {
+  cursor: grab;
+  touch-action: none;
+}
+[data-wb-lens][data-lens-open] [data-lens-stage]:active { cursor: grabbing; }
+
+[data-wb-lens] [data-lens-map] {
+  z-index: 1;
+  overflow: visible;
+  touch-action: none;
+  cursor: crosshair;
+}
+[data-wb-lens] :is([data-lens-map], [data-lens-tools]),
+[data-wb-lens][data-lens-open] [data-lens-notes] { visibility: hidden; }
+
+[data-wb-lens][data-lens-open] :is([data-lens-map], [data-lens-tools]) {
+  visibility: visible;
+}
+
+[data-wb-lens] .wb-lens-copy,
+[data-wb-lens] :is([data-lens-stage], .wb-lens-copy) > :first-child {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform-box: border-box;
+}
+
+[data-wb-lens] .wb-lens-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--wb-lens-edge, Canvas),
+    0 0 0 110vmax var(--wb-lens-shade, color-mix(in srgb, CanvasText 48%, transparent));
+}
+
+[data-wb-lens] :is([data-lens-toggle], [data-lens-tools] button) {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-wb-lens] button[aria-disabled=true] {
+  opacity: .46;
+  cursor: default;
+}
+
+[data-wb-lens] button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--wb-lens-edge, Canvas);
+}
+
+@media (forced-colors: active) {
+  [data-wb-lens] .wb-lens-frame {
+    outline-color: Highlight;
+    border: 3px solid Canvas;
+    box-sizing: border-box;
+  }
+}

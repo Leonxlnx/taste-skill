@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Web · Local build simulation</title>
+  <link rel="stylesheet" href="./runbook.css">
+  <style>
+    :root {
+      --paper: #e7edff;
+      --ink: #0c1937;
+      --rb-accent: #1d46ef;
+      --rb-fault: #e43917;
+      --rb-focus: #101932;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding-block: 1.1rem;
+      box-sizing: border-box;
+    }
+    main {
+      width: min(88vw, 1500px);
+      width: min(88vw, max(640px, 142svh), 1500px);
+    }
+    .wb-rb-title, .wb-rb-clock { letter-spacing: -.075em; }
+    .wb-rb-title { font-weight: 700; }
+    .wb-rb-clock { word-spacing: -.12em; }
+    .wb-rb-comparison, .wb-rb-info, .wb-rb-status, .wb-rb-axis {
+      color: #414e6c;
+      font-family: Consolas, "Liberation Mono", monospace;
+      letter-spacing: -.025em;
+    }
+    .wb-rb-row[data-state="Failed"] .wb-rb-status { color: #b4240b; }
+    .wb-rb-job, .wb-rb-message { letter-spacing: -.045em; }
+    .wb-rb-job, .wb-rb-message, .wb-rb-controls { font-weight: 700; }
+    .wb-rb-settings, .wb-rb-action { letter-spacing: -.025em; }
+    .wb-rb-group span { border: 2px solid var(--ink); }
+    .wb-rb-group :checked + span {
+      background: var(--ink);
+      color: white;
+      box-shadow: none;
+    }
+    .wb-rb-action {
+      background: var(--rb-accent);
+      color: white;
+      border: 0;
+    }
+    .wb-rb-action[data-busy="true"] { background: var(--ink); }
+    @media (hover: hover) {
+      .wb-rb-group input:enabled:hover:not(:checked) + span { background: #d3ddff; }
+      .wb-rb-action:hover { background: #1136ba; }
+    }
+    @media (max-width: 700px) {
+      main { width: 90vw; }
+      .wb-rb-plot { margin-block: clamp(1.5rem, 5svh, 3.5rem); }
+      .wb-rb-row { min-height: clamp(2.8rem, 8.4svh, 5rem); }
+    }
+    @media (forced-colors: active) {
+      .wb-rb-group :checked + span { border: 4px solid Highlight; }
+      .wb-rb-action { border: 2px solid ButtonText; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Atlas web build"></main>
+  <script type="module">
+    import { mount } from './runbook.mjs';
+    mount(document.querySelector('main'), {
+      subject: 'Build',
+      source: 'atlas-web@73c1e30',
+      jobs: ['Compile', 'Unit tests', 'Size check', 'Package'],
+      label: 'Bundle limit',
+      value: 176,
+      limits: [160, 192],
+      unit: 'KiB'
+    })
+  </script>
+</body>
+</html>

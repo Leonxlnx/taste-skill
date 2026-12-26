@@ -1,0 +1,61 @@
+[data-wb-palette] .wbp-panel {
+  position: relative;
+  z-index: 1;
+  transform-origin: center;
+  isolation: isolate;
+}
+[data-wb-palette] .wbp-panel[inert] { pointer-events: none; }
+[data-wb-palette] .wbp-panel[hidden],
+[data-wb-palette] .wbp-panel [hidden] { display: none; }
+[data-wb-palette] :is(.wbp-open, .wbp-undo, .wbp-close, .wbp-query) {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  min-width: 44px;
+}
+[data-wb-palette] :is(.wbp-open, .wbp-undo, .wbp-close, [data-command]) {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+[data-wb-palette] .wbp-undo:disabled { cursor: default; opacity: .46; }
+[data-wb-palette] .wbp-query {
+  background: transparent;
+  border: none;
+  flex: 1;
+  width: 0;
+}
+[data-wb-palette] [role="listbox"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-wb-palette] [data-command] {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 44px;
+  padding-inline: .8em;
+  user-select: none;
+}
+[data-wb-palette] [data-command][aria-selected="true"] {
+  background: var(--wbp-active, Highlight);
+  color: var(--wbp-on-active, HighlightText);
+}
+[data-wb-palette] :is(.wbp-open, .wbp-undo, .wbp-close, .wbp-query, [data-passage]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+[data-wb-palette] .wbp-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  [data-wb-palette] [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

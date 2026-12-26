@@ -1,0 +1,107 @@
+[data-wb-passage] {
+  position: relative;
+  isolation: isolate;
+  container: wb-passage / inline-size;
+}
+
+[data-wb-passage] [data-reader] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  height: 100%;
+}
+
+[data-wb-passage] :is(article, [data-stack]) {
+  overflow: auto;
+  overflow-anchor: none;
+}
+
+[data-wb-passage] aside {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+[data-wb-passage] h2 { position: relative; }
+[data-wb-passage] [data-list] { list-style: none; padding: 0; margin: 0; }
+[data-wb-passage] [data-list] li { overflow-wrap: anywhere; }
+[data-wb-passage] blockquote { margin: 0; }
+[data-wb-passage] [hidden], [data-wb-passage] [data-toggle] { display: none; }
+
+[data-wb-passage] button {
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+[data-wb-passage] button:focus-visible {
+  opacity: 1 !important;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+[data-wb-passage] [data-save] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: .45em;
+}
+
+[data-wb-passage] mark,
+[data-wb-passage] [data-flight] span {
+  color: var(--passage-paper, Canvas);
+  background: var(--passage-ink, CanvasText);
+  box-shadow: .1em 0 var(--passage-ink, CanvasText), -.1em 0 var(--passage-ink, CanvasText);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-wb-passage] mark:has(~ [aria-pressed="true"]),
+[data-wb-passage] mark[data-moving] {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: none;
+}
+
+[data-wb-passage] [data-flight] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-wb-passage] [data-flight] span {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+
+[data-wb-passage] [data-moving] :is([data-number], blockquote),
+[data-wb-passage] [data-moving][inert] { opacity: 0; }
+
+@container wb-passage (max-width: 51rem) {
+  [data-wb-passage] [data-reader] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  [data-wb-passage] aside { max-height: 48svh; }
+  [data-wb-passage] aside:has([aria-expanded="true"]) { height: 48svh; }
+  [data-wb-passage] aside:has([aria-expanded="false"]) [data-stack] { display: none; }
+  [data-wb-passage] [data-toggle] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}

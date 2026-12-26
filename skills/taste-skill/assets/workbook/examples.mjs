@@ -40,12 +40,12 @@ export function example(slug) {
 
 const categories={
   planning:'seating timetable reserve budget procession handoff',
-  reading:'programme route excerpt evidence records thread context redact',
-  editing:'branches sync reframe measure revision subtitle compare cutout difference cutlist',
-  commerce:'stock edition register',
-  story:'hinge atlas press specimen folio merge isolate',
+  reading:'programme route excerpt evidence records thread context redact passage specimenbook',
+  editing:'branches sync reframe measure revision subtitle compare cutout difference cutlist palette',
+  commerce:'stock edition register spread',
+  story:'hinge atlas press specimen folio merge isolate lens fieldwork weave',
   navigation:'imprint signet disclose',
-  performance:'replay retry waterfall'
+  performance:'replay retry waterfall sorting runbook interval'
 }
 export function liveExamples() {
   const labels=new Map(components().map(c=>[c.name,c.summary]))

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Studio posters · Werkraum Basel</title>
+  <link rel="stylesheet" href="./weave.css">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #e6e7ea;
+      color: #141414;
+      font: 16px/1.2 Arial, Helvetica, sans-serif;
+    }
+    main {
+      --ink: #e43217;
+      --panel: clamp(312px, 31vw, 460px);
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      grid-template-columns: auto var(--panel);
+      gap: min(8vw, 162px);
+      place-content: center;
+      align-items: center;
+      padding: 32px 3vw;
+    }
+    .sheet {
+      display: block;
+      width: clamp(310px, min(46vw, 70.77svh - 46px), 830px);
+      height: auto;
+      background: white;
+      box-shadow: 0 1px 2px #12192424, 0 16px 38px -12px #1219242e;
+    }
+    .corners {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1.15px;
+    }
+    [data-weave-axis] { fill: var(--ink) }
+    form { container-type: inline-size }
+    h1 {
+      font-size: min(19cqi, 12svh);
+      line-height: .88;
+      margin: 0 0 0 -.046em;
+      letter-spacing: -.08em;
+    }
+    h1 span:first-child { color: var(--ink) }
+    h1 span:last-child { display: block }
+    p {
+      margin: 16px 0 clamp(28px, 5svh, 64px);
+      letter-spacing: -.025em;
+      font-size: clamp(16px, 4.7cqi, 22px);
+    }
+    fieldset {
+      min-width: 0;
+      border: none;
+      padding: 0;
+      margin: 0 0 clamp(15px, 2.9svh, 32px);
+    }
+    legend {
+      color: #505258;
+      padding: 0;
+      font-size: clamp(14px, 3.7cqi, 17px);
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    label {
+      font-size: clamp(18px, 5.25cqi, 25px);
+      display: flex;
+      align-items: center;
+      gap: .48em;
+      letter-spacing: -.045em;
+    }
+    input {
+      appearance: none;
+      margin: 0;
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      border: 1.5px solid;
+      flex: none;
+    }
+    input:checked { box-shadow: inset 0 0 0 .17em #e6e7ea; background: currentColor }
+    label:has(input:checked) { font-weight: bold }
+    .inks input { background: var(--sample); border-color: transparent; box-shadow: none }
+    .inks input:checked { outline: 2px solid currentColor; outline-offset: 3px }
+    [data-wb-weave] input:focus-visible { outline: 3px double currentColor; outline-offset: 5px }
+    button {
+      background: #161616;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      letter-spacing: -.03em;
+      border: none;
+      height: clamp(54px, 7.5svh, 72px);
+      width: 100%;
+    }
+    [data-wb-weave] button { color: #fff; font-size: clamp(17px, 1.5vw, 22px); font-weight: 700 }
+    [data-wb-weave] button:focus-visible { outline-color: #111 }
+    [data-weave-preview] { margin-top: clamp(28px, 4.7svh, 60px) }
+    [data-weave-tools] {
+      display: grid;
+      grid-template-columns: .8fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+    [data-wb-weave] [data-weave-edit] { background: transparent; color: inherit; border: 2px solid }
+    [data-weave-open] {
+      grid-template-columns: auto;
+      justify-items: center;
+      gap: 20px;
+      padding: 18px;
+    }
+    [data-weave-open] .sheet {
+      width: min(100vw - 36px, max(310px, 70.77svh - 92px));
+    }
+    @media (hover: hover) {
+      label:hover { text-decoration: underline; text-underline-offset: .15em }
+      button:hover { background: #363639 }
+      [data-wb-weave] [data-weave-edit]:hover { background: #fff }
+    }
+    @media (max-width: 739px) {
+      main {
+        grid-template-columns: min(100%, 410px);
+        padding: 14px;
+        gap: 16px;
+      }
+      .sheet {
+        width: min(100%, max(208px, 70.77svh - 211px));
+        justify-self: center;
+      }
+      h1 { font-size: 9.5cqi; line-height: 1; letter-spacing: -.068em }
+      h1 span:last-child { display: inline }
+      p { font-size: 14px; margin: 5px 0 6px }
+      fieldset { margin: 0; position: relative; padding-left: 20% }
+      legend { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 13px }
+      label { font-size: clamp(14px, 4.55cqi, 17px); gap: .42em }
+      [data-weave-preview] { margin-top: 9px }
+      [data-weave-tools] { grid-template-columns: .85fr 1.15fr; gap: 8px }
+      button { padding: 0 14px; height: 48px }
+      [data-wb-weave] button { font-size: 16px }
+      [data-weave-open] { grid-template-columns: auto; gap: 12px }
+      [data-weave-open] .sheet { width: min(100vw - 36px, max(270px, 70.77svh - 70px)) }
+    }
+    @media (forced-colors: active) {
+      input { appearance: auto }
+      [data-wb-weave] button { border: 2px solid ButtonText }
+      .sheet { forced-color-adjust: none }
+    }
+    @page { size: A3 portrait; margin: 8mm }
+    @media print {
+      body { background: white }
+      main, main[data-weave-open] { display: block; min-height: 0; padding: 0 }
+      main .sheet, main[data-weave-open] .sheet {
+        width: 100%;
+        height: 98vh;
+        margin: 0 auto;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main data-wb-weave>
+    <svg class="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 876"
+         role="img" aria-labelledby="poster-title" aria-describedby="poster-info" fill="#141414" fill-rule="evenodd">
+      <title id="poster-title">Open Type Club</title>
+      <desc id="poster-info">12 June 2027 at 11:00. Werkraum Basel. Free entry.</desc>
+      <defs>
+        <!-- The outlines share a square optical body. Each word has its own side bearings. -->
+        <path id="wa" d="M0 100 33 0H67L100 100H70L66 84H34L29 100ZM40 62H60L50 25Z"/>
+        <path id="wb" d="M0 0H59C84 0 96 10 96 26Q96 43 80 48Q100 53 100 72C100 90 86 100 61 100H0ZM30 21V39H55Q66 39 66 30T55 21ZM30 59V79H57Q69 79 69 69T57 59Z"/>
+        <path id="wc" d="M100 39H69Q67 23 51 23C38 23 31 33 31 50S38 77 51 77Q67 77 69 60H100C97 86 79 100 51 100C20 100 0 80 0 50S20 0 51 0C79 0 97 14 100 39Z"/>
+        <path id="we" d="M0 0H99V23H32V38H91V60H32V77H100V100H0Z"/>
+        <path id="wf" d="M0 0H100V24H32V41H90V65H32V100H0Z"/>
+        <path id="wh" d="M0 0H32V37H68V0H100V100H68V62H32V100H0Z"/>
+        <path id="wi" d="M0 0H100V100H0Z"/>
+        <path id="wk" d="M0 0H30V38L62 0H99L61 42L100 100H63L40 63L30 74V100H0Z"/>
+        <path id="wl" d="M0 0H34V75H100V100H0Z"/>
+        <path id="wm" d="M0 0H35L50 55L65 0H100V100H77V43L61 100H39L23 43V100H0Z"/>
+        <path id="wn" d="M0 0H30L71 53V0H100V100H71L29 47V100H0Z"/>
+        <path id="wo" d="M50 0C81 0 100 20 100 50S81 100 50 100 0 80 0 50 19 0 50 0ZM50 23C37 23 31 33 31 50S37 77 50 77 69 67 69 50 63 23 50 23Z"/>
+        <path id="wp" d="M0 0H57C85 0 100 13 100 36S85 72 57 72H31V100H0ZM31 23V49H53Q68 49 68 36T53 23Z"/>
+        <path id="ws" d="M1 67H33Q34 79 52 79Q68 79 68 71Q68 65 51 62L34 59Q3 53 3 31C3 11 22 0 50 0Q95 0 98 32H67Q65 21 49 21Q34 21 34 28Q34 34 49 36L67 40Q100 46 100 69C100 90 82 100 51 100Q3 100 1 67Z"/>
+        <path id="wt" d="M0 0H100V25H66V100H34V25H0Z"/>
+        <path id="wu" d="M0 0H31V57Q31 76 50 76T69 57V0H100V59Q100 100 50 100T0 59Z"/>
+        <path id="ww" d="M0 0H24L33 58L41 0H59L67 58L76 0H100L81 100H57L50 51L43 100H19Z"/>
+        <path id="wy" d="M0 0H34L50 35L66 0H100L66 62V100H34V62Z"/>
+
+        <g data-weave-row="subject" transform="translate(18 216) scale(1.46 2.16)" stroke="white" stroke-width="2" paint-order="stroke fill" stroke-linejoin="round">
+          <g data-weave-value="Type">
+            <use href="#wt" transform="scale(1.01 1)"/>
+            <use href="#wy" transform="translate(103)"/>
+            <use href="#wp" transform="translate(207) scale(.96 1)"/>
+            <use href="#we" transform="translate(309) scale(.91 1)"/>
+          </g>
+          <g data-weave-value="Film">
+            <use href="#wf" transform="scale(1.02 1)"/>
+            <use href="#wi" transform="translate(111) scale(.35 1)"/>
+            <use href="#wl" transform="translate(157) scale(.96 1)"/>
+            <use href="#wm" transform="translate(262) scale(1.38 1)"/>
+          </g>
+          <g data-weave-value="Book">
+            <use href="#wb" transform="scale(.95 1)"/>
+            <use href="#wo" transform="translate(99) scale(.96 1)"/>
+            <use href="#wo" transform="translate(200) scale(.96 1)"/>
+            <use href="#wk" transform="translate(302) scale(.98 1)"/>
+          </g>
+        </g>
+
+        <g data-weave-row="format" transform="translate(18 444) scale(1.46 2.16)" stroke="white" stroke-width="2" paint-order="stroke fill" stroke-linejoin="round">
+          <g data-weave-value="Club">
+            <use href="#wc"/>
+            <use href="#wl" transform="translate(106) scale(.87 1)"/>
+            <use href="#wu" transform="translate(197) scale(.97 1)"/>
+            <use href="#wb" transform="translate(302) scale(.98 1)"/>
+          </g>
+          <g data-weave-value="Talk">
+            <use href="#wt" transform="scale(1.03 1)"/>
+            <use href="#wa" transform="translate(80) scale(1.11 1)"/>
+            <use href="#wl" transform="translate(197) scale(.94 1)"/>
+            <use href="#wk" transform="translate(298) scale(1.02 1)"/>
+          </g>
+          <g data-weave-value="Show">
+            <use href="#ws" transform="scale(.91 1)"/>
+            <use href="#wh" transform="translate(96) scale(.86 1)"/>
+            <use href="#wo" transform="translate(188) scale(.9 1)"/>
+            <use href="#ww" transform="translate(278) scale(1.22 1)"/>
+          </g>
+        </g>
+      </defs>
+
+      <g data-weave-axis transform="translate(150 858) rotate(-90) scale(2.1 3.2)"
+         stroke="white" stroke-width="1.5" paint-order="stroke fill" stroke-linejoin="round">
+        <use href="#wo" transform="scale(.9 1)"/>
+        <use href="#wp" transform="translate(97)"/>
+        <use href="#we" transform="translate(204)"/>
+        <use href="#wn" transform="translate(311) scale(.89 1)"/>
+      </g>
+      <g class="corners">
+        <text x="18" y="37">Open</text>
+        <text x="18" y="60" id="pair">Type Club</text>
+        <text x="602" y="37" text-anchor="end" id="day">12 June</text>
+        <text x="602" y="60" text-anchor="end">2027</text>
+        <text x="18" y="834">Werkraum</text>
+        <text x="18" y="857">Basel</text>
+        <text x="602" y="834" text-anchor="end" id="hour">11:00</text>
+        <text x="602" y="857" text-anchor="end">Free entry</text>
+      </g>
+    </svg>
+
+    <form data-weave-editor aria-label="Poster settings">
+      <h1><span>Open</span> <span id="event">Type Club</span></h1>
+      <p role="status" aria-atomic="true" id="schedule">12 June 2027, 11:00 · Werkraum Basel</p>
+
+      <fieldset>
+        <legend>Subject</legend>
+        <div class="choices">
+          <label><input type="radio" name="subject" value="Type" checked>Type</label>
+          <label><input type="radio" name="subject" value="Film">Film</label>
+          <label><input type="radio" name="subject" value="Book">Book</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Format</legend>
+        <div class="choices">
+          <label><input type="radio" name="format" value="Club" checked>Club</label>
+          <label><input type="radio" name="format" value="Talk">Talk</label>
+          <label><input type="radio" name="format" value="Show">Show</label>
+        </div>
+      </fieldset>
+      <fieldset class="inks">
+        <legend>Ink</legend>
+        <div class="choices">
+          <label><input type="radio" name="ink" value="Red" style="--sample:#e43217" checked>Red</label>
+          <label><input type="radio" name="ink" value="Blue" style="--sample:#203fc7">Blue</label>
+          <label><input type="radio" name="ink" value="Green" style="--sample:#00744a">Green</label>
+        </div>
+      </fieldset>
+      <button type="button" data-weave-preview>Print preview
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
+        </svg>
+      </button>
+    </form>
+
+    <nav data-weave-tools aria-label="Print preview">
+      <button type="button" data-weave-edit>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M21 12H3M11 4L3 12L11 20"/>
+        </svg>
+        Edit
+      </button>
+      <button type="button" data-weave-print>Print poster
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 8V2H18V8M6 17H2V8H22V17H18M6 14H18V22H6ZM17 11H19"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <script type="module">
+    import { mount } from './weave.mjs';
+
+    const root = document.querySelector('[data-wb-weave]')
+    const dates = { Type: '12 June', Film: '13 June', Book: '14 June' }
+    const starts = { Club: '11:00', Talk: '15:00', Show: '19:30' }
+    const set = (id, value) => { root.querySelector('#' + id).textContent = value }
+
+    mount(root, {
+      onChange({ subject, format, ink }) {
+        const sample = root.querySelector('input[name="ink"]:checked')
+        root.style.setProperty('--ink', sample.style.getPropertyValue('--sample'))
+        const pair = subject + ' ' + format
+        const time = dates[subject] + ' 2027, ' + starts[format]
+        set('event', pair)
+        set('pair', pair)
+        set('day', dates[subject])
+        set('hour', starts[format])
+        set('schedule', time + ' · Werkraum Basel')
+        set('poster-title', 'Open ' + pair)
+        set('poster-info', time + '. Werkraum Basel. Free entry. ' + ink + ' and black ink.')
+      }
+    })
+  </script>
+</body>
+</html>

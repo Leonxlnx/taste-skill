@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loma chocolate | Tasting box</title>
+  <link rel="stylesheet" href="./spread.css">
+  <style>
+    * { box-sizing: border-box }
+    body, h1, h2, p { margin: 0 }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f7f7f6; color: #26170f }
+    .shop {
+      --rail: min(89vw, max(800px, 147svh), 1700px);
+      --paper: #fff5e8;
+      --ink: #271711;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: clip;
+    }
+    .blocks { position: absolute }
+    .rack {
+      width: var(--rail);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: min(2.4vw, 48px);
+      margin: auto;
+      padding-block: clamp(26px, 5svh, 80px);
+    }
+    .rack [data-wrap] {
+      box-shadow: 0 2px 3px #37150924, 0 8px 18px -5px #37150936;
+      transition: transform .24s ease-out;
+    }
+    .shop [data-wrap] { position: relative }
+    .shop [data-wrap]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 1px 1px #fff3, inset -2px 0 #30110012, inset 0 -2px #3217000e;
+    }
+    .shop [data-wrap] text {
+      fill: #26170f;
+      font: bold 13px Arial, Helvetica, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+    .caption, .tally, .amount, .actions, .shop [data-lines] li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .caption {
+      margin-top: clamp(14px, 1.55vw, 28px);
+      text-align: left;
+      font-size: clamp(14px, 1.4vw, 24px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+    .caption [data-price] {
+      display: block;
+      font-weight: 400;
+      font-size: .88em;
+      letter-spacing: -.015em;
+      margin-top: .24em;
+    }
+    .add {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: clamp(32px, 3.4vw, 54px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+    }
+    .add svg { width: 52% }
+    .shop [aria-disabled=true] .add, .shop [data-undo][aria-disabled=true] { opacity: .46 }
+    .order {
+      padding: clamp(26px, 4svh, 72px) calc((100% - var(--rail)) / 2);
+      display: grid;
+      grid-template-columns: 1fr clamp(268px, min(30vw, 46svh), 516px) 1fr;
+      align-items: center;
+      gap: 5vw;
+      background: var(--ink);
+      color: var(--paper);
+      min-height: 35svh;
+    }
+    .order h1, .order h2 {
+      font: 400 clamp(42px, 4.95vw, 94px)/1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.062em;
+    }
+    .tally {
+      margin-top: 20px;
+      gap: clamp(16px, 2vw, 40px);
+      justify-content: flex-start;
+      font-size: clamp(16px, 1.45vw, 26px);
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .shop [data-undo] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: .88em;
+    }
+    .shop [data-box] {
+      padding: clamp(9px, .92vw, 18px);
+      gap: clamp(6px, .6vw, 12px);
+      background: #ff744f;
+      border-radius: 3px;
+      box-shadow: 0 10px 32px #11080559, 0 2px 2px #11080547;
+    }
+    .shop [data-box] > li {
+      background: #d84c2e;
+      box-shadow: inset 1px 2px 5px #7113005c;
+    }
+    .shop [data-box] li > span:first-child {
+      font: italic 400 clamp(30px, 3.7vw, 64px) Georgia, serif;
+      color: #872813;
+    }
+    .shop [data-box] button::after {
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 1px 4px #23030055;
+    }
+    .actions {
+      flex-direction: column;
+      justify-self: end;
+      gap: 25px;
+      width: min(100%, clamp(218px, 19.5vw, 360px));
+    }
+    .amount { width: 100%; font-size: clamp(16px, 1.45vw, 26px) }
+    .amount [data-total] {
+      font-size: clamp(29px, 2.9vw, 54px);
+      letter-spacing: -.055em;
+      font-variant-numeric: tabular-nums;
+    }
+    .shop .action {
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.45em;
+      min-height: clamp(54px, 4.7vw, 78px);
+      font-weight: 600;
+      font-size: clamp(16px, 1.35vw, 24px);
+      letter-spacing: -.02em;
+    }
+    .shop .action:focus-visible { outline-color: var(--paper) }
+    .shop .action[aria-disabled=true] { background: #5b453b; color: #f3ded1 }
+    .shop[data-reviewed] .order {
+      flex: 1;
+      grid-template-columns: 1.35fr 1fr;
+      gap: min(8vw, 150px);
+    }
+    .shop [data-receipt] p {
+      font-size: clamp(16px, 1.4vw, 26px);
+      margin: 12px 0 0;
+    }
+    .shop [data-lines] {
+      padding: 0;
+      margin: clamp(26px, 4vw, 72px) 0;
+      display: grid;
+      gap: .75em;
+      font-size: clamp(17px, 1.65vw, 30px);
+      letter-spacing: -.025em;
+    }
+    .shop [data-edit] { margin-top: clamp(24px, 2vw, 42px) }
+    @media (hover: hover) {
+      .shop [data-item][aria-disabled=false]:hover [data-wrap] { transform: translateY(-6px) }
+      .shop [data-item][aria-disabled=false]:hover .add,
+      .shop [data-box] button:hover::after { background: var(--ink); color: var(--paper) }
+      .shop [data-undo][aria-disabled=false]:hover { text-decoration: underline }
+      .shop .action:not([aria-disabled=true]):hover { background: #ff926d }
+    }
+    @media (max-width: 899px) {
+      .shop { --rail: min(90vw, 500px) }
+      .rack {
+        width: 100%;
+        display: flex;
+        gap: min(4vw, 26px);
+        overflow-x: auto;
+        padding-inline: 5vw;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 5vw;
+        scrollbar-color: #a89588 transparent;
+        scrollbar-width: thin;
+      }
+      .rack [data-item] {
+        flex: 0 0 clamp(126px, min(40vw, 25svh), 252px);
+        scroll-snap-align: start;
+      }
+      .caption { font-size: clamp(13px, 4vw, 19px); margin-top: 15px }
+      .order {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: clamp(13px, 2.2svh, 28px);
+        padding-block: clamp(16px, 3svh, 32px);
+      }
+      .order .heading { width: 100%; display: flex; align-items: center; justify-content: space-between }
+      .order h1 { font-size: clamp(25px, 7.3vw, 42px) }
+      .tally { margin: 0; gap: clamp(12px, 4vw, 34px); font-size: clamp(14px, 4vw, 18px) }
+      .shop [data-box] { width: min(100%, clamp(208px, 36svh, 354px)) }
+      .actions { width: 100%; flex-direction: row; gap: 8px }
+      .actions .amount { width: auto; gap: .5em; font-size: 15px }
+      .actions [data-total] { font-size: clamp(23px, 6vw, 32px) }
+      .actions .action { width: 49%; padding: 0 1em; font-size: 15px; min-height: 50px }
+      .shop[data-reviewed] .order {
+        grid-template-columns: 1fr;
+        gap: clamp(32px, 6svh, 54px);
+        align-content: center;
+        padding-block: 36px;
+      }
+      .shop[data-reviewed] [data-box] { width: min(100%, 56svh) }
+      .shop [data-receipt] { width: 100% }
+      .order h2 { font-size: clamp(38px, 9.5vw, 58px) }
+    }
+    @media (max-height: 640px) and (max-width: 899px) {
+      .rack { padding-block: 18px }
+      .caption { font-size: 13px }
+      .order { padding-block: 12px; gap: 10px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shop [data-item][aria-disabled=false]:hover [data-wrap] { transform: none }
+    }
+  </style>
+</head>
+<body>
+<main data-wb-spread class="shop" aria-label="Loma chocolate">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="blocks">
+    <defs>
+      <g id="sw-loma" fill="#26170f" fill-rule="evenodd">
+        <path d="M13 16H32V69H48V84H13Z"/>
+        <path d="M71 14C54 14 47 23 47 39V61Q47 86 71 86T95 61V39Q95 14 71 14ZM66 38Q66 29 71 29T76 38V62Q76 71 71 71T66 62Z"/>
+        <path d="M99 16H120L128 49L136 16H157V84H141V50L133 84H123L115 50V84H99Z"/>
+        <path d="M171 16H196L208 84H190L189 73H178L177 84H159ZM179 59H188L183.5 31Z"/>
+      </g>
+      <g id="sw-bough">
+        <path d="M-1 0Q31-55 125-24C99-11 60 41-1 0Z" fill="#26170f"/>
+        <path d="M6-1Q46-14 109-21Q46-9 6-1Z M34-7Q43-18 60-24L40-8Z M50-9L75-2L55-11Z M66-14Q81-23 89-24L72-14Z" fill="currentColor"/>
+      </g>
+      <g id="sw-pulp">
+        <path d="M4-12Q20-47 30-92Q31-100 19-101Q2-104-22-100Q-33-97-29-86L-7-12Q-2-2 4-12Z" fill="#bd2521"/>
+        <path d="M-3-19Q-10-47-10-79L-8-83ZM13-84Q15-74 4-50Q6-67 13-84ZM-26-87Q-19-83-19-68ZM3-92Q4-85-1-76Q-2-89 3-92ZM1-59Q3-53-1-43Q-3-53 1-59Z" fill="#ff864b"/>
+        <path d="M-18-94Q-9-99-9-94Q-10-91-18-94ZM18-73Q25-88 21-73Q19-67 18-73Z" fill="#ffe5c1"/>
+      </g>
+      <g id="sw-mint">
+        <path fill="currentColor" d="M0 5C-21 7-43-3-59-28L-48-26Q-71-41-77-68L-65-60Q-82-80-80-111L-71-102Q-76-131-62-151L-58-140Q-50-177-30-198L-30-185Q-10-208-1-236Q22-210 31-182L34-195Q56-163 56-132L63-144Q79-115 71-90L81-98Q82-68 66-54L77-56Q68-32 48-23L56-21Q29 4 0 5Z"/>
+        <path fill="#d2ed65" d="M-4 9Q9-102-2-217Q16-119 3 8ZM1-24Q-36-41-60-81Q-42-43 0-17ZM2-52Q-42-74-65-119Q-54-78 3-44ZM1-88Q-37-107-52-152Q-46-112 1-80ZM2-125Q-19-143-33-174Q-29-149 2-118ZM2-158L-16-190L2-152ZM3-30Q33-44 61-81Q48-45 3-24ZM4-62Q44-86 61-121Q53-86 3-54ZM4-96Q39-120 47-151Q47-119 3-88ZM4-134Q23-148 32-176Q32-152 4-127ZM2-167Q19-185 15-198Q21-178 3-162Z"/>
+        <path fill="#d2ed65" d="M-7-12L-33-18L-12-10ZM-11-40L-47-70L-16-41ZM-9-75L-44-103L-11-71ZM-7-111L-30-136L-12-112ZM13-17L47-38L20-17ZM16-58L44-84L17-62ZM13-95L33-117L13-100Z"/>
+      </g>
+      <g id="sw-cherry">
+        <path fill="#26170f" d="M-1-56C-57-89-103-40-77 20C-56 68-17 86 30 63C75 41 96-20 66-51Q45-77-1-56Z"/>
+        <path fill="#c81742" d="M-4-48C-54-79-93-37-70 18C-52 60-17 75 28 54C67 36 87-22 60-47Q39-69-4-48Z"/>
+        <path fill="#26170f" d="M-30-49Q-9-36 25-47Q8-32-3-34Q-18-34-30-49ZM-50 37Q-4 76 41 29Q15 70-26 56ZM16 39Q54 19 63-14Q57 26 16 39ZM45 2Q57-7 58-31Q62-11 45 2ZM-64 4L-45 29Q-60 19-64 4Z"/>
+        <path fill="#fff1d5" d="M-62-12C-63-31-49-46-38-42Q-29-40-45-24Q-62-6-62-12ZM-46-11Q-41-26-35-23Q-32-21-46-11Z"/>
+      </g>
+      <g id="sw-bean">
+        <path fill="#26170f" d="M4 78C-59 83-77-19-43-59Q-27-79 2-78C76-76 83 77 4 78Z"/>
+        <path fill="#9d4327" d="M10 69C71 64 66-64 6-71C45-21-25 16 10 69ZM-2-71C-66-72-60 64 0 69C-53 12 33-10-2-71Z"/>
+        <path fill="#26170f" d="M-5-61Q2-30-18-6Q-3-29-5-61ZM-13-61Q-5-41-25-10Q-13-38-13-61ZM-25-57Q-19-32-33-14Q-23-30-25-57ZM-32-45L-38-12Q-40-30-32-45ZM-20 53Q-44 34-40-7ZM-19 42L-31 6Q-31 26-19 42ZM19 56Q7 24 31-7Q12 30 19 56ZM24 48Q24 18 37 2Q28 24 24 48ZM33 38L42 11Q43 27 33 38ZM7 42Q0 19 18-6ZM38-14Q36-40 23-56Q41-46 38-14Z"/>
+        <path fill="#ffcf4f" d="M-46-14Q-51-45-27-64Q-41-49-46-14ZM13 63L31 50Q26 60 13 63ZM23-26Q22-50 18-58Q28-45 23-26Z"/>
+      </g>
+    </defs>
+  </svg>
+  <div data-building class="rack" role="group" aria-label="Chocolate bars">
+    <button type="button" data-item="Blood orange" data-cents="875" aria-label="Add Blood orange, 72% cocoa, 65 grams, $8.75">
+      <span data-wrap aria-hidden="true">
+        <svg viewBox="0 0 220 380" focusable="false">
+          <rect width="220" height="380" fill="#ff8847"/>
+          <use href="#sw-loma"/>
+          <text x="13" y="106">Blood orange</text>
+          <text x="207" y="106" text-anchor="end">72%</text>
+          <circle cx="206" cy="248" r="103" fill="#26170f"/>
+          <circle cx="206" cy="248" r="96" fill="#bd2521"/>
+          <path fill="#26170f" d="M170 166Q186 159 216 163Q197 157 170 166ZM175 174Q196 165 235 173Q199 161 175 174ZM158 205Q186 174 237 186Q180 167 158 205ZM162 264Q201 314 242 294Q201 304 162 264ZM164 244Q191 286 232 284Q191 279 164 244Z"/>
+          <use href="#sw-bough" color="#ff8847" transform="translate(163 182) rotate(207) scale(1.36)"/>
+          <use href="#sw-bough" color="#ff8847" transform="translate(153 178) rotate(-23) scale(.67)"/>
+          <g transform="translate(69 315) rotate(14) scale(1.12)">
+            <circle r="124" fill="#26170f"/>
+            <circle r="117" fill="#ff8546"/>
+            <circle r="110" fill="#fff1d5"/>
+            <use href="#sw-pulp" transform="rotate(0)"/>
+            <use href="#sw-pulp" transform="rotate(36)"/>
+            <use href="#sw-pulp" transform="rotate(72)"/>
+            <use href="#sw-pulp" transform="rotate(108)"/>
+            <use href="#sw-pulp" transform="rotate(144)"/>
+            <use href="#sw-pulp" transform="rotate(180)"/>
+            <use href="#sw-pulp" transform="rotate(216)"/>
+            <use href="#sw-pulp" transform="rotate(252)"/>
+            <use href="#sw-pulp" transform="rotate(288)"/>
+            <use href="#sw-pulp" transform="rotate(324)"/>
+          </g>
+          <use href="#sw-bough" color="#ff8847" transform="translate(236 278) rotate(141) scale(1.26)"/>
+        </svg>
+      </span>
+      <span class="caption">
+        <span>Blood orange<span data-price></span></span>
+        <span class="add" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H19M10 1V19"/></svg>
+        </span>
+      </span>
+    </button>
+    <button type="button" data-item="Wild mint" data-cents="825" aria-label="Add Wild mint, 68% cocoa, 65 grams, $8.25">
+      <span data-wrap aria-hidden="true">
+        <svg viewBox="0 0 220 380" focusable="false">
+          <rect width="220" height="380" fill="#d2ed65"/>
+          <use href="#sw-loma"/>
+          <text x="13" y="106">Wild mint</text>
+          <text x="207" y="106" text-anchor="end">68%</text>
+          <use href="#sw-mint" color="#26170f" transform="translate(129 371) rotate(28) scale(.94 1.13)"/>
+          <use href="#sw-mint" color="#007756" transform="translate(101 361) rotate(-17) scale(1.09 1.03)"/>
+          <path d="M92 312Q125 348 137 396L154 392Q130 342 92 312" fill="#26170f"/>
+          <use href="#sw-mint" color="#26170f" transform="translate(145 401) rotate(-69) scale(.87 .99)"/>
+          <use href="#sw-mint" color="#007756" transform="translate(146 392) rotate(55) scale(.69 .89)"/>
+        </svg>
+      </span>
+      <span class="caption">
+        <span>Wild mint<span data-price></span></span>
+        <span class="add" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H19M10 1V19"/></svg>
+        </span>
+      </span>
+    </button>
+    <button type="button" data-item="Sour cherry" data-cents="925" aria-label="Add Sour cherry, 64% cocoa, 65 grams, $9.25">
+      <span data-wrap aria-hidden="true">
+        <svg viewBox="0 0 220 380" focusable="false">
+          <rect width="220" height="380" fill="#ff93b9"/>
+          <use href="#sw-loma"/>
+          <text x="13" y="106">Sour cherry</text>
+          <text x="207" y="106" text-anchor="end">64%</text>
+          <use href="#sw-bough" color="#ff93b9" transform="translate(144 135) rotate(176) scale(1.17)"/>
+          <use href="#sw-bough" color="#ff93b9" transform="translate(149 136) rotate(56) scale(.94)"/>
+          <use href="#sw-cherry" transform="translate(45 253) rotate(16) scale(.94)"/>
+          <use href="#sw-cherry" transform="translate(160 317) rotate(-16) scale(1.2)"/>
+          <path fill="#26170f" d="M48 217Q103 197 142 122L161 126Q124 173 151 269L140 273Q118 185 144 141Q104 208 48 217Z"/>
+          <use href="#sw-bough" color="#ff93b9" transform="translate(119 393) rotate(212) scale(1.27)"/>
+        </svg>
+      </span>
+      <span class="caption">
+        <span>Sour cherry<span data-price></span></span>
+        <span class="add" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H19M10 1V19"/></svg>
+        </span>
+      </span>
+    </button>
+    <button type="button" data-item="Sea salt" data-cents="800" aria-label="Add Sea salt, 78% cocoa, 65 grams, $8.00">
+      <span data-wrap aria-hidden="true">
+        <svg viewBox="0 0 220 380" focusable="false">
+          <rect width="220" height="380" fill="#8dcfff"/>
+          <use href="#sw-loma"/>
+          <text x="13" y="106">Sea salt</text>
+          <text x="207" y="106" text-anchor="end">78%</text>
+          <circle cx="172" cy="180" r="50" fill="#fff1d5"/>
+          <path fill="#26170f" d="M0 221Q48 227 81 211Q120 222 164 213T220 210V380H0Z"/>
+          <path fill="#1853c2" d="M0 226L90 220L144 223L220 215V381H0Z"/>
+          <path fill="#8dcfff" d="M134 234L234 220L207 228ZM114 258L226 240L220 254ZM143 243L237 228L211 236ZM123 279L224 260L213 271Z"/>
+          <path fill="#26170f" d="M-5 204Q21 129 93 147Q131 150 148 196C124 182 88 209 115 244Q145 281 227 224L234 393H-6Z"/>
+          <path fill="#1853c2" d="M-7 256Q41 144 122 174Q60 193 111 253Q144 288 228 242Q185 275 147 287Q48 315 76 202Q31 227 69 328L0 378Z"/>
+          <path fill="#fff1d5" d="M-9 206Q6 152 46 145L35 138Q90 111 138 161Q166 166 171 201Q149 176 135 183Q156 191 150 211Q128 189 112 202L121 191Q98 196 88 222Q83 190 109 173Q81 175 63 207Q68 174 95 158Q58 168 51 185L56 163Q31 165 11 202L15 187Z"/>
+          <path fill="#8dcfff" d="M0 285Q24 206 74 180Q42 207 0 307ZM-3 339Q34 298 42 233Q26 295-3 315ZM92 246Q112 288 166 274Q114 297 92 246ZM85 224Q73 277 131 293Q65 285 85 224ZM52 256Q57 363 222 287Q56 345 52 256Z"/>
+          <path fill="#1853c2" d="M0 365Q89 231 233 299V381H0Z"/>
+          <path fill="#fff1d5" d="M-5 350Q69 248 168 283Q110 274 83 302Q151 271 226 317Q144 293 102 312L130 314Q45 313 7 375L31 327ZM161 347Q199 340 226 354L220 337Q189 328 161 347Z"/>
+          <path fill="#26170f" d="M38 376Q78 317 175 322Q67 326 38 376ZM62 389Q93 346 144 340Q100 351 82 389ZM130 378Q174 349 230 366L225 376Q187 351 130 378Z"/>
+        </svg>
+      </span>
+      <span class="caption">
+        <span>Sea salt<span data-price></span></span>
+        <span class="add" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H19M10 1V19"/></svg>
+        </span>
+      </span>
+    </button>
+    <button type="button" data-item="Espresso" data-cents="850" aria-label="Add Espresso, 70% cocoa, 65 grams, $8.50">
+      <span data-wrap aria-hidden="true">
+        <svg viewBox="0 0 220 380" focusable="false">
+          <rect width="220" height="380" fill="#ffce4d"/>
+          <use href="#sw-loma"/>
+          <text x="13" y="106">Espresso</text>
+          <text x="207" y="106" text-anchor="end">70%</text>
+          <use href="#sw-bough" color="#ffce4d" transform="translate(83 171) rotate(-7) scale(1.02)"/>
+          <use href="#sw-bough" color="#ffce4d" transform="translate(105 185) rotate(28) scale(1.25)"/>
+          <use href="#sw-bean" transform="translate(50 203) rotate(34) scale(.96)"/>
+          <use href="#sw-bean" transform="translate(153 280) rotate(-32) scale(1.12)"/>
+          <use href="#sw-bough" color="#ffce4d" transform="translate(207 351) rotate(168) scale(1.18)"/>
+          <use href="#sw-bean" transform="translate(31 353) rotate(-52) scale(1.09)"/>
+        </svg>
+      </span>
+      <span class="caption">
+        <span>Espresso<span data-price></span></span>
+        <span class="add" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H19M10 1V19"/></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <section class="order" aria-label="Gift box">
+    <div data-building class="heading">
+      <h1>Tasting box</h1>
+      <div class="tally">
+        <p><span data-count></span> bars</p>
+        <button data-undo type="button">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M7 2L2 7L7 12M2 7H11A4 4 0 0 1 11 15H8"/>
+          </svg>
+          Undo
+        </button>
+      </div>
+    </div>
+    <ol data-box aria-label="Box slots"></ol>
+    <div data-building class="actions">
+      <p class="amount">Total <span data-total></span></p>
+      <button data-review type="button" class="action">
+        Review box
+        <svg aria-hidden="true" width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M1 9H21M14 2L21 9L14 16"/>
+        </svg>
+      </button>
+    </div>
+    <div data-receipt>
+      <h2>Your tasting box</h2>
+      <p>3 chocolate bars, 195 g</p>
+      <ul data-lines></ul>
+      <p class="amount">Total <span data-total></span></p>
+      <button data-edit type="button" class="action">
+        Edit box
+        <svg aria-hidden="true" width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M22 9H2M9 2L2 9L9 16"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+  <span data-status role="status" aria-atomic="true"></span>
+</main>
+<script type="module">
+  import { mount } from './spread.mjs';
+  mount(document.querySelector('[data-wb-spread]'))
+</script>
+</body>
+</html>

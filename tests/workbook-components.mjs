@@ -12,7 +12,7 @@ import { liveExamples, standalone } from '../skills/taste-skill/assets/workbook/
 
 const items=components()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,40)
+assert.equal(ids.length,50)
 assert.equal(new Set(ids).size,ids.length)
 const examples=liveExamples()
 assert.deepEqual(examples.map(x=>x.id).sort(),ids)
@@ -29,6 +29,16 @@ for(const name of ['..','../press','subtitle/foo','unknown','constructor','proto
   assert.throws(()=>standalone(name))
 }
 const sample={
+  sorting:'Sort the table while keeping the selected row',
+  runbook:'Retry a failed job in the pipeline',
+  palette:'Format this paragraph through the command palette',
+  passage:'Save the selected passage with a reading note',
+  interval:'Zoom in on a specific date in the chart',
+  lens:'Inspect one artwork with a loupe',
+  specimenbook:'Page through the books on the shelf',
+  fieldwork:'Regroup observations by habitat',
+  weave:'Personalise a poster with your own words',
+  spread:'Choose three bars for a gift box',
   handoff:'Startnummer für den Lauf wählen',
   procession:'Choose festival gigs for my night',
   register:'Inspect a woven fabric up close',
@@ -82,6 +92,8 @@ for(const goal of [
   'Check out the book catalogue', 'Price a volume order', 'Book tickets for a concert tonight',
   'Price seats at the theatre', 'Check the field observations for the lake',
   'Use personal lettering for a festival sign', 'Pick the two versions of an invoice', 'Price the first volume of the book',
+  'Open a popover', 'Choose gift cards', 'Select a book title', 'Buy a poster',
+  'Pick a shipping box', 'Filter data', 'Magnify text on screen',
   'Choose a festival ticket', 'Comment on this version of the code',
   'Pick a size for the trousers', 'Edit the chart title', 'Compare layout options',
   'Show the price of an API request','Compare external links','Choose quick links',
