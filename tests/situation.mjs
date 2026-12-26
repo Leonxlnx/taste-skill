@@ -16,7 +16,10 @@ const proofs=[
 for (const [summary,cue] of [
   ['A browser to trace a story across open tabs and compare sources','citation'],
   ['Silent short films, audible effects, motion and sound, research','sync'],
-  ['Desktop coding agents, review changes in local preview','revision']
+  ['Desktop coding agents, review changes in local preview','revision'],
+  ['Desktop coding app, agents collaborate on web design, preview responsive edits locally, approve individual changes, free beta download','revision'],
+  ['Coding-App für Agenten mit Vorschau','revision'],
+  ['A code workspace for developers','revision']
 ]) assert.deepEqual(direct('software',summary).cues,['use/'+cue]);
 const samples=new Map();
 const flags={media:'ui',story:true,type:true,from:'auto'};
@@ -74,6 +77,8 @@ for(const raw of [
   'A new AI company','Open reports in browser','Without coding agents, review photographs',
   'A search engine for music, no browsers or citations','Fix bugs but no code editor',
   'Desktop editor to write notes, not an IDE', 'A physics laboratory',
+  'Medical coding app for clinical invoices', 'A coding app for teens learning arithmetic',
+  'Built with a coding app, portfolio of handmade books',
   'Browser game for cats', 'Monitoring for coding agents'
 ]){
   const facts=' '+intent(raw).toLowerCase().replace(/[^a-z]+/g,' ').trim()+' ';

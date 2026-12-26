@@ -22,14 +22,14 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 **Build the convincing part first.** What will the visitor be able to judge?
 
-- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep its branding separate. For AI let them check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
+- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep its branding separate. Leave desktop wallpaper inside its screenshot. For AI let visitors check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
 - **Dashboard.** Start inside the task. Reconcile filters, counts and totals after an edit. No marketing page or section quota.
 - **Portfolio.** Show work in use and the decision behind it. Credit roles. Give projects detail pages.
 - **Product or place.** Make scale, material or the view tangible. Put the deciding difference beside the choice. Keep terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
 
 ## Make one world
 
-Choose a detail that would visibly change if a product fact changed. A setting needs a reason to be here. Drop stock scenery, even if drawn by hand. For ambitious work, make a scene from the product’s own material. Try the staging from the study.
+Frame the detail that proves the change. Remove the scenery. If the demo still works, spend that space on the subject. Rebuild the scene around how it works. Keep a setting when the place matters.
 
 Set the opening, strongest interior view and close side by side. Keep the same world. Change distance, function and composition. Give the visitor’s choice a visible consequence in the ending.
 

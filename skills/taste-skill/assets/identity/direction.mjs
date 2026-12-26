@@ -4,6 +4,7 @@ import { intent } from '../../scripts/direct.mjs';
 import { hash } from '../../scripts/lib/style-random.mjs';
 import { fixedColor } from '../../scripts/lib/finish-note.mjs';
 import { situation } from '../../scripts/lib/situation.mjs';
+import { evidence } from './work.mjs';
 import { expressive } from '../../scripts/lib/series.mjs';
 
 const shoots = {
@@ -92,7 +93,7 @@ export function assign(pick,options) {
   const key=subject(pick,options);
   const slot=hash(pick.seed+'/'+pick.id+'/location');
   const shots=shoots[key];
-  const move=shots[slot%shots.length];
+  const move=evidence(pick.sample,pick.seed)||shots[slot%shots.length];
   const open=(!pick.detail?.color||pick.detail.proof)&&!pick.palette&&!pick.gradient&&!options.image&&!options.pool&&!options.artSet&&
     !['work','photo'].includes(options.media)&&!fixedColor(options.summary||'');
   return {

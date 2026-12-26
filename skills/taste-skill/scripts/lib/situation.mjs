@@ -6,7 +6,7 @@ import './help.mjs';
 // Negations have been removed. Ignore tools that only build or host the site.
 function activity(kind, s) {
   s=s.replace(/ (?:but|please|with) no code (?:editor|review|example|changes?) /g,' ')
-    .replace(/ (?:built|made|implemented) (?:with|using|in) (?:an? )?(?:coding|development) environment /g,' ');
+    .replace(/ (?:built|made|implemented) (?:with|using|in) (?:an? )?(?:(?:coding|development) environment|coding app) /g,' ');
   const match = re => re.test(s);
   const study = match(/ (?:(?:ai|ki|ml|model|research|machine learning) labs?|ai research|(?:sound|audio|foley) research|(?:klang|audio|ton)forschung|research (?:groups?|institut\w*)|forschungs(?:gruppe|labor\w*|institut\w*)|ki labor\w*) /);
   if (kind === 'site' && !study) return;
@@ -17,7 +17,9 @@ function activity(kind, s) {
   const dev = match(/ (?:ade for (?:coding|software)|agentic development|coding (?:assistants?|agents?|tools?|environments?)|code (?:editors?|agents?|review|changes?)|ides?|pull requests?|dev(?:eloper|elopment) environments?|entwicklungsumgebung\w*|codeeditor\w*|programmierassistent\w*) /);
   const change = match(/ (?:diffs?|patch(?:es)?|tests?|builds?|repos?|branches|commits?|code review|run code|source code|quellcode|tests? ausführen) /);
   const apply = match(/ (?:edit\w*|approv\w*|accept\w*|changes?|preview\w*|fix\w*|rewrit\w*|cod(?:e|ing)|implement\w*|übernehmen|freig\w*|ändern|änderungen|vorschau) /);
-  if (dev || (apply && change && match(/ (?:code|repository|git|coding|branches|quellcode) /))) return 'revision';
+  const app = match(/ (?:coding (?:apps?|studio|workspace)|code workspace|programmierapp\w*) /) &&
+    match(/ (?:agent\w*|cli|ide|programming|developer\w*|code|diffs?|web design|vorschau\w*|quellcode) /);
+  if (dev || app || (apply && change && match(/ (?:code|repository|git|coding|branches|quellcode) /))) return 'revision';
   const web = match(/ (?:ai browser|web ?browsers?|internetbrowser|browser (?:for|that|app|with|für)|open tabs?|across tabs?|browser tabs?|browser extension|lesezeichen|browsertabs?) /);
   const cite = match(/ (?:citat\w*|quellen\w*|zit\w*|quotes?|footnotes?|references?|sources?|passages?) /);
   const ask = match(/ (?:find\w*|search\w*|questions?|answer\w*|ask\w*|compare\w*|vergleichen|check\w*|summari[sz]\w*|fragen?|antworten?|suchen?|prüfen|recherch\w*) /);
