@@ -72,7 +72,7 @@ function grid(source) {
 // component therefore responds to actual room, even on a large desktop.
 export function layoutCSS(rows) {
   const rules = [
-    '.wb-region { container: wb / inline-size; min-inline-size: 0; }',
+    '.wb-region { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; container: wb / inline-size; }',
     '.wb-frame { margin-inline: auto; max-inline-size: var(--wb-width, 88rem); display: grid; align-items: center; position: relative; isolation: isolate; min-inline-size: 0;',
     '  gap: var(--wb-gap, clamp(1.25rem, 3cqi, 3.75rem)); box-sizing: border-box; padding-block: var(--wb-space, clamp(3rem, 7cqi, 8rem)); padding-inline: var(--wb-gutter, clamp(1.125rem, 5cqi, 6rem)); }',
     '.wb-frame > [data-slot] { min-inline-size: 0; max-inline-size: 100%; margin: 0; overflow-wrap: anywhere; }',

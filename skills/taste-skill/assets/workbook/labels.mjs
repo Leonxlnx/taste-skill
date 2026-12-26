@@ -50,6 +50,58 @@ export function labelScan(options = {}) {
     const tag = /^(?:h[1-6]|a|button|p|div|span|b|i|em|small|strong|label|dt|dd|section|header)$/.test(el.localName) ? el.localName : '*';
     findings.push({ check, selector: ['body', ...parts].join(' > '), message, tag, y: Math.round(view.scrollY + top) });
   };
+  // Width can be zero on a centered item with inline-size containment.
+  // A page-level overflow test misses this completely if an ancestor clips.
+  // Read only painted text runs, including those outside a zero-width box.
+  const textBlocks = heading + ',p,blockquote,li,dt,dd,figcaption,div,section,small,span,article,a,button';
+  for (const el of doc.querySelectorAll(textBlocks)) {
+    if (el.closest(skip)) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.height < 6 || rect.bottom < 0 || rect.top >= height || rect.left >= width || rect.right < 0) continue;
+    if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && n.data.trim().length >= 5)) continue;
+    const style = css(el);
+    if (!painted(el) || style.writingMode !== 'horizontal-tb' || style.textOverflow === 'ellipsis') continue;
+    const em = parseFloat(style.fontSize);
+    if (em < 8 || style.webkitLineClamp !== 'none' && parseInt(style.webkitLineClamp) > 0) continue;
+    const proseBlock = el.matches('p,blockquote,dd,figcaption');
+    if (!el.matches(heading) && !proseBlock && rect.width > em * 5 && rect.height < em * 5) continue;
+    const bounds = clip(el);
+    if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) continue;
+    let column = false, cut = false, first = Infinity;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || n.data.trim().length < 5) continue;
+      range.selectNodeContents(n);
+      const boxes = ink(el);
+      if (boxes.length && (proseBlock || el.matches(heading)) &&
+          bounds.bottom < height - 2 && range.getBoundingClientRect().bottom > bounds.bottom + 5)
+        cut = true;
+      let narrow = 0, prior = -Infinity;
+      for (const box of boxes) {
+        first = Math.min(first, box.top);
+        if (box.top > prior + em * .48) {
+          narrow = box.width <= em * 1.48 && box.top - prior < em * 2.8 ? narrow + 1 : 1;
+          prior = box.top;
+        }
+        if (narrow >= 5 && rect.width < em * 3 && /\p{L}{3}/u.test(n.data)) column = true;
+        if (el.matches(heading) || proseBlock) {
+          const horizontal = box.left < bounds.left - 4 || box.right > bounds.right + 4;
+          const vertical = (bounds.bottom < height - 2 && box.bottom > bounds.bottom + 5) ||
+            (bounds.top > 2 && box.top < bounds.top - 5);
+          if (horizontal || vertical) cut = true;
+        }
+      }
+    }
+    if (column) note('collapsed-copy', el, 'This text runs down a column one letter at a time. Give the grid item an inline size and check its actual width.', first);
+    else if (cut && !el.closest('details:not([open])') && !el.getAnimations().length) {
+      let scrollable = false;
+      for (let p = el; p && p !== doc.body; p = p.parentElement)
+        if ((/auto|scroll/.test(css(p).overflowX) && p.scrollWidth > p.clientWidth + 2) ||
+            (/auto|scroll/.test(css(p).overflowY) && p.scrollHeight > p.clientHeight + 2) ||
+            css(p).textOverflow === 'ellipsis' || parseInt(css(p).webkitLineClamp) > 0) scrollable = true;
+      if (!scrollable) note(proseBlock ? 'clipped-copy' : 'clipped-title', el, 'Text extends past its visible edge. Check the track size and any ancestor hiding overflow.', first);
+    }
+  }
+  if (options.typesetOnly) return findings;
   // Measure text nodes, not the full width of a block or nested span boxes.
   const read = el => {
     if (cache.has(el)) return cache.get(el);

@@ -294,11 +294,12 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const art = new URL('./lib/look-art.mjs',import.meta.url);
     if (opening && shots && existsSync(art)) await review((await import(art)).checkArtwork,true);
     const book = new URL('../assets/workbook/check.mjs',import.meta.url);
-    const reviewWords = opening && shots && options.kind !== 'dashboard' && !options.motion && existsSync(book)
-      ? await (await import(book)).reviewer(run, view, options.previous) : null;
+    const reviewWords = !task && !options.motion && existsSync(book)
+      ? await (await import(book)).reviewer(run, view, options.previous, !opening || !shots || options.kind === 'dashboard') : null;
     view.inspectMs = Date.now() - started;
     if (pass.name === 'story') view.image = image + '.jpg';
     if (!shots) {
+      if (reviewWords) await reviewWords();
       const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 90 });
       photos[image] = Buffer.from(data, 'base64');
     } else {

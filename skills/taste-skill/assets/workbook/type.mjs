@@ -60,7 +60,7 @@ export function typeProof(sheet, title, px=1040) {
     license:fallback?'':families.map(f=>f.license).join('\n\n'),
     css:[
       '.wb-page { font-family: '+reading+'; font-size: '+size/16+'rem; line-height: '+line+'; font-weight: '+weight+'; font-synthesis: none; }',
-      '.wb-heading { min-width: 0; container-type: inline-size; }',
+      '.wb-heading { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; container-type: inline-size; }',
       '.wb-title, .wb-subhead { text-wrap: balance; overflow-wrap: anywhere; margin-block: 0; }',
       '.wb-title { font-family: '+display+'; font-weight: '+w+'; font-stretch: '+stretch+'%; line-height: '+leading+'; letter-spacing: '+space+'em;',
       '  font-size: '+floor/16+'rem; font-size: clamp('+floor/16+'rem, '+start/16+'rem + '+fluid+'cqi, '+ceiling/16+'rem); }',
