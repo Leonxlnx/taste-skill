@@ -84,6 +84,8 @@ for(const preset of gradient.showPresets)for(const seed of [1,11,73]){
  assert(Buffer.byteLength(a.css)<=6144 && Buffer.byteLength(a.svg)<=20480,preset+' export size');
  if(a.pixels){const file=encode(a);assert(file.length<=48000);assert.deepEqual(file,encode(gradient.generate(opts)))}
 }
+assert.doesNotMatch(fs.readFileSync(path.join(skill,'assets/system.css'),'utf8'),/^\s*\[hidden\]\s*\{[^}]*!important/m);
+assert.match(fs.readFileSync(path.join(skill,'assets/system.css'),'utf8'),/\[hidden\]:not\(\.m-tab-stack\s*>\s*\[role="tabpanel"\]\)\s*\{\s*display:\s*none\s*!important;\s*\}/);
 console.log(count+' static cases and '+(gradient.showPresets.length*3)+' show preset/seed cases passed');
 const tmp=process.env.TASTE_SKILL_TMP||os.tmpdir();
 const getProfile=()=>process.argv.includes('--profile')?process.argv[process.argv.indexOf('--profile')+1]:fs.mkdtempSync(path.join(tmp,'toolbox-chrome-'));

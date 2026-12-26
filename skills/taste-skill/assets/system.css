@@ -254,7 +254,7 @@ body {
 }
 img, svg, video, canvas { display: block; max-width: 100%; }
 /* hidden means hidden, also on an img the line above makes a block (a menu tab's photograph, a peek photograph) */
-[hidden] { display: none !important; }
+[hidden]:not(.m-tab-stack > [role="tabpanel"]) { display: none !important; }
 img, video { height: auto; }
 a { color: inherit; text-decoration: none; }
 :where(button, .btn, a.pill, a.link, .nav__link, input, select, textarea, summary) {

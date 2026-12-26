@@ -14,7 +14,7 @@
   includes its navigation. Later tiles scroll content below the fixed header and crop at the section
   boundary; a short section makes a short tile. Larger sections get a tile for each screen of
   content, including their last visible part. They go to --tiles,
-  else tiles/ beside --out, as desktop-sec-NN-a.jpg (-b, -c in order down the section) or mobile-sec-NN-a.jpg, with
+  else tiles/ beside --out, as desktop-sec-NN-a.jpg (-b, -c in order down the section) or mobile-<width>-sec-NN-a.jpg, with
   sections.json (each section's top, its height in screens, its tiles; both views of one page kept, whatever port
   served it). Each tile waits for the screen to settle (fonts
   ready, no picture loading, the boxes still over three reads 300 ms apart, at most 6 s, then 800 ms for canvases and
@@ -232,8 +232,9 @@ async function tilesOf(page, outDir, o) {
   const W = o.width || (await page.eval('innerWidth'));
   const view = o.view || (W < 600 ? 'mobile' : W === 1440 ? 'desktop' : null);
   if (!view) return null;
+  const tileView = o.view || (W < 600 ? `mobile-${W}` : view);
   const out = ensureDir(path.resolve(outDir));
-  for (const f of fs.readdirSync(out)) if (new RegExp(`^${view}-sec-\\d{2,}-[a-z]\\.jpg$`).test(f)) fs.rmSync(path.join(out, f), { force: true });
+  for (const f of fs.readdirSync(out)) if (new RegExp(`^${tileView}-sec-\\d{2,}-[a-z]\\.jpg$`).test(f)) fs.rmSync(path.join(out, f), { force: true });
   // one pass down the page so lazy images and load-on-view content arrive, then back to the top
   // one screen is exactly o.height (900 at 1440x900, 844 at 390x844: the unit consistency.mjs section-height measures in); a
   // tab that reports another height is put back on it, and a tile is never cut at a different one
@@ -273,7 +274,7 @@ async function tilesOf(page, outDir, o) {
       await page.eval(call(jumpTo, y));
       const at = await page.eval('Math.round(scrollY)');
       await page.eval(call(settleProbe, { max: 6000, tail: 800 }));
-      const file = `${view}-sec-${nn}-${String.fromCharCode(97 + k)}.jpg`;
+      const file = `${tileView}-sec-${nn}-${String.fromCharCode(97 + k)}.jpg`;
       // clip in page coordinates: from the section's top (or the screen's) to the screen's bottom or the section's end
       const cut = y0 > at + 1 ? Math.round(y0 - at) : 0;
       const clipH = Math.min(info.H - cut, Math.max(1, s.top + s.h - (at + cut)));
@@ -295,10 +296,10 @@ async function tilesOf(page, outDir, o) {
   if (!report || !report.views || pageKey(report.url) !== pageKey(url)) report = { url, views: {} };
   report.url = url;
   report.at = new Date().toISOString();
-  report.views[view] = { width: W, height: info.H, navH: info.navH, scrollHeight: info.scrollHeight, screens: Math.round((info.scrollHeight / info.H) * 100) / 100, sections, consoleErrors: (o.logs || []).slice(0, 10) };
+  report.views[tileView] = { width: W, height: info.H, navH: info.navH, scrollHeight: info.scrollHeight, screens: Math.round((info.scrollHeight / info.H) * 100) / 100, sections, consoleErrors: (o.logs || []).slice(0, 10) };
   writeFile(jf, JSON.stringify(report, null, 1));
-  const v = report.views[view];
-  return { view, ...v, line: `${view}: ${v.sections.length} sections, ${v.screens} screens, navH ${v.navH}, tiles ${v.sections.reduce((a, s) => a + s.tiles.length, 0)}; heights ${v.sections.map((s) => s.hScreens).join(' ')}` };
+  const v = report.views[tileView];
+  return { view: tileView, ...v, line: `${tileView}: ${v.sections.length} sections, ${v.screens} screens, navH ${v.navH}, tiles ${v.sections.reduce((a, s) => a + s.tiles.length, 0)}; heights ${v.sections.map((s) => s.hScreens).join(' ')}` };
 }
 /* ---------------------------------------------------------------- Chrome */
 // --profile is the folder the run's profile goes in: a fresh folder for this run, removed when Chrome closes
