@@ -6,7 +6,7 @@
   .taste-skill/look[/name]/ overview.jpg, story.jpg, report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
-  --edges breakpoints. --full adds --strip, page.jpg, structure and contrast.
+  --edges breakpoints. --full adds --strip, page.jpg, structure, contrast and phone demo scale.
   Compare with --against report.json. --wait 800 ms/view (0–5000).
   --slow on busy machines allows 60s per load, 600s total (normally 12s, 120s).
   --assets folder writes sources.jpg, fonts.json, films.json. Max 24 files, 4 MP4/WebM,
@@ -281,9 +281,9 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const opening = !!options.full && !task;
     const view = await run(inspectPage, { width, kind: options.kind, offline,
       opening, full: opening && shots });
-    const review = async (fn, phone) => {
+    const review = async (fn, phone, assess = (_, items) => items) => {
       if (!opening || !shots || options.kind === 'dashboard' || (width < 960 && !phone)) return;
-      for (const finding of await run(fn,options.kind)) {
+      for (const finding of assess(width,await run(fn,options.kind))) {
         view.findings.push(finding);
         view.counts[finding.code] = 1;
       }
@@ -351,6 +351,13 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     }
     await review(checkFinish);
     await review(checkProse);
+    if (opening && shots && mobile && options.kind !== 'dashboard') {
+      const file = new URL('./lib/look-demo.mjs',import.meta.url);
+      if (existsSync(file)) {
+        const { sampleDemos, reviewDemos } = await import(file);
+        await review(sampleDemos, true, reviewDemos);
+      }
+    }
     if (width === 320 && !options.motion && (!task || view.task?.completed === task.length))
       await reflow(call, run, view, photos, pass.index);
     if (options.edges && width === 1440 && !task) {
