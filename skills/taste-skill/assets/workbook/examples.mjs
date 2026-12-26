@@ -39,10 +39,10 @@ export function example(slug) {
 }
 
 const categories={
-  planning:'seating timetable reserve budget',
-  reading:'programme route excerpt evidence records',
-  editing:'branches sync reframe measure revision subtitle compare cutout',
-  commerce:'stock edition',
+  planning:'seating timetable reserve budget procession handoff',
+  reading:'programme route excerpt evidence records thread context redact',
+  editing:'branches sync reframe measure revision subtitle compare cutout difference cutlist',
+  commerce:'stock edition register',
   story:'hinge atlas press specimen folio merge isolate',
   navigation:'imprint signet disclose',
   performance:'replay retry waterfall'

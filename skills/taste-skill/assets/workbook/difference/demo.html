@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understory · Layout review</title>
+<link rel="stylesheet" href="./difference.css">
+<style>
+  body {
+    margin:0;
+    --diff-paper:#eff0ef;
+    --diff-ink:#161c1b;
+    --diff-base:#d4adff;
+    --diff-head:#ccff51;
+    background:var(--diff-paper);
+    color:var(--diff-ink);
+    font:15px/1.18 Arial, Helvetica, sans-serif;
+  }
+  main {
+    width:calc(100% - clamp(24px,5vw,88px));
+    max-width:max(940px,calc((100dvh - 174px)*16/9));
+    height:100vh;
+    height:100dvh;
+    min-height:440px;
+    margin:auto;
+  }
+  .cover {
+    width:1280px;
+    height:720px;
+    overflow:hidden;
+    background:#083c33;
+    color:#fff3d4;
+    font:23px/1.2 Arial, sans-serif;
+  }
+  .cover > * {position:absolute;margin:0}
+  .imprint {
+    display:flex;
+    align-items:center;
+    top:36px;
+    left:68px;
+    font: bold 40px/1 Georgia,serif;
+    letter-spacing:-.06em;
+    gap:10px;
+  }
+  .imprint svg {width:39px;height:44px}
+  .contents {display:flex;top:39px;right:68px;align-items:center;height:40px;gap:40px}
+  .revised .contents {gap:59px}
+  .story {
+    top:145px;
+    left:64px;
+    width:450px;
+    height:377px;
+    font:normal 203px/.83 "Times New Roman",serif;
+    letter-spacing:-.068em;
+  }
+  .revised .story {left:96px;top:161px}
+  .read {
+    left:72px;
+    top:567px;
+    width:248px;
+    height:67px;
+    border-radius:40px;
+    color:#083c33;
+    background:#fff3d4;
+    display:flex;
+    align-items:center;
+    justify-content:space-evenly;
+    font-weight:550;
+    letter-spacing:-.04em;
+  }
+  .revised .read {width:214px}
+  .plate {right:68px;bottom:40px;font-size:17px}
+  .plate i {margin-left:15px;font:italic 24px Georgia,serif}
+  .moth {width:1280px;height:720px;left:0;top:0}
+  @media(max-width:740px) and (orientation:portrait) {
+    body {font-size:14px}
+    .cover {width:640px;height:900px}
+    .contents {top:32px;right:32px;font-size:21px;gap:24px}
+    .revised .contents {gap:33px}
+    .imprint {left:32px;top:33px;font-size:32px}
+    .imprint svg {width:32px;height:36px}
+    .story {top:115px;left:32px;width:300px;height:251px;font-size:135px}
+    .revised .story {left:56px;top:131px}
+    .moth {width:966px;height:auto;left:-339px;top:342px}
+    .read {left:375px;top:243px;width:228px;height:63px}
+    .revised .read {width:205px}
+    .plate {bottom:24px;right:33px}
+  }
+  @media(max-width:365px) {body{font-size:13px}}
+</style>
+</head>
+<body>
+<main></main>
+<template>
+  <article class="cover">
+    <div class="imprint">
+      <svg viewBox="0 0 42 46" fill="currentColor" aria-hidden="true">
+        <path d="M20 24Q7 14 21 0Q35 14 22 24V45H20Z M18 32Q0 31 1 11Q18 14 18 32 M24 32Q42 31 41 11Q24 14 24 32 M19 43Q5 45 1 30Q16 31 19 43 M23 43Q37 45 41 30Q26 31 23 43"/>
+      </svg>Understory
+    </div>
+    <svg class="moth" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A red and cream cecropia moth with feathery antennae and crescent markings, its wings spread.">
+      <g transform="translate(878 381) rotate(13) scale(.91)" stroke-linejoin="round" stroke-linecap="round">
+        <g class="wing">
+          <g class="hind">
+            <path fill="#221e21" stroke="#e8bb82" stroke-width="2" d="M7 -10Q236 -90 292 57C310 101 271 170 229 204Q219 215 210 214Q183 245 161 241Q140 255 120 249Q93 254 80 239Q55 232 49 213Q27 198 30 180Q8 163 16 145Q1 125 11 109Q2 76 7 -10"/>
+            <path fill="#ffb772" d="M9 10Q230 -78 287 61C294 95 264 166 221 195Q208 205 201 201Q184 229 155 228Q135 241 115 236Q85 237 77 221Q54 214 53 198Q32 191 33 172Q14 156 22 140Q7 123 15 104Z"/>
+            <path fill="#ac392d" d="M8 5Q248 -68 283 67C285 102 254 154 215 184L197 187Q176 217 151 213Q128 231 111 221Q86 228 78 207Q57 203 56 184Q36 179 36 162Q21 149 28 131Q17 111 20 95Z"/>
+            <path fill="#19191f" d="M18 3Q237 -57 275 57Q265 129 209 168Q198 173 190 168Q175 198 143 193Q124 215 108 201Q95 204 89 191Q70 187 68 172Q48 170 52 146Q33 135 38 114Z"/>
+            <path fill="#ffd799" d="M8 8Q221 -48 259 48Q245 109 197 147Q186 156 179 149Q160 180 136 174Q121 192 108 180Q89 181 87 166Q63 161 66 138Q44 127 49 107Z"/>
+            <path fill="#fb582d" d="M12 5Q236 -58 247 43Q232 104 183 131L172 131Q160 158 130 154Q113 172 97 155Q78 152 81 133Q55 112 57 89Z"/>
+            <path fill="#75272a" d="M8 2L225 24Q185 104 148 113Q115 145 92 126L24 106Z"/>
+            <path fill="none" stroke="#171b1c" stroke-width="2" d="M7 28Q178 50 292 64M9 17Q129 50 209 213M15 20Q142 86 160 241M12 25Q105 80 119 246M12 22Q95 102 80 235M6 22Q55 106 48 210M7 19Q37 103 29 180"/>
+            <path fill="#20181a" d="M74 81Q144 48 177 74Q164 116 118 132Q87 128 74 81"/>
+            <path fill="#fc642e" d="M81 81Q112 61 164 75Q133 109 119 119Q99 119 81 81"/>
+            <path fill="#fff2c4" d="M91 84Q117 87 155 76Q122 136 91 84"/>
+          </g>
+          <g class="fore">
+            <path fill="#1e1c20" stroke="#edba7e" stroke-width="2" d="M0 -3C64 -125 226 -252 373 -232C415 -226 389 -133 367 -78Q352 -39 341 -34Q315 20 291 20Q274 45 246 43Q218 61 198 53Q151 73 128 61Q72 74 5 66Z"/>
+            <path fill="#efb17b" d="M0 -3C69 -125 236 -243 374 -226C405 -221 379 -126 356 -77Q342 -44 332 -42Q311 4 282 10Q266 31 239 29Q218 44 192 40Q149 58 122 48Q62 65 5 62Z"/>
+            <path fill="#8f3027" d="M4 -2C77 -132 237 -244 372 -224Q393 -188 345 -82L321 -51Q286 5 275 -2Q256 21 232 14Q207 34 184 26Q147 39 118 33Q59 59 3 62Z"/>
+            <path fill="#1a191e" d="M3 0C87 -142 229 -240 362 -221Q310 -123 311 -68Q280 -20 254 -24Q240 -5 212 -9Q187 11 159 3Q131 19 110 17L4 57Z"/>
+            <path fill="#ffe0a2" d="M0 -1Q130 -197 314 -210Q298 -175 289 -134Q272 -92 278 -80Q261 -52 232 -51Q207 -22 180 -30Q153 -5 124 -9Q97 17 74 13L7 53Z"/>
+            <path fill="#fa552f" d="M4 -8Q111 -178 301 -207Q274 -182 270 -145Q254 -106 260 -91Q243 -63 216 -67Q196 -42 169 -48Q134 -22 117 -28Q80 1 66 -4L4 45Z"/>
+            <path fill="#b3332a" d="M4 -6Q108 -161 270 -190Q236 -164 218 -134Q217 -112 191 -103Q182 -75 155 -77Q133 -56 109 -61Q63 -26 46 -30L0 40Z"/>
+            <path fill="#351e24" d="M7 -6Q146 -192 321 -213Q189 -174 151 -110Q128 -79 90 -54Q47 -33 42 2L7 48Z"/>
+            <path fill="#f98642" d="M1 0Q133 -197 352 -225Q131 -173 7 11Z"/>
+            <path fill="none" stroke="#20191e" stroke-width="2.6" d="M6 14Q162 -145 312 -166M6 18Q175 -120 359 -81M6 22Q163 -102 340 -36M6 25Q141 -55 292 18M6 32Q142 -30 245 43M4 42Q98 -14 197 53M7 46Q101 3 126 60"/>
+            <path fill="#fd5d32" d="M13 18Q44 -9 119 -23Q63 6 22 53L8 60Z"/>
+            <path fill="#1c171d" d="M127 -100Q164 -136 228 -146Q221 -90 188 -77Q161 -77 127 -100"/>
+            <path fill="#fe7238" d="M138 -101Q169 -121 218 -138Q203 -71 138 -101"/>
+            <path fill="#fff3c2" d="M143 -101Q186 -110 210 -130Q187 -81 143 -101"/>
+            <path fill="#fa632d" d="M292 -198Q337 -225 376 -216Q392 -175 337 -103Q303 -130 292 -198"/>
+            <path fill="#ffd792" d="M301 -184Q327 -221 361 -196Q385 -181 348 -125Q307 -139 301 -184"/>
+            <path fill="#18191e" d="M309 -181Q326 -207 356 -192Q379 -176 347 -139Q318 -148 309 -181"/>
+            <path fill="#fff0bc" d="M316 -178Q327 -196 347 -189Q328 -182 327 -163Z"/>
+            <path fill="#fb6231" d="M349 -153Q362 -171 348 -182Q367 -175 349 -153"/>
+            <path fill="#201c20" d="M322 -213Q359 -225 375 -214Q358 -216 347 -206Z"/>
+          </g>
+        </g>
+        <g class="body">
+          <path fill="#201b1d" stroke="#ecac66" stroke-width="2" d="M-21 -10Q-36 -61 0 -66Q36 -61 21 -10Q55 116 0 169Q-55 116 -21 -10"/>
+          <path fill="#e75529" d="M-24 0Q-48 103 0 162Q48 103 24 0Z"/>
+          <g class="segments" fill="none"/>
+          <path fill="#ffa759" d="M-15 -47L-27 -34L-24 -20L-37 -2L-30 3L-36 24L-28 25L-32 44L-15 37L0 51L14 38L29 46L28 21L37 19L28 2L36 -4L26 -19L28 -37L16 -47Z"/>
+          <path fill="#eb4d28" d="M0 -45Q-38 -32 -26 20L-19 14Q-20 27 1 47Q19 27 19 14L27 19Q36 -32 0 -45"/>
+          <path fill="#ffe3a2" d="M-20 -34L-16 -46L0 -41L19 -46L24 -32L12 -35L2 -28L-7 -35Z"/>
+          <g class="antennae" stroke="#ffbb6e" fill="none"/>
+        </g>
+      </g>
+    </svg>
+    <h1 class="story" data-watch="Story title">Night<br>Flight</h1>
+    <span class="read" data-watch="Story link">Read the story
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M4 22L22 4M5 4H22V21"/>
+      </svg>
+    </span>
+    <nav class="contents" data-watch="Navigation"><span>Stories</span><span>Archive</span><span>About</span></nav>
+    <div class="plate">Fig. 06<i>Hyalophora cecropia</i></div>
+  </article>
+</template>
+<script type="module">
+  import { mount } from './difference.mjs'
+
+  const base = document.querySelector('template').content.querySelector('article')
+  const wing = base.querySelector('.wing')
+  const body = base.querySelector('.body')
+  function ink(parent,d,color,width=1,opacity=1) {
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+    path.setAttribute('d',d)
+    path.setAttribute('fill','none')
+    path.setAttribute('stroke',color)
+    path.setAttribute('stroke-width',width)
+    path.setAttribute('opacity',opacity)
+    parent.append(path)
+  }
+
+  // Draw short, tapered rows of scales along the wing contours.
+  let seed=365
+  function jitter() {
+    seed=seed*16807%2147483647
+    return seed/2147483647
+  }
+  function hatch(part,[x0,y0,x1,y1,x2,y2,x3,y3],count,length,color,strength) {
+    let line=''
+    for (let i=0;i<count;i++) {
+      const t=(i+jitter())/count,s=1-t
+      const x=x0*s*s*s+3*x1*s*s*t+3*x2*s*t*t+x3*t*t*t
+      const y=y0*s*s*s+3*y1*s*s*t+3*y2*s*t*t+y3*t*t*t
+      const size=(jitter()*.75+.25)*length/Math.hypot(x,y)
+      line+='M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(-x*size).toFixed(1)+' '+(-y*size).toFixed(1)
+    }
+    ink(wing.querySelector(part),line,color,1,strength)
+  }
+  hatch('.hind',[291,63,295,181,125,318,51,210],210,16,'#ffe9b9',.7)
+  hatch('.hind',[279,74,249,193,98,285,37,156],190,22,'#171719',.65)
+  hatch('.hind',[253,65,194,163,105,237,42,110],150,25,'#4e1b25',.52)
+  hatch('.hind',[219,67,182,135,125,189,58,98],130,15,'#ffb96a',.6)
+  hatch('.fore',[384,-204,378,-61,302,61,169,50],230,20,'#fff0c1',.62)
+  hatch('.fore',[343,-90,288,18,206,47,45,56],190,16,'#25161d',.65)
+  hatch('.fore',[311,-100,291,-39,219,8,105,32],140,21,'#ffd7a0',.38)
+  hatch('.fore',[299,-206,257,-108,256,-33,46,16],205,37,'#a02822',.52)
+  hatch('.fore',[261,-177,144,-100,85,-38,30,-15],140,29,'#ffe495',.42)
+  hatch('.fore',[357,-222,221,-223,66,-105,15,-26],240,13,'#fff4c4',.73)
+
+  const mirror=wing.cloneNode(true)
+  mirror.setAttribute('transform','scale(-1 1)')
+  wing.after(mirror)
+  const segments=body.querySelector('.segments')
+  for (let i=0;i<7;i++) {
+    const y=43+i*17,w=30-i*i*.43
+    const curve='M'+(-w)+' '+y+'q'+w+' 19 '+2*w+' 0'
+    ink(segments,curve,'#3b2022',11)
+    ink(segments,curve,'#ffe9a7',5)
+  }
+  const feelers=body.querySelector('.antennae')
+  for (const sign of [-1,1]) {
+    ink(feelers,'M'+(sign*10)+' -56Q'+(sign*34)+' -182 '+(sign*126)+' -169','#fcb668',3)
+    let barbs=''
+    for (let i=0;i<45;i++) {
+      const t=i/45,x=sign*(10+48*t+68*t*t),y=-56-252*t+139*t*t
+      const r=18*Math.sin(t*Math.PI)
+      barbs+='M'+x+' '+y+'l'+sign*r+' '+r*(t+.1)+'M'+x+' '+y+'l'+(-sign*r*.6)+' '+(-r)
+    }
+    ink(feelers,barbs,'#efb67a',1.45)
+  }
+  const head=base.cloneNode(true)
+  base.dataset.commit='3ca640'
+  head.dataset.commit='8b71f5'
+  head.classList.add('revised')
+  mount(document.querySelector('main'),{
+    name:'Understory',
+    description:'Night Flight, a cover story illustrated with a red cecropia moth. Arrow keys select changes or pan when zoomed. Plus and minus zoom. Escape fits the page.',
+    base,head
+  })
+</script>
+</body>
+</html>

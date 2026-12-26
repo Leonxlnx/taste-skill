@@ -1,0 +1,141 @@
+[data-wb-thread] {
+  position: relative;
+  --wt-paint: var(--thread-mark, color-mix(in srgb, currentColor 20%, transparent));
+}
+[data-wb-thread] .wt-ink { color: inherit; background: var(--wt-paint) }
+[data-wb-thread] > p > mark {
+  cursor: pointer;
+  scroll-margin-block: 1.4em;
+  color: inherit;
+  background: var(--wt-paint);
+}
+[data-wb-thread] > p > mark:is(.wt-away, .wt-done) {
+  text-decoration: underline var(--thread-accent, currentColor) 2px;
+  text-underline-offset: .17em;
+  background: transparent;
+}
+[data-wb-thread] > p > mark.wt-done:not(.wt-away) { text-decoration-thickness: 1px }
+[data-wb-thread] .wt-shell {
+  position: relative;
+  display: flow-root;
+  overflow-anchor: none;
+}
+[data-wb-thread] :where(.wt-shell button, .wt-pick, .wt-input) {
+  font: inherit;
+  color: inherit;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+[data-wb-thread] :is(.wt-shell button, .wt-pick, .wt-input):focus-visible {
+  outline: 3px solid var(--thread-accent, currentColor);
+  outline-offset: 2px;
+}
+[data-wb-thread] :is(.wt-pin, .wt-pick) {
+  position: absolute;
+  right: -48px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1;
+  font-family: var(--thread-ui, inherit);
+}
+[data-wb-thread] .wt-count {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 32px;
+  height: 27px;
+  border-radius: 9px 9px 9px 0;
+}
+[data-wb-thread] .wt-count::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -5px 0;
+  height: 6px;
+  width: 9px;
+  background: inherit;
+  clip-path: polygon(0 100%, 0 0, 100% 0);
+}
+[data-wb-thread] :is(.wt-count, .wt-avatar, .wt-pick, .wt-post) {
+  background: var(--thread-accent, color-mix(in srgb, currentColor 14%, transparent));
+  color: var(--thread-reverse, inherit);
+}
+[data-wb-thread] .wt-pick { border-radius: 50%; font-size: 24px }
+[data-wb-thread] .wt-done .wt-count {
+  border-radius: 50%;
+  width: 28px;
+  background: transparent;
+  color: inherit;
+  outline: 1px solid currentColor;
+}
+[data-wb-thread] .wt-done .wt-count::after { display: none }
+[data-wb-thread] .wt-sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+[data-wb-thread] .wt-open { grid-template-rows: 1fr; visibility: visible }
+[data-wb-thread] .wt-clip { min-height: 0; min-width: 0; overflow: hidden }
+[data-wb-thread] .wt-panel {
+  background: var(--thread-paper, color-mix(in srgb, currentColor 6%, transparent));
+  padding: clamp(14px, 3vw, 26px);
+  margin-bottom: 1.3em;
+  overflow-wrap: anywhere;
+}
+[data-wb-thread] .wt-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .3em .8em;
+}
+[data-wb-thread] .wt-quote { margin: 0; padding: 0; flex: 1 1 12em; font: inherit }
+[data-wb-thread] .wt-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-wb-thread] :is(.wt-actions, .wt-log, .wt-form) {
+  font-family: var(--thread-ui, inherit);
+  font-size: clamp(15px, .75em, 18px);
+  line-height: 1.4;
+}
+[data-wb-thread] .wt-actions { display: flex; margin-left: auto; font-weight: bold }
+[data-wb-thread] .wt-change { padding-inline: .5em }
+[data-wb-thread] .wt-change:hover { text-decoration: underline }
+[data-wb-thread] .wt-close { font-size: 24px; font-weight: normal; line-height: 1 }
+[data-wb-thread] .wt-log { padding: 0; margin: 1.2em 0 0; list-style: none }
+[data-wb-thread] .wt-note { display: flex; gap: .8em; margin-top: 1em }
+[data-wb-thread] .wt-avatar {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+[data-wb-thread] .wt-copy { white-space: pre-wrap }
+[data-wb-thread] .wt-name { display: block; margin-bottom: .14em }
+[data-wb-thread] .wt-form { display: flex; margin-top: 1.2em; gap: .5em }
+[data-wb-thread] .wt-form[hidden] { display: none }
+[data-wb-thread] .wt-input {
+  font-size: max(16px, 1em);
+  min-width: 0;
+  width: 100%;
+  resize: vertical;
+  cursor: text;
+  border: 1px solid;
+  padding: .5em;
+}
+[data-wb-thread] .wt-post { padding: .5em 1em; font-weight: bold }
+[data-wb-thread] .wt-post:disabled { opacity: .48; cursor: default }

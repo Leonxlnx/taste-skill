@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cutlist · Kinetic type editor</title>
+  <link rel="stylesheet" href="./cutlist.css">
+  <style>
+    body {
+      margin: 0;
+      background: #161616;
+      color: #f4f4f1;
+      font: 600 16px/1.2 Arial, Helvetica, sans-serif;
+    }
+    main {
+      --cut-paper: #f4f4f1;
+      --cut-ink: #161616;
+      --cut-accent: #ff5023;
+      --cut-face: "Arial Black", Arial, Helvetica, sans-serif;
+      --cut-mono: "SFMono-Regular", Consolas, monospace;
+      height: 100vh;
+      height: 100svh;
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Kinetic type editor"></main>
+  <script type="module">
+    import { mount } from './cutlist.mjs'
+    mount(document.querySelector('main'), { word: 'SHIFT' })
+  </script>
+</body>
+</html>

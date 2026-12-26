@@ -12,7 +12,7 @@ import { liveExamples, standalone } from '../skills/taste-skill/assets/workbook/
 
 const items=components()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,32)
+assert.equal(ids.length,40)
 assert.equal(new Set(ids).size,ids.length)
 const examples=liveExamples()
 assert.deepEqual(examples.map(x=>x.id).sort(),ids)
@@ -29,6 +29,14 @@ for(const name of ['..','../press','subtitle/foo','unknown','constructor','proto
   assert.throws(()=>standalone(name))
 }
 const sample={
+  handoff:'Startnummer für den Lauf wählen',
+  procession:'Choose festival gigs for my night',
+  register:'Inspect a woven fabric up close',
+  cutlist:'Trim three typographic clips',
+  thread:'Reply to a comment on a passage',
+  redact:'Redact private names in a document',
+  context:'Choose the files that fit in the context budget',
+  difference:'Compare layout changes between revisions',
   retry:'Retry saving the remaining failed rows',
   branches:'Compare two implementations of a function',
   budget:'Estimate the monthly bill for 500 requests',
@@ -71,6 +79,8 @@ for(const [id,title] of Object.entries(sample)) {
   assert.deepEqual(actions([title],'normal','end'),[])
 }
 for(const goal of [
+  'Choose a festival ticket', 'Comment on this version of the code',
+  'Pick a size for the trousers', 'Edit the chart title', 'Compare layout options',
   'Show the price of an API request','Compare external links','Choose quick links',
   'Which ink cartridge is compatible?', 'Test whether this phone runs the app',
   'Select an item located between chapters', 'Undo one preview without changing the others',

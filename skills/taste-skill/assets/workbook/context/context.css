@@ -1,0 +1,226 @@
+[data-wb-context] {
+  container-type:inline-size;
+  color:inherit;
+  font:inherit;
+  --paper:var(--context-paper,Canvas);
+  & * { box-sizing:border-box }
+  & button, & select, & input {
+    color:inherit;
+    background:transparent;
+    border:0;
+    font:inherit;
+    border-radius:0;
+    margin:0;
+    padding:0;
+    min-height:44px;
+  }
+  & button, & select, & .line label, & .file input { cursor:pointer }
+  & :focus-visible { outline:3px solid currentColor; outline-offset:4px }
+  & header, & .actions {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px 24px;
+  }
+  & header { margin-bottom:clamp(36px,6cqi,90px) }
+  & h2, & h3 { margin:0; letter-spacing:-.05em; font-weight:650 }
+  & h2 { font-size:clamp(1.6rem,3.3cqi,3.5rem); max-width:100% }
+  & .picker {
+    position:relative;
+    display:inline-flex;
+    max-width:100%;
+    vertical-align:baseline;
+    align-items:center;
+  }
+  & .picker::after {
+    content:'';
+    position:absolute;
+    inset-inline-end:.14em;
+    width:.31em;
+    height:.31em;
+    border:solid currentColor;
+    border-width:0 .075em .075em 0;
+    transform:translateY(-20%) rotate(45deg);
+    pointer-events:none;
+  }
+  & select {
+    appearance:none;
+    field-sizing:content;
+    letter-spacing:inherit;
+    padding-inline-end:.82em;
+    max-width:100%;
+    border-bottom:.07em solid;
+  }
+  & option { color:CanvasText; background:Canvas }
+  & .budget {
+    position:relative;
+    font-size:clamp(.94rem,1.48cqi,1.3rem);
+    letter-spacing:-.025em;
+    text-align:end;
+  }
+  & strong { display:block; font-variant-numeric:tabular-nums }
+  & .notice {
+    position:absolute;
+    top:calc(100% + 6px);
+    inset-inline-end:0;
+    width:min(24em,100cqi);
+    font-weight:650;
+  }
+  & .lines { display:grid; gap:clamp(12px,1.7cqi,28px) }
+  & .line, & .line label {
+    display:grid;
+    align-items:center;
+    grid-template-columns:minmax(0,1fr) 44px;
+    gap:8px;
+  }
+  & .line label { grid-template-columns:minmax(0,1fr) clamp(9rem,15cqi,14rem) }
+  & .prose {
+    overflow:clip;
+    overflow-clip-margin:.12em;
+    font-size:10cqi;
+    font-weight:400;
+    line-height:1.04;
+    letter-spacing:-.065em;
+    overflow-wrap:anywhere;
+  }
+  & .slot {
+    display:inline-block;
+    font-family:var(--context-answer,inherit);
+    font-style:italic;
+    position:relative;
+    max-width:calc(100% - .1em);
+    letter-spacing:-.05em;
+    margin-inline-start:.06em;
+  }
+  & .slot.blank { width:var(--extent) }
+  & .stop { display:inline-block; padding-inline-start:.03em }
+  & .word { display:inline-block; max-width:100% }
+  & .ghost {
+    position:absolute;
+    inset:0 auto auto 0;
+    width:max-content;
+    max-width:100cqi;
+    max-height:1.16em;
+    overflow:clip;
+    pointer-events:none;
+  }
+  & .missing {
+    position:absolute;
+    width:1px;
+    height:1px;
+    inset:0 auto auto 0;
+    clip-path:inset(50%);
+    overflow:hidden;
+  }
+  & .frame, & .caret {
+    position:absolute;
+    inset:.11em auto .05em 0;
+    pointer-events:none;
+  }
+  & .caret { width:.035em; background:currentColor; opacity:0 }
+  & .frame {
+    width:100%;
+    display:grid;
+    place-items:center;
+    transform-origin:left;
+    transform:scaleX(0);
+  }
+  & .blank .frame { transform:scaleX(1); pointer-events:auto }
+  & .frame::before, & .frame::after {
+    content:'';
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:.17em;
+    border:.034em solid;
+  }
+  & .frame::before { left:0; border-right:0 }
+  & .frame::after { right:0; border-left:0 }
+  & .plus, & .plus::after {
+    width:.38em;
+    height:.037em;
+    background:currentColor;
+    display:block;
+  }
+  & .plus::after { content:''; transform:rotate(90deg) }
+  & .file {
+    display:flex;
+    gap:.77em;
+    align-items:center;
+    min-height:44px;
+    font-size:clamp(1rem,1.68cqi,1.4rem);
+    letter-spacing:-.03em;
+    overflow-wrap:anywhere;
+  }
+  & .file input {
+    appearance:none;
+    display:grid;
+    place-items:center;
+    width:1.35em;
+    flex:none;
+    min-height:0;
+    height:1.35em;
+    border:2px solid;
+    border-radius:.18em;
+  }
+  & .file input:checked { background:currentColor }
+  & .file input:checked::before {
+    content:'';
+    width:.33em;
+    height:.62em;
+    border:solid var(--paper);
+    border-width:0 .13em .13em 0;
+    transform:translateY(-.07em) rotate(45deg);
+  }
+  & small { display:block; margin-top:.15em; font-size:.8em; letter-spacing:0 }
+  & .edit { display:grid; place-items:center }
+  & .edit svg { width:22px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linejoin:round }
+  @media (hover:hover) {
+    & .line label:hover b { text-decoration:underline; text-underline-offset:.15em }
+    & button:hover:not(:disabled), & select:hover { background:color-mix(in srgb,currentColor 10%,transparent) }
+  }
+  & dialog {
+    color:inherit;
+    background:var(--paper);
+    border:2px solid;
+    width:min(27rem,92vw);
+    padding:clamp(18px,3cqi,32px);
+  }
+  & dialog::backdrop { background:rgb(0 0 0 / .48) }
+  & form { display:grid; gap:16px }
+  & h3 { font-size:2rem; overflow-wrap:anywhere }
+  & form label {
+    display:grid;
+    align-items:center;
+    gap:8px;
+    grid-template-columns:30% minmax(0,1fr);
+    overflow-wrap:anywhere;
+  }
+  & form input { min-width:0; border:1px solid; padding:8px }
+  & .actions button { padding:0 12px; font-weight:bold }
+  & button.save { border:2px solid }
+  & button:disabled { opacity:.5; cursor:default }
+  @container (max-width:42rem) {
+    & header { margin-bottom:34px }
+    & .line { row-gap:0 }
+    & .line label { display:contents }
+    & .prose { grid-column:1/-1; font-size:min(14.5cqi,4.8rem) }
+    & .info { display:flex; gap:10px; align-items:baseline }
+    & .file { gap:10px }
+    & .lines { gap:clamp(18px,3.8svh,32px) }
+    & small { font-size:.88em }
+  }
+  @container (max-width:27rem) {
+    & header { display:block }
+    & h2 { font-size:clamp(1.5rem,8.4cqi,2rem) }
+    & .budget { text-align:start; margin-top:10px }
+    & strong { display:inline; margin-inline-start:5px }
+    & .notice { inset-inline-start:0; font-size:.875rem }
+  }
+  @media (forced-colors:active) {
+    & .file input { appearance:auto }
+    & .file input:checked::before { content:none }
+    & .plus, & .plus::after, & .caret { background:CanvasText; forced-color-adjust:none }
+  }
+}
