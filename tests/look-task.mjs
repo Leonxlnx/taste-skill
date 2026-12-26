@@ -64,6 +64,50 @@ try {
   assert.match(later.stderr, /JSON file/);
   console.log('ok - bounded tasks and checkpoints, offline files only, validate the full batch before launch');
   if (!process.argv.includes('--no-browser')) {
+    // The total is correct at the beginning and again at the end.
+    fs.writeFileSync(path.join(root,'totals.html'), `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a seat</title>
+<style>
+  body { margin: 16px; font: 18px/1.5 Arial, sans-serif; color: #141414; background: white }
+  button { font: inherit; padding: 10px 12px; color: inherit; background: white; border: 1px solid }
+</style>
+<h1>Book a seat</h1>
+<button type="button" class="one">One</button>
+<button type="button" class="two">Two</button>
+<button type="button" class="three">Three</button>
+<p>Quote <span class="quote" data-wb-bind="private-seat-total">$0</span></p>
+<p>Confirmation <span class="receipt" data-wb-bind="private-seat-total">$0</span></p>
+<script>
+  const quote = document.querySelector('.quote');
+  const receipt = document.querySelector('.receipt');
+  document.querySelectorAll('button').forEach((button, index) => {
+    button.onclick = () => {
+      quote.textContent = '$' + 137 * (index + 1);
+      if (index === 0) receipt.textContent = quote.textContent;
+    };
+  });
+</script>
+</html>`);
+    fs.writeFileSync(path.join(root,'choose.json'), `[
+  ["see", ".quote", "$0"],
+  ["tap", ".one"],   ["see", ".quote", "$137"],
+  ["tap", ".two"],   ["see", ".quote", "$274"],
+  ["tap", ".three"], ["see", ".quote", "$411"],
+  ["tap", ".one"],   ["see", ".quote", "$137"]
+]`);
+    const changed = await test(['totals.html', '--full', '--quick', '--task', 'choose.json', '--json'], 0);
+    const selection = JSON.parse(changed.stdout);
+    assert.deepEqual(selection.views.map(v => v.width), [1440,390]);
+    for (const v of selection.views) {
+      assert.deepEqual(v.task, {steps:9,completed:9,checkpoints:[1,3,5,7,9]});
+      const wrong = v.findings.filter(f => f.code==='state-mismatch');
+      assert.deepEqual(wrong.map(f => f.where.split(' ')[1]), ['5','7']);
+      assert(wrong.every(f => f.level==='review'));
+    }
+    assert.doesNotMatch(changed.stdout, /private-seat-total|\$(137|274|411)|\.quote|\.receipt/);
     // Never call a native clipboard in this test, even if the setup is missing.
     // The branch under test must be present in a fresh document after reopen.
     fs.writeFileSync(path.join(root,'copy.html'), [

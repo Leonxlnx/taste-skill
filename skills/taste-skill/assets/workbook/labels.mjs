@@ -54,7 +54,7 @@ export function labelScan(options = {}) {
   // A page-level overflow test misses this completely if an ancestor clips.
   // Read only painted text runs, including those outside a zero-width box.
   const textBlocks = heading + ',p,blockquote,li,dt,dd,figcaption,div,section,small,span,article,a,button';
-  for (const el of doc.querySelectorAll(textBlocks)) {
+  if (!options.bindingsOnly) for (const el of doc.querySelectorAll(textBlocks)) {
     if (el.closest(skip)) continue;
     const rect = el.getBoundingClientRect();
     if (rect.height < 6 || rect.bottom < 0 || rect.top >= height || rect.left >= width || rect.right < 0) continue;
@@ -113,9 +113,10 @@ export function labelScan(options = {}) {
     const value = (el.innerText ?? el.textContent).normalize('NFC').trim().replace(/\s+/gu, ' ');
     if (values.has(key) && values.get(key) !== value) {
       const r = el.getBoundingClientRect();
-      if (visible(r)) note('state-mismatch', el, 'Two values marked as equal disagree. Recheck the selection, calculation and confirmation together after changing it.', r.top);
+      if (visible(r) || (options.bindingsOnly && r.width > 1 && r.height > 3)) note('state-mismatch', el, 'Two values marked as equal disagree. Recheck the selection, calculation and confirmation together after changing it.', r.top);
     } else values.set(key, value);
   }
+  if (options.bindingsOnly) return findings;
   // An absolutely positioned filmstrip can be painted successfully
   // into a zero-width canvas inside a working button.
   for (const el of doc.querySelectorAll('button canvas,a[href] canvas,[role=button] canvas')) {

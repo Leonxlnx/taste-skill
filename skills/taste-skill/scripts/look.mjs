@@ -307,6 +307,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
       view.frames = [];
       const checkInk = !!options.strip && !task;
       const track = checkInk && options.kind !== 'dashboard' && points.length >= 3;
+      const checkStep = task && options.full && options.motion !== 'task' && existsSync(book) && (await import(book)).checkStep;
       const act = task && (() => {
         const capture = async (step, failed) => {
           const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
@@ -318,6 +319,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
               f.where = 'step ' + step + ' ' + f.where;
               view.findings.push(f);
             }
+            if (checkStep) await checkStep(run,view,step);
           }
         };
         return tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });

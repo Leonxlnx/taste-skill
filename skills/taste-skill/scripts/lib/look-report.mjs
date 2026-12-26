@@ -443,7 +443,7 @@ export function summarize(report, out) {
   const byCode = new Map();
   for (const { width, findings, edges } of report.views.concat(report.pages || [])) {
     for (const f of findings) {
-      const key = f.level + ' ' + f.code + (f.where.startsWith('also-') || ['task', 'hold', 'ink', 'motion'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
+      const key = f.level + ' ' + f.code + (f.where.startsWith('also-') || ['task', 'hold', 'ink', 'motion', 'state-mismatch'].includes(f.code) ? ' ' + f.where + ' ' + f.what : '');
       if (!byCode.has(key)) byCode.set(key, { ...f, widths: new Set() });
       const set = byCode.get(key).widths;
       if (f.code === 'resize' && edges) {

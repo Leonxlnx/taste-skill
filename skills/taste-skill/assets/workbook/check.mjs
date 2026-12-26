@@ -30,3 +30,14 @@ export async function reviewer(run,view,previous,typesetOnly=false) {
     }
   }
 }
+
+// A task can restore the original state before the final screenshot.
+// Keep the first mismatch per completed checkpoint, without its selector.
+export async function checkStep(run,view,step) {
+  const [issue]=await run(labelScan,{bindingsOnly:true})
+  if(!issue)return
+  const code='state-mismatch'
+  view.counts[code]=(view.counts[code]??0)+1
+  const where='step '+step+' scroll '+Math.max(0,issue.y)+'px'
+  view.findings.push({level:'review',code,where,what:issue.message})
+}

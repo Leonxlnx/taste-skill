@@ -75,6 +75,9 @@ export function layoutCSS(rows) {
     '.wb-region { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; container: wb / inline-size; }',
     '.wb-frame { margin-inline: auto; max-inline-size: var(--wb-width, 88rem); display: grid; align-items: center; position: relative; isolation: isolate; min-inline-size: 0;',
     '  gap: var(--wb-gap, clamp(1.25rem, 3cqi, 3.75rem)); box-sizing: border-box; padding-block: var(--wb-space, clamp(3rem, 7cqi, 8rem)); padding-inline: var(--wb-gutter, clamp(1.125rem, 5cqi, 6rem)); }',
+    // Preserve this guard when a project transfers the chosen layout
+    // to its own grid. Aspect ratio plus min-height can expand a 1fr track.
+    ':where([data-grid^="book-"]) > * { min-inline-size: 0; }',
     '.wb-frame > [data-slot] { min-inline-size: 0; max-inline-size: 100%; margin: 0; overflow-wrap: anywhere; }',
     '.wb-frame :where(img,video,svg,canvas) { max-inline-size: 100%; }',
     '.wb-frame :is(button,input,select,textarea) { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; }',

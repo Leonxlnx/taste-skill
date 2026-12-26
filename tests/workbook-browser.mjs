@@ -69,8 +69,19 @@ try{
     await put(price+suffix)
     const result=await evaluate(labelScan,{})
     assert.equal(result.some(x=>x.check==='state-mismatch'),issue)
+    const only=await evaluate(labelScan,{bindingsOnly:true})
+    assert.deepEqual(only,result.filter(f=>f.check==='state-mismatch'))
     assert(!/private-key|Nínive|999|other/.test(JSON.stringify(result)))
   }
+  await put(price+'<p data-wb-bind="private-key">Another value</p><h1 style="width:2em;overflow:hidden;white-space:nowrap">Cut off</h1>')
+  assert.deepEqual((await evaluate(labelScan,{bindingsOnly:true})).map(x=>x.check),['state-mismatch'])
+  await width(320)
+  const map='<div data-grid="book-412" style="display:grid;grid-template-columns:1fr"><div style="width:100%;aspect-ratio:1.32;min-height:265px"></div></div>'
+  await put(map.replace('book-412','external'))
+  const over=()=>document.documentElement.scrollWidth>innerWidth
+  assert(await evaluate(over))
+  await put(map)
+  assert(!await evaluate(over))
   for(const w of [0,90]){
     await put('<button>Film<canvas width="250" height="48" style="width:'+w+'px;height:48px"></canvas></button>')
     const result=await evaluate(labelScan,{})
