@@ -123,11 +123,11 @@ export const changes={
 // effective seeds instead, so one draw can be replayed in another folder.
 export function editionFor(kind,{media,views,pool,image,single,scene,pace}){
   if(kind==='dashboard'||scene==='off'||pace==='calm'||pace==='still')return;
-  const code=media?.[0]??(kind==='software'?'u':'x');
+  const code=kind==='software'?'u':media?.[0]??'x';
   const size=views??(single?1:image?.length??pool??1);
   const ids=[];
   editions.forEach(([set],i)=>{
-    if(set.includes(code)&&Number(set.match(/\d/)?.[0]??1)<=size)ids.push(i+1);
+    if(kind==='software'?set==='ud':set.includes(code)&&Number(set.match(/\d/)?.[0]??1)<=size)ids.push(i+1);
   });
   return seed=>ids[hash('site/'+seed)%ids.length];
 }

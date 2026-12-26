@@ -169,7 +169,7 @@ export function annotate(pick,options,sample=false){
   const study=assign(pick,options);
   const focus=productionCase(pick,options,sample);
   if(focus?.sample)pick.sample=focus.sample;
-  if(focus&&study)study.production=focus.shot;
+  if(focus&&study&&pick.kind!=='software')study.production=focus.shot;
   if(study){
     const plan=study.production?
       'Adapt the shot to the available work. '+study.production+

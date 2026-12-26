@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { production } from '../skills/taste-skill/assets/identity/production.mjs';
 import { assign } from '../skills/taste-skill/assets/identity/direction.mjs';
 import { sampleFor } from '../skills/taste-skill/scripts/lib/samples.mjs';
-import { evidence } from '../skills/taste-skill/assets/identity/work.mjs';
 const brief={kind:'software',id:'shelf'};
 const opts={media:'ui',pace:'showcase'};
 const motions=new Set();
@@ -26,15 +25,12 @@ for(const [summary,key,n] of [
     const a=assign(job,args);
     assert.deepEqual(assign(job,args),a);
     assert(a.move.length<340&&!/[<>;:\x00-\x1F]|doNotPrintMyText/.test(a.move),a.move);
-    const start=shot?evidence(sample,seed)+' ':'';
-    assert(a.move.startsWith(start),key);
-    if(key!=='software'){
-      assert(a.production?.startsWith(start),key);
-      assert(a.production.length<430&&!/[<>;:\x00-\x1F]|doNotPrintMyText/.test(a.production),a.production);
-    }else assert(!a.production);
-    if(shot)assert(!assign({...job,sample:undefined},args).production);
-    if(!shot)assert(!assign(job,{...args,image:'existing.jpg'}).production);
-    items.add(a.move.slice(start.length));
+    // Demo content and a supplied screenshot must never change the art direction.
+    assert.equal(a.production,undefined,key);
+    assert.equal(a.move,assign({...job,sample:undefined},args).move);
+    assert.equal(a.move,assign(job,{...args,image:['existing.webp']}).move);
+    assert(!/clock|chronograph|rover|pottery|toy |steer|fan blades|machine that|construct a|make an object/i.test(a.move),a.move);
+    items.add(a.move);
     for (const extra of [{pace:'still'},{pace:'calm'},{scene:'off'}]) assert(!assign(job,{...args,...extra}));
     assert(!assign({...job,kind:'dashboard'},args));
   }

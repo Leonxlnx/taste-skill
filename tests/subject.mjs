@@ -36,7 +36,8 @@ for (const [kind,summary,media,count,fiction] of tasks) {
     annotate(p,{...opts,pace},true);
     const out=printStyles(r);
     assert.equal(!!p.sample,fiction);
-    assert.equal(out.includes(shot),pace==='showcase',summary+' '+pace);
+    assert.equal(out.includes(shot),pace==='showcase'&&kind!=='software',summary+' '+pace);
+    if(pace==='showcase'&&kind==='software')assert(p.direction && !/Adapt the shot/.test(p.direction));
     if(fiction)assert(out.includes(p.sample));
     if(pace!=='showcase')assert(!p.direction);
     assert(!out.includes('secret.user@'));

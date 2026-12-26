@@ -128,3 +128,14 @@ for(const [kind,summary,media] of [
   }
 }
 console.log('ok - '+all.size+' coordinated editions and '+moves.size+' changes, media fit, pace, replay, private editor and batch diversity');
+
+for(const media of ['model','ui','data','film','work','photo','type',undefined]){
+  const pick=editionFor('software',{media,views:6,pace:'showcase'});
+  const used=new Set();
+  for(let seed=0;seed<256;seed++){
+    const [,name]=editions[pick(seed)-1];
+    assert(['transaction','exception','revision','console','history','pipeline'].includes(name),name);
+    used.add(name);
+  }
+  assert.equal(used.size,6);
+}

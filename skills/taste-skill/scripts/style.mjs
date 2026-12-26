@@ -382,7 +382,7 @@ export function style(kind, facts, options = {}) {
   if (options.story && from !== undefined) {
     if (!brief.cues[0]?.startsWith('use/')) input.details = detailDraw(kind, raw, facts, options);
     input.fixed = /\b(?:redesign|existing|supplied|logo|wordmark|preserve|brand (?:book|guide|rules|asset)|bestehend|vorhanden|beibehalten|wortmarke)/i.test(raw);
-    input.sample = options.sample && !invent && !!sampleFor(brief.cues[0],0);
+    input.sample = options.sample && !input.fixed && !options.image && !pool && !invent && !!sampleFor(brief.cues[0],0);
     input.edition = editionFor(kind,options);
   }
   input.letters = lettering(kind, facts, options);
