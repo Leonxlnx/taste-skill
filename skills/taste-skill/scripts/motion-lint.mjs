@@ -3,10 +3,11 @@
   taste-skill motion-lint.mjs - finds the motion faults that can be read from the code, before a browser opens.
   Node 22, no packages. The rules it reads are in references/motion.md (Motion craft, Never).
 
-    node <skill>/scripts/motion-lint.mjs <page.html | folder | .css | .js> [more files] [--kind <kind>] [--json] [--kit]
+    node <skill>/scripts/motion-lint.mjs <page.html | folder | .css | .js> [more files] [--kind <kind>] [--root <dir>] [--json] [--kit]
 
   It reads a page's own motion: its <style> blocks, style="" attributes, inline <script>s, and the stylesheets and
-  scripts it links from its own folder. The kit's files (anything linked under assets/) are left out: they are linted
+  scripts it links from its own folder. A link that starts at the site's root (/style.css) is read from --root, or from
+  the page's folder without it. The kit's files (anything linked under assets/) are left out: they are linted
   on their own (node motion-lint.mjs <skill>/assets/motion/motion.css) and pass. --kit reads them as well.
   A .css or .js file given by name is read as it is.
 
@@ -31,16 +32,17 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const die = (m) => { console.error('motion-lint: ' + m); process.exit(2); };
 const files = [];
-let asJson = false, KIND = '', KIT = false;
+let asJson = false, KIND = '', KIT = false, ROOT = '';
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--json') asJson = true;
   else if (a === '--kit') KIT = true;
   else if (a === '--kind' || a === '--page') { KIND = String(args[++i] || '').toLowerCase(); if (!/^(tech|software|gaming|product|place|service)$/.test(KIND)) die('--kind takes tech, software, gaming, product, place or service'); }
+  else if (a === '--root') { ROOT = args[++i] || ''; if (!ROOT || ROOT.startsWith('--')) die('--root needs a folder'); }
   else if (a.startsWith('--')) die('unknown option ' + a);
   else files.push(a);
 }
-if (!files.length) die('usage: motion-lint.mjs <page.html | folder | .css | .js> [more] [--kind <kind>] [--json] [--kit]');
+if (!files.length) die('usage: motion-lint.mjs <page.html | folder | .css | .js> [more] [--kind <kind>] [--root <dir>] [--json] [--kit]');
 
 // the hero entrances the kit has (assets/motion/meta.json, entrances); "" and "off" are the default and the scene's hero
 const ENTRANCES = new Set(['', 'fade', 'rise', 'words', 'settle', 'unveil', 'set-type', 'focus', 'exposure', 'aperture', 'line-blocks', 'doors', 'product-at-work', 'still', 'off', 'stagger']);
@@ -408,7 +410,8 @@ function lint(file) {
       .concat([...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map((m) => ['js', m[1]]));
     for (const [t, href] of linked) {
       if (!href || /^(https?:)?\/\//i.test(href) || href.startsWith('data:')) { if (href && /lenis|locomotive/i.test(href)) F('motion-scroll-library', where, href); continue; }
-      const p = path.resolve(dir, href.split(/[?#]/)[0]);
+      const ref = href.split(/[?#]/)[0];
+      const p = ref.startsWith('/') ? path.join(path.resolve(ROOT || dir), ref) : path.resolve(dir, ref);
       const kit = /(^|\/)assets\//.test(p.replace(/\\/g, '/'));
       if (kit && !KIT) { if (/motion\.(css|js)$/.test(href)) ctx.reduced = true; continue; }
       let txt = ''; try { txt = fs.readFileSync(p, 'utf8'); } catch { continue; }
