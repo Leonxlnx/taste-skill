@@ -185,6 +185,10 @@ for(const [group,others,order] of [
   [alike,rest,'NTW'],
   [['feature','broadside','light','sightline','showcase'],['proofs','portrait','salon','library'],'NWT']
 ]){
+  // A drifted control can make this diversity test impossible. Compare
+  // all five reading orders, including the independent phone openings.
+  const key = id => [...new Set(siteFrames[id].narrow[1].match(/[NTWS]/g))].join('');
+  assert.equal(new Set([order,...others.map(key)]).size,5);
   for(const id of group){
     const areas=siteFrames[id].narrow[1];
     assert.equal([...new Set(areas.match(/[NTWS]/g))].join(''),order,id);

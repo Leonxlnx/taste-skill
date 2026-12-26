@@ -123,7 +123,8 @@ export const siteFrames = {
     cue:'Name at eye level. Bleed one edge.',
     fit:6, level:[7.4,14],
     wide:['7fr 5fr','WN/WT/WC/WA','1fr auto auto 1fr'],
-    narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
+    // Let the photograph lead on both screens. Keep the menu outside the image.
+    narrow:[single,'W/N/T/C/A','1fr auto auto auto auto'],
     roles:{W:'Keep eyes visible. For uncropped use data-whole on img.'},
     rules:{
       page:'column-gap: var(--space); padding: 0 var(--space) 0 0;',
@@ -132,7 +133,7 @@ export const siteFrames = {
       T:strong,N:up+' padding-top: var(--space);',A:up+' padding-bottom: var(--space);'
     },
     small:{
-      page:'padding: var(--space);',N:spread+' padding-top: 0;',
+      page:'padding: 0 var(--space) var(--space);',N:spread+' padding-top: 0;',
       W:'margin-inline: calc(-1 * var(--space)); min-block-size: min(54svh,102vw);',
       'W img[data-whole]':hung('64svh','left'), T:right,C:right,A:right+' padding-bottom: 0;'
     }
