@@ -6,6 +6,9 @@ Copy only the modules you need and the matching `.d.mts` declarations for TypeSc
 
 ## Choose a material for the lettering or light
 
+- **[inlay.mjs](inlay.md)** lifts a detail from a real screenshot or photograph. Give it a closer crop at phone width. Open the full image without losing the point of interest.
+- **[chronicle.mjs](chronicle.md)** replays a recorded run. Scrub several tasks on a shared dial and see where a retry consumed the time budget. Keep the table of exact times.
+- **[kinotype.mjs](kinotype.md)** weaves a short word from two inks. Keep a plain text fallback and use only where custom capitals suit the brand.
 - **[chromatype.mjs](chromatype.md)** folds one to four short lines into physical steps. Set the ink and optionally light one line in a second color. Use the actual brand font when it matters.
 - **[dyeplate.mjs](dyeplate.md)** casts light through a lens. Reserve enough clear paper for live text. Drag the light or save a still.
 

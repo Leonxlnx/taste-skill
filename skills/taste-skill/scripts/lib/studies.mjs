@@ -3,6 +3,7 @@
 // remain usable offline and do not prescribe its color, type or imagery.
 import './help.mjs';
 import { hash } from './style-random.mjs';
+import { productionCase } from '../../assets/identity/subject.mjs';
 import { assign } from '../../assets/identity/direction.mjs';
 import { workshop } from './workshop.mjs';
 import { studio, pair, firstProof } from '../../assets/identity/studio.mjs';
@@ -163,13 +164,18 @@ export function light(pick,options) {
   pick.detail={...d,proof,color:{paper,ink,mark,next:mark,other:paper}};
 }
 
-export function annotate(pick,options){
+export function annotate(pick,options,sample=false){
   pick.research=research(pick,options);
   const study=assign(pick,options);
+  const focus=productionCase(pick,options,sample);
+  if(focus?.sample)pick.sample=focus.sample;
+  if(focus&&study)study.production=focus.shot;
   if(study){
     const plan=study.production?
       'Adapt the shot to the available work. '+study.production+
-      ' Keep the decisive frame legible at rest. The brief wins.':
+      (pick.kind==='software'&&options.media==='ui'?
+        ' Outside the UI, enlarge a working detail or leave clear space. Keep scenery inside its source.':
+        ' Keep the decisive frame legible at rest.')+' The brief wins.':
       study.move;
     pick.direction=plan+(study.studio?
       '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+

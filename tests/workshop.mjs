@@ -57,6 +57,12 @@ for(const name of ['album','diptych','negatives','horizon']){
 {
   const pick={kind:'software',story:{edition:'field'},seed:0};
   const cues=[
+    ['ui','Inspect a detail in the screenshot','inlay'],
+    ['photo','Foto mit Lupe','inlay'],
+    ['type','Hand woven lettering','kinotype'],
+    ['type','Gewebte Buchstaben','kinotype'],
+    ['data','Replay the trace for two tasks','chronicle'],
+    ['ui','Laufzeit pro Aufgabe und Zeitbudget','chronicle'],
     ['film','Foley demo for a silent short','takes'],
     ['ui','Kurze Szenen vertonen','takes'],
     ['work','Articulated cut-outs','hinge'],
@@ -67,6 +73,14 @@ for(const name of ['album','diptych','negatives','horizon']){
     ['type','Plakat in zwei Formaten','reflow'],
   ];
   for (const [media,summary,name] of cues) {
+    const opt={media,pace:'showcase',summary};
+    if (['inlay','kinotype','chronicle'].includes(name)) {
+      const used=a=>workshop(pick,a)?.includes(name+'.mjs');
+      assert(!used({...opt,summary:'without '+summary}));
+      assert(!used({...opt,scene:'off'}));
+      assert(!used({...opt,pace:'still'}));
+      if (name==='kinotype') assert(!used({...opt,display:'client'}));
+    }
     const hint=workshop(pick,{media,pace:'showcase',summary});
     assert(hint?.startsWith('See '+name+'.mjs in assets/continuity/README.md.')&&hint.length<=228,hint);
     assert.equal(workshop(pick,{media,pace:'calm',summary}),undefined);

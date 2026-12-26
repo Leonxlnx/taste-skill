@@ -23,6 +23,20 @@ export function workshop(pick,options) {
 
   // Match a specific operation. A record shop needn't become a sequencer.
   const brief=(options.summary||'').toLowerCase().replace(/[-\u2013\u2014]/g,' ');
+  if (!/\b(?:avoid|without|omit|no|never|static|still|ohne|kein\w*|vermeide\w*|statisch\w*)\b/.test(brief)) {
+    if ((page||media==='ui')&&
+        /\b(?:screenshot[s]?|photograph|scan|foto|bildschirmfoto|aufnahme)\b/.test(brief)&&
+        /\b(?:lift (?:a |one |the )?detail|inspect (?:a |one |the )?detail|zoom (?:in)?to (?:the |a )?detail|detail (?:anheben|vergrößern)|lupe|magnify)\b/.test(brief))
+      return movement('inlay','Raise one readable part of the actual image. Give phones a closer crop and keep the original available.');
+    if ((media==='ui'||media==='data')&&
+        /\b(?:trace|task[s]?|jobs?|retries|profiling|laufzeit|aufgaben)\b/.test(brief)&&
+        /\b(?:replay|scrub|time budget|wiedergeben|zeitbudget)\b/.test(brief))
+      return movement('chronicle','Replay measured times on one dial. Keep exact values and names in a table. Use only a handful of tasks.');
+    if ((!media||media==='type'||media==='ui')&&!options.image&&!options.display&&
+        !/\b(?:font file|brand font|hausschrift)\b/.test(brief)&&
+        /\b(?:woven|weave|interlaced|geflochtene|gewebte) (?:type|letters?|word|lettering|title|schrift|buchstaben)\b/.test(brief))
+      return movement('kinotype','Turn the strokes of one short word over in strips of ink. Keep its spelling. Use only for A to Z.');
+  }
   // Match the material and how it should move. Never trade supplied
   // photography, a technical model or a named typeface for a demo.
   if ((!media||media==='type'||media==='ui')&&!options.image&&!options.display&&

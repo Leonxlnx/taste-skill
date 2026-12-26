@@ -22,7 +22,7 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 **Build the convincing part first.** What will the visitor be able to judge?
 
-- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` first. Use that case inside the product. Keep its branding separate. Leave desktop wallpaper inside its screenshot. For AI let visitors check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
+- **Software.** Make a real action work. For an open demo run `style.mjs` with `--sample` first. Frame the change. Carry one exact value from input to result. Keep controls close, even on phones. For AI let people check or correct an answer. Crop to a legible detail and offer the full view. Treat desktop wallpaper as part of the screenshot only.
 - **Dashboard.** Start inside the task. Reconcile filters, counts and totals after an edit. No marketing page or section quota.
 - **Portfolio.** Show work in use and the decision behind it. Credit roles. Give projects detail pages.
 - **Product or place.** Make scale, material or the view tangible. Put the deciding difference beside the choice. Keep terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
@@ -31,7 +31,7 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 For ambitious sites try two ideas for the same choice. Start one from how the work is made, one from how someone uses it. Change what fills the frame and what the visitor can do. If restyling one gets you the other, go further.
 
-Test each at the opening and the quietest useful moment. Build the bolder one that reads on a phone. Keep its medium and light. Let a detail change jobs. Bring the visitor’s own result into the ending.
+Test both at the opening and the quietest useful moment. Keep the bolder one that reads on a phone. Swap in another product. If the picture still fits, choose a closer detail. Keep its medium and light. Let it change jobs. Bring the visitor’s result into the ending.
 
 **Type and color.** Try the title with a longer subhead. Keep each face’s own width, weight and spacing. Fix specific collisions where you can see them. Keep menus near 16px. Take colors from the brand or work. Test every surface. In this kit, compare [three proofs](assets/identity/README.md) with `identity.mjs words.json`. For open colors give only brand, title, heading, body and action. Pass the `--studio` code from `style.mjs` and load the resulting `start.css` instead of scaffold type. Put `.ts-pigment` on the page and `.ts-inverse` on a contrasting section. Keep type and color together. Switch proof for a concrete conflict.
 
@@ -39,7 +39,7 @@ Test each at the opening and the quietest useful moment. Build the bolder one th
 
 **Rhythm.** Make the point in three seconds. Let visitors see the result before interacting. Mirroring a split still repeats it. A bento can group parallel views. Give the last action room.
 
-**Motion.** For immersive or Awwwards work, build 10–15 major changes in one story. Stage a sequence. Layer foreground, lettering and setting. Let one action change the subject, camera and outcome. Hold the result. Dust, fades and repeated entrances don't count. Quiet tasks deserve quiet feedback.
+**Motion.** For immersive or Awwwards work, build 10–15 major changes in one story. Layer foreground, type and setting. Give each move an outcome. Pause halfway. If a subject doubles or tears, register both views around one point. Hold the result. Dust and fades don't count. Keep quiet tasks quiet.
 
 ## Tools
 
@@ -53,11 +53,11 @@ For a design study, use public English or German facts. Omit names and shell syn
 node "<skill>/scripts/style.mjs" <kind> "<trade, material, change, limit, action>" --from auto --start --type --story
 ```
 
-Use `site`, `product`, `place`, `portfolio`, `software` or `dashboard`. Use `--sample` only for an open coding, citation or sound demo. Skip conflicts. Match `--media photo|work|film|ui|model|data|type` to assets. For photos or work add `--views N` including the opening. With `--type`, add `--voice open|quiet|sharp|printed|technical` if the brief calls for it. Use `--pace showcase`, `calm` or `still` as appropriate. Fit a title with `--title "Heading"` in Chrome or Edge. Try `--count 3 --sheet` for more alternatives.
+Use `site`, `product`, `place`, `portfolio`, `software` or `dashboard`. Use `--sample` only for an open demo. Skip conflicts. Match `--media photo|work|film|ui|model|data|type` to assets. For photos or work add `--views N` including the opening. With `--type`, add `--voice open|quiet|sharp|printed|technical` if the brief calls for it. Use `--pace showcase`, `calm` or `still` as appropriate. Fit a title with `--title "Heading"` in Chrome or Edge. Try `--count 3 --sheet` for more alternatives.
 
 Read `sequence.txt`. Start with `body.html` and `body.css`. Let work or controls open a section where planned. Keep context at reading size. Name regions accessibly. For a custom order use `story.mjs <kind> <id> --notes file.txt` with one `name | evidence` line per section. Replace all study labels and shapes. For rich sites prefer React with shared state and real routes.
 
-Keep one font sheet. Put `.ts-title`, `.ts-reading` and `.ts-code` on their own content. Keep `.ts-subhead` for headings. Keep `OFL.txt`. Use project icons or `glyph.mjs` with the notice. Name controls. In `scripts/` see `bento.mjs` for uneven grids, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for stateful buttons. In this kit, see [typeset.mjs](assets/typeset/README.md) for changing lines, [contour.mjs](assets/contours/README.md) for one word or [solid.mjs](assets/solid/README.md) for 3D type. Regroup records with [units.mjs](assets/units/README.md). Arrange photos in a [bento](assets/panels/README.md), [folding grid](assets/continuity/README.md) or [spatial gallery](assets/exhibit/README.md). The [motion tools](assets/continuity/README.md) also let you compare sound takes, hinge cutouts, turn a photo or reformat a poster. Print on [paper](assets/prints/README.md) or [real surfaces](assets/prints/placement.md). Try [live lines](references/type-elements.md) for headings or [frame playback](assets/strip/README.md) for a burst or contact sheet.
+Keep one font sheet. Put `.ts-title`, `.ts-reading` and `.ts-code` on their own content. Keep `.ts-subhead` for headings. Keep `OFL.txt`. Use project icons or `glyph.mjs` with the notice. Name controls. In `scripts/` see `bento.mjs` for uneven grids, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for stateful buttons. In this kit, see [typeset.mjs](assets/typeset/README.md) for changing lines, [contour.mjs](assets/contours/README.md) for one word or [solid.mjs](assets/solid/README.md) for 3D type. Regroup records with [units.mjs](assets/units/README.md). Arrange photos in a [bento](assets/panels/README.md), [folding grid](assets/continuity/README.md) or [spatial gallery](assets/exhibit/README.md). The [motion tools](assets/continuity/README.md) also replay recorded tasks, lift screenshot details, weave lettering, compare sound takes and turn a photo. Print on [paper](assets/prints/README.md) or [real surfaces](assets/prints/placement.md). Try [live lines](references/type-elements.md) for headings or [frame playback](assets/strip/README.md) for a burst or contact sheet.
 
 ## Check in use
 
@@ -71,4 +71,4 @@ Trusted local HTML or loopback only. Try `--slow` under load. Hide the logo. Cou
 
 Test at 320, 390 and desktop. Fit grid tracks with `minmax(0,1fr)` and shrink their contents. Contain moving art locally. Check contrast, legibility, focus, keys, touch and reduced motion. Scroll both ways. Swap after decode. Ignore late replies. Preserve selections.
 
-Type-check even if the build passes. Try every mode and dialog. Check its name and return focus. Compare totals in the UI and export. Round once. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.
+Type-check. Draw each canvas state once. Catch browser errors. Try every dialog. Check its name and return focus. Compare totals in the UI and export. Round once. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.
