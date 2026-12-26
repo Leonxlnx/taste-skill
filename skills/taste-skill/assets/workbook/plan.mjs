@@ -188,6 +188,15 @@ function choreography(brief,entries,recent,seed,record){
     if(brief.motion==='calm')bag=bag.filter(x=>['toggle','act'].includes(x.e.event))
     if(groups.includes('marks'))bag=bag.filter(x=>x.e.event==='hover')
     if(groups.includes('disclose'))bag=bag.filter(x=>x.e.event==='toggle')
+    // A row, pair or column is an action target even when it is not in
+    // a form. Give one unambiguous operation a chance after the primary
+    // workspace family. Never use this for decorative or extra passes.
+    const part=brief.parts[i]
+    if(!bag.length&&explicit&&part.role==='workspace'&&groups.includes('state')&&
+      (part.source==='ui'||part.source==='data')){
+      const direct=motion.response.filter(e=>(e.event==='act'||e.event==='toggle')&&allowed[i](e.id))
+      if(direct.length===1&&!used.has(direct[0].id))bag.push({group:'response',e:direct[0]})
+    }
     if(!bag.length)return
     if(!explicit)bag=fresh(bag,x=>!repeated(recent,x.e.id,3))
     const {group,e}=draw(bag,seed+'-track-'+i+'-'+used.size,x=>x.e.id,x=>{

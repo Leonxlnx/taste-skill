@@ -157,6 +157,34 @@ for(const views of [1,3]){
 }
 for (const carry of [{},null,[],['one',0],[' ',0,1],['x',1,1],['x',2,1],['x',-1,1],['x',0,8],['x',0,1.3],['x',0,'2']])
   assert.throws(()=>input({carry}))
+// An explicit local edit survives projection onto a dashboard with no
+// form. A project-level action never invents one inside a workspace.
+{
+  const board=(proof,extra={})=>readBrief('dashboard',{offer:'An editor',reader:'A team',proof,action:'Save',...extra})
+  const selected=(brief,seed)=>plan(brief,{seed}).entries[0].effects.map(e=>e.id)
+  for(const [proof,expected]of [
+    ['Insert a row in the editable table','respond-insert-row'],
+    ['Swap origin and destination','respond-reverse-pair'],
+    ['Undo a merge of customer records','respond-unmerge-records'],
+    ['Reset column widths in the editable grid','respond-restore-columns']
+  ]){
+    const sample=board(proof)
+    for(let seed=0;seed<20;seed++)assert.deepEqual(selected(sample,seed),[expected],proof+' / '+seed)
+    assert.deepEqual(selected(board(proof,{media:'data'}),7),[expected])
+    assert.deepEqual(selected(board(proof,{motion:'still'}),7),[])
+    const pick=plan(sample,{seed:7})
+    assert.deepEqual(plan(sample,{replay:pick.ticket}),pick)
+    assert.throws(()=>plan(board('Do not '+proof),{replay:pick.ticket}),/motion/)
+  }
+  for(const unrelated of [
+    board('Do not swap origin and destination'),board('Never swap origin and destination'),
+    board('Select origin and destination without swapping them'),board('Inspect origin and destination',{action:'Swap'}),
+    board('Inspect origin and destination. Swap columns.'),board('Copy the JSON'),
+    board('Add a row to the spreadsheet'),board('Source and destination',{action:'Swap'}),
+    board('Swap origin and destination. Insert a row in the editable table.')
+  ])assert.deepEqual(selected(unrelated,7),[])
+}
+
 const coherent=input({carry:['<private-selection>',0,1,2,6]})
 const path=plan(coherent,{seed:7}),connected=blueprint(coherent,path)
 assert.equal((connected.html.match(/data-journey=/g)??[]).length,4)
