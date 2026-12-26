@@ -107,6 +107,22 @@ for(const goal of [
 assert.deepEqual(actions(['See a valid length of stay before asking for a quote']),[])
 assert.deepEqual(actions(['Reserve a hotel room for three nights']),['reserve'])
 assert.deepEqual(actions(['Estimate monthly volume pricing']),['budget'])
+for(const data of [
+  ['Preview the screen at different sizes','reframe'],
+  ['Compare a website at three sizes','reframe'],
+  ['Preview individual edits at three sizes in Design Mode','reframe'],
+  ['Vorschau für verschiedene Bildschirmgrößen','reframe'],
+  ['Estimate monthly costs for API calls','budget'],
+  ['Reject changes to the report','revision']
+])assert.deepEqual(actions([data[0]]),[data[1]],data[0])
+for(const goal of [
+  'Try a pull request about a zero price',
+  'Open a merge request about plan prices',
+  'Preview a proposed edit to the report',
+  'Review image credits',
+  'Compare three sizes of canvas print',
+  'Save a price increase to the calendar'
+])assert.deepEqual(actions([goal]),[],goal)
 assert.deepEqual(actions(['Toggle both ink plates']),['press'])
 assert.deepEqual(actions(['See which paragraph is cited and check the original sentence']),['evidence'])
 assert.deepEqual(actions(['Try two live previews and keep the code from one']),['branches'])
