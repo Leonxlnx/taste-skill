@@ -75,6 +75,8 @@ jobs:
         run: node tests/copy-lint-unicode.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
+      - name: Moments keep keyboard-focused blocks visible
+        run: node tests/moments-focus-visible.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)
         run: node tests/security-static.mjs
       - name: The craft gallery (pairs, moves, no network; no browser)
