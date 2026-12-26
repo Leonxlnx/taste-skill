@@ -166,6 +166,18 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (el.contains(top) || top.closest('label')?.control === el) return true;
       if (!top.contains(el) && !top.closest('dialog[open],[aria-modal="true"],[popover]')) return false;
     };
+    // A flexed field can have full height but no room for even a
+    // character. Test before filtering for visible button-sized boxes.
+    for (const el of items.slice(0, 800)) {
+      if (!el.matches('input,textarea') || !/^(text(area)?|url|search|email|password|tel)$/.test(el.type) ||
+          el.tabIndex < 0 || el.readOnly || el.closest('[inert],[aria-hidden="true"],:disabled') ||
+          !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const r = rect(el), s = css(el);
+      if (r.height >= 18 && r.right >= 0 && r.left < innerWidth && s.pointerEvents !== 'none' &&
+          s.clipPath === 'none' && s.clip === 'auto' &&
+          el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) < 4)
+        review('field-width', el, 'No room to type. Check the flex row and width rules at this breakpoint.');
+    }
     for (const el of actions.slice(0, 800)) {
       if (el.closest('[inert],[aria-hidden="true"]')) continue;
       const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
