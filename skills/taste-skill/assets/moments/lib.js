@@ -25,7 +25,8 @@
                        visible page. Nothing waits for ever. Returns { destroy }.
   split(el, unit)      wraps the words ('words') or letters ('chars') of el in spans
                        (.mo-w, .mo-c, each with an inner .mo-i that moves) and keeps the text readable:
-                       the host gets aria-label, the spans aria-hidden. Returns the inner spans.
+                       nameHost labels the host (aria-label when the role allows a name, otherwise a
+                       visually hidden .mo-sr span), the spans aria-hidden. Returns the inner spans.
   lines(words)         groups word spans into lines by their offsetTop; returns an array of arrays.
   fontsReady(ms)       resolves when the fonts are loaded, or after ms.
   clamp, lerp, ease    the maths.
@@ -97,8 +98,30 @@ export function once(el, fn, { threshold = 0.35, margin = '0px', rescue = 3000 }
   return { destroy() { done = true; clearTimeout(timer); clearTimeout(starve); io.disconnect(); } };
 }
 
+// ARIA 1.2 forbids a name on paragraph/generic roles. Splitting and rolling hide the
+// visible pieces with aria-hidden, so on those hosts the full text must stay readable
+// in a visually hidden span instead of an aria-label axe rejects and screen readers ignore.
+const NAMABLE = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
+const PROHIBITED = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
+export function nameHost(el, text) {
+  if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+  const role = el.getAttribute('role');
+  if (role ? !PROHIBITED.test(role) : NAMABLE.test(el.tagName)) {
+    el.setAttribute('aria-label', text);
+    return;
+  }
+  let sr = [...el.children].find(c => c.classList.contains('mo-sr'));
+  if (!sr) {
+    sr = document.createElement('span');
+    sr.className = 'mo-sr sr-only';
+    sr.setAttribute('style', 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0');
+    el.append(sr);
+  }
+  sr.textContent = text;
+}
+
 export function split(el, unit = 'words') {
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  const text = el.textContent.replace(/\s+/g, ' ').trim();
   const inners = [];
   const wrap = (text, cls) => {
     const s = document.createElement('span');
@@ -134,6 +157,7 @@ export function split(el, unit = 'words') {
   };
   walk(el);
   el.querySelectorAll('.mo-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+  nameHost(el, text);
   return inners;
 }
 
