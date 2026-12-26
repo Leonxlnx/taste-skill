@@ -1636,12 +1636,21 @@ try {
       '<input type="checkbox"><input type="file"><input readonly><input disabled><input type="hidden">' +
       '<input aria-hidden="true"><input tabindex="-1"><input style="opacity:0">' +
       '<input style="position:absolute;left:-500px"><input style="clip-path:inset(50%)">' +
-      '<input style="height:1px"><input style="visibility:hidden"><div inert><input></div></main>');
+      '<input style="height:1px"><input style="visibility:hidden"><div inert><input></div>' +
+      '<dialog open id="unlabelled"><h2>Review</h2></dialog><dialog>Hidden</dialog>' +
+      '<div role="dialog" aria-labelledby="unknown captionText">Already named</div>' +
+      '<span id="captionText" hidden>Name here</span><div role="dialog" aria-label="Test">Named</div>' +
+      '<div role="dialog" title="Other">Named</div><div inert role="dialog">Disabled</div>' +
+      '<div role="alertdialog" aria-labelledby="gone" id="broken">Details</div></main>');
     await run(['field.html', '--quick', '--name', 'field'], 0);
     const cramped = read('field').views.flatMap(v => v.findings.filter(f => f.code === 'field-width')
       .map(f => [v.width, f.where, f.level]));
     assert.deepEqual(cramped, [[1440, '#caption', 'review'], [390, '#archive', 'review'], [390, '#caption', 'review']]);
     console.log('ok - zero-width and padding-only fields without collecting form values');
+
+    for (const view of read('field').views)
+      assert.deepEqual(view.findings.filter(f => f.code === 'dialog-name').map(f => f.where).sort(), ['#broken', '#unlabelled']);
+    console.log('ok - open dialogs need a name even if they contain text');
 
     write('intrinsic.html', '<style>body{margin:0}section{display:grid;grid-template-columns:1fr;margin:20px;padding:0}' +
       'article{width:420px}button{padding:0;border:0;width:100%;overflow:hidden}img{height:218px;width:auto}</style>' +

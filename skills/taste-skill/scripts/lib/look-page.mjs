@@ -78,6 +78,15 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       'Fix the box before clipping.';
     fail('overflow', over, extra + 'px too wide. ' + hint);
   }
+  const named = el => el.title?.trim() || el.ariaLabel?.trim() ||
+    el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
+      const other = document.getElementById(id);
+      return other && text(other);
+    });
+  for (const el of rendered('dialog[open],[role="dialog"],[role="alertdialog"]').slice(0, 40)) {
+    if (!el.closest('[inert],[aria-hidden="true"]') && !named(el))
+      review('dialog-name', el, 'Name the dialog with aria-labelledby or aria-label.');
+  }
   if (!checkpoint) {
     if (!document.body || (!clean(document.body.innerText) && !actions.length && !media.length))
       review('empty', null, 'Empty page.');
@@ -180,11 +189,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
     }
     for (const el of actions.slice(0, 800)) {
       if (el.closest('[inert],[aria-hidden="true"]')) continue;
-      const labelBy = el.getAttribute('aria-labelledby')?.split(/\s+/).some(id => {
-        const other = document.getElementById(id);
-        return other && text(other);
-      });
-      if (!(text(el) || el.title?.trim() || el.ariaLabel?.trim() || labelBy || el.alt ||
+      if (!(text(el) || named(el) || el.alt ||
         (el.labels && Array.from(el.labels).some(text)) || el.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]') ||
         el.matches('input[type="submit"],input[type="reset"],input[type="button"][value]')))
         review('name', el, 'Check the accessible name.');

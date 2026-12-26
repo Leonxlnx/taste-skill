@@ -22,7 +22,7 @@ Start with the product, project or photographs. Use the actual files. Read [Tast
 
 **Build the convincing part first.** What will the visitor be able to judge?
 
-- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` before designing. Use the assigned case inside the product. Keep its branding separate. Leave desktop wallpaper inside its screenshot. For AI let visitors check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
+- **Software.** Show an input becoming something the visitor can use. Make one example work. If the demo is open, run `style.mjs` below with `--sample` first. Use that case inside the product. Keep its branding separate. Leave desktop wallpaper inside its screenshot. For AI let visitors check a claim or correct a mistake. Keep control and result together, including on phones. Crop to a legible detail and offer the full view.
 - **Dashboard.** Start inside the task. Reconcile filters, counts and totals after an edit. No marketing page or section quota.
 - **Portfolio.** Show work in use and the decision behind it. Credit roles. Give projects detail pages.
 - **Product or place.** Make scale, material or the view tangible. Put the deciding difference beside the choice. Keep terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
@@ -43,7 +43,7 @@ Work outward to the opening and end. Compare all three side by side. Keep the sa
 
 ## Tools
 
-Run Node 22+ in the project. `<skill>` is this folder. Read `--help` as needed. Keep the same checks without tools.
+Use Node 22+ in the project. `<skill>` is this folder. See `--help`. Keep the checks without tools.
 
 `scripts/look.mjs --assets <folder>` inspects local work. For missing photos and marks try `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Match light, place and rights. Use genuine photography for real people and places. Generate images only on request. In this kit, try `photos.mjs search --series "Category:Name"` or `--file "File:Name.jpg"`. Slip art behind a subject with [layers.mjs](assets/layers/README.md), optionally fit curved type with `--word "Name"`. See [photo checks](references/photos.md).
 
@@ -69,4 +69,6 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 
 Trusted local HTML or loopback only. Try `--slow` under load. Hide the logo. Could you pick the middle and ending out of a lineup? Rebuild the weakest stretch against the peer.
 
-Test at 320, 390 and desktop. Fit grid tracks with `minmax(0,1fr)` and shrink their contents. Contain moving art locally. Check contrast, legibility, focus, keys, touch and reduced motion. Scroll both ways. Swap after decode. Ignore late replies. Preserve selections. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.
+Test at 320, 390 and desktop. Fit grid tracks with `minmax(0,1fr)` and shrink their contents. Contain moving art locally. Check contrast, legibility, focus, keys, touch and reduced motion. Scroll both ways. Swap after decode. Ignore late replies. Preserve selections.
+
+Type-check even if the build passes. Try every mode and dialog. Check its name and return focus. Compare totals in the UI and export. Round once. For trusted offline HTML run `--task steps.json --at 390` and `--at 320`. Skip submissions, external links and downloads. Report gaps.
