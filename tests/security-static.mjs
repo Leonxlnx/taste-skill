@@ -174,15 +174,16 @@ const NAMED = hostsIn(section('### Hosts that are only named'));
     check(err && !/^net:/.test(err), 'a caller\'s own signal is kept, and its timeout stays its own error (photos.mjs retries on it)', err);
   } finally { globalThis.fetch = realFetch; }
   const known = new Set([...SENT, ...LOADED, ...NAMED]);
-  const unknown = [];
+  const unknown = [], missingHosts = new Set();
   for (const f of skillFiles.filter((x) => /\.(mjs|cjs|js|css|html)$/.test(x) && !/lab-bundle\.js$/.test(x))) {
     for (const m of read(f).matchAll(/\b(?:https?|wss?):\/\/([a-zA-Z0-9.-]+)/g)) {
       const h = m[1].toLowerCase().replace(/\.$/, '');
       if (h === 'x' || h === 'localhost' || known.has(h) || /\.(example|test|localhost)$/.test(h)) continue;
+      missingHosts.add(h);
       unknown.push(`${rel(f)}:${lineOf(read(f), m.index)}: ${h}`);
     }
   }
-  check(!unknown.length, 'every host in the skill\'s code and pages is one SECURITY.md lists', [...new Set(unknown)].join('\n'));
+  check(!unknown.length, 'every host in the skill\'s code and pages is one SECURITY.md lists', [missingHosts.size + ' distinct unlisted hosts', ...new Set(unknown)].join('\n'));
   const calls = hits(skillNode.filter((f) => !isLib(f, 'net.mjs')), /(?<![.\w$])fetch\s*\(|\bhttps?\s*\.\s*(get|request)\s*\(|\bnew\s+WebSocket\s*\(|\bEventSource\s*\(/g);
   check(!calls.length, 'every request the scripts send goes through scripts/lib/net.mjs (fetch, http.get, WebSocket nowhere else)', calls.join('\n'));
   const mods = hits(skillNode.filter((f) => !isLib(f, 'net.mjs') && !isLib(f, 'serve.mjs')), /from\s+['"](?:node:)?(?:https?|net|tls|dgram|http2)['"]|require\(\s*['"](?:node:)?(?:https?|net|tls|dgram|http2)['"]|import\(\s*['"](?:node:)?(?:https?|net|tls|dgram|http2)['"]/g, 'text');

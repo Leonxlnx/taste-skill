@@ -74,6 +74,8 @@ With `lineup.mjs --screens`, the tool also reads the matching `desktop.jpg`, `ph
 
 `poster.mjs` runs a blank offline browser to measure the title and either a local still, a bundled drawing or a drawing JSON file in the same format as `mascot.mjs`. It writes a new folder under `.taste-skill/poster/`. The editor and web files include the title, alt text and re-encoded image or drawing. Edited copies stay in the tab until you download the local ZIP. Share only material you can distribute. Keep sensitive words out of shell history.
 
+`pigment.mjs` works offline with literal colors. It writes one CSS file in a new folder under `.taste-skill/pigment/`. With `--json` it prints the colors without saving files.
+
 Both `paint.mjs` and `style.mjs --start --image` sample trusted local stills on a blank offline browser tab. Use JPEG, PNG, WebP or AVIF files up to 12 MiB and 50 MP each. A start saves colors and, for some full scenes with text, CSS for contrast. Only `--embed` saves pictures in the proof. Source filenames stay out of these files. Filenames passed on the command line can be visible in shell history. The standalone color editor under `.taste-skill/paint/` embeds the first re-encoded image and title. Keep it private. A replacement image stays in the open tab. CSS downloads contain only colors and styling.
 
 `--sheet` records only the openings generated in that draw, in the same offline session. It writes `sheet.jpg` and `index.html` under `.taste-skill/start/sheet/` or a numbered sibling. Both include rendered labels. With photos you must opt in using `--embed`. The comparison contains the visible crops and links to the local proofs. Keep all copies private. No project HTML or scripts are loaded.
@@ -159,6 +161,13 @@ In the full install, `style.mjs --story` prints two design questions with public
 - `booleansequence.niceunderground.xyz`, `timbrik.com`, `neverjustabuilding.org`, `www.morethanequal.com`, `www.marble-imaging.de`, `beevrac.fr`, `www.contentarchitecture.dev`, `north.cloud`
 - `www.firstchair.app`, `womp.com`, `jitter.video`, `tldraw.dev`, `shapefest.com`, `www.gitbook.com`, `polypane.app`, `liveblocks.io`
 - `cal.com`, `reapi.ai`, `www.inngest.com`, `www.sanity.io`, `www.mux.com`, `www.tinybird.co`, `clerk.com`, `www.svix.com`
+- `www.infinity9.com`, `gross-zerkleinerer.de`, `www.akrich-savary-avocats.com`, `almosthuman.tech`, `sailracing.com`, `www.centerseat.ai`
+- `ente.com`, `aim.obys.agency`, `proartfilms.co`, `jozue.fr`, `www.chetwoods.com`, `snapa.sites.uprock.pro`
+- `dcspaces.co.uk`, `www.terakawaoffice.com`, `www.aaronbrimhall.com`, `intraprenoer.de`, `pre-stealth.com`, `beamy.xyz`
+- `structureengineering.com.au`, `baarro.com`, `indx.co`, `randolphscottbell.com`, `altamedfoundation.org`, `citadelgroup.org`
+- `inkfishnyc.com`, `terminal-industries.com`, `grids03.obys.agency`, `azimuteresidencial.com.br`, `relevovinco.com`, `www.kerny.io`
+- `mindmarket.com`, `alexandracapitanescu.com`, `www.idealworks.com`, `www.bcgbuildingdesign.com.au`, `endcap.design`, `superlist.craftedbygc.com`
+- `nualt.fr`, `velourproductions.com`, `www.miljofyrtarn.no`, `www.paragonproductions.co`, `fundaacps.org`, `www.streathersdaynessmith.co.uk`
 
 The remaining names appear in links, credits, namespaces and examples. They include `www.w3.org` (SVG namespaces), `unsplash.com`, `commons.wikimedia.org`, `creativecommons.org`, `www.openstreetmap.org`, `simpleicons.org`, `www.flickr.com`, `github.com` (credit and licence links), and `example.com`, `app.brand.example`, `127.0.0.1`, `localhost` (examples and the local server).
 
