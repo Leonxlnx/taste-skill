@@ -311,11 +311,21 @@ async function interact(){
       getComputedStyle(top).display!=='none']);
   }
   change('move','reframe');
-  get('play').click();
+  // A busy renderer may finish the entire 1.8 s run before two paints.
+  // Check startup immediately. Require a real endpoint before replaying.
+  change('progress',0,'input');
+  const start=performance.now();
+  const play=get('play');
+  const active=()=>play.classList.contains('playing')&&play.getAttribute('aria-label')==='Pause transition';
+  play.click();
+  const started=active();
   await tick();
-  const playing=get('play').classList.contains('playing');
-  get('play').click();
-  const paused=!get('play').classList.contains('playing');
+  if(!active()&&performance.now()-start>=1800&&get('progress').value==='100')play.click();
+  const playing=started&&active();
+  play.click();
+  const frozen=get('progress').value;
+  await tick();
+  const paused=!play.classList.contains('playing')&&play.getAttribute('aria-label')==='Play transition'&&get('progress').value===frozen;
   const before=names();
   get('phone').click();
   const mirrored=button('Mirror the wide layout').disabled;
@@ -404,7 +414,14 @@ async function fit(tab,openAll){
           if(rect.width>0&&(rect.left<-.5||rect.right>innerWidth+.5))bad.push(e.id||e.className||e.tagName);
           if(e.closest('.ts-flow')){
             const style=getComputedStyle(e);
-            if(style.gridTemplateAreas==='none'||e.scrollWidth>rect.width+1)bad.push(e.className);
+            // Only page pieces own named areas. A nested bento item uses
+            // line numbers and subgrid. Still check its bounds and children.
+            if(e.matches('.ts-flow > *')&&style.gridTemplateAreas==='none')bad.push(e.className+' / no grid');
+            if(e.scrollWidth>rect.width+1)bad.push((e.className||e.tagName)+' / overflow');
+            if(e.matches('.ts-bento > ul > li')){
+              const list=e.parentElement.getBoundingClientRect();
+              if(rect.left<list.left-1||rect.right>list.right+1||rect.height<1)bad.push('bento placement');
+            }
             for(const child of e.children)if(child.getBoundingClientRect().width<1)bad.push(e.className+' / '+child.className);
           }
         }
@@ -464,6 +481,7 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
     const body=pageFiles(mapBook(mirror),patterns);
     const section=await makeTab(browser,'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
       body.css+'</style>'+body.html.replaceAll(/<!-- [^>]+ -->/g,'Reference material'));
+    assert.equal(await section.evaluate(()=>document.querySelectorAll('.ts-flow .ts-bento > ul > li').length),4);
     await fit(section,false);
     await section.evaluate(async()=>{
       Object.assign(document.body.style,{fontFamily:'Arial, sans-serif',margin:'0'});

@@ -224,13 +224,15 @@ export function pageFiles(book,patterns,joined) {
     const wide=step.mirror?grid.split('/').map(r=>[...r].reverse().join('')).join('/'):grid;
     const cls='piece-'+(i+1);
     const placement=joined?.use[i];
+    const order=[...new Set(small.replace(/[./]/g,''))];
+    // Match the reading order. Omit grids replaced by scenes.
+    const line=placement||end?'':cls+'  '+order.map(k=>slots[k][0]).join(' + ');
     words.push(step.label+' ('+cls+')',step.proof,placement||advice,...notes);
     if(placement)continue;
-    if(!end&&part!=='finish'&&preview.length<3)preview.push(cls+'  '+guide);
+    if(line)preview.push(line);
     const tiles=step.pattern==='bento'&&renderTiles(step.tiles,[],step.mirror,false,String(i));
     if(tiles)styles.push(tiles.css);
     const start=body.length;
-    const order=[...new Set(small.replace(/[./]/g,''))];
     const tag=order.includes('T')?'section':'div';
     body.push('  <!-- '+advice+' -->','  <'+tag+' class="'+cls+'">');
     for(const slot of order) {
