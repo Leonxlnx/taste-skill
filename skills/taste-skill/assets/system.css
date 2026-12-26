@@ -252,6 +252,8 @@ body {
   font: 400 var(--t-body)/1.55 var(--font-text);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
 }
+/* Korean puts spaces between words, but by default a line may still end inside one */
+:where(:lang(ko)) { word-break: keep-all; }
 img, svg, video, canvas { display: block; max-width: 100%; }
 /* hidden means hidden, also on an img the line above makes a block (a menu tab's photograph, a peek photograph) */
 [hidden] { display: none !important; }
@@ -271,6 +273,8 @@ h1, h2, h3, h4 {
      only words of 10 letters or more, 4 at least on each side, so a short English heading never breaks */
   hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
 }
+/* Korean has no hyphenation: a word longer than the line breaks where it must, also in a flex or grid cell */
+:is(h1, h2, h3, h4):lang(ko) { overflow-wrap: anywhere; }
 h1, .t-h1 { font-size: var(--t-h1); line-height: 1.04; }
 :where(h1, h2, h3, h4, h5, h6) { color: var(--heading-ink, currentColor); }
 h2, .t-h2 { letter-spacing: -.008em; font-size: var(--t-h2); line-height: 1.1; }

@@ -103,6 +103,8 @@ export function frame(id, position, type, button, layout) {
       'min-block-size: min(96svh, 78vw); padding: var(--space); gap: clamp(.85rem, 1.65vw, 2rem); align-items: center;']),
       grid(wide,parts),inline('page',rules)].filter(Boolean).join('\n  ')),
     block(root+' > *','margin: 0; min-inline-size: 0;'),
+    // Korean lines break at spaces, never inside a word.
+    block(':where('+root+':lang(ko))','word-break: keep-all;'),
     ...(desk?[block(root+' :where(label, button, input, select, textarea)','min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box;')]:[]),
     // A height attribute reserves space before load. Release it when the
     // column narrows, but let a photo-specific crop take precedence.
