@@ -9,12 +9,16 @@ const fonts = new Map([
   ['Instrument Sans',['fonts/instrument-sans',400,700]],
   ['Figtree',['fonts/figtree',300,900]],
   ['Familjen Grotesk',['fonts/familjen-grotesk',400,700]],
-  ['Anybody',['poster/anybody',100,900]],
+  ['Anybody',['poster/anybody',100,900,'50% 150%']],
   ['Jost',['lettering/jost',100,900]],
   ['Bricolage Grotesque',['lettering/bricolage-grotesque',200,800]],
   ['Anton',['lettering/anton',400,400]],
   ['Newsreader',['lettering/newsreader',400,400]],
-  ['Tenor Sans',['lettering/tenor-sans',400,400]]
+  ['Tenor Sans',['lettering/tenor-sans',400,400]],
+  ['Hubot Sans',['identity/fonts/hubot-sans',200,900,'75% 125%']],
+  ['Mona Sans',['identity/fonts/mona-sans',200,900,'75% 125%']],
+  ['Recursive',['identity/fonts/recursive',300,1000]],
+  ['Fraunces',['identity/fonts/fraunces',100,900]]
 ]);
 
 // Keep reading face, title and menu compatible with fontFiles(type).
@@ -34,35 +38,46 @@ const cuts = {
   poster:    ['Figtree',815,-.010,480,'Anton',400,0,1.1],
   rounded:   ['Figtree',815,-.010,480,'Bricolage Grotesque',740,-.025,1.02],
   contrast:  ['Instrument Sans',400,-.025,470,'Tenor Sans',400,-.020,1.08],
-  serif:     ['Public Sans',350,-.030,500,'Newsreader',400,0,1.07]
+  serif:     ['Public Sans',350,-.030,500,'Newsreader',400,0,1.07],
+  // Sibling faces. Match the shape of the opening to the length of the title.
+  broad:     ['Mona Sans',460,-.016,510,'Hubot Sans',585,-.014,1.04,117],
+  inset:     ['Mona Sans',460,-.016,510,'Hubot Sans',676,-.009,1.03,85],
+  even:      ['Mona Sans',480,-.019,500],
+  black:     ['Mona Sans',775,-.023,510],
+  // Duplex letters keep their advance when the weight changes.
+  linear:    ['Recursive',455,-.019,500],
+  pen:       ['Recursive',715,-.012,550],
+  // Use the display cut on the large line, not in body copy.
+  news:      ['Mona Sans',450,-.014,515,'Fraunces',455,-.014,1.08],
+  pulp:      ['Figtree',570,-.012,535,'Fraunces',710,-.008,1.06]
 };
 
 function brief(copy,context) {
   const title=copy.title.normalize('NFC'), words=title.split(/\s+/u);
   const long=words.some(w=>w.length>=12) || title.length>46;
   const short=!long && title.length<=23 && words.length<=4;
-  const letter=long?'condensed':'wide';
+  const letter=long?'condensed':'wide', companion=short?'broad':'inset';
   const options=[
-    ['quiet', /^quiet$/u,'light soft','human compact book','geometric contrast'],
-    ['open', /^open$/u,'human soft','rounded compact',letter+' geometric'],
-    ['sharp', /^sharp$/u,'direct compact','strong civic',letter],
-    ['printed', /^printed$/u,'book human soft','serif',long?'condensed contrast':'contrast wide'],
-    ['formal', /\b(?:clinic|medical|insurance|legal|lawyer|kanzlei|klinik|praxis|gesundheit|verwaltung|versicherung)/u, 'light soft','direct civic','geometric book'],
+    ['quiet', /^quiet$/u,'light soft','human compact book even','geometric contrast'],
+    ['open', /^open$/u,'human soft even','rounded compact pen',letter+' geometric'],
+    ['sharp', /^sharp$/u,'direct compact','strong civic black',letter+' '+companion],
+    ['printed', /^printed$/u,'book human soft','serif news',long?'condensed contrast':'contrast wide'],
+    ['formal', /\b(?:clinic|medical|insurance|legal|lawyer|kanzlei|klinik|praxis|gesundheit|verwaltung|versicherung)/u, 'light soft even','direct civic','geometric book'],
     ['technical', /\b(?:ai\b|ki\b|browser|software|tech|data|api\b|sdk\b|cli\b|dev(?:eloper|ops)|terminal|deploy|debug|cloud|code|engineering|database|entwickl|quellcode|daten|programmier|schnittstelle|werkzeug)/u,
-      'book soft light human','direct civic compact strong',short?'wide geometric':'condensed geometric'],
+      'book soft light human linear even','direct civic compact strong black',companion+' '+(short?'wide geometric':'condensed geometric')],
     ['event', /\b(?:festival|concert|tour dates|sport|running|race|cycling|band\b|gig\b|poster|theater|tanz|konzert|rennen|lauf|plakat|bühne|fußball)/u,
-      'strong civic compact','poster rounded',letter],
+      'strong civic compact','poster rounded',letter+' '+companion],
     ['reading', /\b(?:books?|readers?|journal|essay|author|editorial|magazine|publishing|publication|research|buch|bücher|verlag|zeitschrift|forschung|literatur|lesung|texte)/u,
-      'human light soft','serif',long?'book contrast':'contrast compact'],
+      'human light soft even','serif news',long?'book contrast':'contrast compact'],
     ['craft', /\b(?:ceramic|design|gallery|architecture|architect|photo|textile|furniture|hotel|garden|studio|florist|keramik|atelier|galerie|architekt|möbel|garten|gäste|blumen|schmuck)/u,
-      'book light human','geometric contrast',long?'condensed serif':'serif compact'],
+      'book light human even','geometric contrast',long?'condensed serif news':'serif compact news'],
     ['warm', /\b(?:food|bakery|bread|coffee|café|cafe|kids|school|education|toy|cook|friendly|bäck|brot|kaffee|schule|lernen|kinder|spiel|küche|kochen|rezepte)/u,
-      'soft human book','rounded compact',letter+' geometric']
+      'soft human book','rounded compact pen',letter+' geometric pulp']
   ];
   // Explicit field first. Copy can refine an otherwise open brief.
   const match=s=>options.find(([,re])=>re.test(s.normalize('NFC').toLowerCase()));
   const [profile,,...sets]=match(context) || match(Object.values(copy).join(' ')) ||
-    ['general',null,'light book human soft','direct civic strong compact',letter+' rounded geometric'];
+    ['general',null,'light book human soft even','direct civic strong compact',letter+' rounded geometric '+companion];
   return {profile,sets,long,short,caps:/\p{Lu}/u.test(title)&&! /\p{Ll}/u.test(title)};
 }
 
@@ -103,15 +118,21 @@ const round=x=>Math.round(x*100)/100;
 
 function rolesFor(type,copy,plan,key,read) {
   const {family,title,menu,tracking,display:d}=type;
-  const big=['poster','strong','wide','rounded'].includes(key);
-  const light=['light','soft','book','contrast','geometric','serif'].includes(key);
+  const big=['poster','strong','wide','rounded','black','broad','pulp'].includes(key);
+  const light=['light','soft','book','contrast','geometric','serif','news','even','linear'].includes(key);
   const prose=plan.profile==='reading' || copy.paragraph.length>160;
   const stamp=!!d && copy.brand.length<=11 && !plan.long && !['serif','contrast'].includes(key);
   const headline={family:d?.family??family,weight:d?.weight??title,tracking:d?.tracking??tracking,
     stretch:d?.width??100,space:key==='condensed' ? .025 : 0,leading:d?.leading??(light?1.09:1.04)};
+  // Use the same coordinates for width estimates and the browser. Pin optical
+  // size where a font has it so automatic optical sizing cannot change a fit.
+  if (headline.family==='Recursive') headline.axes={CASL:key==='pen' ? .83 : 0, MONO:0};
+  if (headline.family==='Fraunces') headline.axes={opsz:88,SOFT:key==='pulp'?70:7,WONK:0};
   if (plan.caps) headline.tracking=Math.max(-.005,headline.tracking);
-  const weight=w=>clamp(w,...(fonts.get(family)?.slice(1)??[100,900]));
+  const weight=w=>clamp(w,...(fonts.get(family)?.slice(1,3)??[100,900]));
   const body={family,weight:400,tracking:0,leading:prose?1.62:1.5};
+  if (family==='Fraunces') body.axes={opsz:17,SOFT:0,WONK:0};
+  if (family==='Recursive') body.axes={CASL:key==='pen' ? .22 : 0,MONO:0};
   const average=read(body)?.(copy.paragraph.replace(/[\t\r\n]/g,' '))/copy.paragraph.normalize('NFC').length;
   const measure=clamp(Math.round((average||.49)*(prose?63:big?48:55)),24,34);
   return {
@@ -202,10 +223,10 @@ export function sizeAt(length,width,tool,offset=0) {
 function source(family) {
   const info=fonts.get(family);
   if(!info) return;
-  const [dir,min,max]=info;
+  const [dir,min,max,range]=info;
   const file=key=>readFileSync(new URL('../'+dir+'/'+key,import.meta.url));
   const bytes=file('latin.woff2');
-  const stretch=family==='Anybody'?'font-stretch:50% 150%;':'';
+  const stretch=range?'font-stretch:'+range+';':'';
   return { family, measure:readAdvances(bytes), license:file('OFL.txt').toString('utf8'),
     css:'@font-face{font-family:"'+family+'";font-display:swap;font-style:normal;font-weight:'+
       (min===max?min:min+' '+max)+';'+stretch+'src:url("data:font/woff2;base64,'+
@@ -236,6 +257,8 @@ export function trials(input, screen) {
     const words={...copy,heading};
     const sub={...roles.title,stretch:clamp(roles.title.stretch,86,111),
       tracking:Math.max(-.022,roles.title.tracking),leading:Math.max(1.075,roles.title.leading)};
+    if(sub.family==='Fraunces') sub.axes={...sub.axes,opsz:42};
+    if(sub.family==='Recursive' && key==='pen') sub.axes={...sub.axes,CASL:.57};
     roles.heading=sub;
     const fonts=[...new Set(Object.values(roles).map(r=>r.family))].map(local).filter(Boolean);
     let loss=0;

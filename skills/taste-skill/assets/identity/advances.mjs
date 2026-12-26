@@ -32,7 +32,7 @@ export function tables(font) {
   return result;
 }
 
-// All ten bundled fonts use a Unicode format 4 cmap.
+// The bundled fonts use a Unicode format 4 cmap.
 function unicode(cmap) {
   const sub = cmap.subarray(cmap.readUInt32BE(8));
   if (sub.readUInt16BE() !== 4) throw Error('Unsupported bundled cmap');
@@ -105,8 +105,8 @@ function variations(h, coords) {
 export function readAdvances(bytes) {
   const t=tables(bytes), ids=unicode(t.cmap), upm=t.head.readUInt16BE(18);
   const last=t.hhea.readUInt16BE(34)-1;
-  return ({weight,stretch=100,tracking=0,space=0})=>{
-    const vary=t.HVAR && variations(t.HVAR,coordinates(t,{wght:weight,wdth:stretch}));
+  return ({weight,stretch=100,tracking=0,space=0,axes})=>{
+    const vary=t.HVAR && variations(t.HVAR,coordinates(t,{...axes,wght:weight,wdth:stretch}));
     const cache=new Map();
     return text=>{
       let em=0;

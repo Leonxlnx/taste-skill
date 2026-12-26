@@ -70,3 +70,13 @@ Each folder has `pigment.css`. Use `.ts-pigment` around the page and `.ts-invers
 The eight rows in `studio.mjs` summarize a local study of 340 individually reviewed public sites. Nine positions per site were taken from the opening down to the last view. Each frame was sampled on a 60 by 36 grid. Weighted k-means grouped the sequences by OKLab lightness, colored area, dominant tone, edge density and change between views. The shipped values are rounded averages for five of these measurements on the first frame, the inner seven and the last frame. A pixel with chroma above 0.065 counted as colored. Photos, shadows, text and browser rendering all affect the result.
 
 The groupings capture how large the light and colored areas were. The interpretation, subject fits and hue selection are design choices. No site's palette, image, copy, domain or individual measurements are needed to run it. The sample favors design galleries and technical products. It includes no labels for quality or visitors' preferences.
+
+## Related cuts for different jobs
+
+The Git kit has local Latin files. A trial embeds only the faces it uses. Keep its `OFL.txt` alongside the CSS. Set `"family"` when the brand already has a face. Check accents, symbols, and any extra scripts in the actual page.
+
+- For technical work compare the shapes of the title, reading text and command with similar letters in the name. **Hubot Sans** has room to change width. The body in that proof uses its sibling **Mona Sans**. The frame gets narrower before the letters get smaller.
+- **Recursive** can change weight without nudging a neighboring word. Use that for a live correction or a selection. Try `.ts-code` in the same trial to see the fixed pitch. Keep the more handwritten setting in display type.
+- **Fraunces** has separate optical sizes for headline and subhead. Use this trial if the publication, work or shop has an editorial voice. Start by comparing the weight of the entire line with the work behind it.
+
+The four unmodified files in `fonts/` come from Fontsource variable packages 6.0.0. Mona Sans and Hubot Sans use Latin standard upright. Recursive and Fraunces use Latin full upright. Each directory includes its upstream license and copyright. No font service is called.

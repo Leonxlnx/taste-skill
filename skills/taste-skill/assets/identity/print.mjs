@@ -129,7 +129,8 @@ export function render(input,options,still,screen) {
       (k==='imprint'?picture:'')+'<div><h4 class="ts-subhead">'+safe(heading)+'</h4>'+
       '<p class="ts-reading">'+safe(body)+'</p></div></div>';
     const end='<div class="close'+ (inverse==='close'?' ts-inverse':'')+'">'+mark+'</div>';
-    const names=roles.title.family+' '+roles.title.weight+' / '+roles.paragraph.family;
+    const names=roles.title.family+' '+roles.title.weight+
+      (roles.title.stretch!==100?' at '+roles.title.stretch+'%':'')+' / '+roles.paragraph.family;
     return '<section class="sheet '+k+'"><header><div><h2>'+label(k)+'</h2><p>'+safe(names)+
       '</p></div><div class="patches" aria-hidden="true">'+chips+'</div></header>'+
       '<div lang="'+safe(lang)+'" dir="auto" class="work ts-pigment '+k+(screen?' screen':'')+'">'+

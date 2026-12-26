@@ -65,7 +65,7 @@ function colors(input,samples,key) {
   const {colors:c}=paintTools().palette(samples,mode);
   return pigment({paper:c.paper,ink:c.ink,accent:c.mark,alt:c.next});
 }
-const family=name=>'"'+name+'", '+(['Newsreader','Tenor Sans'].includes(name)?'Georgia,serif':'system-ui,sans-serif');
+const family=name=>'"'+name+'", '+(['Newsreader','Tenor Sans','Fraunces'].includes(name)?'Georgia,serif':'system-ui,sans-serif');
 
 function scale([wide,small]) {
   const slope=(wide-small)/(1376-390);
@@ -85,12 +85,19 @@ export function typography(roles,unit='vw',prefix='') {
       'font-stretch: '+(r.stretch??100)+'%',
       'overflow-wrap: anywhere'
     ];
+    if(r.axes){
+      if(r.axes.opsz)css.push('font-optical-sizing: none');
+      css.push('font-variation-settings: '+Object.entries(r.axes).map(([k,v])=>'"'+k+'" '+v).join(', '));
+    }
     if(r.space)css.push('word-spacing: '+r.space+'em');
     if(r.measure)css.push('max-inline-size: '+r.measure+'em');
     if(role==='title'||role==='heading') css.push('text-wrap: balance');
     out.push(prefix+'.ts-'+({heading:'subhead',paragraph:'reading',action:'action'}[role]||role)+' {\n  '+
       css.join(';\n  ')+';\n}');
   }
+  if(roles.paragraph.family==='Recursive') out.push(prefix+'.ts-code {\n'+
+    '  font-family: "Recursive", monospace;\n  font-variation-settings: "MONO" 1, "CASL" 0;\n'+
+    '  font-weight: 450;\n  font-variant-ligatures: none;\n  letter-spacing: normal;\n  line-height: 1.5;\n}');
   return out.join('\n')+'\n';
 }
 
@@ -114,7 +121,8 @@ export function makeIdentity(input,{samples,still,screen=false,study}={}) {
     const notice=license?'/* Keep OFL.txt with this file. */\n':'/* Load the project font separately. */\n';
     files[key+'/font.css']=notice+faces+'\n'+typography(roles);
     files[key+'/pigment.css']=swatches.css;
-    const head=roles.title.family+' '+roles.title.weight;
+    const {family:titleFamily,weight,stretch}=roles.title;
+    const head=titleFamily+' '+weight+(stretch!==100?' at '+stretch+'%':'');
     const body=roles.paragraph.family;
     const preview=t.fit;
     settings.push({key,head,body,paper:base.paper,ink:base.ink,accent:base.action,
@@ -127,7 +135,7 @@ export function makeIdentity(input,{samples,still,screen=false,study}={}) {
   }
   if(still) notes.add('A preview of the picture is in proof.html. Check usage rights before publishing.');
   if(screen) notes.add('Check the smaller control and its result separately on a phone.');
-  if(!input.family) notes.add('Keep OFL.txt with the fonts.');
+  if(options.some(t=>t.fonts.length)) notes.add('Keep OFL.txt with the fonts.');
   if(!fixed && !cast)
     notes.add('Monochrome proof. Supply brand colors to test them.');
   files['proof.html']=render(input,options,still,screen);
