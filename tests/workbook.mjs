@@ -13,6 +13,8 @@ import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
 import { trace } from '../skills/taste-skill/assets/workbook/record.mjs'
 import { intent, needs } from '../skills/taste-skill/assets/workbook/intent.mjs'
 import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
+import { sampleColors, parchment } from '../skills/taste-skill/assets/workbook/surface.mjs'
+import { paintTools } from '../skills/taste-skill/scripts/lib/paint-engine.mjs'
 import { part, opposing } from '../skills/taste-skill/assets/workbook/grid.mjs'
 
 const task={
@@ -67,6 +69,28 @@ const concert=readBrief('place',{...task,media:'photo',views:4,
     ['gallery','See the view from each seat'],['action','Pick a show'],['proof','See both rooms','photo',2]]})
 assert.deepEqual(concert.parts.map(s=>s.views),[4,1,0,0,4,0,2,1])
 assert.deepEqual(data.parts.map(s=>s.views),[3,1,1,1,1,0,0,0,0])
+// Sample a mostly monochrome product with a repeated control. Ignore
+// near-white frames and preserve real colors a user explicitly supplied.
+assert(parchment('#eeede2')&&parchment('#fdf2d5'))
+assert(!parchment('#f6f7fc')&&!parchment('#ff6d08')&&!parchment('#ffffff'))
+const screen=[{color:'#101010',share:.83,edge:.92,reach:1},
+  {color:'#d2d2d2',share:.155,edge:.08,reach:.68},
+  {color:'#2ec79b',share:.015,edge:0,reach:.48}]
+const subject=sampleColors(screen,'software')
+assert.equal(subject.colors.paper,'#101010')
+assert.equal(subject.colors.accent,'#2ec79b')
+assert(paintTools().contrast(subject.colors.ink,subject.colors.paper)>=11.7)
+const bw=sampleColors(screen.slice(0,2),'software')
+assert.equal(bw.colors.ink,bw.colors.accent)
+const warm=sampleColors([{color:'#fdf2d5',share:1,edge:1,reach:1}],'place')
+assert(!parchment(warm.colors.paper))
+const poster=sampleColors([{color:'#004ff5',share:.62,edge:.35,reach:.9},
+  {color:'#fafafa',share:.38,edge:.65,reach:.7}], 'site',true)
+assert.equal(poster.basis.role,'shadow')
+const project=input({colors:{paper:'#eeede2'}})
+assert.match(blueprint(project,plan(project,{seed:399})).response,/light cream/)
+const identity=input({brand:true,colors:{paper:'#eeede2'}})
+assert.doesNotMatch(blueprint(identity,plan(identity,{seed:399})).response,/light cream/)
 const recent=[],forms=new Set(),faces=new Set(),seen=[]
 let pages=0
 for(let seed=7;seed<23;seed++){
@@ -133,6 +157,8 @@ if (!process.argv.includes('--core')) {
     writeFileSync(join(parent,'long.json'),'x'.repeat(65537))
     run(['software','long.json'],false)
     run(['software','//remote/task.json'],false)
+    run(['software','task.json','--image','//remote/test.png'],false)
+    run(['software','task.json','--image','task.json'],false)
     run(['software','task.json','--seed','-8'],false)
     run(['software','task.json','--seed','Infinity'],false)
     run(['software','task.json','--replay','task.json','--seed','8'],false)

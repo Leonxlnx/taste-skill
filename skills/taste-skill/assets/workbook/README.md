@@ -31,7 +31,7 @@ Never ship the questions, prompts or this example. Write the actual answers. Pas
 
 ## Fit the material
 
-A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Each row inherits the opening material and its count unless overridden. If views change, update the brief. If none fit, use the result or tool itself.
+A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, help or action starts as type. Set the last two fields of a row explicitly for a different source or count. The footer can return to a second photograph or piece of work. If none fit, use the result or tool itself.
 
 The tool cuts unsupported regions first. It groups eligible drawings by spatial relationships before drawing among up to five. A reflected layout still counts as a repeat. Recent choices influence the draw when available. `--seed 17` controls the draw. `--replay .taste-skill/workbook/pick.json` reuses IDs with the same brief. Changing the brief may invalidate the ticket. Set `TASTE_SKILL_RECENT=off` to skip local memory. `--json` prints a preview without reserving it.
 
@@ -42,6 +42,8 @@ Use `layout.html` as a starting fragment and `page.css` for responsive container
 ## Set the surface once
 
 For an established identity use `"brand":true`. The output inherits the project's type and palette unless explicit colors are supplied. Otherwise choose a surface from a large, quiet area of the actual work, an ink and one action color. Supply `colors` with `paper`, `ink`, `accent` hex strings and optionally a boolean `dark`. The no-color output is a neutral print proof. Keep semantic colors local to the data. Use the same light and materials at the end. Richness can come from foreground layers, changes in scale and a precise crop. A full-width wash behind the next heading rarely helps.
+
+For an unbranded project use `--image path/to/subject.webp` instead of specifying colors to sample one trusted local screen or photograph. Chromium reads the image offline. Use JPEG, PNG, WebP or AVIF up to 12 MiB. A dark or light preference may be passed alone. Check the selected edge and detail against the work. On a near-monochrome screen the action may use the ink color. Keep it distinct by shape and position. Pass the same file on replay.
 
 With generated styles, put `.wb-page` around the page, `.wb-title` inside a `.wb-heading` wrapper and `.wb-prose` on running text. See `.wb-subhead`, `.wb-primary`, `.wb-link` and `.wb-control`. Font estimates apply to the supplied words. A changed title needs another fit. Retain the accompanying OFL licenses. Test overlaid text separately, including focus and zoom.
 

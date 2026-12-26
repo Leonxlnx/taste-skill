@@ -2,6 +2,7 @@
 // names, motives and copy from other domains stay in the optional library.
 import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
+import { parchment } from './surface.mjs'
 
 const material = {
   ui:'Render the actual view or build its controls. Make one change and keep the result through the next decision.',
@@ -56,6 +57,9 @@ export function blueprint(brief,selection) {
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
       (source?'Use image and work for contrast between chapters.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
+    ...(brief.basis?['Derived from '+brief.basis.sample+' with detail '+brief.basis.accent+'. Check both crops against the original.']:[]),
+    ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
+      ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
     'Build in reading order. Left shows wide tracks, right phone tracks. Repeated letters describe one region.',
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',

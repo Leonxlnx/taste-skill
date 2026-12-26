@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Usage: node workbook.mjs <kind> brief.json [--seed 17 | --replay pick.json] [--json]
+  Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --library
 
@@ -18,7 +18,9 @@
   Produces a new .taste-skill/workbook folder per run. --json previews without reserving
   a folder or updating history. --replay uses a saved selection. --seed still considers
   recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
-  No API key, installation, browser or network required. See assets/workbook/README.md.
+  --image derives colors from one trusted local JPEG, PNG, AVIF or WebP up to 12 MiB.
+  Only this option needs local Chromium. With --replay supply the same material.
+  No API key or network required. See assets/workbook/README.md.
 */
 import './lib/help.mjs'
 import { parseArgs } from 'node:util'
@@ -43,7 +45,7 @@ function json(file) {
 }
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
-    inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
   if(v.inspect!==undefined||v.library){
     if(args.length||Object.keys(v).length!==1)throw Error('Use --inspect <id> or --library alone.')
@@ -55,9 +57,13 @@ async function run(){
   if(v.seed!==undefined&&(v.replay!==undefined||!/^(0|[1-9]\d{0,9})$/.test(v.seed)))
     throw Error('Use --replay pick.json or --seed with a single unsigned 32-bit integer.')
   const [kind,file]=args
-  const brief=readBrief(kind,json(file))
+  let brief=readBrief(kind,json(file))
   const replay=v.replay===undefined?undefined:json(v.replay)
   if(v.replay!==undefined&&(!replay||typeof replay!=='object'))throw Error('Invalid workbook ticket.')
+  if(v.image!==undefined) {
+    const {fromPicture}=await import('../assets/workbook/surface.mjs')
+    brief=await fromPicture(brief,v.image)
+  }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
   const {css,html,proof,palette,effects,disclosures,response}=blueprint(brief,selection)
