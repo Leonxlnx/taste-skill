@@ -5,7 +5,7 @@ import './help.mjs';
 import { hash } from './style-random.mjs';
 import { assign } from '../../assets/identity/direction.mjs';
 import { workshop } from './workshop.mjs';
-import { studio, pair } from '../../assets/identity/studio.mjs';
+import { studio, pair, firstProof } from '../../assets/identity/studio.mjs';
 
 // Sector, visual relationship, page, spatial question, continuity question.
 export const studies=[
@@ -157,7 +157,7 @@ export function light(pick,options) {
   if (!d?.color||d.proof) return;
   const trial=assign({...pick,detail:{...d,color:undefined}},options);
   if (!trial?.studio) return;
-  const proof=['spread','cover','imprint'][hash(pick.seed+'/stock')%3];
+  const proof=firstProof(trial.studio);
   const {base}=pair(studio(trial.studio)[proof]);
   const {paper,ink,action:mark}=base;
   pick.detail={...d,proof,color:{paper,ink,mark,next:mark,other:paper}};
@@ -168,7 +168,7 @@ export function annotate(pick,options){
   const study=assign(pick,options);
   if(study)pick.direction=study.move+(study.studio?
     '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+
-    ' with just copy. '+(pick.detail?.proof?'The starting colors match '+pick.detail.proof+'.':'Choose one lighting study.'):'');
+    ' with just copy. Use its start.css in place of starter type. Its type and colors match '+firstProof(study.studio)+'.':'');
   const tool=workshop(pick,options);
   if(tool)pick.tool=tool;
 }

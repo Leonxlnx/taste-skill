@@ -48,6 +48,13 @@ export function code(value) {
   return m;
 }
 
+// The same draw must reach the layout and the files, even when the
+// three proofs are listed in a different order for different titles.
+export function firstProof(value) {
+  code(value);
+  return orders[hash(value+' / first')%orders.length];
+}
+
 export function studio(value) {
   const [,kind]=code(value);
   const a=hash(value+' / hue');

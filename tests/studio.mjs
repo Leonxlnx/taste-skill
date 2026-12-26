@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readWords, makeIdentity } from '../skills/taste-skill/assets/identity/build.mjs';
 import { assign } from '../skills/taste-skill/assets/identity/direction.mjs';
-import { pair, studio } from '../skills/taste-skill/assets/identity/studio.mjs';
+import { pair, studio, firstProof } from '../skills/taste-skill/assets/identity/studio.mjs';
 import { annotate, light as prepare } from '../skills/taste-skill/scripts/lib/studies.mjs';
 import { printStyles, style } from '../skills/taste-skill/scripts/style.mjs';
 
@@ -15,10 +15,13 @@ const kinds=['software','image','type','product','sync','citation','revision'];
 const distributions=new Set();
 let total=0;
 for(const kind of kinds) {
-  const covers=new Set(),styles=new Set();
+  const covers=new Set(),styles=new Set(), starts=new Set(), profiles=new Set();
   for(let n=0;n<40;n++) {
     const key=kind+'-'+n;
     const proofs=studio(key);
+    const start=firstProof(key);
+    starts.add(start);
+    profiles.add(proofs[start].frame);
     assert.deepEqual(studio(key),proofs);
     assert.deepEqual(Object.keys(proofs),['spread','cover','imprint']);
     assert.equal(new Set(Object.values(proofs).map(p=>p.frame)).size,3);
@@ -40,6 +43,9 @@ for(const kind of kinds) {
       }
     }
   }
+  assert.equal(starts.size,3);
+  assert(profiles.size>=5,kind+' starts too similarly');
+  assert([...profiles].some(x=>[0,1,4].includes(x))&&[...profiles].some(x=>![0,1,4].includes(x)));
   assert(covers.size>=5,kind+' lacks distinct openings');
   assert(styles.size>=100,kind+' repeats its palette');
 }
@@ -55,6 +61,7 @@ const manual=readWords({...sample,accent:'#9724ff',paper:'#f1f1f1',ink:'#000'});
 const fixed=makeIdentity(manual);
 for(const [input,settings] of [[manual,fixed], [words,makeIdentity(words)]]){
  const proof=makeIdentity(input,input===words?{}:{study:'image-3'});
+ assert(!proof.start&&!proof.files['start.css']);
  assert.deepEqual(proof.settings,settings.settings);
  assert.deepEqual(proof.files,settings.files);
 }
@@ -112,7 +119,12 @@ for(const [kind,text,media] of [
     assert.equal(p.detail,chosen);
     const plan=assign(p,args);
     const {paper,ink,mark}=chosen.color;
-    const sample=makeIdentity(words,{study:plan.studio}).settings.find(x=>x.key===chosen.proof);
+    const result=makeIdentity(words,{study:plan.studio});
+    assert.equal(result.start,chosen.proof);
+    const sample=result.settings.find(x=>x.key===chosen.proof);
+    const targets=result.files['start.css'].trim().split('\n').map(l=>/^@import "\.\/([a-z]+\/[a-z]+\.css)";$/.exec(l)[1]);
+    assert.deepEqual(targets.map(t=>t.split('/')[1]),['font.css','pigment.css']);
+    assert(targets.every(t=>t.startsWith(result.start+'/')&&result.files[t].length>0));
     assert.deepEqual([sample.paper,sample.ink,sample.accent],[paper,ink,mark]);
     plans.add(chosen.proof);
     annotate(p,args);

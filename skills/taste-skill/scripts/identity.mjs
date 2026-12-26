@@ -16,6 +16,7 @@
   a preview and the focal crop in proof.html. Add "focus":[x,y] in percent.
   Without existing colors or imagery, try --studio product-7 or use the
   --studio code from style.mjs. Supplied colors or image take precedence.
+  For an open --studio brief, start.css loads one matching type and color pair.
   Use --screen to keep a full app shot in view. Verify key UI at its real size.
   Three folders under a new .taste-skill/identity/trial. Take the type and
   color CSS from ONE folder, with OFL.txt. Supply any custom font separately.
@@ -62,13 +63,15 @@ try {
     samples=result.samples;
     if (embed) still=result.still;
   }
-  const {files,settings,notes}=makeIdentity(input,{samples,still,screen,study});
+  const {files,settings,notes,start}=makeIdentity(input,{samples,still,screen,study});
   const folder=reserve('.taste-skill/identity/trial');
   for(const [name,value] of Object.entries(files)) writeNew(folder+'/'+name,value);
-  if(values.json) console.log(JSON.stringify({folder,settings,notes}));
+  if(values.json) console.log(JSON.stringify({folder,settings,notes,start}));
   else {
     console.log(folder+'/proof.html');
-    for (const {key,head,body,paper,ink,accent,direction,inverse} of settings) {
+    if(start) console.log('Use '+folder+'/start.css.'+(files[start+'/OFL.txt']?' Keep '+start+'/OFL.txt.':'')+' Apply .ts-pigment to the page. Keep the weight and spacing in the file. Compare the others if the work or wording does not fit.');
+    const order=start ? [settings.find(s=>s.key===start),...settings.filter(s=>s.key!==start)] : settings;
+    for (const {key,head,body,paper,ink,accent,direction,inverse} of order) {
       console.log(key+'   '+head+' / '+body+'   '+ink+' on '+paper+'   action '+accent);
       if(direction) console.log('  '+direction+' Use .ts-inverse for the '+inverse+'.');
     }

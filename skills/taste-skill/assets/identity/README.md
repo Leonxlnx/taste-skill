@@ -55,7 +55,7 @@ The three proofs test different measures and sizes. The fitter reads local font 
 
 ## When there is no palette yet
 
-Leave all color fields out of `words.json`. For an expressive site, try the `--studio` code from `style.mjs --story`. It selects the treatment of the whole page. Keep one proof’s typography and colors together. For a known brand or an existing photo, omit this option. An explicit color or a sampled image wins.
+Leave all color fields out of `words.json`. For an expressive site, try the `--studio` code from `style.mjs --story`. It selects the treatment of the whole page. When colors are open, `start.css` imports the font and palette of one trial. Use it in place of the scaffold font. Leave the two imported files in their subfolder and include its license. Keep the chosen trial’s weight, width and tracking unless the text needs an optical correction. Compare another whole trial if needed. For a known brand or an existing photo, omit this option. An explicit color or a sampled image wins.
 
 ```sh
 node "<skill>/scripts/identity.mjs" words.json --studio product-7

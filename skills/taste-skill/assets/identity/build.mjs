@@ -3,7 +3,7 @@ import { voices } from '../../scripts/lib/style-type.mjs';
 import { pigment } from '../../scripts/lib/pigment.mjs';
 import { paintTools } from '../../scripts/lib/paint-engine.mjs';
 import { trials } from './fit.mjs';
-import { studio, pair } from './studio.mjs';
+import { studio, pair, firstProof } from './studio.mjs';
 import { render } from './print.mjs';
 
 export function readWords(value) {
@@ -139,5 +139,10 @@ export function makeIdentity(input,{samples,still,screen=false,study}={}) {
   if(!fixed && !cast)
     notes.add('Monochrome proof. Supply brand colors to test them.');
   files['proof.html']=render(input,options,still,screen);
+  if(cast&&!fixed) {
+    const start=firstProof(study);
+    files['start.css']='@import "./'+start+'/font.css";\n@import "./'+start+'/pigment.css";\n';
+    return {files,start,settings,notes:[...notes]};
+  }
   return {files,settings,notes:[...notes]};
 }
