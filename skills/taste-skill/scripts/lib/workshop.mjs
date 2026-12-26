@@ -12,7 +12,7 @@ export function workshop(pick,options) {
   const matches=names=>names.split(' ').includes(name);
   const local=(file,why)=>'If it fits, try scripts/'+file+'. '+why;
   const movement=(file,why)=>'See '+file+'.mjs in assets/continuity/README.md. '+why;
-  const subject=pick.detail.id.split('-')[0];
+  const subject=pick.detail?.id.split('-')[0];
   const print=subject==='print';
   const sound=subject==='listen';
   const page=media==='photo'||media==='work';

@@ -104,6 +104,29 @@ try{
     assert(source.length&&!source.includes('privateWordZ'));
   }
   assert(readFileSync(join(files,'sequence.txt'),'utf8').includes('Chapter.tsx'));
+  // The full install annotates after writing the scaffold. A specific product
+  // task replaces the generic detail, so tests of style() alone miss this path.
+  for (const [i,summary] of [
+    'Desktop coding agents, review changes to a glass studio site, choose each edit in a local preview',
+    'A browser for researchers, collect and compare sources across tabs',
+    'New AI research lab',
+    'AI lab, generating sound effects for silent film',
+    'An AI browser',
+    'AI assistant, ask permission before sending'
+  ].entries()){
+    const args=[script,'software',summary,'--media','ui','--from',i%2?'window':'auto','--type',
+      '--story','--pace','showcase','--seed',String(391+i),'--voice','sharp','--json'];
+    if(i<2)args.push('--start');
+    const run=await runCheck(args,root,70000);
+    assert.equal(run.status,0,run.error||run.stderr);
+    const pick=JSON.parse(run.stdout).picks[0];
+    assert.equal(pick.detail,undefined);
+    assert.equal(pick.research,research(pick,{media:'ui',pace:'showcase'}));
+    const [a,b]=check(pick.research);
+    assert(![a.field,b.field].some(f=>['tools','data'].includes(f)));
+    assert(readFileSync(join(root,pick.story.folder,'sequence.txt'),'utf8').trim());
+    if(i<2)assert(readFileSync(join(root,pick.start.folder,'opening.html'),'utf8').trim());
+  }
 }finally{
   rmSync(root,{recursive:true,force:true});
 }

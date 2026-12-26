@@ -120,7 +120,8 @@ const fit={
 };
 
 export function research(pick,{pace,media}={}){
-  const [subject,n]=pick.detail.id.split('-');
+  // A product task may replace the usual numbered detail entirely.
+  const [subject,n=1+hash(pick.seed+'/study')%6]=(pick.detail?.id||'').split('-');
   const omit=new Set([...(topics[subject]||[]),...(byKind[pick.kind]||[])]);
   const choose=(set,salt)=>set[hash(pick.seed+'/study/'+salt)%set.length];
   const desk=pick.kind==='dashboard';
