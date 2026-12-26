@@ -220,6 +220,7 @@ export function sizeAt(length,width,tool,offset=0) {
   return clamp(Math.round(size),36,208);
 }
 
+export { source as localFace };
 function source(family) {
   const info=fonts.get(family);
   if(!info) return;
