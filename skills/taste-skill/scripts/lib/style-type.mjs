@@ -9,15 +9,29 @@ const typeTrials = [
   ['Public Sans', 'public-sans', [350, 630, 760], 500, [30, 25, 20], 100, 900],
   ['Familjen Grotesk', 'familjen-grotesk', [410, 500, 680], 460, [25, 20, 15], 400, 700]
 ];
-export function typeTrial(kind, media, project, variant, series, headline) {
+// Reading faces and compatible weight bands. A screen keeps the first
+// three reading faces. Each voice still has at least two there.
+const pairs = {
+  technical: [[1,2], [0,1,2]],
+  open: [[0,1,3], [1,2]],
+  quiet: [[0,2], [0,1]],
+  sharp: [[0,1,3], [1,2]],
+  printed: [[1,2,3], [0,1]]
+};
+export const voices = Object.keys(pairs);
+
+export function typeTrial(kind, media, project, variant, series, headline, voice) {
   const dense = kind === 'dashboard' || media === 'data' || media === 'ui';
-  const pool = dense ? typeTrials.slice(0, 3) : typeTrials;
+  const pair = !series && kind !== 'dashboard' && media !== 'type' &&
+    (!dense || kind === 'software') && voices.includes(voice) && pairs[voice];
+  const available = dense ? typeTrials.slice(0, 3) : typeTrials;
+  const pool = pair ? available.filter((_,i)=>pair[0].includes(i)) : available;
   const [family, folder, weights, menu, gaps] = ranked(pool, 'type\n' + project, a => a[1])[variant % pool.length];
   // Four families and three weights line up again after twelve sites.
   const pick = series ? hash('weight\n' + project) + variant % 3 : hash('weight\n' + project + '\n' + folder);
   // A large software heading can have a different weight from its demo.
-  const fixed = dense && !(kind === 'software' && headline);
-  const index = fixed ? 1 : pick % 3;
+  const fixed = dense && !(kind === 'software' && (headline || pair));
+  const index = fixed ? 1 : pair ? pair[1][pick % pair[1].length] : pick % 3;
   // Starting points in thousandths of an em. See tests/field/type-spacing.mjs.
   const tracking = fixed ? 'Use native spacing.' : 'Try -' + gaps[index] / 1000 + 'em on large type.';
   const note = 'Title weight ' + weights[index] + ', menu ' + menu + '. ' + tracking;
@@ -32,3 +46,27 @@ export const font = folder => {
   const [family,slug,,,,min,max]=match;
   return { family, slug, min, max };
 };
+
+export function latin(text) {
+  return !/[^\u0020-\u007e\u00a0-\u00a3\u00a5-\u00ac\u00ae-\u00ffŒœı–—‘’‚“”„•…‹›€™−\n]/u.test(text.normalize('NFC'));
+}
+
+// Inferred pairs for screens require an actual headline.
+export function typeVoice(kind, facts, { voice, type, media, display, title, story }) {
+  if (voice !== undefined && !voices.includes(voice))
+    throw Error('Use --voice '+voices.join(', ')+'.');
+  if (!type || kind==='dashboard' || media==='type' || display!==undefined ||
+      (kind!=='software' && ['ui','data'].includes(media)) || (title && !latin(title))) return;
+  if (voice) return voice;
+  if (!story || !['software','site'].includes(kind)) return;
+  if (['ui','data'].includes(media) && !title) return;
+  const s=facts.normalize('NFC').toLowerCase();
+  if (kind==='software' && /\b(?:browsers?|tabs?|lesezeichen)\b/u.test(s)) return 'open';
+  if (/\b(?:research(?:ers?)?|ai labs?|ki[- ]?labor\w*|laborator(?:y|ies)|forschung\w*|wissenschaft\w*|papers?|benchmarks?)\b/u.test(s)) return 'quiet';
+  if (/\b(?:journals?|essays?|publications?|publishing|zeitschrift\w*|verlag\w*)\b/u.test(s)) return 'printed';
+  if (kind!=='software') return;
+  if (/\b(?:quiet|calm|restrained|ruhig\w*|schlicht\w*)\b/u.test(s)) return 'quiet';
+  if (/\b(?:apis?|sdks?|cli|terminal|code|coding|developer\w*|debug\w*|trac(?:e[rs]?|ing)|deploy\w*|compil\w*|editors?|git|entwickl\w*|quellcode|programmier\w*)\b/u.test(s)) return 'technical';
+  if (/\b(?:assistants?|personal|playful|friendly|assistent\w*|freundlich\w*)\b/u.test(s)) return 'open';
+  if (/\b(?:launch|speed|latency|schnell\w*|latenz)\b/u.test(s)) return 'sharp';
+}

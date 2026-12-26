@@ -16,6 +16,7 @@
   --surface canopy|window|beam|pool|ridge|crossing|shore|off   --gsap uses existing globals
   --scene auto|pairing|arch|mapfold|curtain|expand|panes|loupe|halftone|fold|cut|wall|ripple|off with --story.
   --type Latin fonts unless --media type (supplied)
+  --voice technical|open|quiet|sharp|printed    Optional public-page direction.
   --display same|wide|condensed|stacked|poster|rounded|contrast|geometric|serif
     Public pages. Request serif explicitly. Stack two short lines.
 
@@ -44,9 +45,9 @@ import { timeHints } from './lib/timed-work.mjs';
 import { hash } from './lib/style-random.mjs';
 import { pageAction } from './lib/page-action.mjs';
 import { editionFor } from './lib/series.mjs';
-import { weightBand, font as bundled } from './lib/style-type.mjs';
+import { weightBand, typeVoice, font as bundled } from './lib/style-type.mjs';
 import { buttonFit, buttonNames } from './lib/button-fit.mjs';
-import { lettering, displays, withDisplay } from './lib/lettering.mjs';
+import { lettering, displays, withDisplay, headingKey } from './lib/lettering.mjs';
 import { styles, index, menus, positions, canPlace, guide, lane } from './lib/style-catalogue.mjs';
 import { colorChoices, roles } from './lib/paint-roles.mjs';
 import { relevance } from './lib/style-offer.mjs';
@@ -246,10 +247,11 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   const dense = kind === 'dashboard' || ['data','ui'].includes(options.media);
   const costOfDetail = options.details?.rate(history);
   const recentSites = recent(history, 4, entry => entry.edition);
-  const fonts = recent(history, dense ? 2 : 3, x => x.font);
-  const weights = recent(history, 2, x => x.weight);
+  const fonts = recent(history, options.voice ? 1 : dense ? 2 : 3, x => x.font);
+  const weights = recent(history, options.voice ? 1 : 2, x => x.weight);
   const headlines = options.letters?.(row);
-  const lastFaces = recent(history, 4, x => x.display);
+  const lastFaces = recent(history.filter(x=>x.font), Math.min(3,(headlines?.length || 1)-1), x=>x.display || null);
+  const cuts = recent(history, 3, x=>headingKey(x.display,x.font,x.weight));
   const controls = actions.has(row.position || row.id) ? options.buttons(row) : [];
   const lastControls = controls.length && recent(history.filter(x=>x.button), Math.min(4,new Set(controls).size-1), x=>x.button);
   // Reserve known positions inside a batch, even for files of similar size.
@@ -289,7 +291,7 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
   for (let i = 0; i < limit; i++) {
     const trySeed = i ? key(seed, 'font/' + i) : seed;
     const role = colors.length ? colors[key(trySeed,'paint') % colors.length] : undefined;
-    const candidate = headlines?.length ? headlines[key(trySeed,'display') % headlines.length] : null;
+    const candidate = headlines?.length ? headlines[key(trySeed,options.voice?'display/'+options.voice:'display') % headlines.length] : null;
     const control = controls.length ? controls[key(trySeed,'button') % controls.length] : undefined;
     const art = identity || shot ? drawing(trySeed) : 0;
     const cost = (costOfDetail ? costOfDetail(trySeed) : 0) +
@@ -299,14 +301,15 @@ function subject(kind, plan, options, history, seed, initial, row, batch, choose
       (light && forms.includes(light(row.id,trySeed)) ? 12 : 0) +
       // Prefer a new color role to a fresh weight on the same font.
       (colors.length > 1 && recentPaint.has(role) ? 3 : 0) +
-      (headlines?.length > 1 && candidate && lastFaces.has(candidate) ? .75 : 0) +
+      (headlines?.length > 1 && lastFaces.has(candidate) ? .75 : 0) +
       (control && lastControls.has(control) ? 1 : 0);
     const full = !ties || ties.length === cap;
     if (cost + minimum > penalty || (full && cost + minimum === penalty)) continue;
     const task = !i && initial ? initial : plan.trial(trySeed);
     const band = weightBand(task.type);
     const repeated = costs[task.lead || 0] +
-      (task.type && fonts.has(fontId(task)) ? 4 : 0) +
+      (headlines?.length > 1 && cuts.has(headingKey(candidate,fontId(task),band)) ? 2.25 : 0) +
+      (task.type && fonts.has(fontId(task)) ? options.voice ? 1 : 4 : 0) +
       (band && weights.has(band) ? 2 : 0) + cost;
     if (repeated < penalty) {
       if (ties) ties.length = 0;
@@ -363,7 +366,7 @@ export function style(kind, facts, options = {}) {
   if (bins !== undefined && (!Array.isArray(bins) || bins.length!==pool || pool>24 ||
       !['work','photo'].includes(media) || Array.from(bins).some(n=>!Number.isInteger(n)||n<1||n>251)))
     throw Error('Check the local picture choices.');
-  const input = { media, invent, type, pool, bins, lightForm:options.lightForm, headline:!!options.story,
+  const input = { media, invent, type, pool, bins, voice:typeVoice(kind,typeof facts==='string'?intent(facts):'',options), lightForm:options.lightForm, headline:!!options.story,
     tonal:options.story&&!['dashboard','software'].includes(kind)&&!options.lightForm&&!options.image&&!options.kinetic&&!invent&&options.scene!=='off' };
   const plan = prepare(kind, facts, { ...input, seed });
   const brief = plan.draw();
@@ -498,7 +501,7 @@ export function printStyles(result) {
 if (import.meta.main ?? (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))) {
   try {
     const flags = ['all', 'fresh', 'single', 'type', 'invent', 'json', 'start', 'story', 'gsap', 'embed', 'sheet'];
-    const strings = ['display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface', 'pace'];
+    const strings = ['voice', 'display', 'media', 'from', 'seed', 'count', 'at', 'pool', 'views', 'title', 'words', 'light', 'kinetic', 'scene', 'chapter', 'surface', 'pace'];
     const { values, positionals } = parseArgs({
       allowPositionals: true, options: {
         image: { type:'string', multiple:true },
