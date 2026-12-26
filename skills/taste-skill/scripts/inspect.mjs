@@ -55,6 +55,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
 import { serveFolder, pageRoot } from './lib/serve.mjs';
 import { writeFile, ensureDir, copyFile } from './lib/files.mjs';
@@ -214,8 +215,6 @@ export function polishVerdict(o) {
 }
 
 /* ================================================================ the CLI */
-const isMain = (() => { try { const a = path.resolve(process.argv[1] || ''); return process.platform === 'win32' ? a.toLowerCase() === SELF.toLowerCase() : a === SELF; } catch { return false; } })();
-
 async function main() {
   const args = process.argv.slice(2);
   const VALUED = new Set(['out', 'root', 'profile', 'port']);
@@ -1136,6 +1135,6 @@ function writeNotes(views, o) {
 }
 
 // run last: every constant above is set by now
-if (isMain) {
+if (isMain(import.meta.url)) {
   try { process.exitCode = await main(); } catch (e) { console.error('inspect: ' + (e && e.stack || e)); process.exitCode = 1; }
 }

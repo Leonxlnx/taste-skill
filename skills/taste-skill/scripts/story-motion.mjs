@@ -14,11 +14,11 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { storyMotionChecks } from './lib/story-motion.mjs';
 export { bigMoments, storyMotionFindings, storyMotionChecks } from './lib/story-motion.mjs';
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const file = process.argv.slice(2).find(a => !a.startsWith('--'));
   if (!file) { console.error('usage: node scripts/story-motion.mjs <page.html> [--json]'); process.exit(2); }
   const html = fs.readFileSync(file, 'utf8');

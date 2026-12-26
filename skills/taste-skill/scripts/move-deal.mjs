@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { FACT_KINDS } from './moments.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -466,7 +467,7 @@ export function shortMove(move, where = '') {
 }
 
 // ---------------------------------------------------------------- the command
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const argv = process.argv.slice(2), cmd = argv[0];
   const opt = (n, d) => { const i = argv.indexOf('--' + n); return i < 0 ? d : argv[i + 1]; };
   const brief = opt('brief', ''), json = argv.includes('--json');

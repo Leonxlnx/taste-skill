@@ -23,6 +23,7 @@ import './lib/help.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 import { capShares, recentBehind } from './picture-idea.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -178,7 +179,7 @@ export function architectureLines(deal, { turnRow = '', big = '', heldRow = '', 
   return out;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const argv = process.argv.slice(2), cmd = argv[0];
   const opt = (n, d) => { const i = argv.indexOf('--' + n); return i < 0 ? d : argv[i + 1]; };
   const json = argv.includes('--json');

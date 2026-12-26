@@ -22,6 +22,7 @@ import './lib/help.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isMain } from './lib/is-main.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const readOpenings = () => JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'openings', 'index.json'), 'utf8')).openings;
@@ -123,8 +124,7 @@ export function openingLines(deal, { hero = '', nextRow = '', temper = 'quiet' }
 }
 
 // ---- the command line
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), cmd = args[0];
   const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
   if (cmd === 'list') {
