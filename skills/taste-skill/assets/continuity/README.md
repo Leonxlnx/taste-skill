@@ -4,6 +4,11 @@ Pick a specific link between two views. A stack of proof prints can open at the 
 
 Copy only the modules you need and the matching `.d.mts` declarations for TypeScript. They work in the browser without packages. The full Git install includes them.
 
+## Choose a material for the lettering or light
+
+- **[chromatype.mjs](chromatype.md)** folds one to four short lines into physical steps. Set the ink and optionally light one line in a second color. Use the actual brand font when it matters.
+- **[dyeplate.mjs](dyeplate.md)** casts light through a lens. Reserve enough clear paper for live text. Drag the light or save a still.
+
 ## Follow one thing through the change
 
 - **[takes.mjs](takes.md)** keeps short soundtracks on one clock. Switch at the exact moment you want to compare. Play only after a gesture.

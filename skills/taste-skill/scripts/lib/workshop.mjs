@@ -23,6 +23,16 @@ export function workshop(pick,options) {
 
   // Match a specific operation. A record shop needn't become a sequencer.
   const brief=(options.summary||'').toLowerCase().replace(/[-\u2013\u2014]/g,' ');
+  // Match the material and how it should move. Never trade supplied
+  // photography, a technical model or a named typeface for a demo.
+  if ((!media||media==='type'||media==='ui')&&!options.image&&!options.display&&
+      !/\b(?:avoid|without|omit|no|never|static|still|font file|brand font|ohne|kein\w*|vermeide\w*|statisch\w*|hausschrift)\b/.test(brief)) {
+    if (/\b(?:fold(?:ing|ed)? (?:the |our )?(?:type|words?|lettering|headline)|(?:lettering|headline|type) into (?:steps|stairs)|(?:schrift|wörter|buchstaben) (?:zu stufen )?falten)\b/.test(brief))
+      return movement('chromatype','Fold short A to Z lines into steps. Choose the brand ink. Keep supplied type and real spellings.');
+    if (/\b(?:glass|lens|prism|glas|linse|prisma)\b/.test(brief)&&
+        /\b(?:caustics?|refract\w*|bend (?:the )?light|lichtbrechung|licht (?:durch|brechen))\b/.test(brief))
+      return movement('dyeplate','Cast the subject’s colors through a lens. Reserve space for live copy. Try both ends, then export a still.');
+  }
   if (!/\b(?:no|without|omit|ohne|kein(?:e|en)?)\s+(?:sound|audio|motion|animation\w*|ton|bild\w*|foto\w*|music|musik|video\w*|foley)\b/.test(brief)) {
     if (/\b(?:foley|sound effects? for (?:silent )?(?:films?|clips?)|sound takes?|verton\w*|geräuschspuren?)\b/.test(brief))
       return movement('takes','Let the listener switch sound takes over a short clip without losing the frame. Start on request.');
