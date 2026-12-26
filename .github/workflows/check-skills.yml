@@ -95,7 +95,7 @@ jobs:
             const fs = require("node:fs"), path = require("node:path"), { execFileSync } = require("node:child_process");
             const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
               const p = path.join(d, e.name);
-              if (e.isDirectory()) return [".git", ".taste-skill"].includes(e.name) ? [] : walk(p);
+              if (e.isDirectory()) return [".git", ".taste-skill", "node_modules"].includes(e.name) ? [] : walk(p);
               return /\.(mjs|js)$/i.test(e.name) ? [p] : [];
             });
             // Cover every checked-in script: skills, assets, tools, subskills, tests and examples.
