@@ -39,12 +39,13 @@ export function example(slug) {
 }
 
 const categories={
+  planning:'seating timetable reserve budget',
   reading:'programme route excerpt evidence records',
-  editing:'sync reframe measure revision subtitle compare cutout',
+  editing:'branches sync reframe measure revision subtitle compare cutout',
   commerce:'stock edition',
-  story:'press specimen folio merge isolate',
+  story:'hinge atlas press specimen folio merge isolate',
   navigation:'imprint signet disclose',
-  performance:'waterfall'
+  performance:'replay retry waterfall'
 }
 export function liveExamples() {
   const labels=new Map(components().map(c=>[c.name,c.summary]))

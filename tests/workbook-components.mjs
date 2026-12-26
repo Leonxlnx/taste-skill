@@ -12,7 +12,7 @@ import { liveExamples, standalone } from '../skills/taste-skill/assets/workbook/
 
 const items=components()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,23)
+assert.equal(ids.length,32)
 assert.equal(new Set(ids).size,ids.length)
 const examples=liveExamples()
 assert.deepEqual(examples.map(x=>x.id).sort(),ids)
@@ -29,6 +29,15 @@ for(const name of ['..','../press','subtitle/foo','unknown','constructor','proto
   assert.throws(()=>standalone(name))
 }
 const sample={
+  retry:'Retry saving the remaining failed rows',
+  branches:'Compare two implementations of a function',
+  budget:'Estimate the monthly bill for 500 requests',
+  seating:'Choose concert seats in a theatre',
+  timetable:'Check the transfer when my train leaves',
+  reserve:'Drei Nächte im Hotel buchen',
+  replay:'Jump to a failed request in a session recording',
+  atlas:'Wo finde ich dieses Sternbild?',
+  hinge:'Durchgangsbreite der Faltwand anpassen',
   sync:'Synchronize two live previews',
   reframe:'Switch between desktop and phone',
   measure:'Change the grid gap',

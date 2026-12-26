@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Tempest · Meridian Theatre seat plan</title>
+  <link rel="stylesheet" href="./seating.css">
+  <style>
+    * { box-sizing:border-box }
+    body {
+      --ink:#14112e;
+      --lilac:#d3c8ff;
+      --lime:#dbff58;
+      margin:0;
+      display:grid;
+      min-height:100vh;
+      min-height:100svh;
+      place-items:center;
+      padding-block:4vh;
+      background:var(--ink);
+      color:#faf8ff;
+      font:1rem/1.35 Arial, sans-serif;
+    }
+    main {
+      width:min(92vw,94rem);
+      display:grid;
+      grid-template-columns:minmax(0,1.8fr) minmax(18.5rem,1fr);
+      grid-template-rows:1fr 1fr;
+      gap:clamp(2rem,4vw,5rem) 5vw;
+    }
+    #hall {
+      grid-area:1/1/3/2;
+      place-self:center;
+      width:100%;
+      max-width:104svh;
+      --wb-seating-paper:var(--ink);
+      --wb-seating-selected:var(--lime);
+      color:var(--lilac);
+    }
+    header { align-self:end }
+    h1 {
+      font:400 min(8.7vw,9rem)/.84 "Times New Roman",serif;
+      letter-spacing:-.07em;
+      margin:0 0 .28em -.04em;
+    }
+    h1 i { display:block; letter-spacing:-.055em }
+    header p { margin:0; color:var(--lilac) }
+    header p, time, #quote { font-size:clamp(1rem,1.5vw,1.35rem) }
+    time { display:block; margin-bottom:.16em }
+    #quote { align-self:start; position:relative }
+    output {
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:.2em 1rem;
+      align-items:baseline;
+    }
+    #count { grid-column:1/-1; color:var(--lilac) }
+    #ids { font-size:1.28em; line-height:1.15; font-weight:600 }
+    #ids.many { font-size:1em; line-height:1.35 }
+    #total {
+      font-size:clamp(2rem,4vw,4.25rem);
+      letter-spacing:-.055em;
+      line-height:1;
+      color:var(--lime);
+      font-variant-numeric:tabular-nums;
+    }
+    #clear {
+      position:absolute;
+      top:-.65rem;
+      right:0;
+      font:inherit;
+      background:none;
+      color:inherit;
+      border:0;
+      padding:0;
+      min-height:44px;
+      min-width:44px;
+      cursor:pointer;
+      text-decoration:underline;
+      text-underline-offset:.2em;
+      text-align:right;
+      font-size:.86em;
+    }
+    #save {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:var(--lime);
+      color:var(--ink);
+      padding:.9em 1.15em;
+      margin-top:1.2em;
+      border-radius:.45em;
+      font-weight:700;
+      text-decoration:none;
+    }
+    #save:focus-visible, #clear:focus-visible { outline:3px solid white; outline-offset:4px }
+    #save[href]:hover { background:#ebff94 }
+    #clear:hover { color:var(--lime) }
+    #quote [aria-disabled="true"] { opacity:.5; cursor:default }
+    @media(max-width:760px) {
+      body { padding-block:1.4rem }
+      main {
+        width:min(92vw,35rem);
+        grid-template-columns:100%;
+        grid-template-rows:auto;
+        gap:clamp(1.3rem,5vw,2rem);
+      }
+      h1 { font-size:min(17vw,6.6rem); margin-bottom:.26em; line-height:1 }
+      h1 i { display:inline }
+      header { text-align:center }
+      header p, time { font-size:.95rem }
+      #hall { grid-area:auto; max-width:none }
+      #quote { margin-inline:2vw }
+      #total { font-size:2.25rem }
+      #save { margin-top:.85em }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><i>The</i> Tempest</h1>
+      <time datetime="2027-06-17T19:30:00+01:00">Thu 17 June 2027, 7:30 pm</time>
+      <p>Meridian Theatre, London</p>
+    </header>
+    <div id="hall"></div>
+    <section id="quote" aria-label="Seat quote">
+      <output aria-atomic="true">
+        <span id="count"></span>
+        <span id="ids"></span>
+        <strong id="total"></strong>
+      </output>
+      <button id="clear" type="button">Clear</button>
+      <a id="save" download="tempest-seat-quote.txt">
+        Save quote
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2V16M5 9L12 16L19 9M3 20H21"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+  <script type="module">
+    import { mount } from './seating.mjs'
+
+    const get = id => document.getElementById(id)
+    const money = pounds => '£' + pounds
+    const save = get('save')
+    const clear = get('clear')
+    const dispose = mount(get('hall'), {
+      rows: [
+        { label: 'A', seats: '.##.', price: 52 },
+        { label: 'B', seats: '..#..#', price: 52 },
+        { label: 'C', seats: '#....#', price: 42 },
+        { label: 'D', seats: '.# .... ..', price: 38 },
+        { label: 'E', seats: '.. #..# .#', price: 32 },
+        { label: 'F', seats: 'W. .#.. .W', price: 24 }
+      ],
+      initial: ['D4', 'D5'],
+      formatPrice: money,
+      onChange({ seats, total }) {
+        const n = seats.length
+        get('count').textContent = n + (n === 1 ? ' seat' : ' seats')
+        get('ids').textContent = n ? seats.map(s => s.id).join(', ') : 'No seats chosen'
+        get('ids').classList.toggle('many', n > 4)
+        get('total').textContent = money(total)
+        for (const control of [clear, save]) control.setAttribute('aria-disabled', !n)
+        if (!n) {
+          save.removeAttribute('href')
+          return
+        }
+        const lines = [
+          document.querySelector('h1').textContent.trim(),
+          document.querySelector('time').textContent,
+          document.querySelector('header p').textContent, '',
+          ...seats.map(s => s.id + (s.wheelchair ? ' (wheelchair space)' : '') + '   ' + money(s.price)),
+          '', 'Total   ' + money(total), '', 'This quote does not reserve seats.'
+        ]
+        save.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'))
+      }
+    })
+    clear.addEventListener('click', () => dispose.clear())
+  </script>
+</body>
+</html>

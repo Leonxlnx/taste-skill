@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Von Luzern auf die Rigi · Musterfahrplan</title>
+  <link rel="stylesheet" href="./timetable.css">
+  <style>
+    :root {
+      --tt-paper:#e0f2ff;
+      --tt-water:#0962cf;
+      --tt-rail:#092c43;
+      --tt-wait:#ff5735;
+      --tt-control:#fff;
+      --tt-selection:#b5e0ff;
+      font-family:"Helvetica Neue",Arial,sans-serif;
+      color:var(--tt-rail);
+      background:var(--tt-control);
+    }
+    body {margin:0}
+    main {margin:auto;max-width:1920px}
+    [data-wb-timetable] {background:var(--tt-paper)}
+    .tt-controls {background:var(--tt-control)}
+    .tt-plot::before, .tt-plot::after {
+      content:"";position:absolute;inset:auto 0 var(--base);z-index:-1;
+      height:20cqi;background:#bbddf5;
+      clip-path:polygon(0 70%,13% 51%,17% 58%,31% 5%,38% 30%,41% 26%,56% 77%,65% 60%,72% 67%,82% 25%,100% 25%,100% 100%,0 100%)
+    }
+    .tt-plot::after {
+      background:#92c7eb;
+      clip-path:polygon(0 90%,9% 81%,15% 86%,31% 5%,27% 62%,32% 53%,34% 64%,43% 46%,58% 100%,100% 100%,0 100%)
+    }
+    .tt-total::before {
+      content:"";display:inline-block;width:.78em;height:.78em;vertical-align:-.06em;
+      margin-right:.4em;border:.08em solid;border-radius:50%;
+      background:linear-gradient(currentColor 0 0) 48% 28% / .075em 33% no-repeat,
+        linear-gradient(currentColor 0 0) 65% 50% / 28% .075em no-repeat
+    }
+    @container (width < 760px) {
+      .tt-plot::before,.tt-plot::after {height:29cqi}
+    }
+    @media (min-aspect-ratio: 3/2) and (min-width:760px) {
+      [data-wb-timetable] .tt-head {padding-top:2.5cqi}
+      [data-wb-timetable] .tt-controls {padding-block:1.75cqi}
+      [data-wb-timetable] .tt-track {margin-block:1.1cqi;min-height:max(56px,5.5cqi)}
+    }
+  </style>
+</head>
+<body>
+  <main></main>
+  <template id="ship">
+    <svg viewBox="0 0 210 72" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#fff" d="M24 59V36h18V23h87v-8h14v8h14v13h19v23Z"/>
+      <path fill="currentColor" d="M4 54h202l-17 18H26Z M19 34h161v4H19z M38 21h118v4H38z M62 22V2h3v20z M99 21 94 0h15l5 21Z"/>
+      <path fill="var(--tt-wait)" d="m96 6 13 0 3 12H99z M65 2h22l-5 5 5 5H65Z M18 64h178l-5 5H23z"/>
+      <path stroke="currentColor" stroke-width="8" stroke-dasharray="10 5" d="M30 46h144 M48 30h99"/>
+    </svg>
+  </template>
+  <template id="train">
+    <svg viewBox="0 0 162 48" xmlns="http://www.w3.org/2000/svg">
+      <path stroke="currentColor" stroke-width="4" d="M6 45h148"/>
+      <path fill="var(--tt-wait)" d="M0 4h141q6 0 9 6l12 22v11H0Z"/>
+      <path fill="currentColor" d="M0 0h141v4H0Z M131 11h15l8 15h-23Z"/>
+      <path stroke="#fff" stroke-width="15" stroke-dasharray="13 4" d="M8 18.5h116"/>
+      <path d="M0 34h162" stroke="#fff" stroke-width="3"/>
+    </svg>
+  </template>
+  <script type="module">
+    import { mount } from './timetable.mjs'
+    mount(document.querySelector('main'), {
+      stops: ['Luzern', 'Vitznau', 'Rigi Kulm'],
+      note: 'Musterfahrplan',
+      minimum: 5,
+      initial: 3,
+      inbound: [
+        ['07:12', '08:06'], ['07:37', '08:29'],
+        ['08:12', '09:06'], ['08:37', '09:31'],
+        ['09:12', '10:06'], ['09:37', '10:29'],
+        ['10:12', '11:12'], ['10:37', '11:29']
+      ],
+      outbound: [
+        ['08:15', '08:47'], ['08:45', '09:17'],
+        ['09:15', '09:47'], ['10:15', '10:47'],
+        ['10:45', '11:17'], ['11:15', '11:47'],
+        ['11:45', '12:17']
+      ],
+      ship: document.querySelector('#ship').content.firstElementChild,
+      train: document.querySelector('#train').content.firstElementChild
+    })
+  </script>
+</body>
+</html>

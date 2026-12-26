@@ -1,0 +1,94 @@
+[data-wb-hinge] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(340px,31%,500px);
+  grid-template-rows:auto auto;
+  align-content:stretch;
+  font-variant-numeric:tabular-nums;
+}
+[data-wb-hinge] :where(button, input, fieldset, figure, h1, p, dl, dd) {
+  font:inherit;
+  color:inherit;
+  margin:0;
+  min-width:0;
+  padding:0;
+  border:0;
+}
+.hinge-head, .hinge-controls {grid-column:2;padding-inline:clamp(28px,3.8vw,72px)}
+.hinge-head {align-self:end;padding-top:32px}
+.hinge-head h1 {font-size:2.55em;line-height:1.04;letter-spacing:-.05em;font-weight:550}
+.hinge-head p {opacity:.72;margin-top:12px}
+.hinge-view {
+  grid-area:1/1/3;
+  position:relative;
+  background:var(--hinge-ground);
+}
+.hinge-view svg {position:absolute;inset:2% 3%;width:94%;height:96%}
+.hinge-controls {display:grid;align-content:start;gap:26px;padding-block:42px 32px}
+.hinge-controls :where(legend,label,dt) {padding:0;font-weight:500}
+.hinge-controls legend {margin-bottom:10px}
+.hinge-controls :where(button,.hinge-choices span) {
+  display:grid;
+  place-items:center;
+  min-height:48px;
+  min-width:44px;
+  background:none;
+  cursor:pointer;
+  border-radius:3px;
+  font-weight:550;
+}
+.hinge-controls :focus-visible, .hinge-choices input:focus-visible+span {
+  outline:3px solid currentColor;
+  outline-offset:3px;
+}
+.hinge-choices,.hinge-step {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-items:center;
+  gap:4px;
+  background:var(--hinge-inset);
+  padding:3px;
+  border-radius:5px;
+}
+.hinge-choices label {position:relative}
+.hinge-choices input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.hinge-choices input:checked+span {background:var(--hinge-solid);color:var(--hinge-paper)}
+.hinge-choices input:focus-visible+span {outline-color:var(--hinge-solid)}
+.hinge-step {grid-template-columns:auto 1fr auto;text-align:center}
+.hinge-step button {font-size:1.5em;font-weight:400}
+.hinge-step button:disabled {opacity:.32;cursor:default}
+.hinge-lift, .hinge-controls dl div {display:flex;align-items:center;justify-content:space-between}
+.hinge-controls dl {display:grid;gap:12px}
+.hinge-controls dd {font-weight:550}
+.hinge-controls [data-clear] {color:var(--hinge-ink)}
+.hinge-controls [data-travel] {
+  display:block;
+  color:var(--hinge-ink);
+  height:44px;
+  margin:2px 0 -12px;
+  width:100%;
+  accent-color:currentColor;
+  cursor:ew-resize;
+}
+.hinge-controls [data-toggle] {
+  background:var(--hinge-ink);
+  color:var(--hinge-paper);
+  min-height:56px;
+  outline-color:var(--hinge-solid);
+}
+@media (hover:hover) {
+  .hinge-controls [data-toggle]:hover {filter:brightness(.91)}
+  .hinge-step button:enabled:hover,.hinge-choices input:not(:checked):hover+span {background:var(--hinge-paper)}
+}
+@media(max-width:750px) {
+  [data-wb-hinge] {grid-template-columns:100%;grid-template-rows:auto 1fr auto;align-content:start}
+  .hinge-head,.hinge-controls {grid-column:1;padding-inline:5.5vw}
+  .hinge-head {padding-block:20px 16px}
+  .hinge-head h1 {font-size:1.9em}
+  .hinge-head p {margin-top:5px;font-size:.92em}
+  .hinge-view {grid-area:2/1/3;min-height:clamp(215px,36svh,440px)}
+  .hinge-controls {gap:14px;padding-block:18px 22px}
+  .hinge-controls legend {margin-bottom:6px}
+  .hinge-controls :where(button,.hinge-choices span) {min-height:44px}
+  .hinge-controls dl {gap:6px}
+  .hinge-controls [data-toggle] {min-height:48px}
+}

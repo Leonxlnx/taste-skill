@@ -1,0 +1,79 @@
+[data-wb-atlas] {
+  container: wb-atlas / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+[data-wb-atlas] > div { width: 37% }
+[data-wb-atlas] h2 { margin: 0; overflow-wrap: anywhere }
+[data-wb-atlas] cite { display: block; margin-block: 1em }
+[data-wb-atlas] p { margin: 0; max-width: 35em }
+[data-wb-atlas] nav:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  margin-top: 1.1em;
+}
+[data-wb-atlas] small { display: block; margin-top: 2em }
+[data-wb-atlas] button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-wb-atlas] button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+[data-wb-atlas] > button {
+  order: 1;
+  width: 61%;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+[data-wb-atlas] canvas {
+  width: min(100%, max(340px, 91svh - 48px));
+  aspect-ratio: 1;
+  display: block;
+  font-family: inherit;
+}
+[data-wb-atlas] button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+}
+[data-wb-atlas] b {
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 1.25em;
+  width: 1.25em;
+  height: 1.25em;
+  font-weight: inherit;
+  line-height: 1;
+}
+@media (hover: hover) {
+  [data-wb-atlas] nav button:hover, [data-wb-atlas] button:hover span span {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+}
+@container wb-atlas (max-width: 720px) {
+  [data-wb-atlas] > div, [data-wb-atlas] > div > div { display: contents }
+  [data-wb-atlas] :is(h2,cite,p,small,nav), [data-wb-atlas] > button {
+    width: 100%;
+    margin-inline: auto;
+  }
+  [data-wb-atlas] :is(h2,cite) { text-align: center }
+  [data-wb-atlas] cite { margin-block: .4em .8em }
+  [data-wb-atlas] canvas { width: min(100%, max(17rem, 47svh)) }
+  [data-wb-atlas] p { order: 2; margin-top: .6em }
+  [data-wb-atlas] nav:not([hidden]) { order: 3; margin-top: .4em; justify-content: space-between }
+  [data-wb-atlas] small { order: 4; margin-top: .75em }
+}

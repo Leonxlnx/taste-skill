@@ -1,0 +1,90 @@
+[data-wb-branches] {
+  container-type: inline-size;
+  --wb-split: 480ms cubic-bezier(.22,.75,.22,1);
+  --wb-gap: 3cqi;
+}
+[data-wb-branches] :is(button,input,a) {
+  min-height: 44px;
+}
+[data-wb-branches] :is(button,input,a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[data-wb-branches] [data-stage] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--wb-gap);
+  isolation: isolate;
+}
+[data-wb-branches] [data-output] {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: transform var(--wb-split), grid-template-rows var(--wb-split),
+    opacity 240ms ease-out, visibility 0s;
+}
+[data-wb-branches] [data-output] > * {
+  min-height: 0;
+  min-width: 0;
+}
+[data-wb-branches] [data-output][data-active] {
+  z-index: 1;
+}
+[data-wb-branches] [data-output][inert] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, 160ms, 400ms;
+}
+[data-wb-branches] [data-when],
+[data-wb-branches] [data-choose][hidden] {
+  display: none;
+}
+[data-wb-branches][data-mode="initial"] [data-when="initial"],
+[data-wb-branches][data-mode="compare"] [data-when="compare"],
+[data-wb-branches][data-mode="single"] [data-when="single"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+}
+@container (width >= 780px) {
+  [data-wb-branches] [data-output][inert] {
+    contain: size;
+  }
+  [data-wb-branches]:not([data-mode="compare"]) [data-output]:first-child {
+    transform: translateX(calc(50% + var(--wb-gap) / 2));
+  }
+  [data-wb-branches]:not([data-mode="compare"]) [data-output]:last-child {
+    transform: translateX(calc(-50% - var(--wb-gap) / 2));
+  }
+}
+@container (width < 780px) {
+  /* Do not interpolate from the side-by-side translate on a layout change.
+     Keep the local open and close transitions on narrow screens. */
+  [data-wb-branches] [data-output] {
+    transition-duration: 0s, 480ms, 240ms, 0s;
+  }
+  [data-wb-branches] [data-stage] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-wb-branches] [data-output] > * {
+    overflow: clip;
+    overflow-clip-margin: 6px;
+  }
+  [data-wb-branches] [data-output][inert] {
+    grid-template-rows: 0fr;
+  }
+}
+@supports not (container-type: inline-size) {
+  [data-wb-branches] [data-stage] {
+    display: block;
+  }
+  [data-wb-branches] [data-output][inert] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-wb-branches] [data-output] {
+    transition: none;
+  }
+}

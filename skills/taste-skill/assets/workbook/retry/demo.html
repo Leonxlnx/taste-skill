@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seitenplan der Frühausgabe</title>
+  <link rel="stylesheet" href="./retry.css">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 3.2vw, 3.5rem);
+      color: #141d36;
+      background: #dce6fc;
+      font: 1rem/1.35 "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      width: min(60rem, 100%);
+      min-width: 0;
+      padding: clamp(1.25rem, 4.5vw, 3.75rem);
+      background: #fff;
+      box-shadow: 0 1.4rem 5rem #10265c13, 0 1px 3px #10265c15;
+      border-radius: .55rem;
+      --wb-retry-accent: #1d46cb;
+      --wb-retry-error: #ac2919;
+      --wb-retry-surface: white;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 1rem;
+      row-gap: .5rem;
+      margin-bottom: clamp(.85rem, 2vw, 1.5rem);
+    }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: clamp(2.05rem, 5vw, 3.75rem); line-height: 1; letter-spacing: -.055em }
+    header p { font-size: clamp(.88rem, 1.5vw, 1rem); color: #39496a; font-weight: 500 }
+    h2 {
+      font: bold clamp(1.23rem, 3.3cqi, 1.8rem)/1.13 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+    [data-copy] p { font-size: clamp(.85rem, 2cqi, 1rem); color: #51607a; margin-top: .35rem }
+    details { margin-top: 1.2rem; color: #39496a; font-size: .92rem }
+    summary { cursor: pointer; min-height: 44px; padding-block: .7rem; font-weight: 600 }
+    ol { margin: .25rem 0 0; padding-left: 1.5rem; line-height: 1.8 }
+    @media (max-width: 38rem) {
+      body { display: block; padding: 0; background: white }
+      main { box-shadow: none; padding: 1.75rem clamp(1rem,5vw,1.8rem) }
+      header { display: grid }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="plan">Seitenplan</h1>
+      <p>Frühausgabe · <time datetime="2026-12-12">12. Dezember 2026</time></p>
+    </header>
+    <form data-wb-retry aria-labelledby="plan" novalidate>
+      <div data-entry="markt">
+        <label>Seite
+          <input name="markt" value="04" inputmode="numeric" maxlength="2"
+            aria-label="Seite für Stadtleben" aria-describedby="markt-note" autocomplete="off">
+        </label>
+        <div data-copy>
+          <h2>Ein Dach für den Wochenmarkt</h2>
+          <p>Stadtleben · Lina Vogt</p>
+        </div>
+        <span data-status>Offen</span>
+        <div data-fix inert><div>
+          <span id="markt-note"></span><button type="button" hidden></button>
+        </div></div>
+      </div>
+      <div data-entry="faehre">
+        <label>Seite
+          <input name="faehre" value="06" inputmode="numeric" maxlength="2"
+            aria-label="Seite für Verkehr" aria-describedby="faehre-note" autocomplete="off">
+        </label>
+        <div data-copy>
+          <h2>Die letzte Fähre nach Kladow</h2>
+          <p>Verkehr · Erik Demir</p>
+        </div>
+        <span data-status>Offen</span>
+        <div data-fix inert><div>
+          <span id="faehre-note"></span><button type="button" hidden></button>
+        </div></div>
+      </div>
+      <div data-entry="kino">
+        <label>Seite
+          <input name="kino" value="09" inputmode="numeric" maxlength="2"
+            aria-label="Seite für Kultur" aria-describedby="kino-note" autocomplete="off">
+        </label>
+        <div data-copy>
+          <h2>Das Kino hinter der Mauer</h2>
+          <p>Kultur · Eva Kern</p>
+        </div>
+        <span data-status>Offen</span>
+        <div data-fix inert><div>
+          <span id="kino-note"></span><button type="button" hidden></button>
+        </div></div>
+      </div>
+      <div data-controls>
+        <div>
+          <output data-count>0 von 3 gespeichert</output>
+          <div data-meter aria-hidden="true"></div>
+        </div>
+        <button data-save type="submit">Alle speichern</button>
+      </div>
+    </form>
+    <details hidden>
+      <summary>Speicherverlauf</summary>
+      <ol></ol>
+    </details>
+  </main>
+  <script type="module">
+    import { mount } from './retry.mjs'
+
+    const form = document.querySelector('[data-wb-retry]')
+    const historyPanel = document.querySelector('details')
+    const rows = new Map([...form.querySelectorAll('[data-entry]')].map((row, i) =>
+      [row.dataset.entry, { desk: row.querySelector('p').textContent.split(' · ')[0], delay: [350, 900, 600][i] }]))
+    const occupied = new Map([[6, 'Sport']])
+    const folio = n => String(n).padStart(2, '0')
+
+    function assign(desk, value) {
+      const n = Number(value)
+      const message = !/^\d{1,2}$/.test(value) || n < 1 || n > 16
+        ? 'Die Ausgabe hat 16 Seiten. Bitte 1 bis 16 eingeben.'
+        : occupied.has(n) ? 'Seite ' + n + ' ist für ' + occupied.get(n) + ' reserviert.' : ''
+      if (!message) {
+        occupied.set(n, desk)
+        return { ok: true }
+      }
+      const free = Array.from({ length: 16 }, (_, i) => i + 1).filter(page => !occupied.has(page))
+      const next = free.find(page => page > n) || free[0]
+      return { invalid: true, message, suggestion: { value: folio(next), label: 'Seite ' + next + ' einsetzen' } }
+    }
+
+    mount(form, {
+      async save({ id, value, signal }) {
+        const { desk, delay } = rows.get(id)
+        await new Promise(resolve => setTimeout(resolve, delay))
+        if (signal.aborted) return
+        const result = assign(desk, value)
+        const record = document.createElement('li')
+        record.textContent = desk + ', Seite ' + (value || 'fehlt') + ' · ' + (result.ok ? 'Gespeichert' : result.message)
+        historyPanel.querySelector('ol').append(record)
+        historyPanel.hidden = false
+        return result
+      }
+    })
+  </script>
+</body>
+</html>
