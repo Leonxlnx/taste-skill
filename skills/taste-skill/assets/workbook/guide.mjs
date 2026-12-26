@@ -5,6 +5,7 @@ import { faces, typeProof, ground } from './type.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
 import { recommend } from './components.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
+import { actionCSS } from './action.mjs'
 import { finishNote } from './closing.mjs'
 import { parchment } from './surface.mjs'
 
@@ -56,6 +57,7 @@ export function blueprint(brief,selection) {
   const face=proof&&!proof.fit.fallback
   const effects=entries.flatMap(r=>r.effects)
   const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
+  const travel=!!brief.carry&&['normal','showcase'].includes(brief.motion)
   const pieces=recommend(brief), path=sequence(brief)
   const response=[
     'Workbook '+seed+'   '+brief.kind,
@@ -75,7 +77,7 @@ export function blueprint(brief,selection) {
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
-    ...(face?['Render the supplied type before overriding it. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control for buttons, wb-link for links. Widen the group before squeezing letters.']:[]),
+    ...(face?['Render the supplied type before overriding it. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Widen the group before squeezing letters.']:[]),
     'Build in reading order. Left shows wide tracks, right phone tracks. Repeated letters describe one region.',
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
@@ -83,16 +85,17 @@ export function blueprint(brief,selection) {
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(brief.carry?['Try a second choice, reverse it, then check every later occurrence. Mark matching visible text with the same data-wb-bind key for look --full.']:[]),
+    ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
     ...(brief.motion==='showcase'&&!app?['Carry one subject through related turns. Sketch the midpoint and result of each. Use the actual work for bespoke transitions.']:[]),
     ...(brief.motion==='still'?['Use immediate feedback without movement.']:[]),
     ...(app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:
-      ['Check the first view, a middle crop and the last action together. Keep the same inks, type scale, spacing and subject.']),
+      ['Check the first view, a middle crop and the last action together. Keep the same inks, type scale, spacing and subject. At phone width check that choices can be compared before opening details, then keep the decisive action in that view.']),
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''
   ].join('\n')
-  const css=[proof?.fonts,proof?.css,colors?.css,layoutCSS(entries),stageCSS(head),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
+  const css=[proof?.fonts,proof?.css,colors?.css,face&&actionCSS(type,brief.motion,app),layoutCSS(entries),stageCSS(head),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
   const html='<div class="wb-page">\n'+entries.map((row,i)=>{
     const minor=app||path[i]?.joined||['help','action'].includes(row.role)||(row.role==='end'&&!brief.parts[i].finish)
     const html=linkHTML(template(row,!i?'title':minor?'short':'chapter'),path[i])
@@ -100,5 +103,5 @@ export function blueprint(brief,selection) {
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
     return html
   }).join('\n\n')+'\n</div>\n'
-  return {response,css,html,proof,palette,effects,disclosures,pieces}
+  return {response,css,html,proof,palette,effects,disclosures,pieces,travel}
 }

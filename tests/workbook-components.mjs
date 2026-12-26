@@ -80,7 +80,8 @@ for(const [id,title] of Object.entries(sample)) {
 }
 for(const goal of [
   'Check out the book catalogue', 'Price a volume order', 'Book tickets for a concert tonight',
-  'Price seats at the theatre', 'Price the first volume of the book',
+  'Price seats at the theatre', 'Check the field observations for the lake',
+  'Use personal lettering for a festival sign', 'Pick the two versions of an invoice', 'Price the first volume of the book',
   'Choose a festival ticket', 'Comment on this version of the code',
   'Pick a size for the trousers', 'Edit the chart title', 'Compare layout options',
   'Show the price of an API request','Compare external links','Choose quick links',
@@ -94,6 +95,9 @@ for(const goal of [
 assert.deepEqual(actions(['See a valid length of stay before asking for a quote']),[])
 assert.deepEqual(actions(['Reserve a hotel room for three nights']),['reserve'])
 assert.deepEqual(actions(['Estimate monthly volume pricing']),['budget'])
+assert.deepEqual(actions(['Toggle both ink plates']),['press'])
+assert.deepEqual(actions(['See which paragraph is cited and check the original sentence']),['evidence'])
+assert.deepEqual(actions(['Try two live previews and keep the code from one']),['branches'])
 assert.deepEqual(actions(['Open a quote from the article']),['evidence'])
 assert.deepEqual(actions([sample.signet,sample.signet,sample.records]),['signet','records'])
 for(const [motion,n] of Object.entries({still:0,calm:1,normal:2,showcase:3}))

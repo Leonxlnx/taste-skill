@@ -92,8 +92,8 @@ export function ground({paper,ink,accent,dark}={}) {
     '  }',
     '  .wb-link { color: var(--wb-link); text-decoration: underline; text-underline-offset: .14em; }',
     '  .wb-primary { color: var(--wb-label); background: var(--wb-action); border: 1px solid var(--wb-edge); }',
-    '  @media (hover: hover) { .wb-primary:hover { background: var(--wb-hover); } }',
-    '  .wb-primary:active { background: var(--wb-active); }',
+    '  @media (hover: hover) { .wb-primary:where(:not(:disabled,[aria-disabled="true"])):hover { background: var(--wb-hover); } }',
+    '  .wb-primary:where(:not(:disabled,[aria-disabled="true"])):active { background: var(--wb-active); }',
     '  :where(.wb-page) :focus-visible { outline: 3px solid var(--wb-focus); outline-offset: 4px; }',
     '}',''
   ].join('\n')

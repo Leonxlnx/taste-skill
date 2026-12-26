@@ -165,6 +165,11 @@ assert.match(connected.response,/1 → 2 → 3 → 7/)
 assert.match(connected.response,/rate, units/)
 assert(!JSON.stringify([path.ticket,connected.css,connected.html]).includes('private-selection'))
 assert.deepEqual(plan(coherent,{replay:path.ticket}),path)
+assert(blueprint(coherent,path).travel)
+for(const motion of ['calm','still']){
+  const quietPath={...coherent,motion}
+  assert(!blueprint(quietPath,plan(quietPath,{seed:7})).travel)
+}
 const board=readBrief('dashboard',{...task,carry:['Page',0,1,2]})
 assert(!blueprint(board,plan(board,{seed:3})).html.includes('wb-follow'))
 const prototype=blueprint(data,plan(data,{seed:7}))

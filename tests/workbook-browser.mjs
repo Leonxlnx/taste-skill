@@ -6,6 +6,7 @@ import {mkdtempSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
+import {travel} from '../skills/taste-skill/assets/workbook/travel.mjs'
 import {labelScan} from '../skills/taste-skill/assets/workbook/labels.mjs'
 import {reviewer} from '../skills/taste-skill/assets/workbook/check.mjs'
 import {stageCSS} from '../skills/taste-skill/assets/workbook/opening.mjs'
@@ -121,6 +122,67 @@ try{
     if(expected)assert(result.some(r=>r.check===expected),css+' '+JSON.stringify(result))
     else assert.deepEqual(result,[],css)
   }
+  // Only test the shipped helper against a local, fixed document.
+  await width(920)
+  await put('<div id="list"><button data-wb-key="item">One</button></div><script>'+travel.toString()+'</script>')
+  const proof=await evaluate(()=>{
+    const root=document.getElementById('list'),el=root.firstElementChild
+    const move=travel(root),observations=[]
+    const test=(shift,wait=false)=>{
+      move.before()
+      el.style.marginLeft=shift+'px'
+      move.after()
+      const list=el.getAnimations()
+      if(!wait)observations.push(list.length)
+      return list[0]
+    }
+    const original=test(200)
+    if(!original)return {failed:'no animation'}
+    original.pause()
+    original.currentTime=125
+    const start=el.getBoundingClientRect().left
+    const back=test(0)
+    const reverse=Math.abs(el.getBoundingClientRect().left-start)
+    el.focus()
+    observations.push(el.getAnimations().length)
+    test(20)
+    el.blur()
+    const double=el.cloneNode(true)
+    root.appendChild(double)
+    test(150)
+    double.remove()
+    test(150)
+    move.before()
+    el.style.width='200px'
+    move.after()
+    observations.push(el.getAnimations().length)
+    el.style.cssText='display:block;width:60px;height:60px'
+    el.setAttribute('data-wb-media','')
+    move.before()
+    el.style.width=el.style.height='120px'
+    move.after()
+    const scaled=el.getAnimations()[0]?.effect.getKeyframes()[0].transform
+    window.dispatchEvent(new Event('resize'))
+    observations.push(el.getAnimations().length)
+    test(10)
+    move.dispose()
+    move.dispose()
+    test(100)
+    return {reverse,observations,scaled}
+  })
+  assert(proof.reverse<1,JSON.stringify(proof))
+  assert.deepEqual(proof.observations,[1,1,0,0,0,0,0,0,1,0])
+  assert.match(proof.scaled,/scale\(0\.5/)
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+  assert.equal(await evaluate(()=>{
+    const root=document.getElementById('list'),move=travel(root)
+    move.before()
+    root.firstElementChild.style.marginLeft='20px'
+    move.after()
+    const count=root.getAnimations({subtree:true}).length
+    move.dispose()
+    return count
+  }),0)
   console.log('Centered page headings at six sizes, hidden overflow, intentional text directions and repeat scans OK')
 }finally{
   await browser.close()

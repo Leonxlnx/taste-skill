@@ -38,6 +38,19 @@ With an existing brand, use `"brand":true` and the real design tokens. Only supp
 
 The workbook can use the same material for quiet or immersive pages. Dense dashboards stay on neutral or low-chroma grounds. Use `"colors":{"dark":false}` with the swatch for a project requiring a light background. The replay ticket stores the role and needs the original brief for the actual color. It never includes the swatch itself.
 
+## Style the action
+
+```html
+<button class="wb-control wb-primary" type="submit">Save changes</button>
+<a class="wb-control wb-primary" href="#booking">Choose dates</a>
+```
+
+These are alternatives. Choose according to behavior. The type and shape work together. Keep the primary action by the deciding value. Adjust `--wb-radius` and `--wb-padding` on the component if needed. Add `wb-compact` for repeated product controls. Test keyboard focus on the actual background. Prefer a native disabled button when the action is unavailable. An `aria-disabled` attribute alone does not stop a click. Existing identities keep their own controls.
+
+## Move the actual work
+
+For a selection that changes position, [travel.mjs](travel.md) measures the old and new layouts. It can re-sort a set of records or carry one work from its thumbnail to a detail. Normal and showcase briefs with a `carry` include the JS, TypeScript definitions and React example. If the result has a different identity or appears a screen away, change the relevant part of that result in place. There is no reason to animate the entire page.
+
 ## Fit the material
 
 A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. For an authored ending make the final row `["end", decision, media, views]`. It replaces the automatic footer. It counts as a carry destination. Use the same state through the last change. If the preceding view already fulfills that job, finish on it and place only the useful routes beneath. Omit the row for a plain footer and always omit it on dashboards.

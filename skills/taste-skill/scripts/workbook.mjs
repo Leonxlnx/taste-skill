@@ -99,7 +99,7 @@ async function run(){
   }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
-  const {css,html,proof,palette,effects,disclosures,response,pieces}=blueprint(brief,selection)
+  const {css,html,proof,palette,effects,disclosures,response,pieces,travel}=blueprint(brief,selection)
   if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces},null,2))
   const folder=reserve('.taste-skill/workbook')
   const add=(name,data)=>writeNew(folder+'/'+name,data)
@@ -109,6 +109,9 @@ async function run(){
   add('layout.html',html)
   add('page.css',css)
   if(proof?.license)add('OFL.txt',proof.license+'\n')
+  if(travel){
+    for(const name of ['travel.mjs','travel.md','travel.d.mts'])extra(name)
+  }
   if(effects.length){
     extra('timeline.mjs')
     add('selected.json',JSON.stringify(effects,null,2)+'\n')

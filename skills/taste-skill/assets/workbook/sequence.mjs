@@ -18,17 +18,17 @@ export function sequence(brief) {
     let move
     if(intro){
       move=image?'Show the whole subject. Make one identifying detail easy to find.':
-        'Use a real starting value and show where it comes from. Let the visitor act here.'
+        'Use one recognizable example. Put the first action on the object it changes.'
     }else if(role==='pricing'){
-      move='Derive the amount from that choice. Put the rate, units and editable quantity together with the total.'
+      move='Derive the amount from that choice. Show the rate, units and quantity with the total. Keep assumptions and extra charges in view.'
     }else if(role==='action'){
       move='Keep the actual result and its conditions in reach of the action. Match the confirmation or file to the last change.'
     }else if(role==='visit'){
-      move='Keep the selected place and time in view. Put directions and constraints beside this visit.'
+      move='Make times and prices comparable before selecting. Keep directions with that visit.'
     }else if(end&&!image){
       move='Keep the actual result and its conditions in reach. Verify the last change through this step.'
     }else if(image){
-      move=prev.source===current.source?'Keep the subject recognizable. Change the view to expose what the visitor can now check.':
+      move=prev.source===current.source?'Keep the subject recognizable. Move in to a new detail or out to its context. Do not repeat the opening crop.':
         'Show exactly where that choice matters in the real image. Keep the deciding detail legible on a phone.'
     }else if(current.source==='data'){
       move='Follow the same record into its comparison. Keep units and reference scale stable when a value changes.'
