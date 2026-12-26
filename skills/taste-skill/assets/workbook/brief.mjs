@@ -23,7 +23,7 @@ const count=(n,label)=>{
 
 export function readBrief(kind, input) {
   one(kind,kinds,'kind')
-  object(input,'offer reader action proof title media views sections colors brand voice motion language'.split(' '),'The workbook')
+  object(input,'offer reader action proof title media views sections carry colors brand voice motion language'.split(' '),'The workbook')
   const offer=words(input.offer,360,'the offer'), reader=words(input.reader,180,'the reader')
   const action=words(input.action,140,'the real next action'), proof=words(input.proof,420,'something the reader can inspect')
   const title=words(input.title||offer,360,'a provisional title')
@@ -58,8 +58,21 @@ export function readBrief(kind, input) {
     if((source==='type')!==!n)throw Error('Check material and number of views in '+label+'.')
     return {role,goal,source,views:n,...(declared==='faq'?{faq:true}:{})}
   })
+  // Use indices into sections, not arbitrary IDs or selectors from the page.
+  // Zero is the opening. The automatic footer is never a separate step.
+  let carry
+  if(input.carry!==undefined){
+    const chain=input.carry
+    if(!Array.isArray(chain)||chain.length<3||chain.length>parts.length+2)
+      throw Error('Use carry [subject, first row, next row, ...]. Row 0 is the opening.')
+    const name=words(chain[0],120,'the shared selection')
+    const rows=chain.slice(1)
+    if(!rows.every((r,i)=>Number.isInteger(r)&&r>=0&&r<=parts.length&&(!i||r>rows[i-1])))
+      throw Error('Use increasing row numbers in carry. Opening is 0, first section is 1.')
+    carry={name,rows}
+  }
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
   const tail=['photo','work'].includes(main)&&views>1?main:'type'
   const close=kind==='dashboard'?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
-  return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,parts:[start,...parts,...close]}
+  return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,...(carry?{carry}:{}),parts:[start,...parts,...close]}
 }

@@ -12,6 +12,7 @@
     {"offer":"...","reader":"...","action":"...","proof":"...","title":"...",
      "media":"ui","views":1,"motion":"normal","sections":[["feature","..."]]}
   Each section is [role, decision, optional media, optional view count].
+  Optional carry: [subject, first row, next row, ...] in increasing order. Row 0 is the opening.
   Omit the opening and footer. For dashboards the opening is the workspace.
   Roles: feature, process, proof, gallery, people, workspace, visit, pricing, action. Use faq only for a requested FAQ.
   Put a one-off condition beside the choice it affects.

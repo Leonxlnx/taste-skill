@@ -102,6 +102,28 @@ export function labelScan(options = {}) {
     }
   }
   if (options.typesetOnly) return findings;
+  // Only compare values the implementer marked as equivalent. Different
+  // units and multiple independent carts should use different keys.
+  const values = new Map();
+  for (const el of [...doc.querySelectorAll('[data-wb-bind]')].slice(0, 160)) {
+    if (el.closest('[hidden],[inert],[aria-hidden=true],input,textarea,select,script,style,[contenteditable]') ||
+        !painted(el) || !el.getClientRects().length || el.children.length > 4) continue;
+    const key = el.getAttribute('data-wb-bind').trim();
+    if (!key || key.length > 80 || el.textContent.length > 256) continue;
+    const value = (el.innerText ?? el.textContent).normalize('NFC').trim().replace(/\s+/gu, ' ');
+    if (values.has(key) && values.get(key) !== value) {
+      const r = el.getBoundingClientRect();
+      if (visible(r)) note('state-mismatch', el, 'Two values marked as equal disagree. Recheck the selection, calculation and confirmation together after changing it.', r.top);
+    } else values.set(key, value);
+  }
+  // An absolutely positioned filmstrip can be painted successfully
+  // into a zero-width canvas inside a working button.
+  for (const el of doc.querySelectorAll('button canvas,a[href] canvas,[role=button] canvas')) {
+    if (el.width < 40 || el.height < 20 || el.closest('[hidden],[inert],details:not([open])')) continue;
+    const r = el.getBoundingClientRect(), near = r.bottom > 0 && r.top < height && r.left >= 0 && r.left < width;
+    if (!near || r.width > 1 || r.height < 20 || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
+    note('collapsed-media', el, 'A canvas has drawing space but no visible width. Give its frame a real inline size and check it after resize.', r.top);
+  }
   // Measure text nodes, not the full width of a block or nested span boxes.
   const read = el => {
     if (cache.has(el)) return cache.get(el);

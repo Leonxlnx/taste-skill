@@ -58,6 +58,24 @@ try{
       if(current[0][3]===original[0][3])assert.deepEqual(current[0],original[0])
     }
   }
+  await width(390)
+  const price='<span data-wb-bind="private-key">Nínive  123</span>'
+  for(const [suffix,issue] of [
+    ['<b data-wb-bind="private-key">Ni\u0301nive 123</b>',false],
+    ['<div data-wb-bind="private-key">Nínive 999</div>',true],
+    ['<b hidden data-wb-bind="private-key">other</b>',false],
+    ['<span data-wb-bind="other">other</span>',false]
+  ]){
+    await put(price+suffix)
+    const result=await evaluate(labelScan,{})
+    assert.equal(result.some(x=>x.check==='state-mismatch'),issue)
+    assert(!/private-key|Nínive|999|other/.test(JSON.stringify(result)))
+  }
+  for(const w of [0,90]){
+    await put('<button>Film<canvas width="250" height="48" style="width:'+w+'px;height:48px"></canvas></button>')
+    const result=await evaluate(labelScan,{})
+    assert.equal(result.some(x=>x.check==='collapsed-media'),w===0)
+  }
   await width(1440)
   for(const [extra,review] of [
     ['letter-spacing: -.08em',true],
