@@ -54,7 +54,7 @@ const options = [
     /conflict|disagree|contradict|several|scroll|two claims|compare|both|hop between|jump [^.!?]{0,60}back|widerspr|mehrere|vergleich|nachschlag/],
   ['evidence','Connect an answer to a sentence the reader can check.',
     /find|cite|check|jump|locate|highlight|verify|see|open|trace|show|prüf|zeig|find|spring|öffne|anklick/,
-    /\bsources?\b|citations?|quotes?|passages?|evidence|note in context|original sentence|zitat|zitiert|aussage|beleg|quelle/],
+    /\bsources?\b|citations?|\bquotations?\b|\bquot(?:ed|es?) (?:text|from|in|by|on page)\b|passages?|evidence|note in context|original sentence|zitat|zitiert|aussage|beleg|quelle/],
   ['waterfall','Show which concurrent dependency delays a request.',
     /inspect|compare|time|cost|delay|latency|faster|wait|engpass|wartezeit|dauert|schneller/,
     /concurrent|dependencies|critical path|parallel|waterfall|api response.{0,30}script|abhängigkeiten|kritische[rn]? pfad|gleichzeitig[^.!?]{0,60}laden|laden gleichzeitig/],

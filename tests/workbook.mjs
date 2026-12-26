@@ -27,7 +27,7 @@ const task={
   sections:[['feature','What will change when I apply one edit?'],['process','Review a mobile build'],
     ['workspace','Inspect parallel diffs in two files'],['proof','See which agent made the edit'],
     ['action','Choose my provider'],['pricing','What does it cost to use my own plans?'],
-    ['help','Which installer do I need?']]
+    ['faq','Which installer do I need?']]
 }
 const input=(base={})=>readBrief('software',{...task,...base})
 const data=input()
@@ -49,7 +49,9 @@ for(const [id,groups]of Object.entries(rules)){
     for(const word of g)assert(/^[\p{L}\d]+(?: [\p{L}\d]+)*$/u.test(word)&&word===word.normalize('NFC').toLowerCase(),id)
   }
   const sample=groups.map(g=>g[0]).join(' / ')
-  const mention=proof=>intent(input({proof}),0)(id)
+  const mention=proof=>id==='show-faq-minus'
+    ?intent(input({sections:[[proof===sample?'faq':'help',proof]]}),1)(id)
+    :intent(input({proof}),0)(id)
   assert(mention(sample),id)
   assert(!mention('Use our software to take notes.'),id)
   assert(!mention('Install the desktop application on two computers.'),id)
@@ -64,6 +66,19 @@ for (const wide of ['hhhhcccc/ddddcccc','hhhhfff/ttttfff','iiilll/mmnlll','tthh'
   assert(opposing({wide}),wide)
 for (const wide of ['mmhhhhnn/mmppppnn','hhhhhhhh/dddccccc','mmmm/hhhh','i/d/c'])
   assert(!opposing({wide}),wide)
+// A support detail is neither a page of questions nor an excuse for a toggle.
+for(const goal of ['See a minimum stay before booking','Which installer?','Find the address',
+  'Where does the API token go?','No FAQ','Listen to a short excerpt','Häufige Fragen weglassen']) {
+  const ordinary=input({sections:[['help',goal]]})
+  assert(!intent(ordinary,1)('show-faq-minus'))
+  const printed=blueprint(ordinary,plan(ordinary,{seed:12}))
+  assert(!printed.disclosures)
+  assert(!printed.effects.some(v=>v.id==='show-faq-minus'))
+  assert.match(printed.response,/Keep this visible/)
+  assert.doesNotMatch(printed.response,/disclosure\.mjs/)
+}
+assert(!intent(input({proof:'Do not build an FAQ'}),0)('show-faq-minus'))
+assert(blueprint(data,plan(data,{seed:12})).disclosures)
 const concert=readBrief('place',{...task,media:'photo',views:4,
   sections:[['feature','Get to the venue'],['pricing','Compare prices'],['help','Ticket changes'],
     ['gallery','See the view from each seat'],['action','Pick a show'],['proof','See both rooms','photo',2]]})

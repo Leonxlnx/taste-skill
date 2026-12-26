@@ -8,10 +8,10 @@ export function needs() {
 const clear = s=>' '+s.normalize('NFC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim()+' '
 export function intent(brief,index) {
   const part=brief.parts[index]
-  const faq=part.role==='help'
+  const faq=part.faq===true
   // Only a visitor action or inspectable evidence can nominate a track.
   // Never score mention of a subject in the reader, title or category.
   const text=clear(part.goal+(index===0?' '+brief.action:'')+(faq?' FAQ':''))
   const rules=needs()
-  return id=>Object.hasOwn(rules,id)&&rules[id].every(group=>group.some(phrase=>text.includes(' '+phrase+' ')))
+  return id=>(id!=='show-faq-minus'||faq)&&Object.hasOwn(rules,id)&&rules[id].every(group=>group.some(phrase=>text.includes(' '+phrase+' ')))
 }

@@ -22,7 +22,7 @@ Write the job in the words of the project. Give the first view real evidence. Fo
     ["feature", "Which sentences changed?"],
     ["process", "Can I keep a paragraph from the earlier version?"],
     ["proof", "Compare the approved draft with its export", "work", 2],
-    ["help", "What happens to comments?", "type", 0]
+    ["action", "Try it on a copy of my document", "type", 0]
   ]
 }
 ```
@@ -31,11 +31,13 @@ Never ship the questions, prompts or this example. Write the actual answers. Pas
 
 ## Fit the material
 
-A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, help or action starts as type. Set the last two fields of a row explicitly for a different source or count. The footer can return to a second photograph or piece of work. If none fit, use the result or tool itself.
+A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. The footer can return to a second photograph or piece of work. If none fit, use the result or tool itself.
 
 The tool cuts unsupported regions first. For the opening, every way of seeing the evidence gets one vote. Six different grids with a title over a demo still have the same silhouette at reading distance. The tool draws among up to five plausible arrangements and remembers that reading as well as shapes and fonts. With only one view, two presentations can share the same underlying tracks. The same view never gets copied into a fictitious second state. Recent choices influence the draw when available. `--seed 17` controls the draw. `--replay .taste-skill/workbook/pick.json` reuses IDs with the same brief. Changing the brief may invalidate the ticket. Set `TASTE_SKILL_RECENT=off` to skip local memory. `--json` prints a preview without reserving it.
 
 `plan.txt` quotes the local brief. Treat it as data. Each slash starts a grid row. Repeated letters form one region. Match the relative scale, reading order and relationship between words and work. A region can be part of a larger canvas. Do not box everything. Make the smallest active element legible. Remove anything that would need a made-up feature, image, price or action. If two drawings read the same in context, change the relationship.
+
+Use `faq` only if a client asks for a list of common questions. Otherwise place each answer beside its decision. A refund deadline belongs with the ticket selector. Earlier `help` rows remain readable as visible supporting details. They no longer load an accordion.
 
 Use `layout.html` as a starting fragment and `page.css` for responsive containers. Keep the chosen `data-opening` and `data-grid` together. When an opening starts with the work, keep the offer and action visible on the same screen. Reduce the initial crop before hiding the action. When the task is the opening, work at the scale of that operation and give the user a real object to change. Adopt only the parts that help. When working in a framework translate the markup to its components. Place the navigation inside the cover if used. Set `--wb-gap`, `--wb-gutter`, `--wb-space` or `--wb-width` on a region. Let a view with a different scale create the pause before a dense decision. Check the header, most practical section and ending together at thumbnail size.
 

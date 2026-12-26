@@ -45,7 +45,8 @@ export function readBrief(kind, input) {
   const parts=sections.map((line,i)=>{
     const label='section '+(i+1)
     if(!Array.isArray(line)||line.length<2||line.length>4)throw Error('Use [role, decision, optional media, optional views] for '+label+'.')
-    const role=one(line[0],roles,'role')
+    const declared=one(line[0],[...roles,'faq'],'role')
+    const role=declared==='faq'?'help':declared
     const goal=words(line[1],280,'the question or decision at '+label)
     // The total in the brief describes the material available at the start.
     // Reusing it for every chapter used to give a three-shot FAQ, a second
@@ -55,7 +56,7 @@ export function readBrief(kind, input) {
     const all=['gallery','people'].includes(role)||!!line[2]
     const n=count(line[3]??(source==='type'?0:source===main&&all?views:1),'views')
     if((source==='type')!==!n)throw Error('Check material and number of views in '+label+'.')
-    return {role,goal,source,views:n}
+    return {role,goal,source,views:n,...(declared==='faq'?{faq:true}:{})}
   })
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
   const tail=['photo','work'].includes(main)&&views>1?main:'type'

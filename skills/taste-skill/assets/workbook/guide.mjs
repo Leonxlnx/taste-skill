@@ -27,9 +27,12 @@ const picture = {
   surface:'Put the main decision on the working surface, near what it changes.'
 }
 const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ')
-function section(row,i,pieces) {
+function section(row,i,pieces,spec) {
+  const ordinary=row.role==='help'&&!spec.faq
+  const label=spec.faq?'faq':ordinary?'details':row.role
   const regions=Object.entries(row.seats).map(([k,v])=>k+'='+v)
-  return [String(i+1)+'. '+row.role+' '+note(row.goal),
+  return [String(i+1)+'. '+label+' '+note(row.goal),
+    ...(ordinary?['   Keep this visible beside the choice it affects. Combine them in one scene.']:[]),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
     ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),
     ...row.effects.map(e=>'   '+e.event+'   '+e.id+'   '+e.job+'   '+Object.keys(e.actors).join(', '))].join('\n')
@@ -46,7 +49,7 @@ export function blueprint(brief,selection) {
   const source=Object.keys(brief.colors).some(k=>k!=='dark')
   const face=proof&&!proof.fit.fallback
   const effects=entries.flatMap(r=>r.effects)
-  const disclosures=brief.motion!=='still'&&entries.some(s=>s.role==='help')
+  const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
   const pieces=recommend(brief)
   const response=[
     'Workbook '+seed+'   '+brief.kind,
@@ -68,7 +71,7 @@ export function blueprint(brief,selection) {
     ...(face?['Preserve the proof through the first real screen. Use wb-page at the root, wb-heading around wb-title, wb-subhead for chapters, wb-prose for copy and wb-control for actions. Resize the group before squeezing its letters.']:[]),
     'Build in reading order. Left shows wide tracks, right phone tracks. Repeated letters describe one region.',
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',
-    ...entries.map((row,i)=>section(row,i,pieces)),
+    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i])),
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),

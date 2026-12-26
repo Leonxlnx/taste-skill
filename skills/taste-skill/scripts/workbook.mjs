@@ -13,7 +13,8 @@
      "media":"ui","views":1,"motion":"normal","sections":[["feature","..."]]}
   Each section is [role, decision, optional media, optional view count].
   Omit the opening and footer. For dashboards the opening is the workspace.
-  Roles: feature, process, proof, gallery, people, workspace, visit, pricing, help, action.
+  Roles: feature, process, proof, gallery, people, workspace, visit, pricing, action. Use faq only for a requested FAQ.
+  Put a one-off condition beside the choice it affects.
   Media: ui, photo, work, data, film, model, type (no asset). Motion: still, calm, normal, showcase.
   Optional voice: quiet, open, printed, sharp, technical. Set "brand":true to retain existing styles.
   Or set "colors":{"paper":"#fff","ink":"#151519","accent":"#104feb"} from real source material.

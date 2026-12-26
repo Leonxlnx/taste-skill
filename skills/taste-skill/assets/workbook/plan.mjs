@@ -126,7 +126,7 @@ function effectRequest(brief,spec,slot,index,used) {
   const has=key=>slot.order.includes(key)
   const field=['photo','work','film'].includes(source)
   const layers=slot.order.match(/[mnoq]/g)?.length??0
-  if(role==='help')return ['disclose']
+  if(role==='help')return spec.faq?['disclose']:[]
   if(role==='pricing')return has('t')?['data','compare']:['response','compare']
   if(role==='action'||has('f'))return ['response']
   if(role==='gallery'&&field)return ['gallery']
@@ -176,7 +176,7 @@ function choreography(brief,entries,recent,seed,record){
     if(!explicit)bag=fresh(bag,x=>!repeated(recent,x.e.id,3))
     const {group,e}=draw(bag,seed+'-track-'+i+'-'+used.size,x=>x.e.id,x=>{
       const fit=ask(x.e)
-      const purposeful=x.e.id==='show-faq-minus'&&brief.parts[i].role==='help'
+      const purposeful=x.e.id==='show-faq-minus'&&brief.parts[i].faq===true
       return fit+Number(!packets.has(x.group))*.75+Number(purposeful)*8
     })[0]
     entries[i].effects.push(e)

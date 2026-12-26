@@ -79,6 +79,8 @@ for(const goal of [
   'Logo ohne Animation','Try an example','Show the forecast and open the FAQ'
 ])assert.deepEqual(actions([goal]),[],goal)
 
+assert.deepEqual(actions(['See a valid length of stay before asking for a quote']),[])
+assert.deepEqual(actions(['Open a quote from the article']),['evidence'])
 assert.deepEqual(actions([sample.signet,sample.signet,sample.records]),['signet','records'])
 for(const [motion,n] of Object.entries({still:0,calm:1,normal:2,showcase:3}))
   assert.equal(actions(Object.values(sample),motion).length,n)
