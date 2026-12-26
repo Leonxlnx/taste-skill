@@ -46,7 +46,7 @@ const entries = new Map([
     .replace(/^hooks:\n[\s\S]*?(?=^---$)/m, '')
     .replace(/ In this kit, try `photos\.mjs search .*?\(references\/photos\.md\)\./, '')
     .replace(/ In this kit, see .*?\(assets\/strip\/README\.md\) for a burst or contact sheet\./, '')
-    .replace(/ In this kit, compare \[three proofs\].*?paragraph, action and name\./, '')
+    .replace(/ In this kit, compare \[three proofs\].*$/m, '')
     .replace(' For print sizes use a [fixed wall](assets/mat/README.md).', '')
     .replace(/ For an existing 2\.5 kit build .*?\(references\/kit\.md\) instead\./, '')],
   ['references/writing.md', skill('references/writing.md')],

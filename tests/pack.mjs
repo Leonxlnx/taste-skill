@@ -562,6 +562,7 @@ try {
     assert(!prompt.includes(id+'.mjs'));
   }
   assert(!prompt.includes('identity.mjs'));
+  assert(!prompt.includes('--studio')&&!prompt.includes('start.css'));
   assert(!prompt.includes('assets/identity/'));
   assert(!prompt.includes('paper.mjs'));
   assert(!prompt.includes('contour.mjs'));
