@@ -251,25 +251,26 @@ function openNow() {
       const days = daySet(dt.dataset.days ? dt.dataset.days.replace(/,/g, ' and ') : dt.textContent);
       if (!days?.has(DAYS[day])) continue;
       const dd = dt.nextElementSibling;
-      const m = dd && dd.tagName === 'DD' && dd.textContent.match(/(\d{1,2})(?:[:.](\d{2}))?\s*(?:to|-|–|until)\s*(\d{1,2})(?:[:.](\d{2}))?/);
-      if (!m) return { closed: true };
-      const open = +m[1] * 60 + (+m[2] || 0);
-      let close = +m[3] * 60 + (+m[4] || 0);
-      if (close <= open) close += 1440; // runs past midnight (18 to 2)
-      return { open, close, from: m[1] + (m[2] ? ':' + m[2] : ''), to: m[3] + (m[4] ? ':' + m[4] : ':00') };
+      // every span in the row, so split hours ("8 to 12 and 14 to 18") read as open in both; none: closed that day
+      const ms = dd && dd.tagName === 'DD' ? dd.textContent.matchAll(/(\d{1,2})(?:[:.](\d{2}))?\s*(?:to|-|–|until)\s*(\d{1,2})(?:[:.](\d{2}))?/g) : [];
+      return [...ms].map(m => {
+        const open = +m[1] * 60 + (+m[2] || 0);
+        let close = +m[3] * 60 + (+m[4] || 0);
+        if (close <= open) close += 1440; // runs past midnight (18 to 2)
+        return { open, close, from: m[1] + (m[2] ? ':' + m[2] : ''), to: m[3] + (m[4] ? ':' + m[4] : ':00') };
+      });
     }
     return null;
   };
   // yesterday's hours that run past midnight are still open in the small hours of today
   const t = span(today), y = span((today + 6) % 7);
-  let text = null;
-  if (t && !t.closed && nowMin >= t.open && nowMin < t.close) text = `Open now, until ${t.to}`;
-  else if (y && !y.closed && nowMin < y.close - 1440) text = `Open now, until ${y.to}`;
-  else {
+  const on = t?.find(r => nowMin >= r.open && nowMin < r.close) || y?.find(r => nowMin < r.close - 1440);
+  let text = on ? `Open now, until ${on.to}` : null;
+  if (!text) {
     for (let k = 0; k < 8 && !text; k++) {
       const d = (today + k) % 7, s2 = span(d);
-      if (!s2 || s2.closed || (k === 0 && nowMin >= s2.open)) continue;
-      text = `Closed, opens ${k === 0 ? 'today' : k === 1 ? 'tomorrow' : DAY_NAMES[DAYS[d]]} at ${s2.from}`;
+      const next = s2?.find(r => k > 0 || nowMin < r.open);
+      if (next) text = `Closed, opens ${k === 0 ? 'today' : k === 1 ? 'tomorrow' : DAY_NAMES[DAYS[d]]} at ${next.from}`;
     }
   }
   if (text) outs.forEach(o => { o.textContent = text; });
