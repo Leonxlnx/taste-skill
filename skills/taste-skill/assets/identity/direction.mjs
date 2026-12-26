@@ -4,6 +4,7 @@ import { intent } from '../../scripts/direct.mjs';
 import { hash } from '../../scripts/lib/style-random.mjs';
 import { fixedColor } from '../../scripts/lib/finish-note.mjs';
 import { situation } from '../../scripts/lib/situation.mjs';
+import { production } from './production.mjs';
 import { evidence } from './work.mjs';
 import { expressive } from '../../scripts/lib/series.mjs';
 
@@ -175,10 +176,16 @@ export function assign(pick,options) {
   const action=key==='software'&&job(' '+text+' ');
   const shots=scene&&stages[key] || jobs[action] || shoots[key];
   const move=(scene?scene+' ':'')+shots[slot%shots.length];
+  const idea=(!action||!options.image&&!options.pool&&!options.artSet)&&
+    production(pick.kind,scene&&pick.sample,action,slot,' '+text+' ');
+  // Keep the functional brief as the fallback. Replace it with one
+  // producible scene in the full page handoff, never a list of options.
+  const productionNote=idea&&(scene?scene+' ':'')+idea;
   const open=(!pick.detail?.color||pick.detail.proof)&&!pick.palette&&!pick.gradient&&!options.image&&!options.pool&&!options.artSet&&
     !['work','photo'].includes(options.media)&&!fixedColor(options.summary||'');
   return {
     move,
+    ...(productionNote&&{production:productionNote}),
     ...(open&&{studio:key+'-'+hash(pick.seed+'/'+key+'/proof')})
   };
 }

@@ -41,7 +41,11 @@ for(const [summary,media] of cases){
     assert.equal(!!p.sample,sample);
     const m=printStyles(output);
     assert.equal(m.includes('One shot for the demo.'),sample&&pace==='showcase');
-    if(sample&&pace==='showcase')assert(m.includes(evidence(p.sample,p.seed)));
+    assert.equal(m.includes('Adapt the shot to the available work.'),sample&&pace==='showcase');
+    if(sample&&pace==='showcase'){
+      assert(m.includes(evidence(p.sample,p.seed)));
+      assert.equal(m.split('The brief wins.').length,2);
+    }
   }
 }
 console.log('96 fictional briefs, 192 film directions, showcase only');

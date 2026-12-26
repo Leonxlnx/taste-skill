@@ -166,9 +166,15 @@ export function light(pick,options) {
 export function annotate(pick,options){
   pick.research=research(pick,options);
   const study=assign(pick,options);
-  if(study)pick.direction=study.move+(study.studio?
-    '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+
-    ' with just copy. Use its start.css in place of starter type. Its type and colors match '+firstProof(study.studio)+'.':'');
+  if(study){
+    const plan=study.production?
+      'Adapt the shot to the available work. '+study.production+
+      ' Keep the decisive frame legible at rest. The brief wins.':
+      study.move;
+    pick.direction=plan+(study.studio?
+      '\nNo brand colors or pictures? Run identity.mjs words.json --studio '+study.studio+
+      ' with just copy. Use its start.css in place of starter type. Its type and colors match '+firstProof(study.studio)+'.':'');
+  }
   const tool=workshop(pick,options);
   if(tool)pick.tool=tool;
 }
