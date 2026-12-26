@@ -1,7 +1,11 @@
 // Used only with the bundled chapter writers. Keep the static HTML script
 // intact. A component needs to attach to one instance on each visit, even
 // when the browser has already cached the module on a previous route.
-export function bindings(files) {
+import { stageNote } from './shots.mjs';
+
+export function bindings(files,book) {
+  stageNote(files,book);
+  if(!files['chapter-template.html']&&book&&!book.chapter)return;
   const script=files['chapter.js'];
   const name=files['chapter-template.html']?.match(/<div data-taste-chapter="([a-z]+)"/)?.[1];
   const query='document.querySelectorAll(';

@@ -153,7 +153,7 @@ export function buildStory(kind,id,options={}) {
   // The editor and its downloaded ZIP retain the sample. Only the local preview gets pixels.
   if(book.scene&&options.stills)
     data['scene.html']=sceneFiles(book.scene,pool,options.stills,book.seed)['scene.html'];
-  if(book.chapter)options.bindings?.(data);
+  if(book.chapter||book.series?.show)options.bindings?.(data,book);
   const path=reserve(join('.taste-skill','story',book.id));
   for(const [name,content] of Object.entries(data))writeNew(join(path,name),content);
   return {
