@@ -122,8 +122,9 @@ export function run(name, tool) {
     if (options.zone && !['left','centre','top','none'].includes(options.zone)) throw Error('Unknown text zone');
     if (options.fade && !['radial','linear','none'].includes(options.fade)) throw Error('Unknown fade');
     if (options.next) options.next = colour(options.next);
-    const format = options.format ?? (options.out?.toLowerCase().endsWith('.html') && formats.includes('html') ? 'html' : options.out?.toLowerCase().endsWith('.json') ? 'json' : options.out?.endsWith('.png') ? 'png' : options.out?.toLowerCase().endsWith('.svg') ? 'svg' : ['object','chart','share'].includes(name)&&!options.out ? 'svg' : 'css');
+    const format = options.format ?? (options.out?.toLowerCase().endsWith('.html') && formats.includes('html') ? 'html' : options.out?.toLowerCase().endsWith('.json') ? 'json' : options.out?.toLowerCase().endsWith('.png') ? 'png' : options.out?.toLowerCase().endsWith('.svg') ? 'svg' : ['object','chart','share'].includes(name)&&!options.out ? 'svg' : 'css');
     if (!formats.includes(format)) throw Error('Unavailable format '+format);
+    if (options.out?.toLowerCase().endsWith('.png') && format !== 'png') throw Error('Cannot write '+format+' output to a .png path');
     const picture=options.out?path.parse(options.out).name+'.png':options.preset+'.png';
     const input={...options,picture:encodeURIComponent(picture),palette:readPalette(options)};
     const result=tool.generate(input);

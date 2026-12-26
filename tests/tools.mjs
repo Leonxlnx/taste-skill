@@ -116,6 +116,19 @@ const brandCli=runTool('palette',['--brand','#fc0','--preset','dark','--format',
 assert.equal(brandCli.status,0,brandCli.stderr);
 assert.deepEqual(Object.keys(JSON.parse(brandCli.stdout)),Object.keys(palettes[0]));
 assert.match(brandCli.stderr,/label [\d.]+:1/);
+const upperPngDir=path.join(exportsDir,'upper-png');
+const upperPngPath=path.join(upperPngDir,'hero.PNG');
+const upperPngCli=runTool('gradient',['--tier','show','--preset','selvedge','--seed','7','--hues',hues,'--out',upperPngPath]);
+assert.equal(upperPngCli.status,0,upperPngCli.stderr);
+const upperPngBytes=fs.readFileSync(upperPngPath);
+assert.deepEqual(upperPngBytes.subarray(0,8),Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]));
+assert.equal(fs.readdirSync(upperPngDir).length,1);
+for(const fmt of ['css','svg']){
+ const mismatchPath=path.join(upperPngDir,'explicit-'+fmt+'.png');
+ const mismatchCli=runTool('gradient',['--tier','show','--preset','selvedge','--format',fmt,'--out',mismatchPath]);
+ assert.notEqual(mismatchCli.status,0);
+ assert.equal(fs.existsSync(mismatchPath),false);
+}
 fs.rmSync(exportsDir,{recursive:true,force:true});
 if (process.argv.includes('--static')) process.exit(0);
 const browserProfile=getProfile();
