@@ -178,6 +178,16 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 이미 설치했다면 설치 명령을 다시 실행하세요. 설치 이름은 바뀌지 않았습니다. 이전 스킬을 찾고 있다면 [이전된 스킬](#moved-skills)을 확인하세요.
 
+## 이 브랜치에서 워크북 사용해 보기
+
+모바일 화면 너비로 제품 기능을 직접 사용해 보세요. 복제한 저장소의 루트에서 Node 22 이상으로 아래 명령을 실행하고 출력된 경로의 HTML 파일을 여세요. 카탈로그는 오프라인에서도 작동합니다.
+
+```sh
+node skills/taste-skill/scripts/workbook.mjs --library
+```
+
+[워크북 가이드](skills/taste-skill/assets/workbook/README.md)에서 사용자의 결정을 중심으로 페이지를 구성하고, 선택한 항목을 마지막 단계까지 유지하고, 필요한 인터랙션을 내보내는 방법을 확인하세요. 간소화된 ZIP에는 카탈로그가 포함되지 않습니다.
+
 ## 2.6 작동 방식
 
 사용자가 무엇을 할 수 있어야 하는지 적어 주세요. 예를 들어 녹음실의 예약 관리 화면은 `dashboard`, 대관 안내 페이지는 `place`에 해당합니다. 그 밖에 `product`, `software`, `portfolio`, `site`를 선택할 수 있습니다. 프로젝트 폴더에서 `<skill>`을 스킬 폴더 경로로 바꾼 뒤 필요한 명령을 실행하세요.

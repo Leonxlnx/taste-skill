@@ -178,6 +178,16 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 已经装过这个 skill？再运行一次安装命令即可，安装名没有变。想找旧版的其他 skill？见[已迁移的 skill](#已迁移的-skill)。
 
+## 在当前分支试用设计工作簿
+
+先在手机宽度下试用一项产品功能。在本地仓库的根目录中使用 Node 22 或更高版本运行以下命令，打开输出路径指向的 HTML 文件。目录支持离线浏览。
+
+```sh
+node skills/taste-skill/scripts/workbook.mjs --library
+```
+
+参阅[工作簿指南](skills/taste-skill/assets/workbook/README.md)，了解如何围绕用户要做的决定组织页面，让用户的选择在后续步骤中保持一致，并导出所需的交互。精简版 ZIP 不包含此目录。
+
 ## 2.6 的工作方式
 
 先说明用户需要完成的任务。例如，录音棚内部的预约管理界面用 `dashboard`，对外介绍场地租赁的页面用 `place`。其他类型包括 `product`、`software`、`portfolio` 和 `site`。在项目目录中将 `<skill>` 替换为技能目录的路径，按需运行命令。

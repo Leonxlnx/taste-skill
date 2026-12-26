@@ -178,6 +178,16 @@ Beim kompakten Paket führst du `scripts/look.mjs` direkt aus. Der Stop-Hook von
 
 Du hast den Skill schon? Führe den Installationsbefehl einfach erneut aus; der Installationsname hat sich nicht geändert. Du suchst einen der älteren Skills? Siehe [Verschobene Skills](#verschobene-skills).
 
+## Das Workbook auf diesem Branch ausprobieren
+
+Probier eine Produktfunktion im Handyformat aus. Führe diesen Befehl im Stammordner des geklonten Repositorys mit Node 22 oder neuer aus. Öffne die angegebene HTML-Datei. Der Katalog funktioniert offline.
+
+```sh
+node skills/taste-skill/scripts/workbook.mjs --library
+```
+
+Die [Anleitung zum Workbook](skills/taste-skill/assets/workbook/README.md) zeigt, wie du die Seite um eine Entscheidung herum aufbaust, eine Auswahl bis zum Schluss beibehältst und passende Interaktionen exportierst. Die kompakte ZIP-Datei enthält keinen Katalog.
+
 ## So funktioniert 2.6
 
 Beschreibe, was jemand auf der Seite tun soll. Ein Tonstudio braucht für seinen Belegungsplan ein `dashboard`, für die Vermietung der Räume eine Seite vom Typ `place`. Weitere Typen sind `product`, `software`, `portfolio` und `site`. Führe die passenden Befehle im Projektordner aus. Ersetze `<skill>` durch den Pfad zum Skill.

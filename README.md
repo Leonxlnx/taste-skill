@@ -196,6 +196,16 @@ From a clone, `./install.sh` links both design and copywriting into Claude Code.
 
 Already have the skill? Run the install command again; the install name did not change. Looking for one of the older skills? See [Moved skills](#moved-skills).
 
+## Preview the workbook on this branch
+
+Pick a product action and try it at phone width. From the root of this checkout, run the following command with Node 22 or later. Open the HTML file it prints. The catalog works offline.
+
+```sh
+node skills/taste-skill/scripts/workbook.mjs --library
+```
+
+Use the [workbook guide](skills/taste-skill/assets/workbook/README.md) to plan a page around a decision, keep the same selection through the page and export the interactions you need. The compact ZIP omits the catalog.
+
 ## How 2.6 works
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.

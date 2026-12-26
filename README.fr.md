@@ -178,6 +178,16 @@ Avec la version compacte, exécutez directement `scripts/look.mjs`. Le hook Stop
 
 Vous avez déjà la skill ? Relancez la commande d'installation ; le nom d'installation n'a pas changé. Vous cherchez l'une des anciennes skills ? Voir [Skills déplacées](#skills-déplacées).
 
+## Essayer le guide de conception sur cette branche
+
+Testez une action au format mobile. À la racine du dépôt cloné, lancez la commande suivante avec Node 22 ou une version ultérieure. Ouvrez le fichier HTML indiqué. Le catalogue fonctionne hors ligne.
+
+```sh
+node skills/taste-skill/scripts/workbook.mjs --library
+```
+
+Le [guide de conception](skills/taste-skill/assets/workbook/README.md) explique comment organiser une page autour d’une décision, conserver le choix du visiteur jusqu’à la fin et exporter les interactions utiles. Le catalogue est absent de l’archive ZIP compacte.
+
 ## Fonctionnement de la version 2.6
 
 Décrivez ce que la personne doit pouvoir faire. Pour un studio de musique, la gestion des réservations relève de `dashboard` et la présentation des salles à louer de `place`. Les autres types sont `product`, `software`, `portfolio` et `site`. Exécutez les commandes utiles depuis le projet en remplaçant `<skill>` par le chemin du dossier de la skill.
