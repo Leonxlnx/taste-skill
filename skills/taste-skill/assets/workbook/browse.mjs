@@ -1,7 +1,7 @@
 // Browser entry for the offline viewer. Grid and timeline modules are
 // bundled by library.mjs as first-party code. Examples are plain JSON.
 {
-  const {records,faces,motion}=JSON.parse(document.getElementById('datasets').textContent)
+  const {records,faces,motion,roles}=JSON.parse(document.getElementById('datasets').textContent)
   const el=id=>document.getElementById(id)
   const text=(tag,container,value,cls)=>{
     const node=document.createElement(tag)
@@ -36,7 +36,7 @@
     hero:'Hero',feature:'Feature',help:'FAQ',end:'Footer',people:'People',visit:'Plan a visit',
     response:'Actions',compare:'Compare',state:'States',disclose:'Disclosures',marks:'Marks',group:'Collections',scene:'Scenes',data:'Data'
   }
-  const groupName=s=>names[s]||titleOf(s)
+  const groupName=s=>(area==='layouts'&&roles[s]?.[0])||names[s]||titleOf(s)
   function scheme(node,row,isSmall=false,isMobile=false){
     const value=isMobile?row.phone:row.wide
     const base=text('div',node,null,'scheme'+(isSmall?' tiny':'')+(isMobile?' mobile':'')+(row.back?' cover anchor-'+row.anchor:''))
@@ -227,7 +227,7 @@
     const find=query.value.trim().toLowerCase().split(/\s+/)
     pool=records.filter(r=>{
       if(r.area!==area||(group.value&&r.category!==group.value))return false
-      const chars=[r.id,r.name,...(motion.words[r.id]||[]),r.job,r.move,r.detail,...(r.fit||[]),...(r.media||[]),r.event,...Object.values(r.actors||r.slots||{}),
+      const chars=[r.id,r.name,...(area==='layouts'?roles[r.category]||[]:[]),...(motion.words[r.id]||[]),r.job,r.move,r.detail,...(r.fit||[]),...(r.media||[]),r.event,...Object.values(r.actors||r.slots||{}),
          ...(r.title?[faces[r.title[0]],faces[r.text[0]]]:[])].join(' ').toLowerCase()
       return find.every(v=>chars.includes(v))
     })

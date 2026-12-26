@@ -1,3 +1,4 @@
+import {section} from './sections.mjs'
 // Fit around the materials available for this chapter. A missing input,
 // second photograph or chart removes its seat. Never invent filler.
 import {order,part,opposing,silhouette,slots} from './grid.mjs'
@@ -64,6 +65,7 @@ export function formOf(row) {
 
 export function fitBlock(row, partSpec, brief) {
   const {role,goal,source,views}=partSpec
+  const extra=section(role)
   const opening=role==='hero', ending=role==='end'
   const finish=!!partSpec.finish
   const local=goal+' '+(opening?brief.action:'')
@@ -79,6 +81,7 @@ export function fitBlock(row, partSpec, brief) {
   const practical=role==='pricing'||role==='visit'
   for(const key of ['f','r','t','c','l']){
     if(!keys.has(key))continue
+    if(extra?.keep.includes(key))continue
     if(key==='f'&&wantsForm)continue
     if(key==='t'&&(role==='pricing'||role==='workspace'))continue
     if(key==='r'&&practical)continue
@@ -93,8 +96,8 @@ export function fitBlock(row, partSpec, brief) {
   const adjacent=(a,b)=>row.wide.split('/').some(s=>s.includes(a)&&s.includes(b))
   if(keys.has('p')&&(keys.has('i')||keys.has('h')&&adjacent('h','p')))del('p')
   if(ending&&!wantsForm)del('f')
-  if(!opening&&!ending&&!['action','visit','pricing'].includes(role)&&!need('f')&&!need('c'))del('a')
-  if(keys.has('f')&&!wantsForm&&role!=='action'&&role!=='workspace'&&!need('f'))del('f')
+  if(!opening&&!ending&&!extra?.keep.includes('a')&&!['action','visit','pricing'].includes(role)&&!need('f')&&!need('c'))del('a')
+  if(keys.has('f')&&!wantsForm&&!extra?.keep.includes('f')&&role!=='action'&&role!=='workspace'&&!need('f'))del('f')
 
   // When the product is the interface, a filmstrip or a single picture
   // seat can host that product. A second seat must add a second state.
@@ -136,13 +139,15 @@ export function fitBlock(row, partSpec, brief) {
     if(wantsForm&&!have('f')&&source==='type')return
     if(source==='type'&&keys.size===1&&!keys.has('i'))return
   }else if(ending&&(!have('iaf')||!have('ihlmn')))return
+  if(extra&&!have(extra.pieces))return
   if(role==='pricing'&&!have('ftrld'))return
   if(role==='help'&&!have('l'))return
   if(role==='action'&&!have('fia'))return
   if(role==='gallery'&&!have(views?'m':'l'))return
   if(role==='workspace'&&!have('dtlf'))return
-  if(!['end','hero','help','action'].includes(role)&&!have('mdlftnr')&&!(source==='type'&&keys.has('p')&&title))return
+  if(!extra&&!['end','hero','help','action'].includes(role)&&!have('mdlftnr')&&!(source==='type'&&keys.has('p')&&title))return
   if(!keys.size)return
+  if(extra&&keys.size===1&&have('rac'))return
   if(keys.size===1&&headers.has([...keys][0])&&!['type'].includes(source)&&!ending)return
   const wide=trim(row.wide,keys), phone=trim(row.phone,keys)
   if(!wide||!phone)return

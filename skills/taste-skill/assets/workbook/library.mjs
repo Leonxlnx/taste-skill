@@ -1,3 +1,4 @@
+import {sections} from './sections.mjs'
 // Make a local, self-contained catalog. Only published kit data can enter
 // this document. The current workbook and its history are never read.
 import { readFileSync } from 'node:fs'
@@ -20,7 +21,8 @@ function data(live) {
   }
   for(const entry of live)records.push(entry)
   const motion={words:phrases(),runtime:source('timeline.mjs'),adapter:source('mount.txt')}
-  return JSON.stringify({records,faces,motion}).replaceAll('<','\\u003c')
+  const roles=Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,[v.title,v.terms]]))
+  return JSON.stringify({records,faces,motion,roles}).replaceAll('<','\\u003c')
 }
 
 export function library(){

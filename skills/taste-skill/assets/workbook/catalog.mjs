@@ -1,9 +1,10 @@
 // Load plain data from the installed kit. User input never becomes a path.
 import { readFileSync } from 'node:fs'
+import { sectionNames } from './sections.mjs'
 import { order, paired, silhouette } from './grid.mjs'
 
 const packets = {
-  layouts:'hero-tech hero-scene feature-product feature-life proof gallery process help visit pricing workspace action people end',
+  layouts:'hero-tech hero-scene feature-product feature-life proof gallery process help visit pricing workspace action people end '+sectionNames.join(' '),
   motion:'marks response disclose state data compare gallery group scene type',
   type:'apps service material culture'
 }

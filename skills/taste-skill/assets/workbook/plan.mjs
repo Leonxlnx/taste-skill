@@ -1,3 +1,4 @@
+import {section} from './sections.mjs'
 // Fit first, then draw. Select one representative per silhouette before
 // randomizing, so a common family gains no extra votes from its catalog size.
 import {assign} from './pigment-role.mjs'
@@ -51,7 +52,9 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
   if(!pool.length){
     // No suitable supplied evidence. Give the agent a truthful single
     // working area rather than guessing another material or adding imagery.
-    const area=({people:'l',gallery:'l',help:'l',workspace:'d',pricing:'t'})[role]||'i'
+    const minimal=section(role)
+    const area=minimal?(spec.views?(['ui','data','model'].includes(source)?'d':'m'):
+      minimal.keep.includes('l')?'l':minimal.keep.includes('f')?'f':minimal.keep.includes('t')?'t':'i'):({people:'l',gallery:'l',help:'l',workspace:'d',pricing:'t'})[role]||'i'
     pool=[{id:'flow-'+area,layoutId:'flow-'+area,wide:area,phone:area,order:area,role,
       family:'column',form:area==='i'?'type':'surface',paired:false,shape:silhouette({wide:area}),
       seats:{[area]:slots[area]},removed:0,rank:0,basic:true}]
@@ -137,6 +140,9 @@ function effectRequest(brief,spec,slot,index,used) {
   const field=['photo','work','film'].includes(source)
   const layers=slot.order.match(/[mnoq]/g)?.length??0
   if(role==='help')return spec.faq?['disclose']:[]
+  if(role==='compare')return ['compare','data']
+  if(role==='metrics')return ['data','state']
+  if(role==='event'||role==='booking')return ['response','state']
   if(role==='pricing')return has('t')?['data','compare']:['response','compare']
   if(role==='action'||has('f'))return ['response']
   if(role==='gallery'&&field)return ['gallery']

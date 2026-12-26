@@ -32,6 +32,39 @@ node "<skill>/scripts/workbook.mjs" software brief.json
 
 Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace.
 
+## Choose the role by the decision
+
+```sh
+node "<skill>/scripts/workbook.mjs" --roles
+```
+
+The opening is automatic. Keep `feature` for one capability. Someone trying a product has a different task from someone checking its clients. Use a separate role only when the brief needs that decision. Keep the same subject and brand across the page. A role is a choice of structures, never a request to add a section.
+
+| Role | Reader's decision | Example goal |
+| --- | --- | --- |
+| `testimonial` | Customer reviews | Read a collection of verified customer reviews |
+| `integration` | Integrations | Browse the list of supported integrations |
+| `compare` | Comparison | Compare two alternatives on features and cost |
+| `demo` | Product demo | Test a working preview and compare two revisions |
+| `usecase` | Use cases | Choose work examples by industry |
+| `story` | About and origin | Read the story of the studio from its archive |
+| `casework` | Case studies | Browse finished projects with their outcomes |
+| `metrics` | Results and metrics | Compare results in the metrics report |
+| `customers` | Clients and recognition | Browse a collection of verified partner marks |
+| `contact` | Contact | Contact the studio to ask about dates |
+| `resource` | Articles and docs | Find a guide in the list of articles |
+| `service` | Services | Choose a service from the available options |
+| `collection` | Product catalog | Browse the collection and compare products |
+| `configurator` | Product options | Choose a size and see the price change |
+| `event` | Program and tickets | Find dates and prices in the weekly schedule |
+| `trust` | Trust and controls | Check the list of available privacy controls |
+| `newsletter` | Newsletter | Subscribe to the newsletter by email |
+| `careers` | Open roles | Find open jobs by city |
+| `roadmap` | Updates and roadmap | Read the latest product updates |
+| `booking` | Availability and booking | Choose dates and check availability and the total |
+
+You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. Use `--library` to try the layouts on a phone. An entry’s example explains the composition. Keep its sample names, claims and subject out of your build.
+
 ## Use color from the work
 
 With an existing brand, use `"brand":true` and the real design tokens. Only supply `colors.paper`, `colors.ink` and `colors.accent` for an established palette. For new work, use one local reference with `--image`, or supply one `swatch` value such as the hex color of an ink used in a print. Choose a color you can point to on the work. The draw varies how much of the page carries it. It can become the writing, the working controls or the surface itself. Keep that role through the last action.

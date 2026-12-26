@@ -2,6 +2,7 @@
 /*
   Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
+         node workbook.mjs --roles [--json]
          node workbook.mjs --components | --component <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
@@ -15,7 +16,7 @@
   Optional carry: [subject, first row, next row, ...] in increasing order. Row 0 is the opening.
   The opening is automatic. Name the last useful view with a final ["end", decision, media, views].
   An end can be the last carry row. Omit for a plain footer. Dashboards have no end row.
-  Roles: feature, process, proof, gallery, people, workspace, visit, pricing, action. Use faq only for a requested FAQ.
+  Use --roles to see the available section libraries. Choose by the decision in each part. Use faq only for a requested FAQ.
   Put a one-off condition beside the choice it affects.
   Media: ui, photo, work, data, film, model, type (no asset). Motion: still, calm, normal, showcase.
   Optional voice: quiet, open, printed, sharp, technical. Set "brand":true to retain existing styles.
@@ -57,9 +58,20 @@ function json(file) {
 }
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
-    find:{type:'string'},event:{type:'string'},track:{type:'string'},
+    roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
     component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
+  if(v.roles){
+    if(args.length||Object.keys(v).some(k=>k!=='roles'&&k!=='json'))throw Error('Use --roles with optional --json.')
+    const {catalog}=await import('../assets/workbook/catalog.mjs')
+    const {section}=await import('../assets/workbook/sections.mjs')
+    const rows=Object.entries(catalog().layouts).map(([key,list])=>({
+      role:key==='help'?'faq':key,
+      layouts:list.length,
+      title:section(key)?.title??({hero:'Automatic opening',help:'Requested FAQ',end:'Closing and footer',proof:'Evidence',visit:'Plan a visit',people:'Team',action:'Call to action'})[key]??key
+    }))
+    return console.log(v.json?JSON.stringify(rows,null,2):rows.map(t=>t.role+'   '+t.layouts+'   '+t.title).join('\n'))
+  }
   if(v.find!==undefined||v.event!==undefined||v.track!==undefined){
     const {search,describe,exportTrack}=await import('../assets/workbook/motion-search.mjs')
     if(v.track!==undefined){

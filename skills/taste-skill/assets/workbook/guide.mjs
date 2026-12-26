@@ -1,3 +1,4 @@
+import {section as purpose} from './sections.mjs'
 // The generated instructions refer to the current project only. Raw archetype
 // names, motives and copy from other domains stay in the optional library.
 import { part, layoutCSS, template } from './grid.mjs'
@@ -38,6 +39,7 @@ function section(row,i,pieces,spec,turn) {
   return [String(i+1)+'. '+label+' '+note(row.goal),
     ...(turn?['   '+turn.note]:[]),
     ...(finish?['   '+finish]:[]),
+    ...(purpose(row.role)?['   '+purpose(row.role).tip]:[]),
     ...(ordinary?['   Keep this visible beside the choice it affects. Combine them in one scene.']:[]),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
     ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),

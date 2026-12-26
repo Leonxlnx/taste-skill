@@ -1,8 +1,9 @@
+import {section,sectionNames} from './sections.mjs'
 // Read the page's actual decisions before picking a shape. The only required
 // inputs are things the agent can write in ordinary words from a brief.
 export const kinds=['software','portfolio','product','place','dashboard','site']
 export const media=['ui','data','photo','work','type','film','model']
-export const roles=['feature','process','proof','gallery','people','workspace','visit','pricing','help','action']
+export const roles=['feature','process','proof','gallery','people','workspace','visit','pricing','help','action',...sectionNames]
 const one=(v,list,label)=>{
   if(!list.includes(v))throw Error('Use '+list.join(', ')+' for '+label+'.')
   return v
@@ -62,9 +63,10 @@ export function readBrief(kind, input) {
     // The total in the brief describes the material available at the start.
     // Reusing it for every chapter used to give a three-shot FAQ, a second
     // gallery at checkout, or pictures to an otherwise textual timetable.
-    const desk=['help','pricing','action','visit','end'].includes(role)
+    const extra=section(role)
+    const desk=extra?.material==='type'||['help','pricing','action','visit','end'].includes(role)
     const source=one(line[2]??(desk?'type':main),media,'material')
-    const all=role!=='end'&&(['gallery','people'].includes(role)||!!line[2])
+    const all=role!=='end'&&(extra?.material==='all'||['gallery','people'].includes(role)||!!line[2])
     const n=count(line[3]??(source==='type'?0:source===main&&all?views:1),'views')
     if((source==='type')!==!n)throw Error('Check material and number of views in '+label+'.')
     return {role,goal,source,views:n,...(declared==='faq'?{faq:true}:declared==='end'?{finish:true}:{})}
