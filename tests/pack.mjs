@@ -560,6 +560,8 @@ try {
     assert(sourceFor('SKILL.md').includes('](assets/'+id+'/README.md)'));
     assert(!prompt.includes(id+'.mjs'));
   }
+  assert(!prompt.includes('identity.mjs'));
+  assert(!prompt.includes('assets/identity/'));
   assert(!prompt.includes('paper.mjs'));
   assert(!prompt.includes('contour.mjs'));
   assert(!prompt.includes('panels.mjs'));
