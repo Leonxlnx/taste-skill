@@ -78,6 +78,52 @@ export function checkArtwork(kind){
     if(pitch>=Math.max(28,w*.05)&&pitch<=r.width*.48)
       note('vertical-rules',r.top,'Check the background guides. Try aligning the content without drawing the grid.');
   };
+  // Centering an absolute label does not change how much line width
+  // was available before translateX(). Verify the actual line fragments.
+  const centeredWord=(el,r)=>{
+    const text=el.firstChild;
+    if(!text||text.nextSibling||text.nodeType!==3||text.length>32||
+       !/^\p{Script=Latin}[\p{Script=Latin}\p{M}]{3,19}$/u.test(text.data.trim()))return;
+    const s=getComputedStyle(el),em=parseFloat(s.fontSize);
+    if(s.position!=='absolute'||em<Math.max(64,.08*w)||s.writingMode!=='horizontal-tb'||
+       s.direction!=='ltr'||s.hyphens==='auto'||s.wordBreak!=='normal'||s.rotate!=='none'||
+       !/^(?:anywhere|break-word)$/.test(s.overflowWrap)||
+       el.closest('a,button,nav,footer,[role=img],[role=navigation],.logo,.brand,.wordmark'))return;
+    const frame=el.offsetParent,style=el.computedStyleMap?.();
+    if(!frame||Math.abs(el.offsetLeft-frame.clientWidth/2)>2||Math.abs(el.offsetWidth-frame.clientWidth/2)>2||
+       style&&(String(style.get('width'))!=='auto'||String(style.get('right'))!=='auto'))return;
+    const f=rect(frame);
+    if(f.width<.55*w||r.left< -1||r.right>w+1||Math.abs(r.left+r.right-f.left-f.right)>4||
+       Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top)<.5*r.height)return;
+    const run=document.createRange();
+    run.setStart(text,text.data.search(/\S/));
+    run.setEnd(text,text.data.trimEnd().length);
+    const rows=[...run.getClientRects()].filter(b=>b.width>1);
+    if(rows.length===2&&rows[1].top-rows[0].top>=.6*em&&rows[0].width+rows[1].width<=.98*f.width)
+      note('split-word',r.top,'A centered word wraps inside half its frame. Give the label the full width and check the fit.');
+  };
+  // Symmetric overscan was requested. A global media reset capped
+  // the width but left the negative offset in place.
+  const gapWidth=document.documentElement.clientWidth;
+  if(gapWidth<=600){
+    const layers=document.querySelectorAll('[aria-hidden="true"] > :is(svg,img,video,canvas):only-child');
+    for(let i=0;i<Math.min(layers.length,80);i++){
+      const el=layers[i],frame=el.parentElement,f=rect(frame);
+      if(Math.abs(f.left)>1||Math.abs(f.right-gapWidth)>1||Math.abs(f.top+scrollY)>2||
+         f.height<.7*h||el.offsetParent&&el.offsetParent!==frame||skip(frame))continue;
+      const r=rect(el),gap=f.right-r.right;
+      if(gap<=35||Math.abs(r.width-f.width)>1||r.height<.9*f.height||r.top>f.top+.1*f.height||
+         r.bottom<f.bottom-2||!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
+      const s=getComputedStyle(el),p=getComputedStyle(frame);
+      if(s.position!=='absolute'||s.maxWidth!=='100%'||!/^(hidden|clip)$/.test(p.overflowX)||
+         p.backgroundImage!=='none'||[s,p].some(c=>c.borderRadius!=='0px'||
+           c.transform!=='none'||c.clipPath!=='none'||c.maskImage!=='none'))continue;
+      const width=el.computedStyleMap?.().get('width');
+      if(width?.unit!=='percent'||Math.abs(f.width*(width.value/100-1)-2*gap)>2)continue;
+      note('backdrop-gap',f.top,'The backdrop stops '+Math.round(gap)+'px before the right edge. Check its width cap and negative offset.');
+      break;
+    }
+  }
   const nodes=document.querySelectorAll('body *:not(svg *)');
   for(let i=0;i<Math.min(nodes.length,3300);i++){
     const el=nodes[i];
@@ -85,6 +131,7 @@ export function checkArtwork(kind){
     const r=rect(el);
     if(!r.height||!r.width||r.right<2||r.left>w-2||
        r.height<Math.min(62,h*.25)||skip(el))continue;
+    if(!reports.has('split-word')&&!el.childElementCount)centeredWord(el,r);
     if(!reports.has(upright)&&r.width*2.15<r.height&&r.width<155&&r.height>=62&&
        el.childElementCount<6&&label(el)){
       note(upright,r.top,'Read this label at a glance. Set it horizontally beside the subject.');
