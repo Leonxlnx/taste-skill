@@ -58,6 +58,14 @@ try{
   assert.equal(routine.counts['display-label'],2)
   assert.equal(routine.counts['italic-title'],2)
   assert(routine.findings.every(x=>x.level==='fix'))
+  await put('<h1><svg width="230" height="52"><title>Existing logo</title><path d="M1 1L4 4"/></svg></h1>'+
+    '<h2>Choose a print<svg width="135" height="34"></svg></h2>'+
+    '<h2><img alt="Wordmark" width="160" height="40" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="></h2>'+
+    '<h2><svg width="20" height="20"></svg></h2>')
+  const paintedTitles=await evaluate(labelScan,{typesetOnly:true})
+  assert.equal(paintedTitles.filter(a=>a.check==='picture-title').length,2,JSON.stringify(paintedTitles))
+  assert(!JSON.stringify(paintedTitles).includes('Existing logo'))
+  assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
   const pixel=await evaluate(()=>{
     const canvas=document.createElement('canvas')
     canvas.width=48

@@ -105,6 +105,23 @@ export function labelScan(options = {}) {
   // label can sit below a demo, nowhere near a heading. Keep live output,
   // controls, code, legal notices and data out of this check.
   if (!options.bindingsOnly) {
+    // A wordmark baked into an image bypasses font-style entirely.
+    // Ask for a visual check. Pixels cannot tell us whether it is script.
+    for (const h of doc.querySelectorAll(heading)) {
+      if (!candidate(h) || h.closest(action)) continue;
+      const image = h.querySelector('img,svg,canvas');
+      if (!image || !painted(image)) continue;
+      const box = image.getBoundingClientRect();
+      if (!visible(box) || box.width < 100 || box.height < 24) continue;
+      const words = doc.createTreeWalker(h, 4);
+      let text = false;
+      for (let n; (n = words.nextNode());) {
+        if (!n.data.trim() || n.parentElement.closest('svg,[hidden],[aria-hidden=true]') || !painted(n.parentElement)) continue;
+        range.selectNodeContents(n);
+        if (ink(n.parentElement).length) { text = true; break; }
+      }
+      if (!text) note('picture-title', h, 'The title is drawn in an image. Inspect the lettering. Use upright live text unless a supplied wordmark belongs here.', box.top);
+    }
     const flagged = new WeakSet();
     for (const el of doc.querySelectorAll(heading + ',h5,h6,span,div,small,p,dt,figcaption,b,strong,i,em,mark')) {
       if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && /\p{L}/u.test(n.data))) continue;
