@@ -5,7 +5,7 @@
 //   node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] --profile <dir>
 //     [--category "kettle"] [--audience "small offices"] [--place "Porto,Ribeira"]
 //     [--products "Kettle One,Kettle Two"] [--primary "Order a kettle"] [--known-brand] [--page tech|gaming|software|product|place|service]
-//     [--tech-subject] [--address-allow "Weserstraße 58|+354 555 0142"] [--rhythm-widths 1440,768,390]
+//     [--tech-subject] [--address-allow "WeserstraÃŸe 58|+354 555 0142"] [--rhythm-widths 1440,768,390]
 //     [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback]
 //     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--deadline <seconds>]
 // --deadline: the whole check's time (else $TASTE_SKILL_CHECK_DEADLINE, in seconds; by default 6 minutes with --quick, 8
@@ -16,7 +16,7 @@
 // .taste-skill/chrome-consistency.
 // The copy flags take comma lists. Without --category the terms come from a <title> written as the starter has it,
 // "Name: what it is for whom" ("Larkmoor: electric kettles for small offices"); with neither, the headline check warns.
-// --page (or --type) is the page's kind (SKILL.md step 1); without it the kind is read from what the page declares: the
+// --page (or --type) is the page's kind (references/kit.md step 1); without it the kind is read from what the page declares: the
 // starter and the layouts write <html data-type>, <meta name="page-type"> (the same value), <meta name="site-kind"> and, on a
 // place, <meta name="page-kind" content="place"> (read in that order); a <meta name="taste-kind" content="tech|gaming|software|
 // product|place|service"> is only a last alias, read after those and before the title (then the category or the title);
@@ -61,7 +61,7 @@
 //   wiring     links ("#", missing anchors and pages), forms (submitted once with test values on a local page, every
 //              request held inside the browser: a form that sends nothing FAILs), assets
 //   added in a second pass (faults seen on the first test pages):
-//   leftovers  placeholder (a bracketed stand-in, "to be added", Beispielstraße), sample-label (more than two lines that
+//   leftovers  placeholder (a bracketed stand-in, "to be added", BeispielstraÃŸe), sample-label (more than two lines that
 //              tag figures as samples), caption (a line about the page: how a picture was made, what will follow, what
 //              the client has not sent; a licence credit under a picture WARNs: credits go in one footer line)
 //   system     effect-repeat (one effect id in more than two sections), card-layout (a kit layout in more than two
@@ -841,8 +841,8 @@ function visualProbe(o) {
     let lh = parseFloat(s.lineHeight); if (!isFinite(lh)) lh = fs * 1.25;
     blocks.push({ el, r, fs, rows: Math.max(1, Math.round(r.height / lh)), text: txt(el), tag: el.tagName.toLowerCase(), cls: typeof el.className === 'string' ? el.className : '' });
   }
-  const CREDIT = /©|\b(?:unsplash|pexels|pixabay|shutterstock|getty|wikimedia|cc by|cc0|licen[cs]e[sd]?|credits?|courtesy of|photo(?:graph)? (?:by|credit)|image (?:by|credit)|photos? from|images? from)\b/i;
-  const PRICE = /(?:[€$£]\s?\d|\d\s?(?:€|\$|£|eur|usd|chf)\b)/i;
+  const CREDIT = /Â©|\b(?:unsplash|pexels|pixabay|shutterstock|getty|wikimedia|cc by|cc0|licen[cs]e[sd]?|credits?|courtesy of|photo(?:graph)? (?:by|credit)|image (?:by|credit)|photos? from|images? from)\b/i;
+  const PRICE = /(?:[â‚¬$Â£]\s?\d|\d\s?(?:â‚¬|\$|Â£|eur|usd|chf)\b)/i;
   // "example" and "sample" count only as a label ("(sample)", "Sample coffees"), never inside an address such as hello@x.example
   const PHRASE = /\b(?:made (?:in|with) code|placeholder|illustration|rendering|render of|pictured|photo of|picture of|image of|view of|shown (?:above|here|below)|fig\.?\s*\d|figure\s*\d|caption)\b|\((?:sample|example)s?\)|^\s*(?:sample|example)s?\b/i;
   const CAPCLS = /(?:^|[\s_-])(?:caption|figcaption|img-?cap|photo-?cap|legend)(?:$|[\s_-])/i;
@@ -1443,7 +1443,7 @@ const addressMod = (() => {
 //              as decimals or degrees, or in a map link, FAIL), company-number (a register, VAT, tax or bank number,
 //              FAIL), phone-number (a number in a real dialable format, or a tel: link, FAIL)
 //
-// Why: the publish review held a test page for "Weserstraße 58, 12045 Berlin" (a real Berlin door, given as the bar's) and
+// Why: the publish review held a test page for "WeserstraÃŸe 58, 12045 Berlin" (a real Berlin door, given as the bar's) and
 // another for "+354 555 0142" (a real-format Icelandic number). The skill's rule (SKILL.md 9, copy.md
 // "Address"): a street and a district only, no house number, postcode or coordinates; no register or VAT number; no
 // phone in a real format; contacts on .example. What the brief gives is printed as given: pass it with --address-allow.
@@ -1452,19 +1452,19 @@ const addressMod = (() => {
 // at a later one, like a phone-only contact bar):
 //   - every text on the page, shown or hidden (a closed <details>, a tab panel, a slide not showing: a visitor opens
 //     it), joined per block the way it reads: a <br> or a new block breaks the line, and a row of short flex or grid
-//     items reads as one line (<span>Weserstraße</span><span>58</span>); SVG <text> counts (a drawn map's labels are
+//     items reads as one line (<span>WeserstraÃŸe</span><span>58</span>); SVG <text> counts (a drawn map's labels are
 //     printed too), and so do open shadow roots and same-origin frames. Only what shows gets a crop; a fixed or sticky
 //     bar is cropped on the first screen
 //   - the alt, aria-label, title and placeholder of every element, and the text a copy button gives (data-copy)
 //   - every link and frame: tel:, sms:, callto: and wa.me numbers, geo: and map links with coordinates in them
 //     (Google's embeds !2d..!3d.. too), every query value of a map, search or mailto: link (subject and body both,
-//     "?query=Weserstraße+58"), and Google's !1s, !2s and /maps/place/ names. A link finding quotes what was found
+//     "?query=WeserstraÃŸe+58"), and Google's !1s, !2s and /maps/place/ names. A link finding quotes what was found
 //     in it and names the link's host
 //   - JSON-LD and microdata: postalCode, a streetAddress with a number, latitude and longitude, telephone and
 //     faxNumber, vatID, taxID, leiCode and duns
 // The rules, each FAIL (the builder removes it, or names the brief that gives it):
-//   street-number  a street name with its number after it (Weserstraße 58, Hauptstr. 12a, Karl-Marx-Straße 3,
-//                  Aðalstræti 48, Storgata 5, Karl Johans gate 22, Keizersgracht 123, Mannerheimintie 1, Rua Augusta
+//   street-number  a street name with its number after it (WeserstraÃŸe 58, Hauptstr. 12a, Karl-Marx-StraÃŸe 3,
+//                  AÃ°alstrÃ¦ti 48, Storgata 5, Karl Johans gate 22, Keizersgracht 123, Mannerheimintie 1, Rua Augusta
 //                  25, Via Roma 10) or before it (12 rue de Rivoli, 221B Baker Street, 1600 Pennsylvania Avenue)
 //   postcode       DE, FR and FI 5 digits, AT, CH, DK, NO and BE 4 digits beside a town, when the block names a street
 //                  (with or without its number) or sits in an <address> or a part named address, or when the line
@@ -1472,24 +1472,24 @@ const addressMod = (() => {
 //                  IS 3 digits beside an Icelandic town on its own line; SE 3+2 digits, PT 1234-567 and NL 1015 CJ with
 //                  a town; a UK postcode (SW1A 1AA), a US state with its ZIP (CA 94103), a country prefix (D-10115)
 //   coordinates    a decimal pair with 4 or more places (52.4875, 13.4310), degrees with minutes or 2 places and N/S
-//                  E/W (52°29′15″N 13°25′51″E), lat/lng labels, geo: links and map links with a pair in them
+//                  E/W (52Â°29â€²15â€³N 13Â°25â€²51â€³E), lat/lng labels, geo: links and map links with a pair in them
 //   company-number HRB/HRA, Amtsgericht, USt-IdNr, UID, VAT, TVA, MwSt, IVA, BTW, MVA, CVR, KvK, Org.nr, Kennitala,
 //                  SIREN/SIRET, RCS, NIF, ABN, EIN, Company No, Companies House, Steuernummer and IBAN with their
 //                  number, and an EU VAT id written alone (DE123456789, ATU12345678, GB123456789)
 //   phone-number   a tel: link; in text an international number (+354 555 0142, 0049 30 ...), a national number with
 //                  its trunk 0 and 9 or more digits (030 2345178, 020 3946 0018), a US number ((415) 555-2671), or any
-//                  7 or more digits after a label (Tel, Phone, Call, Teléfono, Sími, Puh, T: or T.) or inside a tel:
+//                  7 or more digits after a label (Tel, Phone, Call, TelÃ©fono, SÃ­mi, Puh, T: or T.) or inside a tel:
 //                  link or an itemprop telephone (a lone capital without its colon is no label: sizes S 34 36 M 38 40)
-// What passes (no false FAIL): a street or a district alone (Weserstraße, Berlin-Neukölln), .example contacts,
-// prices (€1,200, 21,500 kr), years and © lines, versions (v2.4.1), spec numbers (6 kg, 1,200 mm, 3.4 GHz), counts
-// (12,000 users, 650 people, a stat line "2500 Integrations"), times and opening hours (08:00-18:00, 07.30–19.00),
+// What passes (no false FAIL): a street or a district alone (WeserstraÃŸe, Berlin-NeukÃ¶lln), .example contacts,
+// prices (â‚¬1,200, 21,500 kr), years and Â© lines, versions (v2.4.1), spec numbers (6 kg, 1,200 mm, 3.4 GHz), counts
+// (12,000 users, 650 people, a stat line "2500 Integrations"), times and opening hours (08:00-18:00, 07.30â€“19.00),
 // dates (02.11.2026, 05/2026), ISO and EN numbers, order and SKU numbers, numbers in a device mock. A number the
 // placeholder check already FAILs as a stand-in (zeros, one repeated digit, 1234567) and the numbers kept for fiction
 // (Ofcom's 020 7946 0xxx and 07700 900xxx, Australia's 0491 570 xxx, the US 555-01xx in its US shape: 555-0142, a US
-// area code or +1) pass: nobody answers them. 555 0142 without a dash, after +354 or after Sími is a real Icelandic
+// area code or +1) pass: nobody answers them. 555 0142 without a dash, after +354 or after SÃ­mi is a real Icelandic
 // line and FAILs (the placeholder check's 555-01xx test should read +354 the same way).
 // Motion does not change the verdict (the words are the fault wherever they move to), so nothing is downgraded.
-// Flags: --address-allow "Weserstraße 58|+354 555 0142" (the contacts the brief gives, | between them: printed as given)
+// Flags: --address-allow "WeserstraÃŸe 58|+354 555 0142" (the contacts the brief gives, | between them: printed as given)
 // --no-address skips the module.
 
 const id = 'address';
@@ -1502,7 +1502,7 @@ const checks = [
   { id: 'phone-number', sev: 'FAIL', what: 'a phone number in a real dialable format, or a tel: link' },
 ];
 const fixes = {
-  'street-number': 'print the street and the district only ("Weserstraße, Berlin-Neukölln"): no house number, unless the brief gives the address',
+  'street-number': 'print the street and the district only ("WeserstraÃŸe, Berlin-NeukÃ¶lln"): no house number, unless the brief gives the address',
   'postcode': 'drop the postcode: the street and the district say where it is (copy.md, Address)',
   'coordinates': 'drop the coordinates: Get directions opens an OpenStreetMap search for the street and the district',
   'company-number': 'drop the register, VAT or tax number: the legal row holds the brand, the year, Privacy, Terms and the credits line',
@@ -1529,7 +1529,7 @@ let told = new Map();
 function scan(t, o = {}) {
   const out = [], taken = [];
   const digits = (s) => String(s).replace(/\D/g, '');
-  const norm = (s) => String(s).toLowerCase().normalize('NFC').replace(/[\s.,'’\-–\/()+:]/g, '');
+  const norm = (s) => String(s).toLowerCase().normalize('NFC').replace(/[\s.,'â€™\-â€“\/()+:]/g, '');
   const free = (a, b) => !taken.some(([x, y]) => a < y && b > x);
   const add = (check, at, what, key, why) => {
     const lead = what.length - what.trimStart().length; what = what.trim(); at += lead;
@@ -1540,7 +1540,7 @@ function scan(t, o = {}) {
   const stand = (d) => /0{5,}/.test(d) || /(\d)\1{5,}/.test(d) || /1234567|7654321/.test(d);
   // (raw: the number as written, so +354 555 0142 is read as Icelandic, never as a US area code 354. The US 555-01xx
   // counts only in its US shape: 555-0142 or 555.0142, with a US area code, or after +1, and never after a Nordic
-  // label: 555 0142 is a real Icelandic line, and Sími 555 0142 is one)
+  // label: 555 0142 is a real Icelandic line, and SÃ­mi 555 0142 is one)
   const fiction = (d, raw, nordic) => {
     const s = String(raw || ''), intl = /^\s*(?:\+|00)/.test(s), c = intl ? d.replace(/^00/, '') : d;
     if (intl && !/^(1|44|61)/.test(c)) return false;
@@ -1551,9 +1551,9 @@ function scan(t, o = {}) {
       || /^04915(?:70|71|72)\d{3}$/.test(n) || /^0[2378](?:5550|7010)\d{4}$/.test(n); // Australia's fiction numbers
   };
   const dialable = (d, raw, nordic) => d.length >= 7 && d.length <= 15 && !stand(d) && !fiction(d, raw, nordic);
-  const ll = (a, b) => { const x = parseFloat(String(a).replace('−', '-')), y = parseFloat(String(b).replace('−', '-')); return Math.abs(x) <= 90 && Math.abs(y) <= 180 && !(Math.abs(x) < 1 && Math.abs(y) < 1); };
-  const UNIT = /^\s?(?:%|‰|°|[€$£¥]|kr\.?(?![\p{L}])|km|mi|min|kg|cm|mm|ml|cl|m²|m|h|g|t|l|s|x|px|ms|fps|Hz|kHz|MHz|GHz|mAh|kWh|Wh|kW|W|V|GB|MB|TB|Uhr|pm|am|PS|hp)(?![\p{L}])/u;
-  const CUR = /(?:[€$£¥₹]|\bkr\.?|\bEUR|\bUSD|\bGBP|\bCHF|\bISK|\bNOK|\bSEK|\bDKK)\s?$/;
+  const ll = (a, b) => { const x = parseFloat(String(a).replace('âˆ’', '-')), y = parseFloat(String(b).replace('âˆ’', '-')); return Math.abs(x) <= 90 && Math.abs(y) <= 180 && !(Math.abs(x) < 1 && Math.abs(y) < 1); };
+  const UNIT = /^\s?(?:%|â€°|Â°|[â‚¬$Â£Â¥]|kr\.?(?![\p{L}])|km|mi|min|kg|cm|mm|ml|cl|mÂ²|m|h|g|t|l|s|x|px|ms|fps|Hz|kHz|MHz|GHz|mAh|kWh|Wh|kW|W|V|GB|MB|TB|Uhr|pm|am|PS|hp)(?![\p{L}])/u;
+  const CUR = /(?:[â‚¬$Â£Â¥â‚¹]|\bkr\.?|\bEUR|\bUSD|\bGBP|\bCHF|\bISK|\bNOK|\bSEK|\bDKK)\s?$/;
   const yearish = (n) => /^(19|20)\d\d$/.test(n);
 
   // ---- a JSON-LD or microdata value, judged by its key
@@ -1562,7 +1562,7 @@ function scan(t, o = {}) {
     if (!v) return out;
     if (k === 'postalcode') add('postcode', 0, v, norm(v), 'a postalCode');
     else if (k === 'streetaddress') { if (/\d/.test(v)) add('street-number', 0, v, norm(v), 'a streetAddress with a house number'); }
-    else if (k === 'latitude' || k === 'longitude') { if (/\d+[.,]\d{2,}/.test(v)) add('coordinates', 0, v, norm(v).slice(0, 6), 'map coordinates (' + o.field + ')'); } // (keyed by the value: an allowed "Georgstraße 5" holds "geo")
+    else if (k === 'latitude' || k === 'longitude') { if (/\d+[.,]\d{2,}/.test(v)) add('coordinates', 0, v, norm(v).slice(0, 6), 'map coordinates (' + o.field + ')'); } // (keyed by the value: an allowed "GeorgstraÃŸe 5" holds "geo")
     else if (k === 'telephone' || k === 'faxnumber') { const d = digits(v); if (dialable(d, v)) add('phone-number', 0, v, d, 'a ' + o.field + ' in a real dialable format'); }
     else if (/^(vatid|taxid|leicode|duns|iso6523code|globallocationnumber)$/.test(k)) { if (digits(v).length >= 5) add('company-number', 0, v, digits(v), 'a ' + o.field); }
     else if (/^(hasmap|url|sameas|map)$/.test(k)) return scan(v, { href: true });
@@ -1603,14 +1603,14 @@ function scan(t, o = {}) {
 
   // ---- printed text
   // a company register, VAT, tax or bank number with its label, and an EU VAT id written alone
-  const REG = /(?<![\p{L}\d])(HRB|HRA|Amtsgericht\s+\p{Lu}[\p{L}-]+,?\s*(?:HRB|HRA)?|Handelsregister(?:nummer)?|Registernummer|Registergericht\s+\p{Lu}[\p{L}-]+,?\s*(?:HRB|HRA)?|USt\.?\s?-?\s?Id(?:\.?\s?-?\s?Nr)?\.?|Umsatzsteuer-?(?:Identifikationsnummer|ID)|UID(?:-Nr\.?)?|VAT(?:\s?(?:ID|Id|No\.?|no\.?|number|Number|Reg(?:istration)?\.?(?:\s?No\.?)?))?|TVA(?:\s?intracommunautaire)?|N°\s?TVA|MwSt\.?-?Nr\.?|IVA|P\.?\s?IVA|Partita\s+IVA|BTW(?:-?nummer)?|Momsnr\.?|MVA|Steuer-?Nr\.?|Steuernummer|St\.?-?Nr\.?|Tax\s?(?:ID|Id|No\.?|number|Number)|TIN|EIN|ABN|ACN|NIF|NIPC|CIF|SIRET|SIREN|RCS(?:\s+\p{Lu}\p{L}+)?|KvK(?:-?nummer)?|CVR(?:-?nr\.?)?|Org\.?\s?-?nr\.?|Organisasjonsnummer|Organisationsnummer|Y-tunnus|Kennitala|Company\s+(?:No\.?|Number|number|Reg(?:istration)?\.?\s?(?:No\.?|Number|number))|Registered\s+(?:in\s+\p{Lu}\p{L}+(?:\s+and\s+\p{Lu}\p{L}+)?\s+)?(?:under\s+)?(?:No\.?|Number|number|no\.?)|Companies\s+House(?:\s+No\.?)?|Firmenbuch(?:nummer)?|FN|ZVR(?:-Zahl)?|UEN|CRN|IBAN)\s*[:#.]?\s*(?:No\.?|Nr\.?|n°)?\s*([A-Z]{0,4}[\s-]?\d[\d\s.\/-]{2,}\d(?:\s?[A-Z]{1,3}(?![\p{L}]))?)/gdu;
+  const REG = /(?<![\p{L}\d])(HRB|HRA|Amtsgericht\s+\p{Lu}[\p{L}-]+,?\s*(?:HRB|HRA)?|Handelsregister(?:nummer)?|Registernummer|Registergericht\s+\p{Lu}[\p{L}-]+,?\s*(?:HRB|HRA)?|USt\.?\s?-?\s?Id(?:\.?\s?-?\s?Nr)?\.?|Umsatzsteuer-?(?:Identifikationsnummer|ID)|UID(?:-Nr\.?)?|VAT(?:\s?(?:ID|Id|No\.?|no\.?|number|Number|Reg(?:istration)?\.?(?:\s?No\.?)?))?|TVA(?:\s?intracommunautaire)?|NÂ°\s?TVA|MwSt\.?-?Nr\.?|IVA|P\.?\s?IVA|Partita\s+IVA|BTW(?:-?nummer)?|Momsnr\.?|MVA|Steuer-?Nr\.?|Steuernummer|St\.?-?Nr\.?|Tax\s?(?:ID|Id|No\.?|number|Number)|TIN|EIN|ABN|ACN|NIF|NIPC|CIF|SIRET|SIREN|RCS(?:\s+\p{Lu}\p{L}+)?|KvK(?:-?nummer)?|CVR(?:-?nr\.?)?|Org\.?\s?-?nr\.?|Organisasjonsnummer|Organisationsnummer|Y-tunnus|Kennitala|Company\s+(?:No\.?|Number|number|Reg(?:istration)?\.?\s?(?:No\.?|Number|number))|Registered\s+(?:in\s+\p{Lu}\p{L}+(?:\s+and\s+\p{Lu}\p{L}+)?\s+)?(?:under\s+)?(?:No\.?|Number|number|no\.?)|Companies\s+House(?:\s+No\.?)?|Firmenbuch(?:nummer)?|FN|ZVR(?:-Zahl)?|UEN|CRN|IBAN)\s*[:#.]?\s*(?:No\.?|Nr\.?|nÂ°)?\s*([A-Z]{0,4}[\s-]?\d[\d\s.\/-]{2,}\d(?:\s?[A-Z]{1,3}(?![\p{L}]))?)/gdu;
   for (const m of t.matchAll(REG)) { const n = digits(m[2]); if (n.length >= (/^HR[AB]|^Amtsgericht|^Registergericht/.test(m[1]) ? 3 : 6) && !/^(19|20)\d\d$/.test(n)) add('company-number', m.index, m[0], n, /IBAN/.test(m[1]) ? 'a bank account (IBAN)' : /VAT|TVA|MwSt|IVA|BTW|Moms|MVA|USt|Umsatz|UID/i.test(m[1]) ? 'a VAT number' : /Steuer|St\.?-?Nr|Tax|TIN|EIN|NIF|NIPC|CIF/i.test(m[1]) ? 'a tax number' : 'a company register number'); }
   const VAT = /(?<![\p{L}\d])(?:ATU\d{8}|BE0\d{9}|DE\d{9}|DK\d{8}|FI\d{8}|FR[0-9A-HJ-NP-Z]{2}\d{9}|GB\d{9}(?:\d{3})?|IE\d{7}[A-W][A-IW]?|IT\d{11}|NL\d{9}B\d{2}|PT\d{9}|SE\d{10}01|ES[A-Z\d]\d{7}[A-Z\d]|LU\d{8}|PL\d{10}|CHE-?\d{3}\.\d{3}\.\d{3}(?:\s?(?:MWST|TVA|IVA))?|NO\d{9}MVA)(?![\p{L}\d])/gu;
   for (const m of t.matchAll(VAT)) add('company-number', m.index, m[0], digits(m[0]), 'a VAT number');
 
   // map coordinates: a decimal pair, degrees with minutes or two places, a lat/lng label
-  for (const m of t.matchAll(/(?<![\d.,\w€$£])([-+−]?\d{1,2}\.\d{4,})°?\s*[NS]?\s*,\s*([-+−]?\d{1,3}\.\d{4,})°?\s*[EWO]?(?!\d|\.\d)/g)) if (ll(m[1], m[2])) add('coordinates', m.index, m[0], norm(m[1].slice(0, 6) + m[2].slice(0, 6)), 'map coordinates');
-  for (const m of t.matchAll(/(?<![\d.])(\d{1,2}(?:[.,](\d+))?)\s*°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['′’]\s*(?:\d{1,2}(?:[.,]\d+)?\s*(?:["″”]|'')\s*)?)?([NS])[\s,;\/]*(\d{1,3}(?:[.,](\d+))?)\s*°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['′’]\s*(?:\d{1,2}(?:[.,]\d+)?\s*(?:["″”]|'')\s*)?)?([EWO])(?![\p{L}])/gu)) {
+  for (const m of t.matchAll(/(?<![\d.,\wâ‚¬$Â£])([-+âˆ’]?\d{1,2}\.\d{4,})Â°?\s*[NS]?\s*,\s*([-+âˆ’]?\d{1,3}\.\d{4,})Â°?\s*[EWO]?(?!\d|\.\d)/g)) if (ll(m[1], m[2])) add('coordinates', m.index, m[0], norm(m[1].slice(0, 6) + m[2].slice(0, 6)), 'map coordinates');
+  for (const m of t.matchAll(/(?<![\d.])(\d{1,2}(?:[.,](\d+))?)\s*Â°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['â€²â€™]\s*(?:\d{1,2}(?:[.,]\d+)?\s*(?:["â€³â€]|'')\s*)?)?([NS])[\s,;\/]*(\d{1,3}(?:[.,](\d+))?)\s*Â°\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*['â€²â€™]\s*(?:\d{1,2}(?:[.,]\d+)?\s*(?:["â€³â€]|'')\s*)?)?([EWO])(?![\p{L}])/gu)) {
     if ((m[3] && m[7]) || ((m[2] || '').length >= 2 && (m[6] || '').length >= 2)) add('coordinates', m.index, m[0], norm(m[0]), 'map coordinates');
   }
   for (const m of t.matchAll(/\b(?:lat(?:itude)?|lng|lon(?:gitude)?)\s*[:=]?\s*[-+]?\d{1,3}\.\d{3,}/gi)) add('coordinates', m.index, m[0], norm(m[0]), 'map coordinates');
@@ -1619,15 +1619,15 @@ function scan(t, o = {}) {
   const before = (at, n = 24) => t.slice(Math.max(0, at - n), at);
   // a label before the number: a word (any case), or a capital letter with its colon or stop (T: P. M: F:), never a
   // lone letter (the sizes S 34 36 M 38 40 are no phone)
-  const labelled = (at) => o.tel || /(?:^|[^\p{L}])(?:tel|tlf|tlfn|phone|telephone|call(?:\s+us)?(?:\s+on|\s+at)?|ring(?:\s+us)?(?:\s+on)?|fon|telefon|telefoon|téléphone|tél|tel[eé]fono|telefone|sími|simi|puh|puhelin|mob|mobile|mobil|cell|handy|whatsapp|fax|hotline)\.?\s*[:.]?\s*$/iu.test(before(at)) || /(?:^|[\s(|·•])[TPMF]\s?[:.]\s*$/.test(before(at));
+  const labelled = (at) => o.tel || /(?:^|[^\p{L}])(?:tel|tlf|tlfn|phone|telephone|call(?:\s+us)?(?:\s+on|\s+at)?|ring(?:\s+us)?(?:\s+on)?|fon|telefon|telefoon|tÃ©lÃ©phone|tÃ©l|tel[eÃ©]fono|telefone|sÃ­mi|simi|puh|puhelin|mob|mobile|mobil|cell|handy|whatsapp|fax|hotline)\.?\s*[:.]?\s*$/iu.test(before(at)) || /(?:^|[\s(|Â·â€¢])[TPMF]\s?[:.]\s*$/.test(before(at));
   // a Nordic label: 5xx xxxx after it is a real Icelandic line, not the US 555-01xx
-  const nordic = (at) => /(?:^|[^\p{L}])(?:sími|simi|símanúmer|puh|puhelin|tlf|tlfn)\.?\s*[:.]?\s*$/iu.test(before(at));
+  const nordic = (at) => /(?:^|[^\p{L}])(?:sÃ­mi|simi|sÃ­manÃºmer|puh|puhelin|tlf|tlfn)\.?\s*[:.]?\s*$/iu.test(before(at));
   const hourTicks = raw => {
     const ticks = raw.trim().split(/\s+/);
     return ticks.length >= 4 && ticks.every((v,i) => /^\d{2}$/.test(v) && +v < 24 && (!i || +v === (+ticks[i-1]+1)%24));
   };
   const notNumber = (m) => (!labelled(m.index) && hourTicks(m[0])) || CUR.test(before(m.index, 6)) || UNIT.test(t.slice(m.index + m[0].length)) || (!labelled(m.index) && /(?:ISBN|ISSN|EAN|GTIN|SKU|Art\.?|Nr\.?|No\.?|Order|Invoice|Ref\.?|ID|Kunden|Rechnung|#)\s*[:.]?\s*$/i.test(before(m.index, 14)))
-    || /^\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{2,4}$/.test(m[0].trim()) || /^\d{1,2}[.:]\d{2}(?:\s?[-–]\s?\d{1,2}[.:]\d{2})?$/.test(m[0].trim());
+    || /^\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{2,4}$/.test(m[0].trim()) || /^\d{1,2}[.:]\d{2}(?:\s?[-â€“]\s?\d{1,2}[.:]\d{2})?$/.test(m[0].trim());
   const phone = (m, d, why) => { if (!notNumber(m) && dialable(d, m[0], nordic(m.index))) add('phone-number', m.index, m[0], d, why); };
   for (const m of t.matchAll(/(?<![\w+\d])(?:\+|00)\s?\(?[1-9]\d{0,2}\)?(?:[\s.\-\/]?\(?\d{1,5}\)?){2,6}(?!\d)/g)) { const d = digits(m[0]).replace(/^00/, ''); if (d.length >= 8 && (m[0].trim()[0] === '+' || d.length >= 10) && !/^\+\d{1,3}(?:[\s.]\d{3})+$/.test(m[0].trim())) phone(m, d, 'a phone number in international format'); } // (+12 000 000 downloads is a count)
   for (const m of t.matchAll(/(?<![\w\d])(?:\+?1[\s.\-])?(?:\([2-9]\d{2}\)\s?|[2-9]\d{2}[.\-])[2-9]\d{2}[.\-]\d{4}(?![\d\w])/g)) phone(m, digits(m[0]), 'a US phone number');
@@ -1636,59 +1636,59 @@ function scan(t, o = {}) {
 
   // a street with its house number: the number after the name (Germanic, Nordic, Dutch, Romance) or before it
   // (English, French); never a year, a unit or a range of minutes after it
-  const NUM = String.raw`(?:Nr\.?\s*|No\.?\s*|nr\.?\s*|n\.?\s?º\s?|nº\s?|n°\s?)?(\d{1,4}(?:[a-zA-Z](?![\p{L}]))?(?:\s?[-–\/]\s?\d{1,4}[a-zA-Z]?)?)`; // (the house letter sits on the number, 58a: "5 m" stays a unit)
-  const GUARD = String.raw`(?![\d]|[.,:]\d|\s?(?:%|‰|°|[€$£]|kr\.?|km|mi|min|kg|cm|mm|ml|m|h|g|t|l|s|x|Uhr|pm|am|Jahre|years|Minuten|minutes)(?![\p{L}]))`;
+  const NUM = String.raw`(?:Nr\.?\s*|No\.?\s*|nr\.?\s*|n\.?\s?Âº\s?|nÂº\s?|nÂ°\s?)?(\d{1,4}(?:[a-zA-Z](?![\p{L}]))?(?:\s?[-â€“\/]\s?\d{1,4}[a-zA-Z]?)?)`; // (the house letter sits on the number, 58a: "5 m" stays a unit)
+  const GUARD = String.raw`(?![\d]|[.,:]\d|\s?(?:%|â€°|Â°|[â‚¬$Â£]|kr\.?|km|mi|min|kg|cm|mm|ml|m|h|g|t|l|s|x|Uhr|pm|am|Jahre|years|Minuten|minutes)(?![\p{L}]))`;
   const FOLLOW = String.raw`(?=\s*$|\s*[,.;:)\]\n]|\s+(?:\d|\p{Lu}))`;
-  const SUF = 'straße|strasse|str\\.|gasse|allee|weg|damm|ufer|platz|steig|chaussee|pfad|zeile|gürtel|kai|stieg|graben|straat|laan|gracht|kade|plein|singel|dijk|steeg|gatan|gata|gaten|gade|vej|vegen|veien|vei|vägen|väg|gränd|torget|torg|plads|plass|backen|stigen|katu|kuja|tie|stræti|stígur|vegur|braut';
-  const SHORT = { weg: 4, kai: 4, tie: 5, vei: 4, vej: 4, torg: 4, laan: 4, kade: 4, dijk: 4, väg: 4, gata: 4, gade: 4, katu: 4, kuja: 4 };
-  const NOTSTREET = /^(park|sitz|stell|arbeits|spiel|liege|start|zelt|camping|steh|abstell|rast|steck|bau|bahn|flug|heim|rück|aus|um|wander|rund|lehr|rad|fuß|fuss|schul|lebens|hin|weiter|sieger)$/i;
+  const SUF = 'straÃŸe|strasse|str\\.|gasse|allee|weg|damm|ufer|platz|steig|chaussee|pfad|zeile|gÃ¼rtel|kai|stieg|graben|straat|laan|gracht|kade|plein|singel|dijk|steeg|gatan|gata|gaten|gade|vej|vegen|veien|vei|vÃ¤gen|vÃ¤g|grÃ¤nd|torget|torg|plads|plass|backen|stigen|katu|kuja|tie|strÃ¦ti|stÃ­gur|vegur|braut';
+  const SHORT = { weg: 4, kai: 4, tie: 5, vei: 4, vej: 4, torg: 4, laan: 4, kade: 4, dijk: 4, vÃ¤g: 4, gata: 4, gade: 4, katu: 4, kuja: 4 };
+  const NOTSTREET = /^(park|sitz|stell|arbeits|spiel|liege|start|zelt|camping|steh|abstell|rast|steck|bau|bahn|flug|heim|rÃ¼ck|aus|um|wander|rund|lehr|rad|fuÃŸ|fuss|schul|lebens|hin|weiter|sieger)$/i;
   const STOPLEAD = /^(auf|der|die|das|den|dem|ein|eine|einen|unser|unsere|mein|meine|dein|ihr|ihre|kein|erster|zweiter|letzter|the|a|an|our|your|on|in|im|am|at|to|zum|zur|vom|von|bis|ab)$/i;
   const streetNo = (m, name, no, why) => { if (yearish(digits(no)) && digits(no) === no.trim()) return; add('street-number', m.index, m[0], norm(name) + norm(no), why); };
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{Ll}\p{M}ß]*-)*)(\p{Lu}[\p{Ll}\p{M}ß]*?)(${SUF})\s+${NUM}${GUARD}`, 'gu'))) {
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{Ll}\p{M}ÃŸ]*-)*)(\p{Lu}[\p{Ll}\p{M}ÃŸ]*?)(${SUF})\s+${NUM}${GUARD}`, 'gu'))) {
     if (m[2].length < (SHORT[m[3]] || 3) || NOTSTREET.test(m[2])) continue;
     streetNo(m, m[1] + m[2] + m[3], m[4], 'a street with its house number');
   }
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{L}\p{M}]*[-\s]){1,3})(Straße|Strasse|Str\.|Allee|Weg|Platz|Gasse|Damm|Ufer|Chaussee|Steig|Straat|Laan|Gracht|Kade|Plein|Singel)\s+${NUM}${GUARD}`, 'gu'))) {
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{L}\p{M}]*[-\s]){1,3})(StraÃŸe|Strasse|Str\.|Allee|Weg|Platz|Gasse|Damm|Ufer|Chaussee|Steig|Straat|Laan|Gracht|Kade|Plein|Singel)\s+${NUM}${GUARD}`, 'gu'))) {
     if (m[1].trim().split(/[-\s]+/).some((w) => STOPLEAD.test(w))) continue;
     streetNo(m, m[1] + m[2], m[3], 'a street with its house number');
   }
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{L}\p{M}]*\s){1,3})(gate|gata|gaten|gatan|vei|veien|vej|gade|plass|plads|allé|vegur|stræti|vägen|väg)\s+${NUM}${GUARD}`, 'gu'))) streetNo(m, m[1] + m[2], m[3], 'a street with its house number');
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d])((?:\p{Lu}[\p{L}\p{M}]*\s){1,3})(gate|gata|gaten|gatan|vei|veien|vej|gade|plass|plads|allÃ©|vegur|strÃ¦ti|vÃ¤gen|vÃ¤g)\s+${NUM}${GUARD}`, 'gu'))) streetNo(m, m[1] + m[2], m[3], 'a street with its house number');
   // a Romance street's number ends the line or stands before a postcode ("Via Stripe 3D Secure" is no Via Roma 10)
   const ENDS = String.raw`(?=\s*$|\s*[,.;:)\]\n]|\s+\d{4,5}(?!\d))`;
-  const PART = String.raw`(?:(?:d[aeo]s?|del|de|dei|della|delle|degli|di|do|la|las|los|el|l['’]|y|e)\s+)?`;
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}])(Rua|Avenida|Av\.|Travessa|Largo|Praça|Calçada|Estrada|Alameda|Calle|Carrer|Avinguda|Paseo|Passeig|Plaza|Plaça|Ronda|Via|Viale|Piazza|Piazzale|Corso|Vicolo|Strada|Rue|Boulevard|Avenue)\s+(${PART}\p{Lu}[\p{L}\p{M}'’.-]*(?:\s+${PART}\p{Lu}[\p{L}\p{M}'’.-]*){0,3}),?\s+${NUM}${GUARD}${ENDS}`, 'gu'))) streetNo(m, m[1] + m[2], m[3], 'a street with its house number');
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d#.,\/-])(\d{1,4}(?:\s?(?:bis|ter|[a-dA-D]))?),?\s+(?:(?:rue|avenue|av\.|boulevard|bd|place|quai|allée|impasse|chemin|cours|passage|route|square)\s+(?:(?:de\s+la|de\s+l['’]|du|des|de|d['’]|la|le|les)\s*)?|(?:Rue|Avenue|Av\.|Boulevard|Bd|Place|Quai|Allée|Impasse|Chemin|Cours|Passage|Route|Square)\s+(?:de\s+la|de\s+l['’]|du|des|de|d['’])\s*|(?:Rue|Quai|Allée|Impasse)\s+)\p{Lu}[\p{L}\p{M}'’-]*`, 'gu'))) {
+  const PART = String.raw`(?:(?:d[aeo]s?|del|de|dei|della|delle|degli|di|do|la|las|los|el|l['â€™]|y|e)\s+)?`;
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}])(Rua|Avenida|Av\.|Travessa|Largo|PraÃ§a|CalÃ§ada|Estrada|Alameda|Calle|Carrer|Avinguda|Paseo|Passeig|Plaza|PlaÃ§a|Ronda|Via|Viale|Piazza|Piazzale|Corso|Vicolo|Strada|Rue|Boulevard|Avenue)\s+(${PART}\p{Lu}[\p{L}\p{M}'â€™.-]*(?:\s+${PART}\p{Lu}[\p{L}\p{M}'â€™.-]*){0,3}),?\s+${NUM}${GUARD}${ENDS}`, 'gu'))) streetNo(m, m[1] + m[2], m[3], 'a street with its house number');
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d#.,\/-])(\d{1,4}(?:\s?(?:bis|ter|[a-dA-D]))?),?\s+(?:(?:rue|avenue|av\.|boulevard|bd|place|quai|allÃ©e|impasse|chemin|cours|passage|route|square)\s+(?:(?:de\s+la|de\s+l['â€™]|du|des|de|d['â€™]|la|le|les)\s*)?|(?:Rue|Avenue|Av\.|Boulevard|Bd|Place|Quai|AllÃ©e|Impasse|Chemin|Cours|Passage|Route|Square)\s+(?:de\s+la|de\s+l['â€™]|du|des|de|d['â€™])\s*|(?:Rue|Quai|AllÃ©e|Impasse)\s+)\p{Lu}[\p{L}\p{M}'â€™-]*`, 'gu'))) {
     if (UNIT.test(t.slice(m.index + m[1].length)) || CUR.test(before(m.index, 6))) continue;
     streetNo(m, m[0].slice(m[1].length), m[1], 'a street with its house number');
   }
   const MID = /^(day|days|hour|hours|minute|minutes|min|week|weeks|month|months|year|years|step|steps|second|seconds|wheel|star|stars|time|times|point|points|people|seat|seats|room|rooms|guest|guests|team|teams|user|users|bed|beds|floor|floors|course|courses|mile|miles|pack|piece|pieces|part|parts|phase|stage|level|lap|ways|simple|easy|quick|fast|more|new|best|top|key|great|good|small|big|one|two|three|of|and|or|the)$/i;
-  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d#.,\/-])(\d{1,5}[A-Za-z]?(?:[-–]\d{1,5})?),?\s+((?:\p{Lu}[\p{L}\p{M}'’.-]*\s+){1,3})(Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Lane|Ln\.?|Drive|Dr\.?|Boulevard|Blvd\.?|Place|Pl\.?|Square|Sq\.?|Terrace|Crescent|Close|Court|Ct\.?|Way|Parade|Mews|Row|Gardens|Grove|Wharf|Quay|Highway|Hwy\.?|Parkway|Pkwy\.?|Circle|Trail|Plaza|Embankment|Hill)(?![\p{L}])${FOLLOW}`, 'gu'))) {
-    if (m[2].trim().split(/\s+/).some((w) => MID.test(w.replace(/[.'’-]/g, ''))) || CUR.test(before(m.index, 6))) continue;
+  for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d#.,\/-])(\d{1,5}[A-Za-z]?(?:[-â€“]\d{1,5})?),?\s+((?:\p{Lu}[\p{L}\p{M}'â€™.-]*\s+){1,3})(Street|St\.?|Avenue|Ave\.?|Road|Rd\.?|Lane|Ln\.?|Drive|Dr\.?|Boulevard|Blvd\.?|Place|Pl\.?|Square|Sq\.?|Terrace|Crescent|Close|Court|Ct\.?|Way|Parade|Mews|Row|Gardens|Grove|Wharf|Quay|Highway|Hwy\.?|Parkway|Pkwy\.?|Circle|Trail|Plaza|Embankment|Hill)(?![\p{L}])${FOLLOW}`, 'gu'))) {
+    if (m[2].trim().split(/\s+/).some((w) => MID.test(w.replace(/[.'â€™-]/g, ''))) || CUR.test(before(m.index, 6))) continue;
     streetNo(m, m[2] + m[3], m[1], 'a street with its house number');
   }
   const hasStreet = out.some((x) => x.check === 'street-number');
-  // a street named without its number in the same block ("Weserstraße" on the line above "12045 Berlin")
-  const bareStreet = new RegExp(String.raw`(?<![\p{L}\d])(?:\p{Lu}[\p{Ll}\p{M}ß-]{2,}(?:${SUF})|\p{Lu}[\p{L}\p{M}]+[-\s](?:Straße|Strasse|Str\.|Allee|Weg|Platz|Gasse|Damm|Ufer|Chaussee|gate|gata|vei|vej|gade|Straat|Laan|Gracht|Kade|Plein|Street|Road|Lane|Avenue|Drive|Square|Terrace|Crescent)|(?:Rua|Avenida|Calle|Carrer|Via|Viale|Piazza|Corso|Rue|Boulevard|Avenue)\s+(?:(?:d[aeo]s?|de|del|della|la|du)\s+)?\p{Lu}[\p{L}\p{M}]+)(?![\p{L}])`, 'u').test(t);
+  // a street named without its number in the same block ("WeserstraÃŸe" on the line above "12045 Berlin")
+  const bareStreet = new RegExp(String.raw`(?<![\p{L}\d])(?:\p{Lu}[\p{Ll}\p{M}ÃŸ-]{2,}(?:${SUF})|\p{Lu}[\p{L}\p{M}]+[-\s](?:StraÃŸe|Strasse|Str\.|Allee|Weg|Platz|Gasse|Damm|Ufer|Chaussee|gate|gata|vei|vej|gade|Straat|Laan|Gracht|Kade|Plein|Street|Road|Lane|Avenue|Drive|Square|Terrace|Crescent)|(?:Rua|Avenida|Calle|Carrer|Via|Viale|Piazza|Corso|Rue|Boulevard|Avenue)\s+(?:(?:d[aeo]s?|de|del|della|la|du)\s+)?\p{Lu}[\p{L}\p{M}]+)(?![\p{L}])`, 'u').test(t);
 
   // postcodes: the formats with letters or a dash stand on their own; a plain number beside a town counts when the
   // block holds a street (with or without its number) or the part is named for an address, or when the line holds
   // only the code and the town inside a part named contact, visit or location (a stat line "2500 Integrations" or
   // "Join 4000 Founders" is none of these)
-  const TOWN = String.raw`(\p{Lu}[\p{Ll}\p{M}'’]+(?:(?:[-\s](?:am|an|im|in|der|den|die|bei|ob|sur|sous|lès|les|de|la|le|aan|op|upon|on)){0,2}[-\s]\p{Lu}[\p{Ll}\p{M}'’]+){0,2}(?:\s(?:[A-ZÆØÅ])(?![\p{L}]))?|\p{Lu}{4,}(?:[-\s]\p{Lu}{2,}){0,2})`;
-  const STOPWORD = new Set(('users customers clients people persons guests rooms beds seats tables members teams companies brands partners reviews ratings stars points steps downloads installs developers engineers students visitors readers subscribers followers fans orders items products pieces units models series edition editions collection version release update pro plus max mini ultra lite air watts watt lumens lux volts amps calories kcal words pages lines commits repos repositories servers nodes requests events transactions invoices records rows files hours days weeks months years minutes seconds miles meters metres kilometres kilometers feet euro euros dollars dollar pounds kronor kroner krónur francs uhr mal times shots photos images frames fps rpm gb mb tb hz mhz ghz mah iso open opens closed nights night liters litres bags cups beans kunden gäste zimmer plätze mitglieder nutzer besucher stück sterne punkte jahre tage stunden minuten kilometer meter nächte liter gäster rum gjester rom personer år dagar dager dage gestir herbergi ár nætur monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun montag dienstag mittwoch donnerstag freitag samstag sonntag mo di mi do fr sa so january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec januar februar märz mai juni juli oktober dezember km mm cm kg ft sq m2 cad bc ad bce ce utc gmt cet cest edt est pst integrations integration restaurants cafes cafés bars roasters founders makers creators employees staff mitarbeiter mitarbeitende countries cities stores shops outlets locations venues apps tools plugins templates businesses farms farmers growers producers suppliers bakers baristas cups bottles bags kilos tonnes tons lbs coffees beers wines dishes recipes meals bookings reservations tickets stays hosts homes houses flats apartments projects länder städte filialen standorte läden betriebe tassen flaschen kaffees lots batches origins').split(' '));
+  const TOWN = String.raw`(\p{Lu}[\p{Ll}\p{M}'â€™]+(?:(?:[-\s](?:am|an|im|in|der|den|die|bei|ob|sur|sous|lÃ¨s|les|de|la|le|aan|op|upon|on)){0,2}[-\s]\p{Lu}[\p{Ll}\p{M}'â€™]+){0,2}(?:\s(?:[A-ZÃ†Ã˜Ã…])(?![\p{L}]))?|\p{Lu}{4,}(?:[-\s]\p{Lu}{2,}){0,2})`;
+  const STOPWORD = new Set(('users customers clients people persons guests rooms beds seats tables members teams companies brands partners reviews ratings stars points steps downloads installs developers engineers students visitors readers subscribers followers fans orders items products pieces units models series edition editions collection version release update pro plus max mini ultra lite air watts watt lumens lux volts amps calories kcal words pages lines commits repos repositories servers nodes requests events transactions invoices records rows files hours days weeks months years minutes seconds miles meters metres kilometres kilometers feet euro euros dollars dollar pounds kronor kroner krÃ³nur francs uhr mal times shots photos images frames fps rpm gb mb tb hz mhz ghz mah iso open opens closed nights night liters litres bags cups beans kunden gÃ¤ste zimmer plÃ¤tze mitglieder nutzer besucher stÃ¼ck sterne punkte jahre tage stunden minuten kilometer meter nÃ¤chte liter gÃ¤ster rum gjester rom personer Ã¥r dagar dager dage gestir herbergi Ã¡r nÃ¦tur monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat sun montag dienstag mittwoch donnerstag freitag samstag sonntag mo di mi do fr sa so january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec januar februar mÃ¤rz mai juni juli oktober dezember km mm cm kg ft sq m2 cad bc ad bce ce utc gmt cet cest edt est pst integrations integration restaurants cafes cafÃ©s bars roasters founders makers creators employees staff mitarbeiter mitarbeitende countries cities stores shops outlets locations venues apps tools plugins templates businesses farms farmers growers producers suppliers bakers baristas cups bottles bags kilos tonnes tons lbs coffees beers wines dishes recipes meals bookings reservations tickets stays hosts homes houses flats apartments projects lÃ¤nder stÃ¤dte filialen standorte lÃ¤den betriebe tassen flaschen kaffees lots batches origins').split(' '));
   const townOk = (w) => w && !w.split(/[-\s]+/).some((x) => STOPWORD.has(x.toLowerCase()));
-  // the line that holds the match (split at a line break and at , ; | · • – — and brackets) holds nothing else but an
+  // the line that holds the match (split at a line break and at , ; | Â· â€¢ â€“ â€” and brackets) holds nothing else but an
   // address label or a country ("12045 Berlin Germany"; "Our 3200 Roasters" holds more)
   const alone = (at, len) => {
     let a = at, b = at + len;
-    while (a > 0 && !/[\n,;|·•–—()]/.test(t[a - 1])) a--;
-    while (b < t.length && !/[\n,;|·•–—()]/.test(t[b])) b++;
+    while (a > 0 && !/[\n,;|Â·â€¢â€“â€”()]/.test(t[a - 1])) a--;
+    while (b < t.length && !/[\n,;|Â·â€¢â€“â€”()]/.test(t[b])) b++;
     const rest = (t.slice(a, at) + ' ' + t.slice(at + len, b)).trim();
-    return !rest || /^(?:address|adresse|anschrift|adres|osoite|heimilisfang|indirizzo|morada|dirección)\s*:?$/i.test(rest)
-      || /^(?:Germany|Deutschland|Austria|Österreich|Switzerland|Schweiz|Suisse|Svizzera|Iceland|Ísland|Norway|Norge|Sweden|Sverige|Denmark|Danmark|Finland|Suomi|Netherlands|Nederland|Belgium|België|Belgique|France|Italy|Italia|Spain|España|Portugal|Luxembourg|DE|AT|CH|IS|NO|SE|DK|FI|NL|BE|FR|IT|ES|PT|LU)$/u.test(rest);
+    return !rest || /^(?:address|adresse|anschrift|adres|osoite|heimilisfang|indirizzo|morada|direcciÃ³n)\s*:?$/i.test(rest)
+      || /^(?:Germany|Deutschland|Austria|Ã–sterreich|Switzerland|Schweiz|Suisse|Svizzera|Iceland|Ãsland|Norway|Norge|Sweden|Sverige|Denmark|Danmark|Finland|Suomi|Netherlands|Nederland|Belgium|BelgiÃ«|Belgique|France|Italy|Italia|Spain|EspaÃ±a|Portugal|Luxembourg|DE|AT|CH|IS|NO|SE|DK|FI|NL|BE|FR|IT|ES|PT|LU)$/u.test(rest);
   };
-  const PRE = /(?:#|No\.?|Nr\.?|Art\.?|ISO|EN|DIN|IP|IEC|Model|Typ|Type|Serie|Series|Room|Zimmer|Suite|Gate|Bus|Route|Linie|Line|Flight|Pier|Studio|Platform|Gleis|since|seit|est\.?|founded|gegründet|©|\(c\)|Copyright)\s*$/i;
-  const LB = String.raw`(?<![\p{L}\d.,:\/+\-–—#])`; // (after a dash it ends a range: ca. 1386–1347 BCE)
+  const PRE = /(?:#|No\.?|Nr\.?|Art\.?|ISO|EN|DIN|IP|IEC|Model|Typ|Type|Serie|Series|Room|Zimmer|Suite|Gate|Bus|Route|Linie|Line|Flight|Pier|Studio|Platform|Gleis|since|seit|est\.?|founded|gegrÃ¼ndet|Â©|\(c\)|Copyright)\s*$/i;
+  const LB = String.raw`(?<![\p{L}\d.,:\/+\-â€“â€”#])`; // (after a dash it ends a range: ca. 1386â€“1347 BCE)
   const post = (m, at, code, town, why) => add('postcode', at, m[0].slice(at - m.index), digits(code) + (town ? norm(town.split(/[-\s]/)[0]) : code.replace(/\d|\s/g, '').toLowerCase()), why);
   // a country prefix (D-10115 Berlin, CH-8001): a single letter needs its town
   for (const m of t.matchAll(new RegExp(String.raw`(?<![\p{L}\d-])(CH|DK|SE|FI|FIN|NL|IS|NO|PT|ES|IT|D|A|F|B|L|I|S|N|P|E)-\s?(\d{4,5}|\d{3}\s\d{2})(?![\d])(?:[ \t\u00a0]+${TOWN})?`, 'gu'))) if (m[1].length > 1 || (m[3] && townOk(m[3]))) post(m, m.index, m[2], m[3], 'a postcode with its country prefix');
@@ -1713,7 +1713,7 @@ function scan(t, o = {}) {
       if (!townOk(town) || PRE.test(before(m.index, 12)) || CUR.test(before(m.index, 6)) || /^\s?[+%]/.test(t.slice(m.index + code.length))) continue;
       const solo = alone(m.index, m[0].length);
       if (len === 4 && yearish(code) && !(o.addr || hasStreet)) continue;
-      if (len === 3 && !(o.addr || hasStreet || (solo && !soft && /[ðþæøåöáéíóúýÐÞÆØÅÖÁÉÍÓÚÝ]|(?:fjörður|vík|bær|ós|höfn|staðir|nes|eyri|ey|dalur|holt|hólmur|fell)$/.test(town)))) continue;
+      if (len === 3 && !(o.addr || hasStreet || (solo && !soft && /[Ã°Ã¾Ã¦Ã¸Ã¥Ã¶Ã¡Ã©Ã­Ã³ÃºÃ½ÃÃÃ†Ã˜Ã…Ã–ÃÃ‰ÃÃ“ÃšÃ]|(?:fjÃ¶rÃ°ur|vÃ­k|bÃ¦r|Ã³s|hÃ¶fn|staÃ°ir|nes|eyri|ey|dalur|holt|hÃ³lmur|fell)$/.test(town)))) continue;
       if (len !== 3 && !(ctx || (solo && o.near && !soft))) continue;
       post(m, m.index, code, town, why);
     }
@@ -1748,7 +1748,7 @@ function probe(scan) {
   // not where the walk left the page
   const pinned = (e) => { if (!e || e.nodeType !== 1 || e === document.documentElement) return false; if (!pin.has(e)) { const p = cs(e).position; pin.set(e, p === 'fixed' || p === 'sticky' || pinned(up(e))); } return pin.get(e); };
   const D = (r, e) => (r && r.width >= 1 && r.height >= 1 ? { left: Math.round(r.left), top: Math.round(r.top + (e && pinned(e) ? 0 : scrollY)), width: Math.round(r.width), height: Math.round(r.height) } : null);
-  // a row of short items side by side (a flex row or a one-line grid of words: <span>Weserstraße</span><span>58</span>)
+  // a row of short items side by side (a flex row or a one-line grid of words: <span>WeserstraÃŸe</span><span>58</span>)
   // reads as one line, its items joined by an en space; a column, or items holding blocks or pictures, stay apart.
   // (a code and a town in two items are not read as a postcode: that is how a stat row sets "2500" beside "Regulars")
   const leaf = (c) => c.textContent.length <= 120 && !c.querySelector('img, svg, canvas, video, picture, iframe') && [...c.querySelectorAll('*')].every((d) => { const x = cs(d).display; return x.startsWith('inline') || x === 'contents' || x === 'none'; });
@@ -1789,7 +1789,7 @@ function probe(scan) {
       const [o, item] = ownerOf(p);
       let b = blocks.get(o); if (!b) blocks.set(o, (b = { text: '', pieces: [], frame, item: null }));
       if (last && last !== o && b.text && !b.text.endsWith('\n')) { b.text += '\n'; b.pieces.push({ node: null, start: b.text.length - 1 }); }
-      else if (item && b.item && item !== b.item && b.text && !/\s$/.test(b.text)) { b.text += ' '; b.pieces.push({ node: null, start: b.text.length - 1 }); }
+      else if (item && b.item && item !== b.item && b.text && !/\s$/.test(b.text)) { b.text += 'â€‚'; b.pieces.push({ node: null, start: b.text.length - 1 }); }
       b.item = item;
       b.pieces.push({ node: n, start: b.text.length, shown: shown(p) }); b.text += n.nodeValue.replace(/\s/g, ' '); last = o;
     }
@@ -1844,8 +1844,8 @@ async function run(ctx) {
   if (ctx.first) told = new Map();
   for (const [k, v] of told) if (v.width === ctx.width) told.delete(k); // (this width runs again: what it told is told again)
   const list = (await ctx.safe('address', () => ctx.tab.eval(`(${probe.toString()})(${scan.toString()})`, 60000))) || [];
-  // what the brief gives passes: --address-allow "Weserstraße 58|+354 555 0142" (matched without spaces or marks)
-  const flat = (s) => String(s).toLowerCase().normalize('NFC').replace(/[\s.,'’\-–\/()+:]/g, '');
+  // what the brief gives passes: --address-allow "WeserstraÃŸe 58|+354 555 0142" (matched without spaces or marks)
+  const flat = (s) => String(s).toLowerCase().normalize('NFC').replace(/[\s.,'â€™\-â€“\/()+:]/g, '');
   const allow = String(ctx.flags['address-allow'] || '').split('|').map(flat).filter((x) => x.length >= 3);
   const given = (x) => allow.some((a) => { const w = flat(x.what), k = flat(x.key.split(':').slice(1).join(':')); const d = x.what.replace(/\D/g, ''); return (w && a.includes(w)) || (k.length >= 3 && a.includes(k)) || (x.check === 'phone-number' && d.length >= 7 && a.replace(/\D/g, '').endsWith(d.slice(-7))); });
   // one finding per contact (the same address printed in the footer and on the map is told once, the others named),
@@ -1903,7 +1903,7 @@ const rhythmMod = (() => {
 // same air round each) and the same left and right edges all the way down (house rule), as the
 // section-rhythm rules SR-1 to SR-8 read them (references/layout-v4.md and SKILL.md, house rules CK-15 to CK-33): every rule,
 // threshold and exemption of the original rhythm check is kept, with the departures listed at the end of this comment.
-//   screens    hero-screen (SR-1: the hero fills 72–100svh with its content between the nav and 24px above
+//   screens    hero-screen (SR-1: the hero fills 72â€“100svh with its content between the nav and 24px above
 //              the fold, no awkwardly cut heading or control, FAIL), section-height (SR-2: every other
 //              section as tall as its content and its air: the empty band beyond its padding, each side's padding
 //              counted as air up to 240px (144 on a phone), or the largest empty strip inside it, a third of its
@@ -1982,7 +1982,7 @@ const fixes = {
   'split-pair': 'top-align every split, text left and visual right, the right column on its own grid line, edge to edge on its container',
 };
 const summary = [
-  '  screens    hero-screen (SR-1: the hero fills 72–100svh with its content between the nav and 24px above',
+  '  screens    hero-screen (SR-1: the hero fills 72â€“100svh with its content between the nav and 24px above',
   '             the fold, no awkwardly cut heading or control, FAIL), section-height (SR-2: every other',
   '             section as tall as its content and its air: an empty band beyond its padding (240px a side counted as',
   '             air, 144 on a phone) or inside it, a third of its height or more FAIL; content above the',
@@ -2825,7 +2825,7 @@ function measure(opt) {
       const lm = c.l - SX, rm = SX + W - c.r;
       if (Math.abs(c.l - ref.l) > 2 || Math.abs(lm - rm) > 2 || lm < lim[0] - 0.5 || lm > lim[1] + 0.5) {
         const target = Math.max(lim[0], Math.min(lim[1], px(ref.l - SX)));
-        mOff.push(off(el, { l: c.l, r: c.r, t, b: Math.min(b, t + 0.6 * H) }, `The margins of ${what} are ${px(lm)}px left and ${px(rm)}px right at ${W}px, so use the same ${target}px page margin on both sides within 2px (allowed range ${lim[0]}–${lim[1]}px).`, { d: Math.max(Math.abs(c.l - ref.l), Math.abs(lm - rm), lim[0] - lm, lm - lim[1]), ref: [cbox(ref, t, Math.min(b, t + 0.6 * H))] }));
+        mOff.push(off(el, { l: c.l, r: c.r, t, b: Math.min(b, t + 0.6 * H) }, `The margins of ${what} are ${px(lm)}px left and ${px(rm)}px right at ${W}px, so use the same ${target}px page margin on both sides within 2px (allowed range ${lim[0]}â€“${lim[1]}px).`, { d: Math.max(Math.abs(c.l - ref.l), Math.abs(lm - rm), lim[0] - lm, lm - lim[1]), ref: [cbox(ref, t, Math.min(b, t + 0.6 * H))] }));
       }
     };
     if (header) {
@@ -3303,7 +3303,7 @@ async function expandAll() {
 const CHECK_OF = { 'SR-1': 'hero-screen', 'SR-2': 'section-height', 'SR-3': 'section-air', 'SR-4': 'one-section', 'SR-5': 'one-heading', 'SR-6': 'container-edges', 'SR-7': 'row-lines', 'SR-8': 'split-pair' };
 // one line of fix per SR test (the check's own fix stands for a test without one)
 const TEST_FIX = {
-  'SR-1 T1': 'fit the copy stack within 72–100svh; a large picture or a working view fills the screen',
+  'SR-1 T1': 'fit the copy stack within 72â€“100svh; a large picture or a working view fills the screen',
   'SR-1 T2': 'keep the next heading or action whole at the fold',
   'SR-1 T3': "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
   'SR-1 T4': "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
@@ -3678,7 +3678,7 @@ async function run(ctx) {
 
 
   // a year (1900-2099 alone) or a price counting up reads as a slot machine; words cannot count
-  const YEAR = /^\D*(?:19|20)\d\d\D*$/, PRICE = /[€$£¥₹]|\b(?:eur|usd|gbp|chf|sek|nok|dkk|isk|kr)\b|\/\s*(?:mo|month|year|yr|night|week)\b|\bper (?:month|year|night|week)\b/i;
+  const YEAR = /^\D*(?:19|20)\d\d\D*$/, PRICE = /[â‚¬$Â£Â¥â‚¹]|\b(?:eur|usd|gbp|chf|sek|nok|dkk|isk|kr)\b|\/\s*(?:mo|month|year|yr|night|week)\b|\bper (?:month|year|night|week)\b/i;
   for (const c of P.counts) {
     const why = !/\d/.test(c.text) ? 'holds no number' : PRICE.test(c.text) ? 'is a price' : YEAR.test(c.text) ? 'is a year' : '';
     if (why) F.push(put({ check: 'count-text', sev: 'FAIL', id: 0, sel: c.sel, text: c.text, msg: 'a count ("' + c.text.slice(0, 30) + '") ' + why + ': only a plain figure counts up' }, c.doc));
@@ -3896,7 +3896,7 @@ async function run(ctx) {
   const F = [];
   for (const x of A.list) {
     const sev = x.share > FAIL_AT ? 'FAIL' : x.share > WARN_AT ? 'WARN' : null;
-    ctx.log(`${x.sel}: ${Math.round(x.share * 100)}% empty (above ${x.above}px, below ${x.below}px, beside ${x.side}px² of ${x.cw}x${x.h})`);
+    ctx.log(`${x.sel}: ${Math.round(x.share * 100)}% empty (above ${x.above}px, below ${x.below}px, beside ${x.side}pxÂ² of ${x.cw}x${x.h})`);
     if (!sev) continue;
     const pct = Math.round(x.share * 100), parts = [x.above && `${x.above}px above its first content`, x.between && `${x.between}px of empty rows between its content`, x.below && `${x.below}px under its last (${x.last ? x.last.split(' > ').pop() : 'content'})`, x.side && `${Math.round((x.side / (x.cw * x.h)) * 100)}% beside content that covers under half the container`].filter(Boolean);
     const f = {
@@ -3964,7 +3964,7 @@ const checks = [
   { id: 'map-link', sev: 'FAIL', what: 'a directions link or map search with no street in it, or a search for a whole town' },
   { id: 'open-now', sev: 'FAIL', what: 'an open-now line read from hours marked data-assumed (FAIL), or from hours nothing marks as given (WARN)' },
   { id: 'assumed', sev: 'WARN', what: 'the prices, hours, dates and places marked data-assumed: listed for the report' },
-  { id: 'price-to-fill', sev: 'WARN', what: 'the prices the brief does not give, shown as the client’s to fill (data-price="to-fill"): listed once for the report' },
+  { id: 'price-to-fill', sev: 'WARN', what: 'the prices the brief does not give, shown as the clientâ€™s to fill (data-price="to-fill"): listed once for the report' },
   { id: 'run-on', sev: 'FAIL', what: 'a heading whose second sentence (its grey run-on) follows the first with no full stop' },
   { id: 'form-fields', sev: 'FAIL', what: 'paste blocked in a field (FAIL); a field without its type, autocomplete or inputmode, a submit disabled at rest, no status line (WARN)' },
   { id: 'form-send', sev: 'FAIL', what: 'a thank-you line ready with nothing to send the form to (FAIL); a mailto: stand-in on .example (WARN)' },
@@ -4148,14 +4148,14 @@ function pageProbe() {
   const words = textOf(document.querySelector('main') || document.body).toLowerCase().match(/\p{L}+/gu) || [];
   const STOP = {
     en: 'the and of to in for with is our your we you on at from are this that it by or',
-    de: 'der die das und mit für ist wir sie nicht auf zu im ein eine den dem von bei oder ihr uns auch',
+    de: 'der die das und mit fÃ¼r ist wir sie nicht auf zu im ein eine den dem von bei oder ihr uns auch',
     fr: 'le la les et des du pour avec est nous vous une un dans sur au aux pas ce qui',
     es: 'el la los las y de del para con es una un en por que su al nuestro',
-    it: 'il lo gli le e di del per con è una un nel che della dei sono',
+    it: 'il lo gli le e di del per con Ã¨ una un nel che della dei sono',
     nl: 'de het een en van voor met is wij op bij niet ons ook zijn naar',
-    sv: 'och att det som en ett för med är vi på av till inte har',
-    da: 'og at det som en et for med er vi på af til ikke har',
-    pt: 'o os as e de do da para com é uma um em por que no na',
+    sv: 'och att det som en ett fÃ¶r med Ã¤r vi pÃ¥ av till inte har',
+    da: 'og at det som en et for med er vi pÃ¥ af til ikke har',
+    pt: 'o os as e de do da para com Ã© uma um em por que no na',
   };
   const score = {}; for (const [k, v] of Object.entries(STOP)) { const set = new Set(v.split(' ')); score[k] = words.filter((w) => set.has(w)).length; }
   out.lang = { lang, words: words.length, score };
@@ -4176,7 +4176,7 @@ function pageProbe() {
   for (const el of document.querySelectorAll('[data-open-now]')) { const t = squash(el.textContent); if (t && shown(el)) out.openNow.push({ sel: sel(el), text: t.slice(0, 60), assumed: hoursAssumed, doc: doc(el) }); }
   for (const el of document.querySelectorAll('body *')) {
     if (el.closest('[data-open-now]') || drawn(el) || el.closest('script, style, template')) continue;
-    if ([...el.childNodes].some((n) => n.nodeType === 3 && /\b(open now|now open|jetzt geöffnet|jetzt offen|ouvert maintenant|abierto ahora|aperto ora|nu open|öppet nu|åben nu)\b/i.test(n.textContent)) && shown(el)) out.openNow.push({ sel: sel(el), text: squash(el.textContent).slice(0, 60), assumed: hoursAssumed, written: true, doc: doc(el) });
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && /\b(open now|now open|jetzt geÃ¶ffnet|jetzt offen|ouvert maintenant|abierto ahora|aperto ora|nu open|Ã¶ppet nu|Ã¥ben nu)\b/i.test(n.textContent)) && shown(el)) out.openNow.push({ sel: sel(el), text: squash(el.textContent).slice(0, 60), assumed: hoursAssumed, written: true, doc: doc(el) });
   }
   const inExample = '[data-ui],[data-example],.app-frame,.device,.hero__window,.ui-win,[data-part="demo-loop"] .part-frame,.ts-device,.d-win,.dw';
   const assumedFacts = [...document.querySelectorAll('[data-assumed]')].filter(el => !el.closest(inExample));
@@ -4204,7 +4204,7 @@ function pageProbe() {
       if (!other || window.lyRules.choiceStatus(c)) continue;
       let before = ''; for (let n = c.previousSibling; n; n = n.previousSibling) { if (n.nodeType === 1 && n.tagName === 'BR') { before = '.'; break; } before = (n.textContent || '') + before; if (squash(before)) break; }
       const b = squash(before), t = squash(c.textContent);
-      if (!b || !t || /[.!?:;,…–—)»"”’]$/.test(b) || !/^[\p{Lu}\d]/u.test(t)) continue;
+      if (!b || !t || /[.!?:;,â€¦â€“â€”)Â»"â€â€™]$/.test(b) || !/^[\p{Lu}\d]/u.test(t)) continue;
       out.runOn.push({ sel: sel(h), text: squash(h.textContent).slice(0, 70), at: b.slice(-24) + ' | ' + t.slice(0, 24), doc: doc(h) });
       break;
     }
@@ -4222,7 +4222,7 @@ function pageProbe() {
       const ev = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() });
       const blocked = el.hasAttribute('onpaste') || !el.dispatchEvent(ev);
       if (blocked) info.paste.push(sel(el));
-      const kind = /e-?mail/.test(lab) ? 'email' : /\b(phone|tel|telefon|telephone|mobile|handy)\b/.test(lab) && !/\b(?:phone|mobile)[ -]model\b/.test(lab) ? 'tel' : /\b(guests?|people|persons?|gäste|personen|quantity|qty|anzahl|number of|count)\b/.test(lab) ? 'count' : /\b(name|vorname|nachname|full name)\b/.test(lab) && !/\b(company|firma|business|event)\b/.test(lab) ? 'name' : '';
+      const kind = /e-?mail/.test(lab) ? 'email' : /\b(phone|tel|telefon|telephone|mobile|handy)\b/.test(lab) && !/\b(?:phone|mobile)[ -]model\b/.test(lab) ? 'tel' : /\b(guests?|people|persons?|gÃ¤ste|personen|quantity|qty|anzahl|number of|count)\b/.test(lab) ? 'count' : /\b(name|vorname|nachname|full name)\b/.test(lab) && !/\b(company|firma|business|event)\b/.test(lab) ? 'name' : '';
       if (!kind) continue;
       const ac = (el.getAttribute('autocomplete') || '').toLowerCase(), im = (el.getAttribute('inputmode') || '').toLowerCase();
       const miss = kind === 'email' ? [el.type !== 'email' && im !== 'email' ? 'type="email"' : '', !/email/.test(ac) ? 'autocomplete="email"' : ''] : kind === 'tel' ? [el.type !== 'tel' ? 'type="tel"' : '', !/tel/.test(ac) ? 'autocomplete="tel"' : ''] : kind === 'count' ? [el.type !== 'number' && !/numeric|decimal/.test(im) && el.tagName !== 'SELECT' ? 'inputmode="numeric"' : ''] : [!/name/.test(ac) && ac !== 'off' ? 'autocomplete="name"' : ''];
@@ -4266,7 +4266,7 @@ function focusProbe(late) {
   const st = document.querySelector('[data-bx-start]'); if (st && el !== st) st.remove();
   if (!el || el === document.body || el === document.documentElement || el.matches('[data-bx-start]')) return { none: true };
   const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-  const info = { sel: sel(el), tag: el.tagName.toLowerCase(), text: nameOf(el).slice(0, 50), view: view(el), doc: doc(el), main: el === bx.main, inHeader: !!el.closest('header, .nav'), skip: el.matches('a[href^="#"]') && /skip|zum inhalt|springen|contenu|contenido|contenuto|inhoud|innehåll|indhold/i.test(nameOf(el)), href: el.getAttribute('href') || '' };
+  const info = { sel: sel(el), tag: el.tagName.toLowerCase(), text: nameOf(el).slice(0, 50), view: view(el), doc: doc(el), main: el === bx.main, inHeader: !!el.closest('header, .nav'), skip: el.matches('a[href^="#"]') && /skip|zum inhalt|springen|contenu|contenido|contenuto|inhoud|innehÃ¥ll|indhold/i.test(nameOf(el)), href: el.getAttribute('href') || '' };
   // nothing to see: no box, see-through, clipped to a pixel
   const area = r.width * r.height;
   let opa = 1; for (let e = el; e && e !== document.documentElement; e = e.parentElement) opa *= parseFloat(getComputedStyle(e).opacity) || 0;
@@ -4314,7 +4314,7 @@ function focusProbe(late) {
 function toggleProbe(step) {
   /* LIB */
   const cands = [...document.querySelectorAll('header button, .nav button, [aria-controls][aria-expanded], .nav__toggle')].filter((b) => shown(b) && !drawn(b) && b.getBoundingClientRect().width > 8);
-  const t = cands.find((b) => b.matches('.nav__toggle, [class*=toggle], [class*=burger], [class*=menu-btn], [class*=hamburger]') || /\b(menu|menü|navigation|nav)\b/i.test(nameOf(b)));
+  const t = cands.find((b) => b.matches('.nav__toggle, [class*=toggle], [class*=burger], [class*=menu-btn], [class*=hamburger]') || /\b(menu|menÃ¼|navigation|nav)\b/i.test(nameOf(b)));
   if (!t) return null;
   if (step === 'click') { t.click(); return { clicked: true }; }
   return { sel: sel(t), text: nameOf(t), has: t.hasAttribute('aria-expanded'), value: t.getAttribute('aria-expanded'), doc: doc(t), view: view(t) };
@@ -4329,7 +4329,7 @@ function screenProbe() {
     const r = el.getBoundingClientRect(); if (r.width < 24 || r.height < 16 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
     let opa = 1; for (let e = el; e && e !== document.documentElement; e = e.parentElement) opa *= parseFloat(getComputedStyle(e).opacity) || 0;
     if (opa < 0.2 || el.matches('.skip-link')) continue;
-    const label = nameOf(el).toLowerCase().replace(/[→↗›»>←‹«<]/g, '').replace(/\s+/g, ' ').trim();
+    const label = nameOf(el).toLowerCase().replace(/[â†’â†—â€ºÂ»>â†â€¹Â«<]/g, '').replace(/\s+/g, ' ').trim();
     if (label.length < 3) continue;
     const where = el.closest('header, .nav') ? 'nav' : el.closest('.actionbar, [class*=actionbar], [class*=sticky]') || (() => { for (let x = el; x && x !== document.body; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === 'fixed' || p === 'sticky') return true; } return false; })() ? 'bar' : el.closest('.hero, main > section:first-of-type, main > :first-child') ? 'hero' : 'page';
     list.push({ label, sel: sel(el), where, view: view(el), btn: el.matches('.btn, button, [role=button]') });
@@ -4403,10 +4403,10 @@ async function run(ctx) {
     const missing = [['og:title', M.ogTitle], ['og:description', M.ogDesc], ['og:image', M.ogImage], ['twitter:card', M.card], ['an icon', M.icon], ['theme-color', M.theme]].filter(([, v]) => !v).map(([k]) => k);
     if (missing.length) F.push(put({ check: 'share-meta', sev: 'WARN', id: 0, sel: 'head', text: '', msg: `the head lacks ${missing.join(', ')}: a shared link shows no picture or title of its own` }));
     // map-link
-    const STREET_END = /(stra(ss|ß)e|str\.?|gasse|weg|allee|platz|ufer|damm|ring|chaussee|steig|markt|gatan|gata|gate|vägen|vej|vegur|stræti|straat|gracht|kade|laan|plein|katu|tie|utca|ulica|street|road|lane|avenue|boulevard|terrace|quay|wharf|row|square|close|drive|crescent)$/i;
+    const STREET_END = /(stra(ss|ÃŸ)e|str\.?|gasse|weg|allee|platz|ufer|damm|ring|chaussee|steig|markt|gatan|gata|gate|vÃ¤gen|vej|vegur|strÃ¦ti|straat|gracht|kade|laan|plein|katu|tie|utca|ulica|street|road|lane|avenue|boulevard|terrace|quay|wharf|row|square|close|drive|crescent)$/i;
     const STREET_WORD = /^(st|rd|ave|blvd|way|place|pl|walk|hill|rue|via|viale|piazza|calle|carrer|rua|avenida|plaza|camino|corso|largo|travessa|chemin|quai|place)\.?$/i;
-    const COUNTRY = /^(germany|deutschland|uk|england|scotland|wales|france|spain|españa|italy|italia|portugal|netherlands|nederland|sweden|sverige|norway|norge|denmark|danmark|iceland|ísland|austria|österreich|switzerland|schweiz|suisse|ireland|usa|us|belgium|belgië|finland|suomi|poland|polska|czechia|hungary|greece)$/i;
-    const DIRECTIONS = /\b(directions?|route|get here|how to get|find us|anfahrt|wegbeschreibung|route planen|so finden sie uns|vägbeskrivning|vejvisning|itinéraire|cómo llegar|indicazioni|routebeschrijving)\b/i;
+    const COUNTRY = /^(germany|deutschland|uk|england|scotland|wales|france|spain|espaÃ±a|italy|italia|portugal|netherlands|nederland|sweden|sverige|norway|norge|denmark|danmark|iceland|Ã­sland|austria|Ã¶sterreich|switzerland|schweiz|suisse|ireland|usa|us|belgium|belgiÃ«|finland|suomi|poland|polska|czechia|hungary|greece)$/i;
+    const DIRECTIONS = /\b(directions?|route|get here|how to get|find us|anfahrt|wegbeschreibung|route planen|so finden sie uns|vÃ¤gbeskrivning|vejvisning|itinÃ©raire|cÃ³mo llegar|indicazioni|routebeschrijving)\b/i;
     const context = P.maps.length ? readPageNotes() : {};
     const places = [PLACE,context.plan?.brief,context.notes?.split(/^\s*(?:#{1,6}\s*)?Asks:/im)[0]].filter(Boolean).join('\n');
     const address = suppliedStreet(places);
@@ -4417,7 +4417,7 @@ async function run(ctx) {
       const area = !address && !DIRECTIONS.test(m.label) && areaInSource(m.q,places) &&
         (/\b(?:area|district|neighbou?rhood|on the map)\b/i.test(m.label) || norm(m.label) === norm(m.q));
       if (street && (!address || holds(m.q,norm(address))) || area) continue;
-      const why = address ? 'misses the supplied street “'+address+'”' : !toks.length ? 'searches for nothing' : toks.length === 1 ? `searches the whole of "${m.q}"` : DIRECTIONS.test(m.label) ? `promises directions but its search ("${m.q}") holds no street` : '';
+      const why = address ? 'misses the supplied street â€œ'+address+'â€' : !toks.length ? 'searches for nothing' : toks.length === 1 ? `searches the whole of "${m.q}"` : DIRECTIONS.test(m.label) ? `promises directions but its search ("${m.q}") holds no street` : '';
       if (!why) continue;
       // one finding per search: the other links with the same search are counted in it, not told again
       if (toldMap.has(m.q)) continue; toldMap.add(m.q);
@@ -4513,24 +4513,24 @@ const storyMod = (() => {
 const id = 'story';
 const phase = 'width';
 const checks = [
-  { id: 'spine-drift', sev: 'WARN', what: 'the page’s h2s in another order than the notes’ Spine, or a planned heading with no section' },
+  { id: 'spine-drift', sev: 'WARN', what: 'the pageâ€™s h2s in another order than the notesâ€™ Spine, or a planned heading with no section' },
   { id: 'label-run', sev: 'WARN', what: 'three neighbouring h2s that are bare labels (three words or fewer, no verb, no figure)' },
   { id: 'thread-lost', sev: 'WARN', what: 'the named thread has fewer than three distinct states or repeats unchanged' },
   { id: 'close-unanswered', sev: 'WARN', what: 'the close loses the opening audience or action' },
   { id: 'stripe-grounds', sev: 'WARN', what: 'a chapters or two-part-promise page whose ground changes inside a chapter or at every section' },
   { id: 'chapter-nav', sev: 'FAIL', what: 'a chapter-nav or contents-row link that misses its id (FAIL); a bar of under four or over six chapters, a label no chapter head carries (WARN)' },
-  { id: 'held-readout', sev: 'WARN', what: 'the held stage of the plan’s move shows no readout (data-readout, or the day’s clock data-ar-clock) on its beats' },
+  { id: 'held-readout', sev: 'WARN', what: 'the held stage of the planâ€™s move shows no readout (data-readout, or the dayâ€™s clock data-ar-clock) on its beats' },
   { id: 'axis-hours', sev: 'WARN', what: 'hour words (hour one, a held day, in the evening) on the held stage of a move whose axis is no time of day' },
 ];
 const fixes = {
-  'spine-drift': 'build the sections in the spine’s order, or change the spine and say why (references/story.md)',
+  'spine-drift': 'build the sections in the spineâ€™s order, or change the spine and say why (references/story.md)',
   'label-run': 'give each heading what happens there: a verb, a time, a number, the thing it changes',
   'thread-lost': 'carry one named record from the hero into two later sections, each time in the state that section is about',
-  'close-unanswered': 'let the close bring back the hero’s line, field or object with the one fact the page earned',
+  'close-unanswered': 'let the close bring back the heroâ€™s line, field or object with the one fact the page earned',
   'stripe-grounds': 'one ground for each chapter run or half, changing only where one begins',
-  'chapter-nav': 'point every link at its chapter’s id; four to six chapters; the link and the chapter head say the same name',
-  'held-readout': 'put the move’s readout in the stage (the hour, the level, the figure: the plan’s move line), marked data-readout, changing at every beat',
-  'axis-hours': 'name each beat in the axis’s own units, as the move line’s readout and beats do; hours only on a clock',
+  'chapter-nav': 'point every link at its chapterâ€™s id; four to six chapters; the link and the chapter head say the same name',
+  'held-readout': 'put the moveâ€™s readout in the stage (the hour, the level, the figure: the planâ€™s move line), marked data-readout, changing at every beat',
+  'axis-hours': 'name each beat in the axisâ€™s own units, as the move lineâ€™s readout and beats do; hours only on a clock',
 };
 const summary = [
   '  story      spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds, held-readout, axis-hours (WARN), chapter-nav (FAIL: a link',
@@ -4609,7 +4609,7 @@ const modOff = (M) => MOD_FLAGS.get(M.id).skip || (quick && M.quick === false);
 // the copy checks' terms (from a study of fifteen sites): what is sold, for whom, where, the product names, the main action
 const CATEGORY = opt('category', ''), AUDIENCE = opt('audience', ''), PLACE = opt('place', ''), PRODUCTS = opt('products', ''), PRIMARY = opt('primary', '');
 const KNOWN = has('known-brand');
-// the page's type (SKILL.md step 1): software, product, place or service; without --type, read from --category or the title
+// the page's type (references/kit.md step 1): software, product, place or service; without --type, read from --category or the title
 // (--page is its documented name, CK-03; --type is kept)
 const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE_FLAG || TYPE_ONLY;
 const target = argv[0];
@@ -5251,7 +5251,7 @@ function lib(itemContext) {
     if (r.height < 26 || r.height > 90 || r.width < 36 || (r.width > 460 && !(real && el.matches && el.matches(INTER) && r.width <= vwNow() + 1))) return null;
     const txt = String(el.innerText || el.value || '').trim().replace(/\s+/g, ' ');
     if (!txt || txt.length > 42 || txt.split(' ').length > 7) return null;
-    // an announcement pill over the headline ("Stackline 3.0 is here · Read the post", x.ai's launch pill) is a line of
+    // an announcement pill over the headline ("Stackline 3.0 is here Â· Read the post", x.ai's launch pill) is a line of
     // news, not one of the page's buttons
     if (txt.split(' ').length >= 4 && el.matches && el.matches('.pill, [class*="announce"], [class*="badge"], [class*="eyebrow"], [class*="news"]')) return null;
     const c = CS(el);
@@ -5275,8 +5275,8 @@ function lib(itemContext) {
       const rad = lc.borderTopLeftRadius || '0';
       radius = Math.max(radius, /%/.test(rad) && parseFloat(rad) > 0 ? 999 : parseFloat(rad) || 0);
       const tt = tiltOf(lc);
-      if (!slant && Math.abs(tt.skew) > 0.5) slant = `skewed ${Math.round(tt.skew)}°`;
-      else if (!slant && (Math.abs(tt.ang) > 0.5 || tt.d3)) slant = `rotated ${Math.round(tt.ang)}°`;
+      if (!slant && Math.abs(tt.skew) > 0.5) slant = `skewed ${Math.round(tt.skew)}Â°`;
+      else if (!slant && (Math.abs(tt.ang) > 0.5 || tt.d3)) slant = `rotated ${Math.round(tt.ang)}Â°`;
       if (!slant && lc.clipPath && lc.clipPath !== 'none') slant = 'cut by clip-path';
     }
     // a label beside a filled disc (an arrow in a circle) is a button too: the disc is its look and its height
@@ -5527,7 +5527,7 @@ function lib(itemContext) {
         { const sib = e.nextElementSibling || e.previousElementSibling, fr = e.getBoundingClientRect();
           const st = sib ? String(sib.textContent || '').replace(/\s+/g, ' ').trim() : '', sr = sib ? sib.getBoundingClientRect() : null;
           // (on the figure's own line: the sibling's middle within the figure's height, and close beside it)
-          if (st && st.length <= 30 && /[A-Za-zÀ-ɏ€$£%]/.test(st) && sr && sr.width > 0 && Math.abs((sr.top + sr.bottom) / 2 - (fr.top + fr.bottom) / 2) <= fr.height / 2 && sr.left - fr.right <= 48 && sr.left >= fr.left) return false; }
+          if (st && st.length <= 30 && /[A-Za-zÃ€-Éâ‚¬$Â£%]/.test(st) && sr && sr.width > 0 && Math.abs((sr.top + sr.bottom) / 2 - (fr.top + fr.bottom) / 2) <= fr.height / 2 && sr.left - fr.right <= 48 && sr.left >= fr.left) return false; }
         const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return false;
         const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false;
         return parseFloat(c.fontSize) >= thr;
@@ -5573,8 +5573,8 @@ function lib(itemContext) {
         if (onScreen) turned.push([el, r]);
         if (!first(seen.tilt, el, r)) continue;
         const ang = Math.abs(t.ang);
-        if (!exp) add(out, 'tilt', 'FAIL', el, `rotated ${t.ang.toFixed(1)}°: a sticker turns only on a lively or loud page (<html data-temper>, references/expressive.md); a quiet page keeps everything straight`, [r]);
-        else if (t.d3 || Math.abs(t.skew) > 0.5 || ang > 8.5) add(out, 'tilt', 'FAIL', el, `${t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}°` : `rotated ${t.ang.toFixed(1)}°`}: a sticker turns in the plane, 8° at most`, [r]);
+        if (!exp) add(out, 'tilt', 'FAIL', el, `rotated ${t.ang.toFixed(1)}Â°: a sticker turns only on a lively or loud page (<html data-temper>, references/expressive.md); a quiet page keeps everything straight`, [r]);
+        else if (t.d3 || Math.abs(t.skew) > 0.5 || ang > 8.5) add(out, 'tilt', 'FAIL', el, `${t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}Â°` : `rotated ${t.ang.toFixed(1)}Â°`}: a sticker turns in the plane, 8Â° at most`, [r]);
         else if (el.querySelector(READ) || String(el.textContent || '').trim().split(/\s+/).length > 6) add(out, 'tilt', 'FAIL', el, `a turned sticker holds reading text or a control: a sticker is 2 to 4 words of art, its words repeated as real text nearby`, [r]);
         else { const hit = controls.find((q) => Math.min(q.right, r.right) - Math.max(q.left, r.left) > 4 && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4); if (hit) add(out, 'tilt', 'FAIL', el, `a turned sticker lies over a control's hit area: move it off the button or link`, [r, Object.assign({}, hit, { ref: true })]); }
         continue;
@@ -5588,7 +5588,7 @@ function lib(itemContext) {
       const quarter = !t.d3 && Math.abs(t.skew) <= 0.5 && Math.abs(Math.abs(t.ang) % 90) < 0.5;
       if (onScreen && !quarter) turned.push([el, r]);
       if (!first(seen.tilt, el, r)) continue;
-      const how = t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}°` : `rotated ${t.ang.toFixed(1)}°`;
+      const how = t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}Â°` : `rotated ${t.ang.toFixed(1)}Â°`;
       const reading = el.matches(READ) || !!el.querySelector(READ);
       add(out, 'tilt', quarter ? 'WARN' : 'FAIL', el, how + (reading && !quarter ? ': a paragraph or a control never turns, on any page' : exp && !quarter ? ': on a lively or loud page only a [data-sticker] turns' : ''), [r]);
     }
@@ -6233,7 +6233,7 @@ function lib(itemContext) {
   const kitSceneSec = (sec) => !!(sec && (sec.matches(KIT_SCENE) || sec.querySelector(KIT_SCENE)));
   // a film's play control (heroes.json film: a disc and its label, "Play the film"): the film's own control, only the
   // kit's marked control (.ly-play, [data-play]) in a film hero (the first section, .hero--film or holding a video or
-  // a data-film control); a "Watch …" or "Play …" link elsewhere is an action like any other
+  // a data-film control); a "Watch â€¦" or "Play â€¦" link elsewhere is an action like any other
   const playCtl = (el) => {
     if (!el || !el.matches('.ly-play, [data-play]') || secIndex(el) !== 0) return false;
     const h = sectionsList()[0];
@@ -6248,8 +6248,8 @@ function lib(itemContext) {
   };
   const HEADS = 'h1, h2, h3, h4, h5, h6';
   // what a section is for, by its id, class, label and heading: a price, a quote or an order is not a feature
-  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b|\d[\d,.]*\s?(€|\$|£)|(€|\$|£)\s?\d/i;
-  const PRICE = /(€|\$|£)\s?\d|\d[\d.,]*\s?(€|\$|£|EUR|USD|GBP)(?![\p{L}])/u;
+  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b|\d[\d,.]*\s?(â‚¬|\$|Â£)|(â‚¬|\$|Â£)\s?\d/i;
+  const PRICE = /(â‚¬|\$|Â£)\s?\d|\d[\d.,]*\s?(â‚¬|\$|Â£|EUR|USD|GBP)(?![\p{L}])/u;
   const full = (e) => String((e && (e.innerText || e.textContent)) || '').trim().replace(/\s+/g, ' ');
   const secName = (s) => { const h = s && s.querySelector('h1, h2, h3'); return s ? [s.id, typeof s.className === 'string' ? s.className : '', s.getAttribute('aria-label') || '', h ? h.textContent : ''].join(' ') : ''; };
   const sectionOf = (el) => sectionsList().find((s) => s.contains(el)) || null;
@@ -6633,8 +6633,8 @@ function lib(itemContext) {
       if (words.length < 2) continue;
       const [last, prev] = words;
       if (last.r.top < prev.r.bottom - 2) continue; // on the line before it too
-      const bare = last.w.replace(/[.,;:!?)"'’»”]+$/, '');
-      if (!(/^\p{L}{1,3}$/u.test(bare) || /^[\d.,:%°€$£/–-]+$/.test(bare) || /^(€|\$|£|kg|km|cm|mm|min|h|g|m)$/i.test(bare))) continue;
+      const bare = last.w.replace(/[.,;:!?)"'â€™Â»â€]+$/, '');
+      if (!(/^\p{L}{1,3}$/u.test(bare) || /^[\d.,:%Â°â‚¬$Â£/â€“-]+$/.test(bare) || /^(â‚¬|\$|Â£|kg|km|cm|mm|min|h|g|m)$/i.test(bare))) continue;
       add(out, 'orphan', 'WARN', el, `its last line holds only "${last.w}"`, [last.r]);
     }
   }
@@ -7328,7 +7328,7 @@ function lib(itemContext) {
     if (Math.abs(dy) >= 3) w.push(dy > 0 ? `rises ${dy}px` : `drops ${-dy}px`);
     if (Math.abs(dx) >= 3) w.push(`slides ${Math.abs(dx)}px sideways`);
     const ang = (x) => Math.atan2(x.t[1], x.t[0]) * 180 / Math.PI + (nums(x.ind.split('|')[1]).slice(-1)[0] || 0);
-    const da = ang(p) - ang(v); if (Math.abs(da) >= 0.5) w.push(`turns ${Math.abs(da).toFixed(1)}°`);
+    const da = ang(p) - ang(v); if (Math.abs(da) >= 0.5) w.push(`turns ${Math.abs(da).toFixed(1)}Â°`);
     const scl = (x) => Math.hypot(x.t[0], x.t[1]) * (nums(x.ind.split('|')[2])[0] ?? 1);
     if (Math.abs(scl(p) - scl(v)) >= 0.02) w.push(`${scl(p) < scl(v) ? 'grows' : 'shrinks'} from ${scl(p).toFixed(2)}`);
     if (strDiff(p.cp, v.cp) >= 0.05) w.push('is unmasked');
@@ -7511,7 +7511,7 @@ function lib(itemContext) {
     const lastMain = S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
     // a utility page (a privacy policy, terms, an imprint, the credits page), by its file name or its h1, is text by its
     // nature: none of its sections is held to the picture count (no-visual, text-only); its holes are still read
-    const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(é|e)gales|credits|cookies?( policy)?)$/i;
+    const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(Ã¤|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(Ã©|e)gales|credits|cookies?( policy)?)$/i;
     const utility = UTILITY.test(decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim())
       || UTILITY.test(((document.querySelector('main h1') || document.querySelector('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim());
     let giantSeen = false;
@@ -7527,7 +7527,7 @@ function lib(itemContext) {
       const own = CS(s); if (own.backgroundImage && own.backgroundImage !== 'none') { judge = false; quiet = false; } // on a picture or an effect ground
       // A statement hero is type on its own ground. A page may also use one thin section for its main claim;
       // a text moment normally rides a heading already in the content or close.
-      // The short page's one section holds the offer and the visit as ruled text, with no picture on purpose (sections.md §4,
+      // The short page's one section holds the offer and the visit as ruled text, with no picture on purpose (sections.md Â§4,
       // the short page): on a page marked data-page-mode="short" only the hero is judged for a visual.
       // The word and editorial heroes are type-led the same way (heroes.json: dealt to briefs without a strong photograph).
       // (the hero classes count on the first section only: on a later section they excuse nothing)
@@ -7916,7 +7916,7 @@ function lib(itemContext) {
     // one action in two looks: the same words a button in one place and a text link in another
     const twoLooks = [];
     {
-      const nk = (t) => String(t).toLowerCase().replace(/[→←↗›»>→]+/g, ' ').replace(/[^\p{L}\p{N} ]+/gu, '').replace(/\s+/g, ' ').trim();
+      const nk = (t) => String(t).toLowerCase().replace(/[â†’â†â†—â€ºÂ»>â†’]+/g, ' ').replace(/[^\p{L}\p{N} ]+/gu, '').replace(/\s+/g, ' ').trim();
       const boxed = new Map();
       for (const b of document.querySelectorAll(INTER)) {
         if (inDrawn(b) || inFixed(b) || inChrome(b) || !visible(b) || b.matches('[role="tab"], [aria-selected], [aria-pressed]') || b.closest('[role="tablist"], footer')) continue;
@@ -7951,7 +7951,7 @@ function lib(itemContext) {
     }
     const offerFindings = [];
     const flagOffer = (check, el, msg, sev = 'WARN') => offerFindings.push({ check, sev, id: idOf(el), sel: sel(el), text: full(el).slice(0,80), doc: doc(el), msg });
-    const builder = /\b(?:preview|stand[- ]in|placeholder|live (?:sign[- ]?up |booking |payment )?service|does(?: not|n['’]t) send|demo data)\b|\b(?:this|the) (?:site|page|website|form) (?:was|is|has been) (?:built|generated|scaffolded|mocked up)\b|\b(?:we|i) (?:built|generated|scaffolded) (?:this|the) (?:site|page|website)\b|^\s*(?:site |website )?(?:built|generated|scaffolded) (?:with|using|by|in)\b/i;
+    const builder = /\b(?:preview|stand[- ]in|placeholder|live (?:sign[- ]?up |booking |payment )?service|does(?: not|n['â€™]t) send|demo data)\b|\b(?:this|the) (?:site|page|website|form) (?:was|is|has been) (?:built|generated|scaffolded|mocked up)\b|\b(?:we|i) (?:built|generated|scaffolded) (?:this|the) (?:site|page|website)\b|^\s*(?:site |website )?(?:built|generated|scaffolded) (?:with|using|by|in)\b/i;
     const PRODUCT_PREVIEW = /\b(?:live|instant|link|print|image|code) previews?\b|\bpreviews? (?:pane|panel|window|tab|frame|area)\b|\b(?:the|its|a) preview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b|\bpreview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b/gi;
     const reported = new Set();
     for (const el of document.body.querySelectorAll('*')) {
@@ -7969,7 +7969,7 @@ function lib(itemContext) {
         /^(?:demo data|(?:[a-z0-9-]+ ){0,2}preview|preview of [\w -]{1,24})[.:]?$/i.test(copy);
       if (exampleLabel) continue;
       reported.add(block);
-      flagOffer('builder-words',block,'Move the build note to the handoff. Keep the visitor’s action and its outcome on the page.','FAIL');
+      flagOffer('builder-words',block,'Move the build note to the handoff. Keep the visitorâ€™s action and its outcome on the page.','FAIL');
     }
     const thin = [];
     for (const h of document.querySelectorAll('footer :is(h2,h3,h4,h5,h6,[role="heading"],.footer__heading)')) {
@@ -7993,7 +7993,7 @@ function lib(itemContext) {
       const a = heading.getBoundingClientRect(), b = next.getBoundingClientRect();
       if (b.top < a.bottom-2 || b.top-a.bottom > 48 || Math.min(a.right,b.right)-Math.max(a.left,b.left) < 10) continue;
       if (parseFloat(CS(next).fontSize) >= Math.max(24,.85*parseFloat(CS(heading).fontSize)))
-        flagOffer('heading-pair',next,'“'+full(heading)+'” and “'+full(next).slice(0,64)+'” read as consecutive headings. Put the supporting fact in the lead.');
+        flagOffer('heading-pair',next,'â€œ'+full(heading)+'â€ and â€œ'+full(next).slice(0,64)+'â€ read as consecutive headings. Put the supporting fact in the lead.');
     }
     const kind = document.documentElement.dataset.type || document.querySelector('meta[name="page-type"]')?.content;
     if (vw === 390 && hero && (['product','place','tech','hardware'].includes(kind) || document.querySelector('meta[name="site-kind"][content="tech"],meta[name="page-kind"][content="hardware"]'))) {
@@ -8015,9 +8015,9 @@ function lib(itemContext) {
       });
       if (!visibleSubject) flagOffer('subject-first',hero,'The first phone screen needs a visible view of the item, place or working result. Inspect the crop at actual size.');
     }
-    const price = /[$€£]\s*\d|\d[\d., ]*\s*(?:kr(?:onor)?|SEK|EUR|USD|GBP|dollars?|pounds?|euros?)\b/i;
+    const price = /[$â‚¬Â£]\s*\d|\d[\d., ]*\s*(?:kr(?:onor)?|SEK|EUR|USD|GBP|dollars?|pounds?|euros?)\b/i;
     const condition = /\b(?:eligible|eligibility|minimum|maximum|up to|at least|limit(?:ed)? to|groups? of \d|ages? \d|members? only|only for|requires? membership|minimum age)\b/i;
-    const delivery = /\b(?:ships?|dispatch(?:es|ed)?|deliver(?:ed|y)|arrives?)\s*(?:[:–—]|\b(?:in|on|by|from|within|date|today|tomorrow|next|mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d)/i;
+    const delivery = /\b(?:ships?|dispatch(?:es|ed)?|deliver(?:ed|y)|arrives?)\s*(?:[:â€“â€”]|\b(?:in|on|by|from|within|date|today|tomorrow|next|mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d)/i;
     const submission = /\b(?:opens? (?:your |an? )?(?:email|mail)|email draft|request (?:is |will be )?sent|after (?:you )?submit|after submission|reply within)\b/i;
     for (const el of document.querySelectorAll('main :is(p,small,span,li,dd,dt,label,output,.terms),footer :is(.terms,small,p)')) {
       const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
@@ -8193,11 +8193,11 @@ function lib(itemContext) {
   // caption touching its picture, rows closer to each other than a picture to its own caption (text in grey: inkCands)
   // a bracket holding a stand-in noun ("[Editor name]", "[Company]"); a bracket set round real words is a design device
   const PH_WORD = /\b(name|names|company|client|customer|brand|date|price|city|town|address|e-?mail|phone|logo|photo|image|picture|title|link|url|number|amount|quote|author|role|product|location|headline|copy|tagline|insert|placeholder|tbd|tbc|here)\b/i;
-  const PH_TEXT = /\blorem ipsum\b|\bto be (replaced|confirmed|added|written|announced)\b|\b(your|client'?s?) (name|company|logo|photo|text|quote) here\b|\bplaceholder\b|\bBeispiel\p{L}*|\bMuster(stra(ss|ß)e|name|stadt)\b/iu;
+  const PH_TEXT = /\blorem ipsum\b|\bto be (replaced|confirmed|added|written|announced)\b|\b(your|client'?s?) (name|company|logo|photo|text|quote) here\b|\bplaceholder\b|\bBeispiel\p{L}*|\bMuster(stra(ss|ÃŸ)e|name|stadt)\b/iu;
   const PH_CAPS = /\bTODO\b|\bTBD\b|\bX{2,}\b|\{\{[^}\n]{1,40}\}\}/;
-  // (fix-39 item 5, r19 Osteria's menu: "€ –" for every price) a currency sign with a dash and no figure, or alone in
+  // (fix-39 item 5, r19 Osteria's menu: "â‚¬ â€“" for every price) a currency sign with a dash and no figure, or alone in
   // its cell; lorem; a {name} in single braces; a number of zeros (000-000)
-  const PH_MONEY = /(?:[€$£¥₹]|\b(?:CHF|EUR|USD|GBP|SEK|NOK|DKK|Fr\.))\s*[–—-]+(?!\s*\d)|^\s*(?:[€$£¥₹]|CHF|EUR|USD|GBP)\s*$/u;
+  const PH_MONEY = /(?:[â‚¬$Â£Â¥â‚¹]|\b(?:CHF|EUR|USD|GBP|SEK|NOK|DKK|Fr\.))\s*[â€“â€”-]+(?!\s*\d)|^\s*(?:[â‚¬$Â£Â¥â‚¹]|CHF|EUR|USD|GBP)\s*$/u;
   const PH_MORE = /\blorem\b|\{[a-z][a-z_ ]{1,30}\}|(?<![\d-])0{3}[-.\s]0{3,4}(?![\d-])/i;
   // a console's prompt is no price (clean-8b item 4; r24 Tracewell: the "$" before its install command, a flex item of
   // its own, FAILed as a currency sign alone): a line set in the mono face, inside a console, terminal or shell part, or
@@ -8224,7 +8224,7 @@ function lib(itemContext) {
     String.raw`\bto follow\s*[.)]?\s*$`,
     String.raw`\bnot (a |an )?(real|actual) (photo|photograph|picture|product|customer|quote|address)`,
     // where the picture comes from instead of what it shows ("A similar bar in Lisbon, not ours")
-    String.raw`\bnot ours\b|\bnot (our|the client'?s?) (own |actual |real )?(bar|room|caf[eé]|shop|kitchen|space|house|bike|photo|photograph|picture|image)s?\b`,
+    String.raw`\bnot ours\b|\bnot (our|the client'?s?) (own |actual |real )?(bar|room|caf[eÃ©]|shop|kitchen|space|house|bike|photo|photograph|picture|image)s?\b`,
     String.raw`\bstock (photo(graph)?|image|picture|shot|footage)s?\b|\b(example|sample|placeholder|representative|generic) (photo(graph)?|image|picture|shot)s?\b`,
     String.raw`\b(photo(graph)?|image|picture)s? (is|are) (representative|illustrative|for illustration|an example|examples|not (of )?ours)\b|\b(photo(graph)?|image|picture)s? for illustration\b`,
   ].join('|'), 'im');
@@ -8267,7 +8267,7 @@ function lib(itemContext) {
     for (const b of blocks) {
       const t = full(b); if (!t) continue;
       const it = () => ({ id: idOf(b), sel: sel(b), text: t.slice(0, 80), doc: doc(b), drawn: inDrawn(b) });
-      // (a price the client must supply, marked <span data-price="to-fill">€ –</span> as copy.md asks, is price-to-fill's:
+      // (a price the client must supply, marked <span data-price="to-fill">â‚¬ â€“</span> as copy.md asks, is price-to-fill's:
       // its words are read without it; the orchestrator's change to fix-39 item 5)
       const tp = b.closest('[data-price="to-fill"]') ? '' : b.querySelector('[data-price="to-fill"]') ? (() => { const c = b.cloneNode(true); c.querySelectorAll('[data-price="to-fill"]').forEach((x) => x.remove()); return String(c.textContent || '').replace(/\s+/g, ' ').trim(); })() : t;
       const ph = tp && placeholderIn(tp, codeLike(b)); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
@@ -8394,7 +8394,7 @@ function lib(itemContext) {
       if (t.closest(FRAG) || !visible(t) || out.tiers.some((x) => els.get(x.id) && (els.get(x.id).contains(t) || t.contains(els.get(x.id))))) continue;
       if (t.parentElement && t.parentElement.closest('table, [class*="cmp"], [class*="compar"]')) continue;
       const prices = (full(t).match(new RegExp(PRICE.source, 'gu')) || []).length;
-      const ticks = t.querySelectorAll('svg, [class*="check"], [class*="tick"]').length + (full(t).match(/[✓✔✗✕×—]/g) || []).length;
+      const ticks = t.querySelectorAll('svg, [class*="check"], [class*="tick"]').length + (full(t).match(/[âœ“âœ”âœ—âœ•Ã—â€”]/g) || []).length;
       if (prices >= 2 && ticks >= 3) out.tiers.push({ id: idOf(t), sel: sel(t), text: label(t), n: prices, table: true, sub: SUB.test(full(t)), night: false, feat: '', doc: doc(t), sec: secKey(t) });
     }
     // 6. the second column of a two-column section: where it starts, section by section
@@ -8546,7 +8546,7 @@ function lib(itemContext) {
       sizeSeen.add(el);
       if (inDrawn(el) || el.closest(FRAG)) continue;
       const fs = parseFloat(c.fontSize) || 16, txt = full(el);
-      if (/©|\(c\)\s*\d{4}|all rights reserved|privacy|imprint|impressum|cookie|terms of|photo(graph)?s? (by|from)|credits?/i.test(txt)) continue;
+      if (/Â©|\(c\)\s*\d{4}|all rights reserved|privacy|imprint|impressum|cookie|terms of|photo(graph)?s? (by|from)|credits?/i.test(txt)) continue;
       const blk = el.closest('p, li, dd, blockquote, td') || blockOf(el);
       const body = !el.closest(HEADS + ', figcaption, small, label, nav, header, dt, th, button, ' + INTER) && full(blk).split(' ').length >= 12 && txt.split(' ').length >= 4;
       if (body ? fs < 15.75 : fs < 11.75) out.small.push({ kind: body ? 'body' : 'label', fs: Math.round(fs * 10) / 10, id: idOf(el), sel: sel(el), text: label(el), rect: R(r) });
@@ -8877,9 +8877,9 @@ function lib(itemContext) {
   const EXPLAIN = /\b(this|the) (photo|photograph|picture|image|drawing|illustration|render(ing)?|visual|mock-?up|screen(shot)?|map|animation|video)\b[^.]{0,40}\b(shows?|is|was|depicts?|illustrates?)\b|\b(shown|pictured|seen) (here|above|below)\b|^\s*(above|below|left|right|top|bottom)\s*:/i;
   // a line under a picture that says where the picture comes from (a place that is not the client's, a stock or
   // example shot, a render, a generated image), not what the client offers: FAIL like an explaining caption
-  const PROVENANCE = /^\s*pictured\s*[:—–-]|\b(photographed|shot|taken|pictured) (in|at|by|on)\b|\bnot ours\b|\bsimilar\b|\bstock\b|\b(example|sample|placeholder|representative|generic) (photo(graph)?|image|picture|shot)\b|\bfor illustration\b|\b(AI[- ]generated|generated|rendered|render of|made in code|drawn in code)\b|\bours (opens?|will|is coming)\b/i;
+  const PROVENANCE = /^\s*pictured\s*[:â€”â€“-]|\b(photographed|shot|taken|pictured) (in|at|by|on)\b|\bnot ours\b|\bsimilar\b|\bstock\b|\b(example|sample|placeholder|representative|generic) (photo(graph)?|image|picture|shot)\b|\bfor illustration\b|\b(AI[- ]generated|generated|rendered|render of|made in code|drawn in code)\b|\bours (opens?|will|is coming)\b/i;
   // (a normal space only: a no-break space keeps the two together)
-  const UNIT = /(\d[\d.,]*)( +)(kWh|Wh|kW|W|V|mAh|kg|g|km\/h|km|m|cm|mm|metres|meters|metre|meter|kilometres|kilometers|litres|liters|kilos|mph|min|h|hrs?|°C|°F|%|€|£|EUR|USD|GB|MB|TB|ml|cl|l|L|kcal)(?![\p{L}\d])/gu;
+  const UNIT = /(\d[\d.,]*)( +)(kWh|Wh|kW|W|V|mAh|kg|g|km\/h|km|m|cm|mm|metres|meters|metre|meter|kilometres|kilometers|litres|liters|kilos|mph|min|h|hrs?|Â°C|Â°F|%|â‚¬|Â£|EUR|USD|GB|MB|TB|ml|cl|l|L|kcal)(?![\p{L}\d])/gu;
   // a stand-in contact printed on the page: an address on a reserved domain (.example, example.com, .invalid, .test),
   // a phone number of zeros or one repeated digit, a 555-01xx number, or 1234567
   function fakeContact(t) {
@@ -9508,9 +9508,9 @@ function lib(itemContext) {
       const dayIx = (w) => { w = w.toLowerCase().replace(/\.$/, '').replace(/s$/, ''); return DAYS.findIndex((d) => d === w || (w.length >= 3 && d.startsWith(w))); };
       const DW = '(mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)s?\\.?';
       const T = '(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm|h)?';
-      const reRange = new RegExp(`(?:^|[^\\d€$£.,:])${T}\\s*(?:to|until|till|–|—|-|bis)\\s*${T}(?![\\d%])`, 'i');
+      const reRange = new RegExp(`(?:^|[^\\dâ‚¬$Â£.,:])${T}\\s*(?:to|until|till|â€“|â€”|-|bis)\\s*${T}(?![\\d%])`, 'i');
       const reFrom = new RegExp(`\\b(?:from|opens? at)\\s+${T}(?![\\d%.,])`, 'i');
-      const reDays = new RegExp(`\\b${DW}(?:\\s*(?:to|–|—|-|through|until)\\s*${DW})?(?![a-z])`, 'ig');
+      const reDays = new RegExp(`\\b${DW}(?:\\s*(?:to|â€“|â€”|-|through|until)\\s*${DW})?(?![a-z])`, 'ig');
       const hr = (h, m, ap) => { let x = +h + (m ? +m / 60 : 0); if (/pm/i.test(ap || '') && x < 12) x += 12; return Math.round(x * 4) / 4; };
       const daysOf = (t) => {
         const set = new Set();
@@ -10030,7 +10030,7 @@ const FIX = {
   cta: 'add the action: a button in the hero, one on every priced item, one in the closing section',
   links: 'point every link at a real section, page or file',
   forms: 'give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page',
-  'photo-set': 'grade the photographs into the plan’s one light with photos.mjs grade --out <site folder> (fetch runs it), then recheck light, colour and warmth',
+  'photo-set': 'grade the photographs into the planâ€™s one light with photos.mjs grade --out <site folder> (fetch runs it), then recheck light, colour and warmth',
   'photo-upscale': 'use a source at least as wide as the picture is shown (twice that for sharp screens)',
   'photo-crop': 'check the subject at this width; give the picture a phone crop in <picture> or a frame closer to its shape',
   'photo-sharp': 'offer a file at least twice as wide as the picture is shown on a phone (a larger srcset entry, or a phone crop in <picture> at twice its width)',
@@ -10196,7 +10196,7 @@ const FAMILIES = (() => {
   return o;
 })();
 // the page's type: --type, or read from --category and the title ("Larkmoor: a guesthouse in ..." is a place)
-const PLACE_W = /\b(guest ?houses?|hotels?|hostels?|inns?|lodges?|cabins?|b ?& ?b|bed and breakfast|caf[eé]s?|coffee (bar|shop|house)|roaster(y|ies)|bars?|pubs?|restaurants?|bistros?|brasserie|bakery|bakeries|patisserie|deli|winery|brewery|distillery|gallery|museum|spa|salon|barber(shop)?|gym|venue|campsite|camping|apartments?|holiday homes?|chalets?|boutique|florist|bookshop|market hall|shop in|store in)\b/i;
+const PLACE_W = /\b(guest ?houses?|hotels?|hostels?|inns?|lodges?|cabins?|b ?& ?b|bed and breakfast|caf[eÃ©]s?|coffee (bar|shop|house)|roaster(y|ies)|bars?|pubs?|restaurants?|bistros?|brasserie|bakery|bakeries|patisserie|deli|winery|brewery|distillery|gallery|museum|spa|salon|barber(shop)?|gym|venue|campsite|camping|apartments?|holiday homes?|chalets?|boutique|florist|bookshop|market hall|shop in|store in)\b/i;
 const SOFT_W = /\b(app|apps|software|saas|platform|api|sdk|tool|tools|plugin|extension|dashboard|analytics|ai|assistant|editor|checker|proofreader|analysis|cloud|database|crm|automation)\b/i;
 const PRODUCT_W = /\b(bikes?|bicycles?|e-?bikes?|scooters?|kettles?|lamps?|chairs?|sofas?|speakers?|headphones?|earbuds?|watch(es)?|shoes?|sneakers?|bags?|backpacks?|mattress(es)?|cameras?|phones?|cars?|strollers?|prams?|knives|cookware|furniture|rings?|glasses|helmets?|tents?|boards?|grinders?|machines?|printers?|keyboards?|drones?)\b/i;
 let TYPE = '', KIND = '', KIND_FROM = '', TECH = false, NOKIND_TOLD = false;
@@ -10212,7 +10212,7 @@ function pageKind(title, mk) {
 }
 function pageType(title) {
   if (TYPE_FLAG) return TYPE_FLAG.toLowerCase();
-  const t = CATEGORY || String(title || '').replace(/^\s*[^:|–—]{1,40}[:|–—]\s*/, '');
+  const t = CATEGORY || String(title || '').replace(/^\s*[^:|â€“â€”]{1,40}[:|â€“â€”]\s*/, '');
   return PLACE_W.test(t) ? 'place' : SOFT_W.test(t) ? 'software' : PRODUCT_W.test(t) ? 'product' : '';
 }
 function auditFindings(A, first, later) {
@@ -10265,16 +10265,16 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   const h1s = PG ? PG.heads.filter((h) => h.level === 1 && !h.foot).map((h) => h.fs) : [];
   const top = h1s.length ? Math.max(...h1s) : null;
   const overTitle = figs.filter(x => top && x.fs > top + 0.5);
-  const displayPrice = overTitle.length === 1 && /[€$£¥]|\b(EUR|USD|GBP)\b/i.test(overTitle[0].text) ? overTitle[0] : null;
+  const displayPrice = overTitle.length === 1 && /[â‚¬$Â£Â¥]|\b(EUR|USD|GBP)\b/i.test(overTitle[0].text) ? overTitle[0] : null;
   // the prices of one pricing section (two or three plans side by side, the kit's two editions at 88px) are that
   // section's one display figure, as a single display price is
-  const planPrices = overTitle.length >= 2 && overTitle.length <= 3 && overTitle.every((x) => /[€$£¥]|\b(EUR|USD|GBP|CHF)\b/i.test(x.text)) && new Set(overTitle.map((x) => x.sec)).size === 1;
+  const planPrices = overTitle.length >= 2 && overTitle.length <= 3 && overTitle.every((x) => /[â‚¬$Â£Â¥]|\b(EUR|USD|GBP|CHF)\b/i.test(x.text)) && new Set(overTitle.map((x) => x.sec)).size === 1;
   for (const f of overTitle.filter(x => x !== displayPrice && !planPrices).slice(0, 2)) push('heading-scale', 'FAIL', f, `the figure "${f.text}" is set at ${f.fs}px, larger than the h1 (${top}px)`, { fix: 'set figures below the h1: a stat reads as data, not as the headline' });
   // a figure over the section headings (the readers counted every one: "6 hours" at 64px over 48px h2s), told once
   { const h2s = PG ? PG.heads.filter((h) => h.level === 2 && !h.foot && !h.card && !h.moment).map((h) => h.fs).sort((a, b) => a - b) : [];
     const m2 = h2s.length ? h2s[Math.floor(h2s.length / 2)] : null;
     // (a price in its plan or product card is the card's own figure: the readers never counted one)
-    const over = m2 ? figs.filter((x) => !x.ownData && x.fs >= m2 * 1.08 && !(top && x.fs > top + 0.5) && !/[€$£¥]|\b(EUR|USD|GBP|CHF|ISK|kr)\b/.test(x.text)) : [];
+    const over = m2 ? figs.filter((x) => !x.ownData && x.fs >= m2 * 1.08 && !(top && x.fs > top + 0.5) && !/[â‚¬$Â£Â¥]|\b(EUR|USD|GBP|CHF|ISK|kr)\b/.test(x.text)) : [];
     if (over.length) push('heading-scale', 'FAIL', over[0], `the figure "${over[0].text}" is set at ${over[0].fs}px, larger than the section headings (h2 ${m2}px)${over.length > 1 ? `; ${over.length - 1} more like it` : ''}`, { more: over.slice(1, 4).map((x) => x.doc), fix: 'set figures at the h2 size or under: a stat reads as data, not as the heading' }); }
   if (figs.length >= 2) {
     const sizes = [...new Set(figs.map((f) => Math.round(f.fs)))].sort((a, b) => a - b);

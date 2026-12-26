@@ -155,7 +155,7 @@ const kindsFor = x => (x.retired ? [] : PAGES.filter(k => fitsKind(x, k) || FIT[
 // archive, a room-by-room shoot); product: a photograph or cut-out of the client's own product; ui: its
 // screens; film: footage or a frame sequence; figures: two or more proof figures the brief gives (counts,
 // times, prices; opening hours are not proof); route: a real route to draw. pictures:0, names:N and series:N
-// use the brief’s named list. An explicit pictures:N gives its actual photograph count.
+// use the briefâ€™s named list. An explicit pictures:N gives its actual photograph count.
 export const HAS_BY_KIND = { place: ['photo'], service: ['photo'], product: ['ground'], tech: ['ground'], software: ['ui'], gaming: ['setting'] };
 export const STAND_IN = 4;
 export function hasFor(page, given) {
@@ -245,7 +245,7 @@ function toneArg(a, page) {
 }
 // page kinds as other files say them -> the three kinds a moment is dealt on
 const PAGE_ALIAS = { tech: 'tech', technology: 'tech', ai: 'tech', gaming: 'gaming', game: 'gaming', games: 'gaming', software: 'software', saas: 'software', app: 'software', 'technical-product': 'software', 'tech-product': 'software',
-  place: 'place', cafe: 'place', 'café': 'place', bar: 'place', bakery: 'place', restaurant: 'place', guesthouse: 'place', hotel: 'place', shop: 'place', florist: 'place', gym: 'place',
+  place: 'place', cafe: 'place', 'cafÃ©': 'place', bar: 'place', bakery: 'place', restaurant: 'place', guesthouse: 'place', hotel: 'place', shop: 'place', florist: 'place', gym: 'place',
   product: 'product', brand: 'product', goods: 'product', service: 'service', studio: 'service', agency: 'service', firm: 'service', clinic: 'service', trade: 'service' };
 
 function parseArgs(argv) {
@@ -355,7 +355,7 @@ export function pageKind(v) {
   if (v == null || v === true) return null;
   const k = String(v).toLowerCase().trim();
   if (PAGE_ALIAS[k]) return { page: PAGE_ALIAS[k] };
-  return { none: `"${k}" is not a page kind: pass the kind from SKILL.md step 1, one of ${PAGES.join(', ')} (site-kind other is place, product or service)` };
+  return { none: `"${k}" is not a page kind: pass the kind from references/kit.md step 1, one of ${PAGES.join(', ')} (site-kind other is place, product or service)` };
 }
 export const isOther = page => OTHER.includes(page);
 const group = m => (m.kind === 'hover' || m.kind === 'liquid' ? 'pointer' : m.kind);
@@ -608,7 +608,7 @@ export function writeHistory(file, hist, indent = 1) {
 }
 function pageArg(a, cmd) {
   const pg = pageKind(a.page || a.type);
-  if (!pg) die(`${cmd}: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md step 1). Use --motion ask for an explicitly requested moment.`);
+  if (!pg) die(`${cmd}: pass --page <kind>, one of ${PAGES.join(', ')} (references/kit.md step 1). Use --motion ask for an explicitly requested moment.`);
   if (!pg.page) die(`${cmd}: ` + pg.none);
   return pg.page;
 }
@@ -629,7 +629,7 @@ function sceneFor(a, page, tone, hist, accepts) {
 }
 // the third of the page a scene or a moment stands in: the hero is the first, the close the last
 export const thirdOf = x => (x?.fits?.includes('hero') ? 'first' : x?.fits?.includes('close') || (x?.fits?.length === 1 && x.fits[0] === 'closing') ? 'last' : 'middle');
-const sceneLine = s => (s ? `scene ${s.id} · ${(s.fits || []).join('/')} · ${s.intensity || ''}${s.webgl ? ` · ${s.webgl} WebGL context` : ''}\n   ${s.look || ''}\n   needs: ${Object.values(s.needs || {}).join('; ')}` : 'scene: none fits this page\'s material (start.mjs plan deals a pinned kit section as the big moment)');
+const sceneLine = s => (s ? `scene ${s.id} Â· ${(s.fits || []).join('/')} Â· ${s.intensity || ''}${s.webgl ? ` Â· ${s.webgl} WebGL context` : ''}\n   ${s.look || ''}\n   needs: ${Object.values(s.needs || {}).join('; ')}` : 'scene: none fits this page\'s material (start.mjs plan deals a pinned kit section as the big moment)');
 function cmdScene(a) {
   const page = pageArg(a, 'scene');
   const tone = toneArg(a, page);
@@ -709,10 +709,10 @@ function cmdPick(a) {
   const gl = ctx.n + out.picks.reduce((t, p) => t + (p.webgl || 0), 0);
   if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, thirds, sceneThird, fetch, sceneHold: sceneMeta?.hold ?? null, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, ...(dealtScene?.words ? { sceneWords: true } : {}), ...(dealtScene?.shows ? { sceneShows: dealtScene.shows } : {}), contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
   else {
-    console.log(`seed ${out.seed} · page ${page}${tone ? ' · tone ' + tone : ''} · live WebGL contexts ${gl} of ${BUDGET}`);
+    console.log(`seed ${out.seed} Â· page ${page}${tone ? ' Â· tone ' + tone : ''} Â· live WebGL contexts ${gl} of ${BUDGET}`);
     if (dealtScene) console.log(sceneLine(dealtScene.scene) + (dealtScene.shows ? `\n   shows the turn's ${dealtScene.shows}` : ''));
     if (!out.picks.length) { console.log('moment none'); return; }
-    out.picks.forEach((p, i) => console.log(`${i + 1}. ${p.id.padEnd(20)} ${p.kind} · ${p.fits.join('/')} · ${p.intensity}${i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing') ? ' · place it in the first three screens' : ''}${p.fits.length === 1 && p.fits[0] === 'closing' ? ' · the close: the footer keeps its links row only' : ''}${p.webgl ? ' · one WebGL context' : ''}${p.needs?.photo ? ' · needs a photograph' : ''}${p.phoneRuns ? ' · runs on a phone' : ''}${p.pointerOnly ? ' · the extra: it answers a mouse only' : ''}\n   ${p.look}${rides[p.id] ? '\n   ' + rideLine(rides[p.id]) + textRule(p.text) : p.needs?.words ? '\n   the copy: ' + p.needs.words.replace('the closing section of its own', 'the close') + textRule(p.text) : ''}`));
+    out.picks.forEach((p, i) => console.log(`${i + 1}. ${p.id.padEnd(20)} ${p.kind} Â· ${p.fits.join('/')} Â· ${p.intensity}${i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing') ? ' Â· place it in the first three screens' : ''}${p.fits.length === 1 && p.fits[0] === 'closing' ? ' Â· the close: the footer keeps its links row only' : ''}${p.webgl ? ' Â· one WebGL context' : ''}${p.needs?.photo ? ' Â· needs a photograph' : ''}${p.phoneRuns ? ' Â· runs on a phone' : ''}${p.pointerOnly ? ' Â· the extra: it answers a mouse only' : ''}\n   ${p.look}${rides[p.id] ? '\n   ' + rideLine(rides[p.id]) + textRule(p.text) : p.needs?.words ? '\n   the copy: ' + p.needs.words.replace('the closing section of its own', 'the close') + textRule(p.text) : ''}`));
     console.log("Give each moment a different content section. Write its id, section and purpose in the plan and use the indicated copy count.");
     console.log('Dealt again to swap one moment: take one of these, keep the others, and write it on the plan comment\'s moments line as "<id> (re-dealt for <the old id>)"; the gate\'s deal-drift reads that line.');
   }
@@ -736,7 +736,7 @@ async function cmdServe(a) {
 function cmdGallery() {
   const idx = readIndex();
   const shown = idx.moments.filter(m => !m.retired);
-  const rows = shown.map(m => `<li><a href="${m.id}/demo.html"><b>${m.name}</b> <span>${m.kind} · ${m.fits.join(', ')} · ${m.trigger} · ${m.intensity}${m.webgl ? ' · WebGL' : ''} · ${(m.tones || []).join(', ')}</span><p>${m.look}</p><p class="ph">Phone: ${m.phone} Reduced motion: ${m.reduced}</p></a></li>`).join('\n');
+  const rows = shown.map(m => `<li><a href="${m.id}/demo.html"><b>${m.name}</b> <span>${m.kind} Â· ${m.fits.join(', ')} Â· ${m.trigger} Â· ${m.intensity}${m.webgl ? ' Â· WebGL' : ''} Â· ${(m.tones || []).join(', ')}</span><p>${m.look}</p><p class="ph">Phone: ${m.phone} Reduced motion: ${m.reduced}</p></a></li>`).join('\n');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moments</title>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111;background:#fff;padding:48px 24px}h1{font-size:28px;font-weight:500;margin:0 0 8px}p.lead{color:#555;margin:0 0 32px;max-width:60ch}ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}li a{display:block;padding:16px 20px;border:1px solid #e5e5e5;border-radius:12px;color:inherit;text-decoration:none}li a:hover{border-color:#999}li b{font-weight:500}li span{display:block;color:#666;font-size:13px;margin:2px 0 6px}li p{margin:0;color:#333;font-size:14px}li p.ph{margin-top:6px;color:#666;font-size:13px}</style></head>
 <body><h1>Moments</h1><p class="lead">${shown.length} creative moments, dealt by fit: each carries tones (warm, editorial, product, tech, playful) and an intensity, and every kind takes the tones and intensities that fit it (references/moments.md, The fit rule). Each link is a full demo page; the moment is marked data-moment in its source.</p><ul>${rows}</ul></body></html>`;
@@ -889,7 +889,7 @@ async function cmdShoot(a) {
   // contact sheet
   const byMoment = new Map();
   report.forEach(r => { if (!byMoment.has(r.id)) byMoment.set(r.id, []); byMoment.get(r.id).push(r); });
-  const sheet = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}.bad{color:#b00}</style></head><body><h1 style="font-weight:500">Moments: ${moments.length} × ${widths.join('/')} × ${states.join('/')}${a.reduced ? ' (reduced motion)' : ''}</h1>${[...byMoment].map(([mid, rows]) => `<h2>${esc(mid)}</h2><div class="row">${rows.map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt=""><figcaption>${esc(r.w)} · ${esc(r.state)}${r.failed ? ` <span class="bad">${esc(r.failed)}</span>` : ''}${r.logs.length ? ` <span class="bad">${esc(r.logs.join(' | '))}</span>` : ''}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
+  const sheet = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}.bad{color:#b00}</style></head><body><h1 style="font-weight:500">Moments: ${moments.length} Ã— ${widths.join('/')} Ã— ${states.join('/')}${a.reduced ? ' (reduced motion)' : ''}</h1>${[...byMoment].map(([mid, rows]) => `<h2>${esc(mid)}</h2><div class="row">${rows.map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt=""><figcaption>${esc(r.w)} Â· ${esc(r.state)}${r.failed ? ` <span class="bad">${esc(r.failed)}</span>` : ''}${r.logs.length ? ` <span class="bad">${esc(r.logs.join(' | '))}</span>` : ''}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
   writeFile(path.join(out, 'index.html'), sheet);
   writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
   console.log(`contact sheet: ${path.join(out, 'index.html')}`);
@@ -907,7 +907,7 @@ function cmdSheet(a) {
     by.get(m[1]).push({ file: f, w: m[2], state: m[3] + (m[4] || '') });
   }
   const order = { start: 0, middle: 1, end: 2 };
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}</style></head><body><h1 style="font-weight:500">Moments: ${by.size} (${files.length} shots)</h1>${[...by].map(([id, rows]) => `<h2>${esc(id)}</h2><div class="row">${rows.sort((x, y) => (+y.w - +x.w) || (order[x.state.split('-')[0]] - order[y.state.split('-')[0]])).map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt="" loading="lazy"><figcaption>${esc(r.w)} · ${esc(r.state)}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}</style></head><body><h1 style="font-weight:500">Moments: ${by.size} (${files.length} shots)</h1>${[...by].map(([id, rows]) => `<h2>${esc(id)}</h2><div class="row">${rows.sort((x, y) => (+y.w - +x.w) || (order[x.state.split('-')[0]] - order[y.state.split('-')[0]])).map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt="" loading="lazy"><figcaption>${esc(r.w)} Â· ${esc(r.state)}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
   writeFile(path.join(out, 'index.html'), html);
   console.log(`contact sheet: ${path.join(out, 'index.html')} (${files.length} shots, ${by.size} moments)`);
 }
@@ -986,7 +986,7 @@ function cmdCheck(a) {
     if (!/classList\.add\('mo-js'\)/.test(html)) warns.push("the head line (mo-js and the 2.5 s mo-safe timer) is missing: a hidden-until-mounted moment may flash");
     if (!/rel="modulepreload"[^>]*moments\.js/.test(html)) warns.push('no modulepreload for moments.js and the dealt moment');
   }
-  console.log(`${path.basename(file)}: ${found.length} moment(s) ${ids.join(', ') || '-'} · WebGL ${ctx.n + gl} of ${BUDGET}`);
+  console.log(`${path.basename(file)}: ${found.length} moment(s) ${ids.join(', ') || '-'} Â· WebGL ${ctx.n + gl} of ${BUDGET}`);
   faults.forEach(f => console.log('  FAULT ' + f));
   warns.forEach(w => console.log('  WARN  ' + w));
   if (!faults.length) console.log('  ok');

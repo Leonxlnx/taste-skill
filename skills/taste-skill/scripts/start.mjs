@@ -47,7 +47,7 @@
                       as given instead of dealt, so the gate's deal-drift holds the page to it
       Deal the frame, four prompts for the content and one story shape (library/stories.json: one that lists the kind,
       weighted by --carry, --action and --has, away from the folder's last three; --story <id> chooses it). On quiet pages, one ground or a single band is usual.
-      A requested story or eight sections also permits a two-ground chapter run. Sections include the hero and close (default: mapped row count, otherwise the kind’s suggested sequence).
+      A requested story or eight sections also permits a two-ground chapter run. Sections include the hero and close (default: mapped row count, otherwise the kindâ€™s suggested sequence).
       Every plan holds one big moment, whatever its temper: a scene, or a pinned kit section where no scene fits the
       material (the big moment line). A lively or loud page, or --motion ask, also gets one moment in another third. --carry names what the
       copy notes hold. With no flag only place, product and service assume photos. --has names actual
@@ -151,7 +151,7 @@ const TRADES = ['cafe', 'bakery', 'restaurant', 'hotel', 'wellness', 'gym', 'stu
 // a brief's word for its trade, the first rule that matches wins
 const TRADE_WORDS = [
   [/wedding|bridal|\belope(?:ment)?s?\b/i, 'wedding'], [/bak(?:e|ery|er)|patisserie|boulangerie|sourdough|bread/i, 'bakery'],
-  [/caf[eé]|coffee|espresso|barista|roast|tea ?room/i, 'cafe'], [/\b(?:brand|maker|manufacturer)s?\b/i, 'consumer-product'], [/restaurant|bistro|brasserie|trattoria|pizzeria|diner|\bbar\b|\bpub\b|wine|kitchen(?! ?(?:fitt|design|install|renovat|refit|cabinet|worktop))|eatery/i, 'restaurant'],
+  [/caf[eÃ©]|coffee|espresso|barista|roast|tea ?room/i, 'cafe'], [/\b(?:brand|maker|manufacturer)s?\b/i, 'consumer-product'], [/restaurant|bistro|brasserie|trattoria|pizzeria|diner|\bbar\b|\bpub\b|wine|kitchen(?! ?(?:fitt|design|install|renovat|refit|cabinet|worktop))|eatery/i, 'restaurant'],
   [/hotel|guest ?house|\binn\b|lodge|hostel|b&b|bed and breakfast|cabin|holiday (?:home|rooms?)/i, 'hotel'],
   [/\bgym\b|fitness|boulder|climbing|boxing|crossfit|martial|\bdojo\b|sports? (?:club|hall|centre|center)/i, 'gym'],
   [/yoga|pilates|spa\b|sauna|massage|wellness|retreat|bath ?house/i, 'wellness'],
@@ -373,7 +373,7 @@ const PAIRS = [
   [/\b(features?|cards?|benefits|capabilities)\b/i, 'feature-grid'],
   [/\bicons?\b/i, 'icons'],
   [/\b(buns?|bread|cakes?|pastr\w*|dish(es)?|food|plates?|bak\w+|croissants?|pizza|menu)\b/i, 'bun'],
-  [/\b(shop ?front|storefront|façade|facade|interior|shop|café|cafe|bar|restaurant|counter|walls?|rooms?|hallway|kitchen|ceiling)\b/i, 'shop-front'],
+  [/\b(shop ?front|storefront|faÃ§ade|facade|interior|shop|cafÃ©|cafe|bar|restaurant|counter|walls?|rooms?|hallway|kitchen|ceiling)\b/i, 'shop-front'],
   [/\b(harbou?r|quay|port|ship|landscape|street|scene|coast|town|city|place|site)\b/i, 'quay'],
   [/\b(statement|headline|closing line|type|words?)\b/i, 'type-hero'],
   [/\b(product|tool|kit|box)\b/i, 'camera'],
@@ -413,7 +413,7 @@ function decideTemper({ kind, words = '', has = '', forced } = {}) {
     if (/\b(strategy|simulation|management|4x|wargame)\b/i.test(words)) why = 'a strategy or simulation game with a sober brief';
     else { t = 'lively'; why = 'a game'; }
   } else if (kind === 'software' && (['app','consumer-app'].includes(pageArg) || /\b(?:consumer|mobile|personal|walking|travel|notebook|fitness|consumer mobile) app\b/i.test(words)) && !/\b(?:finance|health|medical|business|developer|banking)\b/i.test(words)) { t = 'lively'; why = 'a consumer app'; }
-  else if (kind === 'product' && (['leisure','food-brand','drink-brand'].includes(pageArg) || /\b(?:food|leisure|children|children’s|children's|juice|coffee|tea|beverage|bread|spice|ice cream)\b/i.test(words))) { t='lively'; why='a food, children’s or leisure product'; }
+  else if (kind === 'product' && (['leisure','food-brand','drink-brand'].includes(pageArg) || /\b(?:food|leisure|children|childrenâ€™s|children's|juice|coffee|tea|beverage|bread|spice|ice cream)\b/i.test(words))) { t='lively'; why='a food, childrenâ€™s or leisure product'; }
   else if (kind === 'software' && /\b(streaks?|points|badges|habits?|levels?|xp|game)\b/i.test(words)) { t = 'lively'; why = 'an app with a game mechanic'; }
   else if (kind === 'product' && /\b(drinks?|soda|snacks?|toys?|apparel|sneakers?|music gear|synth|candy|chocolate|beer|cider)\b/i.test(words)) { t = 'lively'; why = 'a drink, snack, toy, apparel or music brand'; }
   const art = String(has).split(',').map(s => s.trim()).includes('art') && artSupplied(words) && ART_STYLE.test(words);
@@ -432,7 +432,7 @@ const isExpressiveType = t => t.temper === 'expressive';
 // below); gate.mjs --start names it.
 if (cmd === 'deal' || cmd === 'plan') {
   try {
-    const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
+    const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^ï»¿/, '')); } catch { return null; } };
     // an open build here, or one or two folders up (gate.mjs --start run in the session's folder, the site in site/ or
     // site/web/ of it): the nearest one is kept, so the folder never holds a second build that its PASS would not close
     const open = d => { const b = read(path.join(d, '.taste-skill', 'build.json')), g = read(path.join(d, '.taste-skill', 'gate.json'));
@@ -723,7 +723,7 @@ const ONCE_A_PAGE = ['bleed-panel', 'mirrored'];
 const sectionsArg = opt('sections', 7);
 let sections = Number(sectionsArg);
 // the page's main action. link: a store, download or app link (Buy on Steam, the App Store, Install): a link button,
-// never a form (SKILL.md step 2). With no --action, the armed gate's --primary is read: a primary that names a store,
+// never a form (references/kit.md step 2). With no --action, the armed gate's --primary is read: a primary that names a store,
 // a download, an install, a wishlist or a sign-up is a link action, so the deal never makes it a form (r8: a Steam
 // purchase was dealt close-form)
 const LINK_ACTIONS = ['trial', 'visit', 'link'];
@@ -814,13 +814,13 @@ const STORY_FAVOURS = {
 // the story letter is signed: it is dealt only when the brief names someone to sign it, a person (founded by, run by,
 // "<role> <Name>", "<Name>, the founder", "I am <Name>") or a small team speaking as "we" with a named founder (r10: it
 // was dealt twice for briefs that named no one, and both builders dealt again)
-const NAME = "(?!(?:The|Our|Its|Their|This|That|These|A|An|My|Your|We|They|Each|Every|Some|Two|Three|Four)\\b)\\p{Lu}[\\p{Ll}'’-]+";
+const NAME = "(?!(?:The|Our|Its|Their|This|That|These|A|An|My|Your|We|They|Each|Every|Some|Two|Three|Four)\\b)\\p{Lu}[\\p{Ll}'â€™-]+";
 const ROLE = '(?:[Cc]o-?)?[Ff]ounders?|[Oo]wners?|[Cc]hefs?|[Hh]ead [Bb]akers?|[Bb]akers?|[Mm]akers?|[Pp]otters?|[Ww]eavers?|[Bb]rewers?|[Rr]oasters?|[Dd]irectors?|[Pp]rincipals?|[Pp]artners?|[Pp]roprietors?|[Hh]osts?|[Ll]andlady|[Ll]andlord|[Aa]rchitects?|[Dd]esigners?';
 const SIGNER = [
   new RegExp(`\\b(?:founded|run|owned|started|opened|made|kept|led|baked|brewed|built|designed|written|signed)\\s+by\\s+${NAME}`, 'u'),
   new RegExp(`\\b(?:${ROLE})\\b[,:]?\\s+(?:is\\s+)?${NAME}`, 'u'),
   new RegExp(`${NAME}(?:\\s+${NAME})?,?\\s+(?:the\\s+|our\\s+|its\\s+)?(?:${ROLE})\\b`, 'u'),
-  new RegExp(`\\b(?:I am|I'm|I’m|my name is)\\s+${NAME}`, 'u'),
+  new RegExp(`\\b(?:I am|I'm|Iâ€™m|my name is)\\s+${NAME}`, 'u'),
   new RegExp(`${NAME}\\s+(?:and|&)\\s+${NAME}\\s+(?:run|own|founded|started|opened|make|bake|brew|built)\\b`, 'u'),
 ];
 const namesSigner = words => SIGNER.some(re => re.test(String(words || '')));
@@ -998,7 +998,7 @@ function dealLayout(h) {
   }
   if (cmd === 'plan') return out;
   console.log(`\nLAYOUT for ${k} (build the frame as dealt, choose section forms from the content):`);
-  console.log(`  nav ${out.nav} · footer ${out.footer} · close ${out.close} · buttons ${out.buttons} · mark ${out.mark}`);
+  console.log(`  nav ${out.nav} Â· footer ${out.footer} Â· close ${out.close} Â· buttons ${out.buttons} Â· mark ${out.mark}`);
   console.log('  grounds: ' + groundLine(out.grounds, out.footer));
   if (lines.length) {
     console.log('  compositions (markup: sections-library.md, Compositions; use only the sections the page has):');
@@ -1158,7 +1158,7 @@ if (cmd === 'deal') {
   // the builder's (r13 Seamline, Halde: a re-deal read the build's own signature as an earlier page's and moved it)
   const earlier = prior && !keep ? (() => {
     const at = Date.parse(String(prior.deal.at || ''));
-    const dot = f => { try { const x = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '')); return x && typeof x === 'object' && !Array.isArray(x) ? x : null; } catch { return null; } };
+    const dot = f => { try { const x = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^ï»¿/, '')); return x && typeof x === 'object' && !Array.isArray(x) ? x : null; } catch { return null; } };
     const open = dot('build.json'), gs = dot('gate.json');
     const ranAfter = !!gs && Number.isFinite(at) && (Array.isArray(gs.history) ? gs.history : []).some(r => r && r.mode !== 'reopen' && Date.parse(String(r.at)) > at);
     const otherPage = Number.isFinite(at) && (open && typeof open.start === 'string' ? Date.parse(open.start) > at
@@ -1223,7 +1223,7 @@ if (cmd === 'deal') {
   const frameHistory = readHistory(histFile);
   const forcedStory = opt('story');
   if (forcedStory === true) throw new Error('--story needs a shape id from library/stories.json');
-  // the copy notes' ## Story (SKILL.md step 2, written before the deal): its Shape is the page's story unless --story names
+  // the copy notes' ## Story (references/kit.md step 2, written before the deal): its Shape is the page's story unless --story names
   // another, and its Turn line names the row and the kind of change the big moment shows (references/story.md, The turn).
   // (r13: the notes of seamline said work-path and halde two-part-promise; the plan dealt other shapes and its scene
   // ignored the turn)
@@ -1330,7 +1330,7 @@ if (cmd === 'deal') {
     let notes = ''; try { notes = fs.readFileSync(path.join(dir, 'copy.md'), 'utf8'); } catch { /* no notes yet */ }
     const said = (notes.match(/^(?:Name|Client|Brand):[ \t]*([^\r\n|]{2,40})$/mi) || notes.match(/^#\s*Copy notes:\s*([^\r\n|]{2,40})$/mi) || [])[1];
     if (said) return said.trim();
-    return ((/\b(?:[Ww]ebsite|[Ss]ite|[Pp]age|[Ll]anding page)\s+for\s+((?:[\p{Lu}\d][\p{L}\d&'’.-]*)(?:\s+(?:[\p{Lu}\d&][\p{L}\d&'’.-]*|de|di|du|la|le|von|van|am|an|im|of|the))*)/u.exec(briefWords || '') || [])[1] || '').replace(/\s+(?:de|di|du|la|le|von|van|am|an|im|of|the)$/, '').trim();
+    return ((/\b(?:[Ww]ebsite|[Ss]ite|[Pp]age|[Ll]anding page)\s+for\s+((?:[\p{Lu}\d][\p{L}\d&'â€™.-]*)(?:\s+(?:[\p{Lu}\d&][\p{L}\d&'â€™.-]*|de|di|du|la|le|von|van|am|an|im|of|the))*)/u.exec(briefWords || '') || [])[1] || '').replace(/\s+(?:de|di|du|la|le|von|van|am|an|im|of|the)$/, '').trim();
   })();
   // photographs on the page, stand-ins included (house rule 6: a product page's stand-ins of the same kind of goods count as
   // photographs, so no 3D render or drawing of those goods is dealt beside them; r15 Halde)
@@ -1814,7 +1814,7 @@ if (cmd === 'deal') {
       : footerWordmark ? 'the h2 and the button on one row, then the name across the .wrap: it is the page\'s large wordmark (the footer carries data-wordmark="large" and keeps its own name small); no picture (starter.html: template close-word)'
       : 'the h2 and the button on one row, without the name line: a quiet page sets the name large only with a dealt large wordmark, so leave out .close__word (system.css hides it); no picture (starter.html: template close-word)',
     'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
-    'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
+    'close-photo': 'the head row (h2, one line, the button), then the clientâ€™s photograph down to the links (starter.html: template close-photo)',
   };
   // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
   // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
@@ -2213,22 +2213,22 @@ if (cmd === 'deal') {
   if (artNote) line('art', artNote);
   // (a page with no WebGL effects may still be dealt a live 3D piece: the line names it, never a bare "no WebGL" beside
   // it; clean-9d item 5, r25 Nordlicht's plan said no WebGL and dealt a product-turn)
-  line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections, about ' + wordsDeal.screens + ' screens (0.85 to 1.4 a section' + (wordsDeal.held ? ', the held stage 2 to 4' : '') + ') · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : [...sd.THREE_OBJECTS, 'terrain-flyover'].includes(bigPiece?.id) ? 'no WebGL effects (the dealt 3D piece ' + bigPiece.id + ' excepted)' : 'no WebGL'));
+  line('kind', page + ' Â· page type ' + pageType + (trade ? ' Â· trade ' + trade : '') + ' Â· ' + sections + ' sections, about ' + wordsDeal.screens + ' screens (0.85 to 1.4 a section' + (wordsDeal.held ? ', the held stage 2 to 4' : '') + ') Â· ' + FIT[page].tones.join('/') + ' Â· ' + (techPage ? 'WebGL available' : [...sd.THREE_OBJECTS, 'terrain-flyover'].includes(bigPiece?.id) ? 'no WebGL effects (the dealt 3D piece ' + bigPiece.id + ' excepted)' : 'no WebGL'));
   const awayLine = earlier ? (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') : '';
   if (earlier?.otherPage) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + awayLine + '; write a signature of its own.');
   else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
-  line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' sections (five to seven and the close; fewer when the content is thin' + (sections > 8 ? '; this plan has ' + sections + ': merge or cut rows to eight at most' : '') + '): ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
+  line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' sections (five to seven and the close; fewer when the content is thin' + (sections > 8 ? '; this plan has ' + sections + ': merge or cut rows to eight at most' : '') + '): ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' â†’ '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (heroRow) line('hero row', heroRow.added ? 'sections.txt names no hero row (family hero): read with ' + heroRow.added + ' added as the hero before ' + heroRow.before + ', showing what ' + heroRow.before + ' shows; write the hero row first in sections.txt (' + heroRow.added + ' | beat ... | family hero | shows ...) and plan again'
     : 'the hero row ' + heroRow.moved + ' (family hero) stood as row ' + heroRow.from + ' of sections.txt: read first, as the hero; move it to the top of sections.txt');
-  if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
+  if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' â†’ '));
 
   // the price row by the number of plans the brief gives (2.5.4 deal-2): one price is never a plan table
   if (!physical && (rhythm.families.includes('pricing') || rhythm.sequence.includes('pricing'))) line('plans', libContent.plans === 1 ? 'one price: set it as a price line beside the action, a buy box beside the product or a price board with its terms; never a plan table of one column.'
     : libContent.plans === 2 ? 'two plans side by side, each with its supplied inclusions, price and action.'
     : libContent.plans ? libContent.plans + ' plans: give each its supplied inclusions, price and action in a full column or card.'
     : 'Give each plan its supplied inclusions, price and action in a full column or card. Pass --has plans:<n> with the number of plans the brief gives, so the dealt price section fits it (one price takes a price line, a buy box or a price board).');
-  line('views',(physical ? views.join(', ') : views.map(f=>'assets/ui/'+f).join(', ')+'; tools/device.mjs for the frame, tools/chart.mjs for a chart') + ' · pair ' + viewPairs.join(', ') + '.');
+  line('views',(physical ? views.join(', ') : views.map(f=>'assets/ui/'+f).join(', ')+'; tools/device.mjs for the frame, tools/chart.mjs for a chart') + ' Â· pair ' + viewPairs.join(', ') + '.');
   line('temper', temper + ': ' + temperWhy + (expressive
     ? '. Set data-temper="' + temper + '" on <html> and enable the expressive.css line in starter.html. Every expressive move names its source in the game or brand on the plan comment ("torn edge: the game\'s menus are paper"); no source, no move. Permissions, limits and the never list: ' + ref + '/references/expressive.md'
     : '. Every style rule holds as written (references/expressive.md only for a lively or loud page: --temper)'));
@@ -2251,30 +2251,30 @@ if (cmd === 'deal') {
   console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes (the story only: every other dealt part is kept), and say why on plan line 3. Write the ## Story block in the copy notes first.');
   // (no invitation to --view wide: the model took it on 7 of 28 pages and it forced the headline above the window; the
   // flag still shapes the centred hero's window when the deal gives that hero)
-  // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
+  // the signature move is written before the deal (references/kit.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   // copy.md still holding an earlier page's signature asks for a new one (item 7); the build's own re-deal never does
   if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
-  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (sigNames && String(big?.row || '').split(/\s/)[0] === signatureRow ? ' It names the move\'s fact: it is the page\'s one held stage, the ' + move.id + ' move (the move line) on ' + signatureRow + '.' : '') + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && !sigNames && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
+  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' + (sigNames && String(big?.row || '').split(/\s/)[0] === signatureRow ? ' It names the move\'s fact: it is the page\'s one held stage, the ' + move.id + ' move (the move line) on ' + signatureRow + '.' : '') + (big?.kind === 'architecture' ? ' The architecture ' + big.id + ' is the page\'s one held stage: make this signature that experience (what its pinned part shows' + (big.row ? ', on ' + big.row : '') + '), or keep the signature small (what moves stays under a third of the screen, nothing pinned) and say why in the report.' : '') + (big?.kind !== 'architecture' && !sigNames && turn.row && signatureRow && signatureRow !== turn.row ? ' It stands off the turn (' + turn.row + '): the page\'s one big moment is the turn, so move the Signature line to ' + turn.row + ' and make it that moment, or keep this one small (what moves stays under a third of the screen) and say why in the report.' : '') : 'not written yet: references/kit.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   // a face of another kind's list (a type-led hero on a kind with no face of character) is given to css with --force
   const typeForce = suits(type, page) ? '' : ' --force';
-  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
+  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the clientâ€™s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + typeForce + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   // how each face of the pairing is used (fix-37 item 2)
   const typeUse = sd.typeUse({ display: type.display?.family, text: type.text?.family, mono: monoOf(type)?.family, cls: placePage ? GROUPS[type.place] : type.class, weight: weightOf(type) || 400, heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName });
   typeUse.lines.forEach((l, i) => i ? console.log(pad + l) : line('type use', l));
   sd.colourLines(colourIdea, scenes).forEach((l, i) => i ? console.log(pad + l) : line('colour idea', l));
-  const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
+  const heroPairLine = heroPair ? ' Â· pair ' + heroPair + ' for its visual' : '';
   // the template's own stylesheet comes with the palette command's links; its script, the dealt scale and alignment and
   // what the copy must carry for it are named here (a template from a group fragment: heroes-<g>.css and .js)
   const heroAttrs = ' with data-hero-scale="' + heroScale + '"' + (heroAlign && (hero.aligns || []).length > 1 ? ' and data-hero-align="' + heroAlign + '"' : '');
-  const CARRY_WORDS = { list: 'a list of real named items (with their prices where it sells them)', figures: 'true figures', words: 'a few exact words of the client’s own', photos: 'several of the client’s own photographs', steps: 'real steps in order' };
-  const heroCarry = (hero.carry || []).length ? ' · It carries ' + hero.carry.map(c => CARRY_WORDS[c] || c).join(' and ') + ' from the copy notes; without them ask for them or deal again.' : '';
-  const heroFileLine = heroFiles.css || heroFiles.js ? ' · Its own files: ' + [heroFiles.css ? heroFiles.css + ' (the palette command links it after layout.css)' : '', heroFiles.js ? '<script type="module" src="' + heroFiles.js + '"></script> after layout.js' : ''].filter(Boolean).join(', ') + '.' : '';
-  if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
+  const CARRY_WORDS = { list: 'a list of real named items (with their prices where it sells them)', figures: 'true figures', words: 'a few exact words of the clientâ€™s own', photos: 'several of the clientâ€™s own photographs', steps: 'real steps in order' };
+  const heroCarry = (hero.carry || []).length ? ' Â· It carries ' + hero.carry.map(c => CARRY_WORDS[c] || c).join(' and ') + ' from the copy notes; without them ask for them or deal again.' : '';
+  const heroFileLine = heroFiles.css || heroFiles.js ? ' Â· Its own files: ' + [heroFiles.css ? heroFiles.css + ' (the palette command links it after layout.css)' : '', heroFiles.js ? '<script type="module" src="' + heroFiles.js + '"></script> after layout.js' : ''].filter(Boolean).join(', ') + '.' : '';
+  if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the projectâ€™s working view. Keep labels beside their values on phones.' + heroPairLine);
   else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
-  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ' (dealt: build this one): copy the hero section of ' + ref + '/assets/layout/' + hero.demo + heroAttrs + heroFileLine + heroCarry + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (pictureFamily === 'screen' && ['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
+  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ' (dealt: build this one): copy the hero section of ' + ref + '/assets/layout/' + hero.demo + heroAttrs + heroFileLine + heroCarry + (form === 'foot' ? ' Â· Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (pictureFamily === 'screen' && ['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' Â· For a work-led window add data-work-window.' : '') + (peek ? ' Â· ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   line('hero size', scaleLine);
   if (alignLine) line('hero align', alignLine);
   // the hero block goes on: its picture idea and the name, which every hero line above agrees with
@@ -2284,10 +2284,10 @@ if (cmd === 'deal') {
   sd.bigLines(bigPiece, { turnRow: turn.row || '', photoPage: photoOnPage, architecture: { id: architecture.pick.id, holds: !!architecture.held } }).forEach((l, i) => i ? console.log(pad + l.split('<skill>').join(ref)) : line('big', l.split('<skill>').join(ref)));
   sd.sceneLines(scenes, { display: type.display?.family, text: type.text?.family, heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName }).forEach((l, i) => i ? console.log(pad + l) : line('scenes', l));
   // a menu, shop or price list whose brief names no price (fix-39 deal item 4, as the orchestrator turned it: prices come
-  // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "€ –" cells): the price stays the
+  // only from the brief, references/copy.md; r19 Osteria's menu was a pale grid of "â‚¬ â€“" cells): the price stays the
   // client's to fill and the scene is still finished, its names large and the to-fill price small after each name
   {
-    const priced = /[€$£¥]\s?\d|\d[\d.,]*\s?(?:€|euros?|eur|dollars?|usd|francs?|chf|pounds?|gbp|kr|sek|nok|dkk)\b|\b(?:chf|eur|usd|gbp)\s?\d/i.test(briefWords);
+    const priced = /[â‚¬$Â£Â¥]\s?\d|\d[\d.,]*\s?(?:â‚¬|euros?|eur|dollars?|usd|francs?|chf|pounds?|gbp|kr|sek|nok|dkk)\b|\b(?:chf|eur|usd|gbp)\s?\d/i.test(briefWords);
     // (rooms are sold only by a house that lets them: a restaurant's room is its dining room)
     const lets = /\b(?:hotel|guest ?house|inn|b&b|hostel|lodge|holiday (?:home|flat|rooms?))\b/i.test(briefWords);
     const PRICE_ROW = new RegExp(String.raw`\b(?:menu|menus|dishes|prices?|pricing|plans?|shop|store|products?|pieces|range|rates?|tariffs?|order|wines?|courses${lets ? '|rooms?' : ''})\b`, 'i');
@@ -2305,8 +2305,8 @@ if (cmd === 'deal') {
       + (earlyRows.length ? earlyRows.join(', ') + ' stand' + (earlyRows.length === 1 ? 's' : '') + ' before the story has turned: build ' + (earlyRows.length === 1 ? 'it' : 'them') + ' as part of the story, no fields and no price cards there (the hours or the prices as one line in the scene, the times on the picture). ' : '')
       + (formRow ? 'One form on the page, ' + rowName(formRow) + ', at the close:' : 'One form on the page at most, in its last practical scene:') + ' every other ask (the nav action, the close\'s button, an enquiry for a private room, a group or a quote) is a button or a link to it, never a second form' + (book ? '; the bar of the booking line is that form\'s short entry, closed in the nav or one thin row, never a block of fields in the story' : '') + '. No booking bar on the hero or right after it when the page ends on its form.');
     sd.typeEventLines(typeEv, { heroPx: heroScale === 'quiet' ? dealtHero.heroPx : 0, nameHero: !!dealtHero.nameHero || !!heroIsName }).forEach((l, i) => i ? console.log(pad + l) : line('type scale', l));
-    if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade and one light (' + bandWords(photoBand) + ', the photos line). Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade). photos.mjs fetch grades every photograph it writes into that light (white balance, colour and light, the originals kept in assets/img/original); photos.mjs grade --out . <files> does the same for the client’s own: never two grades on one page (the gate FAILs photo-band, WARNs photo-grade).');
-    if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">€ –</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
+    if (photoGrade) line('grade', photoGrade.id + (photoGrade.id === 'mono' ? ' (no colour)' : ' (b* ' + (photoGrade.temp > 0 ? '+' : '') + photoGrade.temp + ', saturation ' + photoGrade.sat + ')') + ': every photograph on the page in one grade and one light (' + bandWords(photoBand) + ', the photos line). Put data-grade="' + photoGrade.id + '" on <html> (system.css applies it to photographs only, never to 3D, screens or drawn work; plan.json grade). photos.mjs fetch grades every photograph it writes into that light (white balance, colour and light, the originals kept in assets/img/original); photos.mjs grade --out . <files> does the same for the clientâ€™s own: never two grades on one page (the gate FAILs photo-band, WARNs photo-grade).');
+    if (priceRows.length) line('prices', 'the brief names no prices for ' + priceRows.join(', ') + ': they stay the client\'s to fill (references/copy.md: <span data-price="to-fill">â‚¬ â€“</span>, each listed under Client must supply), and the scene still looks finished: the dish, piece or room names large in the display or statement face, each to-fill price small after its name in the text tone; never a price column, a table of dashes or a grid of cards with a dash in each.');
   }
   if (scenes.some(s => s.ground)) sd.groundLines(scenes, { dark: !!(palette.bg && color.isDark(palette.bg)), hex: sceneHex }).forEach(l => console.log(pad + l));
   if (storyBack.second) line('second', storyBack.second.row + ': ' + storyBack.second.how + '. The back half changes once more after the big piece, at the scene\'s full scale and on its dealt ground (plan.json big.second); small type on a flat panel there is the page dropping off.');
@@ -2326,7 +2326,7 @@ if (cmd === 'deal') {
       + 'the collection' + (shopRow ? ' (' + shopRow + ')' : '') + ' may stand early, before the turn: each piece shown at a sensible size with its price and its choices beside it as plain controls (the glaze or the size, the count, an add button), no text fields, no price panels and no form there. The order\'s contact fields (name, address, email) stand in the one form scene at the close' + (lastForm ? ', ' + lastForm : '') + ', with the supplied delivery and return terms' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : '') + '.');
   }
   const heroBeat = rows.length ? rowBeat(rows[0].split('|')[0].trim()) : (story.beats[0]?.id || '');
-  line('entrance', (keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance)) + ' · shows: ' + (heroBeat || 'the hero') + ' (the offer arriving, quiet, on the page\'s one curve)');
+  line('entrance', (keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance)) + ' Â· shows: ' + (heroBeat || 'the hero') + ' (the offer arriving, quiet, on the page\'s one curve)');
   if (headingReveal) line('headings', headingLine(headingReveal));
   if (pictureReveal) line('reveal size', pictureLine(pictureReveal));
   if (curve) line('curve', curveLine(curve));
@@ -2335,7 +2335,7 @@ if (cmd === 'deal') {
   // bright red buttons on a ground the kit had dulled from the same red to maroon)
   const brandRows = scenes.filter(s => s.ground === '--p-accent').map(s => s.id);
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.' + (brandRows.length ? ' On the brand-colour scenes (' + brandRows.join(', ') + ', the brand colour itself) the button is the ground\'s ink: filled in --p-accent-ink, its label in --p-accent; never the brand colour or a second shade of it there.' : ''));
-  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
+  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' Â· the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' Â· pair ' + sectionPairs[i].join(', ') : '')));
   console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
   // a Quickstart only for a developer tool or software with a setup step; a consumer app's route is its download or
   // store link (r8: a habit app was told to link a Quickstart it does not have)
@@ -2344,9 +2344,9 @@ if (cmd === 'deal') {
   const consumerApp = !setupStep && (action === 'link' || /\b(?:iphone|android|app store|google play|ios app|mobile app|download the app|habit app)\b/i.test(told));
   // a part of the deck: its demo, and for a new part its markup and its own <style data-part> to copy (assets/parts)
   const partDemo = id => { const e = PART_DECK.find(x => x.id === id); if (!e) return '';
-    return e.kit ? ' · demo ' + ref + '/' + e.file + ': copy the finished kit section as the last section of main, data-pattern="' + e.id + '" on it'
-      : e.starter ? ' · demo ' + ref + '/' + e.file + (e.template ? ' (template data-part="' + e.template + '")' : '') + (e.recipe ? ', recipe ' + e.recipe : '')
-      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it' + (e.part === 'nav' ? '; its menu and scroll states run from the starter (assets/parts/nav.js), nothing to copy' : '') + ' (' + (e.summary || '').replace(/\.$/, '') + ')'; };
+    return e.kit ? ' Â· demo ' + ref + '/' + e.file + ': copy the finished kit section as the last section of main, data-pattern="' + e.id + '" on it'
+      : e.starter ? ' Â· demo ' + ref + '/' + e.file + (e.template ? ' (template data-part="' + e.template + '")' : '') + (e.recipe ? ', recipe ' + e.recipe : '')
+      : ' Â· demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it' + (e.part === 'nav' ? '; its menu and scroll states run from the starter (assets/parts/nav.js), nothing to copy' : '') + ' (' + (e.summary || '').replace(/\.$/, '') + ')'; };
   // (clean-6c item 1: the calm sites' bar, 16 of 16; r23 Nordlicht's colour bands "looks like a widget")
   line('nav', plan.nav + partDemo(plan.nav) + ': link directly, the links as text on the page ground or clear over the hero, six at most and one action. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
@@ -2359,12 +2359,12 @@ if (cmd === 'deal') {
   line('close', closeTaken ? 'none: ' + closeTaken + ' is the close' + (foldedClose ? ' (' + foldedClose.form + ', its form: the section plan\'s ' + foldedClose.close + ' after it folds into it, its line in the form\'s heading or lead; a form at the close is the end, nothing with words after it but the footer)' : '') + '. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + (CLOSE_RECIPE[close] || (PART_DECK.find(e => e.id === close)?.summary || '').replace(/\.$/, '')) + partDemo(close) + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // a close from the kit whose own heading is centred says so as a pattern line does, and the gate's pattern-align takes it
   // (r20 Tracewell: "a centred two-line heading" printed, data-align="centre" FAILed)
-  if (!closeTaken && close && !CLOSE_RECIPE[close] && close !== 'close-form' && (await import('./lib/pattern-check.mjs')).patternAlign(close) === 'centre') console.log(pad + 'heading centred: this close’s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block.');
+  if (!closeTaken && close && !CLOSE_RECIPE[close] && close !== 'close-form' && (await import('./lib/pattern-check.mjs')).patternAlign(close) === 'centre') console.log(pad + 'heading centred: this closeâ€™s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block.');
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   // footer-statement is the lit ground of the close, never a second statement in the footer: the closing section carries
   // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
   line('footer', plan.footer + partDemo(plan.footer) + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : PART_DECK.find(e => e.id === plan.footer)?.starter ? ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)' : '') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
-  line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + (NAME_H1.includes(hero.id) ? ' alone in the nav\'s .nav__logo or a nav part\'s name link, the link\'s aria-label the name, no name text: the hero\'s h1 is the name' : ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link')));
+  line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' Â· mark data-mark="' + plan.mark + '" (or the client\'s logo)' + (plan.mark === 'wordmark' ? ': the name alone, no mark' : ': ' + (plan.mark === 'initial' ? '<span class="mark mark--initial" aria-hidden="true">(the name\'s first letter)</span>' : '<span class="mark" data-mark="' + plan.mark + '" aria-hidden="true"></span>') + (NAME_H1.includes(hero.id) ? ' alone in the nav\'s .nav__logo or a nav part\'s name link, the link\'s aria-label the name, no name text: the hero\'s h1 is the name' : ' before the name in the nav\'s .nav__logo, or in a nav part\'s name link')));
   // the grounds line reads the scenes' grounds (clean-4 item 5; r22 Tracewell: "1 ground (page) ... the footer-statement on
   // the lit ground, data-ground=sand" against a dark close in the scenes line); plan.json grounds keeps the frame's deal
   line('grounds', sd.groundsLine(scenes, { footer: plan.footer, lit: plan.grounds?.lit, held: big && ['architecture', 'scene', 'kit', 'own'].includes(big.kind) ? scenes.find(s => s.id === big.row)?.id || '' : '' }));
@@ -2392,8 +2392,8 @@ if (cmd === 'deal') {
     return new Set([...sec.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1].replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''))).size || 1;
   } catch { return 1; } })();
   if (photoOnPage || assets.has('photo') || pictureDeal.pick.family === 'photo') sd.photoLines(scenes, { brief: briefWords, trade, client: photosSupplied(briefWords), big: bigPiece, beats: stageBeats, hero: heroPictures, heldRow: big?.row || '', inHand: pictureCount, band: photoBand, opening: opening?.id || '', page }).forEach(l => line('photos', l));
-  line('reveals', reveals === 'rise' ? 'rise · the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
-    : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
+  line('reveals', reveals === 'rise' ? 'rise Â· the sections that carry a beat reveal as they enter, about a third to a half and two at least (the gate WARNs one entrance on more than 70% of the sections); the others sit still or carry a scroll detail: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
+    : reveals === 'fade' ? 'fade Â· mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Patterns stand only on the practical rows of the scenes line (and on a quiet row when the pattern is a small spread); every other row is a scene built from the scene layer, with no pattern. Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
@@ -2410,7 +2410,7 @@ if (cmd === 'deal') {
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
-    { const sc = scenes.find(x => x.id === s.row); if (sc?.role === 'practical') console.log(pad + 'scene: a practical scene on ' + sc.ground + ' (the practical line under the scenes): take the pattern’s structure and numbers without its own panel ground, band class or white cards; its heading in the statement role, its fields and figures in the page’s type on that ground.'); }
+    { const sc = scenes.find(x => x.id === s.row); if (sc?.role === 'practical') console.log(pad + 'scene: a practical scene on ' + sc.ground + ' (the practical line under the scenes): take the patternâ€™s structure and numbers without its own panel ground, band class or white cards; its heading in the statement role, its fields and figures in the pageâ€™s type on that ground.'); }
     if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
     if (sceneRole[s.row] === 'quiet') console.log(pad + 'on a quiet scene: set it as a small spread of plain lines (names and prices or questions in rows, one sentence with its figures), no boxed panels and no cards; under 25 words of running text.');
     blue(s.id, s.kit); });
@@ -2420,8 +2420,8 @@ if (cmd === 'deal') {
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
-  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
-    : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
+  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' Â· shows: ' + b + ' (dealt where that scene\'s object changes: build it there)'
+    : /^every\b/.test(String(on)) ? ' Â· shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' Â· shows: the beat of the row you build it on; on none, leave it out'; };
   // the page's own grounds and ink for a move's colours (deal-41 item 2; r20 Tracewell: a colour turn printed "from fill
   // #000000, to fill #d60001", a studied site's red): a colour turn turns from the ground of the scene before its row to its
   // row's dealt ground, each printed with its token and hex; a studied colour in the numbers becomes one of these
@@ -2446,7 +2446,7 @@ if (cmd === 'deal') {
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
     const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';
-    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)' + ' · shows: ' + (motion.rides[m.id] === 'close' || m.fits.includes('closing') ? 'close (the bookend: what the close brings back from the hero)' : 'the beat of the section it stands in, a thread or a fact of that beat, never an effect alone'));
+    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)' + ' Â· shows: ' + (motion.rides[m.id] === 'close' || m.fits.includes('closing') ? 'close (the bookend: what the close brings back from the hero)' : 'the beat of the section it stands in, a thread or a fact of that beat, never an effect alone'));
   });
   const sceneOn = big?.kind === 'scene' && big.row ? big.row : null;
   const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
@@ -2455,7 +2455,7 @@ if (cmd === 'deal') {
     + (big?.words ? ' Nothing in --has or --carry fits a picture or list scene, so this type scene carries the page\'s own main claim: its words are that claim, 3 to 6 words, never filler.' : '')
     + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : big?.kind === 'architecture' ? 'none: the architecture ' + big.id + ' is the page\'s one held stage (the big moment line)' : move?.fact && big?.kind === 'own' ? 'none: the ' + move.id + ' move is the page\'s one held stage (the move line)' : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
-  const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
+  const bigShows = big?.beat ? ' Â· shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   const openingNote = opening ? ' The opening ' + opening.id + ' moves first, on the hero picture itself (1 to 1.6 screens, or 0.7 a beat for an assembly): this stage is the one held stage after it (2 to 4 screens), and nothing else pins.' : ' No opening on this page: the hero stands and this held stage is the one moment of the page.';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
     : big.kind === 'architecture' ? 'the architecture ' + big.id + ' (the architecture line above)' + (big.row ? ', showing the turn on ' + big.row : '') + ': the page\'s one held stage and its peak, held 2 to 4 screens with a new beat about every screen (3 or 4 beats), its picture in the grid (6 or 7 of the 12 columns, at most 55% of the screen, or the product window at its own width), never edge to edge for the whole hold; no scene or pinned kit section is built beside it. Build it first, after the hero, from its skeleton with the client\'s own content at each step; the gate\'s motion-big measures it with motion on (references/architecture.md)'
@@ -2464,17 +2464,17 @@ if (cmd === 'deal') {
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll' + (sceneMetaOf(big.id).holdOption === false ? ' (fixed by the scene: it reads no hold option)' : ' (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one)') + '. It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows + (big ? openingNote : ''));
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
-  for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
+  for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' Â· ' + part.needs);
   if (parts.some(p => ['feature-tabs','logo-row','video-inview'].includes(p.id))) line('playback', 'When two frames can share a viewport or more than two play automatically, set data-playback="manual" on extra tabs, film or logo rows.');
   if (demo) line('demo', 'loop in the ' + demo.place + ' only, 8 to 14 seconds. Script 3 to 5 steps from the notes: ' + demo.source);
   else if (page === 'software' && (typeof opt('has') === 'string' && assets.has('ui') || rows.some(row => /\b(product window|core view)\b/i.test(row)))) line('demo', 'still: keep product windows on their complete result. Set data-ui-still on a kit UI fragment.');
   if (gradient?.tier === 'quiet') {
-    line('gradient', 'quiet mist · ' + gradient.place + '. node "' + path.join(skill,'tools','gradient.mjs') + '" --tier quiet --preset mist --from index.html --zone left --seed ' + gradient.seed + ' --out assets/field.css');
+    line('gradient', 'quiet mist Â· ' + gradient.place + '. node "' + path.join(skill,'tools','gradient.mjs') + '" --tier quiet --preset mist --from index.html --zone left --seed ' + gradient.seed + ' --out assets/field.css');
   } else if (gradient) {
     const command = 'node "' + path.join(skill,'tools','gradient.mjs') + '" --tier show --preset ' + gradient.preset +
       ' --from index.html --zone ' + (gradient.zone || 'left') + ' --seed ' + gradient.seed + (gradient.placement ? ' --placement ' + gradient.placement : '');
-    line(gradient.moving ? 'moving field' : 'gradient', 'show ' + gradient.preset + ' · ' +
-      gradient.place + (gradient.slot === 'close' ? '; set data-text-zone="left" on the closing section' : '') + (gradient.zone === 'top' ? '; white ink in the top 53% (the headline runs across above the window: 480 of 900 px at 1440x900 leave the window its 420)' : '; white ink in the left 38%') + '; hues ' + (gradient.hues?.join(', ') || 'art accent at 0, −29, −58 and −87 degrees; brand resolves the four colours') + '. ' +
+    line(gradient.moving ? 'moving field' : 'gradient', 'show ' + gradient.preset + ' Â· ' +
+      gradient.place + (gradient.slot === 'close' ? '; set data-text-zone="left" on the closing section' : '') + (gradient.zone === 'top' ? '; white ink in the top 53% (the headline runs across above the window: 480 of 900 px at 1440x900 leave the window its 420)' : '; white ink in the left 38%') + '; hues ' + (gradient.hues?.join(', ') || 'art accent at 0, âˆ’29, âˆ’58 and âˆ’87 degrees; brand resolves the four colours') + '. ' +
       command + (gradient.moving ? ' --format settings --out assets/field.json' : ' --out assets/field.css'));
     if (gradient.moving) line('mount', 'node "' + path.join(skill,'scripts','effects.mjs') + '" mount --settings assets/field.json');
   }
@@ -2498,7 +2498,7 @@ if (cmd === 'deal') {
     const get = (label) => blocks.find(b => b.label === label);
     const cut = (t, n = 220) => {
       t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
-      const s = t.slice(0, n), i = Math.max(s.lastIndexOf('. '), s.lastIndexOf('; '), s.lastIndexOf(' · '));
+      const s = t.slice(0, n), i = Math.max(s.lastIndexOf('. '), s.lastIndexOf('; '), s.lastIndexOf(' Â· '));
       return (i > n * 0.45 ? s.slice(0, i) : s.replace(/\s+\S*$/, '')) + ' ...';
     };
     const out = [];
@@ -2509,7 +2509,7 @@ if (cmd === 'deal') {
     // (clean-7 item 3: each rule once in the short plan; a line the section lines or another line already say points
     // there, and the long form and the references keep the rest)
     out.push('', '==== PLAN (the decisions: build them as dealt; --verbose prints the long form, every reason, number and alternative, and keeps this deal) ====');
-    put('page', String(get('kind')?.first || '').replace(/^(\w+) · page type \1 · /, '$1 · '));   // (the page type when it is the kind: once)
+    put('page', String(get('kind')?.first || '').replace(/^(\w+) Â· page type \1 Â· /, '$1 Â· '));   // (the page type when it is the kind: once)
     put('hero row', cut(get('hero row')?.first, 260));
     put('story', cut(get('story')?.first, 200));
     // (with a move, its line stands for the turn line: the move is what the turn shows, on the turn's row; clean-9a item 2)
@@ -2528,22 +2528,22 @@ if (cmd === 'deal') {
     const arch = get('architecture'), archBuild = (arch?.more || []).find(l => /^build: /.test(l)), archNumbers = (arch?.more || []).find(l => /^numbers: /.test(l));
     // (clean-5: every built architecture is printed with its numbers, also one that holds nothing, as growing-line)
     // (with its numbers the first line is the id and those numbers: the long form keeps the line and why it was dealt)
-    if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' · build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' · ' + cut(archBuild, 200) : '')));
+    if (arch && plan.architecture !== 'classic-stack' && (plan.moment?.kind === 'architecture' || archNumbers)) put('architecture', (archNumbers ? plan.architecture + ': ' + cut(archNumbers.replace(/^numbers: /, ''), 190) + (archBuild ? ' Â· build: ' + (/<skill>\S+\.html/.exec(archBuild) || [''])[0] + ' and the runtime beside it' : '') : cut(arch.first, 160) + (archBuild ? ' Â· ' + cut(archBuild, 200) : '')));
     { const len = { 'object-assembles': '0.7 screen a beat', 'sheet-rises': '1 to 1.6 screens' }[plan.opening?.id] || '1.5 screens';
-      put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' + (plan.opening.id === 'sheet-rises' ? (plan.opening.edge === 'shaped' ? ' · its top edge straight, a notch, a line or a fog (data-edge)' : ' · its top edge straight (data-edge="straight")') : '') : 'none'); }
+      put('opening', plan.opening ? plan.opening.id + ', ' + len + ', hero + ' + (plan.opening.row || 'next section') + ': <skill>/assets/openings/' + plan.opening.id + '.html' + (plan.opening.id === 'sheet-rises' ? (plan.opening.edge === 'shaped' ? ' Â· its top edge straight, a notch, a line or a fog (data-edge)' : ' Â· its top edge straight (data-edge="straight")') : '') : 'none'); }
     { const bm = String(get('big moment')?.first || ''), ar = /^(the architecture \S+ \(the architecture line above\)[^:]*: the page's one held stage and its peak)/.exec(bm);
       put('big moment', ar ? ar[1] + '; nothing else pins beside it; build it first, after the hero' : cut(bm, 260)); }
     put('second', cut(get('second')?.first, 200));
-    put('signature', cut(String(get('signature')?.first || '').replace('SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in', 'write it now, before any section (SKILL.md step 3), as one line in')
+    put('signature', cut(String(get('signature')?.first || '').replace('references/kit.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in', 'write it now, before any section (references/kit.md step 3), as one line in')
       .replace(/<the one thing a visitor will remember[^>]*>/, '<the one thing a visitor will remember>').replace(/<how: [^>]*>/, '<how>'), 220));
     // each section in one line: its scene role (data-bleed where dealt), heading size, ground, what builds it, its picture
     const H = { display: 'display line', statement: 'statement heading', quiet: 'quiet heading' };
-    const shows = (i) => { const b = get('section ' + (i + 1)); return b ? b.first.replace(/^shows\s+/, '').split(' · ')[0] : (plan.shows || [])[i] || ''; };
+    const shows = (i) => { const b = get('section ' + (i + 1)); return b ? b.first.replace(/^shows\s+/, '').split(' Â· ')[0] : (plan.shows || [])[i] || ''; };
     // (a row's key: '#menu', or 'section 3' on a page without a section plan; the first word alone matched every
     // 'section N' row to the big piece's row)
     const rowKey = (r) => { const t = String(r || '').trim(); return (/^section \d+/i.exec(t) || /^\S+/.exec(t) || [''])[0].toLowerCase(); };
     const rowIs = (r, id) => !!r && rowKey(r) === rowKey(id);
-    put('sections', plan.scenes.length + ': role · heading · ground · what builds it · its picture (data-bleed only where it says so)');
+    put('sections', plan.scenes.length + ': role Â· heading Â· ground Â· what builds it Â· its picture (data-bleed only where it says so)');
     plan.scenes.forEach((s, i) => {
       const pat = (plan.patterns?.sections || []).find(p => rowIs(p.row, s.id));
       const build = i === 0 ? 'the hero ' + plan.hero
@@ -2554,20 +2554,20 @@ if (cmd === 'deal') {
         : rowIs(plan.big?.second?.row, s.id) ? 'the second change (above)'
         : i === plan.scenes.length - 1 && plan.big?.callback ? (plan.big.id === 'photo-bleed' ? 'the close, answering the hero in words, never its photograph again' : 'the close, calling back to the hero') : 'the scene layer';
       const what = shows(i);
-      out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' · ' + (H[s.heading] || s.heading) + (s.size === 'statement' ? ' (.h-statement)' : '') + ' · ' + (s.ground || '--p-bg') + ' · ' + build + (what ? ' · ' + cut(what, 90) : ''));
+      out.push('    ' + String(s.id).padEnd(12) + ' ' + s.role + (s.bleed ? ' (data-bleed)' : '') + ' Â· ' + (H[s.heading] || s.heading) + (s.size === 'statement' ? ' (.h-statement)' : '') + ' Â· ' + (s.ground || '--p-bg') + ' Â· ' + build + (what ? ' Â· ' + cut(what, 90) : ''));
     });
     const sc = get('scenes');
     if (sc) {
       put('scene roles', 'data-scene="<role>" and data-ground on each section as its line names them; boxed panels only in a practical scene (references/picture-idea.md)');
       put('captions', cut('words on a photograph: ' + String(sc.more.find(l => /^captions: /.test(l)) || '').replace(/^captions: [^:]*: /, '').replace(/ \([^)]*\)/g, ''), 300)); }
     const moves = blocks.filter(b => /^move \d/.test(b.label));
-    put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' · ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
+    put('motion', moves.length ? moves.map(b => cut(b.first, 200) + (b.more.find(l => /^build: /.test(l)) ? ' Â· ' + cut(b.more.find(l => /^build: /.test(l)), 200) : '')).join(' | ')
       : 'one idea: ' + (plan.move ? 'the move' : plan.moment ? 'the held stage' + (plan.moment.row ? ' on ' + rowKey(plan.moment.row) : '') + ' carries the page\'s story' : 'the hero entrance') + '; everything else stays quiet: text rises 16px, pictures fade in, no parallax, no scale-in');
     const attrs = [];
     for (const l of ['entrance', 'headings', 'reveal size', 'curve', 'action', 'buttons', 'density', 'pictures', 'grade']) { const m = /data-[\w-]+="[^"]*"/.exec(get(l)?.first || '') || /data-[\w-]+="[^"]*"/.exec((get(l)?.more || []).join(' ')); if (m) attrs.push(m[0]); }
     put('attributes', attrs.join(' ') + (attrs.length ? ' (on <html>; data-enter on the hero)' : ''));
     { const mk = /data-mark="([^"]+)"/.exec((get('buttons')?.first || '') + ' ' + (get('buttons')?.more || []).join(' '));
-      put('nav', cut((get('nav')?.first || '').split(' · ')[0], 80) + (mk ? ' · mark data-mark="' + mk[1] + '" on the logo' : '') + ' · close ' + cut(get('close')?.first, 120) + ' · footer ' + cut((get('footer')?.first || '').split(' · ')[0], 60)); }
+      put('nav', cut((get('nav')?.first || '').split(' Â· ')[0], 80) + (mk ? ' Â· mark data-mark="' + mk[1] + '" on the logo' : '') + ' Â· close ' + cut(get('close')?.first, 120) + ' Â· footer ' + cut((get('footer')?.first || '').split(' Â· ')[0], 60)); }
     if (get('booking')) put('booking', cut(get('booking').first, 200));
     // (the forms line keeps its decisions whole: the one form and where it stands, the rows built as part of the story;
     // cutting it at 200 characters dropped "never a second form")

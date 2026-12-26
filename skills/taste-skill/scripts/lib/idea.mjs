@@ -121,7 +121,7 @@ export function parseIdea(text) {
     else if ((m = line.match(/^(?:idea|concept)\s*:\s*(.+)$/i))) out.concept = m[1].trim();
     else if ((m = line.match(/^has\s*:\s*(.+)$/i))) out.has = m[1].trim();
     else if ((m = line.match(/^unlike\s*:\s*#([A-Za-z][\w-]*)\s*\|\s*(.{8,})$/i))) out.unlike.set(m[1], m[2].trim());
-    else if ((m = line.match(/^take\s*:\s*#([A-Za-z][\w-]*)\s*(?:->|→|\|)\s*`?((?:kit:)?[a-z0-9][\w:-]*)`?/i))) out.take.set(m[1], m[2]);
+    else if ((m = line.match(/^take\s*:\s*#([A-Za-z][\w-]*)\s*(?:->|â†’|\|)\s*`?((?:kit:)?[a-z0-9][\w:-]*)`?/i))) out.take.set(m[1], m[2]);
     else if ((m = line.match(/^#([A-Za-z][\w-]*)\s*[|:]\s*(.+)$/))) out.rows.set(m[1], (out.rows.has(m[1]) ? out.rows.get(m[1]) + ' ' : '') + m[2].trim());
   }
   return out;
@@ -203,7 +203,7 @@ export function materialOf(rows, has = '') {
     photos: /photo|photograph|picture|film|video|portrait/.test(t),
     ui: /\bui\b|product view|window|screen|\bapp\b|interface|dashboard/.test(t),
     drawn: /\bdrawn\b|drawing|illustrat|pixel/.test(t),
-    figures: /figure|number|\bstat|price|€|\$|%/.test(t),
+    figures: /figure|number|\bstat|price|â‚¬|\$|%/.test(t),
   };
 }
 const moveFits = (m, kind, mat) => fitsKind(m.fits, kind) && !(m.needs || []).some(n => (n === 'photos' && !mat.photos) || (n === 'ui' && !mat.ui) || (n === 'figures' && !mat.figures));
@@ -429,7 +429,7 @@ const has = (el, test) => { let hit = false; walk(el, k => { if (!hit && test(k)
 const isPic = k => ['img', 'picture', 'video'].includes(k.tag) || k.tag === 'svg' && /role\s*=\s*"img"/.test(k.attrs || '');
 const isIcon = k => k.tag === 'svg' && !/role\s*=\s*"img"/.test(k.attrs || '') || /\b(?:icon|ic|glyph|i)\b/.test(attr(k, 'class') || '') && ['span', 'i', 'svg', 'img'].includes(k.tag);
 const isHead = k => /^h[2-4]$/.test(k.tag);
-const PRICE = /(?:[€$£¥]\s?\d|\d[\d.,]*\s?(?:€|EUR|USD|GBP|kr)\b)/;
+const PRICE = /(?:[â‚¬$Â£Â¥]\s?\d|\d[\d.,]*\s?(?:â‚¬|EUR|USD|GBP|kr)\b)/;
 const sig = k => k.tag + '.' + ((attr(k, 'class') || '').trim().split(/\s+/)[0] || '');
 // the generic structure one section is built as, else null
 export function builtForm(section) {
@@ -498,7 +498,7 @@ export async function ideaGateChecks(dot, skillDir, html = '') {
   const read = f => { try { return fs.readFileSync(path.join(dot, f), 'utf8'); } catch { return null; } };
   const sections = read('sections.txt');
   if (sections === null || !parseRows(sections).length) return [];
-  const fix = 'write your idea in .taste-skill/idea.md, then run node <skill>/scripts/idea-check.mjs and act on what it prints (SKILL.md step 3)';
+  const fix = 'write your idea in .taste-skill/idea.md, then run node <skill>/scripts/idea-check.mjs and act on what it prints (references/kit.md step 3)';
   let rec = null;
   try { rec = JSON.parse(read('idea.json') || 'null'); } catch { rec = null; }
   const copy = read('copy.md') || '';
