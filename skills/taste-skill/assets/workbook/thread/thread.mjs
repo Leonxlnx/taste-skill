@@ -157,7 +157,7 @@ export function mount(root, options = {}) {
       ink.style.visibility = ''
       update()
       position()
-      if (!open && start != null && !notes.length) {
+      if (!open && start != null && !notes.length && !input.value.trim()) {
         const returnFocus = doc.activeElement === pin
         passages.get(p).remove()
         if (returnFocus) {

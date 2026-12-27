@@ -4,8 +4,10 @@ export function mount(root, options = {}) {
   const n = points?.length
   if (!n || ![start, end, marker].every(Number.isInteger) || start < 0 || start >= end ||
       end >= n || marker < start || marker > end ||
-      points.some(p => !p.label || !Number.isFinite(p.value) || p.value < 0))
-    throw new RangeError('Check points and interval indices')
+      !strides.every(x => Number.isSafeInteger(x) && x > 0) ||
+      !ticks.every(x => Number.isFinite(x) && x >= 0) ||
+      points.some(p => !p?.label || !Number.isFinite(p.value) || p.value < 0))
+    throw new RangeError('Check points, interval indices, nonnegative ticks and positive integer strides')
 
   const ceiling = Math.max(...ticks, ...points.map(p => p.value)) || 1
   const el = (parent, tag, name, text) => {

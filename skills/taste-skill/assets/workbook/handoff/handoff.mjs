@@ -1,6 +1,7 @@
 // Both scenes stay in layout. Only the object travels between their slots.
 export function mount(root, options = {}) {
   const stage = root.querySelector("[data-stage]")
+  if (!stage) throw new Error("Handoff needs a [data-stage] container.")
   const scenes = [...stage.querySelectorAll(":scope > [data-scene]")]
   const slots = scenes.map(scene => scene.querySelector("[data-slot]"))
   const item = stage.querySelector(":scope > [data-object]")

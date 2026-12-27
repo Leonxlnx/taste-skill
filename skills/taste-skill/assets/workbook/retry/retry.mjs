@@ -65,7 +65,7 @@ export function mount(root, options = {}) {
       paint(row, row.invalid === field.value ? 'failed' : 'edited')
       update()
     }, { signal })
-    action.addEventListener('click', () => {
+    action?.addEventListener('click', () => {
       if (row.state !== 'failed' || !row.suggestion) return
       field.value = row.suggestion.value
       field.dispatchEvent(new Event('input', { bubbles: true }))
@@ -90,8 +90,10 @@ export function mount(root, options = {}) {
       row.invalid = result?.invalid ? value : undefined
       row.note.textContent = result?.message || 'Speichern nicht bestätigt. Bitte erneut versuchen.'
       row.suggestion = result?.invalid && result.suggestion
-      row.action.hidden = !row.suggestion
-      row.action.textContent = row.suggestion?.label || ''
+      if (row.action) {
+        row.action.hidden = !row.suggestion
+        row.action.textContent = row.suggestion?.label || ''
+      }
       paint(row, result?.invalid ? 'failed' : 'error')
     }
     update()
@@ -123,8 +125,11 @@ export function mount(root, options = {}) {
     for (const row of entries) {
       paint(row, 'open')
       row.mark.remove()
-      row.note.textContent = row.action.textContent = ''
-      row.action.hidden = true
+      row.note.textContent = ''
+      if (row.action) {
+        row.action.textContent = ''
+        row.action.hidden = true
+      }
       for (const [key, value] of row.original) {
         if (value === null) row.field.removeAttribute(key)
         else row.field.setAttribute(key, value)

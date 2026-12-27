@@ -6,9 +6,9 @@ export function mount(root, options = {}) {
     limits = [160, 192], value = 176, unit = 'KiB',
     source = '', subject = 'Run', label = 'Limit'
   } = options
-  if (jobs.length !== 4 || limits.length < 2 ||
+  if (jobs.length !== 4 || limits.length < 2 || new Set(limits).size !== limits.length ||
       ![...limits, value].every(n => Number.isSafeInteger(n) && n >= 0)) {
-    throw new TypeError('Expected four jobs, two or more limits and nonnegative integer quantities.')
+    throw new TypeError('Expected four jobs, two or more distinct limits and nonnegative integer quantities.')
   }
   mountedRunbooks.get(root)?.()
   const doc = root.ownerDocument

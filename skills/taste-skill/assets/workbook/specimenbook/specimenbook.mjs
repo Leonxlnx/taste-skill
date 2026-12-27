@@ -11,7 +11,7 @@ export function mount(root, options = {}) {
   const listen = (el, type, fn) => el?.addEventListener(type, fn, {signal: events.signal})
   const box = el => el.getBoundingClientRect()
   const fmt = options.format || ((n, total) => (2*n+1) + '–' + (2*n+2) + ' / ' + (2*total))
-  let picked = Math.min(volumes.length - 1, Math.max(0, options.initial || 0))
+  let picked = Math.min(volumes.length - 1, Math.max(0, Number.isFinite(options.initial) ? Math.trunc(options.initial) : 0))
   let open = false, job
   const spread = () => books[picked].children[memory[picked]]
   const state = () => open ? picked + '/' + memory[picked] : '-'

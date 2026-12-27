@@ -1,6 +1,6 @@
 export interface Options {
   jobs?: readonly [string, string, string, string]
-  /** Two or more nonnegative safe integers. The first sets the opening run. */
+  /** Two or more distinct nonnegative safe integers. The first sets the opening run. */
   limits?: readonly [number, number, ...number[]]
   /** Nonnegative safe integer compared with the limit. */
   value?: number

@@ -98,7 +98,7 @@ function render(ctx, view, plates, sky, ink, east) {
     ctx.globalAlpha = Math.max(0, 2 * view[i+4] * (1-wide) - 1)
     ctx.fillStyle = light
     ctx.font = 'italic 31px ' + face
-    if (ctx.globalAlpha) for (const [a,d,,name,dx,dy] of stars) {
+    if (ctx.globalAlpha) for (const [a,d,,name,dx=0,dy=0] of stars) {
       if (!name) continue
       const [x,y] = xy(a,d)
       label(name,x+dx,y+dy,dx<0?'right':dx>0?'left':'center')
