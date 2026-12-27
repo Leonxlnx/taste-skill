@@ -163,6 +163,8 @@ function enhance(details) {
 
 ## Build a React scene around a real decision
 
+For a concrete task, try `node "<skill>/scripts/workbook.mjs" --scenes --find "move a tab between browser profiles"`. Write the visitor’s action in English or German. The optional lookup asks up to three questions. Check both the requested interaction and the material before using a result. A phrase match alone can be misleading. Lookup writes nothing. If no question fits, build the effect directly with the supplied work.
+
 Use `node "<skill>/scripts/workbook.mjs" --scenes` to see which tasks have a complete React implementation. Add `--json` for the inventory. When the action and available material fit, the plan can suggest one scene. Ordinary site work needs no extra source. That hint leaves the project and framework alone. A still page, a quiet task and a dashboard get no automatic suggestion.
 
 ```sh

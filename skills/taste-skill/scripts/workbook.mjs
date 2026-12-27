@@ -4,7 +4,7 @@
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --roles [--json]
          node workbook.mjs --components | --component <name>
-         node workbook.mjs --scenes [--json] | --scene <name>
+         node workbook.mjs --scenes [--find "task"] [--json] | --scene <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
          node workbook.mjs --library
@@ -74,6 +74,13 @@ async function run(){
       title:section(key)?.title??({hero:'Automatic opening',help:'Requested FAQ',end:'Closing and footer',proof:'Evidence',visit:'Plan a visit',people:'Team',action:'Call to action'})[key]??key
     }))
     return console.log(v.json?JSON.stringify(rows,null,2):rows.map(t=>t.role+'   '+t.layouts+'   '+t.title).join('\n'))
+  }
+  if(v.scenes&&v.find!==undefined){
+    if(args.length||Object.keys(v).some(k=>!['scenes','find','json'].includes(k)))
+      throw Error('Use --scenes --find "interaction" with optional --json.')
+    const {findScenes,prompts}=await import('../assets/workbook/scene-search.mjs')
+    const hits=findScenes(v.find)
+    return console.log(v.json?JSON.stringify(hits,null,2):prompts(hits))
   }
   if(v.find!==undefined||v.event!==undefined||v.track!==undefined){
     const {search,describe,exportTrack}=await import('../assets/workbook/motion-search.mjs')

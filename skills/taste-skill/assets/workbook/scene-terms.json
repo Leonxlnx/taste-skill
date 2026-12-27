@@ -1,0 +1,258 @@
+[
+  {
+    "id": "adapt",
+    "material": "campaign title|headline|tagline|key visual|campaign artwork|poster|billboard|book cover|Instagram story|ad formats|aspect ratios|linked designs|Kampagnentitel|Überschrift|Schriftzug|Werbespruch|Plakat|Plakatwand|Buchcover|Storyformat|Werbemittel|Seitenverhältnisse|Bildmotiv|Hochformat und Querformat",
+    "operation": "edit the title|change the headline|type a slogan|rename the campaign|try longer text|edit once|switch formats|adapt the design|resize artwork|preview all sizes|Titel ändern|Überschrift bearbeiten|Text eintippen|Slogan austauschen|längeren Text ausprobieren|einmal eingeben|Format wechseln|Motiv anpassen|alle Größen anzeigen|auf Formate übertragen",
+    "outcome": "recompose|artwork rearranges|illustration moves|makes room|line breaks|text wraps|all formats update|same design everywhere|updates as you type|stays in sync|one title across formats|ordnet sich neu|Motiv wandert|macht Platz|Zeilenumbruch|Text bricht um|passt sich an|alle Formate gleichzeitig|überall aktualisiert|beim Tippen|gleicher Titel|Bild rückt zur Seite",
+    "avoid": "batch image conversion|crop a photo|file format converter|responsive grid bug|translate a headline|Dateikonvertierung|Foto zuschneiden|Bildkomprimierung|Überschrift übersetzen",
+    "question": "Can you edit one headline and see the text and illustration move to fit several formats at once?"
+  },
+  {
+    "id": "atlas",
+    "material": "article collection|illustrated archive|articles|illustrated collection|search terms|query words|keyword search|full text|search results|document collection|BM25|Artikelsammlung|illustriertes Archiv|Artikel|Notizsammlung|Suchbegriffe|Suchanfrage|Stichwortsuche|Volltextsuche|Suchergebnisse|Trefferliste|Dokumentensammlung",
+    "operation": "rerank|rank articles|search the collection|type a query|add a keyword|remove a term|sort by relevance|break down scores|inspect matches|open a result|neu sortieren|Artikel durchsuchen|Suchbegriff eingeben|Suchwort hinzufügen|Begriff entfernen|nach Relevanz ordnen|Treffer gewichten|Punkte aufschlüsseln|Treffer öffnen",
+    "outcome": "why this result|why it ranks first|best match|ranking changes|relevance score|score breakdown|points per word|term contribution|matching passages|top hit|warum dieser Treffer|warum ganz oben|bester Treffer|Reihenfolge ändert sich|Relevanzwert|Punkte pro Wort|Wortgewichtung|Beitrag jedes Suchbegriffs|Fundstellen|Trefferreihenfolge",
+    "avoid": "world map|star chart|search engine optimization|sort alphabetically|Weltkarte|Sternenkarte|Suchmaschinenoptimierung|alphabetisch sortieren",
+    "question": "Should typing reorder the articles and show how each search word affects their scores?"
+  },
+  {
+    "id": "binding",
+    "material": "art book|photo book|bound volume|illustrated plates|print collection|museum catalogue|book cover|book spine|page corner|book pages|two-page spread|Bildband|Fotobuch|Kunstbuch|Tafelwerk|Druckgrafiken|Ausstellungskatalog|Bucheinband|Buchrücken|Seitenecke|Buchseiten|Doppelseite",
+    "operation": "turn a page|flip through|leaf through|open the cover|drag a corner|browse plates|magnify|zoom into details|look closer|inspect a print|umblättern|durchblättern|blättern|Buch aufschlagen|an der Ecke ziehen|Seite umlegen|vergrößern|reinzoomen|genauer anschauen|unter die Lupe",
+    "outcome": "page turn|page curl|flipbook|like a real book|facing pages|full plate|magnified detail|close look|image credits|illustrated index|Blättereffekt|Seitenwechsel|wie ein echtes Buch|Buchansicht|gegenüberliegende Seiten|ganzseitige Abbildung|Detailansicht|Vergrößerung|Bildnachweise|Bildverzeichnis",
+    "avoid": "PDF merge|book a table|bind a book|bookbinding tutorial|product carousel|PDF zusammenfügen|Tisch buchen|Buch selbst binden|Bindeanleitung|Produktkarussell",
+    "question": "Should readers turn pages like a real book and zoom in on details of each print?"
+  },
+  {
+    "id": "breakpoint",
+    "material": "responsive grid|grid|CSS grid|grid columns|viewport|breakpoint|mobile layout|screen width|grid tracks|minmax|auto-fit|fixed columns|card grid|Spaltenraster|Kartenraster|Bildschirmbreite|Fensterbreite|Handyansicht|Mobilansicht|Spaltenbreite|Mindestbreite|Spaltenzahl|Umbruchpunkt|schmaler Bildschirm",
+    "operation": "resize the viewport|drag the edge|shrink the window|make it narrower|test mobile|switch to mobile|where it breaks|fix the grid|repair the layout|change the CSS|show grid lines|schmaler ziehen|Fenster verkleinern|Breite ändern|am Rand ziehen|mobil testen|Handy simulieren|Raster reparieren|Layout korrigieren|Umbruch prüfen|CSS anpassen|Spalten einblenden",
+    "outcome": "overflow|horizontal scroll|sideways scrolling|gets cut off|off screen|spills out|broken layout|wrap to fit|columns reflow|fits on mobile|Überlauf|läuft über|ragt heraus|ragt rechts raus|abgeschnitten|seitlich scrollen|horizontaler Scrollbalken|Layout bricht|zerschießt das Layout|Spalten umbrechen|passt aufs Handy|nichts ragt raus",
+    "avoid": "debugger breakpoint|pause execution|image cropping|campaign formats|breakpoint chart|Haltepunkt|Debugger anhalten|Bild zuschneiden|Kampagnenformate",
+    "question": "Can you narrow the grid until it overflows and see how a fix makes the columns fit?"
+  },
+  {
+    "id": "cascade",
+    "material": "interface layers|UI layers|live components|layers|Ebenen|React components|component tree|render cycle|state change|props|memoization|React.memo|exploded view|Oberfläche|UI-Ebenen|Schichten|Komponentenbaum|React-Komponenten|Zustandsänderung|Renderzyklus|Memoisierung|Explosionsansicht",
+    "operation": "pull apart|separate layers|peel back|spread out|explode the view|change a selection|toggle memoization|compare renders|trace updates|highlight updates|reassemble|auseinanderziehen|Ebenen trennen|aufklappen|in Schichten zerlegen|Auswahl ändern|Memoisierung einschalten|Updates vergleichen|Änderungen verfolgen|Aktualisierungen hervorheben|zusammensetzen",
+    "outcome": "what rerenders|rerender|re-renders|render count|unnecessary renders|skipped renders|affected components|what stays unchanged|only changed parts|updates propagate|naive vs memoized|renders again|was rendert neu|neu gerendert|unnötige Renderings|betroffene Komponenten|was bleibt gleich|nur geänderte Teile|ändert sich mit|wird aktualisiert|übersprungene Updates|weniger Renderdurchläufe",
+    "avoid": "CSS specificity|cascading styles|parallax scrolling|layer opacity|hardware teardown|CSS-Spezifität|Parallaxeffekt|Ebenendeckkraft|Gerätezerlegung",
+    "question": "Can you separate a live interface into layers and compare which ones update after the same edit?"
+  },
+  {
+    "id": "delta",
+    "material": "timetable|service update|ferry schedule|itinerary|departure time|boarding point|platform change|intermediate stop|route changes|revised schedule|Fahrplan|Fahrplanänderung|Fährverbindung|Reiseverlauf|Abfahrtszeit|Anleger|Gleiswechsel|Bahnsteig|Zwischenhalt|Streckenänderung|Haltestelle|Fährfahrplan|service changes",
+    "operation": "compare timetables|review changes|keep individual changes|pick which changes|reject an edit|switch platforms|skip a stop|delay departure|scrub between versions|undo a change|Fahrpläne vergleichen|Änderungen prüfen|einzeln übernehmen|Änderung ablehnen|Gleis wechseln|Halt streichen|Abfahrt verschieben|zwischen Versionen wechseln|Änderung zurücknehmen|Halt beibehalten",
+    "outcome": "before and after|updated timetable|final itinerary|which stops remain|later departure|new platform|cancelled stop|revised route|preview the changes|what changed|vorher und nachher|neuer Fahrplan|aktualisierter Reiseplan|welche Halte bleiben|spätere Abfahrt|anderes Gleis|Halt entfällt|geänderte Strecke|Fahrplanvorschau|was sich ändert",
+    "avoid": "live tracking|book tickets|route planner|calendar appointments|vehicle location|Echtzeitortung|Fahrkarten buchen|Routenplaner|Terminkalender|Liveposition",
+    "question": "Should people choose which timetable changes to keep and preview the resulting trip?"
+  },
+  {
+    "id": "dispatch",
+    "material": "heartbeat|worker|cron job|scheduled task|background job|check-in|health check|ping interval|grace period|deadline|incident timeline|Lebenszeichen|Hintergrundprozess|Cronjob|Dienst|Statusmeldung|Kontrollsignal|Meldeintervall|Zeitplan|Schonfrist|Karenzzeit|Toleranzzeit|Nachfrist",
+    "operation": "stop a worker|pause the job|interrupt the service|kill the process|skip a ping|simulate downtime|delay a check-in|adjust grace period|restart the worker|trace a missed check-in|inspect the timeline|Worker stoppen|Prozess anhalten|Dienst unterbrechen|Ping auslassen|Ausfall simulieren|Meldung verpassen|Frist ändern|Wartezeit einstellen|neu starten|Zeitachse prüfen",
+    "outcome": "missed heartbeat|missed check-in|stops reporting|goes silent|overdue|alert fires|when does it alert|incident opens|prevent an alert|back online|incident resolved|Lebenszeichen fehlt|meldet sich nicht|Ping bleibt aus|überfällig|Frist abgelaufen|Alarm auslösen|wann kommt der Alarm|Störungsmeldung|Alarm vermeiden|wieder erreichbar|Störung behoben",
+    "avoid": "heart rate|fitness tracker|staff scheduling|employee attendance|package tracking|Herzfrequenz|Pulsmesser|Schichtplanung|Anwesenheitskontrolle|Sendungsverfolgung",
+    "question": "Can you stop a worker and see the alert when a missed check-in passes its grace period?"
+  },
+  {
+    "id": "encore",
+    "material": "photo shoot|photoshoot|shoot proofs|event photos|concert photography|gig shots|wedding photos|band photos|contact sheet|client gallery|Fotoshooting|Shooting|Konzertfotos|Hochzeitsbilder|Veranstaltungsfotos|Bandfotos|Kontaktbogen|Kundengalerie|Bildreportage",
+    "operation": "shortlist|pick three|choose favorites|mark favourites|narrow it down|pick the keepers|add to selection|reorder photos|drag into order|swap shots|aussuchen|drei auswählen|Favoriten markieren|rauspicken|vorsortieren|in die engere Wahl|Auswahl treffen|umsortieren|Reihenfolge ändern|Bilder tauschen",
+    "outcome": "client selection|final picks|best three|three shots|short edit|client review|photo sequence|venue brief|keepers|side by side|Kundenauswahl|Bildauswahl|Dreierauswahl|die drei besten|drei Favoriten|kleine Vorauswahl|für den Kunden|zur Freigabe|Bildfolge|nebeneinander vergleichen",
+    "avoid": "retouch portraits|color correction|book a shoot|autoplay slideshow|Porträts retuschieren|Farbkorrektur|Shooting buchen|automatische Diashow",
+    "question": "Should visitors pick up to three photos from a shoot and put them in order for a client?"
+  },
+  {
+    "id": "folio",
+    "material": "poster|layered artwork|poster layers|cutouts|type layers|moving elements|keyframes|timeline|time ruler|animation tracks|Plakat|Plakatebenen|Bildebenen|Einzelelemente|Schriftzug|Ausschnitte|Schlüsselbilder|Zeitachse|Zeitleiste|Animationsspuren",
+    "operation": "move a layer|drag an object|animate elements|set keyframes|retime|drag the diamonds|scrub the timeline|change easing|start later|shift the timing|Ebene verschieben|Objekt ziehen|Elemente animieren|Keyframes setzen|Timing ändern|Schlüsselbilder verschieben|Zeitpunkt verschieben|zeitlich versetzen|Tempo anpassen|später einsetzen|früher starten",
+    "outcome": "motion poster|animated poster|moving poster|kinetic typography|seamless loop|looping animation|staggered motion|animated SVG|independent movement|timed entrance|animiertes Plakat|bewegtes Poster|Plakatanimation|bewegte Schrift|Endlosschleife|nahtloser Loop|zeitversetzte Bewegung|SVG-Animation|getrennt bewegen|nacheinander erscheinen",
+    "avoid": "camera pan|Ken Burns|trim a clip|static poster|print layout|Kameraschwenk|Kamerafahrt|Video schneiden|statisches Plakat|Drucklayout",
+    "question": "Should visitors move individual poster layers and drag keyframes to change their timing?"
+  },
+  {
+    "id": "forecast",
+    "material": "next word|next token|sentence starter|sentence fragment|prompt|language model|word prediction|predictive text|token probabilities|word choices|sentence context|nächstes Wort|nächste Wörter|Folgewort|Satzanfang|Satzfragment|Sprachmodell|Wortvorhersage|Wortvorschläge|Wortwahrscheinlichkeiten|Satzkontext|next-word prediction|Satzfortsetzung",
+    "operation": "change the context|swap a word|change the prompt|edit the sentence|predict the next word|pick the next word|complete the sentence|branch the sentence|choose a continuation|build word by word|Kontext ändern|Wort austauschen|Satzanfang ändern|Prompt wechseln|nächstes Wort wählen|Satz vervollständigen|Satz weiterbauen|Wort für Wort|weiterschreiben",
+    "outcome": "what comes next|most likely word|possible endings|possible continuations|odds shift|probability distribution|more likely|probabilities change|prediction tree|branching sentences|was kommt als Nächstes|wahrscheinlichstes Wort|mögliche Satzenden|mögliche Fortsetzungen|Chancen verschieben sich|Wahrscheinlichkeitsverteilung|wird wahrscheinlicher|Wahrscheinlichkeiten ändern sich|Wortbaum",
+    "avoid": "weather forecast|sales prediction|spelling correction|autocomplete addresses|Wettervorhersage|Umsatzprognose|Rechtschreibprüfung|Adresssuche",
+    "question": "Should changing the sentence change the odds for each possible next word?"
+  },
+  {
+    "id": "foundry",
+    "material": "radial icon|logo|emblem|petal|flower mark|iris|aperture blades|rosette|repeating blades|app icon|radiales Symbol|Bildmarke|Blütenblatt|Blüte|Irisblende|Lamellen|Blütenform|Flügel|Logoform|Signet",
+    "operation": "bend a petal|curl the tip|reshape a blade|edit one petal|repeat around|change petal count|adjust depth|tilt the icon|emboss|press into paper|Blütenblatt biegen|Spitze krümmen|Lamelle formen|Kontur verbiegen|kreisförmig wiederholen|Blattzahl ändern|Prägetiefe einstellen|Symbol kippen|prägen|ins Papier drücken",
+    "outcome": "flat vector|vector icon|raised logo|polished relief|embossed logo|debossed|paper impression|paper imprint|3D icon|rotational symmetry|Vektorgrafik|flaches Logo|Relief|erhabenes Logo|Blindprägung|Tiefprägung|Papierprägung|Abdruck im Papier|dreidimensionales Symbol|Drehsymmetrie",
+    "avoid": "icon library|font generator|trace bitmap|flower identification|camera aperture settings|Icons durchsuchen|Schrift entwerfen|Bitmap vektorisieren|Blumen bestimmen|Kamerablende einstellen",
+    "question": "Should bending one petal reshape the whole icon as a flat design, a relief and a paper imprint?"
+  },
+  {
+    "id": "gesture",
+    "material": "freehand|stroke|freehand stroke|hand drawn line|squiggle|scribble|doodle|brush stroke|ribbon pen|stylus|Bézier path|anchor points|Freihand|Freihandlinie|Gekritzel|Stiftstrich|Kritzelei|Schnörkel|Pinselstrich|Schwung|Zeichenfläche|Bézierkurve|Ankerpunkte|Griffpunkte",
+    "operation": "draw freehand|sketch|draw a line|smooth out|steady my stroke|edit curves|drag anchors|pull handles|split a curve|adjust tangents|frei zeichnen|kritzeln|Linie ziehen|Strich glätten|Wackler raus|Kurven bearbeiten|Anker verschieben|an Griffen ziehen|Kurve teilen|Tangenten anpassen",
+    "outcome": "smooth stroke|clean curves|editable path|vector stroke|Bézier curves|flowing line|ribbon stroke|calligraphic flourish|editable SVG|no jitters|glatte Linie|saubere Kurven|editierbarer Pfad|Vektorpfad|geschwungene Linie|Bandform|Schönschrift|bearbeitbare Kurven|ohne Zittern|sauberer Strich",
+    "avoid": "gesture recognition|swipe navigation|signature verification|handwriting recognition|photo tracing|Gestensteuerung|Wischgesten|Unterschrift prüfen|Handschrifterkennung|Foto nachzeichnen",
+    "question": "Should visitors draw a freehand line, smooth it and edit the curves with handles?"
+  },
+  {
+    "id": "ink",
+    "material": "squeegee|silkscreen|silk screen|printing screen|ink|stencil|printing plates|paper stock|poster illustration|wooden handle|Rakel|Siebdruckrahmen|Drucksieb|Druckfarbe|Schablone|Druckplatten|Papierbogen|Druckmotiv|Holzgriff",
+    "operation": "pull the squeegee|drag the handle|spread ink|push ink through|print by hand|pull a print|second pass|back and forth|overprint|layer the inks|rakeln|Rakel ziehen|Farbe durchdrücken|Farbe auftragen|von Hand drucken|zweiter Durchgang|hin und her|zurückziehen|übereinanderdrucken|überdrucken",
+    "outcome": "screenprint|screen print|screen printing|two ink passes|two colour print|two color print|red then black|color by color|layer by layer|hand pulled print|registered colours|Siebdruck|Zweifarbdruck|zweifarbig|zwei Druckgänge|erst rot dann schwarz|Farbe für Farbe|Schicht für Schicht|Handabzug|passgenauer Druck",
+    "avoid": "printer settings|print dialog|inkjet printer|signature pad|tattoo design|Druckereinstellungen|Druckdialog|Tintenstrahldrucker|Unterschriftenfeld|Tattoo Vorlage",
+    "question": "Should visitors pull a squeegee twice to print the illustration in two colours?"
+  },
+  {
+    "id": "inklink",
+    "material": "sources|citations|quoted passages|excerpts|conflicting claims|publication dates|source documents|evidence|cited answer|competing values|Quellen|Quellenangaben|Textstellen|Auszüge|Zitate|widersprüchliche Angaben|Veröffentlichungsdatum|Quellenauszüge|Belege|Antwort mit Quellen|abweichende Zahlen",
+    "operation": "exclude a source|turn off sources|drop a source|ignore a page|prefer the latest|compare claims|trace a fact|follow a citation|check the original|extract facts|Quelle ausschließen|Quelle abwählen|Quelle rausnehmen|Quelle weglassen|neueste bevorzugen|Aussagen abgleichen|Angaben zurückverfolgen|Beleg anklicken|Originalstelle lesen|Fakten herausziehen",
+    "outcome": "answer changes|which facts change|who said what|where it came from|supporting quote|conflicting dates|missing information|no evidence|latest value|source attribution|Antwort ändert sich|welche Angaben bleiben|wer sagt was|woher stammt das|passendes Zitat|widersprüchliche Datumsangaben|Angabe fehlt|unbelegt|aktuellster Wert|Quellennachweis",
+    "avoid": "format citations|generate bibliography|rank search results|plagiarism checker|Zitierstil|Literaturverzeichnis erstellen|Suchtreffer sortieren|Plagiatsprüfung",
+    "question": "Should removing a source show which parts of an answer change or lose support?"
+  },
+  {
+    "id": "interval",
+    "material": "three photos|three viewpoints|three stills|matched photographs|foreground subject|subject outline|cutout|silhouette|crowd|stage|headline|typography|drei Fotos|drei Perspektiven|Vordergrundmotiv|freigestelltes Motiv|Kontur|Publikum|Bühne|Schriftzug|Überschrift|Typografie",
+    "operation": "scroll through photos|scroll into|push in|move past|pass through|zoom through|travel between shots|scroll past|change viewpoint|mask the title|durch Bilder scrollen|hineinscrollen|reinzoomen|durch die Menge|vorbeifahren|Perspektive wechseln|Kamerafahrt|Schrift verdecken|Titel dahinterlegen|am Motiv vorbei",
+    "outcome": "text behind subject|title behind people|text behind silhouette|subject overlaps text|letters partly hidden|layered type|foreground covers title|depth effect|from crowd to stage|seamless photo transitions|Schrift hinter dem Motiv|Text hinter Personen|vor der Schrift|Titel im Hintergrund|verdeckte Buchstaben|überlappende Schrift|räumliche Tiefe|Tiefenwirkung|bis zur Bühne|fließender Bildwechsel",
+    "avoid": "text to image|remove text|subtitle editor|karaoke lyrics|Text entfernen|Untertitel bearbeiten|Lauftext|Karaoke",
+    "question": "Should scrolling move through three photos while the subjects pass in front of the title?"
+  },
+  {
+    "id": "jacquard",
+    "material": "weave|warp and weft|yarn|loom|threads|woven fabric|weaving draft|twill|jacquard|cloth swatch|binding point|Gewebe|Kette und Schuss|Kettfaden|Schussfaden|Garn|Webstuhl|Webmuster|Bindungspatrone|Köperbindung|Stoffprobe|Bindungspunkt|Webbindung|fabric swatch",
+    "operation": "change the weave|flip a crossing|swap over and under|edit the draft|toggle a square|change yarn colors|repeat the pattern|zoom into fabric|inspect threads|weave a pattern|Bindung ändern|Fäden kreuzen|Kreuzung umkehren|Webmuster bearbeiten|Kästchen umschalten|Garnfarben wechseln|Rapport wiederholen|Stoff vergrößern|Fadenverlauf prüfen|Muster weben",
+    "outcome": "thread on top|over and under|warp over weft|thread crossings|interlaced threads|fabric texture|woven pattern|repeating motif|cloth preview|raised threads|welcher Faden liegt oben|drüber und drunter|Kette über Schuss|Fadenkreuzungen|verflochtene Fäden|Gewebestruktur|Bindungsbild|Musterrapport|Stoffvorschau|obenliegende Fäden",
+    "avoid": "knitting pattern|cross stitch|crochet stitches|print on fabric|Strickmuster|Kreuzstich|Häkelanleitung|Stoff bedrucken",
+    "question": "Should changing a square switch which thread lies on top throughout the fabric?"
+  },
+  {
+    "id": "landmark",
+    "material": "two photos|pair of images|before and after|then and now|shared feature|same building|same window|same detail|reference point|different angles|zwei Fotos|Bildpaar|Vorher-Nachher|früher und heute|dasselbe Gebäude|gleiches Fenster|gemeinsames Detail|Bezugspunkt|Fixpunkt|verschiedene Blickwinkel",
+    "operation": "align|line up|match up|overlay photos|register images|drag outward|widen the circle|open the aperture|expand the aperture|reveal underneath|ausrichten|zur Deckung bringen|übereinanderlegen|am Fixpunkt ausrichten|Kreis aufziehen|Blende öffnen|Kreis vergrößern|nach außen ziehen|freilegen|Bilder überlagern",
+    "outcome": "circular reveal|round window|peephole|movable aperture|second picture inside|same scale|details coincide|see what changed|spot the difference|picture underneath|kreisförmiger Ausschnitt|rundes Fenster|Guckloch|bewegliche Blende|zweites Bild|gleicher Maßstab|deckungsgleich|Unterschiede erkennen|Blick darunter|Detailvergleich",
+    "avoid": "split screen slider|vertical divider|time series|automatic perspective correction|Trennlinie verschieben|Zeitreihe|Perspektivkorrektur|Farbsuche",
+    "question": "Should visitors line up a shared detail in two photos and reveal the second through a circle?"
+  },
+  {
+    "id": "montage",
+    "material": "photo portfolio|multiple series|photography projects|folded spread|accordion book|concertina|foldout|photo booklet|project index|contact sheets|Fotoportfolio|Fotomappe|mehrere Serien|Fotoprojekte|Leporello|Faltbuch|Faltblatt|Ziehharmonika|Zickzackfalz|Projektübersicht",
+    "operation": "unfold a series|fan out|open a fold|expand a project|browse by series|pan across|flatten the spread|switch to index|open a photo|fold back|aufklappen|auffalten|entfalten|auffächern|Serie öffnen|Projekt auswählen|seitlich verschieben|zum Index wechseln|Bild vergrößern|zurückklappen",
+    "outcome": "portfolio overview|all projects|series view|one series|related photos|grouped by project|full photograph|original framing|back to overview|whole collection|Gesamtübersicht|Serienansicht|einzelne Serie|zusammengehörige Bilder|nach Projekten gruppiert|Einzelbild|Vollansicht|Originalformat|zurück zur Übersicht|ganze Sammlung",
+    "avoid": "collage maker|video montage|merge photos|360 panorama|Collage erstellen|Videoschnitt|Fotos verschmelzen|Kugelpanorama",
+    "question": "Should visitors unfold a portfolio to browse one series and then open a full photo?"
+  },
+  {
+    "id": "optics",
+    "material": "light beam|ray of light|light source|lens|prism|crystal|glass facets|spotlight|optical glass|Lichtstrahl|Lichtquelle|Lichtkegel|Linse|Prisma|Kristall|Glasfacetten|Scheinwerfer|Brennpunkt",
+    "operation": "steer light|move the light|aim the beam|bend light|refract|split light|adjust focus|change dispersion|shine through|expose a print|Licht lenken|Licht verschieben|Licht umlenken|Licht brechen|Licht aufspalten|Licht bündeln|Fokus einstellen|Streuung ändern|durchleuchten|belichten",
+    "outcome": "light print|refraction|dispersion|caustics|projected light|rainbow pattern|spectrum|prismatic colours|light painting|pools of light|Lichtbild|Lichtbrechung|Farbzerlegung|Lichtstreuung|Kaustiken|Lichtprojektion|Regenbogenfarben|Farbspektrum|Lichtmalerei|Lichtmuster",
+    "avoid": "magnifying glass|eye exam|lens prescription|image sharpening|lens calculator|Leselupe|Sehtest|Brillenwerte|Foto schärfen|Brennweitenrechner",
+    "question": "Should visitors steer light through a lens and adjust the focus and colours to make a print?"
+  },
+  {
+    "id": "panorama",
+    "material": "photo series|set of photographs|curved gallery|curved screen|cylindrical carousel|photo cylinder|curved filmstrip|wraparound gallery|photo arc|Fotoserie|Bildstrecke|Fotoreihe|gebogene Bilderwand|gekrümmte Galerie|rundes Karussell|Bildzylinder|Fotobogen|gebogener Filmstreifen",
+    "operation": "drag sideways|swipe through photos|spin the carousel|slide around|scroll horizontally|bring to center|tap the middle|unfold a photo|flatten the curve|seitlich ziehen|durchwischen|Karussell drehen|horizontal scrollen|in die Mitte|mittleres Bild antippen|Foto aufklappen|Bild entrollen|flach ziehen",
+    "outcome": "full frame|whole photograph|entire composition|uncropped original|edge to edge|see the edges|nothing cropped|flat view|center photo expands|ganzes Bild|vollständiges Foto|Originalformat|unbeschnitten|ohne Beschnitt|alle Bildränder|kompletter Bildaufbau|flache Ansicht|Einzelansicht",
+    "avoid": "stitch photos|360 tour|spherical panorama|virtual walkthrough|Panorama zusammensetzen|Kugelpanorama|virtueller Rundgang|Fotos zusammenfügen",
+    "question": "Should visitors browse photos on a curve and open the middle one to see its full frame?"
+  },
+  {
+    "id": "patch",
+    "material": "proposed edits|suggested changes|individual changes|patch|diff|change set|suggestions|original version|working preview|editable preview|visual review|Änderungsvorschläge|Einzeländerungen|Korrekturen|Vorschläge|Änderungspaket|Entwurf|Originalversion|Bearbeitungsvorschau|Live-Vorschau|Versionsvergleich",
+    "operation": "try a change|test each change|view in isolation|preview separately|toggle individual edits|compare with original|cherry-pick|accept or reject|apply selectively|keep only|review one edit|einzeln testen|getrennt ausprobieren|isoliert ansehen|mit Original vergleichen|einzeln zuschalten|auswählen und übernehmen|annehmen oder ablehnen|gezielt übernehmen|nur diese Änderung|Rest verwerfen",
+    "outcome": "what broke|regression|spot a regression|keep what works|only selected changes|partial approval|reject the rest|leave unchanged|keep the original|mix and match|which fix works|was geht kaputt|Fehler erkennen|Nebenwirkungen|nur ausgewählte Änderungen|teilweise übernehmen|Rest bleibt gleich|Original behalten|was funktioniert|welche Änderung hilft|unerwünschte Änderungen",
+    "avoid": "merge conflict|security update|patch notes|static screenshot comparison|accept all automatically|Mergekonflikt|Sicherheitsupdate|Versionshinweise|automatisch alles übernehmen",
+    "question": "Can you test each proposed change in a working preview and keep only the ones you want?"
+  },
+  {
+    "id": "pivot",
+    "material": "desk lamp|task light|swing arm|jointed arm|lamp|lampshade|hinge|elbow joint|arm length|shelf|height limit|Schreibtischlampe|Gelenkleuchte|Lampe|Lampenarm|Lampenschirm|Gelenk|Armlänge|Regalbrett|Regal|Regalboden|Wandregal|Höhenbegrenzung",
+    "operation": "drag the shade|move the lamp|bend the arm|fold down|unfold|swing around|adjust the angle|lower the shelf|aim the light|measure the gap|Schirm ziehen|Lampe verstellen|Arm knicken|schwenken|einklappen|ausklappen|Gelenk drehen|Winkel ändern|Brett absenken|Regalhöhe einstellen|Abstand messen",
+    "outcome": "clearance|fits under|fit underneath|room to spare|how much space|too tall|hits the shelf|bumps into|maximum height|headroom|passt drunter|passt darunter|passt unters Regal|wie viel Luft|Platz nach oben|Restabstand|stößt an|stößt oben an|zu hoch|kollidiert|lichte Höhe|Gesamthöhe",
+    "avoid": "dimmer switch|color temperature|bulb replacement|lighting plan|pivot table|Farbtemperatur|Leuchtmittel wechseln|Lichtplanung|Pivottabelle",
+    "question": "Can you bend the lamp arm and see how much space is left under the shelf?"
+  },
+  {
+    "id": "plume",
+    "material": "photo collection|art prints|illustrations|paintings|colour patch|color swatch|hue|shade|pigment|another picture|loupe|eyedropper|Fotosammlung|Kunstdrucke|Illustrationen|Gemälde|Farbfleck|Farbprobe|Farbton|Farbnuance|anderes Bild|Farblupe|Pipette",
+    "operation": "sample a color|pick a colour|tap a detail|drag the loupe|match colors|match colours|search by color|follow the colour|find this shade|pick up color|Farbe aufnehmen|Farbe anklicken|Farbe abgreifen|Farbton auswählen|Lupe verschieben|Farbe suchen|nach Farbe suchen|Farbton abgleichen|Farbe wiederfinden|Farbspur folgen",
+    "outcome": "closest match|nearest colour|similar color|same shade|matching patch|same blue|where this color reappears|another print|across pictures|colour similarity|ähnlichster Farbton|ähnliche Farbe|gleicher Farbton|dieselbe Farbe|das gleiche Blau|passende Stelle|im nächsten Bild|wo sonst noch|Farbähnlichkeit|Farbtreffer",
+    "avoid": "hex code|palette generator|recolor image|white balance|contrast checker|Hexwert|Farbpalette erstellen|Bild umfärben|Weißabgleich|Kontrast prüfen",
+    "question": "Should visitors pick a color in one picture and jump to the closest match in another?"
+  },
+  {
+    "id": "polyrhythm",
+    "material": "polyrhythm|three against four|three over four|3 against 4|3:4|cross rhythm|two rhythms|drum and woodblock|two percussion parts|twelve steps|Polyrhythmus|Polyrhythmik|drei gegen vier|drei auf vier|3 gegen 4|Kreuzrhythmus|zwei Rhythmen|Trommel und Holzblock|zwei Schlagmuster|zwölf Schritte|three on four|3 over 4|Dreier gegen Vierer|Rhythmusspuren",
+    "operation": "layer beats|play both rhythms|shift one part|offset the beat|move the accents|accent a note|change tempo|clap along|loop the rhythm|tap the beats|Rhythmen übereinanderlegen|gleichzeitig spielen|eine Stimme verschieben|Schläge versetzen|Akzente verschieben|Schlag betonen|Tempo ändern|mitklatschen|Rhythmus wiederholen|Beat mitklopfen",
+    "outcome": "beats line up|where they meet|hit together|notes coincide|shared downbeat|phase shift|interlocking beats|out of sync|same pulse|back in sync|Schläge treffen zusammen|Schläge fallen zusammen|gleichzeitig anschlagen|wann beide spielen|gemeinsamer Schlag|Phasenverschiebung|ineinandergreifende Rhythmen|gegeneinander laufen|gleicher Puls|wieder synchron",
+    "avoid": "simple metronome|guitar chords|pitch tuner|music visualizer|einfaches Metronom|Gitarrenakkorde|Stimmgerät|Musikvisualisierung",
+    "question": "Should users play three beats against four and shift where the two rhythms meet?"
+  },
+  {
+    "id": "prism",
+    "material": "one photo|single photograph|same picture|high resolution photo|original image|portrait|focal point|viewfinder|zoom dial|shutter|ein einziges Foto|dasselbe Foto|hochauflösendes Foto|Originalfoto|Einzelaufnahme|Porträt|Bildmotiv|Sucher|Zoomrad|Auslöser",
+    "operation": "crop|reframe|zoom in|punch in|frame a shot|tap to focus|turn the dial|take two shots|trim the edges|compare crops|zuschneiden|neu rahmen|ranzoomen|näher ran|Ausschnitt wählen|Fokus setzen|Motiv antippen|am Zoomrad drehen|auslösen|Beschnitt vergleichen",
+    "outcome": "two crops|different framings|tight crop|wide shot|close-up|two proofs|what gets cut off|outside the frame|left out|best composition|zwei Bildausschnitte|Bildausschnitt|Detailaufnahme|Totale|engerer Ausschnitt|was fehlt|was wegfällt|was abgeschnitten wird|außerhalb des Bildes|Bildwirkung vergleichen",
+    "avoid": "batch resize|background removal|face retouching|photo carousel|Stapelverarbeitung|Hintergrund entfernen|Haut retuschieren|Fotokarussell",
+    "question": "Should visitors compare two crops of one photo to see what each leaves out?"
+  },
+  {
+    "id": "replay",
+    "material": "idempotency key|idempotency|request ID|API request|POST request|lost reply|request|Anfrage|missing response|timeout|retry policy|saved result|print job|Idempotenzschlüssel|Idempotenz|Anfrage-ID|API-Anfrage|verlorene Antwort|keine Rückmeldung|Zeitüberschreitung|Wiederholungsversuch|gespeichertes Ergebnis|Druckauftrag",
+    "operation": "retry|resend|submit again|replay the request|send twice|reuse the key|same key|stable key|new key|repeat the call|click twice|try again|erneut senden|nochmal abschicken|Anfrage wiederholen|noch mal versuchen|doppelt klicken|zweimal senden|Schlüssel wiederverwenden|gleicher Schlüssel|neuer Schlüssel|dieselbe ID",
+    "outcome": "duplicate work|duplicate order|double charge|charged twice|processed twice|only once|second copy|same job|deduplication|prevent duplicates|already went through|doppelt ausgeführt|zweimal abgebucht|doppelte Bestellung|Doppelbuchung|doppelt gedruckt|nur einmal|derselbe Auftrag|Duplikate vermeiden|schon durchgegangen|zweiter Ausdruck|Deduplizierung",
+    "avoid": "video replay|session recording|playback speed|exponential backoff calculator|instant replay|Videowiedergabe|Sitzungsaufzeichnung|Abspielgeschwindigkeit|Zeitlupe",
+    "question": "Can you retry with the same key or a new one and see which creates a duplicate?"
+  },
+  {
+    "id": "ribbon",
+    "material": "photograph|photo|source image|picture|image pixels|eyedropper|sampling path|sample points|colour stops|color stops|Foto|Fotografie|Ausgangsbild|Bildfarben|Bildpixel|Farbpipette|Messpunkte|Kurvenpunkte|Farbstopps",
+    "operation": "sample colours|sample along|sample colors|pick colours|extract colors|trace a curve|along a curve|draw across|move three points|lift off|peel away|Farben aufnehmen|Farben abgreifen|Farben rausziehen|Farben auslesen|Kurve ziehen|entlang einer Kurve|übers Bild ziehen|drei Punkte verschieben|abheben|ablösen",
+    "outcome": "gradient|gradient from photo|photo gradient|CSS gradient|colour gradient|color gradient|palette from image|colour strip|color ribbon|swatch strip|hex colours|Farbverlauf|Verlauf|Verlauf aus Foto|CSS-Verlauf|Farbpalette|Farbstreifen|Farbband|Farbreihe|Hexwerte|Farben aus dem Bild",
+    "avoid": "recolour image|colorize photo|remove background|solid colour picker|gradient overlay|Bild umfärben|Foto kolorieren|Hintergrund entfernen|Verlauf überlagern|Verlaufsfilter",
+    "question": "Should visitors trace a curve on a photo and lift its colours into a gradient?"
+  },
+  {
+    "id": "rostrum",
+    "material": "still image|single photo|photograph|archival print|static picture|camera positions|start frame|end frame|crop boxes|filmstrip|Standbild|einzelnes Foto|Fotografie|Archivbild|Druckgrafik|Kamerapositionen|Startausschnitt|Endausschnitt|Bildausschnitte|Filmstreifen",
+    "operation": "move the camera|plot a camera move|pan across|zoom into|push in|pull back|set two frames|frame the shot|play back|reverse the shot|scrub through|Kamera bewegen|Kamerafahrt planen|übers Bild schwenken|hineinzoomen|ranfahren|rausfahren|Ausschnitte festlegen|Start und Ende|Fahrt abspielen|Richtung umkehren|durchspulen",
+    "outcome": "Ken Burns|pan and zoom|camera move|slow pan|slow zoom|tracking shot|shot preview|wide to close|photo comes alive|documentary effect|Ken-Burns-Effekt|Kamerafahrt|Kameraschwenk|Zoomfahrt|langsamer Zoom|Bildfahrt|Vorschau der Fahrt|vom Detail zur Totalen|bewegtes Foto|Doku-Effekt",
+    "avoid": "crop tool|slideshow transitions|live camera|video trimming|animate individual layers|Foto zuschneiden|Diashow Übergänge|Livekamera|Video kürzen|einzelne Ebenen animieren",
+    "question": "Should visitors set a start and end frame on one still image and play the camera move?"
+  },
+  {
+    "id": "routing",
+    "material": "browser profile|work profile|personal profile|browser tab|tab|browser window|work account|invite link|calendar invite|domain rule|wildcard|subdomain|hostname|Browserprofil|Arbeitsprofil|Privatprofil|Firmenkonto|Browserfenster|Registerkarte|Einladungslink|Kalendereinladung|Domainregel|Platzhalter|Unterdomain",
+    "operation": "move a tab|move tab|drag between profiles|drag the tab|switch profiles|open links in|send tab to|route links|match the domain|always open with|set a rule|reopen the link|Tab verschieben|Tab rüberziehen|Profil wechseln|Link öffnen|Link zuordnen|immer öffnen mit|Regel festlegen|Domain zuweisen|ins Arbeitsprofil|im anderen Fenster|einmal verschieben",
+    "outcome": "which profile|next link|next click|opens automatically|wrong account|wrong browser|work and personal|stays private|access denied|notes unlocked|exact match|welches Profil|nächster Link|beim nächsten Klick|landet im|öffnet sich automatisch|falsches Konto|falscher Account|privat und beruflich|Zugriff verweigert|Notizen lesbar|alle Subdomains",
+    "avoid": "network routing|route planner|tab groups|reorder tabs|default search engine|Routenplanung|Netzwerkrouting|Tabgruppen|Tabs sortieren|Standardsuchmaschine",
+    "question": "Can you move a tab and see which profile will open the next link under a given rule?"
+  },
+  {
+    "id": "section",
+    "material": "building model|architectural section|cutting plane|section plane|3D building|house model|factory hall|interior walls|roof trusses|architectural model|Gebäudemodell|Gebäudeschnitt|Schnittebene|Schnittlinie|Gebäude|Hausmodell|Werkhalle|Innenwände|Dachstuhl|Architekturmodell|building|cutaway",
+    "operation": "slide the plane|move the cut|slice through|cut away walls|adjust section depth|cut through the building|switch to elevation|rotate the model|change projection|reveal the inside|Schnittebene verschieben|Schnitt versetzen|durchschneiden|Wände wegschneiden|Schnitttiefe ändern|durchs Haus ziehen|zur Vorderansicht wechseln|Modell drehen|Projektion wechseln|ins Innere schauen",
+    "outcome": "cross section|cutaway view|section drawing|front elevation|head-on view|axonometric view|exposed rooms|cut faces|inside the building|behind the walls|Querschnitt|Schnittansicht|Schnittzeichnung|Vorderansicht|Frontalansicht|Axonometrie|freigelegte Räume|Schnittflächen|Gebäudeinneres|hinter den Wänden",
+    "avoid": "floor plan editor|furniture planner|virtual walkthrough|terrain profile|Grundriss zeichnen|Möbel platzieren|virtueller Rundgang|Höhenprofil",
+    "question": "Should people slide a cut through a building and see the same cut from the front?"
+  },
+  {
+    "id": "transect",
+    "material": "same scene|fixed camera|same viewpoint|aligned photos|dated images|repeat photography|satellite images|time series|different dates|yearly photos|same framing|gleicher Standort|gleicher Blickwinkel|feste Kamera|deckungsgleiche Aufnahmen|Satellitenbilder|Zeitreihe|Wiederholungsaufnahmen|verschiedene Jahre|gleicher Bildausschnitt|verschiedene Zeitpunkte",
+    "operation": "drag a line|move the cut|slide the line|slice across|compare rows|stack strips|line up slices|scrub through time|select a date|Schnittlinie verschieben|Linie ziehen|Schnitt verschieben|quer schneiden|Bildzeilen vergleichen|Streifen stapeln|Schnitt legen|durch die Jahre|Datum auswählen",
+    "outcome": "same pixel row|same strip|same line|one slice per date|time slices|stacked bands|change over time|year by year|track the retreat|how far it moved|dieselbe Bildzeile|gleiche Stelle|gleicher Streifen|Zeitstreifen|Querschnitt|Streifen pro Jahr|Veränderungen im Zeitverlauf|im Zeitverlauf|Jahr für Jahr|Rückgang erkennen",
+    "avoid": "two photo slider|circular reveal|measure area|calculate speed|Vorher-Nachher-Regler|kreisförmige Blende|Fläche berechnen|Geschwindigkeit messen",
+    "question": "Should visitors move a line and compare that same strip of the scene across several dates?"
+  },
+  {
+    "id": "typeset",
+    "material": "variable font|variable type|kinetic typography|font weight|weight axis|letterforms|animated lettering|type specimen|wordmark|type animation|variable Schrift|variabler Font|kinetische Typografie|Schriftstärke|Schriftgewicht|Gewichtsachse|Buchstaben|bewegte Schrift|Schriftmuster|Wortmarke|Schriftanimation|letter weights|Strichstärke",
+    "operation": "scrub the animation|drag the word|animate font weight|adjust individual letters|change letter weight|stagger letters|shape the curve|change loop duration|scrub the timeline|edit the word|durch die Animation ziehen|am Wort ziehen|Schriftstärke animieren|einzelne Buchstaben anpassen|Buchstaben dicker machen|zeitversetzt animieren|Kurve anpassen|Schleifendauer ändern|an der Zeitleiste ziehen|Wort bearbeiten",
+    "outcome": "thin to bold|letters pulse|breathing text|wave of letters|letters get thicker|changing stroke width|weight transition|letters in sequence|seamless type loop|moving typography|dünn bis fett|pulsierende Buchstaben|atmende Schrift|Buchstabenwelle|Buchstaben werden dicker|wechselnde Strichstärke|wechselnde Schriftstärke|Buchstabe für Buchstabe|Endlosschleife|bewegte Typografie",
+    "avoid": "typewriter effect|font pairing|line breaking|scrolling ticker|Schreibmaschineneffekt|Schriften kombinieren|Zeilenumbruch|Laufschrift",
+    "question": "Should dragging through the animation show each letter changing from thin to bold?"
+  }
+]

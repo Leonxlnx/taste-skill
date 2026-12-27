@@ -292,11 +292,26 @@ const table=[
   ["","Move the tab to the other profile.","data",4],
   ["","Adjust a spotlight for the stage.","work",1],
   ["","Try three against four. Play this video.","ui",1],
+  ["","Inspect this desk lamp and its hinge in an exploded view.","ui",1],
+  ["","Change the pressure curve for the pen stroke.","work",1],
+  ["","Compare the render time of a React component on a laptop.","ui",2],
+  ["","Can a sender open links in another browser profile?","ui",1],
+  ["","Compare how often these two next tokens win when I turn up the temperature.","ui",1],
+  ["","Review a set of wording changes to our policies and export the approval log.","work",1],
+  ["","Show the full photograph and a strip of close-ups of the coast.","photo",4],
+  ["","Freeze the weight of the variable font and animate only the width axis.","type",0],
+  ["","Review the relative document rankings before and after the search update.","data",1],
 ]
 const catalog=scenes()
 const names=catalog.map(row=>row.name)
 assert.deepEqual(new Set(table.map(row=>row[0]).filter(Boolean)),new Set(names))
 assert.equal(new Set(names).size,names.length)
+const terms=JSON.parse(readFileSync(new URL('../skills/taste-skill/assets/workbook/scene-terms.json',import.meta.url),'utf8'))
+assert.deepEqual(terms.map(c=>c.id),[...names].sort())
+for(const c of terms){
+  assert.match(c.question,/^[^\n?]+\?$/)
+  for(const key of ['material','operation','outcome','avoid'])assert.ok(c[key].split('|').every(t=>t.trim()))
+}
 const source=fileURLToPath(new URL('../skills/taste-skill/assets/workbook/react/',import.meta.url))
 const read=(...parts)=>readFileSync(join(...parts),'utf8').replaceAll('\r\n','\n')
 for(const {name,action,needs}of catalog){
@@ -363,6 +378,15 @@ try {
   assert.deepEqual(JSON.parse(run(['--scenes','--json'])),catalog)
   for(const args of [['--scenes','unknown'],['--scene','../ink'],['--scene','constructor'],['--scene','ink','--json'],['--components','--scenes'],['--scene','ink','--scenes'],['--scene','ink','--component','press']])
     run(args,false)
+  const search=(q,...opts)=>run(['--scenes','--find',q,...opts])
+  const probe=JSON.parse(search('Move a tab between browser profiles','--json'))
+  assert.equal(probe[0].name,'routing')
+  assert.match(probe[0].question,/\?$/)
+  assert.ok(probe.length<=3)
+  assert.deepEqual(JSON.parse(search('A new website for our company','--json')),[])
+  assert.match(search('Ein Foto anklicken und daraus einen Farbverlauf ziehen'),/ribbon/)
+  for(const a of [[''],['a'.repeat(361)],['test','--event','act'],['window','--scene','pivot']])
+    run(['--scenes','--find',...a],false)
   assert.deepEqual(readdirSync(temp),[])
   const brief={offer:'Draw in a browser',reader:'Illustrators',action:'Edit the line',title:'Draw a loop',proof:'Start with an empty canvas',media:'ui',views:1,motion:'showcase',
     sections:[['demo','Draw a freehand stroke and edit its Bézier curves','ui',2],['feature','Choose the line width','ui',1]]}
