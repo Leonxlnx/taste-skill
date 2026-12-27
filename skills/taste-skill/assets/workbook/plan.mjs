@@ -4,7 +4,7 @@ import {section} from './sections.mjs'
 import {assign} from './pigment-role.mjs'
 import {catalog} from './catalog.mjs'
 import {intent} from './intent.mjs'
-import {openings,relationship} from './opening.mjs'
+import {openings,relationship,openingWeight} from './opening.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
 import {hash,repeated} from './record.mjs'
@@ -117,10 +117,10 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
   }
   if(cover){
     const ranked=draw(pool,seed+'-role',x=>x.layoutId+'/'+x.reading,x=>x.rank*.8)
-    // Only one vote per way of seeing the work. If a family has six
-    // times more drawings, it should still only get one chance in five.
-    const options=distinct(ranked,relationship).slice(0,5)
-    return draw(options,seed+'-opening',relationship,x=>x.rank*.14)
+    // Draw the family before limiting the shortlist. A family with one
+    // drawing should not lose to five copies of another in the first round.
+    const options=distinct(ranked,relationship)
+    return draw(options,seed+'-opening',relationship,x=>x.rank*.14+Math.log(openingWeight(x,spec))).slice(0,5)
   }
   const byUse=draw(pool,seed+'-content',x=>x.id,x=>x.rank*.95)
   const profiles=distinct(byUse,x=>x.shape)

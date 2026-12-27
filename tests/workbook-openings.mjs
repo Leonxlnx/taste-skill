@@ -1,7 +1,7 @@
 // node tests/workbook-openings.mjs
 import assert from 'node:assert/strict'
 import {readBrief} from '../skills/taste-skill/assets/workbook/brief.mjs'
-import {relationship,openings} from '../skills/taste-skill/assets/workbook/opening.mjs'
+import {relationship,openings,openingWeight,stageCSS} from '../skills/taste-skill/assets/workbook/opening.mjs'
 import {template,layoutCSS} from '../skills/taste-skill/assets/workbook/grid.mjs'
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {trace} from '../skills/taste-skill/assets/workbook/record.mjs'
@@ -29,6 +29,35 @@ for(const reading of ['nest','edit']){
   assert(layoutCSS([row]).includes(row.id))
   assert(!template(row,'chapter').includes('wb-task'))
 }
+const wall={goal:'View the prints',source:'work',views:4}
+const page={title:'Edition of four'}
+const cover=openings(options,wall,page).find(t=>t.reading==='contact')
+assert(cover)
+assert.equal(cover.order,'imno')
+assert(!cover.paired)
+assert.equal(relationship(cover),'contact')
+assert.equal((template(cover,'title').match(/<figure/g)||[]).length,3)
+assert(stageCSS(cover).includes('--wb-focus-point'))
+assert(layoutCSS([cover]).includes('"m m m m m m n n"'))
+for(const change of [{source:'ui'},{source:'data'},{source:'film'},{views:2},{views:1}]){
+  assert(!openings(options,{...wall,...change},page).some(t=>t.reading==='contact'))
+}
+assert(!openings(options,wall,{title:'long '.repeat(15)}).some(t=>t.reading==='contact'))
+const flank={reading:'around'}
+assert(openingWeight(flank,wall)<openingWeight(cover,wall))
+assert.equal(openingWeight(flank,{...wall,views:2,goal:'Compare both prints'}),1)
+assert.equal(openingWeight(flank,{...wall,views:2,goal:'Zwei Ansichten vergleichen'}),1)
+const brochure=readBrief('site',{...page,offer:'Prints from a gallery',reader:'Collectors',proof:'Look at these four engravings',action:'Zoom in',media:'work',views:4})
+let edition
+for(let seed=0;seed<64&&!edition;seed++){
+  const result=plan(brochure,{seed})
+  if(result.entries[0].reading==='contact')edition=result
+}
+assert(edition)
+assert.deepEqual(plan(brochure,{replay:edition.ticket}),edition)
+const spread=blueprint(brochure,edition)
+assert.match(spread.html,/data-opening="contact"/)
+assert.match(spread.css,/object-fit: var\(--wb-fit, cover\)/)
 const term='A short project draft'
 const brief=readBrief('software',{offer:'A writer for the browser',reader:'Writers',title:term,
   proof:'Choose a revision and edit the selected line',media:'ui',views:1,action:'Try a draft'})

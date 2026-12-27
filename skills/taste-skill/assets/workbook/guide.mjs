@@ -54,7 +54,7 @@ export function blueprint(brief,selection) {
   const head=entries[0], app=brief.kind==='dashboard'
   const span=part(head,head.order.includes('i')?'i':'h')||1
   const width=head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
-  const compact=['below','nest','edit','across'].includes(head.reading)
+  const compact=['below','nest','edit','across','contact'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??brief.colors):null
   const palette=colors?.base
@@ -73,7 +73,11 @@ export function blueprint(brief,selection) {
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
     material[head.source],stageNote(head)??picture[head.form],
-    'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
+    ...(head.source==='ui'||head.source==='data'||head.source==='work'?
+      ['Build the sample around the one fact that could change the decision. Let that fact shape the image and its title. Change it once. Can you see what changed with the explanation hidden?']:
+      ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
+    ...(brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
+      ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
     ...(!app?['Cover the opening. Can you tell whose page this is from a middle view alone? Show a detail or consequence that the first view could not reveal.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+

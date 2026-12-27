@@ -36,6 +36,18 @@ export function relationship(row) {
   return shape
 }
 
+// Sampling a gallery is different from showing a disagreement. A
+// bracket or a sequence either side of a title needs a meaningful pair.
+export function openingWeight(row,spec) {
+  const shape=relationship(row)
+  if(shape==='bracket'||shape==='across'){
+    const two=comparison.test(spec.goal)
+    if(!two)return shape==='bracket'?.16:.26
+    if(spec.views>2)return .55
+  }
+  return 1
+}
+
 const roles={i:'offer and action',d:'working view',c:'controls',m:'main view',n:'second view'}
 
 // Reframe real views only. One source never turns into two copies.
@@ -58,6 +70,7 @@ function edition(base,name,wide,phone) {
 }
 export function openings(pool,spec,brief) {
   const variants=[]
+  const series=spec.views>=3&&(spec.source==='photo'||spec.source==='work')&&brief.title.length<=56
   const working=spec.source==='ui'||spec.source==='data'
   const live=working&&tool.test(spec.goal)
   const twin=spec.views>=2&&(!working||comparison.test(spec.goal))
@@ -74,6 +87,17 @@ export function openings(pool,spec,brief) {
     }
     if(live&&read==='top'&&!row.order.includes('c')&&(row.order.includes('d')||views===1&&row.order.includes('m'))){
       variants.push(edition(row,'nest','dddddd/iiiiii','d/i'))
+    }
+    // A spread has three real sources with different jobs. The largest
+    // sheet touches both an upright and a detail. Keep them distinct
+    // when the page reflows. Never generate extra copies for symmetry.
+    if(series&&views>=2&&read==='top'&&!row.order.includes('c')){
+      const cut=edition(row,'contact','mmmmmmnn/iiiioonn','ii/mm/no')
+      cut.removed=Math.max(0,row.removed-1)
+      cut.seats.m='wide establishing view'
+      cut.seats.n='upright second subject'
+      cut.seats.o='close detail from a third work'
+      variants.push(cut)
     }
     if(twin&&views>=2&&read==='top') {
       // Retain a common axis between two states, not two mock devices.
@@ -96,6 +120,7 @@ const advice={
   below:'Let the work fill the width immediately under navigation. Put a compact heading and action directly at its foot, visible within the same screen. No headline above the work.',
   across:'Put the offer between two stages of the same subject. Match their shared edge. Use close views that show exactly what changed. On phones keep one useful view before the offer.',
   around:'Give each outer view a different job. Connect the two at a common height with the short offer between them. Check all three at a glance. No repeated thumbnails.',
+  contact:'Set three different works like a spread. Put the title in the space under the wide shot. Let the upright cross both rows. Keep the third crop close. Choose all three focal points again on phones.',
   edit:'Put the title and a populated control on the same input line. Run the operation on the work touching that line. Keep the offer clear when the value changes. Skip the separate introduction.',
   nest:'Begin inside the product. The title belongs to a selected item among real neighbours. Change that item in place. Keep the surrounding work in view and avoid a second title or a separate pitch.',
   picture:'Compose inside the real picture. Leave the subject visible. Sample the quiet area for contrast and choose a new focal point on narrow screens.',
@@ -131,6 +156,17 @@ export function stageCSS(row) {
       desk+' > .wb-task > :is(.wb-value,[data-slot="c"]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; min-inline-size: 0; max-inline-size: 100%; }')
     if(key==='nest')css.push(desk+' > .wb-task { padding-block: clamp(.85rem, 2.8cqi, 2.25rem); }',
       desk+' > .wb-task > .wb-heading { flex-basis: var(--wb-line, 34rem); }')
+    return css.join('\n')
+  }
+  if(key==='contact'){
+    const leaf=frame+' > :is([data-slot="m"],[data-slot="n"],[data-slot="o"])'
+    const photo=leaf+' > :is(img:only-child,video:only-child)'
+    css.push(frame+' { --wb-space: clamp(1.25rem, 3svh, 2.5rem); --wb-gap: clamp(.6rem, 1.15cqi, 1.75rem); max-inline-size: none; }',
+      group+' { padding-block: .75rem; align-self: center; }',
+      leaf+' { position: relative; align-self: stretch; min-block-size: clamp(9rem, 43cqi, 19rem); }',
+      photo+' { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: var(--wb-fit, cover); object-position: var(--wb-focus-point, center); }',
+      frame+' > [data-slot="m"] { min-block-size: clamp(12rem, 64cqi, 29rem); }',
+      '@container wb (min-width: 62rem) { '+frame+' { grid-template-rows: minmax(clamp(12rem, min(44cqi, 51svh), 38rem), auto) minmax(12rem, auto); } '+leaf+' { min-block-size: 0; } }')
     return css.join('\n')
   }
   if(key==='top'){
