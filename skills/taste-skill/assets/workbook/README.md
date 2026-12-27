@@ -8,7 +8,7 @@ Write the job in the words of the project. Give the first view real evidence. Fo
 {
   "offer": "Compare two revisions of the same document",
   "reader": "An editor preparing a report",
-  "action": "Save a reviewed draft",
+  "action": "Review the changes",
   "proof": "Apply one change in the report and undo it",
   "title": "Review changes before publishing",
   "media": "ui",
@@ -18,8 +18,8 @@ Write the job in the words of the project. Give the first view real evidence. Fo
   "sections": [
     ["feature", "Which sentences changed?"],
     ["process", "Can I keep a paragraph from the earlier version?"],
-    ["proof", "Compare the approved draft with its export", "work", 2],
-    ["end", "Save the current document with its accepted edits", "ui", 1]
+    ["proof", "Compare both readings of the revised paragraph", "work", 2],
+    ["end", "Read the report with only the accepted edits", "ui", 1]
   ]
 }
 ```

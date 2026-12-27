@@ -5,6 +5,9 @@ export const slots = {
   o:'third view', q:'fourth view', d:'working view', c:'controls', l:'collection',
   t:'comparison', f:'form', r:'price or fact'
 }
+export const footerSlots = {
+  ...slots,h:'identity',i:'identity and links',a:'existing destination',p:'credit',l:'navigation'
+}
 export function order(row) {
   return [...new Set((row.phone+(row.back||'')).replaceAll('/',''))]
 }
@@ -110,6 +113,7 @@ export function layoutCSS(rows) {
 // Deliberately empty regions. Actual copy belongs to the project. Supplying
 // complete sections of placeholder text is an invitation to ship them.
 export function template(row,level='',extras=[]) {
+  const names=!level&&row.role==='end'?footerSlots:slots
   const tags={m:'figure',n:'figure',o:'figure',q:'figure',p:'p'}
   const cells=order(row).map(s=>{
     const k=tags[s]||'div'
@@ -120,7 +124,7 @@ export function template(row,level='',extras=[]) {
       return '    <div data-slot="'+s+'" class="wb-heading">'+title+(s==='i'?'<!-- group related copy or action here -->':'')+'</div>'
     }
     const prose=level&&s==='p'?' class="wb-prose"':''
-    const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':slots[s]
+    const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':names[s]
     return '    <'+k+' data-slot="'+s+'"'+prose+'><!-- '+note+' --></'+k+'>'
   })
   return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,...extras,'  </div>','</section>'].join('\n')

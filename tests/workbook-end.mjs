@@ -43,6 +43,18 @@ assert.equal(solo.parts.at(-1).views,0)
 const plain=readBrief('site',task)
 assert.equal(plain.parts.at(-1).role,'end')
 assert(!plain.parts.at(-1).finish)
+for(const action of ['Download orders','Subscribe to the newsletter','Try the report','Contact form','Compare prices']){
+  const job=readBrief('site',{...task,action})
+  for(let seed=1;seed<=8;seed++){
+    const sel=plan(job,{seed})
+    const row=sel.entries.at(-1), built=blueprint(job,sel)
+    assert.doesNotMatch(row.order,/[fctrd]/)
+    assert.equal(built.response.split(action).length,2)
+    assert.equal(row.goal,'Existing routes and credits')
+    assert.doesNotMatch(built.html.split('<footer')[1],/<h2 |wb-control|button|group related copy/)
+    assert.deepEqual(plan(job,{replay:sel.ticket}),sel)
+  }
+}
 assert.throws(()=>readBrief('site',{...task,sections:[['end','Contact'],['feature','Lost']]}))
 assert.throws(()=>readBrief('dashboard',{...task,sections:[['end','Contact']]}))
 assert.throws(()=>readBrief('site',{...task,carry:['selection',0,1]}))

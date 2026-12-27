@@ -1,7 +1,7 @@
 import {section} from './sections.mjs'
 // Fit around the materials available for this chapter. A missing input,
 // second photograph or chart removes its seat. Never invent filler.
-import {order,part,opposing,silhouette,slots} from './grid.mjs'
+import {order,part,opposing,silhouette,slots,footerSlots} from './grid.mjs'
 
 const transpose = rows => [...rows[0]].map((_,x)=>rows.map(s=>s[x]).join(''))
 const clean = rows=>rows.filter(s=>!/^\.+$/.test(s))
@@ -85,6 +85,7 @@ export function fitBlock(row, partSpec, brief) {
     if(key==='f'&&wantsForm)continue
     if(key==='t'&&(role==='pricing'||role==='workspace'))continue
     if(key==='r'&&practical)continue
+    if(key==='l'&&ending&&!finish)continue
     if(key==='l'&&['help','people','workspace','gallery'].includes(role))continue
     if(key==='c'&&role==='gallery'&&views>1)continue
     if(!need(key))del(key)
@@ -167,7 +168,8 @@ export function fitBlock(row, partSpec, brief) {
   if(opening&&/^[ca]/.test(stack))return
   const pair=opposing({...projected,family:row.family==='split'&&keys.size===row.order.length?'split':null})
   const base={...projected,order:stack,paired:pair,shape:silhouette(projected)}
+  const names=ending&&!finish?footerSlots:slots
   return {...base,form:formOf(base),layoutId:row.id,role,
     removed:row.order.length-stack.length,family:row.family,
-    seats:Object.fromEntries([...stack].map(k=>[k,'mnoq'.includes(k)&&interactive?'product view':slots[k]]))}
+    seats:Object.fromEntries([...stack].map(k=>[k,'mnoq'.includes(k)&&interactive?'product view':names[k]]))}
 }

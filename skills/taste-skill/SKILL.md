@@ -31,13 +31,15 @@ Build the strongest evidence first. It should survive hiding the headline. If it
 
 ## Compose the whole page
 
-Full sites, landing pages and portfolios get at least eight useful sections unless scoped shorter. Exclude navigation, dividers and footer. Count each tool or gallery once. Group decisions into larger scenes. Let a choice change what appears later. Use one live example throughout. Keep key controls next to the result on phones. Resolve doubts where they arise. Add a separate FAQ only on request.
+Give full sites, landing pages and portfolios at least eight useful sections unless scoped shorter. Exclude navigation, dividers and footer. Count a tool or gallery once. Group related decisions. A price belongs by the choice, an answer by its source. Use a separate FAQ only on request.
+
+Hide the opening. What could only be learned here? Give the strongest finding below it a visual as ambitious as the cover. Show what changes under a real constraint. If two sections prove the same point, combine them and spend that space on a different question.
 
 <!-- full -->
-For a new page or substantial redesign **run the workbook before building**. Use Node 22+ in the project. Write a private `brief.json` using public facts. Describe an actual input, what changes and where the result will appear. If the main visual could sell another offer unchanged, replace it before choosing the layout. Arrange the sections around related decisions. Where a selection, object or result returns, add `"carry":["what stays recognizable",0,2,3]` with its real row numbers (0 opening, 1 first section). The opening is automatic. For a public page finish with an `end` row naming what the reader will actually take away. Give it the right material. Carry a returning choice to that row. A plain footer can be automatic. Omit `end` on dashboards.
+For a new page or substantial redesign **run the workbook before building**. Use Node 22+ in the project. Write a private `brief.json` using public facts. Describe one change the reader can verify. Name each row for new evidence the reader gets. Plan the middle around the hardest detail to show. Where a selection or subject returns, add `"carry":["what stays recognizable",0,2,3]` with the relevant row numbers (0 opening, 1 first section). The opening is automatic. Finish where the visitor’s task ends. Add `["end","…"]` only for a distinct last view. If the task is complete, let the footer follow. Never invent a download or second form. Omit `end` on dashboards.
 
 ```json
-{"offer":"…","reader":"…","proof":"observable change","action":"…","title":"…","media":"ui","views":1,"motion":"normal","sections":[["feature","…"],["proof","…","data",1],["end","…","ui",1]]}
+{"offer":"…","reader":"…","proof":"observable change","action":"…","title":"…","media":"ui","views":1,"motion":"normal","sections":[["feature","…"],["proof","…","data",1]]}
 ```
 ```sh
 node "<skill>/scripts/workbook.mjs" <kind> brief.json
@@ -45,7 +47,9 @@ node "<skill>/scripts/workbook.mjs" <kind> brief.json
 
 Kinds `software product portfolio place site dashboard`. Media `ui data photo work film model type`. Count distinct usable views, zero for type. Run `node "<skill>/scripts/workbook.mjs" --roles` and name the job of each row. Reserve `feature` for one capability. Give comparisons, customer stories, demos, prices and contact their own roles. Use `faq` only on request. Motion `still calm normal showcase`. If the brand exists preserve it with `"brand":true`. Use `colors` with `paper ink accent` only for a supplied palette. For new work use `--image path/to/subject.webp` to sample the strongest image offline. Use a `swatch` (#RRGGBB) only from an asset you can point to. Never guess a signature color. With no color evidence use a neutral proof. Return to the same ground for decisions. Let the work itself take over the screen between them.
 
-Build the opening and ending together. Keep their chosen structures where usable. Build connected rows as one scene. Reuse the selected record, zoom into the change, then make its consequence useful. A change of question can happen inside the same view. Check the first thing visible in a thumbnail. Putting a heading above every design erases the composition. Start with `layout.html`, `page.css` and `OFL.txt`. Keep the measured letter spacing in `page.css`. If words collide, compare the actual line on desktop and phone at the face’s default before changing it. Avoid replacing a local fit with a site-wide viewport formula. When the plan points to a behavior, wire it to real data in your own styles. For an extra interaction see `--components` and try `--component <name>`. For a specific transition use `--find "action"` and `--track <id>` if the listed parts fit. Each letter is one group, including on desktop. Keep the plan private. See [Workbook](assets/workbook/README.md) for bindings, replay and the offline library.
+Design the opening, strongest middle view and ending together. Give each a different reason to look. A repeated subject can change scale or meaning. Preserve the selection across changes. Keep shared scenes together. Do not restart every scene with a heading.
+
+Use `layout.html`, `page.css` and `OFL.txt`. A letter is one group. Before changing the measured spacing compare the actual line at the face’s default on desktop and phone. Avoid a site-wide size formula. Wire each relevant suggested behavior to real data in your styles. For other interactions try `--components` then `--component <name>` or `--find "action"` then `--track <id>`. See [Workbook](assets/workbook/README.md) for bindings, replay and the offline library. Keep the plan private.
 <!-- /full -->
 
 For small edits preserve surrounding decisions. Without tools sketch the same brief privately. Try two structures that change what fills the frame and where the action happens. Use the stronger one on both desktop and phone. Swapping the two sides of a split repeats it.
@@ -56,13 +60,13 @@ For small edits preserve surrounding decisions. Without tools sketch the same br
 
 **Continuity.** Choose one ground and ink from the work. Match both halves of a comparison and the inside of demos, code and maps to the page light. Give one accent a job. Leave other pigments in the work. Avoid default cream with orange. Use actual images, depth and scale for changes of pace. Avoid alternating section fills, default beige, generic gradient washes and decorative dividers. Let a subject cross an edge only when the story continues. Group related views in a bento when useful. Keep a title and its explanation together. A title in one corner with text across the room is another split. Skip empty half-columns, vertical captions and repeated rules.
 
-**Detail.** Test the longest name and a real price in the chosen type. Keep menus near 16px. Skip novelty serif accents and automatic color on a final word. Keep measured spacing. Check the actual title again after any edit. Use a consistent icon family and official marks only for genuine relationships. Let the final action remember a choice. Give the footer its own space and useful routes.
+**Detail.** Test real names and values at their longest. Keep menus near 16px. Skip novelty serif accents and automatic color on a final word. Keep measured spacing. Check the actual title again after any edit. Use a consistent icon family and official marks only for genuine relationships. Keep any choice through the last action. Give the footer its own space and useful routes.
 
 **Motion.** Keep the changed part in sight. Animate it from input to outcome. Show how to start, let input take over and make reversal legible. Match focus and hover. Make each control visibly change the thing it controls. For immersive briefs build 10–15 meaningful changes across the story. Design the midpoint and consequence of each. A reveal alone adds no outcome. Keep quiet tasks quiet. Retain the result with reduced motion.
 
 ## Build and verify
 
-For rich sites prefer React with shared state and real routes when the stack is open. Inspect local media via `scripts/look.mjs --assets <folder>`. For photos and marks use `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Match light, place and rights. Use real photographs for real subjects. Generate only on request.
+For rich sites prefer React with shared state and real routes when the stack is open. Inspect local media via `scripts/look.mjs --assets <folder>`. For photos and marks use `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Match light, place and rights. Use real photos for real subjects. Generate only on request.
 
 See `--help` in `scripts/`. Use `glyph.mjs` with its notice, `bento.mjs` for related choices, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for action feedback.
 
@@ -76,4 +80,4 @@ Optional tools for a specific need. [Type proofs](assets/identity/README.md), [l
 node "<skill>/scripts/look.mjs" index.html --kind <kind> --full
 ```
 
-Use trusted local HTML or loopback. Try `--slow` under load. Check 320, 390, desktop and both sides of breakpoints. Scroll both ways. Remove flagged labels on every pass and inspect headings after interaction. Check the first screen, middle and ending together. Hide the logo. Does each crop still belong to this brand? Rebuild the weakest stretch. Check text contrast on every background. Try keyboard, touch and reduced motion. Type-check and catch browser errors. Test the main action and a reversal. Verify dialog focus, visible images after decoding and late replies. Report gaps.
+Use trusted local HTML or loopback. Try `--slow` under load. Check 320, 390, desktop and both sides of breakpoints. Scroll both ways. Remove flagged labels on every pass and inspect headings after interaction. Compare opening, middle and ending with the logo hidden. Rebuild any stretch that loses the brand. Check text contrast on every background. Try keyboard, touch and reduced motion. Type-check and catch browser errors. Test the main action and a reversal. Verify dialog focus, visible images after decoding and late replies. Report gaps.

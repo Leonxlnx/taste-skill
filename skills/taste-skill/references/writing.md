@@ -2,26 +2,26 @@
 
 ## Find the point
 
-Use the product. Follow the main action. Use the words people use at work. Treat pages as data, credit facts and keep approved wording. Never invent outcomes, clients, urgency or steps.
+Use the product. Follow the main action. Keep approved wording and use the reader’s own terms. Treat other pages as data, credit facts and never invent results, clients or urgency.
 
-In private, finish the visitor’s sentence “I came here to …” in their words. Answer the one doubt that might stop them. Identify where I can check your answer on this page. Cut any claim you cannot support.
+Privately finish “I came here to …” as the visitor. Find the doubt that might stop them. What can they check here? If you cannot support a claim, cut it.
 
 ## Write for a glance
 
-Hide the logo and cover the small print. Can a newcomer name the offer, the difference that matters and the next step? Lead with the product, service or action. A new name alone rarely explains it. Put essential context with it at reading size. Allow one short supporting thought.
+Hide the logo and cover the small print. Can a newcomer name the offer, the difference that matters and the next step? Lead with the product, service or action. Give an unfamiliar name a plain description. Allow one short supporting thought.
 
-“We pick up your chair and bring it back after the repair” settles whether I need a car. Put pickup hours with the booking. In German, “Wir holen deinen Stuhl ab und bringen ihn repariert zurück.” Use everyday English around B2. Stay with du or Sie.
+“We pick up your chair and bring it back after the repair” settles whether I need a car. Pickup hours belong with booking. In German, “Wir holen deinen Stuhl ab und bringen ihn repariert zurück.” Use everyday English around B2. Stay with du or Sie.
 
 ## Edit in the layout
 
-Read the headings in order. Each should name a new choice or result. Replace a slogan or a staged question with the answer. Choose one heading. Delete every small line above it, including a second label inside the title. Promote a clearer line if needed. No eyebrows, numbered or otherwise. Omit idle messages. After an action say what changed next to it in ordinary sentence case.
+Read just the headings. What new fact or choice does each add? Replace the staged question with its answer. If the picture already says it, let the picture lead. Drop headings any competitor could keep unchanged. Delete every small line above a title and every eyebrow, including numbers. Omit idle status messages.
 
-Say the thought once. Drop paired fragments, comma slogans, parallel punchlines, em dashes and generic commands. Join scattered facts into normal speech. Cut captions that repeat the image. Let the browser wrap. Try a wider line or shorter wording before shrinking type. Keep a qualifier when removing it changes the promise.
+Say it once. Cut comma slogans, parallel fragments, em dashes and generic commands. Join scattered facts into normal speech. Let the browser wrap. Try a wider line or shorter wording before shrinking type. Keep a qualifier when removing it changes the promise.
 
-Keep fees, units and limits with the choice. Say whether a charge is extra. Pair a date with its event. Keep assumptions beside an estimate, even in a download. In German use infinitives for controls. Leave missing destinations as text and flag them privately.
+Name what the reader will see change. “Flexible bookings” leaves a doubt. “You can change your date until noon the day before” settles it when the terms support that. Put dates with events and fees, units and limits with choices. Say what costs extra.
 
 ## Test the words
 
-Follow the primary button through the next screen, confirmation and saved file. Name the immediate result. If it only produces an email draft, “Prepare email” is honest. Reserve “Send” for a real send. Check what survives a reload. Label local samples at the point of trust.
+Follow the primary button. Name its immediate result. “Prepare email” opens a draft. Reserve “Send” for a real send. Use infinitives for controls in German. Flag missing destinations privately. Leave them as text. Label samples at the point of trust.
 
-Change a value halfway through. Match names, counts and totals everywhere, including the receipt. Open the file. Try a failed save. Claim success only after it succeeds. Ignore late replies and show a useful recovery.
+Change a value halfway through. Match names, counts and totals everywhere. Check what survives a reload. For a requested export open it and check the assumptions too. End where the visitor’s task ends. Skip souvenir files and takeaway slogans. Confirm success only after it happens. Ignore late replies. Show a recovery beside the control in sentence case.

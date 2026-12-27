@@ -100,7 +100,7 @@ export function blueprint(brief,selection) {
     ...(brief.motion==='showcase'&&!app?['Carry one subject through related turns. Sketch the midpoint and result of each. Use the actual work for bespoke transitions.']:[]),
     ...(brief.motion==='still'?['Use immediate feedback without movement.']:[]),
     ...(app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:
-      ['Check the first view, a middle crop and the last action together. Keep the same inks, type scale, spacing and subject. At phone width check that choices can be compared before opening details, then keep the decisive action in that view.']),
+      ['Check the first, middle and last views together. Keep the same inks, type scale, spacing and subject. On phones keep choices comparable without opening details. Put the control by its result.']),
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''
   ].join('\n')
@@ -117,8 +117,9 @@ export function blueprint(brief,selection) {
   }
   const html='<div class="wb-page">\n'+entries.map((row,i)=>{
     if(row.inline)return ''
-    const minor=app||path[i]?.joined||['help','action'].includes(row.role)||(row.role==='end'&&!brief.parts[i].finish)
-    const html=linkHTML(template(row,!i?'title':minor?'short':'chapter',extras[i]),path[i])
+    const plain=row.role==='end'&&!brief.parts[i].finish
+    const minor=app||path[i]?.joined||['help','action'].includes(row.role)
+    const html=linkHTML(template(row,!i?'title':plain?'':minor?'short':'chapter',extras[i]),path[i])
     if(i===0&&!app)return '<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+html+'\n</div>'
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
     return html

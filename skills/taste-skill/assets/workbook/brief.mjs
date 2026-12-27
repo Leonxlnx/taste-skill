@@ -86,6 +86,8 @@ export function readBrief(kind, input) {
   }
   const start={role:kind==='dashboard'?'workspace':'hero',goal:proof,source:main,views}
   const tail=['photo','work'].includes(main)&&views>1?main:'type'
-  const close=kind==='dashboard'||parts.at(-1)?.finish?[]:[{role:'end',goal:action,source:tail,views:Number(tail!=='type')}]
+  // An automatic footer can link back. It never requests a second copy
+  // of the goal, its control, form, or result.
+  const close=kind==='dashboard'||parts.at(-1)?.finish?[]:[{role:'end',goal:'Existing routes and credits',source:tail,views:Number(tail!=='type')}]
   return {kind,offer,reader,action,proof,title,brand,voice,motion,language,colors,...(swatch?{swatch}:{}),...(carry?{carry}:{}),parts:[start,...parts,...close]}
 }
