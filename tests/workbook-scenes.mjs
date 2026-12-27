@@ -191,6 +191,19 @@ const table=[
   ["","Unfold two photos from a series.","photo",2],
   ["","Browse the portfolio of photographs.","photo",5],
   ["","Publish a price index for the new photo albums.","work",8],
+  ["ribbon","Sample a CSS gradient along a curve in a photograph.","photo",1],
+  ["ribbon","Trace a path through the image to extract a gradient.","work",1],
+  ["ribbon","Pick three points in this picture to make a gradient.","photo",4],
+  ["ribbon","Ziehe drei Punkte im Foto und erstelle einen Farbverlauf.","photo",1],
+  ["ribbon","Entnimm die Farben entlang der Kurve im Bild für den Verlauf.","work",3],
+  ["","Create a beautiful CSS gradient.","work",1],
+  ["","Sample the dominant colour of a photo and make a gradient.","photo",1],
+  ["","Draw a gradient line over the photo.","photo",1],
+  ["","Trace a curved line in the photo. Offer a CSS gradient picker.","photo",2],
+  ["","Extract a price from a photo of a line chart.","photo",2],
+  ["","Ziehe eine Linie mit Farbverlauf über das Bild.","work",1],
+  ["","Do not sample a gradient along a curve in a photograph.","photo",1],
+  ["","Extract a gradient from a line in a photo.","data",1],
   ["foundry","Drag the flower petals of the icon and compare the two embossing depths.","ui",1],
   ["foundry","Change the curvature of this radial logo.","work",1],
   ["foundry","Edit a vector favicon with repeated blades.","work",3],
@@ -260,7 +273,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','inklink','prism'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','inklink','prism','ribbon'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))

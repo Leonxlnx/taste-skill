@@ -23,11 +23,13 @@ const descriptions=[
   ['transect','Compare the same line across photographs taken on different dates.','At least three images with identical framing, known dates and accurate registration.'],
   ['landmark','Align a feature in two pictures and reveal the second through a movable aperture.','Two real images with the same visible detail, its position and span in each.'],
   ['montage','Open a folded portfolio into one series or a whole photograph.','Photographs grouped by series with focal points and attribution.'],
+  ['ribbon','Sample a gradient along a curve in a photograph and lift it off the image.','A local image with colour variation and three sample points.'],
   ['foundry','Bend a petal and see the icon as a flat vector, a relief and a paper impression.','A radial icon with repeating blades and an editable contour.'],
   ['delta','Review a service update and keep individual timetable changes.','An itinerary with revised calls, times and boarding points.']
 ]
 
 const examples={
+  ribbon:'onSample · Build the CSS from the returned colours. Move the middle point. Check that the first and last stops remain fixed.',
   foundry:'onChange · Render the same icon at tab size. Curl changes the pixels. Relief depth and camera angle must leave the flat mark alone.',
   delta:'onChange · Keep the accepted times and stops on a ticket. Undo the time and check the new platform stays.',
   inklink:'onChange · Remove one source. Clear the unsupported field in the listing and keep the independently cited one.',
@@ -45,6 +47,11 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  ribbon:['photo work',1,
+    /\b(gradients?|farbverlauf\w*|verlauf\w*)\b/,
+    /\b(photographs?|photos?|images?|pictures?|prints?|fotos?|bilder\w*|bild\w*|fotograf\w*|aufnahm\w*)\b/,
+    /\b(samples?|sampled|sampling|picks?|picking|extract\w*|draw\w*|trace|tracing|zieh\w*|gewinn\w*|entnimm\w*|abnehm\w*|abtast\w*|abgreif\w*|extrahier\w*|erstell\w*)\b/,
+    /\b(curves?|paths?|lines?|arcs?|three (?:control |sample )?points|kurve\w*|pfad\w*|bogens?|linie\w*|drei (?:mess)?punkt\w*)\b/],
   foundry:['work ui',1,
     /\b(icons?|favicons?|logos?|symbols?|logomarks?|zeichen|bildmark\w*|signet\w*|symbole?)\b/,
     /\b(radial\w*|blades?|petals?|floral|rosette\w*|flower\w*|blutenblatt\w*|blutenblatter\w*|bluten\w*|blumen\w*|lamellen)\b/,
@@ -139,6 +146,7 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  ribbon:/\b(overlay\w*|over (the |a )?(?:photo|image)|borders?|underlines?|text effects?|headings?|headline\w*|hairlines?|uberschrift\w*|uber (?:das |dem |ein )?(?:foto|bild))\b/,
   foundry:/\b(icon sets?|icon packs?|icon librar\w*|logo walls?|client logos?|trademark\w*|partner logos?|icon bibliothek\w*|piktogramme)\b/,
   landmark:/\b(register (?:for|a new)|registration|align (?:a |the )?(?:text|labels?|logo|headings?)|type setting|anmeld\w*|registrier\w*)\b/,
   montage:/\b(above the fold|below the fold|accordion menu|table of contents|before the fold|index page|faq|price index)\b/,
