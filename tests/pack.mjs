@@ -96,6 +96,8 @@ try {
     ['scripts/face.mjs', 3700],
     ['scripts/lib/net.mjs', 2200],
     ['assets/glyphs/brands.json', 3650],
+    ['assets/glyphs/providers.json', 1100],
+    ['assets/glyphs/LobeHub-MIT.txt', 855],
     ['assets/photos/sets.json', 1500],
     ['scripts/lib/look-crop.mjs', 1600],
     ['scripts/lib/look-divisions.mjs', 2400],

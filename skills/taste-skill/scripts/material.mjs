@@ -1,27 +1,21 @@
 #!/usr/bin/env node
 /*
-  node material.mjs                         list sets and brand IDs offline
-  node material.mjs shoot                   draw one subject for an open photo demo offline
+  node material.mjs                         list names and IDs offline
+  node material.mjs shoot                   suggest a subject offline
   node material.mjs set coffee
-  node material.mjs marks python typescript curl
-  node material.mjs search "railway station hall"
-  node material.mjs search "art museum entrance" --page 2
+  node material.mjs marks python codex claudecode
+  node material.mjs search "railway station hall" --page 2
   node material.mjs series "March railway station"
   node material.mjs photo 112621066 112628875
 
-  Search, series and marks go online. Set and photo use the full kit's
-  local files when the entire selection is available, otherwise Commons.
-  Supply public words, a Commons category without its prefix, or up to
-  eight IDs. Never paste a client brief.
-  Inspect sheet.jpg (Chrome or Edge) and pick a set with matching light and place.
-  Check the source pages, people, artwork and rights before using a picture.
-  Previews are for selection. Use photo for larger WebPs or JPEGs.
-  Credit the authors. Identify reference photos and proposals honestly.
-
-  Marks come from Gil Barbara's SVG Logos collection. Match tools people
-  can actually use. Check brand guidance. Never imply customers or sponsors.
-  Keep original colors and proportions. Use local img files, never inline.
-  All results go into fresh .taste-skill/material folders with credits.json.
+  Search, series and marks go online. Set and photo use local files when
+  available for every ID or fall back to Commons. Send only public terms,
+  a category name or up to eight IDs. Never paste a client brief.
+  Inspect sheet.jpg (Chrome or Edge), then use photo for full size.
+  Check sources, people, artwork and rights. Credit authors. Label proposals.
+  Marks are for real choices. Keep proportions, credits and notices, follow
+  brand guidance and never imply endorsement. Mask dark icons on dark pages.
+  Find each result under .taste-skill/material with credits.json.
 */
 import './lib/help.mjs';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
@@ -33,7 +27,10 @@ import { writeNew } from './lib/files.mjs';
 import { reserve } from './lib/style-folders.mjs';
 import { pictureLab } from './lib/style-picture.mjs';
 
-const brands=JSON.parse(readFileSync(new URL('../assets/glyphs/brands.json',import.meta.url)));
+const glyph=file=>readFileSync(new URL('../assets/glyphs/'+file,import.meta.url));
+const brands=JSON.parse(glyph('brands.json'));
+const providers=JSON.parse(glyph('providers.json'));
+const notice='LobeHub-MIT.txt';
 const photos=new URL('../assets/photos/',import.meta.url);
 const sets=JSON.parse(readFileSync(new URL('sets.json',photos)));
 const pin='d6960edc1b7309d392c76e40d3a320df7f9ff85c';
@@ -62,17 +59,24 @@ function folder(items){
 }
 
 async function marks(ids){
-  if(!selected(ids,id=>Object.hasOwn(brands,id)))fail('Choose one to eight listed marks. Run material.mjs to list IDs.');
+  if(!selected(ids,id=>Object.hasOwn(brands,id)||Object.hasOwn(providers,id)))fail('Choose one to eight listed marks. Run material.mjs to list IDs.');
   const result=[];
   for(const id of new Set(ids)){
-    const [alias,hash]=brands[id],slug=alias||id;
-    const url='https://cdn.jsdelivr.net/gh/gilbarbara/logos@'+pin+'/logos/'+slug+'.svg';
+    const provider=Object.hasOwn(providers,id);
+    const [alias,hash]=provider?['',providers[id]]:brands[id];
+    const url=provider
+      ?'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.102.0/icons/'+id+'.svg'
+      :'https://cdn.jsdelivr.net/gh/gilbarbara/logos@'+pin+'/logos/'+(alias||id)+'.svg';
     const bytes=await receive(url,96*1024,'image/svg+xml');
     if(createHash('sha256').update(bytes).digest('base64url')!==hash)fail('Unexpected bytes for '+id+'.');
-    result.push({bytes,credit:{file:id+'.svg',url,author:'Gil Barbara, SVG Logos',licence:'CC0-1.0',trademark:true}});
+    const rights=provider?{author:'LobeHub',licence:'MIT',notice,monochrome:true}
+      :{author:'Gil Barbara, SVG Logos',licence:'CC0-1.0'};
+    result.push({bytes,credit:{file:id+'.svg',url,...rights,trademark:true}});
   }
+  const copy=result.some(r=>r.credit.notice)&&glyph(notice);
   const out=folder(result);
-  console.log(out+'  '+result.map(r=>r.credit.file).join(' ')+'\nUse as local images beside real choices. Keep proportions. No implied endorsement.');
+  if(copy)writeNew(out+'/'+notice,copy);
+  console.log(out+'  '+result.map(r=>r.credit.file).join(' ')+'\nKeep credits and notices. No implied endorsement.');
   return out;
 }
 
@@ -192,7 +196,7 @@ export const shoots='dance rehearsal|surf contest|tailor fitting|ceramic studio|
 
 export async function material([mode,...args]){
   if(!mode||mode==='--list'&&!args.length){
-    console.log('Photo sets\n'+Object.keys(sets).sort().join(' ')+'\nMarks available online\n'+Object.keys(brands).sort().join(' ')+'\nSee --help for photos and terms.');
+    console.log('Photo sets\n'+Object.keys(sets).sort().join(' ')+'\nMarks available online\n'+Object.keys({...brands,...providers}).sort().join(' ')+'\nSee --help for photos and terms.');
     return;
   }
   if(mode==='shoot'&&!args.length)return console.log(shoots[randomInt(shoots.length)]);
