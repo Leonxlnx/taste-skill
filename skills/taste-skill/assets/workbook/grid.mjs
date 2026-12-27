@@ -124,7 +124,7 @@ export function template(row,level='',extras=[]) {
       const first=level==='title'
       const tag=first?'h1':'h2'
       const title='<'+tag+' class="wb-'+(first?'title':level==='short'?'subhead':'chapter')+'"><!-- '+slots.h+' --></'+tag+'>'
-      return '    <div data-slot="'+s+'" class="wb-heading">'+title+(s==='i'?'<!-- group related copy or action here -->':'')+'</div>'
+      return '    <div data-slot="'+s+'" class="wb-heading">'+title+(first&&row.action===s?'<!-- Place the main action beside the title -->':s==='i'?'<!-- group related copy or action here -->':'')+'</div>'
     }
     const prose=level&&s==='p'?' class="wb-prose"':''
     const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':names[s]

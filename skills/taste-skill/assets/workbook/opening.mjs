@@ -44,12 +44,40 @@ const pairCue=/\b(vs\.?|compar(?:e|ing|ison)\w*|both|pair(?:ed)?|alongside|side 
 // bracket or a sequence either side of a title needs a meaningful pair.
 export function openingWeight(row,spec) {
   const shape=relationship(row)
+  // A single asymmetric collage used to take as many tickets as the
+  // whole set of in-picture compositions. Keep it as a rarer choice.
+  if(shape==='mosaic')return .42
+  if(shape==='seam')return spec.views===2?.86:.56
   if(shape==='bracket'||shape==='across'){
     const two=pairCue.test(spec.goal)
     if(!two)return shape==='bracket'?.16:.26
     if(spec.views>2)return .55
   }
   return 1
+}
+
+// An offer can describe a result while the action supplies the verb.
+// Opening a real trace or working on the part is different from opening
+// a mailing list, downloading the app or joining a private beta.
+const act=/^(?:retry|replay|resume|rotate|simulate|zoom|pan|transpose|compose|solve|sort|inspect|erneut|drehen|vergrößern)\b|^(?:open|see|check|view|explore)\s+(?:an? |the |your )?(?:sample|demo|trace|record|job|report|draft|preview|experiment|example|timeline|log|run|result|model)\b/i
+const elsewhere=/\b(?:book a call|register|schedule (?:a )?demo|request (?:a )?(?:demo|access)|purchase|waitlist|waiting list|sign[- ]?up|beta|download|newsletter|mailing list|anmeld\w*|warteliste|herunterladen)\b/i
+const staticView=/\b(?:read[- ]only|without (?:any )?(?:edits?|interaction|controls?)|no (?:interaction|controls?)|non[- ]interactive|static (?:image|view|preview|screenshot)|nur ansehen|ohne (?:interaktion|bedienung))\b/i
+function active(spec,brief) {
+  const action=brief.action||''
+  if(staticView.test(spec.goal+' '+action))return false
+  return tool.test(spec.goal)||!elsewhere.test(action)&&(tool.test(action)||act.test(action))
+}
+
+// A control inside a working view or adjacent to the heading still needs
+// an explicit home after fitting removes a standalone action slot.
+export function actionSeat(row) {
+  if(row.role!=='hero')return row
+  const key=row.reading==='nest'?'d':[...'facih'].find(s=>row.order.includes(s))
+  if(!key)return row
+  const seats={...row.seats}
+  if(key==='h'||key==='i')seats[key]='title with the next action'
+  else if(key==='c'||key==='d')seats[key]+=' with the next action'
+  return {...row,seats,action:key}
 }
 
 const roles={i:'offer and action',d:'working view',c:'controls',m:'main view',n:'second view'}
@@ -75,8 +103,10 @@ function edition(base,name,wide,phone) {
 export function openings(pool,spec,brief) {
   const variants=[]
   const series=spec.views>=3&&(spec.source==='photo'||spec.source==='work')&&brief.title.length<=56
+  const join=(spec.source==='photo'||spec.source==='work')&&spec.views>1&&brief.title.length<=42
   const working=spec.source==='ui'||spec.source==='data'
-  const live=working&&tool.test(spec.goal)
+  const inspect=spec.source==='model'
+  const live=(working||inspect)&&active(spec,brief)
   const twin=spec.views>=2&&(!working||comparison.test(spec.goal))
   for(const row of pool){
     const read=reading(row)
@@ -86,10 +116,10 @@ export function openings(pool,spec,brief) {
     if(!views)continue
     // A real operation can be the composition. Reserve the same real
     // control surface on small screens. No caption or extra demo card.
-    if(live&&read==='top'&&row.order.includes('c')){
+    if(live&&read==='top'&&(row.order.includes('c')||inspect&&views===1)){
       variants.push(edition(row,'edit','iiiicc/dddddd','i/c/d'))
     }
-    if(live&&read==='top'&&!row.order.includes('c')&&(row.order.includes('d')||views===1&&row.order.includes('m'))){
+    if(live&&!inspect&&read==='top'&&!row.order.includes('c')&&(row.order.includes('d')||views===1&&row.order.includes('m'))){
       variants.push(edition(row,'nest','dddddd/iiiiii','d/i'))
     }
     // A spread has three real sources with different jobs. The largest
@@ -102,6 +132,14 @@ export function openings(pool,spec,brief) {
       cut.seats.n='upright second subject'
       cut.seats.o='close detail from a third work'
       variants.push(cut)
+    }
+    // Two genuine views can meet at a common edge. The introduction
+    // straddles the joint, leaving a broad field at both outer corners.
+    if(join&&views===2&&read==='top'&&!row.order.includes('c')){
+      const seam=edition(row,'seam','mmmnnn/iiiiii','iii/mmm/nnn')
+      seam.seats.m='first view with a quiet inner corner'
+      seam.seats.n='companion view at the same scale'
+      variants.push(seam)
     }
     if(twin&&views>=2&&read==='top') {
       // Retain a common axis between two states, not two mock devices.
@@ -116,7 +154,7 @@ export function openings(pool,spec,brief) {
       variants.push(edition(row,'below',k+'/i',k+'/i'))
     }
   }
-  return variants
+  return variants.map(actionSeat)
 }
 
 const advice={
@@ -124,6 +162,7 @@ const advice={
   below:'Let the work fill the width immediately under navigation. Put a compact heading and action directly at its foot, visible within the same screen. No headline above the work.',
   across:'Put the offer between two stages of the same subject. Match their shared edge. Use close views that show exactly what changed. On phones keep one useful view before the offer.',
   around:'Give each outer view a different job. Connect the two at a common height with the short offer between them. Check all three at a glance. No repeated thumbnails.',
+  seam:'Meet two pictures at a shared edge. Set a short title and action across the seam. Reserve the inner corners of the pictures for it. Remove the overlap if it covers the work. On phones start with the offer.',
   contact:'Set three different works like a spread. Put the title in the space under the wide shot. Let the upright cross both rows. Keep the third crop close. Choose all three focal points again on phones.',
   edit:'Put the title and a populated control on the same input line. Run the operation on the work touching that line. Keep the offer clear when the value changes. Skip the separate introduction.',
   nest:'Begin inside the product. The title belongs to a selected item among real neighbours. Change that item in place. Keep the surrounding work in view and avoid a second title or a separate pitch.',
@@ -133,7 +172,18 @@ const advice={
   words:'Typeset a specific offer as the composition. Give the visitor an immediately useful action at the same scale.',
   inside:'Open inside the work. Keep its most important operation in reach.'
 }
-export const stageNote=row=>advice[row.reading]
+export function stageNote(row) {
+  const base=advice[row.reading]
+  if(!base||!['top','below','around','across','mosaic'].includes(row.reading))return base
+  const phone=row.phone.replaceAll('/','')
+  const first=phone.search(intro)
+  const work=phone.search(subject)
+  if(work<0||first<0)return base
+  if(work>first&&(row.reading==='across'||row.reading==='below'))
+    return base.replace('On phones keep one useful view before the offer.','On phones lead with the title.').replace('No headline above the work.','On phones lead with the title.')
+  if(work<first&&(row.reading==='top'||row.reading==='around'))return base+' On phones lead with the work.'
+  return base
+}
 
 // CSS only for the selected composition. The grid retains source order
 // on phones. No hidden overflow, viewport lock or transform over controls.
@@ -160,6 +210,18 @@ export function stageCSS(row) {
       desk+' > .wb-task > :is(.wb-value,[data-slot="c"]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; min-inline-size: 0; max-inline-size: 100%; }')
     if(key==='nest')css.push(desk+' > .wb-task { padding-block: clamp(.85rem, 2.8cqi, 2.25rem); }',
       desk+' > .wb-task > .wb-heading { flex-basis: var(--wb-line, 34rem); }')
+    return css.join('\n')
+  }
+  if(key==='seam'){
+    const leaf=frame+' > :is([data-slot="m"],[data-slot="n"])'
+    const photo=leaf+' > :is(img:only-child,video:only-child)'
+    css.push(frame+' { max-inline-size: none; --wb-gap: 0px; --wb-space: 0px; --wb-gutter: 0px; }',
+      leaf+' { position: relative; align-self: stretch; min-block-size: clamp(13rem, 61cqi, 25rem); }',
+      photo+' { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: var(--wb-fit, cover); object-position: var(--wb-focus-point, center); }',
+      group+' { padding: clamp(1.25rem, 3cqi, 3.25rem); margin-inline: auto; text-align: center; }',
+      group+' > p { margin-inline: auto; }',
+      '@container wb (min-width: 62rem) { '+leaf+' { min-block-size: clamp(19rem, min(58svh, 42cqi), 50rem); } '+
+        group+' { max-inline-size: min(60%, 52rem); position: relative; z-index: 1; background: var(--wb-paper, Canvas); color: var(--wb-ink, CanvasText); margin-block-start: calc(-1 * var(--wb-inlay, min(8svh, 5rem))); } }')
     return css.join('\n')
   }
   if(key==='contact'){

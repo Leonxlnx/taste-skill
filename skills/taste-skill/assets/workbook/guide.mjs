@@ -1,3 +1,4 @@
+import { alternative } from './plan.mjs'
 import { specimen } from './specimen.mjs'
 import { evidence } from './evidence.mjs'
 import {section as purpose} from './sections.mjs'
@@ -54,9 +55,10 @@ function section(row,i,pieces,spec,turn,seen,scene) {
 export function blueprint(brief,selection) {
   const {entries,seed,type}=selection
   const head=entries[0], app=brief.kind==='dashboard'
+  const other=alternative(brief,selection)
   const span=part(head,head.order.includes('i')?'i':'h')||1
-  const width=head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
-  const compact=['below','nest','edit','across','contact'].includes(head.reading)
+  const width=head.reading==='seam'?694:head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
+  const compact=['below','nest','edit','across','contact','seam'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??brief.colors):null
   const palette=colors?.base
@@ -98,7 +100,9 @@ export function blueprint(brief,selection) {
     '',
     ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Widen the group before squeezing letters.']:[]),
     'Tracks show wide → phone. Repeated letters are one region.',
-    'Use layout.html and page.css as a sketch. If a reader would miss the evidence, change the layout. Never write copy to fill a slot.',
+    'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
+    ...(other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',
+      'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
     ...(path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
     ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene)),
@@ -117,7 +121,7 @@ export function blueprint(brief,selection) {
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''
   ].join('\n')
-  const css=[proof?.fonts,proof?.css,colors?.css,face&&actionCSS(type,brief.motion,app),layoutCSS(entries),stageCSS(head),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
+  const css=[proof?.fonts,proof?.css,colors?.css,face&&actionCSS(type,brief.motion,app),layoutCSS(other?[...entries,other]:entries),stageCSS(head),other&&stageCSS(other),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
   // Give short conditions to a surrounding decision. Never fill an
   // entire chapter with a single arrival time or minimum stay.
   const extras=entries.map(()=>[])
@@ -137,5 +141,7 @@ export function blueprint(brief,selection) {
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
     return html
   }).filter(Boolean).join('\n\n')+'\n</div>\n'
-  return {response,css,html,proof,palette,effects,disclosures,pieces,travel,scene}
+  const otherCover=other?'<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+
+    linkHTML(template(other,'title',extras[0]),path[0])+'\n</div>\n':null
+  return {response,css,html,otherCover,proof,palette,effects,disclosures,pieces,travel,scene}
 }

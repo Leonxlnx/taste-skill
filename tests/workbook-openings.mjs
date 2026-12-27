@@ -1,9 +1,9 @@
 // node tests/workbook-openings.mjs
 import assert from 'node:assert/strict'
 import {readBrief} from '../skills/taste-skill/assets/workbook/brief.mjs'
-import {relationship,openings,openingWeight,stageCSS} from '../skills/taste-skill/assets/workbook/opening.mjs'
+import {relationship,openings,openingWeight,stageCSS,stageNote} from '../skills/taste-skill/assets/workbook/opening.mjs'
 import {template,layoutCSS} from '../skills/taste-skill/assets/workbook/grid.mjs'
-import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
+import {alternative,plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {trace} from '../skills/taste-skill/assets/workbook/record.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 
@@ -87,3 +87,48 @@ for(const media of ['photo','work','film']){
   for(let seed=0;seed<8;seed++)assert.notEqual(plan(page,{seed}).entries[0].relationship,'work')
 }
 console.log('Real opening groups, one vote per geometry, repetition, replay and honest materials OK')
+
+// A statement of evidence can be descriptive. Use a real next action
+// when it supplies the operation. Do not put an authoring tool in a still.
+const lamp={offer:'Foldaway desk lamp',reader:'Small desk owners',action:'Choose finish',
+  proof:'The hinged arm folds flat under a shelf',title:'A lamp for shallow shelves',motion:'still'}
+for(const media of ['model','ui','data','photo','work','type']) {
+  const b=readBrief('product',{...lamp,media,views:media==='type'?0:['photo','work'].includes(media)?2:1})
+  const seen=new Set()
+  for(let seed=0;seed<16;seed++){
+    const run=plan(b,{seed}),lead=run.entries[0]
+    const second=alternative(b,run)
+    assert.equal(Boolean(second),media!=='type',media+' '+seed)
+    assert(lead.action&&lead.order.includes(lead.action))
+    for(const entry of [lead,second].filter(Boolean)){
+      seen.add(entry.reading)
+      if(entry.action==='h')assert.match(template(entry,'title'),/main action beside the title/)
+      if(entry.reading==='seam'){
+        assert(['photo','work'].includes(media))
+        assert.deepEqual(entry.order.split(''),['i','m','n'])
+        assert.match(stageCSS(entry),/--wb-inlay/)
+      }
+    }
+    if(!second)continue
+    assert.notEqual(lead.id,second.id)
+    assert.notEqual(lead.relationship,second.relationship)
+    assert(!second.paired)
+    if(seed===4){
+      const built=blueprint(b,run)
+      assert(built.css.includes('data-grid="'+second.id+'"'))
+      assert(built.otherCover.includes('data-grid="'+second.id+'"'))
+      assert(!built.html.includes(second.id))
+      assert(!built.otherCover.includes(lamp.title))
+      assert.equal((built.otherCover.match(/<h1/g)||[]).length,1)
+      assert.equal(blueprint(b,plan(b,{replay:run.ticket})).otherCover,built.otherCover)
+    }
+  }
+  if(media==='photo'||media==='work')assert(seen.has('seam'))
+  if(media==='model')assert(seen.has('edit')&&!seen.has('nest'))
+}
+for(const [proof,action]of [['Static screenshot of a draft','Try a revision'],['A draft page','Try joining the beta'],['Exported page','Download the app']]){
+  assert(!openings(options,{...work,goal:proof},{title:term,action}).some(t=>relationship(t)==='work'))
+}
+assert(!alternative(readBrief('dashboard',{...lamp,media:'ui'}),{entries:[{role:'workspace'}]}))
+assert.match(stageNote({reading:'across',phone:'h/n/m'}),/On phones lead with the title/)
+console.log('Real alternatives, action placement, mobile order, static work and replay OK')

@@ -265,3 +265,17 @@ export function plan(brief,{seed,recent=[],replay}={}) {
   const ticket={v:1,seed,...(paint?{surface:paint.name}:{}),type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
   return {seed,entries,type,ticket,...(paint?{paint}:{})}
 }
+
+// Compare real openings using one set of words and one identity. This is
+// a second sketch only. It never advances history or draws new content.
+// A spare split and a mere change of ordering are not counterproposals.
+export function alternative(brief,selection) {
+  const first=selection.entries[0]
+  if(first.role!=='hero'||brief.parts[0].source==='type')return
+  const contenders=choices(brief,brief.parts[0],0,selection.seed+'-alternate',[],[])
+  const second=contenders.find(x=>!x.paired&&relationship(x)!==relationship(first)&&
+    (x.shape!==first.shape||x.reading==='seam'||first.reading==='seam'))
+  if(!second)return
+  const {rank,id,layoutId,...item}=second
+  return {...item,id:'book-'+hash('alternative/'+layoutId+'/'+item.wide),layoutId,relationship:relationship(item)}
+}
