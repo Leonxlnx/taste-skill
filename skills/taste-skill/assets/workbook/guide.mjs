@@ -52,8 +52,8 @@ export function blueprint(brief,selection) {
   const {entries,seed,type}=selection
   const head=entries[0], app=brief.kind==='dashboard'
   const span=part(head,head.order.includes('i')?'i':'h')||1
-  const width=Math.round(1312*span-36)
-  const compact=['below','nest','across'].includes(head.reading)
+  const width=head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
+  const compact=['below','nest','edit','across'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??brief.colors):null
   const palette=colors?.base

@@ -101,6 +101,30 @@ export function labelScan(options = {}) {
       if (!scrollable) note(proseBlock ? 'clipped-copy' : 'clipped-title', el, 'Text extends past its visible edge. Check the track size and any ancestor hiding overflow.', first);
     }
   }
+  // A flex item can contain an icon followed by a shrinking anonymous
+  // text box. The container still fits while the final letter of the
+  // name has dropped to a second line. Measure just the printed word.
+  if (!options.bindingsOnly) {
+    const scope = 'header,footer,[role=banner],[role=contentinfo]';
+    const names = '[class*="wordmark" i],[class*="brand" i],[data-wb-name]';
+    const surfaces = scope + ',' + names + ',:is(' + scope + ') :is(a,div,strong,span,p,h1,h2)';
+    for (const el of doc.querySelectorAll(surfaces)) {
+      if (el.closest('[hidden],[inert],svg,code,pre,table,[contenteditable=true]') || el.childNodes.length > 10) continue;
+      const n = Array.from(el.childNodes).find(n => n.nodeType === 3 && /^\s*[\p{Script=Latin}\p{M}]{5,32}\s*$/u.test(n.data));
+      if (!n || !visible(el.getBoundingClientRect()) || !painted(el)) continue;
+      const s = css(el), em = parseFloat(s.fontSize);
+      if (em < 34 || s.writingMode !== 'horizontal-tb' || s.hyphens === 'auto' ||
+          s.textOverflow === 'ellipsis' || /nowrap/.test(s.whiteSpace) ||
+          el.getAnimations().length) continue;
+      range.selectNodeContents(n);
+      const rects = Array.from(range.getClientRects()).filter(r => r.width > .06 * em && r.height > 4);
+      if (rects.length !== 2) continue;
+      const [a, b] = rects;
+      if (a.width > em * 1.65 && b.width < em * 1.38 && b.width < a.width * .42 &&
+          b.top - a.top > em * .52 && b.top - a.top < em * 2.2 && (visible(a) || visible(b)))
+        note('name-wrap', el, 'A large name leaves a fragment on a second line. Fit the word and any mark together. Test the narrowest width again after the font loads.', a.top);
+    }
+  }
   // Inspect the painted type, including inline fragments. The marketing
   // label can sit below a demo, nowhere near a heading. Keep live output,
   // controls, code, legal notices and data out of this check.
@@ -177,6 +201,35 @@ export function labelScan(options = {}) {
     const r = el.getBoundingClientRect(), near = r.bottom > 0 && r.top < height && r.left >= 0 && r.left < width;
     if (!near || r.width > 1 || r.height < 20 || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
     note('collapsed-media', el, 'A canvas has drawing space but no visible width. Give its frame a real inline size and check it after resize.', r.top);
+  }
+  // A decoded slide can still shrink to a line or an empty point.
+  // Limit this to large photographs inside a visible presentation area.
+  // Zero-sized preloads, collapsed tabs and accessible names are common.
+  for (const el of doc.querySelectorAll('img[alt]')) {
+    if (!el.complete || !el.alt.trim() || Math.min(el.naturalWidth, el.naturalHeight) < 192 ||
+        el.closest('[hidden],[inert],[aria-hidden=true],details:not([open]),button,[role=button],svg')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 1 && r.height > 1 || r.width === 1 && r.height === 1 ||
+        r.x < 0 || r.x >= width || r.y < 0 || r.y >= height || !painted(el)) continue;
+    let parent = el.parentElement;
+    for (let depth = 0; parent && parent !== doc.body && depth < 5; depth++, parent = parent.parentElement) {
+      const box = parent.getBoundingClientRect(), style = css(parent);
+      if (style.display === 'contents') continue;
+      if (style.clipPath !== 'none' || /hidden|clip/.test(style.overflow) && box.width === 1 && box.height === 1) break;
+      if (box.width < 168 || box.height < 116) {
+        if (box.width > 2 && box.height > 2) break;
+        continue;
+      }
+      if (!visible(box) || !parent.matches('figure,[role=img],[role=group]') &&
+          !/grid|flex/.test(style.display) && !/hidden|clip/.test(style.overflow)) break;
+      if ([...parent.querySelectorAll('img')].some(other => {
+        if (other === el || other.closest('[inert],[hidden],[aria-hidden=true]')) return false;
+        const b = other.getBoundingClientRect();
+        return b.width > 48 && b.height > 48 && visible(b) && painted(other);
+      })) break;
+      note('collapsed-media', el, 'A large image loaded inside a visible frame but has no area. Check the image and its parent after resizing.', r.top);
+      break;
+    }
   }
   // Measure text nodes, not the full width of a block or nested span boxes.
   const read = el => {
@@ -309,6 +362,14 @@ export function labelScan(options = {}) {
     for (const { n } of item.runs) for (const m of n.data.matchAll(/\S+/gu))
       if (/[\p{L}\p{N}\p{Sc}]/u.test(m[0])) words.push([n, m.index, m.index + m[0].length]);
     if (words.length < 2 || words.length > 8 || seen.has(words.at(-1)[0])) continue;
+    // A name above its percentage is a structured readout, even
+    // inside one button. Still check a name that wraps within its row.
+    if (words.length === 2 && /^(inline-)?flex$/.test(css(el).display) &&
+        css(el).flexDirection === 'column' && el.children.length === 2) {
+      const [a, b] = Array.from(el.children);
+      if (a.contains(words[0][0]) && b.contains(words[1][0]) &&
+          /^\s*\d+(?:[.,]\d+)?%\s*$/.test(b.textContent)) continue;
+    }
     const last = words.slice(-2).map(([n, a, b]) => {
       range.setStart(n, a); range.setEnd(n, b);
       return ink(n.parentElement).at(-1);

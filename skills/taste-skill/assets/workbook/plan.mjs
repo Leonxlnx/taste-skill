@@ -4,7 +4,7 @@ import {section} from './sections.mjs'
 import {assign} from './pigment-role.mjs'
 import {catalog} from './catalog.mjs'
 import {intent} from './intent.mjs'
-import {openings} from './opening.mjs'
+import {openings,relationship} from './opening.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
 import {hash,repeated} from './record.mjs'
@@ -94,6 +94,7 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
     const limited=cover&&spec.views<=1
     if(!limited)pool=fresh(pool,t=>!repeated(recent,t.shape,4,0))
     if(cover){
+      pool=fresh(pool,t=>!repeated(recent,'space/'+relationship(t),1))
       pool=fresh(pool,t=>t.reading!=='top'||!repeated(recent,'read/top',3))
       for(const depth of [1,2,3])
         pool=fresh(pool,t=>!repeated(recent,'read/'+t.reading,depth))
@@ -118,8 +119,8 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
     const ranked=draw(pool,seed+'-role',x=>x.layoutId+'/'+x.reading,x=>x.rank*.8)
     // Only one vote per way of seeing the work. If a family has six
     // times more drawings, it should still only get one chance in five.
-    const options=distinct(ranked,x=>x.reading).slice(0,5)
-    return draw(options,seed+'-opening',x=>x.reading,x=>x.rank*.14)
+    const options=distinct(ranked,relationship).slice(0,5)
+    return draw(options,seed+'-opening',relationship,x=>x.rank*.14)
   }
   const byUse=draw(pool,seed+'-content',x=>x.id,x=>x.rank*.95)
   const profiles=distinct(byUse,x=>x.shape)
@@ -251,7 +252,7 @@ export function plan(brief,{seed,recent=[],replay}={}) {
     const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index])[0]
     const {rank,id,layoutId,...item}=pick
     // Never pass a source-specific prop or metaphor through a class name.
-    entries.push({...item,id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
+    entries.push({...item,...item.reading&&{relationship:relationship(item)},id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
   }
   const type=chooseSheet(brief,recent,entries[0],seed,replay?.type)
   choreography(brief,entries,recent,seed,replay?.rows)

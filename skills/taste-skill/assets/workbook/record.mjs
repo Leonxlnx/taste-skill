@@ -6,6 +6,7 @@ export function trace(entries,head) {
   const opening=entries[0]
   return [opening.shape,opening.form,opening.layoutId,head?.title[0]??'',head?.id??'',
     ...(opening.reading?['read/'+opening.reading]:[]),
+    ...(opening.relationship?['space/'+opening.relationship]:[]),
     ...(opening.surface?['surface/'+opening.surface]:[]),
     ...entries.slice(1).map(t=>t.layoutId),...entries.flatMap(t=>t.effects.map(e=>e.id))].map(s=>hash(s))
 }

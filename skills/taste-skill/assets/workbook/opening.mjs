@@ -23,6 +23,19 @@ export function reading(row) {
   return after?'across':'below'
 }
 
+// Count relationships a reader can see. A new picture count, a mirrored
+// split or the opposite reading order of two bands buys no extra vote.
+// The operational readings have their own markup in template().
+export function relationship(row) {
+  const shape=row.reading||reading(row)
+  if(shape==='sides')return 'split'
+  if(shape==='picture')return 'field'
+  if(shape==='edit'||shape==='nest')return 'work'
+  if(shape==='top'||shape==='below')return 'stack'
+  if(shape==='around')return 'bracket'
+  return shape
+}
+
 const roles={i:'offer and action',d:'working view',c:'controls',m:'main view',n:'second view'}
 
 // Reframe real views only. One source never turns into two copies.
@@ -31,10 +44,17 @@ function edition(base,name,wide,phone) {
   const shape={wide,phone}
   const keys=order(shape).join('')
   const seats=Object.fromEntries([...keys].map(k=>[k,roles[k]??slots[k]]))
-  if(name==='edit')seats.i='offer in the active control area'
-  if(name==='nest')seats.i='short offer in the workspace'
+  if(name==='edit') {
+    seats.i='name the task beside its controls'
+    seats.c='actual inputs in the same group as the title'
+    seats.d='result connected to those inputs'
+  }
+  if(name==='nest'){
+    seats.i='offer inside the selected record'
+    seats.d='one live workspace around that selection'
+  }
   return {...base,...shape,order:keys,seats,form:'integrated',paired:opposing(shape),
-    shape:silhouette(shape),reading:name,rank:base.rank-.08}
+    shape:(name==='edit'||name==='nest'?name+'/':'')+silhouette(shape),reading:name,rank:base.rank-.08}
 }
 export function openings(pool,spec,brief) {
   const variants=[]
@@ -50,9 +70,9 @@ export function openings(pool,spec,brief) {
     // A real operation can be the composition. Reserve the same real
     // control surface on small screens. No caption or extra demo card.
     if(live&&read==='top'&&row.order.includes('c')){
-      variants.push(edition(row,'edit','cccccc/iiiiii/dddddd','i/c/d'))
+      variants.push(edition(row,'edit','iiiicc/dddddd','i/c/d'))
     }
-    if(live&&read==='top'&&row.order.includes('d')&&!row.order.includes('c')){
+    if(live&&read==='top'&&!row.order.includes('c')&&(row.order.includes('d')||views===1&&row.order.includes('m'))){
       variants.push(edition(row,'nest','dddddd/iiiiii','d/i'))
     }
     if(twin&&views>=2&&read==='top') {
@@ -76,8 +96,8 @@ const advice={
   below:'Let the work fill the width immediately under navigation. Put a compact heading and action directly at its foot, visible within the same screen. No headline above the work.',
   across:'Put the offer between two stages of the same subject. Match their shared edge. Use close views that show exactly what changed. On phones keep one useful view before the offer.',
   around:'Give each outer view a different job. Connect the two at a common height with the short offer between them. Check all three at a glance. No repeated thumbnails.',
-  edit:'Start at the actual control. Open with a useful value already selected. Make the heading part of the task and its result the visual payoff, all inside one live surface. No introductory band above it.',
-  nest:'Make the whole first view a functioning part of the product. Give its result most of the room and put the offer inside the lower control area. No miniature window or separate marketing block.',
+  edit:'Put the title and a populated control on the same input line. Run the operation on the work touching that line. Keep the offer clear when the value changes. Skip the separate introduction.',
+  nest:'Begin inside the product. The title belongs to a selected item among real neighbours. Change that item in place. Keep the surrounding work in view and avoid a second title or a separate pitch.',
   picture:'Compose inside the real picture. Leave the subject visible. Sample the quiet area for contrast and choose a new focal point on narrow screens.',
   mosaic:'Place unequal pieces of the work against the words on the same baseline. Make the largest view carry the offer. Crop for different details.',
   sides:'Use this one division for the whole page. Keep the two sides close in optical weight and the main action next to its effect.',
@@ -99,22 +119,31 @@ export function stageCSS(row) {
     group+' > p { max-inline-size: 50ch; text-wrap: pretty; }'
   ]
   if(key==='picture'||key==='sides'||key==='words')return css.join('\n')
+  if(key==='nest'||key==='edit'){
+    const desk=frame+' > .wb-work'
+    // Only collapse the tracks when the controls really are nested. A host
+    // that renders separate cells still needs the named grid areas.
+    css.push(frame+':has(> .wb-work) { grid-template: auto / minmax(0,1fr); --wb-space: clamp(1rem, 3svh, 2.5rem); --wb-gap: 0px; }',
+      desk+' { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0,1fr); align-items: center; inline-size: 100%; }',
+      desk+' > * { min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box; }',
+      desk+' > .wb-task { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: .75rem 1.15rem; }',
+      desk+' > .wb-task > .wb-heading { min-inline-size: min(100%, 16rem); flex: 0 1 var(--wb-line, 42rem); }',
+      desk+' > .wb-task > :is(.wb-value,[data-slot="c"]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; min-inline-size: 0; max-inline-size: 100%; }')
+    if(key==='nest')css.push(desk+' > .wb-task { padding-block: clamp(.85rem, 2.8cqi, 2.25rem); }',
+      desk+' > .wb-task > .wb-heading { flex-basis: var(--wb-line, 34rem); }')
+    return css.join('\n')
+  }
   if(key==='top'){
     css.push(frame+' { padding-block-start: var(--wb-inset, clamp(1.25rem, 3.5svh, 4rem)); }')
-  }else if(key==='below'||key==='nest'||key==='across'){
+  }else if(key==='below'||key==='across'){
     css.push(frame+' { --wb-space: clamp(1rem, 2.4svh, 2rem); --wb-gap: clamp(.85rem, 2.5svh, 2rem); max-inline-size: none; }')
     if(key!=='across'){
       css.push(work+' { inline-size: 100%; box-sizing: border-box; }',
         work+' > :where(img:only-child,video:only-child) { display: block; inline-size: 100%; block-size: clamp(12rem, min(55svh, 60cqi), 56rem); object-fit: cover; object-position: var(--wb-focus-point, center); }')
-      if(key==='nest')css.push(frame+' { --wb-gutter: 0px; --wb-gap: 0px; --wb-space: 0px; align-content: stretch; grid-template-rows: 1fr auto; }',
-        group+' { padding: clamp(1.25rem, 3.2cqi, 3.6rem); }')
     }
     if(key==='across')css.push(work+' > :where(img:only-child,video:only-child) { display: block; inline-size: 100%; block-size: clamp(9rem, min(29svh, 46cqi), 28rem); object-fit: cover; object-position: var(--wb-focus-point, center); }')
   }else if(key==='around'){
     css.push('@container wb (min-width: 62rem) { '+group+' { text-align: center; } '+group+' > p { margin-inline: auto; } }')
-  }else if(key==='edit'){
-    css.push(frame+' { --wb-space: clamp(1.25rem, 3.5svh, 3.5rem); --wb-gap: clamp(.8rem, 2.4svh, 2rem); justify-items: start; }',
-      frame+' > [data-slot="c"] { inline-size: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }')
   }
   return css.join('\n')
 }

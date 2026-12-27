@@ -115,7 +115,10 @@ export function layoutCSS(rows) {
 export function template(row,level='',extras=[]) {
   const names=!level&&row.role==='end'?footerSlots:slots
   const tags={m:'figure',n:'figure',o:'figure',q:'figure',p:'p'}
-  const cells=order(row).map(s=>{
+  const keys=order(row)
+  const nested=level==='title'&&keys.includes('d')&&keys.includes('i')&&
+    ((row.reading==='nest'&&keys.length===2)||(row.reading==='edit'&&keys.length===3&&keys.includes('c')))
+  const cells=nested?workspace(row.reading):keys.map(s=>{
     const k=tags[s]||'div'
     if(level&&/[hi]/.test(s)) {
       const first=level==='title'
@@ -128,4 +131,22 @@ export function template(row,level='',extras=[]) {
     return '    <'+k+' data-slot="'+s+'"'+prose+'><!-- '+note+' --></'+k+'>'
   })
   return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,...extras,'  </div>','</section>'].join('\n')
+}
+
+// This task must have real material. The heading and the operable value
+// share one focus group. Keep evidence in flow even at high text zoom.
+function workspace(name) {
+  const nest=name==='nest'
+  return [
+    '    <div data-slot="d" class="wb-work">',
+    ...(nest?['      <div class="wb-context"><!-- Real items before this selection, in the same view --></div>']:[]),
+    '      <div class="wb-task" role="group" aria-labelledby="wb-task-title">',
+    '        <div data-slot="i" id="wb-task-title" class="wb-heading"><h1 class="wb-title"><!-- heading --></h1></div>',
+    nest?'        <div class="wb-value"><!-- Put the selected value and its real action here --></div>':
+      '        <div data-slot="c"><!-- Present the populated inputs with their labels --></div>',
+    '      </div>',
+    nest?'      <div class="wb-context"><!-- Remaining work around that item, changing in place --></div>':
+      '      <div class="wb-result"><!-- Show the result of the current inputs here --></div>',
+    '    </div>'
+  ]
 }

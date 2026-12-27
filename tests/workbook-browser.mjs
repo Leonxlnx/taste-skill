@@ -96,6 +96,43 @@ try{
     })]
   },image)
   assert(check[0]===1436 && check[1]>100 && check[2]<6 && check[3]>100,JSON.stringify(check))
+  // Inputs and heading stay in one task. The result remains in that
+  // workspace through keyboard acceptance and reversal at both widths.
+  for(const name of ['edit','nest']){
+    const edit=name==='edit'
+    const row={id:'desk',reading:name,wide:edit?'iiiicc/dddddd':'d/i',phone:edit?'i/c/d':'d/i'}
+    const body=template(row,'title')
+      .replace('<!-- heading -->','Edit a draft')
+      .replace(/<!-- (Present the populated|Put the selected)[^-]+-->/,'<button>Accept</button>')
+      .replace(/<!-- (Show the result|Remaining work)[^-]+-->/,'<p id="draft">Opens on Friday.</p>')
+      .replace(/<!-- Real items[^-]+-->/,'<p>The public programme</p>')
+    for(const x of [320,390,1440]){
+      await width(x)
+      await put('<style>'+layoutCSS([row])+stageCSS(row)+'</style><div class="wb-cover"><header></header>'+body+'</div>')
+      const bounds=await evaluate(()=>{
+        const group=document.querySelector('.wb-work > .wb-task')
+        const title=group.querySelector('.wb-heading > h1'),button=group.querySelector('button')
+        const draft=group.parentElement.querySelector('#draft')
+        button.onclick=()=>{
+          const approve=button.textContent==='Accept'
+          draft.textContent=approve?'Opens on Saturday.':'Opens on Friday.'
+          button.textContent=approve?'Undo':'Accept'
+        }
+        button.focus()
+        const h=title.getBoundingClientRect(),b=button.getBoundingClientRect()
+        return [group.getAttribute('aria-labelledby')===title.parentElement.id,document.documentElement.scrollWidth,
+          document.querySelectorAll('h1').length,h.width,h.right,b.left,b.bottom,draft.getBoundingClientRect().top]
+      })
+      const [named,wide,count,room,last,first,bottom,next]=bounds
+      assert(named&&count===1&&room>220&&wide<=x&&bottom<=next+.5,JSON.stringify({name,x,bounds}))
+      if(x===1440)assert(first>=last,JSON.stringify(bounds))
+      for(const expect of ['Opens on Saturday.','Opens on Friday.']){
+        for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',text:type==='keyDown'?'\r':'',windowsVirtualKeyCode:13})
+        assert.equal(await evaluate(()=>document.querySelector('#draft').textContent),expect)
+        assert(await evaluate(()=>document.activeElement===document.querySelector('.wb-task button')))
+      }
+    }
+  }
   // A low placement used to replace every title curve with the same
   // unrelated size. Compare the rendered title with its own local proof.
   for(const name of ['top','across','nest','below']){
@@ -113,7 +150,7 @@ try{
       await put('<style>'+stageCSS(row)+'</style>'+actual)
       const current=await measure()
       assert.deepEqual(current[1],original[1])
-      assert(current[1][0]<=current[0][0],name+' chapter size')
+      assert(current[1][0]<=current[0][0],JSON.stringify({name,x,original,current,check:'chapter size'}))
       if(current[0][3]===original[0][3])assert.deepEqual(current[0],original[0])
     }
   }
@@ -145,6 +182,34 @@ try{
     await put('<button>Film<canvas width="250" height="48" style="width:'+w+'px;height:48px"></canvas></button>')
     const result=await evaluate(labelScan,{})
     assert.equal(result.some(x=>x.check==='collapsed-media'),w===0)
+  }
+  // A centered image can decode with no area inside an otherwise visible projection.
+  {
+    const source='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="640" height="420"/></svg>')
+    const image=(style='',alt='Private photograph')=>'<img alt="'+alt+'" src="'+source+'" style="display:block;'+style+'">'
+    const zero='<div style="width:0;height:0;position:relative;overflow:hidden">'+image('position:absolute;width:100%;height:100%')+'</div>'
+    for(const [html,issue] of [
+      [zero,true],
+      [image('width:240px;height:0'),true],
+      [image('width:0;height:150px'),true],
+      [image('width:225px;height:auto'),false],
+      [image('width:0;height:0',''),false],
+      [image('width:1px;height:1px'),false],
+      [image('visibility:hidden;width:0;height:0'),false],
+      [image('opacity:0;width:0;height:0'),false],
+      [image('position:absolute;left:-6000px;width:0;height:0'),false],
+      ['<div hidden>'+zero+'</div>',false],
+      ['<div inert>'+zero+'</div>',false],
+      ['<div aria-hidden="true">'+zero+'</div>',false],
+      [zero+image('width:170px;height:120px'),false]
+    ]){
+      await put('<div style="display:grid;place-items:center;width:278px;height:220px">'+html+'</div>')
+      await evaluate(()=>Promise.all([...document.images].map(img=>img.decode())).then(()=>true))
+      const results=await evaluate(labelScan,{})
+      assert.equal(results.some(x=>x.check==='collapsed-media'),issue,html.slice(0,42))
+      assert(!/Private photograph|data:image/.test(JSON.stringify(results)))
+      assert(!(await evaluate(labelScan,{bindingsOnly:true})).some(x=>x.check==='collapsed-media'))
+    }
   }
   await width(1440)
   for(const [extra,review] of [
@@ -199,6 +264,42 @@ try{
     const result=await evaluate(labelScan,{typesetOnly:true})
     if(expected)assert(result.some(r=>r.check===expected),css+' '+JSON.stringify(result))
     else assert.deepEqual(result,[],css)
+  }
+  // A vertical word and its percentage are two deliberate readings.
+  // A two-line button or a word wrapped inside a child still needs review.
+  for(const [html,bad] of [
+    ['<span>violet</span><span>15%</span>',false],
+    ['<span>violet</span><span>15.5%</span>',false],
+    ['<span>Preview</span><span>changes</span>',true],
+    ['<span>Choose</span><span style="width:5ch">your size</span>',true]
+  ]){
+    await put('<button style="font:20px/1 monospace;padding:4px;display:inline-flex;flex-direction:column;gap:12px;width:9ch">'+html+'</button>')
+    const result=await evaluate(labelScan,{})
+    assert.equal(result.some(x=>x.check==='orphan'),bad,html+' '+JSON.stringify(result))
+  }
+  // A short brand inside the footer can wrap even with no page overflow.
+  for(const px of [320,390,1440]){
+    await width(px)
+    const markup=(label,style,tag='a')=>'<footer><'+tag+' style="font:38px/1 monospace;display:flex;overflow-wrap:anywhere;'+style+'"><svg width="20" height="20" style="flex:none"></svg>'+label+'</'+tag+'></footer>'
+    for(const [html,bad]of [
+      [markup('Branchline','width:calc(20px + 9.2ch)'),true],
+      [markup('Nachtzug','width:calc(20px + 7.3ch)','span'),true],
+      [markup('Branchline','width:calc(20px + 10.1ch)'),false],
+      [markup('Branch line','width:calc(20px + 9.2ch)'),false],
+      [markup('Branchline','width:calc(20px + 9.2ch);visibility:hidden'),false],
+      [markup('Branchline','width:calc(20px + 9.2ch);font-size:18px'),false],
+      [markup('Branchline','width:calc(20px + 9.2ch);hyphens:auto'),false],
+      [markup('Branchline','height:9ch;writing-mode:vertical-rl'),false],
+      [markup('Branchline','width:calc(20px + 5.2ch)'),false],
+      ['<footer><h2 style="font:42px monospace">Branch<br>line</h2></footer>',false],
+      ['<span style="font:38px/1 monospace;display:block;width:9.2ch;overflow-wrap:anywhere">Branchline</span>',false]
+    ]){
+      await put(html)
+      const found=await evaluate(labelScan,{typesetOnly:true})
+      assert.equal(found.some(t=>t.check==='name-wrap'),bad,html+' '+JSON.stringify(found))
+      assert(!JSON.stringify(found).includes('Branchline'))
+      assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
+    }
   }
   // Only test the shipped helper against a local, fixed document.
   await width(920)
