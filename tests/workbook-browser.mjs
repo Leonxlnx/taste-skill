@@ -64,6 +64,16 @@ try{
   assert.equal(routine.counts['display-label'],2)
   assert.equal(routine.counts['italic-title'],2)
   assert(routine.findings.every(x=>x.level==='fix'))
+  await put('<section aria-live="polite"><h2>Read <em>offline</em></h2>'+
+    '<output style="font:14px monospace">SAVING FILE</output>'+
+    '<p style="font:12px monospace">WAITING FOR SERVER</p></section>'+
+    '<div aria-live="assertive"><h2 style="font:italic 48px Georgia">Poster study</h2>'+
+    '<h2 style="display:none;font:italic 28px Georgia">Loading</h2></div>'+
+    '<dialog open><h2 aria-live="polite">Another <em>dialog</em></h2></dialog>')
+  const changing=await evaluate(labelScan,{typesetOnly:true})
+  assert.equal(changing.filter(r=>r.check==='italic-title').length,2,JSON.stringify(changing))
+  assert(!changing.some(r=>r.check==='display-label'))
+  assert(!JSON.stringify(changing).includes('offline'))
   await put('<h1><svg width="230" height="52"><title>Existing logo</title><path d="M1 1L4 4"/></svg></h1>'+
     '<h2>Choose a print<svg width="135" height="34"></svg></h2>'+
     '<h2><img alt="Wordmark" width="160" height="40" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="></h2>'+

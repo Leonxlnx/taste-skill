@@ -101,6 +101,9 @@ export async function exerciseInk({call,evaluate},decodePng,{strict=true}={}) {
         g.fillStyle='#222'
         g.fillRect(0,0,375,110)
       })
+      // A slow but progressing four-frame measurement must survive an
+      // aggregate duration beyond the single-capture cleanup guard.
+      if(name==='scrim') await new Promise(resolve=>setTimeout(resolve,580))
       const image=await call(method,params)
       clips.push(Buffer.byteLength(image.data,'base64'))
       return image

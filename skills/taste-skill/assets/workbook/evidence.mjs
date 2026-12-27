@@ -13,7 +13,7 @@ const commission=/(?<![\p{L}\p{N}])(?:hire|commission|enquir\w*|inquir\w*|beauft
 
 const rules={
   teach:[
-    'Open on a result a visitor can learn to make. Show the decision behind it directly in the image. Move a view that only identifies the location to the visit information.',
+    'Show the decision a visitor will learn. Keep its effect visible in the opening photograph. Check the image without the title. If it advertises the destination more than the lesson, move it to the visit information.',
     'Let them try the decision on new material. Show the consequence next to the exact part they changed.'
   ],
   exhibition:[
@@ -21,11 +21,11 @@ const rules={
     'Go from a complete work to the exact mark being discussed. Use a second work to show where the same explanation stops being true.'
   ],
   claim:[
-    'Keep the claim and the smallest piece of evidence that could overturn it readable together. Keep both decisive passages in the same phone view. Crop empty margins or align excerpts before shrinking the words.',
+    'Put the actual question where the two sources disagree. Show the decisive words together on a phone. Remove their margins before shrinking the type.',
     'Change one source. Show which part of the answer changes. Keep the unaffected evidence visible.'
   ],
   protect:[
-    'Design for the risky case first. Make the change and what must stay intact legible at once. Show the two actual outcomes at reading size, even on a phone. Keep the first action ahead of any recovery controls.',
+    'Start at the risky moment. Put the control beside the exact thing at risk. Keep the change and the part that must stay intact readable together on a phone. Delay recovery controls until they are useful.',
     'Make one consequence visible in the thing a person ultimately uses. Test the counterexample there too. Skip a second panel reporting the same state.'
   ],
   commission:[
@@ -48,4 +48,17 @@ export function evidence(brief){
     else if(action.test(goal)&&preserve.test(goal)&&!/^keep (?:in touch|me |an eye )/i.test(goal))name='protect'
   }
   if(name)return {name,first:rules[name][0],more:rules[name][1]}
+}
+
+// A sample can look like an advert for its subject. Select one question
+// for the private review, never a second line of public instructions.
+export function firstRead(brief,head) {
+  if(brief.kind==='dashboard'||!head||!brief.parts?.[0]?.views)return
+  if(brief.kind==='software'&&['ui','data','work'].includes(head.source)){
+    if(['below','dock','frieze','across'].includes(head.reading))
+      return 'At laptop height cover the bottom quarter. Could someone mistake the example for the product? Move the actual task into the working view. Remove the duplicate pitch.'
+    return 'Cover the sample brand. Can a visitor still tell what the product does from the action and what it affects? Reduce the sample identity before adding explanation.'
+  }
+  if(head.reading==='contact'||head.reading==='frieze')
+    return 'View every frame with its final crop. If one fails to load, let the lead fill that space. Keep the decisive subject visible during loading and on narrow screens.'
 }

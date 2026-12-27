@@ -17,10 +17,13 @@ export function labelScan(options = {}) {
   const css = el => view.getComputedStyle(el);
   const visible = r => r.width > 1 && r.height > 3 && r.bottom > 0 && r.top < height && r.right > 0 && r.left < width;
   const painted = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true });
-  const candidate = el => {
+  // A changing heading in an aria-live region is still visible display
+  // type. Leave status copy and ordinary control labels out of the scan.
+  const headingSkip = skip.replace('[aria-live],', '');
+  const candidate = (el, exceptions = skip) => {
     if (!el || el === doc.body || !el.parentElement) return false;
     const r = el.getBoundingClientRect();
-    return (visible(r) ? painted(el) : !r.width && !r.height && css(el).display === 'contents') && !el.closest(skip);
+    return (visible(r) ? painted(el) : !r.width && !r.height && css(el).display === 'contents') && !el.closest(exceptions);
   };
   // Text ranges can extend past a clipped track or a visually hidden accessible name.
   const clips = new WeakMap(), viewport = { left: 0, top: 0, right: width, bottom: height };
@@ -211,8 +214,9 @@ export function labelScan(options = {}) {
     const flagged = new WeakSet();
     for (const el of doc.querySelectorAll(heading + ',h5,h6,span,div,small,p,dt,figcaption,b,strong,i,em,mark')) {
       if (!Array.from(el.childNodes).some(n => n.nodeType === 3 && /\p{L}/u.test(n.data))) continue;
-      if (!candidate(el) || el.closest(action + ',kbd,samp,var,textarea')) continue;
-      const title = el.closest(heading + ',h5,h6'), style = css(el);
+      const title = el.closest(heading + ',h5,h6');
+      if (!candidate(el, title ? headingSkip : skip) || el.closest(action + ',kbd,samp,var,textarea')) continue;
+      const style = css(el);
       const first = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
       const italic = title && (/^(italic|oblique)/.test(style.fontStyle) ||
         /\bcursive\b|\bscript\b|handwriting|^brush |^dancing |^pacifico$|^lobster$/i.test(first));

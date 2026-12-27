@@ -149,12 +149,17 @@ function prepareInk({key,point}) {
     clearTimeout(timer)
     delete globalThis[key]
   }
-  const timer=setTimeout(clean,2200)
+  // This guard cleans up an abandoned probe. Four live captures can take
+  // longer than one guard period on a busy machine. Renew it only when
+  // another valid paint phase arrives. A stalled capture still expires.
+  let timer=setTimeout(clean,2200)
   globalThis[key]=phase=>{
     if(phase==='done') { clean(); return true }
     if(!valid()) return false
     if(phase!==0 && (registry.size!==1 || registry.get(key)!==mark || !doc.adoptedStyleSheets.includes(sheet))) return false
     if(phase==='verify') return true
+    clearTimeout(timer)
+    timer=setTimeout(clean,2200)
     const color=['transparent','black','white'][phase]
     sheet.replaceSync('::highlight('+key+'){color:'+color+';-webkit-text-fill-color:'+color+';background-color:transparent;text-shadow:none}')
     if(phase===0) {

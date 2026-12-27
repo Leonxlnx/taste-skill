@@ -1,6 +1,6 @@
 // node tests/workbook-evidence.mjs
 import assert from 'node:assert/strict'
-import { evidence } from '../skills/taste-skill/assets/workbook/evidence.mjs'
+import { evidence, firstRead } from '../skills/taste-skill/assets/workbook/evidence.mjs'
 import { readBrief } from '../skills/taste-skill/assets/workbook/brief.mjs'
 import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
 import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
@@ -58,4 +58,17 @@ for(const [match,kind,source,offer,goal,views=2]of examples){
   }
 }
 assert.equal(evidence({kind:'site',parts:[]}),undefined)
+const request={kind:'software',parts:[{views:1}]}
+for(const reading of ['below','dock','across'])
+  assert.match(firstRead(request,{source:'ui',reading}),/laptop height/)
+assert.match(firstRead(request,{source:'data',reading:'edit'}),/sample brand/)
+assert.match(firstRead({...request,kind:'portfolio'},{source:'photo',reading:'contact'}),/crop/)
+assert.equal(firstRead(request,{source:'type',reading:'words'}),undefined)
+assert.equal(firstRead({...request,kind:'dashboard'},{source:'ui',reading:'below'}),undefined)
+assert.equal(firstRead({...request,parts:[{views:0}]},{source:'work',reading:'below'}),undefined)
+const demo=readBrief('software',{offer:'A tool to edit schedules',reader:'Editors',action:'Edit the time',proof:'Change a listing',media:'ui',views:1})
+const deal=plan(demo,{seed:319}),test=firstRead(demo,deal.entries[0])
+const preview=blueprint(demo,deal)
+assert(test&&preview.response.includes(test))
+assert(!preview.html.includes(test)&&!preview.otherCover?.includes(test))
 console.log('Opening evidence, follow-through and replay OK for',examples.length,'briefs')

@@ -1,7 +1,7 @@
 import { handoff } from './transitions.mjs'
 import { alternative } from './plan.mjs'
 import { specimen } from './specimen.mjs'
-import { evidence } from './evidence.mjs'
+import { evidence, firstRead } from './evidence.mjs'
 import {section as purpose} from './sections.mjs'
 // The generated instructions refer to the current project only. Raw archetype
 // names, motives and copy from other domains stay in the optional library.
@@ -76,6 +76,7 @@ export function blueprint(brief,selection) {
   const pieces=recommend(brief), path=sequence(brief)
   const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
   const strategy=evidence(brief)
+  const glance=firstRead(brief,head)
   const example=specimen(brief,seed)
   const seen=new Set()
   const response=[
@@ -85,6 +86,7 @@ export function blueprint(brief,selection) {
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
     strategy?.first||material[head.source],stageNote(head)??picture[head.form],
+    ...(glance?[glance]:[]),
     ...(head.source==='ui'||head.source==='data'||head.source==='work'?
       [example||'When inventing a sample, build the visual from a fact that changes the outcome. Replace stock artwork with something a person using it would need to see.']:
       ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
