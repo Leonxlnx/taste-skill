@@ -90,6 +90,33 @@ assert(intent(input({proof:'Accept changes with tracked changes.'}),0)('pass-rev
   assert(ticket.rows[0].effects.includes('pass-aisle-stub'))
   assert.throws(()=>plan(input({proof,action}),{replay:ticket}),/motion/)
 }
+// Goal sentences must describe one proposed interaction. Existing
+// negative states may be demonstrated. Negating the operation disallows it.
+{
+  const side='show-comment-context', menu='mark-bakers-score'
+  const test=(proof,motion='normal')=>input({proof,motion,sections:[]})
+  const yes=proof=>intent(test(proof),0)
+  assert(yes('Open the comment sidebar next to the quoted text.')(side))
+  assert(yes('Öffne die Kommentarspalte neben dem zitierten Text.')(side))
+  assert(yes('Let me skip one recurring appointment.')('link-skip-one-occurrence'))
+  assert(yes('If the address lookup returns no results found, offer manual entry.')('respond-manual-entry'))
+  assert(!yes('Never let me skip one recurring appointment.')('link-skip-one-occurrence'))
+  assert(!yes('Show the quoted text. Open the comment sidebar.')(side))
+  assert(!yes('Do not open the comment sidebar next to the quoted text.')(side))
+  assert(!yes('The bakery logo should remain unchanged. No motion.')(menu))
+  assert(!yes('Read the source and destination. Swap columns.')('respond-reverse-pair'))
+  assert(!intent(input({proof:'Visit the bakery',action:'Get the logo'}),0)(menu))
+  const workspace=(goal,motion='normal')=>input({motion,sections:[['workspace',goal,'ui',1]]})
+  const choices=b=>plan(b,{seed:7}).entries[1].effects.map(e=>e.id)
+  assert(choices(workspace('Open the comment sidebar next to the quoted text.')).includes(side))
+  assert(!choices(workspace('A screenshot of the quoted text and open comment sidebar.')).includes(side))
+  assert(!choices(workspace('Open the comment sidebar next to the quoted text.','calm')).includes(side))
+  const proof='Show a progress ring during file upload.'
+  const submit=motion=>input({motion,sections:[['action',proof,'ui',1]]})
+  const ticket=plan(submit('showcase'),{seed:7}).ticket
+  assert(ticket.rows[1].effects.includes('respond-transfer-ring'))
+  for(const mode of ['calm','normal'])assert.throws(()=>plan(submit(mode),{replay:ticket}),/motion/)
+}
 // A form in the empty half of a hero is still a split. Flanking
 // work and a full-width header above a real tool read differently.
 for (const wide of ['hhhhcccc/ddddcccc','hhhhfff/ttttfff','iiilll/mmnlll','tthh','hhhhpppp'])

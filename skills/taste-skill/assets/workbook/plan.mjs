@@ -5,7 +5,7 @@ import {sequence} from './sequence.mjs'
 // randomizing, so a common family gains no extra votes from its catalog size.
 import {assign} from './pigment-role.mjs'
 import {catalog} from './catalog.mjs'
-import {intent} from './intent.mjs'
+import {intent,modeAllows,directControl} from './intent.mjs'
 import {openings,relationship,openingWeight} from './opening.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
@@ -195,7 +195,6 @@ function choreography(brief,entries,recent,seed,record){
   const levels={still:0,calm:2,normal:5,showcase:14}
   const limit=levels[brief.motion]
   const count=entries.length
-  const rich=brief.motion==='showcase'
   const all=Object.values(motion).flat()
   const allowed=entries.map((_,i)=>intent(brief,i))
   for(let i=0;i<count;i++){
@@ -203,7 +202,7 @@ function choreography(brief,entries,recent,seed,record){
     if(!record)continue
     for(const id of record[i]?.effects??[]){
       const value=all.find(m=>m.id===id)
-      if(!value||!allowed[i](id)||!limit||used.has(id)||used.size>=limit)
+      if(!value||!modeAllows(brief.motion,value)||!allowed[i](id)||!limit||used.has(id)||used.size>=limit)
         throw Error('A saved motion no longer fits the task. Draw again.')
       used.add(id)
       entries[i].effects.push(value)
@@ -214,8 +213,7 @@ function choreography(brief,entries,recent,seed,record){
     if(used.size>=limit||entries[i].effects.length>=2)return
     let ask=question(brief.parts[i].goal+' '+(i===0?brief.offer:''))
     let bag=groups.flatMap(g=>motion[g].map(e=>({group:g,e}))).filter(x=>!used.has(x.e.id)&&allowed[i](x.e.id))
-    if(!rich)bag=bag.filter(x=>x.group==='scene'||['toggle','act','hover','swap'].includes(x.e.event))
-    if(brief.motion==='calm')bag=bag.filter(x=>['toggle','act'].includes(x.e.event))
+    bag=bag.filter(x=>modeAllows(brief.motion,x.e))
     if(groups.includes('marks'))bag=bag.filter(x=>x.e.event==='hover')
     if(groups.includes('disclose'))bag=bag.filter(x=>x.e.event==='toggle')
     // A row, pair or column is an action target even when it is not in
@@ -227,6 +225,8 @@ function choreography(brief,entries,recent,seed,record){
       const direct=motion.response.filter(e=>(e.event==='act'||e.event==='toggle')&&allowed[i](e.id))
       if(direct.length===1&&!used.has(direct[0].id))bag.push({group:'response',e:direct[0]})
     }
+    if(!bag.length&&!groups.includes('scene')&&!groups.includes('marks')&&!entries[i].effects.length)
+      bag=directControl(part,motion,allowed[i],used,brief.motion)
     if(!bag.length)return
     if(!explicit)bag=fresh(bag,x=>!repeated(recent,x.e.id,3))
     const {group,e}=draw(bag,seed+'-track-'+i+'-'+used.size,x=>x.e.id,x=>{
