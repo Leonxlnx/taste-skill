@@ -8,6 +8,8 @@ import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
 import {studyFrames,renderStudy,insideFrames,renderInside} from '../skills/taste-skill/assets/workbook/values.mjs'
 import {travel} from '../skills/taste-skill/assets/workbook/travel.mjs'
+import {exerciseInk} from './workbook-backdrop.mjs'
+import {decodePng} from '../skills/taste-skill/scripts/lib/motion-stage.mjs'
 import {labelScan} from '../skills/taste-skill/assets/workbook/labels.mjs'
 import {reviewer} from '../skills/taste-skill/assets/workbook/check.mjs'
 import {stageCSS} from '../skills/taste-skill/assets/workbook/opening.mjs'
@@ -23,6 +25,10 @@ const type=typeProof(sheet,title)
 const browser=startChrome({base:root,args:[...CPU_GL,'--disable-background-networking']})
 try{
   await browser.ready
+  const fresh=await openTab(browser)
+  try {
+    await exerciseInk(fresh,decodePng)
+  } finally {await fresh.close()}
   const {call,evaluate}=await openTab(browser)
   const {frameTree}=await call('Page.getFrameTree')
   const put=html=>call('Page.setDocumentContent',{frameId:frameTree.frame.id,html:'<!doctype html><meta charset="utf-8">'+

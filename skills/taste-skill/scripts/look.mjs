@@ -336,7 +336,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
         const scaled = point && !mobile ? { clip: { x: 0, y, width, height, scale: 0.4 } } : {};
         const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: point === 0 ? 90 : 78, ...scaled });
         if (point === 0 && pass.name === 'story') photos[image] = Buffer.from(data, 'base64');
-        frames.push({ width, height, y, data, hold, ink, ...(task && { step: 0 }) });
+        const sample = !point && opening && reviewWords && pass.name === 'story' ? await (await import(book)).inspectInk(call, run, view, ink) : ink;
+        frames.push({ width, height, y, data, hold, ink: sample, ...(task && { step: 0 }) });
         view.frames.push(y);
         if (reviewWords) await reviewWords();
         // Record before other scroll positions have triggered a one-time entrance.

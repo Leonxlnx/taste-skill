@@ -197,6 +197,12 @@ node "<skill>/scripts/workbook.mjs" --inspect show-faq-minus
 
 The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. Try complete interactions under **Try it**, view desktop and phone layouts, scrub individual motion tracks or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.
 
+## Check type over a photograph
+
+Run `look.mjs` with `--full` on a disposable, trusted local preview. The opening at each strip width can include one extra check of text painted over an image, gradient or canvas. The browser saves the ordinary frame first. A temporary CSS highlight samples the same text against its backdrop in four small in-memory captures. Page scripts can observe the highlight. Task and motion runs skip it.
+
+An `image-ink` note identifies a place to inspect. Try a different crop, move the text or adjust its local backing. Always check the real photo at each width, including any later slide. Moving backgrounds, layered filters and unsupported surfaces can leave the result inconclusive. A clean report cannot establish accessible contrast.
+
 ## Review the middle
 
 On long public pages the full browser check saves `inside.jpg` beside `values.jpg`. It reuses up to four real views per width, excluding any that overlap the first or last viewport. Short pages may have no such frame. No new browser capture or upload is involved.

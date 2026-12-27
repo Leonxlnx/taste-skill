@@ -1,3 +1,4 @@
+export { inspectInk } from './ink-probe.mjs'
 import { labelScan } from './labels.mjs'
 import { chapterScan, chapterReview } from './chapters.mjs'
 import { photoScan } from './photos.mjs'
