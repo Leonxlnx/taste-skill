@@ -84,6 +84,17 @@ These are alternatives. Choose according to behavior. The type and shape work to
 
 For a selection that changes position, [travel.mjs](travel.md) measures the old and new layouts. It can re-sort a set of records or carry one work from its thumbnail to a detail. Normal and showcase briefs with a `carry` include the JS, TypeScript definitions and React example. If the result has a different identity or appears a screen away, change the relevant part of that result in place. There is no reason to animate the entire page.
 
+Use `node "<skill>/scripts/workbook.mjs" --transitions` when you already have the content. Export a single behaviour with `--transition <name>`. Each folder includes plain JS, TypeScript declarations and integration notes. Keep the existing type and surface.
+
+| Choice | Use it when |
+| --- | --- |
+| [crossing](transitions/crossing/README.md) | Scrolling between two views explains where a detail came from. |
+| [focus](transitions/focus/README.md) | The visitor opens a crop to see what the full picture reveals. |
+| [preview](transitions/preview/README.md) | A new local sample can show two edits. Stop at first input and never change real user data. |
+| [emphasis](transitions/emphasis/README.md) | Putting stress on another word changes what a sentence means. |
+
+For a photo comparison, keep the same feature at the same scale until the difference is legible. Preserve the final view on a phone even if there is no room to move between the two.
+
 ## Fit the material
 
 A view is an available picture, result, screen or honest working state. `type` uses zero. Other materials need at least one. Most rows get one view of the opening material. Galleries and people inherit its count. A visit, price, FAQ or action starts as type. Set the last two fields of a row explicitly for a different source or count. For an authored ending make the final row `["end", decision, media, views]`. It replaces the automatic footer. It counts as a carry destination. Use the same state through the last change. If the preceding view already fulfills that job, finish on it and place only the useful routes beneath. Omit the row for a plain footer and always omit it on dashboards.

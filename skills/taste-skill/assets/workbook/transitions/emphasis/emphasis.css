@@ -1,0 +1,56 @@
+[data-emphasis] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+[data-emphasis-line] {
+  display: flex;
+  flex: none;
+  inline-size: max-content;
+  align-items: baseline;
+  gap: var(--emphasis-space, .23em);
+  font-size: calc(var(--emphasis-size, 15cqi) * var(--emphasis-fit, 1));
+}
+
+button[data-emphasis-word] {
+  --emphasis: 0;
+  display: block;
+  position: relative;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc(1em + .35em * var(--emphasis));
+  font-weight: calc(400 + 440 * var(--emphasis));
+  letter-spacing: calc(-.034em + .019em * var(--emphasis));
+  line-height: 1;
+  text-indent: 0;
+  text-transform: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pinch-zoom;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button[data-emphasis-word][aria-checked="true"] { --emphasis: 1 }
+[data-emphasis-dragging], [data-emphasis-dragging] button[data-emphasis-word] { cursor: grabbing }
+button[data-emphasis-word]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+
+@media (forced-colors: active) {
+  button[data-emphasis-word][aria-checked="true"] {
+    color: Highlight;
+    text-decoration: underline;
+    text-decoration-thickness: .04em;
+  }
+}

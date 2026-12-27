@@ -1,3 +1,4 @@
+import { handoff } from './transitions.mjs'
 import { alternative } from './plan.mjs'
 import { specimen } from './specimen.mjs'
 import { evidence } from './evidence.mjs'
@@ -70,6 +71,7 @@ export function blueprint(brief,selection) {
   const effects=entries.flatMap(r=>r.effects)
   const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
   const travel=!!brief.carry&&['normal','showcase'].includes(brief.motion)
+  const across=handoff(brief)
   const scene=sceneFor(brief)
   const pieces=recommend(brief), path=sequence(brief)
   const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
@@ -114,7 +116,7 @@ export function blueprint(brief,selection) {
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(brief.carry?['Try two choices. Check the visible result and what must stay fixed. Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
-    ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
+    ...(across?[across]:travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
     ...(['normal','showcase'].includes(brief.motion)&&!app?['Pick the claim a reader would want to test. Show two outcomes from the same starting point. Keep a reference still. Let the reader change what explains the difference. Build this even without a library match.']:[]),

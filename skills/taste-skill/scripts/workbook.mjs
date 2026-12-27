@@ -4,6 +4,7 @@
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --roles [--json]
          node workbook.mjs --components | --component <name>
+         node workbook.mjs --transitions [--json] | --transition <name>
          node workbook.mjs --scenes [--find "task"] [--json] | --scene <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
@@ -31,6 +32,7 @@
   Repeat --image for up to eight views of one subject. Use trusted local JPEG, PNG, AVIF or WebP files up to 12 MiB each.
   Only this option needs local Chromium. With --replay supply the same material.
   --components lists actions. --component <name> exports a working local example.
+  --transitions lists reusable behaviors for existing views, with --transition <name> to export one.
   --scenes pairs React interactions with the material each one needs.
   --scene <name> exports one React source example. Supply your own media.
   --find returns up to three motion ideas without changing a project.
@@ -62,8 +64,17 @@ function json(file) {
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
     roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
+    transition:{type:'string'},transitions:{type:'boolean'},
     scene:{type:'string'},scenes:{type:'boolean'},component:{type:'string'},components:{type:'boolean'},image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
+  if(v.transitions||v.transition!==undefined){
+    const {transitions,exportTransition}=await import('../assets/workbook/transitions.mjs')
+    if(v.transitions&&!args.length&&Object.keys(v).every(k=>k==='transitions'||k==='json'))
+      return console.log(v.json?JSON.stringify(transitions(),null,2):transitions().map(({name,action,needs})=>name+'   '+action+'   '+needs).join('\n'))
+    if(v.transition===undefined||args.length||Object.keys(v).length!==1)
+      throw Error('Use --transitions with optional --json or --transition <name> alone.')
+    return console.log(exportTransition(v.transition))
+  }
   if(v.roles){
     if(args.length||Object.keys(v).some(k=>k!=='roles'&&k!=='json'))throw Error('Use --roles with optional --json.')
     const {catalog}=await import('../assets/workbook/catalog.mjs')

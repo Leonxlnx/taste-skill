@@ -1,0 +1,16 @@
+[data-wb-stage] { position: relative; isolation: isolate; }
+[data-wb-crossing] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--wb-cross-width);
+  height: var(--wb-cross-height);
+  transform: var(--wb-cross-move);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+[data-wb-crossing][hidden] { display: none !important; }
+@media print, (prefers-reduced-motion: reduce) {
+  [data-wb-crossing] { display: none !important; }
+}
