@@ -12,7 +12,15 @@ const descriptions=[
   ['forecast','Change the context and watch possible next words redistribute.','A small tree of continuations with known probabilities at each step.'],
   ['section','Move a cutting plane through a building and turn the model to elevation.','A measured space and a model to adapt. The example is a printworks.'],
   ['plume','Find the closest patch of colour in another picture.','A set of local photographs or prints with related colours.'],
-  ['optics','Steer light through a lens and expose a print.','A brief about light as a medium, with focus and dispersion to explore.']
+  ['optics','Steer light through a lens and expose a print.','A brief about light as a medium, with focus and dispersion to explore.'],
+  ['jacquard','Change a weave and inspect where the threads cross.','Warp and weft colours and a repeat pattern.'],
+  ['atlas','Rerank an illustrated collection and inspect the contribution of each word.','A small set of articles with titles and searchable text.'],
+  ['folio','Move a poster layer and retime it on the canvas.','Individually editable layers and keyframes.'],
+  ['inklink','Exclude a source and see which facts change in the answer.','Passages tagged with competing values and dates.'],
+  ['binding','Turn a page and magnify a detail in the original print.','A bound sequence of plates with titles and image credits.'],
+  ['dispatch','Interrupt a worker and trace the missed check-in to its alert.','A schedule with a check-in interval and a grace period.'],
+  ['rostrum','Plot a camera move across a still and play back the shot.','A large photograph or print and two camera positions.'],
+  ['delta','Review a service update and keep individual timetable changes.','An itinerary with revised calls, times and boarding points.']
 ]
 
 export function scenes(){
@@ -23,6 +31,38 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  jacquard:['work ui data',1,
+    /\b(weav\w*|fabric|weft|warp threads?|woven|textiles?|looms?|jacquard|webmuster\w*|webart\w*|gewebe\w*|webstuhl\w*|schussfaden)\b/,
+    /\b(warp|weft|threads?|over under|interlac\w*|twill|faden|kette|schuss|bindung\w*|fadenkreuzung\w*)\b/,
+    /\b(inspect|adjust|change|swap|switch|magnify|zoom|explore|replace|tausch\w*|wechsel\w*|ander\w*|vergro\w*|pruf\w*|untersuch\w*)\b/],
+  atlas:['ui data work',1,
+    /\b(search\w*|quer(?:y|ies)|keywords?|search terms?|such\w*|stichwort\w*)\b/,
+    /\b(rank\w*|rerank\w*|reorder\w*|scor(?:e|ing)\w*|bm25|sortier\w*|reihenfolge|gewicht\w*|rang\w*)\b/,
+    /\b(words?|tokens?|contributions?|terms?|relevance|hits|publications?|documents?|articles?|notes?|papers?|passages?|matches|begriffe?|wort\w*|dokument\w*|artikel\w*|treffer\w*|beitrag\w*|texte?)\b/],
+  folio:['work ui',1,
+    /\b(posters?|compositions?|illustrations?|layers?|plakat\w*|ebene\w*|illustration\w*)\b/,
+    /\b(keyframes?|playhead|timeline|animation timing|schlusselbild\w*|zeitachse|abspielkopf)\b/,
+    /\b(adjust|move|retime|drag|reposition|edit\w*|shift|set|scrub\w*|time|beweg\w*|platzier\w*|bearbeit\w*|verschieb\w*|zieh\w*)\b/],
+  inklink:['ui data work',1,
+    /\b(sources?|citations?|documents?|tabs?|publications?|pages?|quelle\w*|beleg\w*|dokument\w*|seiten?)\b/,
+    /\b(exclud\w*|remov\w*|omit(?:ting|ted)|uncheck\w*|toggle|disable|switch off|turn off|withdraw|deselect|entfern\w*|abwahl\w*|deaktivier\w*|ausschliess\w*|ausblend\w*)\b/,
+    /\b(answer\w*|facts?|claims?|conflict\w*|corrections?|evidence|attribution|quotes?|response|citation\w*|antwort\w*|aussage\w*|fakt\w*|zitat\w*|widerspruch\w*)\b/],
+  binding:['work photo',2,
+    /\b(turn(?:s|ing)? (?:[a-z]+ ){0,2}pages?|page turn\w*|flipp?\w* (?:open|through|(?:[a-z]+ ){0,2}pages?)|leaf through|page curl\w*|aufklapp\w*|umblatt\w*|blatter\w*|umschlag\w*)\b/,
+    /\b(printed pages?|pages?|folios?|albums?|books?|photobooks?|catalogues?|sketchbooks?|seiten?|buch\w*|bucher\w*|band\w*|katalog\w*)\b/,
+    /\b(prints?|plates?|collection|illustrat\w*|images?|photos?|inspect|magnify|zoom|artworks?|reproductions?|tafeln?|bilder\w*|druck\w*|fotograf\w*|vergro\w*|lupe)\b/],
+  dispatch:['ui data',1,
+    /\b(cron\w*|workers?|jobs?|scheduler\w*|heartbeat\w*|background tasks?|prozesse?|hintergrund\w*|dienste?|zeitplan\w*)\b/,
+    /\b(miss\w*|quiet|silent\w*|stop\w*|late|stall\w*|time ?out\w*|delay\w*|offline|anhal\w*|ausbleib\w*|verspat\w*|verpass\w*|unterbr\w*|fehlt|ausfall\w*)\b/,
+    /\b(alert\w*|notify|notifications?|grace period|heartbeats?|overdue|check ?ins?|alarms?|warn\w*|benachrichtig\w*|alarm\w*|kulanz\w*|signal\w*)\b/],
+  rostrum:['photo work',1,
+    /\b(camera|pan\w* and zoom|rostrum|tracking shot|kamerafahrt\w*|kamera\w*|schwenk\w*|bildfahrt\w*)\b/,
+    /\b(still\w*|photographs?|photos?|prints?|pictures?|images?|posters?|paintings?|plates?|bild\w*|foto\w*|druck\w*|gemalde\w*)\b/,
+    /\b(shot|play\w*|pan|animation|animate|keyframes?|movement|moves?|motion|abspiel\w*|animier\w*|beweg\w*|startpunkt|endpunkt|wiedergabe)\b/],
+  delta:['ui data',1,
+    /\b(ferry|timetables?|stops?|itinerar(?:y|ies)|ferries|railway|rail|trains?|buses|quays?|bus|sailings?|transit|trams?|departures?|departing|fahrplan\w*|fahrverkehr|fahren|fahrzeiten|busse?|strassenbahn\w*|zuge?|bahnen?|gleise?|haltestelle\w*|abfahrt\w*|verbindung\w*)\b/,
+    /\b(keep|reject|accept|approve|select|decline|pick|undo|restore|preserve|behalt\w*|verwerf\w*|ubernimm\w*|uberneh\w*|annehm\w*|akzeptier\w*|auswahl\w*)\b/,
+    /\b(edits?|chang\w*|updates?|revis\w*|and\w*rungen?|entwurf\w*|korrektur\w*|anpassung\w*|vorschlag\w*)\b/],
   panorama:['photo work',3,
     /\b(curved|bend|gebogen\w*|gewolbt\w*|uncropped|unbeschnitten\w*)\b/,
     /\b(series|gallery|pictures?|photographs?|photos?|frames?|album|collection|serie|galerie|bilder|fotos|aufnahmen)\b/],
@@ -66,6 +106,16 @@ const rules={
     /\b(choose|select|zoom|change|frame|compare|magnify|adjust|wahl\w*|wechsel\w*|ausschnitt\w*|bildausschnitt\w*|zoom\w*)\b/]
 }
 
+// Exclude other meanings of these actions, even when every keyword matches.
+const unrelated={
+  dispatch:/\b(job (?:board|listing|ad|applican|application|opportunit|post|search)\w*|vacancies|hiring|recruit\w*|stellen\w*|jobsuche\w*)\b/,
+  atlas:/\b(search engine|search ranking\w*|seo|sports? scores?|leaderboards?|high scores?)\b/,
+  folio:/\b(history|biography|chronology|jahrhundert\w*|geschichte|historie)\b/,
+  binding:/\b(web ?pages?|turn on|turn off|turn over the (?:title|page) to|caching|seitenlade\w*)\b/,
+  inklink:/\b(remov\w* (?:the |all )?citations? from|hide citations|strip citations?|remove attribution)\b/,
+  rostrum:/\b(live video|video footage|filming|film crew|photo of (?:an?|the)|video stream\w*)\b/
+}
+
 const incidental=new Set(['help','pricing','contact','end','visit','action','people','resource','policy','navigation'])
 const optOut=/\b(never|without|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne|verzichte\w*|vermeid\w*)\b/
 
@@ -82,7 +132,7 @@ export function sceneFor(brief){
     const hits=descriptions.filter(([name])=>{
       const [sources,min,...groups]=rules[name]
       return sources.split(' ').includes(row.source)&&row.views>=min&&
-        sentences.some(s=>groups.every(re=>re.test(s)))
+        sentences.some(s=>!unrelated[name]?.test(s)&&groups.every(re=>re.test(s)))
     })
     if(hits.length!==1)continue
     const [[name,action,needs]]=hits

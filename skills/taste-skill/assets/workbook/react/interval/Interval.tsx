@@ -168,11 +168,13 @@ export function Interval({
     let mounted = true;
 
     function expose(t: number, flat: boolean) {
+      const narrow = second.w < second.h * 0.9;
+      const enter = narrow ? 1.095 : 1.27;
       const step = t < 0.53 ? 0 : t < 1.57 ? 1 : 2;
       if (scene.dataset.step !== String(step)) scene.dataset.step = String(step);
       wide.style.visibility = flat || t < 0.81 ? "visible" : "hidden";
       mid.style.visibility = flat || (t > 0.18 && t < 1.96) ? "visible" : "hidden";
-      close.style.visibility = flat || t > 1.27 ? "visible" : "hidden";
+      close.style.visibility = flat || t > enter ? "visible" : "hidden";
 
       if (flat || t < 0.81) {
         const { x, y, w, h } = first;
@@ -199,27 +201,29 @@ export function Interval({
       if (flat || (t > 0.18 && t < 1.96)) {
         const { x, y, w, h } = second;
         const arrive = flat ? 0 : 1 - ease(0.24, 0.91, t);
-        const advance = flat ? 0 : ease(1.045, 1.53, t);
-        const pass = flat ? 0 : ease(1.47, 1.91, t);
+        const advance = flat ? 0 : ease(1.045, narrow ? 1.39 : 1.53, t);
+        const pass = flat ? 0 : narrow ? ease(1.21, 1.82, t) : ease(1.47, 1.91, t);
         const [sx, sy] = stage.shoulderFocus;
-        const z = Math.max(1.58, h / stage.shoulderHeight);
+        // The same shoulder can fill the entire portrait crop. Move its edge
+        // past the incoming face before the close view reaches full scale.
+        const z = narrow ? 1.46 : Math.max(1.58, h / stage.shoulderHeight);
         const lens = zoom(x + w * 0.41, y + h * 0.055, 1 + 0.19 * arrive);
         lens.y += arrive * y * 0.91;
-        lens.x += (x + w * 0.62 - sx * z) * advance - (w * 0.72 + stage.width * 0.12 * z) * pass;
-        lens.y += (y + h * 0.45 - sy * z) * advance;
+        lens.x += (x + w * (narrow ? 0.56 : 0.62) - sx * z) * advance - (w * 0.72 + stage.width * 0.12 * z) * pass;
+        lens.y += (y + h * (narrow ? 0.646 : 0.45) - sy * z) * advance;
         lens.z += (z - 1) * advance;
         move(band, lens);
-        fade(wing, flat ? 1 : 1 - ease(1.30, 1.57, t));
+        fade(wing, flat ? 1 : 1 - ease(narrow ? 1.14 : 1.30, narrow ? 1.39 : 1.57, t));
         fade(band, flat ? 1 : 1 - ease(1.85, 1.96, t));
         const ink = flat ? 1 : ease(0.57, 0.94, t) * (1 - ease(1.04, 1.32, t));
         move(typeB, { ...still, y: (1 - ink) * h * 0.22 });
         fade(typeB, ink);
       }
 
-      if (flat || t > 1.27) {
+      if (flat || t > enter) {
         const { x, y, w, h } = last;
-        const slide = flat ? 0 : 1 - ease(1.30, 1.96, t);
-        move(player, zoom(x + w * 0.04, y + h * 0.42, 1 + slide * 0.36));
+        const slide = flat ? 0 : 1 - ease(narrow ? 1.15 : 1.30, narrow ? 1.83 : 1.96, t);
+        move(player, zoom(x + w * 0.04, y + h * 0.42, 1 + slide * (narrow ? 0.09 : 0.36)));
         const ink = flat ? 1 : ease(1.64, 1.96, t);
         move(typeC, { ...still, x: (1 - ink) * w * 0.22 });
         fade(typeC, ink);

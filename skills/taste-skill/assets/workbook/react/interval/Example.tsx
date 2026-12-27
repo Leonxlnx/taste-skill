@@ -105,7 +105,7 @@ const solo: IntervalProps["solo"] = {
   focus: [547, 248],
   heading: "Up close",
   baseline: 158,
-  typeEndsAt: 579,
+  typeEndsAt: 556,
   sky: `
     M0 0 H613 L622 37 593 42 Q574 47 568 64 L554 69
     L558 78 568 81 564 94 563 110 559 118 564 125
