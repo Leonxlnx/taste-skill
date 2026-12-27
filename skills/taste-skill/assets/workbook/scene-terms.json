@@ -96,6 +96,14 @@
     "question": "Should visitors draw a freehand line, smooth it and edit the curves with handles?"
   },
   {
+    "id": "grace",
+    "material": "job|run|worker|schedule|check in|cron|scheduled task|background service|heartbeat|ping|receipt|Cronjob|Dienst|Zeitplan|Rückmeldung|Hintergrundprozess|Auftrag|Intervall|Lauf",
+    "operation": "grace period|tolerance|change delay|allow more time|minutes late|wait longer|shorten|threshold|late by|delay before|vary|adjust|Toleranz|Kulanzzeit|Wartezeit|Verzögerung|Frist|Grenzwert|Schwelle|Minuten|einstellen|verschieben|verspätet|Schwellenwert",
+    "outcome": "alert|false alarm|incident|notification|on call|how many|missed|silent|fire|notify|pager|warning|Alarm|Warnung|Meldung|Ausfall|Fehlalarm|ausbleiben|Benachrichtigung|verpasst|eskalieren",
+    "avoid": "recruitment|job interview|calendar invite|change the schedule|salary|appointment|Bewerbung|Arbeitsvertrag|Vorstellungsgespräch|Kalendereinladung",
+    "question": "Should changing the grace period show which job alerts would have fired on the same history?"
+  },
+  {
     "id": "ink",
     "material": "squeegee|silkscreen|silk screen|printing screen|ink|stencil|printing plates|paper stock|poster illustration|wooden handle|Rakel|Siebdruckrahmen|Drucksieb|Druckfarbe|Schablone|Druckplatten|Papierbogen|Druckmotiv|Holzgriff",
     "operation": "pull the squeegee|drag the handle|spread ink|push ink through|print by hand|pull a print|second pass|back and forth|overprint|layer the inks|rakeln|Rakel ziehen|Farbe durchdrücken|Farbe auftragen|von Hand drucken|zweiter Durchgang|hin und her|zurückziehen|übereinanderdrucken|überdrucken",
@@ -110,6 +118,14 @@
     "outcome": "answer changes|which facts change|who said what|where it came from|supporting quote|conflicting dates|missing information|no evidence|latest value|source attribution|Antwort ändert sich|welche Angaben bleiben|wer sagt was|woher stammt das|passendes Zitat|widersprüchliche Datumsangaben|Angabe fehlt|unbelegt|aktuellster Wert|Quellennachweis",
     "avoid": "format citations|generate bibliography|rank search results|plagiarism checker|Zitierstil|Literaturverzeichnis erstellen|Suchtreffer sortieren|Plagiatsprüfung",
     "question": "Should removing a source show which parts of an answer change or lose support?"
+  },
+  {
+    "id": "inspector",
+    "material": "rendered page|interface|component|preview|property|button|text|props|React|style|component tree|DOM|Element|Vorschau|Eigenschaft|Schaltfläche|Oberfläche|Komponente|Button|Vorschautext",
+    "operation": "inspect element|pick something|edit a component|click|select|try an edit|change an attribute|modify|replace label|undo|tap|pick|ändern|untersuchen|anklicken|wählen|auswählen|antippen|bearbeiten|probieren|rückgängig",
+    "outcome": "source line|file name|source code|line number|highlight|show matching code|apply suggestion|source|TSX|JSX|revert|see what changes|Quelltext|Quellcode|Codezeile|Dateiname|Zeilennummer|markieren|Vorschläge|übernehmen|zurücknehmen",
+    "avoid": "read only|audit report|website links|highlight search|localization|delivery tracking|source photograph|nur lesen|Quellenangabe|Prüfbericht|Lokalisierung",
+    "question": "Should selecting something in the live preview show the code behind it and let visitors edit the same property?"
   },
   {
     "id": "interval",
@@ -238,6 +254,14 @@
     "outcome": "cross section|cutaway view|section drawing|front elevation|head-on view|axonometric view|exposed rooms|cut faces|inside the building|behind the walls|Querschnitt|Schnittansicht|Schnittzeichnung|Vorderansicht|Frontalansicht|Axonometrie|freigelegte Räume|Schnittflächen|Gebäudeinneres|hinter den Wänden",
     "avoid": "floor plan editor|furniture planner|virtual walkthrough|terrain profile|Grundriss zeichnen|Möbel platzieren|virtueller Rundgang|Höhenprofil",
     "question": "Should people slide a cut through a building and see the same cut from the front?"
+  },
+  {
+    "id": "sonogram",
+    "material": "sound|recording|audio file|sample|field recordings|animal call|microphone|voice|birdsong|pitch|speech|clip|waveform|Aufnahme|Ton|Spur|Ausschnitt|Audio|Mitschnitt|Wellenform|Stimmen|Geräusch|Klang|Vogelruf",
+    "operation": "trim|select range|drag|extract|listen|hear|audition|loop|pick part|clip|play|isolate|choose a passage|markieren|ausschneiden|ziehen|schneiden|hören|abspielen|zuschneiden|anhören|Stelle wählen|auswählen",
+    "outcome": "spectrogram|sonogram|frequency plot|audio spectrum|heatmap|sound print|frequency bands|WAV|export excerpt|save a snippet|download clip|spectrum|Hz|Sonogramm|Spektrogramm|Frequenz|Frequenzbild|Spektrum|Klangbild|WAV Datei|herunterladen|Tonstück|speichern",
+    "avoid": "live feed|transcribe|bpm detection|editing video|sound effects button|microphone level|Transkription|Sprache erkennen|Video schneiden|Echtzeitaufnahme",
+    "question": "Should selecting part of a recording reveal its frequency pattern and let visitors play or export that exact passage?"
   },
   {
     "id": "transect",

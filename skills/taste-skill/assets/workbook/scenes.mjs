@@ -1,6 +1,9 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ["inspector","Pick a visible element, reveal its source and edit one property with undo.","Editable React elements and a mapping from each exposed property to its source."],
+  ["sonogram","Select part of a recording and hear the sound shown in the spectrogram.","Local audio a listener may audition and cut. A File, Blob or encoded byte buffer. Photographs are optional."],
+  ["grace","Replay a job with different grace periods to check which alerts would fire.","A schedule with actual or sample check-ins, missing receipts and time limits."],
   ['adapt','Edit one title and watch the artwork recompose for different formats.','An editable headline, a motif and connected print or screen sizes. Supply your lettering and art.'],
   ['pivot','Move a jointed task light and check the clearance under a shelf.','A lamp with known arm lengths and a height limit to test.'],
   ['routing','Move a tab and find out which browser profile opens the next link.','Two profiles, links with distinct destinations and a rule for choosing between them.'],
@@ -36,6 +39,9 @@ const descriptions=[
 ]
 
 const examples={
+  inspector:"onEdit · Change a property in the running screen. Move to a second element and undo. Check both the rendered property and the matching source.",
+  grace:"onPolicy · Change the delay. Show how many alerts the same check-ins would cause and how long they would last.",
+  sonogram:"onExcerpt · Cut a short passage from a recording. Keep that exact range for review. Check it after moving to another recording.",
   ribbon:'onSample · Build the CSS from the returned colours. Move the middle point. Check that the first and last stops remain fixed.',
   foundry:'onChange · Render the same icon at tab size. Curl changes the pixels. Relief depth and camera angle must leave the flat mark alone.',
   delta:'onChange · Keep the accepted times and stops on a ticket. Undo the time and check the new platform stays.',
@@ -54,6 +60,20 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  inspector:['ui work',1,
+    /\b(click\w*|point at|pick\w*|select\w*|inspect\w*|choose|tap|anklick\w*|klick\w*|wahl\w*|auswahl\w*|tipp\w*|markier\w*)\b/,
+    /\b(preview\w*|displayed|rendered|live (?:page|site)|elements?|components?|widgets?|vorscha\w*|bauteil\w*|element\w*|komponente\w*)\b/,
+    /\b(source(?: code)?|props?|jsx|tsx|source line|react property|quell\w*|codezeile\w*|eigenschaft\w*)\b/,
+    /\b(change\w*|edit\w*|suggest\w*|undo|replace\w*|update\w*|ander\w*|bearbeit\w*|vorschlag\w*|ruckgangig|anpass\w*)\b/],
+  sonogram:['work ui data',1,
+    /\b(audio\w*|recordings?|field sounds?|sounds?|clips?|birdsong|calls?|waveforms?|aufnahme\w*|klange?|ton\w*|mitschnitt\w*|vogelstimm\w*|wellenform\w*)\b/,
+    /\b(spectrogram\w*|sonograms?|frequenc\w*|frequency bands?|spektrogra\w*|frequenz\w*|sonogra\w*)\b/,
+    /\b(excerpt\w*|clip|select\w*|extract\w*|wav|trim\w*|listen\w*|play\w*|hear|audition\w*|loop\w*|abspiel\w*|ausschnitt\w*|hor\w*|markier\w*|auswahl\w*|abhor\w*|schneid\w*)\b/],
+  grace:['ui data',1,
+    /\b(cron\w*|workers?|jobs?|check ?ins?|heartbeat\w*|scheduled runs?|signals?|pings?|auftrage?|hintergrund\w*|dienst\w*|laufe?|zeitplan\w*|ruckmeldung\w*)\b/,
+    /\b(grace(?: period| window)?s?|tolerance|(?:alert|notification|alarm) delay\w*|late allowance|time ?outs?|thresholds?|grace time|schonfrist\w*|kulanz\w*|toleranz\w*|alarmverzoger\w*|wartezeit\w*|schwelle\w*|meldefrist\w*)\b/,
+    /\b(alerts?|notifications?|page\w*|incident\w*|alarms?|notify|warn\w*|alarm\w*|benachrichtig\w*|meldungen?|fehlalarm\w*)\b/,
+    /\b(compare|try|adjust\w*|shorten|test\w*|drag\w*|alter|replay\w*|different|longer|change\w*|shift\w*|vary|variier\w*|ander\w*|vergleich\w*|pruf\w*|unterschied\w*|verschieden\w*|verschieb\w*|verkurz\w*|verlanger\w*)\b/],
   adapt:['work ui',1,
     /\b(title\w*|headline\w*|wordmark|type|lettering|text|copy|design|artwork|campaign|titel\w*|uberschrift\w*|schriftzug|motiv\w*|kampagne\w*)\b/,
     /\b(adapt\w*|change\w*|update\w*|edit\w*|rewrite|resize\w*|reflow\w*|recompos\w*|apply|replace\w*|type|bearbeit\w*|andern|andere|anpass\w*|uberschreib\w*|eingeben|schreib\w*|wechs\w*|ubertrag\w*)\b/,
@@ -182,6 +202,9 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  inspector:/\b(open in (?:an?|the) editor|source images?|page source only|view only|source maps?|citations?|articles?)\b/,
+  grace:/\b(incident reports?|salary|payroll|password|interviews?|applicants?|job openings?|hiring|job offers?|offers?|freelance|stellen\w*)\b/,
+  sonogram:/\b(microphones?|mic input|streaming|live inputs?|transmi\w*|live captions?|mikrofo\w*|livestream\w*)\b/,
   forecast:/\b(temperature|top k|top p|sampling|temperatur|beam search)\b/,
   gesture:/\b(pressure|pen thickness|easing|swipe|strokewidth|stiftstarke|druckkurve|pixelbild)\b/,
   typeset:/\b(width axis|constant weight|fixed weight|weight unchanged|condensed|breitenachse|schriftbreite)\b/,
@@ -228,6 +251,9 @@ export function sceneFor(brief){
       return sources.split(' ').includes(row.source)&&row.views>=min&&
         sentences.some(s=>!unrelated[name]?.test(s)&&groups.every(re=>re.test(s)))
     })
+    // When both fit, explicit policy comparison is the more specific job.
+    if(hits.length===2&&hits.some(([n])=>n==='grace')&&hits.some(([n])=>n==='dispatch'))
+      hits.splice(hits.findIndex(([n])=>n==='dispatch'),1)
     if(hits.length!==1)continue
     const [[name,action,needs]]=hits
     return {name,index,action,needs}

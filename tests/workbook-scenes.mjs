@@ -10,6 +10,23 @@ import { sceneFor, scenes, sceneResult } from '../skills/taste-skill/assets/work
 import { sceneFiles } from '../skills/taste-skill/assets/workbook/scene-files.mjs'
 
 const table=[
+  ["grace","Replay a missed job and compare alert delays with different grace periods.","data",1],
+  ["grace","Vergleiche, wann ein Cronjob je nach Kulanzzeit einen Alarm auslöst.","ui",1],
+  ["grace","Try another grace window and see if late worker pings would trigger a notification.","ui",2],
+  ["inspector","Click an element in the live preview, find its source line and edit a prop.","ui",1],
+  ["inspector","Wähle ein Element in der Vorschau und ändere die passende Eigenschaft.","ui",2],
+  ["inspector","Select a rendered component and change the value of its JSX property.","work",1],
+  ["sonogram","Select an excerpt from the field recordings, listen and view the spectrogram.","work",1],
+  ["sonogram","Markiere einen Ausschnitt der Aufnahme und spiele ihn im Spektrogramm ab.","data",1],
+  ["sonogram","Let me hear a bird call and save the selected frequency plot as a WAV excerpt.","ui",1],
+  ["","Monitor jobs and their grace periods.","ui",2],
+  ["","Vary the microphone input live and listen with a real time spectrogram.","work",2],
+  ["","Pick an element and inspect the source.","ui",1],
+  ["","Pick an element in the preview. Edit the source address in a form.","ui",2],
+  ["","Replay a job and compare alerts under different grace periods.","photo",2],
+  ["","Select a widget to see which sources an article cites.","ui",1],
+  ["","Play recordings and show a frequency plot.","photo",1],
+  ["","Change the notification time for my job interview.","ui",1],
   ["panorama","Move through our curved series of six photographs. Open a gallery image uncropped.","photo",6],
   ["cascade","Which React components render when the festival day changes?","ui",2],
   ["ink","Pull two inks across the print and inspect their registration.","work",1],
@@ -363,7 +380,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','inklink','prism','ribbon'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','grace','inklink','inspector','prism','ribbon','sonogram'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
