@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import './prism.css'
 
@@ -382,15 +382,23 @@ function Photograph({src,alt,focus=defaultPoint,center=defaultPoint,title,outlin
   function zoom(z:number,instant=false){
     choose(z<=1?cameraView(focus):{...position.current,zoom:z},instant)
   }
+  // Focus the new controls only after React has attached the print or removed inert.
+  const previousStage=useRef(stage)
+  useLayoutEffect(()=>{
+    if(stage===previousStage.current)return
+    previousStage.current=stage
+    const control=stage==='compare'?dismiss:shot
+    control.current?.focus({preventScroll:true})
+  },[stage])
   function close(){
     setStage('compose')
-    requestAnimationFrame(()=>shot.current?.focus({preventScroll:true}))
   }
   function compare(){
     if(held.length<2)return
+    clearTimeout(timer.current)
+    ++lastFrame.current
     setInfo(false)
     setStage('compare')
-    requestAnimationFrame(()=>dismiss.current?.focus({preventScroll:true}))
   }
   function revealInfo(){
     setInfo(v=>!v)
@@ -418,7 +426,6 @@ function Photograph({src,alt,focus=defaultPoint,center=defaultPoint,title,outlin
       if(stamp!==lastFrame.current)return
       if(next.length===2){
         setStage('compare')
-        requestAnimationFrame(()=>dismiss.current?.focus({preventScroll:true}))
       }else if(position.current.zoom===saved.zoom&&saved.zoom===1){
         zoom(2.5)
       }
