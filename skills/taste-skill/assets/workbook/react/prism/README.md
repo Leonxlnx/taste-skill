@@ -22,3 +22,7 @@ The example expects ./fox.jpg from the public-domain Yellowstone National Park p
 Tap the picture for a focus point, drag across the dial or use its arrow keys. Shift adjusts by 0.1×. Home and End reach the limits. The shutter preserves the target crop in image pixels. A first shot at 1× offers a 2.5× detail next. Capture again to compare, then pick a proof to reframe. Escape returns to the camera. Changing src clears the stored pair. Use tools for optional navigation when unzoomed, titleLevel="h1" if this is the page title and onSelect to carry a proof into the next part of a lesson. The images stay in memory. An optional onCapture callback receives coordinates including the exact source rectangle, without extra uploads, clipboard writes or file saves.
 
 The stage caps the canvas at 2.95 million pixels. Rendering sleeps between changes and when the page is hidden. Reduced motion skips the zoom travel, iris sweep and print entrance. Keep the descriptive source image in the document as a fallback. Check focus location, photo edges, both crops and tap targets on a phone.
+
+## Use the result on your page
+
+Import `{ WithResult }` from `./Example` to try the connected version. The final print reads the chosen `Frame.source` from `onSelect`. A separate SVG view box crops the same photograph at its natural resolution. Move the lens after choosing and check the print stays the same. Keep its original credit.

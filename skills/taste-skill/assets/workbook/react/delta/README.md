@@ -63,3 +63,7 @@ export default function Review() {
 The chart is a fixed illustration for four stops and one proposed cancellation. Use short names like those in the example, zero-padded 24-hour times such as `08:40`, and a short platform identifier such as `4` or `2B`. The original service has no platform assignment. The caller supplies valid local times and checks schedule feasibility.
 
 The component uses CSS container queries and native range and checkbox inputs. It uses Instrument and InkPress when provided by the host, with system fallbacks. It makes no requests, loads no assets and saves no state outside React. Publishing the selected result is up to the host application.
+
+## Use the result on your page
+
+Import `{ WithResult }` from `./Example` to try the connected version. The ticket reads the accepted timetable from `onChange`. Scrub to a different position. The preview should move without changing the ticket. Undo the departure edit while keeping a new platform. Only the time changes on the ticket.

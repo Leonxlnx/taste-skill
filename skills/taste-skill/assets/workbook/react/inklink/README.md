@@ -63,3 +63,7 @@ Three short excerpts and compact values give the poster room to breathe. Additio
 The root accepts `className` and `style`. Set CSS variables on that class to change the paper, type, marks or fonts. The main variables are `--ink-paper`, `--ink-type`, `--ink-blue`, `--ink-red`, `--ink-highlight`, `--ink-sans`, `--ink-display` and `--ink-serif`. The optional local families are Instrument and InkPress. The default minimum height is 100svh. Override `--ink-height` for an embedded spread.
 
 Use Tab to reach citations, page checkboxes and the recency switch. Enter or Space activates each button. The native source dialog supports Escape and left or right arrows. Reduced motion removes the flights, drawing, character motion and pointer tracking. Resizing and font loading trigger fresh measurements.
+
+## Use the result on your page
+
+Import `{ WithResult }` from `./Example` to try the connected version. The listing uses each field’s remaining evidence from `onChange`. Exclude the only source of a date. Its price can still be known. If a date has either no source or two conflicting values, ask the editor to check it. Never take the first conflicting match.

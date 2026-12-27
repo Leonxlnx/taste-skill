@@ -23,6 +23,15 @@ const descriptions=[
   ['delta','Review a service update and keep individual timetable changes.','An itinerary with revised calls, times and boarding points.']
 ]
 
+const examples={
+  delta:'onChange · Keep the accepted times and stops on a ticket. Undo the time and check the new platform stays.',
+  inklink:'onChange · Remove one source. Clear the unsupported field in the listing and keep the independently cited one.',
+  dispatch:'onEvent · Track the incident by worker ID. Switching workers must preserve the original duration.',
+  prism:'onSelect · Use the chosen crop in the print. Moving the viewfinder afterwards must leave it intact.'
+}
+
+export const sceneResult=name=>Object.hasOwn(examples,name)?examples[name]:undefined
+
 export function scenes(){
   return descriptions.map(([name,action,needs])=>({name,action,needs}))
 }

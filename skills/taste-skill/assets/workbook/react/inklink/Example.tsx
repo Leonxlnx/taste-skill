@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useId, useRef } from "react";
-import { Inklink } from "./Inklink";
-import type { InklinkData } from "./Inklink";
+import { useEffect, useId, useRef, useState } from "react";
+import { Inklink, reconcileInklink } from "./Inklink";
+import type { InklinkAnswer, InklinkData } from "./Inklink";
 
 /** Fictional local snapshots. The venue never quotes a price, and the seller gives no date. */
 export const gig: InklinkData = {
@@ -230,4 +230,24 @@ function NightCat() {
 
 export default function Example() {
   return <Inklink data={gig} artwork={<NightCat />} />;
+}
+
+// A draft listing can only claim a date and price with a single supported
+// answer each. Removing the last source immediately removes that claim.
+export function WithResult() {
+  const [answers, setAnswers] = useState(() =>
+    reconcileInklink(gig, { excluded: [], preferLatest: true }));
+  const byId = (id: string) => answers.find(a => a.field.id === id);
+  const date = single(byId("show")), price = single(byId("seat"));
+  return <>
+    <Inklink data={gig} artwork={<NightCat />} onChange={(_, next) => setAnswers(next)} />
+    <article aria-label="Draft listing" aria-live="polite">
+      <h2>Alley Cat Jazz</h2>
+      <p>{date ?? "Check the date"}</p>
+      <p>{price ? "Tickets " + price : "Check the ticket price"}</p>
+    </article>
+  </>;
+}
+function single(answer: InklinkAnswer | undefined) {
+  return answer?.choices.length === 1 ? answer.choices[0].text : undefined;
 }

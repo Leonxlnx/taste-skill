@@ -39,3 +39,7 @@ export function Monitor({ log }: { log: (event: DispatchEvent) => void }) {
 Replacing the schedule, initial worker ID or starting time starts a fresh session. The component owns playback, worker selection and grace edits within that session. An empty worker array renders nothing.
 
 Every event carries `type`, `workerId`, `atMs`, `expectedAtMs` and `deadlineMs`. The time fields are Unix timestamps in milliseconds. A normal failure emits `worker-stopped`, `heartbeat-missed`, `incident-opened`, `worker-restarted` and `incident-resolved` in order. Early recovery skips pending events. A long outage opens one incident per stopped worker. Use `workerId` and `expectedAtMs` together to associate an opening and resolution.
+
+## Use the result on your page
+
+Import `{ WithResult }` from `./Example` to try the connected version. The latest incident follows its `workerId` from `onEvent`. Interrupt a run, wait for the deadline, then inspect another worker. The original name and grace period stay on the incident. Restart the first worker and check the elapsed time against the same deadline.

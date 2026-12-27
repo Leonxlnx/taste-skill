@@ -6,7 +6,7 @@ import { join, basename } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { sceneFor, scenes } from '../skills/taste-skill/assets/workbook/scenes.mjs'
+import { sceneFor, scenes, sceneResult } from '../skills/taste-skill/assets/workbook/scenes.mjs'
 import { sceneFiles } from '../skills/taste-skill/assets/workbook/scene-files.mjs'
 
 const table=[
@@ -192,7 +192,16 @@ for(const {name,action,needs}of catalog){
   assert.match(read(source,name,sheet),/@media|@container/)
   assert.match(read(source,name,component),/\bexport\s+(?:default\s+)?(?:function|const|\{)/)
   assert.doesNotMatch(read(source,name,component),/\bfetch\(|dangerouslySetInnerHTML|\beval\(|\bnew Function\(/)
-  assert.match(read(source,name,example),/export default/)
+  const usage=read(source,name,example)
+  assert.match(usage,/export default/)
+  const cue=sceneResult(name)
+  if(cue){
+    assert.match(usage,/export function WithResult\(/)
+    const hook=cue.split(' ')[0]
+    assert.ok(usage.includes(hook+'={'),name+' should show '+hook)
+    assert.ok(read(source,name,component).includes(hook+'?:'),name+' should expose '+hook)
+    assert.ok(read(source,name,'README.md').includes('WithResult'))
+  }
 }
 for(const bad of ['..','/.','../../.git','bad','constructor','prototype','__proto__','',null,false]){
   assert.throws(()=>sceneFiles(bad))
@@ -214,6 +223,8 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','inklink','prism'])
+assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
 const run=(args,success=true)=>{

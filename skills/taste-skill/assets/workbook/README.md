@@ -169,6 +169,8 @@ node "<skill>/scripts/workbook.mjs" --scene gesture
 
 Open the returned README in the new `.taste-skill/scene-gesture` folder. Each export contains the component, its scoped CSS, a usage example and integration notes. The variable lettering scene also brings its typeface and license. A second export gets another folder. No dependency is installed. Move just the code you use into a React 19 project. Keep the example's photo, font, data and brand choices out of unrelated work. Image examples expect local assets. Read the file list and source notes before mounting the example. Pictures are not bundled in the source export. Supply the actual files and their credits, fit the scene to the section and retest its focal points. Components that touch the DOM run on the client.
 
+For `delta`, `dispatch`, `inklink` and `prism`, import `{ WithResult }` from `./Example` to try a second view connected to the scene. The examples distinguish a preview from a decision. Trace the chosen item to its real destination in your project. Undo one change and verify unrelated choices survive. If a second view would repeat the first, keep the interaction in place.
+
 Choose by what the visitor can do. For a printmaking course the visitor might pull a second color across their own word. For an exhibition with finished prints they might need to inspect minute details instead. A generic request for excitement is insufficient. Work with the existing object and retain its state through the transition. Verify touch, keyboard, reduced motion and a full round trip in the host layout.
 
 ## Reuse a working interaction

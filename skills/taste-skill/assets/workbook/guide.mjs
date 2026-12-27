@@ -5,7 +5,7 @@ import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
 import { recommend } from './components.mjs'
-import { sceneFor } from './scenes.mjs'
+import { sceneFor, sceneResult } from './scenes.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
 import { actionCSS } from './action.mjs'
 import { finishNote } from './closing.mjs'
@@ -44,6 +44,7 @@ function section(row,i,pieces,spec,turn,seen,scene) {
     ...notes.map(t=>'   '+t),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
     ...(scene?.index===i?['   React option   --scene '+scene.name+'   '+scene.action+' Needs '+scene.needs[0].toLowerCase()+scene.needs.slice(1)]:[]),
+    ...(scene?.index===i&&sceneResult(scene.name)?['   WithResult in Example.tsx   '+sceneResult(scene.name)]:[]),
     ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),
     ...row.effects.map(e=>'   '+e.event+'   '+e.id+'   '+e.job+'   '+Object.keys(e.actors).join(', '))].join('\n')
 }
