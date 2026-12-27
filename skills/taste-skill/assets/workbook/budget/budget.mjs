@@ -1,4 +1,119 @@
+// Whole-block plans sell the next block at its first unit. The same quote
+// drives the drawing and the bill. Call this directly from a custom UI.
+export function quote(volume, {included = 0, baseCents = 0, blockSize, blockCents}) {
+  if (![volume,included,baseCents,blockSize,blockCents].every(v => Number.isSafeInteger(v) && v >= 0) || !blockSize || !blockCents)
+    throw new RangeError('Use nonnegative integer units and cents, with positive block size and price.')
+  const blocks = Math.ceil(Math.max(0, volume - included) / blockSize)
+  const through = included + blocks * blockSize
+  const cents = baseCents + blocks * blockCents
+  if (![through, cents].every(Number.isSafeInteger))
+    throw new RangeError('Quantity or cost exceeds the supported range.')
+  return {blocks, cents, through, remaining:through - volume}
+}
+
+// A different presentation for whole blocks. No sample tiers or member
+// charges in this view. The extra space in the active bar is paid capacity.
+function blockView(root, options) {
+  const de = options.lang === 'de'
+  const t = (en, german) => de ? german : en
+  const locale = de ? 'de-DE' : 'en-US'
+  const money = new Intl.NumberFormat(locale, { style:'currency', currency:options.currency ?? 'USD' })
+  if (money.resolvedOptions().maximumFractionDigits !== 2)
+    throw new RangeError('Use a currency with two minor digits.')
+  const price = cents => money.format(cents / 100)
+  const counts = new Intl.NumberFormat(locale)
+  const n = value => counts.format(value)
+  if (['members','memberCents','runCents','runs'].some(k=>k in options))
+    throw new TypeError('Configure one price model at a time.')
+  const { included=0, baseCents=0, blockSize, blockCents, max, value=included } = options
+  const termsInCents = {included,baseCents,blockSize,blockCents}
+  const limit = quote(max, termsInCents)
+  quote(value, termsInCents)
+  if (value > max || !limit.blocks || limit.blocks > 16 || limit.through >= Number.MAX_SAFE_INTEGER)
+    throw new RangeError('Use a range covering the value and one to sixteen paid blocks.')
+
+  function add(parent, tag, text) {
+    const el = root.ownerDocument.createElement(tag)
+    if (text != null) el.textContent = text
+    parent.append(el)
+    return el
+  }
+  const main = add(root, 'section')
+  main.dataset.wbBlocks = ''
+  main.lang = de ? 'de' : 'en'
+  if (options.title) add(main, 'h2', options.title)
+  const top = add(main,'div')
+  const label = add(top,'label', options.label ?? t('Monthly usage','Monatliche Nutzung'))
+  const field = add(label,'input')
+  Object.assign(field, {type:'number', inputMode:'numeric', min:0, max, step:1})
+  const bill = add(top,'div')
+  add(bill,'span', t('Per month','Pro Monat'))
+  const total = add(bill,'strong')
+  bill.setAttribute('role','status')
+  bill.setAttribute('aria-atomic','true')
+  if (String(max).length > 7 || price(limit.cents).length > 9) main.dataset.compact = ''
+
+  const plot = add(main,'div')
+  plot.dataset.meter = ''
+  const drawing = add(plot,'div')
+  drawing.setAttribute('aria-hidden','true')
+  const bars = []
+  function band(from, size, height) {
+    const bar = add(drawing,'span')
+    bar.style.flexGrow = Math.min(max-from, size)
+    bar.style.height = height + '%'
+    bars.push({bar, from, size:Math.min(max-from,size)})
+  }
+  if (included) band(0, included, 20)
+  for (let i=0; i<limit.blocks; i++) band(included + i*blockSize, blockSize, 20+80*(i+1)/limit.blocks)
+  const range = add(plot,'input')
+  Object.assign(range, {type:'range', min:0, max, step:1})
+  range.setAttribute('aria-label', options.label ?? t('Monthly usage','Monatliche Nutzung'))
+  const terms = add(main,'p')
+  const allowance = included ? t('Includes ','Inklusive ') + n(included) + '. ' : ''
+  const base = baseCents ? price(baseCents) + t(' base. ',' Grundpreis. ') : ''
+  terms.textContent = base + allowance + (de
+    ? 'Jeder '+(included?'weitere ':'')+'angefangene Block von '+n(blockSize)+' kostet '+price(blockCents)+'.'
+    : price(blockCents)+' per '+(included?'additional ':'')+'block of '+n(blockSize)+', including partial blocks.')
+  const summary = add(main,'p')
+  const steps = add(main,'div')
+  steps.dataset.jumps = ''
+  const less = add(steps,'button',t('Previous price','Vorige Stufe'))
+  const more = add(steps,'button',t('Next price','Nächste Stufe'))
+  less.type = more.type = 'button'
+  function render(v, typing=false) {
+    const {blocks, cents, through, remaining} = quote(v, termsInCents)
+    if (!typing) field.value = v
+    range.value = v
+    range.setAttribute('aria-valuetext', n(v)+', '+price(cents))
+    total.textContent = price(cents)
+    const threshold = n(through + 1)
+    summary.textContent = de
+      ? (remaining ? 'Noch '+n(remaining)+' zum selben Preis. ' : '') + 'Ab '+threshold+' steigt der Preis um '+price(blockCents)+'.'
+      : (remaining ? n(remaining)+' left at this price. ' : '') + 'At '+threshold+' the price goes up by '+price(blockCents)+'.'
+    less.setAttribute('aria-disabled', String(blocks===0))
+    more.setAttribute('aria-disabled', String(through>=max))
+    less.onclick = () => { if (blocks) render(through - blockSize) }
+    more.onclick = () => { if (through < max) render(through + 1) }
+    for (const {bar, from, size} of bars) {
+      bar.toggleAttribute('data-bought', from < through)
+      bar.style.setProperty('--used', Math.max(0,Math.min(1,(v-from)/size)))
+    }
+  }
+  range.oninput = () => render(+range.value)
+  field.oninput = () => {
+    const v = Math.max(0,Math.min(max,Math.trunc(+field.value)))
+    render(v, !field.value || +field.value === v)
+  }
+  field.onblur = () => { field.value = range.value }
+  field.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); field.blur() } }
+  field.onfocus = () => field.select()
+  render(value)
+  return () => main.remove()
+}
+
 export function mount(root, options = {}) {
+  if ('blockSize' in options || 'blockCents' in options) return blockView(root, options)
   const de = options.lang === 'de'
   const t = (en, german) => de ? german : en
   const locale = de ? 'de-DE' : 'en-US'

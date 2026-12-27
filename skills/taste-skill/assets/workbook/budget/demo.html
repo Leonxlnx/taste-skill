@@ -35,7 +35,12 @@
     const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en'
     document.documentElement.lang = lang
     if (lang === 'de') document.title = 'Kosten der Jobüberwachung'
-    mount(document.querySelector('main'), { lang })
+    const blocks = new URLSearchParams(location.search).get('mode') === 'blocks'
+    const label = lang === 'de' ? 'Drucke pro Monat' : 'Prints this month'
+    if (blocks) document.title = label
+    mount(document.querySelector('main'), blocks ? {
+      lang, label, included:200, blockSize:50, blockCents:300, value:231, max:500, currency:'EUR'
+    } : { lang })
   </script>
 </body>
 </html>

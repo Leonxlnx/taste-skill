@@ -22,14 +22,13 @@
   overflow-wrap:anywhere;
 }
 .wb-budget-controls {align-self:center;padding:3cqi 0}
-.wb-budget-controls h2 {font-size:4.7cqi;letter-spacing:-.055em;line-height:1.05}
+.wb-budget-controls h2 {font-size:4.7cqi;line-height:1.05}
 .wb-budget-runs {display:block;margin:4.8cqi 0 1.6cqi}
 .wb-budget-field {
   position:relative;
   display:block;
   font-size:9cqi;
   line-height:1.1;
-  letter-spacing:-.065em;
   font-weight:600;
   margin-top:.08em;
 }
@@ -127,9 +126,9 @@
   clip-path:inset(0 100% 0 0);
 }
 .wb-budget-bill[data-flex]::before {clip-path:inset(0)}
-.wb-budget-bill h3 {font-size:1.35em;letter-spacing:-.04em}
+.wb-budget-bill h3 {font-size:1.35em;letter-spacing:inherit}
 .wb-budget-totals {margin:3.7cqi 0}
-.wb-budget-totals strong {display:block;font-size:9cqi;letter-spacing:-.075em;line-height:1.08;white-space:nowrap}
+.wb-budget-totals strong {display:block;font-size:8.2cqi;letter-spacing:inherit;line-height:1.08;white-space:nowrap}
 .wb-budget-totals p {margin-top:.65em;font-weight:600}
 .wb-budget-bill dl {margin-top:auto}
 .wb-budget-bill dl div {
@@ -152,11 +151,112 @@
   .wb-budget-field {font-size:16cqi}
   .wb-budget-controls .wb-budget-hint {margin-top:.8em}
   .wb-budget-bill {padding:6cqi;border-radius:5cqi}
-  .wb-budget-totals strong {font-size:15cqi;display:inline;margin-right:.2em}
+  .wb-budget-totals strong {font-size:14cqi;display:inline;margin-right:.2em}
   .wb-budget-totals p {margin-top:.2em}
   .wb-budget-bill small {margin-top:4cqi}
 }
 @media (forced-colors:active) {
   .wb-budget-rail input {appearance:auto}
   .wb-budget-track {display:none}
+}
+
+/* Optional whole-block rate. The bars have equal horizontal scale and
+   their heights mark relative tiers. Keep one light level throughout. */
+[data-wb-blocks] {
+  container: wb-price / inline-size;
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+}
+[data-wb-blocks] :is(h2,p) {margin:0;text-wrap:pretty}
+[data-wb-blocks] h2 {margin-bottom:1em}
+[data-wb-blocks] > div:first-of-type {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.65rem;
+}
+[data-wb-blocks] :is(input,button) {
+  color:inherit;
+  font:inherit;
+  background:transparent;
+  margin:0;
+  padding:0;
+  border:none;
+}
+[data-wb-blocks] :focus-visible {outline:3px solid currentColor;outline-offset:3px}
+[data-wb-blocks] label {min-width:0;max-width:100%}
+[data-wb-blocks] [role=status] {text-align:end}
+[data-wb-blocks] :is(input[type=number],strong) {
+  display:block;
+  font-size:clamp(1.7rem,6.6cqi,5rem);
+  line-height:1.24;
+  font-weight:600;
+  min-height:44px;
+}
+[data-wb-blocks][data-compact] :is(input[type=number],strong) {font-size:clamp(1.25rem,4cqi,4rem)}
+[data-wb-blocks] input[type=number] {
+  width:calc(8ch + 1.6rem);
+  max-width:100%;
+  border-bottom:2px solid currentColor;
+  border-radius:0;
+}
+[data-wb-blocks][data-compact] input[type=number] {width:calc(16ch + 1.6rem)}
+[data-wb-blocks] [data-meter] {
+  position:relative;
+  margin:clamp(1rem,3cqi,2rem) 0;
+  color:var(--wb-meter-ink, currentColor);
+}
+[data-wb-blocks] [data-meter] > div {
+  display:flex;
+  align-items:end;
+  height:clamp(6.5rem,24cqi,19rem);
+  margin:0 12px;
+}
+[data-wb-blocks] [data-meter] span {
+  position:relative;
+  flex-basis:0;
+  background:color-mix(in srgb,currentColor 8%,transparent);
+}
+[data-wb-blocks] [data-meter] [data-bought] {background:color-mix(in srgb,currentColor 23%,transparent)}
+[data-wb-blocks] [data-meter] span::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  transform-origin:left;
+  transform:scaleX(var(--used));
+}
+[data-wb-blocks] input[type=range] {
+  display:block;
+  width:100%;
+  height:44px;
+  appearance:none;
+  cursor:ew-resize;
+  background:linear-gradient(currentColor,currentColor) center / calc(100% - 24px) 2px no-repeat;
+}
+[data-wb-blocks] input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  height:32px;
+  width:24px;
+  border-radius:4px;
+  background:currentColor;
+}
+[data-wb-blocks] input[type=range]::-moz-range-thumb {height:32px;width:24px;border:0;border-radius:4px;background:currentColor}
+[data-wb-blocks] p + p {margin-top:.5em;font-weight:600}
+[data-wb-blocks] [data-jumps] {display:flex;flex-wrap:wrap;gap:.5em;margin-top:1.1em}
+[data-wb-blocks] button {min-height:44px;border:1px solid;padding:.42em .88em;border-radius:.52em;cursor:pointer}
+[data-wb-blocks] button[aria-disabled=true] {border-color:transparent;cursor:default}
+[data-wb-blocks] button[aria-disabled=false]:is(:hover,:focus-visible) {background:color-mix(in srgb,currentColor 12%,transparent)}
+@container wb-price (max-width:24rem) {
+  [data-wb-blocks] [role=status] {text-align:start}
+  [data-wb-blocks] button {padding-inline:.55em}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-wb-blocks] [data-meter] span {transition:background .16s ease}
+  [data-wb-blocks] [data-meter]:not(:active) span::after {transition:transform .19s cubic-bezier(.17,.8,.25,1)}
+}
+@media (forced-colors:active) {
+  [data-wb-blocks] input[type=range] {appearance:auto}
+  [data-wb-blocks] [data-meter] > div {display:none}
 }
