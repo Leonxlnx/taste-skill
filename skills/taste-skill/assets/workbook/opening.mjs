@@ -36,12 +36,16 @@ export function relationship(row) {
   return shape
 }
 
+// An original resolution, an old price or a single version is still one
+// thing. Historic draws keep their available rows for exact replay.
+const pairCue=/\b(vs\.?|compar(?:e|ing|ison)\w*|both|pair(?:ed)?|alongside|side by side|between|against|before (?:and|vs) after|two (?!days?\b|hours?\b|minutes?\b|people\b)|revisions|versions|parallel|old and new|original and|beide\w*|paar|vorher (?:und|mit) nachher|nebeneinander|verschiedene|zwei (?!tage?\b|stunden?\b|minuten?\b|personen\b)|vergleich\w*|versionen)\b/i
+
 // Sampling a gallery is different from showing a disagreement. A
 // bracket or a sequence either side of a title needs a meaningful pair.
 export function openingWeight(row,spec) {
   const shape=relationship(row)
   if(shape==='bracket'||shape==='across'){
-    const two=comparison.test(spec.goal)
+    const two=pairCue.test(spec.goal)
     if(!two)return shape==='bracket'?.16:.26
     if(spec.views>2)return .55
   }

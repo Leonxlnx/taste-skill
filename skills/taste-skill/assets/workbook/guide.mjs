@@ -74,7 +74,7 @@ export function blueprint(brief,selection) {
     '',
     material[head.source],stageNote(head)??picture[head.form],
     ...(head.source==='ui'||head.source==='data'||head.source==='work'?
-      ['Build the sample around the one fact that could change the decision. Let that fact shape the image and its title. Change it once. Can you see what changed with the explanation hidden?']:
+      ['If a sample needs inventing, start with the fact that could change the decision. Make it visible at reading size and change it once. Give the sample a name and a visual drawn from what it does.']:
       ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
     ...(brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
       ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
@@ -86,7 +86,7 @@ export function blueprint(brief,selection) {
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
       (source?'Let the work fill the frame at a turning point. Return to the same ground for choices.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
-    ...(!app?['Compare a blurred thumbnail of each chapter. Keep code, previews and map comparisons in the same light as their surroundings. Use one accent to track what matters. Keep artwork colors inside the artwork.']:[]),
+    ...(!app?['Compare blurred thumbnails. Keep code, previews and maps in the same light. Show connected facts on one plane. Avoid symmetrically tilted cards. Use one accent and keep other pigments in the work.']:[]),
     ...(selection.paint?['Sample '+brief.swatch+'. '+selection.paint.note]:[]),
     ...(brief.basis?['Derived from '+brief.basis.sample+' with detail '+brief.basis.accent+'. Check both crops against the original.']:[]),
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?

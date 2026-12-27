@@ -45,6 +45,10 @@ for(const change of [{source:'ui'},{source:'data'},{source:'film'},{views:2},{vi
 assert(!openings(options,wall,{title:'long '.repeat(15)}).some(t=>t.reading==='contact'))
 const flank={reading:'around'}
 assert(openingWeight(flank,wall)<openingWeight(cover,wall))
+for(const goal of ['View the original resolution','Reuse the original charge','See the old price','Open a version','Book two days']){
+  assert(openingWeight(flank,{...wall,views:2,goal})<.3,goal)
+}
+assert.equal(openingWeight(flank,{...wall,views:2,goal:'Original and revision'}),1)
 assert.equal(openingWeight(flank,{...wall,views:2,goal:'Compare both prints'}),1)
 assert.equal(openingWeight(flank,{...wall,views:2,goal:'Zwei Ansichten vergleichen'}),1)
 const brochure=readBrief('site',{...page,offer:'Prints from a gallery',reader:'Collectors',proof:'Look at these four engravings',action:'Zoom in',media:'work',views:4})
