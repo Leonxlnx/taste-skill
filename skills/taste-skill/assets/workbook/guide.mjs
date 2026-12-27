@@ -58,8 +58,8 @@ export function blueprint(brief,selection) {
   const head=entries[0], app=brief.kind==='dashboard'
   const other=alternative(brief,selection)
   const span=part(head,head.order.includes('i')?'i':'h')||1
-  const width=head.reading==='seam'?694:head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
-  const compact=['below','nest','edit','across','contact','seam'].includes(head.reading)
+  const width=head.reading==='dock'?710:head.reading==='seam'?694:head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
+  const compact=['below','nest','edit','across','contact','seam','dock','frieze'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??neutralProof(brief)):null
   const palette=colors?.base

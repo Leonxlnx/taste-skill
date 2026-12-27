@@ -127,7 +127,8 @@ export function template(row,level='',extras=[]) {
       return '    <div data-slot="'+s+'" class="wb-heading">'+title+(first&&row.action===s?'<!-- Place the main action beside the title -->':s==='i'?'<!-- group related copy or action here -->':'')+'</div>'
     }
     const prose=level&&s==='p'?' class="wb-prose"':''
-    const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':names[s]
+    const opening=level==='title'&&['dock','frieze'].includes(row.reading)
+    const note=opening&&row.seats?.[s]?row.seats[s]:level&&s==='a'?'use wb-control for a button or wb-link for navigation':names[s]
     return '    <'+k+' data-slot="'+s+'"'+prose+'><!-- '+note+' --></'+k+'>'
   })
   return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,...extras,'  </div>','</section>'].join('\n')

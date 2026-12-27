@@ -30,6 +30,7 @@ export function relationship(row) {
   const shape=row.reading||reading(row)
   if(shape==='sides')return 'split'
   if(shape==='picture')return 'field'
+  if(shape==='contact')return 'mosaic'
   if(shape==='edit'||shape==='nest')return 'work'
   if(shape==='top'||shape==='below')return 'stack'
   if(shape==='around')return 'bracket'
@@ -46,7 +47,9 @@ export function openingWeight(row,spec) {
   const shape=relationship(row)
   // A single asymmetric collage used to take as many tickets as the
   // whole set of in-picture compositions. Keep it as a rarer choice.
-  if(shape==='mosaic')return .42
+  if(shape==='mosaic')return .38
+  if(shape==='frieze')return spec.views>=3?.88:.2
+  if(shape==='dock')return .88
   if(shape==='seam')return spec.views===2?.86:.56
   if(shape==='bracket'||shape==='across'){
     const two=pairCue.test(spec.goal)
@@ -72,7 +75,7 @@ function active(spec,brief) {
 // an explicit home after fitting removes a standalone action slot.
 export function actionSeat(row) {
   if(row.role!=='hero')return row
-  const key=row.reading==='nest'?'d':[...'facih'].find(s=>row.order.includes(s))
+  const key=row.reading==='nest'?'d':row.reading==='dock'?'c':[...'facih'].find(s=>row.order.includes(s))
   if(!key)return row
   const seats={...row.seats}
   if(key==='h'||key==='i')seats[key]='title with the next action'
@@ -93,12 +96,17 @@ function edition(base,name,wide,phone) {
     seats.c='actual inputs in the same group as the title'
     seats.d='result connected to those inputs'
   }
+  if(name==='dock'){
+    seats.d='the current artifact or result at working scale'
+    seats.i='a short offer attached to the live view'
+    seats.c='the control that changes the artifact'
+  }
   if(name==='nest'){
     seats.i='offer inside the selected record'
     seats.d='one live workspace around that selection'
   }
   return {...base,...shape,order:keys,seats,form:'integrated',paired:opposing(shape),
-    shape:(name==='edit'||name==='nest'?name+'/':'')+silhouette(shape),reading:name,rank:base.rank-.08}
+    shape:(['edit','nest','dock'].includes(name)?name+'/':'')+silhouette(shape),reading:name,rank:base.rank-.08}
 }
 export function openings(pool,spec,brief) {
   const variants=[]
@@ -119,6 +127,11 @@ export function openings(pool,spec,brief) {
     if(live&&read==='top'&&(row.order.includes('c')||inspect&&views===1)){
       variants.push(edition(row,'edit','iiiicc/dddddd','i/c/d'))
     }
+    // Keep an object the visitor can actually operate at the scale of
+    // the page. A caption below a screenshot isn't a working surface.
+    if(live&&read==='top'&&views===1&&brief.title.length<=52){
+      variants.push(edition(row,'dock','dddddd/iiiicc','i/d/c'))
+    }
     if(live&&!inspect&&read==='top'&&!row.order.includes('c')&&(row.order.includes('d')||views===1&&row.order.includes('m'))){
       variants.push(edition(row,'nest','dddddd/iiiiii','d/i'))
     }
@@ -132,6 +145,16 @@ export function openings(pool,spec,brief) {
       cut.seats.n='upright second subject'
       cut.seats.o='close detail from a third work'
       variants.push(cut)
+      // A sequence of exposures instead of three different-sized cards.
+      // Let the middle view hold at least half the available width.
+      if(brief.title.length<=44){
+        const triptych=edition(row,'frieze','mmnnnnoo/iiiiiiii','ii/nn/mo')
+        triptych.removed=cut.removed
+        triptych.seats.n='the defining frame, visible first on phones'
+        triptych.seats.m='a view leading into the center'
+        triptych.seats.o='a third view leading out'
+        variants.push(triptych)
+      }
     }
     // Two genuine views can meet at a common edge. The introduction
     // straddles the joint, leaving a broad field at both outer corners.
@@ -158,6 +181,8 @@ export function openings(pool,spec,brief) {
 }
 
 const advice={
+  frieze:'Read the pictures as one continuous scene. Run three different frames to the edges at a common height with no gaps. Match one horizon, direction of light or gesture across the joins. Give the middle frame the most room. Set the offer underneath. On phones start with the offer and the key frame.',
+  dock:'Let the visitor operate the page itself. Open right on the result at working scale, edge to edge, with the short title and its real control meeting the lower edge. Keep that control attached while the result changes. No app window, inset card or separate pitch. On phones lead with the title.',
   top:'Use one short introduction above the work. Keep its description and action with the title. Nothing in the opposite corner.',
   below:'Let the work fill the width immediately under navigation. Put a compact heading and action directly at its foot, visible within the same screen. No headline above the work.',
   across:'Put the offer between two stages of the same subject. Match their shared edge. Use close views that show exactly what changed. On phones keep one useful view before the offer.',
@@ -210,6 +235,27 @@ export function stageCSS(row) {
       desk+' > .wb-task > :is(.wb-value,[data-slot="c"]) { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; min-inline-size: 0; max-inline-size: 100%; }')
     if(key==='nest')css.push(desk+' > .wb-task { padding-block: clamp(.85rem, 2.8cqi, 2.25rem); }',
       desk+' > .wb-task > .wb-heading { flex-basis: var(--wb-line, 34rem); }')
+    return css.join('\n')
+  }
+  if(key==='dock'){
+    const stage=frame+' > [data-slot="d"]'
+    const tools=frame+' > [data-slot="c"]'
+    css.push(frame+' { max-inline-size: none; --wb-gap: 0px; --wb-space: 0px; --wb-gutter: 0px; align-content: stretch; grid-template-rows: auto 1fr auto; }',
+      stage+' { display: grid; align-self: stretch; min-block-size: min(45svh, 28rem); }',
+      stage+' > * { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; }',
+      group+', '+tools+' { padding: clamp(1.125rem, 3cqi, 3.5rem); box-sizing: border-box; }',
+      tools+' { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }',
+      '@container wb (min-width: 62rem) { '+frame+' { grid-template-rows: 1fr auto; } '+tools+' { justify-content: flex-end; } }')
+    return css.join('\n')
+  }
+  if(key==='frieze'){
+    const leaf=frame+' > :is([data-slot="m"],[data-slot="n"],[data-slot="o"])'
+    const photo=leaf+' > :is(img:only-child,video:only-child)'
+    css.push(frame+' { max-inline-size: none; --wb-gap: 0px; --wb-space: 0px; --wb-gutter: 0px; align-content: stretch; grid-template-rows: auto minmax(13rem, 2fr) minmax(8rem, 1fr); }',
+      group+' { padding: clamp(1.125rem, 3cqi, 3.5rem); }',
+      leaf+' { position: relative; align-self: stretch; }',
+      photo+' { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: var(--wb-fit, cover); object-position: var(--wb-focus-point, center); }',
+      '@container wb (min-width: 62rem) { '+frame+' { grid-template-rows: minmax(17rem, 1fr) auto; } '+group+' { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; row-gap: 1rem; } '+group+' > * { min-inline-size: 0; max-inline-size: 100%; } }')
     return css.join('\n')
   }
   if(key==='seam'){
