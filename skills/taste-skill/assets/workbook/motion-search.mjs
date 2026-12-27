@@ -64,5 +64,6 @@ export function exportTrack(id) {
   const module=trackSource(track,source('timeline.mjs'),source('mount.txt'))
   const folder=reserve('.taste-skill/motion')
   writeNew(folder+'/'+track.id+'.mjs',module)
+  writeNew(folder+'/'+track.id+'.d.mts',source('timeline.d.mts')+'\n'+source('mount.d.mts'))
   return folder+'/'+track.id+'.mjs'
 }

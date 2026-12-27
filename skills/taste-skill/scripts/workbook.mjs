@@ -158,6 +158,7 @@ async function run(){
   }
   if(effects.length){
     extra('timeline.mjs')
+    extra('timeline.d.mts')
     add('selected.json',JSON.stringify(effects,null,2)+'\n')
   }
   if(pieces.length){
@@ -166,6 +167,7 @@ async function run(){
   }
   if(disclosures){
     extra('disclosure.mjs','disclose/')
+    extra('disclosure.d.mts','disclose/')
     extra('disclosure.css','disclose/')
   }
   console.log(folder+'/plan.txt\n'+response)

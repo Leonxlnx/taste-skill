@@ -55,6 +55,7 @@ try {
   assert.deepEqual(readdirSync(temp),[])
   const file=run(['--track','show-faq-minus'])
   assert.equal(file,'.taste-skill/motion/show-faq-minus.mjs')
+  assert.equal(readFileSync(join(temp,file.replace(/\.mjs$/,'.d.mts')),'utf8'),read('timeline.d.mts')+'\n'+read('mount.d.mts'))
   const {mount,recipe}=await import(pathToFileURL(join(temp,file)))
   assert.equal(recipe.id,'show-faq-minus')
   const track=all.find(t=>t.id===recipe.id)
