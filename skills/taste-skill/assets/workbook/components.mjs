@@ -177,6 +177,8 @@ function related(name,groups,text) {
   return text.split(/[.!?;]\s+/).some(part=>{
     if(!groups.every(re=>re.test(part)))return false
     if(name==='revision'||name==='weave')return true
+    if(/\bsources?\b/.test(part)&&/\b(condition|function|debugger|build|compile|editor|codebase|project files?|webpage|html|repository)\b/.test(part)&&
+        !/\b(cit\w*|sentence|passage\w*|quote\w*|claim\w*|answer\w*|fact\w*|attribution)\b/.test(part))return false
     if(name==='programme')return !/\b(?:editions?|correction|mistake|source text|which claim)\b|ausgabe|korrektur/.test(part)
     if(/\b(?:source code|open source|data source|authorship|attribution|copyright|credits?)\b|urheber|bild(?:rechte|nachweis|quelle)|fotocredit/.test(part))return false
     return !/\b(?:image|photo|photograph|artwork|font|music|asset|video|sound|illustration) sources?\b|\bsources? (?:details? )?(?:for|of) [\p{L} ]{0,32}\b(?:images?|photographs?|photos?|prints?|illustrations?)\b/u.test(part)

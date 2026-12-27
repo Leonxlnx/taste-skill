@@ -1,6 +1,9 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ['patch','Test a proposed change and keep only the parts that work.','An editable preview and independent changes with observable consequences. Replace the sample artwork.'],
+  ['replay','Retry the same request with two key policies and check for duplicate work.','A lost reply, a stored result and a stable key. Show the real object your service creates.'],
+  ['encore','Move through a shoot and arrange a short selection for a client.','A sequence of local photographs with focal points and individual credits.'],
   ['panorama','Unfold a curved photo series to inspect the whole frame.','Photographs and crops from one coherent series.'],
   ['cascade','Separate live interface layers and compare updates.','A small working view with a change that affects only some parts.'],
   ['ink','Print an illustration by hand in two ink passes.','Two registered plates or a custom canvas drawing.'],
@@ -47,6 +50,18 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  patch:['ui work',1,
+    /\b(changes?|edits?|files?|diffs?|patch(?:es)?|fix(?:es)?|revisions?|proposals?|suggestions?|entwurfe?|entwurf|anderung\w*|datei\w*|vorschlag\w*|korrektur\w*)\b/,
+    /\b(keep|accept\w*|apply\w*|take|bring back|merge|pick|cherry pick|approve\w*|behalt\w*|ubernimm\w*|ubern[ae]hm\w*|annehm\w*|akzeptier\w*|einspiel\w*)\b/,
+    /\b(only|individual\w*|separately|selective\w*|one (?:at a time|of|by one|change|file|edit|fix)|specific|part of|just (?:one|the)|reject\w*|dismiss\w*|leave out|discard\w*|rest|each|per (?:file|change|edit)|cherry pick\w*|einzeln\w*|selektiv\w*|aussuch\w*|verwerf\w*|auswahl\w*|auslass\w*|ablehn\w*|nur|ubrig\w*)\b/],
+  replay:['ui data',1,
+    /\b(retr(?:y|ied|ies|ying)|resend\w*|replay\w*|try again|second (?:try|attempt|delivery)|send\w* .{0,26}(?:again|twice)|wiederhol\w*|erneut\w*|noch ?mal\w*|noch einmal|zweite\w* (?:versuch|zustellung))\b/,
+    /\b(idempoten\w*|dedup\w*|double (?:billing|charg\w*)|twice|duplicates?|doppelt\w*|duplikat\w*|schlussel\w*|(?:new|same|existing|original|different|request|stable|unique) (?:request )?(?:key|id))\b/,
+    /\b(requests?|operations?|events?|deliver\w*|webhooks?|callbacks?|jobs?|post|api|orders?|invoices?|payments?|bill\w*|charg\w*|time ?out\w*|repl(?:y|ies)|responses?|servers?|anfrag\w*|zahlung\w*|antwort\w*|bestellung\w*|buchung\w*|abbuchung\w*|auftrag\w*|zustell\w*|ereignis\w*)\b/],
+  encore:['photo work',3,
+    /\b(photographs?|photos?|frames?|shots?|stills?|pictures?|images?|shoots?|aufnahme\w*|bild\w*|foto\w*)\b/,
+    /\b(perform\w*|shows?|stages?|concerts?|gig|gigs|concertgoers?|audience|rehearsals?|soundchecks?|clients?|portfolios?|venue\w*|commissions?|konzert\w*|proben?|buhne\w*|auftrag\w*|kund\w*|anfrag\w*|publikum|band\w*)\b/,
+    /\b(shortlist\w*|select\w*|pick\w*|reorder\w*|arrange\w*|choose|edit|sequence|narrow down|zoom|detail\w*|close ups?|closer|wide shot|auswahl\w*|auswahlen|reihenfolge|sortier\w*|nahaufnahme\w*|naher|totalen?|aussuch\w*)\b/],
   ribbon:['photo work',1,
     /\b(gradients?|farbverlauf\w*|verlauf\w*)\b/,
     /\b(photographs?|photos?|images?|pictures?|prints?|fotos?|bilder\w*|bild\w*|fotograf\w*|aufnahm\w*)\b/,
@@ -98,6 +113,7 @@ const rules={
     /\b(landmarks?|points?|peaks?|features?|details?|subjects?|corresponding|same (\w+ )?(?:object|building|spot|mountain)|punkt\w*|gipfel\w*|motiv\w*|merkmal\w*|detail\w*)\b/,
     /\b(views?|photos?|prints?|pictures?|images?|frames?|illustrations?|photographs?|reproductions?|drawings?|fotos?|bilder\w*|drucken?|drucke|aufnahmen?|ansichten?|illustrationen?|zeichnungen?)\b/],
   montage:['photo work',4,
+    /\b(unfold\w*|open\w*|fold\w*|turn\w*|expand|zoom|inspect\w*|browse|explore|aufklapp\w*|offne\w*|entfalt\w*|vergro\w*)\b/,
     /\b(series|sets|projects|collections|albums|essays|portfolios?|serien|fotostrecken?|projekte\w*|alben|sammlungen)\b/,
     /\b(fold(?:s|ing|ed)?|spread|accordion|index|contact sheet|concertina|unfold\w*|falten|gefaltet\w*|aufklapp\w*|auffalten|leporello|kontaktbogen|ubersicht\w*)\b/,
     /\b(photographs?|photos?|pictures?|images?|stills?|bilder\w*|fotos?|aufnahmen|fotografien)\b/],
@@ -105,6 +121,7 @@ const rules={
     /\b(curved|bend|gebogen\w*|gewolbt\w*|uncropped|unbeschnitten\w*)\b/,
     /\b(series|gallery|pictures?|photographs?|photos?|frames?|album|collection|serie|galerie|bilder|fotos|aufnahmen)\b/],
   interval:['photo work',3,
+    /\b(foregrounds?|layers?|occlusion|crowd|through|into|closer|zoom in|push in|vordergrund|durch|naher|ebenen?)\b/,
     /\b(zoom|travel|fly|push|scroll\w*|transition|fahrt|durchfahrt|fahre\w*|beweg\w*)\b/,
     /\b(distance|crowd|close|closer|foregrounds?|approach|near|far|layers?|overlap|occlusion|ferne|nah|naher|vordergrund|nahe)\b/],
   cascade:['ui data',1,
@@ -146,6 +163,11 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  patch:/\b(bus|rail|trains?|timetables?|stops?|itinerar\w*|fahrplan\w*|haltestell\w*|privacy|terms|service agreement|file formats?|price changes?|training changes?|schedule changes?|permissions?|cookies?|agb|preisander\w*|datenschutz\w*|nutzungsbedingungen)\b/,
+  replay:/\b(video|recordings?|passwords?|ssh|reset links?|passwor\w*|film\w*)\b/,
+  encore:/\b(attend\w*|tickets?|equipment|gear|train\w*|headshots?|product photos?|stock photos?|file formats?|eintritt\w*|fahrkart\w*|produktfoto\w*)\b/,
+  cascade:/\b(documentation|blog post|dokumentation|article about|artikel uber)\b/,
+  panorama:/\b(gallery wall|opening (?:times|hours)|open hours|galeriewand|offnungszeiten)\b/,
   ribbon:/\b(overlay\w*|over (the |a )?(?:photo|image)|borders?|underlines?|text effects?|headings?|headline\w*|hairlines?|uberschrift\w*|uber (?:das |dem |ein )?(?:foto|bild))\b/,
   foundry:/\b(icon sets?|icon packs?|icon librar\w*|logo walls?|client logos?|trademark\w*|partner logos?|icon bibliothek\w*|piktogramme)\b/,
   landmark:/\b(register (?:for|a new)|registration|align (?:a |the )?(?:text|labels?|logo|headings?)|type setting|anmeld\w*|registrier\w*)\b/,
@@ -159,6 +181,8 @@ const unrelated={
 }
 
 const incidental=new Set(['help','pricing','contact','end','visit','action','people','resource','policy','navigation'])
+// An explicit promise to prevent a duplicate is part of the retry test.
+const retrySafety=/\bwithout (?:double (?:billing|charging)|(?:billing|charging) (?:the |a |our |your )?(?:customer|client|user) twice|creating (?:a )?duplicate\w*|duplicating (?:the )?(?:job|order|event|charge))\b/g
 const optOut=/\b(never|without|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne|verzichte\w*|vermeid\w*)\b/
 
 export function sceneFor(brief){
@@ -168,10 +192,12 @@ export function sceneFor(brief){
     const index=turn%brief.parts.length
     const row=brief.parts[index]
     if(incidental.has(row.role))continue
-    const text=row.goal.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[-_/‐‑–—\s]+/g,' ')
-    if(optOut.test(text))continue
+    const text=row.goal.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replaceAll('ß','ss').replace(/[-_/‐‑–—\s]+/g,' ')
+    const safeRetry=text.replace(retrySafety,'twice')
+    if(optOut.test(safeRetry))continue
     const sentences=text.split(/[.!?;]\s+/)
     const hits=descriptions.filter(([name])=>{
+      if(safeRetry!==text&&name!=='replay')return false
       const [sources,min,...groups]=rules[name]
       return sources.split(' ').includes(row.source)&&row.views>=min&&
         sentences.some(s=>!unrelated[name]?.test(s)&&groups.every(re=>re.test(s)))

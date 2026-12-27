@@ -1,0 +1,591 @@
+.rpy-example,
+.rpy-root {
+  background: #f7f7f5;
+  color: #1b1e22;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rpy-example {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding-block: 28px;
+  box-sizing: border-box;
+}
+
+.rpy-root {
+  --rpy-ink: #1b1e22;
+  --rpy-soft: #585e65;
+  --rpy-accent: #1c48db;
+  --rpy-ease: cubic-bezier(.2, .74, .26, 1);
+  container: rpy / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  isolation: isolate;
+  line-height: 1.4;
+}
+
+.rpy-root,
+.rpy-root *,
+.rpy-root *::before,
+.rpy-root *::after {
+  box-sizing: border-box;
+}
+
+.rpy-root button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rpy-root button[aria-disabled="true"],
+.rpy-picker:disabled .rpy-option {
+  cursor: progress;
+}
+
+.rpy-root button:focus-visible,
+.rpy-option input:focus-visible + span {
+  outline: 3px solid var(--rpy-accent);
+  outline-offset: 4px;
+}
+
+.rpy-sr,
+.rpy-option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rpy-composition {
+  max-inline-size: 1050px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.rpy-head {
+  padding-inline: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+
+.rpy-title {
+  color: var(--rpy-ink);
+  font-size: clamp(24px, 5cqi, 40px);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.rpy-caption {
+  font-size: clamp(15px, 2.45cqi, 18px);
+  letter-spacing: -.014em;
+  line-height: 1.48;
+  text-wrap: balance;
+  color: var(--rpy-soft);
+  margin: 0;
+  animation: rpy-caption-in 240ms var(--rpy-ease) both;
+}
+
+.rpy-root code {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: nowrap;
+}
+
+.rpy-caption code {
+  font-size: .9em;
+  color: var(--rpy-ink);
+}
+
+.rpy-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1000 / 536;
+  margin: clamp(12px, 2.4svh, 25px) auto 0;
+  inline-size: min(100%, max(630px, 102svh), 950px);
+  position: relative;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.rpy-machine {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.rpy-original,
+.rpy-second {
+  transform-origin: 0 132px;
+}
+
+.rpy-second {
+  transform: translate(221px, 34px) rotate(7deg);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rpy-root[data-phase="sending"] .rpy-original {
+  opacity: 0;
+  transform: translateY(66px);
+  transition: opacity 180ms ease-out, transform 220ms ease-out;
+}
+
+.rpy-root[data-phase="sending"] .rpy-second {
+  transform: translate(246px, 94px) rotate(9deg);
+  transition: opacity 180ms ease-out, transform 220ms ease-out, visibility 0ms 220ms;
+}
+
+.rpy-root[data-phase="printing"] .rpy-original .rpy-eject {
+  animation: rpy-feed 1120ms linear both;
+}
+
+.rpy-root[data-double="true"] .rpy-original {
+  transform: translate(-221px, 34px) rotate(-7deg);
+  transition: transform 530ms var(--rpy-ease);
+}
+
+.rpy-root[data-double="true"] .rpy-second {
+  visibility: visible;
+  opacity: 1;
+}
+
+.rpy-root[data-phase="duplicate"] .rpy-second .rpy-eject {
+  animation: rpy-feed 835ms 62ms linear both;
+}
+
+.rpy-root[data-phase="duplicate"] .rpy-second {
+  animation: rpy-slide 410ms 870ms var(--rpy-ease) both;
+}
+
+.rpy-root[data-phase="sending"] .rpy-shade,
+.rpy-root[data-double="true"] .rpy-shade {
+  opacity: 0;
+}
+
+.rpy-root[data-phase="duplicate"] .rpy-shade {
+  animation: rpy-shadow 1190ms ease-out both;
+}
+
+.rpy-glow {
+  opacity: 0;
+}
+
+.rpy-root[data-playing="true"] .rpy-led {
+  animation: rpy-blink 550ms ease-in-out infinite alternate;
+}
+
+.rpy-root[data-phase="printing"] .rpy-tread,
+.rpy-root[data-phase="duplicate"] .rpy-tread {
+  animation: rpy-roll 130ms linear 7;
+}
+
+.rpy-root[data-phase="printing"] .rpy-glow,
+.rpy-root[data-phase="duplicate"] .rpy-glow,
+.rpy-root[data-phase="matching"] .rpy-glow {
+  animation: rpy-current 600ms ease-in-out;
+}
+
+@keyframes rpy-feed {
+  0% { transform: translateY(-278px); }
+  9% { transform: translateY(-264px); }
+  29% { transform: translateY(-198px); }
+  33% { transform: translateY(-195px); }
+  55% { transform: translateY(-120px); }
+  59% { transform: translateY(-117px); }
+  79% { transform: translateY(-48px); }
+  82% { transform: translateY(-45px); }
+  97% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes rpy-slide {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(12px, 29px) rotate(1deg); }
+  100% { transform: translate(221px, 34px) rotate(7deg); }
+}
+
+@keyframes rpy-shadow {
+  0%, 74% { opacity: 1; }
+  87%, 100% { opacity: 0; }
+}
+
+@keyframes rpy-roll {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(8px); }
+}
+
+@keyframes rpy-current {
+  0%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+@keyframes rpy-blink {
+  0% { opacity: .25; }
+  100% { opacity: 1; }
+}
+
+@keyframes rpy-caption-in {
+  from { opacity: .52; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rpy-stats,
+.rpy-stats > span,
+.rpy-controls,
+.rpy-secondary,
+.rpy-action,
+.rpy-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rpy-stats {
+  position: relative;
+  column-gap: 19px;
+  margin-block-start: -8px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpy-stats > span {
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.rpy-stats > span + span {
+  padding-inline-start: 19px;
+  position: relative;
+}
+
+.rpy-stats > span + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: .98em;
+  width: 1px;
+  background: #c5c7c9;
+}
+
+.rpy-glyph {
+  width: 1.2em;
+  height: 1.2em;
+  display: block;
+  flex: none;
+}
+
+.rpy-stats .rpy-glyph {
+  color: var(--rpy-soft);
+  margin-inline-end: 4px;
+}
+
+.rpy-stats b {
+  font-weight: 675;
+  animation: rpy-caption-in 300ms var(--rpy-ease);
+}
+
+.rpy-controls {
+  margin-block-start: clamp(22px, 3.45svh, 34px);
+  gap: 12px;
+  font-size: 15px;
+}
+
+.rpy-picker {
+  margin: 0;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-inline-size: 0;
+  border: 1px solid #dedfdd;
+  border-radius: 14px;
+  background: #e9eae7;
+  box-shadow: inset 0 1px 2px #1a1b1908;
+}
+
+.rpy-option {
+  display: grid;
+  position: relative;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: 550;
+  letter-spacing: -.012em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.rpy-option span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 51px;
+  padding-inline: 20px;
+  border-radius: 10px;
+  color: var(--rpy-soft);
+  transition: background-color 170ms, color 170ms, box-shadow 170ms;
+}
+
+.rpy-option code {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  color: var(--rpy-soft);
+}
+
+.rpy-option input:checked + span {
+  color: var(--rpy-ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #15181b1c, 0 1px 9px #15181b0b, inset 0 0 0 1px #17191e0b;
+}
+
+.rpy-controls .rpy-action {
+  gap: 10px;
+  min-inline-size: 166px;
+  min-block-size: 61px;
+  padding: 0 22px;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  background: var(--rpy-accent);
+  box-shadow: inset 0 1px 0 #ffffff38, inset 0 -2px 2px #001c981a, 0 2px 4px #071a601a;
+  transition: background-color 160ms, transform 160ms var(--rpy-ease);
+}
+
+.rpy-controls .rpy-action[aria-disabled="true"] {
+  background: #3b56ab;
+}
+
+.rpy-secondary {
+  gap: 12px;
+  margin-block-start: 13px;
+  font-size: 14px;
+}
+
+.rpy-secondary .rpy-text {
+  gap: 7px;
+  padding: 0 8px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--rpy-soft);
+  background: transparent;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  transition: color 160ms;
+}
+
+.rpy-text[aria-expanded] .rpy-glyph:last-child {
+  margin-inline-start: -3px;
+  inline-size: 14px;
+  transition: transform 190ms var(--rpy-ease);
+}
+
+.rpy-text[aria-expanded="true"] .rpy-glyph:last-child {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .rpy-picker:enabled .rpy-option:hover input:not(:checked) + span {
+    color: var(--rpy-ink);
+    background-color: #ffffff52;
+  }
+
+  .rpy-action[aria-disabled="false"]:hover {
+    background: #123bc8;
+    transform: translateY(-1px);
+  }
+
+  .rpy-secondary .rpy-text:not([aria-disabled="true"]):hover {
+    color: var(--rpy-accent);
+  }
+}
+
+.rpy-controls .rpy-action[aria-disabled="false"]:active {
+  transform: scale(.978);
+}
+
+.rpy-trace {
+  width: min(100% - 36px, 450px);
+  text-align: start;
+  margin: 12px auto 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rpy-soft);
+}
+
+.rpy-endpoint,
+.rpy-entry {
+  border-top: 1px solid #d5d7d4;
+  padding: 12px 0;
+}
+
+.rpy-entry:last-child {
+  padding-bottom: 0;
+}
+
+.rpy-trace code {
+  color: var(--rpy-ink);
+  font-size: 13px;
+  letter-spacing: -.02em;
+}
+
+.rpy-endpoint,
+.rpy-sent {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+
+.rpy-sent strong {
+  font-weight: 600;
+  color: var(--rpy-ink);
+}
+
+.rpy-sent code {
+  color: #123bc8;
+}
+
+.rpy-received {
+  margin-top: 4px;
+}
+
+@container rpy (max-width: 670px) {
+  .rpy-stage {
+    aspect-ratio: 1000 / 745;
+    margin-block-start: 15px;
+  }
+
+  .rpy-machine {
+    transform: scale(1.37);
+    transition: transform 500ms var(--rpy-ease);
+  }
+
+  .rpy-root[data-double="true"] .rpy-machine {
+    transform: scale(1.045);
+  }
+
+  .rpy-caption {
+    max-width: 38ch;
+    min-height: 2.96em;
+  }
+
+  .rpy-stats {
+    margin-block-start: 0;
+    font-size: clamp(13px, 3.8cqi, 16px);
+    column-gap: 3.5cqi;
+  }
+
+  .rpy-stats > span {
+    gap: 4px;
+  }
+
+  .rpy-stats .rpy-glyph {
+    margin-inline-end: 2px;
+  }
+
+  .rpy-stats > span + span {
+    padding-inline-start: 3.5cqi;
+  }
+}
+
+@container rpy (max-width: 500px) {
+  .rpy-head {
+    gap: 9px;
+  }
+
+  .rpy-title {
+    font-size: clamp(22px, 6.9cqi, 31px);
+  }
+
+  .rpy-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: min(100% - 40px, 330px);
+    margin-inline: auto;
+    margin-block-start: 25px;
+    gap: 10px;
+  }
+
+  .rpy-option span {
+    padding-inline: 8px;
+  }
+
+  .rpy-controls .rpy-action {
+    min-block-size: 52px;
+  }
+
+  .rpy-secondary {
+    font-size: clamp(13px, 3.6cqi, 14px);
+    margin-block-start: 8px;
+    gap: 4px;
+  }
+
+  .rpy-secondary .rpy-text {
+    gap: 6px;
+    padding-inline: 6px;
+  }
+}
+
+@container rpy (max-width: 345px) {
+  .rpy-head {
+    padding-inline: 12px;
+  }
+
+  .rpy-caption {
+    font-size: 14px;
+  }
+
+  .rpy-stats .rpy-glyph {
+    display: none;
+  }
+
+  .rpy-sent code {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpy-root *,
+  .rpy-root *::before,
+  .rpy-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .rpy-option input:checked + span,
+  .rpy-controls .rpy-action {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .rpy-root button:focus-visible,
+  .rpy-option input:focus-visible + span {
+    outline-color: Highlight;
+    outline-offset: 3px;
+  }
+}

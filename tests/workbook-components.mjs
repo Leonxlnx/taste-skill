@@ -159,6 +159,8 @@ for(const goal of [
   'Open the source code',
   'Check the open source license',
   'Show the data source',
+  'Check the source of the condition in the editor',
+  'Find the source of the broken build',
   'Compare three sizes of canvas print',
   'Save a price increase to the calendar'
 ])assert.deepEqual(actions([goal]),[],goal)
