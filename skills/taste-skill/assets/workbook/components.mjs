@@ -18,8 +18,8 @@ const options = [
     /command palette|command menu|shortcut|keyboard command|befehl|tastenkürzel/,
     /paragraph|format|editor|\btext\b|writing|line of|schreib|absatz|zeile/],
   ['lens','Move between an artwork and a magnified detail using a linked locator.',
-    /zoom|magnif|enlarge|loupe|pan across|lupe|vergrößer|ausschnitt/,
-    /print|photo|image|artwork|detail|painting|drawing|\bmap\b|bild|kunstwerk|fotografie|gemälde|zeichnung/],
+    /zoom|magnif|enlarge|loupe|pan across|close range|hidden details? (?:in|of)|into the (?:grain|fibres?|fibers?)|lupe|vergrößer|ausschnitt|kleinste details|aus der nähe/,
+    /print|photo|image|artwork|detail|painting|drawing|\b(?:map|posters?)\b|bild|kunstwerk|fotografie|gemälde|zeichnung|plakat/],
   ['specimenbook','Open a volume from a shelf and keep the last spread of each book.',
     /\bbooks?\b|bookcase|volumes?|zines?|journals?|bücher|bände|buchregal/,
     /page through|browse|shelf|open|spread|leaf through|blätter|regal|aufschlag|öffne/],
@@ -27,8 +27,9 @@ const options = [
     /regroup|group by|change grouping|reclassify|organize by|gruppier|neu ordnen|umordnen/,
     /observations?|sample points|data points|survey results|measurements|beobachtung|messwerte|datenpunkt/],
   ['weave','Recompose words and ink colors into a printable poster.',
-    /poster|broadside|plakat/,
-    /personalise|personalize|own words|typography|lettering|title|layout|eigene wörter|schrift|titel/],
+    /\b(?:posters?|broadsides?|plakat\w*)\b/,
+    /personali[sz]\w*|own (?:words|text)|typography|lettering|title|layout|eigene\w* (?:wörter|text)|schrift|titel/,
+    /personali[sz]\w*|own (?:words|title|lettering|text|layout)|\b(?:change|design|edit|customi[sz]\w*|arrange|replace|(?:re)?compose)\b|gestalt\w*|eigene\w*|bearbeit\w*|änder\w*|setz\w*/],
   ['spread','Put individual products into a gift box with a quantity limit and undo.',
     /box|assortment|sampler|geschenk|schachtel|paket/,
     /fill|pick|put|choose|custom|build|pack|zusammenstell|auswähl|füllen/,
@@ -67,7 +68,7 @@ const options = [
     /branches|forks?|agent versions|two (?:interactive |live )?(?:versions|variants|previews)|implementations|lösungen|versionen|codezweig/,
     /\bcode\b|\bagents?\b|runnable|running|implementation|function|funktion|ausführ|zweig/],
   ['budget','Show where the next unit changes the bill. Use only the rates and units in the brief.',
-    /\b(?:pric(?:e|ing)|plans?|bills?|billing|estimate|costs?|spend|spending|budget)\b|preis|kosten|rechnung|tarif/,
+    /\b(?:pric(?:e|ing)|plans?|bill(?:s|ing|ed|able)?|estimate|costs?|spend|spending|budget)\b|preis|kosten|rechnung|tarif/,
     /\b(?:usage|(?<!pull )(?<!merge )requests|paid seats|monthly|per (?:user|seat)|plan seats|api calls?|subscription)\b|nutzung|anfragen|monatlich|pro (?:mitglied|nutzer|platz)|lizenz|verbrauch/],
   ['seating','Choose actual seats in a venue and see the total as the party changes.',
     /select|pick|book|choose|reserve|auswähl|buch|aussuch|reservier/,
@@ -147,8 +148,9 @@ const options = [
     /isolate|inspect|focus|explore|examine|reveal|pick|zeige|untersuche|erkunde|isolier|hervorheb|abblend|folgen/,
     /cutaway|anatomy|illustration|cross section|layers? of|drawing|querschnitt|aufbau|schicht|zeichnung/],
   ['programme','Open the details of an event while keeping the lineup in place.',
-    /view|detail|see|inspect|choose|pick|find|explore|browse|expand|reveal|auswähl|ansehen|öffne|planen|aufzieh/,
-    /line[ -]?up|programme|screenings?|films?|concerts?|artists?|aufführung|programm|konzerte|spielplan/],
+    /\b(?:view|details?|see|inspect|choose|pick|find|explore|browse|expand|reveal|open|check|select|auswähl\w*|ansehen|planen|aufzieh\w*)\b|öffne/,
+    /\b(?:line ?up|programmes?|screenings?|films?|concerts?|artists?|gigs?|shows?|festivals?)\b|aufführung\w*|spielplan|programm|konzerte?\b/,
+    /\b(?:line ?up|timetable|running order|showtimes?|set times?|slots?|schedule|headliner|details? (?:of|for|on) (?:a |an |each |the )?(?:concert|screening|show|gig|event)|(?:concert|screening|show|event|gig) details?|(?:from|in|on|through) (?:our |a |the )?programme|(?:browse|explore|expand|open) (?:our |a |the )?programme)\b|spielplan|zeitplan|programm (?:öffnen|ansehen|durchsuchen)|(?:aus dem|im) programm|konzertdetails/],
   ['route','Move between chapters and retain each reading position.',
     /index|contents|jump|move|select (?:a |the )?(?:chapter|article|story)|open|navigate|browse|öffne|wähle|inhalt|wechsel|spring|weiterles/,
     /chapters?|essays?|stories|articles?|interviews?|kapitel|geschichten|artikel/],
@@ -171,10 +173,11 @@ export function identify(name){
 // contain a source. Neither is a document edit or a checked quotation.
 function related(name,groups,text) {
   if(!groups.every(re=>re.test(text)))return false
-  if(!['revision','evidence','excerpt'].includes(name))return true
+  if(!['revision','evidence','excerpt','weave','programme'].includes(name))return true
   return text.split(/[.!?;]\s+/).some(part=>{
     if(!groups.every(re=>re.test(part)))return false
-    if(name==='revision')return true
+    if(name==='revision'||name==='weave')return true
+    if(name==='programme')return !/\b(?:editions?|correction|mistake|source text|which claim)\b|ausgabe|korrektur/.test(part)
     if(/\b(?:source code|open source|data source|authorship|attribution|copyright|credits?)\b|urheber|bild(?:rechte|nachweis|quelle)|fotocredit/.test(part))return false
     return !/\b(?:image|photo|photograph|artwork|font|music|asset|video|sound|illustration) sources?\b|\bsources? (?:details? )?(?:for|of) [\p{L} ]{0,32}\b(?:images?|photographs?|photos?|prints?|illustrations?)\b/u.test(part)
   })
