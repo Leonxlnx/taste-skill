@@ -243,6 +243,35 @@ try{
     await reviewer(async()=>frame(current),sample,{views:[{width:1200,opening:frame(prior)}]})
     assert.equal(!!sample.counts['repeat-stack'],flag)
   }
+  await width(1280)
+  const portfolio=(style,tag='section',other='')=>'<'+tag+' style="height:79vh;width:94vw;margin:0 auto;'+style+'"><h2 style="margin:0;padding:24px 0;font:48px/1.1 sans-serif">An unreleased edition</h2><figure style="width:82vw;height:48vh;margin:0 auto">'+other+'</figure></'+tag+'>'
+  const pair=(swap=false)=>'<section style="height:76vh;margin:auto;width:90vw;display:flex;align-items:center;justify-content:space-between;flex-direction:'+(swap?'row-reverse':'row')+'"><h2 style="margin:0;font:48px/1.1 sans-serif">Private</h2><canvas width="650" height="390" style="width:54vw;height:47vh"></canvas></section>'
+  const row=portfolio('text-align:center;')
+  const lead='<main><div style="height:101vh"></div>'
+  for(const [sample,expected] of [
+    [row.repeat(3),true],
+    [row.repeat(2),false],
+    [pair()+pair(true)+pair(),true],
+    [portfolio('').repeat(3),true],
+    [row+portfolio('')+row,false],
+    [row+portfolio('text-align:center;opacity:0')+row,false],
+    [row+portfolio('text-align:center;display:none')+row,false],
+    [row+row.replace('48px','78px')+row,false],
+    [row+portfolio('text-align:center;height:160vh')+row,false],
+    [row+'<footer>'+row+'</footer>'+row,false],
+    [portfolio('text-align:center;width:30vw').repeat(4),false],
+    ['<nav>'+row.repeat(3)+'</nav>',false],
+    [row+'<aside>'+row+'</aside>'+row,false],
+    [row+pair()+row,false]
+  ]){
+    await put(lead+sample+'</main>')
+    const result={width:1280,height:await evaluate(()=>innerHeight),counts:{},findings:[]}
+    await reviewer(evaluate,result)
+    const message=result.findings.find(f=>f.code==='section-repeat')
+    assert.equal(!!message,expected,JSON.stringify({result,sample}))
+    if(message)assert.equal(message.level,'review')
+    assert(!JSON.stringify(result).includes('unreleased'))
+  }
   await width(390)
   await put('<style>.wb-heading{inline-size:auto}</style>'+sample)
   assert.equal(await evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0)

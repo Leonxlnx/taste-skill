@@ -1,4 +1,5 @@
 import { labelScan } from './labels.mjs'
+import { chapterScan, chapterReview } from './chapters.mjs'
 import { frameScan } from './shape.mjs'
 
 // Supplemental review in look.mjs. Never capture words or element IDs.
@@ -14,6 +15,9 @@ export async function reviewer(run,view,previous,typesetOnly=false) {
   if(wide&&!typesetOnly){
     const first=await run(frameScan,{})
     view.opening=first
+    const repeat=await run(chapterScan,{})
+    const issue=chapterReview(repeat,view.height)
+    if(issue)mark('section-repeat',issue.where,issue.what)
     const old=previous?.views.find(v=>v?.width===view.width)?.opening
     const stacked=f=>['header-demo','demo-header'].includes(f?.family)&&f.confidence>=.7
     if(stacked(first)&&stacked(old))
