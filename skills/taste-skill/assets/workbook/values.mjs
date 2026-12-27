@@ -67,6 +67,8 @@ export async function renderStudy(frames){
 }
 
 export async function study(tab,frames,photos){
+  const first=entryFrames(frames)
+  if(first.length)photos.entry=Buffer.from(await tab.evaluate(renderEntry,first),'base64')
   const chosen=studyFrames(frames)
   if(chosen.length)photos.values=Buffer.from(await tab.evaluate(renderStudy,chosen),'base64')
   const inside=insideFrames(frames)
@@ -138,4 +140,50 @@ export async function renderInside(frames){
     }
   }
   return sheet.toDataURL('image/jpeg',.92).split(',')[1]
+}
+
+// A narrow layout can keep its proportions in a thumbnail while losing
+// the only words or pixels that make a product comparison intelligible.
+// Use each width's very first impression. Never substitute a later state.
+export function entryFrames(frames){
+  const first=new Map()
+  for(const f of frames){
+    const {width,height,y,data}=f
+    if(y!==0||f.step!=null||f.ms!=null||first.has(width)||!data||width<=0||height<=0)continue
+    first.set(width,{width,height,y,data})
+  }
+  const widths=[...first.keys()].sort((a,b)=>a-b)
+  const small=widths.filter(w=>w<600)
+  const wide=widths.filter(w=>w>=960).at(-1)
+  if(!small.length||(!wide&&small.length===1))return []
+  const keys=new Set([small[0],small.at(-1),wide])
+  return [...keys].filter(Boolean).map(w=>first.get(w))
+}
+
+export async function renderEntry(frames){
+  if(!frames.length)return null
+  const gap=12,head=36
+  const columns=frames.map(({width,height,data})=>{
+    const scale=Math.min(1,680/width,1080/height)
+    return {width,data,w:Math.round(width*scale),h:Math.round(height*scale)}
+  })
+  const sheet=document.createElement('canvas')
+  sheet.width=gap+columns.reduce((v,c)=>v+c.w+gap,0)
+  sheet.height=head+gap+Math.max(...columns.map(c=>c.h))
+  const ctx=sheet.getContext('2d')
+  ctx.fillStyle='#252525'
+  ctx.fillRect(0,0,sheet.width,sheet.height)
+  ctx.font='15px system-ui'
+  ctx.fillStyle='#fafafa'
+  ctx.imageSmoothingQuality='high'
+  let x=gap
+  for(const {width,data,w,h}of columns){
+    const image=new Image()
+    image.src='data:image/jpeg;base64,'+data
+    await image.decode()
+    ctx.fillText(width+'px'+(width===w?'':' scaled'),x,head-10)
+    ctx.drawImage(image,x,head,w,h)
+    x+=w+gap
+  }
+  return sheet.toDataURL('image/jpeg',.94).split(',')[1]
 }

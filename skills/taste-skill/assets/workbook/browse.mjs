@@ -260,6 +260,7 @@
     el('range').textContent=rows.length+' '+({layouts:'layouts',motion:'timelines',type:'specimens',live:'interactions'})[area]
     group.add(new Option('All groups',''))
     for(const name of new Set(rows.map(r=>r.category)))group.add(new Option(groupName(name),name))
+    if(target&&rows.some(r=>r.category!==target.category))group.value=target.category
     filter(target)
   }
   function leave(){

@@ -6,7 +6,7 @@ import {mkdtempSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
-import {studyFrames,renderStudy,insideFrames,renderInside} from '../skills/taste-skill/assets/workbook/values.mjs'
+import {studyFrames,renderStudy,insideFrames,renderInside,entryFrames,renderEntry} from '../skills/taste-skill/assets/workbook/values.mjs'
 import {travel} from '../skills/taste-skill/assets/workbook/travel.mjs'
 import {exerciseInk} from './workbook-backdrop.mjs'
 import {decodePng} from '../skills/taste-skill/scripts/lib/motion-stage.mjs'
@@ -147,6 +147,21 @@ try{
   },interior)
   assert.deepEqual(size,[1404,1239])
   assert.equal(await evaluate(renderInside,[]),null)
+  const narrow={...phones[0],width:320,height:720}
+  const entrances=entryFrames([{...narrow,step:0,data:'task'},...phones,...stops,
+    {...narrow,ms:0,data:'movie'},narrow,{...narrow,data:'later'}])
+  assert.deepEqual(entrances,[narrow,phones[0],stops[0]])
+  assert.deepEqual(entryFrames([phones[1],stops[0],{...phones[0],ms:0}]),[])
+  assert.deepEqual(entryFrames([narrow,narrow]),[])
+  assert.deepEqual(entryFrames([narrow,phones[0]]),[narrow,phones[0]])
+  assert.equal(await evaluate(renderEntry,[]),null)
+  const entry=await evaluate(renderEntry,entrances)
+  assert.deepEqual(await evaluate(async data=>{
+    const i=new Image()
+    i.src='data:image/jpeg;base64,'+data
+    await i.decode()
+    return [i.width,i.height]
+  },entry),[1438,892])
   // Inputs and heading stay in one task. The result remains in that
   // workspace through keyboard acceptance and reversal at both widths.
   for(const name of ['edit','nest']){

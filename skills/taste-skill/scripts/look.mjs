@@ -577,6 +577,7 @@ async function run(options) {
   const report = { format: 'taste-look/1', kind: options.kind, views, similarity, readyMs, sampledMs, elapsedMs: Date.now() - start };
   if (options.slow) report.slow = true;
   if (photos.values) report.values = 'values.jpg';
+  if (photos.entry) report.entry = 'entry.jpg';
   if (photos.inside) report.inside = 'inside.jpg';
   if (photos.page) report.page = 'page.jpg';
   if (options['deny-copy']) report.clipboard = 'simulated denial';

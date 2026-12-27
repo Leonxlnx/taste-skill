@@ -47,6 +47,8 @@ node "<skill>/scripts/workbook.mjs" <kind> brief.json
 
 Kinds `software product portfolio place site dashboard`. Media `ui data photo work film model type`. Count the available views that can prove the point, even when only one will lead. Zero for type. Run `node "<skill>/scripts/workbook.mjs" --roles` and name the job of each row. Reserve `feature` for one capability. Give comparisons, customer stories, demos, prices and contact their own roles. Use `faq` only on request. Motion `still calm normal showcase`. If the brand exists preserve it with `"brand":true`. Use `colors` with `paper ink accent` only for a supplied palette. For new work use `--image path/to/subject.webp` to sample the work offline. For a series, repeat `--image` with up to eight views. Keep isolated colors inside their pictures. Use a `swatch` (#RRGGBB) only from an asset you can point to. Never guess a signature color. With no color evidence use a neutral proof. Return to the same ground for decisions. Let the work itself take over the screen between them.
 
+Start at 390px. Picture a close alternative a visitor would decline. Which detail gives it away? Show that detail at reading size before any click. On a phone redraw the subject around it. A miniature desktop loses the point. Keep the useful difference visible when images overlap. For events put the actual date with the invitation. For paid places retain the fee and availability there when known.
+
 Fit the real work into `layout.html` and `page.css`. Keep `OFL.txt`. A letter is one group. If present, test `other-cover.html` in place of `wb-cover` with the same title, action and material. Keep one. Check spacing against the actual face at both widths. Scope art styles to the artwork so icons in nested controls stay their own size.
 
 For a major React interaction try `--scenes --find "visitor action"`. Inspect the required inputs. Use `--scene <name>` only if the task and material match. Replace the sample content and styling. For existing material try `--transitions`. Use `--components` or `--find "action"` for small changes. Build a custom interaction if needed. [Workbook](assets/workbook/README.md) covers bindings, replay and the offline library. Keep the plan private.
@@ -72,6 +74,8 @@ See `--help` in `scripts/`. Use `glyph.mjs` with its notice, `bento.mjs` for rel
 
 <!-- full -->
 **Make a second pass on new public pages.** Run the full check below with `--name draft`. If another agent runs the browser, get the images back. Inspect `inside.jpg` first when available. With the opening and close hidden, identify the weakest stretch. What does the reader learn by using it? Rebuild it around that answer. Give the consequence enough space to see without reading a caption. Cut any section this replaces.
+
+Open `entry.jpg` at actual size. Without scrolling, compare what someone can decide at each width. Check which action draws the eye. If an action presupposes a choice, put the choice first. Cut secondary controls before shrinking the subject or the text.
 
 Read `values.jpg` at thumbnail size. Find the main shape at the start, middle and end. If they repeat, change the scale or point of view. If the last screen could close another site, bring back the work or the visitor’s result. Repeat with `--name revised`. Compare both sizes against the draft. Check the real interaction halfway and again after a second choice. Restore a saved decision before editing it. Undo should leave unrelated work alone.
 

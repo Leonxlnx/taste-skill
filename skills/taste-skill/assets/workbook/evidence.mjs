@@ -2,7 +2,7 @@
 // These short substitutions only affect the private plan. No client strings
 // are returned and no user content becomes part of a pattern or file path.
 // First check both the offer and the work that can actually be shown.
-const teaching=/(?<![\p{L}\p{N}])(?:teach(?:es|ing)?|lesson|tutorial|masterclass|field school|(?:short |training |online |photography |design |evening |language |writing |beginner |drawing |painting |art |day )course|course (?:for|in|teaching|on)|hands[ -]on class|lernen|unterricht|lehrgang|kurs|lehrt|lehren)(?![\p{L}\p{N}])/iu
+const teaching=/(?<![\p{L}\p{N}])(?:teach(?:es|ing)?|lesson|tutorial|masterclass|field school|(?:photography|drawing|ceramics|painting|bookbinding|printmaking|filmmaking|typography|writing|sculpture) workshops?|(?:foto(?:grafie)?|mal|druck|keramik|schreib|zeichen)[ -]?workshops?|(?:short |training |online |photography |design |evening |language |writing |beginner |drawing |painting |art |day )course|course (?:for|in|teaching|on)|hands[ -]on class|lernen|unterricht|lehrgang|kurs|lehrt|lehren)(?![\p{L}\p{N}])/iu
 const show=/(?<![\p{L}\p{N}])(?:exhibi(?:t|tion|ting)|retrospective|film screening|art show|shows? (?:[a-z]+ ){0,3}(?:photographs|prints|artworks|posters|paintings|drawings)\b|ausstellung|werkauswahl|retrospektive)(?![\p{L}\p{N}])/iu
 const inspect=/(?<![\p{L}\p{N}])(?:zoom|inspect|closely|enlarge|lettering|texture|markings?|vergr(?:öß|oess)ern|details?|erkenn\w*|genauer|struktur)(?![\p{L}\p{N}])/iu
 const preserve=/(?<![\p{L}\p{N}])(?:without|once|twice|same|keep|retain|unchanged|leave|still|unaffected|stays?|except|ohne|einmal|zweimal|gleich\w*|dieselb\w*|dasselb\w*|beibehalten|bleib\w*|unverändert|erhalten)(?![\p{L}\p{N}])/iu
@@ -17,19 +17,19 @@ const rules={
     'Let them try the decision on new material. Show the consequence next to the exact part they changed.'
   ],
   exhibition:[
-    'Let the page behave like one of the works on display. Borrow a real proportion or printing decision. Keep one complete work recognizable. Make the event easy to identify.',
+    'Let the page behave like one of the works on display. Borrow a real proportion or printing decision. Keep one complete work recognizable. Put the actual event date by the name. Keep the dates printed in the work secondary.',
     'Go from a complete work to the exact mark being discussed. Use a second work to show where the same explanation stops being true.'
   ],
   claim:[
-    'Keep the claim and the smallest piece of evidence that could overturn it readable together. Do not cover the critical words with another document.',
+    'Keep the claim and the smallest piece of evidence that could overturn it readable together. Keep both decisive passages in the same phone view. Crop empty margins or align excerpts before shrinking the words.',
     'Change one source. Show which part of the answer changes. Keep the unaffected evidence visible.'
   ],
   protect:[
-    'Design for the risky case first. Make the change and what must stay intact legible at once. Give the consequence more space than the controls.',
+    'Design for the risky case first. Make the change and what must stay intact legible at once. Show the two actual outcomes at reading size, even on a phone. Keep the first action ahead of any recovery controls.',
     'Make one consequence visible in the thing a person ultimately uses. Test the counterexample there too. Skip a second panel reporting the same state.'
   ],
   commission:[
-    'Show why someone would hire this person. Contrast the scale or viewpoint of related pieces. Protect the detail that makes the work distinctive on a phone.',
+    'Show why someone would hire this person. Contrast the scale or viewpoint of related pieces. On phones show the difference in the work at full size. Keep bylines with the work and essential fields ahead of optional references.',
     'Let a client point to a particular work. Where it matters later, bring the image itself back beside the decision.'
   ]
 }

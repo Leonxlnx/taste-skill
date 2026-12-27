@@ -218,6 +218,8 @@ An `image-ink` note identifies a place to inspect. Try a different crop, move th
 
 ## Review the middle
 
+The full check also saves `entry.jpg` when a phone view and another width are available. Look at the first two narrow views at actual size. Desktop is reduced for context. Compare the same decision at each width with the headline covered. Keep the deciding detail legible without waiting for motion. If you see a generic panel, recompose that view around the detail before adding explanatory text.
+
 On long public pages the full browser check saves `inside.jpg` beside `values.jpg`. It reuses up to four real views per width, excluding any that overlap the first or last viewport. Short pages may have no such frame. No new browser capture or upload is involved.
 
 Before adjusting type or color, try to name what someone could learn or choose just from this sheet. For a difficult decision, show two plausible outcomes on the same material at the same scale. Keep a familiar point still while the reader changes what matters. Look for an honest case where the answer changes. Preserve any chosen result in the next step. Skip this comparison if there is no competing interpretation or choice.
