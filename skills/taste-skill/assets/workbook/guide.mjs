@@ -73,7 +73,7 @@ export function blueprint(brief,selection) {
     '',
     material[head.source],stageNote(head)??picture[head.form],
     'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
-    ...(!app?['Cover the opening. Let a middle scene show the hardest part in close detail. If the brand disappears, change the view of the work. Compare both renders on desktop and phone.']:[]),
+    ...(!app?['Cover the opening. Can you tell whose page this is from a middle view alone? Show a detail or consequence that the first view could not reveal.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
@@ -99,7 +99,8 @@ export function blueprint(brief,selection) {
     ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
-    ...(['normal','showcase'].includes(brief.motion)&&!app?['Show a real change in the first interactive view. Keep the affected object in sight from input to result. Allow immediate takeover, reversal and reduced motion.']:[]),
+    ...(['normal','showcase'].includes(brief.motion)&&!app?['Pick the claim a reader would want to test. Show two outcomes from the same starting point. Keep a reference still. Let the reader change what explains the difference. Build this even without a library match.']:[]),
+    ...(['normal','showcase'].includes(brief.motion)&&!app?['Pause halfway. Reverse before it settles. Check the changing detail, focus and contrast at both widths. Keep the same result with reduced motion.']:[]),
     ...(brief.motion==='showcase'&&!app?['Carry one subject through related turns. Sketch the midpoint and result of each. Use the actual work for bespoke transitions.']:[]),
     ...(brief.motion==='still'?['Use immediate feedback without movement.']:[]),
     ...(app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:

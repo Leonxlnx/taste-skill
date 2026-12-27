@@ -52,7 +52,7 @@ Design the opening, hardest demonstration and last action together. For a changi
 Use `layout.html`, `page.css` and `OFL.txt`. A letter is one group. Before changing the measured spacing compare the actual line at the face’s default on desktop and phone. Avoid a site-wide size formula. Wire each relevant suggested behavior to real data in your styles. For a substantial React interaction match the task and material in `--scenes`, then use `--scene <name>`. Replace the example subject and styling. For small actions use `--components` or `--find "action"`. See [Workbook](assets/workbook/README.md) for bindings, replay and the offline library. Keep the plan private.
 <!-- /full -->
 
-For small edits preserve surrounding decisions. Without tools sketch the same brief privately. Try two structures that change what fills the frame and where the action happens. Use the stronger one on both desktop and phone. Swapping the two sides of a split repeats it.
+For small edits preserve surrounding decisions. For new work compare two structures privately, with or without tools. Change what fills the frame and where the action happens. Use the stronger one on desktop and phone. Mirroring a split repeats it.
 
 **Opening.** Hide the logo. Make the offer and next step clear in one glance. Give unfamiliar names a plain description. One short heading and at most one supporting thought. Skip paired fragments and comma slogans. Let the browser wrap. Give header and hero a shared first view (`min-height:100svh`, `auto 1fr`). Let text grow.
 
@@ -62,7 +62,7 @@ For small edits preserve surrounding decisions. Without tools sketch the same br
 
 **Detail.** Test real names and values at their longest. Keep menus near 16px. Skip novelty serif accents and automatic color on a final word. Keep measured spacing. Check the actual title again after any edit. Use a consistent icon family and official marks only for genuine relationships. Keep any choice through the last action. Give the footer room, useful routes and a recognizable detail from this project.
 
-**Motion.** Keep the changed part in sight. Animate it from input to outcome. Show how to start, let input take over and make reversal legible. Match focus and hover. Make each control visibly change the thing it controls. For immersive briefs build 10–15 meaningful changes across the story. Design the midpoint and consequence of each. A reveal alone adds no outcome. Keep quiet tasks quiet. Retain the result with reduced motion.
+**Motion.** Show how to start. Let the reader change a real input and watch the result in place. Match focus and hover. Where that choice matters again, show a consequence the first view could not reveal. For immersive briefs aim for 10–15 distinct changes. Cut repeated reveals. Leave reading stretches still. Interrupt and reverse halfway. Retain the result with reduced motion.
 
 ## Build and verify
 

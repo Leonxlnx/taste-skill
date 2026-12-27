@@ -60,6 +60,36 @@ for(const [id,groups]of Object.entries(rules)){
 assert(intent(input({proof:'Das Zeichen mit dem Fuchs im Logo'}),0)('mark-fox-listens'))
 assert(!intent(input({proof:'Install Firefox. Replace the logo.'}),0)('mark-fox-listens'))
 assert(intent(input({proof:'Accept changes with tracked changes.'}),0)('pass-revision-spine'))
+// Demonstrations belong to the action that needs them, including
+// ordinary briefs with a scrub gesture or an even-numbered section.
+{
+  const situations=[
+    ['pass-revision-spine','Accept changes with tracked changes','ui'],
+    ['pass-aisle-stub','Move a seat from the seat map onto the ticket stub','ui'],
+    ['pass-loom-repeat','Inspect the weave repeat at production width','work'],
+    ['pass-lens-field','Check a photo crop in the print preview','photo'],
+    ['pass-loom-repeat','Das Webmuster auf der Stoffbreite ansehen','work']
+  ]
+  const scenes=pick=>pick.entries.flatMap((e,i)=>e.effects.filter(x=>x.id.startsWith('pass-')).map(x=>[i,x.id]))
+  for(const [id,goal,source] of situations) {
+    for(const motion of ['normal','showcase','calm','still'])for(const lead of [[],[['proof','Read the terms','type']]]) {
+      const brief=input({motion,sections:[...lead,['feature',goal,source,1],['action','Get a quote']]})
+      const pick=plan(brief,{seed:421})
+      assert.deepEqual(scenes(pick),['calm','still'].includes(motion)?[]:[[lead.length+1,id]],goal)
+      assert.deepEqual(scenes(plan(brief,{replay:pick.ticket})),scenes(pick))
+    }
+    const prohibited=input({motion:'showcase',sections:[['feature','Avoid '+goal],['feature',goal,'type'],
+      ['help',goal,source],['pricing',goal,source],['action',goal,source],['end',goal,source]]})
+    assert.deepEqual(scenes(plan(prohibited,{seed:916})),[])
+    assert(!intent(readBrief('dashboard',{...task,motion:'showcase',proof:goal}),0)(id))
+  }
+  const action='Print the ticket stub',proof='Show the seat map'
+  assert(!intent(input({proof,action}),0)('pass-aisle-stub'))
+  assert(!intent(input({proof:proof+'. '+action}),0)('pass-aisle-stub'))
+  const ticket=plan(input({proof:proof+' beside the ticket stub'}),{seed:55}).ticket
+  assert(ticket.rows[0].effects.includes('pass-aisle-stub'))
+  assert.throws(()=>plan(input({proof,action}),{replay:ticket}),/motion/)
+}
 // A form in the empty half of a hero is still a split. Flanking
 // work and a full-width header above a real tool read differently.
 for (const wide of ['hhhhcccc/ddddcccc','hhhhfff/ttttfff','iiilll/mmnlll','tthh','hhhhpppp'])

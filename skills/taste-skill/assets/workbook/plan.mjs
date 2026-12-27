@@ -171,7 +171,7 @@ function effectRequest(brief,spec,slot,index,used) {
   if(has('l')&&!has('d'))return ['group']
   if(source==='data')return ['data','state']
   if(source==='ui')return ['state','compare']
-  if(field&&layers)return ['scene','gallery']
+  if(field&&layers)return ['gallery']
   if(!index&&!used.has('marks'))return ['marks']
   return ['type']
 }
@@ -201,7 +201,7 @@ function choreography(brief,entries,recent,seed,record){
     if(used.size>=limit||entries[i].effects.length>=2)return
     let ask=question(brief.parts[i].goal+' '+(i===0?brief.offer:''))
     let bag=groups.flatMap(g=>motion[g].map(e=>({group:g,e}))).filter(x=>!used.has(x.e.id)&&allowed[i](x.e.id))
-    if(!rich)bag=bag.filter(x=>['toggle','act','hover','swap'].includes(x.e.event))
+    if(!rich)bag=bag.filter(x=>x.group==='scene'||['toggle','act','hover','swap'].includes(x.e.event))
     if(brief.motion==='calm')bag=bag.filter(x=>['toggle','act'].includes(x.e.event))
     if(groups.includes('marks'))bag=bag.filter(x=>x.e.event==='hover')
     if(groups.includes('disclose'))bag=bag.filter(x=>x.e.event==='toggle')
@@ -227,14 +227,18 @@ function choreography(brief,entries,recent,seed,record){
   }
   const order=entries.map((_,i)=>i)
   const priority=['help','action','workspace']
-  // First reserve input and state feedback. A campaign may then extend
-  // the same subject across whole scenes, with one quiet reading interval.
-  if(brief.motion!=='calm'&&brief.kind!=='dashboard')add(0,['marks'])
-  for(const i of order.filter(i=>priority.includes(entries[i].role)))add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets),true)
-  for(const i of order.filter(i=>!priority.includes(entries[i].role)))add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets))
-  if(rich&&brief.kind!=='dashboard') {
-    for(const i of order.slice(1))if(i%2&&entries[i].role!=='help'&&entries[i].role!=='action')add(i,['scene'])
+  const actions=order.filter(i=>priority.includes(entries[i].role))
+  const content=order.filter(i=>!priority.includes(entries[i].role))
+  // Keep the response to a direct operation. An evidenced transition
+  // gets the next slot wherever its subject occurs. A reading paragraph
+  // before that subject must not make its interaction disappear.
+  for(const i of actions)add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets),true)
+  if(brief.motion!=='calm'&&brief.kind!=='dashboard') {
+    for(const i of order)add(i,['scene'],true)
+    add(0,['marks'])
   }
+  for(const i of content)if(!entries[i].effects.some(e=>e.id.startsWith('pass-')))
+    add(i,effectRequest(brief,brief.parts[i],entries[i],i,packets))
 }
 
 // A replay ticket contains only catalog IDs and the draw seed. No client

@@ -13,13 +13,18 @@ export function intent(brief,index) {
   // Never score mention of a subject in the reader, title or category.
   const text=clear(part.goal+(index===0?' '+brief.action:'')+(faq?' FAQ':''))
   const rules=needs()
-  // Responses animate a specific operation. A separate call to action, a
-  // negative instruction or an unrelated sentence cannot supply half of it.
-  const scope=part.role==='workspace'&&['ui','data'].includes(part.source)
-    ?part.goal.split(/[.!?;\n]+/).map(clear).filter(s=>
-      !/ (?:no|not|never|avoid|skip|omit|without|don t|doesn t|can t|cannot|mustn t|shouldn t|nicht|nie|kein[enmrs]*|ohne|vermeid\w*) /.test(s))
-    :null
+  // Bind an operation to one affirmative statement about this view. A
+  // separate call to action cannot supply the other half of a scene.
+  const scopes=part.goal.split(/[.!?;\n]+/).map(clear).filter(s=>
+    !/ (?:no|not|never|avoid|skip|omit|without|don t|doesn t|can t|cannot|mustn t|shouldn t|nicht|nie|kein[enmrs]*|ohne|vermeid\w*) /.test(s))
+  const workspace=part.role==='workspace'&&['ui','data'].includes(part.source)
+  const scene=brief.kind!=='dashboard'&&['normal','showcase'].includes(brief.motion)&&
+    part.views>0&&!['help','action','end','pricing'].includes(part.role)
   const fits=(id,line)=>rules[id].every(group=>group.some(phrase=>line.includes(' '+phrase+' ')))
-  return id=>(id!=='show-faq-minus'||faq)&&Object.hasOwn(rules,id)&&(
-    scope&&id.startsWith('respond-')?scope.some(line=>fits(id,line)):fits(id,text))
+  return id=>{
+    if(!Object.hasOwn(rules,id)||(id==='show-faq-minus'&&!faq))return false
+    if(id.startsWith('pass-'))return scene&&scopes.some(line=>fits(id,line))
+    if(workspace&&id.startsWith('respond-'))return scopes.some(line=>fits(id,line))
+    return fits(id,text)
+  }
 }
