@@ -46,10 +46,11 @@ code{font-size:.92em;white-space:pre-wrap;overflow-wrap:anywhere}
 .board{border-radius:12px;min-height:255px;height:clamp(270px,40vh,495px);display:grid;place-items:center;background:var(--field);overflow:clip;container-type:inline-size}
 .board:has(.mobile){height:clamp(320px,47vh,560px)}
 .scheme{display:grid;position:relative;isolation:isolate;width:100%;height:100%;gap:clamp(5px,1cqi,14px);border-radius:12px;padding:clamp(8px,2.5cqi,28px);background:#eceef1}
-.board .scheme{grid-auto-rows:minmax(0,1fr)}
+.board:has(.scheme){grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.board .scheme{min-width:0;min-height:0;grid-auto-rows:minmax(0,1fr)}
 .scheme.mobile{max-width:245px;background:#dfe3e9}
 .scheme.cover{background:#18359b;padding:clamp(10px,4.6cqi,72px);align-content:end}
-.scheme.cover:not(.mobile){grid-auto-rows:minmax(68px,10cqi)}
+.scheme.cover:not(.mobile){grid-auto-rows:minmax(0,max(68px,10cqi))}
 .scheme.cover.tiny{grid-auto-rows:13px;padding:4px}
 .scheme.cover.anchor-center{align-content:center}.scheme.cover.anchor-start{align-content:start}
 .tile{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;padding:0 3px;border-radius:5px;background:white;font-size:clamp(12px,2.05cqi,18px);font-weight:600;line-height:1.15;text-align:center;overflow-wrap:anywhere}
@@ -83,3 +84,19 @@ code{font-size:.92em;white-space:pre-wrap;overflow-wrap:anywhere}
 #detail:has(.example) #notes{display:none}
 @media(min-width:851px) and (max-width:1180px){nav button{padding-inline:1.55vw}}
 @media(max-width:480px){nav button{font-size:.875rem;padding-inline:.15rem}#detail:has(.example){--pad:12px;padding-inline:var(--pad)}#detail:has(.example) #view{margin-inline:calc(-1 * var(--pad))}#view .example{border-radius:0;height:72svh}#view .example+.strip{padding-inline:var(--pad)}}
+
+/* Try a real crop before exporting a neutral layout. */
+.board .tile.sample-photo{padding:0;position:relative;display:block}
+.board .cover .tile.sample-photo{position:absolute;inset:0}
+.board .sample-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board .sample-title{container-type:size;padding-inline:0;color:var(--ink);place-items:safe center}
+.board .sample-title span{display:block;width:92%;min-width:0;font-size:clamp(12px,min(11cqi,37cqb),74px);font-weight:620;letter-spacing:-.034em;line-height:1.04;text-wrap:balance}
+.material{margin-top:0}
+.crop{display:flex;align-items:center;gap:6px;max-width:100%;margin-inline-start:auto;justify-content:end;flex:0 0 100%}
+.strip .crop input{margin:0;flex:0 1 124px;width:124px;min-width:76px}
+.fit{display:block;margin-block:-4px 12px}.fit:empty{margin:0}
+@media(max-width:600px){
+  .material input[type=text]{flex-basis:100%}
+  .material button:not(#test-clear){flex:1}
+  .crop{flex:1 0 100%;justify-content:space-between}
+}

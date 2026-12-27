@@ -210,6 +210,10 @@ node "<skill>/scripts/workbook.mjs" --inspect show-faq-minus
 
 The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. Try complete interactions under **Try it**, view desktop and phone layouts, scrub individual motion tracks or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.
 
+To compare layouts, enter a title and select a local image under **Layouts**. Switch between **Wide** and **Phone**. The preview keeps the same material as you move to another layout. Drag the position slider to keep the subject in view. The percentage measures the area of the source image inside its frame before any text covers it. It cannot tell whether the important detail is visible.
+
+Your material stays in this tab. **Clear** removes it. Saved layouts contain the original scaffold. Check the actual type and crop again on your page.
+
 ## Check type over a photograph
 
 Run `look.mjs` with `--full` on a disposable, trusted local preview. The opening at each strip width can include one extra check of text painted over an image, gradient or canvas. The browser saves the ordinary frame first. A temporary CSS highlight samples the same text against its backdrop in four small in-memory captures. Page scripts can observe the highlight. Task and motion runs skip it.

@@ -82,17 +82,165 @@
     link.remove()
     setTimeout(()=>URL.revokeObjectURL(ref),2000)
   }
+  // A local comparison keeps the visitor's material fixed as they change
+  // layouts. Nothing enters a record, a URL fragment or an exported file.
+  const trial={title:'',photo:'',pending:0,horizontal:50,vertical:50,loading:false,error:'',redraw:null}
   function showLayout(r){
     const board=text('div',view,null,'board'),strip=text('div',view,null,'strip')
-    const draw=()=>{
+    const edits=text('div',view,null,'strip material')
+    const status=text('small',view,null,'fit')
+    status.setAttribute('role','status')
+    let ink,picture,mount,axis='horizontal'
+    // Use the responsive title size as the target, then shrink only when
+    // the actual words need it. Never call a crop a successful type fit.
+    function titleFit(){
+      const label=ink.firstElementChild
+      if(!label||!ink.clientWidth||!ink.clientHeight)return ''
+      label.style.fontSize=''
+      const fits=()=>label.offsetHeight<=ink.clientHeight&&label.scrollWidth<=ink.clientWidth
+      if(fits())return ''
+      let min=11,max=Math.floor(parseFloat(getComputedStyle(label).fontSize))
+      while(max>min+1){
+        const px=Math.floor((min+max)/2)
+        label.style.fontSize=px+'px'
+        if(fits())min=px
+        else max=px
+      }
+      label.style.fontSize=Math.max(min,12)+'px'
+      return fits()?'The preview reduced the title to fit.':'The title needs more room here.'
+    }
+    let fit=''
+    function measure(layout=true){
+      if(!board.isConnected || !board.clientWidth)return
+      const info=[]
+      if(trial.error)info.push(trial.error)
+      if(trial.loading)info.push("Loading image…")
+      if(trial.title){
+        if(!ink)info.push('This layout has no title slot.')
+        else {
+          if(layout)fit=titleFit()
+          if(fit)info.push(fit)
+        }
+      }
+      if(trial.photo){
+        if(!picture)info.push('This layout has no main image slot.')
+        else if(picture.naturalWidth && mount.clientHeight && mount.clientWidth){
+          const ratio=picture.naturalWidth/picture.naturalHeight
+          const box=mount.clientWidth/mount.clientHeight
+          const horizontal=ratio>box
+          const percent=Math.max(1,Math.round(100*Math.min(box/ratio,ratio/box)))
+          axis=horizontal?'horizontal':'vertical'
+          crop.hidden=percent===100
+          shift.value=trial[axis]
+          const direction=horizontal?'Left to right':'Top to bottom'
+          position.textContent=direction
+          shift.setAttribute('aria-label','Image position, '+direction.toLowerCase())
+          shift.setAttribute('aria-valuetext',shift.value+'% from the '+(horizontal?'left':'top'))
+          picture.style.objectPosition=horizontal?trial.horizontal+'% 50%':'50% '+trial.vertical+'%'
+          info.push(percent+'% of the image fits before overlays.')
+        }
+      }
+      const note=info.join(' ')
+      if(status.textContent!==note)status.textContent=note
+    }
+    function writeTitle(){
+      if(ink){
+        if(trial.title){
+          ink.classList.add('sample-title')
+          const line=ink.firstElementChild || document.createElement('span')
+          line.textContent=trial.title
+          if(!line.parentNode)ink.replaceChildren(line)
+        }else{
+          ink.classList.remove('sample-title')
+          ink.textContent=slots[ink.classList.contains('slot-i')?'i':'h']
+        }
+      }
+      clear.disabled=!trial.title&&!trial.photo&&!trial.loading&&!trial.error
+      measure()
+    }
+    function draw(){
+      load.textContent=trial.photo?'Replace image':'Try an image'
       board.replaceChildren()
-      scheme(board,r,false,narrow)
+      const cells=scheme(board,r,false,narrow)
+      ink=cells.querySelector('.slot-i,.slot-h')
+      mount=cells.querySelector('.slot-m')||cells.querySelector('.slot-d')
+      picture=null
+      crop.hidden=true
+      if(mount && trial.photo){
+        mount.replaceChildren()
+        mount.classList.add('sample-photo')
+        picture=text('img',mount)
+        picture.alt='Selected image, cropped to this layout'
+        picture.onload=measure
+        picture.src=trial.photo
+      }
       desk.setAttribute('aria-pressed',String(!narrow))
       mobile.setAttribute('aria-pressed',String(narrow))
+      writeTitle()
     }
     const desk=action(strip,'Wide',()=>{narrow=false;draw()})
     const mobile=action(strip,'Phone',()=>{narrow=true;draw()})
     text('span',strip,r.media.join(' / '))
+    const title=input(edits,'Try your title','text',trial.title,value=>{trial.title=value;writeTitle()})
+    title.id='test-title'
+    title.placeholder='Try your title'
+    title.maxLength=200
+    title.autocomplete='off'
+    const file=text('input',edits)
+    file.id='test-photo'
+    file.type='file'
+    file.accept='image/jpeg,image/png,image/webp'
+    file.hidden=true
+    const load=action(edits,trial.photo?'Replace image':'Try an image',()=>file.click())
+    const clear=action(edits,'Clear',()=>{
+      trial.pending++
+      trial.loading=false
+      trial.error=''
+      title.value=trial.title=file.value=''
+      if(trial.photo)URL.revokeObjectURL(trial.photo)
+      trial.photo=''
+      trial.horizontal=trial.vertical=50
+      draw()
+      title.focus()
+    })
+    clear.id='test-clear'
+    const crop=text('label',edits,null,'crop')
+    const position=text('span',crop,'Position')
+    const shift=input(crop,'Image position','range',trial.horizontal,v=>{trial[axis]=Number(v);measure(false)})
+    shift.min='0'
+    shift.max='100'
+    const observer=new ResizeObserver(measure)
+    observer.observe(board)
+    trial.redraw=draw
+    document.fonts.ready.then(()=>{if(board.isConnected)measure()})
+    cleanup=()=>{observer.disconnect();trial.redraw=null}
+    file.onchange=async()=>{
+      const f=file.files[0]
+      if(!f)return
+      const ticket=++trial.pending
+      file.value=''
+      trial.error=''
+      const error=()=>{
+        if(ticket!==trial.pending)return
+        trial.loading=false
+        trial.error='Choose a readable PNG, JPEG or WebP up to 20 MB.'
+        trial.redraw?.()
+      }
+      if(!file.accept.split(',').includes(f.type)||f.size>20_000_000||!f.size)return error()
+      trial.loading=true
+      clear.disabled=false
+      measure(false)
+      const url=URL.createObjectURL(f)
+      const img=new Image()
+      img.src=url
+      try{await img.decode()}catch{URL.revokeObjectURL(url);return error()}
+      if(ticket!==trial.pending){URL.revokeObjectURL(url);return}
+      if(trial.photo)URL.revokeObjectURL(trial.photo)
+      trial.loading=false
+      trial.photo=url
+      trial.horizontal=trial.vertical=50
+      trial.redraw?.()
+    }
     draw()
     action(el('export'),'Save HTML',()=>download(r.id+'.html',template(r)))
     action(el('export'),'Save CSS',()=>download(r.id+'.css',layoutCSS([r])))
