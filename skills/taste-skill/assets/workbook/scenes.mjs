@@ -1,6 +1,10 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ['adapt','Edit one title and watch the artwork recompose for different formats.','An editable headline, a motif and connected print or screen sizes. Supply your lettering and art.'],
+  ['pivot','Move a jointed task light and check the clearance under a shelf.','A lamp with known arm lengths and a height limit to test.'],
+  ['routing','Move a tab and find out which browser profile opens the next link.','Two profiles, links with distinct destinations and a rule for choosing between them.'],
+  ['polyrhythm','Play three beats against four and change where the notes meet.','Two rhythm parts with independent accents and a shared tempo. Replace the sample instruments as a pair.'],
   ['patch','Test a proposed change and keep only the parts that work.','An editable preview and independent changes with observable consequences. Replace the sample artwork.'],
   ['replay','Retry the same request with two key policies and check for duplicate work.','A lost reply, a stored result and a stable key. Show the real object your service creates.'],
   ['encore','Move through a shoot and arrange a short selection for a client.','A sequence of local photographs with focal points and individual credits.'],
@@ -50,6 +54,21 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  adapt:['work ui',1,
+    /\b(title\w*|headline\w*|wordmark|type|lettering|text|copy|design|artwork|campaign|titel\w*|uberschrift\w*|schriftzug|motiv\w*|kampagne\w*)\b/,
+    /\b(adapt\w*|change\w*|update\w*|edit\w*|rewrite|resize\w*|reflow\w*|recompos\w*|apply|replace\w*|type|bearbeit\w*|andern|andere|anpass\w*|uberschreib\w*|eingeben|schreib\w*|wechs\w*|ubertrag\w*)\b/,
+    /\b(formats|aspect ratios|sizes|variants|billboard\w*|stories|social posts|formate\w*|seitenverhaltnisse\w*|grossen|varianten|plakatwand\w*)\b/],
+  pivot:['work ui',1,
+    /\b((?:task |desk |table )?(?:lamp\w*|light fixture\w*)|(?:schreibtisch|tisch|lese|arbeits)?(?:lampe\w*|leuchte\w*))\b/,
+    /\b(clearance|reach|shel(?:f|ves)|joints?|fold\w*|fit\w*|height|adjustable arm|regal\w*|abstand\w*|gelenk\w*|klapp\w*|passt|hohe\w*|reichweite)\b/,
+    /\b(adjust\w*|fit\w*|fold\w*|swing|move\w*|drag\w*|raise|lower|check\w*|test\w*|bend|passt|klapp\w*|zieh\w*|pruf\w*|schwenk\w*|verstell\w*|beweg\w*)\b/],
+  routing:['ui',1,
+    /\b(browser\w*|profiles?|accounts?|profil\w*|konten|konto\w*)\b/,
+    /\b(tabs?|links?|urls?|hostnames?|domains?|registerkarte\w*|verweise?|webseite\w*|adressen?)\b/,
+    /\b(route\w*|routing|redirect\w*|move\w*|transfer\w*|switch\w*|send\w*|drag\w*|assign\w*|always open|open\w* .* (?:profile|account)|verschieb\w*|beweg\w*|zuordn\w*|zuweis\w*|weiterleit\w*|wechsel\w*|zieh\w*|offn\w*)\b/],
+  polyrhythm:['ui work data',1,
+    /\b(polyrhythm\w*|cross rhythms?|(?:3|three|drei) (?:on|vs|against|over|gegen|zu|auf) (?:4|four|vier)|(?:two|both|zwei|beide) (?:percussion |drum )?(?:rhythms?|beats?|patterns?|rhythmen|takte\w*)|gegentakt)\b/,
+    /\b(play\w*|layer\w*|listen\w*|hear\w*|shift\w*|sync\w*|tap\w*|offset\w*|accents?|tempo|drum\w*|spiel\w*|hor\w*|tipp\w*|verschieb\w*|akzent\w*|trommel\w*)\b/],
   patch:['ui work',1,
     /\b(changes?|edits?|files?|diffs?|patch(?:es)?|fix(?:es)?|revisions?|proposals?|suggestions?|entwurfe?|entwurf|anderung\w*|datei\w*|vorschlag\w*|korrektur\w*)\b/,
     /\b(keep|accept\w*|apply\w*|take|bring back|merge|pick|cherry pick|approve\w*|behalt\w*|ubernimm\w*|ubern[ae]hm\w*|annehm\w*|akzeptier\w*|einspiel\w*)\b/,
@@ -163,6 +182,10 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  adapt:/\b(file formats?|file sizes?|export formats?|font sizes?|data formats?|date formats?|data sizes?|dateiformat\w*|dateigross\w*|schriftgross\w*|datumsformat\w*)\b/,
+  pivot:/\b(lamp stack|bulbs?|wiring|leuchtmittel|gluhbirne\w*)\b/,
+  routing:/\b(email forwarding|router|password\w*|redirect urls?|login page|edit profile|profil bearbeit\w*|passwort\w*)\b/,
+  polyrhythm:/\b(teams?|players?|scores?|tickets?|concert dates?|seats?|spieler\w*|mannschaft\w*|platz\w*|platze\w*)\b/,
   patch:/\b(bus|rail|trains?|timetables?|stops?|itinerar\w*|fahrplan\w*|haltestell\w*|privacy|terms|service agreement|file formats?|price changes?|training changes?|schedule changes?|permissions?|cookies?|agb|preisander\w*|datenschutz\w*|nutzungsbedingungen)\b/,
   replay:/\b(video|recordings?|passwords?|ssh|reset links?|passwor\w*|film\w*)\b/,
   encore:/\b(attend\w*|tickets?|equipment|gear|train\w*|headshots?|product photos?|stock photos?|file formats?|eintritt\w*|fahrkart\w*|produktfoto\w*)\b/,
