@@ -6,6 +6,7 @@ import {section as purpose} from './sections.mjs'
 // names, motives and copy from other domains stay in the optional library.
 import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
+import { coverInk } from './cover-ink.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
 import { recommend } from './components.mjs'
 import { sceneFor, sceneResult } from './scenes.mjs'
@@ -61,6 +62,8 @@ export function blueprint(brief,selection) {
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??neutralProof(brief)):null
   const palette=colors?.base
+  const frames=other?[...entries,other]:entries
+  const overlay=coverInk(frames,palette)
   const basis=selection.paint?.basis??brief.basis
   const source=brief.swatch||Object.keys(brief.colors).some(k=>k!=='dark')
   const face=proof&&!proof.fit.fallback
@@ -102,6 +105,7 @@ export function blueprint(brief,selection) {
     ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Recheck the final wording at 320px. Fit a shorter title or free up space before squeezing letters.']:[]),
     'Tracks show wide → phone. Repeated letters are one region.',
     'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
+    ...(overlay?['Check the subject and type together on the real crop. Adjust --wb-focus-point. On .wb-frame try data-wb-reverse for bright ground or data-wb-lift to separate a busy picture.']:[]),
     ...(other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',
       'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
@@ -122,7 +126,7 @@ export function blueprint(brief,selection) {
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''
   ].join('\n')
-  const css=[proof?.fonts,proof?.css,colors?.css,face&&actionCSS(type,brief.motion,app),layoutCSS(other?[...entries,other]:entries),stageCSS(head),other&&stageCSS(other),path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
+  const css=[proof?.fonts,proof?.css,colors?.css,face&&actionCSS(type,brief.motion,app),layoutCSS(frames),stageCSS(head),other&&stageCSS(other),overlay,path.some(t=>t?.joined)&&linkCSS].filter(Boolean).join('\n')
   // Give short conditions to a surrounding decision. Never fill an
   // entire chapter with a single arrival time or minimum stay.
   const extras=entries.map(()=>[])

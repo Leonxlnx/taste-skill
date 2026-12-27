@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import {runInNewContext} from 'node:vm'
+import {paintTools} from '../skills/taste-skill/scripts/lib/paint-engine.mjs'
+import {backing,canOverlay,coverInk} from '../skills/taste-skill/assets/workbook/cover-ink.mjs'
 import {inkSignal,probeInk,noteInk} from '../skills/taste-skill/assets/workbook/ink-probe.mjs'
 
 // White text on noisy backgrounds. The supporting tone differs under strokes
@@ -167,3 +169,36 @@ for(const interruption of ['author','timeout','geometry','late-frame']) {
   assert(cleared && !Object.keys(world).some(k=>k.startsWith('wbInk')))
 }
 console.log('Masks, noisy backing, weak stretches, alpha, stale paints, bounds, opt-in, cleanup and duplicate hints OK')
+
+// Protect the lettering once across all occupied rows. Repeating a
+// backing for each line would darken the shot again when copy wraps.
+{
+  const {decode,hex,contrast}=paintTools()
+  const photos=[{id:'one',back:'m',anchor:'end'},{id:'two',back:'m',anchor:'start'},{id:'both',back:'m'},{id:'sheet'}]
+  assert.equal(coverInk([photos[3]],null),'')
+  assert.throws(()=>coverInk([{id:'bad]',back:'m'}],null),/Invalid/)
+  for(const p of [undefined,{}, {paper:'#eeeeee',ink:'#dddddd'}]){
+    assert(!canOverlay(p))
+    const css=coverInk(photos,p)
+    assert.match(css,/grid-area: -1/)
+    assert.doesNotMatch(css,/::before/)
+  }
+  for(const paper of ['#fbfbfb','#041119','#a4cef0','#fffb9a','#240e3b']){
+    for(const ink of ['#fbfbfb','#041119','#a4cef0','#fffb9a','#240e3b']){
+      if(!canOverlay({ink,paper}))continue
+      const value=backing(ink,paper),tone=decode(paper)
+      const css=coverInk(photos,{ink,paper})
+      assert.equal(css.match(/::before/g).length,1)
+      assert.match(css,/grid-row: 1 \/ -1/)
+      assert.match(css,/data-wb-reverse/)
+      assert.match(css,/forced-colors/)
+      assert.match(css,/data-wb-lift/)
+      assert.doesNotMatch(css,/data-grid="sheet"/)
+      const blend=value.mode==='darken'?Math.min:Math.max
+      for(const r of [0,33,125,255])for(const g of [0,60,150,255])for(const b of [0,19,250,255]){
+        const ground=hex([r,g,b].map((c,i)=>Math.round(c+(blend(c,tone[i])-c)*value.alpha)))
+        assert(contrast(ink,ground)>=4.5,[ink,ground])
+      }
+    }
+  }
+}
