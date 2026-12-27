@@ -66,6 +66,22 @@ try{
   assert.equal(paintedTitles.filter(a=>a.check==='picture-title').length,2,JSON.stringify(paintedTitles))
   assert(!JSON.stringify(paintedTitles).includes('Existing logo'))
   assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
+  // Recursive is an upright variable family. A real script face and an
+  // explicit italic style still need the same review regardless of its name.
+  await put('<h1 style="font-family:Recursive">Retry a delivery</h1>'+
+    '<h2 style="font-family:Recursive, cursive">Try again</h2>'+
+    '<h2 style="font-family:Pacific Script">Poster sizes</h2>'+
+    '<h3 style="font-family:Recursive;font-style:oblique">Oblique</h3>')
+  const fonts=await evaluate(labelScan,{typesetOnly:true})
+  assert.equal(fonts.filter(t=>t.check==='italic-title').length,2,JSON.stringify(fonts))
+  for (const [node,w,broken] of [['a',4.2,true],['h1',4.2,true],['a',5.1,false],['a',12,false]]) {
+    await put('<div style="padding:80px"><'+node+' href="#" style="display:grid;transform:rotate(11deg)">'+
+      '<span style="font:22px/.98 monospace;text-align:center;inline-size:'+w+'ch;overflow-wrap:anywhere">Free entry</span></'+node+'></div>')
+    const list=await evaluate(labelScan,{typesetOnly:true})
+    assert.equal(list.filter(x=>x.check==='word-break').length,Number(broken),JSON.stringify(list))
+    assert(!JSON.stringify(list).includes('Free entry'))
+    assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
+  }
   const pixel=await evaluate(()=>{
     const canvas=document.createElement('canvas')
     canvas.width=48

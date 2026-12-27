@@ -125,6 +125,37 @@ export function labelScan(options = {}) {
         note('name-wrap', el, 'A large name leaves a fragment on a second line. Fit the word and any mark together. Test the narrowest width again after the font loads.', a.top);
     }
   }
+  // A seal or short title can fit its track while one word breaks in two.
+  // Inspect the word itself. Separate lines of complete words are fine.
+  // Never include the page's text in the report.
+  if (!options.bindingsOnly) {
+    const short = heading + ',' + action + ',[class*="badge" i],[class~="seal"],[class~="tag"]';
+    for (const el of doc.querySelectorAll(short + ',:is(' + short + ') :is(span,b,strong,em)')) {
+      if (el.childNodes.length > 10 || el.textContent.length > 104 || !candidate(el) ||
+          el.closest('header,footer,[role=banner],[data-wb-name]')) continue;
+      const style = css(el), em = parseFloat(style.fontSize);
+      if (em < 10 || style.hyphens === 'auto' || style.writingMode !== 'horizontal-tb' ||
+          style.whiteSpace.includes('nowrap') || el.getBoundingClientRect().height < em * 1.36) continue;
+      let broken;
+      for (const node of el.childNodes) {
+        if (node.nodeType !== 3 || !node.data.trim()) continue;
+        for (const m of node.data.matchAll(/[\p{Script=Latin}\p{M}]{5,42}/gu)) {
+          range.setStart(node,m.index);
+          range.setEnd(node,m.index + m[0].length);
+          const parts = ink(el);
+          if (parts.length !== 2) continue;
+          const [a,b] = parts;
+          if (b.top - a.top > .48 * em && b.top - a.top < 2.1 * em &&
+              b.width < 1.44 * em && b.width < a.width * .58) {
+            broken = a;
+            break;
+          }
+        }
+        if (broken) break;
+      }
+      if (broken) note('word-break', el, 'A short word fragment has wrapped on its own. Give the label or heading more room, then recheck with the font loaded.', broken.top);
+    }
+  }
   // Inspect the painted type, including inline fragments. The marketing
   // label can sit below a demo, nowhere near a heading. Keep live output,
   // controls, code, legal notices and data out of this check.
@@ -153,7 +184,7 @@ export function labelScan(options = {}) {
       const title = el.closest(heading + ',h5,h6'), style = css(el);
       const first = style.fontFamily.split(',')[0].replace(/["']/g, '').trim();
       const italic = title && (/^(italic|oblique)/.test(style.fontStyle) ||
-        /cursive|script|handwriting|^brush |^dancing |^pacifico$|^lobster$/i.test(first));
+        /\bcursive\b|\bscript\b|handwriting|^brush |^dancing |^pacifico$|^lobster$/i.test(first));
       if (italic && !flagged.has(title)) {
         const run = Array.from(el.childNodes).find(n => n.nodeType === 3 && /\p{L}/u.test(n.data));
         range.selectNodeContents(run);
