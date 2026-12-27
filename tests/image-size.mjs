@@ -33,7 +33,7 @@ const jpeg = (...segments) => {
 
 assert.deepEqual(imageSize(jpeg()), [400, 300]);
 for (const order of ['II', 'MM']) {
-  for (const orientation of [1, 2, 3, 4]) assert.deepEqual(imageSize(jpeg(exif(orientation, order))), [400, 300], order + ' ' + orientation);
+  for (const orientation of [0, 1, 2, 3, 4, 9]) assert.deepEqual(imageSize(jpeg(exif(orientation, order))), [400, 300], order + ' ' + orientation);
   for (const orientation of [5, 6, 7, 8]) assert.deepEqual(imageSize(jpeg(exif(orientation, order))), [300, 400], order + ' ' + orientation);
 }
 assert.deepEqual(imageSize(jpeg(segment(0xe1, Buffer.from('Exif\0\0II*\0\xff\xff\0\0', 'latin1')))), [400, 300], 'a damaged Exif block');

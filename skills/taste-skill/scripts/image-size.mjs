@@ -21,7 +21,7 @@ export function imageSize(bytes) {
       if (length < 2 || marker === 0xda || marker === 0xd9) break;
       if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
         const size = [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)];
-        return orientation > 4 ? size.reverse() : size;
+        return orientation > 4 && orientation < 9 ? size.reverse() : size;
       }
       if (marker === 0xe1 && bytes.toString('latin1',at + 4,at + 10) === 'Exif\0\0') orientation = orientationOf(bytes.subarray(at + 10,at + 2 + length));
       at += length + 2;
