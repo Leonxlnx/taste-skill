@@ -1,11 +1,20 @@
 // The last view resolves the reader's job. Never introduce a second
 // contact form, fictitious route or change of palette to fill the page.
-export function finishNote(row,spec,turn) {
+export function finishNote(row,spec,turn,{parts=[],carry}={}) {
   if(row.role!=='end')return ''
-  if(!spec.finish)return 'Give the identity and routes room. Let a detail from the work lead back to it. No new task.'
   const has=k=>[...k].some(c=>row.order.includes(c))
+  if(!spec.finish){
+    if(!has('m'))return 'Keep existing routes and credits. Leave the last action with its result.'
+    const work=row.source==='photo'?'photograph':'work'
+    const prior=parts.at(-2),line=parts.length-1
+    if(prior?.role==='resource')
+      return 'Open the exact item named on line '+line+'. Show the '+work+' with its source or credit. Keep the deciding detail legible on phones.'
+    if(['booking','contact'].includes(prior?.role)&&carry?.rows.some(i=>parts[i].source===row.source))
+      return 'Keep the chosen '+work+' visible in the review on line '+line+' if it identifies the request. Otherwise show it here with its credit. Use it once.'
+    return 'Keep the '+work+' visible with its credit or a route back to that exact view. If it already closes the previous scene, use it once.'
+  }
   if(turn&&/^(ui|data|model)$/.test(row.source))
-    return 'Show the current result. Keep it beside its action on phones. Let the reader revise it without losing their other choices.'
+    return 'Show the actual selection in the result beside its action, including on phones. Edit one detail and check the rest survives.'
   if(has('d')||has('t')&&row.source==='data')
     return 'Finish on the real output. Keep the deciding detail and the action in one glance. Verify the result after an edit.'
   if(has('m')&&['work','photo','film'].includes(row.source)){
@@ -31,7 +40,7 @@ export function resultNote(brief,index) {
     if(art)return 'Place the actual chosen work beside the enquiry. Preserve the choice and editable details on return.'
     return 'Keep the chosen option and any cost in the confirmation. Let the visitor correct one field without retyping the rest.'
   }
-  if(role==='pricing')return 'Use the actual quantity or option in the calculation. Check how a second choice affects the total.'
+  if(role==='pricing')return 'If the choice is only a reference, show it separately and check that changing it leaves the fee unchanged.'
   if(role==='action'||role==='configurator')
     return 'Use the chosen version here. Make its distinguishing detail visible before the visitor commits.'
   if(role==='visit'||role==='event')return 'Keep the relevant place or event with its date and practical details when the selection changes.'

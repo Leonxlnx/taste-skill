@@ -32,7 +32,7 @@ export function sequence(brief) {
     const {role,source}=current
     let note=''
     if(role==='pricing'){
-      note='Show the rate, units and quantity behind this total. Include any extra charges.'
+      note='Show the rate, units and any extras that apply. Use only billable quantities and options in the calculation.'
     }else if(role==='action'){
       note='Place the action beside the current result. Check the confirmation after an edit.'
     }else if(role==='visit'){

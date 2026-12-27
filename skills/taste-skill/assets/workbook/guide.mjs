@@ -35,10 +35,9 @@ const picture = {
   surface:'Put the main decision on the working surface, near what it changes.'
 }
 const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ')
-function section(row,i,pieces,spec,turn,seen,scene) {
+function section(row,i,pieces,spec,turn,seen,scene,finish) {
   const ordinary=row.role==='help'&&!spec.faq
   const label=spec.faq?'faq':ordinary?'details':row.role
-  const finish=finishNote(row,spec,turn)
   const notes=[turn?.note,finish,purpose(row.role)?.tip,ordinary&&'Keep this visible beside the choice it affects.'].filter(t=>t&&!seen.has(t))
   for(const t of notes)seen.add(t)
   if(row.inline)return [String(i+1)+'. details '+note(row.goal),...notes.map(t=>'   '+t)].join('\n')
@@ -70,6 +69,7 @@ export function blueprint(brief,selection) {
   const travel=!!brief.carry&&['normal','showcase'].includes(brief.motion)
   const scene=sceneFor(brief)
   const pieces=recommend(brief), path=sequence(brief)
+  const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
   const strategy=evidence(brief)
   const example=specimen(brief,seed)
   const seen=new Set()
@@ -106,10 +106,10 @@ export function blueprint(brief,selection) {
       'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
     ...(path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
-    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene)),
+    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene,finish[i])),
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
-    ...(brief.carry?['Reach the same result view after two choices. What visibly differs there? Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
+    ...(brief.carry?['Try two choices. Check the visible result and what must stay fixed. Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
     ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
@@ -139,7 +139,13 @@ export function blueprint(brief,selection) {
     const minor=app||path[i]?.joined||['help','action'].includes(row.role)
     const html=linkHTML(template(row,!i?'title':plain?'':minor?'short':'chapter',extras[i]),path[i])
     if(i===0&&!app)return '<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+html+'\n</div>'
-    if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
+    if(row.role==='end'){
+      const footer=html.replace('<section','<footer').replace('</section>','</footer>')
+      if(plain&&!row.order.includes('m'))return footer
+      // Only fixed directions and plan line numbers belong in the sketch.
+      const cue=plain?finish[i]:'Finish plan line '+(i+1)+' before utility links. Merge with the preceding action if already complete.'
+      return '<!-- '+cue+' -->\n'+footer
+    }
     return html
   }).filter(Boolean).join('\n\n')+'\n</div>\n'
   const otherCover=other?'<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+

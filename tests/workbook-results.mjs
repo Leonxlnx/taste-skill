@@ -38,4 +38,32 @@ for(const role of ['end','help','faq','trust','newsletter','careers']) {
 assert.equal(resultNote(readBrief('site',task),1),'')
 const desk=readBrief('dashboard',{...task,media:'ui',carry:['trial',0,1],sections:[['workspace','Approve']]})
 assert.equal(resultNote(desk,1),'')
+// A visual reference can travel with the request without becoming a charge.
+const course=readBrief('place',{...task,media:'photo',views:3,offer:'Tuition is €360 per person',
+  carry:['<private frame>',0,1],sections:[['pricing','Check tuition and the chosen crop','photo',1],
+    ['contact','Review a local application']]})
+const source=readBrief('site',{...task,views:2,sections:[['resource','Keep the specific record','ui',1]]})
+for(const [job,expected] of [[course,/chosen photograph.*review on line 3/],[source,/exact item.*line 2.*work.*source/]]){
+  let pictured=0
+  for(let seed=0;seed<12;seed++){
+    const draw=plan(job,{seed}),build=blueprint(job,draw)
+    if(job===course){
+      assert.match(build.response,/only billable quantities.*reference.*fee unchanged/)
+      assert.doesNotMatch(build.response,/second choice affects the total/)
+    }
+    assert.doesNotMatch(build.html+build.css,/private frame|Back to top/)
+    if(!draw.entries.at(-1).order.includes('m'))continue
+    pictured++
+    assert.match(build.response,expected)
+    assert.match(build.html,expected)
+    assert.match(build.html,/<footer [\s\S]*<figure data-slot="m"/)
+  }
+  assert(pictured)
+}
+const copy=readBrief('site',{...task,carry:['selection',0,1],sections:[['end','Copy the draft','ui',1]]})
+const built=blueprint(copy,plan(copy,{seed:7}))
+assert.match(built.html,/Finish plan line 2 before utility links/)
+assert.equal(built.html.match(/data-journey="result"/g).length,1)
+assert.match(sequence(readBrief('product',{...task,carry:['quantity',0,1,2],sections:[
+  ['pricing','Price the requested quantity'],['action','Confirm the order']]}))[1].note,/billable quantities/)
 console.log('Result guidance follows the last authored decision, including earlier results and quiet footers')
