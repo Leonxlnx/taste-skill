@@ -63,6 +63,8 @@ jobs:
           node tests/pack.mjs
       - name: Text files are clean UTF-8 (no double encoding)
         run: node tests/text-encoding.mjs
+      - name: Moments keep readable text without prohibited aria-label
+        run: node tests/moments-name-host.mjs
       - name: photos.mjs writes whole WebP files (skipped without ffmpeg)
         run: node tests/photos-webp.mjs
       - name: Bowtie diagrams pulse every destination
