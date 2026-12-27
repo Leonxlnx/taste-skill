@@ -66,7 +66,7 @@ const options = [
     /compare|test|preview|pick|choose|try|verglei|wähl|entschei/,
     /branches|forks?|agent versions|two (?:interactive |live )?(?:versions|variants|previews)|implementations|lösungen|versionen|codezweig/,
     /\bcode\b|\bagents?\b|runnable|running|implementation|function|funktion|ausführ|zweig/],
-  ['budget','Calculate the actual bill from volume and paid seats.',
+  ['budget','Show where the next unit changes the bill. Use only the rates and units in the brief.',
     /\b(?:pric(?:e|ing)|plans?|bills?|billing|estimate|costs?|spend|spending|budget)\b|preis|kosten|rechnung|tarif/,
     /\b(?:usage|(?<!pull )(?<!merge )requests|paid seats|monthly|per (?:user|seat)|plan seats|api calls?|subscription)\b|nutzung|anfragen|monatlich|pro (?:mitglied|nutzer|platz)|lizenz|verbrauch/],
   ['seating','Choose actual seats in a venue and see the total as the party changes.',
@@ -98,14 +98,15 @@ const options = [
     /resize|change|edit|adjust|drag|review|measure|prüfen|zieh|änder|anpassen/,
     /spacing|gutter|\bgaps?\b|abstand|abstände|zwischenraum|lücke/],
   ['revision','Keep or undo a proposed edit in place.',
-    /\b(?:accept|reject|undo|restore|review|approve|suggest|apply|roll (?:it )?back)\b|annehmen|übernehm|ablehn|rückgängig|prüfen|bestätig/,
+    /\b(?:accept|reject|undo|restore|review(?=\s[^.!?;]{0,48}\b(?:edits?|revisions?|changes?|diff|fix(?:es)?)\b)|approve|suggest|apply|roll (?:it )?back)\b|annehmen|übernehm|ablehn|rückgängig|prüfen|bestätig/,
     /\b(?:edits?|revisions?|changes?|diff|corrections?|suggestions?|replacements?|wording|fix(?:es)?)\b|änderung|korrektur|vorschlag/],
   ['subtitle','Edit cue boundaries in a silent scene and export SRT.',
     /edit|timing|retime|fit|drag|save|export|change|korrigier|speicher|bearbeit|verschieb/,
     /subtitle|captions? (?:track|timing|editor|ends?)|video[^.!?]{0,60}caption|caption[^.!?]{0,60}video|\bsrt\b|untertitel/],
   ['records','Check extracted fields against the exact text that supplied them.',
     /extract|parse|check|verify|highlight|inspect|pick|extrahier|prüf|markier|auslesen|anklick/,
-    /\bfields?\b(?! (?:note|observer|guide|worker|report|trip|study|observation|station|lab|test))|structured data|\bjson\b|\brecord\b|felder|datenfeld|datensatz/],
+    /\b(?:fields?|structured data|json|records?)\b|felder|datenfeld|datensatz/,
+    /\b(?:extract\w*|pars(?:e|ed|ing)|json|structured|invoices?|statements?|receipts?|document|table|database|data|spreadsheet|pdf)\b|extrahier|auslesen|ausgeles|rechnung|beleg|datensatz|datenfeld/],
   ['excerpt','Trace several claims to passages in the same document without losing your place.',
     /evidence|citation|\bsources?\b|claim|quoted|zitat|aussage|beleg|quelle/,
     /conflict|disagree|contradict|several|scroll|two claims|compare|both|hop between|jump [^.!?]{0,60}back|widerspr|mehrere|vergleich|nachschlag/],
@@ -166,6 +167,18 @@ export function identify(name){
   if(!byName.has(name))throw Error('Use --components to list the supported names.')
   return name==='disclose'?'disclosure':name
 }
+// An application review may follow a photo change. A photo credit may
+// contain a source. Neither is a document edit or a checked quotation.
+function related(name,groups,text) {
+  if(!groups.every(re=>re.test(text)))return false
+  if(!['revision','evidence','excerpt'].includes(name))return true
+  return text.split(/[.!?;]\s+/).some(part=>{
+    if(!groups.every(re=>re.test(part)))return false
+    if(name==='revision')return true
+    if(/\b(?:source code|open source|data source|authorship|attribution|copyright|credits?)\b|urheber|bild(?:rechte|nachweis|quelle)|fotocredit/.test(part))return false
+    return !/\b(?:image|photo|photograph|artwork|font|music|asset|video|sound|illustration) sources?\b|\bsources? (?:details? )?(?:for|of) [\p{L} ]{0,32}\b(?:images?|photographs?|photos?|prints?|illustrations?)\b/u.test(part)
+  })
+}
 export function recommend(brief) {
   if(brief.motion==='still')return []
   const chosen=new Set(),results=[]
@@ -177,7 +190,7 @@ export function recommend(brief) {
     // Avoid prescribing a module on a negative instruction.
     if(/\b(?:never|without(?! (?:losing|moving|resetting|leaving)\b)|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne(?! [^,.!?]{0,64}zu (?:verlieren|löschen|verlassen|ändern)\b))\b/.test(text))continue
     const match=options.find(([name,,...groups])=>name!=='disclose'&&!chosen.has(name)&&
-      groups.every(re=>re.test(text)))
+      related(name,groups,text))
     if(!match)continue
     const [name,summary]=match
     results.push({name,summary,index})

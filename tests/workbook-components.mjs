@@ -113,13 +113,32 @@ for(const data of [
   ['Preview individual edits at three sizes in Design Mode','reframe'],
   ['Vorschau für verschiedene Bildschirmgrößen','reframe'],
   ['Estimate monthly costs for API calls','budget'],
-  ['Reject changes to the report','revision']
+  ['Reject changes to the report','revision'],
+  ['Review the proposed edits before applying them','revision'],
+  ['Apply only the booking fix','revision'],
+  ['Check each extracted field against its invoice','records'],
+  ['Inspect a JSON record','records'],
+  ['The review cites the deciding entry and gives wording the evidence supports.','evidence'],
+  ['Eine Quelle öffnen und die Aussage prüfen','evidence']
 ])assert.deepEqual(actions([data[0]]),[data[1]],data[0])
 for(const goal of [
   'Try a pull request about a zero price',
   'Open a merge request about plan prices',
   'Preview a proposed edit to the report',
   'Review image credits',
+  'Check authorship and source details for these sample images',
+  'Check photo sources and credits',
+  'Open the source for this photograph',
+  'Prüfe Bildquelle und Urheber',
+  'Change the frame to isolate the light. The subject follows into the application review.',
+  'Change the subject and review the application',
+  'See wording from the review',
+  'Check the approach of this field school against existing camera skills',
+  'Pick a record from the shop',
+  'Check which fields are open for sports',
+  'Open the source code',
+  'Check the open source license',
+  'Show the data source',
   'Compare three sizes of canvas print',
   'Save a price increase to the calendar'
 ])assert.deepEqual(actions([goal]),[],goal)
