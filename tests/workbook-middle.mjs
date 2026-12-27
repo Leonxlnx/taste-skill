@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readBrief} from '../skills/taste-skill/assets/workbook/brief.mjs'
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
-import {middle} from '../skills/taste-skill/assets/workbook/middle.mjs'
+import {middle,redraw} from '../skills/taste-skill/assets/workbook/middle.mjs'
 import {part,silhouette} from '../skills/taste-skill/assets/workbook/grid.mjs'
 
 const project={reader:'Visitors',offer:'Open archive',action:'View the work',proof:'A pair of prints',
@@ -24,6 +24,27 @@ assert.deepEqual(middle([band,words],{kind:'dashboard'},free,[band],[]),[band,wo
 assert.deepEqual(cut([sheet,mask,words],{...free,role:'end'}),[sheet,mask,words])
 assert.deepEqual(cut([band,sheet],free,{inline:true}),[band,sheet])
 
+// Adding a new drawing must preserve subject count and phone order.
+const steel={...row('hhh/mmm/nnn'),phone:'h/m/n'}
+const variants=redraw(steel,free)
+assert(variants.some(r=>r.drawing==='mosaic'))
+assert(variants.some(r=>r.drawing==='below'))
+const set=s=>[...new Set(s.replaceAll('/',''))].sort().join('')
+for(const r of variants){
+  assert.equal(r.phone,steel.phone)
+  assert.equal(set(r.wide),set(r.phone))
+  assert.equal(r.shape,silhouette(r))
+  assert.notEqual(r.shape,steel.shape)
+}
+for(const option of [{paired:true},{back:'m'},{inline:true}])assert.deepEqual(redraw({...steel,...option},free),[])
+assert.deepEqual(redraw(steel,{...free,views:0}),[])
+assert(!redraw(steel,{...free,role:'compare'}).some(r=>r.drawing==='mosaic'))
+const live={role:'demo',source:'ui',views:1}
+const controlled=redraw({...steel,order:'dch',phone:'d/c/h'},live)
+assert.equal(controlled.length,1)
+assert.ok(controlled[0].wide.indexOf('d')<controlled[0].wide.indexOf('c'))
+assert.deepEqual(redraw({...steel,order:'cdh',phone:'c/d/h'},live),[])
+let changed=0
 let rows=0,pairs=0
 for(const material of ['photo','work','ui']){
   const job=read([
@@ -40,6 +61,12 @@ for(const material of ['photo','work','ui']){
     const proposal=plan(job,{seed})
     assert.deepEqual(plan(job,{replay:proposal.ticket}),proposal)
     const {entries}=proposal
+    for(const [i,r]of entries.entries())if(r.drawing){
+      changed++
+      assert.equal(r.drawing,proposal.ticket.rows[i].reading)
+      assert.equal(set(r.wide),set(r.phone))
+      assert.equal(r.shape,silhouette(r))
+    }
     const [opening,first,second,comparison]=entries
     assert.ok(opening && first && second)
     assert.equal(+title(first)+ +title(second),1)
@@ -60,4 +87,5 @@ for(const material of ['photo','work','ui']){
   assert.ok(shapes.size>=8)
   assert.ok(entire.size>=12)
 }
+assert.ok(changed>0)
 console.log(rows,'body sections with material,',pairs,'equal comparisons, shared headings and exact replay OK')

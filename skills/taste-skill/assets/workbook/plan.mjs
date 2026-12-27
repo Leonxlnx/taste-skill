@@ -1,5 +1,5 @@
 import {section} from './sections.mjs'
-import {middle} from './middle.mjs'
+import {middle,redraw} from './middle.mjs'
 import {sequence} from './sequence.mjs'
 // Fit first, then draw. Select one representative per silhouette before
 // randomizing, so a common family gains no extra votes from its catalog size.
@@ -72,7 +72,8 @@ function choices(brief,spec,index,seed,recent,chosen,exact,path){
   const cover=head&&role==='hero'
   if(cover)pool=openings(pool,spec,brief)
   if(exact){
-    const same=pool.find(c=>c.id===exact.id&&(!exact.reading||exact.reading===c.reading))
+    if(exact.reading&&!head&&brief.kind!=='dashboard')pool=pool.flatMap(t=>redraw(t,spec))
+    const same=pool.find(c=>c.id===exact.id&&(!exact.reading||exact.reading===(c.reading||c.drawing)))
     if(!same)throw Error('The saved selection no longer fits. Start a new workbook.')
     return [same]
   }
@@ -128,10 +129,13 @@ function choices(brief,spec,index,seed,recent,chosen,exact,path){
   }
   const byUse=draw(pool,seed+'-content',x=>x.id,x=>x.rank*.95)
   const profiles=distinct(byUse,x=>x.shape)
-  const byShape=draw(profiles,seed+'-shape',x=>x.shape,x=>x.rank*.52)
+  // Rank content once at full strength. Let geometry count on the final draw.
+  const weight=!head&&kind!=='dashboard'&&spec.views&&!['end','help'].includes(role)&&
+    !path[index]?.joined&&!path[index+1]?.joined?0.5:1
+  const byShape=draw(profiles,seed+'-shape',x=>x.shape,x=>x.rank*.52*weight)
   const reps=distinct(byShape,x=>x.form)
   const finalists=distinct([...reps,...byShape],x=>x.shape).slice(0,5)
-  return draw(finalists,seed+'-final',x=>x.shape,x=>x.rank*.32)
+  return draw(finalists,seed+'-final',x=>x.shape,x=>x.rank*.32*weight)
 }
 
 function chooseSheet(brief,recent,seed,exact) {
@@ -271,7 +275,7 @@ export function plan(brief,{seed,recent=[],replay}={}) {
   choreography(brief,entries,recent,seed,replay?.rows)
   const paint=assign(brief,seed,recent,replay?.surface)
   if(paint)entries[0].surface=paint.name
-  const ticket={v:1,seed,...(paint?{surface:paint.name}:{}),type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...x.reading&&{reading:x.reading},effects:x.effects.map(e=>e.id)}))}
+  const ticket={v:1,seed,...(paint?{surface:paint.name}:{}),type:type?.id??null,rows:entries.map(x=>({id:x.layoutId,...(x.reading||x.drawing)&&{reading:x.reading||x.drawing},effects:x.effects.map(e=>e.id)}))}
   return {seed,entries,type,ticket,...(paint?{paint}:{})}
 }
 
