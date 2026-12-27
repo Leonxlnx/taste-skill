@@ -125,6 +125,30 @@ export function labelScan(options = {}) {
         note('name-wrap', el, 'A large name leaves a fragment on a second line. Fit the word and any mark together. Test the narrowest width again after the font loads.', a.top);
     }
   }
+  // A full-size illustration rule can also resize the icon inside an action.
+  function crowdedAction(el, style, em) {
+    if (!style.display.endsWith('flex') || !style.flexDirection.startsWith('row') ||
+        style.flexWrap !== 'nowrap' || !el.children.length || el.children.length > 2) return;
+    const icon = el.querySelector(':scope > svg');
+    if (!icon || !painted(icon)) return;
+    const box = icon.getBoundingClientRect();
+    if (box.height < 6 || box.height > em * 2.5 || box.width < box.height * 3 ||
+        box.width < el.getBoundingClientRect().width * .48) return;
+    const [label, extra] = Array.from(el.childNodes).filter(n =>
+      n !== icon && (n.nodeType === 1 || n.nodeType === 3 && n.data.trim()));
+    const n = label?.nodeType === 3 ? label :
+      label?.matches('span,b,strong,em') && label.childNodes.length === 1 && label.firstChild;
+    if (extra || n?.nodeType !== 3 || n.data.trim().length > 40 || !/\p{L}/u.test(n.data) ||
+        !painted(n.parentElement)) return;
+    range.selectNodeContents(n);
+    const boxes = ink(n.parentElement);
+    let rows = 0, last = -Infinity;
+    for (const r of boxes) if (r.top > last + em * .5) {
+      last = r.top;
+      if (++rows === 3) return boxes[0];
+    }
+  }
+  const crowded = new WeakSet();
   // A seal or short title can fit its track while one word breaks in two.
   // Inspect the word itself. Separate lines of complete words are fine.
   // Never include the page's text in the report.
@@ -136,6 +160,13 @@ export function labelScan(options = {}) {
       const style = css(el), em = parseFloat(style.fontSize);
       if (em < 10 || style.hyphens === 'auto' || style.writingMode !== 'horizontal-tb' ||
           style.whiteSpace.includes('nowrap') || el.getBoundingClientRect().height < em * 1.36) continue;
+      if (crowded.has(el.parentElement)) continue;
+      const start = el.matches(action) && crowdedAction(el, style, em);
+      if (start) {
+        crowded.add(el);
+        note('action-wrap', el, 'A wide SVG crowds this short label onto three or more lines. Check the icon size and scope any illustration rules to the intended graphic.', start.top);
+        continue;
+      }
       let broken;
       for (const node of el.childNodes) {
         if (node.nodeType !== 3 || !node.data.trim()) continue;
@@ -381,6 +412,7 @@ export function labelScan(options = {}) {
   const labels = 'p,span,small,strong,b,dt,dd,label,[class*="price" i],[class*="label" i],[class*="tag" i],[class*="badge" i],[class*="cta" i]';
   const seen = new WeakSet();
   for (const el of doc.querySelectorAll(action + ',' + labels)) {
+    if (crowded.has(el)) continue;
     if (!candidate(el) || el.closest(heading) || el.parentElement.closest(action) ||
         el.querySelector(action + ',br,time,select,input,img,p,' + heading) || el.children.length > 5) continue;
     const box = el.getBoundingClientRect();

@@ -82,6 +82,16 @@ try{
     assert(!JSON.stringify(list).includes('Free entry'))
     assert.deepEqual(await evaluate(labelScan,{bindingsOnly:true}),[])
   }
+  // A broad .preview svg rule accidentally included inline action icons.
+  for(const [width,wraps] of [[142,true],[20,false]]){
+    await put('<button style="display:inline-flex;align-items:center;font:16px/1.26 Arial;'+
+        'width:220px;gap:12px;padding:12px;"><span style="overflow-wrap:anywhere">Reserve a seat</span>'+
+        '<svg style="flex:none;width:'+width+'px;height:16px" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1L12 8L1 15Z"/></svg></button>')
+    const list=await evaluate(labelScan,{typesetOnly:true})
+    assert.equal(list.filter(x=>x.check==='action-wrap').length,Number(wraps),JSON.stringify(list))
+    assert(!list.some(x=>x.check==='word-break'||x.check==='orphan'))
+    assert(!JSON.stringify(list).includes('Reserve'))
+  }
   const pixel=await evaluate(()=>{
     const canvas=document.createElement('canvas')
     canvas.width=48
