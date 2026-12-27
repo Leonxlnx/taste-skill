@@ -1,4 +1,6 @@
 import {section} from './sections.mjs'
+import {middle} from './middle.mjs'
+import {sequence} from './sequence.mjs'
 // Fit first, then draw. Select one representative per silhouette before
 // randomizing, so a common family gains no extra votes from its catalog size.
 import {assign} from './pigment-role.mjs'
@@ -34,7 +36,7 @@ function draw(list,seed,key,score){
 
 // A body section can use the same structure as a different chapter.
 // It cannot borrow its content or move an unrelated prop into the story.
-function choices(brief,spec,index,seed,recent,chosen,exact){
+function choices(brief,spec,index,seed,recent,chosen,exact,path){
   const {kind}=brief,{role,source,goal}=spec
   // Common details belong beside a decision. A word like "booking" in a
   // condition cannot establish the need for a form or a list of questions.
@@ -111,6 +113,7 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
         pool=fresh(pool,t=>(t.order.match(/[mnoq]/g)||[]).length===spec.views)
       if(!spec.views)pool=fresh(pool,t=>/[tflr]/.test(t.order))
     }
+    pool=middle(pool,brief,spec,chosen,path)
     pool=fresh(pool,t=>!chosen.slice(-4).some(o=>o.shape===t.shape))
     pool=fresh(pool,t=>t.form!==chosen.at(-1)?.form)
     pool=fresh(pool,t=>!repeated(recent,t.layoutId,3))
@@ -251,9 +254,9 @@ export function plan(brief,{seed,recent=[],replay}={}) {
     seed=replay.seed
   }
   if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw Error('Use an unsigned 32-bit seed.')
-  const entries=[]
+  const entries=[],path=sequence(brief)
   for(const [index,spec]of brief.parts.entries()){
-    const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index])[0]
+    const pick=choices(brief,spec,index,seed+'-'+index,recent,entries,replay?.rows[index],path)[0]
     const {rank,id,layoutId,...item}=pick
     // Never pass a source-specific prop or metaphor through a class name.
     entries.push({...item,...item.reading&&{relationship:relationship(item)},id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
