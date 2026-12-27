@@ -24,7 +24,7 @@ function visualDecision(kind,offer,goal,source,views){
     /\b(reconstruct\w*|geometry|unseen|occlu\w+|mesh|viewpoints?|depth|rekonstru\w*|tiefe|geometrie|verdeck\w*|blickwinkel)\b/i.test(goal))
     return 'geometry'
   if(views>=2&&['film','work','photo'].includes(source)&&
-    /\b(video|film|motion|simulator|synthetic scenes?|world model|videoerzeugung|bewegung\w*|weltmodell\w*)\b/i.test(offer)&&
+    /\b(video|film|motion|simulator|synthetic scenes?|world models?|videoerzeugung|bewegung\w*|weltmodell\w*)\b/i.test(offer)&&
     /\b(same (?:frame|shot|event|scene|route|movement)|sync\w*|match (?:motion|movement)|unchanged (?:camera|background)|dieselbe szene|gleiche\w* (?:szene|bewegung)|synchron\w*)\b/i.test(goal))
     return 'sync'
   if(['ui','work'].includes(source)&&
@@ -83,6 +83,7 @@ export function evidence(brief){
   if(art&&teaching.test(offer))name='teach'
   else if(art&&show.test(offer)&&inspect.test(goal))name='exhibition'
   else if(art&&brief.kind==='portfolio'&&head.views>=2&&commission.test(brief.action+' '+goal))name='commission'
+  else if(specific==='tabs'&&refer.test(goal)&&verify.test(goal))name='claim'
   else if(specific)name=specific
   else if(['ui','work','data'].includes(head.source)){
     if(refer.test(goal)&&verify.test(goal))name='claim'

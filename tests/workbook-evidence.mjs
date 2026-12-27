@@ -6,6 +6,10 @@ import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
 import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
 
 const examples=[
+  ['sync','site','film','A robotics lab building world models','Compare two runs on the same route'],
+  ['claim','software','ui','Browser for research','Verify the answer against sources across open tabs'],
+  ['tabs','software','ui','A browser','Move a document between tabs'],
+  [null,'site','film','An AI lab building world models','See the world model demo'],
   ['geometry','software','model','A 3D scan editor','Check how an occluded edge is reconstructed',1],
   ['geometry','site','work','Photogrammetry research','Inspect the recovered mesh beside the input'],
   ['geometry','software','ui','3D aus Fotos','Abweichungen der Geometrie erkennen'],
