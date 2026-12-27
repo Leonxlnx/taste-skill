@@ -20,6 +20,9 @@ const descriptions=[
   ['binding','Turn a page and magnify a detail in the original print.','A bound sequence of plates with titles and image credits.'],
   ['dispatch','Interrupt a worker and trace the missed check-in to its alert.','A schedule with a check-in interval and a grace period.'],
   ['rostrum','Plot a camera move across a still and play back the shot.','A large photograph or print and two camera positions.'],
+  ['transect','Compare the same line across photographs taken on different dates.','At least three images with identical framing, known dates and accurate registration.'],
+  ['landmark','Align a feature in two pictures and reveal the second through a movable aperture.','Two real images with the same visible detail, its position and span in each.'],
+  ['montage','Open a folded portfolio into one series or a whole photograph.','Photographs grouped by series with focal points and attribution.'],
   ['delta','Review a service update and keep individual timetable changes.','An itinerary with revised calls, times and boarding points.']
 ]
 
@@ -72,6 +75,18 @@ const rules={
     /\b(ferry|timetables?|stops?|itinerar(?:y|ies)|ferries|railway|rail|trains?|buses|quays?|bus|sailings?|transit|trams?|departures?|departing|fahrplan\w*|fahrverkehr|fahren|fahrzeiten|busse?|strassenbahn\w*|zuge?|bahnen?|gleise?|haltestelle\w*|abfahrt\w*|verbindung\w*)\b/,
     /\b(keep|reject|accept|approve|select|decline|pick|undo|restore|preserve|behalt\w*|verwerf\w*|ubernimm\w*|uberneh\w*|annehm\w*|akzeptier\w*|auswahl\w*)\b/,
     /\b(edits?|chang\w*|updates?|revis\w*|and\w*rungen?|entwurf\w*|korrektur\w*|anpassung\w*|vorschlag\w*)\b/],
+  transect:['photo work',3,
+    /\b(time series|dates?|years?|seasons?|time lapse|daily|annual|zeitreihe\w*|tage\w*|jahre?\w*|aufnahmedaten|zeitpunkt\w*)\b/,
+    /\b(transect|row of pixels|pixel row|same (?:line|slice|cut|row)|cross section|gleiche\w* (?:linie|zeile|schnitt)|pixelzeile\w*|querschnitt\w*)\b/,
+    /\b(registered|aligned|matching|fixed|same (?:framing|view|location|camera)|satellite|ausgerichtet\w*|satelliten\w*|gleich\w* (?:ausschnitt|perspektive)|deckungsgleich\w*)\b/],
+  landmark:['photo work',2,
+    /\b(align(?:s|ing)?|line(?:s)? up|register|superimpose|bring into register|line (?:them|the (?:two )?\w+) up|ausrichten|richte\w*|ubereinander\w*|deckungsgleich\w*)\b/,
+    /\b(landmarks?|points?|peaks?|features?|details?|subjects?|corresponding|same (\w+ )?(?:object|building|spot|mountain)|punkt\w*|gipfel\w*|motiv\w*|merkmal\w*|detail\w*)\b/,
+    /\b(views?|photos?|prints?|pictures?|images?|frames?|illustrations?|photographs?|reproductions?|drawings?|fotos?|bilder\w*|drucken?|drucke|aufnahmen?|ansichten?|illustrationen?|zeichnungen?)\b/],
+  montage:['photo work',4,
+    /\b(series|sets|projects|collections|albums|essays|portfolios?|serien|fotostrecken?|projekte\w*|alben|sammlungen)\b/,
+    /\b(fold(?:s|ing|ed)?|spread|accordion|index|contact sheet|concertina|unfold\w*|falten|gefaltet\w*|aufklapp\w*|auffalten|leporello|kontaktbogen|ubersicht\w*)\b/,
+    /\b(photographs?|photos?|pictures?|images?|stills?|bilder\w*|fotos?|aufnahmen|fotografien)\b/],
   panorama:['photo work',3,
     /\b(curved|bend|gebogen\w*|gewolbt\w*|uncropped|unbeschnitten\w*)\b/,
     /\b(series|gallery|pictures?|photographs?|photos?|frames?|album|collection|serie|galerie|bilder|fotos|aufnahmen)\b/],
@@ -117,6 +132,8 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  landmark:/\b(register (?:for|a new)|registration|align (?:a |the )?(?:text|labels?|logo|headings?)|type setting|anmeld\w*|registrier\w*)\b/,
+  montage:/\b(above the fold|below the fold|accordion menu|table of contents|before the fold|index page|faq|price index)\b/,
   dispatch:/\b(job (?:board|listing|ad|applican|application|opportunit|post|search)\w*|vacancies|hiring|recruit\w*|stellen\w*|jobsuche\w*)\b/,
   atlas:/\b(search engine|search ranking\w*|seo|sports? scores?|leaderboards?|high scores?)\b/,
   folio:/\b(history|biography|chronology|jahrhundert\w*|geschichte|historie)\b/,
