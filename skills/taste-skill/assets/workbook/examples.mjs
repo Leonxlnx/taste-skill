@@ -9,7 +9,9 @@ import { reserve } from '../../scripts/lib/style-folders.mjs'
 const read=(slug,file)=>readFileSync(new URL('./'+slug+'/'+file,import.meta.url),'utf8')
 function fileSet(slug) {
   const name=identify(slug)
-  return [name+'.css',name+'.mjs','README.md']
+  const files=[name+'.css',name+'.mjs','README.md']
+  if(slug==='budget')files.push('budget.d.mts')
+  return files
 }
 export function attach(folder,slug) {
   const files=fileSet(slug)

@@ -188,5 +188,11 @@ try {
   assert.equal(readFileSync(join(temp,demo),'utf8'),standalone('press'))
   assert.deepEqual(readdirSync(join(temp,'.taste-skill','press')).sort(),['README.md','demo.html','press.css','press.mjs'])
   assert.equal(run(['--component','press']),'.taste-skill/press-2/demo.html')
+  assert.equal(run(['--component','budget']),'.taste-skill/budget/demo.html')
+  const folder=join(temp,'.taste-skill','budget')
+  assert.deepEqual(readdirSync(folder).sort(),['README.md','budget.css','budget.d.mts','budget.mjs','demo.html'])
+  const types=new URL('../skills/taste-skill/assets/workbook/budget/budget.d.mts',import.meta.url)
+  assert.equal(readFileSync(join(folder,'budget.d.mts'),'utf8'),readFileSync(types,'utf8'))
+  assert.equal(readFileSync(join(folder,'demo.html'),'utf8'),standalone('budget'))
 } finally {rmSync(temp,{recursive:true,force:true})}
 console.log('Workbook components, offline exports, isolation, recommendation limits and opt-outs OK')
