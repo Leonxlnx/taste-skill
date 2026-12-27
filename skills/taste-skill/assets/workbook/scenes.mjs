@@ -1,6 +1,9 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ["cast","Choose fields on a concert programme and inspect the same values in the extracted records.","Several events with matching properties, venue photos and a labelled sample source. Supply photos and credits."],
+  ["coverprint","Choose and crop a photograph for a magazine cover. Change format without losing the subject.","Four related photographs with known dimensions, credits and a focal point in each."],
+  ["scope","Compare how two instruments show the same subject and save the sources behind an answer.","Three sources, two precisely registered images, prepared questions and supporting details for each source."],
   ['trace','Find the first edit that broke a test and keep the later changes that still work.','A replay of several edits, a repeatable check and a reversible fix. Replace the sample route logic and artwork together.'],
   ['flock','Follow the calls of a flock in a field recording. Save the time and sound of one call.','A bird recording with measured cues, an illustrated subject and a local loader. Supply the matching audio and credit.'],
   ["inspector","Pick a visible element, reveal its source and edit one property with undo.","Editable React elements and a mapping from each exposed property to its source."],
@@ -41,6 +44,9 @@ const descriptions=[
 ]
 
 const examples={
+  cast:"onExtract · Omit one column and verify every exported event. Select a value and trace it back to the programme.",
+  coverprint:"onChange · Keep a crop, try a different format and see which region of the source file the printer gets.",
+  scope:"onSave · Save the chosen comparison with its sources. Try a second question without losing the first selection.",
   trace:'onFix · Keep just the repair from the passing revision. Compare the updated route with every later edit preserved.',
   flock:'onSave · Attach a note to one call. Keep its exact audio range when a different bird is selected.',
   inspector:"onEdit · Change a property in the running screen. Move to a second element and undo. Check both the rendered property and the matching source.",
@@ -64,6 +70,21 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  cast:['ui data work',1,
+    /\b(concert\w*|festivals?|programme|program|line ?up\w*|gigs?|spielplan\w*|konzert\w*|programm\w*)\b/,
+    /\b(events?|shows?|concerts?|gigs?|dates?|acts?|spieltermine?|auftritte?|konzert\w*|termine?|veranstaltung\w*)\b/,
+    /\b(extract\w*|pars(e|ing)|scrap(e|ing)|convert\w*|export\w*|turn|extrahier\w*|auslesen|ubernimm\w*|wandle\w*)\b/,
+    /\b(columns?|values?|fields?|rows?|records?|table|csv|json|datensatze|spalten?|felder\w*|tabelle\w*)\b/],
+  coverprint:['photo work ui',4,
+    /\b(magazines?|covers?|publication|zine|editorial|issues?|zeitschrift\w*|heft\w*|magazin\w*|titelbild\w*|titelseite\w*)\b/,
+    /\b(cover\w*|front page|umschlag\w*|titelbild\w*|titelseite\w*)\b/,
+    /\b(photos?|frames?|images?|shots?|pictures?|bilder?|bild|fotos?|aufnahmen?|fotoauswahl)\b/,
+    /\b(crop\w*|reframe\w*|reposition\w*|pan|zoom\w*|frame|ausschnitt\w*|bildausschnitt\w*|schneid\w*|zuschneid\w*)\b/],
+  scope:['ui photo work data',3,
+    /\b(compare|overlay|superimpose|swipe|wipe|split|register\w*|vergleich\w*|ubereinander\w*|uberblend\w*)\b/,
+    /\b(photos?|images?|observations?|frames?|bilder?|bildern|aufnahmen?|beobachtung\w*)\b/,
+    /\b(aligned|registered|matching|wavelengths?|instruments?|telescope\w*|identical|deckungsgleich\w*|ausgerichtet\w*|teleskop\w*|wellenlangen?|instrumente?)\b/,
+    /\b(tabs?|sources?|answers?|findings?|evidence|publications?|quellen?|belege?|befund\w*|antwort\w*)\b/],
   trace:['ui work',1,
     /\b(edits?|changes?|revisions?|commits?|patches|agent\w*|anderung(?:en)?|bearbeitung(?:en)?|version(?:en)?)\b/,
     /\b(broke|broken|fail\w*|regression\w*|bricht|brach|fehl\w*|kaputt\w*|fehler\w*)\b/,
@@ -216,6 +237,9 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  cast:/\b(calendar import|add to (?:my )?calendar|ticket booking|code samples?|audio files?|eintrittskarten?|kalendereintrag\w*)\b/,
+  coverprint:/\b(insurance|coverage|cover letters?|song covers?|album\w*|books?|bewerbung\w*|versicher\w*)\b/,
+  scope:/\b(not registered|different framing|unrelated|unregistered|reduce noise|map tiles?|mismatched|nicht deckungsgleich|unterschiedliche ausschnitte)\b/,
   trace:/\b(credit|interview\w*|payment|clinical|medical|unit test generator|coverage report|exams?|reports? only)\b/,
   flock:/\b(identify|classify|species detection|count|detect|monitor|bestimme\w*|erkenn\w*|zahl\w*)\b/,
   inspector:/\b(open in (?:an?|the) editor|source images?|page source only|view only|source maps?|citations?|articles?)\b/,

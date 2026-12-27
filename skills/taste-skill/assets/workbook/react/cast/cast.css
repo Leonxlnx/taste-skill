@@ -1,0 +1,480 @@
+.cast-example {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  box-sizing: border-box;
+  background: #eef1f7;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 4vw, 72px);
+}
+
+.cast-example > .cast-scene { max-width: 1060px }
+
+.cast-scene {
+  --cast-type: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cast-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --cast-blue: #343ec8;
+  --cast-dark: #121635;
+  --cast-grey: #515970;
+  --cast-line: #dce0ea;
+  --cast-tint: #ebeeff;
+  container: cast / inline-size;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--cast-dark);
+  font: 500 14px/1.35 var(--cast-ui);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+.cast-scene, .cast-scene *, .cast-scene *::before, .cast-scene *::after { box-sizing: border-box }
+
+.cast-scene button {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  line-height: inherit;
+  text-align: inherit;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 0;
+}
+
+.cast-scene [hidden] { display: none !important }
+.cast-scene svg { display: block; flex: none }
+.cast-scene button:disabled, .cast-scene button[aria-disabled=true] { cursor: default }
+.cast-scene :is(button, a, textarea):focus-visible {
+  outline: 3px solid #2444ec;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+  z-index: 4;
+}
+
+.cast-shell {
+  --cast-edge: clamp(18px, 3cqw, 40px);
+  --cast-inset: clamp(18px, 3.35cqw, 50px);
+  --cast-photo-w: 30%;
+  --cast-gutter: clamp(15px, 2.45cqw, 42px);
+  --cast-row-h: clamp(116px, 13.65cqw, 180px);
+  --cast-head-h: clamp(38px, 4.2cqw, 52px);
+  --cast-chrome: clamp(17px, 2.35cqw, 34px);
+  --cast-ui-size: clamp(13px, 1.38cqw, 16px);
+  --cast-caption: clamp(12px, 1.26cqw, 15px);
+  background: white;
+  border: 1px solid #ced3e1;
+  border-radius: clamp(14px, 1.85cqw, 23px);
+  box-shadow: 0 2px 3px #16234908, 0 16px 35px -22px #1f275242;
+  overflow: clip;
+  width: 100%;
+}
+
+.cast-toolbar, .cast-editor, .cast-hint, .cast-url, .cast-fields, .cast-total,
+.cast-copy, .cast-close, .cast-action, .cast-dialog-title, .cast-fields button {
+  display: flex;
+  align-items: center;
+}
+
+.cast-toolbar {
+  min-height: clamp(54px, 5.5cqw, 70px);
+  gap: clamp(12px, 1.7cqw, 24px);
+  padding: 5px var(--cast-chrome);
+  font-size: var(--cast-caption);
+  border-bottom: 1px solid var(--cast-line);
+  background: #fafbfe;
+}
+
+.cast-hint { flex: 1; gap: 10px; font-size: var(--cast-ui-size); font-weight: 550; letter-spacing: -.02em }
+.cast-hint svg { color: var(--cast-blue); width: 20px; height: 20px }
+.cast-hint > span { text-wrap: balance }
+.cast-url { color: var(--cast-grey); gap: 6px; max-width: 34%; white-space: nowrap; overflow: hidden }
+.cast-url svg { width: 15px; height: 15px }
+.cast-scene .cast-credit {
+  font-size: var(--cast-caption);
+  color: var(--cast-grey);
+  padding: 0 0 0 clamp(12px, 1.7cqw, 24px);
+  min-height: 34px;
+  position: relative;
+  text-decoration: underline;
+  text-decoration-color: #bcc1cf;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.cast-credit::before {
+  content: "";
+  position: absolute;
+  height: 15px;
+  width: 1px;
+  top: calc(50% - 7px);
+  left: 0;
+  background: #cdd1df;
+}
+
+.cast-inspection { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; overflow-wrap: anywhere }
+.cast-inspection code { font-size: var(--cast-caption); color: var(--cast-blue); font-family: "SFMono-Regular", Consolas, monospace }
+.cast-inspection span { font-size: var(--cast-ui-size); font-weight: 600 }
+.cast-scene .cast-remove { color: #a42949; font-weight: 600; min-height: 40px; white-space: nowrap }
+.cast-scene .cast-close { width: 36px; height: 36px; justify-content: center; border-radius: 50%; flex: none }
+.cast-scene button[aria-disabled=true] { opacity: .63 }
+
+/* The site occupies one uninterrupted strip inside the field picker. */
+.cast-page { position: relative; overflow: clip; isolation: isolate; background: white; font-family: var(--cast-type) }
+.cast-page [data-cast-move] { transform-origin: 0 0 }
+.cast-mast { position: relative; height: clamp(72px, 8.15cqw, 110px) }
+.cast-mast-site, .cast-mast-table {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  color: #181531;
+}
+.cast-mast-site { grid-template-columns: var(--cast-photo-w) var(--cast-inset) 1fr auto var(--cast-edge) }
+.cast-mast-site strong { grid-column: 3; font-size: clamp(23px, 3cqw, 40px); font-weight: 500; line-height: 1; letter-spacing: -.062em }
+.cast-mast-site > span:last-child { font-size: clamp(15px, 1.8cqw, 23px); letter-spacing: -.035em }
+.cast-identity {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding-left: var(--cast-edge);
+  gap: clamp(5px, .7cqw, 10px);
+}
+.cast-identity svg { width: clamp(38px, 5cqw, 66px); height: auto; color: #382bd5 }
+.cast-word { font: 750 clamp(42px, 5.5cqw, 76px)/.8 var(--cast-type); letter-spacing: -.072em; margin-top: -.09em }
+.cast-hall { font-size: clamp(12px, 1.36cqw, 18px); font-weight: 600; letter-spacing: -.035em; line-height: .96; margin: .2em 0 0 .45em }
+.cast-mast-table { grid-template-columns: 1fr auto; padding: 0 var(--cast-edge); font-family: var(--cast-ui) }
+.cast-mast-table[aria-hidden=true], .cast-mast-site[aria-hidden=true] { opacity: 0; pointer-events: none }
+.cast-total { gap: clamp(10px, 1.8cqw, 22px); font-size: var(--cast-ui-size); color: var(--cast-grey) }
+.cast-total strong { color: var(--cast-dark); font-size: clamp(23px, 2.9cqw, 36px); letter-spacing: -.055em; font-weight: 600 }
+.cast-scene .cast-copy {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid #cdd2df;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 550;
+  font-size: var(--cast-ui-size);
+  white-space: nowrap;
+}
+
+.cast-row, .cast-head { display: grid; align-items: center; position: relative; min-width: 0 }
+.cast-row {
+  height: var(--cast-row-h);
+  grid-template-columns: var(--cast-photo-w) var(--cast-inset) fit-content(26cqw) fit-content(15cqw) minmax(0,1fr) fit-content(22cqw) var(--cast-edge);
+  grid-template-rows: 1fr auto auto 1fr;
+  color: var(--cast-ink);
+}
+.cast-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--cast-paper);
+  pointer-events: none;
+}
+.cast-field {
+  min-width: 0;
+  position: relative;
+  font-size: clamp(15px, 1.78cqw, 23px);
+  letter-spacing: -.028em;
+}
+.cast-field button {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1.12;
+  border-radius: 4px;
+}
+
+.cast-field button::after {
+  content: "";
+  position: absolute;
+  inset: -1px -5px;
+  border-radius: 5px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px currentColor;
+  opacity: 0;
+  transition: opacity .13s;
+}
+.cast-text, .cast-dateparts > span { display: block; overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap }
+.cast-text { padding-right: .07em }
+.cast-image { grid-area: 1 / 1 / -1 / 2; height: 100% }
+.cast-image button { width: 100%; height: 100%; border-radius: 0 }
+.cast-image button::after { inset: 4px; color: white; box-shadow: 0 0 0 2px white, 0 0 0 4px #242b94 }
+.cast-image button:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 4px white }
+.cast-crop { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; overflow: hidden; background: var(--cast-ink) }
+.cast-crop img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none }
+.cast-artist {
+  grid-area: 2 / 3 / 3 / 6;
+  font-size: clamp(32px, 6.12cqw, 82px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  font-weight: 600;
+  min-width: 0;
+}
+.cast-artist button { line-height: 1.06 }
+.cast-venue { grid-area: 3 / 3; font-weight: 500 }
+.cast-time { grid-area: 3 / 4; margin-left: 1.35em }
+.cast-page[data-result=false] .cast-time::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  left: calc(-.72em - 2px);
+  top: calc(50% - 2px);
+  border-radius: 50%;
+}
+.cast-date { grid-area: 1 / 6 / -1 / 7 }
+.cast-dateparts { display: flex; align-items: baseline; gap: .42em; max-width: 100%; line-height: 1.1 }
+.cast-page[data-result=false] .cast-dateparts > span:first-child { font-size: clamp(48px, 7.05cqw, 94px); letter-spacing: -.026em; line-height: 1.2; padding-right: .026em }
+.cast-page[data-result=false] .cast-dateparts > span + span { font-size: clamp(16px, 2.35cqw, 32px); font-weight: 500; letter-spacing: -.05em }
+.cast-page[data-result=false] .cast-field[data-included=false] button { opacity: .54 }
+.cast-page[data-result=false] .cast-field[data-included=false] .cast-text { text-decoration: line-through; text-decoration-thickness: .045em }
+.cast-page[data-result=false] .cast-field[data-included=false] .cast-dateparts { text-decoration: line-through }
+.cast-empty { text-align: center; padding: 4em 0; margin: 0; color: var(--cast-grey) }
+
+/* Cell contents keep their identities. The poster colour contracts into the row key. */
+.cast-head, .cast-page[data-result=true] .cast-row {
+  grid-template-columns: var(--cast-columns);
+  grid-template-rows: 1fr;
+  gap: var(--cast-gutter);
+  padding-inline: var(--cast-edge);
+}
+.cast-head {
+  height: var(--cast-head-h);
+  font: 550 var(--cast-caption)/1.2 var(--cast-ui);
+  color: var(--cast-grey);
+  background: #f7f8fb;
+  border-block: 1px solid var(--cast-line);
+}
+.cast-head[aria-hidden=true] { display: none }
+.cast-page[data-result=true] .cast-row {
+  height: calc(var(--cast-row-h) - var(--cast-head-h) / var(--cast-total));
+  background: color-mix(in srgb, var(--cast-paper) 11%, white);
+  box-shadow: inset 0 -1px var(--cast-line);
+  color: var(--cast-dark);
+}
+.cast-page[data-result=true] .cast-plate { width: 6px }
+.cast-page[data-result=true] .cast-field {
+  grid-area: auto;
+  margin: 0;
+  font-size: clamp(15px, 1.82cqw, 22px);
+  font-weight: 500;
+  letter-spacing: -.026em;
+}
+.cast-page[data-result=true] .cast-artist {
+  color: var(--cast-ink);
+  font-size: clamp(20px, 2.42cqw, 31px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+}
+.cast-page[data-result=true] .cast-image { width: min(100%, 12cqw, 170px); height: min(68%, 9cqw, 105px) }
+.cast-page[data-result=true] .cast-crop { border-radius: 6px }
+.cast-page[data-result=true] .cast-dateparts { gap: .28em }
+.cast-page[data-result=true] .cast-field[data-focused=true] button::after { color: var(--cast-blue); opacity: 1 }
+.cast-mobilelabel { display: none }
+
+/* The action stays fixed while the poster and table exchange places. */
+.cast-editor {
+  padding: clamp(14px, 1.8cqw, 24px) var(--cast-chrome);
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--cast-line);
+  font-size: var(--cast-ui-size);
+}
+.cast-fields { gap: clamp(6px, .8cqw, 12px); letter-spacing: -.015em }
+.cast-fields-label { font-weight: 600; margin-right: .65em }
+.cast-fields button, .cast-scene .cast-action {
+  flex: none;
+  justify-content: center;
+  height: clamp(39px, 4cqw, 52px);
+  padding: 0 clamp(9px, 1.25cqw, 20px);
+  gap: clamp(5px, .65cqw, 10px);
+  border: 1px solid #d5d9e3;
+  color: var(--cast-grey);
+  border-radius: 10px;
+  font-weight: 550;
+  transition: background-color .15s, color .15s, box-shadow .15s, transform .15s;
+}
+.cast-fields button[aria-pressed=true] { border-color: #dbe0ff; background: var(--cast-tint); color: #3039aa }
+.cast-fields button svg { width: 15px; height: 15px; stroke-width: 2.3 }
+.cast-scene .cast-action {
+  background: var(--cast-blue);
+  color: white;
+  border-color: transparent;
+  padding: 0 1em;
+  gap: .8em;
+  min-width: clamp(152px, 17.2cqw, 220px);
+  height: clamp(43px, 4.65cqw, 58px);
+  font-size: clamp(14px, 1.55cqw, 18px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.cast-action svg { width: 1.22em; height: 1.22em }
+.cast-scene .cast-action:disabled { background: #e8ebf3; color: #545d75 }
+.cast-scene .cast-action:active:not(:disabled), .cast-fields button:active:not([aria-disabled=true]) { transform: scale(.975) }
+.cast-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cast-dialog {
+  width: min(420px, 90vw);
+  max-height: 80svh;
+  margin: auto;
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  background: white;
+  color: var(--cast-dark);
+  font: 400 14px/1.5 var(--cast-ui);
+  box-shadow: 0 12px 50px #16133933;
+}
+.cast-dialog::backdrop { background: #10163655 }
+.cast-dialog-title { justify-content: space-between; font-size: 19px; letter-spacing: -.03em }
+.cast-dialog ul { padding-left: 18px; margin-bottom: 0 }
+.cast-dialog li + li { margin-top: 12px }
+.cast-dialog a { color: var(--cast-blue); text-underline-offset: 2px }
+.cast-dialog textarea { width: 100%; height: 230px; margin-top: 12px; color: inherit; background: white; font: 14px/1.4 monospace; border: 1px solid #d3d9e8; padding: 8px }
+
+@media (hover: hover) {
+  .cast-scene .cast-close:hover, .cast-scene .cast-copy:hover { background: #f1f3fc }
+  .cast-scene .cast-action:hover:not(:disabled) { background: #252caf }
+  .cast-scene .cast-credit:hover { color: var(--cast-blue) }
+  .cast-scene .cast-remove:hover:not([aria-disabled=true]) { text-decoration: underline; text-underline-offset: 3px }
+  .cast-fields button:hover { box-shadow: inset 0 0 0 1px #8f99ef }
+  .cast-page[data-result=true] .cast-field button:hover::after,
+  .cast-shell:has([data-field=image] button:hover,button[data-field=image]:hover) .cast-page[data-result=false] .cast-image button::after,
+  .cast-shell:has([data-field=artist] button:hover,button[data-field=artist]:hover) .cast-page[data-result=false] .cast-artist button::after,
+  .cast-shell:has([data-field=venue] button:hover,button[data-field=venue]:hover) .cast-page[data-result=false] .cast-venue button::after,
+  .cast-shell:has([data-field=time] button:hover,button[data-field=time]:hover) .cast-page[data-result=false] .cast-time button::after,
+  .cast-shell:has([data-field=date] button:hover,button[data-field=date]:hover) .cast-page[data-result=false] .cast-date button::after {
+    opacity: .85;
+  }
+}
+
+@container cast (max-width: 815px) {
+  .cast-fields-label { display: none }
+  .cast-url { display: none }
+  .cast-hall { font-size: 11px }
+}
+
+@container cast (max-width: 705px) {
+  .cast-shell { --cast-edge: 16px; --cast-inset: 17px; --cast-chrome: 15px; --cast-gutter: 14px }
+  .cast-editor { flex-direction: column; align-items: stretch; gap: 12px }
+  .cast-fields { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 7px }
+  .cast-fields button { padding: 0 3px }
+  .cast-mast { height: 67px }
+  .cast-hall { display: none }
+  .cast-mast-site strong { font-size: 3.7cqw }
+  .cast-artist { font-size: 5.93cqw }
+  .cast-page[data-result=false] .cast-dateparts > span:first-child { font-size: 6.7cqw }
+  .cast-page[data-result=true] .cast-artist { font-size: 18px }
+  .cast-page[data-result=true] .cast-field:not(.cast-artist) { font-size: 14px }
+}
+
+@container cast (max-width: 570px) {
+  .cast-shell {
+    --cast-row-h: clamp(116px, 26.5cqw, 141px);
+    --cast-photo-w: 29%;
+    --cast-inset: clamp(11px, 3.65cqw, 19px);
+    --cast-edge: clamp(11px, 3.9cqw, 20px);
+    --cast-chrome: clamp(10px, 3.3cqw, 16px);
+    --cast-gutter: clamp(6px, 2.25cqw, 12px);
+  }
+  .cast-toolbar { gap: 9px; min-height: 59px }
+  .cast-hint { gap: 8px; max-width: 100%; line-height: 1.23 }
+  .cast-scene .cast-credit { padding-left: 9px }
+  .cast-inspection { flex-direction: column; gap: 2px; align-items: start; line-height: 1.2 }
+  .cast-inspection code, .cast-inspection span { font-size: 12px }
+  .cast-mast { height: 66px }
+  .cast-mast-site {
+    grid-template-columns: var(--cast-photo-w) var(--cast-inset) 1fr var(--cast-edge);
+    grid-template-rows: 1fr 1fr;
+    row-gap: 2px;
+  }
+  .cast-identity { grid-row: 1 / -1; gap: 4px }
+  .cast-identity svg { width: clamp(25px, 7.65cqw, 39px) }
+  .cast-word { font-size: clamp(30px, 8.8cqw, 44px) }
+  .cast-mast-site strong { grid-row: 1; align-self: end; font-size: clamp(18px, 5.4cqw, 25px) }
+  .cast-mast-site > span:last-child { grid-column: 3; grid-row: 2; align-self: start; font-size: 13px }
+  .cast-row { grid-template-columns: var(--cast-photo-w) var(--cast-inset) minmax(0,1fr) fit-content(30cqw) var(--cast-edge); grid-template-rows: 1fr auto auto auto 1fr }
+  .cast-page[data-result=false] .cast-artist { grid-area: 2 / 3 / 3 / 5; font-size: clamp(19px, 7.55cqw, 39px) }
+  .cast-page[data-result=false] .cast-venue { grid-area: 3 / 3 / 4 / 4 }
+  .cast-page[data-result=false] .cast-time { grid-area: 4 / 3 / 5 / 4; margin: 0 }
+  .cast-page[data-result=false] .cast-time::before { content: none }
+  .cast-page[data-result=false] .cast-venue, .cast-page[data-result=false] .cast-time { font-size: clamp(14px, 3.95cqw, 18px) }
+  .cast-page[data-result=false] :is(.cast-venue,.cast-time) button { min-height: 31px }
+  .cast-page[data-result=false] .cast-date { grid-area: 3 / 4 / 5 / 5 }
+  .cast-page[data-result=false] .cast-date button { min-height: 53px }
+  .cast-page[data-result=false] .cast-dateparts { gap: .3em }
+  .cast-page[data-result=false] .cast-dateparts > span:first-child { font-size: clamp(28px, 9.4cqw, 42px) }
+  .cast-page[data-result=false] .cast-dateparts > span + span { font-size: clamp(13px, 4cqw, 19px) }
+  .cast-total { gap: 7px; flex-direction: column; align-items: start; line-height: 1 }
+  .cast-total strong { font-size: 21px }
+  .cast-scene .cast-copy { font-size: 13px; padding: 0 10px; gap: 7px }
+  .cast-head { display: none }
+  .cast-page[data-result=true] .cast-row {
+    height: var(--cast-row-h);
+    grid-template-columns: minmax(0, 23cqw) repeat(var(--cast-meta), minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
+    row-gap: 0;
+    padding-block: 7px;
+  }
+  .cast-page[data-result=true][data-photo=false] .cast-row { grid-template-columns: repeat(var(--cast-meta), minmax(0, 1fr)) }
+  .cast-page[data-result=true][data-artist=false] .cast-row,
+  .cast-page[data-result=true][data-details=false] .cast-row { grid-template-rows: 1fr }
+  .cast-page[data-result=true] .cast-image { grid-area: 1 / 1 / -1 / 2; width: 100%; height: 85% }
+  .cast-page[data-result=true] .cast-artist { grid-column: 2 / -1; font-size: clamp(17px, 5cqw, 23px) }
+  .cast-page[data-result=true][data-photo=false] .cast-artist { grid-column: 1 / -1 }
+  .cast-page[data-result=true][data-photo=false][data-details=false] .cast-artist { font-size: clamp(20px, 8cqw, 32px); line-height: 1.16 }
+  .cast-page[data-result=true][data-photo=false][data-details=false] .cast-artist button { line-height: 1.16 }
+  .cast-page[data-result=true] .cast-field:not(.cast-artist) { font-size: clamp(12px, 3.45cqw, 17px) }
+  .cast-page[data-result=true] .cast-field:not(.cast-image) button { min-height: 42px; gap: 5px }
+  .cast-page[data-result=true] .cast-mobilelabel { display: block; font: 500 11px/1.1 var(--cast-ui); color: var(--cast-grey); letter-spacing: 0 }
+  .cast-page[data-result=true] .cast-image .cast-mobilelabel { display: none }
+  .cast-page[data-result=true] .cast-plate { width: 4px }
+}
+
+@container cast (max-width: 460px) {
+  .cast-fields { gap: 4px }
+  .cast-fields button { height: 48px; font-size: 12px; flex-direction: column; gap: 2px; border-radius: 8px; line-height: 1.1 }
+  .cast-editor { gap: 9px; padding-block: 11px }
+  .cast-scene .cast-action { height: 46px; font-size: 15px }
+}
+@container cast (max-width: 330px) {
+  .cast-inspection code { font-size: 11px }
+  .cast-hint { font-size: 12px }
+  .cast-toolbar { gap: 7px }
+  .cast-scene .cast-credit, .cast-scene .cast-remove { font-size: 11px }
+  .cast-identity svg { width: 22px }
+  .cast-scene .cast-close { width: 30px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cast-scene *, .cast-scene *::before, .cast-scene *::after { transition: none !important; animation: none !important }
+}

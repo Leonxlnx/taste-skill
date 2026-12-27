@@ -10,6 +10,30 @@ import { sceneFor, scenes, sceneResult } from '../skills/taste-skill/assets/work
 import { sceneFiles } from '../skills/taste-skill/assets/workbook/scene-files.mjs'
 
 const table=[
+  ["cast","Extract fields from the concert programme to a table of events.","ui",1],
+  ["cast","Lies die Konzerttermine als Liste aus. Extrahiere alle Felder der Konzerte.","data",1],
+  ["cast","Turn the festival line-up into event records.","work",1],
+  ["","Extract fields from a venue contact page. Show the concert programme next.","work",2],
+  ["","Extract the ages of concert venues with contact names.","data",2],
+  ["","Export the concert listing as a calendar import with event fields.","ui",1],
+  ["","Parse event fields in a trace.","ui",1],
+  ["","Show events at the festival.","ui",3],
+  ["coverprint","Reposition a photo on the magazine cover.","photo",4],
+  ["coverprint","Setze den Bildausschnitt für das Foto auf der Titelseite.","work",6],
+  ["coverprint","Crop the image for the cover of the new issue.","ui",4],
+  ["","Crop an album cover photo for vinyl.","work",4],
+  ["","Choose a cover from four images.","photo",4],
+  ["","Crop the cover image for the magazine.","photo",2],
+  ["","Show images for each insurance cover and zoom in.","work",4],
+  ["","Zoom in on the ocean. Select a magazine cover photo.","photo",5],
+  ["scope","Compare registered images from three sources.","ui",3],
+  ["scope","Vergleiche die ausgerichteten Aufnahmen aus drei Quellen.","photo",3],
+  ["scope","Compare the telescope images in the open tabs.","data",3],
+  ["","Compare the telescope images from different sources.","photo",2],
+  ["","Compare unregistered telescope images from these sources.","photo",4],
+  ["","Search for published images using these sources and compare the results.","ui",4],
+  ["","Compare the images of two instruments for sale.","photo",5],
+  ["","Open the tabs that show the observatory. Compare aligned images.","work",3],
   ['trace','Which agent edit broke the route test? Keep the working changes.','ui',1],
   ['trace','Finde die erste fehlerhafte Änderung im Testlauf.','work',1],
   ['trace','Find which commit made the checks fail.','ui',2],
@@ -390,7 +414,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','flock','foundry','grace','inklink','inspector','prism','ribbon','sonogram','trace'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['cast','coverprint','delta','dispatch','flock','foundry','grace','inklink','inspector','prism','ribbon','scope','sonogram','trace'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))

@@ -40,6 +40,22 @@
     "question": "Can you separate a live interface into layers and compare which ones update after the same edit?"
   },
   {
+    "id": "cast",
+    "material": "concert programme|festival line-up|concert calendar|gigs|event listings|tour dates|Konzerte|Spielplan|Konzerttermine|Festivalprogramm",
+    "operation": "extract fields|convert the programme|export to CSV|select fields|inspect event values|extract dates|Felder auswählen|Daten extrahieren|Werte auslesen|Termine exportieren",
+    "outcome": "event rows|table of shows|structured records|event JSON|selected columns|Tabelle|Datensätze|Termine als JSON|Spalten",
+    "avoid": "ticket booking|add to calendar|calendar import|register for an event|buy concert tickets|Eintrittskarten buchen|Kalender abonnieren",
+    "question": "Can someone select a field on the programme and see the corresponding value in every extracted row?"
+  },
+  {
+    "id": "coverprint",
+    "material": "magazine cover|cover photo|cover image|editorial shoot|magazine issue|Magazintitel|Titelfoto|Titelseite|Titelbild|Heftcover",
+    "operation": "crop the photo|reframe|reposition the image|change crop|choose the frame|move the focal point|zoom in|zuschneiden|Bild verschieben|Ausschnitt wählen|Motiv ausrichten",
+    "outcome": "final cover|print format|saved crop|chosen photograph|cover selection|Titelbild speichern|Druckformat|Bildausschnitt|Fotoauswahl",
+    "avoid": "cover letter|album cover|insurance|book cover|cover song|Briefe|Buchcover|Versicherung|Plattencover",
+    "question": "Are four photographs available to crop for a cover and keep the chosen framing?"
+  },
+  {
     "id": "delta",
     "material": "timetable|service update|ferry schedule|itinerary|departure time|boarding point|platform change|intermediate stop|route changes|revised schedule|Fahrplan|Fahrplanänderung|Fährverbindung|Reiseverlauf|Abfahrtszeit|Anleger|Gleiswechsel|Bahnsteig|Zwischenhalt|Streckenänderung|Haltestelle|Fährfahrplan|service changes",
     "operation": "compare timetables|review changes|keep individual changes|pick which changes|reject an edit|switch platforms|skip a stop|delay departure|scrub between versions|undo a change|Fahrpläne vergleichen|Änderungen prüfen|einzeln übernehmen|Änderung ablehnen|Gleis wechseln|Halt streichen|Abfahrt verschieben|zwischen Versionen wechseln|Änderung zurücknehmen|Halt beibehalten",
@@ -254,6 +270,14 @@
     "outcome": "which profile|next link|next click|opens automatically|wrong account|wrong browser|work and personal|stays private|access denied|notes unlocked|exact match|welches Profil|nächster Link|beim nächsten Klick|landet im|öffnet sich automatisch|falsches Konto|falscher Account|privat und beruflich|Zugriff verweigert|Notizen lesbar|alle Subdomains",
     "avoid": "network routing|route planner|tab groups|reorder tabs|default search engine|Routenplanung|Netzwerkrouting|Tabgruppen|Tabs sortieren|Standardsuchmaschine",
     "question": "Can you move a tab and see which profile will open the next link under a given rule?"
+  },
+  {
+    "id": "scope",
+    "material": "aligned images|registered images|telescope photos|two instruments|same field of view|matching frames|three sources|Teleskopbilder|deckungsgleiche Bilder|Beobachtungen|drei Quellen",
+    "operation": "compare images|compare the sources|slide the divider|swipe between frames|overlay the photographs|Bilder vergleichen|Quellen vergleichen|Aufnahmen überlagern|Regler bewegen",
+    "outcome": "saved comparison|source notes|answer with evidence|observations|wavelengths|Belege|Vergleich speichern|Befund|Wellenlängen",
+    "avoid": "different framing|unregistered images|find similar images|stock photos|ungeordnete Bilder|Bildersuche|unterschiedliche Ausschnitte",
+    "question": "Do two images show the same field precisely enough to compare a detail and save the sources behind the answer?"
   },
   {
     "id": "section",
