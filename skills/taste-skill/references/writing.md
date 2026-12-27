@@ -8,7 +8,7 @@ Privately finish “I came here to …” as the visitor. Find the doubt that mi
 
 ## Write for a glance
 
-Hide the logo and small print. Can a newcomer name the offer, why it matters and what to do? Lead with the product, service or action. Explain an unfamiliar name. Allow one short supporting thought.
+Hide the logo and small print. Can a newcomer name the offer, why it matters and what to do? Explain an unfamiliar name. Allow one short supporting thought.
 
 “We pick up your chair and bring it back after the repair” settles whether I need a car. Pickup hours belong with booking. In German, “Wir holen deinen Stuhl ab und bringen ihn repariert zurück.” Write everyday English around B2. Stay with du or Sie.
 
@@ -20,7 +20,9 @@ What would the reader ask next? Answer there. A missed connection leads to the n
 
 ## Edit in the layout
 
-Read just the headings. Replace staged questions with answers. Drop headings any competitor could keep unchanged. Delete every small line above a title and every eyebrow, including numbers. Omit idle status messages.
+After building, cover your draft headline. What does the reader get to decide here? Write another lead about that moment. Include the subject so it makes sense on its own. Keep the clearer opening and cut repeats below it. Check the promise against what actually happens.
+
+Read just the headings. Replace staged questions with answers. Delete every small line above a title and every eyebrow, including numbers. Omit idle status messages.
 
 Cut comma slogans, parallel fragments, em dashes and generic commands. Join scattered facts into normal speech. Let the browser wrap. Try a wider line or shorter wording before shrinking type. Keep qualifiers that change the promise.
 
