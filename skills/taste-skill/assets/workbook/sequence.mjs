@@ -1,3 +1,5 @@
+import { resultNote } from './closing.mjs'
+
 // Following an object links state. Only a related decision shares space.
 // When the next pair is stronger, keep the middle view with its result.
 function affinity(a,b) {
@@ -50,6 +52,10 @@ export function sequence(brief) {
       note='Keep the same record identifiable in the comparison.'
     }else if(end&&role!=='help'){
       note='Check that the last edit survives here.'
+    }
+    if(end){
+      const resolution=resultNote(brief,i)
+      if(resolution)note=role==='pricing'?note+' '+resolution:resolution
     }
     path[i]={phase,joined,step:j+1,note}
   }

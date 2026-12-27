@@ -73,7 +73,7 @@ export function blueprint(brief,selection) {
     '',
     material[head.source],stageNote(head)??picture[head.form],
     'Could another product use that main visual unchanged? Replace the prop with the real input, item or result.',
-    ...(!app?['Render a draft. Cover the first screen. If the identity disappears, recompose the weakest stretch around a distinct view of the work. Compare both renders on desktop and phone.']:[]),
+    ...(!app?['Cover the opening. Let a middle scene show the hardest part in close detail. If the brand disappears, change the view of the work. Compare both renders on desktop and phone.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
@@ -95,7 +95,7 @@ export function blueprint(brief,selection) {
     ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene)),
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
-    ...(brief.carry?['Try a second choice, reverse it, then check every later occurrence. Mark matching visible text with the same data-wb-bind key for look --full.']:[]),
+    ...(brief.carry?['Reach the same result view after two choices. What visibly differs there? Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
     ...(travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
