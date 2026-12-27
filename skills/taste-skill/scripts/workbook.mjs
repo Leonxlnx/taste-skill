@@ -28,7 +28,7 @@
   Produces a new .taste-skill/workbook folder per run. --json previews without reserving
   a folder or updating history. --replay uses a saved selection. --seed still considers
   recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
-  --image derives colors from one trusted local JPEG, PNG, AVIF or WebP up to 12 MiB.
+  Repeat --image for up to eight views of one subject. Use trusted local JPEG, PNG, AVIF or WebP files up to 12 MiB each.
   Only this option needs local Chromium. With --replay supply the same material.
   --components lists actions. --component <name> exports a working local example.
   --scenes pairs React interactions with the material each one needs.
@@ -62,7 +62,7 @@ function json(file) {
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
     roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
-    scene:{type:'string'},scenes:{type:'boolean'},component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    scene:{type:'string'},scenes:{type:'boolean'},component:{type:'string'},components:{type:'boolean'},image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
   if(v.roles){
     if(args.length||Object.keys(v).some(k=>k!=='roles'&&k!=='json'))throw Error('Use --roles with optional --json.')

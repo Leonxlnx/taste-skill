@@ -10,6 +10,7 @@ const ratio=paint.contrast
 const dark=c=>ratio(c,white)>ratio(c,black)
 
 export function studies(brief){
+  if(!brief.brand&&brief.basis&&brief.studies)return brief.studies
   const key=brief.swatch
   if(!key||brief.brand)return []
   const [L,a,b]=paint.lab(paint.decode(key)),c=Math.hypot(a,b)
@@ -66,6 +67,7 @@ export function assign(brief,seed,recent,exact){
     const fresh=choices.filter(t=>!repeated(recent,'surface/'+t.name,n))
     if(fresh.length)choices=fresh
   }
+  if(brief.basis)return choices[0]
   const score=t=>hash(seed+'/surface/'+t.name)
   return choices.sort((a,b)=>score(b)-score(a))[0]
 }

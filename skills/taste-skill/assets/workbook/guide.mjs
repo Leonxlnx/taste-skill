@@ -12,7 +12,7 @@ import { sceneFor, sceneResult } from './scenes.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
 import { actionCSS } from './action.mjs'
 import { finishNote } from './closing.mjs'
-import { parchment } from './surface.mjs'
+import { parchment, neutralProof } from './surface.mjs'
 
 const material = {
   ui:'Render the actual view or build its controls. Make one change and keep the result through the next decision.',
@@ -60,8 +60,9 @@ export function blueprint(brief,selection) {
   const width=head.reading==='seam'?694:head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
   const compact=['below','nest','edit','across','contact','seam'].includes(head.reading)
   const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
-  const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??brief.colors):null
+  const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??neutralProof(brief)):null
   const palette=colors?.base
+  const basis=selection.paint?.basis??brief.basis
   const source=brief.swatch||Object.keys(brief.colors).some(k=>k!=='dark')
   const face=proof&&!proof.fit.fallback
   const effects=entries.flatMap(r=>r.effects)
@@ -93,8 +94,8 @@ export function blueprint(brief,selection) {
       (source?'Let the work fill the frame at a turning point. Return to the same ground for choices.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
     ...(!app?['Compare blurred thumbnails. Keep code, previews and maps in the same light. Show connected facts on one plane. Avoid symmetrically tilted cards. Use one accent and keep other pigments in the work.']:[]),
-    ...(selection.paint?['Sample '+brief.swatch+'. '+selection.paint.note]:[]),
-    ...(brief.basis?['Derived from '+brief.basis.sample+' with detail '+brief.basis.accent+'. Check both crops against the original.']:[]),
+    ...(selection.paint?[(brief.swatch?'Sample '+brief.swatch+'. ':'')+selection.paint.note]:[]),
+    ...(basis?['Source samples for ground '+basis.sample+', ink '+basis.ink+' and detail '+basis.accent+'. Check both crops against the original.']:[]),
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
