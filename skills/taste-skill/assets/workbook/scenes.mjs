@@ -23,10 +23,12 @@ const descriptions=[
   ['transect','Compare the same line across photographs taken on different dates.','At least three images with identical framing, known dates and accurate registration.'],
   ['landmark','Align a feature in two pictures and reveal the second through a movable aperture.','Two real images with the same visible detail, its position and span in each.'],
   ['montage','Open a folded portfolio into one series or a whole photograph.','Photographs grouped by series with focal points and attribution.'],
+  ['foundry','Bend a petal and see the icon as a flat vector, a relief and a paper impression.','A radial icon with repeating blades and an editable contour.'],
   ['delta','Review a service update and keep individual timetable changes.','An itinerary with revised calls, times and boarding points.']
 ]
 
 const examples={
+  foundry:'onChange · Render the same icon at tab size. Curl changes the pixels. Relief depth and camera angle must leave the flat mark alone.',
   delta:'onChange · Keep the accepted times and stops on a ticket. Undo the time and check the new platform stays.',
   inklink:'onChange · Remove one source. Clear the unsupported field in the listing and keep the independently cited one.',
   dispatch:'onEvent · Track the incident by worker ID. Switching workers must preserve the original duration.',
@@ -43,6 +45,11 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  foundry:['work ui',1,
+    /\b(icons?|favicons?|logos?|symbols?|logomarks?|zeichen|bildmark\w*|signet\w*|symbole?)\b/,
+    /\b(radial\w*|blades?|petals?|floral|rosette\w*|flower\w*|blutenblatt\w*|blutenblatter\w*|bluten\w*|blumen\w*|lamellen)\b/,
+    /\b(shape|edit|curl|bend|adjust|change|mould|sculpt|roll|reshape|vary|drag|ander\w*|bearbeit\w*|verander\w*|form\w*|bieg\w*|zieh\w*|verstell\w*)\b/,
+    /\b(reliefs?|3d|emboss\w*|imprint\w*|depth|angles?|curves?|contour\w*|curvature|bevel\w*|planes?|vector\w*|prag\w*|tiefe|wolbung|kurve\w*|kontur\w*|krumm\w*|vektor\w*)\b/],
   jacquard:['work ui data',1,
     /\b(weav\w*|fabric|weft|warp threads?|woven|textiles?|looms?|jacquard|webmuster\w*|webart\w*|gewebe\w*|webstuhl\w*|schussfaden)\b/,
     /\b(warp|weft|threads?|over under|interlac\w*|twill|faden|kette|schuss|bindung\w*|fadenkreuzung\w*)\b/,
@@ -132,6 +139,7 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  foundry:/\b(icon sets?|icon packs?|icon librar\w*|logo walls?|client logos?|trademark\w*|partner logos?|icon bibliothek\w*|piktogramme)\b/,
   landmark:/\b(register (?:for|a new)|registration|align (?:a |the )?(?:text|labels?|logo|headings?)|type setting|anmeld\w*|registrier\w*)\b/,
   montage:/\b(above the fold|below the fold|accordion menu|table of contents|before the fold|index page|faq|price index)\b/,
   dispatch:/\b(job (?:board|listing|ad|applican|application|opportunit|post|search)\w*|vacancies|hiring|recruit\w*|stellen\w*|jobsuche\w*)\b/,

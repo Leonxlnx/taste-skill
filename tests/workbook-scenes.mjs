@@ -191,6 +191,19 @@ const table=[
   ["","Unfold two photos from a series.","photo",2],
   ["","Browse the portfolio of photographs.","photo",5],
   ["","Publish a price index for the new photo albums.","work",8],
+  ["foundry","Drag the flower petals of the icon and compare the two embossing depths.","ui",1],
+  ["foundry","Change the curvature of this radial logo.","work",1],
+  ["foundry","Edit a vector favicon with repeated blades.","work",3],
+  ["foundry","Biege die Kontur der einzelnen Blütenblätter im Signet.","work",1],
+  ["foundry","Verändere die Tiefe der Prägung im radialen Logo.","ui",1],
+  ["","Build an icon generator to create a vector favicon.","work",1],
+  ["","Change the colours of all the flower icons.","ui",3],
+  ["","Show the 3D floral logo.","ui",2],
+  ["","Edit the new 3D flower logo wall.","work",2],
+  ["","Drag to reorder the radial symbols of our vector icon library.","work",2],
+  ["","Edit a flower icon and its vector outline.","photo",4],
+  ["","Do not change the depth of the radial logo.","work",1],
+  ["","Drag the vector path and edit it. See a flower in our app icon.","ui",3],
 ]
 const catalog=scenes()
 const names=catalog.map(row=>row.name)
@@ -247,7 +260,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','inklink','prism'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','inklink','prism'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
