@@ -87,6 +87,7 @@ export function layoutCSS(rows) {
     '.wb-cover { display: grid; grid-template-rows: auto 1fr; min-block-size: 100svh; }',
     '.wb-cover > .wb-region { display: grid; }',
     '.wb-cover .wb-frame { inline-size: 100%; align-content: center; }',
+    ...(rows.some(r=>r.inline)?['.wb-frame > .wb-detail { grid-column: 1 / -1; margin: 0; min-inline-size: 0; }']:[]),
     '.wb-next { margin-block-start: var(--wb-gap, 1.5rem); }'
   ]
   const wide=[]
@@ -108,7 +109,7 @@ export function layoutCSS(rows) {
 
 // Deliberately empty regions. Actual copy belongs to the project. Supplying
 // complete sections of placeholder text is an invitation to ship them.
-export function template(row,level='') {
+export function template(row,level='',extras=[]) {
   const tags={m:'figure',n:'figure',o:'figure',q:'figure',p:'p'}
   const cells=order(row).map(s=>{
     const k=tags[s]||'div'
@@ -122,5 +123,5 @@ export function template(row,level='') {
     const note=level&&s==='a'?'use wb-control for a button or wb-link for navigation':slots[s]
     return '    <'+k+' data-slot="'+s+'"'+prose+'><!-- '+note+' --></'+k+'>'
   })
-  return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,'  </div>','</section>'].join('\n')
+  return ['<section class="wb-region">','  <div class="wb-frame" data-grid="'+row.id+'"'+(row.reading&&/^[a-z]+$/.test(row.reading)?' data-opening="'+row.reading+'"':'')+'>',...cells,...extras,'  </div>','</section>'].join('\n')
 }

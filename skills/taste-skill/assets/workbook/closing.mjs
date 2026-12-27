@@ -6,7 +6,7 @@ export function finishNote(row,spec,turn) {
   if(turn&&/^(ui|data|model)$/.test(row.source))
     return 'Keep the changed result here. Place its action next to it on phones. Reuse the live view if it already does that job.'
   if(spec.finish&&(has('d')||has('t')&&row.source==='data'))
-    return 'Finish on the real output. Keep the deciding detail and the action in one glance. Recheck the file or draft after an edit.'
+    return 'Finish on the real output. Keep the deciding detail and the action in one glance. Verify the result after an edit.'
   if(has('m')&&['work','photo','film'].includes(row.source)){
     if(has('n'))return 'Finish on the relationship between the views. Carry a recognizable detail across them. Keep their order on phones.'
     if(row.back)return 'Let the final view reach the page edge. Keep its subject clear of the useful links. Move text below on a tight crop.'

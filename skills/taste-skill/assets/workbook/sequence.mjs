@@ -1,45 +1,57 @@
-// A detail can change function without changing identity. This is a
-// relationship between real decisions. Never synthesize steps for length.
+// Following an object links state. Only a related decision shares space.
+// When the next pair is stronger, keep the middle view with its result.
+function affinity(a,b) {
+  if(b.role==='help'&&!b.faq)return 5
+  if(a.role==='help'||b.role==='help')return 0
+  if(a.role==='configurator'&&['compare','pricing','proof','metrics'].includes(b.role))return 4
+  if(['pricing','event','visit','collection'].includes(a.role)&&['booking','action','configurator'].includes(b.role))return 4
+  if(['demo','workspace','process','feature','usecase','gallery'].includes(a.role)&&
+    ['compare','proof','metrics'].includes(b.role))return 3
+  if(['demo','feature','integration','workspace'].includes(a.role)&&b.role==='process')return 2
+  if(b.role==='action'&&a.role!=='action')return 1
+  return 0
+}
+
 export function sequence(brief) {
   const {carry,parts}=brief
   if(!carry)return []
   const {rows}=carry
   const path=[]
+  const score=j=>{
+    const i=rows[j]
+    return brief.kind!=='dashboard'&&i>1&&rows[j-1]===i-1?affinity(parts[i-1],parts[i]):0
+  }
   for(const [j,i] of rows.entries()){
     const current=parts[i],prev=parts[rows[j-1]]
-    const adjacent=!!j && rows[j-1]+1===i
     const end=j===rows.length-1
-    // A close pair shares space. Never pull a later section into the cover.
-    const joined=adjacent&&i>1&&brief.kind!=='dashboard'
-    const intro=!j
-    const role=current.role
-    const image=['photo','work','film','model'].includes(current.source)
-    const phase=intro?'start':end?'result':'follow'
-    let move
-    if(intro){
-      move=image?'Show the whole subject. Make one identifying detail easy to find.':
-        'Use one recognizable example. Put the first action on the object it changes.'
-    }else if(role==='pricing'){
-      move='Derive the amount from that choice. Show the rate, units and quantity with the total. Keep assumptions and extra charges in view.'
+    const weight=score(j)
+    const joined=weight>0&&!path[i-1]?.joined&&weight>=score(j+1)
+    const phase=!j?'start':end?'result':'follow'
+    const {role,source}=current
+    let note=''
+    if(role==='pricing'){
+      note='Show the rate, units and quantity behind this total. Include any extra charges.'
     }else if(role==='action'){
-      move='Keep the actual result and its conditions in reach of the action. Match the confirmation or file to the last change.'
+      note='Place the action beside the current result. Check the confirmation after an edit.'
     }else if(role==='visit'){
-      move='Make times and prices comparable before selecting. Keep directions with that visit.'
-    }else if(end&&!image){
-      move='Keep the actual result and its conditions in reach. Verify the last change through this step.'
-    }else if(image){
-      move=prev.source===current.source?'Keep the subject recognizable. Move in to a new detail or out to its context. Do not repeat the opening crop.':
-        'Show exactly where that choice matters in the real image. Keep the deciding detail legible on a phone.'
-    }else if(current.source==='data'){
-      move='Follow the same record into its comparison. Keep units and reference scale stable when a value changes.'
-    }else if(current.source==='ui'){
-      move='Show the selected state doing the next job at reading size. Bring the changed part forward and drop the earlier chrome.'
-    }else{
-      move='Answer the next doubt about that selection. Keep the answer next to the evidence.'
+      note='Keep directions and opening times with the selected place.'
+    }else if(role==='end'){
+      // The closing view already has a material-specific instruction.
+    }else if(!j){
+      note=current.views?'Establish a detail the reader will recognize later.':'Keep the first choice easy to identify.'
+    }else if(rows[j-1]+1!==i){
+      note='Restore the selected item without restating the introduction.'
+    }else if(['photo','work','film'].includes(source)&&role!=='compare'){
+      note=prev.source===source?'Change scale. Show what the earlier crop left out.':
+        'Show where the choice matters. Keep that detail legible on phones.'
+    }else if(source==='ui'&&prev.source!=='ui'){
+      note='Bring the selected item to its new control. Drop unrelated chrome.'
+    }else if(source==='data'&&prev.source!=='data'&&role!=='metrics'){
+      note='Keep the same record identifiable in the comparison.'
+    }else if(end&&role!=='help'){
+      note='Check that the last edit survives here.'
     }
-    const link=joined?'Share the preceding frame. Skip another big introduction. ':
-      !intro&&!adjacent?'Restore just enough context to recognize it. ':''
-    path[i]={phase,joined,step:j+1,note:link+move}
+    path[i]={phase,joined,step:j+1,note}
   }
   return path
 }

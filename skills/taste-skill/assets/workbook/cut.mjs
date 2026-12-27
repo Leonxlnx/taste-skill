@@ -101,7 +101,7 @@ export function fitBlock(row, partSpec, brief) {
 
   // When the product is the interface, a filmstrip or a single picture
   // seat can host that product. A second seat must add a second state.
-  if(interactive&&keys.has('d')&&!/\b(?:compare|second|another|before|after|views|devices|changes|different|two|three|parallel|zwei|wechseln|nebeneinander|verschiedene|vorher|nachher|vergleich|vergleichen)\b/i.test(local)){
+  if(interactive&&keys.has('d')&&role!=='compare'&&!/\b(?:compare|second|another|before|after|views|devices|changes|different|two|three|parallel|zwei|wechseln|nebeneinander|verschiedene|vorher|nachher|vergleich|vergleichen)\b/i.test(local)){
     for(const k of ['m','n','o','q'])del(k)
   }
   let room=views-(keys.has('d')?1:0)
@@ -109,9 +109,11 @@ export function fitBlock(row, partSpec, brief) {
   if(row.back && !keys.has('m'))return
   // Large controls belong to a real surface. They cannot fill a column
   // on the basis of an ordinary verb like “try” or “inspect”.
-  if(keys.has('c')&&keys.has('d')&&role!=='workspace'&&
+  if(keys.has('c')&&(keys.has('d')||interactive&&keys.has('m'))&&role!=='workspace'&&!extra?.keep.includes('c')&&
     !/\b(filter|filtering|sort|configure|settings|customize|sliders?|filters?|dimensions|parameters?|fields|einstellungen|filtern|sortieren|regler)\b/i.test(local)){
-    if(adjacent('c','d')||adjacent('c','i')||adjacent('c','h')) del('c')
+    // A cut can bring previously separated cells together. A single
+    // action belongs inside its working view even after that reflow.
+    if(!opening||adjacent('c','d')||adjacent('c','i')||adjacent('c','h')||adjacent('c','m'))del('c')
   }
   const have=group=>[...keys].some(k=>group.includes(k))
   if(opening){

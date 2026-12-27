@@ -36,6 +36,13 @@ function draw(list,seed,key,score){
 // It cannot borrow its content or move an unrelated prop into the story.
 function choices(brief,spec,index,seed,recent,chosen,exact){
   const {kind}=brief,{role,source,goal}=spec
+  // Common details belong beside a decision. A word like "booking" in a
+  // condition cannot establish the need for a form or a list of questions.
+  if(role==='help'&&!spec.faq&&source==='type'&&(!exact||exact.id==='flow-p'&&!exact.reading)){
+    return [{id:'flow-p',layoutId:'flow-p',wide:'p',phone:'p',order:'p',role,
+      family:'column',form:'type',paired:false,shape:silhouette({wide:'p'}),
+      seats:{p:'inline detail'},removed:0,rank:0,basic:true,inline:true}]
+  }
   const head=!index
   const match=question((head?brief.offer+' ':'')+goal)
   const {layouts}=catalog()
@@ -65,6 +72,15 @@ function choices(brief,spec,index,seed,recent,chosen,exact){
     const same=pool.find(c=>c.id===exact.id&&(!exact.reading||exact.reading===c.reading))
     if(!same)throw Error('The saved selection no longer fits. Start a new workbook.')
     return [same]
+  }
+  if(!head&&spec.views){
+    // Grounds and controls can vary. The two sides of an actual comparison
+    // must survive the draw before we start optimizing for novelty.
+    const visible=t=>t.order.match(/[mnoqd]/g)?.length??0
+    if(role==='compare'&&spec.views>=2&&source!=='data')
+      pool=fresh(pool,t=>!t.back&&visible(t)===2)
+    if(['demo','casework','compare','integration','configurator','collection','proof','feature','usecase','story','gallery'].includes(role))
+      pool=fresh(pool,t=>visible(t)>0||source==='data'&&t.order.includes('t'))
   }
   // Opposite edges still make one split. The allowance belongs to the
   // whole page, and recent *visual forms* count even if seeds change.
