@@ -16,6 +16,14 @@
     "question": "Should typing reorder the articles and show how each search word affects their scores?"
   },
   {
+    "id": "autosave",
+    "material": "draft|typed note|save handler|unsaved edits|offline form|autosave|Entwurf|Eingabe|Notiz|automatisch speichern",
+    "operation": "simulate offline|disconnect|save fails|drop the connection|failed write|move reset|compare saves|offline speichern|Verbindung trennen|Speichern schlägt fehl|Fehler beheben",
+    "outcome": "draft survives|keep the edit|no data loss|preserve unsaved text|failed save clears|note stays|Entwurf bleibt|Eingabe behalten|Datenverlust|retten",
+    "avoid": "game save|audio editor|offline maps|Spielstand|Karten herunterladen",
+    "question": "Should a failed save leave the original draft available to edit?"
+  },
+  {
     "id": "binding",
     "material": "art book|photo book|bound volume|illustrated plates|print collection|museum catalogue|book cover|book spine|page corner|book pages|two-page spread|Bildband|Fotobuch|Kunstbuch|Tafelwerk|Druckgrafiken|Ausstellungskatalog|Bucheinband|Buchrücken|Seitenecke|Buchseiten|Doppelseite",
     "operation": "turn a page|flip through|leaf through|open the cover|drag a corner|browse plates|magnify|zoom into details|look closer|inspect a print|umblättern|durchblättern|blättern|Buch aufschlagen|an der Ecke ziehen|Seite umlegen|vergrößern|reinzoomen|genauer anschauen|unter die Lupe",
@@ -232,12 +240,44 @@
     "question": "Should users play three beats against four and shift where the two rhythms meet?"
   },
   {
+    "id": "presscheck",
+    "material": "colour separations|color separations|ink plate|ink layers|riso print|linocut|print registration|Druckplatte|Farbplatte|Druckfarben|Linolschnitt",
+    "operation": "align ink|move plate|registration marks|misalignment|ink offset|shift ink|out of register|Passermarken|Versatz|Platte ausrichten|Farbe verschieben",
+    "outcome": "new impression|pull a proof|registered print|print proof|save print|ink alignment|Probedruck|Abzug|Passer überprüfen|Druck prüfen",
+    "avoid": "register account|document printer|ticket printer|Anmeldung|Registrierung|Treiber",
+    "question": "Should a proof reflect the exact position of a movable ink plate?"
+  },
+  {
     "id": "prism",
     "material": "one photo|single photograph|same picture|high resolution photo|original image|portrait|focal point|viewfinder|zoom dial|shutter|ein einziges Foto|dasselbe Foto|hochauflösendes Foto|Originalfoto|Einzelaufnahme|Porträt|Bildmotiv|Sucher|Zoomrad|Auslöser",
     "operation": "crop|reframe|zoom in|punch in|frame a shot|tap to focus|turn the dial|take two shots|trim the edges|compare crops|zuschneiden|neu rahmen|ranzoomen|näher ran|Ausschnitt wählen|Fokus setzen|Motiv antippen|am Zoomrad drehen|auslösen|Beschnitt vergleichen",
     "outcome": "two crops|different framings|tight crop|wide shot|close-up|two proofs|what gets cut off|outside the frame|left out|best composition|zwei Bildausschnitte|Bildausschnitt|Detailaufnahme|Totale|engerer Ausschnitt|was fehlt|was wegfällt|was abgeschnitten wird|außerhalb des Bildes|Bildwirkung vergleichen",
     "avoid": "batch resize|background removal|face retouching|photo carousel|Stapelverarbeitung|Hintergrund entfernen|Haut retuschieren|Fotokarussell",
     "question": "Should visitors compare two crops of one photo to see what each leaves out?"
+  },
+  {
+    "id": "proofglass",
+    "material": "print details|two lithographs|paired scans|historic posters|engraving lines|Drucke|Lithografien|Plakate|Scans",
+    "operation": "drag the lens|magnify|loupe|zoom into details|inspect stamp|Vergrößerung|Lupe bewegen|Details vergrößern|hineinzoomen",
+    "outcome": "compare marks|matching landmarks|corresponding details|same strokes|both prints|beide Drucke|Stempel vergleichen|dieselbe Stelle|gleiche Linie",
+    "avoid": "book pages|turn pages|map zoom|Seiten umblättern|Landkarte",
+    "question": "Should a lens reveal corresponding marks in two high-resolution originals?"
+  },
+  {
+    "id": "recut",
+    "material": "photo campaign|concert photograph|multiple crops|focal image|poster and ticket|Konzertfoto|Kampagnenfoto|Bildformate",
+    "operation": "set a focal point|mark the subject|reframe|crop a portrait|change crop|Bildausschnitt wählen|Fokus setzen|Bild zuschneiden",
+    "outcome": "subject stays visible|face stays in frame|three formats|aspect ratios|all crops|mehrere Formate|Gesicht sichtbar|alle Ausschnitte",
+    "avoid": "magazine cover|video trim|camera focusing|Titelseite|Videoschnitt|Kamerafokus",
+    "question": "Should one chosen detail stay in frame across several formats?"
+  },
+  {
+    "id": "relief",
+    "material": "trail map|hiking route|terrain map|topographic map|Wanderkarte|Tourenkarte|Wanderweg|Geländemodell",
+    "operation": "choose waypoint|select a stop|pin a point|switch from map|keep position|Wegpunkt wählen|Stopp auswählen|Punkt merken",
+    "outcome": "elevation profile|height profile|altitude profile|same stop|Höhenprofil|Streckenprofil|Geländeprofil",
+    "avoid": "city bus timetable|live directions|route planner|Fahrplan|Routenplanung",
+    "question": "Should a trail waypoint stay selected when the map unfolds into an elevation profile?"
   },
   {
     "id": "replay",
@@ -294,6 +334,14 @@
     "outcome": "spectrogram|sonogram|frequency plot|audio spectrum|heatmap|sound print|frequency bands|WAV|export excerpt|save a snippet|download clip|spectrum|Hz|Sonogramm|Spektrogramm|Frequenz|Frequenzbild|Spektrum|Klangbild|WAV Datei|herunterladen|Tonstück|speichern",
     "avoid": "live feed|transcribe|bpm detection|editing video|sound effects button|microphone level|Transkription|Sprache erkennen|Video schneiden|Echtzeitaufnahme",
     "question": "Should selecting part of a recording reveal its frequency pattern and let visitors play or export that exact passage?"
+  },
+  {
+    "id": "sunroom",
+    "material": "window shade|sun path|bench|reading room|daylight|roof overhang|Sonnenstand|Sitzbank|Fenster|Dachüberstand",
+    "operation": "set the hour|move the sun|change the canopy|drag the sun|simulate light|vary time|Uhrzeit ändern|Sonne bewegen|Schatten simulieren",
+    "outcome": "full shade|shadow length|sun hits|lit area|shaded seat|bench in shade|Schattenwurf|Bank im Schatten|beleuchtete Fläche",
+    "avoid": "train seat|weather forecast|solar forecast|Wettervorhersage|Sitzplatzreservierung",
+    "question": "Does a changing sun angle determine when a physical surface is fully shaded?"
   },
   {
     "id": "trace",

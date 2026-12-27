@@ -1,6 +1,12 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ["autosave","Test what happens to an unsaved draft offline. Move the faulty reset and retry the same edit.","A form, a reproducible offline failure and two local save implementations."],
+  ["presscheck","Align a misplaced ink plate to the registration marks and take a proof.","Separable ink masks with shared registration marks and enough detail to reveal a small offset."],
+  ["proofglass","Magnify a detail in two prints and compare the corresponding marks at the same scale.","Two high-resolution scans, credits and matching landmarks with source coordinates."],
+  ["recut","Pick one focal point and keep it visible through several crops of a campaign photograph.","Three credited photographs with known subjects, format sizes and one short title."],
+  ["sunroom","Move the sun or roof edge and choose a time when the seat is fully shaded.","A section through the room, window and shade geometry, and a time-dependent light direction."],
+  ["relief","Carry a selected point on a trail into its elevation profile.","A sampled terrain or contour survey, a route with distances and named stops at known elevations."],
   ["cast","Choose fields on a concert programme and inspect the same values in the extracted records.","Several events with matching properties, venue photos and a labelled sample source. Supply photos and credits."],
   ["coverprint","Choose and crop a photograph for a magazine cover. Change format without losing the subject.","Four related photographs with known dimensions, credits and a focal point in each."],
   ["scope","Compare how two instruments show the same subject and save the sources behind an answer.","Three sources, two precisely registered images, prepared questions and supporting details for each source."],
@@ -44,6 +50,12 @@ const descriptions=[
 ]
 
 const examples={
+  autosave:"onFix · Reuse the same input after a failed write. Check which copy survived both runs.",
+  presscheck:"onPrint · Save the first proof. Realign the plate and compare it with the original impression.",
+  proofglass:"onSave · Recall both marked details after changing magnification. Keep the references with the pair.",
+  recut:"onSave · Keep the selected subject in the output crops. Inspect every format after changing the title.",
+  sunroom:"onChoose · Reopen the chosen time and overhang. Check the lit surface against the saved view.",
+  relief:"onSelect · Keep the same stop in view when changing from map to profile or back.",
   cast:"onExtract · Omit one column and verify every exported event. Select a value and trace it back to the programme.",
   coverprint:"onChange · Keep a crop, try a different format and see which region of the source file the printer gets.",
   scope:"onSave · Save the chosen comparison with its sources. Try a second question without losing the first selection.",
@@ -70,6 +82,35 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  autosave:["ui work",1,
+    /\b(autosave|drafts?|edits?|note|notiz\w*|entwurf\w*|entwurfe|zwischenspeicher\w*)\b/,
+    /\b(offline|disconnect\w*|connection drops?|network fail\w*|verbindung\w*|netzwerkfehler\w*)\b/,
+    /\b(los[te]|losing|preserv\w*|keep|surviv\w*|clear\w*|fix\w*|retain\w*|lost|verloren|verlier\w*|behalt\w*|rett\w*|losch\w*|sicher\w*|erhalt\w*)\b/,
+    /\b(save\w*|autosave|saving|writ\w*|speicher\w*|zwischenspeicher\w*)\b/],
+  presscheck:["work ui",1,
+    /\b(inks?|riso\w*|lithogra\w*|printing|linocut|print\w*|druck\w*|farbplatte\w*|farbschicht\w*)\b/,
+    /\b(offset\w*|registration marks?|misalign\w*|alignment|out of register|register marks?|passermarken?|versatz|passerkreuz\w*|verschoben\w*)\b/,
+    /\b(proofs?|proofing|export\w*|impression|proof print|probedruck\w*|abzug\w*|andruck\w*)\b/],
+  proofglass:["work photo",2,
+    /\b(prints?|lithographs?|posters?|engravings?|scans?|plakate?\w*|drucke?\w*|stiche\w*|lithograf\w*)\b/,
+    /\b(magnif\w*|loupe|lens|zoom\w*|lupe\w*|vergro\w*)\b/,
+    /\b(compare|match\w*|correspond\w*|both|side by side|vergleich\w*|beiden|gegenuber\w*)\b/,
+    /\b(details?|marks?|lines?|stamps?|strokes?|lettering|stellen?|linienstarke|stempel\w*|strich\w*)\b/],
+  recut:["work photo ui",3,
+    /\b(photographs?|photos?|photoshoot|images?|fotos?|aufnahmen?|bild\w*)\b/,
+    /\b(focus|focal point|face|keep (?:the )?subject|fokus\w*|gesicht\w*|motiv\w*)\b/,
+    /\b(crop\w*|framing|refram\w*|ausschnitt\w*|zuschneid\w*|zuschnitt\w*|bildausschnitt\w*)\b/,
+    /\b(formats|ratios|sizes|tickets?|posters?|formate\w*|grossen|plakat\w*|eintrittskarten?)\b/],
+  sunroom:["work ui data model",1,
+    /\b(sun\w*|shade\w*|shadow\w*|daylight|sonne\w*|schatten\w*|tageslicht)\b/,
+    /\b(bench\w*|seats?|room\w*|terrace|window\w*|sill\w*|overhang|fenster\w*|dach\w*|sitz\w*|bank|raum\w*)\b/,
+    /\b(time\w*|hours?|afternoon|sun angle|through the day|sun path|uhrzeit\w*|stunde\w*|nachmittag\w*|tagesverlauf|sonnenstand)\b/,
+    /\b(choose|adjust\w*|shift\w*|try|vary|drag|move|simulat\w*|scrub|change|wahl\w*|verstell\w*|schieb\w*|zieh\w*|ander\w*|simulier\w*)\b/],
+  relief:["work ui data model",1,
+    /\b(trail\w*|map\w*|route\w*|hike\w*|terrain|strecke\w*|wander\w*|weg\w*|karte\w*)\b/,
+    /\b(elevation profile|height profile|altitude profile|hohenprofil\w*|gelandeprofil\w*)\b/,
+    /\b(stop\w*|waypoint\w*|poi\w*|position\w*|punkt\w*|halt\w*|station\w*|wegpunkt\w*)\b/,
+    /\b(switch\w*|select\w*|carry|keep|pin|lift|follow|turn\w*|wahl\w*|behalt\w*|folge\w*|ubertrag\w*|wechsel\w*|markier\w*)\b/],
   cast:['ui data work',1,
     /\b(concert\w*|festivals?|programme|program|line ?up\w*|gigs?|spielplan\w*|konzert\w*|programm\w*)\b/,
     /\b(events?|shows?|concerts?|gigs?|dates?|acts?|spieltermine?|auftritte?|konzert\w*|termine?|veranstaltung\w*)\b/,
@@ -237,6 +278,12 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  autosave:/\b(video game|multiplayer|photos?|draft horses?|audio files?|spielstand\w*|spiel\w*|fotograf\w*)\b/,
+  presscheck:/\b(offset price|printer driver|printer setup|squeegee|rakel|treiber\w*|registration form)\b/,
+  proofglass:/\b(page turn|book pages?|colour match|color match|camera manual|blattern|seitenwechsel|farbabgleich)\b/,
+  recut:/\b(video edit|magazine cover|lens focus|depth of field|export code|titelbild|titelseite|scharfentiefe)\b/,
+  sunroom:/\b(weather forecast|uv index|window seat tickets?|train timetable|wetter\w*|zugfahr\w*)\b/,
+  relief:/\b(live navigation|driving directions|real time gps|bus timetable|echtzeitnavigation|fahrplan)\b/,
   cast:/\b(calendar import|add to (?:my )?calendar|ticket booking|code samples?|audio files?|eintrittskarten?|kalendereintrag\w*)\b/,
   coverprint:/\b(insurance|coverage|cover letters?|song covers?|album\w*|books?|bewerbung\w*|versicher\w*)\b/,
   scope:/\b(not registered|different framing|unrelated|unregistered|reduce noise|map tiles?|mismatched|nicht deckungsgleich|unterschiedliche ausschnitte)\b/,

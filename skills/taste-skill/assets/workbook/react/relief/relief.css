@@ -1,0 +1,579 @@
+.vr-relief {
+  --vr-ink: #172f3b;
+  --vr-paper: #f3f6f3;
+  --vr-trail: #bc1644;
+  --vr-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --vr-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 690px;
+  overflow: hidden;
+  color-scheme: light;
+  color: var(--vr-ink);
+  background: var(--vr-paper);
+  font: 400 16px/1.3 var(--vr-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vr-relief, .vr-relief *, .vr-relief *::before, .vr-relief *::after {
+  box-sizing: border-box;
+}
+
+.vr-relief button {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vr-relief button:focus-visible {
+  outline: 3px solid #00587a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px white;
+}
+
+.vr-relief button:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+
+.vr-relief svg {
+  display: block;
+}
+
+.vr-relief .vr-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 0;
+}
+
+.vr-relief .vr-lift {
+  flex: 1;
+}
+
+.vr-relief .vr-stage canvas,
+.vr-relief .vr-lines,
+.vr-relief .vr-stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.vr-relief .vr-stage::after {
+  content: "";
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 58% 39% at -4% -3%, #f6f8f6 14%, rgba(245,248,246,.94) 47%, rgba(245,248,246,0)),
+    radial-gradient(ellipse 21% 26% at 98% 0%, rgba(248,250,247,.93) 3%, rgba(247,249,247,0)),
+    linear-gradient(to bottom, rgba(246,248,245,.66), transparent 25%),
+    linear-gradient(to top, #f3f6f3 1%, rgba(243,246,243,.98) 8%, rgba(243,246,243,.8) 15%, rgba(243,246,243,.28) 22%, transparent 30%);
+}
+
+.vr-relief .vr-heading {
+  position: absolute;
+  z-index: 4;
+  left: 4.9cqw;
+  top: clamp(26px, 5.1svh, 66px);
+  pointer-events: none;
+  text-shadow: 0 1px 9px rgba(248,250,248,.9);
+}
+
+.vr-relief .vr-heading h2 {
+  font: 400 clamp(58px, min(6.55cqw, 10.4svh), 108px)/1 var(--vr-serif);
+  letter-spacing: -.066em;
+  margin: 0 0 14px -.038em;
+  color: var(--vr-ink);
+}
+
+.vr-relief .vr-heading p {
+  font: 550 clamp(14px, 1.15cqw, 18px)/1.3 var(--vr-sans);
+  letter-spacing: -.015em;
+  color: var(--vr-ink);
+  margin: 0;
+}
+
+.vr-relief .vr-heading p span,
+.vr-relief .vr-current i {
+  font-style: normal;
+  margin: 0 .28em;
+}
+
+.vr-relief .vr-key {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(13px, 1cqw, 15px);
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.vr-relief .vr-compass {
+  position: absolute;
+  z-index: 3;
+  top: clamp(26px, 5svh, 64px);
+  right: 4.9cqw;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.vr-relief .vr-compass svg {
+  width: clamp(72px, 6.8cqw, 100px);
+  overflow: visible;
+  font: 700 12px var(--vr-serif);
+}
+
+.vr-relief .vr-scale {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, var(--vr-ink) 50%, #fafbf9 50%) 1;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 0 4px white, 0 0 8px white;
+}
+
+.vr-relief .vr-lines {
+  z-index: 2;
+  color: var(--vr-ink);
+}
+
+.vr-relief .vr-route-edge {
+  stroke: #fafbf8;
+  stroke-width: 8.5;
+  filter: drop-shadow(0 1px 2px rgba(20,40,52,.35));
+}
+
+.vr-relief .vr-route {
+  stroke: var(--vr-ink);
+  stroke-width: 3.6;
+  stroke-dasharray: 6 6;
+}
+
+.vr-relief .vr-covered {
+  stroke: var(--vr-trail);
+  stroke-width: 4.6;
+}
+
+.vr-relief .vr-grade {
+  fill: none;
+  stroke: #801333;
+  stroke-width: 11;
+  stroke-dasharray: 1.8 5;
+}
+
+.vr-relief .vr-section text {
+  fill: var(--vr-ink);
+  font: 550 clamp(12px, 1.05cqw, 16px) var(--vr-sans);
+  letter-spacing: -.014em;
+}
+
+.vr-relief .vr-marker {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vr-relief .vr-marker[aria-pressed="true"] {
+  z-index: 5;
+}
+
+.vr-relief .vr-marker:focus-visible {
+  z-index: 6;
+}
+
+.vr-relief .vr-dot {
+  width: 16px;
+  height: 16px;
+  background: var(--vr-ink);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--vr-ink), 0 2px 6px rgba(10,30,40,.44);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.vr-relief .vr-marker[data-reached="true"] .vr-dot {
+  background: var(--vr-trail);
+  box-shadow: 0 0 0 1.5px #921236, 0 2px 6px rgba(10,30,40,.4);
+}
+
+.vr-relief .vr-marker[aria-pressed="true"] .vr-dot {
+  transform: scale(1.47);
+  box-shadow: 0 0 0 1.7px var(--vr-trail), 0 0 0 5px rgba(251,253,249,.56), 0 2px 7px rgba(10,30,40,.44);
+}
+
+.vr-relief .vr-map-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.2cqw, 19px);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  color: #132d3d;
+  -webkit-text-stroke: 4px rgba(250,252,249,.93);
+  paint-order: stroke fill;
+  text-shadow: 0 0 4px #fff, 0 0 9px #fff;
+}
+
+.vr-relief .vr-map-name > span {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .86em;
+  font-weight: 550;
+  letter-spacing: -.01em;
+  pointer-events: none;
+}
+
+.vr-relief .vr-marker[aria-pressed="true"] .vr-map-name {
+  color: #9c0d34;
+  font-weight: 750;
+}
+
+.vr-relief .vr-controls {
+  position: absolute;
+  z-index: 5;
+  left: 4.9cqw;
+  right: 4.9cqw;
+  bottom: clamp(28px, 5.2svh, 66px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.vr-relief .vr-current,
+.vr-relief .vr-switch {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.vr-relief .vr-current {
+  gap: 12px;
+}
+
+.vr-relief .vr-current button {
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 1px solid rgba(23,47,59,.36);
+  border-radius: 50%;
+  transition: background-color 140ms, border-color 140ms;
+}
+
+.vr-relief .vr-current svg {
+  width: 21px;
+}
+
+.vr-relief .vr-current output {
+  min-width: clamp(224px, 18cqw, 270px);
+  display: grid;
+  gap: 7px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.vr-relief .vr-current strong {
+  font: 400 clamp(32px, 3cqw, 46px)/1 var(--vr-serif);
+  letter-spacing: -.05em;
+}
+
+.vr-relief .vr-current output span {
+  font-size: clamp(13px, 1.06cqw, 16px);
+  letter-spacing: -.012em;
+  font-weight: 500;
+}
+
+.vr-relief .vr-switch-wrap {
+  display: grid;
+  text-align: center;
+  gap: 9px;
+}
+
+.vr-relief .vr-switch {
+  padding: 4px;
+  border-radius: 99px;
+  border: 1px solid rgba(23,47,59,.3);
+  background: rgba(249,251,249,.7);
+}
+
+.vr-relief .vr-switch button {
+  border-radius: 99px;
+  height: 46px;
+  min-width: clamp(106px, 8.8cqw, 134px);
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 1.12cqw, 17px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  transition: color 140ms, background-color 140ms;
+}
+
+.vr-relief .vr-switch button[aria-pressed="true"] {
+  background: var(--vr-ink);
+  color: #fff;
+}
+
+.vr-relief .vr-switch svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.vr-relief .vr-hint {
+  font-size: 13px;
+  color: #3a5660;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vr-relief .vr-marker[data-liftable="true"] { cursor: grab; }
+  .vr-relief[data-dragging="true"] .vr-marker { cursor: grabbing; }
+  .vr-relief .vr-marker[aria-pressed="false"]:hover .vr-dot { transform: scale(1.25); }
+  .vr-relief .vr-current button:hover:not(:disabled),
+  .vr-relief .vr-switch button[aria-pressed="false"]:hover { background-color: #dce5e3; }
+}
+
+@media (hover: none) {
+  .vr-relief .vr-hint { display: none; }
+}
+
+/* The still edition keeps both views and the complete stop table together. */
+.vr-relief[data-static="true"] {
+  height: auto;
+  min-height: max(100svh, 690px);
+}
+
+.vr-relief .vr-map {
+  flex: 1 0 auto;
+  min-height: max(350px, 26cqw);
+}
+
+.vr-relief .vr-map::after {
+  background:
+    radial-gradient(ellipse 58% 62% at 0 0, #f6f8f6 14%, rgba(245,248,246,.91) 40%, transparent),
+    linear-gradient(to bottom, rgba(246,248,245,.72), transparent 39%),
+    linear-gradient(to top, var(--vr-paper), transparent 20%);
+}
+
+.vr-relief .vr-map .vr-compass { top: 18px; right: 3.3cqw; }
+.vr-relief .vr-map .vr-compass svg { width: 63px; }
+.vr-relief .vr-map .vr-scale { display: none; }
+
+.vr-relief .vr-profile {
+  flex: 0 0 auto;
+  height: max(180px, 28svh);
+}
+
+.vr-relief .vr-profile::after {
+  display: none;
+}
+
+.vr-relief .vr-profile .vr-dot {
+  width: 13px;
+  height: 13px;
+}
+
+.vr-relief .vr-stop-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.4cqw;
+  list-style: none;
+  margin: 0;
+  padding: 18px 4.9cqw 4.6svh;
+}
+
+.vr-relief .vr-stop-list button {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 7px;
+  width: 100%;
+  padding-top: 12px;
+  text-align: left;
+  color: var(--vr-ink);
+  font-size: clamp(12px, 1.08cqw, 16px);
+  border-top: 1px solid rgba(23,47,59,.34);
+}
+
+.vr-relief .vr-stop-list strong {
+  grid-column: 1 / -1;
+  font: 400 clamp(20px, 2cqw, 34px)/1.2 var(--vr-serif);
+  letter-spacing: -.035em;
+}
+
+.vr-relief .vr-stop-list button[aria-pressed="true"] {
+  color: #a0113b;
+  border-color: currentColor;
+  box-shadow: inset 0 2px currentColor;
+  font-weight: 600;
+}
+
+.vr-relief .vr-stop-list button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+@container (max-width: 669px) {
+  .vr-relief .vr-lift::after {
+    background: linear-gradient(to bottom, #f6f8f6 0%, rgba(246,248,246,.92) 9%, rgba(246,248,246,.6) 16%,
+      transparent 29%, transparent 60%, rgba(243,246,243,.4) 70%, rgba(243,246,243,.94) 80%, #f3f6f3 89%);
+  }
+  .vr-relief .vr-heading {
+    top: clamp(20px, 3.4svh, 36px);
+    left: 5.6cqw;
+  }
+  .vr-relief .vr-heading h2 {
+    font-size: clamp(39px, 11.6cqw, 58px);
+    margin-bottom: 8px;
+  }
+  .vr-relief .vr-heading p {
+    font-size: clamp(12.5px, 3.5cqw, 15px);
+  }
+  .vr-relief .vr-key {
+    margin-top: 6px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .vr-relief .vr-key svg { width: 27px; }
+  .vr-relief .vr-compass { top: 2.3svh; right: 3.6cqw; }
+  .vr-relief .vr-compass svg { width: clamp(59px, 17cqw, 76px); }
+  .vr-relief .vr-scale,
+  .vr-relief .vr-hint { display: none; }
+  .vr-relief .vr-route-edge { stroke-width: 6.5; }
+  .vr-relief .vr-route { stroke-width: 3; stroke-dasharray: 4 5; }
+  .vr-relief .vr-covered { stroke-width: 3.8; }
+  .vr-relief .vr-grade { stroke-width: 9; stroke-dasharray: 1.6 4; }
+  .vr-relief .vr-map-name {
+    font-size: clamp(13px, 3.65cqw, 15px);
+    -webkit-text-stroke-width: 3.5px;
+  }
+  .vr-relief .vr-dot { width: 15px; height: 15px; }
+  .vr-relief .vr-section text { font-size: clamp(10.5px, 3.1cqw, 13px); }
+  .vr-relief .vr-controls {
+    flex-direction: column;
+    gap: clamp(14px, 2.15svh, 23px);
+    bottom: max(20px, 3.6svh, env(safe-area-inset-bottom, 0px));
+    left: 4.3cqw;
+    right: 4.3cqw;
+  }
+  .vr-relief .vr-current {
+    width: min(100%, 370px);
+    justify-content: space-between;
+    gap: 0;
+  }
+  .vr-relief .vr-current button {
+    flex-basis: 44px;
+    height: 44px;
+  }
+  .vr-relief .vr-current output {
+    min-width: 0;
+    gap: 6px;
+  }
+  .vr-relief .vr-current strong { font-size: clamp(29px, 8.6cqw, 36px); }
+  .vr-relief .vr-current output span { font-size: clamp(11.5px, 3.25cqw, 14px); }
+  .vr-relief .vr-switch-wrap { width: min(100%, 290px); }
+  .vr-relief .vr-switch { padding: 3px; }
+  .vr-relief .vr-switch button { height: 44px; font-size: 15px; }
+  .vr-relief .vr-map { min-height: 313px; }
+  .vr-relief .vr-map::after {
+    background: linear-gradient(to bottom, #f6f8f6, rgba(246,248,246,.85) 22%, transparent 48%,
+      transparent 72%, rgba(243,246,243,.4) 86%, #f3f6f3);
+  }
+  .vr-relief .vr-profile { height: max(164px, 22svh); }
+  .vr-relief .vr-profile .vr-dot { width: 12px; height: 12px; border-width: 2px; }
+  .vr-relief .vr-stop-list {
+    display: block;
+    padding: 4px 5.6cqw max(13px, env(safe-area-inset-bottom, 0px));
+  }
+  .vr-relief .vr-stop-list button {
+    grid-template-columns: minmax(0, 1fr) 65px 75px;
+    align-items: center;
+    gap: 0;
+    height: clamp(44px, 5.65svh, 50px);
+    font-size: 13px;
+    padding: 0;
+    text-align: right;
+  }
+  .vr-relief .vr-stop-list strong {
+    grid-column: auto;
+    text-align: left;
+    font-size: 20px;
+  }
+  .vr-relief .vr-stop-list button[aria-pressed="true"] {
+    box-shadow: none;
+    border-color: rgba(23,47,59,.34);
+  }
+  .vr-relief .vr-stop-list button[aria-pressed="true"] strong::before {
+    content: "";
+    display: inline-block;
+    margin-right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-relief *, .vr-relief *::after, .vr-relief *::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .vr-relief .vr-stage canvas { opacity: .09; }
+  .vr-relief .vr-marker .vr-dot { border-color: ButtonText; }
+  .vr-relief .vr-marker[aria-pressed="true"] .vr-dot { border-color: Highlight; }
+  .vr-relief .vr-map-name { -webkit-text-stroke: 0; }
+  .vr-relief .vr-switch button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+
+.vr-result {
+  font: 500 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 1.5rem;
+  color: #172f3b;
+  background: #f3f6f3;
+}

@@ -10,6 +10,43 @@ import { sceneFor, scenes, sceneResult } from '../skills/taste-skill/assets/work
 import { sceneFiles } from '../skills/taste-skill/assets/workbook/scene-files.mjs'
 
 const table=[
+  ["autosave","Keep the draft after an offline save fails.","ui",1],
+  ["autosave","Rette die Notiz beim Speichern im Offline-Modus.","work",1],
+  ["autosave","Fix the offline autosave that clears the draft.","ui",1],
+  ["","Restore a connection to an offline account.","ui",1],
+  ["","Fix the offline draft save in a video game.","ui",1],
+  ["","Keep the editor draft visible offline.","ui",1],
+  ["","Save the draft offline.","ui",1],
+  ["presscheck","Correct the red ink offset and pull a proof.","work",1],
+  ["presscheck","Behebe den Versatz der Farbplatte im Probedruck.","ui",1],
+  ["presscheck","Check the lithograph registration marks before exporting a proof.","work",2],
+  ["","Upload the printing proof.","work",1],
+  ["","Check the offset price for the new printing proof.","work",1],
+  ["","Adjust the printing registration marks.","photo",2],
+  ["proofglass","Compare details in two lithographs with a loupe.","work",2],
+  ["proofglass","Vergleiche die Stempel der beiden Plakate unter der Lupe.","photo",2],
+  ["proofglass","Magnify corresponding lines in the prints.","work",2],
+  ["","Magnify one detail in a poster.","work",1],
+  ["","Compare detail in two prints.","work",2],
+  ["","Compare print details under the loupe in a camera manual.","work",2],
+  ["recut","Keep the subject in view across photo crops for three formats.","photo",3],
+  ["recut","Wähle den Fokus für die Bildausschnitte auf Plakat und Eintrittskarte.","work",3],
+  ["recut","Reframe the photo around a face in two sizes.","ui",3],
+  ["","Crop photos for social media.","photo",3],
+  ["coverprint","Crop photos around a face for a magazine cover in two sizes.","work",5],
+  ["","Keep the subject in view across photo crops for three formats.","photo",1],
+  ["sunroom","Choose the time of day when the bench is in shade.","work",1],
+  ["sunroom","Ändere die Uhrzeit und prüfe den Schatten auf der Bank.","ui",1],
+  ["sunroom","Move the sun through the day over the window sill.","model",1],
+  ["","Choose an afternoon seat by the window.","ui",1],
+  ["","Show an afternoon photo of a shaded bench.","work",1],
+  ["","Choose the weather forecast time for a sun room.","work",1],
+  ["relief","Keep the waypoint selected from trail map to elevation profile.","data",1],
+  ["relief","Wechsle vom Wanderweg ins Höhenprofil und wähle den Wegpunkt.","ui",1],
+  ["relief","Select the same stop on the route and altitude profile.","work",1],
+  ["","Show a trail map and elevation profile.","data",1],
+  ["","Pin the stop on the map in live navigation with elevation profile.","ui",1],
+  ["","Select an elevation profile from the map.","data",1],
   ["cast","Extract fields from the concert programme to a table of events.","ui",1],
   ["cast","Lies die Konzerttermine als Liste aus. Extrahiere alle Felder der Konzerte.","data",1],
   ["cast","Turn the festival line-up into event records.","work",1],
@@ -414,7 +451,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['cast','coverprint','delta','dispatch','flock','foundry','grace','inklink','inspector','prism','ribbon','scope','sonogram','trace'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['autosave','cast','coverprint','delta','dispatch','flock','foundry','grace','inklink','inspector','presscheck','prism','proofglass','recut','relief','ribbon','scope','sonogram','sunroom','trace'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))
