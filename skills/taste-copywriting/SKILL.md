@@ -20,11 +20,11 @@ Could a different business use your claim unchanged? Replace praise with somethi
 
 ## Edit in place
 
-Read just the headings in order. Break runs of commands and matching rhythms. Keep questions the reader can answer here. Say one idea in one sentence with a subject and verb. Cut paired fragments, comma slogans, em dashes, eyebrows and section numbers.
+Read headings with their opening lines. Break runs of commands. If a button names the task, say why it matters. Ask answerable questions. Use full sentences in prose. Cut paired fragments, comma slogans, em dashes, eyebrows and section numbers.
 
 Read each title, caption and control together. Cover the paragraph. Can the reader still choose and predict the result? Cut instructions that repeat controls and idle status lines. Keep field labels, accessible names and warnings that change the choice.
 
-The work and a credit may be enough. A caption earns its place with a detail worth noticing or a decision only the maker could explain. Put dates, units, limits and costs beside the choice. Keep the condition that makes a promise true.
+Read captions side by side. Keep credits. Cut the obvious. Explain a choice or point out a detail people might miss. Place dates, units, costs and limits by choices. Say what each promise requires and from whom.
 
 ## Follow the action
 
