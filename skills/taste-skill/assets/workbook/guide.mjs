@@ -87,7 +87,7 @@ export function blueprint(brief,selection) {
       ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
     ...(!app?[strategy?.more||'Cover the opening. Can you tell whose page this is from a middle view alone? Show a detail or consequence that the first view could not reveal.']:[]),
     'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
-    face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room the title fits at up to '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
+    face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room this proof uses '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
@@ -99,7 +99,7 @@ export function blueprint(brief,selection) {
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
-    ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Widen the group before squeezing letters.']:[]),
+    ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Recheck the final wording at 320px. Fit a shorter title or free up space before squeezing letters.']:[]),
     'Tracks show wide → phone. Repeated letters are one region.',
     'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
     ...(other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',

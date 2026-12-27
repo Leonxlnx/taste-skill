@@ -10,7 +10,8 @@ import {openings,relationship,openingWeight} from './opening.mjs'
 import {fitBlock} from './cut.mjs'
 import {question} from './match.mjs'
 import {hash,repeated} from './record.mjs'
-import {part,silhouette,slots} from './grid.mjs'
+import {silhouette,slots} from './grid.mjs'
+import {fitting,titleStudy} from './type.mjs'
 
 const jitter=(seed,id)=>(hash(seed+'/'+id)+.5)/4294967296
 const fresh=(list,predicate)=>{
@@ -133,25 +134,30 @@ function choices(brief,spec,index,seed,recent,chosen,exact,path){
   return draw(finalists,seed+'-final',x=>x.shape,x=>x.rank*.32)
 }
 
-function chooseSheet(brief,recent,first,seed,exact) {
+function chooseSheet(brief,recent,seed,exact) {
   if(brief.brand)return null
   const {type}=catalog()
   const all=Object.values(type).flat()
   if(exact){
     const sheet=all.find(s=>s.id===exact)
     if(!sheet)throw Error('This edition has no matching type study.')
-    return sheet
+    return titleStudy(sheet,brief.title)
   }
-  const narrow=part(first,first.order.includes('i')?'i':'h')<.65
   const match=question([brief.offer,brief.reader,brief.proof].join(' '))
   let pool=fresh(all,s=>s.fit.includes(brief.kind))
   if(brief.voice)pool=fresh(pool,s=>s.voice===brief.voice)
   else if(['software','dashboard'].includes(brief.kind))pool=fresh(pool,s=>s.voice!=='printed')
-  if(narrow||brief.title.length>36) pool=fresh(pool,s=>s.title[2]<=103 && s.title[1]<800)
   pool=fresh(pool,s=>!repeated(recent,s.id,10,4))
   pool=fresh(pool,s=>!repeated(recent,s.title[0],3,3))
   const options=distinct(draw(pool,seed+'-type',s=>s.id,s=>match(s)*.7),s=>s.title[0]).slice(0,5)
-  return draw(options,seed+'-font',s=>s.id,s=>match(s)*.38)[0]
+  // Keep the draw order. Only pass over a cut when another finalist fits.
+  let first
+  for(const s of draw(options,seed+'-font',s=>s.id,s=>match(s)*.38)){
+    const sheet=titleStudy(s,brief.title)
+    first??=sheet
+    if(!fitting(brief.title,sheet.title,284).check)return sheet
+  }
+  return first
 }
 
 function effectRequest(brief,spec,slot,index,used) {
@@ -261,7 +267,7 @@ export function plan(brief,{seed,recent=[],replay}={}) {
     // Never pass a source-specific prop or metaphor through a class name.
     entries.push({...item,...item.reading&&{relationship:relationship(item)},id:'book-'+hash('shape/'+index+'/'+layoutId+'/'+pick.wide),layoutId,goal:spec.goal,source:spec.source})
   }
-  const type=chooseSheet(brief,recent,entries[0],seed,replay?.type)
+  const type=chooseSheet(brief,recent,seed,replay?.type)
   choreography(brief,entries,recent,seed,replay?.rows)
   const paint=assign(brief,seed,recent,replay?.surface)
   if(paint)entries[0].surface=paint.name
