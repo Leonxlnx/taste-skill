@@ -6,7 +6,7 @@ import {mkdtempSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {startChrome,openTab,CPU_GL} from '../skills/taste-skill/scripts/lib/browser.mjs'
-import {studyFrames,renderStudy} from '../skills/taste-skill/assets/workbook/values.mjs'
+import {studyFrames,renderStudy,insideFrames,renderInside} from '../skills/taste-skill/assets/workbook/values.mjs'
 import {travel} from '../skills/taste-skill/assets/workbook/travel.mjs'
 import {labelScan} from '../skills/taste-skill/assets/workbook/labels.mjs'
 import {reviewer} from '../skills/taste-skill/assets/workbook/check.mjs'
@@ -96,6 +96,25 @@ try{
     })]
   },image)
   assert(check[0]===1436 && check[1]>100 && check[2]<6 && check[3]>100,JSON.stringify(check))
+  assert.deepEqual(insideFrames([]),[])
+  const middle=insideFrames([...stops,...phones,{...stops[0],step:0,y:8000},{...phones[0],ms:70,y:5000}])
+  assert.deepEqual(middle.map(x=>x.y),[1600,2400])
+  assert.deepEqual(insideFrames(stops.slice(0,3)),[])
+  const mobile=Array.from({length:14},(_,i)=>({...phones[0],y:844*i,name:'private'}))
+  const other=insideFrames(mobile)
+  assert.deepEqual(other.map(f=>f.y),[844,4220,6752,10128])
+  assert(!JSON.stringify(other).includes('private'))
+  const eq=insideFrames([phones[0],phones[1],{...phones[1],y:1688}])
+  assert.deepEqual(eq.map(f=>f.y),[844])
+  const interior=await evaluate(renderInside,[...middle,...other])
+  const size=await evaluate(async data=>{
+    const i=new Image()
+    i.src='data:image/jpeg;base64,'+data
+    await i.decode()
+    return [i.width,i.height]
+  },interior)
+  assert.deepEqual(size,[1404,1239])
+  assert.equal(await evaluate(renderInside,[]),null)
   // Inputs and heading stay in one task. The result remains in that
   // workspace through keyboard acceptance and reversal at both widths.
   for(const name of ['edit','nest']){

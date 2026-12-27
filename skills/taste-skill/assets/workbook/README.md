@@ -192,3 +192,9 @@ node "<skill>/scripts/workbook.mjs" --inspect show-faq-minus
 ```
 
 The generated `index.html` is a private offline catalog of work studies. Search by a concrete action. Try complete interactions under **Try it**, view desktop and phone layouts, scrub individual motion tracks or try a headline with the shipped faces. The motion strips show timing on simple specimens. They are separate from finished interactions. Layouts are distinct by shape within each role. Different roles can share geometry. Type settings include families, size, weight, tracking, line height, reading measure and controls. They are combinations of the shipped fonts.
+
+## Review the middle
+
+On long public pages the full browser check saves `inside.jpg` beside `values.jpg`. It reuses up to four real views per width, excluding any that overlap the first or last viewport. Short pages may have no such frame. No new browser capture or upload is involved.
+
+Before adjusting type or color, try to name what someone could learn or choose just from this sheet. For a difficult decision, show two plausible outcomes on the same material at the same scale. Keep a familiar point still while the reader changes what matters. Look for an honest case where the answer changes. Preserve any chosen result in the next step. Skip this comparison if there is no competing interpretation or choice.

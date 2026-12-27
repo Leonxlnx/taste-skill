@@ -69,4 +69,73 @@ export async function renderStudy(frames){
 export async function study(tab,frames,photos){
   const chosen=studyFrames(frames)
   if(chosen.length)photos.values=Buffer.from(await tab.evaluate(renderStudy,chosen),'base64')
+  const inside=insideFrames(frames)
+  if(inside.length)photos.inside=Buffer.from(await tab.evaluate(renderInside,inside),'base64')
+}
+
+// Judge a long page with neither its opening nor its closing viewport.
+// Sample the same real scroll positions as the original run. Task states,
+// movie samples and a return trip must never fill a missing scroll stop.
+export function insideFrames(frames){
+  const out=[]
+  for(const mobile of [false,true]){
+    const first=frames.find(f=>(mobile?f.width<600:f.width>=960)&&f.y===0&&f.step==null&&f.ms==null)
+    if(!first)continue
+    const {width,height}=first
+    const stops=[first]
+    for(const f of frames)
+      if(f.width===width&&f.height===height&&f.ms==null&&f.step==null&&f.y>stops.at(-1).y)stops.push(f)
+    const last=stops.at(-1).y
+    const middle=stops.filter(f=>f.y>=height&&f.y+height<=last)
+    // Keep an evenly spaced selection. Drop very near duplicates in a
+    // short section. Four phone frames fit beside each other at 1x.
+    const count=Math.min(4,middle.length)
+    let previous=-Infinity
+    for(let i=0;i<count;i++){
+      const {y,data}=middle[count===1?0:Math.round(i*(middle.length-1)/(count-1))]
+      if(y-previous<height*.45)continue
+      out.push({width,height,y,data})
+      previous=y
+    }
+  }
+  return out
+}
+
+export async function renderInside(frames){
+  const rows=[]
+  let total=0,width=0
+  for(const phone of [false,true]){
+    const group=frames.filter(f=>phone===(f.width<600))
+    if(!group.length)continue
+    const limit=phone?4:2, max=phone?336:684
+    const w=Math.min(max,Math.floor(740*group[0].width/group[0].height))
+    const h=Math.round(group[0].height*w/group[0].width)
+    for(let i=0;i<group.length;i+=limit){
+      const items=group.slice(i,i+limit)
+      rows.push({items,w,h,top:total})
+      width=Math.max(width,(w+12)*items.length+12)
+      total+=h+36
+    }
+  }
+  if(!width)return null
+  const sheet=document.createElement('canvas')
+  sheet.width=width
+  sheet.height=total+12
+  const ctx=sheet.getContext('2d')
+  ctx.fillStyle='#252525'
+  ctx.fillRect(0,0,width,sheet.height)
+  ctx.font='15px system-ui'
+  ctx.fillStyle='#fafafa'
+  ctx.imageSmoothingQuality='high'
+  for(const {items,w,h,top}of rows){
+    for(const [i,p]of items.entries()){
+      const x=12+i*(w+12)
+      const image=new Image()
+      image.src='data:image/jpeg;base64,'+p.data
+      await image.decode()
+      ctx.fillText(p.width+'px    ↓ '+p.y+'px',x,top+25)
+      ctx.drawImage(image,x,top+36,w,h)
+    }
+  }
+  return sheet.toDataURL('image/jpeg',.92).split(',')[1]
 }
