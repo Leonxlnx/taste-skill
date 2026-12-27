@@ -1,3 +1,4 @@
+import { specimen } from './specimen.mjs'
 import { evidence } from './evidence.mjs'
 import {section as purpose} from './sections.mjs'
 // The generated instructions refer to the current project only. Raw archetype
@@ -67,6 +68,7 @@ export function blueprint(brief,selection) {
   const scene=sceneFor(brief)
   const pieces=recommend(brief), path=sequence(brief)
   const strategy=evidence(brief)
+  const example=specimen(brief,seed)
   const seen=new Set()
   const response=[
     'Workbook '+seed+'   '+brief.kind,
@@ -76,7 +78,7 @@ export function blueprint(brief,selection) {
     '',
     strategy?.first||material[head.source],stageNote(head)??picture[head.form],
     ...(head.source==='ui'||head.source==='data'||head.source==='work'?
-      ['When inventing a sample, build the visual from a fact that changes the outcome. Replace stock artwork with something a person using it would need to see.']:
+      [example||'When inventing a sample, build the visual from a fact that changes the outcome. Replace stock artwork with something a person using it would need to see.']:
       ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
     ...(brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
       ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
