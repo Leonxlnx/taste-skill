@@ -1,0 +1,233 @@
+.panorama {
+  --pn-half: 26%;
+  --pn-height: 55%;
+  --pn-x: 3%;
+  --pn-y: 13%;
+  --pn-space: calc((100% - var(--pn-height)) * 0.235);
+  --pn-ease: cubic-bezier(0.65, 0, 0.28, 1);
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: var(--panorama-height, clamp(320px, 100svh, 80rem));
+  min-block-size: 320px;
+  overflow: hidden;
+  background: #05090c;
+  color: #f0f3f5;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  color-scheme: dark;
+}
+
+.panorama :where(button, img, canvas, svg, h2, div, span) {
+  box-sizing: border-box;
+}
+
+.panorama button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+  text-align: inherit;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panorama button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.panorama .panorama__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-in;
+}
+
+.panorama .panorama__stage:focus-visible {
+  outline-offset: -6px;
+}
+
+.panorama .panorama__stage[data-area="side"] { cursor: pointer; }
+.panorama .panorama__stage[data-area="outside"] { cursor: default; }
+.panorama .panorama__stage[data-dragging] { cursor: grabbing; }
+.panorama[data-view="full"] .panorama__stage { cursor: zoom-out; touch-action: auto; }
+
+.panorama .panorama__stage img,
+.panorama .panorama__canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  border-radius: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+.panorama .panorama__canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panorama .panorama__canvas[hidden] { display: none; }
+
+.panorama .panorama__photo,
+.panorama .panorama__wing {
+  top: 50%;
+  width: calc(2 * var(--pn-half));
+  height: var(--pn-height);
+  object-fit: cover;
+}
+
+.panorama .panorama__photo {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.panorama[data-view="full"] .panorama__photo {
+  width: calc(100% - 2 * var(--pn-x));
+  height: calc(100% - 2 * var(--pn-y));
+  object-fit: contain;
+}
+
+.panorama .panorama__wing {
+  transform-origin: right center;
+  right: calc(50% + var(--pn-half) + 1%);
+  transform: translateY(-50%) perspective(100cqw) rotateY(44deg);
+  filter: brightness(0.74);
+}
+
+.panorama .panorama__wing--right {
+  transform-origin: left center;
+  right: auto;
+  left: calc(50% + var(--pn-half) + 1%);
+  transform: translateY(-50%) perspective(100cqw) rotateY(-44deg);
+}
+
+.panorama .panorama__heading {
+  position: absolute;
+  pointer-events: none;
+  top: var(--pn-space);
+  left: 50%;
+  width: 86%;
+  transform: translate(-50%, -50%);
+  transition: top 660ms var(--pn-ease), transform 660ms var(--pn-ease);
+}
+
+.panorama .panorama__heading h2 {
+  color: inherit;
+  margin: 0;
+  padding: 0 0 0.07em;
+  font: normal 400 clamp(1.7rem, min(10.6cqw, 9.4cqh), 7rem)/1.12
+    "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  letter-spacing: -0.05em;
+  text-transform: none;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  animation: panorama-caption 370ms cubic-bezier(0.19, 0.85, 0.26, 1);
+}
+
+.panorama[data-view="full"] .panorama__heading {
+  top: calc(var(--pn-y) / 2);
+  transform: translate(-50%, -50%) scale(0.62);
+}
+
+.panorama .panorama__controls {
+  position: absolute;
+  left: 50%;
+  bottom: var(--pn-space);
+  transform: translate(-50%, 50%);
+  transition: bottom 660ms var(--pn-ease);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 6.4cqw, 110px);
+  font-size: clamp(16px, 1.32cqw, 20px);
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
+
+.panorama[data-view="full"] .panorama__controls { bottom: calc(var(--pn-y) / 2); }
+
+.panorama .panorama__controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 48px;
+  gap: 0.64em;
+  letter-spacing: inherit;
+  transition: opacity 180ms ease;
+}
+
+.panorama .panorama__controls svg {
+  display: block;
+  transition: transform 320ms cubic-bezier(0.22, 0.85, 0.22, 1);
+}
+
+.panorama .panorama__previous svg,
+.panorama .panorama__next svg {
+  width: clamp(34px, 4.1cqw, 62px);
+  height: auto;
+}
+
+.panorama .panorama__toggle svg { width: 1.1em; height: 1.1em; }
+.panorama .panorama__controls button:active { opacity: 0.64; }
+.panorama .panorama__controls button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.panorama .panorama__error { position: relative; font-size: 17px; }
+
+.panorama .panorama__description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes panorama-caption {
+  from { transform: translateY(0.2em); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (hover: hover) {
+  .panorama .panorama__previous:hover svg { transform: translateX(-6px); }
+  .panorama .panorama__next:hover svg { transform: translateX(6px); }
+  .panorama .panorama__toggle:hover svg { transform: scale(1.16); }
+}
+
+@container (max-width: 440px) {
+  .panorama .panorama__controls { gap: 4.5cqw; }
+  .panorama[data-view="full"] .panorama__heading {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panorama .panorama__controls,
+  .panorama .panorama__heading,
+  .panorama .panorama__heading h2,
+  .panorama .panorama__controls button,
+  .panorama .panorama__controls svg {
+    animation: none;
+    transition: none;
+  }
+}

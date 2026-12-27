@@ -1,0 +1,386 @@
+.op-print {
+  --op-paper: #f4f3ef;
+  --op-inset: clamp(20px, 3.5cqw, 64px);
+  --op-vspace: clamp(18px, min(3.35cqw, 6cqh), 60px);
+  --op-knob: clamp(44px, 4cqw, 55px);
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #06070a;
+  color: var(--op-paper);
+  color-scheme: dark;
+  container: op-print / size;
+  font: 480 15px/1.2 Instrument, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.op-print *,
+.op-print *::before,
+.op-print *::after {
+  box-sizing: border-box;
+}
+
+.op-print button,
+.op-print input {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.op-print button:focus-visible,
+.op-print .op-print__scale:focus-within {
+  outline: 2px solid var(--op-paper);
+  outline-offset: 6px;
+}
+
+.op-print button:disabled {
+  cursor: default;
+}
+
+.op-print svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.op-print .op-print__art,
+.op-print .op-print__art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.op-print .op-print__art:focus-visible {
+  outline-offset: -5px;
+}
+
+.op-print .op-print__art canvas {
+  pointer-events: none;
+}
+
+.op-print .op-print__art[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.op-print .op-print__pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.82);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px #000b);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.op-print .op-print__art[data-dragging="true"] .op-print__pin,
+.op-print .op-print__art:focus-visible .op-print__pin {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.op-print .op-print__top,
+.op-print .op-print__tools {
+  position: absolute;
+  left: var(--op-inset);
+  right: var(--op-inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  user-select: none;
+}
+
+.op-print .op-print__top {
+  top: var(--op-vspace);
+}
+
+.op-print .op-print__name {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font: 550 clamp(26px, 2.22cqw, 36px)/1 InkPress, Instrument, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.065em;
+}
+
+.op-print .op-print__name svg {
+  width: 1.04em;
+  height: 1.04em;
+  margin-top: -0.07em;
+}
+
+.op-print .op-print__save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-width: 137px;
+  min-height: 45px;
+  padding: 0 19px 0 21px;
+  border-radius: 999px;
+  color: #141416;
+  background: var(--op-paper);
+  font-weight: 590;
+  font-size: 15px;
+  pointer-events: auto;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.op-print .op-print__save[aria-busy="true"] {
+  cursor: progress;
+}
+
+.op-print .op-print__tools {
+  bottom: var(--op-vspace);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, min(52%, 665px)) 1fr;
+  column-gap: 24px;
+}
+
+.op-print .op-print__transport {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 13px;
+  border-radius: 100px;
+  pointer-events: auto;
+}
+
+.op-print .op-print__reset {
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+
+.op-print .op-print__dial {
+  width: var(--op-knob);
+  height: var(--op-knob);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(244 243 239 / 44%);
+  border-radius: 100%;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.op-print .op-print__settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(33px, 5.2cqw, 92px);
+}
+
+.op-print .op-print__scale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  min-height: 50px;
+  cursor: ew-resize;
+  pointer-events: auto;
+  border-radius: 3px;
+}
+
+.op-print .op-print__reading {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 510;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 80%);
+}
+
+.op-print .op-print__reading > span {
+  color: #b7b7ba;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.op-print .op-print__gauge {
+  position: relative;
+  height: 22px;
+  margin-inline: 3px;
+  display: block;
+}
+
+.op-print .op-print__marks {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #515256;
+  background:
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 6px) center left / 100% 8px no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 30px) center left / 100% 14px no-repeat;
+}
+
+.op-print .op-print__marks--on {
+  color: #cacacc;
+}
+
+.op-print .op-print__needle {
+  display: block;
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 23px;
+  border-radius: 5px;
+  background-color: var(--op-paper);
+  box-shadow: 0 0 0 2px #0a0a0c;
+  transform: translate(-50%, -50%);
+  transition: height 160ms ease;
+}
+
+.op-print .op-print__scale input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.op-print .op-print__error {
+  position: absolute;
+  top: 50%;
+  margin: 0;
+  left: var(--op-inset);
+  right: var(--op-inset);
+  text-align: center;
+}
+
+.op-print .op-print__error--save {
+  top: calc(var(--op-vspace) + 60px);
+  color: #ffd2be;
+  text-align: right;
+  text-shadow: 0 1px 5px #000;
+}
+
+@media (hover: hover) {
+  .op-print .op-print__art:hover .op-print__pin {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .op-print .op-print__transport:hover .op-print__dial {
+    border-color: var(--op-paper);
+    background-color: rgb(244 243 239 / 9%);
+  }
+
+  .op-print .op-print__save:hover:not(:disabled) {
+    background-color: white;
+    transform: translateY(-2px);
+  }
+
+  .op-print .op-print__scale:hover .op-print__needle {
+    height: 27px;
+  }
+}
+
+.op-print .op-print__save:active:not(:disabled),
+.op-print .op-print__transport:active .op-print__dial {
+  transform: scale(0.95);
+}
+
+@container op-print (max-width: 850px) {
+  .op-print .op-print__caption {
+    display: none;
+  }
+
+  .op-print .op-print__tools {
+    grid-template-columns: var(--op-knob) minmax(0, 1fr) var(--op-knob);
+    column-gap: clamp(29px, 7cqw, 65px);
+  }
+
+  .op-print .op-print__settings {
+    gap: clamp(22px, 6cqw, 52px);
+  }
+}
+
+@container op-print (max-width: 570px) {
+  .op-print .op-print__name {
+    font-size: 24px;
+    gap: 7px;
+  }
+
+  .op-print .op-print__save {
+    min-width: 115px;
+    min-height: 41px;
+    gap: 8px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .op-print .op-print__tools {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 17px;
+    row-gap: 20px;
+    font-size: 14px;
+  }
+
+  .op-print .op-print__caption {
+    display: block;
+  }
+
+  .op-print .op-print__transport {
+    gap: 9px;
+  }
+
+  .op-print .op-print__settings {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    gap: 28px;
+  }
+
+  .op-print .op-print__scale {
+    min-height: 48px;
+    gap: 8px;
+  }
+}
+
+@container op-print (max-height: 470px) {
+  .op-print .op-print__tools {
+    bottom: 12px;
+    row-gap: 8px;
+  }
+
+  .op-print .op-print__top {
+    top: 12px;
+  }
+
+  .op-print .op-print__scale {
+    gap: 4px;
+    min-height: 42px;
+  }
+
+  .op-print .op-print__dial {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-print .op-print__save,
+  .op-print .op-print__dial,
+  .op-print .op-print__needle,
+  .op-print .op-print__pin {
+    transition: none;
+  }
+}

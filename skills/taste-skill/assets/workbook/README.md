@@ -157,6 +157,18 @@ function enhance(details) {
 
 `hover` uses the root or your `trigger` for hover and focus. `toggle` follows a boolean. `scrub` uses `seek(fraction)`. Call `play()` on `act`, `swap` or `enter` when the corresponding action really happens. These three start in their finished state. A success mark belongs to a successful operation. Keep it out of the initial state. `mount` returns null for missing or duplicate parts or an unavailable animation API.
 
+## Build a React scene around a real decision
+
+Use `node "<skill>/scripts/workbook.mjs" --scenes` to see which tasks have a complete React implementation. Add `--json` for the inventory. When the action and available material fit, the plan can suggest one scene. Ordinary site work needs no extra source. That hint leaves the project and framework alone. A still page, a quiet task and a dashboard get no automatic suggestion.
+
+```sh
+node "<skill>/scripts/workbook.mjs" --scene gesture
+```
+
+Open the returned README in the new `.taste-skill/scene-gesture` folder. Each export contains the component, its scoped CSS, a usage example and integration notes. The variable lettering scene also brings its typeface and license. A second export gets another folder. No dependency is installed. Move just the code you use into a React 19 project. Keep the example's photo, font, data and brand choices out of unrelated work. Image examples expect local assets. Read the file list and source notes before mounting the example. Pictures are not bundled in the source export. Supply the actual files and their credits, fit the scene to the section and retest its focal points. Components that touch the DOM run on the client.
+
+Choose by what the visitor can do. For a printmaking course the visitor might pull a second color across their own word. For an exhibition with finished prints they might need to inspect minute details instead. A generic request for excitement is insufficient. Work with the existing object and retain its state through the transition. Verify touch, keyboard, reduced motion and a full round trip in the host layout.
+
 ## Reuse a working interaction
 
 Start with something the visitor wants to do. Each match in `plan.txt` points to a folder containing a module, CSS and a short usage guide. Adapt the behavior with your own inputs, spacing, type and assets. Keep the existing app in charge of state. Mount after the markup exists and use the documented cleanup when a view changes. Try keyboard, touch, reversal and reduced motion. A similar-looking example with a different outcome is a poor match.

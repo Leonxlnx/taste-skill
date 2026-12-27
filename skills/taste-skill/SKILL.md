@@ -49,7 +49,7 @@ Kinds `software product portfolio place site dashboard`. Media `ui data photo wo
 
 Design the opening, strongest middle view and ending together. Give each a different reason to look. A repeated subject can change scale or meaning. Preserve the selection across changes. Keep shared scenes together. Do not restart every scene with a heading.
 
-Use `layout.html`, `page.css` and `OFL.txt`. A letter is one group. Before changing the measured spacing compare the actual line at the face’s default on desktop and phone. Avoid a site-wide size formula. Wire each relevant suggested behavior to real data in your styles. For other interactions try `--components` then `--component <name>` or `--find "action"` then `--track <id>`. See [Workbook](assets/workbook/README.md) for bindings, replay and the offline library. Keep the plan private.
+Use `layout.html`, `page.css` and `OFL.txt`. A letter is one group. Before changing the measured spacing compare the actual line at the face’s default on desktop and phone. Avoid a site-wide size formula. Wire each relevant suggested behavior to real data in your styles. For a substantial React interaction match the task and material in `--scenes`, then use `--scene <name>`. Replace the example subject and styling. For small actions use `--components` or `--find "action"`. See [Workbook](assets/workbook/README.md) for bindings, replay and the offline library. Keep the plan private.
 <!-- /full -->
 
 For small edits preserve surrounding decisions. Without tools sketch the same brief privately. Try two structures that change what fills the frame and where the action happens. Use the stronger one on both desktop and phone. Swapping the two sides of a split repeats it.

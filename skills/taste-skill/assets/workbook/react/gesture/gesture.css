@@ -1,0 +1,368 @@
+.gesture {
+  --paper: #ffe6eb;
+  --ink: #27141f;
+  --soft: #714752;
+  --rule: #45223229;
+  --ease: cubic-bezier(.2, .78, .18, 1);
+  box-sizing: border-box;
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Instrument, "Instrument Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gesture *, .gesture *::after, .gesture *::before { box-sizing: border-box; }
+.gesture :is(button, input) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: -.025em;
+  touch-action: manipulation;
+}
+.gesture button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 600;
+  transition: background-color .18s, transform .2s var(--ease), opacity .18s, color .2s;
+}
+.gesture button:disabled { opacity: .33; cursor: default; }
+.gesture button:active:not(:disabled) { transform: scale(.95); }
+.gesture button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.gesture :is(button, input, [tabindex]):focus-visible {
+  outline: 2px solid #6c3ad2;
+  outline-offset: 3px;
+}
+.gesture-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  margin-inline: clamp(16px, 3.4cqw, 74px);
+  padding-top: clamp(20px, 4.3svh, 52px);
+}
+.gesture-head h2 {
+  font-size: clamp(32px, 2.85cqw, 49px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.065em;
+  margin: 0;
+}
+.gesture-head p {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 25px;
+  margin: 0;
+  color: var(--soft);
+  font-size: clamp(16px, 1.18cqw, 19px);
+  letter-spacing: -.02em;
+}
+.gesture-actions {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gesture-actions button {
+  height: 48px;
+  border-radius: 100px;
+  padding-inline: 18px;
+}
+.gesture-actions .gesture-undo { width: 48px; padding: 0; }
+.gesture-actions .gesture-save {
+  padding-inline: 21px 24px;
+  margin-left: 6px;
+  background: var(--ink);
+  color: #fff8f8;
+}
+.gesture .gesture-remove {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gesture-stage {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+.gesture .gesture-stage:focus-visible { outline-offset: -4px; }
+.gesture-stage.is-editing { cursor: grab; }
+.gesture-stage.is-editing:active { cursor: grabbing; }
+.gesture-stage canvas, .gesture-nodes {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gesture-ghost { opacity: 0; }
+.gesture-thread {
+  fill: none;
+  stroke: #fff8f9;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #35162666);
+  animation: gesture-thread .55s var(--ease) both;
+}
+.gesture-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: #fff9f9;
+  stroke: var(--ink);
+  stroke-width: 2;
+  animation: gesture-point .34s cubic-bezier(.18, .8, .26, 1.4) backwards;
+}
+.gesture-node.is-picked { fill: var(--ink); stroke: white; stroke-width: 2.5; }
+.gesture-stage.is-editing :is(.gesture-node, .gesture-handle rect) { pointer-events: all; }
+.gesture-handle { animation: gesture-handle .22s var(--ease) backwards; }
+.gesture-handle line {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  filter: drop-shadow(0 1px 0 #fff8);
+}
+.gesture-handle rect { fill: white; stroke: var(--ink); stroke-width: 2; }
+.gesture-nodes.is-trace { animation: gesture-trace 1.5s ease forwards; }
+.gesture-nodes.is-trace .gesture-node { stroke-width: 1.4; }
+.gesture-nodes:is(.is-live, .is-trace) .gesture-thread {
+  stroke-dasharray: none;
+  animation: none;
+}
+.gesture-nodes.is-live .gesture-thread { stroke-linejoin: round; }
+.gesture-foot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  padding: 0 12px max(env(safe-area-inset-bottom), clamp(20px, 4.4svh, 52px));
+}
+.gesture-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px 10px 10px;
+  border: 1px solid #6225391a;
+  border-radius: 48px;
+  background: #fffcfa;
+  box-shadow: 0 2px 3px #4e0b2010, 0 8px 22px -8px #65192e26;
+}
+.gesture-mode {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px 100px;
+  isolation: isolate;
+}
+.gesture-mode::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 50% 0 0;
+  border-radius: 32px;
+  background: var(--ink);
+  transition: transform .36s var(--ease);
+}
+.gesture-mode[data-edit="true"]::before { transform: translateX(100%); }
+.gesture-mode button { height: 48px; border-radius: 32px; }
+.gesture-mode button[aria-pressed="true"] { color: #fff9fa; }
+.gesture-mode button svg { width: 20px; height: 20px; }
+.gesture-inks {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  padding-inline: 17px;
+}
+.gesture-inks::before, .gesture-inks::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  height: 28px;
+  width: 1px;
+  transform: translateY(-50%);
+  background: var(--rule);
+}
+.gesture-inks::before { left: 0; }
+.gesture-inks::after { right: 0; }
+.gesture-inks button {
+  position: relative;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+}
+.gesture-inks button span, .gesture-inks button::before {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  transition: transform .28s var(--ease), opacity .22s;
+}
+.gesture-inks button::before {
+  content: "";
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 1.7px solid var(--ink);
+  transform: scale(.74);
+  opacity: 0;
+}
+.gesture-inks button[aria-pressed="true"]::before { transform: scale(1); opacity: 1; }
+.gesture-width, .gesture-gauge { display: flex; align-items: center; }
+.gesture-width { gap: 13px; font-weight: 600; letter-spacing: -.025em; }
+.gesture-gauge { width: clamp(102px, 10cqw, 156px); position: relative; }
+.gesture-gauge svg {
+  position: absolute;
+  width: 100%;
+  height: 18px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.gesture-gauge input {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: none;
+}
+.gesture-gauge input::-webkit-slider-thumb {
+  appearance: none;
+  background: #fffcfa;
+  width: 21px;
+  height: 21px;
+  border: 2px solid var(--ink);
+  border-radius: 100%;
+  box-shadow: 0 2px 4px #39101c2b;
+}
+.gesture-gauge input::-moz-range-thumb {
+  background: #fffcfa;
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--ink);
+  border-radius: 100%;
+}
+@media (hover: hover) {
+  .gesture-actions button:enabled:hover { background-color: #52132b0d; }
+  .gesture-actions .gesture-save:enabled:hover { background-color: #552039; }
+  .gesture-inks button[aria-pressed="false"]:hover span { transform: scale(1.13); }
+  .gesture-mode button[aria-pressed="false"]:hover { color: #ac1342; }
+}
+@container (max-width: 740px) {
+  .gesture-tools { gap: 12px; padding: 8px 16px 8px 8px; }
+  .gesture-mode { grid-template-columns: 84px 84px; }
+  .gesture-mode button { height: 44px; gap: 6px; }
+  .gesture-inks { padding-inline: 12px; gap: 0; }
+  .gesture-inks button { width: 36px; }
+  .gesture-inks button span { width: 24px; height: 24px; }
+  .gesture-inks button::before { width: 33px; height: 33px; }
+  .gesture-width { gap: 9px; }
+  .gesture-gauge { width: 85px; }
+  .gesture-head { gap: 6px; }
+  .gesture-head p { grid-column: 1 / -1; }
+  .gesture-actions { grid-row: 1; }
+  .gesture-actions button { padding-inline: 13px; height: 42px; }
+  .gesture-actions .gesture-undo { width: 42px; }
+  .gesture-actions .gesture-save { padding-inline: 15px; }
+}
+@container (max-width: 580px) {
+  .gesture-head { padding-top: 16px; }
+  .gesture-head h2 { font-size: clamp(24px, 6.4cqw, 31px); }
+  .gesture-head p { font-size: 15px; }
+  .gesture-actions { gap: 0; font-size: 15px; }
+  .gesture-actions button { padding-inline: 10px; height: 40px; }
+  .gesture-actions .gesture-undo { width: 38px; }
+  .gesture-actions .gesture-save { padding-inline: 14px; }
+  .gesture-actions .gesture-save svg { display: none; }
+  .gesture-foot { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .gesture-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: min(100%, 390px);
+    gap: 6px 12px;
+    padding: 10px 12px 4px;
+    border-radius: 28px;
+    font-size: 15px;
+  }
+  .gesture-mode { grid-template-columns: 1fr 1fr; }
+  .gesture-mode button { gap: 5px; }
+  .gesture-inks { padding: 0; }
+  .gesture-inks::before, .gesture-inks::after { display: none; }
+  .gesture-width {
+    grid-column: 1 / -1;
+    padding: 2px 8px 0;
+    border-top: 1px solid var(--rule);
+    gap: 20px;
+  }
+  .gesture-gauge { width: auto; flex: 1; }
+  .gesture-gauge svg { height: 14px; }
+}
+@container (max-width: 405px) {
+  .gesture-head { gap: 4px; }
+  .gesture-head h2 { font-size: clamp(22px, 6.6cqw, 26px); white-space: nowrap; }
+  .gesture-head p { font-size: 14px; gap: 8px; }
+  .gesture-actions { font-size: 14px; }
+  .gesture-actions button { padding-inline: 7px; }
+  .gesture-actions .gesture-save { margin-left: 4px; padding-inline: 11px; }
+  .gesture-mode button svg { display: none; }
+  .gesture-inks button { width: 33px; }
+  .gesture-inks button::before { width: 31px; height: 31px; }
+  .gesture-inks button span { width: 23px; height: 23px; }
+  .gesture-tools { gap: 6px 8px; }
+}
+@media (max-height: 520px) {
+  .gesture { min-height: 320px; }
+  .gesture-head { padding-top: 10px; gap: 0; }
+  .gesture-head h2 { font-size: 24px; }
+  .gesture-head p { font-size: 14px; }
+  .gesture-foot { padding-bottom: 10px; }
+  .gesture-tools { padding-block: 4px; }
+  .gesture-mode button { height: 40px; }
+}
+@keyframes gesture-thread { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gesture-point { from { opacity: 0; transform: scale(.25); } to { opacity: 1; transform: scale(1); } }
+@keyframes gesture-handle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gesture-trace { 0%, 74% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gesture *, .gesture *::before, .gesture *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

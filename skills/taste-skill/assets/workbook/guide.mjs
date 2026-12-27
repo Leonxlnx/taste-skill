@@ -5,6 +5,7 @@ import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
 import { recommend } from './components.mjs'
+import { sceneFor } from './scenes.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
 import { actionCSS } from './action.mjs'
 import { finishNote } from './closing.mjs'
@@ -31,7 +32,7 @@ const picture = {
   surface:'Put the main decision on the working surface, near what it changes.'
 }
 const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ')
-function section(row,i,pieces,spec,turn,seen) {
+function section(row,i,pieces,spec,turn,seen,scene) {
   const ordinary=row.role==='help'&&!spec.faq
   const label=spec.faq?'faq':ordinary?'details':row.role
   const finish=finishNote(row,spec,turn)
@@ -42,6 +43,7 @@ function section(row,i,pieces,spec,turn,seen) {
   return [String(i+1)+'. '+(turn?.joined?'with '+i+'   ':'')+label+' '+note(row.goal),
     ...notes.map(t=>'   '+t),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
+    ...(scene?.index===i?['   React option   --scene '+scene.name+'   '+scene.action+' Needs '+scene.needs[0].toLowerCase()+scene.needs.slice(1)]:[]),
     ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),
     ...row.effects.map(e=>'   '+e.event+'   '+e.id+'   '+e.job+'   '+Object.keys(e.actors).join(', '))].join('\n')
 }
@@ -60,6 +62,7 @@ export function blueprint(brief,selection) {
   const effects=entries.flatMap(r=>r.effects)
   const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
   const travel=!!brief.carry&&['normal','showcase'].includes(brief.motion)
+  const scene=sceneFor(brief)
   const pieces=recommend(brief), path=sequence(brief)
   const seen=new Set()
   const response=[
@@ -89,7 +92,7 @@ export function blueprint(brief,selection) {
     'Start from layout.html and page.css or transfer the spatial idea. Merge a weak region. Never write copy just to fill it.',
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
     ...(path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
-    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen)),
+    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene)),
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(brief.carry?['Try a second choice, reverse it, then check every later occurrence. Mark matching visible text with the same data-wb-bind key for look --full.']:[]),
@@ -124,5 +127,5 @@ export function blueprint(brief,selection) {
     if(row.role==='end')return html.replace('<section','<footer').replace('</section>','</footer>')
     return html
   }).filter(Boolean).join('\n\n')+'\n</div>\n'
-  return {response,css,html,proof,palette,effects,disclosures,pieces,travel}
+  return {response,css,html,proof,palette,effects,disclosures,pieces,travel,scene}
 }

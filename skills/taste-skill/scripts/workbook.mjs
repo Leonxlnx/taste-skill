@@ -4,6 +4,7 @@
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --roles [--json]
          node workbook.mjs --components | --component <name>
+         node workbook.mjs --scenes [--json] | --scene <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
          node workbook.mjs --library
@@ -30,6 +31,8 @@
   --image derives colors from one trusted local JPEG, PNG, AVIF or WebP up to 12 MiB.
   Only this option needs local Chromium. With --replay supply the same material.
   --components lists actions. --component <name> exports a working local example.
+  --scenes pairs React interactions with the material each one needs.
+  --scene <name> exports one React source example. Supply your own media.
   --find returns up to three motion ideas without changing a project.
   --track exports a single self-contained module for an explicit motion ID.
   --library builds a searchable offline catalog with interactive previews.
@@ -59,7 +62,7 @@ function json(file) {
 async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
     roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
-    component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    scene:{type:'string'},scenes:{type:'boolean'},component:{type:'string'},components:{type:'boolean'},image:{type:'string'},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
   if(v.roles){
     if(args.length||Object.keys(v).some(k=>k!=='roles'&&k!=='json'))throw Error('Use --roles with optional --json.')
@@ -82,6 +85,16 @@ async function run(){
       throw Error('Use --find "interaction" with optional --event and --json.')
     const hits=search(v.find,v.event)
     return console.log(v.json?JSON.stringify(hits,null,2):describe(hits))
+  }
+  if(v.scenes||v.scene!==undefined){
+    if(v.scenes&&args.length===0&&Object.keys(v).every(k=>k==='scenes'||k==='json')){
+      const {scenes}=await import('../assets/workbook/scenes.mjs')
+      return console.log(v.json?JSON.stringify(scenes(),null,2):scenes().map(({name,action,needs})=>name+'   '+action+'   '+needs).join('\n'))
+    }
+    if(v.scene===undefined||args.length||Object.keys(v).length!==1)
+      throw Error('Use --scenes with optional --json or --scene <name> alone.')
+    const {exportScene}=await import('../assets/workbook/scene-files.mjs')
+    return console.log(exportScene(v.scene))
   }
   if(v.components||v.component!==undefined) {
     if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <name> alone.')
@@ -111,8 +124,8 @@ async function run(){
   }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
-  const {css,html,proof,palette,effects,disclosures,response,pieces,travel}=blueprint(brief,selection)
-  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces},null,2))
+  const {css,html,proof,palette,effects,disclosures,response,pieces,travel,scene}=blueprint(brief,selection)
+  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces,scene},null,2))
   const folder=reserve('.taste-skill/workbook')
   const add=(name,data)=>writeNew(folder+'/'+name,data)
   const extra=(name,dir='')=>add(name,readFileSync(new URL('../assets/workbook/'+dir+name,import.meta.url)))
