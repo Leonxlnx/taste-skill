@@ -65,6 +65,8 @@ jobs:
         run: node tests/text-encoding.mjs
       - name: photos.mjs writes whole WebP files (skipped without ffmpeg)
         run: node tests/photos-webp.mjs
+      - name: Image sizes follow the Exif orientation
+        run: node tests/image-size.mjs
       - name: Bowtie diagrams pulse every destination
         run: node tests/diagram-bowtie.mjs
       - name: Open-now lines read hours past midnight
