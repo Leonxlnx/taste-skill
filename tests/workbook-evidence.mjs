@@ -1,0 +1,56 @@
+// node tests/workbook-evidence.mjs
+import assert from 'node:assert/strict'
+import { evidence } from '../skills/taste-skill/assets/workbook/evidence.mjs'
+import { readBrief } from '../skills/taste-skill/assets/workbook/brief.mjs'
+import { blueprint } from '../skills/taste-skill/assets/workbook/guide.mjs'
+import { plan } from '../skills/taste-skill/assets/workbook/plan.mjs'
+
+const examples=[
+  ['teach','site','photo','Two-day bookbinding course in York','Show how tension changes the curve of the spine'],
+  ['teach','place','work','An evening course','See where the ink crosses the paper grain'],
+  ['teach','site','film','A practical lesson on glazing','Apply a second coat to a tile'],
+  ['teach','site','photo','Kurs im Holzbau','Eine Fuge am Beispiel erkennen'],
+  ['exhibition','site','work','An exhibition of street photography','Enlarge the shop lettering in the background'],
+  ['exhibition','site','work','The depot shows twelve large prints','Show the texture of the original paper'],
+  ['exhibition','place','photo','Ausstellung im Hafenspeicher','Den Druck vergrößern'],
+  ['protect','software','ui','Assign shifts','Keep the night shift and leave out Saturday'],
+  ['protect','software','ui','Local annotations','Add notes without changing the original'],
+  ['protect','software','data','Planen','Ändere die Dauer und der Betrag bleibt gleich'],
+  ['claim','software','ui','The planning office','Verify a proposed date using two documents and cite the source'],
+  ['claim','site','work','Our weekly newspaper','Check whether both editions support the headline'],
+  ['claim','software','data','Lesen','Antworten mit den Quellen prüfen'],
+  ['commission','portfolio','photo','Camera work','Choose shots for an enquiry'],
+  ['commission','portfolio','film','Animationsstudio','Zwei Referenzen zur Anfrage hinzufügen'],
+  [null,'site','photo','Three-course meal by the river','Inspect our menu'],
+  [null,'place','photo','Workshop for motorcycle repairs','Compare before and after'],
+  [null,'place','photo','An airport hotel with a free shuttle to the museum','Inspect the suite'],
+  [null,'site','photo','A field school','No pictures are available',0],
+  [null,'portfolio','photo','Portraits','Choose a picture for an enquiry',1],
+  [null,'site','work','A course of medication','Compare costs'],
+  [null,'place','photo','A theatre','Inspect an exhibition hall'],
+  [null,'site','work','An exhibition','See opening hours and prices'],
+  [null,'product','photo','Gallery lighting','See the museum lighting in detail'],
+  [null,'software','ui','A counter','Record the same thing twice'],
+  [null,'software','data','Renew a subscription','Keep an eye on billing'],
+  [null,'software','data','A directory','Reorder documents'],
+  [null,'site','work','An agency','View contact details for the commission'],
+  [null,'software','type','A reading list','Open the document to verify an answer',0]
+]
+for(const [match,kind,source,offer,goal,views=2]of examples){
+  const brief={kind,offer,reader:'Website visitors',action:'Explore',parts:[{source,views,goal}]}
+  const choice=evidence(brief)
+  assert.equal(choice?.name??null,match,offer+' / '+goal)
+  assert.equal(evidence({...brief,kind:'dashboard'}),undefined)
+  if(choice){
+    // Website copy is supplied only by the author. Selection notes may not
+    // echo an offer, repeat it as an instruction or generate UI attributes.
+    const real=readBrief(kind,{offer,reader:'Visitors',action:'Explore',proof:goal,media:source,views})
+    const selection=plan(real,{seed:319}),{response,html}=blueprint(real,selection)
+    assert(response.includes(choice.first)&&response.includes(choice.more))
+    assert(!html.includes(choice.first))
+    assert(!html.includes(offer))
+    assert.deepEqual(plan(real,{replay:selection.ticket}),selection)
+  }
+}
+assert.equal(evidence({kind:'site',parts:[]}),undefined)
+console.log('Opening evidence, follow-through and replay OK for',examples.length,'briefs')
