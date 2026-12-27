@@ -1,6 +1,8 @@
 // An optional source suggestion needs a specific task and usable material.
 // The subjects in Example.tsx are never a reason to choose a scene.
 const descriptions=[
+  ['trace','Find the first edit that broke a test and keep the later changes that still work.','A replay of several edits, a repeatable check and a reversible fix. Replace the sample route logic and artwork together.'],
+  ['flock','Follow the calls of a flock in a field recording. Save the time and sound of one call.','A bird recording with measured cues, an illustrated subject and a local loader. Supply the matching audio and credit.'],
   ["inspector","Pick a visible element, reveal its source and edit one property with undo.","Editable React elements and a mapping from each exposed property to its source."],
   ["sonogram","Select part of a recording and hear the sound shown in the spectrogram.","Local audio a listener may audition and cut. A File, Blob or encoded byte buffer. Photographs are optional."],
   ["grace","Replay a job with different grace periods to check which alerts would fire.","A schedule with actual or sample check-ins, missing receipts and time limits."],
@@ -39,6 +41,8 @@ const descriptions=[
 ]
 
 const examples={
+  trace:'onFix · Keep just the repair from the passing revision. Compare the updated route with every later edit preserved.',
+  flock:'onSave · Attach a note to one call. Keep its exact audio range when a different bird is selected.',
   inspector:"onEdit · Change a property in the running screen. Move to a second element and undo. Check both the rendered property and the matching source.",
   grace:"onPolicy · Change the delay. Show how many alerts the same check-ins would cause and how long they would last.",
   sonogram:"onExcerpt · Cut a short passage from a recording. Keep that exact range for review. Check it after moving to another recording.",
@@ -60,6 +64,16 @@ export function scenes(){
 // Require both ideas in the same instruction. Keep the examples out of names,
 // plan headings, price tables, footers, generic design requests and opt-outs.
 const rules={
+  trace:['ui work',1,
+    /\b(edits?|changes?|revisions?|commits?|patches|agent\w*|anderung(?:en)?|bearbeitung(?:en)?|version(?:en)?)\b/,
+    /\b(broke|broken|fail\w*|regression\w*|bricht|brach|fehl\w*|kaputt\w*|fehler\w*)\b/,
+    /\b(first|which|locate\w*|bisect\w*|track down|identify|earliest|erst\w*|welche\w*|finde\w*|ermitt\w*)\b/,
+    /\b(tests?|checks?|assertions?|testlauf\w*|prufung\w*)\b/],
+  flock:['work ui data',1,
+    /\b(cranes?|birds?|flocks?|birdsong|vogel\w*|vogel|kranich\w*)\b/,
+    /\b(calls?|birdsong|cries|rufe?|vogelstimm\w*|vogelsang)\b/,
+    /\b(recording\w*|track|waveform|audio\w*|soundscape|aufnahme\w*|feldaufnahme\w*|tonspur\w*)\b/,
+    /\b(save|mark\w*|annotat\w*|select\w*|choose|tag\w*|notier\w*|wahl\w*|speicher\w*)\b/],
   inspector:['ui work',1,
     /\b(click\w*|point at|pick\w*|select\w*|inspect\w*|choose|tap|anklick\w*|klick\w*|wahl\w*|auswahl\w*|tipp\w*|markier\w*)\b/,
     /\b(preview\w*|displayed|rendered|live (?:page|site)|elements?|components?|widgets?|vorscha\w*|bauteil\w*|element\w*|komponente\w*)\b/,
@@ -202,6 +216,8 @@ const rules={
 
 // Exclude other meanings of these actions, even when every keyword matches.
 const unrelated={
+  trace:/\b(credit|interview\w*|payment|clinical|medical|unit test generator|coverage report|exams?|reports? only)\b/,
+  flock:/\b(identify|classify|species detection|count|detect|monitor|bestimme\w*|erkenn\w*|zahl\w*)\b/,
   inspector:/\b(open in (?:an?|the) editor|source images?|page source only|view only|source maps?|citations?|articles?)\b/,
   grace:/\b(incident reports?|salary|payroll|password|interviews?|applicants?|job openings?|hiring|job offers?|offers?|freelance|stellen\w*)\b/,
   sonogram:/\b(microphones?|mic input|streaming|live inputs?|transmi\w*|live captions?|mikrofo\w*|livestream\w*)\b/,

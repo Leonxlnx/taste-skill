@@ -10,6 +10,16 @@ import { sceneFor, scenes, sceneResult } from '../skills/taste-skill/assets/work
 import { sceneFiles } from '../skills/taste-skill/assets/workbook/scene-files.mjs'
 
 const table=[
+  ['trace','Which agent edit broke the route test? Keep the working changes.','ui',1],
+  ['trace','Finde die erste fehlerhafte Änderung im Testlauf.','work',1],
+  ['trace','Find which commit made the checks fail.','ui',2],
+  ['flock','Choose a bird call in a field recording and save its time.','work',1],
+  ['flock','Speichere die Rufe der Kraniche in der Aufnahme.','data',1],
+  ['flock','Mark each bird call on the audio track.','ui',1],
+  ['','Identify bird species and mark the calls in the recording.','work',1],
+  ['','Choose a bird call in a field recording.','photo',2],
+  ['','Find which edit changed the test title.','ui',1],
+  ['','Show the failed checks for every commit.','work',1],
   ["grace","Replay a missed job and compare alert delays with different grace periods.","data",1],
   ["grace","Vergleiche, wann ein Cronjob je nach Kulanzzeit einen Alarm auslöst.","ui",1],
   ["grace","Try another grace window and see if late worker pings would trigger a notification.","ui",2],
@@ -380,7 +390,7 @@ const pair=table.slice(0,2).map(spec)
 assert.equal(decide(pair).index,1)
 assert.equal(decide(pair).name,table[1][0])
 assert.equal(decide([]),undefined)
-assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','foundry','grace','inklink','inspector','prism','ribbon','sonogram'])
+assert.deepEqual(names.filter(n=>sceneResult(n)).sort(),['delta','dispatch','flock','foundry','grace','inklink','inspector','prism','ribbon','sonogram','trace'])
 assert.equal(sceneResult('__proto__'),undefined)
 const temp=mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'book-scenes-'))
 const cli=fileURLToPath(new URL('../skills/taste-skill/scripts/workbook.mjs',import.meta.url))

@@ -64,6 +64,14 @@
     "question": "Should visitors pick up to three photos from a shoot and put them in order for a client?"
   },
   {
+    "id": "flock",
+    "material": "bird calls|cranes|birdsong|flock|birding|Vogelrufe|Kraniche|Vogelstimmen|Vogelschwarm",
+    "operation": "save a call|tag a sound|annotate the recording|select a call|listen to a bird|Ruf speichern|Aufnahme markieren|einen Ruf auswählen|Vogel hören",
+    "outcome": "saved passage|field notes|recording time|audio excerpt|call timing|Notizen|Zeitpunkt im Ton|Ausschnitt|Ruf im Ton",
+    "avoid": "identify species|species recognition|detect birds|count birds|inventory|video calls|bird migration map|Arten erkennen|Vögel zählen|Videotelefonie",
+    "question": "Does each illustrated bird identify a call the listener can replay and annotate?"
+  },
+  {
     "id": "folio",
     "material": "poster|layered artwork|poster layers|cutouts|type layers|moving elements|keyframes|timeline|time ruler|animation tracks|Plakat|Plakatebenen|Bildebenen|Einzelelemente|Schriftzug|Ausschnitte|Schlüsselbilder|Zeitachse|Zeitleiste|Animationsspuren",
     "operation": "move a layer|drag an object|animate elements|set keyframes|retime|drag the diamonds|scrub the timeline|change easing|start later|shift the timing|Ebene verschieben|Objekt ziehen|Elemente animieren|Keyframes setzen|Timing ändern|Schlüsselbilder verschieben|Zeitpunkt verschieben|zeitlich versetzen|Tempo anpassen|später einsetzen|früher starten",
@@ -262,6 +270,14 @@
     "outcome": "spectrogram|sonogram|frequency plot|audio spectrum|heatmap|sound print|frequency bands|WAV|export excerpt|save a snippet|download clip|spectrum|Hz|Sonogramm|Spektrogramm|Frequenz|Frequenzbild|Spektrum|Klangbild|WAV Datei|herunterladen|Tonstück|speichern",
     "avoid": "live feed|transcribe|bpm detection|editing video|sound effects button|microphone level|Transkription|Sprache erkennen|Video schneiden|Echtzeitaufnahme",
     "question": "Should selecting part of a recording reveal its frequency pattern and let visitors play or export that exact passage?"
+  },
+  {
+    "id": "trace",
+    "material": "code changes|edits|failing check|regression test|commit|version history|Änderungen|Codeänderung|fehlender Test|Testlauf|Versionsverlauf",
+    "operation": "find the first failure|which edit|trace the bug|replay changes|step through revisions|bisect|welche Änderung|Fehler finden|Versionen durchgehen|erste fehlerhafte Version",
+    "outcome": "keep later changes|failing edit|first failure|restore one line|passing version|repair the regression|spätere Änderungen behalten|bestehender Test|Fehler beheben|erste Abweichung",
+    "avoid": "commit message|edit text|coverage report|run history only|payment|medical|hardware faults|Recruiting|Bewerbung|Hardwarefehler",
+    "question": "Should a visitor step through edits to find the first failing check and repair it?"
   },
   {
     "id": "transect",
