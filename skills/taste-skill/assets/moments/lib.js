@@ -103,7 +103,7 @@ export function once(el, fn, { threshold = 0.35, margin = '0px', rescue = 3000 }
 // in a visually hidden span instead of an aria-label axe rejects and screen readers ignore.
 const NAMABLE = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
 const PROHIBITED = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
-export function nameHost(el, text) {
+export function nameHost(el, text, srText = text) {
   if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
   const role = el.getAttribute('role');
   if (role ? !PROHIBITED.test(role) : NAMABLE.test(el.tagName)) {
@@ -111,17 +111,35 @@ export function nameHost(el, text) {
     return;
   }
   let sr = [...el.children].find(c => c.classList.contains('mo-sr'));
+  if (!srText) {
+    if (sr) sr.textContent = '';
+    return;
+  }
   if (!sr) {
     sr = document.createElement('span');
     sr.className = 'mo-sr sr-only';
     sr.setAttribute('style', 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0');
     el.append(sr);
   }
-  sr.textContent = text;
+  sr.textContent = srText;
 }
 
 export function split(el, unit = 'words') {
   const text = el.textContent.replace(/\s+/g, ' ').trim();
+  // Links, buttons and labelled inline elements inside get their own accessible name
+  // while their visible words are hidden with the rest; the fallback skips their words
+  // so a screen reader does not read the same text twice.
+  const named = n => !!(n.getAttribute('aria-label') || n.getAttribute('aria-labelledby')) ||
+    (n.matches('a[href], button') && !!n.textContent.trim());
+  const unspoken = node => {
+    let out = '';
+    for (const n of node.childNodes || []) {
+      if (n.nodeType === 3) out += n.textContent;
+      else if (n.nodeType === 1 && !named(n)) out += unspoken(n);
+    }
+    return out;
+  };
+  const srText = unspoken(el).replace(/\s+/g, ' ').trim();
   const inners = [];
   const wrap = (text, cls) => {
     const s = document.createElement('span');
@@ -157,7 +175,7 @@ export function split(el, unit = 'words') {
   };
   walk(el);
   el.querySelectorAll('.mo-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
-  nameHost(el, text);
+  nameHost(el, text, srText);
   return inners;
 }
 
