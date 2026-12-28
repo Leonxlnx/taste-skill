@@ -1,0 +1,59 @@
+{
+  "label": "Depth field",
+  "background": "#f5f5f7",
+  "autoplay": true,
+  "count": 104,
+  "zoom": 1,
+  "speed": 0.52,
+  "parallax": 0.15,
+  "items": [
+    {
+      "src": "media/form/ray.webp",
+      "alt": "A thin red light in darkness"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/form/arc.webp",
+      "alt": "Red light arc"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steel stairs"
+    },
+    {
+      "src": "media/form/coat.webp",
+      "alt": "Dark coat beside a door"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "A figure in a courtyard of concrete columns"
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "Red stairs in a concrete atrium"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along an empty passage"
+    },
+    {
+      "src": "media/form/structure.webp",
+      "alt": "Open concrete frame"
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "Light crossed by a handrail"
+    }
+  ]
+}

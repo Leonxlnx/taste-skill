@@ -1,0 +1,11 @@
+{
+  "name": "Depth field",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Fields",
+  "observed": "2026-12-28",
+  "interaction": "Travel through a field of small, upright images toward the overlapping foreground prints.",
+  "adaptation": "Move through the depth planes with a drag or the keyboard.",
+  "kind": "gallery",
+  "references": []
+}

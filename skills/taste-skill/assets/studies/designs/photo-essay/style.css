@@ -1,0 +1,6 @@
+@import "../photo-headline/style.css";
+@import "../photo-passage/style.css";
+@import "../question-orbit/style.css";
+@import "../spoke-count/style.css";
+.photo-essay .pe-panel{position:absolute;inset:0}
+.photo-essay .pe-panel .study-chapter{overflow:hidden}

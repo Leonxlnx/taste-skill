@@ -1,0 +1,17 @@
+{
+  "labels": [
+    "Carousels",
+    "Rings",
+    "Grids",
+    "Rolls",
+    "Fields",
+    "Reveals",
+    "Trails"
+  ],
+  "label": "Image arrangements",
+  "color": "#1d1d1f",
+  "background": "#f5f5f7",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "start": 0,
+  "transition": 490
+}

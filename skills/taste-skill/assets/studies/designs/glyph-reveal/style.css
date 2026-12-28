@@ -1,0 +1,105 @@
+.glyph-reveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container: glyph-reveal / size;
+  background: var(--gr-ground);
+  color: var(--gr-control);
+}
+.glyph-reveal .gr-port {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+.glyph-reveal .gr-port::-webkit-scrollbar { display: none }
+.glyph-reveal .gr-port:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.glyph-reveal .gr-camera {
+  position: sticky;
+  inset-block-start: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.glyph-reveal .gr-camera > :is(img,video,canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.glyph-reveal .gr-camera > canvas { z-index: 1 }
+.glyph-reveal .gr-camera > video[hidden] { display: none }
+.glyph-reveal .gr-camera > img.gr-pan {
+  animation: glyph-reveal-camera var(--gr-duration) ease-in-out infinite alternate;
+  animation-play-state: var(--gr-play);
+}
+@keyframes glyph-reveal-camera {
+  from { transform: scale(1.09) translateX(-3.3%) }
+  to { transform: scale(1.09) translateX(3.3%) }
+}
+.glyph-reveal .gr-button {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: absolute;
+  z-index: 2;
+  bottom: 3.6cqh;
+  right: max(8px,2.1cqw);
+  width: 48px;
+  height: 48px;
+  color: inherit;
+  display: grid;
+  place-items: center;
+}
+.glyph-reveal .gr-button[hidden] { display: none }
+.glyph-reveal .gr-button:active { opacity: .7 }
+.glyph-reveal .gr-button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.glyph-reveal .gr-more::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  border-right: 1.35px solid currentColor;
+  border-bottom: 1.35px solid currentColor;
+  transform: translateY(-4px) rotate(45deg);
+}
+.glyph-reveal .gr-motion { bottom: max(7px,1.8cqh); right: max(7px,1.1cqw) }
+.glyph-reveal .gr-motion::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+  position: absolute;
+  background: #0003;
+}
+.glyph-reveal .gr-motion::after {
+  content: "";
+  height: 12px;
+  width: 6px;
+  border-inline: 2px solid currentColor;
+  z-index: 1;
+}
+.glyph-reveal .gr-motion.gr-paused::after {
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  width: 0;
+  height: 0;
+  transform: translateX(4px);
+}
+@container glyph-reveal (max-aspect-ratio: 1 / 1) {
+  .glyph-reveal .gr-more { bottom: 4cqh; right: 8cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glyph-reveal .gr-camera > img.gr-pan { animation: none }
+}

@@ -1,0 +1,19 @@
+{
+  "image": "media/brand/kajikazawa.webp",
+  "alt": "A fisherman hauls in his lines above the rapids, with Mount Fuji in the distance",
+  "title": "Kajikazawa in Kai Province",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
+  "collection": "The Metropolitan Museum of Art",
+  "place": "New York, United States",
+  "openLabel": "Inspect the print",
+  "closeLabel": "Return to the catalogue entry",
+  "zoomLabel": "Zoom",
+  "paper": "#ffffff",
+  "ink": "#202124",
+  "maxZoom": 8,
+  "phoneTapZoom": 5.8,
+  "desktopTapZoom": 2.4,
+  "transitionMs": 360,
+  "overviewMs": 1250
+}

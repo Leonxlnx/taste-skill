@@ -1,0 +1,64 @@
+{
+  "label": "Sliding contact sheet",
+  "background": "#f5f5f7",
+  "autoplay": true,
+  "ratio": 0.76,
+  "zoom": 0.86,
+  "gap": 0.046,
+  "stride": 3,
+  "interval": 3.3,
+  "items": [
+    {
+      "src": "media/prints/fire.webp",
+      "alt": "Prevent forest fire"
+    },
+    {
+      "src": "media/prints/trees.webp",
+      "alt": "Spare our trees"
+    },
+    {
+      "src": "media/prints/winter.webp",
+      "alt": "They like winter in New York State"
+    },
+    {
+      "src": "media/prints/wildlife.webp",
+      "alt": "The national parks preserve wild life"
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "alt": "New York City municipal airports"
+    },
+    {
+      "src": "media/prints/fountain.webp",
+      "alt": "Buckingham Fountain"
+    },
+    {
+      "src": "media/prints/pueblos.webp",
+      "alt": "Pueblos of the Southwest"
+    },
+    {
+      "src": "media/prints/grow.webp",
+      "alt": "Let them grow"
+    },
+    {
+      "src": "media/prints/planetarium.webp",
+      "alt": "Adler Planetarium"
+    },
+    {
+      "src": "media/prints/birds.webp",
+      "alt": "Protect birds"
+    },
+    {
+      "src": "media/prints/hawks.webp",
+      "alt": "Know your birds"
+    },
+    {
+      "src": "media/prints/plains.webp",
+      "alt": "Plains farms need trees"
+    },
+    {
+      "src": "media/prints/parks.webp",
+      "alt": "Protect your parks"
+    }
+  ]
+}

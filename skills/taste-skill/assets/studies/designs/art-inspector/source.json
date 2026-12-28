@@ -1,0 +1,11 @@
+{
+  "name": "Artwork inspector",
+  "source": "Google Arts & Culture",
+  "url": "https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g",
+  "section": "The Great Wave off Kanagawa, full-screen artwork detail",
+  "observed": "2026-12-28",
+  "interaction": "Open the print, magnify a detail with the wheel or a double tap, then drag to explore it in context.",
+  "adaptation": "A public-domain Hokusai print opens within the host frame and a single click or Escape returns to its catalogue entry.",
+  "kind": "gallery",
+  "references": []
+}

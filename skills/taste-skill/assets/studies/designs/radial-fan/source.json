@@ -1,0 +1,13 @@
+{
+  "name": "Radial card fan",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Opening scroll, between the split headline and the contact sheet",
+  "observed": "2026-12-28",
+  "interaction": "Turn an upright fan of radial images with their thin edges facing the axis.",
+  "adaptation": "A drag controls the turn independently of the surrounding chapter.",
+  "kind": "gallery",
+  "references": [
+    1
+  ]
+}

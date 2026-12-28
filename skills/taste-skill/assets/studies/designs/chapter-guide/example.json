@@ -1,0 +1,44 @@
+{
+  "label": "Making the photographs",
+  "background": "#f5f5f7",
+  "ink": "#1d1d1f",
+  "font": "\"Inter Tight\",sans-serif",
+  "distance": 2.65,
+  "start": 0,
+  "steps": [
+    {
+      "title": "Set the scene",
+      "description": "Lay out the prints and check how the shapes fit together.",
+      "frame": "#1d1d1f",
+      "src": "media/studio/desk.webp",
+      "alt": "Artist working at a busy studio desk"
+    },
+    {
+      "title": "Frame the bottle",
+      "description": "Leave room above the cap so the glass catches the sun.",
+      "frame": "#ebe9ed",
+      "src": "media/studio/bottle.webp",
+      "alt": "Hand holding a bottle of fresh orange juice"
+    },
+    {
+      "title": "Change the background",
+      "description": "Try the same photograph against four paper colors.",
+      "frame": "#eeeae0",
+      "colors": [
+        "#17181a",
+        "#eeeae0",
+        "#7958be",
+        "#ce3227"
+      ],
+      "src": "media/studio/fruit.webp",
+      "alt": "a hand holding a bottle of orange liquid"
+    },
+    {
+      "title": "Read from a distance",
+      "description": "Check the letterforms in the street, where people first see the sign.",
+      "frame": "#1d1d1f",
+      "src": "media/studio/type.webp",
+      "alt": "Retro orange shop sign advertising fresh juice"
+    }
+  ]
+}

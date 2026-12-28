@@ -1,0 +1,13 @@
+@import "../_core/chapter.css";
+.spoke-count .sc-photo,.spoke-count .sc-shade{position:absolute;inset:0;width:100%;height:100%}
+.spoke-count .sc-chart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(55cqw,59cqh);aspect-ratio:1;display:grid;place-items:center;container:count / inline-size;color:var(--ink)}
+.spoke-count .sc-circle{position:absolute;inset:0}
+.spoke-count .sc-spoke{position:absolute;inset:0;display:block}
+.spoke-count .sc-fill{position:absolute;top:0;left:calc(50% - .5px);height:50%;width:max(1px,.21cqw);background:currentColor;opacity:.86;transform-origin:center bottom}
+.spoke-count .sc-mark{position:absolute;display:block;left:50%;top:0;transform:translate(-50%,-50%);border:1px solid currentColor;box-sizing:border-box;aspect-ratio:1;border-radius:100%}
+.spoke-count .sc-label{display:block;position:relative;border:none;border-radius:100vw;padding:.56em .77em;white-space:nowrap;cursor:pointer;background:var(--accent);color:#161815;font:500 3.65cqw/1.2 "Inter Tight",sans-serif}
+.spoke-count .sc-copy{position:absolute;left:3.3%;bottom:6%;color:var(--ink);font:400 min(2.85cqw,5.3cqh)/1.07 var(--face);max-width:37%}
+.spoke-count .sc-heading{margin:0;color:var(--accent);font:inherit;letter-spacing:-.035em;text-wrap:balance}
+.spoke-count .sc-note{font-size:.52em;margin:.35em 0;max-width:20em}
+.spoke-count .sc-source{display:block;margin-top:1.45em;color:inherit;font:450 max(12px,.28em)/1.18 "Inter Tight",sans-serif}
+@container chapter (aspect-ratio<1.1){.spoke-count .sc-copy{width:94%;max-width:94%;font-size:min(7.7cqw,6cqh);text-align:center}.spoke-count .sc-note{margin-inline:auto}.spoke-count .sc-chart{width:min(67cqw,46cqh);top:34%}}

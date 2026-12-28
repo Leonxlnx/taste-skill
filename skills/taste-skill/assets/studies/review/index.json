@@ -1,0 +1,449 @@
+[
+  {
+    "id": "gallery-index",
+    "name": "Motion index",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Preset categories, full sequence",
+    "observed": "2026-12-28",
+    "interaction": "Choose one of seven image arrangements. The active word and the image gallery move together.",
+    "adaptation": "The preview can be manipulated directly, with keyboard, touch and pointer controls for each mode.",
+    "kind": "layout",
+    "references": [
+      3,
+      4
+    ],
+    "parts": [
+      "category-scale",
+      "cylinder-gallery",
+      "double-orbit",
+      "print-grid",
+      "film-drum",
+      "depth-field",
+      "inset-reveal",
+      "pointer-trail"
+    ]
+  },
+  {
+    "id": "photo-essay",
+    "name": "Community photo essay",
+    "source": "Walton Family Foundation · Gladeye",
+    "url": "https://opportunity.waltonfamilyfoundation.org/",
+    "section": "Opening, the second question and community investment",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through the headline, photographic passage and orbiting chapter title into a survey result.",
+    "adaptation": "This short sequence connects four independently editable chapters. The longer article, original identity and site navigation are omitted.",
+    "kind": "layout",
+    "references": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+    "parts": [
+      "photo-headline",
+      "photo-passage",
+      "question-orbit",
+      "spoke-count"
+    ]
+  },
+  {
+    "id": "cylinder-gallery",
+    "name": "Cylinder gallery",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Carousels",
+    "observed": "2026-12-28",
+    "interaction": "Turn a horizontal band of curved prints and see the back row between the nearest images.",
+    "adaptation": "Drag or use arrow keys to turn the same composition independently of page scroll.",
+    "kind": "gallery",
+    "references": [
+      4
+    ]
+  },
+  {
+    "id": "crossing-images",
+    "name": "Split headline in motion",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Opening headline",
+    "observed": "2026-12-28",
+    "interaction": "Send rotating images through a split headline while the final characters exchange positions.",
+    "adaptation": "The title and supporting lines are configurable. Pointer motion steers the images.",
+    "kind": "type",
+    "references": [
+      14
+    ]
+  },
+  {
+    "id": "photo-headline",
+    "name": "Photographic headline",
+    "source": "Walton Family Foundation · Gladeye",
+    "url": "https://opportunity.waltonfamilyfoundation.org/",
+    "section": "Opening, Where Opportunity Takes Root",
+    "observed": "2026-12-28",
+    "interaction": "Move forward through the photographs until the full four-line headline comes into view.",
+    "adaptation": "A community photo essay replaces the original imagery. Its title can be edited line by line.",
+    "kind": "story",
+    "references": [
+      5
+    ],
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+  },
+  {
+    "id": "spiral-reel",
+    "name": "Spiral reel",
+    "source": "Garcy Studio",
+    "url": "https://www.garcy.studio/#/moment",
+    "section": "Moment, following the opening messages",
+    "observed": "2026-12-28",
+    "interaction": "Drag across the descending coil of photos while the centered line stays still.",
+    "adaptation": "The studio caption and photographs are replaceable, and playback is silent.",
+    "kind": "gallery",
+    "references": [
+      11
+    ],
+    "credit": "https://www.awwwards.com/sites/garcy-studio"
+  },
+  {
+    "id": "angled-index",
+    "name": "Oblique image index",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Start with the good part",
+    "observed": "2026-12-28",
+    "interaction": "Glide along an oblique plane of tightly spaced pictures with a shallow focus edge.",
+    "adaptation": "Use it as an interactive surface with drag and keyboard navigation.",
+    "kind": "gallery",
+    "references": [
+      2
+    ]
+  },
+  {
+    "id": "type-wheel",
+    "name": "Infinite type menu",
+    "source": "KISS Branding · Beaucoup",
+    "url": "https://kissbranding.co.uk/",
+    "section": "Menu, as recorded on Awwwards",
+    "observed": "2026-12-28",
+    "interaction": "The active line shifts right while the neighboring labels fall away toward the edges.",
+    "adaptation": "The published recording and the supplied still confirm the appearance. Wheel, swipe and keyboard behavior are adaptations.",
+    "kind": "navigation",
+    "references": [
+      13
+    ],
+    "credit": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding"
+  },
+  {
+    "id": "agenda-aperture",
+    "name": "Concentric agenda reveal",
+    "source": "Chande Bootcamp 2026",
+    "url": "https://chandebootcamp.com/",
+    "section": "Event Agenda, between photographs and Kick-off",
+    "observed": "2026-12-28",
+    "interaction": "Advance into the schedule through concentric bands that rise from the bottom center.",
+    "adaptation": "The day, agenda rows, background and bands are editable. Reverse the scroll to restore the photograph.",
+    "kind": "transition",
+    "references": [
+      10
+    ],
+    "credit": "https://www.awwwards.com/inspiration/event-agenda-chande-bootcamp-2026"
+  },
+  {
+    "id": "feature-focus",
+    "name": "Feature focus",
+    "source": "Apple",
+    "url": "https://www.apple.com/iphone-18-pro/",
+    "section": "iPhone 18 Pro, Design, Take a closer look gallery, New Main camera",
+    "observed": "2026-12-28",
+    "interaction": "Select a feature to expand its caption through the list and move from the overview to a close-up, then use the arrows or Close.",
+    "adaptation": "A lens study uses two related photographs per reveal and keeps the mobile strip and inset caption.",
+    "kind": "product",
+    "references": []
+  },
+  {
+    "id": "distortion-desk",
+    "name": "Distortion controls",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Distort anything",
+    "observed": "2026-12-28",
+    "interaction": "Scroll past a wall of media as a lens cycles through Bend, Prism and Flare. The changing readout follows its intensity.",
+    "adaptation": "Here the displayed modes and slider also respond to direct input. The shader works with replaceable stills and a simpler fallback for older browsers.",
+    "kind": "effect",
+    "references": []
+  },
+  {
+    "id": "art-inspector",
+    "name": "Artwork inspector",
+    "source": "Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g",
+    "section": "The Great Wave off Kanagawa, full-screen artwork detail",
+    "observed": "2026-12-28",
+    "interaction": "Open the print, magnify a detail with the wheel or a double tap, then drag to explore it in context.",
+    "adaptation": "A public-domain Hokusai print opens within the host frame and a single click or Escape returns to its catalogue entry.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "print-grid",
+    "name": "Sliding contact sheet",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Grids",
+    "observed": "2026-12-28",
+    "interaction": "Pan from one enlarged image to the next while keeping the neighboring rows and columns visible.",
+    "adaptation": "Free two-axis panning and arrow-key snapping replace the page timeline.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "corner-curtain",
+    "name": "Corner wipe",
+    "source": "Chande Bootcamp 2026",
+    "url": "https://chandebootcamp.com/",
+    "section": "Community story, center image panel",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to reveal the next photograph through stacked bands that share the bottom left corner.",
+    "adaptation": "A pair of landscape images replaces the cycling and invitation pictures. The bands scrub in either direction.",
+    "kind": "transition",
+    "references": [
+      9
+    ],
+    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+  },
+  {
+    "id": "question-orbit",
+    "name": "Photo-framed question",
+    "source": "Walton Family Foundation · Gladeye",
+    "url": "https://opportunity.waltonfamilyfoundation.org/",
+    "section": "Chapter 02, What does opportunity mean today?",
+    "observed": "2026-12-28",
+    "interaction": "Move into a chapter while upright picture clusters gather clockwise around a centered question.",
+    "adaptation": "The question, highlighted phrase, photos and color samples are replaceable.",
+    "kind": "story",
+    "references": [
+      7
+    ],
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+  },
+  {
+    "id": "finish-studio",
+    "name": "Linked finish studio",
+    "source": "Polestar",
+    "url": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+    "section": "Body and Cladding",
+    "observed": "2026-12-28",
+    "interaction": "Choose a body finish, then match the lower panels to it or give them a contrasting finish.",
+    "adaptation": "A licensed studio photograph uses editable paint masks and the same camera angle at both widths.",
+    "kind": "product",
+    "references": []
+  },
+  {
+    "id": "double-orbit",
+    "name": "Counter-rotating rings",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Rings",
+    "observed": "2026-12-28",
+    "interaction": "Rotate two concentric tracks of prints around an open center.",
+    "adaptation": "Turn one track directly to move the other in the opposite direction.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "curved-wall",
+    "name": "Curved project wall",
+    "source": "Garcy Studio",
+    "url": "https://www.garcy.studio/projects/",
+    "section": "Selected projects",
+    "observed": "2026-12-28",
+    "interaction": "Drag diagonally to pan the concave project wall. Return home to restore the first project.",
+    "adaptation": "Personal photographs, titles and categories replace the clients. The controls reset the wall and advance its focus.",
+    "kind": "gallery",
+    "references": [
+      12
+    ],
+    "credit": "https://www.awwwards.com/sites/garcy-studio"
+  },
+  {
+    "id": "panorama-sequence",
+    "name": "Panoramic photo sequence",
+    "source": "Polestar",
+    "url": "https://www.polestar.com/global/polestar-5/",
+    "section": "The curated interior through Pure GT in the second row",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through two tall photographs with pinned captions and a full-frame close-up between them.",
+    "adaptation": "A winter photo essay uses a local scroll area and a darker caption backdrop over the snow.",
+    "kind": "story",
+    "references": []
+  },
+  {
+    "id": "category-scale",
+    "name": "Graduated category picker",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Preset categories",
+    "observed": "2026-12-28",
+    "interaction": "Select a large label to move the arrow, expand the nearest ruler marks and change the adjacent preview.",
+    "adaptation": "A change event connects arbitrary previews. On narrow screens the active row stays near the center.",
+    "kind": "navigation",
+    "references": [
+      3
+    ]
+  },
+  {
+    "id": "glyph-reveal",
+    "name": "Glyph reveal",
+    "source": "Polestar",
+    "url": "https://www.polestar.com/global/polestar-5/",
+    "section": "Polestar 5 overview, opening film inside the numeral",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to enlarge the cutout around the moving road scene, then scroll back to restore the letter.",
+    "adaptation": "An editable letter frames a slowly moving photograph, with optional video and a local scroll area.",
+    "kind": "transition",
+    "references": []
+  },
+  {
+    "id": "film-drum",
+    "name": "Vertical picture drum",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Rolls",
+    "observed": "2026-12-28",
+    "interaction": "Roll a portrait around a horizontal cylinder until the next image faces forward.",
+    "adaptation": "A drag releases into a snap at the nearest complete picture.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "spoke-count",
+    "name": "Proportion in spokes",
+    "source": "Walton Family Foundation · Gladeye",
+    "url": "https://opportunity.waltonfamilyfoundation.org/",
+    "section": "Survey finding about community investment",
+    "observed": "2026-12-28",
+    "interaction": "As the photograph comes into view, lines grow from the center and fill dots clockwise to the stated proportion.",
+    "adaptation": "The same published survey finding is credited. Values, labels and the background image are editable.",
+    "kind": "data",
+    "references": [
+      8
+    ],
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+  },
+  {
+    "id": "postcard-stack",
+    "name": "Printed matter",
+    "source": "Chande Bootcamp 2026",
+    "url": "https://chandebootcamp.com/",
+    "section": "Events at bootcamp, before the agenda",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through overlapping print pieces, accumulating in a wide spread on desktop and a long double column on mobile.",
+    "adaptation": "Replace the event ephemera with your own images, change the placement of each piece and scroll back to disassemble the spread.",
+    "kind": "gallery",
+    "references": [],
+    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+  },
+  {
+    "id": "aperture-comparison",
+    "name": "Aperture comparison",
+    "source": "Apple",
+    "url": "https://www.apple.com/iphone-18-pro/",
+    "section": "iPhone 18 Pro, Pro camera system, Variable aperture, ƒ/1.48 to ƒ/4.0",
+    "observed": "2026-12-28",
+    "interaction": "Select a setting to dissolve between photographs while the highlight travels to the next label and the caption changes.",
+    "adaptation": "Four portraits compare the direction of light, with each original reframed for wide and narrow screens.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "depth-field",
+    "name": "Depth field",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Fields",
+    "observed": "2026-12-28",
+    "interaction": "Travel through a field of small, upright images toward the overlapping foreground prints.",
+    "adaptation": "Move through the depth planes with a drag or the keyboard.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "photo-passage",
+    "name": "Drifting photo passage",
+    "source": "Walton Family Foundation · Gladeye",
+    "url": "https://opportunity.waltonfamilyfoundation.org/",
+    "section": "Passage from the opener into the first question",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through multiple planes of imagery, with a smaller photograph crossing the upper edge of a larger one.",
+    "adaptation": "An editable selection of people, water and landscape photographs moves through a local scroll area.",
+    "kind": "story",
+    "references": [
+      6
+    ],
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+  },
+  {
+    "id": "inset-reveal",
+    "name": "Nested image reveal",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Reveals",
+    "observed": "2026-12-28",
+    "interaction": "Expand the central image over the preceding one while its edges remain in view.",
+    "adaptation": "Scrub the reveal in either direction, or advance one image at a time.",
+    "kind": "transition",
+    "references": []
+  },
+  {
+    "id": "shadow-specifications",
+    "name": "Shadow specifications",
+    "source": "Polestar",
+    "url": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+    "section": "Cradle-to-gate carbon footprint and closing specifications",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to lift the headlamps into position and dim the photograph as notes and specifications cross over it.",
+    "adaptation": "The notes describe a second photographer’s portrait of a car and the specifications identify its provenance.",
+    "kind": "data",
+    "references": []
+  },
+  {
+    "id": "pointer-trail",
+    "name": "Picture trail",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Trails",
+    "observed": "2026-12-28",
+    "interaction": "Leave a trail of successive pictures that fade from the oldest end.",
+    "adaptation": "The pointer or a finger draws the path. Arrow keys move the leading image.",
+    "kind": "gallery",
+    "references": []
+  },
+  {
+    "id": "radial-fan",
+    "name": "Radial card fan",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Opening scroll, between the split headline and the contact sheet",
+    "observed": "2026-12-28",
+    "interaction": "Turn an upright fan of radial images with their thin edges facing the axis.",
+    "adaptation": "A drag controls the turn independently of the surrounding chapter.",
+    "kind": "gallery",
+    "references": [
+      1
+    ]
+  },
+  {
+    "id": "chapter-guide",
+    "name": "Scrolling feature guide",
+    "source": "Premotio",
+    "url": "https://premotio.com/",
+    "section": "Make it your own in the editor",
+    "observed": "2026-12-28",
+    "interaction": "Select successive step headings to bring their description and visual into view.",
+    "adaptation": "Editable close-up photographs replace the recorded software demonstration.",
+    "kind": "story",
+    "references": []
+  }
+]

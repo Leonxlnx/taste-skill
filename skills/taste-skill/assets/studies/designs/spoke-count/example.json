@@ -1,0 +1,24 @@
+{
+  "label": "Community investment, a survey result",
+  "total": 10,
+  "value": 7,
+  "format": "{value} in {total}",
+  "title": "About {ratio} adults",
+  "caption": "consider their community worth investing in.",
+  "source": {
+    "text": "Gallup and Walton Family Foundation ↗",
+    "href": "https://opportunity.waltonfamilyfoundation.org/"
+  },
+  "photo": {
+    "src": "media/community/canoe.webp",
+    "alt": "A man and a woman in a canoe on a river"
+  },
+  "font": "\"Newsreader\",Georgia,serif",
+  "ink": "#fffcf3",
+  "shade": "rgba(6,23,20,.43)",
+  "accent": "#f1ee2b",
+  "distance": 0.72,
+  "start": 1,
+  "duration": 1210,
+  "playOnMount": true
+}

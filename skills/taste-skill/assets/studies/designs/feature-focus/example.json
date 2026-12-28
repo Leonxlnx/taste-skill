@@ -1,0 +1,99 @@
+{
+  "label": "How to read a camera lens",
+  "image": "media/company/lens-trio.webp",
+  "alt": "Three black camera lenses photographed from above",
+  "background": "#000000",
+  "ink": "#f5f5f7",
+  "panel": "#212125",
+  "font": "Arial, sans-serif",
+  "duration": 3330,
+  "closeLabel": "Close",
+  "previousLabel": "Previous detail",
+  "nextLabel": "Next detail",
+  "features": [
+    {
+      "title": "Front element",
+      "description": "The curved glass facing the subject is the front element. Look for a fan of pale light reflected just inside the rim.",
+      "image": "media/company/lens-pair.webp",
+      "alt": "A band of light reflected in the large front element",
+      "focus": [
+        46,
+        51
+      ],
+      "zoom": 1.55,
+      "intro": "media/company/lens-barrels.webp"
+    },
+    {
+      "title": "Lens hood",
+      "description": "The hood reaches past the glass to shade it. Its cutouts leave room for the corners of a wide picture.",
+      "image": "media/company/lens-barrels.webp",
+      "alt": "The petal-shaped edge of a lens hood above a smooth metal rim",
+      "focus": [
+        68,
+        28
+      ],
+      "zoom": 1.1,
+      "intro": "media/company/lens-pair.webp"
+    },
+    {
+      "title": "Focal length",
+      "description": "The 50 mm engraving gives the focal length. Keep the camera in one spot and switch to a longer lens. The edges of the scene fall away, leaving a narrower view.",
+      "image": "media/company/lens-inscription.webp",
+      "alt": "50 mm engraved in white on a black lens",
+      "focus": [
+        56,
+        48
+      ],
+      "zoom": 1.08,
+      "intro": "media/company/lens-cluster.webp"
+    },
+    {
+      "title": "Maximum aperture",
+      "description": "The 1:1 engraving beside 50 mm means the lens opens to ƒ/1. It tells you the widest setting, even with the camera off.",
+      "image": "media/company/lens-cluster.webp",
+      "alt": "The maximum aperture marked beside the focal length",
+      "focus": [
+        83,
+        66
+      ],
+      "zoom": 2.28,
+      "intro": "media/company/lens-inscription.webp"
+    },
+    {
+      "title": "Filter size",
+      "description": "A diameter symbol precedes the filter size. The Ø77 here tells you that the front thread takes a 77 mm filter.",
+      "image": "media/company/lens-barrels.webp",
+      "alt": "The Ø77 filter marking on the lower lens",
+      "focus": [
+        61,
+        84
+      ],
+      "zoom": 1.95,
+      "intro": "media/company/lens-inscription.webp"
+    },
+    {
+      "title": "Textured grip",
+      "description": "The bright edge of the ring breaks into fine ridges. They give your fingertips something to grip as you turn it.",
+      "image": "media/company/lens-inscription.webp",
+      "alt": "A bright line of knurling on the edge of a lens ring",
+      "focus": [
+        58,
+        72
+      ],
+      "zoom": 1.47,
+      "intro": "media/company/lens-trio.webp"
+    },
+    {
+      "title": "Compact lens",
+      "description": "Compare the two barrels. The shallow lens on the right sits close to the camera body, leaving more room in a bag.",
+      "image": "media/company/lens-pair.webp",
+      "alt": "A shallow lens to the right of a much larger hooded lens",
+      "focus": [
+        69,
+        54
+      ],
+      "zoom": 1,
+      "intro": "media/company/lens-cluster.webp"
+    }
+  ]
+}

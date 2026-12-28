@@ -1,0 +1,11 @@
+{
+  "name": "Sliding contact sheet",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Grids",
+  "observed": "2026-12-28",
+  "interaction": "Pan from one enlarged image to the next while keeping the neighboring rows and columns visible.",
+  "adaptation": "Free two-axis panning and arrow-key snapping replace the page timeline.",
+  "kind": "gallery",
+  "references": []
+}

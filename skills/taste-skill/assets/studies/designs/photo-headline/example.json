@@ -1,0 +1,46 @@
+{
+  "label": "Community photo essay",
+  "background": "#fcfaf7",
+  "ink": "#161415",
+  "font": "\"Instrument Serif\",Georgia,serif",
+  "lines": [
+    "WHERE",
+    "COMMUNITY",
+    "TAKES",
+    "SHAPE"
+  ],
+  "italicLine": 1,
+  "items": [
+    {
+      "src": "media/valley/house.webp",
+      "alt": "Weathered red barn on a lakeshore below snowy peaks"
+    },
+    {
+      "src": "media/valley/village.webp",
+      "alt": "Alpine valley with a village on wooded slopes below snowy peaks"
+    },
+    {
+      "src": "media/valley/hills.webp",
+      "alt": "Green alpine slopes with cloud on the peaks"
+    },
+    {
+      "src": "media/community/neighbors.webp",
+      "alt": "Friends are walking and smiling together outdoors"
+    },
+    {
+      "src": "media/community/embers.webp",
+      "alt": "Friends laughing around a campfire in the woods"
+    },
+    {
+      "src": "media/valley/hut.webp",
+      "alt": "Wooden hut and a fence below a dark fir forest in winter"
+    },
+    {
+      "src": "media/community/climb.webp",
+      "alt": "Three friends hiking on a forest path"
+    }
+  ],
+  "distance": 1.04,
+  "start": 0,
+  "paper": 0.042
+}

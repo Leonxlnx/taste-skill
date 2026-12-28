@@ -1,0 +1,108 @@
+{
+  "label": "On set, photo reel",
+  "background": "#030303",
+  "autoplay": true,
+  "ink": "#ffffff",
+  "heading": "Inside",
+  "emphasis": "the",
+  "ending": "studio",
+  "perTurn": 13,
+  "pitch": 1,
+  "speed": 0.26,
+  "ratio": 0.73,
+  "start": -0.07,
+  "items": [
+    {
+      "src": "media/studio/proof.webp",
+      "alt": "Two designers discuss a paper in a workshop"
+    },
+    {
+      "src": "media/studio/billboard.webp",
+      "alt": "Billboard advertisement on a building at night"
+    },
+    {
+      "src": "media/studio/bottle.webp",
+      "alt": "Hand holding a bottle of fresh orange juice"
+    },
+    {
+      "src": "media/equipment/desk.webp",
+      "alt": "Room with two wooden chairs at a small desk below a tall window"
+    },
+    {
+      "src": "media/equipment/book.webp",
+      "alt": "Breakfast tray of fruit and eggs beside an open book"
+    },
+    {
+      "src": "media/equipment/screen.webp",
+      "alt": "White desk with a lamp, a laptop and papers against a bright wall"
+    },
+    {
+      "src": "media/studio/desk.webp",
+      "alt": "Artist working at a busy studio desk"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall"
+    },
+    {
+      "src": "media/studio/fruit.webp",
+      "alt": "a hand holding a bottle of orange liquid"
+    },
+    {
+      "src": "media/studio/type.webp",
+      "alt": "Retro orange shop sign advertising fresh juice"
+    },
+    {
+      "src": "media/equipment/tailor.webp",
+      "alt": "Tape measure, orange thread and gold scissors on white"
+    },
+    {
+      "src": "media/studio/atelier.webp",
+      "alt": "Two women collaborate at a desk in an office"
+    },
+    {
+      "src": "media/equipment/paper.webp",
+      "alt": "Scissors and twine on brown paper with cut stems"
+    },
+    {
+      "src": "media/studio/sign.webp",
+      "alt": "A man walking in front of a large advertisement"
+    },
+    {
+      "src": "media/equipment/containers.webp",
+      "alt": "Grid of coloured container roofs from above"
+    },
+    {
+      "src": "media/equipment/fire.webp",
+      "alt": "Sauna stones glowing red inside the stove"
+    },
+    {
+      "src": "media/equipment/saddle.webp",
+      "alt": "Brown leather saddle on weathered wood"
+    },
+    {
+      "src": "media/equipment/bundle.webp",
+      "alt": "Bunch of eucalyptus in a paper wrap on white"
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "Light crossed by a handrail"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "src": "media/community/walk.webp",
+      "alt": "Two friends walking on a path in autumn park"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/community/neighbors.webp",
+      "alt": "Friends are walking and smiling together outdoors"
+    }
+  ]
+}

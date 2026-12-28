@@ -1,0 +1,11 @@
+{
+  "name": "Picture trail",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Trails",
+  "observed": "2026-12-28",
+  "interaction": "Leave a trail of successive pictures that fade from the oldest end.",
+  "adaptation": "The pointer or a finger draws the path. Arrow keys move the leading image.",
+  "kind": "gallery",
+  "references": []
+}

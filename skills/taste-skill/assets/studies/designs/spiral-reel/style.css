@@ -1,0 +1,7 @@
+.spiral-reel{color:#1d1d1f;line-height:1}.spiral-reel:focus-visible{outline:2px solid currentColor}.spiral-reel img{display:block;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none}.spiral-reel{container:reel / size}
+.spiral-reel .sr-shot{position:absolute;left:50%;top:50%;border-radius:4%;object-fit:cover}
+.spiral-reel .sr-shot[hidden]{display:none}
+.spiral-reel .sr-title{pointer-events:none;position:absolute;top:50%;left:50%;z-index:30000;transform:translate(-50%,-50%);width:max-content;max-width:90%;text-align:center;text-transform:uppercase;letter-spacing:-.056em;font:720 min(2.15cqw,3.8cqh)/.94 "Inter Tight",sans-serif;margin:0;text-shadow:0 1px 5px #0005}
+.spiral-reel .sr-title span{display:block}
+.spiral-reel .sr-title em{font:italic 400 1.12em/.87 "Instrument Serif",Georgia,serif;text-transform:none;letter-spacing:-.04em}
+@container reel (aspect-ratio<.87){.spiral-reel .sr-title{font-size:4.7cqw}}

@@ -1,0 +1,14 @@
+{
+  "name": "Corner wipe",
+  "source": "Chande Bootcamp 2026",
+  "url": "https://chandebootcamp.com/",
+  "section": "Community story, center image panel",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to reveal the next photograph through stacked bands that share the bottom left corner.",
+  "adaptation": "A pair of landscape images replaces the cycling and invitation pictures. The bands scrub in either direction.",
+  "kind": "transition",
+  "references": [
+    9
+  ],
+  "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+}

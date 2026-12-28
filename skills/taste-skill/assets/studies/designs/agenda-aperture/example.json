@@ -1,0 +1,36 @@
+{
+  "label": "Field workshop agenda",
+  "font": "\"Anton\",Impact,sans-serif",
+  "ink": "#14221f",
+  "background": "#fcfaf2",
+  "photo": {
+    "src": "media/community/bank.webp",
+    "alt": "People sitting by a river in a lush, green environment"
+  },
+  "colors": [
+    "#0b0b0b",
+    "#cbf28a",
+    "#fff",
+    "#17492c",
+    "#cbf28a",
+    "#5ce737"
+  ],
+  "tabs": [
+    {
+      "tab": "Schedule",
+      "heading": "08:30\nMeet at the trailhead",
+      "accent": "09:00\nForest walk",
+      "details": "Bring a camera and a water bottle."
+    },
+    {
+      "tab": "Workshop",
+      "heading": "Field notes\nA walk in the woods",
+      "accent": "Natural light\nand shadow",
+      "details": "Take one photograph at each stop."
+    }
+  ],
+  "accent": "#5bec29",
+  "distance": 1.72,
+  "start": 0.69,
+  "active": 0
+}

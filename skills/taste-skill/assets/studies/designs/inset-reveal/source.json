@@ -1,0 +1,11 @@
+{
+  "name": "Nested image reveal",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Reveals",
+  "observed": "2026-12-28",
+  "interaction": "Expand the central image over the preceding one while its edges remain in view.",
+  "adaptation": "Scrub the reveal in either direction, or advance one image at a time.",
+  "kind": "transition",
+  "references": []
+}

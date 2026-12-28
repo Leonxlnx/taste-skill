@@ -1,0 +1,40 @@
+{
+  "label": "At the snow line",
+  "panels": [
+    {
+      "image": "media/brand/pasture.webp",
+      "alt": "A single walker in a wide snowy pasture below a ridge lit pink at the summit",
+      "focus": [
+        50,
+        50
+      ],
+      "title": "Across the pasture",
+      "text": "The highest ridge still catches the last of the pink light. Below the belt of dark trees, a lone walker crosses the snow. It takes a moment to see how small that figure is."
+    },
+    {
+      "image": "media/brand/timber.webp",
+      "alt": "Sunlit boards and a low fence against a wall of firs",
+      "focus": [
+        10,
+        50
+      ]
+    },
+    {
+      "image": "media/brand/snow.webp",
+      "alt": "Timber cottages half buried in snow, with wires crossing the hillside",
+      "focus": [
+        50,
+        74
+      ],
+      "title": "A line between houses",
+      "text": "The snow has swallowed the paths. A wire dips from one pole to the next, drawing a line between the houses. In the foreground, the pole casts a second, paler line across the snow."
+    }
+  ],
+  "panelHeight": 2.1,
+  "phonePanelHeight": 1.42,
+  "captionDelay": 0.14,
+  "captionRise": 0.22,
+  "ink": "#ffffff",
+  "shade": "#05101a",
+  "shadeStrength": 0.85
+}

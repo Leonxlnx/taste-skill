@@ -1,0 +1,8 @@
+.study-chapter{background-color:var(--background);color:var(--ink);height:100%;width:100%;position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;outline-offset:-3px;isolation:isolate}
+.study-chapter:focus-visible{outline:2px solid currentColor}
+.study-chapter::-webkit-scrollbar{display:none}
+.study-chapter .study-stage{height:100%;width:100%;overflow:hidden;position:sticky;top:0;container:chapter / size;isolation:isolate}
+.study-chapter .study-stock,.study-chapter .study-stage:before{display:block;position:absolute;inset:0;pointer-events:none;z-index:10}
+.study-chapter .study-chip,.study-chapter .study-photo{display:block;position:absolute;max-width:none;max-height:none;object-fit:cover;pointer-events:none}
+.study-chapter .study-frame{position:absolute;width:min(100cqw,180cqh);aspect-ratio:1.656;top:50%;left:50%;transform:translate(-50%,-50%)}
+.study-chapter .study-run{width:1px;pointer-events:none}

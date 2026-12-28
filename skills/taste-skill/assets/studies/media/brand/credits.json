@@ -1,0 +1,50 @@
+[
+  {
+    "file": "white-sedan.webp",
+    "creator": "Hyundai Motor Group",
+    "title": "Hyundai SONATA standing out in the snow-white background",
+    "source": "https://unsplash.com/photos/a-white-car-on-a-white-background-oa68pmfG-qk",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "kajikazawa.webp",
+    "creator": "Katsushika Hokusai",
+    "title": "Kajikazawa in Kai Province",
+    "source": "https://www.metmuseum.org/art/collection/search/39800",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "file": "night-lights.webp",
+    "creator": "Mathew Antony",
+    "title": "A car in the dark with its headlights on",
+    "source": "https://unsplash.com/photos/a-car-in-the-dark-with-its-headlights-on-OMKAtAdhjkA",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "pasture.webp",
+    "title": "Snowy alpine pasture with huts below a long range of peaks",
+    "creator": "Oliver Schwendener",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabins_on_a_frozen_slope_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "timber.webp",
+    "title": "Wooden hut and a fence below a dark fir forest in winter",
+    "creator": "Paul Gilmore",
+    "source": "https://commons.wikimedia.org/wiki/File:Day_5_unsplashdaily_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "snow.webp",
+    "title": "Small wooden huts half buried in snow",
+    "creator": "Dawid Sobolewski",
+    "source": "https://commons.wikimedia.org/wiki/File:Voss_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

@@ -1,0 +1,147 @@
+.aperture-comparison {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container: aperture-comparison / size;
+  color: var(--ac-ink);
+  background: var(--ac-base);
+  font-family: var(--ac-font);
+  isolation: isolate;
+}
+.aperture-comparison * { box-sizing: border-box }
+.aperture-comparison .ac-editorial {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: min(3.55cqh,32px);
+  padding: 5.4cqh 0 1.6cqh;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+.aperture-comparison .ac-editorial > * { flex: none }
+.aperture-comparison .ac-frame {
+  position: relative;
+  overflow: hidden;
+  width: min(73cqw,116.7cqh);
+  aspect-ratio: 1050 / 612;
+  border-radius: min(2cqw,28px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.aperture-comparison .ac-image {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+.aperture-comparison .ac-image.ac-current { opacity: 1 }
+.aperture-comparison .ac-strip {
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  max-width: calc(100% - 24px);
+  border-radius: 100px;
+}
+.aperture-comparison .ac-strip::-webkit-scrollbar { display: none }
+.aperture-comparison .ac-choices {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  position: relative;
+  isolation: isolate;
+  align-items: stretch;
+  border-radius: 999px;
+  background: var(--ac-track);
+  padding: 4px;
+  min-height: 44px;
+}
+.aperture-comparison .ac-highlight {
+  position: absolute;
+  background: var(--ac-base);
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  z-index: -1;
+  pointer-events: none;
+}
+.aperture-comparison .ac-choices.ac-ready .ac-highlight {
+  transition: left var(--ac-slide) ease-out, width var(--ac-slide) ease-out;
+}
+.aperture-comparison .ac-button {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--ac-ink);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  display: block;
+  padding: 8px 16px;
+  min-width: 52px;
+  max-width: 70cqw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  font: 400 14px/18px var(--ac-font);
+  letter-spacing: -.016em;
+  opacity: .8;
+  transition: color .16s ease-in, opacity .1s ease-in-out;
+}
+.aperture-comparison .ac-button:hover,
+.aperture-comparison .ac-button:focus-visible { opacity: 1 }
+.aperture-comparison .ac-button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+.aperture-comparison .ac-button[aria-pressed=true] {
+  color: var(--ac-accent);
+  opacity: 1;
+  transition: color .12s ease-out;
+}
+.aperture-comparison .ac-caption {
+  margin: 0;
+  padding: 0;
+  width: min(710px,74cqw);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ac-muted);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -.016em;
+  min-height: 42px;
+}
+.aperture-comparison .ac-caption strong { color: var(--ac-ink); font-weight: 600 }
+.aperture-comparison .ac-caption b { color: var(--ac-accent); font-weight: 600 }
+@container aperture-comparison (max-aspect-ratio: 1/1) {
+  .aperture-comparison .ac-editorial {
+    padding: 2cqh 0;
+    gap: min(3.32cqh,28px);
+  }
+  .aperture-comparison .ac-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    max-height: 63cqh;
+    border-radius: 0;
+  }
+  .aperture-comparison .ac-caption {
+    width: min(86cqw,512px);
+    font-size: 14px;
+    line-height: 18px;
+    min-height: 54px;
+  }
+}
+@container aperture-comparison (max-height: 520px) and (aspect-ratio > 1/1) {
+  .aperture-comparison .ac-editorial { padding: 2cqh 0; gap: 2cqh }
+  .aperture-comparison .ac-frame { max-height: 58cqh }
+  .aperture-comparison .ac-caption { font-size: 14px; line-height: 18px; width: 85cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aperture-comparison .ac-choices.ac-ready .ac-highlight,
+  .aperture-comparison .ac-button,
+  .aperture-comparison .ac-button[aria-pressed=true] { transition: none }
+}

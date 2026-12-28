@@ -1,0 +1,62 @@
+{
+  "label": "Radial card fan",
+  "background": "#f5f5f7",
+  "autoplay": true,
+  "count": 32,
+  "inner": 0.48,
+  "ratio": 0.76,
+  "speed": 0.72,
+  "pitch": 17,
+  "fringe": 2.8,
+  "zoom": 0.95,
+  "items": [
+    {
+      "src": "media/form/ray.webp",
+      "alt": "A thin red light in darkness"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "A figure in a courtyard of concrete columns"
+    },
+    {
+      "src": "media/prints/trees.webp",
+      "alt": "Spare our trees"
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steel stairs"
+    },
+    {
+      "src": "media/form/coat.webp",
+      "alt": "Dark coat beside a door"
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "alt": "New York City municipal airports"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "Light crossed by a handrail"
+    },
+    {
+      "src": "media/form/arc.webp",
+      "alt": "Red light arc"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along an empty passage"
+    }
+  ]
+}

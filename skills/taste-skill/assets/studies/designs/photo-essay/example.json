@@ -1,0 +1,166 @@
+{
+  "label": "A community in photographs",
+  "headline": {
+    "background": "#fcfaf7",
+    "ink": "#161415",
+    "font": "\"Instrument Serif\",Georgia,serif",
+    "lines": [
+      "WHERE",
+      "COMMUNITY",
+      "TAKES",
+      "SHAPE"
+    ],
+    "italicLine": 1,
+    "items": [
+      {
+        "src": "media/valley/house.webp",
+        "alt": "Weathered red barn on a lakeshore below snowy peaks"
+      },
+      {
+        "src": "media/valley/village.webp",
+        "alt": "Alpine valley with a village on wooded slopes below snowy peaks"
+      },
+      {
+        "src": "media/valley/hills.webp",
+        "alt": "Green alpine slopes with cloud on the peaks"
+      },
+      {
+        "src": "media/community/neighbors.webp",
+        "alt": "Friends are walking and smiling together outdoors"
+      },
+      {
+        "src": "media/community/embers.webp",
+        "alt": "Friends laughing around a campfire in the woods"
+      },
+      {
+        "src": "media/valley/hut.webp",
+        "alt": "Wooden hut and a fence below a dark fir forest in winter"
+      },
+      {
+        "src": "media/community/climb.webp",
+        "alt": "Three friends hiking on a forest path"
+      }
+    ],
+    "paper": 0.042
+  },
+  "passage": {
+    "background": "#fcfaf7",
+    "items": [
+      {
+        "src": "media/community/bank.webp",
+        "alt": "People sitting by a river in a lush, green environment"
+      },
+      {
+        "src": "media/valley/larches.webp",
+        "alt": "Golden larches on a mountainside under a blue sky"
+      },
+      {
+        "src": "media/community/canoe.webp",
+        "alt": "A man and a woman in a canoe on a river"
+      },
+      {
+        "src": "media/community/boat.webp",
+        "alt": "Fishing boat with net on the water at sunset"
+      },
+      {
+        "src": "media/community/climb.webp",
+        "alt": "Three friends hiking on a forest path"
+      },
+      {
+        "src": "media/valley/hills.webp",
+        "alt": "Green alpine slopes with cloud on the peaks"
+      }
+    ],
+    "colors": [
+      "#5b7276",
+      "#537653",
+      "#d6a54e"
+    ],
+    "depth": 1,
+    "paper": 0.04
+  },
+  "question": {
+    "background": "#fbf3e7",
+    "ink": "#161415",
+    "font": "\"Newsreader\",Georgia,serif",
+    "chapter": "[ 02 ]",
+    "before": "What makes a ",
+    "emphasis": "place",
+    "after": "\nfeel like home?",
+    "items": [
+      {
+        "src": "media/community/climb.webp",
+        "alt": "Three friends hiking on a forest path"
+      },
+      {
+        "src": "media/valley/larches.webp",
+        "alt": "Golden larches on a mountainside under a blue sky"
+      },
+      {
+        "src": "media/community/bank.webp",
+        "alt": "People sitting by a river in a lush, green environment"
+      },
+      {
+        "src": "media/valley/house.webp",
+        "alt": "Weathered red barn on a lakeshore below snowy peaks"
+      },
+      {
+        "src": "media/community/fishing.webp",
+        "alt": "Fisherman silhouetted against a vibrant sunset over the ocean"
+      },
+      {
+        "src": "media/community/boat.webp",
+        "alt": "Fishing boat with net on the water at sunset"
+      },
+      {
+        "src": "media/community/walk.webp",
+        "alt": "Two friends walking on a path in autumn park"
+      },
+      {
+        "src": "media/community/neighbors.webp",
+        "alt": "Friends are walking and smiling together outdoors"
+      },
+      {
+        "src": "media/community/canoe.webp",
+        "alt": "A man and a woman in a canoe on a river"
+      },
+      {
+        "src": "media/community/sunset.webp",
+        "alt": "a group of people walking through a forest at sunset"
+      },
+      {
+        "src": "media/valley/hut.webp",
+        "alt": "Wooden hut and a fence below a dark fir forest in winter"
+      }
+    ],
+    "colors": [
+      "#d4a557",
+      "#a99d88",
+      "#4d805a",
+      "#536f76"
+    ],
+    "paper": 0.051,
+    "step": 0.15,
+    "size": 1
+  },
+  "result": {
+    "total": 10,
+    "value": 7,
+    "format": "{value} in {total}",
+    "title": "About {ratio} adults",
+    "caption": "consider their community worth investing in.",
+    "source": {
+      "text": "Gallup and Walton Family Foundation ↗",
+      "href": "https://opportunity.waltonfamilyfoundation.org/"
+    },
+    "photo": {
+      "src": "media/community/canoe.webp",
+      "alt": "A man and a woman in a canoe on a river"
+    },
+    "font": "\"Newsreader\",Georgia,serif",
+    "ink": "#fffcf3",
+    "shade": "rgba(6,23,20,.43)",
+    "accent": "#f1ee2b",
+    "duration": 1210
+  }
+}

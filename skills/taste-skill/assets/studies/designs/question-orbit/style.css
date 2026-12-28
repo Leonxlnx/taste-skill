@@ -1,0 +1,7 @@
+@import "../_core/chapter.css";
+.question-orbit .qo-orbit{position:absolute;top:50%;left:50%;width:min(86cqw,130cqh);aspect-ratio:1.19;transform:translate(-50%,-50%)}
+.question-orbit .qo-copy{position:absolute;top:49.9%;left:50%;transform:translate(-50%,-50%);width:59%;text-align:center;line-height:1;font-family:var(--face);font-size:calc(var(--size)*min(3.2cqw,5.3cqh))}
+.question-orbit .qo-chapter{font-size:.46em;margin-bottom:1.25em;letter-spacing:-.03em}
+.question-orbit .qo-question{font-weight:400;font-size:inherit;line-height:1.08;letter-spacing:-.043em;white-space:pre-line;text-wrap:balance;margin:0}
+@container chapter (aspect-ratio < 1){.question-orbit .qo-orbit{width:125cqw}.question-orbit .qo-copy{width:73%;font-size:calc(var(--size)*5.25cqw)}}
+@container chapter (aspect-ratio < .64){.question-orbit .qo-orbit{width:139cqw;aspect-ratio:1.05}.question-orbit .qo-copy{width:87%;font-size:calc(var(--size)*6.7cqw)}}

@@ -51,6 +51,8 @@ Start at 390px. Picture a close alternative a visitor would decline. Which detai
 
 Fit the real work into `layout.html` and `page.css`. Keep `OFL.txt`. A letter is one group. If present, test `other-cover.html` in place of `wb-cover` with the same title, action and material. Keep one. Check spacing against the actual face at both widths. Scope art styles to the artwork so icons in nested controls stay their own size.
 
+**Use an existing interaction.** For a matching layout or component, search [website studies](assets/studies/README.md) with `node "<skill>/scripts/studies.mjs" --find "<subject>" --json`. Inspect `--show <id> --json` for the source, changed behavior, inputs and types. Use `--take <id> --out <new-folder>` for editable React, TypeScript and HTML. Compare the working result at both widths. Use media and copy from the project you are building.
+
 **Check the real interaction.** For a reference-led build, inspect the live section on desktop and phone. Record its URL, trigger, resting state, intermediate frame and destination. Use the project's own words and assets. Check the working layout beside the reference. Give each accent a visible purpose. Avoid colored rails on cards and calendar entries. See the [workbook](assets/workbook/README.md) for bindings and replay. Keep the plan private.
 
 Test with the real title, narrowest crop and shortest useful sequence. Replace the sample identity. Repeat a distinctive aspect of the brand in a second role, such as a cut in the mark that shapes a reveal. Keep actions near the thing they change. If a static view tells the story better, use it.

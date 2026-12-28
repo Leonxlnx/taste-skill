@@ -1,0 +1,9 @@
+@import "../_core/chapter.css";
+.photo-headline .study-frame{top:50%;width:min(100cqw,166cqh)}
+.photo-headline .ph-title{position:absolute;margin:0;inset:10.4% 0 2.2%;display:flex;flex-direction:column;align-items:center;font-family:var(--face);font-weight:400;text-align:center;line-height:1;letter-spacing:normal}
+.photo-headline .ph-line{min-height:0;flex:1;display:grid;place-content:center}
+.photo-headline .ph-word{display:block;width:max-content;white-space:pre;letter-spacing:-.043em;font-weight:400}
+.photo-headline .ph-hero{z-index:2}
+.photo-headline .study-photo:nth-last-child(-n+3){z-index:3}
+.photo-headline .ph-print{mix-blend-mode:multiply}
+@container chapter (aspect-ratio < 3/4){.photo-headline .study-frame{width:102cqw;aspect-ratio:1.5}}

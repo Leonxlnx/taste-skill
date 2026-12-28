@@ -1,0 +1,50 @@
+{
+  "label": "Car portrait by Mathew Antony",
+  "image": "media/brand/night-lights.webp",
+  "alt": "A dark coupé seen head-on, its four amber lights reflected along the bonnet",
+  "focus": [
+    50,
+    41.2
+  ],
+  "magnification": 1.07,
+  "notes": [
+    {
+      "title": "The point of view",
+      "text": "The camera faces the car head-on. A short arc at the top picks out the roof. Follow either end down and the outline disappears before it reaches the mirrors."
+    },
+    {
+      "title": "Reflected colour",
+      "text": "Blue runs across the bonnet from one wheel arch to the other. The much thinner line of warm light just beneath it bends at each crease in the metal."
+    },
+    {
+      "title": "A pair on each side",
+      "text": "Four bright strokes sit low in the frame. The two nearest the middle dip a little further than the outer pair. Seen together, the lights form a shallow curve."
+    },
+    {
+      "title": "The edge of the frame",
+      "text": "On the right, a narrow ribbon of light wraps around the wing. On the left, the same edge falls into shadow. The difference gives the car its depth."
+    }
+  ],
+  "details": [
+    {
+      "label": "Photographer",
+      "value": "Mathew Antony"
+    },
+    {
+      "label": "Camera",
+      "value": "Sony SLT-A58"
+    },
+    {
+      "label": "Location",
+      "value": "Spišská Nová Ves, Slovakia"
+    },
+    {
+      "label": "Published",
+      "value": "4 October 2024"
+    }
+  ],
+  "background": "#000000",
+  "textColour": "#ffffff",
+  "maxShade": 0.72,
+  "shadeDistance": 0.49
+}

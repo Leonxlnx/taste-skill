@@ -1,0 +1,13 @@
+{
+  "name": "Split headline in motion",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Opening headline",
+  "observed": "2026-12-28",
+  "interaction": "Send rotating images through a split headline while the final characters exchange positions.",
+  "adaptation": "The title and supporting lines are configurable. Pointer motion steers the images.",
+  "kind": "type",
+  "references": [
+    14
+  ]
+}

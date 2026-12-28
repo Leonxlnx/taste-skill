@@ -1,0 +1,122 @@
+{
+  "label": "Studio project wall",
+  "background": "#080808",
+  "autoplay": false,
+  "ink": "#fff",
+  "width": 0.348,
+  "stride": 5,
+  "brightness": 0.76,
+  "homeLabel": "Home",
+  "nextLabel": "Next",
+  "closeLabel": "Close",
+  "items": [
+    {
+      "src": "media/studio/billboard.webp",
+      "alt": "Billboard advertisement on a building at night",
+      "title": "After dark",
+      "category": "Outdoor\nCampaign"
+    },
+    {
+      "src": "media/studio/fruit.webp",
+      "alt": "a hand holding a bottle of orange liquid",
+      "title": "Citrus",
+      "category": "Packaging\nPhotography"
+    },
+    {
+      "src": "media/equipment/tailor.webp",
+      "alt": "Tape measure, orange thread and gold scissors on white",
+      "title": "Thread",
+      "category": "Art direction"
+    },
+    {
+      "src": "media/studio/proof.webp",
+      "alt": "Two designers discuss a paper in a workshop",
+      "title": "Worktable",
+      "category": "Process\nPhotography"
+    },
+    {
+      "src": "media/studio/sign.webp",
+      "alt": "A man walking in front of a large advertisement",
+      "title": "Street print",
+      "category": "Posters\nWayfinding"
+    },
+    {
+      "src": "media/equipment/desk.webp",
+      "alt": "Room with two wooden chairs at a small desk below a tall window",
+      "title": "Lamp light",
+      "category": "Spatial design"
+    },
+    {
+      "src": "media/equipment/fire.webp",
+      "alt": "Sauna stones glowing red inside the stove",
+      "title": "Objects",
+      "category": "Still life"
+    },
+    {
+      "src": "media/equipment/book.webp",
+      "alt": "Breakfast tray of fruit and eggs beside an open book",
+      "title": "Morning",
+      "category": "Publishing"
+    },
+    {
+      "src": "media/studio/type.webp",
+      "alt": "Retro orange shop sign advertising fresh juice",
+      "title": "The sign shop",
+      "category": "Identity\nSignage"
+    },
+    {
+      "src": "media/studio/desk.webp",
+      "alt": "Artist working at a busy studio desk",
+      "title": "Process",
+      "category": "Studio visit"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall",
+      "title": "Red steps",
+      "category": "Architecture"
+    },
+    {
+      "src": "media/equipment/saddle.webp",
+      "alt": "Brown leather saddle on weathered wood",
+      "title": "Handle",
+      "category": "Material study"
+    },
+    {
+      "src": "media/equipment/screen.webp",
+      "alt": "White desk with a lamp, a laptop and papers against a bright wall",
+      "title": "Desk space",
+      "category": "Interiors"
+    },
+    {
+      "src": "media/equipment/containers.webp",
+      "alt": "Grid of coloured container roofs from above",
+      "title": "Color field",
+      "category": "Aerial photography"
+    },
+    {
+      "src": "media/studio/bottle.webp",
+      "alt": "Hand holding a bottle of fresh orange juice",
+      "title": "On the road",
+      "category": "Product image"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light",
+      "title": "Sitting still",
+      "category": "Furniture"
+    },
+    {
+      "src": "media/studio/atelier.webp",
+      "alt": "Two women collaborate at a desk in an office",
+      "title": "At work",
+      "category": "Portrait"
+    },
+    {
+      "src": "media/equipment/paper.webp",
+      "alt": "Scissors and twine on brown paper with cut stems",
+      "title": "Cuttings",
+      "category": "Print\nStationery"
+    }
+  ]
+}

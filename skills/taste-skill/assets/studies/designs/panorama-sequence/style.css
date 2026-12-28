@@ -1,0 +1,76 @@
+.panorama-sequence {
+  --ps-ink: #fff;
+  --ps-shade: #06121a;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--ps-shade);
+  color: var(--ps-ink);
+  isolation: isolate;
+  font: 400 16px/1.12 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+.panorama-sequence .ps-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+.panorama-sequence .ps-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.panorama-sequence .ps-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: clip;
+}
+.panorama-sequence .ps-long { height: var(--ps-depth, 200%) }
+.panorama-sequence .ps-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.panorama-sequence .ps-caption {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100cqh;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  padding: 0 7.7778cqw 10cqh;
+  pointer-events: none;
+}
+.panorama-sequence .ps-caption::before {
+  content: "";
+  position: absolute;
+  inset: 36% 0 0;
+  background: linear-gradient(4deg, var(--ps-shade) 2%, transparent 90%);
+  mask-image: linear-gradient(to right, #000 0%, #000e 38%, #0005 100%);
+  opacity: var(--ps-strength);
+}
+.panorama-sequence .ps-copy {
+  position: relative;
+  width: min(384px, 100%);
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  text-shadow: 0 1px 5px #0005;
+}
+.panorama-sequence .ps-title, .panorama-sequence .ps-text {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  letter-spacing: inherit;
+}
+.panorama-sequence .ps-title { opacity: .73 }
+@container (width < 710px) {
+  .panorama-sequence .ps-caption { padding: 0 6cqw 12cqh }
+  .panorama-sequence .ps-caption::before { mask-image: none }
+  .panorama-sequence .ps-copy { width: 100% }
+}

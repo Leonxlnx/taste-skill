@@ -1,0 +1,23 @@
+{
+  "name": "Community photo essay",
+  "source": "Walton Family Foundation · Gladeye",
+  "url": "https://opportunity.waltonfamilyfoundation.org/",
+  "section": "Opening, the second question and community investment",
+  "observed": "2026-12-28",
+  "interaction": "Scroll through the headline, photographic passage and orbiting chapter title into a survey result.",
+  "adaptation": "This short sequence connects four independently editable chapters. The longer article, original identity and site navigation are omitted.",
+  "kind": "layout",
+  "references": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+  "parts": [
+    "photo-headline",
+    "photo-passage",
+    "question-orbit",
+    "spoke-count"
+  ]
+}

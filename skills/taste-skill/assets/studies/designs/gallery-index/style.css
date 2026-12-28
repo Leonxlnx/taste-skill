@@ -1,0 +1,20 @@
+@import "../category-scale/style.css";
+@import "../cylinder-gallery/style.css";
+@import "../double-orbit/style.css";
+@import "../print-grid/style.css";
+@import "../film-drum/style.css";
+@import "../depth-field/style.css";
+@import "../inset-reveal/style.css";
+@import "../pointer-trail/style.css";
+.gallery-index{height:100%;width:100%;overflow:hidden;position:relative;container:gi / size}
+.gallery-index .gi-list{position:absolute;left:4.44%;width:51%;height:78.5%;top:10.75%;z-index:2}
+.gallery-index .gi-work{position:absolute;right:1.55%;width:43.7%;height:95%;top:2.5%;isolation:isolate}
+.gallery-index .gi-panel{position:absolute;inset:0;animation:gi-enter .48s cubic-bezier(.15,.64,.2,1) both}
+.gallery-index .gi-out{animation:gi-leave .39s ease both}
+@keyframes gi-enter{from{opacity:0;transform:translateY(4%) scale(.91);filter:blur(7px)}}
+@keyframes gi-leave{to{opacity:0;transform:translateY(-5%) scale(1.05);filter:blur(5px)}}
+@container gi (aspect-ratio < 1/1){
+  .gallery-index .gi-work{inset:1% 0 auto;width:100%;height:54%}
+  .gallery-index .gi-list{left:4%;width:92%;top:55.5%;height:41.5%}
+}
+@media (prefers-reduced-motion:reduce){.gallery-index .gi-panel{animation:none}}
