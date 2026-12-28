@@ -84,7 +84,6 @@ function renameOver(from, to) {
     try { fs.renameSync(from, to); return; } catch (e) {
       // Windows: a reader holding the file for a moment
       if (i < 20 && /^(EPERM|EBUSY|EACCES)$/.test(e.code || '')) { wait(50); continue; }
-      try { fs.rmSync(from, { force: true }); } catch { /* left */ }
       throw e;
     }
   }
@@ -97,7 +96,10 @@ export function writeFile(file, data, options = {}) {
   checkTarget(abs);
   const tmp = tmpName(abs);
   fs.writeFileSync(tmp, data, { flag: 'wx', ...(options.encoding ? { encoding: options.encoding } : {}), ...(options.mode ? { mode: options.mode } : {}) });
-  renameOver(tmp, abs);
+  try { renameOver(tmp, abs); } catch (e) {
+    try { fs.rmSync(tmp, { force: true }); } catch { /* left */ }
+    throw e;
+  }
   return abs;
 }
 export const writeJson = (file, value, indent = 1, options = {}) => writeFile(file, JSON.stringify(value, null, indent) + '\n', options);
