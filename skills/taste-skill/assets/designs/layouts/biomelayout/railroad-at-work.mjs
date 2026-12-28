@@ -3,10 +3,12 @@ export const meta={
   role:'opening', parts:['longest-day-june'], ratio:1.6,
   tags:['railway','photographic essay','archive','letterpress'],
   use:'Open an illustrated essay about work on the railroad, then study the untrimmed photographs and their details.',
-  interaction:'Pull the prints apart to see the title. Open the photographs to browse with the arrows. Escape returns to the cover.',
+  interaction:'Pull the prints towards the margins. Open the photographs to browse with the arrows. Escape returns to the cover.',
   defaults:{
     paper:'#faf8f3', ink:'#1c1917', accent:'#9a2c20', font:'"Instrument Serif", Georgia, serif',
     lines:['THE','RAILROAD','AT','WORK'], duration:920,
+    placement:[[79.6,61.4,31.2,33],[26.5,65,21.4,23],[14.4,55.4,13.8,15.2],
+      [87.5,29.3,12,16],[76,17,8,11],[11.4,85.6,9.2,11.3],[90.8,12.8,4.7,6]],
     images:['@people/4','@people/1','@people/2','@people/5','@people/3','@people/6','@people/7'],
     titles:['A double portrait','At the table','The shop','Up on the engine','The signal','Window light','At the controls'],
     notes:[
@@ -89,7 +91,7 @@ export function mount(root,p,api) {
     if(narrow)[images[0],images[4]]=[images[4],images[0]]
     if(part)part.update({images})
     else part=api.part('longest-day-june',host,{
-      paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,images,lines:p.lines,duration:p.duration
+      paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,images,lines:p.lines,placement:p.placement,duration:p.duration
     })
   })
   const inside=api.el('section',{class:'inside',hidden:true,'aria-label':'Railroad photographs'},root)

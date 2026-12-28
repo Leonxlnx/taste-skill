@@ -13,7 +13,7 @@ export const meta={
 }
 
 // The outlines are traced in a common 400 × 500 coordinate space.
-// Each SVG viewport restores its photograph's original aspect ratio.
+// Each cutout restores its photograph's aspect ratio and shows the traced form while loading.
 const cuts=[
   [.8125,66,75,273,401,'M118 114 Q85 74 197 75 Q321 75 285 114 C303 156 339 197 338 262 Q328 390 286 422 Q318 471 203 476 Q90 472 118 422 Q75 395 68 267 C64 187 107 153 118 114Z'],
   [.8594,75,91,242,383,'M113 111 Q88 88 198 92 Q292 92 281 111 Q282 119 311 143 C329 187 303 428 261 455 Q248 478 191 473 Q144 473 129 454 C95 389 66 172 82 143 Q106 127 113 111Z'],
@@ -27,9 +27,10 @@ export function mount(root,p,api){
     .word{position:absolute;text-transform:uppercase;white-space:nowrap;line-height:1;letter-spacing:-.03em;transform:translate(-50%,-50%);pointer-events:none}
     button{cursor:pointer;border:none;background:none;padding:0}
     .object{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%);overflow:visible}
-    .object svg{display:block;width:100%;height:100%;overflow:visible}
+    .cutout{position:absolute;inset:0;background:linear-gradient(115deg,#344a49,#54736e 40%,#203637 86%);pointer-events:none}
+    .cutout img{display:block;position:absolute;max-width:none;max-height:none}
     .object::before{content:'';position:absolute;left:8%;width:84%;height:4%;bottom:-1%;background:radial-gradient(closest-side,#14273473,transparent)}
-    .object:hover svg,.object:focus-visible svg{transform:translateY(-3%)}
+    .object:hover .cutout,.object:focus-visible .cutout{transform:translateY(-3%)}
     .mode,.credit{position:absolute;bottom:6%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:2.4em;font:600 min(1.7cqw,3.8cqh) Manrope,Arial,sans-serif}
     .mode button{padding:.35em 0}
     .mode button[aria-pressed=true],.mode button:hover{text-decoration:underline;text-underline-offset:.25em;color:var(--accent)}
@@ -41,12 +42,19 @@ export function mount(root,p,api){
   const words=p.groups.slice(0,5).map(label=>api.el('div',{class:'word'},root,label))
   while(words.length<5)words.push(api.el('div',{class:'word'},root,meta.defaults.groups[words.length]))
   const name=api.el('div',{class:'word'},root)
+  const defs=api.svg('defs',{},api.svg('svg',{width:0,height:0,'aria-hidden':'true',style:'position:absolute'},root))
   const objects=cuts.map(([ratio,x,y,w,h,d],i)=>{
     const button=api.el('button',{type:'button',class:'object','aria-label':p.names[i]||'Object '+(i+1)},root)
-    const svg=api.svg('svg',{viewBox:`${x} ${y} ${w} ${h}`,preserveAspectRatio:'none','aria-hidden':'true'},button)
-    const clip=api.svg('clipPath',{id:'kin-cut-'+i},api.svg('defs',{},svg))
-    api.svg('path',{d,'clip-rule':'evenodd'},clip)
-    api.svg('image',{width:400,height:500,href:p.images[i%p.images.length]||null,preserveAspectRatio:'none','clip-path':'url(#kin-cut-'+i+')'},svg)
+    const clip=api.svg('clipPath',{id:'kin-cut-'+i,clipPathUnits:'objectBoundingBox'},defs)
+    api.svg('path',{d,'clip-rule':'evenodd',transform:'scale('+1/w+' '+1/h+') translate('+(-x)+' '+(-y)+')'},clip)
+    const cutout=api.el('span',{class:'cutout','aria-hidden':'true'},button)
+    cutout.style.clipPath='url(#kin-cut-'+i+')'
+    const src=p.images[i%p.images.length]
+    if(src){
+      const img=api.el('img',{src,alt:'',decoding:'sync',draggable:'false'},cutout)
+      Object.assign(img.style,{left:-x*100/w+'%',top:-y*100/h+'%',width:40000/w+'%',height:50000/h+'%'})
+      api.on(img,'error',()=>{img.style.display='none'})
+    }
     api.on(button,'click',()=>inspect(i===choice?-1:i))
     return {button,ratio:ratio*1.25*w/h}
   })
@@ -69,13 +77,15 @@ export function mount(root,p,api){
   function draw(t,u=0){
     blend=t;open=u
     const W=width,H=height,tall=W/H<1.10
+    const step=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))))
+    const stage=tall?step(0,.18)-step(.8,1):step(0,.23)-step(.8,1)
     words.forEach((word,i)=>{
       const isMotif=i>=2,j=isMotif?i-2:i,n=isMotif?3:2
       const x=tall?.25:(j+.5)/n
-      const y=tall?(j+.5)*.87/n+.01:.25
+      const y=tall?(j+.5)*.87/n+.01:.19-stage*.05
       const progress=ease(Math.min(1,Math.max(0,(t-(isMotif?.245:.1))/(isMotif?.2:.215))))
       const alpha=isMotif?progress:1-progress
-      label(word,x,y+(alpha-1)*(isMotif?-.13:.13),Math.min(H*(tall?.36/n:.37),W*(tall?.17:.61/n)),alpha*(1-u),tall?.425*W:W*.91/n)
+      label(word,x,y+(alpha-1)*(tall?(isMotif?-.13:.13):.04),Math.min(H*(tall?.36/n:.285-stage*.085),W*(tall?.17:.61/n)),alpha*(1-u),tall?.425*W:W*.91/n)
     })
     label(name,.5,.144,Math.min(W*.135,H*.17),u,W*.91)
     const order=[0,2,4,3,5,1]
@@ -85,16 +95,34 @@ export function mount(root,p,api){
         const per=6/n,g=Math.floor(j/per),slot=j%per
         const base=(slot+.5)/per
         const x=tall?.476+base*.49:(g+.05+base*.9)/n
-        const y=tall?(g+.88)*.87/n+.01:.753
+        const y=tall?(g+.88)*.87/n+.01:.78
         const maxW=tall?W*.423/per:W*.14
-        return [x*W,y*H,Math.min(maxW/ratio,H*(tall?.685/n:.467)*sizes[k])]
+        return [x*W,y*H,Math.min(maxW/ratio,H*(tall?.685/n:.434)*sizes[k])]
       }
       const a=position(i,2,i),b=position(order[i],3,i)
       const focus=choice===i
-      const z=4*t*(1-t)
-      const x=mix(mix(a[0],b[0],t),focus?W/2:(i<choice?-.2:1.2)*W,u)
-      const y=mix(mix(a[1],b[1],t)+(i%2?1:-1)*H*.102*z,H*.768,u)
-      const h=mix(mix(a[2],b[2],t)*(1-.18*z),Math.min(H*.535,W*.81/ratio),u)
+      // In landscape the shell lamp crosses above the group first, then the bowl.
+      // In portrait they trade rows through separate horizontal and vertical gaps.
+      let cx,cy,ch
+      if(tall){
+        const route=[step(.01,.27),step(.03,.29),step(.31,.636),step(.68,.95),step(.23,.66),step(.29,.64)][i]
+        const cross=[t,step(.135,.33),route,step(.59,.84),step(.39,.55),route][i]
+        cx=mix(a[0],b[0],cross)
+        cy=mix(a[1],b[1],route)
+        if(i===2)cx=mix(cx,W*.716,step(.195,.411)-step(.68,1))
+        if(i===5)cx+=W*.032*(step(0,.3)-step(.7,1))
+        if(i===3)cy=mix(a[1],.69*H,step(.25,.55))+(b[1]-.69*H)*step(.75,.95)
+        ch=mix(mix(a[2],b[2],t),Math.min(a[2]*.94,W*.107/ratio,.123*H),stage)
+      }else{
+        const route=i===5?step(.16,.54):i===4?step(.21,.62):i===2?step(.51,.84):i===1?step(.5,.85):t
+        const lift=i===5?step(.0,.215)-step(.713,.948):i===2?step(.47,.59)-step(.761,.93):0
+        cx=mix(a[0],b[0],route)
+        cy=mix(mix(a[1],b[1],t)+stage*.016*H,.514*H,lift)
+        ch=mix(mix(a[2],b[2],t),Math.min(a[2]*.94,.241*H),stage)
+      }
+      const x=mix(cx,focus?W/2:(i<choice?-.2:1.2)*W,u)
+      const y=mix(cy,H*.768,u)
+      const h=mix(ch,Math.min(H*.535,W*.81/ratio),u)
       Object.assign(button.style,{left:x+'px',top:y+'px',width:h*ratio+'px',height:h+'px',zIndex:focus?'3':String(i%2+1),opacity:focus?'1':String(1-u)})
     })
     modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))

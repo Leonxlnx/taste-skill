@@ -6,7 +6,7 @@ export const meta={
   ratio:1.55,
   defaults:{
     paper:'#F9F4DD',ink:'#113B50',accent:'#BA3521',font:'"Fraunces", Georgia, serif',
-    images:['@coast/1','@garden/0'],
+    images:['@coast/3','@garden/0'],
     text:'Dear Pacific,',
     note:'You sound just the same through the wall of the tent. All night I could hear you turning over in your sleep.',
     signature:'Love, Kit',recipient:'The Pacific Ocean\nWest of the last house\nOregon',

@@ -4,7 +4,7 @@ export const meta={
   use:'Compact a set of workshops into an expanding line of initials with one wide photographic proof.',
   interaction:'Pull the photograph across the initials, tap a letter or use Left and Right. Enter confirms a focused workshop.',
   defaults:{paper:'#dafe45',ink:'#101503',accent:'#496018',font:'Anton,Impact,sans-serif',
-    departments:['Clay','Print','Glass','Textile','Metal'],images:['@assembly/9','@assembly/2','@assembly/5','@assembly/3','@assembly/7'],duration:3150}
+    departments:['Clay','Print','Glass','Textile','Diamonds'],images:['@assembly/9','@assembly/2','@assembly/5','@assembly/3','@assembly/7'],duration:3150}
 }
 export function mount(root,p,api){
   const words=(Array.isArray(p.departments)&&p.departments.length?p.departments:meta.defaults.departments).map(s=>String(s).toUpperCase())

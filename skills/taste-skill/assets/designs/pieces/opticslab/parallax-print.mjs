@@ -5,7 +5,7 @@ export const meta = {
   interaction:'Tilt with a horizontal drag or the arrow keys. Tap to turn the sheet to the other view.',
   ratio:1.32,
   defaults:{images:['@fashion/0','@fashion/4'], paper:'#171819', ink:'#131017',
-            accent:'#fff7db', lenses:57, focalHeights:[.45,.285], duration:4100}
+            accent:'#fff7db', lenses:57, zoom:[1,1], focalWidths:[.5,.5], focalHeights:[.45,.285], duration:4100}
 }
 
 export function mount(root,p,api) {
@@ -41,8 +41,12 @@ export function mount(root,p,api) {
       if(i&&(!pair[1]||pair[1]===pair[0]||!loaded[1])){ctx.translate(plate.width,0);ctx.scale(-1,1)}
       const sourceIndex=loaded[i]?i:1-i
       const focal=clamp(Number(p.focalHeights?.[sourceIndex]??.5))
-      const top=Math.max(H-h,Math.min(0,H*.405-h*focal))
-      ctx.drawImage(photo,(plate.width-w)/2,top,w,h)
+      // Register both exposures at the same physical feature as the print changes size.
+      const zoom=Math.max(1,Math.min(4,Number(p.zoom?.[sourceIndex])||1))
+      const across=clamp(Number(p.focalWidths?.[sourceIndex]??.5))
+      const top=Math.max(H-h,Math.min(0,H*.405-h*focal))-h*(zoom-1)*focal
+      const left=Math.max(plate.width-w,Math.min(0,plate.width*.5-w*across))-w*(zoom-1)*across
+      ctx.drawImage(photo,left,top,w*zoom,h*zoom)
     }
     look(turn)
   }

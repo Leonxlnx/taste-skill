@@ -4,7 +4,7 @@ export const meta={
   use:'Set coastal destinations on flowing lines of type over their own seascapes.',
   interaction:'Point at a location or move through the list with the arrow keys. Slide sideways to bend a line. Tap or press Enter to choose.',
   defaults:{paper:'#092932',ink:'#f7ffff',accent:'#fff2a3',font:'"Newsreader",Georgia,serif',
-    locations:['Bandon','Point Reyes','Galicia','Marina','Katwijk'],images:['@coast/1','@coast/3','@coast/0','@coast/5','@coast/7'],duration:4160}
+    locations:['Iceland','Port Orford','Newport Beach','Malé','Heceta Beach'],images:['@coast/1','@coast/3','@coast/0','@coast/4','@coast/8'],duration:4160}
 }
 export function mount(root,p,api){
   const words=(Array.isArray(p.locations)&&p.locations.length?p.locations:meta.defaults.locations).map(String)

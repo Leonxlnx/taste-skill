@@ -36,8 +36,14 @@ export function mount(root,p,api){
     const center=(trail+lead)*.5
     // The seam between live scenes stays beneath the moving stack.
     from.style.clipPath=`inset(0 0 0 ${pct(center)})`
-    const weights=faces.map((_,i)=>.85+.28*Math.sin(Math.PI*(i/10-t*1.6))+
-      (i%2?1:-1)*.12*Math.sin(6*t-i*.7))
+    // The leading folds extend and compress first. Normalising these widths
+    // pins both outside edges to the same path as the concealed seam.
+    const weights=faces.map((_,i)=>{
+      const lag=(faces.length-1-i)/(faces.length-1)
+      const open=smooth((t-.26*lag)/.30)*(1-smooth((t-.46-.225*lag)/.30))
+      const bias=.19*Math.sin(Math.PI*(2.7*t-.58*lag))
+      return (.11+.89*open)*(1+(i%2?-bias:bias))
+    })
     const total=weights.reduce((a,b)=>a+b,0)
     let x=trail
     faces.forEach((face,i)=>{
@@ -45,14 +51,16 @@ export function mount(root,p,api){
       const rise=Math.sqrt(Math.max(0,1-(width/.094)**2))
       const facing=i%2===0
       const direction=facing?'to right':'to left'
-      const dark=12+rise*(facing?59:25)
-      const bright=6+(1-rise)*(facing?25:60)
       const tint=(name,v)=>`color-mix(in srgb,var(--${name}) ${v.toFixed(1)}%,var(--paper))`
+      const tone=facing?'ink':'accent'
+      const shade=facing?21+37*rise:26+39*(1-rise)
+      const low=tint(tone,shade+(facing?4:-4))
+      const high=tint(tone,shade+(facing?-4:4))
       face.style.left=pct(x)
       face.style.width=`calc(${pct(width)} + .7px)`
-      face.style.backgroundImage=`linear-gradient(168deg,transparent 5%,color-mix(in srgb,var(--ink) 11%,transparent)),linear-gradient(${direction},${tint('ink',dark+9)} 0,
-        ${tint('ink',dark)} 5%,${tint('ink',dark*.63)} 22%,
-        ${tint('ink',dark*.32)} 57%,${tint('accent',bright)} 98%,${tint('accent',bright+17)} 100%)`
+      face.style.backgroundImage=`linear-gradient(167deg,transparent 12%,color-mix(in srgb,var(--ink) 10%,transparent)),
+        linear-gradient(${direction},${tint('ink',64+25*rise)} 0,${low} 4%,
+        ${high} 96%,${tint('accent',86+12*rise)} 100%)`
       x+=width
     })
     screen.style.opacity=String(Math.min(1,extent*120))

@@ -1,6 +1,6 @@
 // Only the selected example, dependencies and locally chosen media enter this package.
 // Uploaded photos are read as File objects. There are no requests to external hosts.
-import {visitAliases,facePlan,addEntry,addPreview} from './assemble.mjs'
+import {visitAliases,facePlan,addEntry,addPreview,seriesLayouts,addSeries,finishSeries} from './assemble.mjs'
 import {makeZip} from './archive.mjs'
 import {pairFor} from './play.mjs'
 const idPattern=/^[a-z][a-z0-9-]*$/
@@ -12,25 +12,27 @@ async function local(path,binary=false){
   if(!res.ok)throw Error('Could not read '+path)
   return binary?new Uint8Array(await res.arrayBuffer()):(await res.text()).replaceAll('\r\n','\n')
 }
-export async function projectZip({source,m,preset,uploads}){
+export async function projectZip({source,m,preset,uploads,series,configs}){
   if(!idPattern.test(m.id)||!source.byId.has(m.id))throw Error('Invalid selection')
   const files=new Map(),aliases=new Set()
-  const parts=[...new Set(m.parts||[])].map(id=>source.byId.get(id))
+  const rows=series?seriesLayouts(source,m,series):[m]
+  const parts=[...new Set(rows.flatMap(r=>r.parts||[]))].map(id=>source.byId.get(id))
+  const active=series?configs:preset
   const pathMap=Object.create(null)
   const pair=m.kind==='transition'?(preset.pair||pairFor(m)):[]
-  const modules=await Promise.all([m,...parts].map(item=>{
+  const modules=await Promise.all([...rows,...parts].map(item=>{
     if(!item||!moduleURL.test(item.url)||!idPattern.test(item.id))throw Error('Missing component')
     return local(item.url)
   }))
   files.set('runtime.mjs',await local('runtime.mjs'))
-  for(const [i,item] of [m,...parts].entries()){
+  for(const [i,item] of [...rows,...parts].entries()){
     const data=modules[i]
     files.set(item.id+'.mjs',data)
     visitAliases(item.defaults,aliases)
     for(const [alias] of data.matchAll(/@[a-z0-9-]+\/\d+\b/g))aliases.add(alias)
   }
   visitAliases(pair,aliases)
-  visitAliases(preset,aliases)
+  visitAliases(active,aliases)
   const notices=new Set(),pending=[]
   for(const alias of aliases){
     const src=source.media[alias],match=imageURL.exec(src)
@@ -52,11 +54,13 @@ export async function projectZip({source,m,preset,uploads}){
   }
   const content=await Promise.all(pending.map(([,src,binary])=>local(src,binary)))
   pending.forEach(([name],i)=>files.set(name,content[i]))
-  addEntry(files,m,parts,preset,pathMap)
+  if(series)addSeries(files,rows,parts,configs,pathMap)
+  else addEntry(files,m,parts,preset,pathMap)
   const faces=[...facePlan(await local('fonts/fonts.css'),files)]
   const data=await Promise.all(faces.map(name=>local('fonts/'+name,name.endsWith('.woff2'))))
   faces.forEach((name,i)=>files.set('fonts/'+name,data[i]))
   const license=await local('LICENSE')
-  addPreview(files,m,preset,pair,pathMap,license)
-  return makeZip(m.id,files)
+  if(series)finishSeries(files,rows,license)
+  else addPreview(files,m,preset,pair,pathMap,license)
+  return makeZip(series?m.id+'-series':m.id,files)
 }

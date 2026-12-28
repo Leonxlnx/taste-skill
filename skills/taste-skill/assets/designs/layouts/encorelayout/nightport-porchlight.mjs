@@ -5,7 +5,7 @@ export const meta={
   interaction:'Play or pause the ending, drag the horizon to scrub or use the timeline with the arrow keys. Replay returns to the full photograph.',
   defaults:{paper:'#05050a',ink:'#f7f6ec',accent:'#c9daff',font:'Instrument Serif, Georgia, serif',
     images:['@cosmos/9'],text:'Porchlight',verse:'A light left on for me\nin all that dark.',
-    photograph:'Earthset behind the Moon from Orion',credit:'NASA, art002e021278',duration:12400}
+    photograph:'Earthset behind the Moon from Orion',credit:'NASA, Artemis II crew, art002e021278',duration:12400}
 }
 
 export function mount(root,p,api){

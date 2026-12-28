@@ -1,3 +1,4 @@
+import {findDesigns,words} from './rank.mjs'
 import {list,load,localMedia,ready,appendPair,pairFor} from './play.mjs'
 import {attachVisible as attach} from './play.mjs'
 import {editPanel,codePanel} from './inspector.mjs'
@@ -71,9 +72,178 @@ const source=await list()
 const study=await window.fetch(new URL('./curation.json',import.meta.url),{mode:'same-origin',credentials:'omit'}).then(r=>r.json()).catch(()=>({}))
 const readyRows=source.items.filter(m=>m.still&&!m.missing.length&&!study.hide?.includes(m.id))
 const lookup=new Map(readyRows.map(m=>[m.id,m]))
+
+const collectionMap=new Map()
+const chapterOrder=new Map(Object.values(study.series||{}).flatMap(rows=>rows.map((id,i)=>[id,i])))
+const stepOrder=['opening','gallery','story','feature','chooser','guide','ending']
+for (const [brand,entries] of Object.entries(Object.groupBy(readyRows.filter(m=>m.brand&&m.kind==='layout'),m=>m.brand))){
+  if(entries.length<2)continue
+  const get=m=>chapterOrder.get(m.id)??100+stepOrder.indexOf(m.role)
+  collectionMap.set(brand,entries.sort((a,b)=>get(a)-get(b)))
+}
+function chapters(host,m,expanded=false) {
+  host.replaceChildren()
+  const series=collectionMap.get(m?.brand)
+  if(!series)return
+  const links=dom('nav','chapters',null,host)
+  links.setAttribute('aria-label',m.brand+' · '+"Series")
+  if(expanded)dom('h3','',m.brand+' · '+"Series",links)
+  const strip=dom('div','chapter-frames',null,links)
+  for(const item of series) {
+    const link=dom('a','',null,strip)
+    link.href=slug(item)
+    const label=(roles[item.role]||'Layout')+' · '+item.title
+    link.title=label
+    link.setAttribute('aria-label',label)
+    if(item.id===m.id)link.setAttribute('aria-current','page')
+    const image=dom('img','',null,link);image.src=item.still;image.alt=''
+    link.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+      e.preventDefault()
+      if(item.id===m.id)return
+      history.replaceState(null,'',slug(item))
+      inspect(item)
+      const next=document.querySelector((expanded?'#fields':'.transport')+' .chapter-frames a[aria-current]')
+      next?.focus({preventScroll:true})
+    }
+  }
+  const action=dom('a','read-series',"View series",links)
+  action.href=seriesLink(m)
+  action.append(icon('go'))
+}
+
+// Keep the four chapters independent while reading them as a continuous piece.
+// A chapter is instantiated once, when close to the viewport. Revisiting it
+// preserves its local selections. Closing the reader disposes all four.
+const stream=$('series')
+const ribbon=$('series-rail')
+let run=null
+const seriesLink=m=>slug(m)+'/series'
+function endSeries(){
+  if(!run)return
+  const old=run
+  run=null
+  old.observer.disconnect()
+  cancelAnimationFrame(old.frame)
+  for(const entry of old.pages)entry.handle?.destroy()
+  ribbon.replaceChildren()
+  $('series-index').replaceChildren()
+  stream.close()
+}
+function markChapter(n) {
+  if(!run||n===run.index)return
+  run.index=n
+  for(const [i,page] of run.pages.entries()){
+    if(i===n)page.thumb.setAttribute('aria-current','step')
+    else page.thumb.removeAttribute('aria-current')
+  }
+  const {m,handle}=run.pages[n]
+  $('series-position').textContent=(n+1)+' / '+run.pages.length
+  $('series-chapter').textContent=m.title
+  $('series-play').disabled=!handle
+  $('series-prev').disabled=n===0
+  $('series-next').disabled=n===run.pages.length-1
+  define($('series-open'),"Customize"+' · '+m.title)
+}
+function measureSeries() {
+  if(!run)return
+  run.frame=0
+  const middle=ribbon.scrollTop+ribbon.clientHeight*.5
+  const i=run.pages.findIndex(p=>p.box.offsetTop+p.box.offsetHeight>middle)
+  markChapter(i===-1?run.pages.length-1:i)
+}
+function turnChapter(n) {
+  if(!run)return
+  const item=run.pages[n]
+  if(item)ribbon.scrollTo({top:item.box.offsetTop,behavior:reduce()?'instant':'smooth'})
+}
+async function loadChapter(state,entry) {
+  const {m,box}=entry
+  if(state!==run||entry.started)return
+  entry.started=true
+  try {
+    const data=await load(m)
+    if(run!==state)return
+    const d=draft(m)
+    const host=dom('div','chapter-live',null,box)
+    const handle=attach(host,data.entry,d.props,{parts:data.parts,resolveImage:localMedia,overrides:d.overrides})
+    entry.handle=handle
+    await ready(host)
+    if(state!==run)return
+    entry.cover.remove()
+    box.removeAttribute('aria-busy')
+    if(state.pages[state.index]===entry)$('series-play').disabled=false
+  }catch(e){
+    if(run!==state)return
+    box.removeAttribute('aria-busy')
+    const warning=dom('p','chapter-error',"Could not load the preview. "+e.message,box)
+    warning.setAttribute('role','status')
+  }
+}
+function openSeries(m) {
+  const series=collectionMap.get(m.brand)
+  if(!series)return
+  const from=reader.open?slug(current):'#layout'
+  stopMini()
+  pop(false)
+  closeReader()
+  const state={pages:[],index:-1,from,frame:0}
+  run=state
+  document.title=m.brand+' — Taste'
+  $('series-title').textContent=m.brand
+  const observer=state.observer=new IntersectionObserver(notes=>{
+    if(run!==state)return
+    for(const entry of notes){
+      if(entry.isIntersecting){
+        observer.unobserve(entry.target)
+        loadChapter(state,state.pages.find(p=>p.box===entry.target))
+      }
+    }
+  },{root:ribbon,rootMargin:'85% 0px'})
+  for(const [i,item] of series.entries()){
+    const box=dom('section','series-page',null,ribbon)
+    box.style.backgroundColor=item.defaults.paper
+    box.setAttribute('aria-label',item.title)
+    box.setAttribute('aria-busy','true')
+    const cover=dom('img','chapter-wait',null,box)
+    cover.src=item.still
+    cover.alt=''
+    const thumb=dom('button','',null,$('series-index'))
+    define(thumb,(roles[item.role]||'Layout')+' · '+item.title)
+    const image=dom('img','',null,thumb)
+    image.src=item.still
+    image.alt=''
+    thumb.onclick=()=>turnChapter(i)
+    state.pages.push({m:item,box,cover,thumb})
+    observer.observe(box)
+  }
+  stream.showModal()
+  ribbon.scrollTop=0
+  markChapter(0)
+  loadChapter(state,state.pages[0])
+}
+function leaveSeries(){
+  if(run)location.hash=run.from
+}
+stream.addEventListener('cancel',e=>{e.preventDefault();leaveSeries()})
+$('series-close').onclick=leaveSeries
+$('series-play').onclick=()=>run?.pages[run.index].handle?.play()
+$('series-open').onclick=()=>{
+  if(!run)return
+  location.hash=slug(run.pages[run.index].m)
+  openEditor=true
+}
+$('series-prev').onclick=()=>turnChapter(run.index-1)
+$('series-next').onclick=()=>turnChapter(run.index+1)
+ribbon.addEventListener('scroll',()=>{
+  if(run&&!run.frame)run.frame=requestAnimationFrame(measureSeries)
+},{passive:true})
+new ResizeObserver(measureSeries).observe(ribbon)
+let openEditor=false
+
 const order=new Map(Object.values(study.first||{}).flatMap(rows=>rows.map((id,i)=>[id,i])))
 const key=val=>String(val??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const searchAliases={"3D gallery":"Räumliche Galerie","Space and depth":"Raum und Tiefe","Image and text":"Bild und Text","Navigation":"Navigation","Optics":"Optik","Product":"Produkt","Motion pictures":"Bewegtbild","Data and nature":"Daten und Natur","Graphic masks":"Grafische Masken","Paper and space":"Papier und Raum","Kinetic type":"Kinetische Schrift","Materials and print":"Material und Druck","Maps":"Karten","Fashion":"Mode","Organic type":"Organische Schrift","Sound":"Klang","Architecture":"Architektur","Fluid transitions":"Fließende Übergänge","Art":"Kunst","Light and film":"Licht und Film","Natural forms":"Naturformen","Type masks":"Typografische Masken","Hand lettering":"Gezeichnete Schrift","Reading":"Leseerlebnis","3D type":"Räumliche Schrift","Craft":"Handwerk","Kitchen":"Küche","Astronomy":"Astronomie","Nature and art":"Natur und Kunst","Photography":"Fotografie","Directories":"Verzeichnisse","Sports":"Sport","Opening":"Einstieg","Feature":"Funktion","Story":"Geschichte","Gallery":"Galerie","Chooser":"Auswahl","Closing":"Abschluss","Galleries":"Galerien","Spatial":"Räumlich","Typography":"Typografie","Products and tools":"Produkt und Tools","Data and maps":"Zahlen und Karten","Nature":"Natur","Paper and print":"Papier und Druck","Components":"Komponenten","Text effects":"Texteffekte","Transitions":"Übergänge"}
+const searchAliases={"Measurements and proportions":"Messungen und Mengen","Watches and jewellery":"Uhren und Schmuck","Design tools":"Gestaltungswerkzeuge","Animated brand marks":"Animierte Markenzeichen","Bicycle mechanisms":"Fahrradtechnik","Photographs in space":"Räumliche Fotoobjekte","Drawing gestures":"Zeichenbewegungen","Scroll narratives":"Scroll-Erzählungen","Analogue sound":"Analoge Audiotechnik","Editing and language":"Redaktion und Sprache","Lighting and furniture":"Licht und Möbel","Interactive menus":"Interaktive Menüs","Figures and tools":"Figuren und Werkzeuge","Visual comparison":"Visuelle Vergleiche","Community":"Gemeinschaft","Photographic spaces":"Fotografische Räume","Moving backgrounds":"Bewegte Hintergründe","Shifting space":"Raumwechsel","Interactive objects":"Interaktive Objekte","Wordplay":"Wortspiele","Film equipment":"Filmtechnik","Refraction":"Lichtbrechung","Surfaces":"Oberflächen","Motion studies":"Bewegungsstudien","Picture stories":"Bildgeschichten","Drawing trails":"Zeichenspuren","Light and weather":"Licht und Wetter","Instruments":"Instrumente","Coast and sea":"Küste und Meer","Type and paper":"Schrift und Papier","Type in space":"Schrift im Raum","Picture books":"Bilderbücher","Scene changes":"Bühnenwechsel","Image projection":"Bildprojektion","Graphic transitions":"Grafische Übergänge","Physics":"Physik","Light and type":"Licht und Schrift","Book design":"Buchgestaltung","Sports motion":"Sport in Bewegung","Everyday lettering":"Schrift im Alltag","Poster design":"Plakatgestaltung","Changes of perspective":"Perspektivwechsel","Ceramics":"Keramik","Colour studies":"Farbstudien","Type specimens":"Schriftmuster","Image composition":"Bildgestaltung","Pictures in motion":"Bilder in Bewegung","Clothing and textiles":"Kleidung und Stoff","Landscape":"Landschaft","Photo archives":"Fotoarchive","3D gallery":"Räumliche Galerie","Space and depth":"Raum und Tiefe","Image and text":"Bild und Text","Navigation":"Navigation","Optics":"Optik","Product":"Produkt","Motion pictures":"Bewegtbild","Data and nature":"Daten und Natur","Graphic masks":"Grafische Masken","Paper and space":"Papier und Raum","Kinetic type":"Kinetische Schrift","Materials and print":"Material und Druck","Maps":"Karten","Fashion":"Mode","Organic type":"Organische Schrift","Sound":"Klang","Architecture":"Architektur","Fluid transitions":"Fließende Übergänge","Art":"Kunst","Light and film":"Licht und Film","Natural forms":"Naturformen","Type masks":"Typografische Masken","Hand lettering":"Gezeichnete Schrift","Reading":"Leseerlebnis","3D type":"Räumliche Schrift","Craft":"Handwerk","Kitchen":"Küche","Astronomy":"Astronomie","Nature and art":"Natur und Kunst","Photography":"Fotografie","Directories":"Verzeichnisse","Sports":"Sport","Opening":"Einstieg","Feature":"Funktion","Story":"Geschichte","Gallery":"Galerie","Chooser":"Auswahl","Closing":"Abschluss","Galleries":"Galerien","Spatial":"Räumlich","Typography":"Typografie","Products and tools":"Produkt und Tools","Data and maps":"Zahlen und Karten","Nature":"Natur","Paper and print":"Papier und Druck","Components":"Komponenten","Text effects":"Texteffekte","Transitions":"Übergänge"}
 const searchLabels=(...labels)=>labels.flatMap(n=>[n,searchAliases[n]])
 const searchData=new Map()
 for(const m of readyRows){
@@ -88,7 +258,9 @@ function mix(all){
   const bins=Object.values(Object.groupBy(rest,m=>m.family))
   const woven=[]
   for(let i=0;woven.length<rest.length;i++)for(const bin of bins)if(bin[i])woven.push(bin[i])
-  return [...explicit,...woven]
+  const allRows=[...explicit,...woven]
+  if(allRows.length&&allRows.every(m=>m.kind==='layout'&&m.brand===allRows[0].brand)&&collectionMap.has(allRows[0].brand))return collectionMap.get(allRows[0].brand).filter(m=>allRows.includes(m))
+  return allRows
 }
 function setMode(small){
   compact=small
@@ -117,10 +289,10 @@ const numberOf=(k)=>readyRows.filter(m=>m.kind===k).length
 const nav=Array.from($('routes').querySelectorAll('a'))
 for(const a of nav)a.title=a.textContent+' ('+numberOf(a.hash.slice(1))+')'
 function matchFilters(m){
-  for(const group of ['g:','r:','f:','s:']){
+  for(const group of ['g:','r:','f:','s:','b:']){
     const opts=[...selections].filter(s=>s.startsWith(group)).map(s=>s.slice(2))
     if(!opts.length)continue
-    if(!opts.some(k=>group==='g:'?searchData.get(m.id).groups.has(k):group==='r:'?m.role===k:group==='f:'?(feedback[m.id]?.verdict||'none')===k:group==='s:'?m.family===k:false))return false
+    if(!opts.some(k=>group==='g:'?searchData.get(m.id).groups.has(k):group==='r:'?m.role===k:group==='f:'?(feedback[m.id]?.verdict||'none')===k:group==='s:'?m.family===k:group==='b:'?m.brand===k:false))return false
   }
   return true
 }
@@ -140,6 +312,7 @@ function filters(){
     }
   }
   if(kind==='layout')facet("Layout role",'r:',Object.entries(roles).map(([k,title])=>[k,title,rows.filter(m=>m.role===k).length]))
+  if(kind==='layout')facet("Brands",'b:',[...collectionMap.keys()].map(label=>[label,label,rows.filter(m=>m.brand===label).length]))
   const families=Object.entries(Object.groupBy(rows,m=>m.family))
   if(kind==='text'||kind==='transition')facet("Motion",'s:',families.filter(([k])=>study.families?.[k]).map(([k,v])=>[k,study.families[k],v.length]))
   else facet("Subject",'g:',groups.map(([k,title])=>[k,title,rows.filter(m=>searchData.get(m.id).groups.has(k)).length]))
@@ -223,15 +396,23 @@ function addCard(m){
   const line=dom('div','caption',null,tile)
   const name=dom('a','',m.title,line)
   name.href=slug(m);name.tabIndex=-1
-  const meta=dom('span','meta-note',short(m),line)
-  meta.id='label-'+m.id
+  const series=collectionMap.has(m.brand)
+  const note=dom(series?'a':'span','meta-note',null,line)
+  dom('span','',short(m),note).id='label-'+m.id
+  if(series){
+    note.classList.add('is-series')
+    note.href=seriesLink(m)
+    note.append(icon('go'))
+    define(note,"View series"+' · '+m.brand)
+    note.onclick=()=>{focusReturn=note}
+  }
   const pin=dom('button','icon pin',null,line)
   pin.id='pin-'+m.id;pin.append(icon('bookmark'));pin.setAttribute('aria-pressed',String(pins.has(m.id)))
   define(pin,(pins.has(m.id)?"Unsave · ":"Save · ")+m.title)
   pin.onclick=()=>togglePin(m)
 }
 function short(m){
-  return judgments[feedback[m.id]?.verdict]||roles[m.role]||study.families?.[m.family]||''
+  return judgments[feedback[m.id]?.verdict]||(collectionMap.has(m.brand)?m.brand+' · '+roles[m.role]:roles[m.role])||study.families?.[m.family]||''
 }
 function more(){
   const batch=result.slice(number,number+(kind==='layout'?24:36))
@@ -239,11 +420,34 @@ function more(){
   $('load-more').hidden=number>=result.length
   alignRows()
 }
+function selectedRows(){
+  const q=$('query').value.trim().slice(0,360)
+  const rows=readyRows.filter(m=>m.kind===kind&&(!pinnedOnly||pins.has(m.id))&&matchFilters(m))
+  if(!q||!rows.length)return mix(rows)
+  const label=words(q).join(' ')
+  if(q.includes('-')){
+    const direct=rows.find(m=>m.id===q.toLowerCase())
+    if(direct)return [direct]
+  }
+  if(label&&kind==='layout'){
+    const collection=rows.filter(m=>m.brand&&words(m.brand).join(' ')===label)
+    if(collection.length)return mix(collection)
+  }
+  if(label){
+    const exact=rows.find(m=>m.id===label.replaceAll(' ','-'))
+    if(exact)return [exact]
+  }
+  const terms=key(q).split(/\s+/).filter(Boolean)
+  const literal=rows.filter(m=>terms.every(t=>searchData.get(m.id).query.includes(t)))
+  if((q.length<3&&label!=='3d')||!label)return mix(literal)
+  const ranked=findDesigns(rows,{kind,find:q,limit:rows.length,priority:study.first?.[kind]||[]})
+  const hits=new Set(ranked)
+  const other=mix(literal).filter(m=>!hits.has(m))
+  return [...ranked,...other]
+}
 function draw(){
   stopMini()
-  const terms=key($('query').value).split(/\s+/).filter(Boolean)
-  const rows=readyRows.filter(m=>m.kind===kind&&(!pinnedOnly||pins.has(m.id))&&matchFilters(m)&&terms.every(t=>searchData.get(m.id).query.includes(t)))
-  result=mix(rows)
+  result=selectedRows()
   $('page-title').textContent=titles[kind]
   $('tally').textContent=result.length
   $('filter-count').textContent=selections.size||''
@@ -369,6 +573,7 @@ async function inspect(m){
   edition=null
   destroyArt()
   $('art').style.removeProperty('opacity')
+  chapters(document.querySelector('.transport'),m)
   $('reader-title').textContent=m.title
   $('reader-title').title=m.interaction
   navState()
@@ -396,6 +601,7 @@ function closeReader(){
   destroyArt()
   reader.close()
   current=null;edition=null
+  document.querySelector('.transport').replaceChildren()
   if(pinnedOnly)draw()
   if(focusReturn?.isConnected)focusReturn.focus({preventScroll:true})
 }
@@ -412,7 +618,9 @@ function closeToShelf(){
   location.hash=kind
 }
 function page(){
-  const [k,id]=location.hash.slice(1).split('/')
+  const [k,id,view]=location.hash.slice(1).split('/')
+  const leaving=!!run
+  if(leaving)endSeries()
   const active=Object.hasOwn(titles,k)?k:'layout'
   const m=lookup.get(id)
   if(active!==kind){
@@ -423,11 +631,17 @@ function page(){
     if(!m)window.scrollTo(0,0)
   }
   if(m&&m.kind===kind){
+    if(view==='series'&&collectionMap.has(m.brand)){openSeries(m);return}
     if(!result.includes(m))resetFilter()
-    inspect(m)
+    const editAfter=openEditor
+    openEditor=false
+    inspect(m).then(()=>{
+      if(editAfter&&m===current&&reader.open){showPanel('edit');$('collapse').focus()}
+    })
   }else{
     lineage.length=0
     closeReader()
+    if(leaving&&focusReturn?.isConnected)focusReturn.focus({preventScroll:true})
     document.title=titles[kind]+' — Taste'
   }
 }
@@ -503,7 +717,19 @@ function showPanel(view){
   const fields=$('fields')
   fields.replaceChildren()
   const m=current
-  const options={dom,m,d:draft(m),source,lookup,effective:id=>({...source.byId.get(id).defaults,...partProps[id]}),openLinked,apply,showPanel,notice,copy,download,reset(){
+  const options={dom,m,chapters,d:draft(m),source,lookup,series:study.series,draft,effective:id=>({...source.byId.get(id).defaults,...partProps[id]}),openLinked,apply,showPanel,notice,copy,download,restore(next){
+    if(current!==m||!edition)return false
+    const old=draft(m)
+    drafts.set(m.id,next)
+    if(!render()){
+      drafts.set(m.id,old)
+      render()
+      return false
+    }
+    for(const url of Object.keys(old.files))URL.revokeObjectURL(url)
+    showPanel('edit')
+    return true
+  },reset(){
     for(const url of Object.keys(draft(m).files))URL.revokeObjectURL(url)
     drafts.delete(m.id);render();showPanel(panel)
   }}
@@ -544,7 +770,7 @@ reader.addEventListener('cancel',e=>{
   else closeToShelf()
 })
 window.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||notes.open)return
+  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||notes.open||stream.open)return
   if(e.key==='Escape'&&!$('filters-body').hidden){pop(false);$('filters').focus();return}
   if(e.target.matches('input,textarea,select,[contenteditable=true]')||e.composedPath().includes(art))return
   if(!reader.open){

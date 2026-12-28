@@ -94,47 +94,84 @@ export function mount(root,p,api) {
     for(let k=n;k>=0;k--)pen.lineTo(edge[k][2],edge[k][3])
     pen.closePath();pen.fill()
   }
-  let strokes=[],total=0,state=1,scale=1
+  // Use the copperplate pen for marks with known placement. A name with
+  // other marks or a joining script goes through the native shaper as a unit.
+  const accents={
+    '\u0300':(x,y)=>['M'+(x-9)+' '+(y-13)+'l14 14'],
+    '\u0301':(x,y)=>['M'+(x+8)+' '+(y-13)+'l-13 14'],
+    '\u0302':(x,y)=>['M'+(x-12)+' '+(y+1)+'l12 -14 12 14'],
+    '\u030c':(x,y)=>['M'+(x-12)+' '+(y-13)+'l12 14 12 -14'],
+    '\u0303':(x,y)=>['M'+(x-15)+' '+(y-1)+'c7 -22 22 13 30 -9'],
+    '\u0304':(x,y)=>['M'+(x-14)+' '+(y-6)+'h28'],
+    '\u0308':(x,y)=>[-10,10].map(dx=>'M'+(x+dx)+' '+(y-5)+'l-1 6'),
+    '\u0327':x=>['M'+x+' 98l-5 8c14 -2 9 19 -10 14']
+  }
+  const face='italic 100px '+p.font
+  function native(ch){
+    const rtl=/^[^\p{L}]*[\u0590-\u08ff]/u.test(ch)
+    pen.direction=rtl?'rtl':'ltr'
+    const box=pen.measureText(ch)
+    const rise=box.actualBoundingBoxAscent||84,fall=box.actualBoundingBoxDescent||0
+    const size=Math.min(1,148/Math.max(1,rise+fall))
+    const left=Math.max(0,box.actualBoundingBoxLeft||0)
+    const advance=size*(left+Math.max(box.width,box.actualBoundingBoxRight||0))+6
+    return {ch,rtl,size,advance,left:3+size*left,base:Math.max(rise*size-22,Math.min(100,126-fall*size))}
+  }
+  function letter(ch){
+    if(/^[0-9.,&'’!?:;-]$/u.test(ch))return native(ch)
+    const [letter,mark,...more]=Array.from(ch)
+    if(!hand[letter]||more.length||(mark&&!accents[mark])||(mark==='\u0327'&&!/[Cc]/.test(letter)))return null
+    const [advance,paths]=hand[letter]
+    return {letter,mark,advance,paths}
+  }
+  let strokes=[],total=0,state=1,scale=1,W=0,H=0
   function layout(w,h) {
     if(!w||!h)return
+    W=w;H=h
     const ratio=Math.min(2.5,2100/w,1650/h)
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    pen.font=face;pen.textAlign='left'
     strokes=[];total=0
     const limit=Math.max(230,300*Math.sqrt(w/h)*1.25)
     const lines=[]
     for(const line of name.split(/\r?\n/)){
+      if(!line.trim()){lines.push({run:[],x:0});continue}
+      const words=line.trim().split(/\s+/u).map(token=>
+        token.normalize('NFD').match(/\P{M}\p{M}*|\p{M}+/gu).map(letter))
+      if(words.some(word=>word.includes(null))){
+        const glyph=native(line)
+        lines.push({run:[{...glyph,x:0}],x:glyph.advance})
+        continue
+      }
       let run=[],x=0
-      for(const token of line.split(/(\s+)/)) {
-        const glyphs=Array.from(token,ch=>{
-          const [letter,mark]=Array.from(ch.normalize('NFD'))
-          const [advance,paths]=hand[letter]||[ch===' '?25:61,'']
-          return {letter,mark,advance,paths,ch}
-        })
+      const emit=()=>{lines.push({run,x});run=[];x=0}
+      for(const glyphs of words){
         const word=glyphs.reduce((sum,g)=>sum+g.advance,0)
-        if(x&&x+word>limit&&token.trim()){lines.push({run,x});run=[];x=0}
+        if(x&&x+25+word>limit)emit()
+        if(x)x+=25
         for(const glyph of glyphs){
-          if(x>limit*1.35&&glyphs.length>7){lines.push({run,x});run=[];x=0}
           run.push({...glyph,x});x+=glyph.advance
         }
       }
-      lines.push({run,x})
+      emit()
     }
-    const width=Math.max(146,...lines.map(l=>l.x+84)),height=lines.length*175+45
-    scale=Math.min(canvas.width*.93/width,canvas.height*.95/height)
+    const step=lines.some(l=>l.run.some(g=>g.mark))?187:175
+    let width=146,height=lines.length*step+45
     lines.forEach(({run,x},i)=>{
-      const y=(i-(lines.length-1)/2)*175-62
+      width=Math.max(width,x+84)
+      const y=(i-(lines.length-1)/2)*step-62
       for(const g of run){
         const left=g.x-x/2-9
         if(!g.paths){
-          if(g.ch.trim()){strokes.push({x:left,y,ch:g.ch,start:total,length:90});total+=90}
+          const length=Math.max(40,g.advance*1.55)
+          strokes.push({...g,x:left+9,y,start:total,length});total+=length
           continue
         }
         let paths=g.paths.split('/')
         if(g.mark){
-          const cy=g.letter===g.letter.toLowerCase()?25:-11,cx=g.advance*.5
           if(g.letter==='i'||g.letter==='j')paths=paths.slice(0,1)
-          if(g.mark==='\u0308')for(const s of [-1,1])paths.push('M'+(cx+s*10)+' '+(cy-3)+'l-1 6')
-          else paths.push('M'+(cx+8)+' '+(cy-13)+'l-13 14')
+          const cy=/[A-Zbdfhklt]/.test(g.letter)?-11:25
+          paths.push(...accents[g.mark](g.advance*.5,cy))
         }
         for(const d of paths){
           const path=sample(d)
@@ -148,6 +185,14 @@ export function mount(root,p,api) {
         total+=flourish.length
       }
     })
+    // The loop at the end of a long name can extend beyond the glyph advances.
+    for(const stroke of strokes)if(stroke.edge){
+      for(const [a,b,c,d] of stroke.edge){
+        width=Math.max(width,2*Math.abs(stroke.x+a),2*Math.abs(stroke.x+c))
+        height=Math.max(height,2*Math.abs(stroke.y+b),2*Math.abs(stroke.y+d))
+      }
+    }
+    scale=Math.min(canvas.width*.93/width,canvas.height*.95/height)
     seek(state)
   }
   function seek(t){
@@ -160,8 +205,17 @@ export function mount(root,p,api) {
       const part=Math.max(0,Math.min(1,(cursor-s.start)/s.length))
       pen.fillStyle=s.flourish?p.accent:p.ink
       if(s.ch){
-        pen.globalAlpha=.16+.84*part
-        pen.font='italic 100px '+p.font;pen.fillText(s.ch,0,100,58)
+        pen.direction=s.rtl?'rtl':'ltr'
+        pen.font=face;pen.textAlign='left'
+        const draw=()=>{
+          pen.save();pen.translate(s.left,s.base);pen.scale(s.size,s.size)
+          pen.fillText(s.ch,0,0);pen.restore()
+        }
+        if(part<1){
+          pen.globalAlpha=.16;draw();pen.globalAlpha=1
+          pen.beginPath();pen.rect(s.rtl?s.advance*(1-part):0,-30,s.advance*part,166);pen.clip()
+        }
+        if(part>0)draw()
       }else{
         if(part<1){pen.globalAlpha=.16;trace(s.edge,s.edge.length-1);pen.globalAlpha=1}
         if(part>0)trace(s.edge,Math.floor(part*(s.edge.length-1)))
@@ -177,5 +231,6 @@ export function mount(root,p,api) {
     }
   })
   api.resize(layout)
+  root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted&&strokes.some(s=>s.ch))layout(W,H)})
   return {seek,play}
 }

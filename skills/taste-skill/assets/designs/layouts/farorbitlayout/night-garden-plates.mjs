@@ -6,7 +6,7 @@ export const meta={
   defaults:{paper:'#e1d7ed',ink:'#371b43',accent:'#875623',font:'Instrument Serif, Georgia, serif',
     imprint:'Night Garden',plate:'Helianthus',images:['@cosmos/7'],duration:3300,
     comparison:'Slide the etched sunflower over the galaxy that shares its name. Where the seeds would be, a bright knot of stars.',
-    detail:'Follow the spiral arms out from the centre. This infrared portrait of the Sunflower Galaxy comes from NASA and JPL-Caltech.'}
+    detail:'Follow the spiral arms out from the centre. Infrared image by NASA, JPL-Caltech and the SINGS Team.'}
 }
 
 export function mount(root,p,api){

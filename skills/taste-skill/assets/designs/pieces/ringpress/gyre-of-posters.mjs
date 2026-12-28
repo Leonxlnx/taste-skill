@@ -22,7 +22,10 @@ export function mount(root,p,api){
     .sheet[data-side="reverse"] img{transform:scaleX(-1)}
   `)
   const stage=api.el('div',{class:'gyre',tabindex:'0',role:'region','aria-label':'Curved poster carousel. '+meta.interaction},root)
-  const tau=Math.PI*2,n=12,interval=tau/n,span=.407,parts=9,step=span/parts
+  // Match a small exhibition to the number of distinct sheets on its wall.
+  const n=Math.max(6,Math.min(24,p.images?.length||12))
+  const tau=Math.PI*2,interval=tau/n,span=Math.min(.59,.407*12/n)
+  const parts=Math.max(6,Math.ceil(span*22)),step=span/parts
   const clamp=(v,l,h)=>Math.max(l,Math.min(v,h))
   const normalize=x=>x-tau*Math.round(x/tau)
   const images=p.images?.length?p.images:[]
@@ -69,7 +72,7 @@ export function mount(root,p,api){
     }
   }
   api.resize((w,h)=>{
-    radius=Math.max(1,Math.min(w*.395,h*.585))
+    radius=Math.max(1,Math.min(w*.395,h*(n<9?.52:.585)))
     dolly=radius*2.63
     stripWidth=2*radius*Math.sin(step/2)
     chord=radius*Math.cos(step/2)

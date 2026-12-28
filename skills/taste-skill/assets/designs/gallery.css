@@ -222,3 +222,96 @@ input[type=color]::-webkit-color-swatch{border-radius:5px;border:1px solid #0002
   .caption a{margin-top:5px;line-height:1.12;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.025em}
   .pin{flex:none}
 }
+
+/* Preview a related layout without closing the reader. */
+.transport{display:flex;justify-content:center;min-width:0}
+.chapter-frames{display:flex;gap:8px;align-items:center}
+.chapter-frames a{display:block;width:60px;min-width:0;outline-offset:3px;opacity:.72}
+.chapter-frames img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:3px}
+.chapter-frames a:hover,.chapter-frames a:focus-visible,.chapter-frames a[aria-current]{opacity:1}
+.chapter-frames a[aria-current]{outline:1.5px solid var(--ink)}
+.chapter-frames a:focus-visible{outline:2px solid #1458bb}
+#fields .chapter-frames{margin-block:12px 22px}
+#fields .chapter-frames a{flex:1}
+#fields .brand-panel{padding-block:12px 15px}
+#fields .brand-panel summary{font-weight:500;letter-spacing:-.02em}
+#fields .brand-card{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px;padding:24px 18px;font-size:32px;line-height:1.05;letter-spacing:-.045em;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px #0000000a}
+#fields .brand-accent{flex:0 0 30px;height:30px}
+#fields .brand-codes,#fields .brand-row,#fields .brand-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#fields .brand-codes{justify-content:space-between}
+#fields .brand-codes button{font:12px/1.1 'IBM Plex Mono',monospace;text-decoration:none;padding:0 1px}
+#fields .brand-contrast{margin-top:0;font-variant-numeric:tabular-nums}
+#fields .brand-row{gap:4px;margin-top:14px}
+#fields .brand-row span{width:18px;height:18px;box-shadow:inset 0 0 0 1px #0001}
+#fields .brand-row b{font-weight:550;margin-inline:4px auto;overflow-wrap:anywhere}
+#fields .brand-font{display:flex;align-items:center;gap:8px;margin-block:3px 14px}
+#fields .brand-font input{width:17px;height:17px;margin:0;accent-color:currentColor}
+#fields .brand-scope .strong{width:100%;padding-inline:6px;white-space:normal}
+#fields .brand-row b{min-width:0}
+#fields .brand-card span:first-child{min-width:0}
+@media(max-width:920px){.transport{display:none}.reader-bottom #scrub{flex:1;min-width:54px;width:auto}}
+
+#series[open]{inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.series-top{display:flex;align-items:center;gap:8px;height:62px;padding:0 20px;min-width:0;background:white;position:relative}
+.series-top h2{font-weight:620;font-size:18px;letter-spacing:-.04em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#series-position,#series-chapter{font-size:13px;font-weight:450;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+#series-position{margin-right:auto;flex-shrink:0}
+#series-chapter{max-width:16vw;overflow:hidden;text-overflow:ellipsis}
+#series-index{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#series-index button{width:55px;padding:0;outline-offset:3px;opacity:.67;min-height:0;border-radius:3px}
+#series-index button:is([aria-current],:hover,:focus-visible){opacity:1}
+#series-index button[aria-current]{outline:1.5px solid var(--ink)}
+#series-index button:focus-visible{outline:2px solid #1458bb}
+#series-index img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:3px;display:block}
+#series-open{background:var(--ink);color:white;font-size:14px;font-weight:560}
+#series-open:hover{background:#40403f}
+#series-rail{min-height:0;position:relative;overflow:auto;overscroll-behavior:contain;background:var(--quiet);scrollbar-width:thin}
+#series-rail:focus-visible{outline-offset:-3px}
+.series-page{width:min(100%,215dvh);height:100%;position:relative;isolation:isolate;overflow:hidden;margin-inline:auto;min-height:360px}
+.chapter-wait,.chapter-live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.chapter-error{position:absolute;bottom:0;background:var(--surface);color:var(--ink);padding:16px}
+.chapters .read-series{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;font-weight:560;letter-spacing:-.015em;min-height:34px}
+.read-series svg{width:16px;height:16px}
+.chapters .read-series:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.transport .chapters{display:flex;align-items:center;gap:14px;min-width:0}
+.transport .chapter-frames{min-width:0}
+#fields .chapters .read-series{margin-block:-12px 12px}
+.caption .meta-note.is-series{display:flex;align-items:center;gap:5px;flex-shrink:0;max-width:50%;font-weight:480;letter-spacing:-.012em}
+.meta-note.is-series svg{width:14px;height:14px;flex-shrink:0}
+.meta-note.is-series span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1250px){#series-index{position:static;transform:none;margin-right:auto}#series-chapter{display:none}}
+@media(max-width:860px){.series-top{padding:0 10px;gap:4px}.series-top h2{font-size:16px}#series-index{display:none}}
+@media(max-width:600px){#series-open span{display:none}.series-top{height:56px;padding:0 7px}.series-top button{min-width:38px;padding:0}#series-position{font-size:12px;padding-inline:3px}}
+@media(max-width:365px){#series-position{display:none}.series-top h2{margin-right:auto}}
+@container caption (width < 265px){.caption .meta-note.is-series{display:none}}
+
+@media(max-width:670px){
+  #message{width:max-content;max-width:calc(100% - 24px);top:73px;bottom:auto;font-size:13px}
+}
+
+#fields input.hex:not([type=color]){padding:7px 3px;text-align:center;font:12px/1.35 "IBM Plex Mono",monospace}
+#fields .image-order,#fields .move-buttons{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#fields .image-order{margin-block:5px 9px}
+#fields .move-buttons{font-variant-numeric:tabular-nums;display:flex}
+#fields .move-buttons button{width:38px;min-height:38px;font-size:19px}
+#fields .images button[draggable=true]{cursor:grab}
+#fields .images button[draggable=true]:active{cursor:grabbing}
+#fields .images button:is([aria-pressed=true],.receives){outline:2px solid currentColor;outline-offset:2px}
+#fields .images button.receives{opacity:.7}
+#fields .images button[aria-pressed]{cursor:pointer}
+#fields .list-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+#fields .item-number{order:-1;min-width:1.55em;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+#fields .list-row :is(input,textarea){min-width:0}
+#fields .list-row input[type=checkbox]{width:17px;height:17px;accent-color:currentColor}
+#fields .list-entry .item-number{min-width:25%;max-width:37%;overflow-wrap:anywhere;text-align:left}
+#fields .edit-list details{padding:0}
+#fields .edit-list summary{padding:9px 0;font-weight:500;overflow-wrap:anywhere}
+#fields .edit-list .list-data summary{color:var(--sub);font-size:12px}
+#fields .edit-list .list-entry{border-bottom:1px solid var(--line)}
+#fields .more-fields .list-entry{margin-left:10px}
+#fields .list-entry[open] summary{font-weight:600}
+
+#fields label.tie-images{display:flex;align-items:center;gap:7px;margin:6px 0 14px}
+#fields .tie-images input{margin:0;width:17px;height:17px;accent-color:currentColor}
+#fields .preset-message{color:#8f3418;overflow-wrap:anywhere}
+#fields .zip-series{display:flex;width:100%;margin-top:8px;white-space:normal;overflow-wrap:anywhere;padding-block:10px}

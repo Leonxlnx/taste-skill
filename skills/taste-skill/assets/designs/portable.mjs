@@ -1,8 +1,9 @@
 // Export the same sources for an ordinary browser and a typed React client.
 // Trusted source folders only. User content stays data, separate from module names.
 import fs from 'node:fs'
+import {identity,fitIdentity} from './identity.mjs'
 import {join,dirname,extname,resolve,basename,relative,isAbsolute} from 'node:path'
-import {imageTypes,visitAliases,facePlan,addEntry,addPreview} from './assemble.mjs'
+import {imageTypes,visitAliases,facePlan,addEntry,addPreview,seriesLayouts,addSeries,finishSeries} from './assemble.mjs'
 
 const read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
 const allow=/^[a-z][a-z0-9-]+$/
@@ -22,7 +23,7 @@ function checked(base,rel,limit=22000000) {
   if(!stat.isFile()||stat.size>limit)fail('Expected one regular file of suitable size for '+rel)
   return file
 }
-function parsePreset(path,id) {
+function parsePresets(path,id,rows) {
   if(!path)return {}
   if(extname(path).toLowerCase()!=='.json')fail('A saved preset must be JSON')
   const file=checked(dirname(resolve(path)),basename(path),2097152)
@@ -31,11 +32,21 @@ function parsePreset(path,id) {
     if(typeof v==='number'&&!Number.isFinite(v))fail('Enter finite numbers')
     return v
   })
-  if(preset?.id!==id)fail('Wrong design ID in preset')
-  for(const k of ['props','overrides'])if(preset[k]!=null&&(typeof preset[k]!=='object'||Array.isArray(preset[k])))fail('Invalid '+k)
-  return preset
+  const record=v=>v!=null&&typeof v==='object'&&!Array.isArray(v)
+  const check=(item,key)=>{
+    if(!record(item)||item.id!==key)fail('Wrong design ID in preset')
+    for(const k of ['props','overrides'])if(item[k]!=null&&!record(item[k]))fail('Invalid '+k)
+    return item
+  }
+  if(!record(preset?.chapters))return {[id]:check(preset,id)}
+  if(rows.length<2||preset.brand!==rows[0].brand)fail('Use --series for a matching collection')
+  for(const [key,value] of Object.entries(preset.chapters)){
+    if(!rows.some(m=>m.id===key))fail('Unknown chapter in preset')
+    check(value,key)
+  }
+  return preset.chapters
 }
-function addMedia(files,assetMap,base,source,preset,presetFile,userFolder) {
+function addMedia(files,assetMap,base,source,presets,presetFile,userFolder) {
   const paths=Object.create(null),notices=new Set()
   const privateRoot=presetFile?dirname(resolve(presetFile)):null
   function userImage(src){
@@ -51,8 +62,8 @@ function addMedia(files,assetMap,base,source,preset,presetFile,userFolder) {
       files.set(rel,fs.readFileSync(file))
     }
   }
-  for(const p of [preset.props,...Object.values(preset.overrides||{}),{images:preset.pair}]) {
-    if(Array.isArray(p?.images))for(const src of p.images)userImage(src)
+  for(const preset of Object.values(presets))for(const p of [preset.props,...Object.values(preset.overrides||{}),{images:preset.pair}]) {
+    for(const list of [p?.images,p?.pairs])if(Array.isArray(list))for(const src of list)userImage(src)
   }
   let choices=[]
   if(userFolder){
@@ -85,18 +96,35 @@ function addMedia(files,assetMap,base,source,preset,presetFile,userFolder) {
   if(notices.size)files.set('credits/media.md',[...notices].join('\n\n')+'\n')
   return paths
 }
-export function generate({source,base,id,target,presetFile,images,pairFor,writeNew,lockDir,license}) {
+export function generate({source,base,id,target,presetFile,brand,images,series,pairFor,writeNew,lockDir,license}) {
   if(!allow.test(id||''))fail('Choose a listed design ID')
   const m=source.items.find(r=>r.id===id)
   if(!m)fail('Unknown design '+id)
-  const out=resolve(target||id)
+  const rows=series?seriesLayouts(source,m,series):[m]
+  const out=resolve(target||(series?id+'-series':id))
   if(fs.existsSync(out))fail('Choose a new folder. Nothing was overwritten.')
-  const preset=parsePreset(presetFile,id)
-  const parts=[...new Set(m.parts||[])].map(k=>source.items.find(item=>item.id===k)||fail('Missing part '+k))
+  const choices=parsePresets(presetFile,id,rows)
+  const presets=Object.fromEntries(rows.map(row=>[row.id,{id:row.id,props:{},overrides:{},...choices[row.id]}]))
+  const preset=presets[id]
+  if(brand){
+    if(extname(brand).toLowerCase()!=='.json')fail('A saved palette must be JSON')
+    const file=checked(dirname(resolve(brand)),basename(brand),2097152)
+    const shared=identity(JSON.parse(read(file)))
+    let applied=false
+    for(const row of rows){
+      const style=fitIdentity(row.defaults,shared)
+      if(!Object.keys(style).length)continue
+      const item=presets[row.id]
+      item.props={...style,...item.props}
+      applied=true
+    }
+    if(!applied)fail('No matching colour or type settings for '+id)
+  }
+  const parts=[...new Set(rows.flatMap(r=>r.parts||[]))].map(k=>source.items.find(item=>item.id===k)||fail('Missing part '+k))
   const files=new Map()
   files.set('runtime.mjs',read(checked(base,'runtime.mjs')))
   const aliases=new Set()
-  for(const item of [m,...parts]){
+  for(const item of [...rows,...parts]){
     if(!allow.test(item.id))fail('Invalid module name')
     const code=read(checked(base,item.url,220000))
     files.set(item.id+'.mjs',code)
@@ -107,9 +135,10 @@ export function generate({source,base,id,target,presetFile,images,pairFor,writeN
   if(m.kind==='transition'&&(!Array.isArray(pair)||pair.length!==2||pair.some(key=>typeof key!=='string')))fail('A transition needs two local images')
   if(preset.words&&(!Array.isArray(preset.words)||preset.words.length!==2||preset.words.some(w=>typeof w!=='string')))fail('Expected two transition labels')
   visitAliases(pair,aliases)
-  visitAliases(preset,aliases)
-  const paths=addMedia(files,aliases,base,source,preset,presetFile,images)
-  addEntry(files,m,parts,preset,paths)
+  visitAliases(presets,aliases)
+  const paths=addMedia(files,aliases,base,source,presets,presetFile,images)
+  if(series)addSeries(files,rows,parts,presets,paths)
+  else addEntry(files,m,parts,preset,paths)
   const fonts=join(base,'fonts')
   if(fs.existsSync(join(fonts,'fonts.css'))){
     for(const path of facePlan(read(checked(fonts,'fonts.css')),files)){
@@ -117,9 +146,10 @@ export function generate({source,base,id,target,presetFile,images,pairFor,writeN
       files.set('fonts/'+path,path.endsWith('.txt')?read(file):fs.readFileSync(file))
     }
   }
-  addPreview(files,m,preset,pair,paths,license)
+  if(series)finishSeries(files,rows,license)
+  else addPreview(files,m,preset,pair,paths,license)
   // Reserve only after resolving and validating every input.
   if(lockDir)lockDir(out)
   for(const [name,data] of files)writeNew(join(out,name),data)
-  return {id:m.id,folder:out,files:files.size,entry:'index.mjs',html:'index.html',preview:'preview.html',react:'Design.tsx',parts:m.parts||[],images:Object.keys(paths).length}
+  return {id:m.id,folder:out,files:files.size,entry:'index.mjs',html:'index.html',preview:'preview.html',react:series?'Series.tsx':'Design.tsx',settings:'settings.json',...(series?{brand:m.brand,chapters:rows.map(r=>r.id)}:{}),parts:parts.map(p=>p.id),images:Object.keys(paths).length}
 }

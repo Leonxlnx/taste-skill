@@ -1,12 +1,12 @@
 export const meta = {
-  id:'drift-finish', title:'Drift • Through the spray', kind:'layout', brand:'Drift',
+  id:'drift-finish', title:'Drift • At the skate park', kind:'layout', brand:'Drift',
   role:'feature', parts:['exposure-scan'], ratio:1.6,
   tags:['slit scan','sports','motion','photo editor','shutter'],
   use:'Explore how a slit scan samples a moving crop of a sports photograph, one column at a time.',
   interaction:'Scrub the filmstrip or use the arrow keys to vary the spread. Tap the big picture to compare the original, or choose another photograph from the angled strips.',
   defaults:{paper:'#162ec0',ink:'#fcfbf7',accent:'#fff05c',font:'"DM Sans",sans-serif',
-    images:['@motion/2','@motion/9','@motion/1','@motion/8'],
-    subjects:['Runners in spray','Skateboard trick','Run through snow','Relay start'],frames:16,travel:.14,duration:3500}
+    images:['@motion/9','@motion/2','@motion/1','@motion/8'],
+    subjects:['Skateboard trick','Runners in spray','Run through snow','Relay start'],frames:16,travel:.14,duration:3500}
 }
 
 export function mount(root,p,api){

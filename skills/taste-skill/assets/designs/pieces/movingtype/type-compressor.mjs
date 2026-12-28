@@ -21,12 +21,13 @@ export function mount(root,p,api) {
   function seek(t) {
     last=t
     // Separate arrival and departure speeds keep a sliver of both scenes in the lockup.
-    const lead=smooth(t/.79), trail=smooth((t-.21)/.79)
+    const delay=.23+.09*Math.min(1.5,.45*sorts.length*breadth/length)
+    const lead=smooth(t/(1-delay)), trail=smooth((t-delay)/(1-delay))
     const gap=lead-trail
     const front=(1-lead)*length
     const factors=sorts.map((_,i)=>{
       const d=(i+.5)/sorts.length-(1.26*t-.13)
-      return .56+1.35*Math.exp(-d*d*13)
+      return .94+.82*Math.exp(-d*d*13)
     })
     const total=factors.reduce((a,b)=>a+b,0)
     const strain=Math.sin(Math.PI*t)
@@ -35,10 +36,10 @@ export function mount(root,p,api) {
     for(const [i,sort] of sorts.entries()) {
       const advance=(gap*length-2*offset)*factors[i]/total
       const spring=Math.sin(t*7-i*.78)
-      const height=breadth*(.88+.20*spring*strain)
+      const height=breadth*(.803+.118*spring*strain)
       sort.setAttribute('x',pos)
       sort.setAttribute('width',advance)
-      sort.setAttribute('y',(breadth-height)/2+spring*strain*breadth*.085)
+      sort.setAttribute('y',(breadth-height)/2+(spring*strain*.031-.012)*breadth)
       sort.setAttribute('height',height)
       pos+=advance
     }

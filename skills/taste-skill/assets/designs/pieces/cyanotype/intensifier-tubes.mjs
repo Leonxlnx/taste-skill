@@ -7,6 +7,7 @@ export const meta = {
   defaults: { paper:'#060a0a', ink:'#e1ffd9', accent:'#8bf686', duration:1650 }
 }
 
+let serial=0
 export function mount(root,p,api) {
   const {from,to}=api
   api.css(`
@@ -25,6 +26,12 @@ export function mount(root,p,api) {
   const screen=api.el('div',{class:'screen','aria-hidden':'true'},tube)
   const pitch=api.el('div',{class:'pitch','aria-hidden':'true'},tube)
   const glass=api.svg('svg',{class:'eyecup','aria-hidden':'true'},root)
+  // A concave response lifts the darkest detail without clipping pale subjects.
+  const response='intensifier-response-'+(++serial)
+  const filter=api.svg('filter',{id:response,x:0,y:0,width:'100%',height:'100%',
+    'color-interpolation-filters':'sRGB'},api.svg('defs',{},glass))
+  const transfer=api.svg('feComponentTransfer',{},filter)
+  const channels=['R','G','B'].map(c=>api.svg('feFunc'+c,{type:'gamma'},transfer))
   const gasket=api.svg('path',{stroke:p.paper},glass)
   const bevel=api.svg('path',{stroke:p.ink,'stroke-opacity':.53},glass)
   const coating=api.svg('path',{stroke:p.accent,'stroke-opacity':.86},glass)
@@ -64,7 +71,12 @@ export function mount(root,p,api) {
     tube.style.clipPath='path("'+path+'")'
     tube.style.background='var(--paper)'
     to.style.transform='translate('+(-8*Math.sin(7*t)*(1-push))+'%,'+(4*Math.cos(8*t)*(1-push))+'%) scale('+(1+.52*(1-push))+')'
-    to.style.filter='grayscale('+gain+') contrast('+(1+.63*gain)+') brightness('+(1+.27*gain)+')'
+    for(const channel of channels){
+      channel.setAttribute('exponent',1-.45*gain)
+      channel.setAttribute('amplitude',1-.045*gain)
+      channel.setAttribute('offset',.045*gain)
+    }
+    to.style.filter='grayscale('+gain+') url(#'+response+')'
     from.style.filter='brightness('+(1-.64*raise)+') saturate('+(1-.55*raise)+')'
     pitch.style.opacity=String(gain*.87)
     screen.style.opacity=String(gain)

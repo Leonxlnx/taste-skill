@@ -26,9 +26,11 @@ export function mount(root,p,api){
     .memory span {display:block;position:absolute;top:calc(100% + 1.7cqmin);left:0;text-align:left;
       line-height:1.04;letter-spacing:-.028em;overflow-wrap:anywhere;pointer-events:none;
       font:400 min(2.4cqw,4.2cqh)/1.07 var(--font);width:max-content;max-width:130%;text-wrap:balance}
+    .memory[aria-pressed=true] span {left:50%;translate:-50% 0;text-align:center;padding:0 .24em .04em;background:var(--caption-paper,var(--paper))}
     .drift i {position:absolute;transform:translate(-50%,-50%);pointer-events:none}
   `)
   const stage=api.el('div',{class:'drift',role:'group','aria-label':'Summer photographs'},root)
+  if(p.captionPaper)stage.style.setProperty('--caption-paper',p.captionPaper)
   // Coordinates describe an unrolled strip. The cropped prints at its edge reappear on the other side.
   const layout=[
     [42.5,60,21,30],[8.8,17,26,45],[14,54.2,8,13.2],[45.5,41.7,8.2,14.4],

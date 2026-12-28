@@ -6,7 +6,7 @@ export const meta={
   defaults:{
     text:'Bathyscope',venue:'Live sound at North Pier',paper:'#071832',ink:'#f3f5ff',accent:'#faf071',
     font:'"Barlow Condensed", Impact, sans-serif',duration:3420,
-    images:['@coast/0','@coast/1','@coast/7','@coast/3','@coast/6','@coast/5','@coast/9'],
+    images:['@coast/0','@coast/1','@coast/7','@coast/3','@coast/9','@coast/5','@coast/6'],
     programme:[
       ['Monday','7 July','19.30','Breakwater','A pair of cellos tuned to the swell below the pier.'],
       ['Tuesday','8 July','20.00','Signal Hill','Three distant horns answer a trumpet on the shore.'],

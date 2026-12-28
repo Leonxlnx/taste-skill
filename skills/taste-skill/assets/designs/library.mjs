@@ -7,13 +7,15 @@ export function readDesigns(){
   return library
 }
 
-export async function takeDesign({take,to,images,preset}) {
+export async function takeDesign({take,to,images,preset,brand,series}) {
   const [{generate},{pairFor},{writeNew,lockDir}]=await Promise.all([
     import('./portable.mjs'),import('./play.mjs'),import('../../scripts/lib/files.mjs')
   ])
   return generate({
     source:readDesigns(),base:fileURLToPath(new URL('.',import.meta.url)),id:take,
-    target:to,presetFile:preset,images,pairFor,writeNew,lockDir,
+    target:to,presetFile:preset,brand,images,
+    series:series?JSON.parse(readFileSync(new URL('./curation.json',import.meta.url),'utf8')).series:null,
+    pairFor,writeNew,lockDir,
     license:readFileSync(new URL('./LICENSE',import.meta.url),'utf8')
   })
 }

@@ -4,7 +4,8 @@ export const meta={
   use:'Pair a conceptual courtyard plan with six interior references, each seen from a camera station on the plan.',
   interaction:'Choose a camera on the plan or tap the photograph to walk on. Use the arrow keys to visit adjacent stations.',
   defaults:{images:['@rooms/0','@rooms/5','@rooms/7','@rooms/8','@rooms/4','@rooms/2'],
-    names:['Dining room','Hearth','Garden walk','Stair hall','Tree suite','Library'],
+    focusY:[50,50,50,50,50,50],
+    names:['Timber room','Sitting room','Window seat','Stair hall','Bedroom','Library'],
     paper:'#f5f7f3',ink:'#18211f',accent:'#304de7',font:'Newsreader, Georgia, serif',duration:8100}
 }
 
@@ -42,12 +43,15 @@ export function mount(root,p,api){
   const circle=(g,cx,cy,r,fill='none',sw=1)=>svg('circle',{cx,cy,r,fill,stroke:ink,'stroke-width':sw},g)
   const group=(g,transform,attrs={})=>svg('g',{transform,...attrs},g)
   const rad=Math.PI/180
-  const cams=[[90,155,-35],[186,335,174],[247,385,-90],[350,155,-136],[410,191,-30],[528,388,-123]]
+  const retreat=p.plan==='retreat'
+  const cams=[retreat?[112,156,-70]:[90,155,-35],retreat?[196,337,-130]:[186,335,174],[247,385,-90],[350,155,-136],[410,191,-30],[528,388,-123]]
   const names=cams.map((_,i)=>String(p.names?.[i%p.names?.length]||meta.defaults.names[i]))
   const frames=cams.map((_,i)=>{
     const node=api.el('div',{class:'frame'},picture)
     const photo=api.el('img',{alt:'',draggable:'false'},node)
     if(p.images?.length)photo.src=p.images[i%p.images.length]
+    const focus=p.focusY?.[i]
+    if(Number.isFinite(focus))photo.style.objectPosition='50% '+Math.max(0,Math.min(100,focus))+'%'
     return {node,photo}
   })
   const hatch=svg('pattern',{id:'cat-walk',patternUnits:'userSpaceOnUse',width:8,height:8,patternTransform:'rotate(45)'},defs)
@@ -57,11 +61,21 @@ export function mount(root,p,api){
   rect(chair,-10,-10,20,20,1.3,paper,4)
   path(chair,'M-12 -1V6Q-12 13 -6 13H6Q12 13 12 6V-1',2)
   const seat=(x,y,a,s=1)=>svg('use',{href:'#cat-chair',transform:`translate(${x} ${y}) rotate(${a}) scale(${s})`},furniture)
-  // Dining, piano nobile stair and the bed cabinet.
-  rect(furniture,93,76,88,41,1.6,paper,2)
-  for(const x of [108,137,166]){
-    seat(x,67,180);seat(x,126,0)
-    circle(furniture,x,86,6.8);circle(furniture,x,107,6.8)
+  // In the writers’ retreat, the first room is a single chair facing into the light.
+  if(retreat){
+    const armchair=group(furniture,'translate(139 81) rotate(20)')
+    path(armchair,'M-23 13L-24 -9C-24 -25 24 -25 24 -9L23 13Q23 19 17 20H-17Q-23 19 -23 13Z',1.8,paper)
+    path(armchair,'M-18 17V-7Q-18 -14 0 -14Q18 -14 18 -7V17M-17 11Q0 16 17 11M-17 -5Q0 -10 17 -5',1.15)
+    path(armchair,'M-21 -10V12M21 -10V12',2)
+    circle(furniture,95,85,13,paper,1.45)
+    const book=group(furniture,'translate(95 85) rotate(-17)')
+    path(book,'M-8 -5Q-4 -6 0 -4Q4 -6 8 -5V5Q4 4 0 6Q-4 4 -8 5ZM0 -4V6',.95)
+  }else{
+    rect(furniture,93,76,88,41,1.6,paper,2)
+    for(const x of [108,137,166]){
+      seat(x,67,180);seat(x,126,0)
+      circle(furniture,x,86,6.8);circle(furniture,x,107,6.8)
+    }
   }
   rect(furniture,49,42,18,89,1.45)
   path(furniture,'M51 47L65 86L51 126M49 85H67',.85)

@@ -4,7 +4,7 @@ export const meta = {
   use:'Compare the fit and silhouette of two round sunglasses on a lenticular campaign print.',
   interaction:'Pull the portrait sideways. Choose either pair below for its full exposure or press the middle mark to realign the two. The arrow keys adjust the angle.',
   defaults:{paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
-    images:['@fashion/4','@fashion/9'],focalHeights:[.323,.316],lenses:92,duration:3900,
+    images:['@fashion/4','@fashion/9'],focalHeights:[.323,.315],focalWidths:[.485,.48],zoom:[1,1.72],lenses:92,duration:3900,
     frames:[['Orbit','Mirror','54–21','€240'],['Drift','Smoke','52–19','€225']]}
 }
 
@@ -52,7 +52,8 @@ export function mount(root,p,api) {
     'aria-valuemin':'0','aria-valuemax':'100','aria-orientation':'horizontal'},root)
   const slot=e('div',{class:'exposure',inert:'','aria-hidden':'true'},gesture)
   const photo=api.part('parallax-print',slot,{images:[p.images?.[1]||p.images?.[0],p.images?.[0]].filter(Boolean),
-    focalHeights:[p.focalHeights?.[1]??.316,p.focalHeights?.[0]??.323],lenses:p.lenses,paper:p.paper,ink:p.paper,accent:p.ink})
+    zoom:[p.zoom?.[1]??1,p.zoom?.[0]??1],focalWidths:[p.focalWidths?.[1]??.5,p.focalWidths?.[0]??.5],
+    focalHeights:[p.focalHeights?.[1]??.315,p.focalHeights?.[0]??.323],lenses:p.lenses,paper:p.paper,ink:p.paper,accent:p.ink})
   e('div',{class:'relief'},root)
   // Wide lettering echoes the loop of each lens.
   const signature=s('svg',{class:'signature',viewBox:'0 0 655 116',preserveAspectRatio:'none',role:'img','aria-label':'Doppel'},root)

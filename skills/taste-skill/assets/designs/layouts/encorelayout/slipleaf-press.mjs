@@ -6,7 +6,7 @@ export const meta={
   defaults:{paper:'#edb9cd',ink:'#162f28',accent:'#e3fa87',font:'Newsreader, Georgia, serif',
     images:['@garden/3','@garden/0','@garden/2','@garden/4','@garden/1'],
     volumes:['Peony','Calla','Fern','Banana','Arum'],
-    credits:['Ryunosuke Kikuno','Eleonora Rosati','Heather Shevlin','Naushad','Sebastian Schuster'],
+    credits:['Z3lvs','Bernard Spragg','Rowan Heuvel','Gkm563','Erwin Bosman'],
     keep:[0,1,3],duration:3400}
 }
 

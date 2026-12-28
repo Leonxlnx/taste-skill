@@ -252,6 +252,7 @@ function intro(m,hasImages,fonts){
     '    // Call controller.destroy() before detaching the host.',
     '',
     '## Edit','',
+    'The exported choices are in settings.json. Keep the media folder next to this file when you use it again with --preset.',
     'Review index.d.mts for settings. Content and artwork are editable in '+m.id+'.mjs. Keep ordinary site text, navigation and actions outside the module unless the interaction depends on them. Respect the user’s reduced-motion preference. Check the longest text, phone crop, focus and a second selection before delivery.',
     m.parts?.length?'This layout uses '+m.parts.join(', ')+'. Options for individual parts are keyed by ID in overrides.':'',
     hasImages?'Review credits and replace preview artwork with material cleared for the project. Images tied to a mask, hotspot or diagram need corresponding geometry changes.':'',
@@ -281,6 +282,7 @@ export function facePlan(css,files) {
 }
 export function addEntry(files,m,parts,preset,paths){
   files.set('index.mjs',entrySource(m,parts,preset,paths))
+  saveSettings(files,{id:m.id,props:{},overrides:{},...preset},paths)
   files.set('index.d.mts',declaration(m,parts))
   files.set('Design.tsx',reactSource(m))
 }
@@ -290,5 +292,259 @@ export function addPreview(files,m,preset,pair,paths,license){
   files.set('index.html',pageSource(m,preset,pairAssets,fonts))
   files.set('preview.html',portablePage(files))
   files.set('README.md',intro(m,!!Object.keys(paths).length,fonts))
+  if(license)files.set('LICENSE',license)
+}
+
+// Collect a set of layouts under one brand. Component IDs stay individual.
+export function seriesLayouts(source,entry,order){
+  const ids=order?.[entry.brand]
+  if(entry.kind!=='layout'||!Array.isArray(ids)||ids.length<2||!ids.includes(entry.id)||new Set(ids).size!==ids.length)fail('Choose a layout from a curated series')
+  const rows=ids.map(id=>source.items.find(m=>m.id===id))
+  if(rows.some(m=>!m||m.kind!=='layout'||m.brand!==entry.brand))fail('One of these chapters is missing')
+  return rows
+}
+
+export function saveSettings(files,preset,paths){
+  // Selected photos have new names in the archive. Keep sample references intact.
+  const text=JSON.stringify(preset,(key,value)=>
+    typeof value==='string'&&value.startsWith('./media/')&&Object.hasOwn(paths,value)?'./'+paths[value]:value,2)
+  files.set('settings.json',text+'\n')
+}
+
+function seriesSource(rows,parts,configs,paths) {
+  const layouts=rows.map((entry,i)=>`  '${entry.id}': layout${i}`).join(',\n')
+  const components=parts.map((entry,i)=>`  '${entry.id}': part${i}`).join(',\n')
+  const urls=Object.entries(paths).map(([k,v])=>'  '+JSON.stringify(k)+': new URL('+JSON.stringify('./'+v)+', import.meta.url).href').join(',\n')
+  const steps=rows.map(({id,title})=>({id,title}))
+  return `import {attach} from './runtime.mjs'
+${rows.map((m,i)=>`import * as layout${i} from './${m.id}.mjs'`).join('\n')}
+${parts.map((m,i)=>`import * as part${i} from './${m.id}.mjs'`).join('\n')}
+
+export const chapters = ${printed(steps)}
+const layouts = {
+${layouts}
+}
+const parts = {
+${components}
+}
+const assets = {
+${urls}
+}
+const edits = ${printed(configs)}
+
+// Mount one layout. Every section gets its own state and shadow root.
+export function mountChapter(host, id, options = {}) {
+  if (!Object.hasOwn(layouts,id)) throw Error('Unknown chapter '+id)
+  const entry = layouts[id]
+  const local = edits[id] || {}
+  const overrides = {...local.overrides}
+  for (const [part, values] of Object.entries(options.overrides || {})) {
+    if (entry.meta.parts.includes(part)) overrides[part] = {...overrides[part], ...values}
+  }
+  return attach(host, entry, {...local.props, ...options.props}, {
+    parts, overrides, reduced: options.reduced, nonce: options.nonce,
+    resolveImage(src,i,m) {
+      if (options.resolveImage) return options.resolveImage(src,i,m)
+      return Object.hasOwn(assets,src) ? assets[src] : src
+    }
+  })
+}
+
+// Optional entrance. Leave a visitor's manual interaction in control.
+export function playOnEntry(host, controller) {
+  const win = host.ownerDocument.defaultView
+  if (controller.reduced || !win?.IntersectionObserver) return () => {}
+  let cancelled = false
+  const stop = () => {
+    cancelled = true
+    observer.disconnect()
+    host.removeEventListener('pointerdown',stop,true)
+    host.removeEventListener('focusin',stop,true)
+    host.removeEventListener('keydown',stop,true)
+  }
+  const observer = new win.IntersectionObserver(([item]) => {
+    if (cancelled || !item.isIntersecting || item.intersectionRatio < .4) return
+    stop()
+    if (!controller.reduced) controller.play()
+  }, {threshold:[.4]})
+  for (const event of ['pointerdown','focusin','keydown']) host.addEventListener(event,stop,true)
+  observer.observe(host)
+  return stop
+}
+`
+}
+
+function seriesTypes(rows,parts) {
+  const componentTypes=parts.map((m,i)=>typed('Part'+(i+1),m.defaults)).join('')
+  const chapterTypes=rows.map((m,i)=>typed('Chapter'+(i+1),m.defaults)).join('')
+  const map=rows.map((m,i)=>{
+    const allowed=(m.parts||[]).map(id=>'      '+JSON.stringify(id)+'?: Part'+(parts.findIndex(p=>p.id===id)+1)).join('\n')
+    return `  '${m.id}': {
+    props?: Chapter${i+1}
+    overrides?: {
+${allowed}
+    }
+  }`
+  }).join('\n')
+  return componentTypes+chapterTypes+`export type ChapterOptions = {
+${map}
+}
+export type ChapterId = keyof ChapterOptions
+export interface CommonOptions {
+  reduced?: boolean
+  nonce?: string
+  resolveImage?: (source: string, index: number, entry: {id:string}) => string
+}
+export interface Controller {
+  readonly root?: HTMLElement
+  readonly reduced: boolean
+  play(): void
+  seek(progress: number): void
+  stop(): void
+  destroy(): void
+}
+export declare const chapters: ReadonlyArray<{id:ChapterId,title:string}>
+export declare function mountChapter<K extends ChapterId>(host: HTMLElement, id: K, options?: ChapterOptions[K] & CommonOptions): Controller
+export declare function playOnEntry(host: HTMLElement, controller: Controller): () => void
+`
+}
+
+function seriesReact() {
+  return `'use client'
+
+import { useEffect, useRef } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { chapters, mountChapter, playOnEntry } from './index.mjs'
+import type { ChapterId, ChapterOptions, CommonOptions } from './index.mjs'
+
+type SectionProps = {
+  playOnce?: boolean
+  reducedMotion?: boolean
+  className?: string
+  style?: CSSProperties
+  nonce?: string
+  resolveImage?: CommonOptions['resolveImage']
+  onSelectItem?: (id: ChapterId, detail: unknown) => void
+}
+
+export type SeriesProps = SectionProps & {
+  edits?: Partial<ChapterOptions>
+  fallback?: Partial<Record<ChapterId, ReactNode>>
+}
+
+export function Chapter<K extends ChapterId>({
+  id, label, options, fallback, playOnce = false, reducedMotion, className,
+  style, nonce, resolveImage, onSelectItem
+}: SectionProps & {id:K, label?:string, options?:ChapterOptions[K], fallback?:ReactNode}) {
+  const host = useRef<HTMLElement>(null)
+  const select = useRef(onSelectItem)
+  useEffect(() => { select.current = onSelectItem }, [onSelectItem])
+  useEffect(() => {
+    const node = host.current
+    if (!node) return
+    const changes: ChapterOptions[K] = options ?? {}
+    const controls: CommonOptions = {}
+    if (reducedMotion !== undefined) controls.reduced = reducedMotion
+    if (nonce !== undefined) controls.nonce = nonce
+    if (resolveImage) controls.resolveImage = resolveImage
+    const handle = mountChapter(node, id, Object.assign({}, changes, controls))
+    const cancel = playOnce ? playOnEntry(node, handle) : undefined
+    function onChoice(e: Event) {
+      if (e instanceof CustomEvent) select.current?.(id, e.detail)
+    }
+    node.addEventListener('select', onChoice)
+    return () => {
+      node.removeEventListener('select', onChoice)
+      cancel?.()
+      handle.destroy()
+    }
+  }, [id, options, playOnce, reducedMotion, nonce, resolveImage])
+  const title = chapters.find(ch => ch.id === id)?.title
+  return <section ref={host} aria-label={label || title} className={className}
+    style={{width:'100%', height:'max(360px,100svh,46vw)', ...style}}>{fallback}</section>
+}
+
+export default function Series({edits, fallback, ...common}: SeriesProps) {
+  return <>{chapters.map(({id}) =>
+    <Chapter key={id} id={id} options={edits?.[id]} fallback={fallback?.[id]} {...common} />
+  )}</>
+}
+`
+}
+
+function seriesHTML(rows,fonts){
+  const sections=rows.map(m=>`    <section id="${m.id}" aria-label="${safe(m.title)}"></section>`).join('\n')
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safe(rows[0].brand)}</title>
+${fonts?'<link rel="stylesheet" href="./fonts.css">':''}
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;color:#171816;background:#f5f5f3;font:16px/1.3 system-ui,sans-serif}
+  main>section{width:100%;height:max(360px,100svh,46vw)}
+</style></head>
+<body>
+  <main>
+${sections}
+  </main>
+  <script type="module">
+    import { chapters, mountChapter, playOnEntry } from './index.mjs'
+    const cleanups = chapters.map(({id}) => {
+      const host = document.getElementById(id)
+      const handle = mountChapter(host, id)
+      const cancel = playOnEntry(host, handle)
+      return () => { cancel(); handle.destroy() }
+    })
+    window.addEventListener('pagehide',e=>{
+      if (!e.persisted) for (const cleanup of cleanups) cleanup()
+    })
+  </script>
+</body></html>
+`
+}
+
+export function addSeries(files,rows,parts,configs,paths){
+  files.set('index.mjs',seriesSource(rows,parts,configs,paths))
+  files.set('index.d.mts',seriesTypes(rows,parts))
+  files.set('Series.tsx',seriesReact())
+  saveSettings(files,{brand:rows[0].brand,chapters:configs},paths)
+}
+
+export function finishSeries(files,rows,license){
+  const fonts=files.has('fonts.css')
+  files.set('index.html',seriesHTML(rows,fonts))
+  files.set('preview.html',portablePage(files))
+  files.set('README.md',[
+    '# '+rows[0].brand, '',
+    'This sequence uses independent layouts. You can use one chapter or change their order.',
+    'Open preview.html offline. Serve index.html over local HTTP to see source edits.','','## Sections','',
+    ...rows.map(m=>'- '+m.id+'  '+m.use+' '+m.interaction),
+    '','## React and Next.js','',
+    '    import Series, { Chapter } from "./Series"',
+    fonts?'    import "./fonts.css"':'',
+    '',
+    '    <Series playOnce />',
+    '',
+    'To use one section, render it directly.',
+    '',
+    '    <Chapter id="'+rows[0].id+'" />',
+    '',
+    'Pass edits keyed by chapter ID to Series or a single options object to Chapter. The types in index.d.mts list the props and child overrides. Memoize edits to retain interaction state. Pass fallback content for the server render. On Series, key fallbacks by chapter ID.',
+    '',
+    '## Browser modules','',
+    '    import { mountChapter, playOnEntry } from "./index.mjs"',
+    '    const host = document.querySelector("section")',
+    '    const handle = mountChapter(host, "'+rows[0].id+'")',
+    '    const cancel = playOnEntry(host, handle)',
+    '',
+    'Give every section a height. The optional entrance plays once, unless the viewer has requested reduced motion or has already interacted. Call cancel() and handle.destroy() before removing the section.',
+    '',
+    '## Content','',
+    'Source modules are named by design ID and share runtime.mjs. Edit the values in index.mjs or pass props at mount time. settings.json records the exported choices for another extraction. Use the same ID with --take, --series and --preset settings.json.',
+    '',
+    'Use your own licensed imagery and copy before publishing. Replace example prices, schedules and measurements. Check text length, contrast, controls, phone crops and alt text. Keep the included licence and relevant credits.',
+    ''
+  ].join('\n'))
   if(license)files.set('LICENSE',license)
 }

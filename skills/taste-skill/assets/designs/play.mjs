@@ -258,6 +258,206 @@ const pairs={
   "wound-caption": [
     "@motion/3",
     "@motion/7"
+  ],
+  "lightwell-dive": [
+    "@coast/4",
+    "@coast/0"
+  ],
+  "mirror-horizon": [
+    "@coast/7",
+    "@coast/9"
+  ],
+  "monolith-pair": [
+    "@fashion/1",
+    "@fashion/4"
+  ],
+  "noon-corner": [
+    "@city/2",
+    "@city/8"
+  ],
+  "northlight-lapse": [
+    "@fashion/4",
+    "@fashion/8"
+  ],
+  "onyx-inlay": [
+    "@city/8",
+    "@city/6"
+  ],
+  "opal-transom": [
+    "@coast/6",
+    "@coast/3"
+  ],
+  "petal-block": [
+    "@city/2",
+    "@city/0"
+  ],
+  "solar-scrim": [
+    "@city/0",
+    "@city/8"
+  ],
+  "villa-plan": [
+    "@city/7",
+    "@city/5"
+  ],
+  "cobalt-cornet": [
+    "@alpine/6",
+    "@alpine/9"
+  ],
+  "comedy-tragedy": [
+    "@motion/7",
+    "@motion/6"
+  ],
+  "crocus-parcel": [
+    "@art/0",
+    "@art/3"
+  ],
+  "ebony-riff": [
+    "@alpine/6",
+    "@alpine/3"
+  ],
+  "night-mail-express": [
+    "@alpine/0",
+    "@alpine/1"
+  ],
+  "oyster-moon": [
+    "@people/4",
+    "@people/8"
+  ],
+  "pegasus-matinee": [
+    "@city/6",
+    "@city/1"
+  ],
+  "plaster-model": [
+    "@coast/7",
+    "@coast/4"
+  ],
+  "printers-fist": [
+    "@garden/8",
+    "@garden/5"
+  ],
+  "sabre-meet": [
+    "@coast/7",
+    "@coast/5"
+  ],
+  "copper-equinox": [
+    "@art/2",
+    "@art/1"
+  ],
+  "ferrous-field": [
+    "@fashion/5",
+    "@fashion/6"
+  ],
+  "knotted-skein": [
+    "@garden/9",
+    "@garden/6"
+  ],
+  "reeded-countermarch": [
+    "@fashion/9",
+    "@fashion/4"
+  ],
+  "silk-whorl": [
+    "@city/9",
+    "@city/7"
+  ],
+  "soft-bounce": [
+    "@atelier/1",
+    "@atelier/4"
+  ],
+  "streak-camera": [
+    "@motion/2",
+    "@motion/5"
+  ],
+  "tessera-tilt": [
+    "@alpine/6",
+    "@alpine/3"
+  ],
+  "upper-partials": [
+    "@coast/8",
+    "@coast/1"
+  ],
+  "venturi-throat": [
+    "@motion/8",
+    "@motion/0"
+  ],
+  "chainring-dive": [
+    "@motion/7",
+    "@motion/0"
+  ],
+  "crosscourt-change": [
+    "@motion/4",
+    "@motion/6"
+  ],
+  "fall-line-gates": [
+    "@alpine/5",
+    "@alpine/9"
+  ],
+  "finish-tape": [
+    "@motion/2",
+    "@motion/1"
+  ],
+  "full-court-spin": [
+    "@motion/3",
+    "@motion/6"
+  ],
+  "outside-stagger": [
+    "@motion/8",
+    "@motion/2"
+  ],
+  "split-keel": [
+    "@coast/0",
+    "@coast/4"
+  ],
+  "switch-stance": [
+    "@motion/5",
+    "@motion/9"
+  ],
+  "walkoff-diamond": [
+    "@motion/3",
+    "@motion/8"
+  ],
+  "wall-kick": [
+    "@coast/4",
+    "@coast/2"
+  ],
+  "bronze-pivot": [
+    "@alpine/1",
+    "@alpine/7"
+  ],
+  "capsule-address": [
+    "@motion/9",
+    "@motion/3"
+  ],
+  "counterweight-rise": [
+    "@motion/2",
+    "@motion/5"
+  ],
+  "gantry-flyunder": [
+    "@fashion/6",
+    "@fashion/9"
+  ],
+  "peristyle-track": [
+    "@fashion/2",
+    "@fashion/4"
+  ],
+  "rotunda-descent": [
+    "@city/2",
+    "@city/1"
+  ],
+  "suspended-salon": [
+    "@fashion/5",
+    "@fashion/9"
+  ],
+  "travertine-arcade": [
+    "@alpine/8",
+    "@alpine/9"
+  ],
+  "velodrome-bank": [
+    "@motion/7",
+    "@motion/3"
+  ],
+  "winged-concourse": [
+    "@motion/0",
+    "@motion/3"
   ]
 }
 export function pairFor(m){return [...pairs[m.id]]}
@@ -328,12 +528,22 @@ export function roots(node){
 export const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 export async function ready(node){
   await frame()
-  const all=roots(node)
   const records=renderedImages.get(node)
-  const find=()=>[...new Set([...(records||[]), ...all.flatMap(root=>Array.from(root.querySelectorAll('img')))])].filter(img=>img.getAttribute('src'))
+  const svgImages=new Set()
+  const find=()=>{
+    const all=roots(node)
+    const images=new Set(records||[])
+    for(const root of all){
+      for(const img of root.querySelectorAll('img'))if(img.getAttribute('src'))images.add(img)
+      // An SVG <image> can still be empty after the HTML photos have painted.
+      // Let the browser decode the original resource, including masked fragments.
+      for(const img of root.querySelectorAll('image[href]'))if(img.getAttribute('href'))svgImages.add(img)
+    }
+    return [...Array.from(images).filter(e=>e.getAttribute('src')),...svgImages]
+  }
   let images=find()
   for(let n=0;n<3;n++){
-    await Promise.all([document.fonts.ready,...images.map(e=>e.decode().catch(()=>{}))])
+    await Promise.all([document.fonts.ready,...images.map(e=>e.decode?.().catch(()=>{}))])
     await frame()
     await frame()
     const next=find()

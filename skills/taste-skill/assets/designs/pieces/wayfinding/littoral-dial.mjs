@@ -4,7 +4,7 @@ export const meta={
   use:'Rotate through locations in a photographic survey.',
   interaction:'Turn the dial, tap a bearing or use the arrow keys to visit a location.',
   defaults:{paper:'#cae1e4',ink:'#0b3038',accent:'#ef3d22',font:'Manrope, Arial, sans-serif',
-    items:['Cove','Beach','Point','Lagoon','Reef','Sound','Cape','Cliff'],
+    items:['Surf','Stack','Beach','Point','Break','Strand','Rocks','Shore'],
     images:['@coast/0','@coast/1','@coast/2','@coast/3','@coast/4','@coast/5','@coast/6','@coast/7'],duration:2640}
 }
 export function mount(root,p,api){

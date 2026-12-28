@@ -4,7 +4,7 @@ export const meta={
   use:'Open a volume in a field guide or browse photographic collections by title.',
   interaction:'Pull across the spines, tap a volume or use the arrow keys to open a book.',
   defaults:{paper:'#f4efdc',ink:'#1a3326',accent:'#d3ea60',font:'"Newsreader", Georgia, serif',
-    items:['Meadow','Orchard','Glasshouse','Wetland','Woodland'],
+    items:['Calla','Arum','Fern','Peony','Banana'],
     images:['@garden/0','@garden/1','@garden/2','@garden/3','@garden/4'],duration:2460}
 }
 

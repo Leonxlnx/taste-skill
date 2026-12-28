@@ -49,9 +49,11 @@ export function mount(root,p,api) {
     const diag=Math.hypot(w,h),s=Math.min(w,h)
     const angle=.76-1.09*b
     const c=Math.cos(angle),v=Math.sin(angle)
-    const distance=(.5-a)*1.17*diag
+    // Seat the half lens while focus changes, then enlarge it around the subject.
+    const seat=ramp(t/.52), expand=ramp((t-.61)/.39)
+    const distance=.585*diag*(1-seat-expand)
     const cx=w*.5+c*distance,cy=h*.5+v*distance
-    const radius=diag*(.24+.93*a*a)
+    const radius=diag*(.24+.10*seat+.83*expand)
     const point=(r,k)=>[cx+r*v*k,cy-r*c*k].join(' ')
     const arcAt=r=>'M'+point(r,1)+'A'+r+' '+r+' 0 0 1 '+point(r,-1)
     const path=arcAt(radius)

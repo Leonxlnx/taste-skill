@@ -8,6 +8,9 @@ export const meta = {
     paper:'#F9F8F4',ink:'#16130F',accent:'#903D2B',font:'"Instrument Serif", Georgia, serif',
     lines:['THOSE','AFTERNOONS','IN LATE','JUNE'],
     images:['@people/1','@people/2','@coast/5','@garden/2','@city/2','@people/3','@garden/0'],
+    // Each print has a centre and size as percentages of the stage.
+    placement:[[53.5,44,30,35],[32.6,69.3,18.3,20],[18.5,62,13.2,16],[74.9,63.4,15,20],
+      [79.7,21.6,9,10.8],[11.4,85.6,9.2,11.3],[89.6,12.8,4.7,6]],
     duration:930
   }
 }
@@ -32,15 +35,17 @@ export function mount(root,p,api){
     return word
   })
   // Centers, dimensions, resting depth, then the open composition.
-  const positions=[
-    [53.5,44,30,35,3, 92,41,14.4,29],
-    [32.6,69.3,18.3,20,5, 9.2,68,14.9,18.3],
-    [18.5,62,13.2,16,4, 4.1,46,9.5,12],
-    [74.9,63.4,15,20,4, 88,68.5,13,16.3],
-    [79.7,21.6,9,10.8,1, 76.8,12.8,10,12],
-    [11.4,85.6,9.2,11.3,1, 23.8,85.6,9.2,11.3],
-    [89.6,12.8,4.7,6,2, 95,9.8,6,7.7]
+  const targets=[
+    [3,92,41,14.4,29],[5,9.2,68,14.9,18.3],[4,4.1,46,9.5,12],
+    [4,88,68.5,13,16.3],[1,76.8,12.8,10,12],[1,23.8,85.6,9.2,11.3],[2,95,9.8,6,7.7]
   ]
+  const positions=targets.map((target,i)=>{
+    const start=meta.defaults.placement[i].map((val,k)=>{
+      const x=p.placement?.[i]?.[k]
+      return Number.isFinite(x)?x:val
+    })
+    return [...start,...target]
+  })
   const photos=positions.map((c,i)=>{
     const img=api.el('img',{src:p.images?.[i%p.images.length]||null,alt:'',draggable:false},stage)
     img.style.zIndex=String(c[4])

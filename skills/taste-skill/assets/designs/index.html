@@ -89,6 +89,20 @@
     <button id="shrink" class="icon" data-icon="collapse" hidden aria-label="Show controls" title="Show controls"></button>
     <output id="message" hidden></output>
   </dialog>
+  <dialog id="series" aria-labelledby="series-title">
+    <div class="series-top">
+      <button id="series-close" class="icon" data-icon="back" title="Back" aria-label="Back" autofocus></button>
+      <h2 id="series-title"></h2>
+      <div id="series-position"></div>
+      <div id="series-index" aria-label="Sections" role="group"></div>
+      <span id="series-chapter" aria-live="polite"></span>
+      <button id="series-play" class="icon" data-icon="replay" title="Play" aria-label="Play"></button>
+      <button id="series-prev" class="icon" data-icon="left" title="Previous section" aria-label="Previous section"></button>
+      <button id="series-next" class="icon" data-icon="right" title="Next section" aria-label="Next section"></button>
+      <button id="series-open" data-icon="settings" aria-label="Customize"><span>Customize</span></button>
+    </div>
+    <div id="series-rail" role="region" aria-labelledby="series-title" tabindex="0"></div>
+  </dialog>
   <dialog id="notes" aria-labelledby="notes-title">
     <div class="toolbar"><h2 id="notes-title">Your feedback</h2><button class="icon" id="close-notes" aria-label="Close" data-icon="close"></button></div>
     <p>Your notes stay in this browser.</p>

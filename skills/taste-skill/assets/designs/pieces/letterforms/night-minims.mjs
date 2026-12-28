@@ -70,39 +70,85 @@ export function mount(root,p,api){
   const weight=Math.min(1.3,Math.max(.5,Number(p.edge)||1))
   const glyphs=[]
   let zoom=1,state=1
-  function letter(ch){
-    const [base,mark]=Array.from(ch.normalize('NFD'))
-    const [width,drawing]=cuts[base]||[ch===' '?25:46,'']
-    const paths=drawing?drawing.split('/').map(path=>path.split(' ').map(Number)):[]
-    if(mark&&paths.length){
-      const y=base===base.toLowerCase()?14:-13,x=width/2
-      if(base==='i'||base==='j')paths.pop()
-      if(mark==='\u0308')paths.push([x-11,y-3,x-6,y+3],[x+5,y-3,x+10,y+3])
-      else paths.push([x+7,y-8,x-5,y+5])
-    }
-    return {ch,width:width+7,paths}
+  // A small mark is another cut of the same flat nib. An unlisted mark
+  // goes through the browser shaper with its whole line, including joined scripts.
+  const marks={
+    '\u0300':[[-8,-8,5,5]],'\u0301':[[8,-8,-5,5]],
+    '\u0302':[[-13,4,0,-7,13,4]],'\u030c':[[-13,-7,0,4,13,-7]],
+    '\u0303':[[-15,3,-8,-4,7,3,14,-4]],'\u0304':[[-13,0,13,0]],
+    '\u0308':[[-11,-3,-6,3],[5,-3,10,3]],
+    '\u0327':[[1,0,-4,7,6,12,0,20,-9,18]]
   }
+  const face='700 111px '+p.font
+  function native(ch){
+    const rtl=/^[^\p{L}]*[\u0590-\u08ff]/u.test(ch)
+    ctx.direction=rtl?'rtl':'ltr'
+    const box=ctx.measureText(ch)
+    const rise=box.actualBoundingBoxAscent||84,fall=box.actualBoundingBoxDescent||0
+    const scale=Math.min(1,150/Math.max(1,rise+fall))
+    const left=Math.max(0,box.actualBoundingBoxLeft||0)
+    const width=scale*(left+Math.max(box.width,box.actualBoundingBoxRight||0))
+    return {ch,rtl,scale,width:width+7,left:scale*left,base:Math.max(rise*scale-23,Math.min(97,129-fall*scale))}
+  }
+  function letter(ch){
+    if(/^[0-9.,&'’!?:;-]$/u.test(ch))return native(ch)
+    const [base,mark,...more]=Array.from(ch)
+    if(!cuts[base]||more.length||(mark&&!marks[mark])||(mark==='\u0327'&&!/[Cc]/.test(base)))return null
+    const [width,drawing]=cuts[base]
+    const paths=drawing.split('/').map(path=>path.split(' ').map(Number))
+    if(mark&&(base==='i'||base==='j'))paths.pop()
+    const body=paths.length
+    if(mark){
+      const y=mark==='\u0327'?98:/[A-Zbdfhklt]/.test(base)?-13:14
+      for(const path of marks[mark])paths.push(path.map((v,i)=>v+(i%2?y:width/2)))
+    }
+    return {width:width+7,paths,body}
+  }
+  let W=0,H=0
   function fit(w,h){
     if(!w||!h)return
+    W=w;H=h
     const ratio=Math.min(2.4,2220/w,1650/h)
     canvas.width=w*ratio;canvas.height=h*ratio
+    ctx.font=face;ctx.textAlign='left'
     const rows=[],limit=Math.max(248,394*Math.sqrt(w/h))
     glyphs.length=0
     for(const text of copy.split(/\r?\n/)){
+      if(!text.trim()){rows.push({row:[],span:0});continue}
+      const words=text.trim().split(/\s+/u).map(token=>
+        token.normalize('NFD').match(/\P{M}\p{M}*|\p{M}+/gu).map(letter))
+      if(words.some(word=>word.includes(null))){
+        const run=native(text)
+        rows.push({row:[{...run,x:0}],span:run.width})
+        continue
+      }
       let row=[],span=0
       const emit=()=>{rows.push({row,span});row=[];span=0}
-      for(const token of text.split(/(\s+)/)){
-        const word=Array.from(token,letter)
-        if(span&&token.trim()&&span+word.reduce((n,g)=>n+g.width,0)>limit)emit()
+      for(const word of words){
+        if(span&&span+25+word.reduce((n,g)=>n+g.width,0)>limit)emit()
+        if(span)span+=25
         for(const glyph of word){
-          if(span>limit*1.25)emit()
           row.push({...glyph,x:span});span+=glyph.width
         }
       }
       emit()
     }
-    zoom=Math.min(canvas.width*.909/(Math.max(...rows.map(r=>r.span))+18),canvas.height*.97/(rows.length*166))
-    rows.forEach(({row,span},i)=>row.forEach(item=>glyphs.push({...item,x:item.x-(span-7)/2,y:(i-(rows.length-1)/2)*166-53})))
+    const step=rows.some(r=>r.row.some(g=>g.paths&&g.paths.length>g.body))?184:166
+    let halfW=1,halfH=rows.length*step/2
+    rows.forEach(({row,span},i)=>{
+      halfW=Math.max(halfW,span/2+9)
+      for(const item of row){
+        const x=item.x-(span-7)/2,y=(i-(rows.length-1)/2)*step-53
+        glyphs.push({...item,x,y})
+        for(const path of item.paths||[]){
+          for(let j=0;j<path.length;j+=2){
+            halfW=Math.max(halfW,Math.abs(x+path[j])+11)
+            halfH=Math.max(halfH,Math.abs(y+path[j+1])+14)
+          }
+        }
+      }
+    })
+    zoom=Math.min(canvas.width*.909/(2*halfW),canvas.height*.97/(2*halfH))
     seek(state)
   }
   function facet(x,y,u,v,a,b,side){
@@ -113,16 +159,29 @@ export function mount(root,p,api){
   function seek(t){
     state=t;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height)
     ctx.setTransform(zoom,0,0,zoom,canvas.width/2,canvas.height/2)
-    ctx.font='700 111px '+p.font
-    glyphs.forEach(({x,y,paths,ch},index)=>{
+    ctx.font=face;ctx.textAlign='left'
+    glyphs.forEach(({x,y,paths,ch,scale,rtl,left,base,width,body},index)=>{
       const offset=.44*index/Math.max(1,glyphs.length-1)
       ctx.save();ctx.translate(x,y)
-      if(!paths.length){ctx.fillStyle=p.ink;ctx.fillText(ch,0,97,46)}
+      if(!paths){
+        ctx.direction=rtl?'rtl':'ltr'
+        const u=Math.max(0,Math.min(1,(t-offset)/.56))
+        ctx.fillStyle=p.ink
+        if(u>0&&u<1){
+          const mid=(rtl?1-u:u)*(width+36)-18
+          const glint=ctx.createLinearGradient(mid-18,0,mid+18,0)
+          glint.addColorStop(0,p.ink);glint.addColorStop(.5,p.accent);glint.addColorStop(1,p.ink)
+          ctx.fillStyle=glint
+        }
+        ctx.translate(left,base);ctx.scale(scale,scale);ctx.fillText(ch,0,0)
+        ctx.restore();return
+      }
       paths.forEach((path,j)=>{
         for(let i=0;i<path.length-2;i+=2){
           const u=Math.min(1,Math.max(0,(t-offset-.07*(j%3)-.007*i)/.33))
           const turn=Math.sin(Math.PI*u)**2
-          const a=(7.85-4.9*turn)*weight,b=(5.2+5.1*turn)*weight
+          const nib=weight*(j>=body ? .69 : 1)
+          const a=(7.85-4.9*turn)*nib,b=(5.2+5.1*turn)*nib
           const px=path[i],py=path[i+1],qx=path[i+2],qy=path[i+3]
           const stamp=Math.abs(qx-px)<12&&Math.abs(qy-py)<13
           ctx.strokeStyle=p.ink;ctx.lineWidth=2.2
@@ -146,5 +205,6 @@ export function mount(root,p,api){
     }
   })
   api.resize(fit)
+  root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted&&glyphs.some(g=>g.ch))fit(W,H)})
   return {seek,play}
 }

@@ -5,6 +5,67 @@ export const meta={
   interaction:'Touch the board to launch a circular reversal, or use Enter to reset each column in sequence.',
   ratio:2.08,defaults:{text:'18:42',paper:'#101510',ink:'#f3ce4a',accent:'#2b342b',font:'IBM Plex Mono, Consolas, monospace',duration:1980}
 }
+// Fit the words in font units before reducing them to the disc lattice.
+// A scale is feasible when a greedy pass fits within the available row count.
+function layout(text,w,h,measure){
+  const m=measure(text),asc=m.actualBoundingBoxAscent||146,desc=m.actualBoundingBoxDescent||0
+  const body=asc+desc, advance=body+50, wide=.84*w
+  const short=!text.includes(' ')&&m.width<=6*measure('0').width
+  const floor=short?Math.max(2.4,w/132,h/76):Math.max(2.4,w/132,Math.sqrt(w*h/9600))
+  const result=(lines,s)=>({
+    lines,s,advance,baseline:(asc-desc-(lines.length-1)*advance)/2,
+    pitch:Math.max(floor,Math.min(w/64,body*s/15))
+  })
+  if(short)return result([text],Math.min(wide/Math.max(1,m.width),.57*h/body))
+
+  // Reserve at least six dots per monospaced glyph. Split a long unspaced
+  // token only if it cannot be read even on the finest affordable grid.
+  const limit=wide/floor*20
+  const pieces=[]
+  let segmenter
+  for(const token of text.split(' ')){
+    const width=measure(token).width
+    if(width<=limit){
+      pieces.push({word:token,width})
+      continue
+    }
+    if(!segmenter&&Intl.Segmenter)segmenter=new Intl.Segmenter(undefined,{granularity:'grapheme'})
+    const chars=segmenter?Array.from(segmenter.segment(token),s=>s.segment):Array.from(token)
+    const groups=Math.min(chars.length,Math.ceil(width/limit))
+    for(let i=0;i<groups;i++){
+      const part=chars.slice(Math.round(i*chars.length/groups),Math.round((i+1)*chars.length/groups)).join('')
+      pieces.push({word:part,width:measure(part).width,breakBefore:i>0})
+    }
+  }
+  const space=measure(' ').width
+  function wrap(max){
+    const lines=[]
+    let line='',width=0
+    for(const part of pieces){
+      if(line&&(part.breakBefore||width+space+part.width>max+1e-5)){
+        lines.push(line)
+        line='';width=0
+      }
+      width+=part.width+(line?space:0)
+      line+=(line?' ':'')+part.word
+    }
+    lines.push(line)
+    return lines
+  }
+  const height=n=>body+(n-1)*advance
+  const cap=n=>h*(n===1 ? .57 : .76)
+  let lo=0,hi=Math.min(cap(1)/body,wide/pieces.reduce((max,piece)=>Math.max(max,piece.width),1))
+  for(let i=0;i<12;i++){
+    const scale=(lo+hi)/2
+    const n=wrap(wide/scale).length
+    if(scale*height(n)<=cap(n))lo=scale
+    else hi=scale
+  }
+  const lines=wrap(lo ? wide/lo : Infinity)
+  const longest=lines.reduce((max,line)=>Math.max(max,measure(line).width),1)
+  return result(lines,Math.min(wide/longest,cap(lines.length)/height(lines.length)))
+}
+
 export function mount(root,p,api){
   api.css('canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}canvas:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}')
   const board=api.el('canvas',{role:'button',tabindex:0,'aria-label':p.text+'. Reverse the discs.'},root)
@@ -16,16 +77,14 @@ export function mount(root,p,api){
   function map(){
     if(!w||!h) return
     a.font=type
-    const m=a.measureText(word)
-    const asc=m.actualBoundingBoxAscent||146,desc=m.actualBoundingBoxDescent||0
-    const s=Math.min(.84*w/Math.max(1,m.width),.57*h/(asc+desc))
-    const pitch=Math.max(2.4,w/132,h/76,Math.min(w/64,(asc+desc)*s/15))
+    const {lines,advance,baseline,pitch,s}=layout(word,w,h,value=>a.measureText(value))
     const nx=Math.max(1,Math.floor(w/pitch)),ny=Math.max(1,Math.floor(h/pitch))
     const dx=(w-(nx-1)*pitch)/2,dy=(h-(ny-1)*pitch)/2
     radius=pitch*.423
     template.width=nx;template.height=ny
     a.font=type; a.textAlign='center'
-    a.translate(nx/2,ny/2);a.scale(s/pitch,s/pitch);a.fillText(word,0,(asc-desc)/2)
+    a.translate(nx/2,ny/2);a.scale(s/pitch,s/pitch)
+    lines.forEach((line,i)=>a.fillText(line,0,baseline+i*advance))
     const sample=a.getImageData(0,0,nx,ny).data
     cells=[]
     for(let row=0;row<ny;row++)for(let col=0;col<nx;col++){

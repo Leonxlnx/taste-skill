@@ -10,7 +10,7 @@ export function mount(root,p,api){
   const {from,to}=api
   api.css(`
     .canopy{position:absolute;inset:-1.8%;width:103.6%;height:103.6%;overflow:hidden;
-      pointer-events:none;z-index:2;filter:blur(.38cqmin)}
+      pointer-events:none;z-index:2;filter:blur(var(--softness,.38cqmin))}
   `)
   const svg=api.svg('svg',{class:'canopy','aria-hidden':'true',
     viewBox:'0 0 1000 1000',preserveAspectRatio:'none'},root)
@@ -67,10 +67,15 @@ export function mount(root,p,api){
     to.style.visibility=t>=.5?'visible':'hidden'
     svg.style.display=t<=0||t>=1?'none':'block'
     const u=2*t-1
-    const x=500+1920*u*(.9+.1*u*u)
+    // Only the closest pass needs to cover the full frame. Follow the
+    // smaller silhouette at either end so the rim remains in view longer.
+    const near=.5+.5*Math.cos(Math.PI*Math.min(1,Math.abs(u)/.32))
+    const scale=.57+.72*near
+    const x=500+u*(1170+490*(1-Math.abs(u)))
     const y=500+u*219+Math.sin(u*2.7)*69
     const angle=26+13*u
-    leaf.setAttribute('transform',`translate(${x} ${y}) scale(1.29) rotate(${angle}) translate(-1000 -1000)`)
+    svg.style.setProperty('--softness',(.10+.28*near)+'cqmin')
+    leaf.setAttribute('transform',`translate(${x} ${y}) scale(${scale}) rotate(${angle}) translate(-1000 -1000)`)
   }
   seek(0)
   return {seek,play:()=>api.tween(p.duration,seek)}

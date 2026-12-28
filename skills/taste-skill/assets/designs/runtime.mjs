@@ -119,7 +119,7 @@ export function attach(host, entry, props = {}, options = {}) {
       input,button,select,textarea{font:inherit;color:inherit}
       :focus-visible{outline:2px solid currentColor;outline-offset:3px}
       [data-taste-stage]{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;container-type:size;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.2;letter-spacing:normal;text-align:start;text-transform:none;font-weight:400;font-style:normal}
-      [data-taste-plane]{position:absolute;inset:0}
+      [data-taste-plane]{position:absolute;inset:0;background-color:var(--paper)}
       [data-taste-plane]>slot::slotted(*){display:block;width:100%;height:100%}
     `)
     const root = el('div',{'data-taste-stage':meta.id},shadow)

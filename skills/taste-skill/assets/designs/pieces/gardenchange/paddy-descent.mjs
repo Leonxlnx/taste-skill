@@ -1,10 +1,10 @@
 export const meta = {
   id:'paddy-descent', title:'Paddy descent', kind:'transition',
-  tags:['agriculture','contours','landscape'],
-  use:'Step down a flooded hillside between two views of a growing region.',
-  interaction:'Curved terraces catch the light in sequence. Water drains from each field into the one below.',
+  tags:['agriculture','terraces','irrigation'],
+  use:'Travel downhill between two views of a rice-growing region.',
+  interaction:'Scrub to open the sluices. Water fans out across each planted basin and spills into the terraces below.',
   ratio:1.75,
-  defaults:{paper:'#edfad6',ink:'#103d37',accent:'#afd340',water:'#65c5bd',duration:1740}
+  defaults:{paper:'#edfad6',ink:'#103d37',accent:'#afd340',water:'#65c5bd',duration:2060}
 }
 
 export function mount(root,p,api) {
@@ -12,64 +12,161 @@ export function mount(root,p,api) {
   from.style.zIndex='0'
   to.style.zIndex='1'
   api.css('.rice{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}')
-  const hill=svg('svg',{class:'rice','aria-hidden':'true','stroke-linejoin':'round'},root)
-  const palette=[p.water,p.ink,p.accent,p.ink,p.paper,p.water,p.ink,p.accent]
-  const steps=Array.from({length:15},(_,i)=>{
-    const fill=palette[i%palette.length]
-    const g=svg('g',{},hill)
-    const field=svg('path',{fill},g)
-    const lines=svg('path',{fill:'none',stroke:fill===p.ink?p.accent:p.ink,opacity:.66},g)
-    const bank=svg('path',{fill:'none',stroke:fill===p.ink?p.paper:p.ink},g)
-    return {i,g,field,bank,lines}
-  })
-  let w=1,h=1,last=0
-  // Continuous cubic contours share horizontal tangents at each return.
-  const stops=[-.04,.13,.29,.44,.555,.68,.87,1.04]
-  const depth=[.08,.14,.08,-.06,-.1,-.035,-.125,-.09]
-  const bias=[.65,.3,-.25,-.59,-.76,-.3,.58,.64]
-  function contour(q,reverse=false,offset=0) {
-    const point=(k,x)=>`${(w*x).toFixed(2)} ${(h*(q+depth[k]+bias[k]*.067*Math.sin(7*q+1.6))+offset).toFixed(2)}`
-    const a=reverse?-1:1,first=reverse?7:0
-    let d=point(first,stops[first])
-    for(let i=first;i+a>=0&&i+a<8;i+=a) {
-      const x=stops[i],end=stops[i+a]
-      d+=`C${point(i,x+(end-x)*.43)} ${point(i+a,x+(end-x)*.57)} ${point(i+a,end)}`
-    }
-    return d
+  const hill=svg('svg',{class:'rice','aria-hidden':'true','stroke-linejoin':'round','stroke-linecap':'round'},root)
+  const {water,paper,ink,accent}=p
+  const clamp=x=>Math.min(1,Math.max(0,x))
+  const ease=x=>clamp(x)**2*(3-2*clamp(x))
+
+  // Elevations of each shared embankment, from west to east.
+  const beds=[
+    Array(9).fill(-14),
+    [166,113,97,125,81,54,94,62,20],
+    [251,217,167,213,216,142,152,138,108],
+    [360,351,295,270,318,247,205,248,241],
+    [488,453,405,432,390,376,351,316,356],
+    [605,550,559,530,539,486,448,488,432],
+    Array(9).fill(656)
+  ]
+  // Compress the elevation differences on portrait displays so even the
+  // narrow paddies retain their shelf shape.
+  const level=[-14,91,187,284,399,516,656]
+  let relief=1
+  function height(i,x) {
+    const row=beds[i]
+    const z=8*clamp(x/1000),k=Math.min(7,Math.floor(z)),u=z-k
+    const a=row[k],b=row[k+1]
+    const da=(b-row[Math.max(0,k-1)])*.5,db=(row[Math.min(8,k+2)]-a)*.5
+    const y=a+(b-a)*ease(u)+u*(1-u)*((1-u)*da-u*db)
+    return level[i]+(y-level[i])*relief
   }
-  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x)
+
+  // Each sluice has its own opening time and flow direction. The third
+  // coordinate of a divider bows its centre away from the straight chord.
+  const plan=[
+    [[[251,319,-43],[630,731,22]], [[.156,-1],[.051,-1],[.000, 1]]],
+    [[[338,243, 65],[742,630,56]], [[.252,-1],[.138,-1],[.093, 1]]],
+    [[[187,265,-26],[539,587,42],[862,813,48]], [[.346,-1],[.268,-1],[.181,-1],[.207, 1]]],
+    [[[350,295, 64],[673,738,38]], [[.469,-1],[.364,-1],[.257, 1]]],
+    [[[250,307, 30],[658,578,62]], [[.539,-1],[.463,-1],[.347,-1]]],
+    [[[420,357,-22],[774,826,47]], [[.635,-1],[.559,-1],[.453, 1]]]
+  ]
+  let w=1,h=1,last=0
+  const path=(g,fill,stroke,opacity=1)=>svg('path',{fill,stroke,opacity},g)
+  const pools=plan.flatMap(([walls,times],i)=>{
+    const edges=[[-12,-12,0],...walls,[1012,1012,0]]
+    return times.map(([delay,dir],j)=>{
+      const g=svg('g',{},hill)
+      const bank=path(g,ink,ink)
+      const lip=path(g,'none',accent)
+      const pool=path(g,water,ink)
+      const wash=path(g,[ink,paper,accent,ink,paper][(i+2*j)%5],null,[.53,.54,.36,.15,.09][(i+2*j)%5])
+      const lines=path(g,'none',paper,.85)
+      const shoots=path(g,ink,null)
+      const tip=path(g,'none',accent)
+      const border=([a,b,bow],v)=>a+v*(b-a)+2.1*v*(1-v)*bow
+      function xy(t,v) {
+        const a=border(edges[j],v),b=border(edges[j+1],v)
+        const f=t+dir*.215*t*(1-t)*4*v*(1-v)
+        const x=a+(b-a)*f
+        const y=height(i,x)*(1-v)+height(i+1,x)*v
+        return [x*w/1000,y*h/640]
+      }
+      return {delay,dir,i,j,g,bank,lip,pool,wash,lines,shoots,tip,xy}
+    })
+  })
+  const pt=(x,y)=>x.toFixed(2)+' '+y.toFixed(2)
   function seek(t) {
     last=t
-    to.style.background=t>0&&t<1?'var(--paper)':''
-    from.inert=t>.5
-    to.inert=t<=.5
+    from.inert=t>.54
+    to.inert=t<=.54
     from.style.display=t===1?'none':''
     to.style.display=t===0?'none':''
+    to.style.background=t>0&&t<1?'var(--paper)':''
     hill.style.display=!t||t===1?'none':''
     to.style.clipPath='none'
     if(!t||t===1)return
-    let revealed=''
-    const weight=Math.max(.48,Math.min(w,h)*.0014)
-    for(const {i,g,field,bank,lines} of steps) {
-      const start=(i-2.25)*.1
-      const delay=i*.042+[.04,.002,.081,0,.043][i%5]
-      const rise=ease((t-delay)/.148)
-      const ebb=ease((t-delay-.151)/.164)
-      const front=start+.1*rise,back=start+.1*ebb
-      if(ebb>0) revealed+=`M${contour(start,false,-.64)}L${contour(back,true,.64)}Z`
-      g.style.display=rise===ebb?'none':''
-      if(rise===ebb) continue
-      field.setAttribute('d',`M${contour(back,false,-.4)}L${contour(front,true,.4)}Z`)
-      const delta=front-back
-      const marks=i%3===0?[.06,.12,.18,.24,.3,.36,.42,.48,.54,.6,.66,.72,.78,.84,.9]
-        :i%3===1?[.14,.2,.26,.88]:[.06,.76,.82,.88,.94]
-      lines.setAttribute('d',marks.map(u=>'M'+contour(back+u*delta)).join(''))
-      lines.setAttribute('stroke-width',weight*rise*(1-ebb)*.74)
-      bank.setAttribute('d','M'+contour(front))
-      bank.setAttribute('stroke-width',weight*1.72*rise*(1-ebb))
+    const scale=Math.min(w/755,h/640)
+    let revealed='',complete=true
+    for(const {delay,dir,i,j,g,bank,lip,pool,wash,lines,shoots,tip,xy} of pools) {
+      const flow=t-delay
+      const lead=ease(flow/.14),tail=ease((flow-.197)/.155)
+      if(tail<1)complete=false
+
+      // Each pool fills from its inlet, rounds the sill and lets the next
+      // image through in its wake. All subpaths have the same winding.
+      function perimeter(l,r,pad=0) {
+        let d='',corner=''
+        const loc=(s,v)=>{
+          const [x,y]=xy(l+s*(r-l),v)
+          return pt(x+pad*(2*s-1),y+pad*(2*v-1))
+        }
+        for(let k=0;k<4;k++) {
+          const n=k%2?12:Math.max(5,Math.ceil(34*(r-l)))
+          const trim=pad?0:k%2?.14:Math.min(.2,.049/(r-l))
+          for(let m=0;m<=n;m++) {
+            const a=trim+(1-2*trim)*m/n
+            const u=k<2?a:1-a
+            const point=loc(k%2?k===1?1:0:u,k%2?u:k===0?0:1)
+            if(!d)corner=point
+            d+=!d?'M'+point:m||pad?'L'+point:'Q'+loc(k===1||k===2?1:0,k>=2?1:0)+' '+point
+          }
+        }
+        return d+(pad?'':'Q'+loc(0,0)+' '+corner)+'Z'
+      }
+      if(tail>0)revealed+=dir>0?perimeter(0,tail,.95):perimeter(1-tail,1,.95)
+      g.style.display=lead===tail?'none':''
+      if(lead===tail)continue
+      const l=dir>0?tail:1-lead,r=dir>0?lead:1-tail
+      const fade=ease((lead-tail)*8)
+      const d=perimeter(l,r)
+      const weight=Math.max(.56,scale*(1.8+i*.23))
+      g.setAttribute('opacity',fade)
+      for(const node of [bank,lip,pool,wash])node.setAttribute('d',d)
+      bank.setAttribute('transform',`translate(0 ${weight*3.1})`)
+      bank.setAttribute('stroke-width',weight*2.9)
+      lip.setAttribute('transform',`translate(0 ${weight*1.55})`)
+      lip.setAttribute('stroke-width',weight*2.5)
+      pool.setAttribute('stroke-width',weight*1.24)
+
+      let shine='',rice='',fleck=''
+      for(const [a,b,v] of [[.04,.91,.085],[.14,.63,.14],[.66,.86,.14],[.17,.49,.21],[.07,.94,.91]]) {
+        for(let k=0;k<=17;k++) {
+          const u=a+(b-a)*k/17
+          shine+=(k?'L':'M')+pt(...xy(l+u*(r-l),v))
+        }
+      }
+      // Plantings stay rooted in the field as the two water fronts pass.
+      for(let row=0;row<1+(i+j)%2;row++) for(let k=0;k<9;k++) {
+        const u=.14+.083*k+.037*row
+        const opened=ease(21*Math.min(u-l,r-u))
+        if(!opened)continue
+        const [x,y]=xy(u,.55+.19*row)
+        const s=opened*scale*(.77+i*.12)*(.86+.16*Math.cos(k*11+i+row*2))
+        const reed=(a,b)=>pt(x+s*a,y+s*b)
+        rice+=`M${reed(-1,1)}Q${reed(-2,-4)} ${reed(-6,-7)}Q${reed(-2,-7)} ${reed(0,-3)}Q${reed(1,-8)} ${reed(6,-11)}Q${reed(2,-5)} ${reed(1,1)}Z`
+        fleck+=`M${reed(-4,1)}L${reed(5,1)}`
+      }
+      if((i+j)%2===0&&r-l>.27) {
+        const [cx,cy]=xy(.5*(r+l),.73)
+        const phase=(flow-.09)/.16
+        const reach=scale*ease((r-l-.27)/.6)*(16+9*phase)
+        for(const z of [.48,1]) {
+          const rx=reach*z,ry=rx*.168
+          shine+='M'+pt(cx-rx,cy)+'a'+pt(rx,ry)+' 0 1 1 '+pt(rx*2,0)+'a'+pt(rx,ry)+' 0 0 1 '+pt(-rx*1.83,ry*.55)
+        }
+      }
+      lines.setAttribute('d',shine)
+      lines.setAttribute('stroke-width',weight*.51)
+      shoots.setAttribute('d',rice)
+      tip.setAttribute('d',fleck)
+      tip.setAttribute('stroke-width',weight*.59)
     }
-    to.style.clipPath=revealed?`path("${revealed}")`:'inset(50%)'
+    to.style.clipPath=complete?'none':revealed?`path("${revealed}")`:'inset(50%)'
   }
-  api.resize((a,b)=>{w=a||1;h=b||1;seek(last)})
+  api.resize((a,b)=>{
+    w=a||1;h=b||1
+    relief=Math.min(1,.13+.56*w/h)
+    seek(last)
+  })
   return {seek,play:()=>api.tween(p.duration,seek)}
 }

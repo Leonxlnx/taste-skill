@@ -8,7 +8,7 @@ export const meta={
     paper:'#e7ecfa',ink:'#161542',accent:'#99e4c3',wall:'#fcfcff',font:'Archivo, Arial, sans-serif',
     images:['@rooms/1','@rooms/2','@rooms/7','@alpine/1'],
     levels:[
-      {level:'G',name:'Atrium',caption:'Return books at the stone counter.',x:78,y:50},
+      {level:'G',name:'Atrium',caption:'Follow the ramp into the hall.',x:78,y:50},
       {level:'1',name:'Library',caption:'Open shelves face the long windows.',x:303,y:50},
       {level:'2',name:'Quiet room',caption:'Single seats by the east windows.',x:232,y:164},
       {level:'3',name:'Roof walk',caption:'Look across the ridge from the terrace.',x:96,y:72}
@@ -24,7 +24,7 @@ export function mount(root,p,api){
     .aperture{overflow:hidden;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 6%,86% 6%,86% 13%,73% 13%,73% 20%,53% 20%,53% 27%,43% 27%,43% 35%,34% 35%,34% 51%,27% 51%,27% 74%,20% 74%,20% 100%,0 100%);transition:clip-path .82s var(--ease)}
     .landing{z-index:0}
     .landing img{display:block;object-fit:cover;object-position:50% 45%}
-    .aperture::after{content:'';background:radial-gradient(ellipse at 6% 14%,#080b1b8c,transparent 58%),linear-gradient(to top,#080c1a8c,transparent 28%);pointer-events:none;transition:opacity .55s}
+    .aperture::after{content:'';background:radial-gradient(ellipse 49% 52% at 12% 9%,#080b1bb0,#080b1b89 43%,transparent),linear-gradient(to top,#080c1a8c,transparent 28%);pointer-events:none;transition:opacity .55s}
     .directory{position:absolute;inset:30% .4% 2.6% 28%;transition:translate .72s var(--ease),opacity .38s}
     .name{position:absolute;top:3.9%;left:3.65%;color:var(--face);width:38%;pointer-events:none;transform-origin:0 0;transition:opacity .42s,transform .74s var(--ease)}
     .name strong{display:block;font:490 min(13.5cqw,20cqh)/.98 Newsreader,Georgia,serif;letter-spacing:-.093em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:-.04em;padding-top:.12em}
@@ -47,7 +47,7 @@ export function mount(root,p,api){
       .aperture{clip-path:polygon(0 0,100% 0,100% 26%,89% 26%,89% 30%,78% 30%,78% 34%,67% 34%,67% 38%,56% 38%,56% 42%,45% 42%,45% 46%,34% 46%,34% 50%,23% 50%,23% 54%,0 54%)}
       .landing{height:56%;transform-origin:50% 0;transition:height .8s var(--ease)}
       .expanded .landing{height:100%}
-      .aperture::after{background:radial-gradient(ellipse at 8% 12%,#080b1b94,transparent 45%),linear-gradient(to bottom,transparent 25%,#06061385 53%,transparent 55%)}
+      .aperture::after{background:radial-gradient(ellipse 78% 30% at 17% 9%,#080b1bc2,#080b1b98 49%,transparent),linear-gradient(to bottom,transparent 25%,#06061385 53%,transparent 55%)}
       .directory{inset:40% 1% 1%}
       .name{left:6.5%;top:3.7%;width:83%}
       .name strong{font-size:min(26cqw,18cqh)}

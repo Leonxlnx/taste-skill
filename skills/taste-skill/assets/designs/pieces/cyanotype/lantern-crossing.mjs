@@ -27,8 +27,8 @@ export function mount(root,p,api) {
     .beam,.lamp{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
     .beam{filter:blur(.36cqmin)}
     .lamp{background:
-      radial-gradient(ellipse 20% 5% at 2% 91%,var(--ink),transparent 82%),
-      radial-gradient(ellipse 19% 5% at 98% 9%,var(--accent),transparent 82%)}
+      radial-gradient(ellipse 20% 5% at var(--warm-origin),var(--ink),transparent 82%),
+      radial-gradient(ellipse 19% 5% at var(--cool-origin),var(--accent),transparent 82%)}
   `)
   const wall=api.el('div',{},root)
   wall.style.cssText='position:absolute;inset:0;isolation:isolate'
@@ -40,8 +40,9 @@ export function mount(root,p,api) {
   const sight=[[0,0],[1,0],[1,1],[0,1]]
   const left=[[-.28,.37],[-.05,.42],[-.03,.7],[-.26,.78]]
   const right=[[1.03,.29],[1.23,.25],[1.24,.62],[1.06,.57]]
-  const opening=[[.037,.134],[.543,.236],[.515,.745],[.06,.808]]
-  const closing=[[.478,.31],[.942,.161],[.969,.869],[.493,.789]]
+  // The inner edges overlap through the crossing so light from both plates adds.
+  const opening=[[.037,.134],[.612,.236],[.599,.745],[.06,.808]]
+  const closing=[[.388,.31],[.942,.161],[.969,.869],[.399,.789]]
   function beam(node,src,quad,first,second,tint,power) {
     node.style.opacity=String(power)
     const points=[src,quad[first],quad[second]]
@@ -79,8 +80,14 @@ export function mount(root,p,api) {
     from.style.filter='sepia('+(.25*arc)+') brightness('+(1+.125*arc)+')'
     to.style.filter='saturate('+(1-.27*arc)+') brightness('+(1+.14*arc)+')'
     to.style.mixBlendMode='screen'
-    beam(warm,[.02*w,.91*h],plateB,0,2,'ink',.42*arc*a)
-    beam(cool,[.98*w,.09*h],plateA,0,2,'accent',.39*arc*(1-b))
+    const pan=roll((t-.18)/.64)
+    const source=[(-.046+.16*pan)*w,(.983-.239*pan)*h]
+    const opposite=[w-source[0],h-source[1]]
+    const position=pt=>pt[0]+'px '+pt[1]+'px'
+    lamp.style.setProperty('--warm-origin',position(source))
+    lamp.style.setProperty('--cool-origin',position(opposite))
+    beam(warm,source,plateB,0,2,'ink',.42*arc*a)
+    beam(cool,opposite,plateA,0,2,'accent',.39*arc*(1-b))
     lamp.style.opacity=String(.69*arc*arc)
   }
   api.resize((x,y)=>{w=Math.max(1,x);h=Math.max(1,y);seek(last)})
