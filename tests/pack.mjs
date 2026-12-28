@@ -652,7 +652,8 @@ try {
   }
   // The size budget must never silently change executable code or strip CLI help.
   const probes=[];
-  for (const [file,shipped] of originals(modules,sourceFor)) {
+  const shippedModules=originals(modules,sourceFor);
+  for (const [file,shipped] of shippedModules) {
     const original=sourceFor(file);
     if (original !== shipped) {
       // Verify each executable byte against the checked-in source, including
@@ -834,7 +835,9 @@ try {
     const sourceFile = path.join(repo, 'skills/taste-skill/scripts', cli + '.mjs');
     assert.equal(run(fn(cli), '--help'), run(sourceFile, '--help'));
   }
-  for (const name of ['layout', 'lib/layout-engine', 'lib/layout-board']) assert(fs.existsSync(fn(name)));
+  // Consumers run layout.mjs directly. Its internal engine ships in look-assets.
+  assert(fs.existsSync(fn('layout')));
+  for (const id of ['engine','board']) assert(shippedModules.has('scripts/lib/layout-'+id+'.mjs'), 'layout-'+id);
   assert.match(run(fn('wrap'), '--help'), /--form tin[\s\S]*--shelf/);
   assert(entries.has(name + '/scripts/lib/shelf.mjs'));
   assert.match(run(fn('gallery'), '--help'), /captions.json/);
@@ -851,7 +854,8 @@ try {
   assert.match(sub.cue, /carry-template\.html/);
   assert.match(fs.readFileSync(path.join(root, sub.folder, 'carry.js'), 'utf8'), /function sweep/);
   for (const id of ['source','board']) assert(fs.existsSync(fn('lib/sheet-'+id)));
-  for (const id of ['source','optics','css','motion','layout','arrival']) assert(fs.existsSync(fn('lib/light-'+id)));
+  // The light-source group contains optics, CSS and layout as module members.
+  for (const id of ['source','optics','css','motion','layout','arrival']) assert(shippedModules.has('scripts/lib/light-'+id+'.mjs'), 'light-'+id);
   const shade = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--at', 'low-left', '--seed', '86', '--json'));
   assert(shade.views.phone.safe.contrast >= 4.5);
   const study = JSON.parse(run(fn('gradient'), '121319,da8241,ecc386', '--sheet', '--seed', '86', '--name', 'shapes', '--json'));
