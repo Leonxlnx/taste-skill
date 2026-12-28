@@ -1,0 +1,20 @@
+{
+  "title": "Across the dunes",
+  "prompt": "Follow the trail",
+  "stops": [
+    "The windward slope",
+    "At the saddle",
+    "A sheltered hollow",
+    "The long crest",
+    "The slip face",
+    "Beyond the ridge"
+  ],
+  "paper": "#ebdfce",
+  "ink": "#312713",
+  "route": "#fff5cb",
+  "marker": "#233b41",
+  "lowland": "#613e35",
+  "ridge": "#fbd79c",
+  "zoom": 2.45,
+  "scrollLength": 4
+}

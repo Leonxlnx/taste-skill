@@ -1,0 +1,162 @@
+.panorama-dock {
+  --ground: #5d2031;
+  --ink: #ffeed4;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.panorama-dock, .panorama-dock * { box-sizing: border-box }
+.panorama-dock button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.panorama-dock button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.panorama-dock img { display: block; user-select: none; -webkit-user-drag: none }
+.panorama-dock .page, .panorama-dock .page img, .panorama-dock .page::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.panorama-dock .page::after { content:''; background:linear-gradient(to bottom,#11080773, #1804093d 56%, #19030c47) }
+.panorama-dock .page img { opacity:0; transform:scale(1.05); transition:opacity var(--time),transform calc(var(--time)*1.5) }
+.panorama-dock .page img.active { opacity:1; transform:none }
+.panorama-dock .page h2 {
+  position:absolute;
+  z-index:1;
+  top:49%;
+  left:50%;
+  margin:0;
+  transform:translate(-50%,-50%);
+  width:65%;
+  font:500 min(12cqw,20cqh)/.86 "Newsreader",Georgia,serif;
+  letter-spacing:-.075em;
+  text-wrap:balance;
+  text-align:center;
+}
+.panorama-dock .heading, .panorama-dock .trigger {
+  position:absolute;
+  z-index:2;
+  top:4cqh;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  font:italic 400 min(3.2cqw,6cqh)/1.1 "Newsreader",Georgia,serif;
+}
+.panorama-dock .trigger {
+  left:2.45cqw;
+  transform:none;
+  min-height:36px;
+  min-width:50px;
+  top:calc(5cqh - 18px);
+}
+.panorama-dock .trigger, .panorama-dock .short, .panorama-dock .label, .panorama-dock .subtitle, .panorama-dock .position {
+  font:580 clamp(10px,min(.85cqw,1.58cqh),17px)/1.25 "Inter Tight",Arial,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.panorama-dock .dock {
+  position:absolute;
+  z-index:2;
+  inset:28.4cqh 0 0;
+  background:var(--ground);
+  transform:translateY(64cqh) scaleX(.948);
+  transform-origin:center top;
+  transition:transform var(--time) cubic-bezier(.72,0,.19,1);
+}
+.panorama-dock.open .dock { transform:none }
+.panorama-dock .compact {
+  position:absolute;
+  inset:0 0 auto;
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  height:7.6cqh;
+  padding-inline:3cqw;
+  transition:opacity calc(var(--time)*.26) calc(var(--time)*.6);
+}
+.panorama-dock.open .compact { opacity:0; transition-delay:0ms }
+.panorama-dock .short[aria-current="true"], .panorama-dock .short:hover, .panorama-dock .trigger:hover {
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.panorama-dock .belt {
+  position:absolute;
+  inset:5cqh 0 auto;
+  overflow:auto hidden;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.panorama-dock .strip {
+  position:relative;
+  display:flex;
+  width:max-content;
+  min-width:100%;
+  gap:6.7cqw;
+  padding:2cqh 1.1cqw;
+  justify-content:space-evenly;
+}
+.panorama-dock .stop {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  flex:none;
+  width:14.8cqw;
+  opacity:0;
+  transform:translateY(16cqh);
+  transition:opacity calc(var(--time)*.35),transform var(--time) cubic-bezier(.2,.7,.25,1);
+}
+.panorama-dock.open .stop { opacity:1; transform:none; transition-delay:calc(var(--time)*.25) }
+.panorama-dock .ordinal { font:400 min(1.45cqw,2.4cqh)/1.2 "Newsreader",Georgia,serif }
+.panorama-dock .label { margin:.25cqh 0 2cqh }
+.panorama-dock .image { display:block; width:100%; height:37.8cqh; overflow:hidden }
+.panorama-dock .image img { width:100%; height:100%; object-fit:cover; transition:transform var(--time) cubic-bezier(.14,.72,.24,1) }
+.panorama-dock .stop:is(:hover,:focus-visible) img { transform:scale(1.08) }
+.panorama-dock .stop:focus-visible { outline-offset:3px }
+.panorama-dock .footer {
+  position:absolute;
+  inset:auto 2.9cqw 3.2cqh;
+  display:grid;
+  align-items:end;
+  grid-template-columns:1fr 1.6fr 1fr;
+  opacity:0;
+  transition:opacity calc(var(--time)*.25);
+}
+.panorama-dock.open .footer { opacity:1; transition-delay:calc(var(--time)*.62) }
+.panorama-dock .notes { text-align:center; font:italic 400 min(1.5cqw,2.4cqh)/1.1 "Newsreader",Georgia,serif; text-wrap:balance }
+.panorama-dock .position { text-align:right }
+@container (aspect-ratio < 1/1) {
+  .panorama-dock .heading { font-size:6.4cqw }
+  .panorama-dock .page h2 { font-size:19cqw; width:84% }
+  .panorama-dock .compact { gap:8cqw; overflow:auto hidden; scrollbar-width:none }
+  .panorama-dock .short { flex:none }
+  .panorama-dock .stop { width:50cqw }
+  .panorama-dock .strip { padding-inline:5cqw; gap:7cqw }
+  .panorama-dock .ordinal { font-size:5.2cqw }
+  .panorama-dock .notes { font-size:min(4.5cqw,2.45cqh); grid-area:1 / 1 / 2 / span 2 }
+  .panorama-dock .footer { grid-template-columns:1fr auto; row-gap:2cqh; inset-inline:5cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panorama-dock *, .panorama-dock *::before, .panorama-dock *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

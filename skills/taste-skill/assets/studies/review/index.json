@@ -22,7 +22,8 @@
       "depth-field",
       "inset-reveal",
       "pointer-trail"
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "photo-essay",
@@ -46,7 +47,8 @@
       "photo-passage",
       "question-orbit",
       "spoke-count"
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "studio-tour",
@@ -66,7 +68,8 @@
     "parts": [
       "spiral-reel",
       "curved-wall"
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "event-program",
@@ -87,7 +90,8 @@
       "corner-curtain",
       "postcard-stack",
       "agenda-aperture"
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "cylinder-gallery",
@@ -101,7 +105,8 @@
     "kind": "gallery",
     "references": [
       4
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "crossing-images",
@@ -115,7 +120,8 @@
     "kind": "type",
     "references": [
       14
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "photo-headline",
@@ -130,7 +136,8 @@
     "references": [
       5
     ],
-    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+    "cover": true
   },
   {
     "id": "spiral-reel",
@@ -145,7 +152,8 @@
     "references": [
       11
     ],
-    "credit": "https://www.awwwards.com/sites/garcy-studio"
+    "credit": "https://www.awwwards.com/sites/garcy-studio",
+    "cover": true
   },
   {
     "id": "angled-index",
@@ -159,7 +167,8 @@
     "kind": "gallery",
     "references": [
       2
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "type-wheel",
@@ -174,7 +183,8 @@
     "references": [
       13
     ],
-    "credit": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding"
+    "credit": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding",
+    "cover": true
   },
   {
     "id": "agenda-aperture",
@@ -189,7 +199,8 @@
     "references": [
       10
     ],
-    "credit": "https://www.awwwards.com/inspiration/event-agenda-chande-bootcamp-2026"
+    "credit": "https://www.awwwards.com/inspiration/event-agenda-chande-bootcamp-2026",
+    "cover": true
   },
   {
     "id": "feature-focus",
@@ -201,7 +212,8 @@
     "interaction": "Select a feature to expand its caption through the list and move from the overview to a close-up, then use the arrows or Close.",
     "adaptation": "A lens study uses two related photographs per reveal and keeps the mobile strip and inset caption.",
     "kind": "product",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "distortion-desk",
@@ -213,7 +225,8 @@
     "interaction": "Scroll past a wall of media as a lens cycles through Bend, Prism and Flare. The changing readout follows its intensity.",
     "adaptation": "Here the displayed modes and slider also respond to direct input. The shader works with replaceable stills and a simpler fallback for older browsers.",
     "kind": "effect",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "art-inspector",
@@ -225,7 +238,8 @@
     "interaction": "Open the print, magnify a detail with the wheel or a double tap, then drag to explore it in context.",
     "adaptation": "A public-domain Hokusai print opens within the host frame and a single click or Escape returns to its catalogue entry.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "print-grid",
@@ -237,7 +251,8 @@
     "interaction": "Pan from one enlarged image to the next while keeping the neighboring rows and columns visible.",
     "adaptation": "Free two-axis panning and arrow-key snapping replace the page timeline.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "corner-curtain",
@@ -252,7 +267,8 @@
     "references": [
       9
     ],
-    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+    "cover": true
   },
   {
     "id": "question-orbit",
@@ -267,7 +283,8 @@
     "references": [
       7
     ],
-    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+    "cover": true
   },
   {
     "id": "finish-studio",
@@ -279,7 +296,8 @@
     "interaction": "Choose a body finish, then match the lower panels to it or give them a contrasting finish.",
     "adaptation": "A licensed studio photograph uses editable paint masks and the same camera angle at both widths.",
     "kind": "product",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "double-orbit",
@@ -291,7 +309,8 @@
     "interaction": "Rotate two concentric tracks of prints around an open center.",
     "adaptation": "Turn one track directly to move the other in the opposite direction.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "curved-wall",
@@ -306,7 +325,8 @@
     "references": [
       12
     ],
-    "credit": "https://www.awwwards.com/sites/garcy-studio"
+    "credit": "https://www.awwwards.com/sites/garcy-studio",
+    "cover": true
   },
   {
     "id": "panorama-sequence",
@@ -318,7 +338,8 @@
     "interaction": "Scroll through two tall photographs with pinned captions and a full-frame close-up between them.",
     "adaptation": "A winter photo essay uses a local scroll area and a darker caption backdrop over the snow.",
     "kind": "story",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "category-scale",
@@ -332,7 +353,8 @@
     "kind": "navigation",
     "references": [
       3
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "glyph-reveal",
@@ -344,7 +366,8 @@
     "interaction": "Scroll to enlarge the cutout around the moving road scene, then scroll back to restore the letter.",
     "adaptation": "An editable letter frames a slowly moving photograph, with optional video and a local scroll area.",
     "kind": "transition",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "film-drum",
@@ -356,7 +379,8 @@
     "interaction": "Roll a portrait around a horizontal cylinder until the next image faces forward.",
     "adaptation": "A drag releases into a snap at the nearest complete picture.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "spoke-count",
@@ -371,7 +395,8 @@
     "references": [
       8
     ],
-    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+    "cover": true
   },
   {
     "id": "postcard-stack",
@@ -384,7 +409,8 @@
     "adaptation": "Replace the event ephemera with your own images, change the placement of each piece and scroll back to disassemble the spread.",
     "kind": "gallery",
     "references": [],
-    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+    "cover": true
   },
   {
     "id": "aperture-comparison",
@@ -396,7 +422,8 @@
     "interaction": "Select a setting to dissolve between photographs while the highlight travels to the next label and the caption changes.",
     "adaptation": "Four portraits compare the direction of light, with each original reframed for wide and narrow screens.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "depth-field",
@@ -408,7 +435,8 @@
     "interaction": "Travel through a field of small, upright images toward the overlapping foreground prints.",
     "adaptation": "Move through the depth planes with a drag or the keyboard.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "photo-passage",
@@ -423,7 +451,8 @@
     "references": [
       6
     ],
-    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root"
+    "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+    "cover": true
   },
   {
     "id": "inset-reveal",
@@ -435,7 +464,8 @@
     "interaction": "Expand the central image over the preceding one while its edges remain in view.",
     "adaptation": "Scrub the reveal in either direction, or advance one image at a time.",
     "kind": "transition",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "shadow-specifications",
@@ -447,7 +477,8 @@
     "interaction": "Scroll to lift the headlamps into position and dim the photograph as notes and specifications cross over it.",
     "adaptation": "The notes describe a second photographer’s portrait of a car and the specifications identify its provenance.",
     "kind": "data",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "pointer-trail",
@@ -459,7 +490,8 @@
     "interaction": "Leave a trail of successive pictures that fade from the oldest end.",
     "adaptation": "The pointer or a finger draws the path. Arrow keys move the leading image.",
     "kind": "gallery",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "radial-fan",
@@ -473,7 +505,8 @@
     "kind": "gallery",
     "references": [
       1
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "chapter-guide",
@@ -485,7 +518,8 @@
     "interaction": "Select successive step headings to bring their description and visual into view.",
     "adaptation": "Editable close-up photographs replace the recorded software demonstration.",
     "kind": "story",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "optical-proof",
@@ -497,7 +531,8 @@
     "interaction": "Drag the divider across two independently typeset copies of the same article to see how optical size affects spacing and line breaks.",
     "adaptation": "The original split proof becomes a botanical essay in moss and apricot, with small running heads, italic emphasis and three contrasting type sizes.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "instance-picker",
@@ -509,7 +544,8 @@
     "interaction": "Select an axis value to bring it to the common center line and recut the editable headline in place.",
     "adaptation": "The aligned lists now set a recital poster in aubergine and melon, with compact technical headings, chartreuse selections and a new three-line rhythm.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "type-broadcast",
@@ -521,7 +557,8 @@
     "interaction": "Hover the lower edge to raise the typeface tray, select a face, then pause or scrub its animated axes.",
     "adaptation": "Tidal place names, a coastal palette, squared swatches and a fine two-axis mixer replace the high-chroma stream and its catalog controls.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "glyph-desktop",
@@ -533,7 +570,8 @@
     "interaction": "Arrange individual glyphs by dragging or using the arrow keys, then open a glyph to resize, replace, duplicate or remove it.",
     "adaptation": "The desktop becomes a paper type drawer with a looser modular arrangement, oversized open-font specimens, restrained ink colors and a compact contextual editor.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "letter-lattice",
@@ -545,7 +583,8 @@
     "interaction": "Drag the projected alphabet through two axes to bring different rows and depths of the typeface into focus.",
     "adaptation": "The original monospaced stack becomes a mineral-blue lattice of serif letters, with a shorter refrain, spacious intervals and warm light on the nearest planes.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "glyph-measure",
@@ -557,7 +596,8 @@
     "interaction": "Point to a glyph or focus it to update the enlarged letter, Unicode code point and measured reference lines.",
     "adaptation": "A serif atlas replaces the geometric sans grid, with a lavender proof sheet, ink-colored selections and a compact pinned measuring panel on phones.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "specimen-lines",
@@ -569,7 +609,8 @@
     "interaction": "Select an oversized line to expose its own cut, spacing and formatting controls, then edit that line in place.",
     "adaptation": "The monochrome waterfall becomes a riverside lexicon on yellow paper, with alternating italic cuts, two ink colors and a compact contextual toolbar.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "elastic-format",
@@ -581,7 +622,8 @@
     "interaction": "Watch four fitted words give one another space as the layout changes, or pause and step through the arrangements with the arrow keys.",
     "adaptation": "Tide verbs move through four marine-colored fields with measured letter bounds and a new pause-and-step interaction for the automatic sequence.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "pair-proof",
@@ -593,7 +635,8 @@
     "interaction": "Edit either text field to set the same copy across contrasting headline and body pairs, then star and shortlist the combinations.",
     "adaptation": "The news gallery becomes a travel broadsheet in wine and peach with original copy, eight open-font combinations and compact phone controls.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "headline-fit",
@@ -605,7 +648,8 @@
     "interaction": "Type a headline and drag the right edge to fit it to a new width without changing the height of the specimen.",
     "adaptation": "Gold high-contrast serifs, a plum proof sheet, an underlined field and a larger accessible grip turn the condensed red tester into a title-setting tool.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "axis-orbit",
@@ -617,7 +661,8 @@
     "interaction": "Watch the moving point control weight, width and slant in turn, or drag along its path and tap to advance.",
     "adaptation": "A dark ground, luminous moving shapes and oversized lowercase legends restyle the animated diagram with added drag and keyboard control.",
     "kind": "type",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "translation-lens",
@@ -629,7 +674,8 @@
     "interaction": "Move a circular lens over the lines to read their translation, then press to switch languages across the whole field.",
     "adaptation": "An English and French poem in staggered serif lines replaces the agency statement, with a colder aurora, moving refraction and a tap-to-swap reading mode.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "silk-ribbon",
@@ -641,7 +687,8 @@
     "interaction": "Fine strands flow across the right side of the heading while the pointer bends the weave and a press reverses the central fold.",
     "adaptation": "An estuary field guide pairs a short lead with layered sea-glass and lime threads on warm paper, adding direct control of the bend and fold.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "ceramic-tumble",
@@ -653,7 +700,8 @@
     "interaction": "Pass through the rolling cluster to part the pieces and press to send a stronger impulse through the pile.",
     "adaptation": "Scalloped stoneware beads with jade, copper and chalk glazes spin in a cream frame beneath a pottery heading, with an added impulse on press.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "shoal-flight",
@@ -665,7 +713,8 @@
     "interaction": "Move a pointer to lead a flock through a turn, then press to scatter the nearest members before they regroup.",
     "adaptation": "Articulated blue and silver fish wheel over pale water beneath a marine heading, using a press-to-scatter response and a broad looping path.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "pigment-current",
@@ -677,7 +726,8 @@
     "interaction": "Drag to inject a stream of dye into the current and release to watch it curl into the previous stroke.",
     "adaptation": "Blue, copper and malachite diffuse into warm paper, with successive strokes cycling through three subtractive dyes and tracing a lingering wake.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "filament-loom",
@@ -689,7 +739,8 @@
     "interaction": "Press and trace a line to draw a second reflected bundle simultaneously, with each filament lagging behind the turn.",
     "adaptation": "Vermilion and indigo hairlines cross over warm paper, with an opening loop study and a fading print left by each pass.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "mosaic-bloom",
@@ -704,7 +755,8 @@
     "references": [],
     "additionalSources": [
       "https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc"
-    ]
+    ],
+    "cover": true
   },
   {
     "id": "thread-constellation",
@@ -716,7 +768,8 @@
     "interaction": "Pass through drifting points to part their connections, then hold to pull nearby beads into a tighter web.",
     "adaptation": "Small plum beads and translucent rose triangles replace pinpricks on scarlet, with a shallow central opening and a tension wave on press.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "ripple-basin",
@@ -728,7 +781,8 @@
     "interaction": "Trace waves across the water, drag the submerged sphere or start a drag outside the pool to orbit the basin.",
     "adaptation": "A warm mineral ground, jade tiles and amber sphere shift the cutaway into a sunlit courtyard, with a tighter crop on phones.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
   },
   {
     "id": "sand-strata",
@@ -740,6 +794,861 @@
     "interaction": "Hold to pour grains into a mound, move to spread them along the slope and begin another pour to change the mineral color.",
     "adaptation": "The blank ground opens on an established sediment bed with a pale sky, muted iron and slate bands, and a fresh mineral color on every press.",
     "kind": "background",
-    "references": []
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "pixel-cascade",
+    "name": "Pixel cascade",
+    "source": "Kube & Pill",
+    "url": "https://kubeandpill.xyz/works",
+    "section": "Works grid to a single project",
+    "observed": "2026-12-28",
+    "interaction": "Choose a picture to scatter its surroundings into hollow pixels, then watch a second wave assemble the detail from the top down.",
+    "adaptation": "A blush herbarium pairs uneven floral plates with a large italic specimen heading and plum traces in place of the dark studio grid.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/pixel-dissolve-transition-kube-pill",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "shutter-blades",
+    "name": "Seven-blade shutter",
+    "source": "flareshoot",
+    "url": "https://flareshoot.com/work",
+    "section": "Home to Work camera transition",
+    "observed": "2026-12-28",
+    "interaction": "Open the diptych to close seven rotating shutter blades over the cover and reopen them on the new composition.",
+    "adaptation": "A photographic study of mountain light uses warm ivory blades, an indigo seam, and a serif cover with paired landscape plates.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/aperture-page-transition-flareshoot",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "frost-thaw",
+    "name": "Frost and thaw",
+    "source": "onsenSPA Niseko",
+    "url": "https://onsenspa-niseko.com/",
+    "section": "Opening landscape and ice chapter",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through a layer of ice that gathers over the first landscape, holds a line of type, then thaws from the centre toward the corners.",
+    "adaptation": "A blue breaker gives way to ochre dunes beneath a separately photographed sheet of frost, with a warmer horizon and a two-line poem.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/frost-melts-into-warmth-onsenspa-niseko",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "card-profile",
+    "name": "Card to reading pane",
+    "source": "Dazed MENA 100",
+    "url": "https://dazed100.dazed.me/razan-alsoghayer",
+    "section": "Directory to profile and back",
+    "observed": "2026-12-28",
+    "interaction": "Open a tile to carry the same photograph into a pinned half-page portrait while its article slides into place, then close it back into its original slot.",
+    "adaptation": "An architectural contact sheet replaces the portrait directory, with muted card tints, a large book serif and concise notes on light and form.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/card-to-profile-view-transition-dazed-mena-100",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "ember-edge",
+    "name": "Burn-through image",
+    "source": "Recto / Verso",
+    "url": "https://recto.bratiiev.com/#lighter",
+    "section": "Lighter scene to reverse page",
+    "observed": "2026-12-28",
+    "interaction": "Choose an ignition point on the photograph and follow the irregular glowing edge as it burns through to the next scene.",
+    "adaptation": "A red light trail and a sunlit stairwell replace the monochrome lighter, with a copper rim and reversible pointer-controlled ignition.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/burning-through-the-page-recto-verso",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "mirror-locale",
+    "name": "Mirrored language switch",
+    "source": "Avrio",
+    "url": "https://avrio.sa/",
+    "section": "English and Arabic homepages",
+    "observed": "2026-12-28",
+    "interaction": "Switch languages or drag horizontally to reflect the photograph across a moving seam as the reading direction changes.",
+    "adaptation": "A warm Namib landscape framed by sand-colored paper replaces the blue render, with two original field notes set in contrasting scripts.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/language-switch-transition-avrio",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "ridge-crossing",
+    "name": "Ridgeline directory",
+    "source": "BUSHKOPPIES",
+    "url": "https://bushkoppies.com/",
+    "section": "Home, Work list and project opening",
+    "observed": "2026-12-28",
+    "interaction": "Open the index to send a serrated skyline up through the image, then hover or focus a row to preview its destination and select it to travel back.",
+    "adaptation": "A mountain atlas trades the bright brand interstitial for a moss-green ridgeline carrying an italic place name, with field photographs in the directory.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/koppie-ridge-page-wipe-into-the-work-bushkoppies",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "sprocket-door",
+    "name": "Film perforation to doors",
+    "source": "Pellucid Studio",
+    "url": "https://pellucid.studio/",
+    "section": "Opening cinematic and gallery entrance",
+    "observed": "2026-12-28",
+    "interaction": "Enter the gallery through one glowing perforation in a moving strip of film, which narrows to the centre seam of two opening doors.",
+    "adaptation": "A photographic tide study replaces the fantasy scenes with a strip of coastline, a cold silver perforation and twin ocean shutters.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/a-strip-of-film-opens-the-doors-to-the-gallery-pellucid-studio",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "scatter-layout",
+    "name": "Scatter to poster wall",
+    "source": "Carnevale",
+    "url": "https://carnevale.co/",
+    "section": "Make waves and case studies",
+    "observed": "2026-12-28",
+    "interaction": "Scroll a loose cluster of cards down past the headline until the original images settle into staggered columns beneath the introduction.",
+    "adaptation": "Public-domain posters replace the project metrics, with a claret serif headline on rose paper and upright, uncropped prints in the finished wall.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/scatter-carnevale",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "light-threshold",
+    "name": "Exposure threshold",
+    "source": "LUCERRÁ",
+    "url": "https://lucerra.co/",
+    "section": "Opening cutscene and threshold scene",
+    "observed": "2026-12-28",
+    "interaction": "Activate the circular control to move into the brightest part of the frame, turn the scene into a grainy negative, and develop the next image from its highlights.",
+    "adaptation": "A woodland sun and poppy field replace the illustrated portal, with a warm paper exposure, darkroom grain and a reversible photographic sequence.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/cutscene-transition-lucerra-2",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "story-chain",
+    "name": "Story chain",
+    "source": "Monolith",
+    "url": "https://monolith.odama.io/",
+    "section": "Horizontal process timeline to Stories",
+    "observed": "2026-12-28",
+    "interaction": "Scroll a chain of squares and diamonds across the page until the last square grows around its photograph, then use the arrows to read the other stories.",
+    "adaptation": "Saffron cards, dark blue text and short observations from a print studio replace the delivery timeline and globe.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/stories-transition-monolith-2",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "split-horizon",
+    "name": "Split horizon",
+    "source": "UZU",
+    "url": "https://nzn.co.jp/",
+    "section": "Works, archive and studio threshold",
+    "observed": "2026-12-28",
+    "interaction": "Scroll a horizontal index into a ring of edge-on pictures, then split its centre line into two pivoting arms that clear space for the next page.",
+    "adaptation": "A photographic light study replaces the portfolio, with a round of architectural fragments, ochre rails and a monochrome final spread.",
+    "kind": "transition",
+    "credit": "https://www.awwwards.com/inspiration/works-to-studio-transition-uzu-inc",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "exhibition-room",
+    "name": "Walkable exhibition",
+    "source": "Rijkscollection",
+    "url": "https://rijkscollection.net/",
+    "section": "The Gallery of Honour exhibition · room, camera focus and find action",
+    "observed": "2026-12-28",
+    "interaction": "Drag the room or turn with the arrows. Pick a work to approach it, use the arrows to view nearby pieces and Escape to return.",
+    "adaptation": "A four-wall study of color uses real public-domain works, painted display partitions and cool skylight instead of the original warm rooms. Search and keyboard navigation operate on this editable collection.",
+    "kind": "gallery",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "linked-passage",
+    "name": "Illustrated passage",
+    "source": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection",
+    "section": "Collection overview · inline object links",
+    "observed": "2026-12-28",
+    "interaction": "Select an emphasized phrase to display the related work and its caption. Arrow keys move between references.",
+    "adaptation": "A discussion of wind in painting replaces the general collection introduction. The dark blue ground, peach text selections and full-width reproductions take their colors from Manet’s boat.",
+    "kind": "editorial",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "stacked-chapters",
+    "name": "Pinned chapter covers",
+    "source": "Van Gogh Museum",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/art",
+    "section": "The Art in the Collection · stacked links to the collections",
+    "observed": "2026-12-28",
+    "interaction": "Scroll into the next cover. The previous cover holds in place, recedes and remains visible as a strip. Open a cover to read its short field note.",
+    "adaptation": "Swapped the picture and title positions, used a dark ground and paired material photography with a serif. On small screens the picture follows the summary. Notes open in place.",
+    "kind": "story",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "collection-rail",
+    "name": "Collection chapters",
+    "source": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en/collection",
+    "section": "Discover · subject tabs and edge-to-edge gallery",
+    "observed": "2026-12-28",
+    "interaction": "Switch chapters, drag or step through the full-height photographs, or open the whole chapter at once.",
+    "adaptation": "Three outdoor journals replace the art categories. The pale navigation, italic captions and large film titles keep the three-and-a-third view recognizable.",
+    "kind": "gallery",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "photo-honeycomb",
+    "name": "Photo honeycomb",
+    "source": "Bang & Olufsen",
+    "url": "https://customiser.bang-olufsen.com/en/beosound-shape/gamma/design",
+    "section": "Beosound Shape customiser · design and preview",
+    "observed": "2026-12-28",
+    "interaction": "Hover over a vacant cell, add a print, then open its circular picker to change or remove it and preview the arrangement on a wall.",
+    "adaptation": "Alpine photographs replace fabric speakers, with a deep blue work surface, warm type, a desk preview and print dimensions in centimeters.",
+    "kind": "product",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "portrait-blocks",
+    "name": "Portrait blocks",
+    "source": "Sofia Ossman",
+    "url": "https://www.sofiaossman.com/play/shop/",
+    "section": "Mix & match blocks · wooden toy preview",
+    "observed": "2026-12-28",
+    "interaction": "Turn any of three stacked blocks independently, shuffle all three or align them to one of four full-length photographs.",
+    "adaptation": "A theatrical portrait series replaces the illustrated toy, with tall photographs, lilac surroundings, narrow serif type and a direct way to realign the sections.",
+    "kind": "product",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/mix-match-blocks-sofia-ossmans-little-world-1",
+    "cover": true
+  },
+  {
+    "id": "kit-unfolding",
+    "name": "Kit close-up",
+    "source": "Chawan",
+    "url": "https://chawanset.com/",
+    "section": "Whisk details · scrolling from object to holder",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to move the object aside, illuminate a passage word by word and settle on a split view with a parts list.",
+    "adaptation": "A sewing kit on peach replaces the tea whisk, with an italic headline, a burgundy inventory and a vertical split for phones.",
+    "kind": "story",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/chawan-product-details-by-scroll-chawan",
+    "cover": true
+  },
+  {
+    "id": "detail-wheel",
+    "name": "Detail wheel",
+    "source": "Fitosauna",
+    "url": "https://fitosauna.com/",
+    "section": "Product page · the parts of a sauna",
+    "observed": "2026-12-28",
+    "interaction": "Scroll the list or drag the photograph vertically to bring each feature into focus and enlarge its corresponding detail.",
+    "adaptation": "A public-domain Geneva pocket watch replaces the wooden cabin, with a serif heading, rust-colored selections and a close-up crop for each part.",
+    "kind": "product",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/product-page-fitosauna",
+    "cover": true
+  },
+  {
+    "id": "motion-covers",
+    "name": "Moving covers",
+    "source": "108 Supply",
+    "url": "https://108.supply/motion/category/collections",
+    "section": "Motion collection deck",
+    "observed": "2026-12-28",
+    "interaction": "Drag a cover clear of the stack to bring the next moving crop forward, or reverse direction to return to the previous one.",
+    "adaptation": "An architecture collection on warm paper replaces the dark motion catalogue, with colored covers, shifting rectangular crops and a two-way swipe.",
+    "kind": "gallery",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/motion-collection-deck-108-supply",
+    "cover": true
+  },
+  {
+    "id": "product-spine",
+    "name": "Product spine",
+    "source": "Esther",
+    "url": "https://esther.studiofreight.dev/",
+    "section": "Product detail · pinned bottle between editorial columns",
+    "observed": "2026-12-28",
+    "interaction": "Scroll both side columns past a fixed central object while broad headline bands pass behind it.",
+    "adaptation": "A slender Hiroshige woodblock, rust-red bands and paired serif words replace the bottle and marquee. A two-column phone layout keeps the print visible.",
+    "kind": "product",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/pdp-esther",
+    "cover": true
+  },
+  {
+    "id": "expanding-catalogue",
+    "name": "Expanding catalogue",
+    "source": "Autopilot",
+    "url": "https://launch.joinautopilot.com/",
+    "section": "Portrait carousel · expanding profile details",
+    "observed": "2026-12-28",
+    "interaction": "Swipe between neighboring photographs to open an adjoining details panel in the center while the previous panel contracts.",
+    "adaptation": "The portraits become chairs in real interiors, with forest-green notes, a reading-room palette and a lower panel on phones.",
+    "kind": "gallery",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/carousel-autopilot",
+    "cover": true
+  },
+  {
+    "id": "print-hanging",
+    "name": "Print hanging",
+    "source": "The Poster Club",
+    "url": "https://theposterclub.com/pages/art-wall-designer",
+    "section": "Art Wall Designer · print library and wall",
+    "observed": "2026-12-28",
+    "interaction": "Add frames from the print library, drag each one into place and adjust its size or finish before switching rooms.",
+    "adaptation": "Open-access woodblocks replace the shop inventory. An evergreen library, a lamp-lit reading corner and a horizontal phone tray give the planner a different setting.",
+    "kind": "product",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "format-comparison",
+    "name": "Format comparison",
+    "source": "Away",
+    "url": "https://www.awaytravel.com/pages/compare-carry-ons",
+    "section": "Compare Carry-Ons · selectors and collapsible specification rows",
+    "observed": "2026-12-28",
+    "interaction": "Change any object in the comparison, inspect individual sections of its photograph and switch the height measurements across all columns.",
+    "adaptation": "Five museum ceramics replace suitcases, with rim and base crops in place of colors, pale ivory surfaces and ceramic measurements.",
+    "kind": "product",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "collection-variants",
+    "name": "Collection variants",
+    "source": "Armada",
+    "url": "https://www.armadasnow.com/en-us/collections/mens-apparel",
+    "section": "Apparel grid · inline variants and campaign tile",
+    "observed": "2026-12-28",
+    "interaction": "Move over a garment or tap it to open alternate views beneath the image, then send the chosen view to the larger editorial panel.",
+    "adaptation": "Historical silk dresses and an aubergine textile banner replace ski apparel. Photograph angles stand in for size chips and open into an adjacent detail view.",
+    "kind": "product",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/mobile-armada",
+    "cover": true
+  },
+  {
+    "id": "chapter-spines",
+    "name": "Expanding chapter spines",
+    "source": "Root Food",
+    "url": "https://root-food.com/",
+    "section": "Horizontal chapter covers and the expanded menu",
+    "observed": "2026-12-28",
+    "interaction": "Open the narrow spines into equal columns, hover to preview a print, then select and scroll to reveal its study note.",
+    "adaptation": "A collection of Japanese bird prints replaces the food feature, with pine-green paper, condensed lettering, gold details and one ink color for each plate.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/menu-root-food-root-food",
+    "cover": true
+  },
+  {
+    "id": "motif-register",
+    "name": "Stacking picture register",
+    "source": "Buena Suerte",
+    "url": "https://buenasuerte.cl/",
+    "section": "Projects · hover menu and accumulating previews",
+    "observed": "2026-12-28",
+    "interaction": "Sweep through the narrow ledger to turn a row into a running title while its picture joins a growing pile and its observation appears opposite.",
+    "adaptation": "A museum motif finder uses warm apricot paper, indigo condensed lettering and observations about public-domain pictures, including a full-work reading view.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/projects-menu-buena-suerte",
+    "cover": true
+  },
+  {
+    "id": "prism-selector",
+    "name": "Spatial project selector",
+    "source": "Active Theory",
+    "url": "https://activetheory.net/",
+    "section": "Work · category selector and spatial project panels",
+    "observed": "2026-12-28",
+    "interaction": "Pick a category and sweep along its tilted glass panes, then open a study or use the arrow controls to turn to its neighbor.",
+    "adaptation": "A photographic study of land, water and blooms replaces the digital projects, with a warm paper field, cropped central texture and dark serif lettering across translucent panes.",
+    "kind": "navigation",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "phrase-ripple",
+    "name": "Ripple phrase menu",
+    "source": "Immersive Garden",
+    "url": "https://immersive-g.com/",
+    "section": "Full-screen navigation · rolling link captions",
+    "observed": "2026-12-28",
+    "interaction": "Pass across a short subject to ripple its letters into a longer phrase that remains centered between the neighboring lines.",
+    "adaptation": "A pale print studio, chestnut italic lettering and close-ups of workshop tools replace the black relief, with each text ripple starting at the entry point.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/menu-transition-immersive-garden-website",
+    "cover": true
+  },
+  {
+    "id": "ticket-switchboard",
+    "name": "Two-part ticket menu",
+    "source": "Siena Film Foundation",
+    "url": "https://siena.film/",
+    "section": "Film experience · two adjacent ticket controls",
+    "observed": "2026-12-28",
+    "interaction": "Expand the narrow picture register or open the wider section ticket, then choose a destination to slide its image into the center.",
+    "adaptation": "A riverside photography notebook trades the film stills and monochrome paper for teal stock, bold roman titles and photographer credits.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/dynamic-menu-siena-film-foundation",
+    "cover": true
+  },
+  {
+    "id": "panorama-dock",
+    "name": "Panning portrait menu",
+    "source": "Gini Vini",
+    "url": "https://www.ginivini.com/",
+    "section": "Main navigation · raised image strip",
+    "observed": "2026-12-28",
+    "interaction": "Raise the bottom index and move across the portraits to pan through the destinations, leaving the photograph above the menu still.",
+    "adaptation": "A route through snowy highlands replaces the vineyard tour, with claret paper, ivory type and changing field notes below the portraits.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/menu-gini-vini-gini-vini-1",
+    "cover": true
+  },
+  {
+    "id": "pixel-directory",
+    "name": "Pixel lettering directory",
+    "source": "Super Evil Genius Corp",
+    "url": "https://www.superevilgeniuscorp.com/",
+    "section": "Main menu · numbered directory and video corner",
+    "observed": "2026-12-28",
+    "interaction": "Open the index to diffuse the current image, then hover or focus the rasterized headings to reverse their type and change the small viewfinder.",
+    "adaptation": "A photographic workshop in cobalt and periwinkle replaces neon agency graphics, with a controllable series of still frames in the corner and locally rasterized type.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/menu-navbar-super-evil-genius-corp",
+    "cover": true
+  },
+  {
+    "id": "index-bellows",
+    "name": "Expanding chapter rows",
+    "source": "Polecat Agency",
+    "url": "https://www.polecat.agency/",
+    "section": "Main menu · four expanding destinations",
+    "observed": "2026-12-28",
+    "interaction": "Open the oversized menu and sweep down the rows to stretch each destination, raise its arrow key and expose its full title.",
+    "adaptation": "A photographic study of architecture takes the place of the illustrated agency page, with mint paper, italic letterforms and a different mineral color for each subject.",
+    "kind": "navigation",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/big-menu-animation-polecat-agency",
+    "cover": true
+  },
+  {
+    "id": "atlas-mosaic",
+    "name": "Mosaic index",
+    "source": "Studio Freight",
+    "url": "https://www.studiofreight.com/",
+    "section": "Home · interactive project index",
+    "observed": "2026-12-28",
+    "interaction": "Cross a thumbnail to trade the scattered grid for a group of related images, then select it to hold the group and explore its photographs.",
+    "adaptation": "Visual themes from the credited architecture, landscape and portrait photographs replace commercial projects, with a plum field, condensed cream headlines and a browsable center portrait.",
+    "kind": "navigation",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "drawer-shelf",
+    "name": "Retracting cover drawer",
+    "source": "BASIC/DEPT®",
+    "url": "https://www.basicagency.com/",
+    "section": "Three-dot navigation · internal initiatives",
+    "observed": "2026-12-28",
+    "interaction": "Open the side drawer and drag along its shelves, then point to a cover to lift its caption and uncover the destination.",
+    "adaptation": "Public-domain posters become an exhibition on slate blue, with mint lettering, italic place names and a reading view for each print.",
+    "kind": "navigation",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "hinged-masthead",
+    "name": "Responsive masthead",
+    "source": "Whitney Museum of American Art",
+    "url": "https://whitney.org/",
+    "section": "Homepage · shrinking wordmark, pinned menu and section links",
+    "observed": "2026-12-28",
+    "interaction": "Scroll the cover until the strokes meet, scroll back to expose the contents, or select a story from the drop-down index. A tap opens the mobile accordion.",
+    "adaptation": "A light-blue architecture journal has a centered italic title between two symmetrical lines. The shortening header preserves the collapse and compact navigation in the museum reference. The shuffle action moves between articles within the page.",
+    "kind": "navigation",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "petal-drift",
+    "name": "Petal drift",
+    "source": "Ravi Klaassens",
+    "url": "https://www.raviklaassens.com/",
+    "section": "Opening fragmented portrait",
+    "observed": "2026-12-28",
+    "interaction": "Move across the image to steer thin, falling fragments and press to stretch the suspended veil.",
+    "adaptation": "Roman Abramov’s macro photograph of a rose replaces the portrait, with plum shadows, an italic floral heading and a direct pull gesture.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/a-close-up-of-a-white-rose-flower--M755NuVDSo"
+    ],
+    "cover": true
+  },
+  {
+    "id": "dune-atlas",
+    "name": "Dune atlas",
+    "source": "San Rita",
+    "url": "https://sanrita.ca/",
+    "section": "Opening trail map and scroll into the landscape",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to enlarge the inset terrain and follow the trail, or choose a waypoint to move directly to that part of the landscape.",
+    "adaptation": "Shaded ochre dunes take the place of the mountain map, with a large condensed field title and six keyboard-accessible trail stops.",
+    "kind": "background",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "structure-wipe",
+    "name": "Structure wipe",
+    "source": "Basement Studio",
+    "url": "https://basement.studio/",
+    "section": "Studio opening, linework to shaded interior",
+    "observed": "2026-12-28",
+    "interaction": "An irregular front replaces construction lines with real materials, then the pointer moves the boundary or a press replays the change.",
+    "adaptation": "Kristina Latypova’s concrete facade becomes a blue drafting print with cream contours, a staggered tile boundary and a reversible reveal.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/brutalist-architecture-with-concrete-balconies-and-stairs-DP9owaPS7c4"
+    ],
+    "cover": true
+  },
+  {
+    "id": "prism-hold",
+    "name": "Prism hold",
+    "source": "Resn",
+    "url": "https://resn.co.nz/",
+    "section": "Opening crystal and press-and-hold experience",
+    "observed": "2026-12-28",
+    "interaction": "Hold on the turning jewel to fill an indicator and enter a moving mirrored composition, then release to close it.",
+    "adaptation": "A copper crystal and a rotating lens kaleidoscope replace the dark droplet and its surprise scene, using Egor Komarov’s photograph for the reflected surface.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/a-camera-with-a-lens-Gho2JIRQ_34"
+    ],
+    "cover": true
+  },
+  {
+    "id": "floodline",
+    "name": "Floodline",
+    "source": "Unseen Studio",
+    "url": "https://unseen.co/",
+    "section": "Entered architecture scene and liquid title",
+    "observed": "2026-12-28",
+    "interaction": "Pass through the lettering to bend the lines as the architecture shifts, then tap to send a crest along the reflection.",
+    "adaptation": "Ollie Singleton’s concrete terraces, pale typography and green-gray water replace the pink courtyard, with a second wake on touch.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/modern-brutalist-architecture-against-a-blue-sky-ElQF7UN-8Vo"
+    ],
+    "cover": true
+  },
+  {
+    "id": "elastic-quadrants",
+    "name": "Elastic quadrants",
+    "source": "DEMO Festival",
+    "url": "https://demofestival.com/",
+    "section": "Opening two-by-two typographic field",
+    "observed": "2026-12-28",
+    "interaction": "The four glyphs exchange width and height in a continuous cycle, and moving the central join takes over both axes.",
+    "adaptation": "Large persimmon serif letters spell a new word on cream, with direct control of the dividing point and a press to invert the inks.",
+    "kind": "background",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "folded-depth",
+    "name": "Folded depth",
+    "source": "Digital Design Days",
+    "url": "https://www.digitaldesigndays.com/",
+    "section": "Milano opening, nested angular canvas",
+    "observed": "2026-12-28",
+    "interaction": "The illuminated layers fan around a moving corner, and a press compresses the stack before it opens in another direction.",
+    "adaptation": "Vermilion and gold replace cool festival hues behind a two-part light study, with a steerable vanishing point and a squeeze on press.",
+    "kind": "background",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "comet-lettering",
+    "name": "Comet lettering",
+    "source": "KIKK",
+    "url": "https://www.kikk.be/",
+    "section": "Art, science and technology masthead",
+    "observed": "2026-12-28",
+    "interaction": "Moving over the poster pulls a segmented trail out of the heading and holding briefly swells its luminous tip.",
+    "adaptation": "A meadow guide puts pale botanical lettering over bottle green, with a bright weighted comet and an added touch and keyboard response.",
+    "kind": "background",
+    "references": [],
+    "cover": true
+  },
+  {
+    "id": "pollen-halo",
+    "name": "Pollen halo",
+    "source": "Emotion Agency",
+    "url": "https://emotion-agency.com/",
+    "section": "Landscape after entering without audio",
+    "observed": "2026-12-28",
+    "interaction": "Move through a knot of suspended particles to bend its silhouette, then press to send the seeds outward before they collect again.",
+    "adaptation": "A golden pollen loop and forest-green alpine horizon replace the violet emblem, with low-set serif type and Thomas Jarrand’s landscape reflected beneath.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://commons.wikimedia.org/wiki/File:The_French_Alps_(Unsplash).jpg"
+    ],
+    "cover": true
+  },
+  {
+    "id": "strata-tower",
+    "name": "Strata tower",
+    "source": "Igloo Inc",
+    "url": "https://www.igloo.inc/",
+    "section": "Opening structure above the snowfield",
+    "observed": "2026-12-28",
+    "interaction": "Pass over the structure to separate nearby blocks and expose the light between them, then scroll to draw back as the rings close.",
+    "adaptation": "A tall clay sculpture, alternating masonry and amber light replace the snowy dome, with Francesco Ungaro’s desert photograph setting the scale.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/orange-sand-dunes-in-namib-desert-foghpoa7Iec"
+    ],
+    "cover": true
+  },
+  {
+    "id": "weight-trail",
+    "name": "Ink under the pointer",
+    "source": "Coutumes",
+    "url": "https://coutumes.com/",
+    "section": "About paragraph, variable typography",
+    "observed": "2026-12-28",
+    "interaction": "Move through the paragraph to embolden letters across neighboring lines, or press Enter to replay the sweep.",
+    "adaptation": "The jewelry introduction becomes a botanical observation, with pale variable sans lettering over deep teal, a macro photograph and a keyboard-controlled reading sweep.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/variable-typography-coutumes",
+    "cover": true
+  },
+  {
+    "id": "tilted-ink",
+    "name": "Ink across a tilted image",
+    "source": "Pistacchio e Caffè",
+    "url": "https://pistacchioecaffe.it/",
+    "section": "Hover on typography",
+    "observed": "2026-12-28",
+    "interaction": "Move the pointer or use the arrow keys to tilt a headline in perspective as its ink reverses over a photograph.",
+    "adaptation": "A desert ridge replaces the character illustration, pairing a cool blue field with three lines of high-contrast italic type and a softer return to rest.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/hover-on-typography-pistacchio-caffe",
+    "cover": true
+  },
+  {
+    "id": "slogan-slot",
+    "name": "Slogan word slot",
+    "source": "Plan A–Z",
+    "url": "https://plan-az.com/",
+    "section": "Kinetic slogan",
+    "observed": "2026-12-28",
+    "interaction": "Cycle one word inside a fixed sentence while the neighboring words hold their positions and a dash absorbs the extra space.",
+    "adaptation": "The original slogan becomes a little verse on cherry paper, using book italics against condensed headlines and a second field of giant, quiet letters.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/kinetic-slogan-plan-a-z",
+    "cover": true
+  },
+  {
+    "id": "split-counter",
+    "name": "Scattered headline and clock",
+    "source": "Equinox",
+    "url": "https://www.equinox.com/",
+    "section": "Kinetic typography and rolling numbers",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to part five words and bring up a two-row clock whose digits roll into place beside the image, or click to play the sequence.",
+    "adaptation": "The class counters become a field recording timestamp over a fishing scene, with indigo ink, warm paper and italic serif lettering.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/kinetic-typography-rolling-numbers-equinox",
+    "cover": true
+  },
+  {
+    "id": "revision-title",
+    "name": "Revision in place",
+    "source": "Diego Gomes",
+    "url": "https://diegogomes.nl/",
+    "section": "Manifesto scroll typography, changing the title",
+    "observed": "2026-12-28",
+    "interaction": "Scrub the selection and watch the first line be rewritten above a fixed title, or click to play the edit.",
+    "adaptation": "The tracked edit now sets a seasonal field journal, using a fine stationery grid, an italic correction in red and a small typographic heading.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/particle-name-assembling-on-scroll-diego-gomes-ai-designer",
+    "cover": true
+  },
+  {
+    "id": "outline-reading",
+    "name": "Outlined reading",
+    "source": "Money in Check",
+    "url": "https://moneyincheck.org/",
+    "section": "Everything changes, scroll-driven typography",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through the verse to fill its outlined words in order while the two bird studies travel past at different speeds.",
+    "adaptation": "The finance passage becomes an illustrated birdwatching verse in persimmon and cream, with public-domain print details and a slower fill across each word.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/everything-changes-scroll-driven-typography-money-in-check-a-novel-by-oscar-perez",
+    "cover": true
+  },
+  {
+    "id": "word-spotlight",
+    "name": "Word spotlight",
+    "source": "José Adrian Buctuanon",
+    "url": "https://joseadrianbuctuanon.dev/",
+    "section": "Kinetic typography animation, building the statement",
+    "observed": "2026-12-28",
+    "interaction": "Replay a sentence that pauses on individual words, enlarges them, then fits them back into the completed lines as the colors reverse.",
+    "adaptation": "The statement becomes a market poem in peach and chocolate, with alternating italic nouns and a shorter sequence built around three emphases.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/kinetic-typography-animation-joseadrianbuctuanon-dev",
+    "cover": true
+  },
+  {
+    "id": "caption-decoder",
+    "name": "Caption in figures",
+    "source": "Chris Williams Art Gallery",
+    "url": "https://www.chriswilliamsart.com/work/wolfstein/approaching-weather/",
+    "section": "Scramble text reveal below the artwork",
+    "observed": "2026-12-28",
+    "interaction": "Raise an artwork to reveal a row of changing digits that resolve into its title from left to right.",
+    "adaptation": "A public-domain Hokusai woodblock from The Met replaces the gallery painting, with indigo lettering, warm paper and a slower numerical reveal.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/scramble-text-reveal-chris-williams-art-gallery",
+    "additionalSources": [
+      "https://www.metmuseum.org/art/collection/search/39800"
+    ],
+    "cover": true
+  },
+  {
+    "id": "focus-sweep",
+    "name": "Running focus",
+    "source": "Sidewave",
+    "url": "https://sidewave.it/",
+    "section": "Vision section, text animation",
+    "observed": "2026-12-28",
+    "interaction": "Replay a narrow band of focus moving across the title while a smaller line resolves from changing symbols.",
+    "adaptation": "The star field becomes a low-light flower study with a large italic serif, a warm caption and a deliberately wider band of blur.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/text-animation-sidewave",
+    "cover": true
+  },
+  {
+    "id": "written-passage",
+    "name": "Letter in ink",
+    "source": "onsenSPA Niseko",
+    "url": "https://onsenspa-niseko.com/",
+    "section": "Brush-written headline and text reveal on washi paper",
+    "observed": "2026-12-28",
+    "interaction": "Replay the two-line handwritten opening and watch the paragraphs darken in sequence beneath it.",
+    "adaptation": "The spa introduction becomes a letter from the coast in blue ink on pale blue stationery, with a lightly textured sheet, loose script and a quiet sign-off.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/brush-written-headline-and-text-reveal-on-washi-paper-onsenspa-niseko",
+    "cover": true
+  },
+  {
+    "id": "margin-wrap",
+    "name": "Moving text wrap",
+    "source": "Dirty Hands",
+    "url": "https://dirtyhands.space/",
+    "section": "Interactive text wrap",
+    "observed": "2026-12-28",
+    "interaction": "Scroll the numbered notes past a fixed circular photograph and watch each line reflow around its edge.",
+    "adaptation": "The ceramic studio becomes a garden notebook with a dahlia portrait, a wide green title, ruled ledger paper and an actual moving text exclusion.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/interactive-text-wrap-dirtyhands-interior-ceramics",
+    "cover": true
+  },
+  {
+    "id": "arched-type",
+    "name": "Type around the bend",
+    "source": "BeeVrac",
+    "url": "https://beevrac.fr/",
+    "section": "Curved text animation",
+    "observed": "2026-12-28",
+    "interaction": "Scroll four moving lines from the vertical into a shared curve, where the words pick up solid ink above the circular photograph.",
+    "adaptation": "The market map becomes an alpine tree study using cloud blue, condensed block type, three valley photographs and a moving band of solid lettering.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/curved-text-animation-beevrac",
+    "cover": true
+  },
+  {
+    "id": "letter-burst",
+    "name": "Letters in flight",
+    "source": "Trionn",
+    "url": "https://trionn.com/",
+    "section": "Scroll animation, text explosive",
+    "observed": "2026-12-28",
+    "interaction": "Scroll to draw an image through a stacked title, scattering the letters into depth and revealing the two notes beside it.",
+    "adaptation": "The stone object becomes a winter photograph, with a pale sky ground, editorial serif lettering and new observations on the stillness of the forest.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/scroll-animation-text-explosive-trionn-1",
+    "cover": true
+  },
+  {
+    "id": "bouncing-letters",
+    "name": "Bouncing letters",
+    "source": "e2vc",
+    "url": "https://e2.vc/",
+    "section": "Letter-bounce footer game",
+    "observed": "2026-12-28",
+    "interaction": "Drag and throw a letter to disturb the pile, then tap the field or press Enter to reverse the pull and switch inks.",
+    "adaptation": "The footer becomes a loose tray of heavy serif press letters, with a warm stock palette and a manual gravity switch.",
+    "kind": "type",
+    "references": [],
+    "credit": "https://www.awwwards.com/inspiration/e2vc-letter-bounce-footer-game-e2vc",
+    "cover": true
   }
 ]

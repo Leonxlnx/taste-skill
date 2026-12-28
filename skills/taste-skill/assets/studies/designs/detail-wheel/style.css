@@ -1,0 +1,43 @@
+.detail-wheel { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.detail-wheel * { box-sizing:border-box }
+.detail-wheel button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.detail-wheel button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.detail-wheel [hidden] { display:none !important }
+
+.detail-wheel { display:flex; align-items:center; background:var(--paper) }
+.detail-wheel .heading { position:absolute; top:12%; left:4%; max-width:24% }
+.detail-wheel .heading span { font-size:clamp(12px,1.05cqw,20px); letter-spacing:.035em; text-transform:uppercase; display:block; margin-bottom:2.4cqh; color:var(--accent) }
+.detail-wheel h2 { font:400 clamp(38px,5.75cqw,100px)/.92 "Instrument Serif",Georgia,serif; margin:0; letter-spacing:-.033em; text-wrap:balance }
+.detail-wheel .display { position:absolute; left:45%; top:53%; translate:-50% -50%; width:min(43%,77cqh); aspect-ratio:1; overflow:hidden; touch-action:none; cursor:ns-resize; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse closest-side,#000 82%,transparent 100%) }
+.detail-wheel .hero, .detail-wheel .detail { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 0; pointer-events:none; filter:contrast(1.23) }
+ .detail-wheel .display.whole { mask-image:none }
+.detail-wheel .hero { transition:transform var(--duration) cubic-bezier(.2,.8,.2,1),transform-origin var(--duration) cubic-bezier(.2,.8,.2,1) }
+.detail-wheel .wheel { position:absolute; right:3%; width:32%; height:100%; overscroll-behavior:contain; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent) }
+.detail-wheel .wheel::-webkit-scrollbar { display:none }
+.detail-wheel .rack { --step:clamp(94px,18cqh,230px); padding-block:calc((100cqh - var(--step)) / 2) }
+.detail-wheel .row { scroll-snap-align:center; height:var(--step); display:grid; grid-template-columns:auto 1fr auto; gap:1.28cqw; align-items:center; text-align:left; border-top:1px solid color-mix(in srgb,var(--ink) 24%,transparent); width:calc(82% + 17% * var(--weight,0)); margin-left:auto; transition:color 130ms; opacity:calc(.66 + .34 * var(--weight,0)) }
+.detail-wheel .row:focus-visible { outline-offset:-2px }
+.detail-wheel .row:hover, .detail-wheel .row[aria-pressed=true] { color:var(--accent); opacity:1 }
+.detail-wheel .preview { width:min(calc(5.2cqw + 2.8cqw * var(--weight,0)),14cqh); aspect-ratio:1; display:block; overflow:hidden }
+.detail-wheel .note { display:grid; gap:6px; justify-items:start; font-size:clamp(12px,min(1.24cqw,2.4cqh),22px); line-height:1.1 }
+.detail-wheel b { font-weight:550; font-size:calc(1.07em + .3em * var(--weight,0)); letter-spacing:-.02em }
+.detail-wheel .row small { font-size:clamp(11px,1cqw,16px); align-self:center; font-variant-numeric:tabular-nums }
+@container (aspect-ratio < 1/1) {
+  .detail-wheel .heading { left:6%; top:3%; max-width:90%; z-index:1 }
+  .detail-wheel h2 { font-size:min(10.4cqw,6cqh) }
+  .detail-wheel .heading span { margin-bottom:.8cqh }
+  .detail-wheel .display { top:35%; left:51%; width:min(82cqw,45cqh) }
+  .detail-wheel .wheel { width:90%; right:5%; height:43%; bottom:0; mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent) }
+  .detail-wheel .rack { --step:max(85px,12.6cqh); padding-block:calc((43cqh - var(--step)) / 2) }
+  .detail-wheel .row { gap:4cqw }
+  .detail-wheel .preview { width:min(calc(14cqw + 5cqw * var(--weight,0)),10.8cqh) }
+  .detail-wheel .note { font-size:clamp(13px,min(3.9cqw,2.2cqh),20px) }
+}
+@container (height < 460px) and (aspect-ratio >= 1/1) {
+  .detail-wheel .heading { max-width:22%; left:2% }
+  .detail-wheel h2 { font-size:5.7cqw }
+  .detail-wheel .wheel { width:39%; right:2% }
+  .detail-wheel .display { left:39%; width:min(40%,72cqh) }
+  .detail-wheel .row { gap:1cqw; width:calc(92% + 7% * var(--weight,0)) }
+}
+@media (prefers-reduced-motion:reduce) { .detail-wheel *, .detail-wheel *::before, .detail-wheel *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

@@ -169,6 +169,10 @@ function describe(t){
   make(root,'p',t.section)
   make(root,'p',t.interaction)
   make(root,'p',t.adaptation)
+  for(const url of [...new Set([t.credit,...(t.additionalSources||[])].filter(q=>q&&q!==t.url))]){
+    const link=make(make(root,'p'),'a',url.replace(/^https:\/\/(www\.)?/,'')+' ↗')
+    link.href=url;link.target='_blank';link.rel='noopener'
+  }
   if(t.parts){
     const p=make(root,'p','Included components')
     for(const id of t.parts){
@@ -187,7 +191,7 @@ function describe(t){
   $('notes').showModal()
 }
 $('about').onclick=()=>describe(selected)
-let sourceMode=false
+let sourceMode=false,previews=true
 const catalogSources=await fetch('/review/sources.json').then(r=>r.json())
 const entriesById=new Map(catalog.map(t=>[t.id,t]))
 const kinds={navigation:'Navigation',type:'Typography',background:'Backgrounds',gallery:'Galleries',transition:'Transitions',interaction:'Interactions',product:'Products',data:'Data',layout:'Layouts',story:'Stories',editorial:'Editorial',effect:'Effects'}
@@ -201,7 +205,10 @@ const forSite=()=>catalogSources.find(t=>t.domain===$('website').value)
 function fill(){
   const query=$('query').value.toLowerCase().trim().split(/\s+/)
   const root=$('results');root.replaceChildren();root.scrollTop=0
-  $('template-tab').setAttribute('aria-pressed',String(!sourceMode))
+    const cards=!sourceMode&&previews
+  $('library').classList.toggle('preview-index',cards)
+  $('template-tab').setAttribute('aria-pressed',String(cards))
+  $('list-tab').setAttribute('aria-pressed',String(!sourceMode&&!previews))
   $('source-tab').setAttribute('aria-pressed',String(sourceMode))
   const site=forSite()
   const keep=site&&new Set(site.links.flatMap(p=>p.studies.map(t=>t.id)))
@@ -239,18 +246,30 @@ function fill(){
       a.onclick=()=>$('library').close()
       make(a,'span',number(t).replace('Layout ','L'))
       make(a,'span',t.name);make(a,'span',short(t))
+      if(cards){
+        if(t.cover){
+          const img=make(a,'img')
+          img.alt='';img.loading='lazy';img.decoding='async'
+          img.width=364;img.height=232
+          img.src='/review/covers/'+t.id+'.webp'
+        }else{
+          const alt=make(a,'i',t.name);alt.className='pending'
+        }
+      }
     }
   }
   if(!root.childElementCount)make(root,'h2','No matches')
 }
-$('template-tab').onclick=()=>{sourceMode=false;fill()}
+$('template-tab').onclick=()=>{sourceMode=false;previews=true;fill()}
+$('list-tab').onclick=()=>{sourceMode=false;previews=false;fill()}
 $('source-tab').onclick=()=>{sourceMode=true;fill()}
 $('query').oninput=fill
 $('query').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('.row,.page-row div a')?.click()}
 $('browse').onclick=()=>{
   $('query').value=$('website').value=$('category').value='';sourceMode=false;fill()
   $('library').showModal();$('browse').setAttribute('aria-expanded','true')
-  $('query').focus();$('results').scrollTop=0
+  if(!matchMedia('(pointer:coarse)').matches)$('query').focus()
+  $('results').scrollTop=0
 }
 $('library').onclose=()=>$('browse').setAttribute('aria-expanded','false')
 for(const d of document.querySelectorAll('dialog')){
@@ -272,3 +291,14 @@ addEventListener('keydown',e=>{
 })
 addEventListener('hashchange',track)
 track()
+const params=new URLSearchParams(location.search)
+if(params.has('index')){
+  $('browse').click()
+  if(params.get('index')==='sources')$('source-tab').click()
+  if(params.get('index')==='list')$('list-tab').click()
+  if(params.get('category'))$('category').value=params.get('category')
+  if(params.get('website'))$('website').value=params.get('website')
+  $('query').value=params.get('q')||''
+  fill()
+  history.replaceState(null,'',location.pathname+location.hash)
+}

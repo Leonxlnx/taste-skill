@@ -1,0 +1,14 @@
+{
+  "name": "Strata tower",
+  "source": "Igloo Inc",
+  "url": "https://www.igloo.inc/",
+  "section": "Opening structure above the snowfield",
+  "observed": "2026-12-28",
+  "interaction": "Pass over the structure to separate nearby blocks and expose the light between them, then scroll to draw back as the rings close.",
+  "adaptation": "A tall clay sculpture, alternating masonry and amber light replace the snowy dome, with Francesco Ungaro’s desert photograph setting the scale.",
+  "kind": "background",
+  "references": [],
+  "additionalSources": [
+    "https://unsplash.com/photos/orange-sand-dunes-in-namib-desert-foghpoa7Iec"
+  ]
+}

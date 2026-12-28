@@ -1,0 +1,31 @@
+.slogan-slot {
+  width: 100%; height: 100%; container-type: size; overflow: hidden;
+  color: var(--ss-ink); background: var(--ss-paper);
+}
+.slogan-slot .ss-stage {
+  width: 100%; height: 100%; position: relative; overflow: hidden; background: none;
+  border: none; color: inherit; margin: 0; padding: 0; cursor: pointer; text-align: left;
+}
+.slogan-slot .ss-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.slogan-slot .ss-block {
+  display: block; position: absolute; top: 11cqh; left: 9cqw;
+  font: 700 min(13.6cqw, 18.5cqh)/.88 'Barlow Condensed', sans-serif;
+  letter-spacing: -.033em; text-transform: uppercase;
+}
+.slogan-slot .ss-line { display: block; }
+.slogan-slot .ss-top { display: flex; align-items: center; gap: .16em; }
+.slogan-slot .ss-slot { display: grid; align-items: stretch; margin: -.14em 0; overflow: hidden; color: var(--ss-accent); }
+.slogan-slot .ss-row {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: .05em; text-transform: none;
+  font: italic 510 .94em/1.26 'Newsreader', Georgia, serif; letter-spacing: -.055em;
+  padding-inline: .04em;
+}
+.slogan-slot .ss-row::after { content: ''; height: .035em; flex: 1; min-width: .26em; background: currentColor; }
+.slogan-slot .ss-ground {
+  position: absolute; bottom: -.31em; left: 50%; transform: translateX(-50%); opacity: .14;
+  font: 360 min(27cqw, 39cqh)/1 'Inter Tight', sans-serif; letter-spacing: -.06em; text-transform: uppercase;
+}
+@container (max-aspect-ratio: 1/1) {
+  .slogan-slot .ss-block { left: 6cqw; top: 24cqh; font-size: 15.8cqw; }
+  .slogan-slot .ss-ground { bottom: -.1em; }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "An evening in silk",
+  "banner": "media/retail/dress-107005-detail.webp",
+  "looks": [
+    {
+      "name": "Midnight blue",
+      "date": "1898–1900",
+      "material": "Silk and cotton",
+      "position": 35,
+      "front": "media/retail/dress-106570.webp",
+      "side": "media/retail/dress-106570-detail.webp",
+      "alt": "Side view of the House of Worth evening dress, 1898–1900"
+    },
+    {
+      "name": "Gathered silk",
+      "date": "1887–89",
+      "material": "Silk",
+      "position": 46,
+      "front": "media/retail/dress-105416.webp",
+      "side": "media/retail/dress-105416-detail.webp",
+      "alt": "Side view of the House of Worth evening dress, 1887–89"
+    },
+    {
+      "name": "Ivory train",
+      "date": "c. 1880",
+      "material": "Silk and linen",
+      "position": 58,
+      "front": "media/retail/dress-159422.webp",
+      "side": "media/retail/dress-159422-detail.webp",
+      "alt": "Side view of the House of Worth evening dress, c. 1880"
+    }
+  ],
+  "initial": 0,
+  "paper": "#f4ede2",
+  "ink": "#371b2d",
+  "accent": "#953256",
+  "mat": "#decabd",
+  "duration": 390
+}

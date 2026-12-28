@@ -1,0 +1,76 @@
+{
+  "title": "By the water",
+  "menu": "Sections",
+  "register": "All photographs",
+  "close": "Close",
+  "ground": "#082725",
+  "ink": "#f3f5e8",
+  "stock": "#b8f4dc",
+  "duration": 670,
+  "frames": [
+    {
+      "title": "At the bank",
+      "artist": "Ben Tripp",
+      "section": "River",
+      "description": "The water runs in a narrow channel under the trees. A group has found a dry patch of stone.",
+      "src": "media/community/bank.webp",
+      "focus": 87
+    },
+    {
+      "title": "Canoe",
+      "artist": "Dick Hoogerdijk",
+      "section": "River",
+      "description": "The curve of a red canoe interrupts the dark reflection of the trees.",
+      "src": "media/community/canoe.webp",
+      "focus": 50
+    },
+    {
+      "title": "Towpath",
+      "artist": "Vitaly Gariev",
+      "section": "Woods",
+      "description": "The path runs along a line of bare branches and disappears behind a bend.",
+      "src": "media/community/walk.webp",
+      "focus": 50
+    },
+    {
+      "title": "Uphill",
+      "artist": "Vitaly Gariev",
+      "section": "Woods",
+      "description": "Three walkers climb under a canopy of leaves. There is hardly room to walk side by side.",
+      "src": "media/community/climb.webp",
+      "focus": 50
+    },
+    {
+      "title": "Last light",
+      "artist": "Tino Rischawy",
+      "section": "Dusk",
+      "description": "The sun slips between the tree trunks. The group is already in shadow.",
+      "src": "media/community/sunset.webp",
+      "focus": 50
+    },
+    {
+      "title": "Cast",
+      "artist": "Sara Gomes",
+      "section": "Dusk",
+      "description": "The last cast of the day leaves a narrow line against the sky.",
+      "src": "media/community/fishing.webp",
+      "focus": 50
+    },
+    {
+      "title": "The net",
+      "artist": "Hoai Nam Mai",
+      "section": "Dusk",
+      "description": "A net comes out of the water. Its edge barely lifts above the surface.",
+      "src": "media/community/boat.webp",
+      "focus": 50
+    },
+    {
+      "title": "Embers",
+      "artist": "Vitaly Gariev",
+      "section": "Dusk",
+      "description": "The fire lights up a small circle of faces. Beyond it the trees turn blue.",
+      "src": "media/community/embers.webp",
+      "focus": 50
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+.collection-rail{--gcr-ink:#152620;--gcr-text:#fff;--gcr-paper:#f7f4ed;--gcr-font:serif;--gcr-captionFont:monospace;container-type:size;display:grid;grid-template-rows:auto minmax(0,1fr);align-content:stretch;position:relative;width:100%;height:100%;background:var(--gcr-paper);color:var(--gcr-ink);font:400 16px/1.1 var(--gcr-font)}
+.collection-rail button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;letter-spacing:inherit;border-radius:0}
+.collection-rail [hidden]{display:none!important}
+.collection-rail button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.collection-rail .gcr-head,.collection-rail .gcr-tabs{display:flex;align-items:center;gap:3cqw;min-width:0}
+.collection-rail .gcr-head{justify-content:space-between;padding:1.55cqh 3cqw;white-space:nowrap;letter-spacing:-.03em}
+.collection-rail .gcr-tabs{gap:2.4cqw;overflow:auto;scrollbar-width:none;font-size:clamp(18px,2.1cqw,65px)}
+.collection-rail .gcr-tab{opacity:.54;min-height:44px;padding:.45em 0 .25em}
+.collection-rail .gcr-tab[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.18em}
+.collection-rail .gcr-all,.collection-rail .gcr-series,.collection-rail .gcr-close{font:400 clamp(11px,.95cqw,25px)/1.15 var(--gcr-captionFont);text-transform:uppercase;letter-spacing:.015em}
+.collection-rail .gcr-all,.collection-rail .gcr-close{min-height:44px}
+.collection-rail .gcr-all:hover,.collection-rail .gcr-close:hover{text-decoration:underline}
+.collection-rail .gcr-body{position:relative;overflow:hidden}
+.collection-rail .gcr-tape{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+.collection-rail .gcr-card{display:block;position:relative;min-width:0;flex:0 0 calc(100% / var(--gcr-visible,3.33));height:100%;overflow:hidden;scroll-snap-align:start;text-align:left;background:var(--gcr-ink);color:var(--gcr-text)}
+.collection-rail .gcr-card:focus-visible{outline:0;box-shadow:inset 0 0 0 4px currentColor}
+.collection-rail .gcr-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:scale .7s cubic-bezier(.15,.55,.3,1)}
+.collection-rail .gcr-card:focus-visible .gcr-img{scale:.95}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.collection-rail .gcr-card:hover .gcr-img{scale:1.045}}
+.collection-rail .gcr-title{display:flex;box-sizing:border-box;position:absolute;inset:0;padding:0 10% clamp(22px,6cqh,130px);flex-direction:column;justify-content:end;gap:10px;background:linear-gradient(transparent 46%,#0007 90%,#0009)}
+.collection-rail .gcr-text{font-style:italic;letter-spacing:-.045em;font-size:clamp(26px,3.8cqw,110px);line-height:.98;text-wrap:balance;overflow-wrap:anywhere}
+.collection-rail .gcr-prev,.collection-rail .gcr-next{position:absolute;top:50%;transform:translateY(-50%);width:clamp(44px,4cqw,80px);aspect-ratio:1;background:var(--gcr-paper);font:400 26px/1 sans-serif}
+.collection-rail .gcr-next{right:0}
+.collection-rail .gcr-prev{left:0}
+.collection-rail.gcr-grid .gcr-tape{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(180px,50%);overflow:auto;scroll-snap-type:none}
+.collection-rail.gcr-grid .gcr-title{padding:9%}
+.collection-rail.gcr-grid .gcr-text{font-size:clamp(22px,2.7cqw,54px)}
+.collection-rail .gcr-view{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2.5cqh;background:var(--gcr-paper);padding:56px 4cqw 3cqh;text-align:center}
+.collection-rail .gcr-big{display:block;width:100%;height:100%;object-fit:contain}
+.collection-rail .gcr-name{font-size:clamp(23px,3cqw,64px);letter-spacing:-.035em;margin:0}
+.collection-rail .gcr-close{position:absolute;top:5px;right:4cqw}
+@container(max-aspect-ratio:1/1){
+  .collection-rail .gcr-tabs{gap:1em;font-size:21px}
+  .collection-rail .gcr-card{flex-basis:100%}
+  .collection-rail.gcr-grid .gcr-tape{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(170px,36%)}
+  .collection-rail .gcr-text{font-size:10cqw}
+}
+@media(prefers-reduced-motion:reduce){.collection-rail .gcr-img{transition:none}}

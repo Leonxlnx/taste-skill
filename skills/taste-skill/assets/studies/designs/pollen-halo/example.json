@@ -1,0 +1,13 @@
+{
+  "image": "media/valley/hills.webp",
+  "lead": "What the wind",
+  "close": "carries",
+  "ink": "#fff9df",
+  "hills": "#142f2c",
+  "sky": "#738e78",
+  "sun": "#ffc94c",
+  "dust": "#e78c3b",
+  "particles": 4200,
+  "force": 1,
+  "speed": 1
+}

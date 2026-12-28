@@ -1,0 +1,17 @@
+{
+  "cover": "media/valley/hills.webp",
+  "heading": "In the long light",
+  "lead": "An alpine diptych",
+  "action": "View photographs",
+  "back": "Return to cover",
+  "title": "At the edge of winter",
+  "leftImage": "media/valley/larches.webp",
+  "leftCaption": "Larches in the Allgäu Alps",
+  "rightImage": "media/valley/frost.webp",
+  "rightCaption": "Frost on the upper branches",
+  "blade": "#eee6ce",
+  "seam": "#4a544c",
+  "ink": "#f9f4e3",
+  "paper": "#172e31",
+  "duration": 890
+}

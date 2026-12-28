@@ -1,0 +1,11 @@
+{
+  "name": "Responsive masthead",
+  "source": "Whitney Museum of American Art",
+  "url": "https://whitney.org/",
+  "section": "Homepage · shrinking wordmark, pinned menu and section links",
+  "observed": "2026-12-28",
+  "interaction": "Scroll the cover until the strokes meet, scroll back to expose the contents, or select a story from the drop-down index. A tap opens the mobile accordion.",
+  "adaptation": "A light-blue architecture journal has a centered italic title between two symmetrical lines. The shortening header preserves the collapse and compact navigation in the museum reference. The shuffle action moves between articles within the page.",
+  "kind": "navigation",
+  "references": []
+}

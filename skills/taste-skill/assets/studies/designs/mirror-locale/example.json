@@ -1,0 +1,18 @@
+{
+  "image": "media/transit/dunes.webp",
+  "paper": "#f2e7d6",
+  "ink": "#fffae9",
+  "duration": 820,
+  "left": {
+    "language": "en",
+    "name": "English",
+    "heading": "Namib",
+    "text": "When a cloud crosses the dunes, the red sand turns a deep shade of plum."
+  },
+  "right": {
+    "language": "ar",
+    "name": "العربية",
+    "heading": "ناميب",
+    "text": "حين تعبر سحابة فوق الكثبان، تتحوّل الرمال الحمراء إلى لون أرجوانيّ داكن."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Caption in figures",
+  "source": "Chris Williams Art Gallery",
+  "url": "https://www.chriswilliamsart.com/work/wolfstein/approaching-weather/",
+  "section": "Scramble text reveal below the artwork",
+  "observed": "2026-12-28",
+  "interaction": "Raise an artwork to reveal a row of changing digits that resolve into its title from left to right.",
+  "adaptation": "A public-domain Hokusai woodblock from The Met replaces the gallery painting, with indigo lettering, warm paper and a slower numerical reveal.",
+  "kind": "type",
+  "references": [],
+  "credit": "https://www.awwwards.com/inspiration/scramble-text-reveal-chris-williams-art-gallery",
+  "additionalSources": [
+    "https://www.metmuseum.org/art/collection/search/39800"
+  ]
+}

@@ -1,0 +1,51 @@
+.product-spine { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.product-spine * { box-sizing:border-box }
+.product-spine button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.product-spine button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.product-spine [hidden] { display:none !important }
+
+.product-spine .viewport { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none }
+.product-spine .viewport::-webkit-scrollbar { display:none }
+.product-spine .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.product-spine .pages { position:relative }
+.product-spine .pin { position:sticky; top:0; height:100cqh; width:100%; pointer-events:none; z-index:2; margin-bottom:-100cqh; display:grid; place-items:center }
+.product-spine .print { display:block; height:90cqh; width:auto; max-width:32cqw; object-fit:contain; filter:drop-shadow(3px 6px 8px #2c302444) }
+.product-spine .opening, .product-spine .page { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; border-bottom:1px solid var(--rule) }
+.product-spine .opening::after, .product-spine .page::after { content:""; position:absolute; left:33.333%; top:0; bottom:0; width:33.333%; border-inline:1px solid var(--rule); background:var(--ground) }
+.product-spine .opening { min-height:67cqh }
+.product-spine h2, .product-spine h3, .product-spine p, .product-spine dl, .product-spine dd { margin:0 }
+.product-spine h2 { font:400 clamp(29px,min(5.1cqw,10cqh),97px)/.95 "Instrument Serif",Georgia,serif; padding:6cqh 3cqw; letter-spacing:-.03em; text-wrap:balance }
+.product-spine .opening p { grid-column:3; align-self:end; padding:4cqh 2.8cqw; font-size:clamp(15px,1.9cqw,36px); max-width:23ch; line-height:1.15; white-space:pre-line }
+.product-spine .banner { background:var(--band); color:var(--bandInk); display:flex; align-items:center; justify-content:space-between; padding:1cqh 2cqw; font:italic 500 14cqw/1 "Newsreader",Georgia,serif; letter-spacing:-.075em; white-space:nowrap; min-height:24cqh }
+.product-spine .banner span { min-width:27cqw; text-align:center }
+.product-spine .banner.end { min-height:52cqh }
+.product-spine .page { min-height:100cqh }
+.product-spine .copy { padding:7cqh 2.6cqw; display:flex; flex-direction:column; gap:4cqh }
+.product-spine .page.left .copy { grid-column:3; grid-row:1 }
+.product-spine .crop { grid-area:1/3; overflow:hidden; position:relative; min-height:100% }
+.product-spine .left .crop { grid-column:1 }
+.product-spine .detail { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.product-spine h3 { font:400 clamp(27px,min(4.05cqw,8cqh),80px)/1 "Instrument Serif",Georgia,serif; text-wrap:balance }
+.product-spine .copy p { font-size:clamp(15px,1.7cqw,30px); line-height:1.24; max-width:26ch }
+.product-spine dl { margin-top:auto; font-size:clamp(12px,1.14cqw,20px) }
+.product-spine dl div { display:flex; gap:10px; justify-content:space-between; padding:1.5cqh 0; border-top:1px solid var(--rule) }
+.product-spine dd { text-align:right }
+@container (aspect-ratio < 4/5) {
+  .product-spine .opening { min-height:48cqh }
+  .product-spine .opening::after, .product-spine .page::after { left:0; width:46cqw; border-left:0 }
+  .product-spine .pin { justify-items:start; padding-left:3cqw }
+  .product-spine .print { max-width:40cqw; height:auto; max-height:84cqh }
+  .product-spine .opening, .product-spine .page { grid-template-columns:46cqw 1fr; min-height:0 }
+  .product-spine h2 { font-size:9.2cqw; padding:6cqh 4cqw 3cqh; grid-column:2; overflow-wrap:anywhere }
+  .product-spine .opening p { grid-column:2; padding:4cqh 4cqw; font-size:4.5cqw }
+  .product-spine .banner { flex-direction:column; align-items:flex-start; padding-left:50cqw; min-height:0; padding-block:4cqh; font-size:16cqw }
+  .product-spine .banner span { text-align:left }
+  .product-spine .page .copy, .product-spine .page.left .copy { grid-column:2; grid-row:1; padding:4cqh 4cqw; gap:2.4cqh }
+  .product-spine .page .crop, .product-spine .page.left .crop { grid-column:2; grid-row:2; height:38cqh }
+  .product-spine .copy p { font-size:clamp(14px,4cqw,22px) }
+  .product-spine h3 { font-size:7.6cqw }
+  .product-spine dl div { display:grid; gap:4px }
+  .product-spine dd { text-align:left }
+  .product-spine .banner.end { min-height:30cqh }
+}
+@media (prefers-reduced-motion:reduce) { .product-spine *, .product-spine *::before, .product-spine *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

@@ -1,0 +1,90 @@
+{
+  "heading": "A seat by the window",
+  "items": [
+    {
+      "name": "Side chair",
+      "image": "media/equipment/desk.webp",
+      "alt": "A wooden chair pulled up to a round table beneath a window",
+      "focus": 35,
+      "notes": [
+        {
+          "label": "Finish",
+          "value": "Wood"
+        },
+        {
+          "label": "Pair with",
+          "value": "Round table"
+        },
+        {
+          "label": "Setting",
+          "value": "Writing"
+        }
+      ]
+    },
+    {
+      "name": "Low lounge",
+      "image": "media/form/seat.webp",
+      "alt": "A black slatted lounge chair in front of open shelving",
+      "focus": 50,
+      "notes": [
+        {
+          "label": "Finish",
+          "value": "Black leather"
+        },
+        {
+          "label": "Pair with",
+          "value": "Reading lamp"
+        },
+        {
+          "label": "Setting",
+          "value": "Reading"
+        }
+      ]
+    },
+    {
+      "name": "Window pair",
+      "image": "media/valley/window.webp",
+      "alt": "A pair of yellow chairs against the light of a tall window",
+      "focus": 9,
+      "notes": [
+        {
+          "label": "Finish",
+          "value": "Ochre cloth"
+        },
+        {
+          "label": "Pair with",
+          "value": "Round table"
+        },
+        {
+          "label": "Setting",
+          "value": "Conversation"
+        }
+      ]
+    },
+    {
+      "name": "Shell chair",
+      "image": "media/retail/living.webp",
+      "alt": "A white chair draped with soft fabric beside a window",
+      "focus": 51,
+      "notes": [
+        {
+          "label": "Finish",
+          "value": "Soft white"
+        },
+        {
+          "label": "Pair with",
+          "value": "Potted palms"
+        },
+        {
+          "label": "Setting",
+          "value": "A quiet pause"
+        }
+      ]
+    }
+  ],
+  "initial": 1,
+  "paper": "#f3ede0",
+  "ink": "#213b36",
+  "accent": "#e6c27d",
+  "duration": 580
+}

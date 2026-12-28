@@ -1,0 +1,31 @@
+{
+  "label": "From paper to wall",
+  "distance": 3.35,
+  "ink": "#182c40",
+  "paper": "#f4cc64",
+  "backdrop": "media/studio/atelier.webp",
+  "previous": "Previous scene",
+  "next": "Next scene",
+  "entries": [
+    {
+      "title": "Paper",
+      "caption": "The first choice is the weight of the sheet and the colour of the paper.",
+      "image": "media/equipment/paper.webp"
+    },
+    {
+      "title": "First marks",
+      "caption": "A few strokes at the desk are enough to set the edges of the composition.",
+      "image": "media/studio/desk.webp"
+    },
+    {
+      "title": "The proof",
+      "caption": "A page feels different at arm’s length. Look for the places where the eye stops.",
+      "image": "media/studio/proof.webp"
+    },
+    {
+      "title": "The wall",
+      "caption": "The scale of a letter becomes clear when someone stands beside it.",
+      "image": "media/studio/sign.webp"
+    }
+  ]
+}

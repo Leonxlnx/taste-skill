@@ -1,0 +1,202 @@
+.drawer-shelf {
+  --ground: #0f2640;
+  --ink: #d9fadf;
+  --accent: #a2fbcb;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.drawer-shelf, .drawer-shelf * { box-sizing: border-box }
+.drawer-shelf button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.drawer-shelf button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.drawer-shelf img { display: block; user-select: none; -webkit-user-drag: none }
+.drawer-shelf .reader, .drawer-shelf .drawer {
+  position:absolute;
+  inset:0;
+  background:var(--ground);
+}
+.drawer-shelf .reader {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7cqw;
+}
+.drawer-shelf .art { width:43%; height:90%; object-fit:contain; object-position:right }
+.drawer-shelf .story { width:36% }
+.drawer-shelf .heading, .drawer-shelf .bar, .drawer-shelf .ordinal {
+  text-transform:uppercase;
+  font-size:clamp(10px,1.05cqw,20px);
+  font-weight:550;
+  letter-spacing:.025em;
+}
+.drawer-shelf .story h2 {
+  font:450 min(7cqw,13cqh)/.92 "Newsreader",Georgia,serif;
+  letter-spacing:-.055em;
+  margin:.52em 0 .25em;
+}
+.drawer-shelf .byline { font:italic 400 2.1cqw/1.1 "Newsreader",Georgia,serif; color:var(--accent) }
+.drawer-shelf .story p { width:83%; font-size:clamp(14px,1.45cqw,28px); line-height:1.28 }
+.drawer-shelf .toggle, .drawer-shelf .dismiss {
+  position:absolute;
+  right:4cqw;
+  top:4cqh;
+  display:grid;
+  place-items:center;
+  width:clamp(42px,4cqw,72px);
+  aspect-ratio:1;
+  border-radius:50%;
+  font-size:22px;
+}
+.drawer-shelf .dismiss { border:1px solid; font:300 clamp(30px,2.4cqw,50px)/1 Arial,sans-serif }
+.drawer-shelf .toggle:hover, .drawer-shelf .dismiss:hover { color:var(--ground); background:var(--ink) }
+.drawer-shelf .drawer {
+  transform:translateX(100%);
+  transition:transform var(--time) cubic-bezier(.76,0,.2,1);
+}
+.drawer-shelf.open .drawer { transform:none }
+.drawer-shelf .bar {
+  position:absolute;
+  inset:4.7cqh 15cqw auto 5.55cqw;
+  display:flex;
+  align-items:baseline;
+  gap:6cqw;
+}
+.drawer-shelf .bar > :first-child { color:var(--accent) }
+.drawer-shelf .track {
+  position:absolute;
+  inset:14.5cqh 0 11cqh;
+  display:flex;
+  align-items:stretch;
+  padding-inline:5.55cqw;
+  overflow:auto hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  user-select:none;
+  touch-action:pan-y;
+}
+.drawer-shelf .card {
+  position:relative;
+  text-align:left;
+  min-width:28.5cqw;
+  height:100%;
+  border-left:1px solid color-mix(in srgb,var(--ink) 44%,transparent);
+  padding:0 .72cqw;
+  overflow:hidden;
+  transition:transform calc(var(--time)*1.15) cubic-bezier(.22,.7,.2,1);
+  transform:translateX(11cqw);
+  touch-action:pan-y;
+}
+.drawer-shelf.open .card { transform:none }
+.drawer-shelf .cover {
+  position:absolute;
+  inset:0 .72cqw 29%;
+  overflow:hidden;
+  transition:bottom calc(var(--time)*.7) cubic-bezier(.23,.82,.22,1);
+}
+.drawer-shelf .cover img { width:100%; height:100%; object-fit:cover; object-position:50% 40% }
+.drawer-shelf .copy {
+  position:absolute;
+  inset:74% .72cqw auto;
+  transition:top calc(var(--time)*.7) cubic-bezier(.23,.82,.22,1);
+}
+.drawer-shelf .line { display:flex; justify-content:space-between; align-items:baseline; gap:.3em }
+.drawer-shelf .name { font:510 min(2.15cqw,3.8cqh)/1.07 "Newsreader",Georgia,serif; letter-spacing:-.04em }
+.drawer-shelf .place { font:italic min(1.48cqw,2.7cqh)/1 "Newsreader",Georgia,serif; color:var(--accent) }
+.drawer-shelf .note, .drawer-shelf .action {
+  display:block;
+  font-size:min(1.08cqw,2.1cqh);
+  line-height:1.3;
+  width:92%;
+  opacity:0;
+  transition:opacity .2s;
+}
+.drawer-shelf .note { margin:2.1cqh 0 }
+.drawer-shelf .action { text-decoration:underline; text-underline-offset:.2em }
+.drawer-shelf .ordinal { position:absolute; inset:auto .72cqw 0; font-variant-numeric:tabular-nums }
+.drawer-shelf:not(.dragging) .card:is(:focus-visible,:hover) .cover { bottom:54% }
+.drawer-shelf:not(.dragging) .card:is(:focus-visible,:hover) .copy { top:49% }
+.drawer-shelf:not(.dragging) .card:is(:focus-visible,:hover) :is(.note,.action) { opacity:1; transition-delay:.1s }
+.drawer-shelf .cursor {
+  display:none;
+  position:absolute;
+  inset:49% auto auto 89%;
+  transform:translate(-50%,-50%);
+  width:clamp(74px,8cqw,140px);
+  aspect-ratio:1;
+  color:var(--ground);
+  background:var(--accent);
+  text-transform:uppercase;
+  font-size:clamp(11px,1.07cqw,20px);
+  font-weight:600;
+  border-radius:50%;
+  pointer-events:none;
+  place-items:center;
+  transition:scale .18s;
+}
+.drawer-shelf.dragging .cursor { scale:.75 }
+@media (hover:hover) and (pointer:fine) {
+  .drawer-shelf .track, .drawer-shelf .card { cursor:none }
+  .drawer-shelf .track:hover + .cursor { display:grid }
+  .drawer-shelf .card .copy { cursor:pointer }
+  .drawer-shelf .track:has(.copy:hover) + .cursor { display:none }
+}
+@container (aspect-ratio < 11/10) {
+  .drawer-shelf .reader { flex-direction:column; gap:4cqh }
+  .drawer-shelf .art { width:75%; height:53%; object-position:center }
+  .drawer-shelf .story { width:78% }
+  .drawer-shelf .story h2 { font-size:9.5cqw }
+  .drawer-shelf .byline { font-size:5.3cqw }
+  .drawer-shelf .story p { width:100%; font-size:min(4cqw,2.4cqh) }
+  .drawer-shelf .bar { flex-direction:column; gap:.5em; font-size:clamp(11px,3cqw,16px) }
+  .drawer-shelf .track {
+    inset-block:15cqh 0;
+    flex-direction:column;
+    overflow:hidden auto;
+    cursor:auto;
+  }
+  .drawer-shelf .track:hover + .cursor { display:none }
+  .drawer-shelf .card {
+    display:flex;
+    flex-direction:column;
+    gap:2.4cqh;
+    flex:none;
+    width:100%;
+    height:auto;
+    padding:3cqh 0 4cqh;
+    border-left:0;
+    border-top:1px solid;
+    cursor:pointer;
+  }
+  .drawer-shelf .cover { position:static; height:min(52cqh,112cqw); width:100% }
+  .drawer-shelf .copy { position:static; width:100% }
+  .drawer-shelf .name { font-size:min(5.9cqw,4cqh) }
+  .drawer-shelf .place { font-size:min(4.3cqw,3cqh) }
+  .drawer-shelf .note, .drawer-shelf .action { font-size:clamp(12px,min(3.75cqw,2.3cqh),21px); opacity:1 }
+  .drawer-shelf .ordinal { inset:.65cqh 0 auto auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer-shelf *, .drawer-shelf *::before, .drawer-shelf *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

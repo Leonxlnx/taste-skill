@@ -1,0 +1,81 @@
+.dune-atlas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.dune-atlas::-webkit-scrollbar { display: none; }
+.dune-atlas .da-track { position: relative; }
+.dune-atlas .da-view {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  container-type: size;
+}
+.dune-atlas .da-land { display: block; width: 100%; height: 100%; }
+.dune-atlas .da-heading {
+  position: absolute;
+  margin: 0;
+  bottom: 4.2%;
+  left: 2.3%;
+  width: 20%;
+  font: 400 min(4.35cqw, 8.5cqh) / 1.02 'Anton', Impact, sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  z-index: 1;
+}
+.dune-atlas .da-enter,
+.dune-atlas .da-point {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: var(--da-line);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.dune-atlas .da-enter {
+  top: 50%;
+  z-index: 2;
+  max-width: 62%;
+  font: 400 min(3.75cqw, 7cqh) / 1.03 'Anton', Impact, sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 2px 13px rgba(27,18,8,.6);
+  overflow-wrap: anywhere;
+}
+.dune-atlas .da-point { width: 42px; height: 42px; }
+.dune-atlas .da-point::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: 36%;
+  height: 36%;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid var(--da-line);
+  background: var(--da-ink);
+}
+.dune-atlas .da-point[aria-current="step"]::before,
+.dune-atlas .da-point:hover::before {
+  width: 67%;
+  height: 67%;
+  box-shadow: inset 0 0 0 4px var(--da-ink);
+  background: var(--da-line);
+}
+.dune-atlas .da-point:focus-visible,
+.dune-atlas .da-enter:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.dune-atlas:focus-visible { outline: 2px solid var(--da-ink); outline-offset: -4px; }
+@container (max-aspect-ratio: 1/1) {
+  .dune-atlas .da-heading { bottom: 6%; left: 6%; width: 78%; font-size: 9.5cqw; }
+  .dune-atlas .da-enter { font-size: 8.2cqw; }
+}

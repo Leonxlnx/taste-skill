@@ -1,0 +1,28 @@
+.tilted-ink {
+  position: relative; container-type: size; width: 100%; height: 100%; overflow: hidden;
+  color: var(--ti-ink); background: var(--ti-paper);
+}
+.tilted-ink .ti-stage {
+  display: grid; place-items: center; width: 100%; height: 100%; padding: 0;
+  border: 0; background: none; color: inherit; cursor: crosshair;
+  touch-action: none; perspective: max(75cqw, 110cqh);
+}
+.tilted-ink .ti-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.tilted-ink .ti-plane { position: relative; width: min(37cqw, 49cqh); aspect-ratio: .69; }
+.tilted-ink .ti-frame, .tilted-ink .ti-photo {
+  display: block; position: absolute; inset: 0; height: 100%; width: 100%; overflow: hidden;
+}
+.tilted-ink .ti-photo { object-fit: cover; }
+.tilted-ink .ti-frame { border-radius: 2%; color: var(--ti-reverse); }
+.tilted-ink .ti-lines {
+  position: absolute; z-index: 0; display: block; left: 50%; top: 50%; width: max-content;
+  transform: translate(-50%, -50%); pointer-events: none; user-select: none;
+  font: italic 740 min(20.8cqw, 26cqh)/.8 Fraunces, Georgia, serif; text-align: center;
+  font-variation-settings: 'SOFT' 12, 'opsz' 120; letter-spacing: -.049em;
+}
+.tilted-ink .ti-line { display: block; padding-right: .07em; }
+.tilted-ink .ti-line:nth-child(odd) { font-size: .73em; }
+@container (max-aspect-ratio: 1/1) {
+  .tilted-ink .ti-plane { width: min(55cqw, 46cqh); }
+  .tilted-ink .ti-lines { font-size: min(27cqw, 20cqh); }
+}

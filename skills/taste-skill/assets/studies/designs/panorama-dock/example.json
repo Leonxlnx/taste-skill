@@ -1,0 +1,54 @@
+{
+  "title": "High country",
+  "subtitle": "A walk in photographs",
+  "menu": "Route",
+  "close": "Close",
+  "open": true,
+  "ground": "#5d2031",
+  "ink": "#ffeed4",
+  "duration": 820,
+  "stops": [
+    {
+      "label": "Snow line",
+      "title": "The line of snow",
+      "description": "A white edge runs across the tops of the trees. The slope below is still blue with shade.",
+      "src": "media/valley/frost.webp"
+    },
+    {
+      "label": "Cabin",
+      "title": "At the cabin",
+      "description": "Snow gathers on the low roof. There is a thin strip of red where the eaves meet the door.",
+      "src": "media/valley/hut.webp"
+    },
+    {
+      "label": "Boardwalk",
+      "title": "Over the marsh",
+      "description": "One strip of timber points through the reeds. Beyond it the hills have lost their color.",
+      "src": "media/valley/boardwalk.webp"
+    },
+    {
+      "label": "Village",
+      "title": "Above the village",
+      "description": "The last roofs catch the light before the valley turns steep.",
+      "src": "media/valley/village.webp"
+    },
+    {
+      "label": "Pasture",
+      "title": "Open pasture",
+      "description": "On the valley floor the grass grows right up to the rocks.",
+      "src": "media/valley/field.webp"
+    },
+    {
+      "label": "Larches",
+      "title": "Among the larches",
+      "description": "The light reaches into the stand of trees and turns the needles a deep yellow.",
+      "src": "media/valley/larches.webp"
+    },
+    {
+      "label": "Ridgeline",
+      "title": "Into cloud",
+      "description": "A strip of cloud crosses the ridge and erases the view on the other side.",
+      "src": "media/valley/hills.webp"
+    }
+  ]
+}

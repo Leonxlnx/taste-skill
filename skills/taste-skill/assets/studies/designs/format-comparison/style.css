@@ -1,0 +1,52 @@
+.format-comparison { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.format-comparison * { box-sizing:border-box }
+.format-comparison button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.format-comparison button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.format-comparison [hidden] { display:none !important }
+
+.format-comparison .viewport { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:0 3cqw 6cqh; --gutter:14cqw; --gap:1.75cqw }
+.format-comparison .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.format-comparison h2 { font:400 clamp(35px,min(5cqw,10cqh),96px)/1 "Instrument Serif",Georgia,serif; text-align:center; margin:4.5cqh 0 3cqh; letter-spacing:-.03em }
+.format-comparison .columns { display:grid; grid-template-columns:repeat(var(--count,4),minmax(0,1fr)); gap:var(--gap); padding-left:var(--gutter) }
+.format-comparison .selectors { position:sticky; top:0; z-index:5; background:var(--paper); padding-block:12px }
+.format-comparison .holder { position:relative }
+.format-comparison .select, .format-comparison .choice { width:100%; min-height:44px; padding:0 1.1cqw; display:flex; align-items:center; gap:8px; justify-content:space-between; text-align:left; font-size:clamp(14px,1.22cqw,23px); line-height:1.1 }
+.format-comparison .select { border:1px solid var(--rule) }
+.format-comparison .select::after { content:""; display:block; flex:none; width:8px; height:8px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-2px) rotate(45deg) }
+.format-comparison .select[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+.format-comparison .options { position:absolute; width:100%; top:100%; background:var(--paper); box-shadow:0 7px 19px #25171422; border:1px solid var(--rule); border-top:none; max-height:56cqh; overflow:auto }
+.format-comparison .choice[aria-pressed=true]::after { content:"✓" }
+.format-comparison .choice:hover, .format-comparison .choice:focus-visible { background:var(--ink); color:var(--paper); outline-offset:-2px }
+.format-comparison .choice:disabled { display:flex; opacity:.38; cursor:default; color:inherit; background:none }
+.format-comparison .photograph { aspect-ratio:.77; overflow:hidden; background:var(--rule) }
+.format-comparison .photograph img { display:block; width:100%; height:100%; object-fit:cover; transition:transform var(--duration) cubic-bezier(.15,.83,.3,1),transform-origin var(--duration) }
+.format-comparison .date { font-size:clamp(14px,1.32cqw,26px); text-align:center; margin-top:1.4cqh }
+.format-comparison .views, .format-comparison .switch { display:flex; justify-content:center; gap:.3cqw }
+.format-comparison .views { margin-top:1.25cqh }
+.format-comparison .views button, .format-comparison .switch button { padding:0 .9cqw; min-height:37px; font-size:clamp(13px,1.1cqw,21px); color:var(--ink) }
+.format-comparison .views button[aria-pressed=true], .format-comparison .switch button[aria-pressed=true] { color:var(--paper); background:var(--accent) }
+.format-comparison .views button:focus-visible, .format-comparison .switch button:focus-visible { outline-color:var(--ink) }
+.format-comparison .rows { margin-top:5cqh }
+.format-comparison .section { position:relative; border-top:1px solid var(--rule); min-height:56px }
+.format-comparison .toggle { position:absolute; left:0; display:flex; align-items:center; gap:.8cqw; height:47px; font-size:clamp(15px,1.35cqw,26px); font-weight:550 }
+.format-comparison .toggle::after { content:"+"; display:block; font-size:1.25em; font-weight:350 }
+.format-comparison .toggle[aria-expanded=true]::after { content:"−" }
+.format-comparison .switch { position:absolute; left:0; top:45px }
+.format-comparison .switch button { border:1px solid var(--rule); min-width:37px }
+.format-comparison .line { min-height:max(103px,12cqh); align-items:center; text-align:center; font-size:clamp(15px,1.4cqw,27px); line-height:1.18; padding-block:2.6cqh }
+@container (width < 730px) {
+  .format-comparison .viewport { padding-inline:4cqw; --gutter:0px; --gap:3.4cqw }
+  .format-comparison h2 { font-size:10cqw; margin-bottom:2cqh }
+  .format-comparison .select, .format-comparison .choice { padding-inline:2cqw; font-size:clamp(13px,3.55cqw,18px) }
+  .format-comparison .views button { flex:1 }
+  .format-comparison .rows { margin-top:3cqh }
+  .format-comparison .line { min-height:130px; align-items:end; padding:62px 0 22px; font-size:clamp(15px,4cqw,22px) }
+  .format-comparison .toggle { gap:3cqw }
+  .format-comparison .switch { left:auto; right:0; top:8px }
+}
+@container (height < 490px) {
+  .format-comparison h2 { margin:4cqh 0 1cqh; font-size:8.5cqh }
+  .format-comparison .selectors { padding-block:6px }
+  .format-comparison .photograph { aspect-ratio:1.2 }
+}
+@media (prefers-reduced-motion:reduce) { .format-comparison *, .format-comparison *::before, .format-comparison *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

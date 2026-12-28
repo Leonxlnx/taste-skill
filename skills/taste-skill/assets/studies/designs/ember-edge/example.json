@@ -1,0 +1,12 @@
+{
+  "before": "media/form/ray.webp",
+  "after": "media/form/diagonal.webp",
+  "frontTitle": "Afterimage",
+  "frontLine": "Light held in motion",
+  "reverseTitle": "Daybreak",
+  "reverseLine": "Light held in place",
+  "ink": "#f6ebe1",
+  "paper": "#10060a",
+  "ember": "#fd591b",
+  "duration": 1810
+}

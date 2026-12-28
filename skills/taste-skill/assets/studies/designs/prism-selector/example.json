@@ -1,0 +1,63 @@
+{
+  "title": "Field studies",
+  "question": "Browse by subject",
+  "all": "All studies",
+  "close": "Return to studies",
+  "previous": "Previous study",
+  "next": "Next study",
+  "ground": "#f6ddc9",
+  "ink": "#321c24",
+  "duration": 820,
+  "studies": [
+    {
+      "title": "Single tree",
+      "series": "Land",
+      "src": "media/transit/dune.webp"
+    },
+    {
+      "title": "Shifting hills",
+      "series": "Land",
+      "src": "media/transit/dunes.webp"
+    },
+    {
+      "title": "Stone coast",
+      "series": "Land",
+      "src": "media/transit/cliff.webp"
+    },
+    {
+      "title": "White line",
+      "series": "Water",
+      "src": "media/transit/ocean.webp"
+    },
+    {
+      "title": "Undertow",
+      "series": "Water",
+      "src": "media/transit/surf.webp"
+    },
+    {
+      "title": "First frost",
+      "series": "Water",
+      "src": "media/transit/freeze.webp"
+    },
+    {
+      "title": "One poppy",
+      "series": "Bloom",
+      "src": "media/transit/poppy.webp"
+    },
+    {
+      "title": "Roadside",
+      "series": "Bloom",
+      "src": "media/transit/field.webp"
+    },
+    {
+      "title": "Spiral",
+      "series": "Bloom",
+      "src": "media/transit/white.webp"
+    },
+    {
+      "title": "Petal layers",
+      "series": "Bloom",
+      "src": "media/transit/pink.webp"
+    }
+  ]
+}

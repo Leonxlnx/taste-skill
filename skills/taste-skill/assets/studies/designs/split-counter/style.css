@@ -1,0 +1,44 @@
+.split-counter { width: 100%; height: 100%; container-type: size; overflow: hidden; }
+.split-counter .sc-port { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.split-counter .sc-stage {
+  position: sticky; top: 0; display: block; width: 100%; height: 100%; overflow: hidden;
+  border: none; background: none; margin: 0; padding: 0; color: inherit; text-align: inherit; cursor: pointer;
+}
+.split-counter :is(.sc-port, .sc-stage):focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.split-counter { color: var(--sc-ink); background: var(--sc-paper); }
+.split-counter .sc-title {
+  display: grid; width: 100%; height: 57%; position: absolute; top: 0; left: 0;
+  grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1em);
+  align-content: center; gap: 0 3cqw;
+  font: 520 min(11.6cqw, 16cqh)/1 'Newsreader', Georgia, serif; letter-spacing: -.075em;
+}
+.split-counter .sc-piece:nth-child(odd) { text-align: right; }
+.split-counter .sc-piece:nth-child(even) { text-align: left; }
+.split-counter .sc-piece:nth-child(2) { font-style: italic; }
+.split-counter .sc-piece:nth-child(5) { grid-column: 2; text-align: left; font-style: italic; }
+.split-counter .sc-lower {
+  position: absolute; top: 57%; left: 0; display: grid; width: 100%; height: 57%;
+  grid-template-columns: 1fr 1fr;
+}
+.split-counter .sc-photo { position: relative; display: block; grid-row: 1; grid-column: 1; height: 100cqh; overflow: hidden; }
+.split-counter .sc-view { display: block; width: 100%; height: 100%; object-fit: cover; }
+.split-counter .sc-clock { display: flex; padding: 1.8cqh 4cqw 0; flex-direction: column; }
+.split-counter .sc-row {
+  display: grid; grid-template-columns: auto 1fr; gap: 2cqw; align-items: start;
+  border-bottom: 1px solid currentColor; padding-block: 1.2cqh 2.8cqh;
+}
+.split-counter .sc-digits {
+  display: flex; height: 1em; overflow: hidden; font: 260 min(15.3cqw, 26cqh)/1 'Inter Tight', sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: -.085em;
+}
+.split-counter .sc-strip, .split-counter .sc-digit { display: block; height: 1em; text-align: center; }
+.split-counter .sc-label { padding-top: 2.7cqh; text-transform: uppercase; font: 480 min(1.4cqw, 2.4cqh)/1.1 'IBM Plex Mono', monospace; }
+@container (max-aspect-ratio: 1/1) {
+  .split-counter .sc-title { font-size: min(15cqw, 14cqh); }
+  .split-counter .sc-lower { grid-template-columns: 1fr; grid-template-rows: 53cqh 47cqh; }
+  .split-counter .sc-photo { height: 53cqh; }
+  .split-counter .sc-clock { flex-direction: row; justify-content: space-around; padding: 5cqh 0; }
+  .split-counter .sc-digits { font-size: 30cqw; }
+  .split-counter .sc-row { display: flex; flex-direction: column; }
+  .split-counter .sc-label { font-size: 3.5cqw; padding-top: 0; }
+}

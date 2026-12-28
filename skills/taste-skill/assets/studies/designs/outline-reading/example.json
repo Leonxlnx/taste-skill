@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "Listen for",
+    "the wings",
+    "between",
+    "the reeds."
+  ],
+  "plates": [
+    "media/retail/kingfisher.webp",
+    "media/retail/swallows.webp"
+  ],
+  "paper": "#fff4db",
+  "ink": "#a53222",
+  "duration": 3900,
+  "distance": 126
+}

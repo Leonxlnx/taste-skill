@@ -1,0 +1,91 @@
+{
+  "name": "In Form",
+  "subtitle": "Journal of Architecture",
+  "issue": "Issue 6 · Light",
+  "menu": "Index",
+  "close": "Close",
+  "shuffle": "Shuffle",
+  "note": "How daylight finds its way inside. Eight studies of light, shadow and the spaces between.",
+  "font": "\"Inter Tight\",sans-serif",
+  "headingFont": "\"Bodoni Moda\",serif",
+  "ink": "#152b66",
+  "paper": "#e9ecf4",
+  "sections": [
+    {
+      "title": "Structures",
+      "articles": [
+        {
+          "src": "media/form/flight-two.webp",
+          "alt": "Two concrete volumes beneath a pale blue sky",
+          "title": "A wall for the afternoon",
+          "subject": "Cast concrete",
+          "text": "Low sunlight catches the joints in the concrete. Even from across the courtyard, you can count the boards that formed the wall."
+        },
+        {
+          "src": "media/form/diagonal.webp",
+          "alt": "A diagonal cut of light against a dark interior wall",
+          "title": "The shadow on the stair",
+          "subject": "Thresholds",
+          "text": "A narrow opening sends a triangle of light across the landing. The edge slips past the stair as the sun moves west."
+        }
+      ]
+    },
+    {
+      "title": "Interiors",
+      "articles": [
+        {
+          "src": "media/form/seat.webp",
+          "alt": "A chair in a room marked with bands of shadow",
+          "title": "The empty chair",
+          "subject": "Furniture",
+          "text": "The chair gives the photograph a scale. Cover it with your hand and the room seems to double in size."
+        },
+        {
+          "src": "media/form/passage.webp",
+          "alt": "Red walls around a passage with a bright light at its far end",
+          "title": "The long way in",
+          "subject": "Circulation",
+          "text": "The far end of this corridor is easy to see. Along the way, a sequence of recessed doors keeps drawing the eye sideways."
+        }
+      ]
+    },
+    {
+      "title": "Openings",
+      "articles": [
+        {
+          "src": "media/form/sky.webp",
+          "alt": "A roof and concrete volumes in bright daylight",
+          "title": "Framing the sky",
+          "subject": "Windows",
+          "text": "From the street the facade looks almost closed. Around the corner a high cut in the wall brings the sky down to eye level."
+        },
+        {
+          "src": "media/form/facade.webp",
+          "alt": "Light and dark pieces of an urban facade",
+          "title": "Between buildings",
+          "subject": "Reflections",
+          "text": "Each window holds a different sliver of the next building. Looking up turns the street into a collection of narrow courtyards."
+        }
+      ]
+    },
+    {
+      "title": "Materials",
+      "articles": [
+        {
+          "src": "media/form/shadow.webp",
+          "alt": "Daylight across a reddish interior with a high ceiling",
+          "title": "A change in surface",
+          "subject": "Brickwork",
+          "text": "At noon a rough surface and a smooth one can look the same. In the last hour of daylight every ridge casts a shadow."
+        },
+        {
+          "src": "media/form/structure.webp",
+          "alt": "Black and white open structure with beams and slabs",
+          "title": "An unfinished edge",
+          "subject": "Framework",
+          "text": "Before a building is enclosed, light passes across entire floors. Only the columns give a taste of the rooms to come."
+        }
+      ]
+    }
+  ]
+}

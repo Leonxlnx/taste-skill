@@ -1,0 +1,14 @@
+.bouncing-letters { height: 100%; width: 100%; background: var(--bl-paper); }
+.bouncing-letters .bl-stage {
+  display: block; position: relative; overflow: hidden; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; background: none; color: var(--bl-ink);
+  touch-action: none; user-select: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+.bouncing-letters .bl-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.bouncing-letters .bl-stage:active { cursor: grabbing; }
+.bouncing-letters .bl-piece {
+  display: grid; place-items: center; position: absolute; top: 0; left: 0; pointer-events: none;
+  width: var(--bl-size); height: var(--bl-size); text-align: center;
+  font: 875 calc(var(--bl-size) * 1.17)/1 'Fraunces', Georgia, serif;
+  font-variation-settings: 'SOFT' 18, 'opsz' 124;
+}

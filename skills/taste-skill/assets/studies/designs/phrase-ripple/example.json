@@ -1,0 +1,37 @@
+{
+  "title": "At the print table",
+  "open": true,
+  "menu": "Contents",
+  "close": "Close",
+  "action": "View print",
+  "ground": "#f6efdb",
+  "ink": "#502312",
+  "duration": 620,
+  "links": [
+    {
+      "label": "Paper",
+      "title": "Paper remembers the fold",
+      "src": "media/equipment/paper.webp"
+    },
+    {
+      "label": "Thread",
+      "title": "Thread makes a hinge",
+      "src": "media/equipment/tailor.webp"
+    },
+    {
+      "label": "Ink",
+      "title": "Ink runs to the edge",
+      "src": "media/studio/proof.webp"
+    },
+    {
+      "label": "Light",
+      "title": "Light reveals the grain",
+      "src": "media/equipment/desk.webp"
+    },
+    {
+      "label": "Binding",
+      "title": "Binding holds the pages",
+      "src": "media/equipment/book.webp"
+    }
+  ]
+}

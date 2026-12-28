@@ -1,0 +1,38 @@
+.split-horizon {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.split-horizon *, .split-horizon *::before, .split-horizon *::after { box-sizing:border-box }
+.split-horizon [hidden] { display:none !important }
+.split-horizon button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.split-horizon button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.split-horizon .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.split-horizon .fill { position:absolute; inset:0; width:100%; height:100% }
+.split-horizon .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.split-horizon .reader::-webkit-scrollbar { display:none }
+.split-horizon .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.split-horizon .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.split-horizon .scene { background:var(--paper) }
+.split-horizon .cover .photo, .split-horizon .arrival .photo { filter:grayscale(1) }
+.split-horizon .arrival { background:#17120e }
+.split-horizon .arrival .photo { opacity:.62 }
+.split-horizon .inset { position:absolute; left:50%; top:50%; width:23cqw; height:18cqh }
+.split-horizon .reel, .split-horizon .bar { pointer-events:none }
+.split-horizon .sliver { position:absolute; left:50%; top:50%; width:min(3cqw,5cqh); height:min(7cqw,10cqh); clip-path:polygon(50% 0,100% 45%,50% 100%,0 50%) }
+.split-horizon .bar { font-size:clamp(12px,1.1cqw,24px); font-weight:550; color:var(--paper) }
+.split-horizon .arm, .split-horizon .index { position:absolute; display:grid; place-items:center; background:var(--arm); height:max(3.9cqh,29px); text-align:center }
+.split-horizon .left { left:0; transform-origin:left center }
+.split-horizon .right { right:0; transform-origin:right center }
+.split-horizon .arm { box-shadow:inset 0 -.36cqh #17080035 }
+.split-horizon .index { top:50%; left:50%; width:19%; margin:0; font:inherit }
+.split-horizon .statement { position:absolute; inset:0; display:grid; place-items:center; margin:0 auto; max-width:76cqw; text-align:center; font:400 min(8.7cqw,15cqh)/.98 "Newsreader",Georgia,serif; letter-spacing:-.045em; text-wrap:balance }
+@container (max-aspect-ratio:4/5) {
+  .split-horizon .inset { width:42cqw; height:17cqh }
+  .split-horizon .statement { font-size:13cqw }
+  .split-horizon .index { width:29cqw }
+  .split-horizon .sliver { width:5cqw; height:10cqw }
+}

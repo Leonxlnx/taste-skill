@@ -30,11 +30,12 @@ const pictureFields=obj=>{
 function numeric(owner,key,initial){
   let low=-1e6,high=1e6,step='any'
   const isFrame=key==='start'&&(owner.labels||owner.wall||owner.scale&&owner.items&&owner.indent!=null)
-  if(/^(count|visible|rows|outer|panels|perTurn|total|length|stride)$/i.test(key)||key==='inner'&&initial>=1){
+  if(/^(count|rows|outer|panels|perTurn|total|length|stride)$/i.test(key)||key==='inner'&&initial>=1){
     low=1;high=Math.max(160,initial);step=1
   }else if(key==='inner'&&initial<1){low=0;high=.99}
+  else if(key==='visible'){low=1;high=50}
   else if(/^(mode|active|initial|initialFinish|initialTrim|italicLine)$/i.test(key)||isFrame){
-    const choices=owner.labels||owner.modes||owner.tabs||owner.lines||owner.plates||owner.items
+    const choices=owner.labels||owner.modes||owner.tabs||owner.lines||owner.plates||owner.chapters||owner.passages||owner.items
     low=0;step=1;high=isFrame&&owner.wall?1:Array.isArray(choices)?Math.max(choices.length-1,initial):99
   }else if(key==='start'&&owner.distance){low=0;high=1}
   else if(/^(ratio|zoom|interval|distance|seconds|columns|panelHeight|phonePanelHeight|maxZoom|step)$/i.test(key)&&initial>0){low=.01;high=Math.max(50,initial)}
@@ -96,7 +97,7 @@ export function makeEditor(target,notice){
       const holder=make(box,'label')
       holder.className='control'
       make(holder,'span',label)
-      if(/^(font|fontFamily|displayFont|serif|fontStack|titleFont|headingFont|bodyFont|subFont|typeface)$/i.test(key)&&typeof defaultValue==='string'&&families.length){
+      if(/^(font|fontFamily|displayFont|serif|captionFont|fontStack|titleFont|headingFont|bodyFont|subFont|typeface)$/i.test(key)&&typeof defaultValue==='string'&&families.length){
         const select=make(holder,'select')
         const face=defaultValue.split(',')[0].replace(/["']/g,'').trim()
         select.add(new Option(face,defaultValue))

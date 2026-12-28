@@ -1,0 +1,27 @@
+{
+  "heading": "Turn the light",
+  "description": "Turn each section to mix four portraits. Choose a photograph to align all three blocks.",
+  "photos": [
+    {
+      "name": "Front",
+      "image": "media/company/portrait-face.webp"
+    },
+    {
+      "name": "Profile",
+      "image": "media/company/portrait-profile.webp"
+    },
+    {
+      "name": "Rim light",
+      "image": "media/company/portrait-rim.webp"
+    },
+    {
+      "name": "Back",
+      "image": "media/company/portrait-back.webp"
+    }
+  ],
+  "paper": "#ece8df",
+  "ink": "#241933",
+  "backdrop": "#c0b9da",
+  "accent": "#f2bb51",
+  "duration": 480
+}

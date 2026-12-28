@@ -32,6 +32,14 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "file": "field.webp",
+    "title": "Green slopes and boulders below snow-streaked mountains",
+    "creator": "Cosmic Timetraveler",
+    "source": "https://commons.wikimedia.org/wiki/File:Grassy_snowy_mountains,_Geiranger_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
     "file": "hut.webp",
     "title": "Wooden hut and a fence below a dark fir forest in winter",
     "creator": "Paul Gilmore",
@@ -44,6 +52,30 @@
     "title": "Alpine meadow with fir trees and a long valley of blue ridges",
     "creator": "Roman Schurte",
     "source": "https://commons.wikimedia.org/wiki/File:Villages_in_the_mountain_valley_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "boardwalk.webp",
+    "title": "Wooden boardwalk across a dry plain toward snowy mountains",
+    "creator": "Kimson Doan",
+    "source": "https://commons.wikimedia.org/wiki/File:Rural_Mountain_Hiking_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "window.webp",
+    "title": "Two yellow armchairs and a round table before a tall window",
+    "creator": "Michael Browning",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_Browning_2017_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "frost.webp",
+    "title": "Frosted pine forest on rolling hills under a blue sky",
+    "creator": "Gérôme Bruneau",
+    "source": "https://commons.wikimedia.org/wiki/File:A_cabin_among_the_snowy_forest_(Unsplash).jpg",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }

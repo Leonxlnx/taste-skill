@@ -1,0 +1,11 @@
+{
+  "name": "Walkable exhibition",
+  "source": "Rijkscollection",
+  "url": "https://rijkscollection.net/",
+  "section": "The Gallery of Honour exhibition · room, camera focus and find action",
+  "observed": "2026-12-28",
+  "interaction": "Drag the room or turn with the arrows. Pick a work to approach it, use the arrows to view nearby pieces and Escape to return.",
+  "adaptation": "A four-wall study of color uses real public-domain works, painted display partitions and cool skylight instead of the original warm rooms. Search and keyboard navigation operate on this editable collection.",
+  "kind": "gallery",
+  "references": []
+}

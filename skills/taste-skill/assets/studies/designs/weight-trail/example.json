@@ -1,0 +1,10 @@
+{
+  "text": "A white rose gathers the light left in the garden. From a distance it looks like a single pale shape. Come closer and each folded petal casts a shadow on the one below.",
+  "image": "media/transit/white.webp",
+  "alt": "Close view of folded white rose petals",
+  "paper": "#113e43",
+  "ink": "#f6ead8",
+  "focus": "#fba893",
+  "radius": 113,
+  "duration": 2900
+}

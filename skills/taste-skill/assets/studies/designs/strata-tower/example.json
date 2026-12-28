@@ -1,0 +1,14 @@
+{
+  "image": "media/transit/dunes.webp",
+  "title": "Wind forms",
+  "prompt": "Scroll to settle",
+  "ink": "#fff9df",
+  "clay": "#d8844d",
+  "earth": "#603324",
+  "glint": "#ffe1a0",
+  "light": "#fff8d5",
+  "layers": 7,
+  "segments": 13,
+  "gap": 1,
+  "speed": 1
+}

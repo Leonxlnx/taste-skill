@@ -1,0 +1,63 @@
+{
+  "title": "Light studies",
+  "menu": "Contents",
+  "close": "Close",
+  "open": true,
+  "ground": "#d5deff",
+  "ink": "#152485",
+  "accent": "#fae885",
+  "duration": 430,
+  "subjects": [
+    {
+      "title": "Optics",
+      "src": "media/company/lens-cluster.webp",
+      "alt": "A group of lenses seen from above",
+      "parts": [
+        {
+          "title": "Front ring",
+          "src": "media/company/lens-inscription.webp",
+          "alt": "An engraved ring around a lens"
+        },
+        {
+          "title": "Barrels",
+          "src": "media/company/lens-barrels.webp",
+          "alt": "Light falling across two black barrels"
+        },
+        {
+          "title": "Glass",
+          "src": "media/company/lens-pair.webp",
+          "alt": "Two polished elements at an angle"
+        },
+        {
+          "title": "Arrangement",
+          "src": "media/company/lens-trio.webp",
+          "alt": "Three lenses arranged on a table"
+        }
+      ]
+    },
+    {
+      "title": "Rim light",
+      "src": "media/company/portrait-rim.webp",
+      "alt": "A narrow red edge of light behind a face",
+      "parts": []
+    },
+    {
+      "title": "Silhouette",
+      "src": "media/company/portrait-profile.webp",
+      "alt": "A side profile against red and blue light",
+      "parts": [
+        {
+          "title": "Back view",
+          "src": "media/company/portrait-back.webp",
+          "alt": "The back of a figure in shadow"
+        }
+      ]
+    },
+    {
+      "title": "Portrait",
+      "src": "media/company/portrait-face.webp",
+      "alt": "A face under blue and red light",
+      "parts": []
+    }
+  ]
+}

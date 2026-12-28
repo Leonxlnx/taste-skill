@@ -1,0 +1,28 @@
+.light-threshold {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.light-threshold *, .light-threshold *::before, .light-threshold *::after { box-sizing:border-box }
+.light-threshold [hidden] { display:none !important }
+.light-threshold button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.light-threshold button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.light-threshold .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.light-threshold .fill { position:absolute; inset:0; width:100%; height:100% }
+.light-threshold .film { isolation:isolate; overflow:hidden; background:var(--paper); transform-origin:50% 45% }
+.light-threshold .film .photo { position:absolute; inset:0 }
+.light-threshold .flare { background:radial-gradient(ellipse at 50% 43%,var(--light) 0%,var(--light) 15%,transparent 59%) }
+.light-threshold .emulsion { mix-blend-mode:hard-light; image-rendering:pixelated }
+.light-threshold .print { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4cqh; padding:0 6cqw 9cqh; background:linear-gradient(transparent 46%,#160811a3) }
+.light-threshold .heading { margin:0; text-align:center; font:italic 400 min(8.7cqw,14cqh)/.98 "Newsreader",Georgia,serif; letter-spacing:-.05em }
+.light-threshold .expose { display:grid; place-items:center; width:clamp(54px,7cqh,99px); aspect-ratio:1; position:relative; border-radius:50%; font-size:clamp(24px,3cqh,42px); background:#2117253d; border:1px solid currentColor }
+.light-threshold .expose::after { content:""; position:absolute; inset:-6px; border:1px solid transparent; border-right-color:currentColor; border-radius:50%; transform:rotate(var(--turn)) }
+.light-threshold .expose:hover { background:var(--paper) }
+.light-threshold .symbol { font-family:Georgia,serif; line-height:1 }
+@container (max-aspect-ratio:4/5) {
+  .light-threshold .heading { font-size:16cqw }
+  .light-threshold .print { padding-bottom:12cqh }
+}

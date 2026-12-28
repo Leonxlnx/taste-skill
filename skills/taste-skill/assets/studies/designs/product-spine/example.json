@@ -1,0 +1,72 @@
+{
+  "title": "Kingfisher and Irises",
+  "credit": "Utagawa Hiroshige\nJapan, 1832–34",
+  "left": "Bird",
+  "right": "Iris",
+  "image": "media/retail/kingfisher.webp",
+  "alt": "A kingfisher dives toward blue irises in a narrow Japanese woodblock print.",
+  "chapters": [
+    {
+      "heading": "A dive through open air",
+      "text": "High above the flowers, a kingfisher folds its wings. The empty paper beneath its beak holds the bird in midair.",
+      "alt": "Detail of the diving kingfisher",
+      "position": 0,
+      "notes": [
+        {
+          "label": "Medium",
+          "value": "Woodblock print"
+        },
+        {
+          "label": "Height",
+          "value": "38.1 cm"
+        },
+        {
+          "label": "Width",
+          "value": "13 cm"
+        }
+      ]
+    },
+    {
+      "heading": "A line of blue",
+      "text": "At the bottom edge, dark leaves surround a cluster of irises. Their blue petals repeat the color of the bird’s back.",
+      "alt": "Detail of the iris cluster",
+      "position": 100,
+      "notes": [
+        {
+          "label": "Artist",
+          "value": "Utagawa Hiroshige"
+        },
+        {
+          "label": "Collection",
+          "value": "The Met"
+        }
+      ]
+    },
+    {
+      "heading": "A different bird",
+      "text": "In White Heron and Iris, Hiroshige brings the bird right down to the flowers. Its curved neck fills the space above them.",
+      "image": "media/retail/heron.webp",
+      "alt": "A white heron beside irises",
+      "position": 29,
+      "notes": [
+        {
+          "label": "Height",
+          "value": "39.1 cm"
+        },
+        {
+          "label": "Width",
+          "value": "16.5 cm"
+        }
+      ]
+    }
+  ],
+  "endLeft": "Ink",
+  "endRight": "Air",
+  "drift": 0.06,
+  "paper": "#f4ead7",
+  "ink": "#163931",
+  "band": "#ba4731",
+  "bandInk": "#ffedce",
+  "rule": "#88967c",
+  "ground": "#efe3c9"
+}

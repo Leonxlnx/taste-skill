@@ -1,0 +1,108 @@
+.atlas-mosaic {
+  --ground: #281224;
+  --ink: #ffedbb;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.atlas-mosaic, .atlas-mosaic * { box-sizing: border-box }
+.atlas-mosaic button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.atlas-mosaic button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.atlas-mosaic img { display: block; user-select: none; -webkit-user-drag: none }
+.atlas-mosaic .index, .atlas-mosaic .preview {
+  position: absolute;
+  inset: 4.5cqh .85cqw;
+}
+.atlas-mosaic .index {
+  display:grid;
+  gap:min(1.33cqh, .85cqw);
+}
+.atlas-mosaic .tile, .atlas-mosaic .plate {
+  display:block;
+  min-height:0;
+  min-width:0;
+  overflow:hidden;
+}
+.atlas-mosaic .tile { transition:opacity calc(var(--time)*.52), transform calc(var(--time)*.66) }
+.atlas-mosaic .tile:focus-visible { outline-offset:3px }
+.atlas-mosaic.viewing .tile:not(.anchor) { opacity:0; transform:scale(.92) }
+.atlas-mosaic .tile img, .atlas-mosaic .plate img { width:100%; height:100%; object-fit:cover; pointer-events:none }
+.atlas-mosaic .title {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--ink);
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  font:400 min(4.05cqw,7.8cqh)/1.04 "Anton", Impact, sans-serif;
+  letter-spacing:.005em;
+  pointer-events:none;
+  transition:color .18s;
+}
+.atlas-mosaic.viewing .title { color:#fff9eb; text-shadow:0 .04em .42em #1a101ed6,0 .01em .09em #130b14ab }
+.atlas-mosaic .preview { pointer-events:none }
+.atlas-mosaic .plate {
+  position:absolute;
+  opacity:0;
+  transform:translateY(7%) scale(.97);
+  clip-path:inset(100% 0 0 0);
+  transition:opacity calc(var(--time)*.55),clip-path calc(var(--time)*.75) cubic-bezier(.22,.68,.26,1),transform calc(var(--time)*.78);
+}
+.atlas-mosaic .plate[hidden] { display:none }
+.atlas-mosaic .plate:first-child { width:31%; left:34%; top:21%; height:71% }
+.atlas-mosaic .plate:nth-child(2) { width:23%; left:8%; top:7%; height:31% }
+.atlas-mosaic .plate:nth-child(3) { width:20%; left:68%; top:0; height:26% }
+.atlas-mosaic .plate:nth-child(4) { width:14%; left:15%; top:60%; height:33% }
+.atlas-mosaic .plate:nth-child(5) { width:18%; right:3%; top:51%; height:37% }
+.atlas-mosaic.viewing .plate {
+  clip-path:inset(0);
+  opacity:1;
+  transform:none;
+  transition-duration:calc(var(--time)*.55),var(--time),var(--time);
+  transition-delay:30ms;
+}
+.atlas-mosaic.viewing .plate:first-child { transition-delay:0ms }
+.atlas-mosaic.viewing .plate:nth-child(even) { transition-delay:65ms }
+.atlas-mosaic.pinned .title, .atlas-mosaic.pinned .plate { pointer-events:auto }
+.atlas-mosaic.pinned .tile { opacity:0 }
+.atlas-mosaic.pinned .plate:first-child, .atlas-mosaic.pinned .title { cursor:zoom-out }
+.atlas-mosaic.pinned .plate:not(:first-child):hover img { scale:1.04 }
+.atlas-mosaic .plate img { transition:scale calc(var(--time)*.8) }
+@container (aspect-ratio < 17/20) {
+  .atlas-mosaic .index, .atlas-mosaic .preview { inset:4.7cqh 2.8cqw }
+  .atlas-mosaic .index { gap:1.6cqw }
+  .atlas-mosaic .title { font-size: min(8.7cqw,7.2cqh) }
+  .atlas-mosaic .plate:first-child { width:64%; left:18%; top:28%; height:44% }
+  .atlas-mosaic .plate:nth-child(2) { width:42%; left:0; top:7%; height:19% }
+  .atlas-mosaic .plate:nth-child(3) { width:39%; left:51%; top:0; height:22% }
+  .atlas-mosaic .plate:nth-child(4) { width:36%; left:8%; top:74%; height:25% }
+  .atlas-mosaic .plate:nth-child(5) { width:43%; right:0; top:79%; height:15% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-mosaic *, .atlas-mosaic *::before, .atlas-mosaic *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

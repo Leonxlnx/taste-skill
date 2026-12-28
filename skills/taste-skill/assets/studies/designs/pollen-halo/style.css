@@ -1,0 +1,40 @@
+.pollen-halo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pollen-halo > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pollen-halo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.pollen-halo { background: #142f2c; color: #fff9df; cursor: crosshair; }
+.pollen-halo > h2 {
+  position: absolute;
+  left: 7%;
+  bottom: 8%;
+  width: 86%;
+  margin: 0;
+  pointer-events: none;
+  text-align: center;
+  font: 400 min(8.7cqw, 13cqh)/.86 'Newsreader', Georgia, serif;
+  letter-spacing: -.057em;
+  overflow-wrap: anywhere;
+}
+.pollen-halo > h2 > span { display: block; }
+.pollen-halo > h2 > span + span { font-style: italic; }
+@container (max-aspect-ratio: 9/10) {
+  .pollen-halo > h2 { font-size: 15.5cqw; bottom: 16%; }
+}

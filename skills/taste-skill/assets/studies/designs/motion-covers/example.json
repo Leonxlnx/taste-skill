@@ -1,0 +1,33 @@
+{
+  "covers": [
+    {
+      "label": "Afternoon terrace",
+      "stock": "#64343c",
+      "image": "media/form/shadow.webp"
+    },
+    {
+      "label": "Blue and concrete",
+      "stock": "#18354b",
+      "image": "media/form/sky.webp"
+    },
+    {
+      "label": "Red stairs",
+      "stock": "#efd2a8",
+      "image": "media/form/flight.webp"
+    },
+    {
+      "label": "Faceted wall",
+      "stock": "#5a6845",
+      "image": "media/form/facade.webp"
+    },
+    {
+      "label": "Light in the stairwell",
+      "stock": "#d98359",
+      "image": "media/form/diagonal.webp"
+    }
+  ],
+  "paper": "#e6d6c6",
+  "ink": "#182530",
+  "duration": 660,
+  "loop": 7400
+}

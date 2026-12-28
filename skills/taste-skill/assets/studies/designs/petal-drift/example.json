@@ -1,0 +1,12 @@
+{
+  "image": "media/transit/white.webp",
+  "title": "The shape of a petal",
+  "subtitle": "A study in slow motion",
+  "ink": "#fff8e9",
+  "shadow": "#180f24",
+  "edge": "#ac367a",
+  "mid": "#d79dab",
+  "light": "#fff7dc",
+  "pull": 1,
+  "speed": 1
+}

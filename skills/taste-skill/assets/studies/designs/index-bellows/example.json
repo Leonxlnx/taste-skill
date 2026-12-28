@@ -1,0 +1,36 @@
+{
+  "title": "Building forms",
+  "menu": "Index",
+  "close": "Close",
+  "open": true,
+  "intro": "An atlas of the shapes that guide us through a building.",
+  "ground": "#e3edd8",
+  "ink": "#112b2a",
+  "duration": 560,
+  "chapters": [
+    {
+      "title": "Stairs",
+      "src": "media/form/flight.webp",
+      "tint": "#ff9873",
+      "alt": "Sunlight on a red staircase"
+    },
+    {
+      "title": "Facades",
+      "src": "media/form/facade.webp",
+      "tint": "#9ac7e3",
+      "alt": "A rhythm of dark rectangular windows"
+    },
+    {
+      "title": "Shadows",
+      "src": "media/form/diagonal.webp",
+      "tint": "#d9c4fc",
+      "alt": "A sharp triangle of light in a grey interior"
+    },
+    {
+      "title": "Passages",
+      "src": "media/form/passage.webp",
+      "tint": "#ffe08c",
+      "alt": "Warm lights along a covered walkway"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "American posters",
+  "subtitle": "The Federal Art Project on paper",
+  "open": true,
+  "drag": "Drag",
+  "action": "View print",
+  "close": "Close index",
+  "ground": "#0f2640",
+  "ink": "#d9fadf",
+  "accent": "#a2fbcb",
+  "duration": 670,
+  "prints": [
+    {
+      "src": "media/prints/planetarium.webp",
+      "title": "Adler Planetarium",
+      "place": "Chicago",
+      "text": "An indigo sky comes down to meet the lake. The yellow dome looks small enough to hold in one hand.",
+      "artist": "Federal Art Project"
+    },
+    {
+      "src": "media/prints/pueblos.webp",
+      "title": "Pueblos of the Southwest",
+      "place": "Southwest",
+      "text": "The sun hits the edges of the adobe houses. Their long shadows leave small paths of red between the walls.",
+      "artist": "Dorothy Waugh"
+    },
+    {
+      "src": "media/prints/trees.webp",
+      "title": "Spare Our Trees",
+      "place": "Parks",
+      "text": "Two green trees take up most of the sheet. The plea for their protection fits in a single line.",
+      "artist": "Stanley Thomas Clough"
+    },
+    {
+      "src": "media/prints/winter.webp",
+      "title": "They Like Winter",
+      "place": "New York",
+      "text": "Red and blue coats pin a pair of skiers to the paper. Everything around them falls away into white.",
+      "artist": "Jack Rivolta"
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "title": "Municipal Airports",
+      "place": "New York",
+      "text": "A single plane crosses the red sky. Beneath it the city has become a thin horizon of light.",
+      "artist": "Harry Herzog"
+    },
+    {
+      "src": "media/prints/wildlife.webp",
+      "title": "Wild Life",
+      "place": "Parks",
+      "text": "Look between the tall trees. A small patch of yellow gives the deer away.",
+      "artist": "Frank S. Nicholson"
+    },
+    {
+      "src": "media/prints/birds.webp",
+      "title": "Protect Birds",
+      "place": "Parks",
+      "text": "Against the soft blue ground, two voices carry the same short message.",
+      "artist": "Work Projects Administration"
+    },
+    {
+      "src": "media/prints/fountain.webp",
+      "title": "Buckingham Fountain",
+      "place": "Chicago",
+      "text": "At the edge of a cobalt night the spray turns a brilliant orange. The city behind it goes quiet.",
+      "artist": "John Buczak"
+    }
+  ]
+}

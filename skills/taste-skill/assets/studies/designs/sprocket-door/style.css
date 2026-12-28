@@ -1,0 +1,42 @@
+.sprocket-door {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.sprocket-door *, .sprocket-door *::before, .sprocket-door *::after { box-sizing:border-box }
+.sprocket-door [hidden] { display:none !important }
+.sprocket-door button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.sprocket-door button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.sprocket-door .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.sprocket-door .fill { position:absolute; inset:0; width:100%; height:100% }
+.sprocket-door .cover, .sprocket-door .inside { background:var(--paper) }
+.sprocket-door .cover .photo { object-position:50% 49%; filter:brightness(.7) }
+.sprocket-door .inside .photo { filter:brightness(.73) }
+.sprocket-door .inside::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 46%,#0818208a) }
+.sprocket-door button { -webkit-tap-highlight-color:transparent }
+.sprocket-door .opening, .sprocket-door .note { position:absolute; z-index:1; text-align:left; left:6cqw; right:6cqw; text-shadow:0 2px 24px #07101355 }
+.sprocket-door .opening { top:15cqh }
+.sprocket-door .note { bottom:7cqh }
+.sprocket-door .heading { margin:0; font:400 min(13.5cqw,20cqh)/.93 "Newsreader",Georgia,serif; letter-spacing:-.065em; text-wrap:balance }
+.sprocket-door .note .heading { font-size:min(10.3cqw,18cqh); font-style:italic }
+.sprocket-door .copy { max-width:22em; font-size:clamp(16px,1.65cqw,29px); margin:1.75cqh 0 0; line-height:1.2; text-wrap:balance }
+.sprocket-door .enter, .sprocket-door .return { padding:15px 0; margin-top:1.8cqh; text-decoration:underline; text-underline-offset:.4em; font-size:clamp(16px,1.4cqw,27px) }
+.sprocket-door button:hover { color:var(--light) }
+.sprocket-door .film, .sprocket-door .doors { pointer-events:none; z-index:2 }
+.sprocket-door .doors { perspective:160cqw }
+.sprocket-door .door { position:absolute; top:0; height:100%; width:50.05%; overflow:hidden; background:var(--paper); backface-visibility:hidden; transform-origin:left center }
+.sprocket-door .door .photo { position:absolute; inset:0; width:200%; filter:brightness(.7) }
+.sprocket-door .door.right { right:0; transform-origin:right center }
+.sprocket-door .door.right .photo { left:-100% }
+.sprocket-door .door::after { content:""; position:absolute; top:0; bottom:0; right:0; width:.33cqw; background:var(--light); box-shadow:0 0 1.65cqw .48cqw var(--light) }
+.sprocket-door .door.right::after { right:auto; left:0 }
+@container (max-aspect-ratio:4/5) {
+  .sprocket-door .opening { top:21cqh }
+  .sprocket-door .heading { font-size:23cqw }
+  .sprocket-door .note .heading { font-size:19cqw }
+  .sprocket-door .copy { font-size:5.2cqw; max-width:16em }
+  .sprocket-door .note { bottom:9cqh }
+}

@@ -1,0 +1,64 @@
+.exhibition-room{--er-floor:#aaa99b;--er-ink:#152620;--er-paper:#fff;--er-plaster:#eee;--er-bench:#915027;--er-frame:#37281c;width:100%;height:100%;position:relative;overflow:hidden;isolation:isolate;container-type:size;background:var(--er-plaster);font:500 clamp(14px,1.1cqw,26px)/1.1 var(--er-font,sans-serif);color:var(--er-ink);outline-offset:-3px}
+.exhibition-room button,.exhibition-room input{appearance:none;box-sizing:border-box;padding:0;border:0;border-radius:0;color:inherit;font:inherit;background:transparent;cursor:pointer}
+.exhibition-room [hidden]{display:none!important}
+.exhibition-room .exr-port{position:absolute;inset:0;touch-action:none;user-select:none;cursor:grab;overflow:hidden}
+.exhibition-room .exr-port:active{cursor:grabbing}
+.exhibition-room .exr-axis{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
+.exhibition-room .exr-port>.exr-axis{left:50%;top:50%}
+.exhibition-room .exr-axis>*:not(.exr-axis){position:absolute;pointer-events:none}
+.exhibition-room .exr-plaster{
+  background:linear-gradient(180deg,#45402f50,transparent 11%,transparent 80%,#372e282d 98%,#463b30b0 99%),linear-gradient(90deg,#4d47373b,transparent 19%,#ffffff52 50%,transparent 85%,#44362c33),var(--er-plaster);
+  box-shadow:inset 0 0 45px #462b1710
+}
+.exhibition-room .exr-panel{
+  background-image:linear-gradient(90deg,#0002,transparent 28%,#fff1 60%,transparent 87%,#17110f27),linear-gradient(180deg,#fff1,transparent 65%,#06090c30 93%,#090a0d60);
+  box-shadow:-8px 13px 28px #2c201a4a,0 -1px 5px #29231233
+}
+.exhibition-room .exr-lights{
+  box-sizing:border-box;background:repeating-linear-gradient(90deg,transparent 0 279px,#deded0 279px 302px),linear-gradient(#d7ebef,#ffffed);
+  border:18px solid #eeeee4;box-shadow:0 12px 40px #fffff640,inset 2px 6px 17px #797a7057
+}
+.exhibition-room .exr-ceiling{background:radial-gradient(ellipse,#fdfcf4,#b9b7ac)}
+.exhibition-room .exr-floor{
+  background:linear-gradient(85deg,#2c26194d,transparent 22%,#fffff425,transparent 80%,#28221d46),
+  repeating-linear-gradient(0deg,#53453231 0 1px,transparent 1px 182px),repeating-linear-gradient(90deg,#4c3e271f 0 1px,transparent 1px 182px),
+  repeating-linear-gradient(121deg,#fff1 0 1px,transparent 1px 9px,#3e39230b 10px 11px,transparent 11px 26px),var(--er-floor);
+  box-shadow:inset 0 0 80px 8px #33271687
+}
+.exhibition-room .exr-floor::after{
+  content:"";position:absolute;inset:90px 10px;
+  background:repeating-linear-gradient(103deg,#fffce886 0 200px,transparent 202px 272px);
+  clip-path:polygon(25% 0,97% 0,75% 100%,4% 91%);filter:blur(3px)
+}
+.exhibition-room .exr-wood{background:linear-gradient(#fff4,#502b1680),var(--er-bench)}
+.exhibition-room .exr-wood-side{background:linear-gradient(#3318108a,#3c1b1077),var(--er-bench)}
+.exhibition-room .exr-wood-top{background:repeating-linear-gradient(3deg,#fff1 0 1px,#fff3 1px 4px),var(--er-bench)}
+.exhibition-room .exr-cast{background:radial-gradient(closest-side,#0f0b059c,transparent)}
+.exhibition-room .exr-axis>.exr-picture{display:block;cursor:zoom-in;pointer-events:auto!important;transform:translateZ(64px);backface-visibility:hidden;outline:6px solid var(--er-frame);border:2px solid #cfb381;box-shadow:0 0 0 8px #1f1914,0 12px 18px #13131177;transition:box-shadow .3s}
+.exhibition-room.exr-focus .exr-picture{cursor:zoom-out}
+.exhibition-room .exr-picture:is(:focus-visible,:hover){box-shadow:0 0 0 9px var(--er-paper),0 12px 14px #13131166}
+.exhibition-room .exr-canvas{display:block;width:100%;height:100%;object-fit:cover}
+.exhibition-room .exr-label{display:grid;grid-template-columns:1fr;gap:3px;transform:translateZ(51px);backface-visibility:hidden;color:#fdfbf1;max-width:245px;font:400 11px/1.2 var(--er-font,sans-serif)}
+.exhibition-room.exr-focus .exr-label{visibility:hidden}
+.exhibition-room .exr-plate-title{font-size:13px;font-weight:600}
+.exhibition-room .exr-head,.exhibition-room .exr-footer{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(15px,2.4cqw,46px);gap:10px;pointer-events:none}
+.exhibition-room .exr-head{top:0;background:linear-gradient(#0006,transparent)}
+.exhibition-room .exr-footer{bottom:0;align-items:flex-end}
+.exhibition-room .exr-head button,.exhibition-room .exr-footer button{pointer-events:auto;min-height:44px;background:var(--er-paper);padding:0 1.15em}
+.exhibition-room .exr-head .exr-title{padding:0;color:white;background:none;text-align:left;letter-spacing:-.045em;font-size:clamp(18px,1.8cqw,46px);text-shadow:0 0 12px #160e0499,0 1px 3px #160e04a6}
+.exhibition-room .exr-wall{display:block;font-size:.68em;letter-spacing:-.02em;margin-top:.18em}
+.exhibition-room .exr-arrows{display:flex;gap:2px;margin-left:auto}
+.exhibition-room .exr-arrows button{padding:0;width:clamp(44px,3.8cqw,72px);aspect-ratio:1;font-size:24px}
+.exhibition-room .exr-footer button:hover,.exhibition-room .exr-search:hover{background:white}
+.exhibition-room .exr-caption:not(:empty){position:absolute;left:50%;transform:translateX(-50%);bottom:2.4cqh;text-align:center;padding:11px 16px;max-width:48%;background:var(--er-paper)}
+.exhibition-room .exr-caption span{display:block;font-size:.82em;margin-top:.35em}
+.exhibition-room .exr-directory{position:absolute;top:calc(50px + clamp(15px,2.4cqw,46px));right:clamp(15px,2.4cqw,46px);max-height:calc(100% - 170px);overflow:auto;width:min(87%,430px);z-index:3;box-sizing:border-box;background:var(--er-paper);padding:.8em}
+.exhibition-room .exr-field{background:white;padding:.7em;position:sticky;top:0;width:100%;cursor:text}
+.exhibition-room .exr-jump{display:block;text-align:left;padding:.8em .5em;border-bottom:1px solid #0002;width:100%}
+.exhibition-room .exr-jump:hover{background:#0001}
+.exhibition-room .exr-author{display:block;font-size:.81em;margin-top:.3em;opacity:.72}
+@container(max-width:620px){
+  .exhibition-room .exr-caption:not(:empty){position:absolute;bottom:73px;width:calc(100% - 55px);max-width:unset;font-size:13px;padding:8px 12px}
+  .exhibition-room .exr-search,.exhibition-room .exr-back{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.exhibition-room .exr-picture{transition:none}}

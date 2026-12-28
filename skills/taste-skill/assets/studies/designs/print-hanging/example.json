@@ -1,0 +1,91 @@
+{
+  "title": "Woodblock prints",
+  "prints": [
+    {
+      "name": "Budding wild cherry",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/swallows.webp"
+    },
+    {
+      "name": "Rose mallows",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/mallows.webp"
+    },
+    {
+      "name": "Bellflowers",
+      "artist": "Katsushika Hokusai",
+      "image": "media/retail/dragonfly.webp"
+    },
+    {
+      "name": "Sparrows",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/bamboo.webp"
+    },
+    {
+      "name": "White heron",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/heron.webp"
+    },
+    {
+      "name": "Yellow bird",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/iris.webp"
+    },
+    {
+      "name": "Sunshower",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/sunshower.webp"
+    },
+    {
+      "name": "Twilight moon",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/twilight.webp"
+    },
+    {
+      "name": "Moonlit canal",
+      "artist": "Utagawa Hiroshige",
+      "image": "media/retail/moon.webp"
+    }
+  ],
+  "rooms": [
+    {
+      "image": "media/retail/side-table.webp",
+      "alt": "White wall above a small table and reading lamp",
+      "position": 52
+    },
+    {
+      "image": "media/equipment/screen.webp",
+      "alt": "Office desk with a reading light and books",
+      "position": 42,
+      "mirror": true
+    }
+  ],
+  "layout": [
+    {
+      "index": 0,
+      "x": 13,
+      "y": 38,
+      "height": 37,
+      "dark": true
+    },
+    {
+      "index": 1,
+      "x": 32,
+      "y": 33,
+      "height": 27,
+      "dark": false
+    },
+    {
+      "index": 3,
+      "x": 31,
+      "y": 59,
+      "height": 21,
+      "dark": false
+    }
+  ],
+  "duration": 300,
+  "paper": "#27352f",
+  "ink": "#f3ead4",
+  "mat": "#405145",
+  "wood": "#937250"
+}

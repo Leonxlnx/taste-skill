@@ -307,7 +307,7 @@ Mit `--cover 1:15,10,75,90` siehst du, wie sich Bild 1 zuschneiden lässt. Gib l
 
 Die folgenden Werkzeuge gehören zum vollständigen Kit. Der Ablauf oben funktioniert mit dem kompakten Paket.
 
-Die [Website-Studien](skills/taste-skill/assets/studies/README.md) enthalten 51 anpassbare Komponenten und 4 Layouts nach realen Vorbildern. Starte die Galerie im Stammverzeichnis des Repositorys mit `node skills/taste-skill/scripts/studies.mjs --gallery`. Über **Customize** und **Get files** lädst du deine Version mit React, TypeScript, HTML und den gewählten Medien herunter.
+Die [Website-Studien](skills/taste-skill/assets/studies/README.md) enthalten 112 anpassbare Komponenten und 4 Layouts nach realen Vorbildern. Starte die Galerie im Stammverzeichnis des Repositorys mit `node skills/taste-skill/scripts/studies.mjs --gallery`. Über **Customize** und **Get files** lädst du deine Version mit React, TypeScript, HTML und den gewählten Medien herunter.
 
 [So funktioniert 2.5](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 

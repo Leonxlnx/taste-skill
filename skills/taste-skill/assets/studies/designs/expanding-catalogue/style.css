@@ -1,0 +1,47 @@
+.expanding-catalogue { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.expanding-catalogue * { box-sizing:border-box }
+.expanding-catalogue button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.expanding-catalogue button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.expanding-catalogue [hidden] { display:none !important }
+
+.expanding-catalogue { display:flex; flex-direction:column; justify-content:center; gap:4cqh }
+.expanding-catalogue h2 { font:400 min(7cqw,10cqh)/.93 "Newsreader",Georgia,serif; text-align:center; letter-spacing:-.06em; margin:0 auto; max-width:80%; text-wrap:balance }
+.expanding-catalogue .belt { position:relative; height:56%; width:100%; overflow:hidden; user-select:none; touch-action:pan-y }
+.expanding-catalogue .entry { position:absolute; top:1%; height:98%; left:50%; width:var(--size); translate:-50% 0; transform:translateX(var(--shift)); display:flex; align-items:stretch; border-radius:1.55cqw; overflow:hidden; color:var(--paper); background:var(--ink); text-align:left; opacity:var(--fade); touch-action:pan-y; transition:transform var(--duration) cubic-bezier(.24,.8,.21,1),width var(--duration) cubic-bezier(.24,.8,.21,1),opacity var(--duration) }
+.expanding-catalogue .entry:focus-visible { outline:3px solid var(--ink); outline-offset:2px }
+.expanding-catalogue .entry.skip, .expanding-catalogue .dragging .entry { transition:none }
+.expanding-catalogue .photo, .expanding-catalogue .facts { width:var(--half); flex:none; position:relative; overflow:hidden; pointer-events:none }
+.expanding-catalogue .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform var(--duration) }
+.expanding-catalogue .entry:not(.chosen):hover img { transform:scale(1.04) }
+.expanding-catalogue .caption { position:absolute; bottom:0; left:0; right:0; padding:24% 7% 7%; background:linear-gradient(transparent,#000a); font-size:clamp(16px,1.9cqw,35px); transition:opacity calc(.5 * var(--duration)); color:#fff }
+.expanding-catalogue .left .caption { text-align:right }
+.expanding-catalogue .chosen .caption { opacity:0 }
+.expanding-catalogue .facts { display:flex; flex-direction:column; justify-content:flex-start; padding:3cqh 2.2cqw; gap:2.2cqh; opacity:0; transform:translateX(-1cqw); transition:opacity calc(.4 * var(--duration)),transform var(--duration) }
+.expanding-catalogue .chosen .facts { opacity:1; transform:none; transition-delay:calc(.24 * var(--duration)) }
+.expanding-catalogue strong { font:400 min(3.4cqw,6.6cqh)/.94 "Newsreader",Georgia,serif; letter-spacing:-.04em; margin-bottom:2cqh }
+.expanding-catalogue .field { font-size:clamp(14px,min(1.65cqw,3.5cqh),30px); border-top:1px solid color-mix(in srgb,var(--paper) 27%,transparent); display:grid; gap:.3cqh; padding-top:1.4cqh; letter-spacing:-.02em }
+.expanding-catalogue .field small { font-size:clamp(12px,min(1.05cqw,2.1cqh),20px); color:var(--accent); margin-bottom:.2cqh }
+.expanding-catalogue .controls { display:flex; align-items:center; justify-content:center; gap:1.1cqw; font-size:clamp(14px,1.24cqw,21px); font-variant-numeric:tabular-nums }
+.expanding-catalogue .controls button { width:46px; height:44px; font-size:27px }
+.expanding-catalogue .controls button:hover { color:var(--ink); transform:scale(1.18) }
+@container (aspect-ratio < 95/100) {
+  .expanding-catalogue h2 { font-size:min(10.8cqw,7.2cqh) }
+  .expanding-catalogue .belt { height:64% }
+  .expanding-catalogue .entry { flex-direction:column; border-radius:4cqw }
+  .expanding-catalogue .photo { width:100%; height:100%; transition:height var(--duration) cubic-bezier(.24,.8,.21,1) }
+  .expanding-catalogue .chosen .photo { height:55% }
+  .expanding-catalogue .caption { opacity:0 }
+  .expanding-catalogue .facts { width:100%; height:45%; padding:2.5cqh 4cqw; gap:1.3cqh; justify-content:center }
+  .expanding-catalogue strong { font-size:min(8cqw,4.2cqh); margin-bottom:.7cqh }
+  .expanding-catalogue .field { display:flex; gap:4px; justify-content:space-between; align-items:baseline; font-size:clamp(13px,3.6cqw,24px); padding-top:1.2cqh }
+  .expanding-catalogue .field small { font-size:.94em }
+}
+@container (height < 470px) and (aspect-ratio >= 95/100) {
+  .expanding-catalogue { gap:2cqh }
+  .expanding-catalogue h2 { font-size:8cqh }
+  .expanding-catalogue .belt { height:62% }
+  .expanding-catalogue .facts { padding:2cqh 1.6cqw; gap:1.4cqh }
+  .expanding-catalogue .field { padding-top:1cqh; font-size:12px }
+  .expanding-catalogue .field small { font-size:10px }
+}
+@media (prefers-reduced-motion:reduce) { .expanding-catalogue *, .expanding-catalogue *::before, .expanding-catalogue *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

@@ -1,0 +1,21 @@
+{
+  "label": "A study of interiors",
+  "heading": "Light studies",
+  "before": "media/company/lens-trio.webp",
+  "after": "media/form/seat.webp",
+  "left": "Aperture",
+  "right": "Interiors",
+  "statement": "The light changes before the room does.",
+  "plates": [
+    "media/form/flight-two.webp",
+    "media/form/diagonal.webp",
+    "media/form/passage.webp",
+    "media/form/facade.webp",
+    "media/form/sky.webp",
+    "media/form/flight.webp"
+  ],
+  "ink": "#211e1a",
+  "paper": "#f4ede2",
+  "arm": "#9e4a20",
+  "distance": 2.8
+}

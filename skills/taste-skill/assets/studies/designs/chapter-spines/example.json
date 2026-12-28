@@ -1,0 +1,47 @@
+{
+  "title": "Birds in print",
+  "byline": "Utagawa Hiroshige",
+  "menu": "Index",
+  "close": "Close",
+  "ground": "#18392f",
+  "ink": "#ffdd85",
+  "duration": 830,
+  "open": false,
+  "chapters": [
+    {
+      "label": "Heron",
+      "subject": "Iris",
+      "src": "media/retail/heron.webp",
+      "color": "#ffdb83",
+      "note": "One long curve links the head of the heron to the bent stem of an iris. The tips of the leaves divide the rest of the sheet."
+    },
+    {
+      "label": "Sparrows",
+      "subject": "Bamboo",
+      "src": "media/retail/bamboo.webp",
+      "color": "#bfdda3",
+      "note": "A thick green stem holds the left edge of the print. The sparrows turn away from it, each wing a small fan of ink."
+    },
+    {
+      "label": "Swallows",
+      "subject": "Cherry",
+      "src": "media/retail/swallows.webp",
+      "color": "#f7a992",
+      "note": "The dark birds point toward the branch. A handful of pink buds is enough to place the scene in spring."
+    },
+    {
+      "label": "Kingfisher",
+      "subject": "Irises",
+      "src": "media/retail/kingfisher.webp",
+      "color": "#ace1ee",
+      "note": "The kingfisher hangs at the top of a long drop. Fine lines lead down through the empty space toward the irises."
+    },
+    {
+      "label": "Mallows",
+      "subject": "Swallows",
+      "src": "media/retail/mallows.webp",
+      "color": "#edbdec",
+      "note": "Orange petals open toward two small birds. Along the edge of the print, blue leaves fold into the shadows."
+    }
+  ]
+}
