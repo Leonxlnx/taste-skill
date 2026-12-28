@@ -1,0 +1,55 @@
+.span-editor { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.span-editor * { box-sizing:border-box }
+.span-editor button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.span-editor :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.span-editor [hidden] { display:none !important }
+.span-editor .scene { height:100%; display:flex; flex-direction:column; padding:5cqh 5cqw 6cqh; gap:4cqh; font-family:Archivo,sans-serif }
+.span-editor h2 { font-size:clamp(34px,5.75cqw,100px); font-weight:770; line-height:1; letter-spacing:-.075em; margin:0 }
+.span-editor .builder { display:grid; grid-template-columns:71% 23%; justify-content:space-between; flex:1; min-height:0 }
+.span-editor .carton { display:grid; grid-template-columns:3.3em 1fr; grid-template-rows:3.25em 1fr; gap:1.6cqh; min-height:0 }
+.span-editor .across,.span-editor .down { display:grid; min-width:0; justify-items:center; align-items:center }
+.span-editor .across { grid-column:2 }
+.span-editor .down { grid-row:2 }
+.span-editor .board { grid-column:2; grid-row:2; display:grid; touch-action:none; user-select:none; isolation:isolate; min-width:0; min-height:0; position:relative }
+.span-editor .cell { min-width:0; min-height:0; cursor:crosshair; background:repeating-linear-gradient(45deg,transparent 0 7px,#2a242015 7px 8px); border:1px solid #2a242043; transition:background var(--duration) }
+.span-editor .cell:hover { background:#31261811 }
+.span-editor .cell:focus-visible { z-index:3; outline-offset:-3px; outline-color:var(--accent) }
+.span-editor .photos { display:contents }
+.span-editor .region { position:relative; min-width:0; min-height:0; overflow:hidden; z-index:1; background:var(--ink); color:var(--paper); pointer-events:none; display:grid; place-items:center }
+.span-editor .region img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover }
+.span-editor .remove { position:absolute; top:3px; right:3px; width:min(30px,95%); height:min(30px,95%); background:var(--paper); color:var(--ink); pointer-events:auto; line-height:1; font-size:19px }
+.span-editor .remove:hover { background:var(--accent) }
+.span-editor .outline { pointer-events:none; z-index:2; border:2px solid var(--ink); background:color-mix(in srgb,var(--accent) 78%,transparent) }
+.span-editor .outline.blocked { background:#ff334466 }
+.span-editor input { font:560 clamp(13px,1.3cqw,22px)/1 Archivo,sans-serif; text-align:center; color:inherit; border:1px solid #31261844; width:3.1em; max-width:100%; height:min(40px,90%); padding:.3em .16em; background:transparent; min-width:0 }
+.span-editor .settings { align-self:center; display:grid; gap:2.1cqh; font-size:clamp(14px,1.45cqw,26px) }
+.span-editor .field { display:flex; justify-content:space-between; gap:.3em; align-items:center }
+.span-editor .settings input { height:2.35em }
+.span-editor .settings button,.span-editor .report button { border:1px solid var(--ink); min-height:44px; padding:.7em .8em; font-weight:630; font-size:.88em }
+.span-editor .settings .inspect,.span-editor .report .copy { background:var(--ink); color:var(--paper) }
+.span-editor .settings .inspect { margin-top:1.8cqh }
+.span-editor .settings button:hover,.span-editor .report button:hover { color:var(--ink); background:var(--accent) }
+.span-editor .dialog { position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:#201b1888; backdrop-filter:blur(8px) }
+.span-editor .report { padding:3cqw; background:var(--paper); width:min(90cqw,770px) }
+.span-editor .report button { margin-right:12px }
+.span-editor pre { font:500 clamp(13px,1.5cqw,24px)/1.4 Consolas,monospace; white-space:pre-wrap; max-height:57cqh; overflow:auto }
+@container (max-aspect-ratio:1) {
+ .span-editor .scene { padding:5cqh 5cqw 4cqh; gap:3cqh }
+ .span-editor h2 { font-size:10cqw }
+ .span-editor .builder { grid-template-columns:100%; grid-template-rows:61% 39% }
+ .span-editor .carton { grid-template-columns:35px minmax(0,1fr); grid-template-rows:37px minmax(0,1fr); gap:6px }
+ .span-editor .settings { display:grid; grid-template-columns:1fr 1fr; gap:1.8cqh 4cqw; font-size:13px }
+ .span-editor .settings .inspect { margin:0 }
+ .span-editor .carton input { padding:0; appearance:textfield }
+ .span-editor .carton input::-webkit-inner-spin-button { appearance:none }
+ .span-editor .field { min-width:0; gap:4px }
+ .span-editor .field input { width:2.7em }
+}
+@container (max-height:490px) and (min-aspect-ratio:1) {
+ .span-editor .carton { grid-template-rows:34px 1fr; grid-template-columns:36px 1fr }
+ .span-editor .field { font-size:12px }
+ .span-editor .settings { gap:1cqh }
+ .span-editor .settings button { min-height:32px }
+}
+
+@media (prefers-reduced-motion:reduce) { .span-editor *, .span-editor *::before, .span-editor *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

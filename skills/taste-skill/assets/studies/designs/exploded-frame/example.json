@@ -1,0 +1,20 @@
+{
+  "src": "media/transit/poppy.webp",
+  "alt": "A single orange poppy against a deep green field",
+  "description": "Scroll to pull apart a framed flower print",
+  "layers": [
+    "Backing",
+    "Pigment print",
+    "Window mat",
+    "Clear acrylic",
+    "Oak frame"
+  ],
+  "inspect": "Inside the frame",
+  "restore": "Reassemble",
+  "duration": 1150,
+  "paper": "#151513",
+  "ink": "#eceee5",
+  "frame": "#da4e2f",
+  "mat": "#eeebe1",
+  "accent": "#ff8a64"
+}

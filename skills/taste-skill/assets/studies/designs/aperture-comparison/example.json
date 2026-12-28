@@ -1,0 +1,74 @@
+{
+  "label": "Four lighting studies",
+  "font": "Arial, sans-serif",
+  "background": "#000000",
+  "ink": "#f5f5f7",
+  "muted": "#a8a8ad",
+  "track": "#333336",
+  "accent": "#ffd500",
+  "duration": 300,
+  "slideDuration": 320,
+  "initial": 0,
+  "plates": [
+    {
+      "setting": "Rim",
+      "heading": "light.",
+      "caption": "A thin line of blue along the forehead separates the profile from the red light on the wall.",
+      "image": "media/company/portrait-rim.webp",
+      "alt": "A man in three-quarter profile with a blue highlight along his brow",
+      "crop": [
+        50,
+        16
+      ],
+      "phoneCrop": [
+        50,
+        50
+      ]
+    },
+    {
+      "setting": "Front",
+      "heading": "view.",
+      "caption": "A red rectangle on the wall falls across one cheek. The other side of the face stays in shadow.",
+      "image": "media/company/portrait-face.webp",
+      "alt": "A frontal portrait with a patch of red crossing the face",
+      "crop": [
+        50,
+        20
+      ],
+      "phoneCrop": [
+        50,
+        50
+      ]
+    },
+    {
+      "setting": "Side",
+      "heading": "view.",
+      "caption": "The face turns away from the camera. A red line picks out the tip of the nose against a dark band on the wall.",
+      "image": "media/company/portrait-profile.webp",
+      "alt": "A downward glance in profile against diagonal streaks of red light",
+      "crop": [
+        50,
+        26
+      ],
+      "phoneCrop": [
+        50,
+        50
+      ]
+    },
+    {
+      "setting": "Back",
+      "heading": "view.",
+      "caption": "A second silhouette falls high on the wall. Its head reaches beyond the top of the frame.",
+      "image": "media/company/portrait-back.webp",
+      "alt": "A man seen from behind with a second, larger silhouette projected onto the wall",
+      "crop": [
+        50,
+        32
+      ],
+      "phoneCrop": [
+        50,
+        50
+      ]
+    }
+  ]
+}

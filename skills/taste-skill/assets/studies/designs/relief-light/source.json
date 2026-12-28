@@ -1,0 +1,14 @@
+{
+  "name": "Light on embroidery",
+  "source": "Goodhandover",
+  "url": "https://goodhandover.co.uk/web-effects/depth-map-relighting/",
+  "section": "Depth-map image relighting and light variations",
+  "observed": "2026-12-28",
+  "interaction": "Aim the light across the embroidery and switch between warm, low-angle and cool illumination to trace the raised threads.",
+  "adaptation": "A nineteenth-century evening dress from The Met replaces abstract shapes, with a tighter stage, three lighting controls and surface normals estimated from the photograph.",
+  "kind": "interaction",
+  "references": [],
+  "additionalSources": [
+    "https://www.metmuseum.org/art/collection/search/107005"
+  ]
+}

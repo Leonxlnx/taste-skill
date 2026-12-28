@@ -1,0 +1,131 @@
+.phrase-ripple {
+  --ground: #f6efdb;
+  --ink: #502312;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.phrase-ripple, .phrase-ripple * { box-sizing: border-box }
+.phrase-ripple button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.phrase-ripple button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.phrase-ripple img { display: block; user-select: none; -webkit-user-drag: none }
+.phrase-ripple .background, .phrase-ripple .background img, .phrase-ripple .background::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.phrase-ripple .background img {
+  object-fit:cover;
+  opacity:0;
+  transition:opacity var(--time),transform calc(var(--time)*1.6);
+  transform:scale(1.075);
+}
+.phrase-ripple .background img.active { opacity:1; transform:none }
+.phrase-ripple .background::after {
+  content:'';
+  background:var(--ground);
+  opacity:.08;
+  transition:opacity var(--time);
+}
+.phrase-ripple.open .background::after { opacity:.78 }
+.phrase-ripple .background::before {
+  content:'';
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(transparent,#23120ac9);
+  z-index:1;
+  transition:opacity var(--time);
+}
+.phrase-ripple.open .background::before { opacity:0 }
+.phrase-ripple .background { isolation:isolate }
+.phrase-ripple .heading, .phrase-ripple .trigger, .phrase-ripple .action {
+  font:530 clamp(12px,min(1.13cqw,2.1cqh),20px)/1.3 "Inter Tight",Arial,sans-serif;
+}
+.phrase-ripple .heading, .phrase-ripple .trigger {
+  position:absolute;
+  top:4cqh;
+  padding:.48em .55em;
+  color:var(--ground);
+  background:var(--ink);
+  transition:color var(--time),background var(--time);
+}
+.phrase-ripple .heading { left:3.2cqw }
+.phrase-ripple .trigger { right:3.2cqw; min-width:50px }
+.phrase-ripple.open :is(.heading,.trigger) { background:none; color:var(--ink) }
+.phrase-ripple .trigger:hover { text-decoration:underline; text-underline-offset:.2em }
+.phrase-ripple h2 {
+  position:absolute;
+  margin:0;
+  inset:auto auto 5.2cqh 4cqw;
+  max-width:76%;
+  font:italic 440 min(8.9cqw,15cqh)/.98 "Newsreader",Georgia,serif;
+  letter-spacing:-.06em;
+  text-wrap:balance;
+  color:var(--ground);
+  text-shadow:0 .02em .28em #170900a8;
+  transition:transform var(--time),opacity calc(var(--time)*.7);
+}
+.phrase-ripple.open h2 { transform:translateY(25%); opacity:0 }
+.phrase-ripple .list {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:78%;
+  transform:translate(-50%,-44%);
+  opacity:0;
+  transition:transform var(--time),opacity calc(var(--time)*.6);
+}
+.phrase-ripple.open .list { transform:translate(-50%,-50%); opacity:1 }
+.phrase-ripple .subject {
+  position:relative;
+  display:block;
+  width:100%;
+  height:min(7.1cqh,calc(75cqh / var(--count)),6.1cqw);
+}
+.phrase-ripple canvas { display:block; margin-inline:auto; width:80%; height:100%; pointer-events:none }
+.phrase-ripple .action {
+  position:absolute;
+  top:50%;
+  right:0;
+  transform:translate(-10px,-50%);
+  transition:transform calc(var(--time)*.6),opacity .24s;
+  opacity:0;
+}
+.phrase-ripple .lit .action { transform:translate(0,-50%); opacity:1 }
+@media (prefers-reduced-motion: reduce) {
+  .phrase-ripple *, .phrase-ripple *::before, .phrase-ripple *::after { transition-property:none !important }
+}
+@container (aspect-ratio < 1/1) {
+  .phrase-ripple .list { width:95% }
+  .phrase-ripple .subject { height:min(8.4cqh,calc(75cqh / var(--count)),15cqw) }
+  .phrase-ripple canvas { width:100% }
+  .phrase-ripple .action { display:none }
+  .phrase-ripple h2 { font-size:14cqw; max-width:90% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phrase-ripple *, .phrase-ripple *::before, .phrase-ripple *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

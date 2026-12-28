@@ -130,7 +130,23 @@ export function plateFiles({report,w,h,mask,src,alt,paper},css,js) {
   const work=`<taste-aperture class="${className}" bounds="${box?box.join(' '):''}">
   ${picture}
 </taste-aperture>`;
-  const style=screen?scope+'{--ts-mask:'+url+'}\n':'';
+  // Keep the full image and its alpha mask separate. A static silhouette
+  // can travel through other sections without the viewport-height reveal.
+  let style='',cutout='';
+  if(screen){
+    const sel='.ts-cut.'+className;
+    const [x,y,r,b]=box,W=r-x,H=b-y;
+    const pct=v=>+(v*100).toFixed(5)+'%';
+    cutout='<span class="ts-cut '+className+'">'+picture+'</span>\n';
+    style=scope+','+sel+'{--ts-mask:'+url+'}\n'+
+      sel+'{display:block;width:100%}\n'+
+      sel+' > img{display:block;width:100%;height:auto;margin:0}\n'+
+      '@supports (aspect-ratio:1) and ((mask-size:cover) or (-webkit-mask-size:cover)){\n'+
+      sel+'{position:relative;overflow:hidden;--ts-cut-ratio:'+ +(w*W/(h*H)).toFixed(8)+';aspect-ratio:var(--ts-cut-ratio)}\n'+
+      sel+' > img{position:absolute;inset:auto;top:'+pct(-y/H)+';left:'+pct(-x/W)+';max-width:none;max-height:none;'+
+        'width:'+pct(1/W)+';height:'+pct(1/H)+';object-fit:fill;'+
+        '-webkit-mask:var(--ts-mask) 0 0/100% 100% no-repeat;mask:var(--ts-mask) 0 0/100% 100% no-repeat}\n}\n';
+  }
   const stage=`body{margin:0;background:${paper}}
 [data-ts-still]{height:100svh;box-sizing:border-box;padding:4svh 4vw}
 taste-aperture{--ts-cut-width:.78;--ts-cut-height:.78}
@@ -139,21 +155,17 @@ taste-aperture{--ts-cut-width:.78;--ts-cut-height:.78}
   const main='<main data-ts-expose><div data-ts-still>\n'+work+'\n</div></main>';
   const demo=head+'\n<link rel="stylesheet" href="aperture.css"><link rel="stylesheet" href="mask.css">\n<style>'+stage+'</style></head>\n<body>'+main+'<script src="aperture.js"><\/script></body></html>\n';
   const standalone=()=>head+'\n<style>'+css+style+stage+'</style></head>\n<body>'+main.replace('src="photo.webp"',()=> 'src="'+src+'"')+'<script>'+js+'<\/script></body></html>\n';
-  const use=`Scroll example.html. Open index.html to edit locally. Both use a re-encoded preview.
-Use only pictures you have permission to publish. Keep credits. Edit the image description.
-Put the contents of work.html in a sized image slot. Mark its viewport-height parent
-data-ts-still and wrap that entire parent in a plain block with data-ts-expose.
-For an opening, the menu and title belong in the same still parent.
-Give the slot a height. Remove conflicting image fit rules. Keep one scene per wrapper.
-Use photo.webp or the same uncropped still. Keep its proportions and orientation.
-Link aperture.css and mask.css, then load aperture.js once. The mask is inline in CSS.
-Set --ts-cut-width and --ts-cut-height as fractions of the slot. The default comes
-back to the full photograph. Try --ts-pull:1.5 for a closer phone crop.
-Set --ts-travel on the wrapper to change the length of the reveal.
-For your own timeline, set progress="0" on taste-aperture and animate it to 1.
-No pin is added in this mode. Call refresh() after changing the mask.
-Reduced motion and no script show the full image. Keep the rest of the page usable.
-${screen?'Check the silhouette, the halfway frame and the final edges.':'No visible separation. Adjust the mask in the editor or use a still.'}
+  const use=`Scroll example.html. Edit locally in index.html. Both contain a preview.
+Use a cleared photo with credits and alt text. Keep its proportions and orientation.
+${screen?'Static cutout. Paste cutout.html into a sized parent. Link mask.css. Check edges.\n':''}Reveal. Put work.html in a sized slot. Give the viewport-height parent data-ts-still.
+Include any menu and title in that parent. Wrap it in a plain block with data-ts-expose.
+Keep one scene per wrapper. Remove conflicting image fit rules.
+Link aperture.css and mask.css, then load aperture.js once.
+Set --ts-cut-width and --ts-cut-height as fractions of the slot.
+Try --ts-pull:1.5 on phones and --ts-travel on the wrapper to change reveal length.
+For manual control animate progress from 0 to 1 on taste-aperture. No added pin.
+Call refresh() after mask changes. Reduced motion or no script shows the full image.
+${screen?'Check the silhouette, halfway frame and final edges.':'Adjust the mask or use a still.'}
 `;
-  return {standalone,files:{'example.html':demo,'aperture.css':css,'aperture.js':js,'work.html':work+'\n','mask.css':style,'use.txt':use}};
+  return {standalone,files:{...(screen&&{'cutout.html':cutout}),'example.html':demo,'aperture.css':css,'aperture.js':js,'work.html':work+'\n','mask.css':style,'use.txt':use}};
 }

@@ -1,0 +1,183 @@
+[data-wb-register] {
+  --paper:var(--register-paper,Canvas);
+  --pad:clamp(16px,2.4vw,48px);
+  display:grid;
+  grid-template-rows:auto minmax(240px,1fr) auto;
+  container-type:inline-size;
+  height:100%;
+  color:inherit;
+  background:var(--paper);
+  font-size:16px;
+  line-height:1.2;
+  & * {box-sizing:border-box}
+  & [hidden] {display:none}
+  & button, & a, & input {
+    font:inherit;
+    color:inherit;
+    background:none;
+    padding:0;
+    border:none;
+    border-radius:0;
+    margin:0;
+    min-height:44px;
+    cursor:pointer;
+  }
+  & button, & a {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    font-weight:600;
+    letter-spacing:-.02em;
+  }
+  & :focus-visible {outline:3px solid currentColor;outline-offset:2px}
+  & header, & footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px var(--pad);
+    gap:16px;
+  }
+  & svg {fill:currentColor;width:24px;height:24px}
+  & strong {
+    display:flex;
+    gap:.24em;
+    align-items:center;
+    font-size:clamp(30px,3cqw,52px);
+    line-height:1;
+    letter-spacing:-.07em;
+    font-weight:800;
+  }
+  & strong svg {width:.85em;height:.85em}
+  & .order {
+    padding:0 20px;
+    border:2px solid currentColor;
+    min-height:46px;
+  }
+  & header .order::after {content:"↗";font-size:1.25em}
+  & .order[aria-expanded=true]::after {content:"×"}
+  & .drafts {display:flex;gap:4px}
+  & .drafts button {padding:0 clamp(10px,1.3cqw,24px)}
+  & .drafts [aria-pressed=true], & .order:hover, & aside .order {
+    color:var(--paper);
+    background:var(--register-ink,CanvasText);
+    border-color:var(--register-ink,CanvasText);
+    outline-color:var(--register-ink,CanvasText);
+  }
+  & .drafts [aria-pressed=false]:hover, & .zoom button:hover {text-decoration:underline;text-underline-offset:.2em}
+  & .sample {position:relative;min-width:0}
+  & aside:focus-visible {outline-offset:-5px}
+  & .glass, & canvas {position:absolute;inset:0;width:100%;height:100%}
+  & .glass:focus-visible {outline:none}
+  & .glass:focus-visible::after {
+    content:"";
+    position:absolute;
+    inset:6px;
+    box-shadow:0 0 0 3px var(--paper),0 0 0 6px currentColor;
+  }
+  & footer {padding-block:26px}
+  & .dyes {display:flex;align-items:center}
+  & .dyes div {width:clamp(70px,6.6cqw,108px)}
+  & .dyes span {display:block;font-size:14px;margin-top:3px}
+  & .dyes button {width:clamp(42px,3.8cqw,60px);height:clamp(44px,3.8cqw,60px)}
+  & .dyes button::before {
+    content:"";
+    width:76%;
+    aspect-ratio:1;
+    background:var(--dye);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 10%,transparent);
+  }
+  & .dyes [aria-pressed=true]::before {outline:2px solid currentColor;outline-offset:2px}
+  & .dyes [aria-pressed=false]:hover::before {outline:1px solid currentColor;outline-offset:2px}
+  & .zoom {width:clamp(246px,25cqw,430px);display:flex;align-items:center;gap:10px}
+  & .zoom div {position:relative;display:grid;flex:1}
+  & .zoom div::before {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:2px;
+    top:calc(50% - 1px);
+    background:currentColor;
+    pointer-events:none;
+  }
+  & .zoom input {
+    appearance:none;
+    min-width:0;
+    width:100%;
+    position:relative;
+    cursor:ew-resize;
+  }
+  & .zoom input::-webkit-slider-thumb {appearance:none;width:46px;height:44px}
+  & .zoom input::-moz-range-thumb {width:46px;height:44px;background:transparent;border:none}
+  & .zoom span {
+    display:grid;
+    place-items:center;
+    position:absolute;
+    top:5px;
+    left:calc((100% - 46px)*var(--position));
+    width:46px;
+    height:34px;
+    color:var(--paper);
+    background:var(--register-ink,CanvasText);
+    pointer-events:none;
+    font-size:14px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  & aside {
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:0;
+    width:min(100%,400px);
+    background:var(--paper);
+    padding:24px var(--pad);
+    overflow:auto;
+  }
+  & h2 {margin:0;font:inherit;font-size:32px;font-weight:700;letter-spacing:-.055em}
+  & dl, & label {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+  & dl {margin:22px 0}
+  & dd {margin:0;text-align:right;font-weight:600}
+  & label input {
+    justify-self:end;
+    width:80px;
+    cursor:text;
+    padding:6px;
+    border:1px solid currentColor;
+  }
+  & aside a {margin-top:20px}
+  @media (forced-colors:active) {
+    & .dyes button::before {forced-color-adjust:none}
+    & .drafts [aria-pressed=true] {outline:2px solid Highlight}
+    & .zoom span {border:1px solid currentColor}
+  }
+  @container (width < 1020px) {
+    & footer {display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding-block:12px}
+    & .dyes {justify-content:space-between}
+    & .zoom {grid-column:1/-1;justify-self:center;width:50%}
+  }
+  @container (width < 900px) {
+    & header {flex-wrap:wrap;gap:10px;padding-block:10px}
+    & .drafts {order:1;width:100%;justify-content:center}
+    & .drafts button {flex:1}
+  }
+  @container (width < 730px) {
+    & footer {display:flex;flex-direction:column;gap:2px}
+    & .dyes, & .zoom {width:100%;max-width:480px}
+    & .dyes button {width:min(12cqw,52px)}
+    & .dyes button::before {max-width:36px}
+    & .drafts button {flex:auto;padding:0 6px;font-size:14px}
+    & aside {padding-block:16px}
+    & dl {margin:16px 0;gap:9px}
+  }
+  @container (width < 500px) {
+    & .drafts button {flex-direction:column;gap:5px;min-height:56px;font-size:13px}
+    & .drafts svg {width:20px;height:20px}
+    & .order {padding:0 12px;font-size:15px}
+    & .dyes div {width:62px}
+    & .dyes button {width:calc((100% - 62px)/6)}
+    & .dyes button::before {max-width:33px;width:72%}
+    & .dyes span {font-size:13px}
+  }
+}

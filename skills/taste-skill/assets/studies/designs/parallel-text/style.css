@@ -1,0 +1,42 @@
+.parallel-text {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--pt-ink); background: var(--pt-paper);
+}
+.parallel-text * { box-sizing: border-box; }
+.parallel-text :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.parallel-text button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.parallel-text :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.parallel-text .pt-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.parallel-text .pt-view:focus-visible { outline-offset: -5px; }
+
+.parallel-text .pt-view { padding: clamp(24px,6cqh,84px) 9cqw; font: 490 clamp(20px,1.76cqw,31px)/1.44 'Newsreader', Georgia, serif; }
+.parallel-text .pt-dialogue { margin: auto; width: min(100%, 43em); }
+.parallel-text .pt-title { font: italic 550 2.8em/1 'Fraunces', Georgia, serif; text-align: center; letter-spacing: -.025em; }
+.parallel-text .pt-languages, .parallel-text .pt-pair { display: grid; grid-template-columns: repeat(2,1fr); gap: 7%; }
+.parallel-text .pt-languages {
+  position: sticky; top: -1px; z-index: 1; background: var(--pt-paper); margin-block: 1.1em 1.5em;
+  padding: .8em 0; border-bottom: 1px solid currentColor; text-align: center;
+  font: 580 .77em/1.28 'Inter Tight', sans-serif;
+}
+.parallel-text .pt-pair { --pt-mark: var(--pt-cool); align-items: start; margin-bottom: 1.14em; }
+.parallel-text .pt-pair:nth-of-type(even) { --pt-mark: var(--pt-warm); }
+.parallel-text .pt-cell { text-align: left; }
+.parallel-text .pt-speaker { display: block; font: 490 .57em/1.5 'IBM Plex Mono', monospace; text-transform: uppercase; margin-bottom: .28em; }
+.parallel-text .pt-expression {
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background: color-mix(in srgb, var(--pt-mark) 25%, transparent);
+  padding: .065em .12em 0; margin-left: -.12em;
+}
+.parallel-text .pt-pair:is(.pt-marked,:has(:focus-visible)) .pt-expression { background: var(--pt-mark); }
+@media (hover: hover) {
+  .parallel-text .pt-pair:hover .pt-expression { background: var(--pt-mark); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parallel-text .pt-expression { transition: background-color 140ms; }
+}
+@container (max-width: 670px) {
+  .parallel-text .pt-view { padding-inline: 8cqw; }
+  .parallel-text .pt-title { font-size: 2.3em; }
+  .parallel-text .pt-pair { grid-template-columns: 1fr; gap: .55em; margin-bottom: 1.6em; }
+  .parallel-text .pt-cell:last-child { padding-left: 1.4em; font-style: italic; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Studies</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/review/index.css">
+</head>
+<body>
+  <header>
+    <button id="browse" aria-controls="library" aria-expanded="false"><i class="index-icon" aria-hidden="true"></i>Index <small id="count"></small></button>
+    <nav aria-label="View">
+      <button id="live" aria-pressed="true">Live</button>
+      <button id="match" aria-pressed="false">Compare</button>
+      <button id="phone" aria-pressed="false" title="Toggle portrait view"><i class="device" aria-hidden="true"></i><span>Phone</span></button>
+    </nav>
+    <button id="edit" aria-expanded="false" aria-controls="editor">Customize <b>↗</b></button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Component">
+      <section id="origin" hidden>
+        <div class="surface" id="ref-box"><img id="ref" alt=""></div>
+        <div class="legend">
+          <a id="source-name" target="_blank" rel="noopener"></a>
+          <div class="controls"><button id="prev-shot" title="Earlier reference" aria-label="Earlier reference">←</button><span id="label-shot"></span><button id="next-shot" title="Later reference" aria-label="Later reference">→</button></div>
+        </div>
+      </section>
+      <section id="example">
+        <div class="surface" id="preview"></div>
+        <div class="legend" id="caption" hidden>
+          <span>Editable version</span>
+          <a id="solo" target="_blank" rel="noopener">Open full size ↗</a>
+        </div>
+      </section>
+    </section>
+    <aside id="editor" hidden>
+      <div class="bar"><strong>Customize</strong><button id="reset">Reset</button><button id="close-edit" aria-label="Close editor">×</button></div>
+      <div id="form"></div>
+      <div class="tail"><button id="save">Save JSON ↓</button><button id="files" hidden>Get files ↓</button></div>
+    </aside>
+  </main>
+  <footer>
+    <div class="meta"><div class="title-row"><span id="position"></span><h1 id="title"></h1></div>
+      <div class="links"><a id="source" target="_blank" rel="noopener"></a><a id="award" rel="noopener" target="_blank" hidden>Awwwards ↗</a><button id="about">Notes</button></div>
+    </div>
+    <span id="hint"></span>
+    <div class="controls"><button id="back" aria-label="Previous study" title="Previous study">←</button><button id="next" aria-label="Next study" title="Next study">→</button></div>
+  </footer>
+  <dialog id="library">
+    <div class="bar"><input id="query" type="search" aria-label="Find a study or website" placeholder="Find a study or website" autocomplete="off" spellcheck="false"><button aria-label="Close index" data-close>×</button></div>
+    <div id="filters">
+      <button id="template-tab" aria-pressed="true">Previews</button>
+      <button id="list-tab" aria-pressed="false">List</button>
+      <button id="source-tab" aria-pressed="false">Sources</button>
+      <select id="category" aria-label="Filter by interaction"><option value="">All interactions</option></select>
+      <select id="website" aria-label="Filter by website"><option value="">All websites</option></select>
+    </div>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="notes">
+    <div class="bar"><strong id="note-title"></strong><button aria-label="Close notes" data-close>×</button></div>
+    <article id="details"></article>
+  </dialog>
+  <p id="status" role="status" hidden></p>
+  <script type="module" src="/review/index.js"></script>
+</body>
+</html>

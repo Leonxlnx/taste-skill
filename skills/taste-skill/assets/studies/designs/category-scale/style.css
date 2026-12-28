@@ -1,0 +1,29 @@
+.category-scale {
+  width:100%;height:100%;position:relative;overflow:hidden;touch-action:pan-x pinch-zoom;
+  user-select:none;font-weight:500;line-height:1;letter-spacing:-.006em;
+  --ease:cubic-bezier(.22,.75,.22,1);
+}
+.category-scale.is-centered{mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+.category-scale .cs-track{position:absolute;inset:0 auto auto .30em;width:calc(100% - .3em);transition:transform var(--shift-ms) var(--ease)}
+.category-scale .cs-scale{position:absolute;inset:0 auto auto 0;width:.2em;height:100%;pointer-events:none}
+.category-scale .cs-scale i{position:absolute;left:0;top:0;width:100%;height:1px;background:currentColor;transform-origin:left center;transition:opacity .28s,transform .33s var(--ease)}
+.category-scale .cs-choice {
+  display:flex;align-items:center;width:100%;height:var(--row);position:relative;margin:0;
+  border:0;background:none;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;
+  padding:0;text-align:left;transition:opacity var(--shift-ms) var(--ease);
+}
+.category-scale .cs-choice:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.category-scale .cs-word{display:flex;align-items:center;transition:transform var(--shift-ms) var(--ease)}
+.category-scale [aria-selected=true] .cs-word{transform:translateX(1.11em)}
+.category-scale .cs-arrow{position:absolute;top:0;left:.035em;height:var(--row);display:flex;align-items:center;font-size:.97em;font-weight:500;transition:transform var(--shift-ms) var(--ease);pointer-events:none}
+.category-scale .cs-arrow{color:transparent;width:.83em}
+.category-scale .cs-arrow::after{content:"";position:absolute;inset:auto auto auto .04em;width:.78em;height:.69em;background:var(--cs-ink,#1d1d1f);clip-path:polygon(0 43%,77% 43%,46% 10%,55% 0,100% 50%,55% 100%,46% 90%,77% 57%,0 57%)}
+.category-scale .cs-glyph{display:inline-grid;white-space:pre;overflow:clip;line-height:1.13}
+.category-scale .cs-face{grid-area:1/1;transition:transform .39s var(--ease) var(--delay)}
+.category-scale .cs-back{transform:translateY(102%)}
+@media (hover:hover) {
+  .category-scale .cs-choice:hover{opacity:1!important}
+  .category-scale .cs-choice:hover .cs-face{transform:translateY(-102%)}
+  .category-scale .cs-choice:hover .cs-back{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.category-scale *{transition:none!important}}

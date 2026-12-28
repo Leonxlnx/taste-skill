@@ -1,0 +1,43 @@
+.bowed-screen {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.bowed-screen *, .bowed-screen *::before, .bowed-screen *::after { box-sizing:border-box }
+.bowed-screen [hidden] { display:none !important }
+.bowed-screen button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.bowed-screen button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.bowed-screen .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.bowed-screen .fill { position:absolute; inset:0; width:100%; height:100% }
+.bowed-screen { background:linear-gradient(to bottom,var(--paper) 50%,color-mix(in srgb,var(--paper) 47%,var(--tint))); font-family:"Space Grotesk",sans-serif }
+.bowed-screen .scroller { scrollbar-width:none; overscroll-behavior:contain }
+.bowed-screen .display { position:relative; height:100cqh; overflow:hidden }
+.bowed-screen .view { position:absolute; cursor:zoom-in; overflow:hidden; background:var(--tint) }
+.bowed-screen .view.warping { background:transparent }
+.bowed-screen[data-open=true] .view { cursor:zoom-out }
+.bowed-screen .output { pointer-events:none }
+.bowed-screen .header { position:absolute; left:2cqw; top:1cqh; width:96%; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; gap:1cqw; pointer-events:none; font-size:clamp(14px,1.3cqw,26px); font-weight:550; letter-spacing:-.035em }
+.bowed-screen .heading { margin:0; font:inherit }
+.bowed-screen .title { text-align:center }
+.bowed-screen .change { pointer-events:auto; justify-self:end; min-height:44px }
+.bowed-screen .change:hover { text-decoration:underline; text-underline-offset:.2em }
+.bowed-screen[data-open=true] .header { color:white; text-shadow:0 1px 5px #20160a,0 1px 17px #20160a }
+.bowed-screen[data-open=true] .change { text-shadow:inherit }
+.bowed-screen[data-open=true] .header::before { content:''; position:absolute; z-index:-1; inset:-4cqh -6cqw -6cqh; background:linear-gradient(to bottom,#281d0caa 0%,transparent 100%); pointer-events:none }
+.bowed-screen .header { isolation:isolate }
+.bowed-screen .numbers { display:flex; align-items:center; justify-content:space-between; position:absolute; left:50%; transform:translateX(-50%); overflow:auto }
+.bowed-screen .number { font:500 clamp(13px,1.05cqw,23px)/1 "IBM Plex Mono",monospace; min-height:36px; min-width:38px; text-align:center }
+.bowed-screen .number[aria-pressed=true], .bowed-screen .number:hover { text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:2px }
+.bowed-screen .gallery { display:flex; gap:1.55cqw; padding:16cqh 7cqw; background:var(--paper); overflow:auto }
+.bowed-screen .shot { width:32%; min-width:22cqw; height:35cqh }
+.bowed-screen .shot[aria-pressed=true] { outline:3px solid var(--tint); outline-offset:4px }
+@container (max-aspect-ratio:1/1) {
+  .bowed-screen .header { width:91%; left:4.5%; top:1.8cqh; display:flex; justify-content:space-between; font-size:4cqw }
+  .bowed-screen .title { position:absolute; top:10cqh; left:0; text-align:left }
+  .bowed-screen .gallery { padding:9cqh 5cqw; gap:3cqw }
+  .bowed-screen .shot { height:32cqh; min-width:47cqw }
+  .bowed-screen .number { min-height:44px }
+}

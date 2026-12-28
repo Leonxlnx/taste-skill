@@ -1,0 +1,39 @@
+{
+  "title": "Out of bounds",
+  "portfolio": "Outdoor photography",
+  "cover": "media/cuts/shadows.webp",
+  "enlarge": "Full frame",
+  "close": "Back",
+  "browse": "Series",
+  "returnLabel": "Cover",
+  "next": "Next series",
+  "intro": "On concrete, asphalt and stone.",
+  "ground": "#151bc8",
+  "ink": "#f3f5ff",
+  "accent": "#f2ff3f",
+  "font": "\"Barlow Condensed\",Arial,sans-serif",
+  "duration": 660,
+  "projects": [
+    {
+      "title": "Hold fast",
+      "location": "Sandstone",
+      "note": "The climber follows the line of a narrow seam in the rock.",
+      "cover": "media/cuts/face.webp",
+      "detail": "media/cuts/rope.webp"
+    },
+    {
+      "title": "Last light",
+      "location": "Skatepark",
+      "note": "The last jump lands just as the sun slips below the lip of the bowl.",
+      "cover": "media/cuts/sunset.webp",
+      "detail": "media/cuts/jump.webp"
+    },
+    {
+      "title": "Red lanes",
+      "location": "Running track",
+      "note": "A long bend flattens into a few white lines seen from the stands.",
+      "cover": "media/cuts/track.webp",
+      "detail": "media/cuts/lane.webp"
+    }
+  ]
+}

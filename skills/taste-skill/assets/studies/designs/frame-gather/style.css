@@ -1,0 +1,36 @@
+.frame-gather {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.frame-gather::-webkit-scrollbar { display: none; }
+.frame-gather > div { height: 300%; }
+.frame-gather > div > div {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 3);
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.frame-gather > div > div > canvas { display: block; width: 100%; height: 100%; }
+.frame-gather:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.frame-gather h2 {position:absolute;top:13%;left:4%;width:92%;margin:0;font:840 min(22cqw,26.8cqh)/.845 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:-.061em;transform-origin:top left;pointer-events:none}
+.frame-gather h2 span, .frame-gather h2 em {display:block}
+.frame-gather h2 em {font:italic 400 1.075em/.74 "Newsreader",serif;text-align:right;letter-spacing:-.058em;margin-top:.045em}
+.frame-gather .gather-copy {position:absolute;left:2%;width:96%;margin:0;text-align:center;pointer-events:none}
+.frame-gather p {margin:0 auto}
+.frame-gather .gather-feature {font:italic 450 min(10cqw,14cqh)/1.07 "Newsreader",serif;letter-spacing:-.045em}
+.frame-gather .gather-story {max-width:31ch;font:470 min(1.46cqw,2.4cqh)/1.24 "Inter Tight",sans-serif;text-wrap:pretty}
+@container(max-aspect-ratio:1/1) {
+  .frame-gather h2 {top:14%;font-size:min(23cqw,18cqh);line-height:.96}
+  .frame-gather .gather-feature {font-size:15.5cqw}
+  .frame-gather .gather-story {font-size:min(4.5cqw,2.5cqh);margin-top:1.5cqh}
+}

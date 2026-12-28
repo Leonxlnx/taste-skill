@@ -1,0 +1,14 @@
+{
+  "name": "Curved project wall",
+  "source": "Garcy Studio",
+  "url": "https://www.garcy.studio/projects/",
+  "section": "Selected projects",
+  "observed": "2026-12-28",
+  "interaction": "Drag diagonally to pan the concave project wall. Return home to restore the first project.",
+  "adaptation": "Personal photographs, titles and categories replace the clients. The controls reset the wall and advance its focus.",
+  "kind": "gallery",
+  "references": [
+    12
+  ],
+  "credit": "https://www.awwwards.com/sites/garcy-studio"
+}

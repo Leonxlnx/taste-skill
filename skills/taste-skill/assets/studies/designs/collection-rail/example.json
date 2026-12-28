@@ -1,0 +1,113 @@
+{
+  "label": "Three walks",
+  "font": "\"Newsreader\", Georgia, serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f7f4ed",
+  "ink": "#152620",
+  "text": "#fffdf3",
+  "showMore": "All photographs",
+  "showLess": "Slideshow",
+  "back": "Previous",
+  "next": "Next",
+  "close": "Close",
+  "visible": 3.34,
+  "duration": 460,
+  "initial": 0,
+  "chapters": [
+    {
+      "title": "High country",
+      "items": [
+        {
+          "src": "media/valley/house.webp",
+          "alt": "Red timber shelter beside the water",
+          "title": "A red shelter"
+        },
+        {
+          "src": "media/valley/frost.webp",
+          "alt": "Snow drifting over a dark forest",
+          "title": "First snowfall"
+        },
+        {
+          "src": "media/valley/hills.webp",
+          "alt": "Clouds breaking across a grassy ridge",
+          "title": "Through the pass"
+        },
+        {
+          "src": "media/valley/boardwalk.webp",
+          "alt": "Boardwalk leading through a marsh to a distant range",
+          "title": "Last light"
+        },
+        {
+          "src": "media/valley/trees.webp",
+          "alt": "Sun on a forested slope",
+          "title": "Timberline"
+        }
+      ]
+    },
+    {
+      "title": "Off the map",
+      "items": [
+        {
+          "src": "media/community/climb.webp",
+          "alt": "Walking through a green forest",
+          "title": "On the trail"
+        },
+        {
+          "src": "media/community/bank.webp",
+          "alt": "People by a rocky stream",
+          "title": "Rock pools"
+        },
+        {
+          "src": "media/community/boat.webp",
+          "alt": "Fishing boat with weighted nets",
+          "title": "A passing boat"
+        },
+        {
+          "src": "media/community/fishing.webp",
+          "alt": "A person watching the water beneath an orange sky",
+          "title": "Night fishing"
+        },
+        {
+          "src": "media/community/embers.webp",
+          "alt": "Firelight on a gathering at dusk",
+          "title": "Embers"
+        }
+      ]
+    },
+    {
+      "title": "Back in town",
+      "items": [
+        {
+          "src": "media/form/shadow.webp",
+          "alt": "Sunlight in a curved passage",
+          "title": "Under the arch"
+        },
+        {
+          "src": "media/form/sky.webp",
+          "alt": "White overhang and blue sky",
+          "title": "Above the street"
+        },
+        {
+          "src": "media/form/flight-two.webp",
+          "alt": "Low concrete walls at a sunlit plaza",
+          "title": "A bright corner"
+        },
+        {
+          "src": "media/form/passage.webp",
+          "alt": "A red-lit passageway",
+          "title": "The underpass"
+        },
+        {
+          "src": "media/form/flight.webp",
+          "alt": "Red metal staircase before a tall window",
+          "title": "Back stairs"
+        },
+        {
+          "src": "media/valley/window.webp",
+          "alt": "Yellow chairs beside the window",
+          "title": "Home"
+        }
+      ]
+    }
+  ]
+}

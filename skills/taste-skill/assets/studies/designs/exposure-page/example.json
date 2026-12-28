@@ -1,0 +1,17 @@
+{
+  "title": "Collecting light",
+  "lead": "The two pictures show one view of a wooden path. On the left, each small square collects a sample of the light. On the right, the same samples form a print.",
+  "image": "media/valley/boardwalk.webp",
+  "alt": "A boardwalk crossing open ground toward the mountains",
+  "before": "A short exposure leaves the path ",
+  "low": "in shadow",
+  "between": ". Leave the shutter open for longer and the pale boards begin to ",
+  "high": "lose their detail",
+  "after": ". Try to keep the horizon and the nearest planks visible together.",
+  "samples": 38,
+  "exposure": 0.86,
+  "duration": 1350,
+  "paper": "#101423",
+  "ink": "#f7f1df",
+  "accent": "#f2ad62"
+}

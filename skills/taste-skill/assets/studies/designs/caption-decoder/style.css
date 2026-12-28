@@ -1,0 +1,33 @@
+.caption-decoder { width: 100%; height: 100%; container-type: size; overflow: hidden; }
+.caption-decoder .cd-port { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.caption-decoder .cd-stage {
+  position: sticky; top: 0; display: block; width: 100%; height: 100%; overflow: hidden;
+  border: none; background: none; margin: 0; padding: 0; color: inherit; text-align: inherit; cursor: pointer;
+}
+.caption-decoder :is(.cd-port, .cd-stage):focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.caption-decoder { color: var(--cd-ink); background: var(--cd-paper); }
+.caption-decoder .cd-picture {
+  position: absolute; top: 0; left: 50%; width: min(74cqw, 107cqh); height: 66cqh; object-fit: cover;
+  box-shadow: 0 1.4cqh 3.2cqh #32201424;
+}
+.caption-decoder .cd-caption {
+  position: absolute; inset: 78cqh 5cqw auto; display: block; text-align: left;
+}
+.caption-decoder .cd-artist {
+  display: block; font: 400 clamp(13px, 1.3cqw, 20px)/1.2 'IBM Plex Mono', monospace;
+  text-transform: uppercase; margin-bottom: 1.3cqh;
+}
+.caption-decoder .cd-title {
+  display: block; font: 520 min(14cqw, 23cqh)/1 'Newsreader', Georgia, serif;
+  font-variant-numeric: lining-nums; letter-spacing: -.075em; white-space: pre;
+}
+.caption-decoder .cd-details { display: grid; grid-template-columns: 38% 1fr; gap: 5%; border-top: 1px solid; margin-top: 7cqh; padding-top: 3cqh; }
+.caption-decoder .cd-work { font: italic 480 min(3cqw, 5cqh)/1.06 'Newsreader', Georgia, serif; }
+.caption-decoder .cd-note { font: 430 min(2cqw, 3.6cqh)/1.2 'Inter Tight', sans-serif; max-width: 34ch; }
+@container (max-aspect-ratio: 1/1) {
+  .caption-decoder .cd-picture { width: 90cqw; object-position: 35% center; }
+  .caption-decoder .cd-title { font-size: 16cqw; }
+  .caption-decoder .cd-details { grid-template-columns: 1fr; gap: 4cqh; margin-top: 5cqh; }
+  .caption-decoder .cd-work { font-size: 8cqw; }
+  .caption-decoder .cd-note { font-size: 5cqw; }
+}

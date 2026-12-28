@@ -1,0 +1,65 @@
+.harmony-wheel { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.harmony-wheel * { box-sizing:border-box }
+.harmony-wheel button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.harmony-wheel :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.harmony-wheel [hidden] { display:none !important }
+.harmony-wheel .page { height:100%; overflow:auto; display:grid; grid-template-columns:1fr minmax(454px,47%); gap:5cqw; align-items:center; padding:4cqh clamp(28px,6cqw,100px); font:550 16px/1.26 'Space Grotesk',Arial,sans-serif }
+.harmony-wheel .intro { max-width:540px }
+.harmony-wheel h2 { margin:0; font:400 clamp(74px,10.4cqw,172px)/.93 'Anton',Impact,sans-serif; text-transform:uppercase; letter-spacing:-.043em }
+.harmony-wheel p { font-size:clamp(18px,1.8cqw,29px); max-width:24ch; margin:34px 0 0; font-weight:420; letter-spacing:-.025em }
+.harmony-wheel .panel { padding:clamp(22px,2.1cqw,38px); background:var(--panel); color:var(--text); border-radius:20px; box-shadow:0 12px 0 var(--shadow) }
+.harmony-wheel h3 { margin:0 0 24px; font-size:22px; letter-spacing:-.045em }
+.harmony-wheel .controls { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(155px,1fr); align-items:center; gap:28px }
+.harmony-wheel .polar { display:grid; gap:14px }
+.harmony-wheel .wheel { display:block; position:relative; border-radius:50%; width:100%; aspect-ratio:1; cursor:crosshair; touch-action:none }
+.harmony-wheel .marker { display:block; position:absolute; pointer-events:none; width:17px; height:17px; border-radius:50%; border:3px solid white; box-shadow:0 1px 5px #0007; transform:translate(-50%,-50%) }
+.harmony-wheel .marker:first-child { width:27px; height:27px; border-width:4px; z-index:1 }
+.harmony-wheel .light { appearance:none; margin:0; width:100%; height:32px; border:0; outline-offset:3px; cursor:pointer; padding:0; background:none }
+.harmony-wheel .light::-webkit-slider-runnable-track { height:16px; border:1px solid #575260; border-radius:30px; background:linear-gradient(90deg,black,white) }
+.harmony-wheel .light::-moz-range-track { height:16px; border:1px solid #575260; border-radius:30px; background:linear-gradient(90deg,black,white) }
+.harmony-wheel .light::-webkit-slider-thumb { appearance:none; width:20px; height:20px; border-radius:50%; background:var(--panel); border:3px solid var(--text); margin-top:-3px; box-shadow:0 0 0 1px var(--panel) }
+.harmony-wheel .light::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--text) }
+.harmony-wheel .fields { display:grid; align-content:space-between; gap:16px; font-variant-numeric:tabular-nums }
+.harmony-wheel .hex { display:grid; grid-template-columns:1fr 44px; column-gap:6px; align-items:center }
+.harmony-wheel .sample { grid-column:2; grid-row:1/3; height:44px; border:1px solid #38333955; border-radius:8px }
+.harmony-wheel .name { font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.04em }
+.harmony-wheel .hex input { width:100%; background:var(--field); color:inherit; border:0; border-radius:5px; font:600 16px/1.2 Consolas,monospace; padding:6px 8px; min-width:85px }
+.harmony-wheel .row { display:grid; gap:3px; font-size:15px }
+.harmony-wheel .settings { margin:25px 0 15px; padding-top:19px; border-top:1px solid var(--field); display:flex; align-items:center; justify-content:space-between; gap:10px }
+.harmony-wheel .settings select { display:block; max-width:65%; height:43px; padding:0 10px; font:inherit; border:none; color:inherit; background:var(--field); cursor:pointer; border-radius:6px }
+.harmony-wheel .swatches { display:flex; border:1px solid var(--field); border-radius:9px; overflow:hidden }
+.harmony-wheel .swatch { display:grid; grid-template-rows:75px auto; flex:1; min-width:0; font:600 15px/1 Consolas,monospace }
+.harmony-wheel .swatch span { padding:14px 0 }
+.harmony-wheel .swatch:hover { text-decoration:underline }
+.harmony-wheel .swatch:focus-visible { outline-offset:-3px }
+.harmony-wheel .colour { transition:background var(--duration) }
+@container (max-width:880px) {
+  .harmony-wheel .page { grid-template-columns:minmax(0,1fr); justify-items:center; align-content:safe center; gap:30px; padding:31px 18px }
+  .harmony-wheel .intro { width:min(100%,550px) }
+  .harmony-wheel h2 { font-size:clamp(53px,14cqw,91px) }
+  .harmony-wheel p { margin-top:12px; max-width:none; font-size:17px }
+  .harmony-wheel .panel { width:min(100%,550px) }
+}
+@container (max-width:500px) {
+  .harmony-wheel .page { padding:22px 13px 34px; gap:18px }
+  .harmony-wheel .intro { padding-inline:8px }
+  .harmony-wheel .panel { padding:18px }
+  .harmony-wheel h3 { margin-bottom:15px; font-size:19px }
+  .harmony-wheel .controls { grid-template-columns:1fr; gap:10px }
+  .harmony-wheel .polar { width:min(240px,66cqw); justify-self:center; gap:6px }
+  .harmony-wheel .fields { grid-template-columns:1fr 1fr; gap:8px; font-size:14px }
+  .harmony-wheel .hex { grid-column:1/-1; grid-template-columns:38px 1fr 40px }
+  .harmony-wheel .hex input { height:40px }
+  .harmony-wheel .sample { grid-column:3; height:40px }
+  .harmony-wheel .row { font-size:13px; gap:0 }
+  .harmony-wheel .name { font-size:11px }
+  .harmony-wheel .settings { margin:12px 0 10px; padding-top:11px; font-size:14px }
+  .harmony-wheel .settings select { height:39px }
+  .harmony-wheel .swatch { grid-template-rows:45px auto; font-size:12px }
+  .harmony-wheel .swatch span { padding:11px 0 }
+}
+.harmony-wheel .copy { display:block; margin:17px 0 0 auto; padding:13px 22px; background:var(--text); color:var(--panel); border-radius:7px; transition:filter var(--duration) }
+.harmony-wheel .copy:hover { filter:brightness(.91) }
+.harmony-wheel .copy:focus-visible { outline-color:var(--text) }
+@container (max-width:500px) { .harmony-wheel .copy { margin-top:12px; padding:12px 19px } }
+@media (prefers-reduced-motion:reduce) { .harmony-wheel *, .harmony-wheel *::before, .harmony-wheel *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

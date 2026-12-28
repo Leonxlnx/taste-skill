@@ -1,0 +1,15 @@
+{
+  "name": "Current atlas",
+  "source": "Earth Nullschool",
+  "url": "https://earth.nullschool.net/",
+  "section": "Wind globe · surface flow, drag and spot readings",
+  "observed": "2026-12-28",
+  "interaction": "Animated streamlines follow a globe that rotates on drag and zooms under the pointer. Touch a location to pin its coordinates, direction and wind speed while the flow continues.",
+  "adaptation": "An amber and plum map uses four monthly 1991–2020 mean wind fields from NOAA PSL. Samples are interpolated on the 2.5° grid at sigma 0.995. The monthly selector and pause control are part of the adaptation. This is a historical illustration.",
+  "kind": "data",
+  "references": [],
+  "additionalSources": [
+    "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+    "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/"
+  ]
+}

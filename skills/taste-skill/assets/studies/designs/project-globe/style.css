@@ -1,0 +1,118 @@
+.project-globe {
+  --ground: #e3f2ea;
+  --ink: #073949;
+  --land: #fbfff9;
+  --sea: #90caba;
+  --accent: #982f13;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Space Grotesk",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.project-globe, .project-globe * { box-sizing: border-box }
+.project-globe button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.project-globe button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.project-globe img { display: block; user-select: none; -webkit-user-drag: none }
+.project-globe [hidden] { display:none !important }
+.project-globe .page, .project-globe .reader { position:absolute; inset:0 }
+.project-globe .page { display:grid; grid-template-rows:auto minmax(0,1fr); isolation:isolate }
+.project-globe .bar {
+  display:grid; grid-template-columns:30% auto minmax(15%,25%); align-items:center;
+  padding:4cqh 3cqw 3.5cqh; gap:2cqw; font-size:clamp(14px,1.36cqw,26px);
+}
+.project-globe h2, .project-globe h3, .project-globe p { margin:0 }
+.project-globe h2 { font-size:clamp(22px,2.65cqw,48px); line-height:1; font-weight:690; letter-spacing:-.06em }
+.project-globe .switch { display:flex; gap:2cqw }
+.project-globe .switch button { padding:.64em .12em; opacity:.72 }
+.project-globe .switch [aria-pressed=true] { opacity:1; text-decoration:underline; text-underline-offset:.32em; font-weight:690 }
+.project-globe .search { font:inherit; color:inherit; border:0; border-bottom:1px solid currentColor; padding:.46em .1em; background:none; outline-offset:3px; min-width:0 }
+.project-globe .search::placeholder { opacity:.76; color:inherit }
+.project-globe .body { position:relative }
+.project-globe .geography, .project-globe .library { position:absolute; inset:0 }
+.project-globe .geography { display:grid; place-items:center; background:color-mix(in srgb,var(--ground) 85%,var(--land)) }
+.project-globe .world {
+  position:relative; width:min(73cqh,77cqw); aspect-ratio:1; border-radius:50%;
+  background:var(--sea); cursor:grab; touch-action:none; user-select:none;
+}
+.project-globe .world:active { cursor:grabbing }
+.project-globe canvas { display:block; width:100%; height:100%; border-radius:50%; pointer-events:none; color:var(--land) }
+.project-globe .pin {
+  position:absolute; width:clamp(24px,3cqh,38px); aspect-ratio:1; border-radius:50%;
+  transform:translate(-50%,-50%); touch-action:none;
+}
+.project-globe .pin::after {
+  content:""; position:absolute; width:36%; aspect-ratio:1; border-radius:50%; background:var(--accent); inset:32% auto auto 32%;
+  transition:transform .28s;
+}
+.project-globe .pin:is(:hover,:focus-visible) { z-index:1 }
+.project-globe .pin:is(:hover,:focus-visible)::after { transform:scale(1.7) }
+.project-globe .city {
+  position:absolute; top:50%; left:95%; padding:.22em .4em; transform:translateY(-50%);
+  font-size:clamp(13px,1.34cqw,23px); opacity:0; pointer-events:none; white-space:nowrap; font-weight:700;
+  background:var(--ground); transition:opacity .2s;
+}
+.project-globe .pin.west .city { right:95%; left:auto }
+.project-globe .pin:is(:hover,:focus-visible) .city { opacity:1 }
+.project-globe .library {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4cqw 2.5cqw; padding:4cqh 3cqw 8cqh;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:none; align-content:start;
+}
+.project-globe .work { text-align:left; font-size:clamp(15px,1.65cqw,30px); line-height:1.13; align-self:start; letter-spacing:-.03em }
+.project-globe .work img { width:100%; aspect-ratio:1.5; object-fit:cover; margin-bottom:.65em; transition:transform .28s }
+.project-globe .work:hover img { transform:scale(1.025) }
+.project-globe .location { font-size:.8em; margin-left:.6em; opacity:.8 }
+.project-globe .rows { grid-template-columns:1fr; gap:0 }
+.project-globe .rows .work { display:grid; grid-template-columns:12% 1fr 24%; gap:2%; align-items:center; border-top:1px solid; padding-block:.62em }
+.project-globe .rows .work img { margin:0 }
+.project-globe .rows .location { text-align:right }
+.project-globe .empty { text-align:center; font-size:clamp(18px,2.3cqw,36px); padding-top:20cqh }
+.project-globe .reader {
+  display:grid; grid-template-columns:61% 34%; gap:5%; padding:11cqh 3cqw 5cqh; align-items:center;
+  background:var(--ground); opacity:0; transition:opacity calc(var(--time)*.7);
+}
+.project-globe.reading .reader { opacity:1 }
+.project-globe .back { position:absolute; left:3cqw; top:2cqh; padding:.6em .2em; font-size:clamp(16px,1.5cqw,30px) }
+.project-globe .reader img { width:100%; height:82cqh; object-fit:contain; min-height:0 }
+.project-globe h3 { font-weight:570; letter-spacing:-.05em; font-size:clamp(29px,min(3.9cqw,7.5cqh),80px); line-height:1.01; margin-block:.3em }
+.project-globe .place, .project-globe .artist { font-size:clamp(16px,1.6cqw,30px) }
+.project-globe .place { color:var(--accent) }
+@container (aspect-ratio < 1/1) {
+  .project-globe .bar { grid-template-columns:1fr auto; gap:2.6cqh 2%; padding:4cqh 5cqw }
+  .project-globe h2 { font-size:6.7cqw }
+  .project-globe .switch { justify-content:space-between; gap:3cqw }
+  .project-globe .search { grid-column:span 2; font-size:16px }
+  .project-globe .world { width:min(90cqw,64cqh) }
+  .project-globe .pin { width:max(18px,5cqw) }
+  .project-globe .library { grid-template-columns:1fr 1fr; gap:6cqw 3cqw; padding-inline:4cqw }
+  .project-globe .library.rows { grid-template-columns:1fr }
+  .project-globe .rows .work { grid-template-columns:17% 1fr 23% }
+  .project-globe .reader { grid-template-columns:1fr; gap:4cqh; align-content:center; padding:8cqh 5cqw 3cqh }
+  .project-globe .reader img { height:54cqh }
+  .project-globe h3 { font-size:7.3cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-globe *, .project-globe *::before, .project-globe *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

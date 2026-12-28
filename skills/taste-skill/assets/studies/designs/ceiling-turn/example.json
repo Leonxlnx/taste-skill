@@ -1,0 +1,48 @@
+{
+  "duration": 1430,
+  "paper": "#041318",
+  "ink": "#c8f6f7",
+  "primary": "#4ee0db",
+  "secondary": "#ffa85d",
+  "sections": [
+    {
+      "label": "Cover",
+      "heading": "Light after\ndark"
+    },
+    {
+      "label": "Stills",
+      "heading": "The frames",
+      "stills": [
+        {
+          "image": "media/form/ray.webp",
+          "title": "A streak of red"
+        },
+        {
+          "image": "media/form/passage.webp",
+          "title": "End of the corridor"
+        },
+        {
+          "image": "media/form/arc.webp",
+          "title": "Long exposure"
+        },
+        {
+          "image": "media/equipment/fire.webp",
+          "title": "A circle of coals"
+        },
+        {
+          "image": "media/form/flight.webp",
+          "title": "Stairwell"
+        },
+        {
+          "image": "media/form/diagonal.webp",
+          "title": "A shard of white"
+        }
+      ]
+    },
+    {
+      "label": "Notes",
+      "heading": "Afterimage",
+      "description": "Give your eyes a few moments in the dark. Even a narrow strip of light can draw a whole room. Follow its reflection across the floor, up the wall and back to the source."
+    }
+  ]
+}

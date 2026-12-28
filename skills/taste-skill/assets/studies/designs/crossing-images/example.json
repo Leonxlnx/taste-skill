@@ -1,0 +1,79 @@
+{
+  "label": "Split headline in motion",
+  "background": "#f5f5f7",
+  "autoplay": true,
+  "left": "Already\nin print",
+  "right": "Now in\n(moti",
+  "word": "on)",
+  "notes": [
+    "A collection of printed matter\nseen from a different angle.",
+    "Move the images by dragging\nacross the page.",
+    "Press space to pause."
+  ],
+  "speed": 0.12,
+  "size": 1,
+  "parallax": 0.046,
+  "streak": 0.87,
+  "items": [
+    {
+      "src": "media/prints/airport.webp",
+      "alt": "New York City municipal airports"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "Red stairs in a concrete atrium"
+    },
+    {
+      "src": "media/prints/parks.webp",
+      "alt": "Protect your parks"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along an empty passage"
+    },
+    {
+      "src": "media/form/arc.webp",
+      "alt": "Red light arc"
+    },
+    {
+      "src": "media/prints/fire.webp",
+      "alt": "Prevent forest fire"
+    },
+    {
+      "src": "media/prints/pueblos.webp",
+      "alt": "Pueblos of the Southwest"
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steel stairs"
+    },
+    {
+      "src": "media/prints/planetarium.webp",
+      "alt": "Adler Planetarium"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "A figure in a courtyard of concrete columns"
+    },
+    {
+      "src": "media/form/ray.webp",
+      "alt": "A thin red light in darkness"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "src": "media/prints/grow.webp",
+      "alt": "Let them grow"
+    }
+  ]
+}

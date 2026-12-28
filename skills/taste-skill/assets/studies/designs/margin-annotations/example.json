@@ -1,0 +1,30 @@
+{
+  "title": "Birds in the public eye",
+  "intro": "Three ways to make a passerby look up.",
+  "passages": [
+    {
+      "before": "A small bird nearly fills a black circle.",
+      "after": " Its tail points left. A single bright leaf points the other way, carrying the eye back across the curve of the page. Three small silhouettes move through the open space above.",
+      "note": "The branch leads down to two lines of green lettering.",
+      "image": "media/prints/birds.webp",
+      "alt": "Poster with a bird perched on a branch in front of a black circle"
+    },
+    {
+      "before": "A second bird looks down from a bare branch.",
+      "after": " From a distance the hawk is a single patch of brown. Look again and you notice the red tail, then the thin white marks that follow the shape of the wing.",
+      "note": "The pale field leaves room for a handwritten warning.",
+      "image": "media/prints/hawks.webp",
+      "alt": "A hawk perched on a bare branch"
+    },
+    {
+      "before": "Then the lettering takes flight on its own.",
+      "after": " The gaps between the letters behave like the pale shapes between leaves. Step back and the whole sheet becomes a patch of forest.",
+      "note": "Narrow tree trunks echo the lettering at the head of the sheet.",
+      "image": "media/prints/wildlife.webp",
+      "alt": "A conservation poster with tall trees and a dark forest floor"
+    }
+  ],
+  "paper": "#f7efd4",
+  "ink": "#26372c",
+  "accent": "#932813"
+}

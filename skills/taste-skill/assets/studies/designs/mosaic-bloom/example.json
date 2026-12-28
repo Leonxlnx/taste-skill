@@ -1,0 +1,9 @@
+{
+  "image": "media/transit/poppy.webp",
+  "alt": "Orange poppy against green foliage",
+  "paper": "#f7eede",
+  "opening": 3,
+  "detail": 6,
+  "scale": 0.76,
+  "speed": 1
+}

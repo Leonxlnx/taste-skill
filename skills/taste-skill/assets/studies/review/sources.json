@@ -1,0 +1,5331 @@
+[
+  {
+    "domain": "108.supply",
+    "name": "108 Supply",
+    "links": [
+      {
+        "url": "https://108.supply/motion/category/collections",
+        "studies": [
+          {
+            "role": "site",
+            "id": "motion-covers",
+            "ref": "72",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "javaee.solutions",
+    "name": "A life in storeys",
+    "links": [
+      {
+        "url": "https://javaee.solutions/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "night-inspection",
+            "ref": "125",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "acmecups.nz",
+    "name": "Acme Cups",
+    "links": [
+      {
+        "url": "https://acmecups.nz/products/roman-cup-medium-kawakawa",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pour-scale",
+            "ref": "133",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "activetheory.net",
+    "name": "Active Theory",
+    "links": [
+      {
+        "url": "https://activetheory.net/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "prism-selector",
+            "ref": "80",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "aifordevs.org",
+    "name": "AI for Devs",
+    "links": [
+      {
+        "url": "https://aifordevs.org/articles",
+        "studies": [
+          {
+            "role": "site",
+            "id": "article-flight",
+            "ref": "119",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "airbnb.com",
+    "name": "Airbnb",
+    "links": [
+      {
+        "url": "https://www.airbnb.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "itinerary-bar",
+            "ref": "230",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "alexandracapitanescu.com",
+    "name": "Alexandra Căpitănescu",
+    "links": [
+      {
+        "url": "https://alexandracapitanescu.com/en#merch",
+        "studies": [
+          {
+            "role": "site",
+            "id": "rack-turn",
+            "ref": "132",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "almadalabel.com",
+    "name": "Almada Label",
+    "links": [
+      {
+        "url": "https://almadalabel.com/pages/autumn-winter-26-runway",
+        "studies": [
+          {
+            "role": "site",
+            "id": "look-ledger",
+            "ref": "135",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "apple.com",
+    "name": "Apple",
+    "links": [
+      {
+        "url": "https://www.apple.com/iphone-18-pro/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "feature-focus",
+            "ref": "08",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "aperture-comparison",
+            "ref": "23",
+            "phoneReference": true
+          },
+          {
+            "role": "related",
+            "id": "solar-journal",
+            "ref": "L6",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.apple.com/airpods-pro/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "wavefront-halo",
+            "ref": "168",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "cutaway-scroll",
+            "ref": "182",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "interval-stories",
+            "ref": "183",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "solar-journal",
+            "ref": "L6",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "armadasnow.com",
+    "name": "Armada",
+    "links": [
+      {
+        "url": "https://www.armadasnow.com/en-us/collections/mens-apparel",
+        "studies": [
+          {
+            "role": "site",
+            "id": "collection-variants",
+            "ref": "77",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "recursive.design",
+    "name": "Arrow Type",
+    "links": [
+      {
+        "url": "https://www.recursive.design/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "letter-lattice",
+            "ref": "35",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "artemiilebedev.com",
+    "name": "Artemii Lebedev",
+    "links": [
+      {
+        "url": "https://artemiilebedev.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "strip-switch",
+            "ref": "120",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "artis.onform.studio",
+    "name": "ARTIS: From the Milky Way to a Microbe",
+    "links": [
+      {
+        "url": "https://artis.onform.studio/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "cloud-atlas",
+            "ref": "210",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "lab.dbit.one",
+    "name": "Atlas of Uzbekistan",
+    "links": [
+      {
+        "url": "https://lab.dbit.one/atlas/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "passage-chain",
+            "ref": "211",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "offsite.attio.com",
+    "name": "Attio Offsite",
+    "links": [
+      {
+        "url": "https://offsite.attio.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "gallery-unfold",
+            "ref": "126",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "launch.joinautopilot.com",
+    "name": "Autopilot",
+    "links": [
+      {
+        "url": "https://launch.joinautopilot.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "expanding-catalogue",
+            "ref": "74",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "avilus.com",
+    "name": "Avilus",
+    "links": [
+      {
+        "url": "https://www.avilus.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "height-markers",
+            "ref": "139",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "avrio.sa",
+    "name": "Avrio",
+    "links": [
+      {
+        "url": "https://avrio.sa/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mirror-locale",
+            "ref": "57",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "awaytravel.com",
+    "name": "Away",
+    "links": [
+      {
+        "url": "https://www.awaytravel.com/pages/compare-carry-ons",
+        "studies": [
+          {
+            "role": "site",
+            "id": "format-comparison",
+            "ref": "76",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "awwwards.com",
+    "name": "Awwwards",
+    "links": [
+      {
+        "url": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "photo-essay",
+            "ref": "L2",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "photo-headline",
+            "ref": "03",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "question-orbit",
+            "ref": "13",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "spoke-count",
+            "ref": "21",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "photo-passage",
+            "ref": "25",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/sites/garcy-studio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "studio-tour",
+            "ref": "L3",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "spiral-reel",
+            "ref": "04",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "curved-wall",
+            "ref": "16",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "event-program",
+            "ref": "L4",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "corner-curtain",
+            "ref": "12",
+            "phoneReference": true
+          },
+          {
+            "role": "recording",
+            "id": "postcard-stack",
+            "ref": "22",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "type-wheel",
+            "ref": "06",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/event-agenda-chande-bootcamp-2026",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "agenda-aperture",
+            "ref": "07",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/pixel-dissolve-transition-kube-pill",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "pixel-cascade",
+            "ref": "52",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/aperture-page-transition-flareshoot",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "shutter-blades",
+            "ref": "53",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/frost-melts-into-warmth-onsenspa-niseko",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "frost-thaw",
+            "ref": "54",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/card-to-profile-view-transition-dazed-mena-100",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "card-profile",
+            "ref": "55",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/burning-through-the-page-recto-verso",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "ember-edge",
+            "ref": "56",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/language-switch-transition-avrio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "mirror-locale",
+            "ref": "57",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/koppie-ridge-page-wipe-into-the-work-bushkoppies",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "ridge-crossing",
+            "ref": "58",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/a-strip-of-film-opens-the-doors-to-the-gallery-pellucid-studio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "sprocket-door",
+            "ref": "59",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/scatter-carnevale",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "scatter-layout",
+            "ref": "60",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/cutscene-transition-lucerra-2",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "light-threshold",
+            "ref": "61",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/stories-transition-monolith-2",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "story-chain",
+            "ref": "62",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/works-to-studio-transition-uzu-inc",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "split-horizon",
+            "ref": "63",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/mix-match-blocks-sofia-ossmans-little-world-1",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "portrait-blocks",
+            "ref": "69",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/chawan-product-details-by-scroll-chawan",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "kit-unfolding",
+            "ref": "70",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/product-page-fitosauna",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "detail-wheel",
+            "ref": "71",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/motion-collection-deck-108-supply",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "motion-covers",
+            "ref": "72",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/pdp-esther",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "product-spine",
+            "ref": "73",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/carousel-autopilot",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "expanding-catalogue",
+            "ref": "74",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/mobile-armada",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "collection-variants",
+            "ref": "77",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-root-food-root-food",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "chapter-spines",
+            "ref": "78",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/projects-menu-buena-suerte",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "motif-register",
+            "ref": "79",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-transition-immersive-garden-website",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "phrase-ripple",
+            "ref": "81",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/dynamic-menu-siena-film-foundation",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "ticket-switchboard",
+            "ref": "82",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-gini-vini-gini-vini-1",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "panorama-dock",
+            "ref": "83",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-navbar-super-evil-genius-corp",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "pixel-directory",
+            "ref": "84",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/big-menu-animation-polecat-agency",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "index-bellows",
+            "ref": "85",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/variable-typography-coutumes",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "weight-trail",
+            "ref": "99",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/hover-on-typography-pistacchio-caffe",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "tilted-ink",
+            "ref": "100",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/kinetic-slogan-plan-a-z",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "slogan-slot",
+            "ref": "101",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/kinetic-typography-rolling-numbers-equinox",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "split-counter",
+            "ref": "102",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/particle-name-assembling-on-scroll-diego-gomes-ai-designer",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "revision-title",
+            "ref": "103",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/everything-changes-scroll-driven-typography-money-in-check-a-novel-by-oscar-perez",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "outline-reading",
+            "ref": "104",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/kinetic-typography-animation-joseadrianbuctuanon-dev",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "word-spotlight",
+            "ref": "105",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/scramble-text-reveal-chris-williams-art-gallery",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "caption-decoder",
+            "ref": "106",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/text-animation-sidewave",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "focus-sweep",
+            "ref": "107",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/brush-written-headline-and-text-reveal-on-washi-paper-onsenspa-niseko",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "written-passage",
+            "ref": "108",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/interactive-text-wrap-dirtyhands-interior-ceramics",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "margin-wrap",
+            "ref": "109",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/curved-text-animation-beevrac",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "arched-type",
+            "ref": "110",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/scroll-animation-text-explosive-trionn-1",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "letter-burst",
+            "ref": "111",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/e2vc-letter-bounce-footer-game-e2vc",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "bouncing-letters",
+            "ref": "112",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/wordmark-that-tips-over-and-becomes-a-road-jammie",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "runway-word",
+            "ref": "115",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/cdg-express-through-the-train-window-cdg-express-brand-guidelines",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "carriage-window",
+            "ref": "116",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/index-to-work-and-on-to-the-next-mimom-portfolio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "angled-cover",
+            "ref": "117",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/overscroll-curtain-hero-morph-gavril-co",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "teaser-morph",
+            "ref": "118",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/cover-travels-into-its-article-ai-for-devs",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "article-flight",
+            "ref": "119",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/webgl-fullscreen-to-carousel-artemii-lebedev-1",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "strip-switch",
+            "ref": "120",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/pricing-section-odama",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "stacked-options",
+            "ref": "121",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/random-vhs-page-transitions-nathan-trost",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "tracking-change",
+            "ref": "122",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/led-ceiling-page-transition-colors-la-garriga",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "ceiling-turn",
+            "ref": "123",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/waveform-curtain-odishon",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "bowed-screen",
+            "ref": "124",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/day-to-night-a-life-in-storeys",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "night-inspection",
+            "ref": "125",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/into-the-gallery-https-offsite-attio-com",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "gallery-unfold",
+            "ref": "126",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/grain-to-grain-transitions-one-grain",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "grain-field",
+            "ref": "127",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/deal-a-new-terrain-mecha-corporation",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "contour-mode",
+            "ref": "128",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/interactive-3d-drawing-sheet-the-rock-ramp",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "blueprint-planner",
+            "ref": "129",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/zipper-product-gallery-kheiro",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "zipper-viewer",
+            "ref": "130",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/watch-exploded-view-pragen-hatlen",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "exploded-frame",
+            "ref": "131",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/3d-merch-rail-alexandra-capitanescu",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "rack-turn",
+            "ref": "132",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/product-cards-that-fly-to-their-own-page-kesbeke",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "tile-takeover",
+            "ref": "134",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/shop-the-look-almada-label",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "look-ledger",
+            "ref": "135",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/build-a-marquee-number-set-miami-party-decor",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "address-tiles",
+            "ref": "136",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/tap-the-shutter-for-the-next-photo-m-mode",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "shutter-roll",
+            "ref": "137",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/3d-shop-counter-product-showcase-orange-panda",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "counter-display",
+            "ref": "138",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/product-cards-with-height-markers-avilus",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "height-markers",
+            "ref": "139",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/drag-to-compare-sease-point-of-view",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "drop-pairing",
+            "ref": "140",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/hotspot-interaction-carlos-sainz",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "secretary-tour",
+            "ref": "141",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/fix-chocolate-bar-detail-page-fix-dessert-chocolatier",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "panorama-box",
+            "ref": "142",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/motion-mark-clennon",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "mirror-scroll",
+            "ref": "157",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/project-gallery-bruno-arizio-portfolio-2",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "preview-reel",
+            "ref": "159",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/photo-gallery-ottografie-2025",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "album-capsule",
+            "ref": "161",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/archive-db-dsgn",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "twin-index",
+            "ref": "162",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/image-selector-perspectives",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "paired-plates",
+            "ref": "163",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/gallery-takamitsu-motoyoshi",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "channel-focus",
+            "ref": "164",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/onto-work-onto",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "feature-dock",
+            "ref": "165",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/infinite-slider-gallery-index-non-linear-studio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "blur-atlas",
+            "ref": "166",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/yza-voku-archive-yza-voku",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "caption-axis",
+            "ref": "167",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/the-camera-closes-in-on-the-stern-a-wave-edge-opens-the-interior-venus-aurelia-105",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "waterline-dive",
+            "ref": "209",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/clouds-open-on-the-park-artis-a-concept-by-onform",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "cloud-atlas",
+            "ref": "210",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/flight-through-the-arches-atlas-of-uzbekistan",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "passage-chain",
+            "ref": "211",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/chapter-transition-noren",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "triptych-run",
+            "ref": "212",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/the-opening-productivity-2021-2026",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "negative-lift",
+            "ref": "218",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/search-bar-morphs-into-a-chat-cheese-ai",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "glass-sequence",
+            "ref": "219",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "customiser.bang-olufsen.com",
+    "name": "Bang & Olufsen",
+    "links": [
+      {
+        "url": "https://customiser.bang-olufsen.com/en/beosound-shape/gamma/design",
+        "studies": [
+          {
+            "role": "site",
+            "id": "photo-honeycomb",
+            "ref": "68",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ciechanow.ski",
+    "name": "Bartosz Ciechanowski",
+    "links": [
+      {
+        "url": "https://ciechanow.ski/cameras-and-lenses/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "exposure-page",
+            "ref": "153",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "basement.studio",
+    "name": "Basement Studio",
+    "links": [
+      {
+        "url": "https://basement.studio/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "structure-wipe",
+            "ref": "91",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "basicagency.com",
+    "name": "BASIC/DEPT®",
+    "links": [
+      {
+        "url": "https://www.basicagency.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "drawer-shelf",
+            "ref": "87",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "basseq.com",
+    "name": "Basseq",
+    "links": [
+      {
+        "url": "https://basseq.com/fun/telescopictext/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "growing-sentence",
+            "ref": "150",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "beevrac.fr",
+    "name": "BeeVrac",
+    "links": [
+      {
+        "url": "https://beevrac.fr/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "arched-type",
+            "ref": "110",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "worrydream.com",
+    "name": "Bret Victor",
+    "links": [
+      {
+        "url": "https://worrydream.com/ExplorableExplanations/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "reactive-passage",
+            "ref": "151",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "brunoarizio.com",
+    "name": "Bruno Arizio",
+    "links": [
+      {
+        "url": "https://brunoarizio.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "preview-reel",
+            "ref": "159",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "buenasuerte.cl",
+    "name": "Buena Suerte",
+    "links": [
+      {
+        "url": "https://buenasuerte.cl/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "motif-register",
+            "ref": "79",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "builders-club.com",
+    "name": "Builders Club",
+    "links": [
+      {
+        "url": "https://builders-club.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "edge-cases",
+            "ref": "160",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "bushkoppies.com",
+    "name": "BUSHKOPPIES",
+    "links": [
+      {
+        "url": "https://bushkoppies.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ridge-crossing",
+            "ref": "58",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "carlossainz.es",
+    "name": "Carlos Sainz",
+    "links": [
+      {
+        "url": "https://www.carlossainz.es/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "secretary-tour",
+            "ref": "141",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "carnevale.co",
+    "name": "Carnevale",
+    "links": [
+      {
+        "url": "https://carnevale.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "scatter-layout",
+            "ref": "60",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "bruno.co",
+    "name": "CDG Express, Brand Guidelines",
+    "links": [
+      {
+        "url": "https://www.bruno.co/hello-paris",
+        "studies": [
+          {
+            "role": "site",
+            "id": "carriage-window",
+            "ref": "116",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "chandebootcamp.com",
+    "name": "Chande Bootcamp 2026",
+    "links": [
+      {
+        "url": "https://chandebootcamp.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "event-program",
+            "ref": "L4",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "agenda-aperture",
+            "ref": "07",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "corner-curtain",
+            "ref": "12",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "postcard-stack",
+            "ref": "22",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "chawanset.com",
+    "name": "Chawan",
+    "links": [
+      {
+        "url": "https://chawanset.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "kit-unfolding",
+            "ref": "70",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "chriswilliamsart.com",
+    "name": "Chris Williams Art Gallery",
+    "links": [
+      {
+        "url": "https://www.chriswilliamsart.com/work/wolfstein/approaching-weather/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "caption-decoder",
+            "ref": "106",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "cielrose.tv",
+    "name": "Ciel Rose",
+    "links": [
+      {
+        "url": "https://cielrose.tv/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "bowed-screen",
+            "ref": "124",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "wearecollins.com",
+    "name": "COLLINS",
+    "links": [
+      {
+        "url": "https://wearecollins.com/case-studies/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "poster-shelf",
+            "ref": "156",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "colorslagarriga.com",
+    "name": "Colors La Garriga",
+    "links": [
+      {
+        "url": "https://colorslagarriga.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ceiling-turn",
+            "ref": "123",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "commons.wikimedia.org",
+    "name": "commons.wikimedia.org",
+    "links": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:The_French_Alps_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "pollen-halo",
+            "ref": "97",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Rural_Mountain_Hiking_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Lyngen_Alps,_Norway_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Villages_in_the_mountain_valley_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Grassy_snowy_mountains,_Geiranger_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:A_cabin_among_the_snowy_forest_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Floral_Delivery_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_living_room_table_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Craft_supplies_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pexels-photo-461035.jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "coutumes.com",
+    "name": "Coutumes",
+    "links": [
+      {
+        "url": "https://coutumes.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "weight-trail",
+            "ref": "99",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "cssgrid-generator.netlify.app",
+    "name": "CSS Grid Generator",
+    "links": [
+      {
+        "url": "https://cssgrid-generator.netlify.app/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "span-editor",
+            "ref": "202",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "cuberto.com",
+    "name": "Cuberto",
+    "links": [
+      {
+        "url": "https://cuberto.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "opening-cases",
+            "ref": "216",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "cubic-bezier.com",
+    "name": "Cubic Bézier by Lea Verou",
+    "links": [
+      {
+        "url": "https://cubic-bezier.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "easing-race",
+            "ref": "200",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "djr.com",
+    "name": "David Jonathan Ross",
+    "links": [
+      {
+        "url": "https://djr.com/fit",
+        "studies": [
+          {
+            "role": "site",
+            "id": "headline-fit",
+            "ref": "40",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "davidebaratta.com",
+    "name": "Davide Baratta",
+    "links": [
+      {
+        "url": "https://www.davidebaratta.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "twin-index",
+            "ref": "162",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dazed100.dazed.me",
+    "name": "Dazed MENA 100",
+    "links": [
+      {
+        "url": "https://dazed100.dazed.me/razan-alsoghayer",
+        "studies": [
+          {
+            "role": "site",
+            "id": "card-profile",
+            "ref": "55",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "demofestival.com",
+    "name": "DEMO Festival",
+    "links": [
+      {
+        "url": "https://demofestival.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "elastic-quadrants",
+            "ref": "94",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "diegogomes.nl",
+    "name": "Diego Gomes",
+    "links": [
+      {
+        "url": "https://diegogomes.nl/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "revision-title",
+            "ref": "103",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "digitaldesigndays.com",
+    "name": "Digital Design Days",
+    "links": [
+      {
+        "url": "https://www.digitaldesigndays.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "folded-depth",
+            "ref": "95",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dinamopipeline.com",
+    "name": "Dinamo",
+    "links": [
+      {
+        "url": "https://dinamopipeline.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "type-broadcast",
+            "ref": "33",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dirtyhands.space",
+    "name": "Dirty Hands",
+    "links": [
+      {
+        "url": "https://dirtyhands.space/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "margin-wrap",
+            "ref": "109",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "distill.pub",
+    "name": "Distill",
+    "links": [
+      {
+        "url": "https://distill.pub/2016/misread-tsne/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "moire-essay",
+            "ref": "145",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ditherit.com",
+    "name": "Dither it!",
+    "links": [
+      {
+        "url": "https://ditherit.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "dither-sheet",
+            "ref": "201",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dogstudio.co",
+    "name": "Dogstudio",
+    "links": [
+      {
+        "url": "https://dogstudio.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "dial-selector",
+            "ref": "227",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dondregreen.com",
+    "name": "Dondre Green",
+    "links": [
+      {
+        "url": "https://www.dondregreen.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.dondregreen.com/stories",
+        "studies": [
+          {
+            "role": "site",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "duten.com",
+    "name": "Duten",
+    "links": [
+      {
+        "url": "https://www.duten.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "language-finder",
+            "ref": "228",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "e2.vc",
+    "name": "e2vc",
+    "links": [
+      {
+        "url": "https://e2.vc/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "bouncing-letters",
+            "ref": "112",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "eaglesnest.sergesyutkin.com",
+    "name": "Eagle’s Nest",
+    "links": [
+      {
+        "url": "https://eaglesnest.sergesyutkin.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "glass-sequence",
+            "ref": "219",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "earth.nullschool.net",
+    "name": "Earth Nullschool",
+    "links": [
+      {
+        "url": "https://earth.nullschool.net/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "current-atlas",
+            "ref": "196",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "eliashanzer.com",
+    "name": "Elias Hanzer",
+    "links": [
+      {
+        "url": "https://www.eliashanzer.com/phase/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "segment-type",
+            "ref": "189",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "emotion-agency.com",
+    "name": "Emotion Agency",
+    "links": [
+      {
+        "url": "https://emotion-agency.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pollen-halo",
+            "ref": "97",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "equinox.com",
+    "name": "Equinox",
+    "links": [
+      {
+        "url": "https://www.equinox.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "split-counter",
+            "ref": "102",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "esther.studiofreight.dev",
+    "name": "Esther",
+    "links": [
+      {
+        "url": "https://esther.studiofreight.dev/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "product-spine",
+            "ref": "73",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "madebyevan.com",
+    "name": "Evan Wallace",
+    "links": [
+      {
+        "url": "https://madebyevan.com/webgl-water/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ripple-basin",
+            "ref": "50",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "9elements.github.io",
+    "name": "Fancy Border Radius",
+    "links": [
+      {
+        "url": "https://9elements.github.io/fancy-border-radius/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "radius-crop",
+            "ref": "204",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "figma.com",
+    "name": "Figma",
+    "links": [
+      {
+        "url": "https://www.figma.com/color-wheel/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "harmony-wheel",
+            "ref": "198",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fitosauna.com",
+    "name": "Fitosauna",
+    "links": [
+      {
+        "url": "https://fitosauna.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "detail-wheel",
+            "ref": "71",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fixchocolatier.com",
+    "name": "FIX Dessert Chocolatier",
+    "links": [
+      {
+        "url": "https://www.fixchocolatier.com/hero-bars/cant-get-knafeh-of-it",
+        "studies": [
+          {
+            "role": "site",
+            "id": "panorama-box",
+            "ref": "142",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "flareshoot.com",
+    "name": "flareshoot",
+    "links": [
+      {
+        "url": "https://flareshoot.com/work",
+        "studies": [
+          {
+            "role": "site",
+            "id": "shutter-blades",
+            "ref": "53",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "folger.edu",
+    "name": "Folger Shakespeare Library",
+    "links": [
+      {
+        "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "scene-lines",
+            "ref": "152",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fontshare.com",
+    "name": "Fontshare",
+    "links": [
+      {
+        "url": "https://www.fontshare.com/pairs",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pair-proof",
+            "ref": "39",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "formandagency.net",
+    "name": "Form and Agency",
+    "links": [
+      {
+        "url": "https://formandagency.net/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "vertical-ligatures",
+            "ref": "194",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "garcy.studio",
+    "name": "Garcy Studio",
+    "links": [
+      {
+        "url": "https://www.garcy.studio/#/moment",
+        "studies": [
+          {
+            "role": "site",
+            "id": "studio-tour",
+            "ref": "L3",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "spiral-reel",
+            "ref": "04",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.garcy.studio/projects/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "curved-wall",
+            "ref": "16",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "gavrilenko.fr",
+    "name": "Gavril&Co",
+    "links": [
+      {
+        "url": "https://www.gavrilenko.fr/en/projects/pimpan/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "teaser-morph",
+            "ref": "118",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "getwaves.io",
+    "name": "Get Waves",
+    "links": [
+      {
+        "url": "https://getwaves.io/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "edge-maker",
+            "ref": "205",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ginivini.com",
+    "name": "Gini Vini",
+    "links": [
+      {
+        "url": "https://www.ginivini.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "panorama-dock",
+            "ref": "83",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "goodhandover.co.uk",
+    "name": "Goodhandover",
+    "links": [
+      {
+        "url": "https://goodhandover.co.uk/web-effects/depth-map-relighting/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "relief-light",
+            "ref": "181",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "artsandculture.google.com",
+    "name": "Google Arts & Culture",
+    "links": [
+      {
+        "url": "https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g",
+        "studies": [
+          {
+            "role": "site",
+            "id": "art-inspector",
+            "ref": "10",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fonts.withgoogle.com",
+    "name": "Google Fonts and Vectro Type",
+    "links": [
+      {
+        "url": "https://fonts.withgoogle.com/kablammo",
+        "studies": [
+          {
+            "role": "site",
+            "id": "burst-lettering",
+            "ref": "184",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "gt-flexa.com",
+    "name": "Grilli Type",
+    "links": [
+      {
+        "url": "https://gt-flexa.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "elastic-format",
+            "ref": "38",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "axis-orbit",
+            "ref": "41",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "gt-planar.com",
+    "name": "Grilli Type",
+    "links": [
+      {
+        "url": "https://gt-planar.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "speed-title",
+            "ref": "187",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "gt-alpina.com",
+    "name": "Grilli Type",
+    "links": [
+      {
+        "url": "https://gt-alpina.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pitch-shift",
+            "ref": "193",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "harvard.edu",
+    "name": "Harvard University",
+    "links": [
+      {
+        "url": "https://www.harvard.edu/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "campus-directory",
+            "ref": "229",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "exat.hottype.co",
+    "name": "Hot Type",
+    "links": [
+      {
+        "url": "https://exat.hottype.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "stroke-duet",
+            "ref": "190",
+            "phoneReference": false
+          },
+          {
+            "role": "site",
+            "id": "type-orbits",
+            "ref": "191",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "igloo.inc",
+    "name": "Igloo Inc",
+    "links": [
+      {
+        "url": "https://www.igloo.inc/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "strata-tower",
+            "ref": "98",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ikea.com",
+    "name": "IKEA",
+    "links": [
+      {
+        "url": "https://www.ikea.com/us/en/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "image-index",
+            "ref": "225",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "img-auto-parallax.vercel.app",
+    "name": "img-auto-parallax",
+    "links": [
+      {
+        "url": "https://img-auto-parallax.vercel.app/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "depth-print",
+            "ref": "176",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "immersive-g.com",
+    "name": "Immersive Garden",
+    "links": [
+      {
+        "url": "https://immersive-g.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "phrase-ripple",
+            "ref": "81",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "jammie.ai",
+    "name": "jammie",
+    "links": [
+      {
+        "url": "https://jammie.ai/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "runway-word",
+            "ref": "115",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "jonasreymondin.com",
+    "name": "Jonas Reymondin",
+    "links": [
+      {
+        "url": "https://jonasreymondin.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "echo-reel",
+            "ref": "179",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "joseadrianbuctuanon.dev",
+    "name": "José Adrian Buctuanon",
+    "links": [
+      {
+        "url": "https://joseadrianbuctuanon.dev/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "word-spotlight",
+            "ref": "105",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "joshwcomeau.com",
+    "name": "Josh W. Comeau",
+    "links": [
+      {
+        "url": "https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "elastic-measure",
+            "ref": "154",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.joshwcomeau.com/shadow-palette/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "shadow-table",
+            "ref": "207",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "joshworth.com",
+    "name": "Josh Worth",
+    "links": [
+      {
+        "url": "https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
+        "studies": [
+          {
+            "role": "site",
+            "id": "deep-ruler",
+            "ref": "232",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kesbeke.onform.studio",
+    "name": "Kesbeke",
+    "links": [
+      {
+        "url": "https://kesbeke.onform.studio/#potten",
+        "studies": [
+          {
+            "role": "site",
+            "id": "tile-takeover",
+            "ref": "134",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "keyboard-layout-editor.com",
+    "name": "Keyboard Layout Editor",
+    "links": [
+      {
+        "url": "https://www.keyboard-layout-editor.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "key-legends",
+            "ref": "197",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kheiro.gr",
+    "name": "Kheiro",
+    "links": [
+      {
+        "url": "https://kheiro.gr/product/uniform/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "zipper-viewer",
+            "ref": "130",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kikk.be",
+    "name": "KIKK",
+    "links": [
+      {
+        "url": "https://www.kikk.be/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "comet-lettering",
+            "ref": "96",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kissbranding.co.uk",
+    "name": "KISS Branding",
+    "links": [
+      {
+        "url": "https://kissbranding.co.uk/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "type-wheel",
+            "ref": "06",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "klim.co.nz",
+    "name": "Klim Type Foundry",
+    "links": [
+      {
+        "url": "https://klim.co.nz/fonts/soehne/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "specimen-lines",
+            "ref": "37",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "koalastothemax.com",
+    "name": "Koalas to the Max",
+    "links": [
+      {
+        "url": "https://www.koalastothemax.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mosaic-bloom",
+            "ref": "48",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kubeandpill.xyz",
+    "name": "Kube & Pill",
+    "links": [
+      {
+        "url": "https://kubeandpill.xyz/works",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pixel-cascade",
+            "ref": "52",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "litcharts.com",
+    "name": "LitCharts Shakescleare",
+    "links": [
+      {
+        "url": "https://www.litcharts.com/shakescleare/shakespeare-translations/hamlet/act-1-scene-1",
+        "studies": [
+          {
+            "role": "site",
+            "id": "parallel-text",
+            "ref": "155",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "lucerra.co",
+    "name": "LUCERRÁ",
+    "links": [
+      {
+        "url": "https://lucerra.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "light-threshold",
+            "ref": "61",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "lusion.co",
+    "name": "Lusion",
+    "links": [
+      {
+        "url": "https://lusion.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ceramic-tumble",
+            "ref": "44",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "m-mode.cam",
+    "name": "M-Mode",
+    "links": [
+      {
+        "url": "https://m-mode.cam/#street",
+        "studies": [
+          {
+            "role": "site",
+            "id": "shutter-roll",
+            "ref": "137",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mplus.org.hk",
+    "name": "M+ Hong Kong",
+    "links": [
+      {
+        "url": "https://www.mplus.org.hk/en/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "visitor-desk",
+            "ref": "223",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "masaigon.space",
+    "name": "Má Sài Gòn (Space)",
+    "links": [
+      {
+        "url": "https://masaigon.space/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "color-surge",
+            "ref": "220",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "maggieappleton.com",
+    "name": "Maggie Appleton",
+    "links": [
+      {
+        "url": "https://maggieappleton.com/garden-history",
+        "studies": [
+          {
+            "role": "site",
+            "id": "article-minimap",
+            "ref": "147",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "perspectives.mappmtl.com",
+    "name": "MAPP MTL Perspectives",
+    "links": [
+      {
+        "url": "https://perspectives.mappmtl.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "paired-plates",
+            "ref": "163",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mariavasilyeva.com",
+    "name": "Maria Vasilyeva",
+    "links": [
+      {
+        "url": "https://www.mariavasilyeva.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "markclennon.com",
+    "name": "Mark Clennon",
+    "links": [
+      {
+        "url": "https://www.markclennon.com/motion",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mirror-scroll",
+            "ref": "157",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mechacorp.ai",
+    "name": "Mecha Corporation",
+    "links": [
+      {
+        "url": "https://www.mechacorp.ai/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "contour-mode",
+            "ref": "128",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mersi-architecture.com",
+    "name": "MERSI Architecture",
+    "links": [
+      {
+        "url": "https://www.mersi-architecture.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "paired-drift",
+            "ref": "214",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "meshgradient.in",
+    "name": "Mesh Gradient",
+    "links": [
+      {
+        "url": "https://meshgradient.in/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mesh-recipe",
+            "ref": "203",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "miamipartydecor.com",
+    "name": "Miami Party Decor",
+    "links": [
+      {
+        "url": "https://miamipartydecor.com/collections/marquee-numbers/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "address-tiles",
+            "ref": "136",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mimom.net",
+    "name": "mimom Portfolio",
+    "links": [
+      {
+        "url": "https://mimom.net/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "angled-cover",
+            "ref": "117",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "mit.edu",
+    "name": "MIT",
+    "links": [
+      {
+        "url": "https://www.mit.edu/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "section-rail",
+            "ref": "226",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "moneyincheck.org",
+    "name": "Money in Check",
+    "links": [
+      {
+        "url": "https://moneyincheck.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "outline-reading",
+            "ref": "104",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "monolith.odama.io",
+    "name": "Monolith",
+    "links": [
+      {
+        "url": "https://monolith.odama.io/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "story-chain",
+            "ref": "62",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "monopo.london",
+    "name": "monopo london",
+    "links": [
+      {
+        "url": "https://monopo.london/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "translation-lens",
+            "ref": "42",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nakedcityfilms.com",
+    "name": "Naked City Films",
+    "links": [
+      {
+        "url": "https://www.nakedcityfilms.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "window-emblem",
+            "ref": "217",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nasa.gov",
+    "name": "NASA",
+    "links": [
+      {
+        "url": "https://www.nasa.gov/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "dispatch-switch",
+            "ref": "222",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nathantrost.com",
+    "name": "Nathan Trost",
+    "links": [
+      {
+        "url": "https://www.nathantrost.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "tracking-change",
+            "ref": "122",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "naturalearthdata.com",
+    "name": "naturalearthdata.com",
+    "links": [
+      {
+        "url": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+        "studies": [
+          {
+            "role": "related",
+            "id": "current-atlas",
+            "ref": "196",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "naturalhistory.si.edu",
+    "name": "naturalhistory.si.edu",
+    "links": [
+      {
+        "url": "https://naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins",
+        "studies": [
+          {
+            "role": "related",
+            "id": "deep-ruler",
+            "ref": "232",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "non-linear.studio",
+    "name": "Non-Linear Studio",
+    "links": [
+      {
+        "url": "https://non-linear.studio/archive",
+        "studies": [
+          {
+            "role": "site",
+            "id": "blur-atlas",
+            "ref": "166",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "norensenigallia.com",
+    "name": "Noren Senigallia",
+    "links": [
+      {
+        "url": "https://www.norensenigallia.com/en/cuisine",
+        "studies": [
+          {
+            "role": "site",
+            "id": "triptych-run",
+            "ref": "212",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nps.gov",
+    "name": "nps.gov",
+    "links": [
+      {
+        "url": "https://www.nps.gov/articles/000/permian-period.htm",
+        "studies": [
+          {
+            "role": "related",
+            "id": "deep-ruler",
+            "ref": "232",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.nps.gov/fobu/learn/nature/geology.htm",
+        "studies": [
+          {
+            "role": "related",
+            "id": "deep-ruler",
+            "ref": "232",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ncase.me",
+    "name": "Nutshell by Nicky Case",
+    "links": [
+      {
+        "url": "https://ncase.me/nutshell/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "nested-glossary",
+            "ref": "149",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "variable.occupantfonts.com",
+    "name": "Occupant Fonts",
+    "links": [
+      {
+        "url": "https://variable.occupantfonts.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "breathing-initial",
+            "ref": "186",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "odama.io",
+    "name": "Odama",
+    "links": [
+      {
+        "url": "https://odama.io/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "stacked-options",
+            "ref": "121",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "onegrain.world",
+    "name": "One Grain",
+    "links": [
+      {
+        "url": "https://onegrain.world/#granite",
+        "studies": [
+          {
+            "role": "site",
+            "id": "grain-field",
+            "ref": "127",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "onsenspa-niseko.com",
+    "name": "onsenSPA Niseko",
+    "links": [
+      {
+        "url": "https://onsenspa-niseko.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "frost-thaw",
+            "ref": "54",
+            "phoneReference": false
+          },
+          {
+            "role": "site",
+            "id": "written-passage",
+            "ref": "108",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "studio-onto.com",
+    "name": "Onto",
+    "links": [
+      {
+        "url": "https://studio-onto.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "feature-dock",
+            "ref": "165",
+            "phoneReference": false
+          }
+        ]
+      },
+      {
+        "url": "https://studio-onto.com/work",
+        "studies": [
+          {
+            "role": "related",
+            "id": "feature-dock",
+            "ref": "165",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "orangepanda.nl",
+    "name": "Orange Panda",
+    "links": [
+      {
+        "url": "https://www.orangepanda.nl/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "counter-display",
+            "ref": "138",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "oscarpico.es",
+    "name": "Oscar Pico",
+    "links": [
+      {
+        "url": "https://www.oscarpico.es/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "cube-takeover",
+            "ref": "180",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ottografie.nl",
+    "name": "Ottografie",
+    "links": [
+      {
+        "url": "https://www.ottografie.nl/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "album-capsule",
+            "ref": "161",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pangrampangram.com",
+    "name": "Pangram Pangram Foundry",
+    "links": [
+      {
+        "url": "https://pangrampangram.com/products/neue-montreal",
+        "studies": [
+          {
+            "role": "site",
+            "id": "glyph-measure",
+            "ref": "36",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "vincentgarreau.com",
+    "name": "particles.js",
+    "links": [
+      {
+        "url": "https://vincentgarreau.com/particles.js/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "thread-constellation",
+            "ref": "49",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "paveldogreat.github.io",
+    "name": "Pavel Dobryakov",
+    "links": [
+      {
+        "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pigment-current",
+            "ref": "46",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pellucid.studio",
+    "name": "Pellucid Studio",
+    "links": [
+      {
+        "url": "https://pellucid.studio/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "sprocket-door",
+            "ref": "59",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pistacchioecaffe.it",
+    "name": "Pistacchio e Caffè",
+    "links": [
+      {
+        "url": "https://pistacchioecaffe.it/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "tilted-ink",
+            "ref": "100",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "plan-az.com",
+    "name": "Plan A–Z",
+    "links": [
+      {
+        "url": "https://plan-az.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "slogan-slot",
+            "ref": "101",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "polecat.agency",
+    "name": "Polecat Agency",
+    "links": [
+      {
+        "url": "https://www.polecat.agency/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "index-bellows",
+            "ref": "85",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "polestar.com",
+    "name": "Polestar",
+    "links": [
+      {
+        "url": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "finish-studio",
+            "ref": "14",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "shadow-specifications",
+            "ref": "27",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.polestar.com/global/polestar-5/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "panorama-sequence",
+            "ref": "17",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "glyph-reveal",
+            "ref": "19",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pragenhatlen.com",
+    "name": "Prägen Hatlen",
+    "links": [
+      {
+        "url": "https://www.pragenhatlen.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "exploded-frame",
+            "ref": "131",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "premotio.com",
+    "name": "Premotio",
+    "links": [
+      {
+        "url": "https://premotio.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "gallery-index",
+            "ref": "L1",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "cylinder-gallery",
+            "ref": "01",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "crossing-images",
+            "ref": "02",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "angled-index",
+            "ref": "05",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "distortion-desk",
+            "ref": "09",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "print-grid",
+            "ref": "11",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "double-orbit",
+            "ref": "15",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "category-scale",
+            "ref": "18",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "film-drum",
+            "ref": "20",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "depth-field",
+            "ref": "24",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "inset-reveal",
+            "ref": "26",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "pointer-trail",
+            "ref": "28",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "radial-fan",
+            "ref": "29",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "chapter-guide",
+            "ref": "30",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "xianzhaoduan.com",
+    "name": "Productivity (2021–2026) by Paul Duan",
+    "links": [
+      {
+        "url": "https://xianzhaoduan.com/undergrad-vis/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "negative-lift",
+            "ref": "218",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "psl.noaa.gov",
+    "name": "psl.noaa.gov",
+    "links": [
+      {
+        "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+        "studies": [
+          {
+            "role": "related",
+            "id": "current-atlas",
+            "ref": "196",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "randoma11y.com",
+    "name": "Randoma11y",
+    "links": [
+      {
+        "url": "https://randoma11y.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "type-contrast",
+            "ref": "206",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "raphaelbastide.com",
+    "name": "Raphaël Bastide",
+    "links": [
+      {
+        "url": "https://raphaelbastide.com/avara/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "outline-editor",
+            "ref": "188",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "raviklaassens.com",
+    "name": "Ravi Klaassens",
+    "links": [
+      {
+        "url": "https://www.raviklaassens.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "petal-drift",
+            "ref": "89",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ray.so",
+    "name": "Raycast",
+    "links": [
+      {
+        "url": "https://ray.so/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "quote-studio",
+            "ref": "208",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "recto.bratiiev.com",
+    "name": "Recto / Verso",
+    "links": [
+      {
+        "url": "https://recto.bratiiev.com/#lighter",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ember-edge",
+            "ref": "56",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "redblobgames.com",
+    "name": "Red Blob Games",
+    "links": [
+      {
+        "url": "https://www.redblobgames.com/grids/hexagons/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "bond-diagram",
+            "ref": "146",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "resn.co.nz",
+    "name": "Resn",
+    "links": [
+      {
+        "url": "https://resn.co.nz/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "prism-hold",
+            "ref": "92",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "rijkscollection.net",
+    "name": "Rijkscollection",
+    "links": [
+      {
+        "url": "https://rijkscollection.net/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "exhibition-room",
+            "ref": "64",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "rijksmuseum.nl",
+    "name": "Rijksmuseum",
+    "links": [
+      {
+        "url": "https://www.rijksmuseum.nl/en/collection",
+        "studies": [
+          {
+            "role": "site",
+            "id": "collection-rail",
+            "ref": "67",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "work-actions",
+            "ref": "113",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "collection-search",
+            "ref": "114",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "collection-guide",
+            "ref": "L5",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "romaingranai.xyz",
+    "name": "Romain Granai",
+    "links": [
+      {
+        "url": "https://romaingranai.xyz/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "stretched-margin",
+            "ref": "195",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "root-food.com",
+    "name": "Root Food",
+    "links": [
+      {
+        "url": "https://root-food.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "chapter-spines",
+            "ref": "78",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "sanrita.ca",
+    "name": "San Rita",
+    "links": [
+      {
+        "url": "https://sanrita.ca/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "dune-atlas",
+            "ref": "90",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "ski.sease.it",
+    "name": "Sease",
+    "links": [
+      {
+        "url": "https://ski.sease.it/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "drop-pairing",
+            "ref": "140",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "sfmoma.org",
+    "name": "SFMOMA",
+    "links": [
+      {
+        "url": "https://www.sfmoma.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "broadside-menu",
+            "ref": "231",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "sidewave.it",
+    "name": "Sidewave",
+    "links": [
+      {
+        "url": "https://sidewave.it/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "focus-sweep",
+            "ref": "107",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "siena.film",
+    "name": "Siena Film Foundation",
+    "links": [
+      {
+        "url": "https://siena.film/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ticket-switchboard",
+            "ref": "82",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "weavesilk.com",
+    "name": "Silk",
+    "links": [
+      {
+        "url": "https://weavesilk.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "filament-loom",
+            "ref": "47",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "snohetta.com",
+    "name": "Snøhetta",
+    "links": [
+      {
+        "url": "https://www.snohetta.com/projects",
+        "studies": [
+          {
+            "role": "site",
+            "id": "project-globe",
+            "ref": "158",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "sofiaossman.com",
+    "name": "Sofia Ossman",
+    "links": [
+      {
+        "url": "https://www.sofiaossman.com/play/shop/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "portrait-blocks",
+            "ref": "69",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "squoosh.app",
+    "name": "Squoosh",
+    "links": [
+      {
+        "url": "https://squoosh.app/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "image-press",
+            "ref": "199",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "stefanvitasovic.dev",
+    "name": "Stefan Vitasović",
+    "links": [
+      {
+        "url": "https://stefanvitasovic.dev/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "slat-portrait",
+            "ref": "172",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "stela-concept.vercel.app",
+    "name": "STELA",
+    "links": [
+      {
+        "url": "https://stela-concept.vercel.app/#reveal",
+        "studies": [
+          {
+            "role": "site",
+            "id": "comparison-recess",
+            "ref": "213",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "stripe.com",
+    "name": "Stripe",
+    "links": [
+      {
+        "url": "https://stripe.com/de",
+        "studies": [
+          {
+            "role": "site",
+            "id": "silk-ribbon",
+            "ref": "43",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://stripe.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "direction-panel",
+            "ref": "221",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "studiofreight.com",
+    "name": "Studio Freight",
+    "links": [
+      {
+        "url": "https://www.studiofreight.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "atlas-mosaic",
+            "ref": "86",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "studiogusto.com",
+    "name": "Studiogusto",
+    "links": [
+      {
+        "url": "https://www.studiogusto.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "liquid-mark",
+            "ref": "215",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "superevilgeniuscorp.com",
+    "name": "Super Evil Genius Corp",
+    "links": [
+      {
+        "url": "https://www.superevilgeniuscorp.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pixel-directory",
+            "ref": "84",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "photoyoshi.com",
+    "name": "Takamitsu Motoyoshi",
+    "links": [
+      {
+        "url": "https://photoyoshi.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "channel-focus",
+            "ref": "164",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "metmuseum.org",
+    "name": "The Metropolitan Museum of Art",
+    "links": [
+      {
+        "url": "https://www.metmuseum.org/art/collection",
+        "studies": [
+          {
+            "role": "site",
+            "id": "linked-passage",
+            "ref": "65",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/39800",
+        "studies": [
+          {
+            "role": "related",
+            "id": "caption-decoder",
+            "ref": "106",
+            "phoneReference": false
+          },
+          {
+            "role": "related",
+            "id": "echo-reel",
+            "ref": "179",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/36721",
+        "studies": [
+          {
+            "role": "related",
+            "id": "detail-window",
+            "ref": "175",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/19839",
+        "studies": [
+          {
+            "role": "related",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/19892",
+        "studies": [
+          {
+            "role": "related",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/9335",
+        "studies": [
+          {
+            "role": "related",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/9336",
+        "studies": [
+          {
+            "role": "related",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/19979",
+        "studies": [
+          {
+            "role": "related",
+            "id": "focus-register",
+            "ref": "178",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/45294",
+        "studies": [
+          {
+            "role": "related",
+            "id": "echo-reel",
+            "ref": "179",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/53682",
+        "studies": [
+          {
+            "role": "related",
+            "id": "echo-reel",
+            "ref": "179",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/36977",
+        "studies": [
+          {
+            "role": "related",
+            "id": "echo-reel",
+            "ref": "179",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.metmuseum.org/art/collection/search/107005",
+        "studies": [
+          {
+            "role": "related",
+            "id": "relief-light",
+            "ref": "181",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "theposterclub.com",
+    "name": "The Poster Club",
+    "links": [
+      {
+        "url": "https://theposterclub.com/pages/art-wall-designer",
+        "studies": [
+          {
+            "role": "site",
+            "id": "print-hanging",
+            "ref": "75",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pudding.cool",
+    "name": "The Pudding",
+    "links": [
+      {
+        "url": "https://pudding.cool/2018/08/pockets/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "size-overlays",
+            "ref": "144",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "therockramp.com",
+    "name": "The Rock Ramp",
+    "links": [
+      {
+        "url": "https://therockramp.com/boulder-buddy",
+        "studies": [
+          {
+            "role": "site",
+            "id": "blueprint-planner",
+            "ref": "129",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "thisissand.com",
+    "name": "Thisissand",
+    "links": [
+      {
+        "url": "https://thisissand.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "sand-strata",
+            "ref": "51",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "threezerofive.studio",
+    "name": "Three Zero Five Studio",
+    "links": [
+      {
+        "url": "https://threezerofive.studio/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "wind-lettering",
+            "ref": "185",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "toomuchtype.com",
+    "name": "Too Much Type",
+    "links": [
+      {
+        "url": "https://toomuchtype.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "glyph-desktop",
+            "ref": "34",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "topazlabs.com",
+    "name": "Topaz Labs",
+    "links": [
+      {
+        "url": "https://www.topazlabs.com/gigapixel",
+        "studies": [
+          {
+            "role": "site",
+            "id": "detail-window",
+            "ref": "175",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "trionn.com",
+    "name": "Trionn",
+    "links": [
+      {
+        "url": "https://trionn.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "letter-burst",
+            "ref": "111",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "edwardtufte.github.io",
+    "name": "Tufte CSS",
+    "links": [
+      {
+        "url": "https://edwardtufte.github.io/tufte-css/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "margin-annotations",
+            "ref": "148",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nabla.typearture.com",
+    "name": "Typearture and Just van Rossum",
+    "links": [
+      {
+        "url": "https://nabla.typearture.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "relief-type",
+            "ref": "192",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fraunces.undercase.xyz",
+    "name": "Undercase Type",
+    "links": [
+      {
+        "url": "https://fraunces.undercase.xyz/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "optical-proof",
+            "ref": "31",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "instance-picker",
+            "ref": "32",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "unseen.co",
+    "name": "Unseen Studio",
+    "links": [
+      {
+        "url": "https://unseen.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "floodline",
+            "ref": "93",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "unsplash.com",
+    "name": "unsplash.com",
+    "links": [
+      {
+        "url": "https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc",
+        "studies": [
+          {
+            "role": "related",
+            "id": "mosaic-bloom",
+            "ref": "48",
+            "phoneReference": true
+          },
+          {
+            "role": "related",
+            "id": "stitch-reveal",
+            "ref": "169",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-close-up-of-a-white-rose-flower--M755NuVDSo",
+        "studies": [
+          {
+            "role": "related",
+            "id": "petal-drift",
+            "ref": "89",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/brutalist-architecture-with-concrete-balconies-and-stairs-DP9owaPS7c4",
+        "studies": [
+          {
+            "role": "related",
+            "id": "structure-wipe",
+            "ref": "91",
+            "phoneReference": true
+          },
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-camera-with-a-lens-Gho2JIRQ_34",
+        "studies": [
+          {
+            "role": "related",
+            "id": "prism-hold",
+            "ref": "92",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/modern-brutalist-architecture-against-a-blue-sky-ElQF7UN-8Vo",
+        "studies": [
+          {
+            "role": "related",
+            "id": "floodline",
+            "ref": "93",
+            "phoneReference": true
+          },
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/orange-sand-dunes-in-namib-desert-foghpoa7Iec",
+        "studies": [
+          {
+            "role": "related",
+            "id": "strata-tower",
+            "ref": "98",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/pink-and-white-dahlia-flower-dep4P8qcufM",
+        "studies": [
+          {
+            "role": "related",
+            "id": "stitch-reveal",
+            "ref": "169",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-massive-orange-sand-dune-with-a-lone-tree-l-JZ1oKyrvY",
+        "studies": [
+          {
+            "role": "related",
+            "id": "mineral-window",
+            "ref": "171",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/person-jumping-on-skateboard-in-silhouette-okDSnmspbjg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "slat-portrait",
+            "ref": "172",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/many-glowing-jellyfish-swimming-in-vibrant-blue-water-HwnW0Bq_oSU",
+        "studies": [
+          {
+            "role": "related",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/moon-jellyfish-glowing-in-blue-light-hh9PDBtCEVI",
+        "studies": [
+          {
+            "role": "related",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/two-orange-jellyfish-floating-in-dark-water-DYu7tUmzYdk",
+        "studies": [
+          {
+            "role": "related",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/bioluminescent-comb-jellies-glowing-in-dark-water-ZUt-XBIQgJo",
+        "studies": [
+          {
+            "role": "related",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/jellyfish-swimming-in-dark-blue-water-1wckPN3S8zg",
+        "studies": [
+          {
+            "role": "related",
+            "id": "frame-gather",
+            "ref": "173",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/modern-building-with-geometric-stairs-and-red-flooring-4iGXLcg2uuA",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/concrete-structure-with-stairs-against-a-clear-blue-sky-fjhMUKUiZFw",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-modern-black-leather-chair-in-a-sunlit-room-K5FIZ-R5R_k",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/stairwell-with-dramatic-light-and-shadow-patterns-S1VANW5oivM",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-red-stair-case-next-to-a-set-of-stairs-aZ5ZwRUAndE",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-person-stands-before-a-modern-geometric-concrete-structure-IYpzPTLQQWM",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/coat-hanged-on-wall-hooks-NZQvHNOe-lw",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-long-empty-hallway-with-red-light-accents-JdpYcaGsCWw",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-coat-hanging-on-the-wall-next-to-a-coat-rack-bvPJo2swrnw",
+        "studies": [
+          {
+            "role": "related",
+            "id": "contact-branch",
+            "ref": "174",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/climbing-rope-and-carabiners-attached-to-rock-face-of-rock-1n08psrrdlM",
+        "studies": [
+          {
+            "role": "related",
+            "id": "cube-takeover",
+            "ref": "180",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://unsplash.com/photos/a-woman-climbing-up-a-mountain-with-a-rope-zljB8hHbEVQ",
+        "studies": [
+          {
+            "role": "related",
+            "id": "cube-takeover",
+            "ref": "180",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "usgs.gov",
+    "name": "usgs.gov",
+    "links": [
+      {
+        "url": "https://www.usgs.gov/observatories/yvo/news/when-earths-history-did-yellowstones-volcanism-begin-lets-look-calendar-find",
+        "studies": [
+          {
+            "role": "related",
+            "id": "deep-ruler",
+            "ref": "232",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "nzn.co.jp",
+    "name": "UZU",
+    "links": [
+      {
+        "url": "https://nzn.co.jp/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "split-horizon",
+            "ref": "63",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "vangoghmuseum.nl",
+    "name": "Van Gogh Museum",
+    "links": [
+      {
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/art",
+        "studies": [
+          {
+            "role": "site",
+            "id": "stacked-chapters",
+            "ref": "66",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "vantajs.com",
+    "name": "Vanta",
+    "links": [
+      {
+        "url": "https://www.vantajs.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "shoal-flight",
+            "ref": "45",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "venusaurelia.com",
+    "name": "Venus Aurelia 105",
+    "links": [
+      {
+        "url": "https://venusaurelia.com/en",
+        "studies": [
+          {
+            "role": "site",
+            "id": "waterline-dive",
+            "ref": "209",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "w3.org",
+    "name": "w3.org",
+    "links": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+        "studies": [
+          {
+            "role": "related",
+            "id": "type-contrast",
+            "ref": "206",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "walkerart.org",
+    "name": "Walker Art Center",
+    "links": [
+      {
+        "url": "https://walkerart.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "parallel-ledger",
+            "ref": "224",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "opportunity.waltonfamilyfoundation.org",
+    "name": "Walton Family Foundation",
+    "links": [
+      {
+        "url": "https://opportunity.waltonfamilyfoundation.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "photo-essay",
+            "ref": "L2",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "photo-headline",
+            "ref": "03",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "question-orbit",
+            "ref": "13",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "spoke-count",
+            "ref": "21",
+            "phoneReference": true
+          },
+          {
+            "role": "site",
+            "id": "photo-passage",
+            "ref": "25",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "webstars.studio",
+    "name": "Webstars Studio",
+    "links": [
+      {
+        "url": "https://webstars.studio/lab/slavistica",
+        "studies": [
+          {
+            "role": "site",
+            "id": "stitch-reveal",
+            "ref": "169",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://webstars.studio/lab/osnowa",
+        "studies": [
+          {
+            "role": "site",
+            "id": "warp-threads",
+            "ref": "170",
+            "phoneReference": true
+          }
+        ]
+      },
+      {
+        "url": "https://webstars.studio/lab/sel-ardent",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mineral-window",
+            "ref": "171",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "whitney.org",
+    "name": "Whitney Museum of American Art",
+    "links": [
+      {
+        "url": "https://whitney.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "hinged-masthead",
+            "ref": "88",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "en.wikipedia.org",
+    "name": "Wikipedia",
+    "links": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Cyanotype",
+        "studies": [
+          {
+            "role": "site",
+            "id": "reader-settings",
+            "ref": "143",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "yzavoku.com",
+    "name": "YZA Voku",
+    "links": [
+      {
+        "url": "https://www.yzavoku.com/projects/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "caption-axis",
+            "ref": "167",
+            "phoneReference": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "zepstudio.com",
+    "name": "Zep Studio",
+    "links": [
+      {
+        "url": "https://www.zepstudio.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "counter-stack",
+            "ref": "177",
+            "phoneReference": true
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+.photo-honeycomb { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.photo-honeycomb * { box-sizing:border-box }
+.photo-honeycomb button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.photo-honeycomb button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.photo-honeycomb [hidden] { display:none !important }
+
+.photo-honeycomb .room { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:0; transition:opacity var(--duration) }
+.photo-honeycomb .summary { position:absolute; top:5%; left:4%; display:grid; gap:4px; font-size:14px; letter-spacing:.04em }
+.photo-honeycomb .summary strong { font:400 clamp(30px,3.8cqw,68px)/1 "Newsreader",Georgia,serif; letter-spacing:-.05em }
+.photo-honeycomb .summary span { color:var(--accent) }
+.photo-honeycomb .reset { position:absolute; right:4%; top:5%; min-height:40px; font-size:15px; border-bottom:1px solid }
+.photo-honeycomb .stage { position:absolute; left:50%; top:46%; transition:top var(--duration) }
+.photo-honeycomb .tile { position:absolute; translate:-50% -50%; width:var(--diameter); aspect-ratio:1.1547; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); background:var(--paper); transition-property:top,left,width,background; transition-duration:var(--duration); transition-timing-function:cubic-bezier(.15,.83,.3,1) }
+.photo-honeycomb .tile img, .photo-honeycomb .tile::before, .photo-honeycomb .sample img { position:absolute; inset:1.4%; width:97.2%; height:97.2%; object-fit:cover; clip-path:inherit; transition:opacity calc(var(--duration) * .55) }
+.photo-honeycomb .tile.empty { background:color-mix(in srgb,var(--ink) 27%,var(--paper)) }
+.photo-honeycomb .tile.empty::before { content:""; background:var(--paper) }
+.photo-honeycomb .tile.empty img { opacity:0 }
+.photo-honeycomb .tile.empty::after { content:"+"; display:grid; place-items:center; position:absolute; inset:0; font:300 clamp(18px,2.1cqmin,28px)/1 "Inter Tight",sans-serif; color:color-mix(in srgb,var(--ink) 65%,var(--paper)) }
+.photo-honeycomb .tile:focus-visible { background:var(--accent); outline:0 }
+.photo-honeycomb .tile:focus-visible img { scale:.89; opacity:1 }
+.photo-honeycomb .tile:focus-visible::after { visibility:hidden }
+@media(hover:hover) {
+  .photo-honeycomb .tile:not(:disabled):hover { background:var(--accent) }
+  .photo-honeycomb .tile:hover img { opacity:1 }
+  .photo-honeycomb .tile:hover::after { visibility:hidden }
+}
+.photo-honeycomb .ruler { position:absolute; white-space:nowrap; height:23px; display:flex; align-items:center; justify-content:center; font-size:13px; font-variant-numeric:tabular-nums; gap:12px; transition:width var(--duration) }
+.photo-honeycomb .ruler::before,.photo-honeycomb .ruler::after { content:""; flex:1; height:9px; border-left:1px solid; background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat }
+.photo-honeycomb .ruler::after { border-right:1px solid; border-left:none }
+.photo-honeycomb .horizontal { bottom:2%; left:50%; translate:-50% 0 }
+.photo-honeycomb .vertical { top:46%; left:2.5%; translate:-50% -50%; rotate:-90deg }
+.photo-honeycomb .modes { position:absolute; bottom:max(7%,38px); left:50%; translate:-50% 0; display:flex; background:var(--ink); padding:4px; box-shadow:0 6px 20px #0001 }
+.photo-honeycomb .mode { min-width:90px; padding:0 15px; height:40px; color:var(--paper); white-space:nowrap; font-size:14px }
+.photo-honeycomb .mode[aria-pressed=true] { color:var(--ink); background:var(--paper) }
+.photo-honeycomb .mode:focus-visible { outline:2px solid var(--accent); outline-offset:-3px }
+.photo-honeycomb .shade { position:absolute; inset:0; background:#0b152542 }
+.photo-honeycomb .wheel { position:absolute; width:min(440px,93cqw,95cqh); aspect-ratio:1; border-radius:50%; background:var(--ink); color:var(--paper); translate:-50% -50%; box-shadow:0 20px 70px #0004 }
+.photo-honeycomb .swatch { position:absolute; width:13.6%; aspect-ratio:1; translate:-50% -50%; border-radius:50% }
+.photo-honeycomb .swatch img { width:100%; height:100%; border-radius:50%; object-fit:cover }
+.photo-honeycomb .swatch:hover,.photo-honeycomb .swatch[aria-pressed=true] { box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--accent) }
+.photo-honeycomb .sample { position:absolute; width:33%; aspect-ratio:1.1547; top:28%; left:33.5%; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%) }
+.photo-honeycomb .wheel strong { position:absolute; top:60%; width:100%; text-align:center; font:italic clamp(18px,5cqmin,28px)/1.1 "Newsreader",Georgia,serif }
+.photo-honeycomb .remove, .photo-honeycomb .done { position:absolute; translate:-50% 0; left:50%; font-size:14px }
+.photo-honeycomb .remove { top:74%; background:var(--paper); color:var(--ink); padding:8px 18px }
+.photo-honeycomb .done { top:85%; font-size:24px; width:36px; height:36px }
+.photo-honeycomb.preview .room { opacity:1 }
+.photo-honeycomb.preview .stage { top:28%; filter:drop-shadow(2px 6px 5px #0e15233d) }
+.photo-honeycomb.preview .tile { background:var(--ink); cursor:default }
+.photo-honeycomb.preview .summary { color:var(--paper) }
+.photo-honeycomb.preview .summary span { color:inherit }
+@container (width < 620px) {
+  .photo-honeycomb .summary { top:6%; width:100%; left:0; justify-items:center }
+  .photo-honeycomb .reset { top:11% }
+  .photo-honeycomb .vertical { left:12px }
+  .photo-honeycomb .stage, .photo-honeycomb .vertical { top:49% }
+  .photo-honeycomb .modes { bottom:10% }
+  .photo-honeycomb.preview .stage { top:32% }
+}
+@container (height < 470px) {
+  .photo-honeycomb .summary { left:3%; top:3%; width:auto; justify-items:start }
+  .photo-honeycomb .summary strong { font-size:20px }
+  .photo-honeycomb .summary span { font-size:12px }
+  .photo-honeycomb .reset { top:1% }
+  .photo-honeycomb .modes { bottom:7%; left:auto; right:3%; translate:0 0 }
+  .photo-honeycomb .horizontal { bottom:0 }
+  .photo-honeycomb .mode { min-width:55px; padding:0 7px; height:33px; font-size:12px }
+}
+
+@media (prefers-reduced-motion:reduce) { .photo-honeycomb *, .photo-honeycomb *::before, .photo-honeycomb *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

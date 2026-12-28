@@ -93,7 +93,8 @@ for (const [k, c] of Object.entries(R23)) r23[k] = plan('r23-' + k, argsOf(c), c
     assert(r.p.grade && r.p.grade.light === light, `${k}: plan.json grade light ${light}: ${JSON.stringify(r.p.grade)}`);
     const temp = r.p.grade.id === 'warm' ? 'warm' : r.p.grade.id === 'mono' ? null : 'neutral';
     const words = band.bandWords({ light, temp });
-    assert(new RegExp('^  one light +' + words.replace(/[,]/g, '\\$&')).test(r.out.split('\n').find((l) => /^  one light /.test(l)) || ''), `${k}: the short plan's one light line names ${words}:\n` + r.out);
+    const lightLine = r.out.split('\n').find(l => /^  one light /.test(l)) || '';
+    assert(lightLine.replace(/^  one light +/, '').startsWith(words), `${k}: the short plan's one light line names ${words}:\n` + r.out);
     assert(r.out.includes('--band ' + light + (temp ? ',' + temp : '')), `${k}: the line names the pick option`);
     assert(Buffer.byteLength(r.out) <= 8192, `${k}: the plan stays under 8 KB (${Buffer.byteLength(r.out)})`);
   }
@@ -318,7 +319,7 @@ ${body}
 <section><div class="wrap"><h2>The bar</h2><figure><img src="p2.webp" alt="The bar"></figure></div></section>`;
   const pages = {
     footer: page('', intro.replace(' data-op-next', '').replace(' data-op-land', ''), '<img src="p0.webp" alt="The room again">'),
-    landing: page(' data-opening="shrink-into-intro"', intro.replace('<section data-op-next>', '<section data-op-next>'), '').replace('alt="The dining room in the evening">', 'alt="The dining room in the evening"><img data-op-cross src="p3.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy">'),
+    landing: page(' data-opening="shrink-into-intro"', intro, '').replace('alt="The dining room in the evening">', 'alt="The dining room in the evening"><img data-op-cross src="p3.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy">'),
     crossing: page(' data-opening="shrink-into-intro"', intro, '').replace('alt="The dining room in the evening">', 'alt="The dining room in the evening"><img data-op-cross src="p2.webp" alt="" loading="lazy"><img data-op-cross src="p1.webp" alt="" loading="lazy">'),
   };
   for (const [k, html] of Object.entries(pages)) fs.writeFileSync(path.join(dir, k + '.html'), html);

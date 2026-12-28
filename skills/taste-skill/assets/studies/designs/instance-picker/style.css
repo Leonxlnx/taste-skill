@@ -1,0 +1,54 @@
+.instance-picker {
+  width: 100%; height: 100%; overflow: hidden; container-type: size;
+  display: grid; grid-template-rows: 58% 42%; color: var(--ip-ink);
+  background: var(--ip-paper); font-family: 'Inter Tight', sans-serif;
+}
+.instance-picker .ip-stage { display: grid; place-items: center; grid-template: 100% / 100%; min-height: 0; }
+.instance-picker .ip-title {
+  width: max-content; min-width: 1ch; min-height: .96em; white-space: pre;
+  font: 400 min(13.5cqw, 18.45cqh)/.93 Fraunces, Georgia, serif;
+  outline: 0; caret-color: var(--ip-active); text-align: center;
+  font-optical-sizing: none; letter-spacing: -.055em;
+  transition: font-variation-settings var(--ip-duration) ease;
+}
+.instance-picker .ip-title:focus-visible { text-decoration: underline; text-decoration-thickness: .015em; text-underline-offset: .065em; }
+.instance-picker .ip-choices {
+  --ip-step: min(3.12cqh, 3cqw);
+  display: grid; justify-self: center; width: min(65cqw, 73cqh);
+  grid-template-columns: 1.15fr repeat(4, 1fr);
+  padding-block: 4cqh 1cqh; font-size: min(1.48cqw, 2.25cqh); align-self: stretch;
+}
+.instance-picker .ip-column { display: grid; grid-template-rows: 4.5cqh 1fr; min-width: 0; }
+.instance-picker .ip-label {
+  text-transform: uppercase; font-weight: 640; letter-spacing: .12em;
+  font-size: .73em; padding-inline: 1.25cqw;
+}
+.instance-picker .ip-track { position: relative; }
+.instance-picker .ip-column + .ip-column .ip-track { border-left: 1px solid color-mix(in srgb, currentColor 32%, transparent); }
+.instance-picker .ip-list {
+  position: absolute; inset-inline: 0; top: calc(50% - var(--ip-step) / 2);
+  transition: transform var(--ip-duration) cubic-bezier(.2,.8,.2,1);
+}
+.instance-picker .ip-choice, .instance-picker .ip-static {
+  display: block; border: 0; background: none; color: inherit; margin: 0;
+  text-align: left; box-sizing: border-box; padding: 0 1.25cqw; font: inherit;
+  line-height: var(--ip-step); width: 100%; height: var(--ip-step); white-space: nowrap;
+}
+.instance-picker .ip-choice { cursor: pointer; }
+.instance-picker .ip-choice:hover { text-decoration: underline; }
+.instance-picker .ip-choice:focus-visible { outline: 1px solid currentColor; }
+.instance-picker .ip-choice[aria-pressed=true], .instance-picker .ip-static {
+  color: var(--ip-active); font-weight: 750;
+}
+@container (max-aspect-ratio: 1/1) {
+  .instance-picker .ip-choices {
+    --ip-step: min(3.1cqh, 7.3cqw); font-size: min(4cqw, 2.18cqh);
+    width: 94cqw; grid-template-columns: repeat(4, 1fr); padding-top: 2cqh;
+  }
+  .instance-picker .ip-title { font-size: min(20cqw, 17cqh); }
+  .instance-picker .ip-column:first-child { display: none; }
+  .instance-picker .ip-choice, .instance-picker .ip-label { padding-inline: 2.3cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .instance-picker .ip-list, .instance-picker .ip-title { transition: none; }
+}

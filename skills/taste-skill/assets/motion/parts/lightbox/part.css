@@ -5,32 +5,61 @@
   display: block;
   cursor: zoom-in;
 }
+.plate-detail .visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
 .plate-dialog {
-  max-width: 92vw;
-  width: 900px;
-  padding: 12px;
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 100svh;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
   border: 0;
-  border-radius: 10px;
-  background: var(--paper);
+  background: transparent;
 }
 .plate-dialog img {
-  width: 100%;
-  max-height: 76svh;
+  display: block;
+  width: min(94vw, 1440px, calc(min(80svh, 100svh - 84px) * var(--ratio)));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  max-width: 100%;
+  margin-inline: auto;
   object-fit: contain;
 }
 .plate-dialog::backdrop {
-  background: #14221ee0;
+  background: #101113dc;
+  transition: background .28s ease;
+}
+.plate-dialog[data-leaving]::backdrop { background: transparent; }
+@starting-style {
+  .plate-dialog[open]::backdrop { background: transparent; }
 }
 .plate-dialog button {
   display: block;
-  margin: 8px 0 0 auto;
+  margin: 12px auto 0;
+  min-height: 44px;
+  padding: .6em 1em;
+  color: var(--ink, #171717);
+  background: var(--paper, white);
+  border: 0;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+.plate-dialog button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.plate-dialog[data-leaving] button { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Do not let the close control stick out from under a moving image. */
+  .plate-dialog[open]:not([data-leaving]) button { animation: plate-in .28s ease both; }
+  @keyframes plate-in { 0%, 74% { opacity: 0; } 100% { opacity: 1; } }
 }
 
 [data-part="lightbox"] [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  [data-part="lightbox"] *, [data-part="lightbox"] *::before, [data-part="lightbox"] *::after {
+  [data-part="lightbox"] *, [data-part="lightbox"] *::before, [data-part="lightbox"] *::after,
+  .plate-dialog::backdrop {
     transition-duration: 0s !important;
   }
 }
-.plate-detail .visual{width:100%;height:auto;aspect-ratio:auto}
-.plate-dialog img{width:auto;height:auto;max-width:100%;max-height:76svh;margin-inline:auto}

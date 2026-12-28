@@ -1,0 +1,152 @@
+[data-wb-redact] > article {
+  position: relative;
+  box-sizing: border-box;
+}
+[data-wb-redact] :is(.redact-rail button, .redact-save, .redact-term) {
+  position: relative;
+  box-sizing: border-box;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+[data-wb-redact] :is(button, .redact-save):focus-visible {
+  outline: 3px solid var(--redact-focus, Highlight);
+  outline-offset: 5px;
+}
+[data-wb-redact] .redact-word {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+[data-wb-redact] .redact-term {
+  line-height: 1.15;
+  max-inline-size: 100%;
+  touch-action: manipulation;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+[data-wb-redact] .redact-term::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  min-height: 44px;
+}
+[data-wb-redact] .redact-term[aria-pressed=true] {
+  background: var(--redact-mark, Mark);
+  box-shadow: 0 0 0 .075em var(--redact-mark, Mark);
+  text-decoration: none;
+}
+[data-wb-redact] .redact-term::after {
+  content: "";
+  position: absolute;
+  inset: 50% -.09em auto;
+  height: max(.07em, 1px);
+  background: currentColor;
+  transform-origin: left center;
+  transform: rotate(-2deg) scaleX(0);
+}
+[data-wb-redact] .redact-term[aria-pressed=true]::after {
+  transform: rotate(-2deg);
+}
+[data-wb-redact] .redact-term:disabled {
+  opacity: 1;
+  cursor: default;
+  -webkit-text-fill-color: currentColor;
+}
+[data-wb-redact] :is(.redact-ink, .redact-strip) {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  background: currentColor;
+  clip-path: polygon(0 6%, 39% 4%, 98% 0, 100% 92%, 89% 93%, 2% 100%);
+}
+[data-wb-redact] .redact-ink {
+  inset: -.19em -.15em;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[data-wb-redact] .redact-strip {
+  transform-origin: right center;
+}
+[data-wb-redact] .redact-rail {
+  display: flex;
+  gap: .75em;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font: var(--redact-control, inherit);
+}
+[data-wb-redact] .redact-rail :is(button, a) {
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 1.2;
+  text-underline-offset: .24em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  touch-action: manipulation;
+}
+[data-wb-redact] .redact-rail :is(.redact-solid, .redact-save) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--redact-paper, Canvas);
+  background: var(--redact-ink, CanvasText);
+  padding: 1em 1.35em;
+  text-decoration: none;
+  gap: .85em;
+  border-radius: .28em;
+}
+[data-wb-redact] .redact-rail [hidden] {
+  display: none;
+}
+[data-wb-redact] .redact-solid::after, [data-wb-redact] .redact-save::after {
+  content: "";
+  display: block;
+  width: 1.15em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(0 43%, 76% 43%, 45% 10%, 55% 0, 100% 50%, 55% 100%, 45% 90%, 76% 57%, 0 57%);
+}
+[data-wb-redact] .redact-save::after {
+  transform: rotate(90deg);
+}
+[data-wb-redact] .redact-rail :is(:disabled, [aria-disabled=true]) {
+  opacity: .56;
+  cursor: default;
+}
+[data-wb-redact] .redact-status {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+@media (hover:hover) {
+  [data-wb-redact] .redact-term:hover:enabled {
+    outline: 1px solid currentColor;
+    outline-offset: .12em;
+  }
+  [data-wb-redact] .redact-rail :is(button:enabled, a[href]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-wb-redact] .redact-term::after {
+    transition: transform 165ms ease-out;
+  }
+}
+@media (forced-colors:active) {
+  [data-wb-redact] .redact-rail :is(.redact-solid, .redact-save) {
+    border: 1px solid ButtonText;
+  }
+  [data-wb-redact] :is(.redact-ink, .redact-strip), [data-wb-redact] .redact-term::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

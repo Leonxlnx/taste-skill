@@ -1,0 +1,24 @@
+{
+  "name": "Branching contact sheet",
+  "source": "Maria Vasilyeva",
+  "url": "https://www.mariavasilyeva.com/",
+  "section": "Horizontal portfolio index with expanding project branches",
+  "observed": "2026-12-28",
+  "interaction": "Scroll through the miniature picture row or choose a frame to branch its neighbors into alternating full-size views.",
+  "adaptation": "Open architectural photographs in red, black and concrete replace motion clips, with a warmer ground, a travelling red register and a live caption.",
+  "kind": "gallery",
+  "references": [],
+  "additionalSources": [
+    "https://unsplash.com/photos/modern-building-with-geometric-stairs-and-red-flooring-4iGXLcg2uuA",
+    "https://unsplash.com/photos/concrete-structure-with-stairs-against-a-clear-blue-sky-fjhMUKUiZFw",
+    "https://unsplash.com/photos/a-modern-black-leather-chair-in-a-sunlit-room-K5FIZ-R5R_k",
+    "https://unsplash.com/photos/modern-brutalist-architecture-against-a-blue-sky-ElQF7UN-8Vo",
+    "https://unsplash.com/photos/stairwell-with-dramatic-light-and-shadow-patterns-S1VANW5oivM",
+    "https://unsplash.com/photos/a-red-stair-case-next-to-a-set-of-stairs-aZ5ZwRUAndE",
+    "https://unsplash.com/photos/a-person-stands-before-a-modern-geometric-concrete-structure-IYpzPTLQQWM",
+    "https://unsplash.com/photos/coat-hanged-on-wall-hooks-NZQvHNOe-lw",
+    "https://unsplash.com/photos/a-long-empty-hallway-with-red-light-accents-JdpYcaGsCWw",
+    "https://unsplash.com/photos/brutalist-architecture-with-concrete-balconies-and-stairs-DP9owaPS7c4",
+    "https://unsplash.com/photos/a-coat-hanging-on-the-wall-next-to-a-coat-rack-bvPJo2swrnw"
+  ]
+}

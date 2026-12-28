@@ -1,0 +1,38 @@
+.glyph-measure {
+  width: 100%; height: 100%; overflow: hidden; display: flex; flex-wrap: wrap;
+  container-type: size; background: var(--gm-paper); color: var(--gm-ink);
+  font-family: 'Inter Tight', sans-serif;
+}
+.glyph-measure .gm-grid, .glyph-measure .gm-proof {
+  width: 50%; box-sizing: border-box; height: 100%; padding: 6cqh 4cqw;
+}
+.glyph-measure .gm-grid { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 1cqw; }
+.glyph-measure .gm-group { display: grid; grid-template-columns: repeat(8, 1fr); gap: .45cqw; margin-bottom: 4.1cqh; }
+.glyph-measure .gm-label, .glyph-measure .gm-meta {
+  line-height: 1.15; font-size: clamp(13px, 1.2cqw, 21px); font-weight: 560;
+}
+.glyph-measure .gm-label { grid-column: 1 / -1; margin: 0 0 .8em; }
+.glyph-measure .gm-glyph {
+  appearance: none; background: transparent; padding: 0; aspect-ratio: 1;
+  cursor: pointer; border: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+  font: var(--gm-weight) min(2.6cqw, 5cqh)/1 var(--gm-face), Georgia, serif;
+  color: inherit; border-radius: 2px;
+}
+.glyph-measure .gm-glyph[aria-pressed=true] { color: var(--gm-paper); background: var(--gm-active); }
+.glyph-measure .gm-glyph:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.glyph-measure .gm-proof { display: flex; flex-direction: column; padding-left: 2cqw; }
+.glyph-measure .gm-meta { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2.2cqh; }
+.glyph-measure .gm-weight {
+  cursor: pointer; font: inherit; color: inherit; background: var(--gm-paper);
+  padding: .42em 1em .42em .6em; border: 1px solid currentColor; border-radius: 0;
+}
+.glyph-measure .gm-code { font-variant-numeric: tabular-nums; }
+.glyph-measure .gm-field { flex: 1; position: relative; background: var(--gm-sheet); min-height: 0; }
+.glyph-measure .gm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@container (max-aspect-ratio: 1/1) {
+  .glyph-measure .gm-grid { width: 100%; height: 56%; padding: 2.4cqh 4cqw; }
+  .glyph-measure .gm-proof { width: 100%; height: 44%; order: -1; padding: 2cqh 4cqw 0; }
+  .glyph-measure .gm-meta { padding-bottom: 1.3cqh; }
+  .glyph-measure .gm-group { grid-template-columns: repeat(6, 1fr); gap: 1.45cqw; }
+  .glyph-measure .gm-glyph { font-size: min(7cqw, 4cqh); }
+}

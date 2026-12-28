@@ -1,0 +1,17 @@
+{
+  "name": "Synchronized filmstrip",
+  "source": "Jonas Reymondin",
+  "url": "https://jonasreymondin.com/",
+  "section": "Opening work selector and synchronized backdrop",
+  "observed": "2026-12-28",
+  "interaction": "Drag or scroll the sharp reel as its enlarged, blurred duplicate moves by a full viewport for each picture.",
+  "adaptation": "Japanese river prints from open museum collections replace studio imagery, with a warm pink field and a changing serif caption.",
+  "kind": "gallery",
+  "references": [],
+  "additionalSources": [
+    "https://www.metmuseum.org/art/collection/search/45294",
+    "https://www.metmuseum.org/art/collection/search/53682",
+    "https://www.metmuseum.org/art/collection/search/36977",
+    "https://www.metmuseum.org/art/collection/search/39800"
+  ]
+}

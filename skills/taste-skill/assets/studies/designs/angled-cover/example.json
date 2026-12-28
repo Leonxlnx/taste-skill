@@ -1,0 +1,31 @@
+{
+  "heading": "After hours",
+  "back": "Index",
+  "next": "Next story",
+  "paper": "#f3ede1",
+  "ink": "#251b2e",
+  "duration": 980,
+  "stories": [
+    {
+      "title": "The lip",
+      "cover": "media/cuts/sunset.webp",
+      "plate": "media/cuts/shadows.webp",
+      "colour": "#f3a681",
+      "caption": "At dusk the lip of the bowl draws a dark line. For a moment the board and its rider are above it."
+    },
+    {
+      "title": "Long shadows",
+      "cover": "media/cuts/shadows.webp",
+      "plate": "media/cuts/jump.webp",
+      "colour": "#f0c894",
+      "caption": "A crowd gathers at the edge. The shadows reach the centre of the park before the riders do."
+    },
+    {
+      "title": "Air time",
+      "cover": "media/cuts/jump.webp",
+      "plate": "media/cuts/sunset.webp",
+      "colour": "#eb988c",
+      "caption": "Sunlight slips through the narrow gap between the wheels and the ground."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "title": "Object files",
+  "close": "Close",
+  "entries": [
+    {
+      "title": "Camera and watch",
+      "src": "media/objects/retro.webp"
+    },
+    {
+      "title": "Open book",
+      "src": "media/equipment/book.webp"
+    },
+    {
+      "title": "Moss glaze",
+      "src": "media/retail/vase-9336.webp"
+    },
+    {
+      "title": "Painted rocker",
+      "src": "media/objects/rocker.webp"
+    },
+    {
+      "title": "Lens marking",
+      "src": "media/company/lens-inscription.webp"
+    },
+    {
+      "title": "Wall hook",
+      "src": "media/form/wall.webp"
+    },
+    {
+      "title": "Panel detail",
+      "src": "media/objects/desk-6.webp"
+    },
+    {
+      "title": "Yellow glaze",
+      "src": "media/retail/vase-9335.webp"
+    },
+    {
+      "title": "Hand tools",
+      "src": "media/objects/tools.webp"
+    },
+    {
+      "title": "Leather saddle",
+      "src": "media/equipment/saddle.webp"
+    },
+    {
+      "title": "Violin",
+      "src": "media/museum/m503045.webp"
+    },
+    {
+      "title": "Armchair",
+      "src": "media/objects/armchair.webp"
+    },
+    {
+      "title": "Lens barrels",
+      "src": "media/company/lens-barrels.webp"
+    },
+    {
+      "title": "Hanging linen",
+      "src": "media/form/coat.webp"
+    },
+    {
+      "title": "Writing slope",
+      "src": "media/objects/desk-7.webp"
+    },
+    {
+      "title": "Satin train",
+      "src": "media/retail/dress-105416-detail.webp"
+    },
+    {
+      "title": "Striped bowl",
+      "src": "media/objects/mandolin-2.webp"
+    },
+    {
+      "title": "Wrapped stems",
+      "src": "media/equipment/bundle.webp"
+    },
+    {
+      "title": "Side chair",
+      "src": "media/museum/m1539.webp"
+    },
+    {
+      "title": "Woven chair",
+      "src": "media/objects/gilded.webp"
+    },
+    {
+      "title": "Lens cluster",
+      "src": "media/company/lens-cluster.webp"
+    },
+    {
+      "title": "Window chair",
+      "src": "media/form/seat.webp"
+    },
+    {
+      "title": "Kimono",
+      "src": "media/objects/kimono-2.webp"
+    },
+    {
+      "title": "Pleated skirt",
+      "src": "media/retail/dress-159422-detail.webp"
+    },
+    {
+      "title": "Fingerboard",
+      "src": "media/objects/mandolin-3.webp"
+    },
+    {
+      "title": "Herbarium",
+      "src": "media/equipment/paper.webp"
+    },
+    {
+      "title": "Jewelry",
+      "src": "media/museum/m453312.webp"
+    },
+    {
+      "title": "Desk cabinet",
+      "src": "media/objects/desk-2.webp"
+    },
+    {
+      "title": "Pocket watch",
+      "src": "media/retail/watch-steel.webp"
+    },
+    {
+      "title": "Climbing rope",
+      "src": "media/cuts/rope.webp"
+    },
+    {
+      "title": "Sleeves",
+      "src": "media/objects/kimono-red-2.webp"
+    },
+    {
+      "title": "Velvet skirt",
+      "src": "media/retail/dress-106570-detail.webp"
+    },
+    {
+      "title": "Paper rose",
+      "src": "media/objects/mandolin-4.webp"
+    },
+    {
+      "title": "Writing desk",
+      "src": "media/equipment/desk.webp"
+    },
+    {
+      "title": "Woven animals",
+      "src": "media/museum/m39737.webp"
+    },
+    {
+      "title": "Broken pediment",
+      "src": "media/objects/desk-4.webp"
+    },
+    {
+      "title": "Leaf handles",
+      "src": "media/retail/vase-19979.webp"
+    },
+    {
+      "title": "Juice bottle",
+      "src": "media/studio/bottle.webp"
+    },
+    {
+      "title": "Tailor’s shears",
+      "src": "media/equipment/tailor.webp"
+    },
+    {
+      "title": "Lace",
+      "src": "media/retail/dress-107005-detail.webp"
+    },
+    {
+      "title": "Sound box",
+      "src": "media/objects/mandolin-5.webp"
+    },
+    {
+      "title": "Pair of lenses",
+      "src": "media/company/lens-pair.webp"
+    },
+    {
+      "title": "Boots",
+      "src": "media/museum/m436533.webp"
+    },
+    {
+      "title": "Painted door",
+      "src": "media/objects/desk-5.webp"
+    },
+    {
+      "title": "Bottle vase",
+      "src": "media/retail/vase-19892.webp"
+    }
+  ],
+  "duration": 620,
+  "ground": "#d7aebc",
+  "ink": "#450629",
+  "accent": "#fde8e5",
+  "font": "\"Bodoni Moda\",Georgia,serif",
+  "blur": 16
+}

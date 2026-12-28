@@ -93,8 +93,8 @@ export function mountName(art){
 
 export function script(art){
   const name=mountName(art);
-  return '// Pass the inline SVG and its real control. Call destroy() on unmount.\n'+
+  return ('// Pass the inline SVG and its real control. Call destroy() on unmount.\n'+
     'function '+name+'(svg, button, options={}){\n'+
     '  const track='+JSON.stringify(rig(art))+';\n'+
-    '  return ('+control+')(svg,button,options,track,'+pose+');\n}\n';
+    '  return ('+control+')(svg,button,options,track,'+pose+');\n}\n').replace(/\r\n?/g,'\n');
 }

@@ -1,0 +1,11 @@
+{
+  "name": "Relief type",
+  "source": "Typearture and Just van Rossum",
+  "url": "https://nabla.typearture.com/",
+  "section": "Nabla, depth and highlight demonstration",
+  "observed": "2026-12-28",
+  "interaction": "Draw the two lines out of the surface with the depth slider, then move the reflection across their faces.",
+  "adaptation": "Stepped projections of Anton in sunset copper replace silver isometric type, retaining separate light and depth controls.",
+  "kind": "type",
+  "references": []
+}

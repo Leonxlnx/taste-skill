@@ -1,0 +1,65 @@
+{
+  "title": "Grueby vases",
+  "objects": [
+    {
+      "name": "Slender neck",
+      "date": "c. 1899–1909",
+      "height": 46.4,
+      "shape": "Bottle with a rounded foot",
+      "glaze": "Pale celadon",
+      "maker": "Grueby Pottery",
+      "medium": "Earthenware",
+      "image": "media/retail/vase-19892.webp",
+      "alt": "Pale celadon earthenware vase"
+    },
+    {
+      "name": "Folded leaves",
+      "date": "1899–1910",
+      "height": 27.9,
+      "shape": "Tapered body with a notched lip",
+      "glaze": "Ochre",
+      "maker": "Grueby Faience Company",
+      "medium": "Earthenware",
+      "image": "media/retail/vase-9335.webp",
+      "alt": "Ochre earthenware vase"
+    },
+    {
+      "name": "Raised stem",
+      "date": "c. 1898–1909",
+      "height": 30.3,
+      "shape": "Narrow neck and flared rim",
+      "glaze": "Leaf green",
+      "maker": "Grueby Pottery",
+      "medium": "Earthenware",
+      "image": "media/retail/vase-19839.webp",
+      "alt": "Leaf green earthenware vase"
+    },
+    {
+      "name": "Tall leaves",
+      "date": "c. 1900–1910",
+      "height": 28.6,
+      "shape": "Oval body with long leaves",
+      "glaze": "Deep olive",
+      "maker": "Grueby Faience Company",
+      "medium": "Earthenware",
+      "image": "media/retail/vase-9336.webp",
+      "alt": "Deep olive earthenware vase"
+    },
+    {
+      "name": "Loop handles",
+      "date": "c. 1898–1909",
+      "height": 27.6,
+      "shape": "Low neck and trailing loops",
+      "glaze": "Moss green",
+      "maker": "Grueby Pottery",
+      "medium": "Earthenware",
+      "image": "media/retail/vase-19979.webp",
+      "alt": "Moss green earthenware vase"
+    }
+  ],
+  "paper": "#f7f3e8",
+  "ink": "#28251f",
+  "accent": "#694a35",
+  "rule": "#b3ad9c",
+  "duration": 480
+}

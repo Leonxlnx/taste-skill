@@ -1,0 +1,92 @@
+{
+  "title": "Thread work",
+  "explore": "Index",
+  "short": "Notes",
+  "search": "Search",
+  "empty": "No stories found",
+  "featured": "Photo essays",
+  "heading": "In focus",
+  "read": "Read on",
+  "close": "Cover",
+  "entries": [
+    {
+      "topic": "The loom",
+      "title": "A loom seen through the warp",
+      "src": "media/scenes/warp.webp",
+      "note": "Close to the frame, hundreds of separate lines begin to look like a single surface. The spaces between them take on the shape of the cloth to come."
+    },
+    {
+      "topic": "Color library",
+      "title": "A spectrum laid out in thread",
+      "src": "media/scenes/colors.webp",
+      "note": "The same color can read as red against a pale yellow and purple against a deeper red. Looking across this collection, the gaps between spools become as important as the thread."
+    },
+    {
+      "topic": "The weaver",
+      "title": "Bright thread, steady hands",
+      "src": "media/scenes/maker.webp",
+      "note": "A weaver draws the strands into place by hand. The bright threads form a path from the edge of the frame back to the loom."
+    },
+    {
+      "topic": "At the bench",
+      "title": "A room built around a task",
+      "src": "media/scenes/sewing.webp",
+      "note": "A work surface takes up only a small part of this room. Behind it the growing collection of tools and spools has claimed the walls."
+    },
+    {
+      "topic": "Winding",
+      "title": "Thread in the round",
+      "src": "media/scenes/spools.webp",
+      "note": "Placed side by side, the ends of the spools form an accidental study in color. Each line of thread carries a slightly different sheen."
+    },
+    {
+      "topic": "The workshop",
+      "title": "A path through the studio",
+      "src": "media/scenes/weave.webp",
+      "note": "The long aisle divides the work into small stations. Reels and boxes collect in the quiet spaces between the tables."
+    },
+    {
+      "topic": "Hand weaving",
+      "title": "The rhythm of a hand loom",
+      "src": "media/scenes/loom.webp",
+      "note": "At one end of the threads a weaver sits with the work held close. The cloth already made gives a clue to the pattern still to come."
+    },
+    {
+      "topic": "Sheen",
+      "title": "A little light through the weave",
+      "src": "media/scenes/light.webp",
+      "note": "Light catches the highest point of each strand. At this scale the surface looks more like a field of small mirrors than a piece of fabric."
+    },
+    {
+      "topic": "Drape",
+      "title": "Two layers of bronze",
+      "src": "media/scenes/sheer.webp",
+      "note": "A thin veil settles over heavier cloth. Light passes through the mesh and travels along the folds below it."
+    },
+    {
+      "topic": "Storage",
+      "title": "A shelf of colors",
+      "src": "media/scenes/studio.webp",
+      "note": "A row of small spools reaches all the way across the shelf. Below them, a cat seems to have found a quiet corner of its own."
+    }
+  ],
+  "features": [
+    2,
+    1,
+    7
+  ],
+  "notes": [
+    3,
+    4,
+    5,
+    7,
+    9
+  ],
+  "duration": 500,
+  "ground": "#e8e1ff",
+  "ink": "#4c0d29",
+  "accent": "#bf2435",
+  "paper": "#fff4f4",
+  "font": "\"Inter Tight\",Arial,sans-serif",
+  "display": "\"Newsreader\",Georgia,serif"
+}

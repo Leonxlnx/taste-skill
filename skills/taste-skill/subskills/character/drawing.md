@@ -1,8 +1,8 @@
 # Draw a reaction
 
-Choose a task that changes something on the page. A figure can uncover the selected detail or carry it into a saved list. Skip the figure when a direct change on the object would be clearer.
+Show where a choice went. A figure could pass it into a saved list. Skip the figure if the object can do this alone.
 
-Run from the project directory with Node 22 or later. Substitute the installed skill path for `<skill>`.
+Run in the project with Node 22+. Replace `<skill>` with the installed path.
 
 ```sh
 node "<skill>/scripts/mascot.mjs"
@@ -10,11 +10,11 @@ node "<skill>/scripts/mascot.mjs" --from shell,mole --seed 91
 node "<skill>/scripts/mascot.mjs" --drawing art.json --rive
 ```
 
-Open the new folder in `.taste-skill/mascot/`. Try the action in `example.html`. Edit the colors, choose a pose and drag a part in `index.html`. Change its frame number to adjust timing. Use the background color to test the drawing on your page color. It stays transparent in exports. Save Drawing JSON to keep changes before closing the editor.
+Under `.taste-skill/mascot/` try `example.html`. In `index.html`, edit colors, pick a pose, drag parts and change frame numbers. Preview on the page color. Exports stay transparent. Save Drawing JSON before closing.
 
 ## Make your own
 
-Start with a small drawing in `art.json` or change the paths in a generated `drawing.json`. Here a lid flips open around the hinge near its left end.
+Edit `drawing.json` or start with a hinged lid in `art.json`.
 
 ```json
 {
@@ -36,16 +36,16 @@ Start with a small drawing in `art.json` or change the paths in a generated `dra
 }
 ```
 
-Draw from back to front in a single viewBox. Coordinates start at the upper left and increase right and down. All pivots use the original drawing coordinates, even inside another joint.
+Draw back to front in one viewBox. Measure right and down from the original top left, even for nested pivots.
 
-- Choose a lowercase ID starting with a letter, 2–40 letters, digits or hyphens. Give it a short name. Use 64–2048 units per side, up to 3 to 1. Use 2–12 six-digit hex colors. Inks start at index 0.
-- A path begins with M and uses an explicit L, C or Q for every segment. Use one contour, absolute coordinates and an optional final Z. Add `"stroke": 0, "width": 3` for an outline or use `"fill": null` with that stroke for a line. An ellipse uses a fill, center and two radii.
-- A joint groups parts around a pivot. Give it a unique key of 2–32 letters or digits starting with a lowercase letter. Each track sets one change from the original drawing. Use x and y for travel, r for clockwise degrees, sx and sy for scale and alpha for opacity.
-- Six poses run from rest through notice, contact, lift and settle to hold. A five-number track assumes the normal resting value of 0 for travel and turn, 1 for opacity and scale. Give six numbers to set the resting pose too. Optional frame numbers increase from 0 to at most 180 at 60 frames per second.
-- Keep the UTF-8 file under 96 KiB with up to 240 items, 40 joints and eight levels. Use only your own or licensed art. Keep the whole movement inside the frame.
+- ID of 2–40 lowercase letters, digits or hyphens, letter first. Short name. Sides of 64–2048 units, long side at most three times the short. Use 2–12 six-digit hex colors indexed from 0.
+- One absolute contour per path. Start with M. Repeat L, C or Q for each segment. Optional final Z. Outline with `"stroke": 0, "width": 3`. Add `"fill": null` for line only. Ellipses need fill, center and radii.
+- A joint groups parts at a pivot. Unique key of 2–32 letters or digits, lowercase letter first. Tracks set travel (x, y), clockwise degrees (r), scale (sx, sy) and opacity (alpha) relative to the drawing.
+- Rest, notice, contact, lift, settle, hold. Use six values per track or five for default rest (0 travel and turn, 1 opacity and scale). Optional frames increase from 0 to at most 180 at 60 fps.
+- UTF-8 under 96 KiB. Up to 240 items, 40 joints and eight levels. Use your own or licensed art. Keep it in frame throughout.
 
 ## Connect it
 
-Use `character.svg` inline with `character.js`. Follow `use.txt` for the generated function, manual control and optional GSAP. Trigger the hold only when the host confirms the change. Check failed actions, quick reversals, keyboard input and reduced motion. Keep the real action usable with JavaScript off wherever possible.
+Inline `character.svg` and link `character.js`. See `use.txt` for manual control and optional GSAP. Trigger hold only after success. Try failure, quick reversals, keyboard, reduced motion and JS off. Keep the action usable.
 
-`--rive` adds editable Rive source under `rive/`. The Reaction state machine reads three booleans in Control. Pointer events set `near` and `down`. Your app sets `selected`. For a self-contained prototype use `--rive --tap` so clicking toggles it. The editor exports both variants. In a Rive host, handle reduced motion and keyboard state in your app or show the corresponding still SVG. To check the project with a local [Rive CLI](https://rive.app/docs/cli/getting-started), run `rive ./rive --verify` from the generated folder. Exporting source requires no CLI or account. Shipping a compiled .riv is a separate step.
+`--rive` writes editable source to `rive/`. No CLI or account needed. The Reaction state machine reads three booleans in Control. The pointer sets `near` and `down`. Your app sets `selected`. For click toggling in a prototype use `--rive --tap`. The editor exports both. Handle keys and reduced motion in the host or use the matching still. To verify locally run `rive ./rive --verify` with the [Rive CLI](https://rive.app/docs/cli/getting-started) in the generated folder. Compile .riv separately.

@@ -1,0 +1,219 @@
+.ticket-switchboard {
+  --ground: #082725;
+  --ink: #f3f5e8;
+  --stock: #b8f4dc;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.ticket-switchboard, .ticket-switchboard * { box-sizing: border-box }
+.ticket-switchboard button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ticket-switchboard button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.ticket-switchboard img { display: block; user-select: none; -webkit-user-drag: none }
+.ticket-switchboard .spread { position:absolute; inset:0; overflow:hidden; touch-action:pan-x; outline-offset:-3px }
+.ticket-switchboard .panel {
+  position:absolute;
+  inset:10.5cqh 4.5cqw;
+  border-radius:min(3.2cqw,5.3cqh);
+  overflow:hidden;
+  transform:translateY(calc(var(--shift)*105%));
+  filter:brightness(.46);
+  transition:transform var(--time) cubic-bezier(.68,.02,.22,1),filter var(--time);
+  user-select:none;
+}
+.ticket-switchboard .panel.active { filter:none }
+.ticket-switchboard .panel img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.11);
+  transition:transform calc(var(--time)*1.3) cubic-bezier(.26,.64,.32,1);
+}
+.ticket-switchboard .panel.active img { transform:none }
+.ticket-switchboard .panel::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#081b1bf0,transparent 58%);
+}
+.ticket-switchboard .caption, .ticket-switchboard .panel p { z-index:1; position:absolute; left:4cqw; bottom:5cqh }
+.ticket-switchboard .panel:not(.active) :is(.caption,p) { opacity:0 }
+.ticket-switchboard .panel.active :is(.caption,p) { transition:opacity calc(var(--time)*.66) calc(var(--time)*.2) }
+.ticket-switchboard .category, .ticket-switchboard .artist {
+  font-size:clamp(11px,min(1.15cqw,2.1cqh),22px);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.ticket-switchboard .panel h2 {
+  margin:.04em 0 .11em -.035em;
+  font:700 min(9.2cqw,15cqh)/.93 "Inter Tight",Arial,sans-serif;
+  letter-spacing:-.07em;
+}
+.ticket-switchboard .panel p {
+  inset:auto 4cqw 5cqh auto;
+  width:23%;
+  margin:0;
+  text-wrap:pretty;
+  font:400 min(1.7cqw,3cqh)/1.07 "Newsreader",Georgia,serif;
+}
+.ticket-switchboard .title {
+  position:absolute;
+  top:3cqh;
+  left:2.5cqw;
+  font:italic 400 clamp(18px,2.5cqw,45px)/1 "Newsreader",Georgia,serif;
+}
+.ticket-switchboard .ticket {
+  --w:clamp(286px,23.7cqw,495px);
+  --step:calc(var(--w)*.3);
+  --bite:calc(var(--w)*.026);
+  position:absolute;
+  top:3.4cqh;
+  right:2.4cqw;
+  width:var(--w);
+  color:var(--ground);
+  text-transform:uppercase;
+  display:grid;
+  grid-template-columns:1fr var(--step);
+  align-items:start;
+}
+.ticket-switchboard .ticket button { text-transform:uppercase }
+.ticket-switchboard .stub, .ticket-switchboard .toggle, .ticket-switchboard .menu, .ticket-switchboard .register {
+  background:var(--stock);
+  mask:
+    radial-gradient(circle at top left,transparent calc(var(--bite) - .4px),black var(--bite)),
+    radial-gradient(circle at bottom left,transparent calc(var(--bite) - .4px),black var(--bite)),
+    radial-gradient(circle at top right,transparent calc(var(--bite) - .4px),black var(--bite)),
+    radial-gradient(circle at bottom right,transparent calc(var(--bite) - .4px),black var(--bite));
+  mask-composite:intersect;
+}
+.ticket-switchboard .stub, .ticket-switchboard .toggle { height:var(--step); display:flex; flex-direction:column; justify-content:space-between }
+.ticket-switchboard .stub-top, .ticket-switchboard .entry { display:flex; align-items:center; gap:4%; text-align:left }
+.ticket-switchboard .stub-top {
+  width:100%;
+  height:74%;
+  padding:0 6%;
+  font-size:calc(var(--w)*.055);
+  line-height:.97;
+  letter-spacing:-.035em;
+  font-weight:690;
+}
+.ticket-switchboard .stub img { width:20%; aspect-ratio:1; object-fit:cover; border-radius:12% }
+.ticket-switchboard .stub-top::after {
+  content:'';
+  width:.5em;
+  height:.5em;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  margin-left:auto;
+  transform:rotate(45deg);
+  transition:transform .32s;
+}
+.ticket-switchboard [data-mode="register"] .stub-top::after { transform:rotate(225deg) }
+.ticket-switchboard .data {
+  width:100%;
+  display:grid;
+  grid-template-columns:1.55fr 1fr 1fr;
+  border-top:1px dashed;
+  height:26%;
+  font-size:calc(var(--w)*.032);
+  align-items:center;
+  letter-spacing:.03em;
+}
+.ticket-switchboard .data span+span { border-left:1px solid }
+.ticket-switchboard .toggle { position:relative; border-left:1px dashed }
+.ticket-switchboard .toggle::before, .ticket-switchboard .toggle::after {
+  content:'';
+  position:absolute;
+  width:40%;
+  left:30%;
+  top:50%;
+  height:2px;
+  background:currentColor;
+  transition:transform calc(var(--time)*.6);
+}
+.ticket-switchboard .toggle::before { transform:translateY(-3px) }
+.ticket-switchboard .toggle::after { transform:translateY(3px) }
+.ticket-switchboard [data-mode="menu"] .toggle::before { transform:rotate(-45deg) }
+.ticket-switchboard [data-mode="menu"] .toggle::after { transform:rotate(45deg) }
+.ticket-switchboard [data-mode="menu"] .stub > * { opacity:0 }
+.ticket-switchboard .menu, .ticket-switchboard .register {
+  grid-area:2/1/3/3;
+  border-top:1px dashed;
+  max-height:calc(92cqh - var(--step));
+  overflow:auto;
+  scrollbar-width:thin;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path calc(var(--time)*.72) cubic-bezier(.23,.66,.23,1);
+}
+.ticket-switchboard .register { grid-column-end:2 }
+.ticket-switchboard [data-mode="register"] .register, .ticket-switchboard [data-mode="menu"] .menu { clip-path:inset(0) }
+.ticket-switchboard .entry {
+  width:100%;
+  height:calc(var(--w)*.126);
+  padding-inline:5%;
+  font-size:calc(var(--w)*.038);
+  font-weight:600;
+  border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);
+}
+.ticket-switchboard .entry img { width:10%; aspect-ratio:1; object-fit:cover; border-radius:15% }
+.ticket-switchboard .entry:hover, .ticket-switchboard .entry:focus-visible { background:var(--ground); color:var(--stock) }
+.ticket-switchboard .entry[aria-current="true"]::after { content:'•'; margin-left:auto }
+.ticket-switchboard .menu { padding-block:6% 3% }
+.ticket-switchboard .chapter {
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:baseline;
+  padding-inline:6%;
+  gap:4%;
+  font-size:calc(var(--w)*.093);
+  font-weight:680;
+  line-height:1.33;
+  letter-spacing:-.045em;
+  transition:opacity .2s;
+}
+.ticket-switchboard .no { font:400 .38em/1 "Inter Tight",Arial,sans-serif }
+.ticket-switchboard .chapter .word { transform:translateY(105%); transition:transform calc(var(--time)*.56) }
+.ticket-switchboard [data-mode="menu"] .word { transform:none; transition-delay:calc(55ms * var(--i) + 45ms) }
+.ticket-switchboard .menu:has(.chapter:is(:hover,:focus-visible)) .chapter:not(:hover,:focus-visible) { opacity:.43 }
+.ticket-switchboard .imprint {
+  margin-top:6%;
+  border-top:1px dashed;
+  padding:6%;
+  font-size:calc(var(--w)*.037);
+}
+@container (aspect-ratio < 1/1) {
+  .ticket-switchboard .title { top:3cqh; left:4cqw; font-size:6.7cqw }
+  .ticket-switchboard .ticket { --w:min(72cqw,342px); top:10cqh; right:3cqw }
+  .ticket-switchboard .menu, .ticket-switchboard .register { max-height:calc(85cqh - var(--step)) }
+  .ticket-switchboard .panel { inset-inline:3cqw }
+  .ticket-switchboard .panel h2 { font-size:16cqw }
+  .ticket-switchboard .caption { bottom:16cqh; left:6cqw }
+  .ticket-switchboard .panel p { left:6cqw; width:80%; font-size:min(5.3cqw,3cqh) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-switchboard *, .ticket-switchboard *::before, .ticket-switchboard *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -5,6 +5,7 @@
 // line "Pattern: <dealt> -> <other> | <why>" and the other is built (r11 Lumen, Fika: 72 of the 99 kit sections are no
 // library ids, and a swap to one FAILed). Anything else FAILs pattern-missing, naming the id and the row it was dealt
 // for. No plan.json, or a plan without patterns: no check.
+import { visibleMarkup, withoutComments } from './source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,7 +61,7 @@ function kitCentred() {
 }
 export const patternAlign = id => CENTRED_HEAD.test(String(id || '')) || CENTRED_KIT.has(id) || kitCentred().has(id) ? 'centre' : 'left';
 
-const strip = s => String(s || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+const strip = s => visibleMarkup(s);
 // A part of the deck (assets/parts: a close, a nav, a footer) whose own demo centres it: its element carries
 // data-part="<id>" and data-align="centre" in the kit's file, and so does the copy on a page. The deal's own check
 // (deal-drift) says whether that part was the one dealt.
@@ -111,7 +112,7 @@ function patterned(html) {
 // the swaps the copy notes carry: dealt id -> { to, why } (also read by finish-checks.mjs, swap-to-split)
 export function readSwaps(dot) {
   let t = '';
-  try { t = fs.readFileSync(path.join(dot, 'copy.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, ''); } catch { return new Map(); }
+  try { t = withoutComments(fs.readFileSync(path.join(dot, 'copy.md'), 'utf8')); } catch { return new Map(); }
   const out = new Map();
   for (const m of t.matchAll(/^[ \t>*-]*\**Pattern\**[ \t]*:[ \t]*`?([a-z0-9-]+)`?[ \t]*(?:->|→)[ \t]*`?([a-z0-9-]+)`?[ \t]*\|[ \t]*(\S.{3,})$/gim)) out.set(m[1], { to: m[2], why: m[3].trim() });
   return out;

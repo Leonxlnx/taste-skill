@@ -1,0 +1,44 @@
+[data-wb-weave] [data-weave-track] {
+  transition: transform 480ms cubic-bezier(.58, 0, .15, 1) var(--weave-delay);
+}
+
+[data-wb-weave] :where(button, input) {
+  color: inherit;
+  font: inherit;
+}
+
+[data-wb-weave] :where(label, button) {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+
+[data-wb-weave] :where(button, input):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+[data-wb-weave]:not([data-weave-open]) [data-weave-tools],
+[data-wb-weave][data-weave-open] [data-weave-editor] {
+  display: none;
+}
+
+[data-wb-weave][data-weave-open] [data-weave-track] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-wb-weave] [data-weave-track] {
+    transition: none;
+  }
+}
+
+@media print {
+  [data-wb-weave] :is([data-weave-editor], [data-weave-tools]) {
+    display: none !important;
+  }
+  [data-wb-weave] [data-weave-axis] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

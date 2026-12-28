@@ -1,0 +1,14 @@
+{
+  "cover": "media/transit/cliff.webp",
+  "doorImage": "media/transit/ocean.webp",
+  "inside": "media/transit/surf.webp",
+  "heading": "Sea level",
+  "action": "Enter gallery",
+  "title": "Below the cliffs",
+  "description": "The foam lingers long after the water pulls away.",
+  "back": "Return to shore",
+  "stock": "#081820",
+  "light": "#c9f9ee",
+  "ink": "#fffeec",
+  "duration": 2290
+}

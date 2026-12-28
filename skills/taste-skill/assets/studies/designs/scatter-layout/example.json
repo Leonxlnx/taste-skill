@@ -1,0 +1,57 @@
+{
+  "heading": "Public prints",
+  "text": "From airport runways to winter trails, these posters make a case for getting out of the house. Look for the same few shapes doing very different jobs.",
+  "entries": [
+    {
+      "title": "Adler Planetarium",
+      "image": "media/prints/planetarium.webp"
+    },
+    {
+      "title": "Pueblos of the Southwest",
+      "image": "media/prints/pueblos.webp"
+    },
+    {
+      "title": "They like winter in New York State",
+      "image": "media/prints/winter.webp"
+    },
+    {
+      "title": "Spare our trees",
+      "image": "media/prints/trees.webp"
+    },
+    {
+      "title": "New York City municipal airports",
+      "image": "media/prints/airport.webp"
+    },
+    {
+      "title": "Prevent forest fire",
+      "image": "media/prints/fire.webp"
+    },
+    {
+      "title": "Let them grow",
+      "image": "media/prints/grow.webp"
+    },
+    {
+      "title": "The national parks preserve wild life",
+      "image": "media/prints/wildlife.webp"
+    },
+    {
+      "title": "Buckingham Fountain",
+      "image": "media/prints/fountain.webp"
+    },
+    {
+      "title": "Plains farms need trees",
+      "image": "media/prints/plains.webp"
+    },
+    {
+      "title": "Protect birds",
+      "image": "media/prints/birds.webp"
+    },
+    {
+      "title": "Protect your parks",
+      "image": "media/prints/parks.webp"
+    }
+  ],
+  "paper": "#f2ddd2",
+  "ink": "#521c27",
+  "distance": 3.85
+}

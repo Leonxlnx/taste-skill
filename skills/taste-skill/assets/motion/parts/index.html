@@ -3,9 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="description" content="Review an edition, inspect its plates and prepare a print proof."><title>Folio edition desk · Folio</title>
-    <link rel="stylesheet" href="../../system.css" />
-    <link rel="stylesheet" href="../motion.css" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content="Open a sample photobook. Check the centre fold, compare colour with black and white and review notes in Folio." />
+    <title>Folio | Photobook proofs</title>
+    <link rel="stylesheet" href="../../fonts/instrument-sans/font.css" />
+    <link rel="stylesheet" href="../../fonts/familjen-grotesk/font.css" />
+    <link rel="stylesheet" href="../../spread/book.css" />
+    <script defer src="../../spread/open.js"></script>
     <link rel="stylesheet" href="page.css" />
     <link rel="stylesheet" href="nav-highlight/part.css" />
     <script defer src="nav-highlight/part.js"></script>
@@ -39,316 +44,363 @@
     <script defer src="form-states/part.js"></script>
     <link rel="stylesheet" href="menu-sheet/part.css" />
     <script defer src="menu-sheet/part.js"></script>
-  <link rel="stylesheet" href="../../layout/layout.css"><link rel="stylesheet" href="desk.css"></head>
-  <body><header class="nav mast"><div class="wrap nav__bar mast-row">
-        <a class="skip-link" href="#workflow">Skip to content</a><a href="#workflow">Folio</a>
-        <div data-part="nav-highlight">
-          <nav class="part-frame desk-nav" aria-label="Workspace">
-            <i aria-hidden="true"></i><a href="#demo-loop">Workflow</a
-            ><button hidden aria-expanded="false">Library</button>
-            <div class="desk-panel">
-              <a href="#feature-tabs">Reference library</a><a href="#snap-gallery">Workshop plates</a>
+    <link rel="stylesheet" href="desk.css" />
+    <script defer src="desk.js"></script>
+  </head>
+  <body>
+    <template id="transport">
+      <svg data-glyph="play" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>
+      <svg data-glyph="pause" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 5.25v13.5m-7.5-13.5v13.5"/></svg>
+    </template>
+    <main>
+      <taste-spread id="workflow" data-ar-track>
+        <section class="section own wrap" data-own="photobook-proof" data-signature aria-labelledby="headline" data-book-stage>
+          <header class="mast">
+            <a class="skip" href="#headline">Skip to main</a>
+            <a class="wordmark" href="#workflow" aria-label="Folio home">Folio</a>
+            <div data-part="nav-highlight">
+              <nav id="folio-links" class="desk-nav" aria-label="Main">
+                <i aria-hidden="true"></i>
+                <a href="#pricing">Pricing</a>
+                <button hidden type="button" aria-expanded="false">Proofing tools <svg data-glyph="chevron-down" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg></button>
+                <div class="desk-panel">
+                  <a href="#compare">Compare colour</a>
+                  <a href="#step-rail">Review notes</a>
+                  <a href="#options">Print options</a>
+                </div>
+              </nav>
             </div>
-          </nav>
-        </div>
-        <div class="mobile-links" data-part="menu-sheet">
-          <button hidden>Menu</button>
-          <nav aria-label="Edition desk">
-            <a href="#demo-loop">Workflow</a><a href="#feature-tabs">Reference library</a
-            ><a href="#price-toggle">Studio licence</a>
-          </nav>
-        </div>
-      </div></header><main><section class="hero hero--split" id="workflow" data-enter="still"><div class="wrap"><div class="hero-text grid hero__grid"><div class="hero__text span-6"><h1>The edition desk</h1><p class="hero__lead">Review the cover and proof the autumn run of 240 copies.</p><div class="btn-row"><a class="btn btn--primary" href="#feature-tabs">Browse edition plates</a></div></div><div class="hero__media span-6 start-7" id="demo-loop" data-part="demo-loop"><div class="part-frame proof">
-          <header>Folio / Editions</header>
-          <figure class="cover-sheet" aria-label="Autumn workshop catalogue cover">
-            <span>Folio Editions</span
-            ><svg aria-hidden="true" viewBox="0 0 240 118" fill="none">
-              <g stroke="currentColor" stroke-width="1.4">
-                <path d="M4 106 Q57 -26 112 51 T235 22" />
-                <path d="M6 104.3 Q58.8 -23.1 113.8 51.5 T233.9 24" />
-                <path d="M8 102.6 Q60.6 -20.2 115.6 52 T232.8 26" />
-                <path d="M10 100.9 Q62.4 -17.3 117.4 52.5 T231.7 28" />
-                <path d="M12 99.2 Q64.2 -14.4 119.2 53 T230.6 30" />
-                <path d="M14 97.5 Q66 -11.5 121 53.5 T229.5 32" />
-                <path d="M16 95.8 Q67.8 -8.6 122.8 54 T228.4 34" />
-                <path d="M18 94.1 Q69.6 -5.7 124.6 54.5 T227.3 36" />
-                <path d="M20 92.4 Q71.4 -2.8 126.4 55 T226.2 38" />
-                <path d="M22 90.7 Q73.2 0.1 128.2 55.5 T225.1 40" />
-                <path d="M24 89 Q75 3 130 56 T224 42" />
-                <path d="M26 87.3 Q76.8 5.9 131.8 56.5 T222.9 44" />
-                <path d="M28 85.6 Q78.6 8.8 133.6 57 T221.8 46" />
-                <path d="M30 83.9 Q80.4 11.7 135.4 57.5 T220.7 48" />
-                <path d="M32 82.2 Q82.2 14.6 137.2 58 T219.6 50" />
-                <path d="M34 80.5 Q84 17.5 139 58.5 T218.5 52" />
-                <path d="M36 78.8 Q85.8 20.4 140.8 59 T217.4 54" />
-                <path d="M38 77.1 Q87.6 23.3 142.6 59.5 T216.3 56" />
-              </g></svg
-            ><strong>Field<br />Studies</strong><small>Autumn edition</small>
-          </figure>
-          <div class="proof-details">
-            <strong>Autumn catalogue</strong>
-            <div class="row">
-              Cover proof <strong data-status data-start="In review">Approved</strong>
+            <div class="mobile-links" data-part="menu-sheet" data-menu-from="folio-links">
+              <button hidden type="button"><svg data-glyph="bars-3" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg> Menu</button>
             </div>
-            <div class="row" data-row>Production note <span data-text>Send to bindery</span></div>
-            <div data-toast>✓ Decision saved</div>
-          </div>
-          <i data-pointer aria-hidden="true">↖</i
-          ><button class="pause loop-pause" hidden aria-label="Pause playback">Ⅱ</button>
-          <template data-cycle="10400"
-            ><i data-at="0" data-action="wait"></i
-            ><i data-at="1200" data-action="move" data-target="[data-status]"></i
-            ><i data-at="2400" data-action="press" data-target="[data-status]"></i><i data-at="2700" data-action="status">Approved</i
-            ><i data-at="3800" data-action="row"></i
-            ><i data-at="4500" data-action="type">Send to bindery</i
-            ><i data-at="7200" data-action="toast"></i><i data-at="8800" data-action="wait"></i
-          ></template>
-        </div>
-      </div></div></div></section><section class="section section--compact own" data-own="edition-feature-tabs"><div class="wrap"><h2>Choose a reference plate</h2><div class="desk-group"><div id="feature-tabs" data-playback="manual" data-part="feature-tabs">
-        <h3>Inside the field library</h3>
-        <p class="intro">Browse the reference plates that accompany each workshop edition.</p>
-        <div class="part-frame plates">
-          <button class="pause loop-pause" hidden aria-label="Pause playback">Ⅱ</button>
-          <div class="bar" data-choices hidden>
-            <button>Ironwork<i></i></button><button>Drivetrain<i></i></button
-            ><button>Bookbinding<i></i></button>
-          </div>
-          <div class="plates-media">
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m130857602-1200.webp"
-                alt="Anvil and forge tools"
-              />
-              <figcaption class="fact-line">Ironwork</figcaption>
-            </figure>
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m117663639-1200.webp"
-                alt="Chain on a seven-speed cassette"
-              />
-              <figcaption class="fact-line">Drivetrain</figcaption>
-            </figure>
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m162973523-1200.webp"
-                alt="Hand-gilding a blue book spine"
-              />
-              <figcaption class="fact-line">Bookbinding</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div><div id="snap-gallery" data-part="snap-gallery">
-        <h3>Workshop plates</h3>
-        <p class="intro">Inspect the material and tool studies collected for this edition.</p>
-        <div class="part-frame gallery">
-          <div class="gallery-track" tabindex="0" aria-label="Workshop photographs">
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m130857602-1200.webp"
-                alt="Anvil and forge tools"
-              />
-              <figcaption class="fact-line">Anvil and forge tools</figcaption>
-            </figure>
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m117663639-1200.webp"
-                alt="Chain on a seven-speed cassette"
-              />
-              <figcaption class="fact-line">Chain on a seven-speed cassette</figcaption>
-            </figure>
-            <figure>
-              <img
-                class="visual"
-                src="../../photos/img/m162973523-1200.webp"
-                alt="Hand-gilding a blue book spine"
-              />
-              <figcaption class="fact-line">Hand-gilding a blue book spine</figcaption>
-            </figure>
-          </div>
-          <div class="bar gallery-nav" hidden>
-            <button aria-label="Previous plate">←</button><button aria-label="Next plate">→</button
-            ><span><i></i></span>
-          </div>
-        </div>
-      </div></div></div></section>
-<section class="section section--compact own" data-own="edition-compare"><div class="wrap"><h2>Inspect the print proof</h2><div class="desk-group"><div id="compare" data-part="compare">
-        <h3>Check the tonal proof</h3>
-        <p class="intro">The colour plate beside its monochrome proof.</p>
-        <figure class="part-frame tonal">
-          <div class="tonal-stack">
-            <div>
-              <img
-                class="visual"
-                src="../../photos/img/m162973523-1200.webp"
-                alt="Hand-gilding a blue book spine"
-              /><span>Colour</span>
+          </header>
+          <div class="opening measure">
+            <div data-book-intro>
+              <h1 id="headline">Proof your photo book</h1>
+              <p>Check the crop on screen before you print 240 copies.</p>
+              <a class="action" href="#inside">Open sample book</a>
             </div>
-            <div>
-              <img
-                class="visual"
-                src="../../photos/img/m162973523-1200.webp"
-                alt="Hand-gilding a blue book spine"
-              /><span>Monochrome</span>
+            <div data-binding>
+              <div class="ts-book">
+                <div class="ts-lid">
+                  <div data-cover aria-hidden="true">
+                    <strong>PORT</strong>
+                    <img class="visual" src="../../photos/img/m62282733-1200.webp" alt="" fetchpriority="high" />
+                    <div class="cover-type">Container terminals from the air</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <label hidden>Proof boundary <input type="range" min="0" max="100" value="50" /></label>
-        </figure>
-      </div><div id="step-rail" data-part="step-rail">
-        <h3>Work through the collection</h3>
-        <p class="intro">Each note names one detail to find.</p>
-        <div class="reading-rail">
-          <div class="rail-screen" aria-hidden="true"></div>
-          <div>
-            <article>
-              <h3>Anvil and forge tools</h3>
-              <p>Wear along the anvil face.</p>
-              <img
-                class="visual"
-                src="../../photos/img/m130857602-1200.webp"
-                alt="Anvil and forge tools"
-              />
-            </article>
-            <article>
-              <h3>Chain on a seven-speed cassette</h3>
-              <p>The chain across the teeth.</p>
-              <img
-                class="visual"
-                src="../../photos/img/m117663639-1200.webp"
-                alt="Chain on a seven-speed cassette"
-              />
-            </article>
-            <article>
-              <h3>Hand-gilding a blue book spine</h3>
-              <p>The tool along the raised band.</p>
-              <img
-                class="visual"
-                src="../../photos/img/m162973523-1200.webp"
-                alt="Hand-gilding a blue book spine"
-              />
-            </article>
-          </div>
+        </section>
+        <div data-pages id="inside" tabindex="-1" aria-label="Port, sample spread" role="group">
+          <img class="visual" src="../../photos/img/m62282673-1200.webp" alt="Rows of shipping containers run down to the water on both sides of the fold." srcset="../../photos/img/m62282673-1200.webp 1200w, ../../photos/img/m62282673-1800.webp 1800w, ../../photos/img/m62282673-2400.webp 2400w" sizes="90vw" />
         </div>
-      </div></div></div></section>
-<section class="section section--compact own" data-own="edition-lightbox"><div class="wrap"><h2>Study the binding</h2><div class="desk-group"><div id="lightbox" data-part="lightbox">
-        <h3>Binding detail</h3>
-        <p class="intro">Inspect the hand-gilded spine at full size.</p>
-        <figure class="plate-detail">
-          <a href="../../photos/img/m162973523-1200.webp"
-            ><img
-              class="visual"
-              src="../../photos/img/m162973523-1200.webp"
-              alt="Hand-gilding a blue book spine"
-          /></a>
-          <figcaption class="fact-line">Finishing the raised bands</figcaption>
-        </figure>
-      </div><div id="video-inview" data-playback="manual" data-part="video-inview">
-        <h3>Watch the proof export</h3>
-        <p class="intro">Follow the three passes that prepare an edition for print.</p>
-        <figure class="part-frame proof-film">
-          <video
-            controls
-            muted
-            playsinline
-            preload="none"
-            poster="video-inview/poster.svg"
-            width="640"
-            height="360"
-          >
-            <source src="video-inview/proof.mp4" type="video/mp4" />
-          </video>
+      </taste-spread>
 
+      <section class="study section own" data-own="tonal-proof" id="compare" data-part="compare">
+        <div class="wrap">
+        <h2><label for="proof-mode">Colour or black and white?</label></h2>
+        <figure class="part-frame tonal" data-tones>
+          <div class="tonal-stack">
+            <img class="visual" src="../../photos/img/m61637764-1200.webp" alt="Rows of shipping containers cross at an angle." />
+            <i aria-hidden="true"><svg data-glyph="chevron-left" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg><svg data-glyph="chevron-right" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></i>
+          </div>
+          <div class="mode-slider" hidden><input id="proof-mode" type="range" min="0" max="100" value="42" data-unit="monochrome" /></div>
         </figure>
-      </div></div></div></section>
-<section class="section section--compact own" data-own="edition-card-light"><div class="wrap"><h2>Check the production order</h2><div class="desk-group"><div id="card-light" data-part="card-light">
-        <h3>Production notebook</h3>
-        <p class="intro">Open the material record for the autumn cover.</p>
-        <article class="part-frame paper-card">
-          <i aria-hidden="true"></i>
-          <h3>Cover board</h3>
-          <p>Uncoated olive board · 320 gsm</p>
-          <a href="#specification">Read specification</a>
-        </article>
-        <p class="row" id="specification">Grain runs parallel to the spine. Score before folding.</p>
-      </div><div id="count-once" data-part="count-once">
-        <h3>Edition inventory</h3>
-        <p class="intro">The autumn production order reserves this many numbered copies.</p>
-        <div class="part-frame inventory">
-          <strong data-figure="240">240</strong><span> numbered copies</span>
         </div>
-      </div></div></div></section>
-<section class="section section--compact own" data-own="edition-price-toggle"><div class="wrap"><h2>Choose a studio licence</h2><div class="desk-group"><div id="price-toggle" data-part="price-toggle">
-          <h3>Studio licence</h3>
-          <p class="intro">Monthly or yearly, one workspace.</p>
-          <div class="part-frame billing">
-            <label hidden><input type="checkbox" role="switch" /> Bill yearly</label>
-            <div class="row">
-              <h3>Studio</h3>
+      </section>
+
+      <section class="notes section own" data-own="crop-notes" id="step-rail" data-part="step-rail">
+        <div class="wrap">
+          <h2>Review notes</h2>
+          <div class="reading-rail">
+            <div class="rail-screen" aria-hidden="true"></div>
+            <div>
+              <article>
+                <h3>The water’s edge</h3>
+                <p>Give the water a full page so the dock clears the fold.</p>
+                <img class="visual" src="../../photos/img/m62364438-1200.webp" alt="An aerial view of the bend in the quay beside deep blue water." />
+              </article>
+              <article>
+                <h3>Crane detail</h3>
+                <p>Leave more sky above the tallest crane.</p>
+                <img class="visual" src="../../photos/img/m53345212-1200.webp" alt="Yellow cranes along the quay beneath a pale sky." />
+              </article>
+              <article>
+                <h3>Last page</h3>
+                <p>Keep the whole ship in view with a white margin.</p>
+                <img class="visual" src="../../photos/img/m62118092-1200.webp" alt="A ship seen from above, moored between cranes." />
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section own" data-own="proof-approval" aria-labelledby="review">
+        <div class="wrap sign-off">
+          <div class="shot" id="lightbox" data-part="lightbox">
+            <figure class="plate-detail">
+              <a href="../../photos/img/m61720823-1800.webp" aria-label="Enlarge the container photograph">
+                <img class="visual" src="../../photos/img/m61720823-1200.webp" alt="An overhead view of red, white and blue containers." />
+                <span><svg data-glyph="magnifying-glass-plus" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6"/></svg></span>
+              </a>
+            </figure>
+          </div>
+          <div>
+            <h2 id="review">Page approval</h2>
+            <p>Approve the page or leave a note for the next proof.</p>
+            <div id="demo-loop" data-part="demo-loop">
+              <div class="part-frame proof" role="group" aria-label="Example approval">
+                <header>Sample review</header>
+                <p class="decision">Page 18 <strong data-status data-start="In review">Approved</strong></p>
+                <p data-row><span data-text>Keep the full frame.</span></p>
+                <div data-toast>Review saved</div>
+                <button type="button" class="pause" hidden aria-label="Pause playback">Ⅱ</button>
+                <template data-cycle="10000">
+                  <i data-at="0" data-action="wait"></i>
+                  <i data-at="1100" data-action="row"></i>
+                  <i data-at="1300" data-action="type">Keep the full frame.</i>
+                  <i data-at="4900" data-action="status">Approved</i>
+                  <i data-at="5450" data-action="toast"></i>
+                  <i data-at="7800" data-action="wait"></i>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="options" class="shop section own" data-own="binding-options">
+        <div class="wrap">
+          <h2>Print options</h2>
+          <div class="binding-choice">
+            <div id="feature-tabs" data-part="feature-tabs" data-playback="manual">
+              <div class="part-frame plates">
+                <button type="button" class="pause" hidden aria-label="Pause playback">Ⅱ</button>
+                <div class="bar" data-choices hidden aria-label="Print options">
+                  <button type="button">Cover<i></i></button>
+                  <button type="button">Spine<i></i></button>
+                  <button type="button">Export<i></i></button>
+                </div>
+                <div class="plates-media">
+                  <figure>
+                    <img class="visual" src="../../photos/img/m124613442-1200.webp" alt="Printed colour samples beside a fan of swatches." />
+                  </figure>
+                  <figure>
+                    <img class="visual" src="../../photos/img/m162973523-1200.webp" alt="A bookbinder applying gold foil by hand to a leather spine." />
+                  </figure>
+                  <figure class="proof-film" id="video-inview" data-playback="manual" data-part="video-inview">
+                    <video controls muted playsinline preload="none" poster="video-inview/poster.svg" width="640" height="360" aria-label="A sample cover taking shape">
+                      <source src="video-inview/proof.mp4" type="video/mp4" />
+                    </video>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div id="card-light" data-part="card-light">
+              <article class="part-frame paper-card">
+                <i aria-hidden="true"></i>
+                <h3>First edition</h3>
+                <p>Sewn binding with a red cloth cover and 150 gsm satin paper inside.</p>
+                <div id="count-once" data-part="count-once"><strong data-figure="240">240</strong> copies</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section own" data-own="studio-plan">
+        <div class="wrap pricing">
+          <div id="price-toggle" data-part="price-toggle">
+            <h2>Folio Studio</h2>
+            <div class="billing">
               <div class="rates">
                 <p>€24 <small>per month</small></p>
                 <p>€240 <small>per year</small></p>
               </div>
+              <label hidden><input type="checkbox" role="switch" /> Pay yearly</label>
             </div>
-            <p>Proof history, shared notes.</p><a href="#accordion">Read edition details</a>
           </div>
-        </div><div id="accordion" data-part="accordion">
-          <h3>Edition details</h3>
-          <p class="intro">Read these before a proof.</p>
-          <div class="part-frame">
+          <div id="accordion" data-part="accordion">
             <article class="fold">
-              <h3>Paper stock</h3>
-              <div class="fold-body">
+              <h3>What’s included?</h3>
+              <div class="fold-body"><div>
+                <p>One shared workspace for your studio, including review notes and previous proofs.</p>
+              </div></div>
+            </article>
+            <article class="fold">
+              <h3>Does this cover printing?</h3>
+              <div class="fold-body"><div>
+                <p>No. Your printer quotes for paper, binding and the number of copies separately.</p>
+              </div></div>
+            </article>
+            <article class="fold">
+              <h3>Can I try it first?</h3>
+              <div class="fold-body"><div>
+                <p>Yes. <a href="#inside">Open the sample spread</a> without signing in.</p>
+              </div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="snap-gallery" data-part="snap-gallery" data-own="sample-jackets" class="section own">
+        <div class="wrap shelf">
+          <div class="gallery">
+            <div class="shelf-head">
+              <h2>Sample covers</h2>
+              <div class="gallery-nav" hidden>
+                <button type="button" aria-label="Previous book"><svg data-glyph="chevron-left" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
+                <button type="button" aria-label="Next book"><svg data-glyph="chevron-right" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
+                <span><i></i></span>
+              </div>
+            </div>
+            <div class="gallery-track" tabindex="0" role="group" aria-label="Sample book covers">
+              <figure class="sound">
                 <div>
-                  <p>An uncoated board cover, smooth natural stock inside.</p>
+                  <strong>Boat<br />Houses</strong>
+                  <img class="visual" src="../../photos/img/m62222857-1200.webp" alt="Red boathouse beside a mountain lake." />
                 </div>
-              </div>
-            </article>
-            <article class="fold">
-              <h3>Binding</h3>
-              <div class="fold-body">
-                <div><p>Sewn signatures, never glued.</p></div>
-              </div>
-            </article>
-          </div>
-        </div></div></div></section>
-<section class="section section--compact own" data-own="edition-logo-row"><div class="wrap"><h2>Find an independent bookseller</h2><div class="desk-group"><div id="logo-row" data-part="logo-row">
-        <h3>Available through</h3>
-        
-        <div class="part-frame stockists">
-          <button class="pause loop-pause" hidden aria-label="Pause playback">Ⅱ</button>
-          <div class="stock-mask">
-            <div class="stock-track">
-              <ul>
-                <li>Turnleaf</li>
-                <li>Margin Books</li>
-                <li>Spindle</li>
-                <li>West Quay</li>
-                <li>Gather</li>
-                <li>On Paper</li>
-              </ul>
+              </figure>
+              <figure class="coffee">
+                <div>
+                  <img class="visual" src="../../photos/img/m61714055-1200.webp" alt="Hand holding a glass of coffee in sunlight." />
+                  <strong>Afternoons</strong>
+                </div>
+              </figure>
+              <figure class="room">
+                <div>
+                  <strong>Room Study</strong>
+                  <img class="visual" src="../../photos/img/m61682208-1200.webp" alt="Empty studio with long windows and a bare brick wall." />
+                </div>
+              </figure>
             </div>
           </div>
         </div>
-      </div></div></div></section>
-<section class="section section--compact own" data-own="edition-copy-button"><div class="wrap"><h2>Save the proof details</h2><div class="desk-group"><div id="copy-button" data-part="copy-button">
-          <h3>Share the proof reference</h3>
-          <p class="intro">Quote it.</p>
-          <div class="part-frame bar">
-            <code>FOL-AUT-042</code><button hidden>⧉ Copy reference</button><span role="status"></span>
+      </section>
+      <section id="handoff" class="section own" data-own="print-contact">
+        <div class="wrap endpaper">
+          <div id="copy-button" data-part="copy-button">
+            <h2>Print contact</h2>
+            <p>Proof number for <cite>Port</cite></p>
+            <div class="bar">
+              <code>FOL-PORT-042</code>
+              <button type="button" hidden><svg data-glyph="document-duplicate" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"/></svg> Copy reference</button>
+              <span role="status"></span>
+            </div>
           </div>
-        </div><div id="form-states" data-part="form-states">
-          <h3>Save a delivery contact</h3>
-          <p class="intro">Kept on this device.</p>
-          <form class="part-frame contact">
-            <label
-              >Delivery email <input type="email" disabled required autocomplete="email" name="email"
-            /></label>
-            <p class="message" aria-live="polite"></p>
-            <button hidden>Save contact</button><output role="status"></output
-            ><noscript>Local saving requires scripting.</noscript>
-          </form>
-        </div></div></div></section></main><footer class="footer closing desk-footer"><div class="wrap"><a href="#workflow">Folio edition desk</a><a href="#feature-tabs">Reference plates</a></div></footer></body></html>
+          <div id="form-states" data-part="form-states">
+            <form class="contact" id="port-printer" data-sent="Contact saved in this browser.">
+              <label>Printer’s email
+                <input type="email" disabled required autocomplete="off" name="email" aria-describedby="storage" />
+              </label>
+              <p id="storage">Saved in this browser only. No email will be sent.</p>
+              <p class="message" aria-live="polite"></p>
+              <button class="action" type="submit" hidden>Save contact</button>
+              <button type="button" class="forget" hidden>Remove contact</button>
+              <output role="status"></output>
+              <noscript>Turn on JavaScript to save a contact.</noscript>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="desk-footer">
+      <div class="wrap">
+        <svg class="spines" viewBox="0 0 1240 330" role="img" aria-label="Port, Room Study and Boat Houses in print">
+          <defs>
+            <linearGradient id="spine-roll" x2="0" y2="1">
+              <stop stop-color="#000" stop-opacity=".38" />
+              <stop offset=".04" stop-color="#fff" stop-opacity=".12" />
+              <stop offset=".17" stop-color="#fff" stop-opacity=".04" />
+              <stop offset=".6" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".91" stop-color="#000" stop-opacity=".13" />
+              <stop offset="1" stop-color="#000" stop-opacity=".36" />
+            </linearGradient>
+            <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+              <path d="M0 .5H3 M.5 0V3" stroke="#181716" stroke-opacity=".15" />
+              <path d="M1 2H2" stroke="white" stroke-opacity=".16" />
+            </pattern>
+            <filter id="spine-shadow" x="-10%" y="-30%" width="120%" height="170%">
+              <feDropShadow dx="0" dy="6" stdDeviation="3" flood-opacity=".56" />
+            </filter>
+          </defs>
+          <g filter="url(#spine-shadow)">
+            <rect x="134" y="214" width="993" height="96" rx="8" fill="#eeefed" />
+            <text x="192" y="277" class="boat-type">Boat Houses</text>
+            <rect x="134" y="214" width="993" height="96" rx="8" fill="url(#spine-roll)" />
+          </g>
+          <g filter="url(#spine-shadow)">
+            <rect x="192" y="139" width="898" height="77" rx="5" fill="#363739" />
+            <text x="1032" y="190" text-anchor="end" fill="white" class="room-type">Room Study</text>
+            <rect x="192" y="139" width="898" height="77" rx="5" fill="url(#weave)" />
+            <rect x="192" y="139" width="898" height="77" rx="5" fill="url(#spine-roll)" />
+          </g>
+          <g filter="url(#spine-shadow)">
+            <rect x="93" y="22" width="938" height="119" rx="7" fill="var(--board)" />
+            <text x="150" y="112" class="port-type">PORT</text>
+            <text x="432" y="91" class="port-title">Container terminals from the air</text>
+            <rect x="93" y="22" width="938" height="119" rx="7" fill="url(#weave)" />
+            <rect x="93" y="22" width="938" height="119" rx="7" fill="url(#spine-roll)" />
+          </g>
+        </svg>
+        <div id="logo-row" data-part="logo-row">
+          <h2>Photo credits</h2>
+          <div class="part-frame stockists">
+            <button type="button" class="pause" hidden aria-label="Pause playback">Ⅱ</button>
+            <div class="stock-mask">
+              <div class="stock-track">
+                <ul>
+                  <li>chuttersnap</li>
+                  <li>Guillaume Bolduc</li>
+                  <li>Enrapture Media</li>
+                  <li>Kopiersperre</li>
+                  <li>Ian Simmonds</li>
+                  <li>martynaszulist</li>
+                  <li>Cornettesax</li>
+                  <li>Cem Sagisman</li>
+                  <li>Lizzie</li>
+                  <li>Breather</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="bottom" aria-label="Footer">
+          <a class="wordmark" href="#workflow">Folio</a>
+          <a href="#compare">Compare colour</a>
+          <a href="#options">Print options</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+      </div>
+    </footer>
+    <!--
+heroicons@2.2.0 (24/outline)
+https://github.com/tailwindlabs/heroicons/releases/tag/v2.2.0
+Original paths, grouped by use. No changes to the path data.
+
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  </body>
+</html>

@@ -1,0 +1,47 @@
+.margin-wrap { width: 100%; height: 100%; container-type: size; overflow: hidden; }
+.margin-wrap .mw-port { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.margin-wrap .mw-stage {
+  position: sticky; top: 0; display: block; width: 100%; height: 100%; overflow: hidden;
+  border: none; background: none; margin: 0; padding: 0; color: inherit; text-align: inherit; cursor: pointer;
+}
+.margin-wrap :is(.mw-port, .mw-stage):focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.margin-wrap { background: var(--mw-paper); color: var(--mw-ink); }
+.margin-wrap .mw-field {
+  position: absolute; inset: 3cqh 3cqw 29cqh; overflow: hidden;
+  mask-image: linear-gradient(transparent, black 5% 95%, transparent);
+  --mw-lead: min(1.94cqw, 3.1cqh);
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--mw-lead) - 1px),
+    color-mix(in srgb, currentColor 18%, transparent) calc(var(--mw-lead) - 1px) var(--mw-lead));
+}
+.margin-wrap .mw-reel { position: absolute; top: 0; width: 100%; left: 0; }
+.margin-wrap .mw-row {
+  position: relative; display: block; height: calc(var(--mw-lead) * 8);
+  text-align: left; font: 520 min(1.68cqw, 2.68cqh)/var(--mw-lead) 'Inter Tight', sans-serif;
+  letter-spacing: -.021em;
+}
+.margin-wrap .mw-index {
+  position: absolute; left: 29%; top: 0; font: 400 .8em/var(--mw-lead) 'IBM Plex Mono', monospace;
+}
+.margin-wrap .mw-body { position: absolute; left: 50%; width: min(23.7cqw, 38cqh); top: 0; display: block; }
+.margin-wrap .mw-exclusion {
+  float: left; width: min(8cqw, 13cqh); height: calc(var(--mw-lead) * 8);
+  shape-margin: .8em;
+}
+.margin-wrap .mw-image {
+  position: absolute; left: 50%; top: 49%; width: min(13.7cqw, 22cqh); aspect-ratio: 1;
+  border-radius: 50%; object-fit: cover; transform: translate(-50%, -50%);
+}
+.margin-wrap .mw-heading {
+  position: absolute; bottom: 1cqh; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 620 min(19.2cqw, 29cqh)/1.02 'Fraunces', Georgia, serif; letter-spacing: -.032em; word-spacing: .08em;
+  font-variation-settings: 'SOFT' 40, 'opsz' 115;
+}
+@container (max-aspect-ratio: 1/1) {
+  .margin-wrap .mw-field { --mw-lead: min(4.5cqw, 3.2cqh); inset: 3cqh 4cqw 18cqh; }
+  .margin-wrap .mw-row { font-size: min(3.9cqw, 2.8cqh); }
+  .margin-wrap .mw-index { left: 5%; }
+  .margin-wrap .mw-body { left: 37%; width: 60cqw; }
+  .margin-wrap .mw-image { left: 37%; width: min(30cqw, 22cqh); }
+  .margin-wrap .mw-exclusion { width: min(18cqw, 14cqh); }
+  .margin-wrap .mw-heading { bottom: 4cqh; }
+}

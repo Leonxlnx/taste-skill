@@ -1,0 +1,25 @@
+.mineral-window {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.mineral-window canvas { display:block; width:100%; height:100%; }
+.mineral-window button { font:inherit; color:inherit; cursor:pointer; }
+.mineral-window:focus-visible, .mineral-window button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.mineral-window h2, .mineral-window p { margin:0; }
+.mineral-window {cursor:none}
+.mineral-window .salt-lettering {position:absolute;left:5.3%;bottom:16%;width:88%;pointer-events:none}
+.mineral-window .salt-label {font:600 min(1.09cqw,2.1cqh) "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em}
+.mineral-window h2 {margin:3.1cqh 0 2.7cqh;font:400 min(22cqw,36cqh)/.88 "Instrument Serif",serif;letter-spacing:-.05em}
+.mineral-window .salt-line {font:430 min(1.73cqw,3.8cqh)/1.2 "Inter Tight",sans-serif;max-width:24ch;text-wrap:pretty}
+@container(max-aspect-ratio:4/5) {
+  .mineral-window .salt-label {font-size:3.1cqw}
+  .mineral-window h2 {font-size:min(39cqw,19cqh)}
+  .mineral-window .salt-line {font-size:4.7cqw}
+}

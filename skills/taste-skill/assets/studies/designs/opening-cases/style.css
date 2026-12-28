@@ -1,0 +1,53 @@
+.opening-cases {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.opening-cases *, .opening-cases *::before, .opening-cases *::after { box-sizing:border-box }
+.opening-cases [hidden] { display:none !important }
+.opening-cases button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.opening-cases button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.opening-cases .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.opening-cases .fill { position:absolute; inset:0; width:100%; height:100% }
+.opening-cases .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.opening-cases .reader::-webkit-scrollbar { display:none }
+.opening-cases .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.opening-cases .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.opening-cases .scene { font-family:"Archivo",Arial,sans-serif }
+.opening-cases .roll { width:69.5%; margin:auto }
+.opening-cases .intro { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:3cqw }
+.opening-cases .heading { margin:0; font:510 min(4.4cqw,7.2cqh)/.98 "Newsreader",Georgia,serif; letter-spacing:-.055em; text-wrap:balance }
+.opening-cases .body { margin:0; font-size:min(1.56cqw,2.7cqh); letter-spacing:-.023em; line-height:1.2; text-wrap:pretty }
+.opening-cases .row { display:block; position:relative; width:100%; overflow:hidden; background:color-mix(in srgb,var(--tone) var(--darkness),color-mix(in srgb,var(--paper) 89%,var(--ink))); color:color-mix(in srgb,var(--paper) var(--text),var(--ink)); border-radius:1.45cqw; padding:0; text-align:left }
+.opening-cases .row:focus-visible { outline-offset:3px; outline-color:var(--ink) }
+.opening-cases .name, .opening-cases .caption { position:absolute; left:3.2cqw; width:49%; display:block }
+.opening-cases .name { top:5.7cqh; font:460 min(3.55cqw,5.9cqh)/.96 "Newsreader",Georgia,serif; letter-spacing:-.045em }
+.opening-cases .caption { top:13.6cqh; font-size:min(1.45cqw,2.45cqh); letter-spacing:-.02em; line-height:1.2; text-wrap:pretty }
+.opening-cases .text { display:block; max-width:32ch }
+.opening-cases .action { display:block; font-size:.86em; font-weight:550; margin-top:3.1cqh }
+.opening-cases .row:hover .action { text-decoration:underline; text-underline-offset:.18em }
+.opening-cases .number { position:absolute; right:3cqw; top:5.7cqh; font:500 clamp(13px,1.3cqw,24px)/1 "IBM Plex Mono",monospace }
+.opening-cases .window { position:absolute; width:48%; height:100%; right:0; top:0; overflow:hidden }
+.opening-cases .row[aria-expanded=true] .window { width:100% }
+.opening-cases .row[aria-expanded=true] .window .photo { object-fit:contain; object-position:77% center }
+.opening-cases .row[aria-expanded=true] .window::after { background:linear-gradient(to right,var(--tone) 12%,transparent 55%) }
+.opening-cases .row[aria-expanded=true] .text { visibility:hidden }
+.opening-cases .row[aria-expanded=true] .name { text-shadow:0 1px 5px var(--tone) }
+@media (prefers-reduced-motion:no-preference) {
+  .opening-cases .window { transition:width 530ms cubic-bezier(.25,.85,.25,1) }
+}
+.opening-cases .window::after { content:''; position:absolute; inset:0; background:linear-gradient(to right,var(--tone),transparent 66%),linear-gradient(to bottom,#11060769,transparent 52%) }
+@container (max-aspect-ratio:92/100) {
+  .opening-cases .roll { width:91% }
+  .opening-cases .intro { display:flex; flex-direction:column; justify-content:center; align-items:start; gap:2.1cqh }
+  .opening-cases .heading { font-size:10cqw }
+  .opening-cases .body { font-size:4.25cqw; max-width:36ch }
+  .opening-cases .row { border-radius:3cqw }
+  .opening-cases .name { top:4cqh; left:4.6cqw; width:76%; font-size:min(7.5cqw,5cqh) }
+  .opening-cases .caption { top:12cqh; left:4.6cqw; font-size:min(4.05cqw,2.45cqh); width:51% }
+  .opening-cases .number { top:4cqh; right:4cqw }
+  .opening-cases .action { margin-top:2cqh }
+}

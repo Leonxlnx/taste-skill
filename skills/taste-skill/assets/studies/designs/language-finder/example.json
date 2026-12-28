@@ -1,0 +1,89 @@
+{
+  "title": "Field words",
+  "locales": [
+    {
+      "id": "en",
+      "name": "Field words",
+      "open": "Browse",
+      "close": "Close",
+      "search": "Find a word",
+      "empty": "No match",
+      "next": "Next word"
+    },
+    {
+      "id": "fr",
+      "name": "Mots du jardin",
+      "open": "Parcourir",
+      "close": "Fermer",
+      "search": "Chercher un mot",
+      "empty": "Aucun résultat",
+      "next": "Mot suivant"
+    },
+    {
+      "id": "es",
+      "name": "Voces del jardín",
+      "open": "Explorar",
+      "close": "Cerrar",
+      "search": "Buscar palabra",
+      "empty": "Sin resultados",
+      "next": "Palabra siguiente"
+    }
+  ],
+  "terms": [
+    {
+      "en": "Magnolia",
+      "fr": "Magnolia",
+      "es": "Magnolia",
+      "src": "media/scenes/magnolia.webp"
+    },
+    {
+      "en": "Petal",
+      "fr": "Pétale",
+      "es": "Pétalo",
+      "src": "media/scenes/petal.webp"
+    },
+    {
+      "en": "Lemon",
+      "fr": "Citron",
+      "es": "Limón",
+      "src": "media/cuts/lemons.webp"
+    },
+    {
+      "en": "Dahlia",
+      "fr": "Dahlia",
+      "es": "Dalia",
+      "src": "media/scenes/dahlia.webp"
+    },
+    {
+      "en": "Orange",
+      "fr": "Orange",
+      "es": "Naranja",
+      "src": "media/cuts/orange.webp"
+    },
+    {
+      "en": "Mushroom",
+      "fr": "Champignon",
+      "es": "Seta",
+      "src": "media/scenes/cap.webp"
+    },
+    {
+      "en": "Gills",
+      "fr": "Lamelles",
+      "es": "Láminas",
+      "src": "media/scenes/fan.webp"
+    },
+    {
+      "en": "Flower",
+      "fr": "Fleur",
+      "es": "Flor",
+      "src": "media/scenes/cereus.webp"
+    }
+  ],
+  "language": "en",
+  "ground": "#0a3739",
+  "ink": "#d9fcf0",
+  "muted": "#82acac",
+  "accent": "#c9ff70",
+  "font": "\"Bricolage Grotesque\",Arial,sans-serif",
+  "duration": 560
+}

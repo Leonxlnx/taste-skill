@@ -1,0 +1,71 @@
+{
+  "label": "Optical effects",
+  "heading": "Bend\nthe light",
+  "modes": [
+    "Off",
+    "Flare",
+    "Prism",
+    "Bend"
+  ],
+  "mode": 2,
+  "amount": 205,
+  "amountLabel": "Amount",
+  "start": 0.5,
+  "distance": 2.6,
+  "travel": 0.74,
+  "gap": 0.033,
+  "parallax": 0.16,
+  "font": "\"Inter Tight\",sans-serif",
+  "background": "#0a0909",
+  "ink": "#ffffff",
+  "items": [
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along an empty passage"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "A figure in a courtyard of concrete columns"
+    },
+    {
+      "src": "media/form/ray.webp",
+      "alt": "A thin red light in darkness"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall"
+    },
+    {
+      "src": "media/form/arc.webp",
+      "alt": "Red light arc"
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "alt": "New York City municipal airports"
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steel stairs"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "Red stairs in a concrete atrium"
+    },
+    {
+      "src": "media/prints/trees.webp",
+      "alt": "Spare our trees"
+    },
+    {
+      "src": "media/form/structure.webp",
+      "alt": "Open concrete frame"
+    }
+  ]
+}

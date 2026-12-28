@@ -1,0 +1,172 @@
+[data-wb-waterfall] {
+  container: wb-waterfall / inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+
+  h2, p, ul { margin: 0; padding: 0 }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1.7rem, 4.4cqi, 4rem);
+  }
+  h2 {
+    font: inherit;
+    font-size: clamp(1.5rem, 4.45cqi, 4.5rem);
+    letter-spacing: -.05em;
+  }
+  header p {
+    font-size: clamp(4rem, 10.8cqi, 10.5rem);
+    font-weight: 600;
+    letter-spacing: -.07em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  small { font-size: .38em; letter-spacing: -.04em }
+  .wf-plot {
+    display: grid;
+    grid-template-columns: fit-content(26%) minmax(0, 1fr) max-content;
+    column-gap: 3cqi;
+    font-size: clamp(1rem, 1.86cqi, 1.65rem);
+  }
+  .wf-axis {
+    position: relative;
+    grid-column: 2;
+    height: 2.6em;
+    font-size: clamp(.875rem, 1.43cqi, 1.25rem);
+    opacity: .76;
+  }
+  .wf-axis span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .wf-axis span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 135%;
+    height: .45em;
+    border-left: 1px solid;
+  }
+  .wf-axis span:first-child { transform: none }
+  .wf-axis span:first-child::after { left: 0 }
+  .wf-axis span:last-child { transform: translateX(-100%) }
+  .wf-axis span:last-child::after { left: 100% }
+  ul, li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    row-gap: clamp(.6rem, 1cqi, 1rem);
+  }
+  .wf-value {
+    text-align: right;
+    min-width: 7ch;
+    white-space: nowrap;
+  }
+  .wf-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .wf-track {
+    height: clamp(2rem, 4.2cqi, 4.3rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .wf-bar {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform-origin: left;
+  }
+  .wf-gate, .wf-band {
+    color: var(--wf-accent, currentColor);
+    font-weight: 600;
+  }
+  .wf-band {
+    container: wb-gap / inline-size;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 100%;
+    font-size: clamp(.875rem, 1.55cqi, 1.35rem);
+  }
+  .wf-band::before, .wf-band::after {
+    content: "";
+    flex: 1;
+    height: 100%;
+    background: repeating-linear-gradient(115deg, currentColor 0 2px, transparent 2px 7px);
+  }
+  .wf-band span { white-space: nowrap; padding: 0 .55em }
+  @container wb-gap (width < 8em) {
+    .wf-band span { display: none }
+  }
+  @container wb-gap (width < 9.5em) {
+    .wf-band:lang(de) span { display: none }
+  }
+  footer {
+    display: flex;
+    align-items: center;
+    gap: 4.5cqi;
+    margin-top: clamp(1.5rem, 4.6cqi, 4.5rem);
+    font-size: clamp(1.125rem, 2cqi, 2rem);
+    letter-spacing: -.02em;
+    line-height: 1.32;
+  }
+  .wf-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex: 0 0 36%;
+    font-size: clamp(1rem, 1.7cqi, 1.38rem);
+    border: 1px solid;
+    padding: .23em;
+    letter-spacing: -.01em;
+  }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .28em;
+    text-align: center;
+    cursor: pointer;
+  }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+  label:has(:checked) { background: currentColor }
+  input:checked + span { color: var(--wf-surface, Canvas) }
+  label:has(:focus-visible) { outline: 3px solid var(--wf-accent, currentColor); outline-offset: 3px }
+  @media (hover: hover) {
+    label:hover:has(input:not(:checked)) span { text-decoration: underline; text-underline-offset: .2em }
+  }
+  @media (forced-colors: active) {
+    .wf-bar { background: CanvasText }
+    .wf-band { outline: 2px dashed; outline-offset: -2px }
+    label:has(:checked) { border: 2px solid }
+  }
+  @container wb-waterfall (width < 55rem) {
+    .wf-axis span:nth-child(even) { display: none }
+    footer { display: grid; gap: 1rem }
+    footer p { min-height: 3lh }
+  }
+  @container wb-waterfall (width < 39rem) {
+    header { display: grid; gap: .5rem; justify-content: start }
+    h2 { font-size: clamp(1.4rem, 8.5cqi, 2.4rem) }
+    header p { font-size: clamp(4.25rem, 24cqi, 7rem) }
+    .wf-plot { grid-template-columns: minmax(0, 1fr) auto }
+    .wf-axis { grid-column: 1 / -1; height: 2.45em }
+    li { row-gap: .35rem }
+    .wf-track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      height: clamp(1.25rem, 6cqi, 2rem);
+    }
+    footer { font-size: 1.05rem }
+  }
+}

@@ -1,0 +1,19 @@
+.stretched-margin {
+  position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate;
+  color: var(--stm-ink); background: var(--stm-paper);
+}
+.stretched-margin .stm-view {
+  width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.stretched-margin .stm-view:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.stretched-margin .stm-reader {
+  position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; margin: 0;
+}
+.stretched-margin .stm-space { width: 100%; position: relative; }
+.stretched-margin .stm-stage {
+  display: block; position: sticky; top: 0; width: 100%; overflow: hidden;
+  font: 650 70px/1.14 'Bricolage Grotesque',sans-serif; font-optical-sizing: none;
+}
+.stretched-margin .stm-line {
+  position: absolute; top: 0; left: 3%; white-space: nowrap; transform-origin: left top;
+}

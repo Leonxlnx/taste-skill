@@ -1,0 +1,48 @@
+.height-markers { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.height-markers * { box-sizing:border-box }
+.height-markers button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.height-markers button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.height-markers [hidden] { display:none !important }
+.height-markers .viewport { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:3cqw; font-family:'Space Grotesk',sans-serif }
+.height-markers .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.height-markers .card { position:relative; isolation:isolate; overflow:hidden; width:100%; height:min(49cqw,85cqh); border-radius:7px; color:var(--ink); margin-bottom:2.4cqw; background:var(--stage) }
+.height-markers .card:last-child { margin-bottom:0 }
+.height-markers .backdrop { position:absolute; inset:-5%; width:110%; height:110%; object-fit:fill; filter:blur(40px) brightness(.53); z-index:-1 }
+.height-markers .photo { height:100%; width:fit-content; position:relative; margin:0 auto; transform:translateX(-2cqw); transition:transform var(--duration) cubic-bezier(.15,.83,.3,1) }
+.height-markers .photo img { height:100%; width:auto; display:block; mask-image:linear-gradient(to right,transparent,#000 17%,#000 85%,transparent) }
+.height-markers .ruler { position:absolute; left:108%; width:13px; border:solid currentColor; border-width:1px 1px 1px 0; color:var(--accent); transform-origin:bottom; transform:scaleY(0); transition:transform var(--duration) cubic-bezier(.15,.83,.3,1) }
+.height-markers .visible .ruler { transform:scaleY(1) }
+.height-markers .ruler span { position:absolute; left:calc(100% + .7em); white-space:nowrap; font:600 clamp(12px,1.18cqw,21px)/1 Archivo,sans-serif; text-shadow:0 1px 3px #0005 }
+.height-markers .floor { bottom:0; transform:translateY(50%) }
+.height-markers .measure { top:0; transform:translateY(-50%) }
+.height-markers h2,.height-markers .id { position:absolute; left:3.2cqw; margin:0; width:24cqw; text-shadow:0 2px 6px #0003 }
+.height-markers h2 { top:3.2cqw; padding-bottom:.4em; border-bottom:1px solid; font-size:clamp(20px,2.4cqw,48px); line-height:1.04; letter-spacing:-.05em; color:var(--accent) }
+.height-markers .id { bottom:3.2cqw; border-top:1px solid; padding-top:.7em; display:grid; font-size:clamp(13px,1.4cqw,24px); font-weight:550; line-height:1.1; gap:.3em }
+.height-markers .details { position:absolute; bottom:3.2cqw; right:3.2cqw; display:flex; background:#0003; border:1px solid; border-radius:5px; align-items:center; gap:1.2em; padding:0 .9em; min-height:44px; font-size:clamp(13px,1.28cqw,21px); font-weight:600 }
+.height-markers .details:hover { background:#0006 }
+.height-markers .arrow { font:1.55em/1 Arial,sans-serif }
+.height-markers .panel { position:absolute; top:0; right:0; width:30%; height:100%; display:flex; justify-content:center; flex-direction:column; padding:0 3.2cqw 6cqw; background:var(--stage); transform:translateX(100%); visibility:hidden; transition:transform var(--duration) cubic-bezier(.15,.83,.3,1),visibility var(--duration); font-size:clamp(14px,1.4cqw,23px); line-height:1.3 }
+.height-markers dl { display:grid; grid-template-columns:1fr 1fr; gap:.5em; border-top:1px solid; padding-top:1em; margin:1.6em 0 0 }
+.height-markers dd { margin:0; white-space:nowrap; text-align:right; color:var(--accent) }
+.height-markers .open .panel { transform:none; visibility:visible }
+.height-markers .open .photo { transform:translateX(-6cqw) }
+.height-markers .open .ruler { visibility:hidden }
+@container (max-aspect-ratio:1) {
+ .height-markers .card { height:min(145cqw,75cqh) }
+ .height-markers .photo { height:min(69%,96cqw); top:14%; transform:translateX(-7.75cqw) }
+ .height-markers .ruler { left:93% }
+ .height-markers .ruler span { left:calc(100% + .3em); font-size:min(2.85cqw,15px) }
+ .height-markers h2 { width:73%; top:5cqw; left:5cqw; z-index:1 }
+ .height-markers .id { width:36%; bottom:5cqw; left:5cqw }
+ .height-markers .panel { width:100%; transform:translateY(100%); padding:4cqw 6cqw; height:66%; top:auto; bottom:0; justify-content:center; padding-bottom:22cqw }
+ .height-markers .open .photo { transform:translateY(-14%) }
+ .height-markers .details { bottom:5cqw; right:5cqw }
+}
+@container (max-height:460px) and (min-aspect-ratio:1) {
+ .height-markers .card { height:100cqh }
+ .height-markers .panel { font-size:12px; padding:2cqw 2cqw 14cqh }
+ .height-markers dl { margin-top:.7em; padding-top:.7em }
+ .height-markers .details { bottom:2cqw; min-height:34px }
+}
+
+@media (prefers-reduced-motion:reduce) { .height-markers *, .height-markers *::before, .height-markers *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

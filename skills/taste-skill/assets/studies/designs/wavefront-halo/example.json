@@ -1,0 +1,20 @@
+{
+  "title": "Sound below\nthe ice",
+  "label": "North Atlantic",
+  "play": "Play sound waves",
+  "pause": "Pause sound waves",
+  "font": "Newsreader",
+  "captionFont": "IBM Plex Mono",
+  "paper": "#06111c",
+  "ink": "#f4f4ee",
+  "shortWave": "#3CA4FB",
+  "longWave": "#ff9670",
+  "radius": 0.423,
+  "width": 0.79,
+  "depth": 1.22,
+  "intensity": 0.96,
+  "speed": 0.8,
+  "phase": 5.1,
+  "autoplay": true,
+  "showControl": true
+}

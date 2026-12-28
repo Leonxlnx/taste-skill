@@ -1,0 +1,8 @@
+.elastic-format { width: 100%; height: 100%; overflow: hidden; container-type: size; }
+.elastic-format .ef-frame {
+  position: relative; display: block; width: 100%; height: 100%; margin: 0;
+  border: min(2.4cqw, 3.9cqh) solid transparent; padding: 0; cursor: pointer;
+  background: none; box-sizing: border-box; touch-action: manipulation;
+}
+.elastic-format .ef-frame:focus-visible { outline: 3px solid #142b30; outline-offset: -5px; }
+.elastic-format .ef-print { position: absolute; inset: 0; width: 100%; height: 100%; }

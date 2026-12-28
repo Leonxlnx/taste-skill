@@ -1,0 +1,52 @@
+.print-hanging { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.print-hanging * { box-sizing:border-box }
+.print-hanging button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.print-hanging button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.print-hanging [hidden] { display:none !important }
+
+.print-hanging { display:flex }
+.print-hanging .catalogue { width:29%; display:flex; flex-direction:column; padding:2cqw; gap:3cqh; flex:none }
+.print-hanging h2 { font:400 clamp(27px,3.8cqw,65px)/1 "Instrument Serif",Georgia,serif; letter-spacing:-.03em; margin:0 }
+.print-hanging .gallery { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.9cqh 1cqw; overflow:auto; align-content:start; scrollbar-width:thin; overscroll-behavior:contain }
+.print-hanging .option { text-align:left; display:flex; flex-direction:column; font-size:clamp(13px,1.1cqw,23px); line-height:1.13 }
+.print-hanging .option:focus-visible { outline-offset:-2px }
+.print-hanging .art { overflow:hidden; width:100%; aspect-ratio:.86; display:grid; place-items:center; background:var(--mat); position:relative }
+.print-hanging .art img { position:absolute; width:78%; height:78%; object-fit:contain; filter:drop-shadow(0 3px 4px #2c201730) }
+.print-hanging .add { position:absolute; top:auto; bottom:0; width:100%; translate:0 105%; text-align:center; padding:9px 3px; background:var(--ink); color:var(--paper); transition:translate var(--duration) cubic-bezier(.15,.83,.3,1) }
+.print-hanging .option:hover .add, .print-hanging .option:focus-visible .add { translate:0 0 }
+.print-hanging .name { font-weight:550; margin-top:1.2cqh }
+.print-hanging .artist { margin-top:4px; font-size:.88em; opacity:.72 }
+.print-hanging .studio { flex:1; display:flex; flex-direction:column; min-width:0 }
+.print-hanging .wall { position:relative; flex:1; overflow:hidden; isolation:isolate; background:var(--mat) }
+.print-hanging .room { position:absolute; inset:0; object-fit:cover; width:100%; height:100%; pointer-events:none; transition:opacity var(--duration) }
+.print-hanging .tools { display:flex; padding-inline:2cqw; gap:2.8cqw; align-items:center; min-height:clamp(46px,7cqh,84px) }
+.print-hanging .tools button { font-size:clamp(14px,1.2cqw,22px); text-decoration:underline; text-underline-offset:4px; height:42px }
+.print-hanging .tools button:last-child { margin-left:auto }
+.print-hanging .print { position:absolute; translate:-50% -50%; border:clamp(2px,.38cqmin,6px) solid var(--wood); background:#fffbef; padding:clamp(3px,.94cqmin,14px); box-shadow:1px 3px 5px #361f1d45,3px 6px 15px #27171238,inset 1px 1px 2px #4e32233b; touch-action:none; cursor:grab; user-select:none; transition:box-shadow var(--duration) }
+.print-hanging .print.dark { border-color:#292826 }
+.print-hanging .print img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none }
+.print-hanging .print.moving { box-shadow:2px 6px 14px #2e201b55,4px 11px 26px #25171233; cursor:grabbing }
+.print-hanging .edit { position:absolute; display:flex; gap:0; border-radius:3px; color:var(--paper); background:var(--ink); padding:3px; box-shadow:0 3px 10px #0001 }
+.print-hanging .edit button { min-width:35px; min-height:35px; padding:0 8px; font-size:14px }
+.print-hanging .edit button:nth-child(-n+2) { font-size:23px }
+.print-hanging .edit button:focus-visible { outline-offset:-2px }
+.print-hanging .edit button:hover { background:#ffffff22 }
+.print-hanging .edit button:disabled { opacity:.4; cursor:default }
+@container (aspect-ratio < 1/1) {
+  .print-hanging .studio { position:absolute; inset:0 0 34% }
+  .print-hanging .catalogue { position:absolute; inset:66% 0 0; width:100%; border-top:1px solid; padding:1.8cqh 4cqw 1cqh; gap:1.5cqh }
+  .print-hanging h2 { font-size:min(7.5cqw,4.2cqh) }
+  .print-hanging .gallery { display:flex; gap:3cqw; align-items:flex-start }
+  .print-hanging .option { flex:none; width:min(30cqw,18cqh); font-size:clamp(12px,3.35cqw,20px) }
+  .print-hanging .art { aspect-ratio:1.15 }
+  .print-hanging .name { margin-top:.8cqh }
+  .print-hanging .tools { min-height:45px; padding:0 4cqw; gap:6cqw }
+  .print-hanging .tools button { font-size:clamp(13px,3.75cqw,20px) }
+}
+@container (height < 490px) and (aspect-ratio >= 1/1) {
+  .print-hanging h2 { font-size:3.3cqw }
+  .print-hanging .gallery { grid-template-columns:1fr }
+  .print-hanging .option { font-size:12px }
+  .print-hanging .art { aspect-ratio:1.45 }
+}
+@media (prefers-reduced-motion:reduce) { .print-hanging *, .print-hanging *::before, .print-hanging *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

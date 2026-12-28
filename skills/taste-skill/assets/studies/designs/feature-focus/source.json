@@ -1,0 +1,11 @@
+{
+  "name": "Feature focus",
+  "source": "Apple",
+  "url": "https://www.apple.com/iphone-18-pro/",
+  "section": "iPhone 18 Pro, Design, Take a closer look gallery, New Main camera",
+  "observed": "2026-12-28",
+  "interaction": "Select a feature to expand its caption through the list and move from the overview to a close-up, then use the arrows or Close.",
+  "adaptation": "A lens study uses two related photographs per reveal and keeps the mobile strip and inset caption.",
+  "kind": "product",
+  "references": []
+}

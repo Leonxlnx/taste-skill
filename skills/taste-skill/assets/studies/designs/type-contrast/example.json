@@ -1,0 +1,30 @@
+{
+  "title": "Type contrast",
+  "background": "#ffbd7d",
+  "foreground": "#3e1a56",
+  "minimum": 4.5,
+  "generate": "Generate",
+  "definitions": [
+    {
+      "glyph": "g",
+      "title": "Ear",
+      "body": "The small stroke at the top right of a double-storey g."
+    },
+    {
+      "glyph": "Q",
+      "title": "Tail",
+      "body": "The stroke that extends from the bowl of a capital Q."
+    }
+  ],
+  "chart": [
+    "E",
+    "FP",
+    "TOZ",
+    "LPED",
+    "PECFD",
+    "EDFCZP"
+  ],
+  "duration": 190,
+  "paper": "#f8f9fc",
+  "ink": "#10121a"
+}

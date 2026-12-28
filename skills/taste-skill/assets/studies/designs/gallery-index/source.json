@@ -1,0 +1,24 @@
+{
+  "name": "Motion index",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Preset categories, full sequence",
+  "observed": "2026-12-28",
+  "interaction": "Choose one of seven image arrangements. The active word and the image gallery move together.",
+  "adaptation": "Seven independently editable arrangements share a set of historical prints. A cream ground, wider lettering and new labels distinguish the collection from the source.",
+  "kind": "layout",
+  "references": [
+    3,
+    4
+  ],
+  "parts": [
+    "category-scale",
+    "cylinder-gallery",
+    "double-orbit",
+    "print-grid",
+    "film-drum",
+    "depth-field",
+    "inset-reveal",
+    "pointer-trail"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Multilingual word finder",
+  "source": "Duten",
+  "url": "https://www.duten.com/",
+  "section": "Full-page destination index with a search rule and language links",
+  "observed": "2026-12-28",
+  "interaction": "Browse two columns, change language in place, or type into a full-width search line to reveal the matching word and photograph.",
+  "adaptation": "The minimal industrial index becomes a trilingual botanical vocabulary with petrol-blue paper, a green search rule and a thumbnail that follows each term.",
+  "kind": "navigation",
+  "references": []
+}

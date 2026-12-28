@@ -1,0 +1,50 @@
+[data-wb-excerpt] [data-excerpt-reader] {
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+}
+
+[data-wb-excerpt] button[data-excerpt-cite] {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: inherit;
+  font: inherit;
+}
+
+[data-wb-excerpt] :is(button[data-excerpt-cite], [data-excerpt-reader]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+[data-wb-excerpt] [data-excerpt-current] {
+  --_stroke: var(--excerpt-stroke, color-mix(in srgb, currentColor 24%, transparent));
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  background-image: linear-gradient(var(--_stroke), var(--_stroke));
+  background-position: left 92%;
+  background-repeat: no-repeat;
+  background-size: 100% .14em;
+}
+
+[data-wb-excerpt] [data-excerpt-current]:dir(rtl) {
+  background-position-x: right;
+}
+
+[data-wb-excerpt] [data-excerpt-status] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  [data-wb-excerpt] [data-excerpt-current] {
+    text-decoration: underline 3px;
+  }
+}

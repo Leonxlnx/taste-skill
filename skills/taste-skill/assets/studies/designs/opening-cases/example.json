@@ -1,0 +1,41 @@
+{
+  "heading": "Small wonders",
+  "intro": "Five objects from The Metropolitan Museum of Art, seen through the details of their construction.",
+  "ink": "#282529",
+  "paper": "#f4f0e8",
+  "distance": 1.75,
+  "action": "Inspect",
+  "returnLabel": "Back",
+  "items": [
+    {
+      "title": "The rosette",
+      "description": "The sound hole of a 17th-century Italian mandoline is filled with a lacework of pierced ornament.",
+      "image": "media/objects/mandolin-4.webp",
+      "tone": "#392522"
+    },
+    {
+      "title": "A painted crest",
+      "description": "Leaves, birds and a central cartouche crown the mirrored doors of an 18th-century writing desk.",
+      "image": "media/objects/desk-4.webp",
+      "tone": "#42361b"
+    },
+    {
+      "title": "Silk and pattern",
+      "description": "Small motifs cross the wide back and sleeves of a Japanese kimono from the 19th century.",
+      "image": "media/objects/kimono-red-3.webp",
+      "tone": "#361e34"
+    },
+    {
+      "title": "A portable dial",
+      "description": "Arcs of engraved hour lines turn this folding instrument by Hans Tröschel the Elder into a sundial.",
+      "image": "media/instruments/instrument-188849-6.webp",
+      "tone": "#223434"
+    },
+    {
+      "title": "A silver curve",
+      "description": "The handle and long spout of a teapot by Jacob Boelen balance one another across the round body.",
+      "image": "media/objects/teapot.webp",
+      "tone": "#222939"
+    }
+  ]
+}

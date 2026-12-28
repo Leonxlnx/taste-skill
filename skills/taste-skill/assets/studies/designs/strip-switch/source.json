@@ -1,0 +1,12 @@
+{
+  "name": "Full frame to contact strip",
+  "source": "Artemii Lebedev",
+  "url": "https://artemiilebedev.com/",
+  "section": "Project list, fullscreen and carousel modes",
+  "observed": "2026-12-28",
+  "interaction": "Switching views pulls the selected full-size image into a row of neighboring frames, where a new selection grows back into the full picture.",
+  "adaptation": "A photographic study of jellyfish pairs a cream index with cyan type, specimen notes and an indigo reel that also responds to swipes.",
+  "kind": "transition",
+  "credit": "https://www.awwwards.com/inspiration/webgl-fullscreen-to-carousel-artemii-lebedev-1",
+  "references": []
+}

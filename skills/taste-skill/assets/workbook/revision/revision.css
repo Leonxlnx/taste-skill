@@ -1,0 +1,99 @@
+[data-wb-revision] {
+  --_rv-step: 0;
+  --_rv-motion: 370ms cubic-bezier(.22, .76, .2, 1);
+}
+[data-wb-revision][data-revision-view="suggestion"] { --_rv-step: 1 }
+
+/* A common grid track keeps both baselines and the surrounding document stable. */
+[data-wb-revision] [data-revision-slot] {
+  display: inline-grid;
+  max-inline-size: 100%;
+  grid-template-columns: minmax(0, auto);
+  justify-items: start;
+  vertical-align: baseline;
+  clip-path: inset(0 -.28em);
+}
+[data-wb-revision] [data-revision-slot] > * {
+  grid-area: 1 / 1;
+  position: relative;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  transform: translateY(calc(var(--_rv-step) * -108%));
+  transition: transform var(--_rv-motion);
+}
+[data-wb-revision] [data-revision-slot] > :last-child {
+  transform: translateY(calc((1 - var(--_rv-step)) * 108%));
+}
+[data-wb-revision] [data-revision-slot] > *::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .03em -.18em;
+  border-radius: .16em;
+  background: var(--wb-revision-mark, color-mix(in srgb, currentColor 16%, transparent));
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 270ms ease-in-out 110ms;
+}
+[data-wb-revision][data-revision-state="review"] [data-revision-slot] > *::before {
+  scale: 1;
+  transition-delay: 0s;
+}
+[data-wb-revision] button[data-revision] {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+[data-wb-revision] button[data-revision]:focus-visible {
+  outline: 3px solid var(--wb-revision-focus, currentColor);
+  outline-offset: 3px;
+  z-index: 1;
+}
+[data-wb-revision] [data-revision-switch] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  padding: 3px;
+  border-radius: .8em;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+[data-wb-revision] [data-revision-switch]::before {
+  content: "";
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  width: calc(50% - 3px);
+  border-radius: calc(.8em - 3px);
+  background: var(--wb-revision-thumb, color-mix(in srgb, currentColor 13%, transparent));
+  transform: translateX(calc(var(--_rv-step) * 100%));
+  transition: transform var(--_rv-motion);
+  z-index: -1;
+}
+[data-wb-revision] [data-revision-switch]:dir(rtl)::before {
+  transform: translateX(calc(var(--_rv-step) * -100%));
+}
+[data-wb-revision] [data-revision-stack] { display: grid }
+[data-wb-revision] [data-revision-stack] > * { grid-area: 1 / 1; min-inline-size: 0 }
+[data-wb-revision] [data-revision-when] { transition: opacity 180ms ease-out }
+[data-wb-revision] [data-revision-when][inert] {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+@media (forced-colors: active) {
+  [data-wb-revision] button[data-revision] { border: 1px solid ButtonText }
+  [data-wb-revision] button[aria-pressed="true"] { border: 3px solid Highlight }
+  [data-wb-revision][data-revision-state="review"] [data-revision-slot] > * { text-decoration: underline }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-wb-revision] [data-revision-slot] > *,
+  [data-wb-revision] [data-revision-slot] > *::before,
+  [data-wb-revision] [data-revision-switch]::before,
+  [data-wb-revision] [data-revision-when] { transition: none !important }
+}

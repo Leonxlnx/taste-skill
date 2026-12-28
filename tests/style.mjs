@@ -1,5 +1,8 @@
 // node tests/style.mjs. No browser, no network or access to a user's history.
 import assert from 'node:assert/strict';
+import './finish-note.mjs';
+import './studies.mjs';
+import {verifyPageDraws} from './page-draw.mjs';
 import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -63,12 +66,24 @@ for (const kind of kinds) for (const media of materials) {
 }
 const jobs = [
   ['Shifts by room and day with conflicts', 'resource', 'roster'],
+  ['Dispatch deliveries and reassign jobs to riders', 'resource', 'roster'],
   ['Warehouse inventory to allocate stock among orders', 'allocation', 'distribution'],
   ['Set inherited notification defaults per project', 'preferences', 'layers'],
   ['Analytics for conversion by traffic source', 'investigate', 'telemetry'],
   ['Offene Tickets im Posteingang', 'triage', 'triage-desk'],
   ['Map of routes and stops', 'map', 'surveyor']
 ];
+const assignWork='Reassign jobs to technicians, see both workloads and undo';
+for (const [id,required] of Object.entries({
+  distribution:/proposed loads/,inline:/selected row/,roster:/capacity scale/,agenda:/time column/,handover:/receiving column/,
+  switchboard:/same selection/,'ledger-room':/row per owner/
+})) {
+  const pick=summary=>style('dashboard',summary,{seed:92,from:id}).picks[0];
+  const p=pick(assignWork);
+  assert.match(p.opening,required);
+  assert.doesNotMatch(pick('Room bookings, group by day').opening,required);
+  assert.equal(p.task,'resource');
+}
 for (const [facts, target, tool] of jobs) {
   const shortlist = style('dashboard', facts, { all: true, seed: 71 });
   assert.equal(shortlist.task, target, facts);
@@ -170,6 +185,10 @@ for(const [group,others,order] of [
   [alike,rest,'NTW'],
   [['feature','broadside','light','sightline','showcase'],['proofs','portrait','salon','library'],'NWT']
 ]){
+  // A drifted control can make this diversity test impossible. Compare
+  // all five reading orders, including the independent phone openings.
+  const key = id => [...new Set(siteFrames[id].narrow[1].match(/[NTWS]/g))].join('');
+  assert.equal(new Set([order,...others.map(key)]).size,5);
   for(const id of group){
     const areas=siteFrames[id].narrow[1];
     assert.equal([...new Set(areas.match(/[NTWS]/g))].join(''),order,id);
@@ -238,7 +257,51 @@ for(const at of ['high-left','high-right','low-left','low-right','mid-left','mid
 }
 for(const from of ['instrument','viewport']){
   const choice=style('software','Show a result',{seed:7,from});
-  assert.deepEqual(choice.picks[0].gradient,{at:'high-center',seed:7});
+  assert(!('gradient' in choice.picks[0]));
+  assert(!printStyles(choice).includes('gradient.mjs'));
+}
+// A developer product may mention a site map, a route and a color.
+// Check independent cold starts, not just the remembered local mix.
+const service='Send a URL and get Markdown from the API. Site map, routes, AI models. Brand color green.';
+for(const media of [undefined,'ui']){
+  const seen=new Set(), shapes=new Set();
+  for(let i=0;i<96;i++){
+    const [p]=style('software',service,{seed:i*239+47,media,from:'auto',story:true}).picks;
+    assert(!['terrain','exploded','model-table','spectrum'].includes(p.id),p.id);
+    assert(!p.gradient&&!p.paint&&p.family!=='character');
+    seen.add(p.id); shapes.add(p.shape);
+  }
+  assert(seen.size>=10&&shapes.size>=6,'Keep alternative software compositions');
+}
+// The existence of a walking route or a workshop does not imply
+// there is a terrain survey, 3D model or exploded assembly available.
+for(const [kind,facts] of [['portfolio','Wayfinding design for a station and museum. Show signs and compare routes.'],
+  ['portfolio','Architekturbüro für öffentliche Gebäude und Museen.'],['place','Guesthouse with breakfast, rooms and a garden.']]){
+  const choices=new Set();
+  for(let i=0;i<96;i++){
+    const [row]=style(kind,facts,{seed:239*i+47,from:'auto'}).picks;
+    assert(!['terrain','model-table','spectrum','exploded'].includes(row.id),kind+' '+row.id);
+    choices.add(row.id);
+  }
+  assert(choices.size>=12);
+}
+assert.equal(style('portfolio','Station signage',{seed:9,from:'model-table'}).picks[0].id,'model-table');
+assert(Array.from({length:64},(_,seed)=>style('place','Hiking trails in the Alps',{seed}).mix).some(ids=>ids.includes('terrain')));
+// The news digest displaced a useful result because it had a rare
+// combination of menu, phone grid and motion. It must still be a choice
+// for publishers and for an explicit layout request.
+for(const text of ['Scrape a URL, map a site, extract structured JSON, compare HTML and Markdown.',
+  'Aus HTML Markdown erzeugen und Felder als JSON extrahieren.']){
+  for(let i=0;i<48;i++){
+    const menu=style('software',text,{seed:i?i*239:249468201,media:'ui'});
+    assert.equal(menu.task,'before-after');
+    assert.equal(menu.mix.length,5);
+    assert(!menu.mix.some(id=>id==='dispatch'||id==='track'),menu.mix.join(' '));
+  }
+}
+for(const [id,words] of [['terrain','GPS terrain'],['exploded','Robot hardware'],['spectrum','Music with animated gradients'],['model-table','3D city plans'],['dispatch','A reader for news articles'],['track','Sound editor with playhead']]){
+  assert.equal(style('software',service,{seed:4,media:'ui',from:id}).picks[0].id,id);
+  assert(Array.from({length:64},(_,seed)=>style('software',words,{seed,media:'ui'}).mix).some(m=>m.includes(id)),id);
 }
 for(const choice of [style('dashboard','Choose a cover',{from:'inline',seed:7}),
     style('portfolio',sample,{...photo,from:'horizon',seed:7})]){
@@ -379,6 +442,7 @@ try {
     if(priorRecent===undefined)delete process.env.TASTE_SKILL_RECENT;else process.env.TASTE_SKILL_RECENT=priorRecent;
   }
   console.log('ok - changed image order, shorter lists, ties, replay and bounded metadata');
+  verifyPageDraws({run,base,root,cache,read,secret});
   const lock = path.join(dir, 'draw.lock');
   fs.mkdirSync(lock);
   fs.utimesSync(lock, new Date(0), new Date(0));

@@ -1,0 +1,129 @@
+{
+  "title": "Studies in colour",
+  "search": "Find a work",
+  "noResults": "No matching works",
+  "back": "Back",
+  "previous": "Previous",
+  "next": "Next",
+  "angle": -19,
+  "compactAngle": -3,
+  "duration": 620,
+  "benches": true,
+  "font": "\"Space Grotesk\",sans-serif",
+  "ink": "#152620",
+  "paper": "#f8f6ec",
+  "plaster": "#e7e6db",
+  "floor": "#aaa99b",
+  "frame": "#37281c",
+  "bench": "#915027",
+  "walls": [
+    {
+      "title": "A field of green",
+      "color": "#335c58",
+      "works": [
+        {
+          "year": "1889",
+          "alt": "Wheat Field with Cypresses",
+          "src": "media/museum/m436535.webp",
+          "artist": "Vincent van Gogh",
+          "title": "Wheat Field with Cypresses"
+        },
+        {
+          "year": "1890",
+          "alt": "Irises",
+          "src": "media/museum/m436528.webp",
+          "artist": "Vincent van Gogh",
+          "title": "Irises"
+        },
+        {
+          "year": "1887",
+          "alt": "Sunflowers",
+          "src": "media/museum/m436524.webp",
+          "artist": "Vincent van Gogh",
+          "title": "Sunflowers"
+        }
+      ]
+    },
+    {
+      "title": "Reflected light",
+      "color": "#487289",
+      "works": [
+        {
+          "year": "1874",
+          "alt": "Boating",
+          "src": "media/museum/m436947.webp",
+          "artist": "Edouard Manet",
+          "title": "Boating"
+        },
+        {
+          "year": "ca. 1835",
+          "alt": "Venice, from the Porch of Madonna della Salute",
+          "src": "media/museum/m437853.webp",
+          "artist": "Joseph Mallord William Turner",
+          "title": "Venice, from the Porch of Madonna della Salute"
+        },
+        {
+          "year": "1874",
+          "alt": "The Monet Family in Their Garden at Argenteuil",
+          "src": "media/museum/m436965.webp",
+          "artist": "Edouard Manet",
+          "title": "The Monet Family in Their Garden at Argenteuil"
+        }
+      ]
+    },
+    {
+      "title": "Dressed in colour",
+      "color": "#80453a",
+      "works": [
+        {
+          "year": "1851–53",
+          "alt": "Joséphine-Éléonore-Marie-Pauline de Galard de Brassac de Béarn",
+          "src": "media/museum/m459106.webp",
+          "artist": "Jean Auguste Dominique Ingres",
+          "title": "Joséphine-Éléonore-Marie-Pauline de Galard de Brassac de Béarn (1825–1860), Princesse de Broglie"
+        },
+        {
+          "year": "mid- to late 1780s",
+          "alt": "Lady Lemon",
+          "src": "media/museum/m459127.webp",
+          "artist": "George Romney",
+          "title": "Lady Lemon (1747–1823)"
+        },
+        {
+          "year": "1785",
+          "alt": "Self-Portrait with Two Pupils, Marie Gabrielle Capet",
+          "src": "media/museum/m436840.webp",
+          "artist": "Adélaïde Labille-Guiard",
+          "title": "Self-Portrait with Two Pupils, Marie Gabrielle Capet (1761–1818) and Marie Marguerite Carraux de Rosemond (1765–1788)"
+        }
+      ]
+    },
+    {
+      "title": "Everyday objects",
+      "color": "#514c5a",
+      "works": [
+        {
+          "year": "ca. 1890",
+          "alt": "Still Life with Apples and a Pot of Primroses",
+          "src": "media/museum/m435882.webp",
+          "artist": "Paul Cézanne",
+          "title": "Still Life with Apples and a Pot of Primroses"
+        },
+        {
+          "year": "1888",
+          "alt": "Shoes",
+          "src": "media/museum/m436533.webp",
+          "artist": "Vincent van Gogh",
+          "title": "Shoes"
+        },
+        {
+          "year": "1760–90",
+          "alt": "Side chair",
+          "src": "media/museum/m1539.webp",
+          "artist": "American",
+          "title": "Side chair"
+        }
+      ]
+    }
+  ]
+}

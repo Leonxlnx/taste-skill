@@ -1,0 +1,20 @@
+{
+  "name": "Event program",
+  "source": "Chande Bootcamp 2026",
+  "url": "https://chandebootcamp.com/",
+  "section": "Community history → Events at bootcamp → Event Agenda",
+  "observed": "2026-12-28",
+  "interaction": "Scroll through the layered photographs and printed program into the schedule. The header jumps between chapters. On a phone the print stack runs down two columns.",
+  "adaptation": "The three observed moments form a shortened riverside workshop program. A new palette, photographs, public-domain prints and editable agenda replace the original event identity.",
+  "kind": "layout",
+  "references": [
+    9,
+    10
+  ],
+  "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+  "parts": [
+    "corner-curtain",
+    "postcard-stack",
+    "agenda-aperture"
+  ]
+}

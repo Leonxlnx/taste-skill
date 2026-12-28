@@ -1,5 +1,6 @@
 // node check.mjs <path/to/index.html>: checks local paths, alt attributes and intrinsic dimensions of the pictures (no page: the example).
 import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { withoutCode } from '../../scripts/lib/source-markup.mjs';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, dirname, join, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const example = fileURLToPath(new URL('example/index.html', import.meta.url));
 let page = resolve(process.argv[2] || example);
 if (statSync(page).isDirectory()) page = join(page, 'index.html');
-const html = readFileSync(page,'utf8').replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+const html = withoutCode(readFileSync(page, 'utf8'));
 const issues = [];
 const attr = (tag, name) => new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i').exec(tag)?.slice(1).find(value => value !== undefined);
 

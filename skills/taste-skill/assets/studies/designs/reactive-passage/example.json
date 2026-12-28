@@ -1,0 +1,16 @@
+{
+  "title": "How much cloth?",
+  "intro": "A patchwork quilt starts with a square. Before the first cut, set aside the cloth that will disappear into each seam.",
+  "heading": "The finished quilt",
+  "note": "These figures cover the patchwork face. The backing, border and waste come out of separate lengths of cloth.",
+  "image": "media/equipment/tailor.webp",
+  "alt": "Tape measure, spool of orange thread and a pair of scissors",
+  "columns": 7,
+  "rows": 9,
+  "edge": 18,
+  "seam": 1,
+  "pixelsPerStep": 9,
+  "paper": "#f8f5ef",
+  "ink": "#302721",
+  "accent": "#994017"
+}

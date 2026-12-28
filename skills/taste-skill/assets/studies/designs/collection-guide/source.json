@@ -1,0 +1,16 @@
+{
+  "name": "Print archive",
+  "source": "Rijksmuseum",
+  "url": "https://www.rijksmuseum.nl/en/collection",
+  "section": "Collection landing page · featured subjects, discover by chapter, collection grid and persistent search",
+  "observed": "2026-12-28",
+  "interaction": "Scroll from the cover to a pair of enlarged prints, switch themes, then keep or compare posters on the full wall. Search by title, artist or topic from any chapter.",
+  "adaptation": "Thirteen credited American posters replace the Dutch art collection. One editable dataset drives search, themes, quick actions and the viewing room. The search dock moves to the right as it collapses to leave room for the selection controls.",
+  "kind": "layout",
+  "references": [],
+  "parts": [
+    "collection-search",
+    "collection-rail",
+    "work-actions"
+  ]
+}

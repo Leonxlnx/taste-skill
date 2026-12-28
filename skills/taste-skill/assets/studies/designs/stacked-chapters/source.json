@@ -1,0 +1,11 @@
+{
+  "name": "Pinned chapter covers",
+  "source": "Van Gogh Museum",
+  "url": "https://www.vangoghmuseum.nl/en/art-and-stories/art",
+  "section": "The Art in the Collection · stacked links to the collections",
+  "observed": "2026-12-28",
+  "interaction": "Scroll into the next cover. The previous cover holds in place, recedes and remains visible as a strip. Open a cover to read its short field note.",
+  "adaptation": "Swapped the picture and title positions, used a dark ground and paired material photography with a serif. On small screens the picture follows the summary. Notes open in place.",
+  "kind": "story",
+  "references": []
+}

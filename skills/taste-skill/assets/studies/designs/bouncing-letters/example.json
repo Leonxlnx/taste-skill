@@ -1,0 +1,19 @@
+{
+  "letters": "PRESSPRESSPRESS",
+  "gravity": 2.6,
+  "bounce": 0.45,
+  "palettes": [
+    {
+      "paper": "#ff813f",
+      "ink": "#481b1e"
+    },
+    {
+      "paper": "#283829",
+      "ink": "#cff9dd"
+    },
+    {
+      "paper": "#f4bad7",
+      "ink": "#482053"
+    }
+  ]
+}

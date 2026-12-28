@@ -1,0 +1,11 @@
+{
+  "name": "Radius crop",
+  "source": "Fancy Border Radius",
+  "url": "https://9elements.github.io/fancy-border-radius/",
+  "section": "Fancy Border Radius Generator",
+  "observed": "2026-12-28",
+  "interaction": "Drag one handle on each edge of the bounding rectangle to shape an image mask and update the eight radius percentages.",
+  "adaptation": "A breaking wave replaces the gradient blob. The peach background, long ink-black code strip and yellow copy button keep the shape editable at any aspect ratio.",
+  "kind": "interaction",
+  "references": []
+}

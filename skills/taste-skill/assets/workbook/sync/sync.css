@@ -1,0 +1,26 @@
+[data-wb-sync] [data-sync-track] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-wb-sync] [data-sync-panel] {
+  position: absolute;
+  inset: 0;
+}
+[data-wb-sync] [data-sync-panel][hidden] {
+  display: none;
+}
+[data-wb-sync] [data-sync-action] {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+[data-wb-sync] [data-sync-action][aria-disabled="true"] {
+  cursor: default;
+}
+[data-wb-sync] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

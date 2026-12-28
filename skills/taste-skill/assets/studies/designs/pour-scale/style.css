@@ -1,0 +1,43 @@
+.pour-scale { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.pour-scale * { box-sizing:border-box }
+.pour-scale button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.pour-scale button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.pour-scale [hidden] { display:none !important }
+.pour-scale .text { position:absolute; inset:0 62% 0 0; padding:6cqw 4cqw 5cqw; display:flex; flex-direction:column; justify-content:center; gap:5cqh; overflow:auto }
+.pour-scale .head { display:grid; gap:2.4cqh }
+.pour-scale h2 { font:400 min(7.5cqw,14cqh)/.98 Anton,Impact,sans-serif; text-transform:uppercase; margin:0; letter-spacing:-.03em }
+.pour-scale strong { font:500 clamp(13px,1.3cqw,20px)/1.2 'Space Grotesk',sans-serif }
+.pour-scale p { font:490 clamp(15px,1.57cqw,26px)/1.35 'Inter Tight',sans-serif; letter-spacing:-.014em; margin:0; max-width:32ch }
+.pour-scale .stage { position:absolute; inset:0 0 0 38%; display:grid; place-items:center; background:var(--ground) }
+.pour-scale .plate { position:relative; width:min(100%,117cqh); aspect-ratio:4/3 }
+.pour-scale .object { display:block; object-fit:fill; width:100%; height:100%; mix-blend-mode:multiply; transition:opacity var(--duration) }
+.pour-scale .surface { position:absolute; inset:0; pointer-events:none; opacity:0; cursor:ns-resize; touch-action:none; user-select:none }
+.pour-scale .surface:focus-visible { outline:2px solid var(--liquid); outline-offset:-4px }
+.pour-scale .open .surface { opacity:1; pointer-events:auto }
+.pour-scale .open .object { opacity:.63 }
+.pour-scale .cut { position:absolute; inset:0; background:#fff6 }
+.pour-scale .fill { position:absolute; inset:0 0 0; background:var(--liquid); opacity:.92 }
+.pour-scale .line { position:absolute; width:96%; left:2%; border-top:1px dashed var(--paper); color:var(--paper); font:600 clamp(12px,1.05cqw,21px)/1.25 'Space Grotesk',sans-serif }
+.pour-scale .line span { position:absolute; bottom:.5em; border:1px solid; padding:.12em .4em; background:var(--ink); border-radius:3px }
+.pour-scale .left { left:0 }
+.pour-scale .right { right:0 }
+.pour-scale .toggle { position:absolute; border:1px solid var(--paper); bottom:4cqh; left:3cqw; color:var(--paper); background:var(--ink); padding:0 1.15em; min-height:46px; font-size:clamp(14px,1.33cqw,22px); font-weight:650 }
+.pour-scale .toggle:hover,.pour-scale .toggle[aria-pressed=true] { background:var(--paper); color:var(--ink) }
+@container (max-aspect-ratio:1) {
+ .pour-scale .text { inset:0; padding:0; justify-content:start; overflow:hidden }
+ .pour-scale .head { position:absolute; inset:0 0 75%; align-content:center; padding:3cqh 6cqw }
+ .pour-scale h2 { font-size:min(12cqw,8cqh) }
+ .pour-scale .text p { position:absolute; inset:76% 6cqw 0; padding-top:2cqh; font-size:min(4.5cqw,2.4cqh); max-width:none }
+ .pour-scale .stage { inset:25% 0 }
+ .pour-scale .plate { width:min(100%,53cqh); margin-bottom:5cqh }
+ .pour-scale .toggle { left:4cqw; bottom:1.2cqh; min-height:40px }
+ .pour-scale .line { font-size:11px }
+}
+@container (max-height:490px) and (min-aspect-ratio:1) {
+ .pour-scale .text { padding:3cqw 3cqw }
+ .pour-scale h2 { font-size:11cqh }
+ .pour-scale p { font-size:13px }
+ .pour-scale .toggle { bottom:2cqh; min-height:34px }
+}
+
+@media (prefers-reduced-motion:reduce) { .pour-scale *, .pour-scale *::before, .pour-scale *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

@@ -1,0 +1,49 @@
+.dither-sheet { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.dither-sheet * { box-sizing:border-box }
+.dither-sheet button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.dither-sheet :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.dither-sheet [hidden] { display:none !important }
+.dither-sheet .tools { display:grid; height:100%; grid-template-columns:31% 1fr; font-family:'Space Grotesk',sans-serif }
+.dither-sheet .panel { display:flex; flex-direction:column; justify-content:center; padding:3cqw; min-width:0; gap:3.3cqh; background:var(--stock); font-weight:550; font-size:clamp(14px,1.3cqw,20px) }
+.dither-sheet h2 { font:770 min(5.2cqw,10cqh)/.94 Archivo,Arial,sans-serif; margin:0 0 2cqh; letter-spacing:-.08em }
+.dither-sheet .method { display:grid; gap:.68em }
+.dither-sheet select { background:var(--stock); color:inherit; border:1px solid; padding:.75em .65em; font:inherit; width:100%; min-width:0 }
+.dither-sheet .palette { display:flex; flex-wrap:wrap; gap:.7cqw; margin-top:-1.9cqh }
+.dither-sheet input[type=color] { display:block; appearance:none; padding:0; background:none; border:none; width:clamp(32px,3.8cqw,64px); height:clamp(32px,3.8cqw,64px); cursor:pointer }
+.dither-sheet input::-webkit-color-swatch-wrapper { padding:0 }
+.dither-sheet input::-webkit-color-swatch { border-radius:50%; border:1px solid #2224 }
+.dither-sheet .number { border-block:1px solid; display:grid; align-items:center; grid-template-columns:1fr 2fr 1fr; text-align:center }
+.dither-sheet .number button { font:24px/1 Arial; min-height:46px }
+.dither-sheet button:disabled { opacity:.36; cursor:default }
+.dither-sheet .slider { display:grid; grid-template-columns:1fr auto; gap:1.55cqh 1cqw }
+.dither-sheet .value { font-family:Consolas,monospace }
+.dither-sheet input[type=range] { grid-column:1/-1; grid-row:2; width:100%; margin:0; accent-color:var(--ink) }
+.dither-sheet .page { display:flex; flex-flow:column; justify-content:center; align-items:center; gap:3.4cqh; background:radial-gradient(circle,#fff3 1px,transparent 1.2px) center/18px 18px }
+.dither-sheet .art { position:relative; width:min(52cqw,74cqh); aspect-ratio:1; isolation:isolate; box-shadow:0 15px 40px #23141533 }
+.dither-sheet .art canvas,.dither-sheet .original { display:block; width:100%; height:100%; object-fit:cover; position:absolute; inset:0 }
+.dither-sheet .art canvas { image-rendering:pixelated; clip-path:inset(0); transition:clip-path var(--duration) cubic-bezier(.15,.83,.3,1) }
+.dither-sheet .split canvas { clip-path:inset(0 0 0 50%) }
+.dither-sheet .split::after { content:""; position:absolute; left:50%; height:100%; width:2px; background:var(--stock) }
+.dither-sheet .actions { display:flex; gap:10px }
+.dither-sheet .actions button { padding:0 1.25em; font-size:clamp(14px,1.2cqw,21px); font-weight:650; min-height:45px; background:var(--stock); color:var(--ink) }
+.dither-sheet .actions .save,.dither-sheet .compare[aria-pressed=true] { background:var(--ink); color:var(--stock) }
+@container (max-aspect-ratio:1) {
+ .dither-sheet .tools { grid-template-columns:100%; grid-template-rows:59% 41% }
+ .dither-sheet .page { grid-row:1; gap:1.75cqh }
+ .dither-sheet .art { width:min(90cqw,46cqh) }
+ .dither-sheet .panel { padding:2cqh 5cqw; display:grid; grid-template-columns:1fr 1fr; gap:1.8cqh 4cqw; align-content:center; align-items:center }
+ .dither-sheet h2 { font-size:9cqw; margin:0 }
+ .dither-sheet .method { min-width:0 }
+ .dither-sheet .label { display:none }
+ .dither-sheet .palette { margin:0; grid-column:1/-1; gap:2.1cqw }
+ .dither-sheet input[type=color] { width:9.8cqw; height:9.8cqw }
+ .dither-sheet .slider { min-width:0 }
+}
+@container (max-height:490px) and (min-aspect-ratio:1) {
+ .dither-sheet .panel { gap:2.7cqh; padding:2cqw }
+ .dither-sheet .method { gap:.4em }
+ .dither-sheet .method select { padding:.35em }
+ .dither-sheet .number button { min-height:35px }
+}
+
+@media (prefers-reduced-motion:reduce) { .dither-sheet *, .dither-sheet *::before, .dither-sheet *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

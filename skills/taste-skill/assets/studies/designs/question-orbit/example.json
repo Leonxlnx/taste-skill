@@ -1,0 +1,67 @@
+{
+  "label": "A question for neighbors",
+  "background": "#1f403a",
+  "ink": "#f8ecd0",
+  "font": "\"Fraunces\",Georgia,serif",
+  "chapter": "[ 02 ]",
+  "before": "When does a ",
+  "emphasis": "neighborhood",
+  "after": "\nfeel like home?",
+  "items": [
+    {
+      "src": "media/community/climb.webp",
+      "alt": "Three friends hiking on a forest path"
+    },
+    {
+      "src": "media/valley/larches.webp",
+      "alt": "Golden larches on a mountainside under a blue sky"
+    },
+    {
+      "src": "media/community/bank.webp",
+      "alt": "People sitting by a river in a lush, green environment"
+    },
+    {
+      "src": "media/valley/house.webp",
+      "alt": "Weathered red barn on a lakeshore below snowy peaks"
+    },
+    {
+      "src": "media/community/fishing.webp",
+      "alt": "Fisherman silhouetted against a vibrant sunset over the ocean"
+    },
+    {
+      "src": "media/community/boat.webp",
+      "alt": "Fishing boat with net on the water at sunset"
+    },
+    {
+      "src": "media/community/walk.webp",
+      "alt": "Two friends walking on a path in autumn park"
+    },
+    {
+      "src": "media/community/neighbors.webp",
+      "alt": "Friends are walking and smiling together outdoors"
+    },
+    {
+      "src": "media/community/canoe.webp",
+      "alt": "A man and a woman in a canoe on a river"
+    },
+    {
+      "src": "media/community/sunset.webp",
+      "alt": "a group of people walking through a forest at sunset"
+    },
+    {
+      "src": "media/valley/hut.webp",
+      "alt": "Wooden hut and a fence below a dark fir forest in winter"
+    }
+  ],
+  "colors": [
+    "#edb372",
+    "#a2c9c4",
+    "#d26944",
+    "#eccb9c"
+  ],
+  "paper": 0.025,
+  "step": 0.15,
+  "distance": 0.98,
+  "start": 1,
+  "size": 0.85
+}

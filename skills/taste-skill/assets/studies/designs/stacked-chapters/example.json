@@ -1,0 +1,49 @@
+{
+  "label": "Material notebook",
+  "background": "#24221f",
+  "font": "\"Newsreader\",Georgia,serif",
+  "bodyFont": "\"Space Grotesk\",sans-serif",
+  "action": "Read the note",
+  "close": "Back to chapters",
+  "inset": 0.056,
+  "scaleBack": 0.074,
+  "step": 0.074,
+  "items": [
+    {
+      "src": "media/equipment/tailor.webp",
+      "alt": "Fabric, paper and tools on a worktable",
+      "title": "Cut to fit",
+      "paper": "#f0d7b6",
+      "ink": "#422a26",
+      "summary": "On the tailor’s table, every piece starts with a line drawn at full size.",
+      "note": "A paper pattern records how a flat piece will move around a body. The marks for two corresponding seams have to meet even when the curves of the cut pieces differ."
+    },
+    {
+      "src": "media/equipment/saddle.webp",
+      "alt": "A honey brown leather saddle on a bicycle",
+      "title": "A second skin",
+      "paper": "#922e23",
+      "ink": "#fff0d6",
+      "summary": "A bicycle saddle keeps a record of every ride in the grain of the leather.",
+      "note": "Look at the row of fastenings along the back of the saddle. The leather is suspended from the frame, leaving space for the surface to yield under the rider."
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Light falls on a black chair in an empty studio",
+      "title": "A place to sit",
+      "paper": "#bdd0c5",
+      "ink": "#142e22",
+      "summary": "The seat, back and legs of a chair draw a small architecture in the light.",
+      "note": "Trace the edges of the shadows on the floor. The light gives the chair another set of lines and turns the open spaces between its legs into solid shapes."
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "A dark concrete wall and a sharp shaft of sunlight",
+      "title": "Cast in place",
+      "paper": "#473a61",
+      "ink": "#f4e8d9",
+      "summary": "At the scale of a building, a wall can still carry the imprint of a board.",
+      "note": "Concrete takes the surface of whatever holds it while it sets. A pattern of seams can make it possible to read the order in which the builders put the forms together."
+    }
+  ]
+}

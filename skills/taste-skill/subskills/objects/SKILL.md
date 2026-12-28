@@ -1,14 +1,12 @@
 ---
 name: taste-style-objects
-description: Use with object directions in Taste Skill for a product, material sample or still life.
+description: Show a product, material, assembly or software interaction as an object.
 ---
 
 # Product and still life
 
-Which view settles the decision? Compare the silhouette, contact point and close detail. Give the best one room. A side drawing can show a joint clearly.
+Frame the detail that changes a choice. Use one light source. Cast its shadow on the same plane. Keep type clear of the silhouette. Never fake a second angle.
 
-Set a common ground plane and light source. Use contact and overlap. Separate edges from highlights. Cast shadows onto real surfaces. Keep background type clear of the silhouette.
+For software, separate the parts then show them working together in the real UI. Two CSS strips can show picture and sound going back into sync.
 
-On a folding shelf, hold the wall screws still. Show where the front stops and how much space remains. Never rotate one photo to suggest a second angle.
-
-Fit the whole item, selection and action on a phone. Keep views, price, finish and availability in sync. Offer detail on demand and keys for dragging. Try both size extremes with and without motion.
+Keep fixed parts still. Match price, finish and stock to the selected view. Fit the item and action on a phone. Offer detail and keyboard controls. Test both size extremes with motion on and off.

@@ -1,0 +1,123 @@
+{
+  "title": "Table studies",
+  "note": "Four working surfaces, each with a small collection of objects that belongs together.",
+  "returnText": "All tables",
+  "duration": 485,
+  "looks": [
+    {
+      "name": "Street kit",
+      "summary": "A pocket kit for walking the city.",
+      "src": "media/objects/retro.webp",
+      "pieces": [
+        {
+          "name": "Camera",
+          "x": 50,
+          "y": 47,
+          "scale": 2,
+          "note": "A silver rangefinder with a short lens keeps the outline compact."
+        },
+        {
+          "name": "Glasses",
+          "x": 21,
+          "y": 49,
+          "scale": 2.1,
+          "note": "The folded arms tuck behind the dark rims."
+        },
+        {
+          "name": "Watch",
+          "x": 78,
+          "y": 48,
+          "scale": 2.4,
+          "note": "A black strap picks up the grain of the camera case."
+        }
+      ]
+    },
+    {
+      "name": "Drafting",
+      "summary": "A small group of measuring tools and leather on a wooden bench.",
+      "src": "media/objects/tools.webp",
+      "pieces": [
+        {
+          "name": "Dividers",
+          "x": 38,
+          "y": 66,
+          "scale": 2.35,
+          "note": "Adjust the distance between the tips to carry a measurement across the page."
+        },
+        {
+          "name": "Case",
+          "x": 57,
+          "y": 31,
+          "scale": 2.35,
+          "note": "A folded leather flap closes under a narrow strap."
+        },
+        {
+          "name": "Stand",
+          "x": 81,
+          "y": 54,
+          "scale": 2.4,
+          "note": "The cast base rests near the edge of the worktop."
+        }
+      ]
+    },
+    {
+      "name": "Mending",
+      "summary": "Cutting, sizing and stitching on a white worktop.",
+      "src": "media/equipment/tailor.webp",
+      "pieces": [
+        {
+          "name": "Thread",
+          "x": 34,
+          "y": 25,
+          "scale": 2.3,
+          "note": "An orange spool supplies the only strong colour."
+        },
+        {
+          "name": "Scissors",
+          "x": 77,
+          "y": 59,
+          "scale": 2,
+          "note": "Fine blades taper to a narrow point."
+        },
+        {
+          "name": "Tape",
+          "x": 24,
+          "y": 64,
+          "scale": 2.1,
+          "note": "The tape curls around the spool and opens out across the table."
+        }
+      ]
+    },
+    {
+      "name": "Reading",
+      "summary": "A quiet breakfast with a book still open.",
+      "src": "media/equipment/book.webp",
+      "pieces": [
+        {
+          "name": "Coffee",
+          "x": 33,
+          "y": 37,
+          "scale": 2.3,
+          "note": "Foamed milk traces a leaf on the surface."
+        },
+        {
+          "name": "Fruit",
+          "x": 28,
+          "y": 73,
+          "scale": 2,
+          "note": "Bright slices set against a shallow white dish."
+        },
+        {
+          "name": "Book",
+          "x": 66,
+          "y": 32,
+          "scale": 2.05,
+          "note": "A black and white photograph fills each open page."
+        }
+      ]
+    }
+  ],
+  "paper": "#dce3eb",
+  "ink": "#15181b",
+  "accent": "#1450ca"
+}

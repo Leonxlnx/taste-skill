@@ -1,0 +1,35 @@
+.motion-covers { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.motion-covers * { box-sizing:border-box }
+.motion-covers button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.motion-covers button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.motion-covers [hidden] { display:none !important }
+
+.motion-covers .stack { width:min(50cqw,55cqh); aspect-ratio:.75; position:absolute; left:50%; top:50%; translate:-50% -50% }
+.motion-covers .deck { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y; user-select:none }
+.motion-covers .deck.moving { cursor:grabbing }
+.motion-covers .deck:focus-visible { outline-offset:8px }
+.motion-covers .cover { display:block; position:absolute; inset:0; width:100%; height:100%; background:var(--ink); overflow:hidden; border-radius:1.75%; box-shadow:0 12px 26px #331c191e,0 1px 3px #331c1914; pointer-events:none; transition:transform calc(.46 * var(--duration)) ease-out }
+.motion-covers .moving .cover { transition:none }
+.motion-covers .window { position:absolute; inset:0; display:block; clip-path:inset(14% 12% 14% 12%) }
+.motion-covers .window img { display:block; width:100%; height:100%; object-fit:cover }
+.motion-covers .front .window { animation:motion-covers-cut var(--loop) cubic-bezier(.68,.02,.22,.98) infinite }
+.motion-covers .front .window img { animation:motion-covers-crop var(--loop) cubic-bezier(.68,.02,.22,.98) infinite }
+.motion-covers .moving .front .window, .motion-covers .moving .front .window img { animation-play-state:paused }
+@keyframes motion-covers-cut {
+  0%,100% { clip-path:inset(18% 11% 18% 11%) }
+  16%,24% { clip-path:inset(0 40% 56% 0) }
+  39%,45% { clip-path:inset(12% 0 29% 42%) }
+  60%,67% { clip-path:inset(56% 0 0 32%) }
+  81%,89% { clip-path:inset(0 0 0 0) }
+}
+@keyframes motion-covers-crop {
+  0%,100% { transform:scale(1) }
+  16%,24% { transform:translate(-12%,-11%) scale(1.34) }
+  39%,45% { transform:translate(18%,-5%) scale(1.48) }
+  60%,67% { transform:translate(8%,12%) scale(1.33) }
+  81%,89% { transform:scale(1.05) }
+}
+@container (aspect-ratio < 1/1) {
+  .motion-covers .stack { width:min(64cqw,55cqh) }
+}
+@media (prefers-reduced-motion:reduce) { .motion-covers *, .motion-covers *::before, .motion-covers *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

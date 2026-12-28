@@ -1,0 +1,110 @@
+.finish-studio {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: #080808;
+  background-color: var(--fs-ground, white);
+  font: 400 16px/18px "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.3px;
+  transition: background-color var(--fs-duration, 0ms) ease;
+}
+.finish-studio * { box-sizing: border-box }
+.finish-studio .fs-frame { position: absolute }
+.finish-studio .fs-proof, .finish-studio .fs-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.finish-studio .fs-proof { z-index: 1 }
+.finish-studio .fs-layer { transition: background-color var(--fs-duration) ease }
+.finish-studio .fs-body { background-color: var(--fs-paint) }
+.finish-studio .fs-trim { background-color: var(--fs-trim) }
+.finish-studio .fs-panel {
+  background: white;
+  position: absolute;
+  z-index: 2;
+  inset: 50% auto auto 24px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 202px;
+  padding: 24px;
+  border: 1px solid #e6e6e6;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.finish-studio button {
+  appearance: none;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.finish-studio button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.finish-studio .fs-head {
+  color: #575757;
+  font-size: 20px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.finish-studio .fs-head[aria-expanded=true], .finish-studio .fs-head:hover { color: black }
+.finish-studio .fs-head::after { content: '+'; font-size: 19px; margin-right: 3px }
+.finish-studio .fs-head[aria-expanded=true]::after { content: '−' }
+.finish-studio .fs-content:not([hidden]) + .fs-head { margin-top: 16px }
+.finish-studio .fs-swatches {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(3, 48px);
+  gap: 4px;
+  margin-top: 8px;
+}
+.finish-studio .fs-chip {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  background-color: var(--fs-chip);
+}
+.finish-studio .fs-chip[aria-checked=true] { box-shadow: inset 0 0 0 1px #555, inset 0 0 0 5px white }
+.finish-studio .fs-chip:hover { outline: 1px solid #666; outline-offset: -1px }
+.finish-studio .fs-chip:focus-visible { outline: 2px solid black; outline-offset: -2px }
+.finish-studio .fs-caption { margin-top: 8px; overflow-wrap: anywhere }
+.finish-studio.fs-compact .fs-panel {
+  inset: auto 12px 12px;
+  transform: none;
+  width: auto;
+  flex-flow: row wrap;
+  column-gap: 16px;
+  padding: 16px;
+  max-height: 48%;
+}
+.finish-studio.fs-compact .fs-panel .fs-head {
+  font-size: 16px;
+  line-height: 18px;
+  padding: 0 0 5px;
+  margin: 0;
+  min-height: 24px;
+  border-bottom: 2px solid transparent;
+}
+.finish-studio.fs-compact .fs-head[aria-expanded=true] { border-color: currentColor }
+.finish-studio.fs-compact .fs-head::after { content: none }
+.finish-studio.fs-compact .fs-content {
+  order: 2;
+  width: calc(100% + 16px);
+  margin-right: -16px;
+  min-width: 0;
+}
+.finish-studio.fs-compact .fs-swatches {
+  display: flex;
+  margin-top: 20px;
+  padding-right: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}

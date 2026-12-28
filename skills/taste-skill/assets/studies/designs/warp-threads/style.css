@@ -1,0 +1,33 @@
+.warp-threads {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.warp-threads canvas { display:block; width:100%; height:100%; }
+.warp-threads button { font:inherit; color:inherit; cursor:pointer; }
+.warp-threads:focus-visible, .warp-threads button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.warp-threads h2, .warp-threads p { margin:0; }
+.warp-threads {font-family:"Inter Tight",sans-serif;cursor:ew-resize}
+.warp-threads .woven-patch {position:absolute;left:6.25%;bottom:8%;width:43%;padding:2.6cqw 3.2cqw;pointer-events:none;outline:1px dashed currentColor;outline-offset:-.65cqw;box-shadow:.8cqw 1cqw 0 #30281431;box-sizing:border-box}
+.warp-threads .woven-mark {font:500 1.12cqw "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.115em}
+.warp-threads h2 {margin:1.75cqw 0 1.2cqw;font:490 6.7cqw/.92 "Fraunces",serif;letter-spacing:-.065em}
+.warp-threads h2 span, .warp-threads h2 em {display:block}
+.warp-threads .woven-body {font-size:1.45cqw;line-height:1.27;max-width:31ch;text-wrap:pretty}
+@container(max-aspect-ratio:11/10) {
+  .warp-threads .woven-patch {left:6%;width:88%;padding:6cqw 6.8cqw;outline-offset:-1.6cqw}
+  .warp-threads .woven-mark {font-size:3.2cqw}
+  .warp-threads h2 {font-size:12.9cqw;margin:4cqw 0}
+  .warp-threads .woven-body {font-size:3.9cqw}
+}
+@container(min-aspect-ratio:2/1) {
+  .warp-threads .woven-patch {padding:4.7cqh 6cqh;width:81cqh}
+  .warp-threads .woven-mark {font-size:2.5cqh}
+  .warp-threads h2 {font-size:12cqh;margin:3cqh 0}
+  .warp-threads .woven-body {font-size:3.2cqh}
+}

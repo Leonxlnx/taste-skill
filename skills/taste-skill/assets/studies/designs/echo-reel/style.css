@@ -1,0 +1,31 @@
+.echo-reel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.echo-reel::-webkit-scrollbar { display: none; }
+.echo-reel > div { height: 300%; }
+.echo-reel > div > div {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 3);
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.echo-reel > div > div > canvas { display: block; width: 100%; height: 100%; }
+.echo-reel:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.echo-reel h2 {position:absolute;left:2%;top:26.3%;width:96%;transform:translateY(-50%);margin:0;text-align:center;font:700 min(6.7cqw,10cqh)/.98 "Inter Tight",sans-serif;letter-spacing:-.05em;pointer-events:none}
+.echo-reel h2 span, .echo-reel h2 em {display:block}
+.echo-reel h2 em {margin-top:.16em;font:italic 400 1.05em/.97 "Newsreader",serif;letter-spacing:-.044em}
+@container(max-aspect-ratio:1/1) {
+  .echo-reel h2 {font-size:min(11.9cqw,8.5cqh);width:94%;left:3%}
+  .echo-reel h2 em {max-width:13ch;margin:.21em auto 0}
+}

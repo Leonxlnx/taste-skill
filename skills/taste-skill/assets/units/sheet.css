@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:100%/1.35 "Helvetica Neue",Arial,sans-serif}
+body,h1,p,ol{margin:0}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;padding:0}
+main{
+  color:var(--unit-ink);background:var(--unit-paper);overflow:clip;
+  min-width:0;min-height:100vh;min-height:100svh;display:grid;align-content:space-between;
+  grid-template-rows:auto 1fr auto;gap:clamp(2rem,4vw,4rem);padding:clamp(1rem,3.8vw,4.5rem)
+}
+header,footer,.choices,footer label{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+header,footer{position:relative;z-index:3;justify-content:space-between;background:var(--unit-paper)}
+header>p{width:100%;font-size:1.04rem}
+h1{font-size:clamp(2.4rem,5.6vw,7.25rem);line-height:1;letter-spacing:-.055em;font-weight:600;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.choices{min-width:0;gap:.25rem}
+.choices button{min-height:44px;padding:.64rem 1rem;border-radius:20em;overflow-wrap:anywhere;transition:background .16s}
+.choices button[aria-pressed=true]{background:var(--unit-ink);color:var(--unit-paper)}
+.choices button:not([aria-pressed=true]):hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.choices button:focus-visible{outline-color:var(--unit-ink)}
+.unit-chart{align-self:center;--unit-height:51svh;--unit-gap:clamp(1.7rem,3vw,3rem);font-size:clamp(1rem,1.4vw,1.4rem)}
+.unit-plot>p{font-size:1.15em;letter-spacing:-.025em}
+footer label,footer details{min-width:0}
+footer label{max-width:100%;gap:.6em}
+footer select{width:min(27em,68vw);padding:.5rem .85rem;min-height:44px;min-width:0;max-width:100%;border:1px solid currentColor;border-radius:.28rem;background:var(--unit-paper);text-overflow:ellipsis}
+footer details[open]{width:100%}
+summary{padding-block:.65rem;min-height:44px}
+footer ol{list-style:none;padding:0;margin-block:1.25rem;overflow-wrap:anywhere}
+footer li{display:grid;gap:.7em;grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));padding:.75em}
+footer li:nth-child(odd){background:color-mix(in srgb,currentColor 6%,transparent)}
+@media(max-width:40em){
+  .choices button{padding-inline:.72rem}
+  footer label,footer select{width:100%}
+  footer li{display:flex;flex-wrap:wrap;gap:.2em 1em}
+  footer li span:first-child{width:100%;font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){.choices button{transition:none}}
+@media (forced-colors:active){.choices button[aria-pressed=true]{outline:2px solid ButtonText}}
+@media print{main{min-height:0}footer,.choices{display:none}}

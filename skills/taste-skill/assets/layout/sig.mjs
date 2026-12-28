@@ -12,6 +12,7 @@
   know it at once. One headless Chrome (WebGL on the CPU), closed by its own handle. Node 18+, no packages.
 */
 import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { callPage } from '../../scripts/lib/page-call.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -64,7 +65,13 @@ try {
     await Promise.race([loaded, sleep(20000)]);
     await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > 5000) r(); else setTimeout(w, 50); })(); })`);
     await ev('document.fonts ? document.fonts.ready.then(() => 1) : 1');
-    await ev(`(() => { const h = document.querySelector('main > section'); for (const [k, v] of Object.entries(${JSON.stringify(attrs || {})})) v === null ? h.removeAttribute(k) : h.setAttribute(k, v); return 1; })()`);
+    await callPage(S, attributes => {
+      const hero = document.querySelector('main > section');
+      for (const [key, value] of Object.entries(attributes)) {
+        if (value === null) hero.removeAttribute(key);
+        else hero.setAttribute(key, value);
+      }
+    }, attrs || {});
     await sleep(900);
     const sig = await ev(src + `\n;window.lyRules.heroSig(document.querySelector('main > section'))`);
     return sig && Object.fromEntries(SIG_KEYS.filter(k => k in sig).map(k => [k, sig[k]]));

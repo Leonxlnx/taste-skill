@@ -1,0 +1,44 @@
+{
+  "heading": "Medusae",
+  "subtitle": "The shapes of drifting light",
+  "strip": "Contact sheet",
+  "full": "Single image",
+  "previous": "Previous photograph",
+  "next": "Next photograph",
+  "ink": "#a7fff5",
+  "paper": "#071127",
+  "tag": "#f5f2d8",
+  "duration": 1150,
+  "frames": [
+    {
+      "title": "Filaments",
+      "tone": "Indigo",
+      "image": "media/cuts/tentacles.webp"
+    },
+    {
+      "title": "In bloom",
+      "tone": "Cobalt",
+      "image": "media/cuts/swarm.webp"
+    },
+    {
+      "title": "A passing pair",
+      "tone": "Amber",
+      "image": "media/cuts/pair.webp"
+    },
+    {
+      "title": "Soft focus",
+      "tone": "Rose",
+      "image": "media/cuts/comb.webp"
+    },
+    {
+      "title": "Moonlight",
+      "tone": "Ultramarine",
+      "image": "media/cuts/moon.webp"
+    },
+    {
+      "title": "Suspended",
+      "tone": "Lilac",
+      "image": "media/cuts/deep.webp"
+    }
+  ]
+}

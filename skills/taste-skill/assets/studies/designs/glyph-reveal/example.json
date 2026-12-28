@@ -1,0 +1,20 @@
+{
+  "glyph": "S",
+  "image": "media/company/road.webp",
+  "alt": "A silver sports car passing trees in warm light",
+  "label": "Road photography",
+  "font": "Arial, sans-serif",
+  "weight": 400,
+  "surround": "#2b2b2b",
+  "control": "#ffffff",
+  "pivot": 45,
+  "phonePivot": 51,
+  "focus": 44,
+  "phoneFocus": 54,
+  "travel": 1,
+  "seconds": 7.2,
+  "phoneSeconds": 4.64,
+  "showLabel": "Reveal the full photograph",
+  "pauseLabel": "Pause motion",
+  "playLabel": "Resume motion"
+}

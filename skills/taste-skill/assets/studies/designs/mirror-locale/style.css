@@ -1,0 +1,37 @@
+.mirror-locale {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.mirror-locale *, .mirror-locale *::before, .mirror-locale *::after { box-sizing:border-box }
+.mirror-locale [hidden] { display:none !important }
+.mirror-locale button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.mirror-locale button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.mirror-locale .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.mirror-locale .fill { position:absolute; inset:0; width:100%; height:100% }
+.mirror-locale .cover {
+  display:block; position:absolute; inset:6cqh 4cqw; overflow:hidden; border-radius:1.2cqw;
+  user-select:none; touch-action:pan-y; background:#6b3924; box-shadow:0 2cqh 4cqh #512b181e;
+}
+.mirror-locale .face { display:flex; flex-direction:column; justify-content:space-between; text-align:start; padding:3cqw 3.6cqw 5cqh; background:#7c4826; isolation:isolate }
+.mirror-locale .face .photo { position:absolute; inset:0 }
+.mirror-locale .face[dir=rtl] .photo { transform:scaleX(-1) }
+.mirror-locale .face::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom,#29180a75,transparent 30%,transparent 55%,#281405af) }
+.mirror-locale .head, .mirror-locale .statement { position:relative; z-index:1 }
+.mirror-locale .head { display:flex; justify-content:space-between; align-items:flex-start }
+.mirror-locale .name { font:400 5.2cqw/.92 "Instrument Serif",Georgia,serif; letter-spacing:-.045em }
+.mirror-locale .swap { font:500 clamp(15px,1.4cqw,26px)/1.4 "Inter Tight",Arial,sans-serif; text-decoration:underline; text-underline-offset:.35em }
+.mirror-locale .statement { display:block; max-width:18em; font:400 min(2.8cqw,6cqh)/1.12 "Newsreader",Georgia,serif; text-wrap:balance; letter-spacing:-.03em }
+.mirror-locale [dir=rtl] .name, .mirror-locale [dir=rtl] .statement { font-family:Georgia,"Times New Roman",serif; letter-spacing:0; line-height:1.28 }
+.mirror-locale .cover:focus-visible { outline-offset:4px; outline:3px solid #6b3924 }
+@container (max-aspect-ratio: 1/1) {
+  .mirror-locale .cover { inset:3cqh 4.5cqw; border-radius:3cqw }
+  .mirror-locale .face { padding:5cqh 5.3cqw }
+  .mirror-locale .name { font-size:12cqw }
+  .mirror-locale .swap { font-size:5cqw }
+  .mirror-locale .statement { font-size:7.7cqw }
+  .mirror-locale .face .photo { object-position:67% 50% }
+}

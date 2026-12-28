@@ -1,0 +1,23 @@
+{
+  "name": "Community photo essay",
+  "source": "Walton Family Foundation · Gladeye",
+  "url": "https://opportunity.waltonfamilyfoundation.org/",
+  "section": "Opening, the second question and community investment",
+  "observed": "2026-12-28",
+  "interaction": "Scroll through the headline, photographic passage and orbiting chapter title into a survey result.",
+  "adaptation": "An essay about belonging moves from a warm paper opening to a dark question and an amber survey diagram. Each part can be used or edited separately.",
+  "kind": "layout",
+  "references": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "credit": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+  "parts": [
+    "photo-headline",
+    "photo-passage",
+    "question-orbit",
+    "spoke-count"
+  ]
+}

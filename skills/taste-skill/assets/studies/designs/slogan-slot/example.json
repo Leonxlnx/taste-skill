@@ -1,0 +1,20 @@
+{
+  "lead": "A",
+  "words": [
+    "song",
+    "poem",
+    "story",
+    "verse"
+  ],
+  "tail": "for",
+  "lines": [
+    "the empty",
+    "station."
+  ],
+  "ground": "Letters",
+  "paper": "#f4b5a1",
+  "ink": "#481d2b",
+  "accent": "#982334",
+  "period": 2450,
+  "travel": 540
+}

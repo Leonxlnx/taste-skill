@@ -1,0 +1,41 @@
+{
+  "heading": "Viewpoints",
+  "indexLabel": "All views",
+  "ink": "#203225",
+  "paper": "#f4f0e2",
+  "ridge": "#425637",
+  "light": "#fff8df",
+  "duration": 1300,
+  "views": [
+    {
+      "title": "Lyngen",
+      "country": "Norway",
+      "subject": "Lakeshore",
+      "image": "media/valley/house.webp"
+    },
+    {
+      "title": "Allgäu",
+      "country": "Germany",
+      "subject": "Larch forest",
+      "image": "media/valley/larches.webp"
+    },
+    {
+      "title": "Geiranger",
+      "country": "Norway",
+      "subject": "Grassland",
+      "image": "media/valley/field.webp"
+    },
+    {
+      "title": "Swiss Alps",
+      "country": "Switzerland",
+      "subject": "High valley",
+      "image": "media/valley/village.webp"
+    },
+    {
+      "title": "French Alps",
+      "country": "France",
+      "subject": "Mountain pass",
+      "image": "media/valley/hills.webp"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Distortion controls",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Distort anything",
+  "observed": "2026-12-28",
+  "interaction": "Scroll past a wall of media as a lens cycles through Bend, Prism and Flare. The changing readout follows its intensity.",
+  "adaptation": "Here the displayed modes and slider also respond to direct input. The shader works with replaceable stills and a simpler fallback for older browsers.",
+  "kind": "effect",
+  "references": []
+}

@@ -1,0 +1,17 @@
+{
+  "headline": "STRATA",
+  "weights": [
+    930,
+    225,
+    675
+  ],
+  "labels": [
+    "Crown",
+    "Waist",
+    "Base"
+  ],
+  "shuffle": "Shuffle",
+  "paper": "#cde8ed",
+  "ink": "#721e21",
+  "accent": "#fa6147"
+}

@@ -1,0 +1,12 @@
+{
+  "before": "media/community/sunset.webp",
+  "heading": "Last light",
+  "action": "Develop the next photograph",
+  "after": "media/transit/field.webp",
+  "ending": "First bloom",
+  "back": "Return to the first photograph",
+  "light": "#ffefca",
+  "dark": "#221721",
+  "ink": "#fffae9",
+  "duration": 2450
+}

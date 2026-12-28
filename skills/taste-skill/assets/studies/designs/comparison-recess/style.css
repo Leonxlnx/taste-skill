@@ -1,0 +1,39 @@
+.comparison-recess {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.comparison-recess *, .comparison-recess *::before, .comparison-recess *::after { box-sizing:border-box }
+.comparison-recess [hidden] { display:none !important }
+.comparison-recess button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.comparison-recess button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.comparison-recess .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.comparison-recess .fill { position:absolute; inset:0; width:100%; height:100% }
+.comparison-recess .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.comparison-recess .reader::-webkit-scrollbar { display:none }
+.comparison-recess .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.comparison-recess .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.comparison-recess .scene { font-family:"Archivo",Arial,sans-serif }
+.comparison-recess .heading { position:absolute; margin:0; top:7cqh; left:4cqw; font:430 min(5.3cqw,8.5cqh)/1 "Fraunces",Georgia,serif; letter-spacing:-.05em }
+.comparison-recess .frame { position:absolute; left:50%; transform:translate(-50%,-50%); overflow:hidden; background:var(--ink); pointer-events:none }
+.comparison-recess .compare { position:absolute; top:54%; left:3.7cqw; transform:translateY(-50%); width:23%; line-height:1 }
+.comparison-recess .compare:nth-of-type(2) { left:auto; right:3.7cqw; text-align:right }
+.comparison-recess .compare .name { font:430 min(6.6cqw,10cqh)/1 "Fraunces",Georgia,serif; letter-spacing:-.055em }
+.comparison-recess .compare .copy { display:block; line-height:1.18; font-size:clamp(14px,1.35cqw,26px); text-wrap:pretty; margin-top:1.65cqh }
+.comparison-recess .compare:hover .name, .comparison-recess .back:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.14em }
+.comparison-recess .label, .comparison-recess .footer { position:absolute; bottom:0; left:0; margin:0; color:var(--paper); padding:15cqh 4cqw 6cqh; width:100%; background:linear-gradient(0deg,#111e18ab,transparent) }
+.comparison-recess .label { font:440 min(4.4cqw,7.3cqh)/1.01 "Fraunces",Georgia,serif; padding-right:52cqw; letter-spacing:-.045em; pointer-events:none }
+.comparison-recess .back { font-size:clamp(15px,1.32cqw,25px); min-height:42px }
+.comparison-recess .caption { max-width:22em; font:440 min(3.55cqw,6cqh)/1.03 "Fraunces",Georgia,serif; margin:1cqh 0 0; letter-spacing:-.04em; text-wrap:balance }
+@container (max-aspect-ratio:93/100) {
+  .comparison-recess .heading { font-size:10cqw; max-width:88%; left:5cqw; top:6cqh }
+  .comparison-recess .compare { top:67%; left:5cqw; width:42%; transform:none }
+  .comparison-recess .compare:nth-of-type(2) { right:5cqw }
+  .comparison-recess .compare .name { font-size:10cqw }
+  .comparison-recess .compare .copy { font-size:4cqw }
+  .comparison-recess .label { padding-right:16cqw; font-size:9cqw }
+  .comparison-recess .caption { font-size:7.7cqw }
+}

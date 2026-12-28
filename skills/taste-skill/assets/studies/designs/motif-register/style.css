@@ -1,0 +1,125 @@
+.motif-register {
+  --ground: #ffe2c6;
+  --ink: #282553;
+  --accent: #c9ccff;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.motif-register, .motif-register * { box-sizing: border-box }
+.motif-register button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.motif-register button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.motif-register img { display: block; user-select: none; -webkit-user-drag: none }
+.motif-register .index {
+  height:100%;
+  display:grid;
+  grid-template-columns:25% 25% 50%;
+  align-items:center;
+}
+.motif-register .note, .motif-register .caption {
+  font:italic 550 min(2.4cqw,4.2cqh)/1.01 "Newsreader",Georgia,serif;
+  letter-spacing:-.03em;
+  text-align:center;
+  text-wrap:balance;
+}
+.motif-register .note { padding-inline:2.2cqw; margin:0 }
+.motif-register .list {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  border-inline:1px solid;
+  overflow:auto;
+  scrollbar-width:none;
+  overscroll-behavior:contain;
+}
+.motif-register .row {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex:1 0 auto;
+  min-height:28px;
+  overflow:hidden;
+  font:700 min(2.5cqw,4.1cqh)/.98 "Barlow Condensed",Impact,sans-serif;
+  text-transform:uppercase;
+  border-bottom:1px solid;
+  touch-action:pan-y;
+}
+.motif-register .row:last-child { border-bottom:0 }
+.motif-register .ticker { display:flex; flex:none; width:max-content }
+.motif-register .ticker span { display:block; white-space:nowrap; padding-inline:.05em }
+.motif-register .ticker span:not(:first-child) { display:none }
+.motif-register .row[aria-current="true"] { background:var(--accent); justify-content:flex-start }
+.motif-register .row[aria-current="true"] .ticker { animation:motif-register-run calc(var(--time)*5) linear infinite }
+.motif-register .row[aria-current="true"] .ticker span { display:block }
+.motif-register .row[aria-current="true"] .ticker span::after { content:' / '; white-space:pre }
+@keyframes motif-register-run { to { transform:translateX(-25%) } }
+.motif-register .pile { position:relative; height:100%; overflow:hidden; cursor:zoom-in }
+.motif-register .print {
+  position:absolute;
+  top:var(--top,50%);
+  left:0;
+  transform:translate3d(calc(var(--depth) * 15%),-50%,0);
+  width:69%;
+  height:min(34cqh,24cqw);
+  object-fit:cover;
+  border:1px solid var(--ink);
+  transition:transform var(--time) cubic-bezier(.19,.71,.18,1), opacity calc(var(--time)*.66);
+}
+.motif-register .reader {
+  position:absolute;
+  z-index:6;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:var(--accent);
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  align-items:center;
+  padding:4cqh 4cqw;
+  gap:4cqw;
+  cursor:zoom-out;
+  clip-path:inset(0 50% 0 50%);
+  transition:clip-path var(--time) cubic-bezier(.75,0,.18,1);
+}
+.motif-register.reading .reader { clip-path:inset(0) }
+.motif-register .reader img { width:100%; height:92cqh; object-fit:contain; grid-area:1/2/3/3 }
+.motif-register .name { font:700 min(7cqw,11cqh)/.89 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; align-self:end }
+.motif-register .caption { align-self:start }
+@container (aspect-ratio < 1/1) {
+  .motif-register .index { grid-template-columns:47% 53%; grid-template-rows:27% 73% }
+  .motif-register .list { grid-area:1/1/3/2 }
+  .motif-register .note { grid-area:1/2; font-size:min(5.2cqw,3.8cqh) }
+  .motif-register .row { font-size:6.1cqw; min-height:36px }
+  .motif-register .print { width:87%; height:31%; transform:translate3d(calc(var(--depth)*9%),-50%,0) }
+  .motif-register .reader { grid-template-columns:1fr; grid-template-rows:1fr auto auto; padding:5cqh 6cqw }
+  .motif-register .reader img { grid-area:1/1; height:60cqh }
+  .motif-register .name { font-size:14cqw }
+  .motif-register .caption { font-size:6cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif-register *, .motif-register *::before, .motif-register *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -159,7 +159,9 @@ export function mount(mark,script,payload) {
 // The worker contains only the three fixed functions below. Its input
 // travels separately as image data and numbers.
 export function lightScript(id,assets,surface,expose,worker,main) {
-  const code='('+worker+')('+surface+','+expose+');';
-  return 'void ('+main+')(document.querySelector(\'[data-cast="'+id+'"]\'),'+
+  // The HTML editor normalizes CRLF. Normalize before encoding the worker too.
+  const source=fn=>String(fn).replaceAll('\r\n','\n');
+  const code='('+source(worker)+')('+source(surface)+','+source(expose)+');';
+  return 'void ('+source(main)+')(document.querySelector(\'[data-cast="'+id+'"]\'),'+
     JSON.stringify(code)+','+JSON.stringify(assets)+');\n';
 }

@@ -1,0 +1,200 @@
+{
+  "name": "Following the sun",
+  "scenes": {
+    "heading": "A day by the sun",
+    "description": "Photographic sequence",
+    "items": [
+      {
+        "src": "media/valley/boardwalk.webp",
+        "alt": "A wooden path across the moor beneath a wide sky",
+        "title": "A path through\nthe north",
+        "label": "At first light",
+        "place": "left",
+        "tone": "dark",
+        "position": "50% 50%"
+      },
+      {
+        "src": "media/valley/hills.webp",
+        "alt": "Clouds above a steep rocky valley",
+        "title": "Shadows in\nthe valley",
+        "label": "Mid-morning",
+        "place": "right",
+        "tone": "dark",
+        "position": "45% 50%"
+      },
+      {
+        "src": "media/valley/house.webp",
+        "alt": "A cabin at the edge of a lake",
+        "title": "A short pause\non the shore",
+        "label": "High noon",
+        "place": "left",
+        "tone": "dark",
+        "position": "50% 60%"
+      },
+      {
+        "src": "media/community/neighbors.webp",
+        "alt": "The sun shines through trunks in an open forest",
+        "title": "Between\nthe pines",
+        "label": "Late afternoon",
+        "place": "top",
+        "tone": "dark",
+        "position": "50% 50%"
+      },
+      {
+        "src": "media/community/embers.webp",
+        "alt": "Dark silhouette at the water's edge in golden light",
+        "title": "The last hour",
+        "label": "Dusk",
+        "place": "right",
+        "tone": "dark",
+        "position": "50% 50%"
+      }
+    ],
+    "play": "Play sequence",
+    "pause": "Pause sequence",
+    "initial": 0,
+    "seconds": 6.5,
+    "autoplay": true,
+    "zoom": 0.085,
+    "font": "Instrument Serif",
+    "captionFont": "IBM Plex Mono",
+    "radius": 4,
+    "paper": "#f0eee3",
+    "ink": "#433322"
+  },
+  "object": {
+    "label": "A 16th-century pocket sundial",
+    "image": "media/instruments/instrument-188849-0.webp",
+    "alt": "An open ivory sundial with a compass set into its base",
+    "background": "#766e69",
+    "ink": "#fff5e0",
+    "panel": "#393029",
+    "font": "Inter Tight",
+    "duration": 2250,
+    "previousLabel": "Previous detail",
+    "nextLabel": "Next detail",
+    "closeLabel": "Close detail",
+    "features": [
+      {
+        "title": "The compass",
+        "description": "A needle sits beneath a glass cover. The ring of markings around it helps the traveller point the dial north.",
+        "image": "media/instruments/instrument-188849-3.webp",
+        "alt": "A top view of the inset compass surrounded by marked hour lines",
+        "focus": [
+          51,
+          51
+        ],
+        "zoom": 1.55,
+        "intro": "media/instruments/instrument-188849-2.webp"
+      },
+      {
+        "title": "The thread",
+        "description": "A dark thread connects the two leaves. Stretched between them, it casts a thin line of shadow.",
+        "image": "media/instruments/instrument-188849-5.webp",
+        "alt": "The thread runs diagonally from the upper face to the base",
+        "focus": [
+          50,
+          36
+        ],
+        "zoom": 1.32,
+        "intro": "media/instruments/instrument-188849-0.webp"
+      },
+      {
+        "title": "The hour marks",
+        "description": "The engraved lines fan out from the top of the upright face. The red marks distinguish one scale from another.",
+        "image": "media/instruments/instrument-188849-2.webp",
+        "alt": "Circular markings on the upright face of the dial",
+        "focus": [
+          50,
+          28
+        ],
+        "zoom": 1.85,
+        "intro": "media/instruments/instrument-188849-1.webp"
+      },
+      {
+        "title": "The cover",
+        "description": "Close both leaves to see another engraved dial. A tiny brass pointer sits in the middle.",
+        "image": "media/instruments/instrument-188849-6.webp",
+        "alt": "A small needle over a circular engraved scale on the closed lid",
+        "focus": [
+          50,
+          52
+        ],
+        "zoom": 1.15,
+        "intro": "media/instruments/instrument-188849-7.webp"
+      }
+    ]
+  },
+  "title": {
+    "title": "Time in\nyour hands",
+    "label": "The portable sundial",
+    "play": "Play the halo",
+    "pause": "Pause the halo",
+    "font": "Instrument Serif",
+    "captionFont": "IBM Plex Mono",
+    "paper": "#1b1005",
+    "ink": "#ffe9bf",
+    "shortWave": "#ffa41e",
+    "longWave": "#f2470c",
+    "radius": 0.423,
+    "width": 0.58,
+    "depth": 0.87,
+    "intensity": 0.79,
+    "speed": 0.53,
+    "phase": 5.1,
+    "autoplay": true,
+    "showControl": true
+  },
+  "sequence": {
+    "name": "The pocket sundial",
+    "frames": [
+      {
+        "src": "media/instruments/instrument-188849-0.webp",
+        "alt": "An open ivory sundial with a compass set into its base",
+        "title": "A clock for\nthe road",
+        "kicker": "Hans Tröschel the Elder · c. 1598",
+        "detail": "Two leaves of ivory, a strand of thread and a compass. Open the case and the thread draws tight.",
+        "side": "right",
+        "zoom": 1,
+        "position": "50% 50%"
+      },
+      {
+        "src": "media/instruments/instrument-188849-3.webp",
+        "alt": "A top view of the inset compass surrounded by marked hour lines",
+        "title": "Find north",
+        "kicker": "The compass",
+        "detail": "The black needle sits in a small well. Turn the base until the tip lines up with the mark for north.",
+        "side": "left",
+        "zoom": 1.07,
+        "position": "50% 50%"
+      },
+      {
+        "src": "media/instruments/instrument-188849-5.webp",
+        "alt": "The thread runs diagonally from the upper face to the base",
+        "title": "Read the\nshadow",
+        "kicker": "The dial",
+        "detail": "Follow the thin shadow from the thread to the engraved hour lines. A second set of lines climbs the upright face.",
+        "side": "right",
+        "zoom": 1.04,
+        "position": "50% 55%"
+      },
+      {
+        "src": "media/instruments/instrument-188849-7.webp",
+        "alt": "The two leaves folded flat, with metal catches along the edge",
+        "title": "Close the case",
+        "kicker": "The hinge",
+        "detail": "Fold the top leaf down and the thread slackens. The small brass catches keep both leaves together.",
+        "side": "left",
+        "zoom": 1,
+        "position": "50% 50%"
+      }
+    ],
+    "font": "Instrument Serif",
+    "captionFont": "Inter Tight",
+    "paper": "#736B66",
+    "ink": "#fff8e9",
+    "distance": 0.94,
+    "travel": 0.23,
+    "transition": 0.8
+  }
+}

@@ -125,43 +125,63 @@
 /* @tt-end */
 
 /* @tt index-list */
-/* a list of names set large (projects, rooms, dishes, stores); a row's picture shows beside the pointer on hover and
-   as a small picture in the row on touch screens */
-.tt-index { list-style: none; margin: 0; padding: 0; position: relative; }
-.tt-index > li > a, .tt-index > li > .tt-index__row {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-4, 20px);
-  padding: var(--tt-index-pad, 0.18em) 0; color: inherit; text-decoration: none;
-  font-family: var(--font-display); font-weight: var(--display-weight, 400);
-  font-size: var(--tt-index-size, clamp(30px, 4.6vw, 72px)); line-height: 1.04; letter-spacing: -0.02em;
+/* Put the preview next to its name on touch screens and in narrow columns.
+   A wide list can reserve a common lane for the photographs. */
+.tt-index { list-style:none; margin:0; padding:0; position:relative; min-width:0; width:100%; box-sizing:border-box; container:tt-list / inline-size; }
+.tt-index > li > :is(a,.tt-index__row) {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; min-block-size:44px;
+  gap:.14em min(var(--s-4,20px),3cqi); padding:var(--tt-index-pad,.18em) 0;
+  color:inherit; text-decoration:none; overflow-wrap:anywhere; hyphens:auto;
+  font-family:var(--font-display,inherit); font-weight:var(--display-weight,400);
+  font-size:min(var(--tt-index-size,clamp(30px,4.6vw,72px)),11cqi); line-height:1.04; letter-spacing:-.02em;
 }
-.tt-index__meta { font-family: var(--font-text); font-size: 15px; letter-spacing: 0; color: var(--p-muted);
-  font-variant-numeric: tabular-nums lining-nums; }
-.tt-index__pic { position: absolute; z-index: 2; pointer-events: none; width: var(--tt-index-pic, clamp(180px, 18vw, 280px));
-  aspect-ratio: var(--tt-index-ratio, 4 / 5); object-fit: cover; border-radius: var(--tt-index-radius, 6px);
-  right: 22%; top: 50%; translate: 0 -50%; opacity: 0; scale: 0.96;
-  transition: opacity 0.22s ease, scale 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.tt-index > li { position: relative; transition: color 0.2s ease; }
-@media (hover: hover) and (pointer: fine) {
-  .tt-index:has(li:hover, li:focus-within) > li:not(:hover, :focus-within) { color: var(--p-muted); }
-  .tt-index > li:hover .tt-index__pic, .tt-index > li:focus-within .tt-index__pic { opacity: 1; scale: 1; }
-  .tt-index[data-follow] .tt-index__pic { right: auto; left: var(--tt-x, 60%); top: var(--tt-y, 50%); translate: -50% -50%; }
+.tt-index__meta {
+  font: normal 1rem/1.3 var(--font-text,sans-serif); letter-spacing:0; color:var(--p-muted,inherit);
+  max-inline-size:24cqi; font-variant-numeric:tabular-nums lining-nums;
 }
-@media (hover: none), (pointer: coarse) {
-  .tt-index > li > a, .tt-index > li > .tt-index__row { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .tt-index__pic { position: static; grid-row: 1; grid-column: 1; width: 1.6em; aspect-ratio: 1; opacity: 1; scale: 1;
-    translate: none; align-self: center; border-radius: 4px; }
+.tt-index__pic {
+  display:block; grid-area:1/1; width:min(1.7em,19cqi); height:auto; aspect-ratio:var(--tt-index-ratio,1);
+  object-fit:cover; border-radius:var(--tt-index-radius,4px);
 }
-@media (prefers-reduced-motion: reduce) { .tt-index__pic { transition: none; } }
+@container tt-list (max-width:19rem) {
+  .tt-index > li > :is(a,.tt-index__row) { grid-template-columns:auto minmax(0,1fr); }
+  .tt-index__meta { grid-column:2; max-inline-size:100%; }
+  .tt-index__pic { grid-row:1/3; }
+}
+@container tt-list (max-width:13rem) {
+  .tt-index > li > :is(a,.tt-index__row) { display:flex; flex-direction:column; align-items:start; font-size:max(1rem,11cqi); }
+  .tt-index__pic { order:-1; width:45%; }
+}
+@media (hover:hover) and (pointer:fine) and (min-height:26rem) {
+  @container tt-list (min-width:40rem) {
+    .tt-index > li, .tt-index > li > :is(a,.tt-index__row) { position:static; }
+    .tt-index > li > :is(a,.tt-index__row) {
+      grid-template-columns:minmax(0,1fr) auto; width:62%; font-size:min(var(--tt-index-size,clamp(30px,4.6vw,72px)),6.8cqi);
+    }
+    .tt-index__meta { max-inline-size:16cqi; }
+    .tt-index__pic {
+      position:absolute; inset:auto; inset-inline-end:0; top:var(--tt-spot,50%);
+      width:min(32cqi,var(--tt-index-pic,18rem)); max-height:min(100%,60vh);
+      aspect-ratio:var(--tt-index-ratio,4 / 5); translate:0 calc(0% - var(--tt-spot,50%));
+      opacity:0; pointer-events:none; z-index:1;
+    }
+    .tt-index:has(> li :focus-visible) > li:has(:focus-visible) .tt-index__pic,
+    .tt-index:not(:has(> li :focus-visible)) > li:hover .tt-index__pic,
+    .tt-index:not(:has(> li:hover)) > li:focus-within .tt-index__pic,
+    .tt-index:not(:has(> li:hover, > li:focus-within)) > li:first-child .tt-index__pic {
+      opacity:1; pointer-events:auto; z-index:2;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .tt-index__pic { transition:opacity .18s ease; }
+    }
+  }
+}
 /* @tt-end */
 
 /* @tt line-mask */
-/* a section heading set line by line through a mask the first time it scrolls into view (type.js splits the lines,
-   then gives the heading back as plain text). Never the hero on load: masked lines rising on load are the most
-   repeated entrance of our test pages */
-.tt-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.tt-line__in { display: block; translate: 0 106%; transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-.tt-lines.is-in .tt-line__in { translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .tt-line__in { translate: none; transition: none; } }
+/* A short title where the story turns. The optional script reveals its
+   actual line breaks. The text is readable by default and stays in flow. */
+.tt-lines { text-wrap: balance; }
 /* @tt-end */
 
 /* @tt draw-mark */

@@ -20,8 +20,10 @@
 **Taste Skill 2.6**은 코딩 에이전트가 웹사이트, 포트폴리오, 대시보드를 설계하고 구현하도록 돕습니다. 원하는 내용과 이미지를 주면 에이전트가 레이아웃을 정하고 문구를 쓴 뒤 브라우저에서 결과를 확인합니다.
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+디자인과 글쓰기 가이드가 필요하면 `design-taste-frontend`를, 글쓰기만 필요하면 `taste-copywriting`을 선택하세요.
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="느린 요청에 대한 질문과 접힌 유리 모양을 배치한 Tracewell" />
@@ -216,6 +218,8 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 다음 도구는 전체 키트용입니다. 위의 과정은 경량 패키지로 진행할 수 있습니다.
 
+[웹사이트 사례 모음](skills/taste-skill/assets/studies/README.md)에는 실제 사이트의 인터랙션을 바탕으로 만든 편집 가능한 컴포넌트 232개와 레이아웃 6개가 있습니다. 저장소 루트에서 `node skills/taste-skill/scripts/studies.mjs --gallery` 명령을 실행하세요. **Customize**에서 수정한 후 **Get files**를 누르면 설정이 반영된 React, TypeScript, HTML 파일과 선택한 미디어를 받을 수 있습니다.
+
 [2.5의 동작 방식](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 도구 | 기능 |
@@ -252,16 +256,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## 자주 묻는 질문
 
-**무엇이 필요한가요?**  
+**무엇이 필요한가요?**
 스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 필요합니다. 필요하면 `CHROME_PATH`를 지정하세요. 브라우저는 페이지의 스크립트를 실행하고 외부 리소스를 불러올 수 있습니다. 신뢰할 수 있는 로컬 프로젝트만 검사하고 비공개 화면은 외부에 공유하지 마세요. [보안 안내](SECURITY.md)
 
-**사진은 어디서 가져오며, 사용해도 되나요?**  
+**사진은 어디서 가져오며, 사용해도 되나요?**
 클라이언트가 제공한 이미지 또는 용도에 맞는 라이선스가 있는 자료를 우선 사용하세요. 임시 이미지는 구분해서 표시하세요. 전체 키트에는 [사진 안내](skills/taste-skill/references/photos.md)와 출처 표기 도구가 포함됩니다.
 
-**React, Vue, Svelte, 일반 HTML에서도 사용할 수 있나요?**  
+**React, Vue, Svelte, 일반 HTML에서도 사용할 수 있나요?**
 네. 기존 프로젝트의 기술 스택을 유지하고 로컬 개발 주소 또는 정적 빌드 결과물을 검사합니다. 빈 폴더에서는 HTML, CSS, JavaScript로 시작할 수 있습니다.
 
-**어떤 페이지에 셰이더나 스크롤 효과를 사용하나요?**  
+**어떤 페이지에 셰이더나 스크롤 효과를 사용하나요?**
 대상의 변화를 이해하는 데 움직임이 도움이 될 때 사용합니다. 정지 상태와 동작 줄이기 설정도 확인하세요. 대시보드에서는 대개 사용자 조작에 즉시 반응하는 것이 더 중요합니다.
 
 ## 프로젝트 후원

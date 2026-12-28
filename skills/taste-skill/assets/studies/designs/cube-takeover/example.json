@@ -1,0 +1,16 @@
+{
+  "images": [
+    "media/cuts/rope.webp",
+    "media/cuts/face.webp"
+  ],
+  "title": "A first foothold",
+  "description": "On the rock face",
+  "colors": [
+    "#252437",
+    "#fff0d6"
+  ],
+  "scale": 1.04,
+  "peek": 37,
+  "turn": 0.42,
+  "speed": 1
+}

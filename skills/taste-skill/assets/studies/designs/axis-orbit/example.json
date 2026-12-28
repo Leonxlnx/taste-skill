@@ -1,0 +1,14 @@
+{
+  "labels": [
+    "weight",
+    "width",
+    "slant"
+  ],
+  "colors": [
+    "#dfec6a",
+    "#f0a38b",
+    "#ade1d2"
+  ],
+  "paper": "#1b2829",
+  "period": 4200
+}

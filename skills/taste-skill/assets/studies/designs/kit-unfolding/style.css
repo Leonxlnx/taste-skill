@@ -1,0 +1,37 @@
+.kit-unfolding { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.kit-unfolding * { box-sizing:border-box }
+.kit-unfolding button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.kit-unfolding button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.kit-unfolding [hidden] { display:none !important }
+
+.kit-unfolding .viewport { position:absolute; inset:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none }
+.kit-unfolding .viewport::-webkit-scrollbar { display:none }
+.kit-unfolding .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.kit-unfolding .track { height:var(--travel,330%) }
+.kit-unfolding .pin { position:sticky; top:0; width:100%; height:100cqh; overflow:hidden; background:var(--paper) }
+.kit-unfolding .photo { position:absolute; inset:0 auto auto 0; object-fit:contain; mix-blend-mode:multiply; filter:contrast(1.105); transform-origin:left top; pointer-events:none }
+.kit-unfolding .opening { position:absolute; inset:0; background:linear-gradient(180deg,var(--paper),transparent 25%,transparent 66%,var(--paper) 93%); display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:4cqmin 4cqw 1.5cqmin }
+.kit-unfolding p, .kit-unfolding h2, .kit-unfolding h3, .kit-unfolding dl, .kit-unfolding dd { margin:0 }
+.kit-unfolding .opening-copy { font-size:clamp(16px,min(2cqw,3.8cqh),36px); line-height:1.04; letter-spacing:-.03em; max-width:20ch }
+.kit-unfolding h2 { font:italic 500 100px/.95 "Newsreader",Georgia,serif; white-space:nowrap; letter-spacing:-.05em; word-spacing:.055em; width:max-content }
+.kit-unfolding .passage { position:absolute; left:4cqw; bottom:6cqh; max-width:41cqw; font-size:clamp(16px,min(3.2cqw,5.5cqh),64px); letter-spacing:-.05em; line-height:1.08; font-weight:480; text-wrap:pretty }
+.kit-unfolding .notes { position:absolute; right:0; top:0; bottom:0; width:46%; color:var(--paper); background:var(--ink); overflow:auto; scrollbar-width:thin }
+.kit-unfolding .notes section { min-height:100%; display:flex; flex-direction:column; padding:5cqmin 3cqw }
+.kit-unfolding h3 { font:italic 500 clamp(31px,min(6.7cqw,12cqh),132px)/.88 "Newsreader",Georgia,serif; color:var(--accent); letter-spacing:-.065em; max-width:11ch }
+.kit-unfolding .notes p { font-size:clamp(14px,min(1.7cqw,3cqh),30px); max-width:31ch; margin-top:3cqh; margin-bottom:5cqh; line-height:1.2 }
+.kit-unfolding dl { margin-top:auto; counter-reset:part }
+.kit-unfolding dl > div { counter-increment:part; display:grid; grid-template-columns:9% 40% 1fr; border-top:1px solid; padding:1.3cqh 0; align-items:baseline; gap:5px; font-size:clamp(13px,1.28cqw,22px) }
+.kit-unfolding dl > div::before { content:counter(part,decimal-leading-zero); font-variant-numeric:tabular-nums; color:var(--accent) }
+.kit-unfolding dt { font-weight:580 }
+.kit-unfolding dd { text-align:right; opacity:.8 }
+@container (aspect-ratio < 88/100) {
+  .kit-unfolding .opening { padding:7cqh 4cqw 6cqh }
+  .kit-unfolding .opening-copy { font-size:clamp(20px,5.3cqw,34px); line-height:1.08 }
+  .kit-unfolding .passage { max-width:92cqw; font-size:min(7.5cqw,3.6cqh); bottom:8cqh }
+  .kit-unfolding .notes { top:43%; width:100% }
+  .kit-unfolding .notes section { padding:4cqh 6cqw }
+  .kit-unfolding h3 { font-size:min(13cqw,7.2cqh) }
+  .kit-unfolding .notes p { font-size:clamp(14px,4cqw,23px); margin-block:2.6cqh }
+  .kit-unfolding dl > div { font-size:clamp(13px,3.5cqw,20px) }
+}
+@media (prefers-reduced-motion:reduce) { .kit-unfolding *, .kit-unfolding *::before, .kit-unfolding *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

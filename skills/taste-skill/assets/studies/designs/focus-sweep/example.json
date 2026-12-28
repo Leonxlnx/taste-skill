@@ -1,0 +1,10 @@
+{
+  "title": "Under Glass",
+  "caption": "A poppy at the end of May",
+  "image": "media/transit/poppy.webp",
+  "ink": "#fff2d6",
+  "shade": "#17111b",
+  "blur": 16,
+  "duration": 3150,
+  "motion": true
+}

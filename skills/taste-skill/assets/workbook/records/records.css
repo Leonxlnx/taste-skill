@@ -1,0 +1,105 @@
+[data-wb-records] {
+  position: relative;
+  isolation: isolate;
+  --rec-light: Highlight;
+  --rec-dark: HighlightText;
+}
+[data-wb-records] [data-source] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  padding: .23em;
+  margin: -.23em;
+}
+[data-wb-records] :is(.rec-mark,.rec-row,.rec-next,.rec-prev) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: .2em;
+}
+[data-wb-records] .rec-mark {
+  white-space: inherit;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
+[data-wb-records] [data-result] {
+  display: block;
+  overflow-wrap: anywhere;
+}
+[data-wb-records] .rec-row {
+  display: block;
+  text-align: start;
+  padding: .35em .3em .35em 1.6em;
+  width: 100%;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+[data-wb-records] .rec-value {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: .18em;
+}
+[data-wb-records] :is(.rec-mark[aria-pressed="true"],.rec-row[aria-pressed="true"] .rec-value,.rec-flight) {
+  color: var(--rec-dark);
+  background: var(--rec-light);
+  box-shadow: 0 0 0 .11em var(--rec-light);
+  text-decoration: none;
+}
+[data-wb-records] .rec-flight {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border-radius: .18em;
+}
+[data-wb-records] [data-proof] {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+[data-wb-records] .rec-status { margin-inline-end: auto; overflow-wrap: anywhere }
+[data-wb-records] .rec-count { white-space: nowrap }
+[data-wb-records] :is(.rec-next,.rec-prev) {
+  flex: 0 0 44px;
+  height: 44px;
+  line-height: 1;
+  font-size: 1.75em;
+  border-radius: 50%;
+  background: color-mix(in srgb,currentColor 10%,transparent);
+}
+@media (hover:hover) {
+  [data-wb-records] :is(.rec-mark[aria-pressed="false"],.rec-prev,.rec-next,.rec-row):hover {
+    background: color-mix(in srgb,currentColor 10%,transparent);
+    text-decoration-color: currentColor;
+  }
+}
+[data-wb-records] :is(.rec-mark,.rec-row,.rec-prev,.rec-next):focus-visible {
+  outline: 3px solid var(--rec-focus, currentColor);
+  outline-offset: 3px;
+}
+@media (forced-colors:active) {
+  [data-wb-records] [aria-pressed="true"] { outline: 2px solid Highlight }
+}
+[data-wb-records] .rec-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

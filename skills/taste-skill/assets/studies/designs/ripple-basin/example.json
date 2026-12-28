@@ -1,0 +1,9 @@
+{
+  "mat": "#e9dfcf",
+  "water": "#156658",
+  "tile": "#c5d0ba",
+  "sphere": "#ea8f38",
+  "diameter": 0.5,
+  "speed": 1,
+  "strength": 1
+}

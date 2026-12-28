@@ -1,0 +1,47 @@
+.zipper-viewer { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.zipper-viewer * { box-sizing:border-box }
+.zipper-viewer button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.zipper-viewer button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.zipper-viewer [hidden] { display:none !important }
+.zipper-viewer .page { display:grid; height:100%; padding:8cqh 5cqw; grid-template-columns:46% 9% 36%; justify-content:space-between; font-family:Archivo,Arial,sans-serif }
+.zipper-viewer .display { position:relative; overflow:hidden; background:var(--ink); cursor:zoom-in }
+.zipper-viewer .display.zoom { cursor:zoom-out }
+.zipper-viewer .photo { width:100%; height:100%; object-fit:cover; display:block; transition:transform var(--duration) cubic-bezier(.2,.8,.2,1) }
+.zipper-viewer .zoom .photo { transform:scale(1.85) }
+.zipper-viewer .symbol { position:absolute; right:14px; bottom:14px; background:var(--paper); color:var(--ink); width:44px; height:44px; border-radius:50%; font:29px/44px Arial }
+.zipper-viewer .track { position:relative; user-select:none }
+.zipper-viewer .seal { position:absolute; inset:0 }
+.zipper-viewer .strip { position:absolute; inset:0 10% 16%; display:flex; flex-direction:column; gap:5px }
+.zipper-viewer .thumb { min-height:0; flex:1; position:relative; overflow:hidden }
+.zipper-viewer .thumb img { width:100%; height:100%; object-fit:cover; display:block }
+.zipper-viewer .thumb[aria-pressed=true]::after,.zipper-viewer .thumb:hover::after,.zipper-viewer .thumb:focus-visible::after { content:""; position:absolute; inset:0; border:4px solid var(--ink) }
+.zipper-viewer .teeth { position:absolute; left:50%; transform:translateX(-50%); height:.84%; pointer-events:none; display:flex; justify-content:space-between }
+.zipper-viewer .teeth::before,.zipper-viewer .teeth::after { content:""; width:clamp(4px,.51cqw,10px); background:var(--ink) }
+.zipper-viewer .teeth::after { transform:translateY(60%) }
+.zipper-viewer .pull { position:absolute; left:50%; width:clamp(40px,5.1cqw,75px); height:clamp(42px,8cqh,84px); transform:translate(-50%,-24%); z-index:2; background:var(--ink); border-radius:5px 5px 10px 10px; cursor:grab; touch-action:none; box-shadow:0 4px 7px #0002 }
+.zipper-viewer .pull:active { cursor:grabbing }
+.zipper-viewer .pull::before { content:""; position:absolute; width:45%; height:10%; background:var(--paper); top:12%; left:27.5% }
+.zipper-viewer .eye { width:62%; height:39%; display:block; background:var(--paper); margin:28% auto 0; border-radius:2px 2px 7px 7px }
+.zipper-viewer .panel { display:flex; flex-flow:column; gap:3cqh; justify-content:center }
+.zipper-viewer .epoch { text-transform:uppercase; font:600 clamp(12px,1.3cqw,21px)/1.1 'Space Grotesk',sans-serif; letter-spacing:.045em }
+.zipper-viewer h2 { font-size:clamp(26px,5.9cqw,132px); letter-spacing:-.08em; line-height:.9; font-weight:875; margin:0; overflow-wrap:anywhere }
+.zipper-viewer .medium { font-size:clamp(15px,1.65cqw,28px); letter-spacing:-.03em; line-height:1.16 }
+.zipper-viewer .detail { border-top:2px solid; margin-top:5cqh; padding-top:3cqh }
+.zipper-viewer strong { font-size:clamp(18px,2.2cqw,42px); letter-spacing:-.045em }
+.zipper-viewer p { font:400 clamp(14px,1.38cqw,23px)/1.4 'Space Grotesk',sans-serif; max-width:32ch; margin:.6em 0 0 }
+@container (max-aspect-ratio: 9/10) {
+  .zipper-viewer .page { padding:3cqh 5cqw; grid-template-columns:72% 21%; grid-template-rows:51% 49% }
+  .zipper-viewer .panel { grid-column:1/-1; gap:1.4cqh; padding-top:3cqh }
+  .zipper-viewer h2 { font-size:min(14cqw,7.2cqh) }
+  .zipper-viewer .detail { margin-top:1.5cqh; padding-top:1.5cqh }
+  .zipper-viewer p { max-width:100% }
+  .zipper-viewer .teeth::before,.zipper-viewer .teeth::after { width:1.2cqw }
+}
+@container (max-height:420px) {
+  .zipper-viewer .page { padding:5cqh 3cqw }
+  .zipper-viewer h2 { font-size:min(5.9cqw,15cqh) }
+  .zipper-viewer .detail { margin-top:0; padding-top:2cqh }
+  .zipper-viewer p { font-size:12px }
+}
+
+@media (prefers-reduced-motion:reduce) { .zipper-viewer *, .zipper-viewer *::before, .zipper-viewer *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

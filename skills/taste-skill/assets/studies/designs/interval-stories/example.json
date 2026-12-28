@@ -1,0 +1,62 @@
+{
+  "heading": "An island in winter",
+  "description": "Photographic sequence",
+  "items": [
+    {
+      "src": "media/brand/pasture.webp",
+      "alt": "A lake ringed with snowy peaks",
+      "title": "The last crossing\nbefore the freeze",
+      "label": "01 / Passage",
+      "place": "left",
+      "position": "50% 50%",
+      "tone": "dark"
+    },
+    {
+      "src": "media/valley/boardwalk.webp",
+      "alt": "A plank path crossing the moor",
+      "title": "Where the road ends",
+      "label": "02 / Headland",
+      "place": "top",
+      "position": "50% 50%",
+      "tone": "dark"
+    },
+    {
+      "src": "media/valley/house.webp",
+      "alt": "A small red cabin on a stony beach",
+      "title": "A house on the shore",
+      "label": "03 / Shelter",
+      "place": "right",
+      "position": "50% 60%",
+      "tone": "dark"
+    },
+    {
+      "src": "media/valley/frost.webp",
+      "alt": "Sun on a forest of snow-covered trees",
+      "title": "Until the thaw",
+      "label": "04 / Silence",
+      "place": "left",
+      "position": "50% 50%",
+      "tone": "dark"
+    },
+    {
+      "src": "media/brand/snow.webp",
+      "alt": "A remote outpost in the snow",
+      "title": "One light still burns",
+      "label": "05 / Nightfall",
+      "place": "top",
+      "position": "50% 50%",
+      "tone": "dark"
+    }
+  ],
+  "play": "Play sequence",
+  "pause": "Pause sequence",
+  "initial": 0,
+  "seconds": 6.5,
+  "autoplay": true,
+  "zoom": 0.085,
+  "font": "Newsreader",
+  "captionFont": "IBM Plex Mono",
+  "radius": 4,
+  "paper": "#f0eee3",
+  "ink": "#15262e"
+}

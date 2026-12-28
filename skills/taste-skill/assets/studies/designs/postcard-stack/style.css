@@ -1,0 +1,10 @@
+@import "../_core/chapter.css";
+.postcard-stack .ps-surface{width:min(100cqw,181cqh);aspect-ratio:1.81;position:absolute;inset:0;margin:auto;perspective:135cqw}
+.postcard-stack .ps-piece{position:absolute;background-color:#f6f3e8;box-sizing:border-box;box-shadow:0 .25cqw 1.5cqw #37261b1c;transform-origin:5% 55%;padding:.4cqw}
+.postcard-stack .ps-piece .study-photo{display:block;width:100%;height:100%;position:relative}
+.postcard-stack .ps-piece:nth-child(3n+1){padding:.55cqw}
+.postcard-stack .ps-piece:nth-child(5n){padding:.72cqw}
+@container chapter (aspect-ratio < .89){
+  .postcard-stack .ps-surface{margin:0 auto;width:100%;height:181%;aspect-ratio:auto}
+  .postcard-stack .ps-piece{padding:1cqw;box-shadow:0 1cqw 4cqw #37261b1f}
+}

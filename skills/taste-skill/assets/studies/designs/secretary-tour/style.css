@@ -1,0 +1,43 @@
+.secretary-tour { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.secretary-tour * { box-sizing:border-box }
+.secretary-tour button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.secretary-tour button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.secretary-tour [hidden] { display:none !important }
+.secretary-tour .scene { position:absolute; inset:0; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--paper),black 26%),var(--paper)) }
+.secretary-tour .intro { position:absolute; top:7cqh; left:4cqw; max-width:27cqw }
+.secretary-tour h2,.secretary-tour h3 { font:600 clamp(28px,4.2cqw,82px)/.95 Fraunces,Georgia,serif; margin:0; letter-spacing:-.05em }
+.secretary-tour .intro p { font:500 clamp(14px,1.42cqw,23px)/1.4 Archivo,sans-serif; margin:1em 0 }
+.secretary-tour .stage { position:relative; height:min(93cqh,78cqw); aspect-ratio:.716 }
+.secretary-tour .surface { position:absolute; inset:0; height:100%; width:100%; cursor:grab; touch-action:none; overflow:hidden; background:#ddd }
+.secretary-tour .surface:active { cursor:grabbing }
+.secretary-tour .surface img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; transition:opacity var(--duration) }
+.secretary-tour .pin { position:absolute; display:flex; align-items:center; transform:translate(-100%,-50%) translateX(17px); flex-direction:row-reverse; gap:4px; white-space:nowrap; min-height:44px; font:590 clamp(13px,1.1cqw,19px)/1.1 Archivo,sans-serif; color:var(--paper) }
+.secretary-tour .pin.right { transform:translate(-17px,-50%); flex-direction:row }
+.secretary-tour .label,.secretary-tour .dot { background:var(--ink); padding:.55em .9em; border-radius:99px; transition:background .2s,color .2s }
+.secretary-tour .dot { display:grid; place-content:center; width:34px; height:34px; padding:0; font:21px/1 Arial,sans-serif }
+.secretary-tour .pin:hover .dot,.secretary-tour .pin:hover .label { background:var(--paper); color:var(--ink) }
+.secretary-tour .pin:focus-visible { outline-color:var(--ink) }
+.secretary-tour .cover { position:absolute; inset:0; display:grid; place-items:center; backdrop-filter:blur(16px); background:#10151542 }
+.secretary-tour .story { position:relative; width:min(88cqw,56cqh); height:90cqh; background:var(--card); color:var(--paper); padding:2cqh; display:flex; flex-direction:column }
+.secretary-tour .exit { position:absolute; right:1.5cqh; top:1.5cqh; width:44px; height:44px; line-height:1; font-size:26px }
+.secretary-tour h3 { font-size:clamp(23px,3.8cqh,48px); padding:1.1cqh 46px 1.1cqh 1cqh }
+.secretary-tour .story p { font-size:clamp(14px,2.1cqh,24px); margin:.6em 1cqh; line-height:1.35 }
+.secretary-tour .picture { height:55%; margin-top:auto; min-height:0 }
+.secretary-tour .picture img { width:100%; height:100%; object-fit:cover }
+@container (max-aspect-ratio: 11/10) {
+ .secretary-tour .scene { display:block }
+ .secretary-tour .intro { position:static; padding:6cqh 6cqw 0; max-width:100% }
+ .secretary-tour h2 { font-size:min(10cqw,6cqh) }
+ .secretary-tour .intro p { margin:.6em 0 }
+ .secretary-tour .stage { height:min(69cqh,115cqw); margin:6cqh auto 0 }
+ .secretary-tour .pin { font-size:12px }
+ .secretary-tour .label { padding:.6em }
+}
+@container (max-height:490px) {
+ .secretary-tour h2 { font-size:3.9cqw }
+ .secretary-tour .story { width:min(85cqw,99cqh) }
+ .secretary-tour .intro { top:3cqh }
+ .secretary-tour .pin { font-size:12px }
+}
+
+@media (prefers-reduced-motion:reduce) { .secretary-tour *, .secretary-tour *::before, .secretary-tour *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

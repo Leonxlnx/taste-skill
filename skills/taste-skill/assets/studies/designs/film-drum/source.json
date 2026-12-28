@@ -1,0 +1,11 @@
+{
+  "name": "Vertical picture drum",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Rolls",
+  "observed": "2026-12-28",
+  "interaction": "Roll a portrait around a horizontal cylinder until the next image faces forward.",
+  "adaptation": "A drag releases into a snap at the nearest complete picture.",
+  "kind": "gallery",
+  "references": []
+}

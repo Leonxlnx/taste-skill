@@ -1,0 +1,52 @@
+/* Width fixes the scale. Put decorative padding around the wall. */
+.th-wall {
+  display:block;
+  position:relative;
+  aspect-ratio:var(--th-span);
+  container-type:inline-size;
+  isolation:isolate;
+}
+.th-wall > .th-room {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.th-wall > .th-piece {
+  position:absolute;
+  left:var(--th-left);
+  top:var(--th-top);
+  width:var(--th-width);
+  height:var(--th-height);
+  background:var(--th-frame,#292724);
+  box-shadow:var(--th-shadow,.23cqw .38cqw .38cqw #120f0c42);
+}
+.th-piece > .th-sheet {
+  display:block;
+  position:absolute;
+  inset:var(--th-edge-y) var(--th-edge-x);
+  background:var(--th-stock,white);
+}
+.th-piece > .th-sheet > img {
+  position:absolute;
+  display:block;
+  max-width:none;
+  max-height:none;
+  left:var(--th-x);
+  top:var(--th-y);
+  width:calc(100% - var(--th-x)*2);
+  height:calc(100% - var(--th-y)*2);
+  object-fit:contain;
+  object-position:center;
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .th-wall[data-resize] > .th-piece,
+  .th-wall[data-resize] > .th-piece > .th-sheet,
+  .th-wall[data-resize] > .th-piece > .th-sheet > img {
+    transition-property:left,top,right,bottom,width,height,box-shadow;
+    transition-duration:var(--th-duration,.44s);
+    transition-timing-function:cubic-bezier(.28,.65,.25,1);
+  }
+}

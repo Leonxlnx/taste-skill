@@ -1,0 +1,49 @@
+.strata-tower {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  background: #603324;
+  cursor: grab;
+}
+.strata-tower::-webkit-scrollbar { display: none; }
+.strata-tower > div { height: 300%; }
+.strata-tower > div > div {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 3);
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.strata-tower canvas { display: block; height: 100%; width: 100%; }
+.strata-tower h2, .strata-tower p {
+  margin: 0;
+  position: absolute;
+  left: 4%;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgba(37,13,7,.35);
+}
+.strata-tower h2 {
+  top: 5%;
+  width: 54%;
+  font: 500 min(4.5cqw, 7.5cqh)/1 'Newsreader', Georgia, serif;
+  letter-spacing: -.05em;
+}
+.strata-tower p {
+  bottom: 5%;
+  font: 550 min(1.3cqw, 2cqh)/1.1 'Inter Tight', Arial, sans-serif;
+  letter-spacing: .035em;
+}
+.strata-tower:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+@container (max-aspect-ratio: 9/10) {
+  .strata-tower h2 { width: 89%; font-size: 9.5cqw; }
+  .strata-tower p { font-size: 4.1cqw; }
+}

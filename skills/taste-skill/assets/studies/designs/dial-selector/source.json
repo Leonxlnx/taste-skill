@@ -1,0 +1,11 @@
+{
+  "name": "Viewpoint selector",
+  "source": "Dogstudio",
+  "url": "https://dogstudio.co/",
+  "section": "Side shutter and five destination labels in front of the turning studio figure",
+  "observed": "2026-12-28",
+  "interaction": "Open a lateral shutter, then focus or point to a destination to change the viewpoint and move the raised ordinal beside its name.",
+  "adaptation": "A pocket sundial replaces the studio figure, with five annotated destinations, eight archival photographs and a peach-colored curtain.",
+  "kind": "navigation",
+  "references": []
+}

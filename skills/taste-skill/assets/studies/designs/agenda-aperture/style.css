@@ -1,0 +1,12 @@
+@import "../_core/chapter.css";
+.agenda-aperture .aa-backdrop,.agenda-aperture .aa-ring,.agenda-aperture .aa-content{position:absolute;inset:0;width:100%;height:100%}
+.agenda-aperture .aa-backdrop{object-fit:cover}
+.agenda-aperture .aa-content{background:var(--background);display:grid;place-items:center}
+.agenda-aperture .aa-body{font:400 min(6.6cqh,7.1cqw)/1.01 var(--face);width:95%;text-align:center;letter-spacing:-.043em;text-transform:uppercase}
+.agenda-aperture .aa-tabs{display:flex;justify-content:center;gap:3px;margin-bottom:1em}
+.agenda-aperture .aa-tab{font:500 max(11px,.235em)/1 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:-.025em;cursor:pointer;background:#f2eee2;color:var(--ink);border:0;border-radius:20em;padding:1.2em 2.3em}
+.agenda-aperture .aa-tab[aria-pressed=true]{background:var(--chosen)}
+.agenda-aperture .aa-body h2,.agenda-aperture .aa-em{margin:0;font:inherit;white-space:pre-line;overflow-wrap:anywhere;letter-spacing:inherit}
+.agenda-aperture .aa-em{color:var(--tab)}
+.agenda-aperture .aa-body p{margin:1.6em auto 0;max-width:22em;text-transform:none;font:500 max(14px,.34em)/1.22 "Inter Tight",Arial,sans-serif;letter-spacing:-.02em}
+@container chapter (aspect-ratio < .84){.agenda-aperture .aa-body{font-size:min(9.3cqw,5.6cqh)}}

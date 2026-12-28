@@ -26,17 +26,18 @@ function validate(type) {
   return choice;
 }
 
-function heading(type,gap) {
+function heading(type,gap,small=false) {
   const face=validate(type);
   const family=face?.family || type.family;
-  const tracking=face?.tracking ?? type.tracking;
+  const raw=face?.tracking ?? type.tracking;
+  const tracking=small ? Math.max(-.01,raw) : raw;
   const fallback=face?.role==='serif'?'Georgia, serif':'system-ui, sans-serif';
   return [
     'font-family: "'+family+'", '+fallback+';',
     'font-weight: '+(face?.weight || type.title)+';',
     'letter-spacing: '+(gap?'var('+gap+')':tracking?tracking+'em':'normal')+';',
-    ...(face?['line-height: '+face.leading+';']:[]),
-    ...(face?.width?['font-stretch: '+face.width+'%;']:[]),
+    ...(small?['line-height: 1.15;']:face?['line-height: '+face.leading+';']:[]),
+    ...(face?.width?['font-stretch: '+(small?Math.min(110,Math.max(88,face.width)):face.width)+'%;']:[]),
     ...(face?.role==='condensed'?['word-spacing: .025em;']:[])
   ];
 }
@@ -47,7 +48,7 @@ export function typeCSS(root,parts,type,block) {
     block(root+' > .title',heading(type).join(' ')),
     block(root+' > .'+parts.N[0],`font-weight: ${type.menu}; letter-spacing: normal;`),
     ...(parts.N[0]==='menu'?[block(root+' > .menu > :is([rel~=home],[data-ts-home])',
-      'font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem); '+heading(type.display ? type : {...type,title:Math.max(type.title,680)}).join(' '))]:[]),
+      'font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem); '+heading(type.display ? type : {...type,title:Math.max(type.title,680)},null,true).join(' '))]:[]),
     block(root+' :where(button, input, select, textarea)','font: inherit;')
   ];
 }
@@ -75,6 +76,22 @@ export function fontFiles(type) {
 :root { ${gap}: ${tracking?tracking+'em':'normal'}; }
 .ts-title {
   ${heading(type,gap).join('\n  ')}
+}
+.ts-subhead {
+  ${heading(type,null,true).join('\n  ')}
+  font-size: var(--ts-subhead-size, clamp(1.75rem, 1rem + 2.35vw, 4rem));
+  text-wrap: balance;
+}
+.ts-reading {
+  font-family: "${family}", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.ts-code {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: normal;
+  font-variant-ligatures: none;
 }
 `+source(family,folder,min+' '+max);
   if(display){

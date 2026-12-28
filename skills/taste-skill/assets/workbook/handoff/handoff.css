@@ -1,0 +1,51 @@
+[data-wb-handoff] [data-stage] {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+}
+
+[data-wb-handoff] [data-scene] {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+[data-wb-handoff] [data-scene][inert] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-wb-handoff] [data-object] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+[data-wb-handoff] [data-switch] {
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  font: inherit;
+}
+
+[data-wb-handoff][data-second] [data-first-label],
+[data-wb-handoff]:not([data-second]) [data-second-label] {
+  display: none;
+}
+
+[data-wb-handoff] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-handoff] [data-scene] {
+    transition: opacity calc(var(--handoff-time, 0ms) * .34) ease calc(var(--handoff-time, 0ms) * .29), visibility 0s;
+  }
+  [data-wb-handoff] [data-scene][inert] {
+    transition-delay: 0s, calc(var(--handoff-time, 0ms) * .34);
+  }
+}

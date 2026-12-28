@@ -1,0 +1,49 @@
+/* CSS for the demo only. The controller reads the page's actual styles. */
+.ts-proof{
+  --tp-paper:#151713;
+  --tp-ink:#faf9f2;
+  --tp-mark:#d5fa56;
+  background:var(--tp-paper);
+  color:var(--tp-ink);
+  isolation:isolate;
+}
+.ts-proof[data-stock=red]{--tp-paper:#6e1020;--tp-ink:#fff7ee;--tp-mark:#ffb6a0}
+.ts-proof[data-stock=blue]{--tp-paper:#1a35db;--tp-ink:#fff;--tp-mark:#d2f3ff}
+.ts-proof[data-stock=paper]{--tp-paper:#f8f6ec;--tp-ink:#1e1f1b;--tp-mark:#bf3510}
+.ts-proof[data-stock=day]{--tp-paper:#d9e8fc;--tp-ink:#162252;--tp-mark:#0731c6}
+.ts-proof__stage{
+  min-block-size:var(--tp-height,clamp(23rem,76svh,70rem));
+  container-type:inline-size;
+  min-inline-size:0;
+}
+.ts-proof [data-typeset-view]{
+  box-sizing:border-box;
+  width:100%;
+  margin:0;
+  align-self:center;
+  text-align:center;
+  font:570 clamp(1.3rem,var(--tp-size),20rem)/1.02 'Familjen Grotesk',Arial,sans-serif;
+  letter-spacing:-.043em;
+  font-optical-sizing:none;
+  padding:4%;
+  white-space:pre-line;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.ts-proof [data-typeset-view]+[data-typeset-view]{
+  color:var(--tp-mark);
+  font-weight:690;
+  letter-spacing:-.056em;
+}
+.ts-proof[data-face=anton] [data-typeset-view]{
+  font-family:Anton,Impact,sans-serif;
+  font-weight:400;
+  line-height:1.16;
+  letter-spacing:-.018em;
+}
+.ts-proof[data-face=newsreader] [data-typeset-view]{
+  font-family:Newsreader,Georgia,serif;
+  font-weight:490;
+  line-height:1.04;
+  letter-spacing:-.035em;
+}

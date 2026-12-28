@@ -8,6 +8,7 @@
 // unlike the common form ("Unlike: #id | <why>" in idea.md, or "unlike: <why>" in the row). Every other row is own:
 // its blocks are chosen by the craft words of the idea (pin, scrub, mask, letters, count, horizontal, sticky, draw,
 // parallax, map, timeline, compare, 3D ...).
+import { visibleMarkup, withoutComments } from './source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -102,7 +103,7 @@ export function parseRows(text) {
 }
 // the Signature line of the copy notes: "Signature: #id | what they remember | how"
 export function parseSignature(text) {
-  const t = String(text || '').replace(/<!--[\s\S]*?-->/g, '');
+  const t = withoutComments(text);
   const m = t.match(/^[ \t>*-]*\**Signature\**[ \t]*:[ \t]*(.+)$/im);
   if (!m) return null;
   const parts = m[1].split('|').map(s => s.trim());
@@ -114,7 +115,7 @@ export function parseSignature(text) {
 // resolutions "Unlike: #id | <why>" and "Take: #id -> <id>"
 export function parseIdea(text) {
   const out = { kind: null, concept: '', has: '', rows: new Map(), unlike: new Map(), take: new Map() };
-  for (const raw of String(text || '').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+  for (const raw of withoutComments(text).split(/\r?\n/)) {
     const line = raw.replace(/^[ \t>*-]+/, '').replace(/\*\*/g, '').trim();
     let m;
     if ((m = line.match(/^kind\s*:\s*([a-z-]+)/i))) out.kind = normKind(m[1]);
@@ -401,7 +402,7 @@ export function ideaVerdicts(result) {
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 // a small tree of the markup: { tag, attrs, kids, text } (scripts, styles, templates and comments left out)
 export function htmlTree(html) {
-  const src = String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+  const src = visibleMarkup(html);
   const root = { tag: '#root', attrs: '', kids: [], text: '' };
   const stack = [root];
   const re = /<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g;

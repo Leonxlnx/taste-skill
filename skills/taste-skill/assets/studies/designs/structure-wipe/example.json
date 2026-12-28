@@ -1,0 +1,10 @@
+{
+  "image": "media/form/structure.webp",
+  "alt": "Concrete architecture and open stairs",
+  "paper": "#1f3866",
+  "lines": "#ecf4bf",
+  "threshold": 0.19,
+  "blockSize": 0.017,
+  "opening": 0.56,
+  "speed": 1
+}

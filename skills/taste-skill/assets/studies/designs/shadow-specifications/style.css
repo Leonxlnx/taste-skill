@@ -1,0 +1,73 @@
+.shadow-specifications {
+  --ss-page: black;
+  --ss-ink: white;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--ss-page);
+  color: var(--ss-ink);
+  isolation: isolate;
+  font: 400 16px/18px "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.3px;
+}
+.shadow-specifications .ss-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+.shadow-specifications .ss-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.shadow-specifications .ss-image {
+  position: sticky;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  background: var(--ss-page);
+}
+.shadow-specifications .ss-photo {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+.shadow-specifications .ss-image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 27%;
+  background: linear-gradient(transparent, var(--ss-page));
+}
+.shadow-specifications .ss-copy {
+  position: relative;
+  padding: 0 7.7778cqw 27cqh;
+  text-shadow: 0 1px 4px var(--ss-page);
+  overflow-wrap: anywhere;
+}
+.shadow-specifications .ss-notes, .shadow-specifications .ss-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.shadow-specifications .ss-specs { margin-top: 72px }
+.shadow-specifications .ss-title, .shadow-specifications .ss-description, .shadow-specifications .ss-label, .shadow-specifications .ss-value {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.shadow-specifications .ss-title, .shadow-specifications .ss-label { opacity: .68 }
+.shadow-specifications .ss-description { margin-top: 8px; white-space: pre-line }
+@container (width < 940px) {
+  .shadow-specifications .ss-notes, .shadow-specifications .ss-specs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@container (width < 710px) {
+  .shadow-specifications .ss-copy { padding: 20px 6cqw 29cqh }
+  .shadow-specifications .ss-notes { grid-template-columns: minmax(0, 1fr); row-gap: 32px }
+  .shadow-specifications .ss-specs { margin-top: 64px; column-gap: 12px }
+}

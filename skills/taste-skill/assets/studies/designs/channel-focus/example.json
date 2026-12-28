@@ -1,0 +1,90 @@
+{
+  "title": "By color",
+  "close": "Close",
+  "channels": [
+    {
+      "title": "Red",
+      "tone": "#ff635c",
+      "photos": [
+        "media/form/flight.webp",
+        "media/company/portrait-profile.webp",
+        "media/transit/poppy.webp",
+        "media/form/passage.webp",
+        "media/cuts/lane.webp",
+        "media/company/portrait-rim.webp",
+        "media/transit/field.webp",
+        "media/form/ray.webp",
+        "media/cuts/track.webp",
+        "media/company/portrait-back.webp"
+      ]
+    },
+    {
+      "title": "Blue",
+      "tone": "#80c5ff",
+      "photos": [
+        "media/transit/ocean.webp",
+        "media/transit/freeze.webp",
+        "media/valley/frost.webp",
+        "media/transit/surf.webp",
+        "media/valley/trees.webp",
+        "media/brand/pasture.webp",
+        "media/transit/cliff.webp",
+        "media/cuts/sunset.webp",
+        "media/valley/boardwalk.webp",
+        "media/company/lens-pair.webp"
+      ]
+    },
+    {
+      "title": "Green",
+      "tone": "#bdff65",
+      "photos": [
+        "media/valley/hills.webp",
+        "media/retail/vase-19839.webp",
+        "media/valley/field.webp",
+        "media/community/canoe.webp",
+        "media/valley/hut.webp",
+        "media/retail/vase-9336.webp",
+        "media/valley/village.webp",
+        "media/community/climb.webp",
+        "media/equipment/bundle.webp",
+        "media/studio/fruit.webp"
+      ]
+    },
+    {
+      "title": "White",
+      "tone": "#f3f5ff",
+      "photos": [
+        "media/transit/white.webp",
+        "media/form/coat.webp",
+        "media/retail/side-table.webp",
+        "media/form/wall.webp",
+        "media/equipment/tailor.webp",
+        "media/brand/snow.webp",
+        "media/equipment/screen.webp",
+        "media/brand/white-sedan.webp",
+        "media/form/diagonal.webp",
+        "media/retail/living.webp"
+      ]
+    },
+    {
+      "title": "Gold",
+      "tone": "#ffc244",
+      "photos": [
+        "media/transit/dune.webp",
+        "media/valley/larches.webp",
+        "media/community/sunset.webp",
+        "media/retail/vase-9335.webp",
+        "media/cuts/jump.webp",
+        "media/valley/window.webp",
+        "media/cuts/lemons.webp",
+        "media/community/fishing.webp",
+        "media/cuts/lemon.webp",
+        "media/transit/dunes.webp"
+      ]
+    }
+  ],
+  "duration": 670,
+  "ground": "#19191b",
+  "ink": "#f5f4f0",
+  "font": "\"Unbounded\",Arial,sans-serif"
+}

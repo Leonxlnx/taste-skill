@@ -1,0 +1,58 @@
+/* The image and its matte share one local coordinate system. */
+[data-roll] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-roll-plate] > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+[data-roll-ready] [data-roll-plate] > img { height: 100%; }
+[data-roll]:not([data-roll-ready]) [data-roll-matte] { display: none; }
+
+[data-roll-matte] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-roll-upright] {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+[data-roll-ready] [data-roll-plate] {
+  position: absolute;
+}
+
+[data-roll-ready],
+[data-roll-track] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-roll-ready]:active,
+[data-roll-track]:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-roll-ready],
+  [data-roll-ready]:active {
+    touch-action: auto;
+    cursor: auto;
+  }
+  [data-roll-track],
+  [data-roll-track]:active {
+    cursor: pointer;
+  }
+}

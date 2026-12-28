@@ -1,0 +1,18 @@
+.focus-sweep { height: 100%; width: 100%; container-type: size; overflow: hidden; background: var(--fs-shade); color: var(--fs-ink); }
+.focus-sweep .fs-stage {
+  display: grid; place-items: center; position: relative; width: 100%; height: 100%;
+  cursor: pointer; background: none; border: 0; color: inherit; margin: 0; padding: 0;
+}
+.focus-sweep .fs-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.focus-sweep .fs-photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+.focus-sweep .fs-copy { position: relative; display: block; text-align: center; }
+.focus-sweep .fs-title { display: block; font: italic 400 min(12cqw, 18cqh)/.98 'Instrument Serif', Georgia, serif; letter-spacing: -.025em; white-space: pre; }
+.focus-sweep .fs-char { display: inline-block; }
+.focus-sweep .fs-caption {
+  display: block; margin-top: 2cqh; text-transform: uppercase; letter-spacing: .14em;
+  font: 400 clamp(12px, 1.15cqw, 19px)/1.28 'IBM Plex Mono', monospace;
+}
+@container (max-aspect-ratio: 1/1) {
+  .focus-sweep .fs-title { font-size: min(18.5cqw, 16cqh); }
+  .focus-sweep .fs-caption { font-size: 3.1cqw; }
+}

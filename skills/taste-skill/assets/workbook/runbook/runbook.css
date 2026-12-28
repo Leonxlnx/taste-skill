@@ -1,0 +1,165 @@
+[data-wb-runbook] {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.wb-rb-head, .wb-rb-info, .wb-rb-controls, .wb-rb-settings {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3em .65em;
+}
+.wb-rb-title, .wb-rb-clock {
+  margin: 0;
+  font-size: clamp(1.75rem, 9.5cqi, 9rem);
+  line-height: 1;
+}
+.wb-rb-info, .wb-rb-comparison, .wb-rb-status, .wb-rb-axis {
+  font-size: clamp(.75rem, 1.5cqi, 1.2rem);
+}
+.wb-rb-info { margin-top: .9em; }
+.wb-rb-plot {
+  --column: max(6.5rem, 24%);
+  margin-block: clamp(1.7rem, 3.2cqi, 3.4rem);
+}
+.wb-rb-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 .75em var(--column);
+}
+.wb-rb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: clamp(.6rem, 1.1cqi, 1.15rem);
+}
+.wb-rb-row {
+  display: grid;
+  grid-template-columns: var(--column) minmax(0, 1fr);
+  min-height: clamp(3.55rem, 6.4cqi, 6.8rem);
+}
+.wb-rb-job {
+  align-self: center;
+  font-size: clamp(1rem, 2.45cqi, 2.4rem);
+  font-weight: 600;
+  padding-right: .4rem;
+  overflow-wrap: anywhere;
+}
+.wb-rb-status {
+  display: block;
+  margin-top: .22em;
+  font-weight: 400;
+}
+.wb-rb-lane {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: clamp(1px, .34cqi, 7px);
+}
+.wb-rb-lane i {
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(.18);
+  opacity: .24;
+}
+.wb-rb-lane .wb-rb-on {
+  transform: scaleY(1);
+  opacity: 1;
+  color: var(--rb-accent, currentColor);
+}
+.wb-rb-row[data-state="Failed"] .wb-rb-lane i, .wb-rb-row[data-state="Failed"] .wb-rb-status {
+  color: var(--rb-fault, currentColor);
+}
+.wb-rb-row[data-state="Blocked"] .wb-rb-lane i {
+  transform: scaleY(1);
+  background: none;
+  box-shadow: inset 0 0 0 clamp(1px, .17cqi, 3px) currentColor;
+  opacity: .44;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wb-rb-lane i {
+    transition: transform 210ms cubic-bezier(.15,.83,.25,1), opacity 120ms, color 120ms;
+  }
+}
+.wb-rb-log {
+  min-height: 3.15em;
+  font-size: clamp(1.05rem, 2.45cqi, 2.2rem);
+}
+.wb-rb-comparison {
+  display: block;
+  margin-top: .45em;
+}
+.wb-rb-controls, .wb-rb-settings {
+  align-items: center;
+  gap: .8em;
+  font-size: clamp(.9rem, 1.8cqi, 1.45rem);
+}
+.wb-rb-controls { margin-top: .85em; }
+.wb-rb-group {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.wb-rb-group label {
+  position: relative;
+  flex: auto;
+}
+.wb-rb-group input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.wb-rb-group:disabled { opacity: .65; }
+.wb-rb-group input:disabled { cursor: default; }
+.wb-rb-group span, .wb-rb-action {
+  box-sizing: border-box;
+  min-height: max(44px, 3.2em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5em .95em;
+  border: 1px solid;
+}
+.wb-rb-group :checked + span { box-shadow: inset 0 0 0 2px; }
+.wb-rb-action {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-width: 10em;
+  gap: .75em;
+}
+.wb-rb-action::before {
+  content: "";
+  background: currentColor;
+  width: .72em;
+  height: .72em;
+}
+.wb-rb-action[data-busy="false"]::before { clip-path: polygon(0 0,100% 50%,0 100%); }
+.wb-rb-action:focus-visible, .wb-rb-group :focus-visible + span {
+  position: relative;
+  outline: 3px solid var(--rb-focus, currentColor);
+  outline-offset: 3px;
+  pointer-events: none;
+}
+.wb-rb-action:focus-visible { pointer-events: auto; }
+@container (max-width: 34rem) {
+  .wb-rb-action, .wb-rb-settings { width: 100%; }
+  .wb-rb-group { flex: 1; }
+  .wb-rb-group span { padding-inline: .5em; }
+  .wb-rb-log { min-height: 3.65em; }
+  .wb-rb-head { gap: .25em; }
+  .wb-rb-title, .wb-rb-clock { font-size: max(1.7rem, 10.2cqi); }
+}
+@media (forced-colors: active) {
+  .wb-rb-group :checked + span { border: 4px solid Highlight; }
+  .wb-rb-lane i { forced-color-adjust: none; color: CanvasText; }
+}

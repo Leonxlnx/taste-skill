@@ -20,8 +20,10 @@
 **Taste Skill 2.6** 帮助编程智能体设计和搭建网站、作品集和仪表板。提供需求和素材后，智能体会选择布局、撰写文案，并在浏览器中检查效果。
 
 ```sh
-npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+npx skills add Leonxlnx/taste-skill
 ```
+
+选择 `design-taste-frontend` 即可使用设计和文案指南。如果只需要文案功能，请选择 `taste-copywriting`。
 
 <p align="center">
   <img src="examples/v2.6/launch/tracewell.webp" width="49%" alt="Tracewell 用折叠玻璃图形搭配关于请求耗时的问题" />
@@ -216,6 +218,8 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 以下工具属于完整工具包。上面的流程用精简包即可完成。
 
+[网站交互案例](skills/taste-skill/assets/studies/README.md) 包含根据真实网站交互改编的 232 个可编辑组件和 6 个组合布局。在仓库根目录运行 `node skills/taste-skill/scripts/studies.mjs --gallery`，选择 **Customize** 进行修改，再用 **Get files** 导出 React、TypeScript、HTML 文件和所选素材。
+
 [2.5 如何工作](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 
 | 工具 | 作用 |
@@ -250,16 +254,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## 常见问题
 
-**这个 skill 需要什么？**  
+**这个 skill 需要什么？**
 脚本需要 **Node 22 或更高版本**以及 **Chrome、Edge 或 Chromium**。可通过 `CHROME_PATH` 指定浏览器路径。浏览器会执行页面脚本，也可能加载外部资源。请只检查可信的本地项目，妥善保管包含隐私的截图。[安全说明](SECURITY.md)
 
-**图片从哪里来？我可以使用吗？**  
+**图片从哪里来？我可以使用吗？**
 优先使用客户提供的素材或授权范围符合用途的图片。明确标出占位素材。完整工具包包含[摄影指南](skills/taste-skill/references/photos.md)和署名工具。
 
-**它能用于 React、Vue、Svelte 和纯 HTML 吗？**  
+**它能用于 React、Vue、Svelte 和纯 HTML 吗？**
 可以。保留现有技术栈，用本地开发地址或静态导出文件检查效果。新项目可以直接使用 HTML、CSS 和 JavaScript。
 
-**页面什么时候会用到着色器或滚动效果？**  
+**页面什么时候会用到着色器或滚动效果？**
 当动效有助于看清主体的变化时再使用。也要检查静止画面以及系统开启减少动态效果后的表现。仪表板通常更需要在操作后立即给出反馈。
 
 ## 支持本项目

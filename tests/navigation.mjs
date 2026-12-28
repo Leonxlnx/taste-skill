@@ -95,6 +95,19 @@ async function browser({call,evaluate:ev}) {
   await page(main.replace(links,keep+links),row);
   assert.deepEqual(await ready(),[false,['home','next']]);
   const last=links.replace('id="link3"','id="link3" data-ts-keep').replace('Preis &amp; Anfrage','Kontakt');
+  // The enhancement reparents the links. Whichever element owns them,
+  // the primary destination should still reach the edge of a wide menu.
+  await size(1366);
+  for(const js of ['',menuJS]){
+    await page('<section class="ts-script"><nav class="menu" data-ts-menu>'+keep+last+
+      '</nav><h1 class="title">Haus</h1><p class="context">Unterkunft</p>'+
+      '<div class="work">Foto</div><div class="action">Besuchen</div></section>',frame('script').css,js);
+    assert(await ev(()=>{
+      const box=s=>document.querySelector(s).getBoundingClientRect();
+      return Math.abs(box('nav').right-box('#link3').right)<1&&
+        Math.abs(box('h1').left-box('.context').left)<1&&Math.abs(box('h1').left-box('.action').left)<1;
+    }),'link at the free edge and introduction on a shared line');
+  }
   const mark='<span data-ts-home>Haus August</span>';
   await size(410);
   await page(main.replace(links,mark+last),row);

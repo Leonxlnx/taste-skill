@@ -1,0 +1,39 @@
+{
+  "label": "A walk by the water",
+  "background": "#eee6d4",
+  "items": [
+    {
+      "src": "media/community/bank.webp",
+      "alt": "People sitting by a river in a lush, green environment"
+    },
+    {
+      "src": "media/valley/larches.webp",
+      "alt": "Golden larches on a mountainside under a blue sky"
+    },
+    {
+      "src": "media/community/canoe.webp",
+      "alt": "A man and a woman in a canoe on a river"
+    },
+    {
+      "src": "media/community/boat.webp",
+      "alt": "Fishing boat with net on the water at sunset"
+    },
+    {
+      "src": "media/community/climb.webp",
+      "alt": "Three friends hiking on a forest path"
+    },
+    {
+      "src": "media/valley/hills.webp",
+      "alt": "Green alpine slopes with cloud on the peaks"
+    }
+  ],
+  "colors": [
+    "#92482c",
+    "#43786c",
+    "#e7ba6c"
+  ],
+  "depth": 1,
+  "distance": 0.8,
+  "start": 0.48,
+  "paper": 0.024
+}

@@ -1,0 +1,19 @@
+.stacked-chapters{position:relative;width:100%;height:100%;container-type:size;background:var(--sch-background,#222);font-family:var(--sch-bodyFont,sans-serif);overflow:hidden}
+.stacked-chapters .sch-scroll{box-sizing:border-box;width:100%;height:100%;overflow:auto;position:relative;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-3px}
+.stacked-chapters .sch-marker{height:0}
+.stacked-chapters .sch-cover{box-sizing:border-box;position:sticky;display:grid;grid-template-columns:1.04fr 1fr;width:88%;margin:0 auto 2.4cqh;padding:3.5cqw;gap:4.7cqw;transform-origin:top center}
+.stacked-chapters .sch-print{height:100%;width:100%;object-fit:cover;min-width:0;min-height:0;aspect-ratio:1.23}
+.stacked-chapters .sch-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.stacked-chapters .sch-title{font:400 clamp(38px,6.8cqw,168px)/.93 var(--sch-font,serif);text-wrap:balance;letter-spacing:-.052em;margin:0 0 .25em;overflow-wrap:anywhere}
+.stacked-chapters .sch-summary{font-size:clamp(16px,1.52cqw,42px);line-height:1.26;letter-spacing:-.03em;margin:0 0 1.35em;max-width:29ch}
+.stacked-chapters .sch-link{display:inline-flex;align-items:center;gap:.8em;font:550 clamp(13px,1.15cqw,27px)/1.1 var(--sch-bodyFont,sans-serif);min-height:44px;background:transparent;color:inherit;border:0;padding:0;letter-spacing:-.02em;cursor:pointer}
+.stacked-chapters .sch-link::after{content:"→";font-size:1.45em}
+.stacked-chapters .sch-link[aria-expanded=true]::after{content:"←"}
+.stacked-chapters .sch-link:hover{text-decoration:underline;text-underline-offset:.2em}
+@container(max-aspect-ratio:1/1){
+  .stacked-chapters .sch-cover{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:3cqh;padding:6cqw;width:90%}
+  .stacked-chapters .sch-copy{grid-row:1}
+  .stacked-chapters .sch-title{font-size:clamp(38px,10.6cqw,90px)}
+  .stacked-chapters .sch-summary{font-size:clamp(16px,4.35cqw,29px);margin-bottom:.55em}
+  .stacked-chapters .sch-print{height:100%;aspect-ratio:1.22}
+}

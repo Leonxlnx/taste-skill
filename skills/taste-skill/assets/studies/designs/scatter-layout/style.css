@@ -1,0 +1,28 @@
+.scatter-layout {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.scatter-layout *, .scatter-layout *::before, .scatter-layout *::after { box-sizing:border-box }
+.scatter-layout [hidden] { display:none !important }
+.scatter-layout button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.scatter-layout button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.scatter-layout .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.scatter-layout .fill { position:absolute; inset:0; width:100%; height:100% }
+.scatter-layout .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.scatter-layout .reader::-webkit-scrollbar { display:none }
+.scatter-layout .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.scatter-layout .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.scatter-layout .scene { background:var(--paper) }
+.scatter-layout .heading { position:absolute; z-index:2; left:50%; margin:0; width:95%; text-align:center; font:400 min(13.8cqw,20cqh)/.93 "Instrument Serif",Georgia,serif; letter-spacing:-.047em; text-wrap:balance }
+.scatter-layout .word { background:var(--paper); padding:0 .075em; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+.scatter-layout .copy { position:absolute; left:5.5cqw; margin:0; width:17em; max-width:76cqw; font-size:min(2.1cqw,3.8cqh); line-height:1.16; letter-spacing:-.025em; text-wrap:pretty }
+.scatter-layout .print { position:absolute; left:0; top:0 }
+.scatter-layout .print .photo { object-fit:contain }
+@container (max-aspect-ratio: 19/20) {
+  .scatter-layout .heading { font-size:20cqw }
+  .scatter-layout .copy { font-size:clamp(16px,5.25cqw,28px); max-width:84cqw; left:6cqw }
+}

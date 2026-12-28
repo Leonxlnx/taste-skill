@@ -1,0 +1,33 @@
+{
+  "title": "Verse poster",
+  "text": "By the last tram,\nevery window\nis a little sun.",
+  "save": "Export PNG",
+  "inks": [
+    {
+      "name": "Embers",
+      "from": "#f93b25",
+      "to": "#ffb435"
+    },
+    {
+      "name": "Dusk",
+      "from": "#f580c2",
+      "to": "#5147df"
+    },
+    {
+      "name": "Lake",
+      "from": "#266aa3",
+      "to": "#23daca"
+    }
+  ],
+  "width": 700,
+  "padding": 64,
+  "darkInk": true,
+  "gradient": true,
+  "duration": 250,
+  "paper": "#18152b",
+  "panel": "#24203e",
+  "ink": "#f3f1ff",
+  "accent": "#ff8a75",
+  "black": "#271532",
+  "white": "#fff2d6"
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Color terms",
+  "menu": "Contents",
+  "close": "Close",
+  "search": "Search",
+  "empty": "No matching terms",
+  "caption": "Color in fruit, water, fabric and light.",
+  "sets": [
+    {
+      "title": "Fruit",
+      "items": [
+        {
+          "title": "Blood orange",
+          "src": "media/cuts/blood.webp"
+        },
+        {
+          "title": "Lemon",
+          "src": "media/cuts/lemons.webp"
+        },
+        {
+          "title": "Pear",
+          "src": "media/cuts/lemon.webp"
+        }
+      ]
+    },
+    {
+      "title": "Flowers",
+      "items": [
+        {
+          "title": "Poppy",
+          "src": "media/transit/poppy.webp"
+        },
+        {
+          "title": "Dahlia",
+          "src": "media/transit/pink.webp"
+        },
+        {
+          "title": "Rose",
+          "src": "media/transit/white.webp"
+        }
+      ]
+    },
+    {
+      "title": "Fabric",
+      "items": [
+        {
+          "title": "Bronze satin",
+          "src": "media/scenes/sheer.webp"
+        },
+        {
+          "title": "Gold weave",
+          "src": "media/scenes/light.webp"
+        }
+      ]
+    },
+    {
+      "title": "Water",
+      "items": [
+        {
+          "title": "Blue ice",
+          "src": "media/transit/freeze.webp"
+        },
+        {
+          "title": "White foam",
+          "src": "media/transit/surf.webp"
+        }
+      ]
+    },
+    {
+      "title": "Clay",
+      "items": [
+        {
+          "title": "Ochre glaze",
+          "src": "media/retail/vase-9335.webp"
+        },
+        {
+          "title": "Leaf green",
+          "src": "media/retail/vase-19979.webp"
+        },
+        {
+          "title": "Celadon",
+          "src": "media/retail/vase-19892.webp"
+        }
+      ]
+    },
+    {
+      "title": "Light",
+      "items": [
+        {
+          "title": "Red streak",
+          "src": "media/form/ray.webp"
+        },
+        {
+          "title": "Sunset",
+          "src": "media/community/sunset.webp"
+        }
+      ]
+    },
+    {
+      "title": "Paper",
+      "items": [
+        {
+          "title": "Rice paper",
+          "src": "media/retail/sunshower.webp"
+        },
+        {
+          "title": "Letterpress blue",
+          "src": "media/prints/fountain.webp"
+        }
+      ]
+    }
+  ],
+  "columnsAt": 4,
+  "duration": 540,
+  "ground": "#f5ef66",
+  "ink": "#142c94",
+  "muted": "#444836",
+  "paper": "#ffffff",
+  "font": "\"Space Grotesk\",Arial,sans-serif"
+}

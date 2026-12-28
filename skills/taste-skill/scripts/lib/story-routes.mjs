@@ -1,14 +1,12 @@
-// Editor's questions, never suggested page copy. A route is a set of
-// decisions in order. Change any unsupported step to a real one.
+// Editing prompts only. Replace unsupported steps.
 import './help.mjs';
 
-// The task matcher already knows the visitor's intent. Changing visual styles
-// should not turn an exhibition into a venue or an application into its ad.
+// The visit determines the arc across styles.
 const paths = {
   product: {
-    use: 'consequence cut fit opening environment objection outline',
+    use: 'consequence cut fit opening environment objection outline output',
     finish: 'finish wear pair collection',
-    print: 'publication output'
+    print: 'publication'
   },
   software: {
     edit: 'time-cost before-after canvas history trigger first-result',
@@ -39,220 +37,241 @@ const paths = {
   }
 };
 
-// Independent editors can use the lines directly. Each key before a line
-// selects a spatial arrangement for that evidence, not a component theme.
+// Each line gives the space, the subject and the decision.
 const arcs = {
   use: [
-    'open|Object|Identify the product and its use in one view. Keep the price and its terms together.',
-    'wide|Use|Show what touches the object and where. Keep a familiar reference for scale.',
-    'edge|Movement|Follow the part that makes the change. Put the result beside its resting position.',
-    'detail|Construction|Show the smallest joint that explains how it works.',
-    'work|Fit|Try a real size or use condition. Show what fits and where it stops.',
-    'spread|Context|Return to the complete object and show what surrounds it in use.',
-    'rows|Contents|Separate what comes with it from what the buyer supplies.',
-    'finish|Order|Carry the chosen size, terms and availability into the actual next step.'
+    'open|Object|Name product, price and terms. Show it in use.',
+    'wide|Use|Show where hand and object meet.',
+    'edge|Movement|Follow one action through.',
+    'detail|Construction|Show the working part.',
+    'work|Fit|Try an option in use.',
+    'spread|Context|Pull back to the surroundings.',
+    'rows|Contents|List inclusions and extras.',
+    'finish|Order|Keep size, terms and stock at checkout.'
   ],
   finish: [
-    'open|Range|Name the range and lead with one complete item.',
-    'shelf|Selection|Show the actual choices at the same scale. Name the useful difference.',
-    'detail|Material|Take the chosen surface close enough to judge its texture.',
-    'pair|Comparison|Keep one choice still. Replace only the other. Label the relevant property.',
-    'wide|Setting|Show the selection in use with a familiar size nearby.',
-    'aside|Limits|Explain a real exception, unavailable option or care condition.',
-    'work|Configuration|Make a valid combination. Update the picture, terms and price together.',
-    'finish|Review|Show exactly which item will be requested and what happens next.'
+    'open|Range|Show one item in full.',
+    'shelf|Selection|Compare options at equal size.',
+    'detail|Material|Show surface texture up close.',
+    'pair|Comparison|Fix one sample. Swap its neighbor.',
+    'wide|Setting|Use a familiar object for scale.',
+    'aside|Limits|Show a limit or care need.',
+    'work|Configuration|Change picture, terms and price together.',
+    'finish|Review|Confirm selection and next step.'
   ],
   print: [
-    'open|Edition|Show the actual cover, object or output and name its maker.',
-    'spread|Inside|Reveal one complete inside view. Preserve real margins and reading order.',
-    'detail|Surface|Inspect one detail that distinguishes the material or reproduction.',
-    'rows|Sequence|Let the visitor find a specific part by its name.',
-    'wide|Use|Show a complete example at the size people use it.',
-    'aside|Source|Connect one production choice to its visible result.',
-    'pair|Format|Compare the supplied sizes or versions using a common reference.',
-    'finish|Access|Keep edition, terms and format attached to the request or download.'
+    'open|Edition|Name the maker. Show the cover or output.',
+    'spread|Inside|Keep the full spread and reading order.',
+    'detail|Surface|Show the print surface.',
+    'rows|Sequence|Find a part by name.',
+    'wide|Use|Show actual size in use.',
+    'aside|Source|Show how a mark was made.',
+    'pair|Format|Use one object for scale.',
+    'finish|Access|Keep edition, format and terms.'
   ],
   edit: [
-    'open|Result|Show a finished example. Say what the tool changes.',
-    'pair|Problem|Match the source and result at one point where the error is visible.',
-    'work|First edit|Give the reader a labeled sample to change. Keep reset within reach.',
-    'detail|Precision|Inspect the smallest change. Keep the old value and unit in sight.',
-    'rows|Coverage|Show which other parts change and which stay intact.',
-    'aside|Edge case|Try one invalid input. Keep the draft and show the smallest correction.',
-    'wide|Real input|Return to a whole working surface with the reader’s own material if supported.',
-    'finish|Output|Let them verify, use and revise the actual output.'
+    'open|Result|Name and show the change.',
+    'pair|Problem|Align the error and the fix.',
+    'work|First edit|Edit a sample. Allow reset.',
+    'detail|Precision|Compare old and new in one unit.',
+    'rows|Coverage|Show affected and unchanged records.',
+    'aside|Edge case|Recover without losing edits.',
+    'wide|Real input|Show the full workspace.',
+    'finish|Output|Check, use and revise the output.'
   ],
   relay: [
-    'open|Handoff|Name the two sides. Show what reaches the receiving side.',
-    'detail|Source|Open one real input. Identify the field that travels.',
-    'rows|Requirements|Identify the supported inputs, access and conditions for this action.',
-    'work|Trial|Make one safe change in a clearly marked example.',
-    'pair|Transfer|Place the sent and received records at the same eye level.',
-    'aside|Failure|Show one blocked step. Keep the valid work intact on retry.',
-    'spread|Destination|Show how the recipient can use the transferred item.',
-    'finish|Next step|Make progress, pending work and the next required action explicit.'
+    'open|Handoff|Name both ends. Show what arrives.',
+    'detail|Source|Follow one field from the input.',
+    'rows|Requirements|Check inputs and access.',
+    'work|Trial|Edit a labelled sample.',
+    'pair|Transfer|Align sent and received records.',
+    'aside|Failure|Retry without losing edits.',
+    'spread|Destination|Use the field in context.',
+    'finish|Next step|Show who acts next.'
   ],
   decide: [
-    'open|Decision|Show what someone can decide. Keep the numbers behind that choice visible.',
-    'aside|Scope|Name the selection and time period behind the answer.',
-    'work|Try it|Change a real filter or choice. Recompute the answer.',
-    'rows|Evidence|Expose the records behind this selection with their units.',
-    'detail|Exception|Inspect one record that could change the decision.',
-    'pair|Alternative|Compare a second valid selection at the same scale.',
-    'wide|Consequence|Return to the result in use, including any unresolved limits.',
-    'finish|Continue|Carry the chosen scope into the supported next step.'
+    'open|Decision|Show the numbers behind one decision.',
+    'aside|Scope|Name the group and period.',
+    'work|Try it|Change a filter. Recompute.',
+    'rows|Evidence|Link to records with units.',
+    'detail|Exception|Find an exception.',
+    'pair|Alternative|Compare at the same scale.',
+    'wide|Consequence|Use the result. Note limits.',
+    'finish|Continue|Preserve the chosen scope.'
   ],
   projects: [
-    'open|Practice|Show the strongest work. Say who made it and what they did.',
-    'wide|First project|Let one finished result fill the view at its intended scale.',
-    'aside|Assignment|Place the actual request beside the part it shaped. Credit collaborators.',
-    'detail|Decision|Zoom in on a detail the maker chose. Show why it matters.',
-    'spread|Second project|Change distance and format. Keep each contribution clear.',
-    'shelf|Range|Make the remaining work browsable by sight and by name.',
-    'rows|Availability|Show what can be commissioned and what the maker needs to begin.',
-    'finish|Contact|Include the selected work and intended use in the draft. Keep it editable.'
+    'open|Practice|Show finished work. Name your role.',
+    'wide|First project|Fill the view. Show the work in use.',
+    'spread|Assignment|Locate one constraint. Credit the team.',
+    'detail|Decision|Show one change at scale. Never invent results.',
+    'spread|Second project|Change scale. Credit each role.',
+    'shelf|Range|Link each detail by project name.',
+    'aside|Availability|Link services to finished work. No invented openings.',
+    'finish|Contact|Keep the project with the enquiry.'
   ],
   editRoom: [
-    'open|Selection|Start with a selection that shows what these works have in common.',
-    'shelf|Sequence|Present one complete run in reading order. Give every item a name.',
-    'pair|Choice|Keep one work in place. Swap the one beside it. Name one difference people can see.',
-    'detail|Crop|Locate a crop on its original. Keep an uncropped view available.',
-    'wide|New context|Show a second sequence with a different scale or rhythm.',
-    'rows|Index|Provide direct access by title, including maker and source.',
-    'aside|Role|Identify the maker’s decisions and the scope of any sample or proposal.',
-    'work|Shortlist|Let the visitor inspect and revise selected work where relevant.',
-    'finish|Enquiry|Preserve titles and credit details on the way to contact.'
+    'open|Selection|Connect the works.',
+    'shelf|Sequence|Keep the order.',
+    'pair|Choice|Hold one work. Swap its neighbor.',
+    'detail|Crop|Locate the crop on the original.',
+    'wide|New context|Change scale.',
+    'rows|Index|Link by title. Credit the source.',
+    'aside|Role|Name the role. Label proposals.',
+    'work|Shortlist|Edit a shortlist if useful.',
+    'finish|Enquiry|Include titles and credits.'
   ],
   time: [
-    'open|Work|Name the maker and the piece. Show a complete still or a specific passage.',
-    'work|Playback|Start on request. Provide captions or a text equivalent.',
-    'detail|Moment|Hold one instant in place and explain a decision at that time.',
-    'rows|Structure|Show the order of the passages with a way to jump to one.',
-    'pair|Revision|Compare two available treatments or moments at a shared reference.',
-    'wide|Second work|Change pace. Let the next work play on its own terms.',
-    'aside|Contribution|Separate the maker’s role from the rest of the production.',
-    'finish|Commission|Carry the piece and selected time into a contact draft if useful.'
+    'open|Work|Name maker and piece. Lead with a passage.',
+    'work|Playback|Play on request. Include a text alternative. For music try score.mjs clip.mp3 --title Name.',
+    'detail|Moment|Freeze a decisive moment.',
+    'rows|Structure|Jump to a passage by name.',
+    'pair|Revision|Compare at a matching instant.',
+    'wide|Second work|Change pace with another work.',
+    'spread|Contribution|Connect credits to the result.',
+    'finish|Commission|Keep work and time with contact.'
   ],
   visit: [
-    'open|Place|Name the place, its location and the reason to go.',
-    'wide|Arrival|Show the actual approach or describe the first landmark.',
-    'edge|Activity|Move from the threshold to one thing a visitor can do.',
-    'shelf|Choice|Let the visitor compare the real options by name or picture.',
-    'aside|Access|Resolve one practical constraint beside the place it affects.',
-    'rows|Timing|Put opening times, dates and cost conditions together.',
-    'spread|Getting there|Give an ordinary route with the destination visible at the end.',
-    'finish|Visit|Keep the selected time, location and next step together.'
+    'open|Place|Show where and why to visit.',
+    'wide|Landmark|Show the first landmark.',
+    'edge|Activity|Step inside.',
+    'shelf|Choice|Compare real choices.',
+    'aside|Access|Show access at the relevant point.',
+    'rows|Timing|Group dates, hours and costs.',
+    'spread|Getting there|Trace a route to the door.',
+    'finish|Visit|Keep time and address.'
   ],
   stay: [
-    'open|Stay|Name the place. Show a room people can request and what the price covers.',
-    'spread|Room|Show the whole room. Say how many people it sleeps.',
-    'shelf|Choice|Browse actual rooms. Name what differs between them.',
-    'rows|Rates|Connect each price to occupancy, nights and any conditions.',
-    'wide|Surroundings|Step outside to one supplied view or a real local activity.',
-    'aside|Arrival|Explain access and the time condition that matters on arrival.',
-    'work|Request|Check a visit against the supplied constraints. Explain any blocked choice.',
-    'finish|Enquiry|Repeat room, dates, party and price basis. State what needs confirmation.'
+    'open|Stay|Show location, rate and inclusions.',
+    'spread|Room|Show beds and capacity.',
+    'shelf|Choice|Compare rooms on one feature.',
+    'rows|Rates|Show nightly rate and total for these guests.',
+    'wide|Surroundings|Follow the view outside.',
+    'pair|Entrance|Show the door. Give directions and check-in times.',
+    'work|Request|Check dates and guests. Explain unavailable dates.',
+    'finish|Enquiry|Review room, dates, guests and total.'
   ],
   event: [
-    'open|Occasion|Name the event, date, place and price or entry condition.',
-    'wide|Experience|Show one concrete moment the visitor is coming for.',
-    'rows|Programme|Make the real order and duration readable at a glance.',
-    'detail|Highlight|Focus on one work, speaker or activity. Give the relevant credit.',
-    'pair|Participation|Set what visitors do alongside what is provided.',
-    'aside|Access|Explain the actual arrival or joining instructions.',
-    'work|Selection|Show the chosen date and remaining conditions together.',
-    'finish|Attend|Carry time, place, quantity and terms into the next supported step.'
+    'open|Occasion|Name event, date, place and entry.',
+    'wide|Experience|Show why to come.',
+    'rows|Programme|Show start and end times.',
+    'detail|Highlight|Show and credit one act.',
+    'pair|Participation|What does entry include?',
+    'aside|Access|Explain how to get in.',
+    'work|Selection|Confirm date and terms.',
+    'finish|Attend|Keep time, place, count and terms.'
   ],
   service: [
-    'open|Offer|Name the service, who it helps and the next step.',
-    'pair|Example|Connect a specific starting point to the result someone can expect.',
-    'wide|Delivery|Show one complete deliverable or an actual service in use.',
-    'aside|Limits|Name the case that needs a different approach.',
-    'rows|Scope|Separate what is included from what the client supplies.',
-    'detail|Method|Open one consequential decision and explain who makes it.',
-    'work|Brief|Help the visitor gather the few details needed for a useful reply.',
-    'finish|Contact|Keep scope, terms and any pending confirmation in the draft.'
+    'open|Offer|Say who can book what.',
+    'pair|Example|Align before and after.',
+    'wide|Delivery|Put the work in context.',
+    'aside|Limits|Name exclusions.',
+    'rows|Scope|Say who supplies what.',
+    'detail|Method|Name who decides.',
+    'work|Brief|Ask enough to reply.',
+    'finish|Contact|Draft scope, terms and questions.'
   ],
   exhibition: [
-    'open|Exhibition|Identify the maker and subject. Show the visual relationship visitors can explore.',
-    'detail|Observation|Locate one near detail and the distant feature it changes.',
-    'spread|Context|Pull back to the entire work. Keep its title and credit accessible.',
-    'pair|Counterpoint|Use a second work to show a different solution to the same problem.',
-    'wide|New reading|Change the direction of attention in another complete work.',
-    'shelf|Collection|Let visitors find every item by sight or name. Keep a direct route back.',
-    'work|Comparison|Inspect the chosen pair independently without losing either selection.',
-    'rows|Connections|Link related works through a specific visible fact in each.',
-    'finish|Return|Let the visitor revisit a selection with its names and source links intact.'
+    'open|Exhibition|Name maker and subject. Show the connection.',
+    'detail|Observation|Find a telling detail.',
+    'spread|Context|Reveal the work and credit.',
+    'pair|Counterpoint|Compare a second solution.',
+    'wide|New reading|Follow one edge to another work.',
+    'shelf|Collection|Find a work and return.',
+    'work|Comparison|Compare a pair. Keep the selection.',
+    'rows|Connections|Link by detail.',
+    'finish|Return|Restore titles and sources.'
   ],
   learn: [
-    'open|Outcome|Name the skill and show what a learner can make or do.',
-    'wide|Example|Show one completed exercise before asking for input.',
-    'edge|First move|Isolate the first action and the result it produces.',
-    'work|Practice|Let the learner try, check the change and start again.',
-    'detail|Correction|Keep one tricky part in view. Show how to spot and fix a mistake.',
-    'pair|Variation|Use the same skill in a different context. Name what changes.',
-    'rows|Path|Lay out real next sessions, requirements or supported exercises.',
-    'finish|Continue|Let the learner take the exercise or selected session forward.'
+    'open|Outcome|Show the skill in use.',
+    'wide|Example|Show a finished exercise.',
+    'edge|First move|Isolate the first action and result.',
+    'work|Practice|Try, check and reset.',
+    'detail|Correction|Correct one mistake up close.',
+    'pair|Variation|Apply the skill elsewhere.',
+    'rows|Path|Link sessions and requirements.',
+    'finish|Continue|Save the exercise or session.'
   ],
   listen: [
-    'open|Piece|Name what plays. Start silent.',
-    'work|Listen|Offer playback on request. Keep pause and position in reach.',
-    'detail|Cue|Isolate one note, sound or spoken line at its real time.',
-    'rows|Order|Show where it belongs. Let a listener choose another moment.',
-    'pair|Contrast|Compare two passages or edits at matched volume.',
-    'wide|Context|Return to the whole piece at the chosen point.',
-    'aside|Access|Keep credits and a text alternative with the work.',
-    'finish|Replay|Keep the selection on replay, return or export.'
+    'open|Piece|Name the piece. Start silent.',
+    'work|Listen|Play on request. Keep position. Try score.mjs clip.mp3 --title Name. Include a text alternative.',
+    'detail|Cue|Locate a sound by time.',
+    'rows|Order|Jump to another moment.',
+    'pair|Contrast|Match volume to compare passages.',
+    'wide|Context|Resume the piece at that point.',
+    'aside|Access|Keep credits and a text alternative.',
+    'finish|Replay|Preserve selection on replay or return.'
   ],
   make: [
     'open|Result|Show the finished work in use.',
-    'detail|Trace|Find one mark that reveals how it was made.',
-    'wide|Material|Show the starting material at a familiar scale.',
-    'edge|Tool|Follow the tool to the point of contact.',
-    'pair|Choice|Compare two outcomes of one decision.',
-    'aside|Check|Show how the maker judges the result.',
-    'spread|Range|Change scale or show another use of the technique.',
-    'finish|Next|Carry the chosen work to its actual destination.'
+    'detail|Trace|Find the mark of the tool.',
+    'wide|Material|Show the raw material at scale.',
+    'edge|Tool|Follow the tool into contact.',
+    'pair|Choice|Compare two outcomes.',
+    'aside|Check|Show a quality check.',
+    'spread|Range|Change scale or use.',
+    'finish|Next|Show who uses it.'
   ],
   explore: [
-    'open|Purpose|Name the subject and show the result.',
-    'wide|Proof|Show one complete example.',
-    'detail|Clue|Enlarge the part that explains it.',
-    'work|Try|Let the visitor test the claim or inspect the source.',
-    'pair|Difference|Change one condition. Show the difference.',
-    'aside|Limit|Show where the example stops applying.',
-    'rows|Choice|Set the remaining options or requirements side by side.',
-    'finish|Next|Keep the evidence near the next action.'
+    'open|Purpose|Name the subject. Show the result.',
+    'wide|Proof|Show a complete example.',
+    'detail|Clue|Enlarge the clue.',
+    'work|Try|Test the claim or check the source.',
+    'pair|Difference|Vary one condition.',
+    'aside|Limit|Find the limit.',
+    'rows|Choice|Compare options or requirements.',
+    'finish|Next|Keep proof by the action.'
   ],
   read: [
-    'open|Subject|Name the issue and the observation the reader should understand.',
-    'aside|Source|Set the first claim beside the material behind it.',
-    'wide|Evidence|Show a complete example in its original context.',
-    'detail|Reading|Enlarge the small piece of evidence that affects interpretation.',
-    'pair|Difference|Compare like with like. Keep scales, periods and units visible.',
-    'rows|Exceptions|Expose what is missing, unresolved or outside the scope.',
-    'spread|Implication|Show how the finding changes a real decision without assuming a cause.',
-    'finish|Follow up|Connect the conclusion to the source or a relevant action.'
+    'open|Subject|State the observation.',
+    'aside|Source|Pair a claim with its source.',
+    'wide|Evidence|Give an example in context.',
+    'detail|Reading|Enlarge the pivotal detail.',
+    'pair|Difference|Match scales, periods and units.',
+    'rows|Exceptions|Explain gaps and limits.',
+    'spread|Implication|Apply the finding. Avoid guessing why.',
+    'finish|Follow up|Link to the source or next action.'
   ]
 };
 
 // These are states in the same tool. Keep them on the same surface.
 const changes = {
-  triage: ['Pending queue and active case','Inspect the reason and current owner','Assign with only the owner field changing','Verify queue membership and recover a failed assignment'],
-  investigate: ['Finding with its time range and units','Open the contributing rows','Narrow scope and recalculate counts and rates','Restore the original filters and row position'],
-  resource: ['Current time and resource availability','Inspect a conflict at the affected time','Preview another slot with owner, date and capacity','Commit only when valid and show the new opening'],
-  allocation: ['Available and assigned quantities','Choose a source and destination','Preview both balances and block excess','Reconcile totals after commit and undo'],
-  reconcile: ['Two sources at the same scope','Inspect one mismatch in context','Preview only the chosen correction','Recount unresolved records and retain both originals'],
-  map: ['Selected place in a field and list','Inspect the neighboring record without moving the field','Change the active area and show affected records','Return with the previous selection and extent restored'],
-  live: ['Current signal, unit and last update','Hold a reading for inspection','Distinguish paused, stale and missing values','Resume without moving the selected record unexpectedly'],
-  board: ['Stage counts and the item waiting','Name the condition blocking the next move','Choose a valid destination by button','Find the moved item and update both stage counts'],
-  review: ['Named version and its status','Inspect the relevant detail and comments','Record the decision for that version only','Confirm the visible outcome and preserve the draft on error'],
-  relationships: ['Selected object with its nearest connections','Follow one relationship in the field or list','Check affected neighbors after a change','Return to the first selection and zoom'],
-  preferences: ['Effective choice and source','Inspect its inherited value','Preview a local exception with explicit scope','Verify the saved value or restore inheritance'],
-  scope: ['Active scope and effective value','Name what a change would affect','Preview the exception in one narrower scope','Switch back and verify the original scope'],
-  repeat: ['Current item and progress','Apply one valid local action','Advance to the next eligible item and preserve focus','Recover the previous item or retry a failed update once'],
-  detail: ['Current selection in context','Open its most useful evidence','Preview one change on the selected item','Close with focus, position and filters restored']
+  triage: ['Queue and active case','Check reason and owner','Change only the owner','Check both queues. Recover on failure'],
+  investigate: ['Finding, period and units','Open source rows','Filter and recalculate counts and rates','Restore filters and row position'],
+  resource: ['Time and availability','Inspect a conflict','Preview owner, date and capacity for another slot','Validate, save and show the opening'],
+  allocation: ['Available and assigned amounts','Choose source and destination','Preview both balances. Block excess','Check totals after save and undo'],
+  reconcile: ['Two sources at one scope','Find a mismatch','Preview one correction','Keep both originals. Recount mismatches'],
+  map: ['Place on map and list','Inspect a neighbor without panning','Show records in a new area','Restore selection and extent'],
+  live: ['Signal, unit and last update','Hold a reading','Distinguish paused, stale and missing','Resume with the same record in view'],
+  board: ['Stage counts and waiting item','Explain what blocks it','Offer valid moves by button','Locate the item. Update both counts'],
+  review: ['Version and status','Inspect detail and comments','Decide for that version only','Show the outcome. Keep the draft on error'],
+  relationships: ['Selection and neighbors','Follow a link in context or in a list','Check which neighbors changed','Restore selection and zoom'],
+  preferences: ['Effective choice and source','Inspect inheritance','Preview a local exception','Verify the saved value or restore inheritance'],
+  scope: ['Scope and value','Show who a change affects','Preview a narrower exception','Switch back and check the original value'],
+  repeat: ['Current item and progress','Apply a valid action','Advance without losing focus','Return or retry a failed update once'],
+  detail: ['Selection in context','Show the key evidence','Preview one edit','Restore focus, position and filters']
 };
+
+// Wall art has two sizes. Enlarging the paper should not zoom the room
+// or trim the work. A poster for an exhibition alone is no sale signal.
+export function wallPrints(kind,s){
+  if(!['product','site'].includes(kind)||
+    !/ (?:(?:screen ?|art |photo |woodblock |edition |framed |map )prints?|prints|posters?|reproductions?|reproduktion(?:en)?|(?:kunst|foto|nach)drucke?|drucke|holzschnitte?|plakate?) /.test(s)||
+    !/ (?:frames?|framing|(?:un)?framed|borders?|wall|paper|papier|(?:bilder)?rahmen|gerahmt\w*|rand|wand|passepartout) /.test(s)||
+    !/ (?:shop|store|sell\w*|sales?|sold out|buy|orders?|cart|basket|prices?|fee|preise?|ausverkauft|kaufen|bestell\w*|warenkorb|onlineshop) /.test(s)||
+    / (?:books?|magazines?|albums?|printers?|printing service|apps?|software|classes|tickets?|downloads?|cartridges?|buch|bücher|drucker|kurse?) /.test(s))return;
+  return [
+    'Show the whole work.',
+    ['123456','312456','451236'],'12 45',
+    'open|Print|Name artist, print, price and availability.',
+    'wide|Work|Credit the source. Identify copies.',
+    'detail|Detail|Zoom at a chosen point.',
+    'shelf|Selection|Compare works or formats in one light.',
+    'pair|Scale|Resize paper on a fixed wall.',
+    'work|Border|Fit within margins. Size paper and any frame separately.',
+    'spread|Finish|Show frame edge or stock up close.',
+    'finish|Order|Confirm work, options, delivery and total.'
+  ];
+}
 
 export function route(kind,task) {
   if (kind==='dashboard') {
@@ -264,8 +283,16 @@ export function route(kind,task) {
   if (!Object.hasOwn(paths,kind)) throw Error('Choose a supported site kind.');
   const key=Object.keys(paths[kind]).find(name=>paths[kind][name].split(' ').includes(task));
   if (!key) throw Error('Choose a task for '+kind+'.');
-  return arcs[key].map(line=>{
+  const steps=arcs[key].map(line=>{
     const [part,label,proof]=line.split('|');
     return {part,label,proof};
   });
+  if(kind==='product'&&task==='output'){
+    steps[1].proof='Show output at real scale. Use samples if supplied.';
+    steps[2].proof='Follow one input through the controls. Show its effect.';
+    steps[3].proof='Show the working part up close.';
+    steps[4].proof='Check compatibility. Show accessories by port.';
+    steps[5].proof='Connect it in context.';
+  }
+  return steps;
 }

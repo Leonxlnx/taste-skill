@@ -1,0 +1,99 @@
+{
+  "heading": "Built in light",
+  "closeLabel": "Close",
+  "ink": "#28251f",
+  "paper": "#f4f3ec",
+  "duration": 820,
+  "entries": [
+    {
+      "title": "Red landing",
+      "subject": "Stairs",
+      "author": "Koen Sweers",
+      "heading": "The second ascent",
+      "body": "A painted rail crosses the flight behind it. Following one red line at a time turns the staircase into two separate drawings.",
+      "paper": "#f2bfac",
+      "image": "media/form/flight.webp"
+    },
+    {
+      "title": "Above the terrace",
+      "subject": "Façade",
+      "author": "Ollie Singleton",
+      "heading": "A corner cut from the sky",
+      "body": "Small joints measure the height of the wall. The glass behind it reflects just enough blue to make another opening.",
+      "paper": "#c5d5cc",
+      "image": "media/form/sky.webp"
+    },
+    {
+      "title": "Afternoon",
+      "subject": "Stairs",
+      "author": "Juan Pablo",
+      "heading": "A wedge of sunlight",
+      "body": "The shadow under the rail is almost as sharp as the rail itself. On the wall beyond, a single triangle of light marks the turn.",
+      "paper": "#e0ce9f",
+      "image": "media/form/diagonal.webp"
+    },
+    {
+      "title": "Inside the atrium",
+      "subject": "Interior",
+      "author": "Declan Sun",
+      "heading": "In the shade of the landing",
+      "body": "A thin line of red draws the eye across the floor. Above it the walkway seems to float in the opening.",
+      "paper": "#c8c0d8",
+      "image": "media/form/shadow.webp"
+    },
+    {
+      "title": "Courtyard",
+      "subject": "Façade",
+      "author": "Harry Le",
+      "heading": "A measure of scale",
+      "body": "One small figure gives the columns their height. The intervals tighten as the wall bends away from the camera.",
+      "paper": "#eab5aa",
+      "image": "media/form/facade.webp"
+    },
+    {
+      "title": "Through the door",
+      "subject": "Interior",
+      "author": "Velizar Ivanov",
+      "heading": "A coat beside the light",
+      "body": "Fabric hangs still against the wall. At the edge of the frame a narrow shadow marks the way into the next room.",
+      "paper": "#c8c0d8",
+      "image": "media/form/coat.webp"
+    },
+    {
+      "title": "Upper level",
+      "subject": "Stairs",
+      "author": "Leo Gilgamesh",
+      "heading": "The last stair",
+      "body": "The flight climbs between two exposed walls. A strip of clear blue above the concrete is the only clue to what lies beyond.",
+      "paper": "#c5d5cc",
+      "image": "media/form/flight-two.webp"
+    },
+    {
+      "title": "Empty chair",
+      "subject": "Interior",
+      "author": "David Kristianto",
+      "heading": "The shape of a seat",
+      "body": "A dark frame is set against the light. The low seat and the slant of the back describe a person at rest.",
+      "paper": "#e0ce9f",
+      "image": "media/form/seat.webp"
+    },
+    {
+      "title": "Red passage",
+      "subject": "Interior",
+      "author": "the iop",
+      "heading": "A rhythm of doors",
+      "body": "Light runs along the floor between the doors. Each opening is narrower than the last until the passage closes into a point.",
+      "paper": "#f2bfac",
+      "image": "media/form/passage.webp"
+    },
+    {
+      "title": "Exposed frame",
+      "subject": "Façade",
+      "author": "Kristina Latypova",
+      "heading": "Rooms without walls",
+      "body": "The outer face is almost entirely open. Behind each horizontal slab, another stair runs in shadow.",
+      "paper": "#c5d5cc",
+      "image": "media/form/structure.webp"
+    }
+  ]
+}

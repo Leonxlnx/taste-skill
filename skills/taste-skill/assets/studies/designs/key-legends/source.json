@@ -1,0 +1,11 @@
+{
+  "name": "Key legends",
+  "source": "Keyboard Layout Editor",
+  "url": "https://www.keyboard-layout-editor.com/",
+  "section": "Keyboard Layout Editor, key properties",
+  "observed": "2026-12-28",
+  "interaction": "Select a key and edit the nine legend positions to see each change on the keycap, then undo or redo edits.",
+  "adaptation": "A small post-production keypad with sculpted caps, warm orange switches and a right-hand property editor replaces the numeric keyboard.",
+  "kind": "product",
+  "references": []
+}

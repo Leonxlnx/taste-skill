@@ -1,0 +1,21 @@
+.written-passage { width: 100%; height: 100%; background: var(--wp-paper); color: var(--wp-ink); container-type: size; overflow: hidden; }
+.written-passage .wp-stage {
+  display: grid; width: 100%; height: 100%; position: relative; place-items: center;
+  cursor: pointer; border: 0; padding: 0; margin: 0; background: none; color: inherit;
+}
+.written-passage .wp-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.written-passage .wp-sheet { width: 100%; height: 100%; position: absolute; inset: 0; }
+.written-passage .wp-copy { display: block; position: relative; text-align: center; }
+.written-passage .wp-head { display: block; font: 500 min(7cqw, 11.6cqh)/.97 'Caveat', cursive; transform: rotate(-2.2deg); }
+.written-passage .wp-row { display: block; white-space: pre; }
+.written-passage .wp-letter { display: inline-block; }
+.written-passage .wp-body {
+  display: block; width: min(57cqw, 94cqh); margin: 9.5cqh auto 0;
+  font: 440 min(2.15cqw, 3.4cqh)/1.44 'Newsreader', Georgia, serif; letter-spacing: .035em;
+}
+.written-passage .wp-paragraph { display: block; margin-top: 1.15em; text-wrap: balance; }
+.written-passage .wp-paragraph:last-child { font-style: italic; }
+@container (max-aspect-ratio: 1/1) {
+  .written-passage .wp-head { font-size: min(10cqw, 10.1cqh); }
+  .written-passage .wp-body { width: 81cqw; font-size: min(5.3cqw, 3.4cqh); margin-top: 7cqh; }
+}

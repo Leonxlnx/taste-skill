@@ -155,6 +155,7 @@
   symbolic link or a junction.
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { textOnly, withoutCode, withoutComments, withoutTemplates } from './lib/source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -329,7 +330,7 @@ const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*("([^"
 function metas(html) {
   const o = {};
   // the starter's comments name a <meta> as an example ("A place adds <meta name="page-kind" ...>"): never read those
-  html = html.replace(/<!--[\s\S]*?-->/g, '');
+  html = withoutComments(html);
   for (const m of html.matchAll(/<meta\b[^>]*>/gi)) { const a = attrs(m[0]); if (a.name) o[a.name.toLowerCase()] = (a.content || '').trim().toLowerCase(); }
   o.dataType = ((html.match(/<html\b[^>]*>/i) || [''])[0].match(/data-type\s*=\s*["']?([\w-]+)/i) || [])[1]?.toLowerCase() || '';
   return o;
@@ -660,12 +661,12 @@ function signatureChecks(html, dot) {
   const out = [];
   let line = null;
   try {
-    const t = fs.readFileSync(path.join(dot, 'copy.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    const t = withoutComments(fs.readFileSync(path.join(dot, 'copy.md'), 'utf8'));
     const m = t.match(/^[ \t>*-]*\**Signature\**[ \t]*:[ \t]*(.+)$/im);
     if (m && m[1].trim().length >= 20 && !/<[^>]{2,}>/.test(m[1])) line = { file: 'copy.md', text: m[1].trim() };
   } catch { /* no notes: copy-lint tells that */ }
   if (!line) out.push({ check: 'signature-notes', where: '.taste-skill/copy.md', msg: 'the notes name no signature move: the one thing a visitor will remember from this page, and how it is made', fix: 'write one line in .taste-skill/copy.md: Signature: #<section id> | <what a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes> (SKILL.md step 3)' });
-  const marked = /<[a-z][\w-]*\b[^>]*\sdata-signature(?:[\s=>])/i.test(String(html || '').replace(/<!--[\s\S]*?-->/g, ''));
+  const marked = /<[a-z][\w-]*\b[^>]*\sdata-signature(?:[\s=>])/i.test(withoutComments(html));
   const named = line && (line.text.match(/#([A-Za-z][\w-]*)/) || [])[1];
   if (!marked) out.push({ check: 'signature-unmarked', where: named ? '#' + named : 'the page', msg: `no section is marked data-signature${named ? `; the notes name #${named}` : ''}`, fix: `put data-signature (and data-own) on the section that carries the signature move${named ? `, #${named}` : ''}` });
   return out;
@@ -676,7 +677,7 @@ function productChecks(html, dot) {
   let notes = '';
   for (const d of [dot, path.join(dot, '..', '..', '.taste-skill'), path.join(dot, '..', '..', '..', '.taste-skill')]) { try { notes = fs.readFileSync(path.join(d, 'copy.md'), 'utf8'); break; } catch { /* next */ } }
   if (!notes) return W;
-  const line = k => ((notes.match(new RegExp(`^\\s*${k}\\s*:\\s*(.+)$`, 'im')) || [])[1] || '').replace(/<[^>]*>/g, '').trim();
+  const line = k => textOnly(((notes.match(new RegExp(`^\\s*${k}\\s*:\\s*(.+)$`, 'im')) || [])[1] || '')).trim();
   // brackets go before the split, so "the keyboard (one model, three colours)" is one product and never leaves
   // "colours)" behind (2.5.3: that ")" went into a regular expression and ended the whole run)
   const unbracket = s => { let t = s, o; do { o = t; t = t.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, ' '); } while (t !== o); return t.replace(/[()[\]{}]/g, ' '); };
@@ -691,7 +692,7 @@ function productChecks(html, dot) {
   // the u flag takes no "\-": escape the syntax characters only
   const esc = s => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   const word = s => new RegExp(`(^|[^\\p{L}])(${s})(e?s)?(?![\\p{L}])`, 'iu');
-  const live = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<template\b[\s\S]*?<\/template>/gi, '');
+  const live = withoutTemplates(html);
   for (const m of live.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)) {
     const body = m[2], id = (attrs('<x ' + m[1] + '>').id || '');
     const imgs = [...body.matchAll(/<(img|svg|canvas|figure|div|section)\b[^>]*>/gi)].map(t => ({...attrs(t[0]),tag:t[1].toLowerCase()})).filter(a =>
@@ -808,8 +809,8 @@ async function dealDrift(html, dot, kind, page, frame, source) {
   const read = f => { try { return JSON.parse(raw(f)); } catch { return null; } };
   const hRaw = raw('history.json'), h = read('history.json') || {}, lh = read('layout-history.json') || {};
   const plan = ((html.split(/<body\b/i)[1] || '').match(/<!--([\s\S]*?)-->/) || [])[1] || '';
-  const live = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<template\b[\s\S]*?<\/template>/gi, '');
-  const markup = live.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const live = withoutTemplates(html);
+  const markup = withoutCode(live);
   const mounts = [...markup.matchAll(/<[a-z][\w:-]*\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)].map(m => attrs(m[0]));
   const has = (attr,id) => mounts.some(a=>a[attr]===id);
   const named = (text, id) => new RegExp(`(^|[^\\w-])${reEsc(id)}(?![\\w-])`).test(text);

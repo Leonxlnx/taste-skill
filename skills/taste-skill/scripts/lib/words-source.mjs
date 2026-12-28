@@ -1,6 +1,6 @@
 // Read only the text the caller supplies. Keep labels out of the style log.
 import './help.mjs';
-import { lstatSync, readFileSync } from 'node:fs';
+import { lstatSync, readFileSync as readWordsFile } from 'node:fs';
 import { printCount } from './style-picture.mjs';
 import { expose } from './paint-contrast.mjs';
 import { makeProof, openingWords, widths, checkWords } from './words-fit.mjs';
@@ -13,7 +13,7 @@ export function readWords(file,title) {
     if(!file || !/\.json$/i.test(file) || file.includes('://') || /^[/\\]{2}/.test(file))throw Error();
     const st=lstatSync(file);
     if(!st.isFile() || st.size>8192)throw Error();
-    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(file)));
+    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readWordsFile(file)));
   } catch {
     throw Error('Use local UTF-8 JSON up to 8 KiB for --words.');
   }
@@ -45,7 +45,7 @@ export async function proofStarts(picks,files,labels,tab,images,photos,take) {
     if(images&&file.fragment.includes('class="work"'))file.cue+=data.photos?' Photos inside. Keep private.':' Use --embed to see photos.';
     if(!type)file.cue+=' System font preview.';
     if(shade)file.cue+=' Check final crop.';
-    file.assets['proof.html']=proofBoard({...data,shade,button},file.assets['OFL.txt']);
+    file.assets['proof.html']=proofBoard({...data,shade,button,plot:file.plot},file.assets['OFL.txt'],file.preview);
     await take?.(tab,data,patch+shade);
     file.css+=patch+shade;
     file.fragment=openingWords(data.fragment,words);

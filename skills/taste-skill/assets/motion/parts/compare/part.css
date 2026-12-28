@@ -1,15 +1,11 @@
 .tonal-stack {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --cut-position: var(--cut, 50%);
 }
-.tonal-stack > div {
-  position: relative;
-}
-.tonal-stack img {
-  border-radius: 0;
-}
-.tonal-stack > div + div img {
-  filter: grayscale(1);
-}
+.tonal-stack > div { position: relative; }
+.tonal-stack img { display: block; width: 100%; border-radius: 0; }
 .tonal-stack span {
   position: absolute;
   bottom: 8px;
@@ -17,69 +13,91 @@
   background: var(--paper);
   padding: 2px 8px;
 }
+.tonal-stack > div + div img { filter: grayscale(1); }
 .tonal[data-ready] .tonal-stack > div + div {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  transform: translateX(calc(var(--cut) - 100%));
+  clip-path: inset(0 calc(100% - var(--cut-position)) 0 0);
 }
-.tonal[data-ready] .tonal-stack > div + div img {
-  transform: translateX(calc(100% - var(--cut)));
-}
-.tonal-stack > div + div span {
-  left: 8px;
-  right: auto;
-}
-.tonal[data-ready] .tonal-stack:after {
+.tonal-stack > div + div span { right: auto; left: 8px; }
+
+/* Neutral saturation keeps the luminance of the actual pixels beneath it. */
+.tonal[data-tones] .tonal-stack::before {
   content: '';
   position: absolute;
+  z-index: 1;
   inset: 0 auto 0 0;
-  width: 100%;
-  border-left: 2px solid white;
-  transform: translateX(var(--cut));
-  pointer-events: none;
+  width: var(--cut-position);
+  background: #808080;
+  mix-blend-mode: saturation;
+  forced-color-adjust: none;
 }
-.tonal label {
-  display: grid;
-  margin-top: 12px;
-}
-.tonal input {
-  width: 100%;
-  accent-color: var(--accent);
-}
-
 .tonal[data-ready] .tonal-stack {
-  overflow: hidden;
   cursor: ew-resize;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.tonal[data-ready] .tonal-stack > div + div span {
-  left: auto;
-  right: 8px;
-}
-.tonal[data-ready] .tonal-stack::before {
-  content: '‹  ›';
+.tonal[data-ready] .tonal-stack img { pointer-events: none; }
+.tonal[data-ready] .tonal-stack::after {
+  content: '';
   position: absolute;
   z-index: 2;
-  left: var(--cut);
+  inset: 0 auto 0 var(--cut-position);
+  width: 2px;
+  margin-left: -1px;
+  background: white;
+  box-shadow: 0 0 1px #000b;
+  pointer-events: none;
+}
+.tonal-stack > i { display: none; }
+.tonal[data-ready] .tonal-stack > i {
+  position: absolute;
+  z-index: 3;
+  left: clamp(24px, var(--cut-position), 100% - 24px);
   top: 50%;
   transform: translate(-50%, -50%);
-  display: grid;
+  display: flex;
   place-content: center;
-  width: 34px;
-  height: 34px;
+  align-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--surface);
   color: var(--ink);
+  box-shadow: 0 1px 5px #0003;
   pointer-events: none;
 }
-.tonal:has(input:focus-visible) .tonal-stack::before {
-  outline: 3px solid #3872a1;
+.tonal-stack > i svg { width: 18px; stroke-width: 2; }
+.tonal:has(input:focus-visible) .tonal-stack > i {
+  outline: 3px solid #185e9a;
+  box-shadow: 0 0 0 6px white;
 }
-
+.tonal label {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tonal input { width: 100%; margin: 0; accent-color: var(--accent); }
+.tonal figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tonal[data-tones] label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@supports not (mix-blend-mode: saturation) {
+  .tonal[data-tones] figcaption, .tonal[data-tones] .tonal-stack::before { display: none; }
+}
+@media (forced-colors: active) {
+  .tonal[data-tones] label { position: static; clip-path: none; width: auto; height: auto; }
+}
 [data-part="compare"] [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  [data-part="compare"] *, [data-part="compare"] *::before, [data-part="compare"] *::after {
-    transition-duration: 0s !important;
-  }
-}

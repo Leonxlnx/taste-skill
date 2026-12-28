@@ -1,5 +1,6 @@
 // node check.mjs <path/to/index.html> [--sample]: checks each figure[data-picture] for a name, text values, SVG sizing and accessible names; --sample also compares the saved example with its seeded figure.
 import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { withoutCode } from '../../scripts/lib/source-markup.mjs';
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +9,7 @@ const args = process.argv.slice(2);
 let file = resolve(args.find(arg => !arg.startsWith('--')) || fileURLToPath(new URL('example/index.html', import.meta.url)));
 if (statSync(file).isDirectory()) file = join(file, 'index.html');
 const html = readFileSync(file, 'utf8');
-const source = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+const source = withoutCode(html);
 const figures = [...source.matchAll(/<figure\b([^>]*)>([\s\S]*?)<\/figure>/gi)]
   .filter(match => /\sdata-picture(?:\s|=|$)/i.test(match[1]));
 const issues = [];

@@ -1,3 +1,4 @@
+import { callPage } from '../skills/taste-skill/scripts/lib/page-call.mjs';
 import {encode} from '../skills/taste-skill/tools/png.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -157,7 +158,13 @@ try{
  assert(await evaluate(`(()=>{for(const preset of [...toolbox[name].presets,...(toolbox[name].showPresets??[])])for(const seed of [1,11,73]){const a=toolbox[name].generate({preset,seed,values:[2,5],name:'Plane Press',headline:'Orbital studies',palette:palettes[8]});const sheet=new CSSStyleSheet();sheet.replaceSync(a.css);if(!sheet.cssRules.length||new DOMParser().parseFromString(a.svg,'image/svg+xml').querySelector('parsererror'))return false}return true})()`),n+' syntax');
  if(n==='gradient'){
    for(const preset of gradient.showPresets){
-     const clip=await evaluate(`(()=>{options.preset=${JSON.stringify(preset)};render();const el=document.querySelector('#sample0'),rect=el.getBoundingClientRect();if(!result||getComputedStyle(el).backgroundImage==='none')throw Error('Invalid CSS');return {x:rect.x+scrollX,y:rect.y+scrollY,width:rect.width,height:rect.height,scale:1}})()`);
+     const clip = await callPage(send, name => {
+       options.preset = name;
+       render();
+       const el = document.querySelector('#sample0'), rect = el.getBoundingClientRect();
+       if (!result || getComputedStyle(el).backgroundImage === 'none') throw Error('Invalid CSS');
+       return { x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height, scale: 1 };
+     }, preset);
      // Exclude product and headline when measuring the material itself.
      await evaluate("document.querySelectorAll('.composed>strong,.mini-window').forEach(el=>el.style.visibility='hidden')");
      await evaluate(`(async()=>{const bg=getComputedStyle(document.querySelector('#sample0')).backgroundImage;

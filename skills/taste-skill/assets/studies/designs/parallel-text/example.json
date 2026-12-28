@@ -1,0 +1,47 @@
+{
+  "title": "Au marché",
+  "original": "Français",
+  "translation": "English",
+  "phrases": [
+    {
+      "who": "La cliente",
+      "speaker": "Customer",
+      "text": "Bonjour, il vous reste des poires ?",
+      "meaning": "Good morning. Do you have any pears left?"
+    },
+    {
+      "who": "Le marchand",
+      "speaker": "Seller",
+      "text": "Oui, juste une caisse. Vous les préférez fermes ou bien mûres ?",
+      "meaning": "Just one crate. Would you like them firm or fully ripe?"
+    },
+    {
+      "who": "La cliente",
+      "speaker": "Customer",
+      "text": "C’est pour une tarte. Je la fais demain matin.",
+      "meaning": "They’re for a tart. I’m making it tomorrow morning."
+    },
+    {
+      "who": "Le marchand",
+      "speaker": "Seller",
+      "text": "Prenez celles-ci. Elles tiendront mieux à la cuisson.",
+      "meaning": "Take these. They’ll hold their shape better in the oven."
+    },
+    {
+      "who": "La cliente",
+      "speaker": "Customer",
+      "text": "Alors, j’en prends six. Et la petite, là, au fond ?",
+      "meaning": "I’ll take six, then. What about that little one at the back?"
+    },
+    {
+      "who": "Le marchand",
+      "speaker": "Seller",
+      "text": "Celle-là, c’est pour le chemin.",
+      "meaning": "That one’s for the walk home."
+    }
+  ],
+  "paper": "#eef4e4",
+  "ink": "#1a3122",
+  "warm": "#efb586",
+  "cool": "#afdbb1"
+}

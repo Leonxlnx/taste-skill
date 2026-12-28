@@ -1,0 +1,52 @@
+{
+  "title": "Ways of seeing",
+  "ground": "#281224",
+  "ink": "#ffedbb",
+  "duration": 460,
+  "groups": [
+    {
+      "title": "Hard light",
+      "images": [
+        "media/form/diagonal.webp",
+        "media/form/shadow.webp",
+        "media/form/flight.webp",
+        "media/form/passage.webp",
+        "media/form/facade.webp",
+        "media/form/sky.webp"
+      ]
+    },
+    {
+      "title": "Tree line",
+      "images": [
+        "media/valley/larches.webp",
+        "media/valley/hills.webp",
+        "media/valley/village.webp",
+        "media/valley/house.webp",
+        "media/valley/boardwalk.webp",
+        "media/valley/field.webp"
+      ]
+    },
+    {
+      "title": "Blue hour",
+      "images": [
+        "media/company/portrait-profile.webp",
+        "media/company/lens-barrels.webp",
+        "media/company/portrait-rim.webp",
+        "media/company/lens-pair.webp",
+        "media/company/portrait-back.webp",
+        "media/company/lens-cluster.webp"
+      ]
+    },
+    {
+      "title": "Water marks",
+      "images": [
+        "media/community/boat.webp",
+        "media/community/sunset.webp",
+        "media/community/canoe.webp",
+        "media/community/bank.webp",
+        "media/community/fishing.webp",
+        "media/community/embers.webp"
+      ]
+    }
+  ]
+}

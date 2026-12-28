@@ -1,0 +1,45 @@
+.ridge-crossing {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.ridge-crossing *, .ridge-crossing *::before, .ridge-crossing *::after { box-sizing:border-box }
+.ridge-crossing [hidden] { display:none !important }
+.ridge-crossing button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.ridge-crossing button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.ridge-crossing .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.ridge-crossing .fill { position:absolute; inset:0; width:100%; height:100% }
+.ridge-crossing .cover { display:block; background:var(--ridge); color:var(--light) }
+.ridge-crossing button { -webkit-tap-highlight-color:transparent }
+.ridge-crossing .cover .field::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 39%,#0a1a0e99) }
+.ridge-crossing .place { position:absolute; left:4.7cqw; bottom:5.7cqh; max-width:76cqw }
+.ridge-crossing .small { display:block; margin:0 0 1.7cqh 1cqw; font-size:clamp(15px,1.35cqw,26px) }
+.ridge-crossing .title { display:block; font:italic 400 min(15cqw,31cqh)/.86 "Instrument Serif",Georgia,serif; letter-spacing:-.04em }
+.ridge-crossing .index-link { position:absolute; right:5cqw; bottom:6cqh; font-size:clamp(17px,1.6cqw,28px); text-decoration:underline; text-underline-offset:.32em }
+.ridge-crossing .cover:focus-visible::after { content:""; position:absolute; inset:5px; border:2px solid currentColor }
+.ridge-crossing .directory { overflow-y:auto; overscroll-behavior:contain; padding:6cqh 5cqw; scrollbar-width:thin }
+.ridge-crossing .heading { margin:0 0 9cqh; font:500 min(14cqw,23cqh)/.94 "Newsreader",Georgia,serif; letter-spacing:-.073em }
+.ridge-crossing .row { display:grid; grid-template-columns:42% 26% 1fr auto; width:100%; align-items:center; padding:2cqh 1cqw; border-top:1px solid; font-size:clamp(14px,1.45cqw,26px) }
+.ridge-crossing .row:last-child { border-bottom:1px solid }
+.ridge-crossing .row:is(:hover,:focus-visible) { background:var(--ridge); color:var(--light) }
+.ridge-crossing .row-title { font-size:clamp(21px,3.8cqw,80px); letter-spacing:-.05em; font-weight:550; line-height:1 }
+.ridge-crossing .arrow { font-size:1.55em }
+.ridge-crossing .peek { position:absolute; width:min(24cqw,34cqh); aspect-ratio:.86; transform:translate(-50%,-50%); pointer-events:none; background:var(--ridge) }
+.ridge-crossing .curtain { display:grid; place-items:center; pointer-events:none; color:var(--light); background:var(--ridge) }
+.ridge-crossing .mark { font:italic 400 min(9cqw,18cqh)/1 "Instrument Serif",Georgia,serif; letter-spacing:-.045em }
+@container (max-aspect-ratio: 1/1) {
+  .ridge-crossing .place { left:6cqw; bottom:12cqh; max-width:92cqw }
+  .ridge-crossing .title { font-size:23cqw }
+  .ridge-crossing .index-link { right:6cqw; bottom:5cqh }
+  .ridge-crossing .heading { font-size:19cqw; margin-bottom:7cqh }
+  .ridge-crossing .directory { padding:8cqh 6cqw 6cqh }
+  .ridge-crossing .row { grid-template-columns:1fr auto; row-gap:1.1cqh; padding:2.55cqh 1cqw }
+  .ridge-crossing .row-title { font-size:8cqw }
+  .ridge-crossing .subject { display:none }
+  .ridge-crossing .country { grid-column:1 }
+  .ridge-crossing .arrow { grid-column:2; grid-row:1/3 }
+  .ridge-crossing .mark { font-size:16cqw }
+}

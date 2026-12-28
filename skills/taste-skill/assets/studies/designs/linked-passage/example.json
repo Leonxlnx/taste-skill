@@ -1,0 +1,41 @@
+{
+  "label": "Air in motion",
+  "font": "\"Newsreader\", Georgia, serif",
+  "captionFont": "\"Inter Tight\", Arial, sans-serif",
+  "background": "#132637",
+  "ink": "#f4ede3",
+  "accent": "#ffbb96",
+  "initial": 0,
+  "size": 1,
+  "duration": 290,
+  "passages": [
+    {
+      "src": "media/museum/m436947.webp",
+      "alt": "A sailboat, a woman reclining in blue and a man in a white shirt.",
+      "title": "Boating",
+      "artist": "Edouard Manet",
+      "year": "1874",
+      "before": "How do you paint moving air? Look at the ",
+      "phrase": "sail above Manet’s boat"
+    },
+    {
+      "src": "media/museum/m437853.webp",
+      "alt": "The hazy city and boats seen across open water.",
+      "title": "Venice, from the Porch of Madonna della Salute",
+      "artist": "Joseph Mallord William Turner",
+      "year": "ca. 1835",
+      "before": ", then follow the flags and rigging ",
+      "phrase": "across the water in Venice"
+    },
+    {
+      "src": "media/museum/m436535.webp",
+      "alt": "Waves of blue sky rise above golden wheat and two tall cypresses.",
+      "title": "Wheat Field with Cypresses",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "before": ". In Van Gogh’s ",
+      "phrase": "field of wheat"
+    }
+  ],
+  "after": ", even the clouds seem to bend in the wind."
+}

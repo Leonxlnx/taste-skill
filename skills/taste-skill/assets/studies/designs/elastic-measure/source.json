@@ -1,0 +1,11 @@
+{
+  "name": "Elastic measure",
+  "source": "Josh W. Comeau",
+  "url": "https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/",
+  "section": "An Interactive Guide to Flexbox in CSS, opening experiment",
+  "observed": "2026-12-28",
+  "interaction": "Drag the width control to recompose the illustrated feature from a side-by-side layout to a stacked one as the article reflows.",
+  "adaptation": "The form demonstration becomes a lesson in arranging an architectural photograph with its caption, using a plum work area and a condensed print headline.",
+  "kind": "editorial",
+  "references": []
+}

@@ -1,0 +1,30 @@
+{
+  "heading": "Inside the lens",
+  "index": "Photographs",
+  "about": "Reading notes",
+  "lead": "Before a picture reaches the film, it passes through a little room of glass.",
+  "statement": "Look into the front of a lens. Each faint ring is a reflection from a different surface.",
+  "detail": "Tip the barrel a few degrees and watch the rings slide apart.",
+  "caption": "Coated glass, black enamel and the last of the daylight.",
+  "paper": "#e0ecf7",
+  "ink": "#101937",
+  "duration": 940,
+  "photos": [
+    {
+      "image": "media/company/lens-barrels.webp",
+      "alt": "Three open lens barrels"
+    },
+    {
+      "image": "media/company/lens-inscription.webp",
+      "alt": "An inscription on the front ring"
+    },
+    {
+      "image": "media/company/lens-pair.webp",
+      "alt": "A thin line of reflected light"
+    },
+    {
+      "image": "media/company/lens-cluster.webp",
+      "alt": "A group of lenses in shadow"
+    }
+  ]
+}

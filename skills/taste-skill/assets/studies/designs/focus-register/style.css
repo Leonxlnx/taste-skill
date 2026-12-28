@@ -1,0 +1,42 @@
+.focus-register {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.focus-register canvas { display:block; width:100%; height:100%; }
+.focus-register button { font:inherit; color:inherit; cursor:pointer; }
+.focus-register:focus-visible, .focus-register button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.focus-register h2, .focus-register p { margin:0; }
+.focus-register {touch-action:pan-y}
+.focus-register .register-panel {position:absolute;inset:0;pointer-events:none}
+.focus-register .register-list {position:absolute;top:35%;width:48%;left:4.5%;pointer-events:auto}
+.focus-register h2 {position:absolute;left:4.5%;top:10%;font:580 min(9.2cqw,14cqh)/.96 "Fraunces",serif;letter-spacing:-.059em}
+.focus-register .register-list button {position:relative;display:flex;align-items:center;text-align:left;width:100%;height:min(6.2cqw,10cqh);border:0;border-bottom:1px solid currentColor;padding:0 1.2cqw;background:none}
+.focus-register .register-count {font:500 min(1.3cqw,2.4cqh) "IBM Plex Mono",monospace;width:12%}
+.focus-register .register-caption {font:italic 440 min(2.7cqw,4.7cqh) "Newsreader",serif}
+.focus-register .register-list img {display:none}
+.focus-register .register-list button[aria-pressed=true] {color:var(--ink);border-color:transparent}
+.focus-register .register-list button[aria-pressed=true]::before, .focus-register .register-list button[aria-pressed=true]::after {position:absolute;content:'';inset:6% 0 auto;height:12%;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;background:linear-gradient(to right,currentColor 0 7%,transparent 7% 93%,currentColor 93%) top / 100% 1.5px no-repeat}
+.focus-register .register-list button[aria-pressed=true]::after {top:auto;bottom:6%;transform:rotate(180deg)}
+@container(min-aspect-ratio:92/100) {
+  .focus-register .register-list:is(:hover,:focus-within) button[aria-pressed=false] {filter:blur(var(--soft))}
+}
+@container(max-aspect-ratio:91/100) {
+  .focus-register .register-panel {overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;scrollbar-width:none;padding:7cqw 5cqw;box-sizing:border-box}
+  .focus-register .register-list {position:static;width:100%}
+  .focus-register h2 {position:static;font-size:15cqw;margin:0 0 .45em}
+  .focus-register .register-list button {display:block;height:auto;padding:2.8cqw 0 4cqw;border-bottom:1px solid currentColor}
+  .focus-register .register-count {font-size:4cqw;display:inline-block;width:11%}
+  .focus-register .register-caption {font-size:6.8cqw}
+  .focus-register .register-list button[aria-pressed=true]::before, .focus-register .register-list button[aria-pressed=true]::after {display:none}
+  .focus-register .register-list img {display:block;margin-top:3cqw;object-fit:cover;width:100%;height:100cqw}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .focus-register .register-list button {transition:filter .25s ease}
+}

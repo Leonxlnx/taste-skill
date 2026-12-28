@@ -1,0 +1,11 @@
+{
+  "name": "Adaptive topic menu",
+  "source": "Stripe",
+  "url": "https://stripe.com/",
+  "section": "Homepage · Products, Solutions and Developers navigation",
+  "observed": "2026-12-28",
+  "interaction": "Sweep between headings to resize the catalogue and replace its groups, then select a topic or the featured photograph to update the cover.",
+  "adaptation": "A dark marine directory on sea green stock replaces the payments hierarchy with ocean subjects, lighting conditions and viewpoints, each linked to an editable photograph.",
+  "kind": "navigation",
+  "references": []
+}

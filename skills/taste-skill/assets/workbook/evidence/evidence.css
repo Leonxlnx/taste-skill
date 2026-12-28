@@ -1,0 +1,71 @@
+[data-wb-evidence][data-enhanced] {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-wb-evidence][data-enhanced] > :is([data-summary], [data-source]) {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-wb-evidence][data-enhanced] > [inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-wb-evidence][data-moving] > [inert] { visibility: visible }
+[data-wb-evidence] :is(a, mark) { color: inherit }
+[data-wb-evidence] [data-summary] a {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--evidence-ink, currentColor);
+  text-decoration: none;
+}
+[data-wb-evidence] [data-summary] a::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, 50% - 22px) 0;
+}
+[data-wb-evidence] [data-summary] [data-phrase] {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  text-decoration-thickness: .075em;
+}
+[data-wb-evidence] [data-summary] sup {
+  font-size: .62em;
+  margin-inline-start: .22em;
+  line-height: 0;
+}
+[data-wb-evidence] [data-return] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5em;
+}
+[data-wb-evidence] mark {
+  background: transparent;
+  scroll-margin-block: 1em;
+}
+[data-wb-evidence] mark[data-cited],
+[data-wb-evidence] [data-summary] a:hover [data-phrase] {
+  background: var(--evidence-wash, color-mix(in srgb, currentColor 14%, transparent));
+}
+[data-wb-evidence] [data-cited] [data-phrase] { color: var(--evidence-ink, currentColor) }
+[data-wb-evidence] :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.wb-evidence-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: pre;
+}
+.wb-evidence-ink > i,
+.wb-evidence-ink > span { position: absolute }
+.wb-evidence-ink > span { z-index: 2 }
+@media (forced-colors: active) {
+  [data-wb-evidence] mark[data-cited] { text-decoration: underline double }
+  [data-wb-evidence] a { color: LinkText }
+}

@@ -1,0 +1,125 @@
+{
+  "title": "Look closer",
+  "back": "Return to motifs",
+  "ground": "#ffe2c6",
+  "ink": "#282553",
+  "accent": "#c9ccff",
+  "duration": 510,
+  "motifs": [
+    {
+      "label": "Cypresses",
+      "note": "Dark trees turn in the same direction as the clouds.",
+      "src": "media/museum/m436535.webp"
+    },
+    {
+      "label": "Irises",
+      "note": "Blue petals spill beyond the mouth of a white vase.",
+      "src": "media/museum/m436528.webp"
+    },
+    {
+      "label": "Sunflowers",
+      "note": "Two cut heads rest on a field of blue.",
+      "src": "media/museum/m436524.webp"
+    },
+    {
+      "label": "Boots",
+      "note": "Follow the laces from one worn boot to the other.",
+      "src": "media/museum/m436533.webp"
+    },
+    {
+      "label": "Lute",
+      "note": "A small patch of gold catches the light under the window.",
+      "src": "media/museum/m437880.webp"
+    },
+    {
+      "label": "Boat",
+      "note": "A blue shirt almost vanishes against the water.",
+      "src": "media/museum/m436947.webp"
+    },
+    {
+      "label": "Sails",
+      "note": "The smallest strokes mark the boats in the distance.",
+      "src": "media/museum/m437853.webp"
+    },
+    {
+      "label": "Millet",
+      "note": "The bird disappears into the curve of the grasses.",
+      "src": "media/museum/m45734.webp"
+    },
+    {
+      "label": "Kittens",
+      "note": "Look beneath the long leaves for a pair of small faces.",
+      "src": "media/museum/m45667.webp"
+    },
+    {
+      "label": "Vines",
+      "note": "Tiny birds and animals fit between the curling stems.",
+      "src": "media/museum/m39737.webp"
+    },
+    {
+      "label": "Cards",
+      "note": "The house depends on a careful balance of edges.",
+      "src": "media/museum/m436821.webp"
+    },
+    {
+      "label": "Gold",
+      "note": "Little circles leave a great deal of space in the middle.",
+      "src": "media/museum/m453312.webp"
+    },
+    {
+      "label": "Violin",
+      "note": "Two long curves meet the dark bridge.",
+      "src": "media/museum/m503045.webp"
+    },
+    {
+      "label": "Velvet",
+      "note": "Red draws the eye to the seat before the carved back.",
+      "src": "media/museum/m1539.webp"
+    },
+    {
+      "label": "River",
+      "note": "After the storm the water makes a silver bend.",
+      "src": "media/museum/m10497.webp"
+    },
+    {
+      "label": "Apples",
+      "note": "A few bright circles hold the folds of the cloth in place.",
+      "src": "media/museum/m435882.webp"
+    },
+    {
+      "label": "Harvest",
+      "note": "A tree separates the resting figures from the distant fields.",
+      "src": "media/museum/m435809.webp"
+    },
+    {
+      "label": "Kingfisher",
+      "note": "The bird hangs just above the tips of the leaves.",
+      "src": "media/retail/kingfisher.webp"
+    },
+    {
+      "label": "Heron",
+      "note": "The neck of a pale bird echoes the curve of an iris.",
+      "src": "media/retail/heron.webp"
+    },
+    {
+      "label": "Bamboo",
+      "note": "Small wings cross the rigid line of a stem.",
+      "src": "media/retail/bamboo.webp"
+    },
+    {
+      "label": "Dragonfly",
+      "note": "Two pairs of thin wings break up the pattern of leaves.",
+      "src": "media/retail/dragonfly.webp"
+    },
+    {
+      "label": "Bridge",
+      "note": "Through the wooden supports the sky is still pink.",
+      "src": "media/retail/twilight.webp"
+    },
+    {
+      "label": "Umbrellas",
+      "note": "A line of round canopies crosses the bridge.",
+      "src": "media/retail/sunshower.webp"
+    }
+  ]
+}

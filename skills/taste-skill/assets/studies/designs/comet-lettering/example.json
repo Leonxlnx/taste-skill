@@ -1,0 +1,17 @@
+{
+  "lines": [
+    "Wild",
+    "in",
+    "bloom"
+  ],
+  "echo": "Bloom",
+  "caption": "A seasonal guide to flowering meadows.",
+  "paper": "#123d33",
+  "ink": "#fff5ce",
+  "head": "#f7ec54",
+  "middle": "#fc773c",
+  "tail": "#e7469c",
+  "length": 32,
+  "radius": 0.019,
+  "speed": 1
+}

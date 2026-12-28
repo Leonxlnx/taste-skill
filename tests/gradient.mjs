@@ -1,5 +1,6 @@
 // node tests/gradient.mjs [--no-browser]. Verify the pixels we ship, including
 // the edge of every reserved rectangle, independently of the editor display.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { crc32, inflateSync } from 'node:zlib';
@@ -11,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { startChrome, openTab } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { positions } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
+import { contactSheet, stops } from '../skills/taste-skill/scripts/lib/lens-sheet.mjs';
+import { paintTools } from '../skills/taste-skill/scripts/lib/paint-engine.mjs';
 import { forms, paint, reserve, shading, swatches, surfaceCSS } from '../skills/taste-skill/scripts/lib/gradient-engine.mjs';
 
 const root = fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(), 'taste-gradient-'));
@@ -20,7 +23,8 @@ const get = name => fs.readFileSync(file(name));
 const colors = ['14212c','057e70','e09652','f8eab9'];
 const settings = { colors, angle:301, at:'low-left', ink:'auto', shape:'pleat', focus:null, grain:3, seed:44 };
 const call = async (args, status=0) => {
-  const r = await runCheck([cli,...args],root,40000);
+  // A local picture starts Chrome, which can take 60 s on its own.
+  const r = await runCheck([cli,...args],root,args.includes('--image')?150000:40000);
   assert.equal(r.status,status,[args.join(' '),r.stderr,r.error].join('\n'));
   return r.stdout+r.stderr;
 };
@@ -81,10 +85,10 @@ function checkLibrary() {
 
 // Read the simple truecolor PNG stream and compare every channel with the
 // uncompressed field. The alpha channel must be opaque throughout.
-function decode(view,report) {
+function decode(view,report,expected) {
   const png=get(view+'.png');
   const {width:w,height:h,safe,bytes:length} = report.views[view];
-  const field=paint(report.recipe,w,h);
+  const field=expected??paint(report.recipe,w,h);
   assert.deepEqual(safe,field.safe);
   assert.equal(png.length,length);
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
@@ -120,6 +124,38 @@ function decode(view,report) {
   }
   assert.deepEqual(types,['IHDR','sRGB','IDAT','IEND']);
   if(safe)checkArea(field);
+}
+
+async function sheets(arg) {
+  const tools=paintTools();
+  const samples=['efdab0','fbffff','263542','9a3491','4b2a25','336492'].map(hex=>({color:'#'+hex,share:1/6,reach:.4}));
+  const dark=stops(samples,tools,'dark');
+  assert.equal(dark.length,5);
+  assert.deepEqual(stops(samples,tools,'light'),dark.slice().reverse());
+  assert(dark.every(code=>samples.some(s=>s.color==='#'+code)));
+  assert.throws(()=>stops(samples.slice(0,1),tools,'auto'));
+  const check=JSON.parse(await call([arg,'--at','high-center','--sheet','--seed','44','--json']));
+  const {image,report}=contactSheet({forms,paint},{...settings,at:'high-center',angle:0,grain:0});
+  assert.deepEqual(check,report);
+  assert.deepEqual(check,JSON.parse(get('sheet.json')));
+  assert.deepEqual(check.order.flat(),forms);
+  assert.equal(forms.length,16);
+  assert.equal(new Set(forms).size,forms.length);
+  assert.deepEqual(fs.readdirSync(file('')).sort(),['sheet.json','sheet.png']);
+  assert(!('shape' in report.options));
+  const {width,height,bytes}=image;
+  for(let i=0;i<forms.length;i++){
+    const left=350*(i%4),top=176*Math.floor(i/4);
+    for(const [x,w] of [[left,256],[left+260,74]]){
+      const o={...report.options,shape:forms[i]};
+      const expected=paint(o,w,160);
+      for(const row of [0,42,99,159]){
+        const at=((top+row)*width+x)*4;
+        assert.deepEqual(bytes.subarray(at,at+4*w),expected.bytes.subarray(row*w*4,(row+1)*w*4));
+      }
+    }
+  }
+  decode('sheet',{views:{sheet:{width,height,bytes:get('sheet.png').length}}},image);
 }
 
 async function interact(html) {
@@ -172,8 +208,12 @@ async function interact(html) {
       $('reverse').click();
       for(const b of $('shapes').children) {
         b.click(); await wait();
-        states.push(b.getAttribute('aria-pressed')==='true'&&$('current').textContent===b.textContent);
+        states.push(b.getAttribute('aria-pressed')==='true'&&$('current').textContent===b.textContent&&
+          $('recipe').value.includes('--shape '+b.textContent.toLowerCase()+' '));
       }
+      // Keep the example stable when the gallery grows.
+      [...$('shapes').children].find(b=>b.textContent.toLowerCase()==='prism').click();
+      await wait();
       const edited=$('recipe').value;
       const marked=!!document.querySelector('.outline')&&!document.querySelector('x-test')&&
         $('wide').nextElementSibling.textContent==='<x-test>Title';
@@ -247,7 +287,8 @@ try {
     [],['000000'],['888888,888888'],['abcdef,ff00ee,html'],['abc123,ff00ee,</script>'],
     [arg,'--seed','-1'],[arg,'--angle','360'],[arg,'--grain','9'],[arg,'--seed','4294967296'],
     [arg,'--ink','light'],[arg,'--at','__proto__'],[arg,'--shape','constructor'],[arg,'--name','..'],
-    [arg,'--focus','5,101'],[arg,'--focus',',1'],[arg,'--focus','2,3,4']
+    [arg,'--sheet','--large'],[arg,'--shape','rim','--sheet'],[arg,'--image','a.jpg'],
+    ['--image','https://example.org/a.jpg'],['--image','missing.png'],[arg,'--focus','5,101'],[arg,'--focus',',1'],[arg,'--focus','2,3,4']
   ]) assert.match(await call(args,1),/gradient:/);
   assert(!fs.existsSync(join(root,'.taste-skill')));
   const elsewhere=join(root,'elsewhere');
@@ -257,6 +298,7 @@ try {
   assert.deepEqual(fs.readdirSync(elsewhere),[]);
   fs.unlinkSync(join(root,'.taste-skill'));
   checkLibrary();
+  await sheets(arg);
   console.log('ok - all gradient shapes, eight text positions, both orientations, ink, CLI and link guards');
   const args=[arg,'--angle','301','--at','low-left','--shape','pleat','--grain','3','--seed','44','--json'];
   const report=JSON.parse(await call(args));
@@ -264,7 +306,7 @@ try {
   assert.deepEqual(report,JSON.parse(get('gradient.json')));
   decode('wide',report);decode('phone',report);
   const html=get('index.html').toString('utf8');
-  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const script=inlineProgram(html);
   new Script(script);
   assert(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
   assert.equal(get('surface.css').toString('utf8'),surfaceCSS(settings));
@@ -273,6 +315,13 @@ try {
   for(const [name,bytes] of files)assert.deepEqual(get(name),bytes,name);
   console.log('ok - reproducible editor, CSS and pixel-exact, checksummed PNG exports');
   if(!process.argv.includes('--no-browser')){
+    const privateName=join(root,'local only.png');
+    fs.copyFileSync(file('wide.png'),privateName);
+    const photo=JSON.parse(await call(['--image',privateName,'--sheet','--at','mid-right','--ink','dark','--seed','2','--json']));
+    assert(photo.options.colors.length>=2&&photo.options.colors.length<=5);
+    assert(photo.options.colors.every(c=>/^[a-f0-9]{6}$/.test(c)));
+    assert(!get('sheet.json').includes('local only'));
+    assert.equal(photo.options.at,'mid-right');
     await interact(html);
     console.log('ok - color edits, new variation, reset, all forms, text proof, in-memory exports and seven widths');
   }

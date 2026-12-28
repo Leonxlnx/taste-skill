@@ -1,0 +1,27 @@
+{
+  "heading": "Anatomy of a flower",
+  "intro": "Three ways petals grow around a centre.",
+  "backLabel": "All flowers",
+  "paper": "#f4e3e3",
+  "ink": "#341432",
+  "trace": "#9c1c50",
+  "duration": 1450,
+  "cellSize": 13,
+  "entries": [
+    {
+      "title": "Poppy",
+      "image": "media/transit/poppy.webp",
+      "caption": "The petals unfurl like a pleated skirt. At the rim they turn almost transparent."
+    },
+    {
+      "title": "Dahlia",
+      "image": "media/transit/pink.webp",
+      "caption": "A tight curl at the centre opens into a ring of broad pink petals."
+    },
+    {
+      "title": "Rose",
+      "image": "media/transit/white.webp",
+      "caption": "One pale edge slips behind the next. The folds cast just enough shadow to draw a spiral."
+    }
+  ]
+}

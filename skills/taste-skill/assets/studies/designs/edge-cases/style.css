@@ -1,0 +1,86 @@
+.edge-cases {
+  --ground: #063f48;
+  --ink: #d9fff3;
+  --accent: #ffffff;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Fraunces",Georgia,serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.edge-cases, .edge-cases * { box-sizing: border-box }
+.edge-cases button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.edge-cases button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.edge-cases img { display: block; user-select: none; -webkit-user-drag: none }
+.edge-cases .page, .edge-cases .story {
+  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:none; outline-offset:-3px;
+}
+.edge-cases .bar {
+  position:absolute; z-index:1; top:0; left:0; right:0; padding:2cqh 1.65cqw;
+  display:flex; align-items:center; justify-content:space-between; pointer-events:none; font-size:clamp(16px,1.67cqw,42px);
+  font-style:italic; letter-spacing:-.03em; text-shadow:0 1px 5px #0006;
+}
+.edge-cases .back { pointer-events:auto; text-shadow:inherit; padding:.45em }
+.edge-cases.reading .bar { background:linear-gradient(#071c2266,transparent); text-shadow:0 1px 5px #000b }
+.edge-cases .intro, .edge-cases .copy {
+  margin:0; font-size:clamp(26px,min(3.75cqw,7.3cqh),80px); letter-spacing:-.043em; line-height:1.04; font-weight:410;
+}
+.edge-cases .intro { min-height:50cqh; display:grid; place-items:center; padding:10cqh 11cqw; text-align:center }
+.edge-cases .strip { display:grid; grid-template-columns:repeat(2,1fr) }
+.edge-cases .case { position:relative; aspect-ratio:16/9; overflow:hidden; min-width:0; background:#0b1417 }
+.edge-cases .case:nth-child(3n), .edge-cases .case:last-child:nth-child(3n+1) { grid-column:span 2 }
+.edge-cases .case img, .edge-cases .scene img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.edge-cases .case img { transition:transform var(--time),opacity calc(var(--time)*.7) }
+.edge-cases .title, .edge-cases .read {
+  font-size:clamp(24px,3.54cqw,74px); line-height:1; color:var(--accent); font-style:italic; letter-spacing:-.045em;
+  text-shadow:0 1px 12px #0006;
+}
+.edge-cases .title { position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .28s }
+.edge-cases .case:is(:hover,:focus-visible) .title { opacity:1 }
+.edge-cases .case:is(:hover,:focus-visible) img { opacity:.66; transform:scale(1.055) }
+.edge-cases .story { background:var(--ground); opacity:0; transition:opacity calc(var(--time)*.5) }
+.edge-cases.reading .story { opacity:1 }
+.edge-cases .scene { display:grid; place-items:center; height:100cqh; position:relative; overflow:hidden }
+.edge-cases .read { position:relative; padding:.5em; max-width:94cqw }
+.edge-cases .read:hover { text-decoration:underline; text-underline-offset:.19em; text-decoration-thickness:1px }
+.edge-cases .copy { padding:11cqh 2cqw; min-height:69cqh; background:var(--ground) }
+.edge-cases .story>img { width:100%; height:94cqh; object-fit:cover }
+.edge-cases .next { background:var(--ground); width:100%; min-height:28cqh; font-size:clamp(25px,4cqw,74px); letter-spacing:-.04em }
+@media (hover:none) {
+  .edge-cases .title { opacity:1 }
+  .edge-cases .case img { opacity:.83 }
+}
+@container (aspect-ratio < 1/1) {
+  .edge-cases .intro { min-height:43cqh; padding:8cqh 6cqw; font-size:7.7cqw }
+  .edge-cases .bar { padding:2cqh 3cqw }
+  .edge-cases .case { aspect-ratio:.68 }
+  .edge-cases .case:nth-child(3n), .edge-cases .case:last-child:nth-child(3n+1) { aspect-ratio:1.3 }
+  .edge-cases .title { opacity:1; padding:4cqw; font-size:6.7cqw }
+  .edge-cases .read { font-size:12cqw }
+  .edge-cases .copy { font-size:7.6cqw; padding:11cqh 4cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-cases *, .edge-cases *::before, .edge-cases *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

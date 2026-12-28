@@ -1,0 +1,11 @@
+{
+  "name": "Pitch shift",
+  "source": "Grilli Type",
+  "url": "https://gt-alpina.com/",
+  "section": "GT Alpina, proportional and typewriter heading",
+  "observed": "2026-12-28",
+  "interaction": "Pause or step through the change from natural spacing to a fixed character width while the marker follows the shift.",
+  "adaptation": "A two-line poem in Fraunces moves between natural and typewriter spacing above a small passage set in warm brown.",
+  "kind": "type",
+  "references": []
+}

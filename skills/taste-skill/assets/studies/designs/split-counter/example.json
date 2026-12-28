@@ -1,0 +1,19 @@
+{
+  "words": [
+    "Last",
+    "light",
+    "on",
+    "the",
+    "water"
+  ],
+  "hours": 17,
+  "minutes": 26,
+  "hoursLabel": "Hours",
+  "minutesLabel": "Minutes",
+  "image": "media/community/fishing.webp",
+  "alt": "A person fishing at sunset",
+  "ink": "#282744",
+  "paper": "#f4e3ce",
+  "duration": 3400,
+  "distance": 135
+}

@@ -1,0 +1,49 @@
+.negative-lift {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.negative-lift *, .negative-lift *::before, .negative-lift *::after { box-sizing:border-box }
+.negative-lift [hidden] { display:none !important }
+.negative-lift button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.negative-lift button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.negative-lift .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.negative-lift .fill { position:absolute; inset:0; width:100%; height:100% }
+.negative-lift .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.negative-lift .reader::-webkit-scrollbar { display:none }
+.negative-lift .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.negative-lift .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.negative-lift .scene { perspective:180cqh; perspective-origin:center 53%; color:var(--ink); background:var(--paper) }
+.negative-lift .studio { background:var(--ink); color:var(--paper); overflow:hidden; perspective:180cqh; perspective-origin:center 53% }
+.negative-lift .intro { position:absolute; top:10%; width:100%; text-align:center; z-index:1 }
+.negative-lift .heading, .negative-lift .title { margin:0; font:400 min(8.9cqw,14.4cqh)/.98 "Instrument Serif",Georgia,serif; letter-spacing:-.043em }
+.negative-lift .advance, .negative-lift .examine, .negative-lift .back { font:500 clamp(14px,1.21cqw,24px)/1.1 "IBM Plex Mono",monospace; min-height:46px; padding:.45em 0; margin-top:1.75cqh }
+.negative-lift .advance { color:var(--accent) }
+.negative-lift .advance:hover, .negative-lift .examine:hover, .negative-lift .back:hover { text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px }
+.negative-lift .table { position:absolute; left:50%; overflow:hidden; background:var(--ink); box-shadow:0 12px 0 #031217,0 40px 90px #000b }
+.negative-lift .table .photo { filter:brightness(1.65) }
+.negative-lift .glass { position:absolute; transform-style:preserve-3d; cursor:zoom-in }
+.negative-lift .glass[aria-pressed=true] { cursor:zoom-out }
+.negative-lift .print { display:block; padding:4%; background:var(--paper); transform-origin:center; backface-visibility:hidden }
+.negative-lift .print .photo { object-position:50% 57% }
+.negative-lift .glass[aria-pressed=true] .print { transform:var(--face); padding:3% }
+.negative-lift .glass[aria-pressed=true] .photo { object-fit:contain }
+.negative-lift .glass:focus-visible .print { outline:4px solid var(--accent) }
+.negative-lift .after { position:absolute; top:29%; left:7cqw; width:33cqw }
+.negative-lift .title { text-wrap:balance; font-size:min(7.5cqw,11cqh) }
+.negative-lift .copy { max-width:32ch; margin:2.75cqh 0 0; font:400 clamp(16px,1.5cqw,30px)/1.28 "Archivo",sans-serif; letter-spacing:-.023em }
+.negative-lift .back { position:absolute; top:3%; left:7cqw; z-index:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .negative-lift .print { transition:transform .65s cubic-bezier(.22,.83,.33,1),padding .5s ease }
+}
+@container(max-aspect-ratio:92/100) {
+  .negative-lift .intro { top:16% }
+  .negative-lift .heading { font-size:17cqw }
+  .negative-lift .title { font-size:min(11.9cqw,6.6cqh) }
+  .negative-lift .after { top:61%; width:86cqw }
+  .negative-lift .copy { margin-top:1.4cqh; font-size:min(4.6cqw,2.5cqh) }
+  .negative-lift .back { top:1cqh }
+}

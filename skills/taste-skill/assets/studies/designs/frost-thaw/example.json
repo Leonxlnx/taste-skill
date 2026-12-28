@@ -1,0 +1,14 @@
+{
+  "label": "From sea to sand",
+  "before": "media/transit/ocean.webp",
+  "after": "media/transit/dune.webp",
+  "crystals": "media/transit/freeze.webp",
+  "heading": "Open water",
+  "firstLine": "The sea keeps one last fold of white.",
+  "secondLine": "The wind carries it ashore.",
+  "ending": "Open land",
+  "ink": "#fffbef",
+  "shade": "#152936",
+  "warmth": "#f8a05b",
+  "distance": 2.6
+}

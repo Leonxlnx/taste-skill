@@ -191,6 +191,15 @@ html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-poster .he
 @media (max-width: 639px) {
   /* a phone: the type keeps the width, the panel follows it whole, without the overlap */
   .hero--type-over-panel { --hc-size: clamp(48px, calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46))), 110px); }
+  /* A narrow display face may arrive late or never. Fit the fallback
+     before forcing a break. Keep both lines inside the gutters. */
+  :root:root .hero.hero.hero--type-over-panel h1 {
+    white-space: normal; overflow-wrap: anywhere;
+    font-size: min(var(--hc-size), calc(var(--hc-w) / (var(--hc-n, 11) * .53)));
+  }
+  @supports (font-size-adjust: ch-width .45) {
+    :root:root .hero.hero.hero--type-over-panel h1 { font-size: var(--hc-size); font-size-adjust: ch-width .45; }
+  }
   .hero--type-over-panel .hero__in { display: flex; flex-direction: column; gap: var(--s-5); height: 100%; }
   .hero--type-over-panel .hero__media { flex: 1 1 200px; min-height: 200px; height: auto; }
 }

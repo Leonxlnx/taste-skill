@@ -1,0 +1,37 @@
+{
+  "title": "Print pairs",
+  "note": "Drag a photograph to either side. You can also choose a side below the pair and tap a print.",
+  "first": "Replace left",
+  "second": "Replace right",
+  "prints": [
+    {
+      "name": "Atrium",
+      "author": "Declan Sun",
+      "src": "media/form/shadow.webp"
+    },
+    {
+      "name": "Staircase",
+      "author": "Koen Sweers",
+      "src": "media/form/flight.webp"
+    },
+    {
+      "name": "Columns",
+      "author": "Harry Le",
+      "src": "media/form/facade.webp"
+    },
+    {
+      "name": "Doorway",
+      "author": "the iop",
+      "src": "media/form/passage.webp"
+    },
+    {
+      "name": "Daylight",
+      "author": "Leo Gilgamesh",
+      "src": "media/form/flight-two.webp"
+    }
+  ],
+  "duration": 425,
+  "paper": "#261b2b",
+  "ink": "#f6f5f2",
+  "accent": "#ffc1bc"
+}

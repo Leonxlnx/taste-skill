@@ -1,0 +1,57 @@
+{
+  "title": "Built in pairs",
+  "category": "Architectural studies",
+  "grid": "Pairs",
+  "index": "Index",
+  "close": "Back",
+  "ground": "#ffc49d",
+  "ink": "#481735",
+  "accent": "#8b274c",
+  "font": "\"Inter Tight\",Arial,sans-serif",
+  "display": "\"Anton\",Impact,sans-serif",
+  "duration": 610,
+  "projects": [
+    {
+      "title": "Vertical cut",
+      "material": "Concrete",
+      "note": "Deep cuts in a concrete wall turn repeating shadows into a second elevation.",
+      "left": "media/form/facade.webp",
+      "right": "media/form/structure.webp"
+    },
+    {
+      "title": "Service stairs",
+      "material": "Steel",
+      "note": "Red handrails catch the edges of the afternoon light. Follow the color along the passage.",
+      "left": "media/form/flight.webp",
+      "right": "media/form/passage.webp"
+    },
+    {
+      "title": "Open corners",
+      "material": "Stone",
+      "note": "An open stair and the underside of a cantilever frame two pieces of the sky.",
+      "left": "media/form/sky.webp",
+      "right": "media/form/flight-two.webp"
+    },
+    {
+      "title": "The reading chair",
+      "material": "Wood",
+      "note": "From a quiet chair to a slice of daylight across a wall, the eye follows the shortest diagonal.",
+      "left": "media/form/seat.webp",
+      "right": "media/form/diagonal.webp"
+    },
+    {
+      "title": "A coat upstairs",
+      "material": "Plaster",
+      "note": "A coat left next to the doorway gives a room its scale.",
+      "left": "media/form/coat.webp",
+      "right": "media/form/wall.webp"
+    },
+    {
+      "title": "After light",
+      "material": "Glass",
+      "note": "Two long exposures map the changing direction of a single streak of light.",
+      "left": "media/form/arc.webp",
+      "right": "media/form/ray.webp"
+    }
+  ]
+}

@@ -23,6 +23,7 @@
   removed after the run. Exit 1 when a piece fell back (no WebGL, an error) or the page logged an error.
 */
 import './lib/help.mjs';
+import { callPage } from './lib/page-call.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { startChrome, CPU_GL } from './lib/browser.mjs';
@@ -104,10 +105,12 @@ try {
   })`);
   if (!n) throw new Error('no [data-three] piece on the page');
   for (let i = 0; i < n; i++) for (const [bi, at] of (beats || [o.at]).entries()) {
-    const res = await ev(`(() => { const h = document.querySelectorAll('[data-three]')[${i}];
-      if (!h.__three) return { state: h.dataset.threeState, error: (window.__threeKit || []).find((r) => r.el === h)?.error || null };
-      return { state: h.dataset.threeState, url: h.__three.snapshot(${JSON.stringify(type)}, ${o.quality}, ${at == null ? 'undefined' : at}), w: h.clientWidth, h: h.clientHeight };
-    })()`);
+    const res = await callPage(S, (index, format, quality, progress) => {
+      const h = document.querySelectorAll('[data-three]')[index];
+      if (!h.__three) return { state: h.dataset.threeState, error: (window.__threeKit || []).find(r => r.el === h)?.error || null };
+      const url = h.__three.snapshot(format, quality, progress ?? undefined);
+      return { state: h.dataset.threeState, url, w: h.clientWidth, h: h.clientHeight };
+    }, i, type, o.quality, at ?? null);
     const out = o.out.replace(/(\.[a-z]+)$/i, `${set.tag}${n > 1 ? '-p' + (i + 1) : ''}${beats ? '-' + (bi + 1) : ''}$1`).replace(/-p(\d+)(\.[a-z]+)$/i, '-$1$2');
     if (!res.url) { console.error(`three-poster: piece ${i + 1} has no canvas (${res.state}${res.error ? ': ' + res.error : ''})`); code = 1; continue; }
     const buf = Buffer.from(res.url.split(',')[1], 'base64');

@@ -1,0 +1,56 @@
+[data-carry-detail] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-carry-frame] {
+  display: block;
+  overflow: hidden;
+}
+
+[data-carry-frame] > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-carry-body][hidden],
+[data-carry-active] > [data-carry-item]:not([data-carry-current], [data-carry-away]),
+[data-carry-active] > [data-carry-index]:not([data-carry-away]),
+[data-carry-current] [data-carry-caption]:not([data-carry-away]) {
+  display: none !important;
+}
+
+[data-carry-current] [data-carry-open] {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+[data-carry-current] [data-carry-frame] {
+  height: auto;
+  overflow: visible;
+}
+
+[data-carry-current] [data-carry-frame] > img {
+  height: auto;
+  transform: none;
+  transform-origin: 0 0;
+}
+
+/* Preserve the real neighboring content for the first part of the move.
+   The temporary coordinates belong to its animation, never to inline style. */
+[data-carry-detail] [data-carry-away] {
+  position: absolute !important;
+  grid-area: auto !important;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+[data-carry-detail][data-carry-moving] {
+  overflow: clip;
+  overflow-anchor: none;
+}

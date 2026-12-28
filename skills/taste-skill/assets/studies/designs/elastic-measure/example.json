@@ -1,0 +1,17 @@
+{
+  "title": "When a column gets narrow",
+  "intro": "Place the description beside the picture and both share the same ground. Take away a little width and the words need somewhere else to go.",
+  "label": "Column width",
+  "image": "media/form/flight.webp",
+  "alt": "Red staircase seen through the structural frame of a building",
+  "caption": "The red stair",
+  "detail": "A diagonal flight of steps cuts across a grid of beams and columns.",
+  "closing": "Move the slider until the caption drops below the picture. The text has room to breathe again, but the next paragraph now starts lower on the page.",
+  "width": 620,
+  "minimum": 286,
+  "maximum": 660,
+  "paper": "#fff4e8",
+  "ink": "#282526",
+  "stage": "#3c2333",
+  "accent": "#e88e61"
+}

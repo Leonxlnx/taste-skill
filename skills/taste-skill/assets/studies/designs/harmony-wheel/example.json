@@ -1,0 +1,18 @@
+{
+  "title": "Colour pairs",
+  "description": "Move the ring to choose a base colour. The other swatches follow its hue.",
+  "pick": "Base colour",
+  "hue": 17,
+  "saturation": 93,
+  "lightness": 57,
+  "mode": 0,
+  "copy": "Copy palette",
+  "duration": 140,
+  "paper": "#ede851",
+  "ink": "#23234d",
+  "panel": "#24234b",
+  "text": "#fffefe",
+  "muted": "#c2c6fc",
+  "field": "#42416b",
+  "shadow": "#bab735"
+}

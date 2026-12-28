@@ -1,0 +1,61 @@
+.color-surge {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.color-surge *, .color-surge *::before, .color-surge *::after { box-sizing:border-box }
+.color-surge [hidden] { display:none !important }
+.color-surge button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.color-surge button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.color-surge .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.color-surge .fill { position:absolute; inset:0; width:100%; height:100% }
+.color-surge .film { background:var(--paper); overflow:hidden; pointer-events:none }
+.color-surge .layers { opacity:.38 }
+.color-surge .veil { transform:scale(1.065); filter:blur(.39cqw); mix-blend-mode:screen }
+.color-surge .hero, .color-surge .room { text-shadow:0 2px .8em rgba(23,9,0,.33) }
+.color-surge .heading, .color-surge .name { font:italic 500 min(15.6cqw,25cqh)/.92 "Cormorant Garamond",Georgia,serif; margin:0; letter-spacing:-.07em }
+.color-surge .heading { position:absolute; width:94%; left:3%; top:45%; transform:translateY(-50%); display:flex; justify-content:space-between; align-items:center; gap:.3em }
+.color-surge .eyebrow, .color-surge .intro, .color-surge .launch { position:absolute; left:50%; transform:translateX(-50%); text-align:center; text-wrap:balance }
+.color-surge .eyebrow, .color-surge .intro, .color-surge .counter { font:500 clamp(13px,1.05cqw,22px)/1.32 "IBM Plex Mono",monospace; text-transform:uppercase; margin:0 }
+.color-surge .eyebrow { top:22%; letter-spacing:.12em }
+.color-surge .intro { top:65.5%; max-width:42ch }
+.color-surge .launch, .color-surge .tools button { min-width:48px; min-height:46px; padding:.7em 1.28em; border-radius:4em; font:500 clamp(15px,1.15cqw,24px)/1.1 "Archivo",Arial,sans-serif; background:var(--ink); color:var(--paper) }
+.color-surge .launch { top:84%; white-space:nowrap }
+.color-surge .launch:hover, .color-surge .tools button:hover { color:var(--ink); background:var(--paper) }
+.color-surge .reader { overflow-y:auto; overflow-x:hidden; scrollbar-width:none; overscroll-behavior-y:contain }
+.color-surge .reader::-webkit-scrollbar { display:none }
+.color-surge .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.color-surge .lens { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.color-surge .item .photo, .color-surge .item .label { position:absolute; z-index:inherit; transform-origin:center; pointer-events:none }
+.color-surge .item .photo { width:34cqw; height:56cqh; object-position:50% 50% }
+.color-surge .label { width:36cqw }
+.color-surge .name { font-size:min(7.7cqw,12cqh); letter-spacing:-.045em; text-wrap:balance }
+.color-surge .caption { max-width:28ch; margin:2.7cqh 0 0; font:400 clamp(18px,1.5cqw,29px)/1.16 "Archivo",Arial,sans-serif; letter-spacing:-.015em; text-wrap:pretty }
+.color-surge .tools, .color-surge .controls { display:flex; justify-content:space-between; align-items:center; gap:1.55cqw }
+.color-surge .tools { position:absolute; left:3%; right:3%; bottom:4%; pointer-events:none }
+.color-surge .tools button { pointer-events:auto }
+.color-surge .tools .prev, .color-surge .tools .next { font-size:clamp(22px,1.69cqw,32px); padding:0 .6em }
+@container(max-aspect-ratio:92/100) {
+  .color-surge .heading { font-size:min(21.3cqw,10.4cqh); top:41%; flex-wrap:wrap; justify-content:center; gap:0 .24em; text-align:center }
+  .color-surge .heading .part:first-child { width:100% }
+  .color-surge .eyebrow { top:26%; white-space:nowrap }
+  .color-surge .intro { width:77%; top:55%; font-size:min(3.5cqw,2.52cqh) }
+  .color-surge .launch { top:76% }
+  .color-surge .item .photo { width:74cqw; height:39cqh }
+  .color-surge .label { width:74cqw; text-align:center }
+  .color-surge .name { font-size:min(13.2cqw,7.8cqh) }
+  .color-surge .caption { margin:1.4cqh auto 0; font-size:min(4.5cqw,2.6cqh) }
+  .color-surge .tools { left:5%; right:5% }
+  .color-surge .controls { gap:3.3cqw }
+  .color-surge .tools button { font-size:15px; padding:.68em .8em }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .color-surge .veil { animation:color-surge-drift 9s ease-in-out alternate infinite }
+}
+@keyframes color-surge-drift {
+  from { transform:scale(1.09) translate(-2%,3%) }
+  to { transform:scale(1.21) translate(3%,-4%) }
+}

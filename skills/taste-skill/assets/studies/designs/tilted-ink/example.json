@@ -1,0 +1,14 @@
+{
+  "lines": [
+    "An",
+    "Orange",
+    "Sea"
+  ],
+  "image": "media/transit/dune.webp",
+  "alt": "A thin crest divides an orange dune into light and shadow",
+  "paper": "#d8e6e8",
+  "ink": "#153441",
+  "reverse": "#fff5da",
+  "tilt": 24,
+  "response": 160
+}

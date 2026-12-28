@@ -6,8 +6,12 @@ for (const root of document.querySelectorAll('[data-part="logo-row"]')) {
   copy.setAttribute('aria-hidden', 'true');
   copy.inert = true;
   track.append(copy);
+  // Reading the content holds it still. The play button is not content:
+  // its focus (including the sticky hover after a tap) must not block Resume.
+  const hover = matchMedia('(hover: hover)');
   function allowed() {
-    return !frame.matches(':hover,:focus-within');
+    if (frame.matches(':focus-within') && !pause.matches(':focus')) return false;
+    return pause.matches(':focus-visible,:hover') || !hover.matches || !frame.matches(':hover');
   }
   function reset() {}
   function still() {
@@ -56,6 +60,8 @@ for (const root of document.querySelectorAll('[data-part="logo-row"]')) {
     pause.setAttribute('aria-label', paused ? 'Resume playback' : 'Pause playback');
     sync();
   };
+  for (const event of ['pointerenter', 'pointerleave'])
+    pause.addEventListener(event, () => setTimeout(sync));
   reduce.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(([entry]) => {

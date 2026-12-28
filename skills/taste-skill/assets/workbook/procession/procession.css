@@ -1,0 +1,305 @@
+[data-wb-procession] {
+  container: procession / inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+[data-wb-procession] * {box-sizing: border-box}
+[data-wb-procession] button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+[data-wb-procession] [hidden] {display: none}
+[data-wb-procession] button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+[data-wb-procession] .p-head,
+[data-wb-procession] nav,
+[data-wb-procession] footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px,2.4cqw,42px);
+}
+[data-wb-procession] .p-head {
+  min-height: 84px;
+  padding-inline: 4cqw;
+}
+[data-wb-procession] strong {
+  font-size: clamp(23px,3cqw,54px);
+  letter-spacing: -.085em;
+  transform: skew(-10deg);
+  font-weight: 1000;
+  overflow-wrap: anywhere;
+}
+[data-wb-procession] nav {margin-left: auto}
+[data-wb-procession] [aria-pressed=true] {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-thickness: .14em;
+}
+[data-wb-procession] nav button:not([hidden]),
+[data-wb-procession] .p-tray {
+  display: flex;
+  align-items: center;
+}
+[data-wb-procession] .p-thumb {
+  position: relative;
+  width: 23px;
+  margin-left: -10px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  min-width: 23px;
+}
+[data-wb-procession] .p-away {position: absolute; visibility: hidden}
+[data-wb-procession] .p-tray {position: relative; z-index: 4}
+[data-wb-procession] .p-tray:has(> :not(.p-away)) {margin-inline: 10px 12px}
+[data-wb-procession] .p-scene {
+  position: relative;
+  container: marquee / size;
+  height: clamp(256px,calc(100svh - 188px),55cqw);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+[data-wb-procession] .p-tile {
+  position: absolute;
+  width: min(31.5cqw,62cqh);
+  aspect-ratio: 100 / 130;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transform-origin: 0 0;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-wb-procession] [data-place=left] {
+  margin-left: max(-31.5cqw,-62cqh);
+  --tilt: -7deg;
+}
+[data-wb-procession] [data-place=right] {
+  margin-left: min(31.5cqw,62cqh);
+  --tilt: 7deg;
+}
+[data-wb-procession] [data-place=front] {
+  width: min(35.5cqw,71cqh);
+  --tilt: -1.6deg;
+  z-index: 3;
+}
+[data-wb-procession] [data-place=off] {
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-wb-procession] .p-print {
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 130;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background-color: var(--paper);
+  color: var(--ink);
+  rotate: var(--tilt,0deg);
+}
+[data-wb-procession] .p-tile .p-print {
+  box-shadow: 0 1.1em 2em -.7em rgb(0 0 0 / 32%);
+  transition: rotate 490ms cubic-bezier(.22,.74,.18,1);
+}
+[data-wb-procession] .p-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.8cqw 4cqw 0;
+  font-size: 5.2cqw;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+[data-wb-procession] .p-detail b:last-child {font-size: .82em; letter-spacing: -.02em}
+[data-wb-procession] svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  font-size: 43px;
+  font-weight: 1000;
+  letter-spacing: -1.75px;
+}
+[data-wb-procession] .p-motif,
+[data-wb-procession] .p-motif i {
+  position: absolute;
+  display: block;
+}
+[data-wb-procession] .p-coil {inset: 10% 0 55%; rotate: -7deg}
+[data-wb-procession] .p-coil i {
+  left: calc(7% + 5.45% * var(--i));
+  width: 26%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.95cqw solid;
+  rotate: 36deg;
+}
+[data-wb-procession] .p-eye {inset: 34.6% 0 28.5%; scale: 1.88 1}
+[data-wb-procession] .p-eye i {
+  left: 45.9%;
+  width: 8.2%;
+  height: 100%;
+  border-radius: 50%;
+  rotate: calc(15deg * var(--i));
+  background: currentColor;
+}
+[data-wb-procession] .p-eye::before,
+[data-wb-procession] .p-eye::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 100% 0;
+  background-color: var(--paper);
+  rotate: 45deg;
+  z-index: 1;
+}
+[data-wb-procession] .p-eye::after {
+  width: 11%;
+  background: currentColor;
+  border-radius: 50%;
+  scale: .54 1;
+}
+[data-wb-procession] .p-turn {inset: 62% 0 -7%; overflow: hidden}
+[data-wb-procession] .p-turn i {
+  top: 48%;
+  left: 50%;
+  translate: -50% -50%;
+  width: calc(88% - 7.3% * var(--i));
+  aspect-ratio: 1;
+  border: 2.3cqw solid;
+  rotate: calc(4.5deg * var(--i));
+}
+[data-wb-procession] .p-cut.p-coil {scale: -1 1}
+[data-wb-procession] .p-cut.p-eye i {border-radius: 0; width: 5.6%; left: 47.2%}
+[data-wb-procession] .p-cut.p-turn i {border-radius: 50%; left: 45%; top: 67%}
+[data-wb-procession] .p-caption {display: none}
+[data-wb-procession] .p-chosen:not([data-place=wall]) .p-print::after {
+  content: '✓';
+  display: grid;
+  place-content: center;
+  position: absolute;
+  inset: 2cqw auto auto 45%;
+  width: 10cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: 6cqw;
+}
+[data-wb-procession] footer {
+  justify-content: center;
+  min-height: 104px;
+  padding: 10px 0 24px;
+}
+[data-wb-procession] .p-action {
+  min-height: 54px;
+  border: 2px solid currentColor;
+  border-radius: 2em;
+  padding: 0 1.4em;
+}
+[data-wb-procession] :is(.p-next,.p-prev) {width: 54px}
+[data-wb-procession] :is(.p-next,.p-prev)::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 75%;
+  height: 24px;
+  background: currentColor;
+  clip-path: polygon(0 43%,85% 43%,63% 8%,69% 0,100% 50%,69% 100%,63% 92%,85% 57%,0 57%);
+}
+[data-wb-procession] .p-prev {scale: -1 1}
+[data-wb-procession].p-wall .p-scene {
+  container-type: normal;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(min(var(--n),4), minmax(0,1fr));
+  gap: 68px 2.5cqw;
+  margin: 20px auto 62px;
+  width: min(91%,calc(var(--n) * 47svh));
+  touch-action: auto;
+}
+[data-wb-procession] [data-place=wall] {
+  position: relative;
+  width: 100%;
+  inset: auto;
+  translate: none;
+}
+[data-wb-procession] [data-place=wall] .p-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  width: 100%;
+  height: 44px;
+  top: 100%;
+}
+[data-wb-procession] .p-caption::after {content: '×'; font-size: 1.6em}
+[data-wb-procession] p {
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(22px,3cqw,52px);
+  letter-spacing: -.05em;
+}
+[data-wb-procession] .p-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container procession (width < 720px) {
+  [data-wb-procession] .p-head > span {display: none}
+  [data-wb-procession] :is(.p-head,nav,footer) {gap: 12px; font-size: 14px}
+  [data-wb-procession] .p-scene {height: clamp(280px,calc(100svh - 188px),124cqw)}
+  [data-wb-procession] .p-tile {width: min(70cqw,62cqh)}
+  [data-wb-procession] [data-place=left] {margin-left: max(-65cqw,-62cqh)}
+  [data-wb-procession] [data-place=right] {margin-left: min(65cqw,62cqh)}
+  [data-wb-procession] [data-place=front] {width: min(79cqw,71cqh)}
+  [data-wb-procession].p-wall .p-scene {
+    grid-template-columns: repeat(min(var(--n),2), minmax(0,1fr));
+    column-gap: 4cqw;
+  }
+  [data-wb-procession] [data-place=wall] {width: 100%}
+  [data-wb-procession] .p-action {padding: 0 1em}
+  [data-wb-procession] .p-thumb:not(.p-away) {margin-left: -18px}
+  [data-wb-procession] .p-tray {max-width: 28px}
+}
+@container procession (width < 410px) {
+  [data-wb-procession] .p-thumb:not(.p-away) {margin-left: -21px}
+  [data-wb-procession] .p-tray:has(> :not(.p-away)) {margin-inline: 12px 7px}
+  [data-wb-procession] strong {font-size: 21px}
+}
+@media (hover: hover) {
+  [data-wb-procession] .p-action:hover {box-shadow: inset 0 0 0 2px}
+  [data-wb-procession] [data-place=left]:hover {--tilt: -4deg}
+  [data-wb-procession] [data-place=right]:hover {--tilt: 4deg}
+  [data-wb-procession] [data-place=wall]:hover .p-caption {text-decoration: underline}
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-wb-procession] .p-tile .p-print {transition: none}
+}

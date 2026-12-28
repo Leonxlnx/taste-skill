@@ -15,6 +15,7 @@
 //           FAILs a range input for guests outside the form, a select in the form passes
 //   Companion runs (the brief): clean10-a, clean9-a, openings, hero-match, deal-variety, clean-deal, clean7, layouts.
 //   TASTE_SKILL_TMP=<dir> node tests/clean11-a.mjs [--only 1,2,3,4,5,6] [--no-browser]
+import { withoutComments } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -81,7 +82,7 @@ try {
       assert.match(l, /top edge straight \(data-edge="straight"\)/, x.name + ': the opening line names the straight edge: ' + l);
     }
     for (const x of plans) assert.doesNotMatch(x.out, /data-edge="notch"/, x.name + ': a calm plan names the notch');
-    const kit = read(path.join(skill, 'assets', 'openings', 'sheet-rises.html')).replace(/<!--[\s\S]*?-->/g, ''), demo = read(path.join(skill, 'assets', 'openings', 'demo', 'sheet-rises.html'));
+    const kit = withoutComments(read(path.join(skill, 'assets', 'openings', 'sheet-rises.html'))), demo = read(path.join(skill, 'assets', 'openings', 'demo', 'sheet-rises.html'));
     assert.match(kit, /class="op-edge" data-edge="straight"/, 'the skeleton\'s edge is straight');
     assert.match(demo, /class="op-edge" data-edge="straight"/, 'the demo\'s edge is straight');
     assert.match(read(path.join(skill, 'assets', 'openings', 'openings.css')), /\.op-edge\[data-edge="straight"\] \{ display: none; \}/, 'openings.css draws nothing above a straight sheet');

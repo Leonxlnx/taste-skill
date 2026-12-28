@@ -89,6 +89,7 @@
   sheet <out>/index.html. Chrome is closed by its own PID.
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { callPage } from './lib/page-call.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -818,8 +819,7 @@ async function cmdShoot(a) {
           await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.momentsReady != null || performance.now() - t > 6000) r(); else setTimeout(w, 30); })(); })`);
           await ev('document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise((r) => setTimeout(r, 5000, 0))]) : 1');
           // the state: a scroll position relative to the moment's box, then a pointer path, then a wait
-          await ev(`(async () => {
-            const st = ${JSON.stringify(spec)};
+          await callPage(S, st => {
             const el = document.querySelector('[data-moment]');
             if (!el) return;
             const vh = innerHeight; const r = el.getBoundingClientRect(); const top = r.top + scrollY;
@@ -829,26 +829,15 @@ async function cmdShoot(a) {
             else if (st.see) y = r.height < vh ? top - (vh - r.height) / 2 : top;
             if (st.y != null) y = top + st.y;
             scrollTo(0, Math.max(0, Math.round(y)));
-          })()`);
+          }, spec);
           if (spec.pointer) {
-            const { result: { objectId } } = await S('Runtime.evaluate', { expression: 'globalThis' });
-            let box;
-            try {
-              const { result } = await S('Runtime.callFunctionOn', {
-                objectId,
-                functionDeclaration: function (selector) {
-                  const el = document.querySelector('[data-moment]');
-                  const target = (selector && el.querySelector(selector)) || el;
-                  const rect = target.getBoundingClientRect();
-                  return [rect.left, rect.top, rect.width, rect.height];
-                }.toString(),
-                arguments: [{ value: spec.pointer.target || null }],
-                returnByValue: true,
-              });
-              box = result.value;
-            } finally {
-              await S('Runtime.releaseObject', { objectId }).catch(() => {});
-            }
+            const box = await callPage(S, selector => {
+              const el = document.querySelector('[data-moment]');
+              if (!el) return null;
+              const target = (selector && el.querySelector(selector)) || el;
+              const rect = target.getBoundingClientRect();
+              return [rect.left, rect.top, rect.width, rect.height];
+            }, spec.pointer.target || null);
             if (!Array.isArray(box)) { console.log(`${m.id}-${W}-${st}: no box for the pointer`); continue; }
             const [x0, y0, w, h] = box;
             const from = spec.pointer.from || [0.3, 0.5], to = spec.pointer.to || from, n = spec.pointer.moves || 1;

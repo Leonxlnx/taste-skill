@@ -1,0 +1,24 @@
+{
+  "images": [
+    "media/transit/pink.webp",
+    "media/transit/poppy.webp"
+  ],
+  "titles": [
+    "Dahlia",
+    "Poppy"
+  ],
+  "eyebrow": "Botanical needlework",
+  "title": "Flowers",
+  "italic": "in thread",
+  "description": "Thousands of tiny crosses follow the folds of a petal.",
+  "colors": [
+    "#142335",
+    "#fff3ce",
+    "#ffa598",
+    "#a36a4a"
+  ],
+  "columns": 66,
+  "radius": 0.12,
+  "fade": 1.35,
+  "speed": 1
+}

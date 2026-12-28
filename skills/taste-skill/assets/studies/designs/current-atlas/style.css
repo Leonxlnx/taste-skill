@@ -1,0 +1,25 @@
+.airmass-earth{isolation:isolate;position:relative;container-type:size;width:100%;height:100%;min-height:260px;overflow:hidden;color:var(--awf-ink,#fff7dd);background:var(--awf-paper,#100f19);font:500 clamp(11px,1.1cqw,20px)/1.45 var(--awf-face,"IBM Plex Mono"),monospace;font-variant-numeric:tabular-nums}
+.airmass-earth canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.airmass-base{pointer-events:none}
+.airmass-flow{touch-action:none;cursor:grab;outline-offset:-3px}
+.airmass-flow:active{cursor:grabbing}
+.airmass-marker{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:13px;height:13px;pointer-events:none;border:1.5px solid var(--awf-ink);border-radius:50%;box-shadow:0 1px 5px #0006}
+.airmass-readout,.airmass-tools{position:absolute;left:max(15px,2.4cqmin);bottom:max(15px,2.4cqmin)}
+.airmass-readout{bottom:calc(max(15px,2.4cqmin) + 52px);white-space:pre;font:inherit;letter-spacing:-.02em;pointer-events:none;padding:6px 9px;background:color-mix(in srgb,var(--awf-paper) 83%,transparent);border-radius:3px}
+.airmass-tools{display:flex;align-items:center;gap:12px}
+.airmass-month{position:absolute;inset:0 auto 0 0;width:calc(100% - 55px);opacity:0;cursor:pointer;font:inherit}
+.airmass-legend{display:flex;align-items:center;height:44px;font:inherit;text-transform:uppercase;letter-spacing:.025em;white-space:nowrap;pointer-events:none}
+.airmass-legend::after{content:"";margin:0 5px 3px 12px;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.airmass-play{display:grid;place-items:center;appearance:none;font:600 13px/1 system-ui,sans-serif;cursor:pointer;width:44px;height:44px;border-radius:100%;border:1px solid color-mix(in srgb,currentColor 38%,transparent);padding:0;background:color-mix(in srgb,var(--awf-paper) 80%,transparent);color:inherit}
+.airmass-play:hover{border-color:currentColor}
+.airmass-flow:focus-visible,.airmass-month:focus-visible+.airmass-legend,.airmass-play:focus-visible{outline:2px solid currentColor}
+.airmass-note{position:absolute;bottom:calc(max(15px,2.4cqmin) + 11px);right:max(15px,2.4cqmin);letter-spacing:.04em;font:inherit;text-transform:uppercase;opacity:.8;pointer-events:none;text-align:right;white-space:pre-line}
+.airmass-earth [hidden]{display:none}
+@container(max-width:740px){
+ .airmass-note{top:max(18px,2.4cqmin);bottom:auto;left:max(15px,2.4cqmin);right:auto;text-align:left}
+ .airmass-earth{font-size:12px}
+}
+@container(max-height:440px){
+ .airmass-note{font-size:10px;max-width:29cqw}
+ .airmass-tools,.airmass-note,.airmass-readout{background:color-mix(in srgb,var(--awf-paper) 75%,transparent)}
+}

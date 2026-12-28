@@ -12,7 +12,7 @@ Keep motion small and short, inside a frame or in answer to a visitor. Set `data
 | [accordion](../assets/motion/parts/accordion/demo.html) | Specifications and questions | Short headings with independent answers | Hiding the primary offer |
 | [nav-highlight](../assets/motion/parts/nav-highlight/demo.html) | Desktop navigation | Short destinations and a real group of child links | Sliding the link text |
 | [snap-gallery](../assets/motion/parts/snap-gallery/demo.html) | A sequence of related plates | Images, captions and meaningful order | A single image |
-| [compare](../assets/motion/parts/compare/demo.html) | A proofing or editing section | Two registered images at the same scale | Unrelated crops |
+| [compare](../assets/motion/parts/compare/demo.html) | A proofing or editing section | One image to compare colour with monochrome, or two aligned views | Unrelated crops |
 | [price-toggle](../assets/motion/parts/price-toggle/demo.html) | Beside prices | Both totals, periods and currency | Concealing the annual total |
 | [copy-button](../assets/motion/parts/copy-button/demo.html) | Beside a reusable value | The exact selectable text | Acknowledging a failed copy |
 | [card-light](../assets/motion/parts/card-light/demo.html) | A material or product card | A readable card with a destination | A moving ground or touch-only interaction |

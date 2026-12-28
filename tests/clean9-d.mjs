@@ -28,6 +28,7 @@
 //           form is no text-only row; (k) a scene's fixed hold is one number; (l) one heading takes the statement size
 //           (r25 Kalkhof); (m) the nav part has a slot for the booking panel (r25 Osteria)
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-d.mjs [--only 1,2,3,4,5]
+import { callPage } from '../skills/taste-skill/scripts/lib/page-call.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -101,7 +102,10 @@ try {
         await t.ev(lib);
         const state = await t.ev(`(async () => { scrollTo(0, innerHeight * 2.4); await new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 200));
           const hero = document.querySelector('main > [data-opening]'); return { on: document.documentElement.classList.contains('op-on'), done: hero.hasAttribute('data-op-done'), vis: getComputedStyle(hero).visibility }; })()`);
-        const B = await t.ev(`(async () => { scrollTo(0, 0); return window.__st.bigCover(${JSON.stringify(id)}); })()`);
+        const B = await callPage(t.send, name => {
+          scrollTo(0, 0);
+          return window.__st.bigCover(name);
+        }, id);
         return { state, B };
       } finally { await t.close(); }
     };

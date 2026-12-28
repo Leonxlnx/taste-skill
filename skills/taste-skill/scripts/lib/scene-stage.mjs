@@ -4,6 +4,7 @@
 // stage: the scene is its picture, its held screen is its height, its ground runs to its foot. There, and only there,
 // the checks below turn from FAIL to WARN, with the reason in the message. A builder's own scene id, a section beside
 // the scene or any other check keeps its FAIL.
+import { visibleMarkup } from './source-markup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,7 @@ const isBigKit = id => {
 
 // the ids of the sections that hold a kit scene (the section itself, or one inside it), from the page source
 export function sceneSections(html) {
-  const src = String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+  const src = visibleMarkup(html);
   const out = [];
   const opens = [...src.matchAll(/<section\b([^>]*)>/gi)];
   opens.forEach((m, i) => {

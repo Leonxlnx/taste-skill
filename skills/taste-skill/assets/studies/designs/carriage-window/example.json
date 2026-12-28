@@ -1,0 +1,16 @@
+{
+  "outside": "media/cuts/city.webp",
+  "inside": "media/cuts/bench.webp",
+  "opening": {
+    "x": 0.632,
+    "y": 0.392,
+    "width": 0.126,
+    "height": 0.153
+  },
+  "enterLabel": "Take a seat",
+  "exitLabel": "Return to the platform",
+  "paper": "#ce9643",
+  "ink": "#312315",
+  "light": "#fff4d8",
+  "duration": 1760
+}

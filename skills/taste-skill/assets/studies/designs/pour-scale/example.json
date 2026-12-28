@@ -1,0 +1,116 @@
+{
+  "title": "Silver teapot",
+  "byline": "Jacob Boelen, 1690–1700",
+  "note": "Water rises in both the bowl and the spout. Open the section to vary the level and see where the two meet. The scale shows relative depth, independent of capacity.",
+  "src": "media/objects/teapot.webp",
+  "contour": [
+    [
+      39.53,
+      46.25
+    ],
+    [
+      65.31,
+      46.25
+    ],
+    [
+      67.66,
+      50
+    ],
+    [
+      69.38,
+      54.38
+    ],
+    [
+      70.63,
+      59.38
+    ],
+    [
+      88.28,
+      41.04
+    ],
+    [
+      90.78,
+      41.04
+    ],
+    [
+      70.16,
+      70.83
+    ],
+    [
+      68.44,
+      75
+    ],
+    [
+      64.84,
+      79.58
+    ],
+    [
+      62.81,
+      81.25
+    ],
+    [
+      58.28,
+      81.88
+    ],
+    [
+      53.28,
+      82.29
+    ],
+    [
+      46.56,
+      81.88
+    ],
+    [
+      41.88,
+      81.04
+    ],
+    [
+      39.69,
+      79.38
+    ],
+    [
+      37.5,
+      76.04
+    ],
+    [
+      36.09,
+      72.5
+    ],
+    [
+      35.16,
+      68.75
+    ],
+    [
+      34.69,
+      62.92
+    ],
+    [
+      35.31,
+      57.92
+    ],
+    [
+      36.25,
+      53.54
+    ],
+    [
+      37.97,
+      49.17
+    ]
+  ],
+  "top": 46.25,
+  "bottom": 82.3,
+  "measure": "depth",
+  "initial": 52,
+  "levels": [
+    "Low",
+    "Rising",
+    "High"
+  ],
+  "action": "Open section +",
+  "close": "Close section ×",
+  "duration": 700,
+  "paper": "#351737",
+  "ink": "#fefafa",
+  "ground": "#f7f7f4",
+  "liquid": "#00dddc"
+}

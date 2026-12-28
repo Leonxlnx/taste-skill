@@ -1,0 +1,31 @@
+{
+  "title": "The mending kit",
+  "intro": "Four tools for the seam that just gave way.",
+  "story": "Start with the torn edge. Measure the opening, pin the cloth flat and follow the old seam with a line of small stitches.",
+  "details": "Inside the kit",
+  "summary": "A tape for hems, a pair of shears and a spool of bright thread to make the repair part of the garment.",
+  "items": [
+    {
+      "name": "Thread",
+      "detail": "Persimmon"
+    },
+    {
+      "name": "Measuring tape",
+      "detail": "Flexible"
+    },
+    {
+      "name": "Pins",
+      "detail": "Glass heads"
+    },
+    {
+      "name": "Shears",
+      "detail": "Brass finish"
+    }
+  ],
+  "image": "media/equipment/tailor.webp",
+  "alt": "Orange thread, a measuring tape, pins and gold scissors",
+  "paper": "#ffefd8",
+  "ink": "#562639",
+  "accent": "#fdb775",
+  "travel": 3.3
+}

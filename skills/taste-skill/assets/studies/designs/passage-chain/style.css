@@ -1,0 +1,26 @@
+.passage-chain {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.passage-chain *, .passage-chain *::before, .passage-chain *::after { box-sizing:border-box }
+.passage-chain [hidden] { display:none !important }
+.passage-chain button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.passage-chain button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.passage-chain .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.passage-chain .fill { position:absolute; inset:0; width:100%; height:100% }
+.passage-chain .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.passage-chain .reader::-webkit-scrollbar { display:none }
+.passage-chain .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.passage-chain .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.passage-chain .scene::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(16deg,#140e067d,transparent 37%) }
+.passage-chain .title, .passage-chain .name { position:absolute; z-index:1; font-family:"Bodoni Moda",Georgia,serif; font-weight:400; letter-spacing:-.08em; line-height:1; text-shadow:0 1px 5px #1c160936 }
+.passage-chain .title { top:49%; left:50%; transform:translate(-50%,-50%); text-align:center; font-size:min(11.9cqw,20cqh); margin:0; white-space:nowrap; padding-right:.07em }
+.passage-chain .name { bottom:7cqh; left:4.55cqw; font-size:min(6.6cqw,12cqh); max-width:9em }
+@container (max-aspect-ratio:1/1) {
+  .passage-chain .title { font-size:17cqw; width:92%; white-space:normal; text-wrap:balance }
+  .passage-chain .name { font-size:12cqw; max-width:85% }
+}

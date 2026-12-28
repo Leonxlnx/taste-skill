@@ -1,0 +1,26 @@
+// One track per component root. Keep the application in charge of the
+// input, the result and all accessible names. The animation can be absent.
+const attached=new WeakMap()
+export function mount(root, options={}) {
+  if(!root?.querySelectorAll)return null
+  attached.get(root)?.destroy()
+  const actors={}
+  for(const key of Object.keys(recipe.actors)){
+    const nodes=root.querySelectorAll('[data-motion="'+key+'"]')
+    if(nodes.length!==1)return null
+    actors[key]=nodes[0]
+  }
+  if(new Set(Object.values(actors)).size!==Object.keys(actors).length)return null
+  const settings=recipe.event==='hover'?{...options,trigger:options.trigger??root}:options
+  const player=timeline(recipe,actors,settings)
+  if(!player.ready){player.destroy();return null}
+  const controller={
+    play:player.play,seek:player.seek,
+    destroy(){
+      player.destroy()
+      if(attached.get(root)===controller)attached.delete(root)
+    }
+  }
+  attached.set(root,controller)
+  return controller
+}

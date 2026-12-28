@@ -7,7 +7,7 @@
     "studio",
     "publication"
   ],
-  "contentNeeded": "Two registered images at the same scale",
+  "contentNeeded": "One image to compare colour with monochrome, or two aligned views",
   "avoid": "Unrelated crops",
   "numbers": {
     "range": "0–100%",

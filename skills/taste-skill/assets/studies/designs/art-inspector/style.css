@@ -1,0 +1,148 @@
+.art-inspector {
+  --ai-paper: #fff;
+  --ai-ink: #202124;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--ai-paper);
+  color: var(--ai-ink);
+  isolation: isolate;
+  font: 400 14px/20px Arial, sans-serif;
+  letter-spacing: .12px;
+}
+.art-inspector .ai-print {
+  appearance: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: zoom-in;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  transition: width var(--ai-duration), height var(--ai-duration), transform var(--ai-duration);
+  transition-timing-function: cubic-bezier(.2, 0, .1, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.art-inspector .ai-print:disabled { visibility: hidden }
+.art-inspector .ai-print:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.art-inspector.ai-open { touch-action: none; user-select: none }
+.art-inspector.ai-open .ai-print { cursor: grab; touch-action: none }
+.art-inspector.ai-drag .ai-print { cursor: grabbing }
+.art-inspector .ai-art, .art-inspector .ai-mini {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+.art-inspector .ai-lens {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: auto min(48px, 22%) -24px auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #222;
+  background: white;
+  box-shadow: 0 2px 6px #0003, 0 1px 2px #0002;
+  transition: opacity var(--ai-duration);
+}
+.art-inspector .ai-plus {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  transform: translate(-2px, -2px);
+}
+.art-inspector .ai-plus::before {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  font: 700 11px/10px Arial, sans-serif;
+}
+.art-inspector .ai-plus::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  width: 8px;
+  height: 2px;
+  transform-origin: left center;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.art-inspector .ai-caption {
+  overflow: auto;
+  position: absolute;
+  inset: 79.1% 0 0;
+  border-top: 1px solid #80808026;
+  padding: 4.1cqh 8cqw 16px;
+  transition: opacity var(--ai-duration);
+}
+.art-inspector .ai-record {
+  width: min(100%, 1024px);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  overflow-wrap: anywhere;
+}
+.art-inspector .ai-title, .art-inspector .ai-collection {
+  color: inherit;
+  letter-spacing: inherit;
+  font: 500 16px/24px Arial, sans-serif;
+  margin: 0;
+}
+.art-inspector .ai-place, .art-inspector .ai-date { margin: 0; opacity: .7; white-space: pre-wrap }
+.art-inspector .ai-credit { text-align: right }
+.art-inspector.ai-open .ai-caption, .art-inspector.ai-open .ai-lens { opacity: 0; pointer-events: none }
+.art-inspector .ai-overview {
+  position: absolute;
+  right: 10%;
+  top: 24%;
+  width: min(7cqw, 110px);
+  pointer-events: none;
+  overflow: hidden;
+  outline: 1px solid #0002;
+}
+.art-inspector .ai-finder {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 120px #0006;
+}
+.art-inspector .ai-overview, .art-inspector .ai-readout { opacity: 0; transition: opacity 160ms }
+.art-inspector.ai-locating .ai-overview { opacity: 1 }
+.art-inspector .ai-readout {
+  position: absolute;
+  inset: auto auto 24px 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  border-radius: 3px;
+  color: white;
+  background: #161616b5;
+  padding: 4px 21px;
+}
+@container (width < 670px) {
+  .art-inspector .ai-caption {
+    inset: 80.4% 0 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -2px 12px #0000000b;
+    padding: min(6.6cqh, 56px) 22.56cqw 14px;
+  }
+  .art-inspector .ai-record { display: block }
+  .art-inspector .ai-title { line-height: 20px }
+  .art-inspector .ai-credit, .art-inspector .ai-overview { display: none }
+  .art-inspector.ai-locating .ai-readout { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-inspector .ai-overview, .art-inspector .ai-readout { transition: none }
+}

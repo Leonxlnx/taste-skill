@@ -1,0 +1,42 @@
+.panorama-box { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.panorama-box * { box-sizing:border-box }
+.panorama-box button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.panorama-box button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.panorama-box [hidden] { display:none !important }
+.panorama-box .viewport { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:none }
+.panorama-box .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.panorama-box .track { height:290% }
+.panorama-box .pin { position:sticky; top:0; height:100cqh; overflow:hidden; --size:min(60cqw,106cqh) }
+.panorama-box .wash { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--stage) 84%,white),var(--stage) 75%) }
+.panorama-box .box,.panorama-box .edge { width:var(--size); aspect-ratio:2.05; position:absolute; top:50%; left:50%; perspective:950px }
+.panorama-box .box { z-index:1; cursor:pointer }
+.panorama-box .edge { pointer-events:none; opacity:.82; overflow:hidden; box-shadow:0 12px 30px #17091442 }
+.panorama-box .edge::after { content:""; position:absolute; inset:0; background:var(--paper); opacity:.2 }
+.panorama-box img { width:100%; height:100%; display:block; object-fit:cover }
+.panorama-box .half,.panorama-box .sleeve,.panorama-box .insert { position:absolute; display:block; overflow:hidden; background:var(--ink); box-shadow:0 3px 0 #9c978a,0 6px 0 #f4efd6,0 10px 0 #555144,0 20px 24px #29182b55 }
+.panorama-box .insert { inset:5% 22%; padding:1.75% }
+.panorama-box .half { top:0; height:100%; width:50% }
+.panorama-box .left { left:0 }
+.panorama-box .right { right:0 }
+.panorama-box .half img { position:absolute; top:0; width:200%; height:100%; max-width:none }
+.panorama-box .left img { left:0 }
+.panorama-box .right img { right:0 }
+.panorama-box .half::after { content:""; position:absolute; inset:0; border:calc(.01 * var(--size)) solid var(--ink) }
+.panorama-box .sleeve { inset:-1%; display:flex; background:var(--band); text-align:left }
+.panorama-box .wrapper { display:block; position:absolute; inset:0; mix-blend-mode:luminosity; opacity:.78 }
+.panorama-box .label { position:relative; padding:2% 5%; background:var(--band); font:570 calc(var(--size) * .026)/1 Archivo,sans-serif; align-self:end; margin:0 0 5% 0 }
+.panorama-box .kind { text-transform:uppercase; display:block; margin-bottom:.55em; letter-spacing:.06em }
+.panorama-box .name { font:820 calc(var(--size) * .111)/1 'Inter Tight',sans-serif; letter-spacing:-.07em }
+.panorama-box .title { opacity:0; position:absolute; top:6cqh; left:5cqw; z-index:2; pointer-events:none; text-shadow:0 1px 5px #0001 }
+.panorama-box .title p { margin:0 0 .45em; font:500 clamp(14px,1.35cqw,22px)/1 Archivo,sans-serif }
+.panorama-box h2 { font:750 min(5.4cqw,8cqh)/.95 'Inter Tight',sans-serif; margin:0; letter-spacing:-.057em }
+@container (max-aspect-ratio:1) {
+ .panorama-box .pin { --size:79cqw }
+ .panorama-box .edge { opacity:.5 }
+ .panorama-box .box,.panorama-box .edge { aspect-ratio:1.41 }
+ .panorama-box .title { top:16cqh; max-width:80cqw }
+ .panorama-box h2 { font-size:10cqw }
+ .panorama-box .label { font-size:3.3cqw }
+}
+
+@media (prefers-reduced-motion:reduce) { .panorama-box *, .panorama-box *::before, .panorama-box *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

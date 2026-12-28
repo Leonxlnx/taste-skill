@@ -1,0 +1,11 @@
+{
+  "name": "Glyph reveal",
+  "source": "Polestar",
+  "url": "https://www.polestar.com/global/polestar-5/",
+  "section": "Polestar 5 overview, opening film inside the numeral",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to enlarge the cutout around the moving road scene, then scroll back to restore the letter.",
+  "adaptation": "An editable letter frames a slowly moving photograph, with optional video and a local scroll area.",
+  "kind": "transition",
+  "references": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Dune atlas",
+  "source": "San Rita",
+  "url": "https://sanrita.ca/",
+  "section": "Opening trail map and scroll into the landscape",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to enlarge the inset terrain and follow the trail, or choose a waypoint to move directly to that part of the landscape.",
+  "adaptation": "Shaded ochre dunes take the place of the mountain map, with a large condensed field title and six keyboard-accessible trail stops.",
+  "kind": "background",
+  "references": []
+}

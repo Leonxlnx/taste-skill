@@ -1,0 +1,12 @@
+{
+  "name": "Contour view",
+  "source": "Mecha Corporation",
+  "url": "https://www.mechacorp.ai/",
+  "section": "Top-right mode switch in the isometric landing scene",
+  "observed": "2026-12-28",
+  "interaction": "The same object and slanted labels stay registered as the corner switch cycles between a dark study, luminous edge contours and a daylight rendering.",
+  "adaptation": "A ceramic catalogue replaces the robot with selectable museum vessels, close views of the glazes and rose-colored contours derived from each photograph.",
+  "kind": "transition",
+  "credit": "https://www.awwwards.com/inspiration/deal-a-new-terrain-mecha-corporation",
+  "references": []
+}

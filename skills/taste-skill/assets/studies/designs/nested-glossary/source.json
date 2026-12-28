@@ -1,0 +1,11 @@
+{
+  "name": "Nested glossary",
+  "source": "Nutshell by Nicky Case",
+  "url": "https://ncase.me/nutshell/",
+  "section": "What is Nutshell, recursive explanation",
+  "observed": "2026-12-28",
+  "interaction": "Open a term, expand the linked word inside its definition, then close one explanation or fold the whole glossary.",
+  "adaptation": "The software explainer becomes a field glossary for the coast, with marine photographs, thin outline pointers and a large blue-green serif index.",
+  "kind": "editorial",
+  "references": []
+}

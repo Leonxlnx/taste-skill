@@ -1,0 +1,34 @@
+.letter-burst { width: 100%; height: 100%; container-type: size; overflow: hidden; }
+.letter-burst .lb-port { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.letter-burst .lb-stage {
+  position: sticky; top: 0; display: block; width: 100%; height: 100%; overflow: hidden;
+  border: none; background: none; margin: 0; padding: 0; color: inherit; text-align: inherit; cursor: pointer;
+}
+.letter-burst :is(.lb-port, .lb-stage):focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.letter-burst { background: var(--lb-paper); color: var(--lb-ink); }
+.letter-burst .lb-photo {
+  position: absolute; width: min(41cqw, 65cqh); aspect-ratio: .94; left: 50%; top: 50%;
+  object-fit: cover; transform: translate(-50%, -50%);
+}
+.letter-burst .lb-title {
+  display: block; position: absolute; width: 100%; top: 50%; transform: translateY(-50%);
+  font: 520 min(15.8cqw, 24cqh)/.78 'Newsreader', Georgia, serif;
+  letter-spacing: -.077em; text-align: center;
+}
+.letter-burst .lb-line { display: block; white-space: pre; }
+.letter-burst .lb-line:nth-child(3) { font-style: italic; }
+.letter-burst .lb-letter { display: inline-block; transform-origin: 50% 45%; }
+.letter-burst .lb-note { display: block; position: absolute; width: 19cqw; text-align: left; }
+.letter-burst .lb-left { left: 5cqw; top: 22%; }
+.letter-burst .lb-right { right: 5cqw; bottom: 22%; }
+.letter-burst .lb-heading { display: block; margin-bottom: .42em; font: 510 3.15cqw/1 'Newsreader', Georgia, serif; letter-spacing: -.04em; }
+.letter-burst .lb-body { font: 440 1.48cqw/1.26 'Inter Tight', sans-serif; }
+@container (max-aspect-ratio: 1/1) {
+  .letter-burst .lb-photo { width: min(80cqw, 44cqh); }
+  .letter-burst .lb-title { font-size: min(29cqw, 23cqh); }
+  .letter-burst .lb-note { width: 80cqw; left: 10cqw; }
+  .letter-burst .lb-left { top: auto; bottom: 76%; }
+  .letter-burst .lb-right { top: 76%; bottom: auto; }
+  .letter-burst .lb-heading { font-size: min(7.5cqw, 5cqh); }
+  .letter-burst .lb-body { font-size: min(4.4cqw, 3cqh); }
+}

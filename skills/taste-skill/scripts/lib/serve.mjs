@@ -2,7 +2,7 @@
 //
 // A page is served over http to the skill's own headless Chrome, because Chrome runs no module script from file://.
 // The server:
-//   - listens on 127.0.0.1 only, on a port of the script's documented range (never 3000), for the run;
+//   - listens on 127.0.0.1 only, on an OS-assigned port or the script's explicit range, for the run;
 //   - answers GET and HEAD only (405 for anything else), and only a request whose Host is 127.0.0.1, localhost or
 //     [::1] (a page elsewhere that rebinds a name to this machine gets 403);
 //   - serves a file only when its real path, after the URL is decoded, ".." is resolved and every link and junction is
@@ -183,7 +183,7 @@ export function staticHandler(root, options = {}) {
 }
 
 // listen on 127.0.0.1 on the first free port from..to (3000 is never taken; from 0: any free port); resolves the port
-export function listenLocal(server, from, to = from) {
+export function listenLocal(server, from = 0, to = from) {
   if (from === 0) return new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(server.address().port)); });
   return new Promise((resolve, reject) => {
     let p = from;

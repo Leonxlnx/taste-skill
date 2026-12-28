@@ -1,0 +1,11 @@
+{
+  "name": "Three-part trip planner",
+  "source": "Airbnb",
+  "url": "https://www.airbnb.com/",
+  "section": "Homepage search capsule with destination, calendar and guest pickers",
+  "observed": "2026-12-28",
+  "interaction": "Choose a landscape, select a date range, adjust the size of your party, and open the resulting trip summary.",
+  "adaptation": "A local day-trip planner keeps the left, full-width and right anchors while using maroon lettering, a yellow search action and landscape photography.",
+  "kind": "navigation",
+  "references": []
+}

@@ -12,7 +12,7 @@ const plans={
     fit:0,level:[7.5,11.4],
     wide:['1fr 8fr 1fr','NNN/.T./.C./.A./WWW','auto auto auto auto 1fr'],
     rules:{N:spread,W:'align-self: center;','W img':'max-block-size: 45svh;'},
-    small:{page:'min-block-size: min(94svh,178vw);',T:'',C:'',A:'','W img':'max-block-size: 44svh;'}
+    small:{T:'',C:'',A:'','W img':'max-block-size: 44svh;'}
   },
   instrument:{
     level:[6.6,12.7],
@@ -23,7 +23,6 @@ const plans={
       W:'display: grid; align-content: center; align-self: stretch;'
     },
     small:{
-      page:'min-block-size: min(94svh,192vw);',
       W:'min-block-size: 0;',N:'flex-flow: row wrap; justify-self: stretch; align-items: center; '+spread
     }
   },
@@ -31,7 +30,7 @@ const plans={
     level:[5.25,10.6],fit:0,
     narrow:[single,'N/W/T/C/A','auto 1fr auto auto auto'],
     rules:{A:left,'W img':'max-block-size: min(80svh,54vw);'},
-    small:{page:'min-block-size: min(92svh,192vw);','W img':'max-block-size: 53svh;'}
+    small:{'W img':'max-block-size: 53svh;'}
   },
   showcase:{
     level:[7,12.2],
@@ -50,7 +49,7 @@ const plans={
       'S img':'object-fit: contain; object-position: center;'
     },
     small:{
-      page:'min-block-size: min(94svh,208vw);',C:'',A:left,N:spread,
+      C:'',A:left,N:spread,
       W:'min-block-size: 24svh;',S:'min-block-size: 24svh;',
       'W img':'object-position: center;','S img':'object-position: center;'
     }
@@ -68,7 +67,7 @@ const plans={
       'S img':'inline-size: 100%;'
     },
     small:{
-      page:'min-block-size: min(92svh,180vw);',N:'max-inline-size: none; '+spread,
+      N:'max-inline-size: none; '+spread,
       'W img':'max-block-size: 42svh;',
       'S img':'inline-size: max(100%,680px); max-inline-size: none;'
     }

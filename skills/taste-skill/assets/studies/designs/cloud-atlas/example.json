@@ -1,0 +1,34 @@
+{
+  "heading": "An island in the mist",
+  "intro": "Where the trees end, a narrow ribbon of white sand follows the reef.",
+  "enter": "See the coast",
+  "back": "Above the clouds",
+  "duration": 2480,
+  "paper": "#042c2b",
+  "ink": "#fef9dd",
+  "accent": "#ffcf73",
+  "water": "media/scenes/mist.webp",
+  "clouds": "media/scenes/white.webp",
+  "map": "media/scenes/island.webp",
+  "mapDescription": "Forest and pale reef separated by the winding coast road.",
+  "places": [
+    {
+      "x": 0.388,
+      "y": 0.275,
+      "title": "Canopy",
+      "copy": "The treetops form a dark ridge against the open water."
+    },
+    {
+      "x": 0.426,
+      "y": 0.563,
+      "title": "Coast road",
+      "copy": "The road follows the narrow ground between forest and beach."
+    },
+    {
+      "x": 0.61,
+      "y": 0.665,
+      "title": "Reef flat",
+      "copy": "Patches of green and ochre show through the clear shallows."
+    }
+  ]
+}

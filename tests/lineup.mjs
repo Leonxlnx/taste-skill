@@ -1,4 +1,5 @@
 // node tests/lineup.mjs [--no-browser]
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -13,7 +14,7 @@ const tool = fileURLToPath(new URL('../tools/lineup.mjs', import.meta.url));
 const root = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'taste-lineup-'));
 const out = path.join(root, '.taste-skill/lineup.html');
 const run = (args, status = 0) => {
-  const r = spawnSync(process.execPath, [tool, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: args[0]==='--screens'?80000:10000 });
+  const r = spawnSync(process.execPath, [tool, ...args], { cwd: root, windowsHide: true, encoding: 'utf8', timeout: ['--screens','--pages'].includes(args[0])?80000:10000 });
   assert.equal(r.status, status, r.stderr);
   return r.stdout + r.stderr;
 };
@@ -108,7 +109,104 @@ async function screenshots() {
       return document.querySelector('#duo button:last-child').textContent==='Inspect C';
     }));
     console.log('ok - local previews, moved pictures, quiet fields, pair view, wipe and geometry mode');
+    await longPages(tab);
   } finally { await b.close(); }
+}
+
+async function longPages(tab){
+  const files=[];
+  const make=(i,frames=[0,500,1000,1500],page='page.jpg')=>{
+    const report={format:'taste-look/1',private:sentinel,page,views:[{
+      width:800,height:500,image:'800x500.jpg',frames,shape:{strokes:true,private:sentinel}
+    }]};
+    fs.writeFileSync(path.join(root,files[i]),JSON.stringify(report));
+  };
+  for(let i=0;i<5;i++){
+    const folder=path.join(root,'long'+i);
+    fs.mkdirSync(folder);
+    files.push('long'+i+'/report.json');
+    make(i);
+    const {lead,body}=await tab.evaluate(i=>{
+      const c=document.createElement('canvas'),g=c.getContext('2d');
+      c.width=800;c.height=500;
+      g.fillStyle=['#ffdccc','#ffefff','#232933','#bdbdbd','#353535'][i];
+      g.fillRect(0,0,800,500);
+      if(i<3){
+        const art=g.createImageData(500,240);
+        for(let y=0;y<240;y++)for(let x=0;x<500;x++){
+          const color=128+111*Math.sin(1.40*x+(i%2?.62:-.89)*y);
+          art.data.set([color,color,color,255],(y*500+x)*4);
+        }
+        g.putImageData(art,15+i*110,100);
+      }
+      const jpeg=()=>c.toDataURL('image/jpeg',.92).split(',')[1];
+      const lead=jpeg();
+      c.width=532;c.height=1329;
+      g.fillStyle=['white','black','#9faf11','#bcbcbc','#dddddd'][i];
+      g.fillRect(0,0,532,1329);
+      g.fillStyle='#eee';
+      g.fillRect(8,354,516,967);
+      if(i===2){g.translate(532,0);g.scale(-1,1)}
+      if(i<3){
+        g.fillStyle='#244';
+        g.fillRect(8,400,236,340);
+        g.fillRect(110,827,410,80);
+        g.fillRect(346,950,178,320);
+      }
+      return {lead,body:jpeg()};
+    },i);
+    fs.writeFileSync(path.join(folder,'800x500.jpg'),Buffer.from(lead,'base64'));
+    fs.writeFileSync(path.join(folder,'page.jpg'),Buffer.from(body,'base64'));
+  }
+  const args=['--pages',...files];
+  assert(!run(files).includes('Fine diagonal'),'ignore patterns declared in the report');
+  const msg=run(args);
+  assert.match(msg,/REPEATED 800×500 A, B, C +Fine diagonal/);
+  assert.match(msg,/A and B .*areas of light and dark match/);
+  assert.match(msg,/A and C .*mirror each other/);
+  const html=fs.readFileSync(out,'utf8');
+  assert(!html.includes(sentinel)&&!html.includes('800x500.jpg')&&!html.includes(root));
+  const result=JSON.parse(html.match(/id="measurements">(.+)<\/script>/)[1]);
+  assert.deepEqual(result.pairs.filter(p=>p.reason?.includes('Below the opening')).map(p=>[p.i,p.j]).sort(),[[0,1],[0,2],[1,2]]);
+  assert(result.reports.flat().every(v=>v.page.w===516&&v.page.h===1290&&v.page.v===323&&!v.frames&&!v.page.features));
+  await tab.call('Page.navigate',{url:pathToFileURL(out).href+'?long'});
+  const until=Date.now()+7000;
+  while(!await tab.evaluate(()=>document.querySelector('#sliceA')?.naturalWidth===516)){
+    if(Date.now()>until)assert.fail('Long page missing');
+    await pause(40);
+  }
+  assert(await tab.evaluate(()=>{
+    const el=q=>document.querySelector(q),click=q=>el(q).click();
+    const move=()=>el('#sliceA').style.transform;
+    if(el('#chapters').hidden||document.documentElement.scrollWidth>innerWidth)return false;
+    const first=move();
+    click('[data-part="end"]');
+    if(first===move()||move()!==el('#sliceB').style.transform||el('#progress').textContent!=='100%')return false;
+    click('[data-part="all"]');
+    if(!el('#position').hidden||move()!=='none')return false;
+    click('[data-part="start"]');
+    el('#along').value='50';
+    el('#along').dispatchEvent(new Event('input'));
+    if(el('#position').hidden||move()!==first)return false;
+    click('#boxes');
+    return el('#chapters').hidden;
+  }),'scroll comparison, full page, slider and boxes');
+  for(const frames of [[1],[-1],[0,2,1],[0,'999'],[0,null],[0,1e9],Array(101).fill(0)]){
+    make(0,frames);
+    assert.match(run(args,1),/report under/);
+  }
+  make(0,undefined,'../page.jpg');
+  assert.match(run(args,1),/report under/);
+  make(0,[0,400]);
+  assert.match(run(args,1),/page.jpg/);
+  make(0);
+  const page=path.join(root,'long0','page.jpg');
+  fs.linkSync(page,page+'.copy');
+  assert.match(run(args,1),/page.jpg/);
+  fs.unlinkSync(page);
+  assert.match(run(args,1),/page.jpg/);
+  assert.equal(fs.readFileSync(out,'utf8'),html,'partial strips never replace a good comparison');
+  console.log('ok - matching and reflected lower pages, repeated fine artwork, quiet fields, privacy and strip guards');
 }
 
 function screenGuards(){
@@ -221,7 +319,7 @@ try {
   assert.deepEqual(page.reports[0][0].shape.menu, shape.menu);
   assert.equal(page.pairs.filter(p => p.inspect).length, 1);
   assert.deepEqual(page.reports[2][0].shape, { heading: null, action: null, media: [4, 8, 24, 36] });
-  new Script(html.match(/<script>([\s\S]+?)<\/script>/)[1]);
+  new Script(inlineProgram(html));
   save('one-size.json', [view(740, 670, {})]);
   save('bad.json', [sample[0], sample[0]]);
   fs.writeFileSync(path.join(root, 'too-big.json'), ' '.repeat(2000001));

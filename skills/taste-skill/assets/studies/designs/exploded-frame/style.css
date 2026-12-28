@@ -1,0 +1,39 @@
+.exploded-frame { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.exploded-frame * { box-sizing:border-box }
+.exploded-frame button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.exploded-frame button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.exploded-frame [hidden] { display:none !important }
+.exploded-frame .viewport { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:none; --spread:min(29cqw,47cqh); --size:min(51cqw,68cqh); --height:calc(var(--size) * .76) }
+.exploded-frame .viewport:focus-visible { outline:2px solid var(--accent); outline-offset:-4px }
+.exploded-frame .track { height:290% }
+.exploded-frame .pin { position:sticky; top:0; height:100cqh; overflow:hidden; background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--paper),var(--ink) 11%),var(--paper) 66%) }
+.exploded-frame .plane { position:absolute; left:50%; top:46%; width:var(--size); height:var(--height); transform-origin:50%; pointer-events:none; backface-visibility:hidden }
+.exploded-frame .mount { background:linear-gradient(145deg,#8c6841,#664d31); box-shadow:0 12px 0 #45311a,11px 20px 30px #0006 }
+.exploded-frame .print { background:var(--mat); padding:min(4cqw,6cqh) }
+.exploded-frame .work { width:100%; height:100%; object-fit:cover; display:block }
+.exploded-frame .mat { border:min(5cqw,7cqh) solid var(--mat); box-shadow:inset 4px -3px 4px #0003, 5px 5px 0 color-mix(in srgb,var(--mat),black 26%) }
+.exploded-frame .glazing { border:1px solid #edffff8a; background:linear-gradient(127deg,#faffff0f 9%,#faffff21 28%,transparent 28.1%,#ffffff02 61%,#ffffff1d 61.2%,#ffffff0d 72%,transparent 72.2%); box-shadow:inset -1px 3px 0 #c6ffff9c,2px 3px 0 #68d3cd73 }
+.exploded-frame .edge { border:min(1.7cqw,2.4cqh) solid var(--frame); box-shadow:inset 3px -4px 1px #0005,0 -1px 1px #ffffff90,5px 4px 0 color-mix(in srgb,var(--frame),black 25%),9px 10px 0 color-mix(in srgb,var(--frame),black 48%),13px 15px 13px #0004 }
+.exploded-frame .label { position:absolute; left:calc(50% + var(--spread) * var(--pos)); opacity:0; font:500 clamp(11px,1.15cqw,18px)/1.2 'Space Grotesk',sans-serif; text-transform:uppercase; letter-spacing:.03em; text-align:center; text-shadow:0 1px 5px #000; width:24cqw; z-index:2 }
+.exploded-frame .label::before { content:""; position:absolute; left:50%; height:min(13cqh,12cqw); border-left:1px solid var(--accent) }
+.exploded-frame .north { bottom:calc(54% + var(--height) * .65 + 2.5cqh) }
+.exploded-frame .south { top:calc(46% + var(--height) * .65 + 2.5cqh) }
+.exploded-frame .north::before { top:calc(100% + 6px) }
+.exploded-frame .south::before { bottom:calc(100% + 6px) }
+.exploded-frame .action { position:absolute; bottom:4.2%; left:50%; transform:translateX(-50%); background:var(--accent); color:var(--paper); min-width:190px; min-height:44px; padding:.9em 1.8em; font:700 clamp(12px,1cqw,18px)/1 'Space Grotesk',sans-serif; transition:background 160ms }
+.exploded-frame .action:hover { background:var(--ink) }
+@container (max-aspect-ratio: 1) {
+  .exploded-frame .viewport { --spread:29.5cqw; --size:54cqw; --height:52cqw }
+  .exploded-frame .pin { transform:none }
+  .exploded-frame .label { width:29cqw; font-size:clamp(10px,2.8cqw,15px) }
+  .exploded-frame .label::before { height:19cqw }
+  .exploded-frame .north { bottom:calc(54% + 47cqw) }
+  .exploded-frame .south { top:calc(46% + 47cqw) }
+  .exploded-frame .action { bottom:8% }
+}
+@container (max-height:520px) and (min-aspect-ratio:1) {
+  .exploded-frame .viewport { --size:62cqh }
+  .exploded-frame .action { bottom:2%; min-height:32px }
+}
+
+@media (prefers-reduced-motion:reduce) { .exploded-frame *, .exploded-frame *::before, .exploded-frame *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

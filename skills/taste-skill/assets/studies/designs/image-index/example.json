@@ -1,0 +1,77 @@
+{
+  "title": "Object Rooms",
+  "byMaterial": "Materials",
+  "byObject": "Objects",
+  "entries": [
+    {
+      "title": "Fluted vase",
+      "material": "Clay",
+      "src": "media/retail/vase-19979.webp"
+    },
+    {
+      "title": "Evening gown",
+      "material": "Cloth",
+      "src": "media/retail/dress-106570.webp"
+    },
+    {
+      "title": "Bridge in rain",
+      "material": "Paper",
+      "src": "media/retail/sunshower.webp"
+    },
+    {
+      "title": "Writing desk",
+      "material": "Wood",
+      "src": "media/objects/desk-1.webp"
+    },
+    {
+      "title": "Yellow glaze",
+      "material": "Clay",
+      "src": "media/retail/vase-9335.webp"
+    },
+    {
+      "title": "Trailing skirt",
+      "material": "Cloth",
+      "src": "media/retail/dress-105416-detail.webp"
+    },
+    {
+      "title": "Willow birds",
+      "material": "Paper",
+      "src": "media/retail/swallows.webp"
+    },
+    {
+      "title": "Armchair",
+      "material": "Wood",
+      "src": "media/objects/armchair.webp"
+    },
+    {
+      "title": "Ink and silk",
+      "material": "Cloth",
+      "src": "media/objects/kimono-red-2.webp"
+    },
+    {
+      "title": "Long neck",
+      "material": "Clay",
+      "src": "media/retail/vase-19892.webp"
+    },
+    {
+      "title": "Dragonfly",
+      "material": "Paper",
+      "src": "media/retail/dragonfly.webp"
+    },
+    {
+      "title": "Rocker",
+      "material": "Wood",
+      "src": "media/objects/rocker.webp"
+    },
+    {
+      "title": "Jade green",
+      "material": "Clay",
+      "src": "media/retail/vase-19839.webp"
+    }
+  ],
+  "ground": "#e8f0db",
+  "ink": "#372216",
+  "accent": "#905d33",
+  "font": "\"Newsreader\",Georgia,serif",
+  "duration": 460
+}

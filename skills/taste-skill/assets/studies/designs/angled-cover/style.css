@@ -1,0 +1,50 @@
+.angled-cover {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.angled-cover *, .angled-cover *::before, .angled-cover *::after { box-sizing:border-box }
+.angled-cover [hidden] { display:none !important }
+.angled-cover button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.angled-cover button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.angled-cover .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.angled-cover .fill { position:absolute; inset:0; width:100%; height:100% }
+.angled-cover .listing { overflow:hidden }
+.angled-cover .index-title { position:absolute; margin:0; top:4cqh; right:4cqw; font:600 3.5cqw/1 "Bricolage Grotesque",sans-serif; letter-spacing:-.06em }
+.angled-cover .ticket { position:absolute; width:min(30cqw,48cqh); aspect-ratio:.716; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-10deg); background:var(--tone); border-radius:1.5cqw }
+.angled-cover .ticket[data-slot="-1"] { left:0; top:38% }
+.angled-cover .ticket[data-slot="1"] { left:99%; top:69% }
+.angled-cover .crop, .angled-cover .circle, .angled-cover .flight, .angled-cover .plate { overflow:hidden }
+.angled-cover .crop { border-radius:inherit }
+.angled-cover .circle { position:absolute; width:45%; aspect-ratio:1; border-radius:50%; left:-43%; top:-12%; box-shadow:0 1.6cqh 3cqh color-mix(in srgb,var(--tone) 50%,transparent) }
+.angled-cover .ticket[data-slot="1"] .circle { top:58%; left:-59% }
+.angled-cover .label { position:absolute; left:113%; top:16%; writing-mode:vertical-rl; white-space:nowrap; font:400 2.45cqw/1 "Bebas Neue",Impact,sans-serif }
+.angled-cover .arrow { position:absolute; top:46%; left:94%; width:18%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:var(--tone); font:400 2.5cqw/1 Arial,sans-serif }
+.angled-cover .ticket:hover .arrow { background:var(--ink); color:var(--tone) }
+.angled-cover .ticket:focus-visible { outline-offset:3px }
+.angled-cover .reader { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; text-align:center }
+.angled-cover .reader::-webkit-scrollbar { display:none }
+.angled-cover .hero { height:59cqh; background:var(--ink) }
+.angled-cover .badge { position:relative; margin:-8cqh auto 0; width:max-content; max-width:90cqw; padding:2.4cqh 5cqw 3.7cqh; font:400 min(8.5cqw,12cqh)/1 "Bebas Neue",Impact,sans-serif; border-radius:100px; background:linear-gradient(to bottom,var(--tone),var(--paper)) }
+.angled-cover .copy { max-width:26em; margin:0 auto 8cqh; font:450 min(2.2cqw,4.35cqh)/1.16 "Bricolage Grotesque",sans-serif; text-wrap:balance }
+.angled-cover .plate { width:73%; height:67cqh; margin:auto; border-radius:1.4cqw }
+.angled-cover .onward { width:100%; margin-top:11cqh; display:block; text-align:center }
+.angled-cover .next-name { display:block; margin-bottom:5cqh; font-size:clamp(17px,2cqw,28px) }
+.angled-cover .onward .photo { height:28cqh }
+.angled-cover .back { position:absolute; z-index:3; top:2.2cqh; left:2.5cqw; padding:12px 19px; background:var(--paper); border-radius:2em; font-weight:550 }
+.angled-cover .flight { position:absolute; pointer-events:none; background:var(--paper) }
+@container (max-aspect-ratio: 1/1) {
+  .angled-cover .ticket { width:55cqw }
+  .angled-cover .ticket[data-slot="-1"] { left:-16%; top:28% }
+  .angled-cover .ticket[data-slot="1"] { left:112%; top:79% }
+  .angled-cover .ticket[data-slot="1"] .circle { left:-57%; top:57% }
+  .angled-cover .index-title { font-size:9cqw; left:6cqw }
+  .angled-cover .label { font-size:6cqw }
+  .angled-cover .arrow { font-size:6cqw }
+  .angled-cover .copy { width:88%; font-size:5.7cqw }
+  .angled-cover .badge { padding:3cqh 7cqw 4cqh; font-size:14cqw; margin-top:-6cqh }
+  .angled-cover .plate { width:89%; height:50cqh }
+}

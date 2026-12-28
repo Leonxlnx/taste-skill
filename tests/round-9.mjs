@@ -163,21 +163,35 @@ if (want('help')) {
   const stamp = () => written.map((f) => fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0).join(',');
   const before = stamp();
   const cwd = fs.mkdtempSync(path.join(TMP, 'help-'));
+  let libraries = 0;
   for (const file of scripts) {
     const src = fs.readFileSync(file, 'utf8');
-    assert.match(src, /^import '(?:\.\.?\/)+(?:scripts\/)?lib\/help\.mjs';/m, path.relative(SKILL, file) + ' imports lib/help.mjs');
-    const firstImport = src.split(/\r?\n/).findIndex((l) => /^import\s/.test(l));
-    assert.match(src.split(/\r?\n/)[firstImport], /lib\/help\.mjs/, path.relative(SKILL, file) + ': lib/help.mjs is its first import');
+    // Some reusable modules are copied directly into a browser project. A Node
+    // help import would break them. Run both flags on these files too, and
+    // reject a silent CLI masquerading as a library.
+    const library = /^assets\/(?:continuity|contours|exhibit|layers|panels|prints|solid|typeset|units)\/[^/]+\.mjs$/.test(path.relative(SKILL, file).split(path.sep).join('/')) &&
+      /^export\s/m.test(src) && !/^#!|^import\b.*['"]node:|\bprocess\.|import\.meta\.main|lib\/help\.mjs/m.test(src);
+    if (library) libraries++;
+    else {
+      assert.match(src, /^import '(?:\.\.?\/)+(?:scripts\/)?lib\/help\.mjs';/m, path.relative(SKILL, file) + ' imports lib/help.mjs');
+      const firstImport = src.split(/\r?\n/).findIndex((l) => /^import\s/.test(l));
+      assert.match(src.split(/\r?\n/)[firstImport], /lib\/help\.mjs/, path.relative(SKILL, file) + ': lib/help.mjs is its first import');
+    }
     for (const flag of ['--help', '-h']) {
       const r = spawnSync(process.execPath, [file, flag], { cwd, encoding: 'utf8', windowsHide: true, timeout: 30000 });
       assert.equal(r.status, 0, path.relative(SKILL, file) + ' ' + flag + ': exit ' + r.status + ' ' + (r.stderr || '').slice(0, 300));
+      if (library) {
+        assert.equal(r.stdout + r.stderr, '', path.relative(SKILL, file) + ' has no command line');
+        continue;
+      }
       const want = usage(src, path.basename(file)).split('\n').find((l) => l.trim());
       assert.ok(r.stdout.includes(want.trim()), path.relative(SKILL, file) + ' ' + flag + ' prints its usage: ' + r.stdout.slice(0, 200));
     }
   }
   assert.deepEqual(fs.readdirSync(cwd), [], '--help wrote nothing in the folder it ran in');
   assert.equal(stamp(), before, '--help rewrote none of the files the indexers write');
-  ok(scripts.length + ' scripts answer --help and -h with their usage, exit 0, and write nothing');
+  ok((scripts.length - libraries) + ' scripts answer --help and -h with their usage, exit 0, and write nothing');
+  ok(libraries + ' reusable modules stay silent on both flags');
   // a run without --help runs as before
   const page = path.join(cwd, 'index.html');
   fs.writeFileSync(page, '<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main><section><h2>Rooms</h2><p>Twelve rooms in Val Gardena.</p></section></main></body></html>');

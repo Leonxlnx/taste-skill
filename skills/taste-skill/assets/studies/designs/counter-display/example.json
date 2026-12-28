@@ -1,0 +1,34 @@
+{
+  "title": "Travel by print",
+  "description": "Five public posters for the outdoors, from a New York ski slope to the pueblos of the Southwest.",
+  "prints": [
+    {
+      "src": "media/prints/winter.webp",
+      "name": "Snow",
+      "caption": "They Like Winter in New York State, Jack Rivolta"
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "name": "Flight",
+      "caption": "New York City Municipal Airports, Harry Herzog"
+    },
+    {
+      "src": "media/prints/wildlife.webp",
+      "name": "Wildlife",
+      "caption": "The National Parks Preserve Wild Life, Frank S. Nicholson"
+    },
+    {
+      "src": "media/prints/pueblos.webp",
+      "name": "Southwest",
+      "caption": "Pueblos of the Southwest, Dorothy Waugh"
+    },
+    {
+      "src": "media/prints/birds.webp",
+      "name": "Birds",
+      "caption": "Protect Birds, Work Projects Administration"
+    }
+  ],
+  "duration": 640,
+  "paper": "#062e28",
+  "ink": "#f6f7ed"
+}

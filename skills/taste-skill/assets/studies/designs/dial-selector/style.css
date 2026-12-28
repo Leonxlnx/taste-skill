@@ -1,0 +1,85 @@
+.dial-selector {
+  --ground: #f7a887;
+  --ink: #2b1712;
+  --accent: #8b382b;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Roboto Flex",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.dial-selector, .dial-selector * { box-sizing: border-box }
+.dial-selector button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.dial-selector button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.dial-selector img { display: block; user-select: none; -webkit-user-drag: none }
+.dial-selector { --ease:cubic-bezier(.58,.04,.18,1); --stroke:2px }
+.dial-selector .head { position:absolute; inset:4.7cqh 3.2cqw auto; display:flex; align-items:center; justify-content:space-between; pointer-events:none; z-index:2 }
+.dial-selector .head button { pointer-events:auto }
+.dial-selector .head .home { font-size:clamp(21px,1.8cqw,38px); font-weight:800; letter-spacing:-.055em }
+.dial-selector .home:disabled { cursor:default }
+.dial-selector .toggle { display:grid; place-items:center; width:52px; height:52px }
+.dial-selector .line,.dial-selector .line::before,.dial-selector .line::after { display:block; height:var(--stroke); width:28px; background:currentColor; transition:transform .35s ease,background .26s }
+.dial-selector .line::before,.dial-selector .line::after { content:'' }
+.dial-selector .line::before { transform:translateY(-7px) }
+.dial-selector .line::after { transform:translateY(5px) }
+.dial-selector.open .line { background:transparent }
+.dial-selector.open .line::before { transform:rotate(45deg) }
+.dial-selector.open .line::after { transform:translateY(-2px) rotate(-45deg) }
+.dial-selector .page { position:absolute; inset:0; display:flex; align-items:center; padding:3cqw 6cqw }
+.dial-selector .page img,.dial-selector .exhibit { position:absolute; inset:0 0 0 auto; width:66%; height:100%; mask-image:linear-gradient(90deg,transparent 0%,black 29%) }
+.dial-selector img { width:100%; height:100%; object-fit:cover; object-position:50% 50% }
+.dial-selector .description { width:42%; position:relative }
+.dial-selector .heading { font-size:clamp(40px,8.4cqw,156px); font-weight:500; line-height:.9; letter-spacing:-.075em; max-width:9ch; text-wrap:balance }
+.dial-selector .note { max-width:26ch; margin:4cqh 0 0; font-size:clamp(17px,1.66cqw,32px); line-height:1.28; letter-spacing:-.018em }
+.dial-selector .next { position:absolute; bottom:5cqh; left:6cqw; font-size:clamp(16px,1.35cqw,27px); padding:10px 0; font-weight:600 }
+.dial-selector .next:hover { text-decoration:underline; text-underline-offset:.2em }
+.dial-selector .chooser { position:absolute; inset:0; display:flex; align-items:center; background:var(--ground); transform:translateX(100%); visibility:hidden; overflow:auto; transition:transform calc(.68 * var(--time)) var(--ease),visibility 0s var(--time) }
+.dial-selector.open .chooser { transform:none; visibility:visible; transition-delay:0s }
+.dial-selector .exhibit { opacity:0; transition:opacity .32s ease; mix-blend-mode:multiply; width:73%; mask-image:linear-gradient(90deg,transparent 0%,black 38%) }
+.dial-selector.open .exhibit { opacity:.9; transition:opacity calc(.75 * var(--time)) ease calc(.54 * var(--time)) }
+.dial-selector .exhibit img { position:absolute; inset:0; opacity:0; transition:opacity calc(.55 * var(--time)) ease }
+.dial-selector .exhibit .show { opacity:1 }
+.dial-selector .list { margin-left:12.4cqw; position:relative; opacity:0; transform:translateX(6cqw); transition:opacity .17s,transform .3s }
+.dial-selector.open .list { opacity:1; transform:none; transition:opacity calc(.55 * var(--time)) ease calc(.45 * var(--time)), transform calc(.83 * var(--time)) var(--ease) calc(.28 * var(--time)) }
+.dial-selector .entry { display:block; text-align:left; font-size:clamp(35px,min(4.65cqw,7.4cqh),96px); font-weight:320; line-height:1.21; letter-spacing:-.05em; color:var(--accent); transition:color .25s,translate .42s }
+.dial-selector .entry.selected { color:var(--ink); translate:.095em 0 }
+.dial-selector .number { position:absolute; left:-3.35cqw; font:500 clamp(12px,.95cqw,20px)/1 "IBM Plex Mono",monospace }
+@container (max-width:680px) {
+  .dial-selector .head { inset:2cqh 4.4cqw auto }
+  .dial-selector .page { align-items:flex-start }
+  .dial-selector .description { width:100%; margin-top:12.5cqh }
+  .dial-selector .heading { font-size:12cqw; max-width:none }
+  .dial-selector .note { margin-top:2cqh; max-width:33ch; font-size:clamp(14px,4.2cqw,22px) }
+  .dial-selector .page img,.dial-selector .exhibit { inset:auto 0 0; width:100%; height:60%; mask-image:linear-gradient(transparent,black 25%) }
+  .dial-selector .page img { height:64% }
+  .dial-selector .next { bottom:2.5cqh; background:var(--ground); padding:12px 16px }
+  .dial-selector .chooser { align-items:flex-start }
+  .dial-selector .list { margin:13cqh 0 0 13cqw }
+  .dial-selector .entry { font-size:clamp(31px,min(10.2cqw,5.7cqh),58px); min-height:44px }
+  .dial-selector .number { left:-8cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-selector *, .dial-selector *::before, .dial-selector *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

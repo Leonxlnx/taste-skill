@@ -1,0 +1,11 @@
+{
+  "name": "Pigment current",
+  "source": "Pavel Dobryakov",
+  "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+  "section": "WebGL Fluid Simulation, interactive dye field",
+  "observed": "2026-12-28",
+  "interaction": "Drag to inject a stream of dye into the current and release to watch it curl into the previous stroke.",
+  "adaptation": "Blue, copper and malachite diffuse into warm paper, with successive strokes cycling through three subtractive dyes and tracing a lingering wake.",
+  "kind": "background",
+  "references": []
+}

@@ -1,4 +1,5 @@
 // node tests/aperture.mjs [--no-browser]. Generate every image from scratch.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -9,6 +10,7 @@ import { Script } from 'node:vm';
 import { runCheck } from './run-check.mjs';
 import { picture, sentinel } from './fixture-picture.mjs';
 import { aperture } from '../skills/taste-skill/scripts/lib/aperture-mask.mjs';
+import { settings, flags as replay } from '../skills/taste-skill/scripts/lib/aperture-command.mjs';
 import { plateFiles, plateCSS, expose } from '../skills/taste-skill/scripts/lib/aperture-plate.mjs';
 import { editor } from '../skills/taste-skill/scripts/lib/aperture-studio.mjs';
 import { openTab, startChrome } from '../skills/taste-skill/scripts/lib/browser.mjs';
@@ -30,10 +32,69 @@ function canvas(w,h,fn){
   }
   return {width:w,height:h,data};
 }
+function bottleCuts(){
+  // Same pack on both sides, a coloured reflection attached to the foot.
+  const source=(side=1,shape='straight')=>canvas(220,300,(x,y)=>{
+    if(y<18||y>=282)return 248;
+    let r=shape==='box'?45:y<66?16:y<95?16+y-66:45;
+    const u=x-109.5-(shape==='lean'?Math.round((y-18)*.06):0);
+    if(shape==='gap'&&y>166&&y<171)return 248;
+    if(Math.abs(u)<r)return y>130&&y<206?[40,155,227,255]:20;
+    if(shape==='handle'&&y>110&&y<175&&u>0&&u<79)return 30;
+    if(y>=263&&y<277&&u*side>0&&u*side<77)return 63;
+    if(shape==='both'&&y>=271&&y<279&&u*side<0&&u*side>-70)return 63;
+    if(shape==='other'&&x<18&&x>3&&y>180&&y<272)return 25;
+    return 248;
+  });
+  const clean=cut(source(0),{mode:'studio',largest:true});
+  for(const sign of [-1,1]){
+    for(const shape of ['straight','other']){
+      const image=source(sign,shape);
+      const studio=cut(image,{mode:'studio',largest:true});
+      const {mask,report}=cut(image,{mode:'bottle'});
+      assert.equal(report.mode,'bottle');
+      assert(report.largest&&report.parts===1);
+      assert.equal(report.trimmed,sign>0?'right':'left');
+      assert(report.review.some(s=>s.includes('--mode studio')));
+      assert(mask.every((p,i)=>p<=studio.mask[i]));
+      assert(mask.every((p,i)=>Math.floor(i/220)<253?p===studio.mask[i]:true));
+      assert(report.percent<studio.report.percent);
+      assert(Math.abs(report.percent-clean.report.percent)<.08);
+      assert.deepEqual(report.bounds,clean.report.bounds);
+    }
+    for(const shape of ['box','lean','gap','handle','both']){
+      const image=source(sign,shape);
+      const studio=cut(image,{mode:'studio',largest:true});
+      const {mask,report}=cut(image,{mode:'bottle'});
+      assert.equal(report.trimmed,undefined,shape);
+      assert.deepEqual(mask,studio.mask,shape);
+    }
+    const edge=cut(source(sign),{mode:'bottle',box:sign<0?[20,0,100,100]:[0,0,80,100]});
+    assert.equal(edge.report.trimmed,undefined);
+  }
+  assert.deepEqual(cut(source(0),{mode:'bottle'}).mask,clean.mask);
+  assert(!cut(source(0),{mode:'bottle'}).report.trimmed);
+}
+
 function masks(){
   const blank=canvas(400,200,()=>0);
   assert.equal(cut(blank).report.bounds,null);
   assert.equal(cut(canvas(5,5,()=>[255,255,255,0])).report.bounds,null);
+  // A light paper label crosses the dark glass. Its luminance alone
+  // would split the bottle into two pieces. Ignore a neutral cast shadow.
+  const bottle=canvas(180,240,(x,y)=>x>44&&x<131&&y>35&&y<220?
+    y>90&&y<180?[242,184,30,255]:20:y>=210&&y<220&&x>55&&x<169?184:246);
+  const clipped=cut(bottle,{mode:'studio',largest:true});
+  assert.equal(clipped.report.mode,'studio');
+  assert.equal(clipped.report.parts,1);
+  assert.equal(clipped.mask[180*125+65],255);
+  assert.equal(clipped.mask[180*215+143],0);
+  assert(clipped.report.bounds[1]<.16&&clipped.report.bounds[3]>.9);
+  const dark=canvas(80,60,(x,y)=>x>21&&x<59&&y>4&&y<55?223:18);
+  assert.equal(cut(dark,{mode:'studio'}).mask[30*80+39],255);
+  for(const sample of [blank,canvas(3,1,()=>[70,80,74,0]),canvas(1,1,()=>252)])
+    assert.equal(cut(sample,{mode:'studio'}).report.bounds,null);
+  assert.equal(cut(bottle,{mode:'studio',box:[51,51,51.0001,51.0001]}).report.bounds,null);
   const lights=canvas(400,200,(x,y)=>x>=60&&x<340&&y>=22&&y<180&&x%60<40&&y%64<48?244:14);
   const basic=cut(lights);
   assert.equal(basic.report.mode,'light');
@@ -70,7 +131,7 @@ function inspect(html){
   assert(!html.includes(sentinel)&&!html.includes(alt)&&!html.includes(root));
   assert.equal(html.split('</script>').length,2);
   assert(!html.includes('innerHTML'));
-  const code=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const code=inlineProgram(html);
   new Script(code);
   const digest=createHash('sha256').update(code).digest('base64');
   assert(html.includes("script-src 'sha256-"+digest+"'"));
@@ -87,9 +148,15 @@ function generated(){
   assert(!html.includes(alt));
   assert.equal(html.split('</script>').length,2);
   new Script(files['aperture.js']);
+  assert(!files['cutout.html'].includes(alt));
+  assert.equal(files['mask.css'].split(data.mask).length,2,'shared mask');
+  for(const report of [{bounds:null,percent:0},{bounds:[0,0,1,1],percent:100}]){
+    const plain=plateFiles({...data,report},plateCSS,js);
+    assert(!plain.files['cutout.html']&&!plain.files['mask.css']);
+  }
   inspect(editor(data,plateCSS,js));
 }
-async function browserTest(html){
+async function browserTest(html,sample,box){
   const b=startChrome({args:['--disable-gpu','--disable-webgl','--disable-extensions','--disable-background-networking']});
   try {
     await b.ready;
@@ -145,6 +212,16 @@ async function browserTest(html){
     const saved=await tab.evaluate(async()=>{
       const el=id=>document.getElementById(id);
       const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      el('mode').value='studio';el('mode').dispatchEvent(new Event('change'));
+      await frame();
+      if(!el('flags').textContent.includes('--mode studio')||el('what').textContent!=='Separation')return 'studio selector';
+      el('mode').value='bottle';el('mode').dispatchEvent(new Event('change'));
+      await frame();
+      if(!el('flags').textContent.includes('--mode bottle')||!el('largest').checked||
+        !el('largest').disabled||el('what').textContent!=='Separation')return 'bottle selector';
+      el('undo').click();await frame();
+      if(el('largest').disabled||el('mode').value!=='studio')return 'bottle undo';
+      el('undo').click();await frame();
       el('largest').click();await frame();
       if(!el('count').textContent.startsWith('1 piece '))return 'largest';
       el('undo').click();await frame();
@@ -189,16 +266,35 @@ async function browserTest(html){
       return {plain:!el.hasAttribute('data-ts-open'),pinned:el.closest('main').hasAttribute('data-ts-pin')};
     });
     assert.deepEqual(result,{plain:true,pinned:false});
+    const cut=await openTab(b);
+    await cut.call('Page.setDocumentContent',{frameId:(await cut.call('Page.getFrameTree')).frameTree.frame.id,html:sample});
+    for(const width of [1440,390,320]){
+      await resize(cut,width);
+      const placed=await cut.evaluate(async()=>{
+        const photo=document.querySelector('.ts-cut > img');
+        await photo.decode();
+        const a=photo.getBoundingClientRect(),p=photo.parentNode.getBoundingClientRect();
+        return {alt:photo.alt,ratio:a.width/a.height,over:document.documentElement.scrollWidth>innerWidth,
+          box:[(p.left-a.left)/a.width,(p.top-a.top)/a.height,(p.right-a.left)/a.width,(p.bottom-a.top)/a.height],
+          mask:getComputedStyle(photo).maskImage.startsWith('url("data:image/png;')};
+      });
+      assert.deepEqual(placed.alt,alt);
+      assert(Math.abs(placed.ratio-640/420)<.0008&&placed.mask&&!placed.over);
+      assert(box.every((v,i)=>Math.abs(v-placed.box[i])<.0005),JSON.stringify(placed.box));
+    }
     assert.deepEqual(errs,[]);
   } finally {await b.close()}
 }
 try{
-  masks();generated();
+  masks();bottleCuts();generated();
   const help=await run(['--help']);
+  assert.match(help,/--mode studio/);
+  assert.match(help,/--mode bottle/);
   assert.match(help,/--sample/);assert.match(help,/--box/);
   const file='fixture.png';
   for(const flags of [
-    ['--mode','cold'],['--level','256'],['--box','1,0,0,5'],['--box','0,3,-2,7'],
+    ['--sample','12,13','--mode','bottle'],
+    ['--sample','12,13','--mode','studio'],['--mode','cold'],['--level','256'],['--box','1,0,0,5'],['--box','0,3,-2,7'],
     ['--sample','12,13','--mode','dark'],['--name','..'],['--omit','3,x'],['--paper','ffeezz'],
     ['--min','0'],['--fill','other'],['--name','LPT2'],['--alt','bad\nname']
   ])assert.match(await run([file,...flags],1),/^aperture: /);
@@ -206,16 +302,32 @@ try{
   if(!process.argv.includes('--no-browser')){
     const fixture=picture(640,420,(x,y)=>x%160>=28&&x%160<132&&y%140>=24&&y%140<116?0xe0ece8:0x263344);
     writeFileSync(join(root,file),fixture);
+    for(const mode of ['studio','bottle','sample','light','dark']){
+      const report={mode,box:[2,4,91,99],fill:'holes',level:47,min:.09,largest:mode==='bottle',omit:[[12,20],[46,30]]};
+      if(mode==='sample')report.sample=[88,12];
+      const args=replay(report,'#8fd2b2').split(' ');
+      const {options,paper}=settings([join(root,file),...args]);
+      assert.equal(paper,'#8fd2b2');
+      assert.deepEqual(options,{...report,mode:report.sample?undefined:mode,sample:report.sample});
+    }
     const result=JSON.parse(await run([file,'--json','--alt',alt]));
     assert.equal(result.settings.parts,12);
     const path=join(root,result.folder);
     const read=n=>readFileSync(join(path,n),'utf8');
     assert(!read('work.html').includes(alt));
     assert(read('work.html').includes('&quot;'));
-    assert.equal(result.files.length,8);
+    assert.equal(result.files.length,9);
+    assert(result.files.includes('cutout.html'));
     assert(!Buffer.from(read('index.html').split('data:image/webp;base64,')[1].split('"')[0],'base64').includes(Buffer.from(sentinel)));
     inspect(read('index.html'));
-    await browserTest(read('index.html'));
+    const url='data:image/webp;base64,'+readFileSync(join(path,'photo.webp')).toString('base64');
+    const sample='<!doctype html><style>img{max-width:100%;height:auto}'+read('mask.css')+
+      '</style>'+read('cutout.html').replace('src="photo.webp"','src="'+url+'"');
+    await browserTest(read('index.html'),sample,result.settings.bounds);
+    const still=JSON.parse(await run([file,'--name','pack','--json','--mode','studio','--largest']));
+    assert.equal(still.settings.mode,'studio');
+    assert.equal(still.settings.parts,1);
+    assert(still.files.includes('cutout.html'));
   }
   console.log('ok - aperture, connected light, shadow and colour, masks and offline scene'+(process.argv.includes('--no-browser')?' (static)':' in Chrome'));
 }finally{

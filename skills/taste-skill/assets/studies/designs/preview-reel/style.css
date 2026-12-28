@@ -1,0 +1,80 @@
+.preview-reel {
+  --ground: #241811;
+  --ink: #f7e6d8;
+  --accent: #f78d59;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "IBM Plex Mono",monospace;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.preview-reel, .preview-reel * { box-sizing: border-box }
+.preview-reel button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.preview-reel button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.preview-reel img { display: block; user-select: none; -webkit-user-drag: none }
+.preview-reel .spread, .preview-reel .reader { position:absolute; inset:0; font-size:clamp(11px,.93cqw,20px); letter-spacing:-.04em }
+.preview-reel h2, .preview-reel .category, .preview-reel .copy {
+  position:absolute; top:2cqh; left:1.25cqw; font-size:inherit; line-height:1.25; font-weight:550; margin:0;
+}
+.preview-reel .category { left:21cqw; color:var(--accent) }
+.preview-reel .copy { left:60cqw; width:27cqw; font-weight:400 }
+.preview-reel .film { position:absolute; inset:0 auto 0 0; width:20%; clip-path:inset(7cqh 0 0); overflow:hidden; touch-action:none; cursor:ns-resize; outline-offset:-3px }
+.preview-reel .strip { position:absolute; inset:0 }
+.preview-reel .frame {
+  display:flex; gap:1.05cqw; position:absolute; align-items:center; text-align:left; top:50%; left:1.25cqw;
+  width:calc(100% - 1.65cqw); transform:translateY(calc(-50% + var(--slot)*100cqh/6)); touch-action:none;
+  transition:transform var(--time) cubic-bezier(.23,.82,.22,1);
+}
+.preview-reel .cell { width:clamp(40px,4cqw,82px); aspect-ratio:.96; flex-shrink:0; transition:transform .32s }
+.preview-reel .frame:is([aria-current=true],:hover,:focus-visible) .cell { transform:scale(.79) }
+.preview-reel .caption { opacity:0; transform:translateX(-1em); transition:opacity .28s,transform .33s; font-weight:600 }
+.preview-reel .frame:is([aria-current=true],:hover,:focus-visible) .caption { opacity:1; transform:none }
+.preview-reel .subject { display:block; font-weight:440; color:var(--accent); margin-top:.3em }
+.preview-reel img { width:100%; height:100%; object-fit:cover; pointer-events:none }
+.preview-reel .large {
+  position:absolute; inset:28.6% 1.3% 2% 21%; background:color-mix(in srgb,var(--accent) 45%,var(--ground));
+  display:grid; overflow:hidden; cursor:zoom-in;
+}
+.preview-reel .large img { grid-area:1/1; min-height:0; min-width:0; width:100%; height:100%; object-fit:contain; padding:2cqh; background:inherit }
+.preview-reel .reader { background:var(--ground); opacity:0; transition:opacity calc(var(--time)*.56) }
+.preview-reel.reading .reader { opacity:1 }
+.preview-reel .reader img { object-fit:contain }
+.preview-reel .close { position:absolute; right:2%; top:2%; padding:1em; background:var(--ground); color:var(--ink) }
+@container (aspect-ratio < 1/1) {
+  .preview-reel .spread, .preview-reel .reader { font-size:clamp(12px,3.3cqw,20px) }
+  .preview-reel .film { width:24% }
+  .preview-reel .frame { width:100%; left:0; flex-direction:column; text-align:center; font-size:clamp(11px,3.1cqw,17px) }
+  .preview-reel .cell { width:min(14cqw,7.8cqh) }
+  .preview-reel .caption { margin-top:.35em; line-height:1.1 }
+  .preview-reel .subject { display:none }
+  .preview-reel .large { inset:27% 2.5% 14% 25% }
+  .preview-reel .large img { padding:2cqw; object-fit:cover }
+  .preview-reel h2, .preview-reel .category, .preview-reel .copy { left:25%; top:4cqh }
+  .preview-reel .category { top:7cqh }
+  .preview-reel .copy { top:12cqh; width:65cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-reel *, .preview-reel *::before, .preview-reel *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Type contrast",
+  "source": "Randoma11y",
+  "url": "https://randoma11y.com/",
+  "section": "Colour pair generator and test specimens",
+  "observed": "2026-12-28",
+  "interaction": "Generate a pair against a minimum contrast target or edit either hex value to recalculate the ratio and recolour the specimens.",
+  "adaptation": "Apricot and plum replace the purple interface, with two letter anatomy studies and an eye chart below a fixed high-contrast control area. The sRGB ratio follows W3C’s WCAG 2.1 definition.",
+  "kind": "type",
+  "references": [],
+  "additionalSources": [
+    "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Infinite type menu",
+  "source": "KISS Branding · Beaucoup",
+  "url": "https://kissbranding.co.uk/",
+  "section": "Menu, as recorded on Awwwards",
+  "observed": "2026-12-28",
+  "interaction": "The active line shifts right while the neighboring labels fall away toward the edges.",
+  "adaptation": "The recorded menu and supplied still inform the shifting indentation. New titles, an amber-on-slate palette and Fraunces change its identity. Keyboard, wheel and swipe behavior are adaptations.",
+  "kind": "navigation",
+  "references": [
+    13
+  ],
+  "credit": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding"
+}

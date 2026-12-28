@@ -1,0 +1,16 @@
+{
+  "image": "media/retail/mallows.webp",
+  "eyebrow": "Woodblock print",
+  "title": "Swallows and rose mallows",
+  "credit": "Utagawa Hiroshige, The Metropolitan Museum of Art",
+  "label": "Full detail",
+  "colors": [
+    "#ebeddb",
+    "#18291e",
+    "#962f2a"
+  ],
+  "window": 0.71,
+  "sample": 116,
+  "zoom": 2.25,
+  "speed": 1
+}

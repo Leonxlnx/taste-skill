@@ -1,5 +1,7 @@
 // Color and geometry for gradient.mjs. The editor runs these same pure functions offline.
-export const forms = ['fold', 'sky', 'glass', 'fan', 'pleat', 'tide', 'veil', 'prism'];
+import { fieldStudy } from './optics.mjs';
+export const forms = ['fold', 'sky', 'glass', 'fan', 'pleat', 'tide', 'veil', 'prism',
+  'rim', 'slice', 'satin', 'fiber', 'shade', 'loom', 'halo', 'screen'];
 
 // Use the sRGB transfer curve and Oklab as defined in CSS Color 4.
 // Interpolate along the path through the supplied colors, never via a third hue preset.
@@ -146,7 +148,7 @@ export function shading({ shape, seed }) {
         return .11 + .16*wave(v+c) + sharp(lens,1.8)*(.62 + .32*f) + .13*beam;
       };
     }
-    default: throw Error('Unknown gradient shape.');
+    default: return fieldStudy(shape,a,b,c,d);
   }
 }
 

@@ -2520,7 +2520,9 @@ if (cmd === 'deal') {
     put('sizes', cut(get('type scale')?.first, 240));
     put('colour', cut(String(get('colour idea')?.first || '').replace(/ \((?:ink|paper once): (?:[^()]|\([^)]*\))*\)/, '').replace(/ \((?:section \d|#|hero\b)(?:[^()]|\([^)]*\))*? on --p-[\w-]+\)/, ''), 220));   // (which sections: their lines and the grounds line)
     put('grounds', cut(get('grounds')?.first, 480));
-    put('hero', cut(String(get('hero')?.first || '').replace(' (dealt: build this one)', '').replace(' (the palette command links it after layout.css)', '').replace(get('hero size') ? / with data-hero-scale="[^"]*"/ : /^$/, ''), 460));   // (the scale: the hero size line)
+    let hero = String(get('hero')?.first || '').replace(' (dealt: build this one)', '').replace(' (the palette command links it after layout.css)', '');
+    if (get('hero size')) hero = hero.replace(/ with data-hero-scale="[^"]*"/, '');
+    put('hero', cut(hero, 460));
     put('hero size', cut(get('hero size')?.first, 160));
     put('picture', cut(get('picture')?.first, 220));
     // (clean-2: a place or service dealt without a hero photograph says how to get one, so the short plan keeps it)

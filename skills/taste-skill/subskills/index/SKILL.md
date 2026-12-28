@@ -5,8 +5,8 @@ description: Use with index directions in Taste Skill for a portfolio, catalogue
 
 # Collections and indexes
 
-Lead with the strongest work. If names form the composition, set them large. Put prices, notes and selectors where visitors compare. Keep source and credits attached.
+Lead with the strongest work. If names carry the page, set them large. Align prices and choices for comparison. Attach credits.
 
-Order by what visitors remember. Change scale between the group, one work and a detail. Keep a direct route by name.
+Order by what visitors remember. Change scale from group to work to detail. Keep a direct route by name. Let a project lead to related work.
 
-Open in place. Restore selection, filters, position and focus. On phones keep a pair or show one whole item with part of the next. Match visual and DOM order. Support touch and keys.
+Restore selection, filters, position and focus. On phones keep a pair or one item and a glimpse of the next. Match visual and DOM order. Test touch and keys.

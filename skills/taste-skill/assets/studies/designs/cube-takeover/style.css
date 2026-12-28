@@ -1,0 +1,34 @@
+.cube-takeover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.cube-takeover::-webkit-scrollbar { display: none; }
+.cube-takeover > div { height: 300%; }
+.cube-takeover > div > div {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 3);
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.cube-takeover > div > div > canvas { display: block; width: 100%; height: 100%; }
+.cube-takeover:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.cube-takeover .turn-labels {position:absolute;inset:0 4.5%;display:flex;align-items:center;justify-content:space-between;font:450 min(2.2cqw,3.8cqh) "Inter Tight",sans-serif;letter-spacing:-.03em;pointer-events:none}
+.cube-takeover h2 {margin:0;font:italic 400 1.28em "Newsreader",serif}
+.cube-takeover p {margin:0}
+.cube-takeover .turn-scene {position:absolute;inset:0;pointer-events:none;perspective-origin:50% 50%}
+.cube-takeover .turn-roller {position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cube-takeover .turn-roller>div {position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.cube-takeover .turn-roller img {display:block;width:100%;height:100%;object-fit:cover}
+@container(max-aspect-ratio:1/1){
+  .cube-takeover .turn-labels {flex-direction:column;inset:7% 3%;font-size:min(5.2cqw,3.8cqh)}
+}

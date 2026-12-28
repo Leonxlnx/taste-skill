@@ -1,0 +1,28 @@
+.liquid-mark {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.liquid-mark *, .liquid-mark *::before, .liquid-mark *::after { box-sizing:border-box }
+.liquid-mark [hidden] { display:none !important }
+.liquid-mark button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.liquid-mark button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.liquid-mark .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.liquid-mark .fill { position:absolute; inset:0; width:100%; height:100% }
+.liquid-mark .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.liquid-mark .reader::-webkit-scrollbar { display:none }
+.liquid-mark .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.liquid-mark .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.liquid-mark .cover, .liquid-mark .next { overflow:hidden }
+.liquid-mark .photo { position:absolute; inset:0 }
+.liquid-mark .bead { position:absolute; top:51.5%; transform:translate(-50%,-50%); pointer-events:none }
+.liquid-mark .word { position:absolute; margin:0; left:4.1%; bottom:6cqh; font:500 min(22cqw,29cqh)/.93 "Inter Tight",sans-serif; letter-spacing:-.083em; color:white; mix-blend-mode:difference; pointer-events:none }
+.liquid-mark .note { position:absolute; top:4cqh; left:4.2cqw; font-size:clamp(15px,1.52cqw,28px); font-weight:550; letter-spacing:-.015em; max-width:32ch; color:#fff; mix-blend-mode:difference }
+.liquid-mark .next .word { font-size:min(29cqw,34cqh) }
+@container (max-aspect-ratio:1/1) {
+  .liquid-mark .word { font-size:24cqw; bottom:11cqh }
+  .liquid-mark .note { font-size:4.6cqw; max-width:77% }
+}

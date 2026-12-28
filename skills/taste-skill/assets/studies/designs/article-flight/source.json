@@ -1,0 +1,12 @@
+{
+  "name": "Cover to article",
+  "source": "AI for Devs",
+  "url": "https://aifordevs.org/articles",
+  "section": "All articles to article detail",
+  "observed": "2026-12-28",
+  "interaction": "Filter the index and open a story to carry its cover to the reading page, then return to the same filtered list and position.",
+  "adaptation": "A journal about birds in Hiroshige prints replaces the software publication, using warm paper, wine-red rules and hand-set serif headings.",
+  "kind": "transition",
+  "credit": "https://www.awwwards.com/inspiration/cover-travels-into-its-article-ai-for-devs",
+  "references": []
+}

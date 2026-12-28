@@ -1,0 +1,16 @@
+{
+  "heading": "Darkroom",
+  "intro": "Lift the negative ↑",
+  "title": "A wedge of light",
+  "description": "The handrails point down. The light cuts across the steps and runs up the wall.",
+  "examine": "View print +",
+  "close": "Lower print −",
+  "back": "← Worktable",
+  "surface": "media/company/lens-cluster.webp",
+  "subject": "media/form/diagonal.webp",
+  "alt": "A shaft of sunlight falls over the landing of a concrete stairwell",
+  "ink": "#071c22",
+  "paper": "#f4f1de",
+  "accent": "#f2ad78",
+  "distance": 2.08
+}

@@ -1,4 +1,5 @@
 // node tests/paint.mjs [--no-browser]. Original, locally generated input only.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
@@ -13,6 +14,7 @@ import { paintTools } from '../skills/taste-skill/scripts/lib/paint-engine.mjs';
 import { paintBoard } from '../skills/taste-skill/scripts/lib/paint-board.mjs';
 import { roles } from '../skills/taste-skill/scripts/lib/paint-roles.mjs';
 import { colorCSS } from '../skills/taste-skill/scripts/lib/paint-css.mjs';
+import { pages, pairs } from './page-grounds.mjs';
 import { style } from '../skills/taste-skill/scripts/style.mjs';
 
 const { collect, palette, display, lab, hex, decode, contrast } = paintTools();
@@ -30,7 +32,7 @@ const cli=async(name,args,status=0)=>{
 function safe(html){
   assert(!html.includes(malicious)&&!html.includes(sentinel)&&!html.includes(root));
   assert.equal(html.split('</script>').length,2);
-  const source=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source=inlineProgram(html);
   new Script(source);
   const hash=createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+hash+"'"));
@@ -219,6 +221,7 @@ async function interact(html,initialCSS) {
     },picture(210,330).toString('base64'));
     assert(changed);
     await render(false);
+    await pairs(tab);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 }
@@ -237,6 +240,7 @@ try{
   const review=['dashboard','Review prints','--media','work','--start','--from','folio'];
   assert.match(await cli('style',[...review,'--image',a],1),/dashboards keep --media.*Skip --image and --pool/);
   assert(!fs.existsSync(join(root,'.taste-skill')));
+  await pages(cli,read);
   if(!process.argv.includes('--no-browser')){
     const report=JSON.parse(await cli('paint',[a,'--title',malicious,'--json']));
     const out=report.folder;
@@ -256,6 +260,13 @@ try{
     assert([1,2].includes(item.lead));
     const expected=palette((item.lead===1?report:rerun).samples,item.paint);
     assert.deepEqual(item.palette,expected);
+    const [page]=JSON.parse(await cli('style',[...draw,'--image',a,'--story','--json'])).picks;
+    const body=read(page.story.folder,'body.css');
+    assert(page.story.ground&&!page.story.ground.includes('--ts-dye'));
+    const {paper,ink,next,other}=page.palette.colors;
+    for(const c of [paper,ink,next,other])assert(body.includes(c));
+    for(const text of [body,read(page.story.folder,'sequence.txt'),read(page.story.folder,'index.html')])
+      for(const avoid of [root,sentinel,a,b,'data:image/png;base64,'])assert(!text.includes(avoid),avoid);
     const opening=read(item.start.folder,'opening.css');
     for(const c of Object.values(expected.colors))assert(opening.includes(c));
     for(const text of [JSON.stringify(item),opening,read(item.start.folder,'opening.html')])

@@ -1,0 +1,24 @@
+{
+  "heading": "Over the reef",
+  "paper": "#06454f",
+  "ink": "#ffefd2",
+  "accent": "#fff7ed",
+  "distance": 3.3,
+  "stops": [
+    {
+      "title": "From above",
+      "image": "media/scenes/surface.webp",
+      "alt": "White boat seen from directly above"
+    },
+    {
+      "title": "At sea level",
+      "image": "media/scenes/cat.webp",
+      "alt": "Sailboat at anchor in turquoise water"
+    },
+    {
+      "title": "Below the surface",
+      "image": "media/scenes/shoal.webp",
+      "alt": "A sea turtle among hundreds of silver fish"
+    }
+  ]
+}

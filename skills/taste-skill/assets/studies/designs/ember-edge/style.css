@@ -1,0 +1,31 @@
+.ember-edge {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.ember-edge *, .ember-edge *::before, .ember-edge *::after { box-sizing:border-box }
+.ember-edge [hidden] { display:none !important }
+.ember-edge button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.ember-edge button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.ember-edge .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.ember-edge .fill { position:absolute; inset:0; width:100%; height:100% }
+.ember-edge .surface { text-align:left; isolation:isolate; cursor:crosshair }
+.ember-edge .layer { background:var(--paper); overflow:hidden; isolation:isolate }
+.ember-edge .layer::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 45%,#05030390) }
+.ember-edge .type { display:block; position:absolute; z-index:1; bottom:4.5cqh; left:4cqw; right:4cqw }
+.ember-edge .line { display:block; font-size:clamp(14px,1.3cqw,26px); margin:0 0 2cqh 1cqw }
+.ember-edge .name { display:block; font:400 min(19cqw,29cqh)/.89 "Instrument Serif",Georgia,serif; letter-spacing:-.05em; text-wrap:balance }
+.ember-edge .layer:nth-child(2) .type { text-align:right }
+.ember-edge .layer:first-child .name { font:400 min(17.5cqw,28cqh)/1 "Anton",Impact,sans-serif; letter-spacing:-.025em; text-transform:uppercase }
+.ember-edge .layer:nth-child(2) .line { margin:0 1cqw 2cqh 0 }
+.ember-edge .layer:nth-child(2) .name { font-style:italic }
+.ember-edge .heat { pointer-events:none }
+.ember-edge .surface:focus-visible::after { content:""; position:absolute; inset:6px; border:2px solid currentColor; z-index:2 }
+@container (max-aspect-ratio:4/5) {
+  .ember-edge .type { bottom:7cqh }
+  .ember-edge .name { font-size:22.3cqw }
+  .ember-edge .line { font-size:4.4cqw }
+}

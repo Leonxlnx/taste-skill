@@ -1,0 +1,121 @@
+[data-wb-imprint] [data-imprint-trigger] {
+  --imprint-stage: 0;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: .52em;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-wb-imprint][data-imprint-ready] [data-imprint-trigger] { display: flex }
+[data-wb-imprint] :is([data-imprint-trigger], a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+[data-wb-imprint] [data-imprint-trigger]:is([data-imprint-hover], :focus-visible) {
+  --imprint-stage: 1;
+}
+[data-wb-imprint] [data-imprint-trigger][aria-expanded="true"] {
+  --imprint-stage: 2;
+}
+
+[data-wb-imprint] .imprint-words {
+  display: grid;
+  overflow: hidden;
+  line-height: 1.15;
+  white-space: pre;
+}
+[data-wb-imprint] .imprint-words > * {
+  --imprint-row: 0;
+  display: flex;
+  grid-area: 1 / 1;
+  justify-content: space-between;
+}
+[data-wb-imprint] .imprint-words > :nth-child(2) { --imprint-row: 1 }
+[data-wb-imprint] .imprint-words > :nth-child(3) { --imprint-row: 2 }
+[data-wb-imprint] .imprint-words > * > * {
+  --imprint-step: calc(var(--imprint-row) - var(--imprint-stage));
+  transform: translateY(calc(var(--imprint-step) * 112%)) rotateX(calc(var(--imprint-step) * 45deg));
+  transition: transform .46s cubic-bezier(.36, 0, .1, 1);
+}
+[data-wb-imprint] .imprint-words > * > :nth-child(2) { transition-delay: 26ms }
+[data-wb-imprint] .imprint-words > * > :nth-child(3) { transition-delay: 52ms }
+[data-wb-imprint] .imprint-words > * > :nth-child(4) { transition-delay: 78ms }
+[data-wb-imprint] .imprint-words > * > :nth-child(n+5) { transition-delay: 104ms }
+
+[data-wb-imprint] .imprint-mark {
+  flex: 0 0 1em;
+  block-size: 1em;
+  position: relative;
+}
+[data-wb-imprint] .imprint-mark > i,
+[data-wb-imprint] .imprint-mark > i::before,
+[data-wb-imprint] .imprint-mark > i::after {
+  position: absolute;
+  background: currentColor;
+  transition: transform .38s cubic-bezier(.25,.05,.15,1);
+}
+[data-wb-imprint] .imprint-mark > i { inset: 38% }
+[data-wb-imprint] .imprint-mark > i::before,
+[data-wb-imprint] .imprint-mark > i::after {
+  content: "";
+  inset-block: 0;
+  inline-size: 100%;
+}
+[data-wb-imprint] .imprint-mark > i::before { right: 158%; transform-origin: left }
+[data-wb-imprint] .imprint-mark > i::after { left: 158%; transform-origin: right }
+[data-wb-imprint] .imprint-mark > :first-child { transform: translateY(-158%) }
+[data-wb-imprint] .imprint-mark > :last-child { transform: translateY(158%) }
+[data-wb-imprint] :is([data-imprint-hover], :focus-visible, [aria-expanded="true"]) .imprint-mark > i::before,
+[data-wb-imprint] :is([data-imprint-hover], :focus-visible, [aria-expanded="true"]) .imprint-mark > i::after {
+  transform: scaleX(1.7);
+}
+[data-wb-imprint] [aria-expanded="true"] .imprint-mark > :first-child {
+  transform: rotate(45deg) scale(1.17,.77);
+}
+[data-wb-imprint] [aria-expanded="true"] .imprint-mark > :nth-child(2) {
+  transform: scale(0);
+}
+[data-wb-imprint] [aria-expanded="true"] .imprint-mark > :last-child {
+  transform: rotate(-45deg) scale(1.17,.77);
+}
+
+[data-wb-imprint][data-imprint-ready] [data-imprint-panel] {
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(0 0 100%);
+  transition: clip-path .44s cubic-bezier(.45,0,.1,1), visibility 0s .44s;
+}
+[data-wb-imprint][data-imprint-ready] [aria-expanded="true"] + [data-imprint-panel] {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0);
+  transition-delay: 0s;
+}
+[data-wb-imprint] [data-imprint-panel] a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wb-imprint] [data-imprint-trigger],
+  [data-wb-imprint] .imprint-words > * > *,
+  [data-wb-imprint] .imprint-mark > i,
+  [data-wb-imprint] .imprint-mark > i::before,
+  [data-wb-imprint] .imprint-mark > i::after,
+  [data-wb-imprint][data-imprint-ready] [data-imprint-panel] {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-wb-imprint] .imprint-mark { forced-color-adjust: none; color: ButtonText }
+}

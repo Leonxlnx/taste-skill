@@ -23,6 +23,7 @@
 //           hero only the band, the nav's panel and the ride fit, the band at a fifth, the last page's sits out): no run
 //           of ten on two places in 1491 now, the fifth shares as they were, a seeded row takes three places or more
 //   TASTE_SKILL_TMP=<dir> node tests/clean8-c.mjs [--only 1,2,3,4]
+import { withoutCode } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -275,7 +276,7 @@ try {
     // a. no held stage counts its steps: the architecture skeletons and demos, and every kit section that holds its
     //    steps (data-scroll="steps" beside a [data-stage]), read without comments, styles and scripts
     {
-      const visible = (f) => read(f).replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script)\b[\s\S]*?<\/\1>/g, '');
+  const visible = f => withoutCode(read(f));
       const arch = path.join(assets, 'architecture');
       const files = [...fs.readdirSync(arch).filter((f) => f.endsWith('.html')).map((f) => path.join(arch, f)), ...fs.readdirSync(path.join(arch, 'demo')).filter((f) => f.endsWith('.html')).map((f) => path.join(arch, 'demo', f)),
         ...fs.readdirSync(path.join(assets, 'sections')).filter((f) => f.endsWith('.html')).map((f) => path.join(assets, 'sections', f)).filter((f) => { const s = visible(f); return /data-scroll="steps"/.test(s) && /data-stage/.test(s); })];

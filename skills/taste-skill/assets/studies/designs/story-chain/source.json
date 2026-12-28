@@ -1,0 +1,12 @@
+{
+  "name": "Story chain",
+  "source": "Monolith",
+  "url": "https://monolith.odama.io/",
+  "section": "Horizontal process timeline to Stories",
+  "observed": "2026-12-28",
+  "interaction": "Scroll a chain of squares and diamonds across the page until the last square grows around its photograph, then use the arrows to read the other stories.",
+  "adaptation": "Saffron cards, dark blue text and short observations from a print studio replace the delivery timeline and globe.",
+  "kind": "transition",
+  "credit": "https://www.awwwards.com/inspiration/stories-transition-monolith-2",
+  "references": []
+}

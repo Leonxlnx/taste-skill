@@ -1,0 +1,11 @@
+{
+  "name": "Thread constellation",
+  "source": "particles.js",
+  "url": "https://vincentgarreau.com/particles.js/",
+  "section": "Interactive particle network, default scene",
+  "observed": "2026-12-28",
+  "interaction": "Pass through drifting points to part their connections, then hold to pull nearby beads into a tighter web.",
+  "adaptation": "Small plum beads and translucent rose triangles replace pinpricks on scarlet, with a shallow central opening and a tension wave on press.",
+  "kind": "background",
+  "references": []
+}

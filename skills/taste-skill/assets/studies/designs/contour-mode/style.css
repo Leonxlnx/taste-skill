@@ -1,0 +1,48 @@
+.contour-mode {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.contour-mode *, .contour-mode *::before, .contour-mode *::after { box-sizing:border-box }
+.contour-mode [hidden] { display:none !important }
+.contour-mode button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.contour-mode button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.contour-mode .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.contour-mode .fill { position:absolute; inset:0; width:100%; height:100% }
+.contour-mode .board { --plane:color-mix(in srgb,var(--paper) var(--day),var(--ink)); --mark:color-mix(in srgb,var(--ink) var(--day),var(--paper)); color:color-mix(in srgb,var(--light) var(--glow),var(--mark)); background:var(--plane); font-family:"Archivo",Arial,sans-serif }
+.contour-mode .grid { background:repeating-linear-gradient(22deg,transparent 0 calc(7cqw - 1px),currentColor 7cqw,transparent calc(7cqw + 1px)),repeating-linear-gradient(-22deg,transparent 0 calc(7cqw - 1px),currentColor 7cqw,transparent calc(7cqw + 1px)); opacity:.17 }
+.contour-mode .facet { pointer-events:none; background:var(--ink) }
+.contour-mode .facet.left { clip-path:polygon(0 11%,50% 50%,0 89%) }
+.contour-mode .facet.right { clip-path:polygon(100% 11%,50% 50%,100% 89%) }
+.contour-mode .board canvas { position:absolute; width:100%; height:100%; object-fit:contain; pointer-events:none }
+.contour-mode .board .facet canvas { object-fit:cover; transform:scale(1.94); transform-origin:center 53% }
+.contour-mode .board .facet.left canvas { transform-origin:81% 32% }
+.contour-mode .board .facet.right canvas { transform-origin:20% 65% }
+.contour-mode .color { opacity:calc(1 - var(--edge)) }
+.contour-mode .facet .color { filter:brightness(.67) saturate(.89) }
+.contour-mode .contour { opacity:var(--edge); filter:drop-shadow(0 0 .4cqw var(--light)) }
+.contour-mode .object { pointer-events:none; position:absolute; width:31%; height:39%; left:34.5%; top:26%; filter:drop-shadow(0 2cqh 1.6cqh #0006) }
+.contour-mode .title, .contour-mode .detail, .contour-mode .date { position:absolute; z-index:1; margin:0; transform:skewY(-24deg); letter-spacing:-.05em }
+.contour-mode .title { top:10%; left:29%; font:500 min(7.7cqw,12cqh)/.84 "Barlow Condensed",sans-serif; white-space:pre-line }
+.contour-mode .detail { left:30%; bottom:19%; width:24%; font:500 min(2.6cqw,4.2cqh)/1.01 "Archivo",sans-serif; text-wrap:balance }
+.contour-mode .date { left:67%; top:47%; color:var(--paper); text-shadow:0 1px 5px #000; font-size:clamp(15px,1.8cqw,36px); font-weight:550 }
+.contour-mode .cycle { position:absolute; right:2.5cqw; top:2cqh; min-height:44px; font-size:clamp(15px,1.3cqw,23px); letter-spacing:-.025em; font-weight:500; text-align:center }
+.contour-mode .controls { position:absolute; bottom:4cqh; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:1cqw }
+.contour-mode .controls button, .contour-mode .current { background:var(--ink); color:var(--paper); min-width:44px; min-height:44px; border:1px solid #ffffff47; border-radius:3em; display:grid; place-items:center; text-align:center; font-size:clamp(14px,1.2cqw,24px) }
+.contour-mode .current { min-width:max(19cqw,11em); padding:0 2em }
+.contour-mode .cycle:hover { text-decoration:underline; text-underline-offset:.2em }
+.contour-mode .controls button:hover { color:var(--ink); background:var(--light) }
+@container (max-aspect-ratio:1/1) {
+  .contour-mode .grid { background-size:150% auto }
+  .contour-mode .facet.left { clip-path:polygon(0 29%,50% 50%,0 71%) }
+  .contour-mode .facet.right { clip-path:polygon(100% 29%,50% 50%,100% 71%) }
+  .contour-mode .title { top:12%; left:16%; font-size:min(15cqw,10cqh) }
+  .contour-mode .object { left:22%; width:56%; height:31%; top:33% }
+  .contour-mode .detail { bottom:20%; left:18%; width:55%; font-size:min(6.6cqw,4cqh) }
+  .contour-mode .date { left:auto; right:3cqw; top:55%; width:22%; font-size:3.85cqw }
+  .contour-mode .cycle { top:3cqh; right:5cqw }
+  .contour-mode .controls { gap:3cqw }
+}

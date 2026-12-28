@@ -1,5 +1,6 @@
 // node tests/mascot.mjs [--no-browser]. Optional TASTE_TEST_GSAP points
 // to the dist folder of a trusted local GSAP installation.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
@@ -35,7 +36,7 @@ const compile=art=>webFiles(art,signature(sampleScript(art)));
 function safe(html){
   assert(!html.includes(root));
   assert.equal(html.split('</script>').length,2);
-  const source=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const source=inlineProgram(html);
   new Script(source);
   const hash=createHash('sha256').update(source).digest('base64');
   assert(html.includes("default-src 'none'; script-src 'sha256-"+hash+"'"));
@@ -455,6 +456,7 @@ async function editor(tab,scene){
   assert.deepEqual(unpack(app),project(art));
   assert.deepEqual(unpack(toggle),project(art,true));
   const files=unpack(web);
+  assert.doesNotMatch(files['character.js'],/\r/);
   assert.deepEqual(files,compile(art));
   safe(files['example.html']);
   save('changed.html',files['example.html']);

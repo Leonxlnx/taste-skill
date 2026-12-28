@@ -820,11 +820,24 @@ function headerGround() {
     last = key;
     nav.style.setProperty('--bg', `rgb(${ground[0]} ${ground[1]} ${ground[2]})`);
     for (const k of KEYS.slice(1)) { const v = cs.getPropertyValue(k).trim(); if (v) nav.style.setProperty(k, v); else nav.style.removeProperty(k); }
-    nav.style.setProperty('--ink', cs.color);
+    // A picture can supply a dark backing while only its captions set
+    // light ink. Do not copy the section's inherited page ink onto it.
+    const base = luminance(ground) + .05;
+    const readable = value => {
+      const c = rgba(value);
+      const ink = luminance(c.map((v, i) => v * c[3]/255 + ground[i] * (1 - c[3]/255))) + .05;
+      return Math.max(ink / base, base / ink) >= 4.5;
+    };
+    let ink = cs.color;
+    if (!readable(ink)) {
+      ink = ['--p-inv-ink', '--p-ink'].map(k => cs.getPropertyValue(k).trim()).find(readable) ||
+        (base >= .225 ? '#000' : '#fff');
+    }
+    nav.style.setProperty('--ink', ink);
     // (a section that takes its ground from data-ground keeps the page's --surface: a light tint over a dark ground, so a
     // control filled with it stood as a blank white disc, r25 Tracewell f2-5; the bar's surface is a tint of its own ground)
     const sf = rgba(cs.getPropertyValue('--surface').trim() || 'transparent'), lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-    if (sf[3] < 230 || Math.abs(lum(sf) - lum(ground)) > 60) nav.style.setProperty('--surface', `color-mix(in oklab, rgb(${ground[0]} ${ground[1]} ${ground[2]}) 90%, ${cs.color})`);
+    if (sf[3] < 230 || Math.abs(lum(sf) - lum(ground)) > 60) nav.style.setProperty('--surface', `color-mix(in oklab, rgb(${ground[0]} ${ground[1]} ${ground[2]}) 90%, ${ink})`);
     const brand = sec.matches('.ground-brand, .ground-accent') || /^(--p-accent|--accent|brand|accent)$/.test(sec.getAttribute('data-ground') || '');
     if (brand) nav.setAttribute('data-on', 'brand'); else nav.removeAttribute('data-on');
   };

@@ -1,0 +1,11 @@
+{
+  "name": "Floating collection search",
+  "source": "Rijksmuseum",
+  "url": "https://www.rijksmuseum.nl/en/collection",
+  "section": "Collection · floating search field, context-sensitive suggestions and filter panel",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to collapse the toolbar. Open Search or Filters, type a painter’s name and use the arrow keys to select a result.",
+  "adaptation": "A small collection of open-access paintings replaces the site catalogue. Pale controls, green highlights and a different title face distinguish the compact and expanded states. Results and filters work locally. The toolbar also mounts independently over a scroll container.",
+  "kind": "navigation",
+  "references": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Blueprint planner",
+  "source": "The Rock Ramp",
+  "url": "https://therockramp.com/boulder-buddy",
+  "section": "Boulder Buddy · interactive 3D drawing sheet",
+  "observed": "2026-12-28",
+  "interaction": "Turn the drawing, snap to a measured elevation and change the row and column counts to recalculate the overall dimensions.",
+  "adaptation": "A modular bookcase replaces the ramp and truck. A blue drafting surface, bright dimensions and a lower mobile control panel keep the geometry readable.",
+  "kind": "product",
+  "references": [],
+  "credit": "https://www.awwwards.com/inspiration/interactive-3d-drawing-sheet-the-rock-ramp"
+}

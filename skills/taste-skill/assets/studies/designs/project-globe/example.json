@@ -1,0 +1,69 @@
+{
+  "title": "Places in art",
+  "grid": "Grid",
+  "list": "List",
+  "map": "Map",
+  "search": "Find a place or artist",
+  "empty": "No works found",
+  "back": "All works",
+  "landMask": "media/portfolios/land.webp",
+  "projects": [
+    {
+      "city": "Chicago",
+      "title": "Buckingham Fountain",
+      "artist": "John Buczak",
+      "latitude": 41.88,
+      "longitude": -87.62,
+      "src": "media/prints/fountain.webp"
+    },
+    {
+      "city": "Northampton",
+      "title": "The Oxbow",
+      "artist": "Thomas Cole",
+      "latitude": 42.3,
+      "longitude": -72.6,
+      "src": "media/museum/m10497.webp"
+    },
+    {
+      "city": "U.S. Southwest",
+      "title": "Pueblos of the Southwest",
+      "artist": "Dorothy Waugh",
+      "latitude": 35,
+      "longitude": -107,
+      "src": "media/prints/pueblos.webp"
+    },
+    {
+      "city": "Saint-Rémy",
+      "title": "Wheat Field with Cypresses",
+      "artist": "Vincent van Gogh",
+      "latitude": 43.79,
+      "longitude": 4.83,
+      "src": "media/museum/m436535.webp"
+    },
+    {
+      "city": "Venice",
+      "title": "Venice, from the Porch of Madonna della Salute",
+      "artist": "J. M. W. Turner",
+      "latitude": 45.43,
+      "longitude": 12.33,
+      "src": "media/museum/m437853.webp"
+    },
+    {
+      "city": "Tokyo",
+      "title": "Twilight Moon at Ryōgoku Bridge",
+      "artist": "Utagawa Hiroshige",
+      "latitude": 35.7,
+      "longitude": 139.79,
+      "src": "media/retail/twilight.webp"
+    }
+  ],
+  "latitude": 35,
+  "longitude": -28,
+  "ground": "#e3f2ea",
+  "ink": "#073949",
+  "land": "#fbfff9",
+  "sea": "#90caba",
+  "accent": "#982f13",
+  "font": "\"Space Grotesk\",Arial,sans-serif",
+  "duration": 560
+}

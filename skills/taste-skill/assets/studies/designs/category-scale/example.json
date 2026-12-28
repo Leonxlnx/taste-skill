@@ -1,0 +1,17 @@
+{
+  "labels": [
+    "Cylinder",
+    "Two rings",
+    "Contact sheet",
+    "Drum",
+    "Depth",
+    "Layers",
+    "Trail"
+  ],
+  "label": "Image arrangements",
+  "color": "#1e2924",
+  "background": "#f4f0e9",
+  "font": "\"Space Grotesk\",Arial,sans-serif",
+  "start": 0,
+  "transition": 490
+}

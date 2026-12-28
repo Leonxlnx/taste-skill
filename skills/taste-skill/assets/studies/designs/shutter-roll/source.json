@@ -1,0 +1,12 @@
+{
+  "name": "Shutter roll",
+  "source": "M-Mode",
+  "url": "https://m-mode.cam/#street",
+  "section": "Street camera demo",
+  "observed": "2026-12-28",
+  "interaction": "Change exposure, magnification or color, then press the shutter to blink through to the next picture and recompute its histogram.",
+  "adaptation": "An orange landscape sequence on a cobalt stage replaces the monochrome street demo, with working exposure, monochrome and magnification controls.",
+  "kind": "product",
+  "references": [],
+  "credit": "https://www.awwwards.com/inspiration/tap-the-shutter-for-the-next-photo-m-mode"
+}

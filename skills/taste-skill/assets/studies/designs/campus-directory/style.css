@@ -1,0 +1,99 @@
+.campus-directory {
+  --ground: #0a0922;
+  --ink: #f7f0ff;
+  --accent: #ff8a78;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Inter Tight",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.campus-directory, .campus-directory * { box-sizing: border-box }
+.campus-directory button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.campus-directory button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.campus-directory img { display: block; user-select: none; -webkit-user-drag: none }
+.campus-directory { --display:"Unbounded",Arial,sans-serif; --head:clamp(72px,10cqh,130px); --strip:clamp(72px,9.7cqh,110px); --ease:cubic-bezier(.16,.76,.19,1) }
+.campus-directory .page,.campus-directory .directory,.campus-directory .photos,.campus-directory img { position:absolute; inset:0; width:100%; height:100% }
+.campus-directory img { object-fit:cover }
+.campus-directory .page { display:grid; place-items:center; isolation:isolate; text-align:center }
+.campus-directory .page img { z-index:-1; filter:brightness(.63) }
+.campus-directory .page::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,var(--ground),transparent 30%,transparent 42%,var(--ground)); opacity:.82; z-index:-1 }
+.campus-directory .blurb { width:83%; max-height:72%; overflow:auto }
+.campus-directory .headline { font-family:var(--display); font-size:clamp(38px,7.8cqw,176px); line-height:1.04; font-weight:550; letter-spacing:-.065em; text-wrap:balance }
+.campus-directory .introduction { font-size:clamp(19px,1.8cqw,36px); max-width:42ch; margin:4cqh auto 0; line-height:1.27; text-wrap:balance }
+.campus-directory .head { position:absolute; inset:0 0 auto; display:flex; justify-content:space-between; height:var(--head); pointer-events:none; padding-left:2.9cqw }
+.campus-directory .head button { pointer-events:auto }
+.campus-directory .home { font:600 clamp(18px,1.8cqw,34px)/1 var(--display); letter-spacing:-.06em }
+.campus-directory .toggle { display:flex; align-items:center; justify-content:center; gap:1.1em; background:var(--ground); padding:0 2.8cqw; font-size:clamp(16px,1.2cqw,24px) }
+.campus-directory .mark { position:relative; width:28px; height:28px }
+.campus-directory .mark::before,.campus-directory .mark::after { content:''; position:absolute; top:50%; left:0; width:100%; height:2px; background:currentColor; transition:transform .35s }
+.campus-directory .mark::before { transform:translateY(-4px) }
+.campus-directory .mark::after { transform:translateY(4px) }
+.campus-directory.open .mark::before { transform:rotate(45deg) }
+.campus-directory.open .mark::after { transform:rotate(-45deg) }
+.campus-directory .directory { background:var(--ground); visibility:hidden; opacity:0; transition:opacity var(--time), visibility 0s var(--time) }
+.campus-directory.open .directory { opacity:1; visibility:visible; transition-delay:0s }
+.campus-directory .photos { overflow:hidden }
+.campus-directory .photos img { opacity:0; transform:scale(1.055); transition:opacity var(--time), transform calc(var(--time) * 1.65) var(--ease) }
+.campus-directory .photos .active { opacity:.36; transform:none }
+.campus-directory .content { position:absolute; inset:var(--head) 0 var(--strip); display:grid; grid-template-columns:32% 1fr; gap:4cqw; padding:6cqh 2.9cqw 3cqh }
+.campus-directory .groups,.campus-directory .notes { min-height:0; overflow:auto; overscroll-behavior:contain }
+.campus-directory .groups { transform:translateY(30px); opacity:0; transition:transform var(--time) var(--ease), opacity var(--time) }
+.campus-directory.open .groups { transform:translateY(0); opacity:1 }
+.campus-directory .group { display:block; width:max-content; max-width:100%; text-align:left; font:500 clamp(20px,min(3.35cqw,6.1cqh),80px)/1.82 var(--display); letter-spacing:-.055em; transition:opacity .32s,color .32s }
+.campus-directory .picked .group { opacity:.54 }
+.campus-directory .group:hover,.campus-directory .group:focus-visible,.campus-directory .group[aria-expanded=true] { opacity:1; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+.campus-directory .group[aria-expanded=true] { color:var(--accent) }
+.campus-directory .notes { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; max-width:28cqw; padding-top:1.75cqh; position:relative }
+.campus-directory .return { display:none }
+.campus-directory .details { grid-area:1/1; opacity:1; transform:none; transition:opacity var(--time), transform var(--time) var(--ease) }
+.campus-directory .details[inert] { opacity:0; pointer-events:none; transform:translateY(1.5cqh); transition:opacity .15s }
+.campus-directory .primary,.campus-directory .leaf { font-weight:650; letter-spacing:-.025em; font-size:clamp(18px,1.65cqw,34px); text-align:left }
+.campus-directory .intro { font-size:clamp(16px,1.3cqw,28px); line-height:1.37; margin:1.4cqh 0 3cqh; max-width:31ch }
+.campus-directory .leaf { display:block; padding:.46em 0; min-height:42px }
+.campus-directory .leaf:hover,.campus-directory .primary:hover,.campus-directory .shortcut:hover { text-decoration:underline; text-underline-offset:.2em }
+.campus-directory .strip { position:absolute; inset:auto 0 0; height:var(--strip); display:flex; gap:2.75cqw; align-items:center; padding:0 2.9cqw; background:var(--accent); color:var(--ground); white-space:nowrap; overflow:auto; font-size:clamp(15px,1.18cqw,25px) }
+.campus-directory .shortcut { font-weight:700; min-height:44px }
+@container (max-width:719px) {
+  .campus-directory .head { padding-left:5cqw }
+  .campus-directory .toggle { padding-inline:5cqw }
+  .campus-directory .blurb { width:90% }
+  .campus-directory .headline { font-size:10cqw }
+  .campus-directory .introduction { font-size:4.7cqw }
+  .campus-directory .content { display:block; padding:0; overflow:hidden }
+  .campus-directory .groups,.campus-directory .notes { position:absolute; inset:0; max-width:none; padding:6cqh 5cqw; transition:transform var(--time) var(--ease),opacity .4s }
+  .campus-directory.open .picked .groups { transform:translateX(-104%); opacity:0 }
+  .campus-directory .group { font-size:7.7cqw; min-height:48px }
+  .campus-directory .notes[inert] { transform:translateX(104%) }
+  .campus-directory .details { grid-area:2/1 }
+  .campus-directory .return { display:block; justify-self:start; margin-bottom:3cqh; min-height:44px; font-size:17px }
+  .campus-directory .primary { font-size:8cqw }
+  .campus-directory .intro { font-size:18px }
+  .campus-directory .leaf { font-size:23px; min-height:50px }
+  .campus-directory .strip { padding-inline:5cqw; gap:7cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-directory *, .campus-directory *::before, .campus-directory *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

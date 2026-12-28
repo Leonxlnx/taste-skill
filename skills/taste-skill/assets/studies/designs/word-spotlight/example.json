@@ -1,0 +1,18 @@
+{
+  "lines": [
+    "Bring home",
+    "peaches from",
+    "the market, mint",
+    "from the garden."
+  ],
+  "emphasis": [
+    "peaches",
+    "mint",
+    "garden."
+  ],
+  "paper": "#ffc196",
+  "ink": "#371d1a",
+  "accent": "#ff8a59",
+  "duration": 6400,
+  "motion": true
+}

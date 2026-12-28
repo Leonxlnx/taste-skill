@@ -1,0 +1,41 @@
+.margin-annotations {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--mn-ink); background: var(--mn-paper);
+}
+.margin-annotations * { box-sizing: border-box; }
+.margin-annotations :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.margin-annotations button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.margin-annotations :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.margin-annotations .mn-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.margin-annotations .mn-view:focus-visible { outline-offset: -5px; }
+
+.margin-annotations .mn-view { padding: 8cqh 11cqw 10cqh; }
+.margin-annotations .mn-column { width: 61%; font: 520 clamp(21px,1.98cqw,38px)/1.31 'Cormorant Garamond', Georgia, serif; }
+.margin-annotations .mn-title { font: 550 2.67em/.95 'Cormorant Garamond', Georgia, serif; letter-spacing: -.042em; text-wrap: balance; }
+.margin-annotations .mn-intro { margin-block: .9em 1.65em; color: var(--mn-accent); font-style: italic; font-size: 1.08em; }
+.margin-annotations .mn-anchor { white-space: nowrap; }
+.margin-annotations .mn-row { position: relative; margin-bottom: 1.5em; }
+.margin-annotations .mn-number, .margin-annotations .mn-marker {
+  font: 620 .65em/1 'Inter Tight', sans-serif; vertical-align: super; color: var(--mn-accent); margin-right: .18em;
+}
+.margin-annotations .mn-number { min-width: 1.55em; min-height: 1.55em; margin-inline: .04em; border-bottom: 1px solid currentColor; }
+.margin-annotations .mn-number:is(:hover,:focus-visible) { background: var(--mn-accent); color: var(--mn-paper); }
+.margin-annotations .mn-aside:not([hidden]) {
+  position: absolute; left: 111%; width: 54%; display: flex; gap: .9em; align-items: flex-start;
+  font: 480 .65em/1.36 'Inter Tight', sans-serif;
+}
+.margin-annotations .mn-anchor:is(:hover,:focus-within) + .mn-aside { color: var(--mn-accent); }
+.margin-annotations .mn-art { display: block; width: 36%; height: auto; }
+.margin-annotations .mn-detail { display: block; }
+.margin-annotations .mn-marker { margin-right: .48em; }
+@container (max-width: 710px) {
+  .margin-annotations .mn-view { padding: 8cqw; }
+  .margin-annotations .mn-column { width: 100%; font-size: clamp(22px,5.1cqw,28px); }
+  .margin-annotations .mn-title { font-size: 2.22em; }
+  .margin-annotations .mn-number { min-width: 1.92em; min-height: 1.9em; }
+  .margin-annotations .mn-number[aria-expanded="true"] { color: var(--mn-paper); background: var(--mn-accent); }
+  .margin-annotations .mn-aside:not([hidden]) {
+    position: static; width: 96%; padding: 1em 0; margin: .8em 0 .8em auto;
+    font-size: .73em; border-block: 1px solid currentColor;
+  }
+}

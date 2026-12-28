@@ -1,0 +1,61 @@
+[data-wb-reframe] [data-rf-viewport] {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  overflow-anchor: none;
+}
+
+[data-wb-reframe] [data-rf-page] {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--rf-width, 100%);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  container: reframe / inline-size;
+}
+
+[data-wb-reframe] [data-rf-page][data-rf-moving] {
+  overflow: clip;
+}
+
+[data-wb-reframe] [data-rf-moving] > [data-rf-part] {
+  position: absolute;
+  box-sizing: border-box;
+  grid-area: auto;
+  inset: 0 auto auto 0;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+}
+
+[data-wb-reframe] button[data-rf-width] {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-wb-reframe] button[data-rf-width][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+[data-wb-reframe] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+[data-wb-reframe] [data-rf-viewport]:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+  [data-wb-reframe] button[data-rf-width][aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

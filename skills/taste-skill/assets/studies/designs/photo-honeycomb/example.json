@@ -1,0 +1,104 @@
+{
+  "title": "Alpine prints",
+  "prints": [
+    {
+      "name": "The red barn",
+      "image": "media/valley/house.webp"
+    },
+    {
+      "name": "Cloud cover",
+      "image": "media/valley/hills.webp"
+    },
+    {
+      "name": "Larch season",
+      "image": "media/valley/larches.webp"
+    },
+    {
+      "name": "First frost",
+      "image": "media/valley/frost.webp"
+    },
+    {
+      "name": "The crossing",
+      "image": "media/valley/boardwalk.webp"
+    },
+    {
+      "name": "High valley",
+      "image": "media/valley/village.webp"
+    },
+    {
+      "name": "Snowbound",
+      "image": "media/valley/hut.webp"
+    },
+    {
+      "name": "Glacial pasture",
+      "image": "media/valley/field.webp"
+    },
+    {
+      "name": "Tree line",
+      "image": "media/valley/trees.webp"
+    }
+  ],
+  "layout": [
+    {
+      "q": 0,
+      "r": 0,
+      "print": 3
+    },
+    {
+      "q": 1,
+      "r": -1,
+      "print": 0
+    },
+    {
+      "q": 1,
+      "r": 0,
+      "print": 1
+    },
+    {
+      "q": 2,
+      "r": -1,
+      "print": 2
+    },
+    {
+      "q": 2,
+      "r": 0,
+      "print": 5
+    },
+    {
+      "q": 3,
+      "r": -2,
+      "print": 7
+    },
+    {
+      "q": 3,
+      "r": -1,
+      "print": 8
+    },
+    {
+      "q": 4,
+      "r": -2,
+      "print": 4
+    },
+    {
+      "q": 5,
+      "r": -3,
+      "print": 6
+    },
+    {
+      "q": 5,
+      "r": -2,
+      "print": 2
+    },
+    {
+      "q": 6,
+      "r": -3,
+      "print": 3
+    }
+  ],
+  "side": 14,
+  "room": "media/equipment/screen.webp",
+  "duration": 390,
+  "paper": "#122c36",
+  "ink": "#f3eedc",
+  "accent": "#f2bc57"
+}

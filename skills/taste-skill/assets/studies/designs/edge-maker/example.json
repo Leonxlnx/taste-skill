@@ -1,0 +1,25 @@
+{
+  "title": "Edge maker",
+  "heights": [
+    15,
+    27,
+    84,
+    65,
+    21,
+    39,
+    88,
+    43,
+    9
+  ],
+  "shape": 0,
+  "inverse": false,
+  "color": "#f64237",
+  "opacity": 100,
+  "shuffle": "Shuffle",
+  "save": "Save PNG",
+  "duration": 460,
+  "paper": "#e6edfe",
+  "panel": "#fff",
+  "stage": "#b9d1ff",
+  "ink": "#0c2343"
+}

@@ -1,0 +1,21 @@
+{
+  "images": [
+    "media/cuts/swarm.webp",
+    "media/cuts/moon.webp",
+    "media/cuts/pair.webp",
+    "media/cuts/comb.webp",
+    "media/cuts/deep.webp"
+  ],
+  "feature": 2,
+  "title": "Open",
+  "italic": "Water",
+  "headline": "Amber bell",
+  "description": "Two jellyfish share a pool of light. Behind them the water falls into darkness.",
+  "colors": [
+    "#051534",
+    "#fcf0d7",
+    "#efb3ed"
+  ],
+  "gap": 0.039,
+  "speed": 1
+}

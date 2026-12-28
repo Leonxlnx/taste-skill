@@ -1,0 +1,13 @@
+{
+  "image": "media/form/structure.webp",
+  "description": "Unfinished concrete beams and scaffolding",
+  "night": "Inspect at night",
+  "day": "See in daylight",
+  "lens": "Move the lens",
+  "ink": "#18262c",
+  "paper": "#f8f2e6",
+  "light": "#ffb969",
+  "magnification": 1.75,
+  "diameter": 37,
+  "duration": 1080
+}

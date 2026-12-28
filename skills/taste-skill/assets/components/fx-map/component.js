@@ -248,16 +248,33 @@ export default function init(root) {
   /* ------------------------------------------------------------------ copy address */
   const btn = root.querySelector('[data-copy]');
   if (btn) {
-    const label = btn.textContent;
-    let t = 0;
-    const copy = async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.copy || (root.querySelector('address') || {}).innerText || ''); btn.textContent = 'Copied'; }
-      catch (_) { btn.textContent = 'Select and copy'; }
+    const label = [...btn.childNodes];
+    const read = () => btn.dataset.copy || root.querySelector('address')?.innerText;
+    let t, revision = 0, pending;
+    const reset = () => {
+      revision++;
       clearTimeout(t);
-      t = setTimeout(() => { btn.textContent = label; }, 1600);
+      pending = undefined;
+      btn.replaceChildren(...label);
+    };
+    const changes = new MutationObserver(() => {
+      if (pending !== undefined && read() !== pending) reset();
+    });
+    changes.observe(root, { subtree: true, characterData: true, childList: true, attributeFilter: ['data-copy'] });
+    const copy = async () => {
+      reset();
+      pending = read();
+      if (!pending) return;
+      const turn = revision;
+      let message;
+      try { await navigator.clipboard.writeText(pending); message = btn.dataset.copied || 'Copied'; }
+      catch { message = btn.dataset.failed || 'Select and copy'; }
+      if (turn !== revision || read() !== pending || !root.isConnected) return;
+      btn.textContent = message;
+      t = setTimeout(reset, 1600);
     };
     btn.addEventListener('click', copy);
-    b.add(() => { clearTimeout(t); btn.textContent = label; btn.removeEventListener('click', copy); });
+    b.add(() => { changes.disconnect(); reset(); btn.removeEventListener('click', copy); });
   }
   return b;
 }

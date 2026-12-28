@@ -1,0 +1,48 @@
+.card-profile {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.card-profile *, .card-profile *::before, .card-profile *::after { box-sizing:border-box }
+.card-profile [hidden] { display:none !important }
+.card-profile button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.card-profile button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.card-profile .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.card-profile .fill { position:absolute; inset:0; width:100%; height:100% }
+.card-profile .listing { overflow-y:auto; overscroll-behavior:contain; padding:2cqh 2.3cqw 6cqh; scrollbar-width:thin }
+.card-profile .index-heading { font:400 min(6.6cqw,10cqh)/.95 "Newsreader",Georgia,serif; margin:2cqh 0 3cqh; letter-spacing:-.06em }
+.card-profile .grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3cqh .7cqw }
+.card-profile .tile { display:flex; flex-direction:column; background:var(--tint) }
+.card-profile button { -webkit-tap-highlight-color:transparent }
+.card-profile .tile:focus-visible { outline-offset:2px }
+.card-profile .preview { position:relative; display:block; width:100%; aspect-ratio:.96; overflow:hidden }
+.card-profile .preview .photo { position:absolute; inset:0; transition:transform .47s ease }
+.card-profile .tile:hover .photo { transform:scale(1.045) }
+.card-profile .name { padding:1.55cqh 1cqw 1.65cqh; font-size:clamp(14px,1.34cqw,23px); font-weight:530; line-height:1.05; letter-spacing:-.015em }
+.card-profile .tag { position:absolute; bottom:10%; left:4%; writing-mode:vertical-rl; padding:5px 3px; background:var(--paper); transform:rotate(180deg); font:550 clamp(11px,.88cqw,20px)/1 "Inter Tight",sans-serif }
+.card-profile .portrait { position:absolute; overflow:hidden; background:var(--paper) }
+.card-profile .portrait .tag { font-size:clamp(14px,1.65cqw,34px); padding:10px 6px }
+.card-profile .wash { background:var(--paper) }
+.card-profile .article { position:absolute; inset:0 0 0 51.5%; overflow:auto; overscroll-behavior:contain; background:var(--paper) }
+.card-profile .top { min-height:70cqh; padding:10cqh 4cqw 6cqh; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:4cqh; text-align:center; background:var(--tint) }
+.card-profile .heading { max-width:9em; margin:0; font:400 min(6.9cqw,14cqh)/.94 "Newsreader",Georgia,serif; letter-spacing:-.055em; text-wrap:balance }
+.card-profile .author { font-size:clamp(14px,1.4cqw,28px) }
+.card-profile .copy { font:400 clamp(18px,2.1cqw,44px)/1.24 "Newsreader",Georgia,serif; margin:0; padding:5cqh 4cqw 9cqh; text-wrap:pretty; letter-spacing:-.025em }
+.card-profile .close { position:absolute; top:2cqh; right:2cqw; background:var(--paper); padding:13px 19px; font-size:clamp(16px,1.15cqw,23px) }
+.card-profile .close:hover { color:var(--paper); background:var(--ink) }
+@container (aspect-ratio < 21/25) {
+  .card-profile .listing { padding:3cqh 4cqw 6cqh }
+  .card-profile .index-heading { font-size:14cqw; margin-top:1cqh }
+  .card-profile .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5cqh 2cqw }
+  .card-profile .preview { aspect-ratio:.88 }
+  .card-profile .name { padding:1.35cqh 2.4cqw; font-size:clamp(14px,4cqw,22px) }
+  .card-profile .article { inset:46.5% 0 0 }
+  .card-profile .top { min-height:30cqh; padding:5cqh 5cqw 4cqh; gap:2cqh }
+  .card-profile .heading { font-size:12cqw }
+  .card-profile .copy { font-size:clamp(18px,5.6cqw,32px); padding:4cqh 6cqw 6cqh }
+  .card-profile .close { right:4cqw }
+}
+@media (prefers-reduced-motion:reduce) { .card-profile .tile:hover .photo { transform:none } }

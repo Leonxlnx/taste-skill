@@ -1,0 +1,14 @@
+taste-strip { display:block }
+taste-strip [data-controls][hidden] { display:none !important }
+taste-strip [data-gate] { position:relative; overflow:hidden; aspect-ratio:var(--strip-ratio,auto) }
+taste-strip [data-gate] > img { display:block; width:100%; height:100%; object-fit:contain }
+taste-strip[data-ready] [data-gate] > img {
+  position:absolute; inset:0 auto auto 0; width:var(--strip-width); max-width:none; height:auto;
+  transform:translate(var(--strip-x),var(--strip-y)); transition:none;
+}
+taste-strip [data-crank] { touch-action:none; user-select:none; cursor:grab }
+taste-strip [data-crank]:active { cursor:grabbing }
+taste-strip [data-crank] > :first-child { transform:rotate(var(--strip-turn,0deg)) }
+@media print {
+  taste-strip [data-controls] { display:none }
+}

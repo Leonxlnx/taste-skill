@@ -1,0 +1,81 @@
+[data-wb-sorting] :is(button, textarea) {
+  font: inherit;
+  color: inherit;
+}
+[data-wb-sorting] button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+[data-wb-sorting] button:disabled {
+  cursor: default;
+  opacity: .6;
+}
+[data-wb-sorting] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+[data-wb-sorting] [hidden] {
+  display: none !important;
+}
+[data-wb-sorting] :is(table, [data-preview]) {
+  position: relative;
+  isolation: isolate;
+}
+[data-wb-sorting] table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+[data-wb-sorting] [data-selected] {
+  position: relative;
+  z-index: 1;
+}
+[data-wb-sorting] [data-leaving] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-wb-sorting] tr[data-leaving] {
+  display: table;
+  table-layout: fixed;
+}
+[data-wb-sorting] [data-sort]::after {
+  content: "↕";
+  margin-inline-start: .35em;
+}
+[data-wb-sorting] [aria-sort="ascending"] [data-sort]::after {
+  content: "↑";
+}
+[data-wb-sorting] [aria-sort="descending"] [data-sort]::after {
+  content: "↓";
+}
+[data-wb-sorting] [data-preview] {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+[data-wb-sorting] [data-preview] button {
+  display: grid;
+  align-content: center;
+  align-items: baseline;
+  width: 100%;
+  grid-template-columns: 2.4ch minmax(0, 1fr) max-content;
+  gap: .35em .6em;
+  text-align: start;
+}
+[data-wb-sorting] [data-preview] span:nth-child(2) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[data-wb-sorting] [data-preview] i {
+  grid-column: 2 / -1;
+  background: currentColor;
+  height: .4em;
+}

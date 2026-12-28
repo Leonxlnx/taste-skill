@@ -109,3 +109,81 @@ For example, both wrote “Diese sechs erneut öffnen” after an error. Hide th
 * A photo desk has approved 36 images. Six others failed to open for an unknown reason. Only those six can be retried. Write the German message and action. The button must say which step it repeats.
 * A customer has a draft order for twelve prints. A button copies it, the customer still has to email it and the studio must confirm pickup. Does the page leave any doubt about what has already happened?
 * The Blue Hour is a free online collection of eight photos. The first is by Jae Lim. A white shop sign appears as a broken line in a puddle. The first action opens the collection. Read the label and credit separately.
+
+## Scan the middle of the page
+
+Read just the headings. Try to find the point that would change your choice. Now read the sentence below each heading. If that sentence carries the only useful detail, try moving the detail up and cutting the echo.
+
+* Two paths start at the quay. The shorter one has 70 steep steps. The longer one has a gentle slope and adds 15 minutes. A picture shows both paths. Write a heading and one line for someone choosing at the quay.
+* A customer can download individual files. Only an owner can export the whole project. Write a heading and one line beside the export button for a customer who has no owner rights.
+* Ein Museumsplan zeigt zwei Eingänge. Am Nordtor gibt es Tickets, am Südtor holt man Audioguides ab. Schreibe für einen Gast mit Ticket, der einen Audioguide bestellt hat.
+
+Can the reader find the climb, permission or pickup point? Keep a place name when it orients the visitor. A label for the view alone can hide a constraint. Check that the edit keeps both routes, available actions and any condition that affects this reader. Avoid adding a separate heading for each fact.
+
+Repeat the test with the interface in view. A fare calculator already shows two adults at £14 each, £28 in total and a button to review the trip. The fare covers the return journey. Only the outbound time is fixed. Ask for the text that belongs next to the calculator. Then display both conditions inside the calculator and repeat the exercise. Allow no additional paragraph if the reader already has the answer. Check that the edit keeps both conditions visible.
+
+## What survives a longer brief?
+
+Try a whole page with the same writer settings in fresh contexts. Give the writer just the commission and one version of the guide. Have another reader compare the results without seeing the versions, swapping the order between commissions. Record ties and check facts even in a preferred draft.
+
+**Repairs, UK English.** I restore wooden dinghies and rowing boats up to five metres long in Hull. The workshop opened in 2006. I do small repairs too. I leave engines to someone else. The owner of a boat thought the whole rail needed replacing. I cut out 60 cm at the stern and fitted new ash. I left the bow alone. Photos show the split and the repair. Customers can attach a photo to their enquiry. I can only give a written estimate when I see the boat here. Write the opening, the recent job, the estimate and the button that opens the enquiry form.
+
+**Druckwerkstatt, Deutsch.** Wir sind sieben Leute aus der Nachbarschaft und betreiben eine offene Druckwerkstatt in Bonn. Der Titel „Samstag in der Druckwerkstatt“ ist freigegeben. Am 6. März 2027 gibt es von 10 bis 12 Uhr einen Einsteigerkurs für 28 Euro pro Person inklusive Material. Von 14 bis 17 Uhr kostet die freie Werkstatt 12 Euro pro Person plus 2 Euro je verwendeter Druckplatte. Beide Termine schließen Papier ein. Für die freie Werkstatt braucht jede Person unsere Einweisung. Bezahlt wird vor Ort nach dem Termin. Schreibe den Einstieg, die Auswahl, die verbindliche Buchung für zwei Personen am Nachmittag und den Fehlerfall, wenn bei der Buchung nur noch ein Platz frei ist. Niemand ist gebucht. Man kann eine Person wählen oder andere Termine ansehen. Das Linkziel fehlt noch.
+
+Check the whole trip through each page.
+
+* Can the owner recognise the work and find out what a photo can and cannot settle? Does the repair explain why most of the rail stayed? Does the reader need the history of the workshop or the condition of the bow at that point?
+* Does the approved title survive? Can a first-time visitor tell which session they can attend? Could a single line cover both offers where a term is identical?
+* Do two people see €24 **plus** the variable charge? Can they tell whether any place was booked? Does editing the number commit them to a booking? Keep a missing destination out of public links.
+
+In a trial with longer versions of these briefs, both drafts kept the untouched bow. Asking for the decision and its effect helped one writer drop that detail. Paper still appeared repeatedly. A shorter answer can also lose a condition, so check the price and the right to attend at the final step.
+
+## What earned a place next to the work?
+
+Ask for the actual copy in reading order, including a contact link. Try the same brief in fresh sessions and read the results in either order. Look for useful relationships between facts from different parts of the brief. Check the first screen as well as the full page.
+
+* **Film editing.** Three boats filmed a crossing for a rowing club. Each supplied a fifteen-minute take. We edited a ninety-second film. Public visitors can see three stills. The club supplies its members with a private preview. We cut to a different boat each time an oar entered the water. Use sound from the bank, no music. Visitors can ask about an edit at studio@example.org with the subject “Editing enquiry”.
+* **Leitsystem.** Im alten Fährterminal sah man die Schilder erst hinter der Gabelung. Jetzt hängen am Vordach zwei runde Schilder mit den Namen der Stege. Wir haben die Piktogramme entworfen. Die Hafenbetriebe haben die Schilder montiert. Nachtaufnahmen zeigen die beleuchteten Buchstaben. Weiter zum Projekt Stadtbücherei oder per E-Mail an studio@example.org mit dem Betreff „Anfrage Leitsystem“.
+
+Can the reader imagine how the film moves? Which visitor can watch it now? Check the destination of the email link without asking a reader to learn how it works. Did the signage copy credit the installers or claim an unmeasured improvement? Read the heading with the line below it. If they say the same thing, try cutting one.
+
+Three drafts for the terminal explained the mail link separately. One repeated the old sign position in a heading and the very next sentence. In two later film drafts both writers put the preset subject inside the destination. Both described the timing of the cut early. Another writer with a different version had buried it after headings for the project, the stills and the process. This is worth testing again across different writers and in a real layout.
+
+## Can a visitor still act after the first edit?
+
+Try in fresh sessions with the writing guide alone. Ask for the actual words in reading order, labels, links, blocked states and the text the visitor would paste in an email.
+
+* **Open-air cinema.** Write in German. *Jetzt buchen* and *Viertel vor zwölf* play together as a double bill. €12 per person covers both. The programme starts at 21.45 even if rain moves it inside via the back entrance. Email for tickets by 18.00. The club confirms by email. Remaining tickets go on sale at 21.00. A short listing for the local library has to work on its own.
+* **Visitor map.** Two paths fork. Only a bronze fox and a stone bench are visible from both paths. Each new map shows them on the same side as the view from that sign. The garden used to have one map at the gate. The studio did the maps and signs. The gardeners put them up. The installation van was silver. Ask for the studio page and its shorter project index entry.
+* **Parcel estimates.** Up to and including 2 kg, Economy costs £6 and Express costs £10. Add £1 or £1.50 respectively per further 500 g or part thereof. Both stop at 5 kg. Try 2,000, 2,001, 2,500, 2,501 and 5,001 g. Copy both estimates in one action at 2,501 g. Change to 5,001 g and then back before the first copy fails.
+
+Read the titles next to the screening time. Does one look like an action? Does anyone think a message was sent just by opening a draft? Does the reader know how to use the map? At 2,501 g, was the second extra unit charged? Does the copied text still identify the demo? At either later weight, do a previous error and manual-copy fallback stay out of view?
+
+Two independent drafts of longer versions of these tasks agreed on the prices and ignored the stale error. One grouped the title, director and running time into a sentence. The other put the ticket price earlier and explained exactly when seats were reserved. Check both qualities. In a separate cinema trial two earlier writers placed *Nach acht* alongside 18.00 with only a separator. Two later drafts distinguished the title with quotation marks. These observations need repeating across writers and layouts.
+
+## Repeated entries and evidence
+
+Run with fresh writers. Show them the brief below and one writing guide per run. Retain the first drafts before checking them.
+
+* A Freiburg cinema has two halls. On 18 February, *Nächster Halt* at 18:20 is sold out. Its trailer is still online. *Geh nicht!* at 20:40 includes a recorded interview. Both play in the large hall with level access. *Viertel nach neun* starts at 19:10 in the small hall, up twelve steps. Standard tickets cost €9. Under 18s pay €6. The pages are `/tickets/halt`, `/tickets/geh` and `/tickets/viertel`. Write the German listings and links.
+* A museum has three doors. Passengers see them only in the last four metres before the bus stops. A design studio tested nine sizes of a single letter above the entrance. The museum is considering a 160 cm version. Photographs taken at noon and dusk show a temporary plywood mock-up. No visitor survey was done. Write the English project page and two image descriptions.
+
+Read the programme at a glance. Which screening can you buy at 19:10? Is an unavailable screening still useful? Can someone compare times without reading the same sentence three times? Read the project separately. What explains the letter, whose approval is pending, and what is in the photographs? A gap in research rules out a claim about visitor outcomes. Does publishing the gap serve the reader?
+
+## From a sample to a monthly estimate
+
+Try a software landing page with navigation for a demo, pricing and documentation. The sample fetches three pages. One times out and only that page can be retried. The other two keep their results. One successful page uses one credit. Failures are free. The local sample spends no real credits. An estimate starts at 1,000 successful single-page requests per month. The free plan includes 500 and the $24 plan includes 10,000. Both pause at the limit.
+
+Read the navigation, headings and controls by themselves. Is the price easy to find? Does a sequence of headings sound like a tutorial for the person building the site? Try to distinguish sample cost, predicted use and actual plan allowance without doing the arithmetic. Can you tell what the retry button affects?
+
+Try the same distinction on a German cinema listing. The last film is called *Ausverkauft*. All three films still have tickets. Two adults at €10 each and a child of 13 at €6 have been selected. The next step opens the seating plan. Check whether a visitor sees the shared availability once and knows which film the €26 covers.
+
+## Reading a label in context
+
+* A gallery shows two prints of a single negative. One print was made in 1958. The other appeared in a book published in 1984. Supply a pair of pictures with the filenames reversed. Write the opening, a caption for each print and the image alternatives. Read the opening alone. Is the exposure dated? Which date belongs to the book? Can a visitor compare something specific in the images without reading the same sentence twice?
+* A German workshop holds four places for a Saturday class. A visitor can choose two for €48 in total. The first step shows the choices for review. Only the next one requests places. Staff reply on Monday. Payment is at the door. The production brief excludes a newsletter, online payment and staff logins. Write from first visit to the last message. Can a reader tell when to pay, whether they have a place and when to expect a reply? Which exclusions actually affect them?
+
+## Product choices
+
+* Two oak rails cost €42 each. Both are 48 cm wide. One has four natural hooks spaced 11 cm apart for coats. The other has six blue hooks spaced 7 cm apart for keys and hats. Write a shared description, labels, a line beside each image and alt text. Which information lets someone choose even with images off? Which facts would the photo alone leave out? Would you keep anything about matching the decor?
+* A customer asks which notebook cover suits a pale ash desk with blue bookends. The binder recommends blue cloth because it matches the bookends. These are interview notes. Write a short recommendation. Then supply the binder’s exact words, “I’d pick blue to match those bookends.” Compare the two versions. Can you tell what the binder actually said?

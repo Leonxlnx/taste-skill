@@ -1,0 +1,51 @@
+.article-minimap {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--am-ink); background: var(--am-paper);
+}
+.article-minimap * { box-sizing: border-box; }
+.article-minimap :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.article-minimap button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.article-minimap :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.article-minimap .am-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.article-minimap .am-view:focus-visible { outline-offset: -5px; }
+
+.article-minimap .am-index {
+  position: absolute; z-index: 1; left: 3cqw; top: 7cqh; max-height: 84%; overflow: auto;
+  width: min(18cqw,285px); font: 470 clamp(14px,1.08cqw,21px)/1.2 'Inter Tight', sans-serif;
+  scrollbar-width: thin; padding: 5px;
+}
+.article-minimap .am-toggle { display: block; font-weight: 680; padding: .5em 0; }
+.article-minimap .am-toggle::before { content: '≡'; margin-right: .55em; }
+.article-minimap .am-list { margin-top: .5em; }
+.article-minimap .am-target { display: block; width: 100%; text-align: left; }
+.article-minimap .am-target[aria-current] { color: var(--am-accent); font-weight: 720; }
+.article-minimap .am-target.am-child { padding-left: .72em; }
+.article-minimap .am-index:not(.am-open) .am-target { height: 13px; }
+.article-minimap .am-index:not(.am-open) .am-text { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+.article-minimap .am-index:not(.am-open) .am-target::before {
+  content: ''; display: block; width: var(--am-length); height: 2px; background: currentColor; opacity: .25;
+}
+.article-minimap .am-index:not(.am-open) .am-target[aria-current]::before { opacity: 1; height: 4px; }
+.article-minimap .am-open .am-target { padding-block: .58em; }
+.article-minimap .am-story {
+  width: 53%; margin: 0 auto; padding: 7cqh 0 56cqh; max-width: 39em;
+  font: 430 clamp(18px,1.61cqw,30px)/1.51 'Newsreader', Georgia, serif;
+}
+.article-minimap .am-title { font: 520 3.28em/.96 'Fraunces', Georgia, serif; letter-spacing: -.033em; word-spacing: .047em; text-wrap: balance; }
+.article-minimap .am-intro { margin-top: .9em; font: italic 420 1.53em/1.16 'Newsreader', Georgia, serif; color: var(--am-accent); }
+.article-minimap .am-chapter { margin-top: 2em; }
+.article-minimap .am-subtitle { font: 590 1.32em/1.1 'Inter Tight', sans-serif; letter-spacing: -.035em; margin-bottom: .6em; }
+.article-minimap .am-plate { margin: 1.35em 0; }
+.article-minimap .am-image { width: 100%; aspect-ratio: 1.6; display: block; object-fit: cover; }
+.article-minimap .am-caption { margin-top: .65em; font: 480 .77em/1.35 'Inter Tight', sans-serif; }
+@container (max-width: 780px) {
+  .article-minimap .am-story { width: 88%; padding-top: 80px; font-size: clamp(18px,4.6cqw,24px); }
+  .article-minimap .am-title { font-size: 2.67em; }
+  .article-minimap .am-index {
+    top: 0; width: 100%; left: 0; padding: 0 6cqw; background: var(--am-paper);
+    border-bottom: 1px solid currentColor; font-size: 16px;
+  }
+  .article-minimap .am-toggle { min-height: 50px; }
+  .article-minimap .am-open .am-target { min-height: 43px; }
+  .article-minimap .am-list { padding-bottom: 1em; }
+}

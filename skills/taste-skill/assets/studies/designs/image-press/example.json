@@ -1,0 +1,15 @@
+{
+  "src": "media/transit/field.webp",
+  "alt": "Sunlit red poppies in a field",
+  "original": "PNG proof",
+  "encoded": "JPEG",
+  "maxEdge": 1280,
+  "quality": 18,
+  "split": 46,
+  "save": "Save JPEG",
+  "duration": 310,
+  "paper": "#27352c",
+  "ink": "#163b31",
+  "accent": "#cef473",
+  "panel": "#f9fff9"
+}

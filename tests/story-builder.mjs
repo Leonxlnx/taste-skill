@@ -1,5 +1,6 @@
 // node tests/story-builder.mjs [--no-browser]. Optional local test with
 // TASTE_TEST_GSAP pointing at a trusted, already installed gsap/dist folder.
+import { inlineProgram } from './lib/inline-program.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { unpack } from './stored-zip.mjs';
@@ -16,7 +17,7 @@ import { directions } from '../skills/taste-skill/scripts/direct.mjs';
 import { styles } from '../skills/taste-skill/scripts/lib/style-catalogue.mjs';
 import { bundle } from '../skills/taste-skill/scripts/lib/style-export.mjs';
 import { coast } from '../skills/taste-skill/scripts/lib/story-art.mjs';
-import { pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
+import { composition, pageFiles, patterns } from '../skills/taste-skill/scripts/lib/story-sequence.mjs';
 import { drivers, motionFiles, moves, poses } from '../skills/taste-skill/scripts/lib/story-shift.mjs';
 
 const root=fs.mkdtempSync(join(process.env.TASTE_SKILL_TMP||tmpdir(),'taste-sequence-'));
@@ -36,6 +37,41 @@ const mapBook=mirror=>{
 };
 
 function catalogue(){
+  // Lists stay available wherever the brief needs them. Avoid dressing
+  // one page as a succession of the same full-width register.
+  let long=0,neighbors=0;
+  for(let seed=0;seed<256;seed++){
+    const parts=['open','rows','wide','detail','shelf','spread','work','work','finish'].map(part=>({part}));
+    const steps=composition(parts,'film',seed);
+    assert.deepEqual(steps,composition(parts,'film',seed));
+    assert.deepEqual(steps.map(s=>s.part),parts.map(p=>p.part));
+    if(steps.slice(1).filter(s=>patterns[s.pattern][2].includes('LLLLLL')).length>1)long++;
+    const rhythm=steps.slice(1).map(s=>[...new Set(patterns[s.pattern][3].replace(/[./]/g,''))].join('').replace(/[WD]+/g,'W').replace(/[TC]/g,'T'));
+    if(rhythm.some((r,i)=>r===rhythm[i-1]))neighbors++;
+  }
+  assert(long<12 && neighbors<32,'adjacent or full-width repeats across 256 plans: '+[long,neighbors]);
+  // A mobile visitor should seldom see a caption on the way out and a
+  // second block of prose on the way in. Leave room for deliberate exceptions.
+  for(const [name,route] of Object.entries({
+    rooms:'open wide edge spread detail rows work spread finish',
+    project:'open wide spread detail pair spread shelf aside finish',
+    record:'open pair work wide detail spread rows work finish'
+  })){
+    let notes=0,seams=0,copies=0;
+    const plans=new Set(),first=new Set();
+    for(let seed=0;seed<256;seed++){
+      const path=composition(route.split(' ').map(part=>({part})),name,seed).slice(1,-1);
+      const order=path.map(s=>patterns[s.pattern][3].replace(/[./]/g,''));
+      const moves=order.map(s=>s.replace(/[WD]+/g,'W').replace(/[TC]+/g,'T').replace(/(.)\1+/g,'$1'));
+      plans.add(path.map(s=>s.pattern).join('/'));
+      first.add(path[0].pattern);
+      if(order.map(s=>s.includes('C')?'C':'-').join('').includes('CCC'))notes++;
+      if(moves.some((s,i)=>s.startsWith('T')&&moves[i-1]?.endsWith('T')))seams++;
+      if(moves.some((s,i)=>s===moves[i-1]))copies++;
+    }
+    assert(notes<16&&seams<64&&copies<48,name+' repeated notes, prose breaks, repeated shapes: '+[notes,seams,copies]);
+    assert(first.size>=3&&plans.size>=200,name+' still varies: '+plans.size);
+  }
   // Same surface, different jobs. A playable postcard and an album have
   // no practice sessions. An unknown subject should not invent a gallery.
   const routes=[
@@ -63,6 +99,15 @@ function catalogue(){
       }
     }
   }
+  const carries=new Set();
+  for(let seed=0;seed<32;seed++){
+    const book=plan('site','sentence',{seed});
+    assert.equal(book.carry,!(book.ink||book.steps[book.target].linked));
+    carries.add(book.carry);
+    const forced=plan('site','sentence',{seed,carry:true});
+    assert(forced.carry&&!forced.steps.some(s=>s.linked));
+  }
+  assert.equal(carries.size,2,'Exercise both automatic carries and occupied chapter stops');
   const allTasks=new Set();
   for(const [kind,tasks] of Object.entries(directions))
     for(const {id} of tasks)allTasks.add(kind+'-'+id);
@@ -104,7 +149,18 @@ function catalogue(){
     }
   }
   assert.deepEqual([...allTasks],[]);
-  for(const [id,[,,wide,phone]] of Object.entries(patterns)){
+  // Keep the intended changes of scale visible even to someone who reads
+  // only sequence.txt. Pair related choices across a gutter, not empty tracks.
+  const instructions=pageFiles(mapBook(false),patterns).text;
+  const cues=new Set();
+  for(const [id,[,cue,wide,phone]] of Object.entries(patterns)){
+    assert(instructions.includes(cue),id);
+    assert(!cues.has(cue),id);
+    cues.add(cue);
+    if(id==='interval'||id==='close'){
+      assert(!/[A-Z]\.+[A-Z]/.test(wide),id);
+      assert(wide.startsWith('.')&&wide.endsWith('.'),id);
+    }
     const tokens=s=>new Set(s.replace(/[./]/g,''));
     assert.deepEqual(tokens(wide),tokens(phone),id);
     for(const grid of [wide,phone]){
@@ -134,6 +190,7 @@ function catalogue(){
         assert.equal(sample.js.includes('registerPlugin'),kind==='site'&&gsap);
         assert.equal(sample.css.includes('sticky'),kind==='site');
         assert.equal(sample.html.includes('data-state='),kind==='dashboard');
+        assert.equal(sample.js.includes('function ride('),kind==='site'&&move==='draw');
       }
     }
   }
@@ -152,7 +209,7 @@ function catalogue(){
 function checkHTML(html){
   assert.doesNotMatch(html,/<script[^>]+src=/);
   assert.equal(html.split('</script>').length,3);
-  const script=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const script=inlineProgram(html);
   new Script(script);
   assert(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
   assert(!html.includes(unsafe));
@@ -205,6 +262,9 @@ async function cliChecks(){
   assert(combo.start&&combo.story);
   assert.equal(combo.story.task,combo.task);
   assert.equal(combo.story.seed,combo.seed);
+  assert(combo.story.ending&&combo.story.cue.startsWith('Plan the footer with the opening.'));
+  assert(read(combo.story.folder,'sequence.txt').includes('Use .ts-end from body.html and body.css'));
+  assert([desk,first].every(v=>!v.ending&&!v.cue.includes('footer')));
   await files(['site','market','--story'],1,'style');
   await files(['site','market','--gsap'],1,'style');
   const blob=bundle({'notes.txt':unsafe,'page.html':html});
@@ -251,11 +311,21 @@ async function interact(){
       getComputedStyle(top).display!=='none']);
   }
   change('move','reframe');
-  get('play').click();
+  // A busy renderer may finish the entire 1.8 s run before two paints.
+  // Check startup immediately. Require a real endpoint before replaying.
+  change('progress',0,'input');
+  const start=performance.now();
+  const play=get('play');
+  const active=()=>play.classList.contains('playing')&&play.getAttribute('aria-label')==='Pause transition';
+  play.click();
+  const started=active();
   await tick();
-  const playing=get('play').classList.contains('playing');
-  get('play').click();
-  const paused=!get('play').classList.contains('playing');
+  if(!active()&&performance.now()-start>=1800&&get('progress').value==='100')play.click();
+  const playing=started&&active();
+  play.click();
+  const frozen=get('progress').value;
+  await tick();
+  const paused=!play.classList.contains('playing')&&play.getAttribute('aria-label')==='Play transition'&&get('progress').value===frozen;
   const before=names();
   get('phone').click();
   const mirrored=button('Mirror the wide layout').disabled;
@@ -344,7 +414,14 @@ async function fit(tab,openAll){
           if(rect.width>0&&(rect.left<-.5||rect.right>innerWidth+.5))bad.push(e.id||e.className||e.tagName);
           if(e.closest('.ts-flow')){
             const style=getComputedStyle(e);
-            if(style.gridTemplateAreas==='none'||e.scrollWidth>rect.width+1)bad.push(e.className);
+            // Only page pieces own named areas. A nested bento item uses
+            // line numbers and subgrid. Still check its bounds and children.
+            if(e.matches('.ts-flow > *')&&style.gridTemplateAreas==='none')bad.push(e.className+' / no grid');
+            if(e.scrollWidth>rect.width+1)bad.push((e.className||e.tagName)+' / overflow');
+            if(e.matches('.ts-bento > ul > li')){
+              const list=e.parentElement.getBoundingClientRect();
+              if(rect.left<list.left-1||rect.right>list.right+1||rect.height<1)bad.push('bento placement');
+            }
             for(const child of e.children)if(child.getBoundingClientRect().width<1)bad.push(e.className+' / '+child.className);
           }
         }
@@ -404,6 +481,7 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
     const body=pageFiles(mapBook(mirror),patterns);
     const section=await makeTab(browser,'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
       body.css+'</style>'+body.html.replaceAll(/<!-- [^>]+ -->/g,'Reference material'));
+    assert.equal(await section.evaluate(()=>document.querySelectorAll('.ts-flow .ts-bento > ul > li').length),4);
     await fit(section,false);
     await section.evaluate(async()=>{
       Object.assign(document.body.style,{fontFamily:'Arial, sans-serif',margin:'0'});
@@ -423,6 +501,91 @@ async function boardChecks(browser,[html,dashboard,unsafePage]){
       await Promise.all([...document.images].map(img=>img.decode()));
     });
     await fit(section,false);
+    // A project may use its detail slot for a short label. Keep the note
+    // with that label even when the much taller picture sets the row height.
+    const piece=name=>'.piece-'+(Object.keys(patterns).indexOf(name)+2);
+    for(const width of [1440,1024,768]){
+      await section.resize(width);
+      assert.equal(await section.evaluate(([wide,split])=>{
+        const view=document.querySelector(wide+' .work').getBoundingClientRect();
+        if(Math.abs(view.left+view.right-document.documentElement.clientWidth)>2)return 'off-centre plan';
+        const pair=document.querySelector(split),label=pair.querySelector('.other');
+        const original=label.firstElementChild;
+        label.textContent='The station concourse';
+        label.style.alignSelf='start';
+        const t=label.getBoundingClientRect(),c=pair.querySelector('.context').getBoundingClientRect();
+        const work=pair.querySelector('.work').getBoundingClientRect();
+        label.replaceChildren(original);
+        label.style.alignSelf='';
+        if(Math.abs(c.left-t.left)>1||Math.abs(c.top-t.bottom-parseFloat(getComputedStyle(pair).rowGap))>1)return 'stranded label';
+        if(Math.min(work.right,t.right)>Math.max(work.left,t.left))return 'label overlaps picture';
+        return 'ok';
+      },[piece('offset'),piece('step')]),'ok','project and note at '+width);
+    }
+    const diptych='.piece-'+(Object.keys(patterns).indexOf('rise')+2);
+    for(const width of [1440,390]){
+      await section.resize(width);
+      assert(await section.evaluate(css=>{
+        const pair=document.querySelector(css);
+        const pictures=[...pair.querySelectorAll('img')].map(e=>e.getBoundingClientRect());
+        const wide=innerWidth>760;
+        pictures.sort((a,b)=>wide?a.x-b.x:a.y-b.y);
+        const [one,two]=pictures;
+        const joined=wide?one.right===two.left:one.bottom===two.top;
+        const shot=pair.querySelector('.work > picture');
+        const text=document.createTextNode('A related passage');
+        shot.replaceWith(text);
+        const gap=getComputedStyle(pair).columnGap;
+        text.replaceWith(shot);
+        return joined&&one.left===0&&two.right===document.documentElement.clientWidth&&parseFloat(gap)>0;
+      },diptych),'two photographs touch edge to edge, prose keeps gutters at '+width);
+    }
+    assert(await section.evaluate(()=>{
+      const photo=document.querySelector('.ts-flow img');
+      const part=photo.closest('.ts-flow > *');
+      for(const node of [photo,part]){
+        node.hidden=true;
+        if(node.offsetHeight)return false;
+        node.hidden=false;
+        if(!node.offsetHeight)return false;
+      }
+      return true;
+    }),'a hidden choice must stay hidden until selected');
+    await section.evaluate(()=>{
+      for(const rows of document.querySelectorAll('.ts-flow .records')){
+        rows.innerHTML='<table><thead><tr><th>Ticket</th><th>Day</th><th>Weekend</th></tr></thead>'+
+          '<tbody><tr><th scope="row">Adult</th><td>12 €</td><td>20 €</td></tr>'+
+          '<tr><th scope="row">Under 18</th><td>7 €</td><td>10 €</td></tr></tbody></table>';
+      }
+      for(const action of document.querySelectorAll('.ts-flow .action'))action.innerHTML='<a href="#book">Book this tour</a>';
+    });
+    for(const width of [1440,768,390,320]){
+      await section.resize(width);
+      assert.equal(await section.evaluate(()=>{
+        const area=el=>el.getBoundingClientRect();
+        if(document.documentElement.scrollWidth>innerWidth)return 'flow overflow';
+        for(const table of document.querySelectorAll('.ts-flow .records > table')){
+          const box=table.parentElement,head=box.parentElement.querySelector('.heading');
+          if(box.scrollWidth>box.clientWidth+1)return 'short table scrolls';
+          if(area(table).width<area(box).width-1)return 'table stops short of its column';
+          if(head&&Math.abs(area(head).left-area(table.rows[1].cells[0]).left)>1)return 'detached title';
+          for(const row of table.rows){
+            if(area(row).height<38||getComputedStyle(row.cells[0]).borderBottomWidth!=='0px')return 'crowded rows';
+            if(area(row.cells[1]).left!==area(table.rows[0].cells[1]).left)return 'units';
+          }
+        }
+        for(const link of document.querySelectorAll('.ts-flow .action a'))if(area(link).height<44)return 'short action';
+        return 'ok';
+      }),'ok','prices and booking links at '+width);
+    }
+    await section.resize(320);
+    assert(await section.evaluate(()=>{
+      const box=document.querySelector('.ts-flow .records');
+      box.querySelector('table').style.width='65rem';
+      box.scrollLeft=box.scrollWidth;
+      return box.scrollLeft>100&&document.documentElement.scrollWidth===innerWidth&&
+        box.querySelector('td:last-child').getBoundingClientRect().right<=box.getBoundingClientRect().right+1;
+    }),'an unusually wide comparison stays reachable inside its own space');
     await section.close();
   }
   console.log('ok - all motion previews, ordered steps, edits, photos, trace points, ZIP round trip and nine widths');
@@ -451,6 +614,12 @@ async function movement(browser,kind,gsap,pluginRoot){
   const demos=Object.keys(moves).map(move=>motionFiles({
     kind,move,gsap,points:[[15,15],[40,85]],focus:[63,22]
   },drivers));
+  if(!desk){
+    const draw=demos.find(o=>o.html.includes('data-taste-shift="draw"'));
+    draw.html=draw.html.replace(/ d="M[^"]+"/,' d="M60 680 C400 140 520 580 1120 100" transform="rotate(5 600 400)"')
+      .replace('</svg>','<g data-ride="0" transform="translate(1120 100)"><path d="M0 0h24"/></g>'+
+        '<g data-ride="70"/><g data-ride="invalid"/></svg>');
+  }
   const html='<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+
     'body{margin:0;padding:100vh 0;width:74vw} .ts-base{background:blue}.ts-top{background:red}'+
     demos.map(r=>r.css).join('\n')+'</style>'+demos.map(r=>r.html).join('\n');
@@ -512,7 +681,7 @@ async function movement(browser,kind,gsap,pluginRoot){
   };
   const n=()=>tab.evaluate(()=>window.ScrollTrigger?.getAll().length||0);
   await install();
-  const first=await tab.evaluate(sample);
+  let first=await tab.evaluate(sample);
   assert(first.every(x=>x.running&&x.mounted));
   if(pluginRoot&&!desk)assert.equal(await n(),demos.length);
   const toggle=async (state,ms)=>{
@@ -548,6 +717,58 @@ async function movement(browser,kind,gsap,pluginRoot){
     assert.deepEqual((await tab.evaluate(sample)).map(s=>s.layers),first.map(s=>s.layers));
     await reduce(false);
   }else{
+    // The exported example should pass through the page, including on a
+    // tall phone. It follows native scroll without creating empty space.
+    for(const [w,h] of [[1280,920],[390,844]]){
+      await tab.resize(w,h);
+      await tab.evaluate(settle,350);
+      const gaps=await tab.evaluate(()=>[...document.querySelectorAll('[data-taste-shift]')].map(root=>
+        root.offsetHeight-root.firstElementChild.offsetHeight));
+      assert(gaps.every(n=>Math.abs(n)<2),'an ordinary picture has no extra runway');
+      const pass=async(i,t)=>{
+        await tab.evaluate(({i,t})=>{
+          const el=document.querySelectorAll('.ts-scene')[i];
+          const r=el.getBoundingClientRect();
+          scrollTo(0,scrollY+r.top-(innerHeight-r.height)/2+t*innerHeight);
+        },{i,t});
+        await tab.evaluate(settle);
+        return (await tab.evaluate(sample))[i];
+      };
+      for(const i of [0,3,6]){
+        const early=await pass(i,-.14),middle=await pass(i,0),later=await pass(i,.14),back=await pass(i,0);
+        assert(middle.top<early.top&&later.top<middle.top);
+        assert.equal(new Set([early.layers,middle.layers,later.layers]).size,3,middle.title);
+        assert.equal(back.layers,middle.layers);
+        if(middle.title==='draw'){
+          const errors=await tab.evaluate(()=>{
+            const svg=document.querySelector('svg.ts-trail');
+            const route=svg.firstElementChild;
+            const lead=(1-parseFloat(getComputedStyle(route).strokeDashoffset))*route.getTotalLength();
+            return [...svg.querySelectorAll('[data-ride]')].map(el=>{
+              const gap=Number(el.dataset.ride);
+              if(!Number.isFinite(gap))return el.hasAttribute('transform');
+              const expect=route.getPointAtLength(lead-gap).matrixTransform(route.getScreenCTM());
+              const m=el.getScreenCTM();
+              return Math.hypot(m.e-expect.x,m.f-expect.y);
+            });
+          });
+          assert(errors[0]<.5&&errors[1]<.5&&errors[2]===false,'moving parts track their path '+errors);
+          assert.equal(await tab.evaluate(()=>getComputedStyle(document.querySelector('[data-ride] path')).strokeDasharray),'none');
+        }
+      }
+    }
+    // The opt-in holds retain the original timing, cleanup and GSAP scope.
+    await tab.evaluate(()=>{
+      for(const root of document.querySelectorAll('[data-taste-shift]')){
+        root.dispatchEvent(new Event('taste:detach'));
+        root.setAttribute('data-hold','');
+      }
+      scrollTo(0,0);
+    });
+    await tab.resize(1280,920);
+    await install();
+    first=await tab.evaluate(sample);
+    assert(first.every(x=>x.running&&x.mounted));
     for(const [i,item] of first.entries()){
       const middle=await checkFrame(i,.5);
       const end=await checkFrame(i,.98);
@@ -574,6 +795,8 @@ async function movement(browser,kind,gsap,pluginRoot){
     const simple=await tab.evaluate(sample);
     assert(simple.every(x=>!x.running&&x.mounted));
     assert.deepEqual(simple.map(s=>s.layers),phoneStill.map(s=>s.layers));
+    assert.deepEqual(await tab.evaluate(()=>[...document.querySelectorAll('.ts-trail > g')].map(g=>g.getAttribute('transform'))),
+      ['translate(1120 100)',null,null],'restore the authored picture and remove measurement nodes');
     assert.equal(await n(),0);
     await reduce(false);
     assert((await tab.evaluate(sample)).every(x=>x.running));

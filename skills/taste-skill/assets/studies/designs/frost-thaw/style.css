@@ -1,0 +1,34 @@
+.frost-thaw {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.frost-thaw *, .frost-thaw *::before, .frost-thaw *::after { box-sizing:border-box }
+.frost-thaw [hidden] { display:none !important }
+.frost-thaw button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.frost-thaw button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.frost-thaw .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.frost-thaw .fill { position:absolute; inset:0; width:100%; height:100% }
+.frost-thaw .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.frost-thaw .reader::-webkit-scrollbar { display:none }
+.frost-thaw .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.frost-thaw .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.frost-thaw .scene { background:var(--shade) }
+.frost-thaw .landscape .photo { filter:brightness(.85) }
+.frost-thaw .landscape:nth-child(2) .photo { object-position:50% 93% }
+.frost-thaw .ice { overflow:hidden; background:var(--shade) }
+.frost-thaw .ice .photo { filter:saturate(.58) brightness(1.13) }
+.frost-thaw .amber { background:linear-gradient(to bottom,transparent 5%,var(--warmth)); mix-blend-mode:color }
+.frost-thaw .mist { background:radial-gradient(ellipse 42% 26% at 50% 50%,var(--shade),transparent) }
+.frost-thaw .words { display:grid; place-items:center; text-align:center; text-wrap:balance; text-shadow:0 .06em .35em #10131d66 }
+.frost-thaw .words > * { grid-area:1/1; margin:0 }
+.frost-thaw .place { text-transform:uppercase; font:400 min(8.7cqw,17cqh)/1.07 "Newsreader",Georgia,serif; letter-spacing:.075em; max-width:94cqw }
+.frost-thaw .verse { font:italic 400 min(4.5cqw,9cqh)/1.08 "Instrument Serif",Georgia,serif; max-width:63cqw }
+@container (max-aspect-ratio: 1/1) {
+  .frost-thaw .place { font-size:14.5cqw; max-width:85cqw }
+  .frost-thaw .verse { font-size:10cqw; max-width:85cqw }
+  .frost-thaw .mist { background:radial-gradient(ellipse 85% 24% at 50% 50%,var(--shade),transparent) }
+}

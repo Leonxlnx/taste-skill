@@ -1,0 +1,37 @@
+{
+  "images": [
+    "media/form/shadow.webp",
+    "media/form/flight-two.webp",
+    "media/form/seat.webp",
+    "media/form/sky.webp",
+    "media/form/diagonal.webp",
+    "media/form/flight.webp",
+    "media/form/facade.webp",
+    "media/form/coat.webp",
+    "media/form/passage.webp",
+    "media/form/structure.webp",
+    "media/form/wall.webp"
+  ],
+  "titles": [
+    "Light under the stairs",
+    "Upper landing",
+    "Armchair by a window",
+    "Terraces",
+    "The handrail",
+    "Red steel",
+    "The courtyard",
+    "A coat on the wall",
+    "End of the passage",
+    "Concrete frame",
+    "A sunlit wall"
+  ],
+  "title": "Interior light",
+  "colors": [
+    "#ece8df",
+    "#302925",
+    "#b53920"
+  ],
+  "spread": 0.274,
+  "scale": 1,
+  "speed": 1
+}

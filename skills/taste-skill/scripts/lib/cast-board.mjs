@@ -1,7 +1,7 @@
 // A single-file lettering bench. Form controls stay on the main thread.
 // The renderer works on the newest complete request and skips stale ones.
 import './help.mjs';
-import { createHash } from 'node:crypto';
+import { editorHead } from './editor-head.mjs';
 import { castEngine,castFonts,printHTML } from './cast-source.mjs';
 import { bundle } from './style-export.mjs';
 
@@ -214,7 +214,6 @@ export function castBoard(config,proof) {
   const source='('+bench+')('+[encode(config),encode(proof),encode(fonts.map(f=>f.font)),
     'function engine(){return '+castEngine()+';}',artist,bundle,printHTML].join(',\n')+');';
   const script=source.replaceAll('\r\n','\n').replace(/<\/script/gi,'<\\/script');
-  const hash=createHash('sha256').update(script).digest('base64');
   const notices=fonts.map(f=>f.notice).join('\n\n').replaceAll('&','&amp;').replaceAll('<','&lt;');
   function slider(id,name,min,max) {
     return `<label class="row"><span>${name}</span><input id="${id}" type="range" min="${min}" max="${max}" aria-label="${name}"><span id="${id}-number" aria-hidden="true"></span></label>`;
@@ -228,17 +227,14 @@ export function castBoard(config,proof) {
     const v=m.toLowerCase();
     return `<label><input type="radio" name="finish" value="${v}"><img width="66" height="56" alt="" id="sample-${v}"><span>${m}</span></label>`;
   }).join('\n');
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src data:; worker-src blob:; img-src data:; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  return `${editorHead(script,{font:true,image:true,worker:true})}
 <title>Cast · Material lettering</title>
 <style>
 @font-face{font-family:Bench;src:url(data:font/woff2;base64,${fonts[1].font});font-weight:200 800;font-display:swap}
-:root{font:16px/1.26 Bench,system-ui,sans-serif;color:#202225;background:#f9f9f7;--line:#d6d7d4;--blue:#193dee;--ink:#202225;--quiet:#57595a}
+:root,.board{font:16px/1.26 Bench,system-ui,sans-serif;color:#202225;background:#f9f9f7;--line:#d6d7d4;--blue:#193dee;--ink:#202225;--quiet:#57595a}
 *{box-sizing:border-box}
 body,h1,p,fieldset{margin:0}
-body{max-width:1760px;margin:auto;padding:0 clamp(18px,3.8vw,72px)}
+.board{min-height:100svh;max-width:1760px;margin:auto;padding:0 clamp(18px,3.8vw,72px)}
 button,input,select{font:inherit;color:inherit;min-width:0}
 button,select,input[type=color],input[type=range],input[type=radio],input[type=checkbox]{cursor:pointer}
 button{border:0;background:none;min-height:44px;font-weight:600;border-radius:10px;padding:0 16px}
@@ -341,7 +337,7 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
   #save{padding:0 13px;gap:8px}
 }
 @media(max-width:380px){
-  body{padding:0 12px}
+  .board{padding:0 12px}
   h1{font-size:28px}
   #save svg,#small svg{display:none}
   .pair{gap:8px}
@@ -363,7 +359,7 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
   .hex input[type=color]{forced-color-adjust:none}
 }
 </style></head>
-<body>
+<body><div class="board">
 <header>
   <h1><svg aria-hidden="true" viewBox="0 0 42 46" fill="currentColor"><path d="M22 0C9 0 0 9 0 22s9 23 22 23c10 0 17-5 20-14H28a8 8 0 0 1-7 4C15 35 11 30 11 23s4-13 10-13a8 8 0 0 1 7 4h14C39 5 32 0 22 0Z"/><path d="m22 13 7 8h13l-6 7H23l-7-8z"/></svg>Cast</h1>
   <div class="tools">
@@ -404,10 +400,10 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
 </section>
 </main>
 <details><summary>Using the files</summary>
-  <p>Use a short public name, up to three words. Each material brings its colors, depth and corners. Your edits carry over. Wool stays still. Preview the word at 320 pixels and check the accents. Spacing is in thousandths of an em. The output width is a target. Tall letters also have a height limit.</p>
-  <p>The ZIP includes a proof. Copy the contents of mark.html into the heading, link cast.css and put the transparent WebP beside the page. Only the proof includes your backdrop. To use moving light, include the exported script once with defer. With reduced motion or without Blob workers the still remains.</p>
+  <p>Use a public name of up to three words. Switching materials keeps your edits. Wool stays still. Check accents at 320 px. Spacing uses thousandths of an em. A height limit may shrink tall words.</p>
+  <p>Copy mark.html into the heading. Link cast.css and keep the WebP beside the page. Only the proof has a background. For moving light, defer the script once. Reduced motion or blocked workers keep the still.</p>
   <details><summary>Fonts and licenses</summary><pre>${notices}</pre></details>
 </details>
-<script>${script}</script>
+</div><script>${script}</script>
 </body></html>`;
 }

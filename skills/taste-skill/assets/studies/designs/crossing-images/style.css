@@ -1,0 +1,17 @@
+.crossing-images{color:#1d1d1f;line-height:1}.crossing-images:focus-visible{outline:2px solid currentColor}.crossing-images img{display:block;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none}
+.crossing-images{container:crossing / size}
+.crossing-images .ci-title,.crossing-images .ci-notes{margin:0;white-space:pre-line;display:flex;justify-content:space-between;position:absolute;z-index:50000;font:inherit;pointer-events:none;color:white;mix-blend-mode:difference;letter-spacing:-.052em}
+.crossing-images .ci-title{inset:13% 4.5% auto;font-size:min(7.25cqw,14cqh);line-height:.91;font-weight:510}
+.crossing-images .ci-right{text-align:right}
+.crossing-images .ci-word span{display:inline-block;text-align:center}
+.crossing-images .ci-notes{left:29%;bottom:3.3%;font-size:min(1.17cqw,2.1cqh);line-height:1.04;font-weight:630;letter-spacing:-.03em}
+.crossing-images .ci-notes p{margin:0;white-space:pre-line;max-width:19em}
+.crossing-images .ci-notes p+p{margin-left:-1.9em}
+.crossing-images .ci-notes p:nth-child(2){padding-top:3.35em}
+.crossing-images .ci-notes p:nth-child(3){padding-top:5.7em}
+@container crossing (aspect-ratio < .87){
+  .crossing-images .ci-title{font-size:min(14.75cqw,11cqh);display:grid;line-height:.92;gap:.12em}
+  .crossing-images .ci-notes{font-size:min(4cqw,2.4cqh);left:3.5%;right:3.5%;display:grid}
+  .crossing-images .ci-notes p:nth-child(2){margin:0 0 0 7em;padding-top:.87em}
+  .crossing-images .ci-notes p:nth-child(3){margin:0;text-align:right;padding-top:.9em;max-width:none}
+}

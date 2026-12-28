@@ -1,0 +1,43 @@
+{
+  "title": "Mountain letters",
+  "intro": "Field notes on changing light, from the first yellow trees to the last of the winter snow.",
+  "back": "All stories",
+  "next": "Next",
+  "cases": [
+    {
+      "title": "Past the trees",
+      "cover": "media/valley/hills.webp",
+      "still": "media/valley/field.webp",
+      "text": "A low cloud settles against the edge of a peak. From below, the hillside looks like a continuous green slope. A few turns up the path it separates into plants, boulders and the outline of a small patch of snow."
+    },
+    {
+      "title": "Last of the larches",
+      "cover": "media/valley/larches.webp",
+      "still": "media/valley/village.webp",
+      "text": "The gold in the trees lasts for a few weeks. On the higher slope, it is the only warm color in the frame. Looking down, the first traces of autumn disappear among the roofs and the long shadows of the hills."
+    },
+    {
+      "title": "A quiet winter",
+      "cover": "media/brand/pasture.webp",
+      "still": "media/valley/frost.webp",
+      "text": "The first snow leaves a thin line between field and forest. Beyond it, the mountain changes from dark blue at the base to almost white at the ridge. It takes a closer view to make out a single tree."
+    },
+    {
+      "title": "Shelter",
+      "cover": "media/valley/hut.webp",
+      "still": "media/brand/timber.webp",
+      "text": "The roof is the first thing to catch the eye. The light edge of a low building runs against a deep mass of trees. In winter, a layer of fresh snow brings the same edge into relief."
+    },
+    {
+      "title": "Across the pass",
+      "cover": "media/valley/trees.webp",
+      "still": "media/brand/snow.webp",
+      "text": "One blue ridge gives way to another. Seen from far enough away, each fold of the hills is a shade paler than the last. Near the end of the route, one small building stands apart from the slope."
+    }
+  ],
+  "ground": "#063f48",
+  "ink": "#d9fff3",
+  "accent": "#ffffff",
+  "font": "\"Fraunces\",Georgia,serif",
+  "duration": 680
+}

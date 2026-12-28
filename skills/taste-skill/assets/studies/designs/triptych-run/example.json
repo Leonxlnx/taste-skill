@@ -1,0 +1,42 @@
+{
+  "heading": "At the loom",
+  "cover": "media/scenes/colors.webp",
+  "ink": "#152341",
+  "paper": "#dce3f2",
+  "accent": "#192141",
+  "distance": 5.7,
+  "duration": 1080,
+  "rooms": [
+    {
+      "title": "The workroom",
+      "copy": "In the quiet hour before work, bobbins stand in rows. Every spool has its place.",
+      "pictures": [
+        "media/scenes/weave.webp",
+        "media/scenes/sewing.webp",
+        "media/scenes/studio.webp"
+      ]
+    },
+    {
+      "title": "The crossing",
+      "copy": "The long threads of the warp stay taut as the shuttle travels from one side to the other.",
+      "pictures": [
+        "media/scenes/loom.webp",
+        "media/scenes/warp.webp",
+        "media/scenes/maker.webp"
+      ]
+    },
+    {
+      "title": "The surface",
+      "copy": "A loose strand catches the light along one edge. A thousand strands turn that line into a sheen.",
+      "pictures": [
+        "media/scenes/spools.webp",
+        "media/scenes/light.webp",
+        "media/scenes/sheer.webp"
+      ]
+    }
+  ],
+  "finish": {
+    "title": "Silk in shadow",
+    "image": "media/scenes/sheer.webp"
+  }
+}

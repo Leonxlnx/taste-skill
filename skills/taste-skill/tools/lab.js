@@ -1,6 +1,6 @@
 const groups={'Colour and type':['palette','typescale'],'Grounds and textures':['gradient','grain','pattern','surface'],'Shapes and frames':['scribble','frame','device','shape','shadow','divider'],'Pictures and figures':['grade','chart','object','share']};
 const get=s=>document.querySelector(s), titleCase=s=>s.charAt(0).toUpperCase()+s.slice(1).replaceAll('-',' ').replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase();
-let name, options, result;
+let name, options, result, revision=0;
 const motionObserver=new IntersectionObserver(entries=>{
   for(const entry of entries)entry.target.classList.toggle('is-m-off',!entry.isIntersecting);
 });
@@ -63,6 +63,7 @@ function bitmap(r){
  ctx.putImageData(im,0,0);return canvas;
 }
 function render(){
+ revision++;
  const applicable={
    edge:name==='frame'&&['measure','ruler'].includes(options.preset),
    label:name==='frame'&&options.preset==='measure',
@@ -126,24 +127,48 @@ function render(){
 for(const [label,items] of Object.entries(groups)){const group=document.createElement('div');group.className='tool-group';const heading=document.createElement('strong');heading.textContent=label;group.append(heading);get('nav').append(group);for(const n of items){const b=document.createElement('button');b.textContent=titleCase(n);b.dataset.name=n;b.onclick=()=>selectTool(n);group.append(b)}}
 for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{
  if(!result)return;
+ const turn=++revision, focus=document.activeElement;
  const quote=v=>{const s=String(v);return /^[A-Za-z0-9.,_-]+$/.test(s)?s:"'"+s.replaceAll("'","''")+"'"};
  const value=b.dataset.copy==='command'?'node tools/'+name+'.mjs '+Object.entries(options).map(([k,v])=>'--'+k+' '+quote(v)).join(' ')+(result.pixels?' --out '+options.preset+'.css':''):result[b.dataset.copy];
- try{await navigator.clipboard.writeText(typeof value==='object'?JSON.stringify(value,null,2):value);get('output').value='Copied.'}catch{const field=document.createElement('textarea');field.value=typeof value==='object'?JSON.stringify(value,null,2):value;get('output').replaceChildren(field);field.select()}
+ const text=typeof value==='object'?JSON.stringify(value,null,2):value;
+ try{
+   await navigator.clipboard.writeText(text);
+   if(turn===revision)get('output').value='Copied.';
+ }catch{
+   if(turn!==revision)return;
+   const field=document.createElement('textarea');
+   field.value=text;
+   field.readOnly=true;
+   field.setAttribute('aria-label','Select and copy this text');
+   get('output').replaceChildren(field);
+   if(document.activeElement===focus)field.select();
+ }
 };
 get('#picture').onclick=async()=>{
  if(!result?.hues)return;
- const current=result, preset=options.preset;
+ const current=result, preset=options.preset, turn=++revision;
  let canvas;
  try{
    if(current.pixels)canvas=bitmap(current);
    else{
      const img=new Image();img.src=toolbox.common.uri(current.svg);await img.decode();
+     if(turn!==revision)return;
      canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;
      canvas.getContext('2d').drawImage(img,0,0);
    }
    const blob=await new Promise(resolve=>canvas.toBlob(resolve));
-   try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);get('output').value='Picture copied.'}
-   catch{const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=preset+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);get('output').value='Picture downloaded.'}
- }catch(error){get('output').value=error.message}
+   if(turn!==revision)return;
+   if(!blob)throw Error('Could not prepare the picture.');
+   try{
+     await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+     if(turn===revision)get('output').value='Picture copied.';
+   }catch{
+     if(turn!==revision)return;
+     const link=document.createElement('a');
+     link.href=URL.createObjectURL(blob);link.download=preset+'.png';link.click();
+     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+     get('output').value='Picture downloaded.';
+   }
+ }catch(error){if(turn===revision)get('output').value=error.message}
 };
 selectTool('gradient');

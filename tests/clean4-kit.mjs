@@ -11,6 +11,7 @@
 //     band's ink with the brand colour as its label;
 //   - a .footer--statement with a dealt data-ground is no sand slab (r22 Tracewell).
 //   TASTE_SKILL_TMP=<dir> node tests/clean4-kit.mjs
+import { callPage } from '../skills/taste-skill/scripts/lib/page-call.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -40,6 +41,11 @@ fs.writeFileSync(path.join(TMP, 'bleed.html'), head() + `<body>${nav}<main id="t
 <section class="ground-brand" id="wine"><div class="wrap"><h2>About 120 natural wines</h2><a class="btn btn--primary" href="#book">Book a table</a></div></section>
 <section class="footer--statement" data-ground="--p-inv-bg" id="close"><div class="wrap"><h2>Which evening?</h2></div></section>
 </main>${scripts}</body></html>`);
+fs.writeFileSync(path.join(TMP, 'panel.html'), head().replace('</head>', `<link rel="stylesheet" href="${href('layout/heroes-c.css')}"></head>`) +
+  `<body><main><section class="hero hero--type-over-panel" style="--hc-n:11;--hc-em:.41;--font-display:system-ui">
+    <div class="wrap"><div class="hero-text hero__in"><h1>Lamps made<br>in Denmark.</h1>
+    <figure class="hero__media"><img src="${photo}" alt="Example" width="600" height="400"></figure></div></div>
+  </section></main></body></html>`);
 fs.writeFileSync(path.join(TMP, 'duo.html'), head(' data-pictures="soft"') + `<body>${nav}<main id="top">
 <section class="hero hero--wordmark-foot" data-calm="top" data-enter="still"><div class="hero__bg" data-ground="duotone" data-quiet="top" data-src="${photo}" role="img" aria-label="A gable"></div><div class="wrap"><div class="hero-text"><div class="hero__text"><h1>The users hold the first pencil</h1></div><p class="hero__wordmark" aria-hidden="true" style="--wm-chars: 4">Feld</p></div></div></section>
 <section id="work"><div class="wrap"><h2>In use every day</h2><figure><img src="${photo}" alt="A school" width="600" height="400"></figure></div></section>
@@ -59,7 +65,12 @@ try {
   const open = async (f) => { await S('Page.navigate', { url: pathToFileURL(path.join(TMP, f)).href }); for (let i = 0; i < 80; i++) { await sleep(100); if (await ev('document.readyState === "complete"').catch(() => false)) break; } await sleep(700); };
   const at = async (y) => { await ev(`scrollTo({ top: ${y}, behavior: 'instant' }); 1`); await sleep(450); };
   const navState = () => ev(`(() => { const n = document.querySelector('.nav'), c = getComputedStyle(n); return { bg: c.backgroundColor, color: c.color, aside: n.hasAttribute('data-aside'), solid: n.hasAttribute('data-solid'), hidden: c.visibility === 'hidden' }; })()`);
-  const rgb = (s) => ev(`(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = ${JSON.stringify(s)}; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(); })()`);
+  const rgb = color => callPage(S, value => {
+    const c = document.createElement('canvas').getContext('2d');
+    c.fillStyle = value;
+    c.fillRect(0, 0, 1, 1);
+    return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].join();
+  }, color);
 
   await open('bleed.html');
   // the header over the hero
@@ -98,6 +109,28 @@ try {
   assert.notEqual(await rgb(close), await rgb('#d9ccb7'), 'a .footer--statement with a dealt ground painted the sand slab');
   ok('a .footer--statement with a dealt data-ground is no sand slab: ' + close);
 
+
+  // A decorative backing can inherit ink intended for a different ground.
+  // Actual type is inside the caption, but the fixed bar only sees the parent.
+  const behind = async (bg, color) => {
+    await ev(`(() => {
+      const s = document.getElementById('pasta');
+      s.style.background = '${bg}';
+      s.style.color = '${color}';
+      window.dispatchEvent(new Event('resize'));
+    })()`);
+    await sleep(450);
+    const bar = await navState();
+    assert.equal(await rgb(bar.bg), await rgb(bg));
+    return rgb(bar.color);
+  };
+  await at(await ev(`document.getElementById('pasta').offsetTop + 200`));
+  assert.equal(await behind('#1b2530', '#16202a'), await rgb('#f4f1ea'));
+  assert.equal(await behind('#f1eee7', '#fff'), await rgb('#1d1b17'));
+  assert.equal(await behind('#1b2530', '#ffe4ad'), await rgb('#ffe4ad'));
+  assert.equal(await behind('#1b2530', 'rgb(255 255 255 / .15)'), await rgb('#f4f1ea'));
+  ok('the bar keeps readable section ink and falls back to the palette on a picture backing');
+
   await open('duo.html');
   const duo = await ev(`(() => { const h = document.querySelector('.hero h1'), f = document.querySelector('#work figure'); return { ink: getComputedStyle(h).color, rad: parseFloat(getComputedStyle(f).borderTopLeftRadius), made: document.querySelector('.hero').dataset.heroGround, nav: getComputedStyle(document.querySelector('.nav__link')).color }; })()`);
   assert.equal(await rgb(duo.ink), await rgb('#1d1b17'), 'the duotone hero keeps the palette\'s ink: ' + JSON.stringify(duo));
@@ -105,6 +138,21 @@ try {
   assert.equal(await rgb(duo.nav), await rgb('#1d1b17'), 'the header over the duotone keeps the page\'s ink: ' + JSON.stringify(duo));
   assert.equal(duo.rad, 16, 'data-pictures="soft" gives every photograph 16px');
   ok('a duotone hero and its header keep the palette\'s ink; data-pictures="soft" gives photographs one 16px radius');
+
+  await open('panel.html');
+  for (const width of [390, 320, 600]) {
+    await S('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: false });
+    const panel = await ev(`(() => {
+      const area = document.querySelector('.hero .wrap').getBoundingClientRect();
+      const bounds = document.createRange();
+      bounds.selectNodeContents(document.querySelector('h1'));
+      const lines = [...bounds.getClientRects()].filter(r => r.width > 0);
+      return { overflow: document.documentElement.scrollWidth > innerWidth, visible: lines.length > 0 &&
+        lines.every(r => r.right < area.right + 1 && r.left > area.left - 1) };
+    })()`);
+    assert.ok(!panel.overflow && panel.visible, 'panel fallback type at ' + width + 'px: ' + JSON.stringify(panel));
+  }
+  ok('the panel heading stays inside both gutters without the narrow display font');
 } catch (e) { failed = e; }
 finally { await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); }
 if (failed) { console.error('not ok - ' + (failed.stack || failed.message)); process.exit(1); }

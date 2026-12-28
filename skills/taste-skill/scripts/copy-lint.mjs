@@ -61,6 +61,7 @@
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { withoutComments } from './lib/source-markup.mjs';
 import fs from 'node:fs';
 import {assessAsk, inferOutcome, outcomes, remedy} from './ask-outcome.mjs';
 import { headingSubjects, copyTerms, headingFindings, itemContext, mascotRequest } from './heading-copy.mjs';
@@ -261,7 +262,7 @@ function brandsOf(raw, title) {
 }
 // the kind the page declares, read as gate.mjs and the checker read it (site-kind, page-kind, page-type, <html data-type>)
 function declaredKind(raw) {
-  raw = raw.replace(/<!--[\s\S]*?-->/g, '');   // a <meta> named as an example in a comment (the starter's) is no declaration
+  raw = withoutComments(raw);   // Example metadata in a comment is not a declaration.
   const meta = (n) => { const t = [...raw.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]).find((x) => new RegExp(`name\\s*=\\s*["']?${n}["'\\s>]`, 'i').test(x)); return t ? String(attrOf(t.slice(5), 'content') || '').trim().toLowerCase() : ''; };
   const site = meta('site-kind');
   if (/^(software|gaming|tech)$/.test(site)) return site;

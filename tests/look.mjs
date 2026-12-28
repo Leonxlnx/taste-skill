@@ -10,10 +10,25 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { serveFolder } from '../skills/taste-skill/scripts/lib/serve.mjs';
 import { runCheck } from './run-check.mjs';
 import { startChrome, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
+import { checkBalance } from '../skills/taste-skill/scripts/lib/look-balance.mjs';
+import { checkFinish } from '../skills/taste-skill/scripts/lib/look-finish.mjs';
+import { checkDivisions } from '../skills/taste-skill/scripts/lib/look-divisions.mjs';
+import { checkSpace } from '../skills/taste-skill/scripts/lib/look-space.mjs';
 import { inspectPage, move } from '../skills/taste-skill/scripts/lib/look-page.mjs';
 import { readTask } from '../skills/taste-skill/scripts/lib/look-task.mjs';
-import { collectAssets } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
-import { sheet, positions, quietHolds, lightPattern, compareLayouts, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+import { collectAssets, drawFilm } from '../skills/taste-skill/scripts/lib/look-assets.mjs';
+import { sheet, positions, quietHolds, lightPattern, compareLayouts, partial, summarize } from '../skills/taste-skill/scripts/lib/look-report.mjs';
+
+// Reporting a partial run should never print user content or label a pass.
+assert.equal(partial([{width:320,findings:[]}]),'');
+const incomplete=partial([
+  {width:390,findings:[{level:'fix',what:'PrivateName',where:'PrivateName'}]},
+  {width:320,findings:[],tasks:[{reflow:[{standard:32,extra:27,across:{y:1523,where:'PrivateName'}}]}]}
+],[{width:320,findings:[],reflow:[{standard:20,extra:0,clipped:{y:114}}]}]);
+assert.match(incomplete,/Partial findings only/);
+assert.match(incomplete,/320px at 32px type 27px too wide near 1523px/);
+assert.match(incomplete,/also-1 at 20px type clipped/);
+assert(!incomplete.includes('PrivateName'));
 
 for (const length of [0, 1, 200, 1200, 4300, 50000, 1e7]) {
   for (const phone of [true, false]) for (const strip of [true, false]) {
@@ -275,7 +290,7 @@ try {
   const usage = await run(['--help'], 0);
   assert.match(usage, /look\.mjs/);
   assert(usage.length < 2200, 'keep default help brief');
-  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','at','quick','wait','json'])
+  for (const flag of ['kind','root','name','against','full','strip','assets','cover','task','motion','also','at','quick','slow','wait','json'])
     assert(usage.includes('--' + flag), flag + ' missing from help');
   assert.match(usage, /offline HTML.*no live actions/);
   assert.match(usage, /Page scripts can use the network/);
@@ -288,9 +303,15 @@ try {
   write('demo.html', '<h1>Test</h1>');
   for (const args of [
     ['https://outside.example/'], ['http://localhost@outside.example/'], ['data:text/html,test'],
-    ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
+    ['demo.html', '--slow=30'], ['demo.html', '--name', '../elsewhere'], ['demo.html', '--wait', 'NaN'],
     ['demo.html', '--root', 'other'], ['demo.html', '--against', 'demo.html'],
     ['demo.html', '--kind', 'missing'], ['demo.html', 'extra'],
+    ['demo.html','--also','demo.html'], ['demo.html','--also','..\\demo.html'],
+    ['demo.html','--also','../demo.html'], ['demo.html','--also','/demo.html'],
+    ['demo.html','--also','example.json'], ['demo.html','--also','fake.htm'],
+    ['demo.html','--also','http://localhost/page.html'], ['--assets','art','--also','demo.html'],
+    ['http://localhost/','--also','detail.html'], ['demo.html','--also','%2e%2e/x.html'],
+    ['demo.html',...Array(6).fill(['--also','a.html']).flat()],
     ['demo.html', '--at', '390', '--edges'], ['--assets', 'art', '--edges'],
     ['demo.html', '--at', '1280'], ['demo.html', '--at', '390', '--quick'],
     ['demo.html', '--at', '300x900/..'], ['demo.html', '--at', '0123x800'],
@@ -365,7 +386,9 @@ try {
     const n = flash.length;
     const get = async (range, status, expected, span = null, opts = {}) => {
       const { method, file = movie, headers } = opts;
-      const res = await fetch(local.url(file), { method, headers: { ...(range && { range }), ...headers } });
+      // These probes test independent range requests. On a busy host the
+      // previous idle socket can expire just as the client reuses it.
+      const res = await fetch(local.url(file), { method, headers: { connection: 'close', ...(range && { range }), ...headers } });
       assert.equal(res.status, status, range);
       assert.equal(res.headers.get('content-range'), span);
       if (expected) {
@@ -441,6 +464,10 @@ try {
     assert(!range.includes('story.jpg'), 'a short page only needs the opening');
     assert(!read('range').page, 'only --full makes a compact page');
     assert.equal(read('range').overview, 'overview.jpg');
+    assert(!Object.hasOwn(read('range'),'slow'));
+    await run(['range.html','--at','320','--slow','--name','busy'],0);
+    assert.equal(read('busy').slow,true);
+    assert.deepEqual(read('busy').views[0].reflow,read('range').views.at(-1).reflow);
     images('range', ['desktop','phone','1024x768','768x1024','320x720','overview']);
 
     // Numeric text, a clipped label and a below-fold expense row. Changing
@@ -461,10 +488,66 @@ try {
     assert(!JSON.stringify(scale).includes('487052'));
     assert.match(larger,/REVIEW reflow 320/);
     images('reflow', ['320x720','reflow-32']);
+    // The first default may split a heading. A later button partly beyond
+    // the left edge cannot be reached by scrolling to the right.
+    const extra='<style>main{display:grid;grid-template-columns:100%;justify-items:center}h2{max-width:70px;font:18px Arial;overflow-wrap:anywhere}button{width:12rem;margin-top:920px}</style>';
+    write('crosses.html',extra+'<main><h2>Brushworkletters</h2><button>Prepare</button></main>');
+    const startEdge='<style>button{margin-top:1000px;width:9rem;margin-inline-start:calc(65px - 3rem)}</style>';
+    write('left.html',startEdge+'<button>Choose</button>');
+    write('right.html',startEdge+'<button>Choose</button>');
+    const right=path.join(root,'right.html');
+    fs.writeFileSync(right,fs.readFileSync(right,'utf8').replace('<html ','<html dir="rtl" '));
+    write('masked.html','<style>div{overflow:clip}button{margin-left:-52px}</style><div><button>Read later</button></div>');
+    await run(['crosses.html','--at','320','--also','left.html','--also','right.html','--also','masked.html','--name','crosses'],0);
+    const {views:[control],pages:edges}=read('crosses');
+    assert(control.reflow[0].word);
+    assert.equal(control.reflow[2].extra,32);
+    assert.match(control.reflow[2].across.where,/button/);
+    const mainIssue=control.findings.find(f=>f.code==='reflow');
+    assert(mainIssue.what.includes('32px default')&&mainIssue.where.includes('button'));
+    for(const tab of edges.slice(0,2)){
+      assert.deepEqual(tab.reflow.map(r=>[r.extra,!!r.clipped]),[[0,false],[0,false],[0,true]]);
+      assert.match(tab.reflow[2].clipped.where,/button/);
+      assert(tab.reflow[2].clipped.y>900);
+    }
+    assert(!edges[2].reflow.some(r=>r.clipped));
+    assert(!JSON.stringify(control.reflow).includes('Prepare'));
     write('reflow-safe.html','<style>.wide{overflow:auto}div span{display:inline-block;width:42rem}</style>'+
       '<main><h1>By district</h1><div class="wide"><span>Compare many places</span></div></main>');
     await run(['reflow-safe.html','--at','320','--name','reflow-safe'],0);
     assert(!read('reflow-safe').views[0].reflow.some(s=>s.image));
+    // At 32px the page still fits but a heading word breaks across lines.
+    // A soft hyphen, separate words and normal CJK line breaks are valid.
+    write('display.html','<style>h2{font:1.55rem Arial;margin:0;overflow-wrap:anywhere;hyphens:auto}</style>'+
+      '<main><h1>Summer</h1><h2>Brushworkletters</h2></main>');
+    write('compound.html','<style>h2{font:1.55rem Arial;margin:0;overflow-wrap:anywhere}</style>'+
+      '<main><h1>Summer</h1><h2>Brush&shy;work</h2><h2>Short words</h2><h2 hidden>LettersWithoutSpaces</h2>'+
+      '<h2 lang="ja">私たちの展示を見に来てください</h2></main>');
+    const report=await run(['display.html','--at','320','--also','compound.html','--name','display'],0);
+    const scanned=read('display');
+    const states=scanned.views[0].reflow;
+    assert(!states[0].word&&!states[1].word&&states[2].word?.where.startsWith('h2 '));
+    assert.equal(states[2].extra,0);
+    assert(!JSON.stringify(states).includes('Brush'));
+    assert.match(report,/a heading breaks inside a word/);
+    assert(!scanned.pages[0].reflow.some(r=>r.word||r.image));
+    // At 320px the page can fit and each narrow control can fit, yet
+    // a flex item next to its icon breaks a button label into four lines.
+    const buttons='<style>button,a,summary{display:flex;width:154px;font:1rem Arial;padding:0;gap:8px;overflow-wrap:anywhere}i{flex:0 0 32px}</style>';
+    write('control.html',buttons+'<button><i aria-hidden="true"></i><span>Postcard</span></button>');
+    write('anchor.html',buttons+'<a href="#details"><i></i><span>Postcard</span></a><p id="details">All</p>');
+    write('control-fit.html',buttons+'<button>See the map</button><button hidden style="display:none">CardArchiveName</button>'+
+      '<details><summary>Open</summary><a href="#new">NewReleases</a></details>'+
+      '<a href="#more" lang="ja">私たちの展示を見に来てください</a>');
+    const actionReport=await run(['control.html','--at','320','--also','anchor.html','--also','control-fit.html','--name','control'],0);
+    const actions=read('control');
+    assert.match(actionReport,/a control breaks inside a word/);
+    for(const [tab,tag] of [[actions.views[0],'button'],[actions.pages[0],'a']]){
+      assert.deepEqual(tab.reflow.map(c=>[c.extra,!!c.label,!!c.image]),[[0,false,false],[0,false,false],[0,true,true]]);
+      assert(tab.reflow[2].label.where.startsWith(tag+' '));
+      assert(!JSON.stringify(tab.reflow).includes('Postcard'));
+    }
+    assert(!actions.pages[1].reflow.some(c=>c.label||c.image));
 
     // Look at live resources, not elapsed time. Busy hosts can take seconds to start
     // or close Chrome, but an exited browser must not leave a timer keeping Node alive.
@@ -542,6 +625,62 @@ try {
         'wrong sampled pixels ' + samples + ' at ' + film.times);
       console.log('ok - silent film preview, opening and end, short flash and actual pixels');
 
+      // Chromium can fire loadeddata before canvas receives the first frame.
+      // Simulate that race at the opening and again at the flash. A genuinely
+      // transparent opening must neither loop nor count as an opaque black one.
+      const lateFrame = async (data, draw) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1440;
+        canvas.height = 270;
+        const g = canvas.getContext('2d', { willReadFrequently: true });
+        window.proof = { g, stills: 0, rowHeight: 270 };
+        const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+        window.assetBlob = type => new Blob([bytes], { type });
+        const proto = CanvasRenderingContext2D.prototype, original = proto.drawImage;
+        try {
+          const results = [];
+          for (const transparent of [false, true]) {
+            g.fillStyle = '#ecece9';
+            g.fillRect(0, 0, canvas.width, canvas.height);
+            const seeks = {}, delayed = new Set();
+            proto.drawImage = function (source, ...args) {
+              if (source.tagName === 'VIDEO') {
+                const t = source.currentTime;
+                seeks[t] = 1 + (seeks[t] || 0);
+                if (seeks[t] > 2) throw Error('More than one retry');
+                if (t === 0 && transparent || delayed.has(t)) return;
+                if ((t === 0 || t === 3) && seeks[t] === 1) {
+                  delayed.add(t);
+                  const release = () => delayed.delete(t);
+                  requestAnimationFrame(release);
+                  setTimeout(release, 60);
+                  return;
+                }
+              }
+              return original.call(this, source, ...args);
+            };
+            const info = await draw({ i: 0, name: 'clip', type: 'webm' });
+            const pixel = t => g.getImageData(info.times.indexOf(t) * 288 + 144, 134, 1, 1).data[0];
+            results.push([info.ok, !!info.darkOpening, seeks[0], seeks[3], pixel(0), pixel(3)]);
+          }
+          return results;
+        } finally {
+          proto.drawImage = original;
+          delete window.proof;
+          delete window.assetBlob;
+        }
+      };
+      const recovered = await browser.call('Runtime.evaluate', {
+        expression: '(' + lateFrame + ')("' + flash.toString('base64') + '",' + drawFilm + ')',
+        awaitPromise: true, returnByValue: true
+      }, sessionId);
+      assert(!recovered.exceptionDetails, JSON.stringify(recovered.exceptionDetails));
+      for (const [i, values] of recovered.result.value.entries()) {
+        assert.deepEqual(values.slice(0, 4), [true, !i, 2, 2]);
+        assert(Math.abs(values[4] - (i ? 236 : 0)) < 8 && values[5] > 247, String(values));
+      }
+      console.log('ok - retry late frames once, keep transparent frames distinct from black');
+
       const [width, height, ...rgb] = await sample('range/overview.jpg', [488,1115,1394]);
       assert.deepEqual([width,height], [1536,639]);
       const ink = [208,32,16, 16,149,32, 21,53,238];
@@ -615,6 +754,271 @@ try {
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
         return reply.result.value;
       };
+
+      // One CSS constraint can leave a source-height thumbnail in a
+      // phone list. A deliberate crop with both axes set stays quiet.
+      const photoBox = (id, style, extra = '') =>
+        '<img id="'+id+'" width="480" height="360" alt="" '+extra+' style="display:block;'+style+'" '+
+        'src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22360%22/%3E">';
+      await readOpening(photoBox('tall','width:48px;object-fit:cover') +
+        photoBox('squashed','height:100px') +
+        photoBox('auto','width:48px;height:auto') +
+        photoBox('square','width:48px;height:48px;object-fit:cover') +
+        photoBox('strip','width:32px;height:200px;object-fit:cover') +
+        photoBox('aside','width:36px;object-fit:cover','aria-hidden="true"') +
+        photoBox('whole','') + photoBox('hidden','width:40px;opacity:0'), { width: 390 });
+      const photoNotes = await call('Runtime.evaluate', { awaitPromise:true, returnByValue:true, expression:
+        '(async inspect=>{await Promise.all([...document.images].map(img=>img.decode()));' +
+        'return [true,false].map(full=>inspect({width:390,kind:"site",full}).findings'+
+        '.filter(f=>f.code==="image-size").map(f=>[f.level,f.where]))})(' + inspectPage.toString() + ')' });
+      assert(!photoNotes.exceptionDetails, photoNotes.exceptionDetails?.exception?.description);
+      assert.deepEqual(photoNotes.result.value, [[['review','#tall'],['review','#squashed']],[]]);
+      console.log('ok - source height under a thumbnail, stretched image and custom crops');
+
+      await (await import('./field/visual-edge.mjs')).inspectArtwork(call,frameTree.frame.id);
+      const divisions = async (rows, width = 1440, inspect) => {
+        await readOpening(rows,{width});
+        const reply=await call('Runtime.evaluate',{expression:'('+checkDivisions.toString()+')()',returnByValue:true});
+        assert(!reply.exceptionDetails,reply.exceptionDetails?.exception?.description);
+        assert(!JSON.stringify(reply.result.value).includes('Private'));
+        assert(reply.result.value.every(x=>x.level==='review'&&/^scroll \d+px$/.test(x.where)));
+        inspect?.(reply.result.value);
+        return reply.result.value.map(x=>x.code);
+      };
+      const oilOpening='<header style="min-height:96svh;background:#27331d;color:white"><h1>Private oil</h1></header>';
+      const below='<main style="min-height:130svh">Private facts</main>';
+      const listing='<main style="min-height:130svh"><h2 style="margin:0">Private films</h2></main>';
+      for(const width of [1440,390]){
+        assert.deepEqual(await divisions(oilOpening+below,width),['opening-strip']);
+        assert.deepEqual(await divisions(oilOpening.replace('96','81')+below,width),['opening-strip']);
+        const hold=oilOpening.replace('96','86').replace('#27331d','white');
+        const inset=below.replace('min-height','margin-top:11svh;background:#294322;min-height');
+        // A 99px margin accounts for most of the 126px shortfall.
+        // Report the missing height, not the width of a visible stripe.
+        assert.deepEqual(await divisions(hold+inset,width,rows=>assert.match(rows[0].what,/Opening ends 126px short/)),['opening-strip']);
+        const still=below.replace('Private facts',photoBox('still','width:100%;height:68svh'));
+        assert.deepEqual(await divisions(hold+still,width),['opening-strip']);
+        assert.deepEqual(await divisions(hold+still.replace('100%','20%'),width),[]);
+        assert.deepEqual(await divisions(hold+inset.replace('11svh','18svh'),width),[]);
+        assert.deepEqual(await divisions(oilOpening.replace('96','92')+listing,width),['next-heading']);
+        // A cinema still can leave a whole programme heading in the last
+        // quarter of the screen. A small illustration isn't an immersive shot.
+        const movie=oilOpening.replace('96','69').replace('</header>','<video style="position:absolute;inset:0;width:100%;height:60svh"></video></header>');
+        assert.deepEqual(await divisions(movie+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('69','61')+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('69','50')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('<video','<video aria-hidden="true"')+listing,width),['next-heading']);
+        assert.deepEqual(await divisions(movie.replace('inset:0','inset:100svh 0 0')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('inset:0','opacity:0;inset:0')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('width:100%','width:20%')+listing,width),[]);
+        assert.deepEqual(await divisions(movie.replace('69','100')+listing,width),[]);
+        const opening=child=>'<section style="min-height:110svh"><h1 style="margin:0">Private guide</h1>'+child+'</section>'+below;
+        const action='<button style="position:absolute;top:calc(100svh - 38px);height:44px;width:129px">Private visit</button>';
+        const art='<svg width="100%" height="420" role="img">'+Array.from({length:6},(_,i)=>
+          '<text x="'+(i%2*52)+'%" y="'+(22+i*50)+'">Private label</text>').join('')+'</svg>';
+        assert.deepEqual(await divisions(opening(action+art),width),['split-control','art-labels']);
+        for(const node of ['<nav>'+action+'</nav>',action.replace('38px','54px'),action.replace('38px','-24px'),
+          art.replaceAll('52%','0%'),art.replace(/<text .*?<\/text>/,''),'<div hidden>'+art+'</div>'])
+          assert.deepEqual(await divisions(opening(node),width),[]);
+        for(const [a,b] of [[oilOpening.replace('96','100'),listing],[oilOpening.replace('#27331d','white'),below],
+          [oilOpening.replace('96','64'),listing],[oilOpening.replace('96','135'),below],[oilOpening,'<footer>Private</footer>']])
+          assert.deepEqual(await divisions(a+b,width),[]);
+      }
+      {
+        // Keep public critiques local. A centered table, a real second
+        // column and a useful diagram should be left alone.
+        const spacing=async (html,kind='portfolio',width=1440)=>{
+          await readOpening(html,{kind,width});
+          const expression='('+checkSpace.toString()+')('+JSON.stringify(kind)+')';
+          const reply=await call('Runtime.evaluate',{expression,returnByValue:true});
+          assert(!reply.exceptionDetails,reply.exceptionDetails?.exception?.description);
+          const notes=reply.result.value;
+          assert(!JSON.stringify(notes).includes('Private'));
+          assert(notes.every(n=>n.level==='review'&&/^scroll \d+px$/.test(n.where)));
+          return notes.map(n=>n.code);
+        };
+        const plan='<canvas width="820" height="460" style="display:block;width:80%;height:420px;margin-left:20%"></canvas>';
+        const project='<section><h2>Private project</h2>'+plan+'</section>';
+        assert.deepEqual(await spacing(project),['work-offset']);
+        assert.deepEqual(await spacing(project.replace('margin-left:20%','margin:auto')),[]);
+        assert.deepEqual(await spacing(project,'dashboard'),[]);
+        assert.deepEqual(await spacing(project,'portfolio',390),[]);
+        const half='<section style="display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px">'+
+          '<h2 style="margin:0">Private station</h2><canvas width="500" height="400" style="width:100%;height:400px"></canvas>'+
+          '<p style="grid-column:2;height:75px">Private story</p></section>';
+        assert.deepEqual(await spacing(half),['stranded-title']);
+        assert.deepEqual(await spacing(half.replace('grid-column:2','grid-column:1')),[]);
+        assert.deepEqual(await spacing(half.replace('<h2','<button style="grid-row:1;align-self:end">Private</button><h2')),[]);
+        const facts='<section><h2>Private</h2><div><table style="width:64%;height:360px">'+
+          '<tr><td>Private</td><td>2</td><td>3</td></tr>'.repeat(5)+'</table></div></section>';
+        assert.deepEqual(await spacing(facts),['table-span']);
+        assert.deepEqual(await spacing(facts.replace('64%','64%;margin:auto')),[]);
+        assert.deepEqual(await spacing(facts.replace('64%','100%')),[]);
+        const comparison=facts.replace('<div>','<div style="display:flex"><div style="width:36%">Private controls</div>');
+        assert.deepEqual(await spacing(comparison),[]);
+        const menu='<nav style="display:flex"><a href="/">Private</a><a href="/">Other</a><a href="/">Contact</a></nav>';
+        const entry='<header style="height:780px">'+menu+'<h1>Private studio</h1></header>';
+        assert.deepEqual(await spacing(entry),['menu-balance']);
+        assert.deepEqual(await spacing(entry.replace('display:flex','display:flex;justify-content:space-between')),[]);
+        assert.deepEqual(await spacing(menu+'<main><section><h1>Private studio</h1></section></main>'),['menu-balance']);
+        assert.deepEqual(await spacing(menu.replace('</nav>','<input style="margin-left:auto"></nav>')),[]);
+        const layers='<header style="height:760px;background:radial-gradient(black,transparent),linear-gradient(red,blue)"><h1>Private</h1></header>';
+        assert.deepEqual(await spacing(layers,'software'),['product-layers']);
+        assert.deepEqual(await spacing(layers,'portfolio'),[]);
+        const mark='<section><svg width="640" height="380"><title>Private</title><path/><path/></svg></section>';
+        assert.deepEqual(await spacing(mark),[]);
+        assert.deepEqual(await spacing(mark.repeat(3)),['drawn-scenes']);
+        assert.deepEqual(await spacing(mark.repeat(3),'software'),[]);
+        const external='<div><img width="690" height="420" alt="Private" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3C/svg%3E"></div>';
+        const photo=external.replace(/src="[^"]+"/,'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="');
+        const page=markup=>'<main>'+markup+'</main>';
+        assert.deepEqual(await spacing(page(external.repeat(2)+mark)),['drawn-scenes']);
+        assert.deepEqual(await spacing(page(external.repeat(3)+photo)),[]);
+        assert.deepEqual(await spacing(page(external.repeat(3)+'<header style="height:600px;background:url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==)"></header>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(3))),['photo-reuse']);
+        assert.deepEqual(await spacing(page('<section>'+photo.repeat(3)+'</section>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(2)+'<footer>'+photo+'</footer>')),[]);
+        assert.deepEqual(await spacing(page(photo.repeat(3)),'product'),[]);
+        console.log('ok - opening crop, grouped links, stranded headings, margin balance and table width');
+      }
+
+      // A hallway drawing might say 24px in its own coordinates but
+      // resolve to less than eight pixels in the mobile composition.
+      const station=(labels,attr='')=>'<svg width="100%" viewBox="0 0 1200 480" '+attr+'><g font-size="24">'+labels+'</g></svg>';
+      const sign='<text x="60" y="130">Private platform</text>';
+      const turn=sign+'<text x="600" y="130">Private exit</text>';
+      const chart=station(turn);
+      assert.deepEqual(await divisions(chart,1440),[]);
+      assert.deepEqual(await divisions(chart,390),['small-art']);
+      assert.deepEqual(await divisions(station('<g transform="translate(410 40) rotate(90) scale(.25)">'+turn+'</g>')),['small-art']);
+      assert.deepEqual(await divisions(station('<text font-size="40"><tspan x="30" y="48" font-size="20">Private north</tspan>'+
+        '<tspan x="40" y="120" font-size="20">Private south</tspan></text>'),390),['small-art']);
+      for(const row of [station(sign)+station(sign),station(turn.replaceAll(/Private \w+/g,'8')),
+        station('<defs>'+turn+'</defs>'),station('<g opacity="0">'+turn+'</g>'),station(turn,'aria-hidden="true"'),
+        '<nav>'+chart+'</nav>','<details><summary>Map</summary>'+chart+'</details>',chart.replace('100%','102'),
+        chart.replace('24','36'),station('<g transform="scale(2)">'+turn+'</g>')])
+        assert.deepEqual(await divisions(row,390),[],row);
+      assert.deepEqual(await divisions(chart+chart,390),['small-art']);
+      const rules='<a href="#top" style="border-top:1px solid;display:block;height:74px">Private row</a>'.repeat(4);
+      const ruled=oilOpening.replace('96','100')+'<main>'+rules+'</main>';
+      assert.deepEqual(await divisions(ruled),['ruled-rows']);
+      assert.deepEqual(await divisions(ruled,390),[]);
+      assert.deepEqual(await divisions('<style>body{background:transparent}</style>'+oilOpening.replace('#27331d','white')+below),[]);
+      for(const text of [rules.replaceAll('74px','30px'),rules.replaceAll('1px','5px'),
+        rules.replaceAll('border-top','border'),rules.replaceAll('solid','solid transparent'),
+        '<div role="grid">'+rules+'</div>','<nav>'+rules+'</nav>','<details open>'+rules+'</details>',
+        '<div hidden>'+rules+'</div>',rules.split('</a>').slice(0,2).join('</a>')+'</a>'])
+        assert.deepEqual(await divisions(oilOpening.replace('96','100')+'<main>'+text+'</main>'),[]);
+      console.log('ok - opening strips and stranded headings, long repeated rules outside work areas');
+
+      // A single large piece under an isolated title and a distant text block
+      // is worth a look. Keep genuine columns and captions free of this hint.
+      const headlineArt = async (target, width = 1440) => {
+        await readOpening('<main><div style="height:100vh"></div>' + target + '</main>', { width });
+        const reply = await call('Runtime.evaluate', {expression:'(' + checkBalance.toString() + ')()',returnByValue:true});
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'split-intros');
+      };
+      const distant = '<section style="width:100%;margin:0;padding:0;display:grid;grid-template-columns:20% 28% 32% 20%">' +
+        '<h2 style="margin:0;grid-column:2;min-height:84px">Field notes</h2>' +
+        '<p style="margin:0;grid-column:3;min-height:90px">Private description of a long crossing at sea and the people making it.</p>' +
+        '<svg style="grid-column:2/-1;width:100%;height:380px"></svg></section>';
+      const hint = await headlineArt(distant);
+      assert.equal(hint.length,1);
+      assert.equal(hint[0].level,'review');
+      assert(!JSON.stringify(hint).includes('Private'));
+      for(const quiet of [
+        distant.replace('width:100%;height:380px','width:48%;height:380px'),
+        distant.replace(/Private [^<]+/,'16 January'),
+        distant.replace('grid-column:3','grid-column:2;grid-row:2'),
+        distant.replace('height:380px','display:none'),
+        distant.replace('<p ','<p hidden ')
+      ])assert.deepEqual(await headlineArt(quiet),[]);
+      assert.deepEqual(await headlineArt(distant,700),[]);
+
+      // A software sample can lose its place to an unrelated illustration.
+      // Keep this advisory and avoid copying page content into the report.
+      {
+        const sampleHints = async (target, kind = 'software', width = 1440) => {
+          await readOpening(target, {width, kind});
+          const reply = await call('Runtime.evaluate', {
+            expression:'(' + checkFinish.toString() + ')('+JSON.stringify(kind)+')',returnByValue:true
+          });
+          assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+          return reply.result.value.filter(f => f.code === 'sample-space');
+        };
+        const frame = '<section style="position:relative;min-height:100vh;padding:0">'+
+          photoBox('private-picture','position:absolute;left:2vw;top:6vh;width:32vw;height:34vh')+
+          '<h1 style="position:absolute;left:45vw;top:10vh;margin:0">Private title</h1>'+
+          '<pre style="position:absolute;top:68vh;left:3vw;width:60vw;height:180px">Private result</pre></section>';
+        const hint = await sampleHints(frame);
+        assert.equal((await sampleHints(frame.replace('left:45vw','left:33.7vw'))).length, 1);
+        assert.equal(hint.length, 1);
+        assert.equal(hint[0].level, 'review');
+        assert.doesNotMatch(JSON.stringify(hint), /private/i);
+        for (const example of [frame.replace('alt=""','alt="The result"'), frame.replace('34vh','8vh'),
+          frame.replace('68vh','28vh'), frame.replace('2vw;top','46vw;top'),
+          frame.replace('<pre','</section><section><pre'), frame.replace('<h1','<h1 hidden')])
+          assert.deepEqual(await sampleHints(example), []);
+        assert.deepEqual(await sampleHints(frame, 'portfolio'), []);
+        assert.deepEqual(await sampleHints(frame, 'software', 390), []);
+      }
+
+      // An entire empty column next to closed questions. Keep this a review
+      // hint. Leave open answers, single columns and working disclosures alone.
+      const answerHints = async (target, width = 1440) => {
+        await readOpening('<main><div style="height:100vh"></div>'+target+'</main>', { width });
+        const reply = await call('Runtime.evaluate', {expression:'(' + checkFinish.toString() + ')()',returnByValue:true});
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'closed-answers');
+      };
+      const nextTo = rows => '<section style="display:grid;grid-template-columns:40% 60%;padding:0;min-height:0">' +
+        '<h2 style="margin:0">More</h2><div>'+rows+'</div></section>';
+      const questions = '<details><summary style="display:block;min-height:72px">Private question?</summary>' +
+        '<p>Private answer</p></details>';
+      const emptySide = nextTo(questions.repeat(5));
+      for(const rows of [emptySide, nextTo('<button style="width:100%;height:72px" aria-controls="a" aria-expanded="false">Private question?</button>'.repeat(4))]){
+        const found = await answerHints(rows);
+        assert.equal(found.length,1);
+        assert.equal(found[0].level,'review');
+        assert(!JSON.stringify(found).includes('Private'));
+      }
+      for(const rows of [
+        emptySide.replace('display:grid','display:block'),
+        emptySide.replace('<details>', '<details open>'),
+        emptySide.replace('<h2','<p>First answer</p><h2'),
+        emptySide.replaceAll('?', '.'),
+        nextTo(questions.repeat(3))
+      ])assert.deepEqual(await answerHints(rows),[]);
+      assert.deepEqual(await answerHints(emptySide,390),[]);
+      console.log('ok - a bare desktop column next to unanswered questions prompts a private review');
+
+      // A three-quarter detail and a landscape view can still sit beside
+      // identical text columns. A gallery or a spread in between breaks the run.
+      const photoRow = (w, height, reverse = false) =>
+        '<section style="display:flex;align-items:center;justify-content:space-between;min-height:0;padding:24px;' +
+        (reverse ? 'flex-direction:row-reverse' : '') + '"><h2 style="width:36vw;font:28px Arial">Choose a repair</h2>' +
+        '<svg width="' + w + 'vw" height="' + height + '"><rect width="100%" height="100%"/></svg></section>';
+      const mixedRows = [photoRow(24, 305), photoRow(42, 350, true), photoRow(26, 198)];
+      const checkRows = async (rows, width = 1440) => {
+        await readOpening(rows, { width });
+        const reply = await call('Runtime.evaluate', { expression: '(' + checkBalance.toString() + ')()', returnByValue: true });
+        assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
+        return reply.result.value.filter(f => f.code === 'repeated-split');
+      };
+      const oneHint = await checkRows(mixedRows.join(''));
+      assert.equal(oneHint.length, 1);
+      assert.equal(oneHint[0].level, 'review');
+      assert(!JSON.stringify(oneHint).includes('repair'));
+      assert.deepEqual(await checkRows(mixedRows.join(''), 960), []);
+      for (const stop of ['<figure><svg width="86vw" height="340"></svg></figure>',
+        '<section><h2>All appointments</h2><table><tr><td>June</td></tr></table></section>']) {
+        assert.deepEqual(await checkRows(mixedRows[0] + stop + mixedRows.slice(1).join('')), []);
+      }
+      assert.deepEqual(await checkRows('<div role="list">' + mixedRows.join('') + '</div>'), []);
+      assert.deepEqual(await checkRows(mixedRows.join('').replace('width="42vw"', 'width="55vw"')), []);
+      console.log('ok - a mirrored run can change image size, with a break at an independent spread, table or list');
+
       const narrowText = async (label, kind = 'site') =>
         (await readOpening(label, { kind, width: 320 })).findings.filter(f => f.code === 'thin-column');
       const caption = '<p id="note" style="font:16px/1.35 Arial;width:8.5em">The crane points to the figure at the edge of the field. Its beak is longer than the person is tall.</p>';
@@ -655,6 +1059,18 @@ try {
       assert(!(await readOpening(letters.replace('#aa3322', 'transparent'))).shape.fill);
       assert(!(await readOpening(letters.replace('#aa3322','linear-gradient(red,blue) #aa3322'))).shape.fill);
       console.log('ok - numeric display treatment, nested type, separate navigation and solid action colors');
+      // Color mixes and relative colors can stay in their own color space
+      // in computed styles. Check low contrast on both sides of the pair.
+      const modern = await readOpening(
+        '<p id="dark" style="color:color(srgb .11 .11 .11);background:#111">Dark on dark</p>'+
+        '<p id="mix" style="color:white;background:color-mix(in srgb, white 90%, blue)">White on light</p>'+
+        '<p id="ink" style="color:oklch(.95 .01 40);background:white">Pale on white</p>'+
+        '<p id="ok" style="background:oklch(.2 .03 120);color:white">Light on dark</p>'+
+        '<p id="alpha" style="color:oklab(.96 0 0 / .6)">Translucent ink</p>');
+      assert.deepEqual(modern.findings.filter(f=>f.code==='contrast').map(f=>f.where),['#dark','#mix','#ink']);
+      assert.deepEqual((await readOpening(letters.replace('#aa3322','color(srgb 1 0 0)'))).shape.fill,[255,0,0]);
+      assert(!(await readOpening(letters.replace('#aa3322','color(srgb 1 0 0 / 80%)'))).shape.fill);
+      console.log('ok - solid sRGB, color mixes and Oklch converted for contrast and color comparisons');
       const opening = async (content, options) => {
         const view = await readOpening(content, options);
         const hints = view.findings.filter(f => ['framed-split', 'small-parts', 'busy-opening', 'scattered-copy', 'heading-gap'].includes(f.code));
@@ -707,17 +1123,50 @@ try {
         const expression = '(' + inspectPage.toString() + ')({width:390})';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        return reply.result.value.findings.filter(f => ['covered','touch','tracking'].includes(f.code)).map(f => [f.code, f.where]);
+        return reply.result.value.findings.filter(f => ['covered','off-edge','touch','tracking','keyboard'].includes(f.code)).map(f => [f.code, f.where]);
       };
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
       assert.deepEqual(await targets(target, '<div id="art"></div>'), [['covered', '#hit']]);
+      const list = (content, rules = '') => '<div style="width:172px;height:80px;overflow:auto;' + rules +
+        '">' + content + '</div>';
+      const gap = '<div style="height:150px"></div>', cover = '<div id="art"></div>';
+      const rail = offset => target.replace('id="hit"', 'id="hit" style="margin-inline-start:' + offset + 'px"');
+      assert.deepEqual(await targets(list(gap + target), cover), []);
+      assert.deepEqual(await targets(list(gap + target, 'overflow:hidden'), cover), [['covered', '#hit']]);
+      assert.deepEqual(await targets(list(target + gap), cover), [['covered', '#hit']]);
+      assert.deepEqual(await targets(list(rail(210)), cover), []);
+      const arrow=rail(400).replace('<span>Menu</span>','<svg aria-hidden="true" width="12" height="12"></svg>');
+      // A zero-overflow page can still hide an entire button. A real scroll
+      // container makes it reachable. The control can leave on either side.
+      for (const cut of ['overflow:hidden','overflow:clip']) {
+        assert.deepEqual(await targets(list(arrow,cut)),[['off-edge','#hit']]);
+        assert.deepEqual(await targets(list(arrow,cut+';direction:rtl')),[['off-edge','#hit']]);
+        for (const attr of ['inert','aria-hidden="true"','aria-roledescription="carousel"'])
+          assert.deepEqual(await targets('<div '+attr+'>'+list(arrow,cut)+'</div>'),[]);
+        assert.deepEqual(await targets(list(list(arrow),cut)),[]);
+      }
+      assert.deepEqual(await targets(list(arrow)),[]);
+      assert.deepEqual(await targets(list(rail(210), 'margin-left:205px;direction:rtl'), cover), []);
+      assert.deepEqual(await targets(list(rail(-155) + gap, 'margin-left:190px'), cover), [['covered', '#hit']]);
+      const above = target.replace('id="hit"', 'id="hit" style="transform:translateY(-125px)"');
+      assert.deepEqual(await targets(list(above + gap, 'margin-top:195px'), cover), [['covered', '#hit']]);
+      console.log('ok - distinguish a reachable scrolled item from an obstructed or permanently clipped control');
       assert.deepEqual(await targets(target, '<div id="art" style="pointer-events:none"></div>'), []);
       assert.deepEqual(await targets(target, '<div id="art" style="width:60px"></div>'), []);
       assert.deepEqual(await targets(target, '<div id="art" role="dialog" aria-modal="true"></div>'), []);
       assert.deepEqual(await targets('<input id="hit"><label for="hit" id="art">Name</label>'), []);
       assert.deepEqual(await targets('<button id="hit" class="small">Edit</button>'), [['touch', '#hit']]);
       assert.deepEqual(await targets('<button id="hit" class="small big">Edit</button>'), []);
+      const row = '<a id="album" href="work.html" style="display:contents"><span>Listen</span></a>';
+      assert.deepEqual(await targets(row), [['keyboard', '#album']]);
+      assert.deepEqual(await targets('<a id="name" href="work.html" style="display:contents">Open</a>'),
+        [['keyboard', '#name']]);
+      for (const hidden of ['inert', 'hidden', 'aria-hidden="true"', 'style="visibility:hidden"'])
+        assert.deepEqual(await targets('<div ' + hidden + '>' + row + '</div>'), []);
+      assert.deepEqual(await targets(row.replace('display:contents','display:grid')), []);
+      assert.deepEqual(await targets('<div style="display:contents"><a href="x.html">Details</a></div>'), []);
+      console.log('ok - flag links without their own box even when children take clicks');
       console.log('ok - find blocked controls and count working touch padding outside the border');
       const solid = '<div role="img" aria-label="Print"><div id="press" style="font:800 62px Arial;letter-spacing:-.20em">HH</div></div>';
       assert.deepEqual(await targets(solid), [['tracking', '#press']]);
@@ -1120,6 +1569,7 @@ try {
       '<h2 style="font:30px monospace;width:6ch" id="soft">Stun&shy;den</h2>' +
       '<h2 style="font:30px monospace;width:2.3em;word-break:break-all" id="book">日本の本</h2>' +
       '<h2 id="length" style="font:30px monospace;width:6ch">Over 9 cm</h2>' +
+      '<h2 style="font:60px/1 Arial"><span id="part-name" style="display:block;font:34px/1 Arial">Albergo</span>Ondina</h2>' +
       '<h2 id="end">Until <b>10</b><br>Uhr</h2><h2>At 20&nbsp;€</h2>' +
       '<h2>Open<br>12 mm</h2><h2>Over 2<br>nights</h2>' +
       '<h2 id="tight" style="font:40px Arial;word-spacing:-.24em;letter-spacing:-.02em">Im Haus</h2>' +
@@ -1177,6 +1627,43 @@ try {
     assert.match(weak[1][1].where, /scroll 0px/);
     assert.doesNotMatch(JSON.stringify(rendered), /Privateheading|Privatemenu/);
     console.log('ok - find the lost heading on canvas and the missing mobile menu on a gradient');
+
+    write('field.html', '<style>input,textarea{width:0;min-width:0;height:32px;border:none;padding:0}' +
+      'label{display:flex;width:50%}button{flex:none;width:210px;padding:0}' +
+      '#archive{flex:1}textarea{width:32px;padding:0 16px;box-sizing:border-box}</style>' +
+      '<main><h1>Photos</h1><label><input id="archive" type="search" aria-label="Search"><button>Browse</button></label>' +
+      '<textarea id="caption" aria-label="Caption"></textarea>' +
+      '<input type="checkbox"><input type="file"><input readonly><input disabled><input type="hidden">' +
+      '<input aria-hidden="true"><input tabindex="-1"><input style="opacity:0">' +
+      '<input style="position:absolute;left:-500px"><input style="clip-path:inset(50%)">' +
+      '<input style="height:1px"><input style="visibility:hidden"><div inert><input></div>' +
+      '<dialog open id="unlabelled"><h2>Review</h2></dialog><dialog>Hidden</dialog>' +
+      '<div role="dialog" aria-labelledby="unknown captionText">Already named</div>' +
+      '<span id="captionText" hidden>Name here</span><div role="dialog" aria-label="Test">Named</div>' +
+      '<div role="dialog" title="Other">Named</div><div inert role="dialog">Disabled</div>' +
+      '<div role="alertdialog" aria-labelledby="gone" id="broken">Details</div></main>');
+    await run(['field.html', '--quick', '--name', 'field'], 0);
+    const cramped = read('field').views.flatMap(v => v.findings.filter(f => f.code === 'field-width')
+      .map(f => [v.width, f.where, f.level]));
+    assert.deepEqual(cramped, [[1440, '#caption', 'review'], [390, '#archive', 'review'], [390, '#caption', 'review']]);
+    console.log('ok - zero-width and padding-only fields without collecting form values');
+
+    for (const view of read('field').views)
+      assert.deepEqual(view.findings.filter(f => f.code === 'dialog-name').map(f => f.where).sort(), ['#broken', '#unlabelled']);
+    console.log('ok - open dialogs need a name even if they contain text');
+
+    write('intrinsic.html', '<style>body{margin:0}section{display:grid;grid-template-columns:1fr;margin:20px;padding:0}' +
+      'article{width:420px}button{padding:0;border:0;width:100%;overflow:hidden}img{height:218px;width:auto}</style>' +
+      '<div style="overflow:auto"><div style="width:1200px">Scroller</div></div>' +
+      '<section><article>Narrow copy</article><div id="preview">' +
+      '<button aria-label="Inspect"><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22710%22 height=%22218%22/%3E"></button>' +
+      '</div></section>');
+    await run(['intrinsic.html', '--quick', '--name', 'intrinsic'], 1);
+    const intrinsic = read('intrinsic').views.flatMap(v => v.findings.filter(f => f.code === 'overflow'));
+    assert.equal(intrinsic.length, 1);
+    assert.equal(intrinsic[0].where, '#preview');
+    assert.match(intrinsic[0].what, /340px too wide.*minmax/);
+    console.log('ok - identify the over-wide grid item after text and a contained horizontal scroller');
 
     write('turn.html', `<main style="height:410svh">
         <div id="wheel" style="position:sticky;top:80px;width:78vw;height:78vw;margin:auto;background:#134"></div>
@@ -1245,6 +1732,31 @@ try {
     // can still split the offer into small notes only at the other widths.
     const corners = Array.from({length:5}, (_,i) =>
       '<span style="position:absolute;left:' + (i % 2 ? 56 : 5) + '%;top:' + (40 + 10*i) + 'svh">Private</span>').join('');
+    // A real comparison can use two columns. Only flag the long, unpaired
+    // controls, and repeated introductions that send the eye across the page.
+    const lists = '<div class="pricing"><label>Monthly runs <input type="range"></label>' +
+      '<dl><dt>Plan</dt><dd>Private trial data</dd></dl></div>';
+    const headings = '<section><div class="apart"><h2>Which pages count?</h2>' +
+      '<p>Only completed pages count towards the monthly total.</p></div></section>';
+    const balancePage = '<style>.apart{display:grid;grid-template-columns:45% 45%;justify-content:space-between;align-items:center}' +
+      '.pricing{height:420px;width:62%;margin-left:auto}.pair{display:flex}.pair h2{flex:1;margin:0}</style>' +
+      '<main><section><h1>Page usage</h1></section>' + headings;
+    const one = '<section><h2>Pricing</h2>' + lists + '</section>';
+    write('balance.html', balancePage + headings + one + '</main>');
+    await run(['balance.html', '--full', '--at', '1440', '--name', 'balance'], 0);
+    const columnNotes = name => read(name).views[0].findings.filter(f => ['offset-list','split-intros'].includes(f.code));
+    const checks = columnNotes('balance');
+    assert.deepEqual(checks.map(f => f.code).sort(), ['offset-list','split-intros']);
+    assert(checks.every(f => f.level === 'review' && /^scroll \d+px$/.test(f.where)));
+    assert(!JSON.stringify(checks).includes('Private'));
+    // Keep an intentional split and a populated second column.
+    write('balanced.html', balancePage + '<section class="pair"><h2>Pricing</h2>' + lists + '</section></main>');
+    await run(['balanced.html', '--full', '--at', '1440', '--name', 'balanced'], 0);
+    assert.deepEqual(columnNotes('balanced'), []);
+    await run(['balance.html', '--full', '--at', '1440', '--kind', 'dashboard', '--name', 'app-balance'], 0);
+    assert.deepEqual(columnNotes('app-balance'), []);
+    console.log('ok - inspect empty columns and repeated splits without blocking intentional grids or apps');
+
     write('corners.html', '<main><section><h1>Choose a room</h1><p>Three double rooms</p>' +
       '<strong>Day</strong> <strong>Night</strong>' + corners + '</section></main>' +
       '<style>@media(min-width:1100px),(min-width:360px) and (max-width:680px){span{display:none}}</style>');
@@ -1258,6 +1770,114 @@ try {
     const copy = '<p>A workshop for families choosing when to visit the centre.</p>';
     const part = (n) => '<section><h2>Session ' + n + '</h2>' + copy + '</section>';
     const band = '<section><h1>Study visits</h1>' + copy + '</section>';
+    // A linked chapter can keep real sections in reading order with display:contents.
+    // Count their visible copy. A single shared surface, even with generous spacing,
+    // should not trigger the same hint as changing the background at every join.
+    const areas = ['#fff', '#9c3014', '#eee', '#213549', '#fff', '#9c3014', '#eee', '#213549'];
+    const build = (paint, tall = false) => '<main>' + areas.map((fill, i) =>
+      '<section><div style="background:' + (paint ? fill : '#fff') + ';color:' + (paint && i % 2 ? '#fff' : '#171717') +
+      ';padding:10vh 6vw;box-sizing:border-box;min-height:' + (tall ? 325 : 76) + 'vh">' +
+      (i ? '<h2>Session ' + i + '</h2>' : '<h1>Study visits</h1>') + copy + '</div></section>').join('') +
+      '</main><style>main>section{display:contents}h2{margin:0}</style>';
+    write('surfaces.html', build(true));
+    const surface = await run(['surfaces.html', '--full', '--quick', '--name', 'surfaces'], 0);
+    assert.match(surface, /REVIEW color-bands 1440 scroll/);
+    const [large, small] = read('surfaces').views;
+    for (const v of [large, small]) {
+      assert.equal(v.shape.bands.length, 8);
+      assert(!v.findings.some(f => f.code === 'depth'));
+    }
+    assert.equal(large.counts['color-bands'], 1);
+    assert(!small.counts['color-bands']);
+    assert(!JSON.stringify(large).includes('Session'));
+    for (const [file, kind, html] of [
+      ['quiet', 'portfolio', build(false)],
+      ['controls', 'dashboard', build(true)],
+      ['incomplete', 'place', build(true, true)]
+    ]) {
+      write(file + '.html', html);
+      await run([file + '.html', '--full', '--kind', kind, '--at', '1440', '--name', file], 0);
+      assert(!read(file).views[0].findings.some(f => f.code === 'color-bands'), file);
+    }
+    console.log('ok - shared grids count, desktop color joins, quiet surfaces and incomplete strips');
+
+    // A series of notes about one illustration is still one stop. A
+    // compact footer is fine when that illustration closes the page.
+    const endNotes = '<section><h2>Before</h2><p>Private detail</p></section>'+
+      '<section><h2>During</h2><p>Private detail</p></section>'+
+      '<section><h2>After</h2><p>Private detail</p></section>';
+    const endIntro = '<style>main{padding-top:205svh}section{min-height:0;padding:10px 6vw}h2,p{margin:0}'+
+      'footer{padding:42px 6vw}footer a{color:inherit;margin-right:28px}.row{display:flex}.row section{width:30%}</style>'+
+      '<h1 id="start">Visiting hours</h1><main>';
+    const endLinks = '</main><footer><a href="#start">Private details</a><a href="#start">Timetable</a>'+
+      '<a href="#start">Opening hours</a></footer>';
+    const endPage = endIntro + endNotes + endLinks;
+    const endHints = file => read(file).views.flatMap(v=>v.findings.filter(f=>['flat-exit','short-notes'].includes(f.code)));
+    write('end-page.html', endPage);
+    await run(['end-page.html', '--full', '--quick', '--name', 'end-page'], 0);
+    const endChecks = endHints('end-page');
+    assert.deepEqual(endChecks.map(f=>f.code).sort(), ['flat-exit','short-notes']);
+    assert(endChecks.every(f=>f.level==='review' && /^scroll [1-9]\d{3}px$/.test(f.where)));
+    assert(!JSON.stringify(endChecks).includes('Private'));
+    // Horizontal comparisons, a nearby illustration, an active choice
+    // and a utility footer inside a dashboard have no such requirement.
+    const closeArt = '<svg aria-hidden="true" width="72%" height="300"><circle cx="140" cy="152" r="95"/></svg>';
+    for (const [file, kind, html] of [
+      ['end-art','place',endIntro+'<div class="row">'+endNotes+'</div>'+closeArt+endLinks],
+      ['end-state','product',endIntro+endNotes.replace('Private detail','<button>Choose</button>')+
+        endLinks.replace('<footer>','<footer><output>Selected visit</output>')],
+      ['end-control','dashboard',endPage]
+    ]) {
+      write(file + '.html', html);
+      await run([file + '.html', '--full', '--kind', kind, '--at', '1440', '--name', file], 0);
+      assert.deepEqual(endHints(file), [], file);
+    }
+    console.log('ok - short notes and compact link strips are desktop page reviews only');
+
+    write('joined.html','<header style="background:rgb(24,40,22);color:white;min-height:96svh"><h1>Private oil</h1></header>'+
+      '<main style="min-height:120svh;padding-top:160px">'+
+      '<div style="border-bottom:1px solid;height:75px">Private choice</div>'.repeat(3)+'</main>');
+    for(const kind of ['product','dashboard']){
+      const tag='joined-'+kind;
+      await run(['joined.html','--full','--quick','--kind',kind,'--name',tag],0);
+      const data=read(tag);
+      const names=data.views.map(v=>v.findings.filter(f=>/^(opening-strip|ruled-rows)$/.test(f.code)).map(f=>f.code));
+      assert.deepEqual(names,kind==='product'?[['opening-strip','ruled-rows'],['opening-strip']]:[[],[]]);
+      assert(!JSON.stringify(data).includes('Private oil'));
+    }
+    console.log('ok - check public openings on phones, keep dashboard reviews separate');
+
+    // Copy echoes compare the prose alone. Dynamic room details can be
+    // the source, but control labels and reminders are not the target.
+    const proseHints = file => read(file).views.flatMap(v=>v.findings.filter(f=>['repeated-point','loose-lines','command-headings'].includes(f.code)));
+    const proseLines = ['Open on request','North wing','Along the canal','Dark room','Second floor','Rotating shows'];
+    const bits = tag => '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10rem 4rem">'+
+      proseLines.map(t=>'<'+tag+'>'+t+'</'+tag+'>').join('')+'</div>';
+    const earlier = '<section><div aria-live="polite"><h3>Privatgarten</h3><p>Dieses Zimmer erreichen Sie stufenlos.</p></div></section>';
+    const echo = '<h2>Der Eingang</h2><p>Das Zimmer mit Privatgarten ist stufenlos erreichbar.</p>';
+    const prompts=labels=>labels.map(s=>'<section><h2>'+s+'</h2></section>').join('');
+    const chain=prompts(['<span>Pick</span> a size','Open your print','Check the edges','Save a copy','Choose a store']);
+    const guide=prompts(['Wähle ein Motiv','Öffne die Vorschau','Sieh dir das Papier an','Finde einen Laden']);
+    const mixed=prompts(['Choose a date','Open a seat map','Ticket prices','Get directions','Check the hours']);
+    const cases = [
+      ['prose-commands','site',chain,['command-headings']],
+      ['prose-steps','site',guide,['command-headings']],
+      ['prose-titles','site',mixed,[]],
+      ['prose','site','<section>'+echo+'</section><section>'+bits('p')+'</section>',['loose-lines','repeated-point']],
+      ['prose-control','site','<section>'+echo+'<button>Prüfen</button></section><section>'+bits('button')+'</section>',[]],
+      ['prose-hide','site','<section hidden>'+echo+chain+'</section><section><p>'+proseLines.map(t=>'<span>'+t+'</span>').join(' ')+'</p></section>',[]],
+      ['prose-tool','dashboard',chain+'<section>'+echo+'</section><section>'+bits('p')+'</section>',[]]
+    ];
+    for(const [id,kind,html,expected] of cases){
+      write(id+'.html',endIntro+earlier+html+'</main>');
+      await run([id+'.html','--full','--kind',kind,'--at','1440','--name',id],0);
+      const review=proseHints(id);
+      assert.deepEqual(review.map(x=>x.code).sort(),expected,id);
+      assert(review.every(x=>x.level==='review'&&/^scroll \d+px$/.test(x.where)));
+      assert(!/Privatgarten|stufenlos|Rotating shows|Motiv|Ticket prices|your print/i.test(JSON.stringify(read(id))));
+    }
+    console.log('ok - short repeated points and loose prose, excluding buttons, inline words, dashboards and hidden copy');
+
     write('depth.html', '<nav>' + part(1) + '</nav><main>' + band +
       '<form>' + [1, 2, 3].map(part).join('') + '</form>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr">' + [4, 5].map(part).join('') + '</div>' +
@@ -1334,6 +1954,29 @@ try {
     assert(good.views.every(v => !v.shape.bands));
     assert.equal(good.overview, 'overview.jpg');
     images('good', ['desktop','phone','overview']);
+    fs.mkdirSync(path.join(root,'cases'));
+    const isolated='<script>if(localStorage.getItem("test"))throw Error("shared tab");localStorage.setItem("test","x")</script>';
+    write('cases/Étude 1.html',isolated+'<h1 style="min-width:12rem;font:2rem Arial">Specimens</h1>');
+    write('cases/fits.htm',isolated+'<h1>Tickets</h1><p>Choose an evening to see the available seats.</p>');
+    write('cases/wide.html','<h1 style="min-width:540px">Compare</h1>');
+    write('.private.html','<h1>Out of scope</h1>');
+    await run(['good.html','--also','.private.html'],2);
+    await run(['good.html','--also','cases/fits.htm','--also','cases/fits.htm'],2);
+    const more=await run(['good.html','--quick','--name','siblings','--also','cases/Étude 1.html','--also','cases/fits.htm'],0);
+    const siblings=read('siblings');
+    assert(!good.pages);
+    assert.deepEqual(siblings.views.map(v=>v.width),[1440,390]);
+    assert.deepEqual(siblings.pages.map(v=>v.width),[320,320]);
+    assert.match(more,/also-1\.jpg, also-2\.jpg/);
+    const [clipped,fits]=siblings.pages;
+    assert.deepEqual(clipped.reflow.map(r=>r.standard),[16,20,32]);
+    assert.equal(clipped.reflow[2].image,'also-1-reflow-32.jpg');
+    assert(clipped.findings.some(f=>f.code==='reflow'&&f.what.includes(clipped.reflow[2].image)));
+    assert(!fits.findings.some(f=>f.code==='reflow'));
+    assert(!JSON.stringify(siblings.pages).includes('Étude 1'));
+    images('siblings',['also-1','also-2','also-1-reflow-32']);
+    const widePage=await run(['good.html','--at','320','--name','wide-page','--also','cases/wide.html'],1);
+    assert.match(widePage,/FIX overflow 320 also-1/);
     await run([...args, '--strip', '--against', path.join(base, 'good/report.json')], 0);
     const revised = read('good');
     assert(revised.similarity.inspect);

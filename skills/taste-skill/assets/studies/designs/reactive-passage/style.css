@@ -1,0 +1,40 @@
+.reactive-passage {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--rp-ink); background: var(--rp-paper);
+}
+.reactive-passage * { box-sizing: border-box; }
+.reactive-passage :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.reactive-passage button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.reactive-passage :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.reactive-passage .rp-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.reactive-passage .rp-view:focus-visible { outline-offset: -5px; }
+
+.reactive-passage .rp-view { padding: 8cqh 8cqw; font: 470 clamp(19px,1.64cqw,29px)/1.46 'Newsreader', Georgia, serif; }
+.reactive-passage .rp-copy { width: min(100%, 45em); margin: auto; }
+.reactive-passage .rp-title { font: 620 2.9em/.98 'Archivo', sans-serif; letter-spacing: -.033em; word-spacing: .047em; }
+.reactive-passage .rp-intro { max-width: 32em; margin: 1.18em 0; font-style: italic; }
+.reactive-passage .rp-experiment {
+  display: grid; grid-template-columns: minmax(0, 63%) 30%; gap: 1em 7%; align-items: start;
+  border-block: 1px solid currentColor; padding-block: 1.65em;
+}
+.reactive-passage .rp-measures { grid-column: 1; grid-row: 1 / 3; }
+.reactive-passage .rp-photo { grid-column: 2; grid-row: 1; mix-blend-mode: multiply; }
+.reactive-passage .rp-art { display: block; width: 100%; }
+.reactive-passage .rp-heading { font: 560 .98em/1.12 'Archivo', sans-serif; letter-spacing: -.04em; margin: 1.46em 0 .45em; }
+.reactive-passage .rp-field {
+  display: inline-block; font: 620 .97em/1.05 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums;
+  width: calc(1ch * var(--rp-digits) + .55em); padding: 0; border: 0; border-bottom: 2px dotted currentColor;
+  background: none; text-align: center; color: var(--rp-accent); cursor: ew-resize; touch-action: none; appearance: textfield;
+}
+.reactive-passage .rp-field::-webkit-inner-spin-button, .reactive-passage .rp-field::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.reactive-passage .rp-value { font-weight: 570; color: var(--rp-accent); font-variant-numeric: lining-nums; }
+.reactive-passage .rp-note { grid-column: 2; grid-row: 2; font: 460 .72em/1.35 'Inter Tight', sans-serif; }
+@container (max-width: 770px) {
+  .reactive-passage .rp-view { padding: 7cqw; }
+  .reactive-passage .rp-title { font-size: 2.3em; }
+  .reactive-passage .rp-experiment { display: block; }
+  .reactive-passage .rp-photo { float: right; width: 37%; margin: 0 0 .5em .7em; }
+  .reactive-passage .rp-question, .reactive-passage .rp-result { width: 100%; }
+  .reactive-passage .rp-field { line-height: 1.28; min-width: 1.35em; }
+  .reactive-passage .rp-note { width: 100%; margin-top: 1.35em; position: static; font-size: .85em; }
+}

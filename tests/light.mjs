@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
 import { optics } from '../skills/taste-skill/scripts/lib/light-optics.mjs';
-import { swatches } from '../skills/taste-skill/scripts/lib/gradient-engine.mjs';
+import { forms, swatches } from '../skills/taste-skill/scripts/lib/gradient-engine.mjs';
 import { landing } from '../skills/taste-skill/scripts/lib/light-arrival.mjs';
 import { lighting } from '../skills/taste-skill/scripts/lib/light-source.mjs';
 import { pictureLab, isStill } from '../skills/taste-skill/scripts/lib/style-picture.mjs';
@@ -76,7 +76,7 @@ function replay(){
       }
     }
   }
-  assert.equal(fields.size,8);
+  assert.deepEqual(fields,new Set(forms));
   assert.equal(shapes.size,8);
   assert.equal(finishes.size,3);
 }
@@ -125,7 +125,7 @@ async function editor(tab,read,id){
   assert.equal(got.css,got.restored,id+' restore');
   assert.match(got.changed,/&lt;\/script&gt;/);
   assert.match(got.changed,/src="light\.webp"/);
-  assert.doesNotMatch(got.changed+got.recut,/data:image|<script>/);
+  assert.doesNotMatch(got.changed+got.recut,/data:image|<script/i);
   if(['instrument','viewport','spectrum'].includes(id)){
     assert.equal(got.phone[0],864);
     if(id==='viewport')assert.equal(got.wide[0],1536);

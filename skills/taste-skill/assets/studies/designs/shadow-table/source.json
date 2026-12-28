@@ -1,0 +1,11 @@
+{
+  "name": "Shadow table",
+  "source": "Josh W. Comeau",
+  "url": "https://www.joshwcomeau.com/shadow-palette/",
+  "section": "Shadow Palette Generator",
+  "observed": "2026-12-28",
+  "interaction": "Move the light on a two-dimensional pad and tune shadow density and softness across three different elevations.",
+  "adaptation": "Alpine prints on a green table replace the blank samples, with a white instrument panel and an orange light marker.",
+  "kind": "interaction",
+  "references": []
+}

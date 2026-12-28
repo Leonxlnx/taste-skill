@@ -1,0 +1,52 @@
+{
+  "name": "The pocket sundial",
+  "frames": [
+    {
+      "src": "media/instruments/instrument-188849-0.webp",
+      "alt": "An open ivory sundial with a compass set into its base",
+      "title": "A clock for\nthe road",
+      "kicker": "Hans Tröschel the Elder · c. 1598",
+      "detail": "Two leaves of ivory, a strand of thread and a compass. Open the case and the thread draws tight.",
+      "side": "right",
+      "zoom": 1,
+      "position": "50% 50%"
+    },
+    {
+      "src": "media/instruments/instrument-188849-3.webp",
+      "alt": "A top view of the inset compass surrounded by marked hour lines",
+      "title": "Find north",
+      "kicker": "The compass",
+      "detail": "The black needle sits in a small well. Turn the base until the tip lines up with the mark for north.",
+      "side": "left",
+      "zoom": 1.07,
+      "position": "50% 50%"
+    },
+    {
+      "src": "media/instruments/instrument-188849-5.webp",
+      "alt": "The thread runs diagonally from the upper face to the base",
+      "title": "Read the\nshadow",
+      "kicker": "The dial",
+      "detail": "Follow the thin shadow from the thread to the engraved hour lines. A second set of lines climbs the upright face.",
+      "side": "right",
+      "zoom": 1.04,
+      "position": "50% 55%"
+    },
+    {
+      "src": "media/instruments/instrument-188849-7.webp",
+      "alt": "The two leaves folded flat, with metal catches along the edge",
+      "title": "Close the case",
+      "kicker": "The hinge",
+      "detail": "Fold the top leaf down and the thread slackens. The small brass catches keep both leaves together.",
+      "side": "left",
+      "zoom": 1,
+      "position": "50% 50%"
+    }
+  ],
+  "font": "Instrument Serif",
+  "captionFont": "Inter Tight",
+  "paper": "#736B66",
+  "ink": "#fff8e9",
+  "distance": 0.94,
+  "travel": 0.23,
+  "transition": 0.8
+}

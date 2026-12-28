@@ -1,0 +1,13 @@
+{
+  "name": "Graduated category picker",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Preset categories",
+  "observed": "2026-12-28",
+  "interaction": "Select a large label to move the arrow, expand the nearest ruler marks and change the adjacent preview.",
+  "adaptation": "The ruler still follows the chosen word. An archival print collection supplies a different vocabulary, letterforms and paper color.",
+  "kind": "navigation",
+  "references": [
+    3
+  ]
+}

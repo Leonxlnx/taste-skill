@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Cloth studies",
+  "title": "The tension",
+  "italic": "in a thread",
+  "description": "The warp runs the length of the cloth. Each strand holds its own weight.",
+  "colors": [
+    "#f4e3b4",
+    "#2e3425",
+    "#a5381e",
+    "#af7a30",
+    "#638178"
+  ],
+  "pattern": "11111131300000404040113131111111202020200003131111",
+  "spacing": 8,
+  "pull": 0.104,
+  "tension": 1,
+  "speed": 1
+}

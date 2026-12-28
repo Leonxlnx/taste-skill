@@ -1,0 +1,28 @@
+{
+  "title": "The cut fruit",
+  "image": "media/cuts/lemons.webp",
+  "caption": "One whole lemon and two exposed surfaces in window light.",
+  "intro": "A lemon has two ways of catching the light. Leave it whole, and a few bright points tell you exactly where the window is. Slice it, and the light seems to come from inside.",
+  "chapters": [
+    {
+      "heading": "The edge of the table",
+      "text": "I put the lemons well to one side. From my seat the cut face made a bright circle, scarcely wider than the fruit beside it. In the first drawing the lemon floated. A narrow shadow under the rind set it back down."
+    },
+    {
+      "heading": "Two kinds of yellow",
+      "text": "The unbroken skins wanted a warm yellow with a trace of red. The cut face was cooler. I drew the white pith first, leaving each small wedge of flesh as a blank to fill in later."
+    },
+    {
+      "heading": "A place for the eye",
+      "text": "When I moved the half lemon to the left, its pale center drew my eye out of the picture. Near the uncut lemon it held the arrangement together. I left the last piece of fruit just where it had rolled."
+    }
+  ],
+  "paper": "#faf4e5",
+  "ink": "#2b241f",
+  "accent": "#924323",
+  "night": "#242627",
+  "pale": "#fff4d6",
+  "initialSize": 1,
+  "wide": false,
+  "dark": false
+}

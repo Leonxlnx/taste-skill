@@ -1,0 +1,127 @@
+{
+  "title": "An afternoon in colour",
+  "cover": {
+    "src": "media/museum/m435809.webp",
+    "alt": "Field workers cutting grain, with others at rest beneath a tall tree."
+  },
+  "font": "\"Inter Tight\",sans-serif",
+  "headFont": "\"Fraunces\",serif",
+  "ink": "#192922",
+  "paper": "#f8f8ee",
+  "accent": "#e1eb80",
+  "onPhoto": "#ffffff",
+  "all": "All paintings",
+  "categoryLabel": "Genre",
+  "subjectLabel": "By subject",
+  "go": "Show results",
+  "open": "Search",
+  "filter": "Filters",
+  "close": "Close",
+  "reset": "Reset",
+  "apply": "View results",
+  "sortBy": "Sort",
+  "curated": "Collection order",
+  "alphabetic": "By title",
+  "placeholder": "Title, painter or subject",
+  "results": "Paintings",
+  "empty": "No paintings found",
+  "collapseAfter": 180,
+  "items": [
+    {
+      "src": "media/museum/m435809.webp",
+      "alt": "The Harvesters",
+      "title": "The Harvesters",
+      "section": "Landscape",
+      "subject": "Fields",
+      "subtitle": "Pieter Bruegel the Elder · 1565"
+    },
+    {
+      "src": "media/museum/m437853.webp",
+      "alt": "Venice, from the Porch of Madonna della Salute",
+      "title": "Venice, from the Porch of Madonna della Salute",
+      "section": "Landscape",
+      "subject": "Water",
+      "subtitle": "Joseph Mallord William Turner · ca. 1835"
+    },
+    {
+      "src": "media/museum/m437880.webp",
+      "alt": "Young Woman with a Lute",
+      "title": "Young Woman with a Lute",
+      "section": "Portraits",
+      "subject": "Music",
+      "subtitle": "Johannes Vermeer · ca. 1662–63"
+    },
+    {
+      "src": "media/museum/m436947.webp",
+      "alt": "Boating",
+      "title": "Boating",
+      "section": "Landscape",
+      "subject": "Water",
+      "subtitle": "Edouard Manet · 1874"
+    },
+    {
+      "src": "media/museum/m436528.webp",
+      "alt": "Irises",
+      "title": "Irises",
+      "section": "Still life",
+      "subject": "Flowers",
+      "subtitle": "Vincent van Gogh · 1890"
+    },
+    {
+      "src": "media/museum/m10497.webp",
+      "alt": "The Oxbow",
+      "title": "The Oxbow",
+      "section": "Landscape",
+      "subject": "Water",
+      "subtitle": "Thomas Cole · 1836"
+    },
+    {
+      "src": "media/museum/m436965.webp",
+      "alt": "The Monet Family in Their Garden at Argenteuil",
+      "title": "The Monet Family in Their Garden at Argenteuil",
+      "section": "Portraits",
+      "subject": "Gardens",
+      "subtitle": "Edouard Manet · 1874"
+    },
+    {
+      "src": "media/museum/m436532.webp",
+      "alt": "Self-Portrait with a Straw Hat",
+      "title": "Self-Portrait with a Straw Hat",
+      "section": "Portraits",
+      "subject": "Self-portraits",
+      "subtitle": "Vincent van Gogh · 1887"
+    },
+    {
+      "src": "media/museum/m436535.webp",
+      "alt": "Wheat Field with Cypresses",
+      "title": "Wheat Field with Cypresses",
+      "section": "Landscape",
+      "subject": "Fields",
+      "subtitle": "Vincent van Gogh · 1889"
+    },
+    {
+      "src": "media/museum/m437397.webp",
+      "alt": "Self-Portrait",
+      "title": "Self-Portrait",
+      "section": "Portraits",
+      "subject": "Self-portraits",
+      "subtitle": "Rembrandt (Rembrandt van Rijn) · 1660"
+    },
+    {
+      "src": "media/museum/m435882.webp",
+      "alt": "Still Life with Apples and a Pot of Primroses",
+      "title": "Still Life with Apples and a Pot of Primroses",
+      "section": "Still life",
+      "subject": "Flowers",
+      "subtitle": "Paul Cézanne · ca. 1890"
+    },
+    {
+      "src": "media/museum/m436524.webp",
+      "alt": "Sunflowers",
+      "title": "Sunflowers",
+      "section": "Still life",
+      "subject": "Flowers",
+      "subtitle": "Vincent van Gogh · 1887"
+    }
+  ]
+}

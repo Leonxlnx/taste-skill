@@ -1,0 +1,14 @@
+{
+  "name": "Corner wipe",
+  "source": "Chande Bootcamp 2026",
+  "url": "https://chandebootcamp.com/",
+  "section": "Community story, center image panel",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to reveal the next photograph through stacked bands that share the bottom left corner.",
+  "adaptation": "Two landscape photographs replace the invitation. The wipe contracts through navy, sunlit orange and estuary blue at adjustable delays.",
+  "kind": "transition",
+  "references": [
+    9
+  ],
+  "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026"
+}

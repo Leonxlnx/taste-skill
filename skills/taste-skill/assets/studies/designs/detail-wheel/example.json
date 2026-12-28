@@ -1,0 +1,69 @@
+{
+  "title": "A pocket watch",
+  "maker": "Geneva, c. 1830–45",
+  "image": "media/retail/watch-steel.webp",
+  "alt": "Enamel pocket watch with a chain, key and a finely worked cover",
+  "parts": [
+    {
+      "name": "The key",
+      "description": "A small winding key hangs at the end of the chain.",
+      "x": 15,
+      "y": 29,
+      "zoom": 4,
+      "magnification": 1.7
+    },
+    {
+      "name": "The chain",
+      "description": "Two lengths of fine links meet at the bow.",
+      "x": 33,
+      "y": 22,
+      "zoom": 4,
+      "magnification": 1.52
+    },
+    {
+      "name": "The bow",
+      "description": "A fluted loop turns above the case.",
+      "x": 55,
+      "y": 19,
+      "zoom": 3.8,
+      "magnification": 1.45
+    },
+    {
+      "name": "The cover",
+      "description": "Scrolls and leaves fill the dark enamel field.",
+      "x": 58,
+      "y": 64,
+      "zoom": 1.6,
+      "magnification": 1
+    },
+    {
+      "name": "The center",
+      "description": "A pale figure runs through the foliage.",
+      "x": 58,
+      "y": 68,
+      "zoom": 4.6,
+      "magnification": 1.56
+    },
+    {
+      "name": "The vine",
+      "description": "A curl of bright leaves follows the curve of the case.",
+      "x": 74,
+      "y": 50,
+      "zoom": 5,
+      "magnification": 1.72
+    },
+    {
+      "name": "The rim",
+      "description": "A narrow, patterned border encloses the scene.",
+      "x": 38,
+      "y": 81,
+      "zoom": 4.4,
+      "magnification": 1.68
+    }
+  ],
+  "initial": 3,
+  "paper": "#e4ddc8",
+  "ink": "#26372b",
+  "accent": "#903a20",
+  "duration": 660
+}

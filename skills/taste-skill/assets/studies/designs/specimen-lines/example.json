@@ -1,0 +1,43 @@
+{
+  "family": "Newsreader",
+  "paper": "#f3df86",
+  "ink": "#263533",
+  "accent": "#694024",
+  "lines": [
+    {
+      "text": "Watershed",
+      "weight": 200,
+      "italic": false
+    },
+    {
+      "text": "Tidal marshes",
+      "weight": 300,
+      "italic": true
+    },
+    {
+      "text": "Floodplain",
+      "weight": 400,
+      "italic": false
+    },
+    {
+      "text": "River mouth",
+      "weight": 500,
+      "italic": true
+    },
+    {
+      "text": "Salt meadow",
+      "weight": 600,
+      "italic": false
+    },
+    {
+      "text": "Water table",
+      "weight": 700,
+      "italic": true
+    },
+    {
+      "text": "Reservoir",
+      "weight": 800,
+      "italic": false
+    }
+  ]
+}

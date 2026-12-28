@@ -1,0 +1,84 @@
+{
+  "title": "Day trips",
+  "headline": "Stay out until dusk",
+  "intro": "Find a route for the next long weekend.",
+  "submit": "Plan",
+  "clear": "Clear dates",
+  "single": "traveler",
+  "plural": "travelers",
+  "labels": [
+    {
+      "name": "Where",
+      "hint": "Find a route"
+    },
+    {
+      "name": "When",
+      "hint": "Add dates"
+    },
+    {
+      "name": "Who",
+      "hint": "Group size"
+    }
+  ],
+  "party": [
+    {
+      "name": "Adults",
+      "start": 0,
+      "limit": 12
+    },
+    {
+      "name": "Teens",
+      "start": 0,
+      "limit": 10
+    },
+    {
+      "name": "Children",
+      "start": 0,
+      "limit": 10
+    }
+  ],
+  "trips": [
+    {
+      "name": "Sunset woods",
+      "region": "Woods",
+      "route": "A loop past the pines at dusk",
+      "src": "media/community/sunset.webp"
+    },
+    {
+      "name": "Riverside",
+      "region": "Water",
+      "route": "From the riverbank to the old landing",
+      "src": "media/community/canoe.webp"
+    },
+    {
+      "name": "Gold ridge",
+      "region": "Highlands",
+      "route": "Larch trees along the ridge",
+      "src": "media/valley/larches.webp"
+    },
+    {
+      "name": "Orchard walk",
+      "region": "Woods",
+      "route": "A path under the autumn canopy",
+      "src": "media/community/walk.webp"
+    },
+    {
+      "name": "Fishing pier",
+      "region": "Water",
+      "route": "Along the breakwater at sunset",
+      "src": "media/community/fishing.webp"
+    },
+    {
+      "name": "The boardwalk",
+      "region": "Highlands",
+      "route": "A straight path across the plain",
+      "src": "media/valley/boardwalk.webp"
+    }
+  ],
+  "ground": "#fff9f3",
+  "ink": "#491627",
+  "accent": "#ffd637",
+  "soft": "#efe6e4",
+  "font": "\"Archivo\",Arial,sans-serif",
+  "duration": 410
+}

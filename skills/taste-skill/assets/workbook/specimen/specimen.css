@@ -1,0 +1,47 @@
+[data-wb-specimen] [data-stage] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+}
+[data-wb-specimen] [data-plate],
+[data-wb-specimen] [data-imprint] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform-origin: center;
+}
+[data-wb-specimen] [data-imprint] {
+  z-index: 3;
+  width: max-content;
+  white-space: pre;
+  line-height: 1;
+  font-optical-sizing: none;
+}
+[data-wb-specimen] [data-scene] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-wb-specimen] [data-scene][data-active] { opacity: 1; }
+[data-wb-specimen] :is(button,input,select) {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+}
+[data-wb-specimen] :is(button,select,input[type="range"]) {
+  cursor: pointer;
+  min-width: 44px;
+}
+[data-wb-specimen] :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-specimen] [data-scene] { transition: opacity 115ms ease-out; }
+  [data-wb-specimen] [data-scene][data-active] { transition: opacity 200ms ease-out 480ms; }
+}

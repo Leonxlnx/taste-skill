@@ -3,6 +3,7 @@
 // text arguments cross into the page as JSON values. Keep them out of terminal output.
 import { readFileSync, statSync } from 'node:fs';
 import { setTimeout as pause } from 'node:timers/promises';
+import { reviewCrop } from './look-crop.mjs';
 
 const keys = {
   Tab: 9, 'Shift+Tab': 9, Enter: 13, Escape: 27, Space: 32, Home: 36, End: 35,
@@ -39,8 +40,7 @@ export function readTask(file) {
     if (!['key', 'type', 'see', 'scroll'].includes(op) || (op === 'key' && !Object.hasOwn(keys, value))) throw bad();
     if (op === 'see') checks++;
   }
-  if (checks < 1 || checks > 8) throw Error('Include 1–8 visible checkpoints with see.');
-  if (steps.at(-1)[0] !== 'see') throw Error('End the task with a visible checkpoint using see.');
+  if (checks > 8 || steps.at(-1)[0] !== 'see') throw Error('Use 1–8 checkpoints. End with see.');
   return steps;
 }
 
@@ -73,6 +73,7 @@ async function locate({ step, center }) {
   const [op, query, expected] = step;
   const active = document.activeElement;
   const reason = error => ({ error });
+  const avoid = () => reason('Use a local control. No links, files, passwords or submissions.');
   const blocked = el => {
     const link = el?.closest('a[href],area[href]');
     return (link && (!link.getAttribute('href').startsWith('#') || link.hasAttribute('download') ||
@@ -83,12 +84,12 @@ async function locate({ step, center }) {
   if (op === 'key') {
     if ((query === 'Enter' || query === 'Space') && (blocked(active) ||
         (query === 'Enter' && active?.form && active.form.method !== 'dialog' && active.matches('input:not([type="button"])'))))
-      return reason('Cannot activate a link, file, password or submit control.');
+      return avoid();
     return { slider: active?.matches('input[type="range"]') };
   }
   if (op === 'type') {
     if (!active?.matches('textarea,input:not([type]),input[type="text"],input[type="search"],input[type="number"]') ||
-        active.disabled || active.readOnly) return reason('Tap an editable text, search or number field before typing.');
+        active.disabled || active.readOnly) return reason('Focus an editable text, search or number field.');
     if (active.type === 'number' && !/^-?(?:\d+|\d*\.\d+)$/.test(query))
       return reason('Enter just the number. Use a decimal point and omit units.');
     return {};
@@ -162,20 +163,20 @@ async function locate({ step, center }) {
       if (expected ? !renderedText(el).includes(clean(expected)) : !exposed(el, el.getBoundingClientRect(), query.includes(':focus'))) continue;
       return {};
     }
-    if (target) return reason('Multiple visible targets. Narrow the selector.');
+    if (target) return reason('Match one visible target.');
     target = el;
   }
   if (op === 'see') return reason(outside && matches.length === 1 ?
     'Target outside the view. Scroll to it or keep the result visible.' : 'Expected element or text is missing from this view.');
-  const labelHint = 'Tap the visible label for this radio or checkbox, for example label:has(#choice).';
+  const labelHint = 'Tap the visible label, e.g. label:has(#choice).';
   const styled = el => el?.matches('input[type="radio"],input[type="checkbox"]') && el.labels?.length;
   if (!target) return reason(matches.length === 1 && styled(matches[0]) ? labelHint :
-    'No visible target. Check the selector and responsive state.');
+    'No visible target. Check the selector at this width.');
   if (op === 'scroll') {
     target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     return {};
   }
-  if (blocked(target) || blocked(target.control)) return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+  if (blocked(target) || blocked(target.control)) return avoid();
   if (target.matches(':disabled,[aria-disabled="true"]') || target.closest('[inert]')) return reason('The control is unavailable.');
   if (center) {
     const r = target.getBoundingClientRect();
@@ -212,7 +213,7 @@ async function locate({ step, center }) {
       document.elementFromPoint(x, y);
     if (!hit || !target.contains(hit)) return reason(styled(target) ? labelHint : 'Target point is covered or outside the view.');
     if (blocked(hit) || blocked(hit.closest('label')?.control) || blocked(hit.closest('button,input')))
-      return reason('Use a local control. Links, files, password fields and submissions are excluded.');
+      return avoid();
     if (hit.closest('iframe,:disabled,[inert],[aria-disabled="true"]')) return reason('The control is unavailable.');
   }
   return { path, slider: target.matches('input[type="range"]') };
@@ -286,6 +287,7 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
     const at = i + 1;
     clock.step(view.width + 'px task step ' + at);
     if (op === 'reopen') {
+      await reviewCrop(run, view);
       await reopen();
       slider = missed = false;
       task.completed = at;
@@ -302,9 +304,10 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
       await run(rest);
       target = await run(locate, { step, center: false });
     }
+    if (op === 'see' || target.error) await reviewCrop(run, view);
     if (target.error) {
       const hint = missed && op === 'see' && /^(Expected|Target outside)/.test(target.error) ?
-        ' The slider lacked keyboard focus. Drag on touch or Tab to it before using keys.' : '';
+        ' The slider needs focus. Drag on touch or Tab to it.' : '';
       view.findings.push({ level: 'fix', code: 'task', where: 'step ' + at + ' (' + op + ')', what: target.error + hint });
       await capture(at, true);
       break;
@@ -313,6 +316,7 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
     // manufacture focus. Home/End can pan away from the result. Explain a failed check.
     missed = slider && op === 'key' && /^(Home|End|Arrow)/.test(arg) && !target.slider;
     slider = mobile && (op === 'tap' || op === 'drag') && target.slider;
+    if (op === 'tap' || op === 'key') await reviewCrop(run, view, at);
     if (op === 'tap' || op === 'drag') await pointer(call, target.path, mobile);
     if (op === 'key') await press(call, arg);
     if (op === 'type') await call('Input.insertText', { text: arg });

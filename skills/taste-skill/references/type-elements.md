@@ -64,6 +64,32 @@ Cut (index.json `cut` says why): a word that swaps, a marquee of words, an outli
 rendering every block in two faces at 1440 and 390: a photograph inside letters (reads as a texture), a highlighter
 band (reads as a text selection), small caps (Google's served faces carry no `smcp`).
 
+For a performance or editorial turn, put `.tt-lines` on one short heading below the fold. Use
+`node scripts/type.mjs make line-mask` for the CSS and defer `assets/type/type.js`. Let the browser wrap the
+title. A slightly sloped edge follows the reading direction across each line. Keep links, prices and instructions
+still. Test a narrow window before scrolling, then change the copy while the title appears. It must remain
+readable with the original spacing and emphasis. Follow a link to the section as well. A direct jump or reduced
+motion should leave the title visible.
+
+For a project index, keep the name and picture in the same link. Repeat this row for each project.
+Omit the last span if the extra detail does not help someone choose.
+
+```html
+<ul class="tt-index" data-follow>
+  <li><a href="library.html">
+    <span>Town library</span>
+    <img class="tt-index__pic" src="reading-room.jpg" width="1600" height="1200" alt="">
+    <span class="tt-index__meta">Vienna</span>
+  </a></li>
+</ul>
+```
+
+Use the `index-list` block in `assets/type/type.css`. Set `--tt-index-ratio: 4 / 3` on the list for
+landscape pictures. A wide list reserves space beside the names. The current picture stays in its link
+and the keyboard selection takes priority. Narrow or touch layouts show each picture in its own row.
+For a little vertical movement add `data-follow` and defer `assets/type/type.js`. Check the first and
+last names with a pointer and a keyboard. Leave the picture still when it already sits at the right height.
+
 ## Craft a type designer checks
 
 - No small caps from Google Fonts: the served files carry no `smcp`, and synthesis shrinks capitals (a fault a type

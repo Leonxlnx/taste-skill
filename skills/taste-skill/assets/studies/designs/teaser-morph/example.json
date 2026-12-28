@@ -1,0 +1,31 @@
+{
+  "heading": "An open horizon",
+  "next": "Next painting",
+  "ink": "#282f22",
+  "paper": "#eeefe2",
+  "tint": "#39543d",
+  "duration": 920,
+  "entries": [
+    {
+      "title": "The Oxbow",
+      "artist": "Thomas Cole",
+      "date": "1836",
+      "image": "media/museum/m10497.webp",
+      "description": "The river turns back on itself in the clearing below. A dark tree leans across the foreground, still wet from the storm."
+    },
+    {
+      "title": "Wheat Field with Cypresses",
+      "artist": "Vincent van Gogh",
+      "date": "1889",
+      "image": "media/museum/m436535.webp",
+      "description": "In the sky, the pale clouds move like waves. The dark cypresses hold their ground against the curve of the field."
+    },
+    {
+      "title": "Venice, from the Porch of Madonna della Salute",
+      "artist": "J. M. W. Turner",
+      "date": "Around 1835",
+      "image": "media/museum/m437853.webp",
+      "description": "Buildings and boats lose their edges in the light. The canal draws the eye toward a pale strip of open water."
+    }
+  ]
+}

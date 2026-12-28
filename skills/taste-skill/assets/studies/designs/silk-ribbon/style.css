@@ -1,0 +1,45 @@
+.silk-ribbon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.silk-ribbon > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.silk-ribbon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.silk-ribbon { background: #f9f8ef; color: #12262b; cursor: grab; }
+.silk-ribbon:active { cursor: grabbing; }
+.silk-ribbon > h2 {
+  position: absolute;
+  left: 13.8%;
+  top: 48%;
+  transform: translateY(-50%);
+  margin: 0;
+  width: 63%;
+  font: 410 min(3.75cqw, 7cqh) / 1.1 'Inter Tight', Arial, sans-serif;
+  letter-spacing: -.033em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.silk-ribbon > h2 > strong,
+.silk-ribbon > h2 > span { display: block; font-weight: inherit; }
+.silk-ribbon > h2 > strong { font-weight: 530; }
+@container (max-aspect-ratio: 82/100) {
+  .silk-ribbon > h2 { top: 41%; left: 6%; width: 84%; font-size: 9.2cqw; line-height: 1.04; }
+  .silk-ribbon > h2 > span { display: none; }
+}

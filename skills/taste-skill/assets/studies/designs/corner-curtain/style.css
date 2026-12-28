@@ -1,0 +1,4 @@
+@import "../_core/chapter.css";
+.corner-curtain .cc-layer,.corner-curtain .cc-image{position:absolute;inset:0;width:100%;height:100%;display:block}
+.corner-curtain .cc-image{object-fit:cover}
+.corner-curtain .cc-layer,.corner-curtain .cc-next{will-change:clip-path}

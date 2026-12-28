@@ -1,0 +1,41 @@
+.story-chain {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.story-chain *, .story-chain *::before, .story-chain *::after { box-sizing:border-box }
+.story-chain [hidden] { display:none !important }
+.story-chain button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation;
+}
+.story-chain button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.story-chain .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.story-chain .fill { position:absolute; inset:0; width:100%; height:100% }
+.story-chain .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.story-chain .reader::-webkit-scrollbar { display:none }
+.story-chain .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.story-chain .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.story-chain .scene { background:var(--ink) }
+.story-chain .backdrop { opacity:.19 }
+.story-chain .card, .story-chain .diamond { position:absolute; background:var(--paper) }
+.story-chain .card { overflow:hidden }
+.story-chain .diamond { display:grid; place-items:center; transform:rotate(45deg) }
+.story-chain .diamond:hover .arrow { transform:rotate(-45deg) translateX(.09em) }
+.story-chain .diamond:disabled { pointer-events:none }
+.story-chain .arrow { transform:rotate(-45deg); font:400 min(5.2cqw,6cqh)/1 Georgia,serif }
+.story-chain .thumb { position:absolute }
+.story-chain .name, .story-chain .caption { position:absolute; left:9%; width:82% }
+.story-chain .name { font:500 28px/.98 "Newsreader",Georgia,serif; letter-spacing:-.045em }
+.story-chain .caption { line-height:1.13; text-wrap:pretty }
+.story-chain .open .name, .story-chain .open .caption { text-align:center; text-wrap:balance }
+.story-chain .open .caption { left:50%; transform:translateX(-50%); max-width:27em; line-height:1.22 }
+.story-chain .controls { pointer-events:none; display:flex; justify-content:space-between; align-items:center; padding:0 6cqw }
+.story-chain .controls button { pointer-events:auto; padding:.2em; font:400 min(5cqw,9cqh)/1 Georgia,serif; min-width:46px; min-height:46px }
+.story-chain .controls button:hover { transform:scale(1.09) }
+@container (max-aspect-ratio:1/1) {
+  .story-chain .controls { align-items:flex-start; padding:27cqh 2cqw 0 }
+  .story-chain .controls button { font-size:9cqw }
+  .story-chain .open .name { font-size:10cqw !important }
+  .story-chain .open .caption { top:67cqh !important; font-size:5.2cqw !important }
+}

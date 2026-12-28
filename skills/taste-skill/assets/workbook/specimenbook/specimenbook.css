@@ -1,0 +1,104 @@
+[data-wb-specimenbook] {
+  --wb-page: .714285714;
+  --wb-spine: .142857143;
+  --wb-height: min(65svh, 28rem);
+}
+[data-wb-specimenbook] [hidden] { display: none !important }
+[data-wb-specimenbook] button {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-wb-specimenbook] button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[data-wb-specimenbook] button[aria-disabled=true] {
+  opacity: .38;
+  cursor: default;
+}
+[data-wb-specimenbook] [data-stage] {
+  position: relative;
+  height: var(--wb-height);
+  container-type: size;
+}
+[data-wb-specimenbook] :is([data-shelf],[data-reader]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+[data-wb-specimenbook] [data-shelf] { align-items: end }
+[data-wb-specimenbook] [data-shelf][inert] { visibility: hidden }
+[data-wb-specimenbook] [data-reader][inert] { pointer-events: none }
+[data-wb-specimenbook] [data-shelf] > button {
+  position: relative;
+  height: 100%;
+  contain: size;
+  flex: none;
+  aspect-ratio: var(--wb-spine);
+}
+[data-wb-specimenbook] [data-shelf] > button[data-face] { aspect-ratio: var(--wb-page) }
+[data-wb-specimenbook] [data-shelf] > :first-child { margin-left: auto }
+[data-wb-specimenbook] [data-shelf] > :last-child { margin-right: auto }
+[data-wb-specimenbook] [data-shelf] > button:focus-visible {
+  outline-offset: -6px;
+  z-index: 1;
+}
+[data-wb-specimenbook] [data-shelf] [data-cover] { display: none }
+[data-wb-specimenbook] [data-shelf] [data-face] [data-cover] { display: block }
+[data-wb-specimenbook] [data-book] {
+  flex: none;
+  display: grid;
+  contain: size;
+  grid-template: 100% / 100%;
+  margin-inline: auto;
+  height: 100%;
+  aspect-ratio: calc(2 * var(--wb-page));
+}
+[data-wb-specimenbook] [data-reader][data-both] [data-book] {
+  height: min(100%, calc(50cqw / var(--wb-page)));
+}
+[data-wb-specimenbook] [data-spread] {
+  grid-area: 1 / 1;
+  display: flex;
+  position: relative;
+}
+[data-wb-specimenbook] [data-spread] > * {
+  position: relative;
+  flex: none;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform-origin: left center;
+}
+[data-wb-specimenbook] [data-spread] > :first-child {
+  transform-origin: right center;
+}
+[data-wb-specimenbook] [data-spread] > [data-cover] {
+  position: absolute;
+  z-index: 4;
+  width: 50%;
+  inset: 0 0 0 auto;
+}
+[data-wb-specimenbook] [data-cover] {
+  width: 100%;
+  height: 100%;
+}
+[data-wb-specimenbook] [data-reader] {
+  padding-block: 9cqh;
+  inset-block: -9cqh;
+}
+[data-wb-specimenbook] [data-spread] > :first-child { scroll-snap-align: start }
+[data-wb-specimenbook] [data-spread] > :nth-child(2) { scroll-snap-align: end }
+[data-wb-specimenbook] [data-reader]:not([data-moving]) { scroll-snap-type: x mandatory }

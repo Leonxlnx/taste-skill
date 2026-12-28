@@ -1,0 +1,139 @@
+/* A bound print. Only the board turns. The right page stays on the desk.
+   The unenhanced cover and spread remain in normal reading order. */
+taste-spread { display: block; position: relative; }
+taste-spread [data-book-stage] {
+  position: relative;
+  min-height: 100svh;
+}
+taste-spread [data-binding] {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: var(--leaf-ratio, 3 / 4);
+  width: min(40vw, 52svh);
+}
+taste-spread .ts-book {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: rotate(var(--book-angle, -6deg));
+  perspective: var(--book-eye, 2400px);
+  perspective-origin: 0 50%;
+}
+taste-spread .ts-lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+taste-spread [data-cover], taste-spread .ts-obverse {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+taste-spread [data-cover] {
+  background: var(--board, white);
+  container-type: inline-size;
+}
+taste-spread [data-cover]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0003, #fff2 1%, transparent 2%, #0001 3.8%, #0003 4.4%, #fff3 4.9%, transparent 6.6%),
+    linear-gradient(118deg, #fff1, transparent 57%, #0001);
+  box-shadow: inset 0 1px 2px #fff3, inset -1px -1px 1px #0005;
+  pointer-events: none;
+}
+taste-spread .ts-book::before, taste-spread .ts-lid::before {
+  content: '';
+  position: absolute;
+  inset: 1.5% 0 -2% .4%;
+  border-radius: 2px 4px 4px 2px;
+  background: repeating-linear-gradient(#eeeae2 0 1px,#c3c0bb 1px 2px);
+  border-bottom: 3px solid var(--board, #333);
+  box-shadow: 0 2px 3px #0006, 3px 10px 12px -5px #0005, 5px 25px 24px -8px #0003;
+}
+taste-spread .ts-lid::before {
+  inset: 0;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  box-shadow: 0 3px 5px #0003, 0 8px 18px #0002;
+  transform: translateZ(-.3px);
+}
+taste-spread [data-pages] {
+  margin: 0 auto;
+  padding-block: 4vh;
+  width: min(92%, 125svh);
+}
+taste-spread [data-pages] img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+taste-spread[data-turn] [data-book-stage] {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+taste-spread[data-turn] [data-pages] {
+  margin-top: min(40svh, 36vw);
+  padding: 0;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+}
+taste-spread[data-book-flow] [data-book-stage] { position: relative; }
+taste-spread[data-book-flow] [data-pages] {
+  position: absolute;
+  height: 1px;
+  margin: 0;
+}
+taste-spread .ts-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: white;
+}
+taste-spread .ts-base img {
+  position: absolute;
+  right: 0;
+  width: 200%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+  border-radius: 0;
+}
+taste-spread .ts-obverse {
+  transform: rotateY(180deg) translateZ(.5px);
+  border-radius: 4px 0 0 4px;
+  background: white;
+}
+taste-spread .ts-obverse::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100% 0 0;
+  background: center / cover no-repeat var(--page-image);
+}
+taste-spread .ts-obverse::after, taste-spread .ts-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,#12100e85, #15130137 2%, #fff1 5%, transparent 12%),
+    linear-gradient(90deg, rgba(20,14,10,var(--shade,0)), transparent 85%);
+}
+taste-spread .ts-obverse::after { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(taste-spread[data-opening]) { scroll-behavior: smooth; }
+}
+@media (max-width: 46em) {
+  taste-spread [data-binding] { width: min(67vw, 37svh); }
+}
+@media (forced-colors: active) {
+  taste-spread [data-cover] { outline: 2px solid; outline-offset: -2px; }
+}

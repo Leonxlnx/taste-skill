@@ -1,0 +1,58 @@
+[data-wb-folio] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: 100dvh;
+}
+[data-wb-folio] :is([data-index], [data-scene], [data-open]) {
+  position: absolute;
+  inset: 0;
+}
+[data-wb-folio] [data-index],
+[data-wb-folio] > [data-scene] {
+  overflow: auto;
+  overflow-anchor: none;
+}
+[data-wb-folio] [data-slot] {
+  position: relative;
+  block-size: max(12rem, 38vh);
+}
+[data-wb-folio] [data-slot] [data-scene] {
+  overflow: clip;
+}
+[data-wb-folio] [data-art] {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+[data-wb-folio] :is([data-art], [data-heading]) {
+  transform-origin: 0 0;
+}
+[data-wb-folio] [data-heading] {
+  position: relative;
+  inline-size: max-content;
+  margin: 0;
+}
+[data-wb-folio] :is([data-open], [data-close]) {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  appearance: none;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-wb-folio] [data-open] {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+}
+[data-wb-folio] :is([data-open], [data-close]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+[data-wb-folio] [hidden] {
+  display: none !important;
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Shadow table",
+  "note": "Move the light across the grid. The three prints sit at different heights over the same surface.",
+  "density": 74,
+  "softness": 58,
+  "layers": 5,
+  "x": 0.21,
+  "y": 0.15,
+  "surface": "#b7dca8",
+  "tint": true,
+  "sheets": [
+    {
+      "name": "Near",
+      "src": "media/valley/hills.webp"
+    },
+    {
+      "name": "Raised",
+      "src": "media/valley/village.webp"
+    },
+    {
+      "name": "High",
+      "src": "media/valley/house.webp"
+    }
+  ],
+  "duration": 110,
+  "paper": "#f8faf8",
+  "ink": "#18241c",
+  "accent": "#ed622b"
+}

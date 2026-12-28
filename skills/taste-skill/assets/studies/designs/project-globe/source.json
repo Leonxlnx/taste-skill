@@ -1,0 +1,11 @@
+{
+  "name": "Portfolio globe",
+  "source": "Snøhetta",
+  "url": "https://www.snohetta.com/projects",
+  "section": "Projects · Map, Grid and List",
+  "observed": "2026-12-28",
+  "interaction": "Turn the globe to uncover project locations, point to a city to read its name, then open a work or find it in the synchronized grid and list.",
+  "adaptation": "A seaglass palette and an independently rendered Natural Earth land layer show the approximate locations depicted in paintings and prints instead of built projects.",
+  "kind": "gallery",
+  "references": []
+}

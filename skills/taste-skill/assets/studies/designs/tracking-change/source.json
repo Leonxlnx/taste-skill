@@ -1,0 +1,12 @@
+{
+  "name": "Signal break",
+  "source": "Nathan Trost",
+  "url": "https://www.nathantrost.com/",
+  "section": "About and portfolio page navigation",
+  "observed": "2026-12-28",
+  "interaction": "Pressing the corner link squeezes the next page into a skewed band, tears the text into strips of analog noise and locks it back into place.",
+  "adaptation": "A photographic essay on lens optics uses cool blue paper, dark condensed type and live raster samples of the editable text and photographs.",
+  "kind": "transition",
+  "credit": "https://www.awwwards.com/inspiration/random-vhs-page-transitions-nathan-trost",
+  "references": []
+}

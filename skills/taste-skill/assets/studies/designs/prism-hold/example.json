@@ -1,0 +1,12 @@
+{
+  "image": "media/company/lens-pair.webp",
+  "title": "Copper after dark",
+  "prompt": "Press and hold",
+  "background": "#181426",
+  "ink": "#ffeccf",
+  "metal": "#c5784d",
+  "shine": "#ffd299",
+  "holdTime": 0.87,
+  "reflections": 10,
+  "speed": 1
+}

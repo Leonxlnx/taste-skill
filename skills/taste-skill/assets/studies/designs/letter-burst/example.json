@@ -1,0 +1,18 @@
+{
+  "lines": [
+    "A",
+    "room",
+    "in the",
+    "snow"
+  ],
+  "image": "media/valley/hut.webp",
+  "alt": "Wooden hut below dark fir trees in winter",
+  "leftTitle": "The clearing",
+  "leftNote": "A low roof and a line of fence posts break the snow.",
+  "rightTitle": "The trees",
+  "rightNote": "Beyond the last post, the dark firs close the view.",
+  "paper": "#e5e9e9",
+  "ink": "#263531",
+  "duration": 4100,
+  "distance": 145
+}

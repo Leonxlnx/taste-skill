@@ -1,0 +1,22 @@
+{
+  "image": "media/retail/dress-107005-detail.webp",
+  "title": "Light on thread",
+  "lamps": [
+    "#ffda84",
+    "#fff8e2",
+    "#8eeee7"
+  ],
+  "labels": [
+    "Golden",
+    "Raking",
+    "Cool"
+  ],
+  "start": 0,
+  "depth": 4.3,
+  "ambient": 0.17,
+  "radius": 0.38,
+  "sparkle": 0.38,
+  "background": "#140f11",
+  "ink": "#f9ebce",
+  "speed": 1
+}

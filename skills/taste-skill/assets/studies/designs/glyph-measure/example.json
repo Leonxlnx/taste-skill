@@ -1,0 +1,31 @@
+{
+  "family": "Fraunces",
+  "weight": 600,
+  "initial": "g",
+  "groups": [
+    {
+      "label": "Capitals",
+      "characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "label": "Lowercase",
+      "characters": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "label": "Figures",
+      "characters": "0123456789"
+    },
+    {
+      "label": "Punctuation",
+      "characters": "!?,.¿¡&@%#*+—()[]{}"
+    },
+    {
+      "label": "Accents",
+      "characters": "ÀÁÅÆÇÈËÎÑÖØßàáêîñöøü"
+    }
+  ],
+  "paper": "#f9f6ec",
+  "ink": "#30213f",
+  "sheet": "#d7c6ec",
+  "active": "#712b4f"
+}

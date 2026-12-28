@@ -1,0 +1,11 @@
+{
+  "name": "Span editor",
+  "source": "CSS Grid Generator",
+  "url": "https://cssgrid-generator.netlify.app/",
+  "section": "CSS Grid Generator, selection surface and grid code",
+  "observed": "2026-12-28",
+  "interaction": "Drag across cells to assign an area, adjust the row and column tracks and gaps, then open a live CSS preview.",
+  "adaptation": "A muted clay worktable and cyan placement preview turn a striped layout generator into a photographic contact sheet with editable weights.",
+  "kind": "interaction",
+  "references": []
+}

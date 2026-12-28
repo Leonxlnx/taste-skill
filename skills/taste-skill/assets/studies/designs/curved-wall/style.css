@@ -1,0 +1,14 @@
+.curved-wall{color:#1d1d1f;line-height:1}.curved-wall:focus-visible{outline:2px solid currentColor}.curved-wall img{display:block;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none}.curved-wall{container:wall / size;font-family:"Inter Tight",sans-serif}
+.curved-wall .cw-tile{position:absolute;overflow:hidden;left:50%;top:50%;border-radius:1.36cqw;background:#111;container:tile / inline-size}
+.curved-wall .cw-tile img{width:100%;height:100%;object-fit:cover;filter:brightness(var(--brightness));transition:filter .25s}
+.curved-wall .cw-tile::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.49));pointer-events:none}
+.curved-wall .cw-title,.curved-wall .cw-category{position:absolute;bottom:5%;left:4.7%;z-index:2;font-weight:600;letter-spacing:-.043em;font-size:5.4cqw}
+.curved-wall .cw-category{right:4.7%;left:auto;white-space:pre-line;text-align:right;font:400 2.15cqw/1.05 "Courier New",monospace;text-transform:uppercase}
+.curved-wall .cw-controls{position:absolute;left:50%;transform:translateX(-50%);bottom:3.3%;display:flex;gap:8px;z-index:3}
+.curved-wall button{font:550 clamp(13px,1.04cqw,20px)/1 "Inter Tight",sans-serif;color:white;background:#7979748c;border:1px solid #fff4;backdrop-filter:blur(24px);min-height:42px;border-radius:20px;cursor:pointer;padding:1em 1.65em}
+.curved-wall button:hover{background:#565651c9}
+.curved-wall .cw-inspect{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#0a0a0af5;cursor:zoom-out}
+.curved-wall .cw-inspect[hidden]{display:none}
+.curved-wall .cw-inspect img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.curved-wall .cw-inspect button{position:absolute;top:3%;right:3%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.curved-wall .cw-tile:hover img{filter:brightness(.98)}}

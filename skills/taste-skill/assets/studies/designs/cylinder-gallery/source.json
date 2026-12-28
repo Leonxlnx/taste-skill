@@ -1,0 +1,13 @@
+{
+  "name": "Cylinder gallery",
+  "source": "Premotio",
+  "url": "https://premotio.com/",
+  "section": "Carousels",
+  "observed": "2026-12-28",
+  "interaction": "Turn a horizontal band of curved prints and see the back row between the nearest images.",
+  "adaptation": "Drag or use arrow keys to turn the same composition independently of page scroll.",
+  "kind": "gallery",
+  "references": [
+    4
+  ]
+}

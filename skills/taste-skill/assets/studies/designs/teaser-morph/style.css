@@ -1,0 +1,44 @@
+.teaser-morph {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.teaser-morph *, .teaser-morph *::before, .teaser-morph *::after { box-sizing:border-box }
+.teaser-morph [hidden] { display:none !important }
+.teaser-morph button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.teaser-morph button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.teaser-morph .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.teaser-morph .fill { position:absolute; inset:0; width:100%; height:100% }
+.teaser-morph .layout { display:grid; grid-template-columns:33% 67%; padding:2cqh 1.5cqw; font-family:"Space Grotesk",sans-serif }
+.teaser-morph .directory { display:grid; align-items:start; grid-template-columns:.94fr 1.06fr; gap:1.75cqw; padding:1cqh 2cqw 0 0; overflow:auto }
+.teaser-morph .name { font:550 clamp(21px,2.52cqw,48px)/.95 "Fraunces",Georgia,serif; letter-spacing:-.05em; margin:0; text-wrap:balance }
+.teaser-morph .links { display:flex; flex-direction:column; gap:1.6cqh }
+.teaser-morph .jump { font-size:clamp(14px,1.18cqw,22px); line-height:1.08; color:color-mix(in srgb,var(--ink) 70%,var(--paper)); text-wrap:pretty; padding:.25em 0 }
+.teaser-morph .jump[aria-current=true], .teaser-morph .jump:hover { color:var(--tint); text-decoration:underline; text-underline-offset:.2em }
+.teaser-morph .reader { overflow:auto; overscroll-behavior:contain; scrollbar-width:none; min-width:0 }
+.teaser-morph .reader::-webkit-scrollbar { display:none }
+.teaser-morph .reader:focus-visible { outline:2px solid var(--tint); outline-offset:-2px }
+.teaser-morph .cover { height:70cqh; background:var(--tint) }
+.teaser-morph .details { display:grid; grid-template-columns:32% 1fr; gap:1.2cqw; padding:3cqh 0 6cqh }
+.teaser-morph .credits { display:flex; flex-direction:column; gap:1cqh; font-size:clamp(14px,1.2cqw,22px) }
+.teaser-morph .copy { max-width:23em; margin:0; font:400 clamp(18px,2.14cqw,37px)/1.16 "Fraunces",Georgia,serif; letter-spacing:-.03em; text-wrap:pretty }
+.teaser-morph .teaser { display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:8cqh; font-size:clamp(15px,1.35cqw,28px) }
+.teaser-morph .teaser:hover .upcoming { text-decoration:underline }
+.teaser-morph .preview { display:block; width:35%; height:24cqh; overflow:hidden }
+.teaser-morph .flight { position:absolute; pointer-events:none; background:var(--tint); overflow:hidden }
+@container (max-aspect-ratio: 1/1) {
+  .teaser-morph .layout { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); gap:3cqh; padding:4cqh 5cqw 2cqh }
+  .teaser-morph .directory { grid-template-columns:1fr; gap:2.5cqh; padding:0; max-height:29cqh }
+  .teaser-morph .name { font-size:9cqw }
+  .teaser-morph .links { display:grid; grid-template-columns:repeat(3,1fr); gap:3cqw }
+  .teaser-morph .jump { align-self:start; font-size:3.58cqw; line-height:1.2 }
+  .teaser-morph .cover { height:45cqh }
+  .teaser-morph .details { display:block; padding:3cqh 0 }
+  .teaser-morph .credits { flex-direction:row; justify-content:space-between; margin-bottom:2cqh }
+  .teaser-morph .copy { font-size:5.2cqw }
+  .teaser-morph .preview { width:46%; height:18cqh }
+  .teaser-morph .teaser { margin-top:4cqh }
+}

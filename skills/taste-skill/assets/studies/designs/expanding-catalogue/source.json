@@ -1,0 +1,12 @@
+{
+  "name": "Expanding catalogue",
+  "source": "Autopilot",
+  "url": "https://launch.joinautopilot.com/",
+  "section": "Portrait carousel · expanding profile details",
+  "observed": "2026-12-28",
+  "interaction": "Swipe between neighboring photographs to open an adjoining details panel in the center while the previous panel contracts.",
+  "adaptation": "The portraits become chairs in real interiors, with forest-green notes, a reading-room palette and a lower panel on phones.",
+  "kind": "gallery",
+  "references": [],
+  "credit": "https://www.awwwards.com/inspiration/carousel-autopilot"
+}

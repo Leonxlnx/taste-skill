@@ -1,8 +1,9 @@
 # Icons
 
-A page that names a tool shows that tool's real logo, in its own colours. A file card that says Google Docs
-carries the Google Docs icon, a Word file the Word file icon. Never draw a look-alike, never put a letter in a
-circle or a generic page glyph where a real icon exists. A fictional client's own mark is designed, never borrowed.
+Use a real mark where it helps someone identify a tool or choose a destination. First verify the integration
+and check the owner's current [brand](https://brand.github.com/foundations/logo) or [product guidelines](https://www.figma.com/using-the-figma-brand/).
+Keep the approved proportions, colours and clear space. If the mark is missing or its use is unclear, print
+the tool's name. Never substitute a drawing, invent a customer or build a decorative logo wall.
 
 Colour belongs to real logos only. Every other icon (a feature, a list item, a tab, a row inside a product view,
 a phone's tab bar) is one colour, the ink or the accent, from one set (`ui`, lucide) at one stroke width
@@ -10,8 +11,8 @@ a phone's tab bar) is one colour, the ink or the accent, from one set (`ui`, luc
 `data-logo` on a real logo you inline as SVG (an `img` from `icons.mjs` already counts as one); the gate FAILs a
 section or product view whose other small icons carry three hues or more (`icon-rainbow`).
 
-`scripts/icons.mjs` is the one resolver. Pages, `diagram.js` and every other part read the SVG files it writes;
-nothing fetches, tints or judges an icon at runtime, and no page calls a CDN for an icon.
+This kit uses `scripts/icons.mjs` to prepare SVGs. Read local files at runtime. For new work without a set,
+the portable `scripts/glyph.mjs` offers offline Heroicons. Use one system for interface actions.
 
 ## Where they come from
 
@@ -20,7 +21,7 @@ nothing fetches, tints or judges an icon at runtime, and no page calls a CDN for
 | `logos` | `cdn.jsdelivr.net/gh/gilbarbara/logos` at commit `d6960edc1b73` (26 Oct 2026; the repository has no tags) | about 1,500 brands in full colour: the first choice | CC0 (LICENSE.txt at the commit) |
 | `si` | `simple-icons` 16.30.0 | one-colour marks painted in the brand hex: the fallback, only where no colour mark exists | CC0 |
 | `file` | `@iconify-json/vscode-icons` 1.2.30 | file types in colour (pdf, markdown, zip, Word, Excel, PowerPoint): a document type, never a brand | MIT |
-| `ui` | `@iconify-json/lucide` 1.2.100 | interface glyphs, one line set | ISC |
+| `ui` | `@iconify-json/lucide` 1.2.100 | interface glyphs, one line set | [ISC and MIT for the listed Feather icons](https://lucide.dev/license) |
 
 `si` is used for Google Docs, Sheets, Slides, Forms, Chat and Tasks, Calendly, Evernote, QuickBooks, Revolut and the
 console and game-store marks (PlayStation, Epic Games, Riot, Battle.net, itch.io, Roblox, EA, Ubisoft, Rockstar, Valve,
@@ -32,9 +33,9 @@ marks exist in no permitted source, so a Word, Excel or PowerPoint file card use
 records per mark is its own label, not a grant by the owner, and 37 of its Microsoft marks say "no express redistribution
 licence supplied". A press-kit download is not a path this skill takes. `brands:` ids now fail with a message that says so.
 
-Every mark is still its owner's trademark: nominative use only. Name tools the product really works with, never imply
-endorsement. The footer carries "Product names and logos are trademarks of their owners" and the site carries
-`icons-credits.json` (file, set, source with the commit, licence, trademark flag, the brand's site).
+The licence for a collection does not give permission to claim an endorsement. See the [Simple Icons disclaimer](https://github.com/simple-icons/simple-icons/blob/16.30.0/DISCLAIMER.md).
+Keep `icons-credits.json` with the site. Keep the exported `lucide-LICENSE.txt` and `vscode-LICENSE.txt` with
+their icons, including when you inline the artwork. Check the brand's own attribution requirements.
 
 ## Commands
 

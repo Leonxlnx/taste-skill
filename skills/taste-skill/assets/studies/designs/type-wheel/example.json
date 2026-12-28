@@ -1,0 +1,36 @@
+{
+  "label": "Photographic series",
+  "background": "#182e37",
+  "ink": "#f5d894",
+  "scale": 0.195,
+  "indent": 0.105,
+  "start": 2,
+  "items": [
+    {
+      "title": "Inside Out",
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steel stairs"
+    },
+    {
+      "title": "After Hours",
+      "src": "media/form/seat.webp",
+      "alt": "Black armchair in window light"
+    },
+    {
+      "title": "In Passing",
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along an empty passage"
+    },
+    {
+      "title": "Night Light",
+      "src": "media/form/ray.webp",
+      "alt": "A thin red light in darkness"
+    },
+    {
+      "title": "Outdoors",
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    }
+  ],
+  "font": "\"Fraunces\",Georgia,serif"
+}

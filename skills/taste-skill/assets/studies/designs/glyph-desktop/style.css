@@ -1,0 +1,38 @@
+.glyph-desktop {
+  width: 100%; height: 100%; position: relative; overflow: hidden; isolation: isolate;
+  container-type: size; background: var(--gd-paper); color: var(--gd-ink); font-family: 'Inter Tight', sans-serif;
+}
+.glyph-desktop button { font: inherit; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+.glyph-desktop .gd-letter {
+  display: grid; align-content: center; justify-items: center; gap: calc(.03 * var(--gd-cell));
+  position: absolute; transform: translate(-50%, -50%); touch-action: none;
+  width: calc(.88 * var(--gd-cell) * max(1, var(--gd-scale))); height: calc(.86 * var(--gd-cell) * max(1, var(--gd-scale)));
+  user-select: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+.glyph-desktop .gd-letter:active { cursor: grabbing; }
+.glyph-desktop .gd-char {
+  display: grid; place-items: center; height: calc(.65 * var(--gd-cell) * var(--gd-scale));
+  font-size: calc(.65 * var(--gd-cell) * var(--gd-scale)); line-height: .9;
+  transition: font-size .12s;
+}
+.glyph-desktop .gd-caption {
+  font-size: clamp(10px, calc(.067 * var(--gd-cell)), 18px); white-space: nowrap;
+  font-weight: 520; line-height: 1.2; background: var(--gd-paper); padding-inline: .12em;
+}
+.glyph-desktop .gd-letter:is(:hover, [aria-expanded=true]) { outline: 1px dotted currentColor; }
+.glyph-desktop button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.glyph-desktop .gd-menu {
+  position: absolute; width: min(226px, 85cqw); overflow: auto; max-height: 94cqh;
+  font-size: clamp(14px, 1.12cqw, 18px); font-weight: 520; background: var(--gd-paper); color: var(--gd-ink);
+  border: 1px solid; box-shadow: 3px 4px var(--gd-ink);
+}
+.glyph-desktop .gd-top, .glyph-desktop .gd-size {
+  display: flex; padding-inline: .8em; align-items: center; justify-content: space-between;
+  min-height: 39px;
+}
+.glyph-desktop .gd-top { background: var(--gd-ink); color: var(--gd-paper); padding-right: 0; }
+.glyph-desktop .gd-dismiss { width: 40px; height: 40px; font-size: 1.4em; }
+.glyph-desktop .gd-range { accent-color: var(--gd-ink); width: 68%; }
+.glyph-desktop .gd-item { display: block; width: 100%; border-top: 1px solid; text-align: left; padding: .62em .8em; }
+.glyph-desktop .gd-item:hover { background: var(--gd-ink); color: var(--gd-paper); }
+@media (prefers-reduced-motion: reduce) { .glyph-desktop .gd-char { transition: none; } }

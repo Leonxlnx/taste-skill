@@ -1,0 +1,82 @@
+{
+  "title": "Overprints",
+  "leftTitle": "Birds",
+  "rightTitle": "Water",
+  "merge": "Overprint",
+  "balance": "Ink balance",
+  "close": "Return",
+  "ground": "#311338",
+  "ink": "#f6e1ff",
+  "accent": "#e1bcff",
+  "font": "\"Newsreader\",Georgia,serif",
+  "duration": 620,
+  "left": [
+    {
+      "title": "Kingfisher",
+      "src": "media/retail/kingfisher.webp",
+      "note": "A kingfisher dives through a row of irises."
+    },
+    {
+      "title": "Sparrows",
+      "src": "media/retail/bamboo.webp",
+      "note": "Small birds alight on the narrow tips of bamboo."
+    },
+    {
+      "title": "Mallows",
+      "src": "media/retail/mallows.webp",
+      "note": "Rose-red flowers punctuate a cloud of dark leaves."
+    },
+    {
+      "title": "Heron",
+      "src": "media/retail/heron.webp",
+      "note": "A white bird bends over the edge of a pool."
+    },
+    {
+      "title": "Swallows",
+      "src": "media/retail/swallows.webp",
+      "note": "Two swallows pass the first buds of spring."
+    },
+    {
+      "title": "Iris",
+      "src": "media/retail/iris.webp",
+      "note": "A single bird balances at the tip of an iris."
+    },
+    {
+      "title": "Quail",
+      "src": "media/museum/m45734.webp",
+      "note": "Millet stems bend over the bird below."
+    }
+  ],
+  "right": [
+    {
+      "title": "Canal",
+      "src": "media/retail/moon.webp",
+      "note": "A bridge sits low under a full moon."
+    },
+    {
+      "title": "Ryōgoku",
+      "src": "media/retail/twilight.webp",
+      "note": "Dark timber breaks the red evening sky into triangles."
+    },
+    {
+      "title": "Nihonbashi",
+      "src": "media/retail/sunshower.webp",
+      "note": "Travelers cross the bridge in a sudden shower."
+    },
+    {
+      "title": "Kajikazawa",
+      "src": "media/brand/kajikazawa.webp",
+      "note": "Fishing lines lead the eye back toward the mountain."
+    },
+    {
+      "title": "Venice",
+      "src": "media/museum/m437853.webp",
+      "note": "The edges of the palaces dissolve into the lagoon."
+    },
+    {
+      "title": "The Oxbow",
+      "src": "media/museum/m10497.webp",
+      "note": "A bend in the Connecticut River catches the light after a storm."
+    }
+  ]
+}

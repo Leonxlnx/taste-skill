@@ -1,0 +1,47 @@
+{
+  "lines": [
+    "the",
+    "last",
+    "light",
+    "slips",
+    "between",
+    "the",
+    "pines"
+  ],
+  "links": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "labels": [
+    "Join the letters",
+    "Separate the letters"
+  ],
+  "joined": true,
+  "duration": 670,
+  "image": "media/community/sunset.webp",
+  "alt": "Walkers passing through a forest in the low evening sun.",
+  "paper": "#f5d994",
+  "ink": "#472013"
+}

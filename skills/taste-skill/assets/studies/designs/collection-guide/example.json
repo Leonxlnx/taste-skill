@@ -1,0 +1,169 @@
+{
+  "title": "Printed in America",
+  "cover": {
+    "src": "media/valley/larches.webp",
+    "alt": "A mountain valley in low sunlight"
+  },
+  "ink": "#16284b",
+  "paper": "#f4f3e5",
+  "accent": "#ffab45",
+  "onPhoto": "#fffced",
+  "font": "\"Space Grotesk\",sans-serif",
+  "headFont": "\"Bebas Neue\",sans-serif",
+  "featured": [
+    4,
+    3
+  ],
+  "search": {
+    "all": "All prints",
+    "categoryLabel": "Series",
+    "subjectLabel": "By subject",
+    "go": "Show results",
+    "open": "Search",
+    "filter": "Filters",
+    "close": "Close",
+    "reset": "Reset",
+    "apply": "View results",
+    "sortBy": "Sort",
+    "curated": "Collection order",
+    "alphabetic": "By title",
+    "placeholder": "Title, subject or artist",
+    "results": "Posters",
+    "empty": "No posters found",
+    "collapseAfter": 180
+  },
+  "rail": {
+    "label": "Print series",
+    "showMore": "All posters",
+    "showLess": "Slide view",
+    "back": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "visible": 3.34,
+    "duration": 465,
+    "initial": 0
+  },
+  "archive": {
+    "actions": "Actions",
+    "save": "Keep",
+    "unsave": "Remove from set",
+    "savedLabel": "My set",
+    "inspect": "View poster",
+    "compare": "Compare",
+    "cancel": "Cancel",
+    "second": "Choose another print",
+    "close": "Close",
+    "reset": "See all",
+    "related": "Same subject",
+    "empty": "Open the + menu on a print to keep it here.",
+    "columns": 4,
+    "saved": [],
+    "title": "All prints"
+  },
+  "items": [
+    {
+      "title": "Prevent forest fire",
+      "src": "media/prints/fire.webp",
+      "alt": "Prevent forest fire poster",
+      "section": "Forests",
+      "subject": "Fire",
+      "subtitle": "WPA Poster Collection"
+    },
+    {
+      "title": "Buckingham Fountain",
+      "src": "media/prints/fountain.webp",
+      "alt": "Buckingham Fountain poster",
+      "section": "Cities",
+      "subject": "Travel",
+      "subtitle": "John Buczak"
+    },
+    {
+      "title": "Protect birds",
+      "src": "media/prints/birds.webp",
+      "alt": "Protect birds poster",
+      "section": "Wildlife",
+      "subject": "Birds",
+      "subtitle": "WPA Poster Collection"
+    },
+    {
+      "title": "They like winter in New York State",
+      "src": "media/prints/winter.webp",
+      "alt": "They like winter in New York State poster",
+      "section": "Cities",
+      "subject": "Skiing",
+      "subtitle": "Jack Rivolta"
+    },
+    {
+      "title": "Plains farms need trees",
+      "src": "media/prints/plains.webp",
+      "alt": "Plains farms need trees poster",
+      "section": "Forests",
+      "subject": "Trees",
+      "subtitle": "WPA Poster Collection"
+    },
+    {
+      "title": "Adler Planetarium",
+      "src": "media/prints/planetarium.webp",
+      "alt": "Adler Planetarium poster",
+      "section": "Cities",
+      "subject": "Stars",
+      "subtitle": "Federal Art Project, Chicago"
+    },
+    {
+      "title": "Let them grow",
+      "src": "media/prints/grow.webp",
+      "alt": "Let them grow poster",
+      "section": "Forests",
+      "subject": "Trees",
+      "subtitle": "WPA Poster Collection"
+    },
+    {
+      "title": "Know your birds",
+      "src": "media/prints/hawks.webp",
+      "alt": "Know your birds poster",
+      "section": "Wildlife",
+      "subject": "Birds",
+      "subtitle": "WPA Poster Collection"
+    },
+    {
+      "title": "Pueblos of the Southwest",
+      "src": "media/prints/pueblos.webp",
+      "alt": "Pueblos of the Southwest poster",
+      "section": "Forests",
+      "subject": "Travel",
+      "subtitle": "Dorothy Waugh"
+    },
+    {
+      "title": "The national parks preserve wild life",
+      "src": "media/prints/wildlife.webp",
+      "alt": "The national parks preserve wild life poster",
+      "section": "Wildlife",
+      "subject": "Forest animals",
+      "subtitle": "Frank S. Nicholson"
+    },
+    {
+      "title": "New York City municipal airports",
+      "src": "media/prints/airport.webp",
+      "alt": "New York City municipal airports poster",
+      "section": "Cities",
+      "subject": "Travel",
+      "subtitle": "Harry Herzog"
+    },
+    {
+      "title": "Spare our trees",
+      "src": "media/prints/trees.webp",
+      "alt": "Spare our trees poster",
+      "section": "Forests",
+      "subject": "Trees",
+      "subtitle": "Stanley Thomas Clough"
+    },
+    {
+      "title": "Protect your parks",
+      "src": "media/prints/parks.webp",
+      "alt": "Protect your parks poster",
+      "section": "Forests",
+      "subject": "Trees",
+      "subtitle": "WPA Poster Collection"
+    }
+  ]
+}

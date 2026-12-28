@@ -1,0 +1,48 @@
+.strip-switch {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.strip-switch *, .strip-switch *::before, .strip-switch *::after { box-sizing:border-box }
+.strip-switch [hidden] { display:none !important }
+.strip-switch button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.strip-switch button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.strip-switch .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.strip-switch .fill { position:absolute; inset:0; width:100%; height:100% }
+.strip-switch .reel { touch-action:pan-y }
+.strip-switch .reel .frame { position:absolute; overflow:hidden; touch-action:pan-y; cursor:zoom-out; background:#0b1536 }
+.strip-switch .reel .frame:focus-visible { outline-offset:3px }
+.strip-switch .reel .frame[tabindex="0"] { cursor:zoom-in }
+.strip-switch .ticket { position:absolute; top:2cqh; left:1.55cqw; width:32%; min-height:20cqh; display:grid; grid-template-columns:1.2fr 1fr; gap:1cqw; padding:1.25cqw; background:var(--tag); color:var(--paper) }
+.strip-switch .heading { margin:0; font:500 clamp(25px,3.8cqw,76px)/1 "Newsreader",serif; letter-spacing:-.08em }
+.strip-switch .subtitle { justify-self:end; max-width:11em; font:500 clamp(12px,1.16cqw,23px)/1.07 "Inter Tight",sans-serif }
+.strip-switch .switch { align-self:end; grid-column:1/-1; justify-self:start; min-height:36px; font:600 clamp(14px,1.28cqw,24px)/1 "Inter Tight",sans-serif; letter-spacing:-.02em }
+.strip-switch .switch:hover, .strip-switch .previous:hover, .strip-switch .next:hover { text-decoration:underline; text-underline-offset:.2em }
+.strip-switch .index { background:linear-gradient(90deg, transparent 10%,rgba(0,5,20,.62) 72%,rgba(0,5,20,.32)); display:flex; flex-direction:column; justify-content:safe center; overflow:auto; pointer-events:none; padding:12cqh 1.65cqw 12cqh 43cqw }
+.strip-switch .entry { display:grid; flex-shrink:0; grid-template-columns:1.05fr .92fr auto; align-items:center; gap:2cqw; min-height:max(29px,3.3cqh); font:500 clamp(14px,1.4cqw,26px)/1.2 "Inter Tight",sans-serif; letter-spacing:-.025em; color:white; pointer-events:auto }
+.strip-switch .no { font:400 .8em "IBM Plex Mono",monospace }
+.strip-switch .entry[aria-pressed=true], .strip-switch .entry:hover { color:var(--paper); background:var(--ink); padding:0 .4em }
+.strip-switch .caption { position:absolute; bottom:14cqh; left:50%; transform:translateX(-50%); margin:0; font:500 clamp(24px,3.4cqw,62px)/1 "Newsreader",serif; letter-spacing:-.055em; pointer-events:none }
+.strip-switch .previous, .strip-switch .next { position:absolute; bottom:1.5cqh; font-size:clamp(30px,3.3cqw,65px); min-width:48px; min-height:46px; text-align:center; text-shadow:0 1px 5px #000 }
+.strip-switch .previous { left:1.55cqw }
+.strip-switch .next { right:1.55cqw }
+@container (max-width:639px) {
+  .strip-switch .ticket { width:82%; min-height:15cqh; padding:4cqw; left:4cqw }
+  .strip-switch .heading { font-size:9cqw }
+  .strip-switch .index { background:linear-gradient(transparent 22%,rgba(0,5,20,.8) 74%); padding:28cqh 4cqw 20cqh; justify-content:safe end }
+  .strip-switch .entry { min-height:min(7cqh,39px); font-size:clamp(13px,4cqw,19px) }
+  .strip-switch .caption { font-size:8cqw; bottom:19cqh; width:90%; text-align:center }
+  .strip-switch .previous { left:4cqw }
+  .strip-switch .next { right:4cqw }
+}
+@container (max-height:430px) {
+  .strip-switch .ticket { min-height:0; padding:1.1cqw; gap:.3cqw }
+  .strip-switch .subtitle { display:none }
+  .strip-switch .heading { font-size:6cqh }
+  .strip-switch .entry { min-height:8cqh; font-size:4cqh }
+  .strip-switch .index { padding-top:26cqh; padding-bottom:12cqh }
+  .strip-switch .caption { bottom:7cqh; font-size:6cqh }
+}

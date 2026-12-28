@@ -1,0 +1,58 @@
+.look-ledger { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.look-ledger * { box-sizing:border-box }
+.look-ledger button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.look-ledger button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.look-ledger [hidden] { display:none !important }
+.look-ledger .viewport { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; padding:6cqh 4cqw 4cqh }
+.look-ledger .intro { display:flex; justify-content:space-between; align-items:start; padding-bottom:7cqh }
+.look-ledger h2,.look-ledger h3 { margin:0; font-family:Archivo,sans-serif; font-weight:690; line-height:1; letter-spacing:-.06em }
+.look-ledger h2 { font-size:clamp(28px,5.6cqw,97px) }
+.look-ledger p { margin:0; font-size:clamp(14px,1.3cqw,23px); line-height:1.35; max-width:32ch }
+.look-ledger .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4cqw }
+.look-ledger .tile { display:grid; gap:1em; text-align:left }
+.look-ledger .photo { overflow:hidden; display:block; height:64cqh }
+.look-ledger img { width:100%; height:100%; object-fit:cover; display:block; transition:transform var(--duration) cubic-bezier(.15,.83,.3,1),object-position var(--duration),transform-origin var(--duration) }
+.look-ledger .tile:is(:hover,:focus-visible) img { transform:scale(1.09) }
+.look-ledger .tag { font-weight:590; font-size:clamp(14px,1.5cqw,24px) }
+.look-ledger .modal { position:absolute; inset:0; background:var(--paper); color:var(--ink); padding:4cqh 4cqw }
+.look-ledger .exit { position:absolute; z-index:2; width:45px; height:45px; right:3cqw; top:3cqh; font-size:28px; background:var(--paper) }
+.look-ledger .spread { display:grid; grid-template-columns:49% 1fr; gap:5cqw; height:100% }
+.look-ledger .large { overflow:hidden; height:100%; cursor:zoom-out; position:relative }
+.look-ledger .large:disabled { cursor:default }
+.look-ledger .info { padding-top:5cqh }
+.look-ledger h3 { font-size:clamp(28px,3.8cqw,70px); margin-bottom:.45em }
+.look-ledger .strip { display:flex; gap:1.1cqw; margin:9cqh 0 3cqh }
+.look-ledger .piece { width:28%; text-align:left; font-size:clamp(13px,1.2cqw,21px); display:grid; gap:.7em; align-content:start }
+.look-ledger .crop { display:block; aspect-ratio:.86; overflow:hidden }
+.look-ledger .piece[aria-pressed=true] .crop,.look-ledger .piece:hover .crop { outline:2px solid var(--accent); outline-offset:3px }
+.look-ledger .details { font-size:clamp(14px,1.38cqw,23px); line-height:1.4; max-width:31ch }
+.look-ledger .footer { position:absolute; left:54.1%; right:4cqw; bottom:4cqh; display:flex; align-items:center; gap:1em; font-weight:560 }
+.look-ledger .footer button { min-height:44px; min-width:44px }
+.look-ledger .prev,.look-ledger .next { font-size:25px }
+.look-ledger .gallery { margin-right:auto; text-decoration:underline; text-underline-offset:.35em }
+.look-ledger .modal button:hover:not(.large,.piece) { color:var(--accent) }
+@container (max-aspect-ratio:1) {
+ .look-ledger .intro { display:grid; gap:2cqh; padding-bottom:5cqh }
+ .look-ledger h2 { font-size:11cqw }
+ .look-ledger .grid { grid-template-columns:repeat(2,1fr); gap:3.4cqh 3cqw }
+ .look-ledger .photo { height:26cqh }
+ .look-ledger .tile { gap:1cqh }
+ .look-ledger .modal { padding:0 0 1.5cqh; overflow:auto; overscroll-behavior:contain }
+ .look-ledger .spread { height:auto; grid-template-columns:1fr; grid-template-rows:41cqh auto; gap:3cqh; min-height:87cqh }
+ .look-ledger .info { padding:0 5cqw }
+ .look-ledger .exit { top:2cqh }
+ .look-ledger .strip { margin:2cqh 0 1.7cqh; gap:3cqw }
+ .look-ledger .crop { aspect-ratio:1.4 }
+ .look-ledger .footer { position:relative; inset:auto; margin:2cqh 4cqw 0; gap:1cqw }
+ .look-ledger .details { max-width:100% }
+}
+@container (max-height:510px) and (min-aspect-ratio:1) {
+ .look-ledger .info { padding-top:1cqh }
+ .look-ledger h3 { font-size:24px }
+ .look-ledger .crop { aspect-ratio:1.5 }
+ .look-ledger .strip { margin:3cqh 0 }
+ .look-ledger .details { font-size:13px }
+ .look-ledger .footer { bottom:1cqh }
+}
+
+@media (prefers-reduced-motion:reduce) { .look-ledger *, .look-ledger *::before, .look-ledger *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

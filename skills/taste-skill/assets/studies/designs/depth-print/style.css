@@ -1,0 +1,31 @@
+.depth-print {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.depth-print canvas { display:block; width:100%; height:100%; }
+.depth-print button { font:inherit; color:inherit; cursor:pointer; }
+.depth-print:focus-visible, .depth-print button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.depth-print h2, .depth-print p { margin:0; }
+.depth-print canvas {cursor:move}
+.depth-print .depth-copy {position:absolute;left:5%;top:48.6%;transform:translateY(-50%);width:29%;pointer-events:none}
+.depth-print .depth-caption {font:500 min(1.05cqw,2.4cqh) "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--beam)}
+.depth-print h2 {margin:.44em 0 .36em;font:410 min(6.27cqw,10cqh)/.97 "Newsreader",serif;letter-spacing:-.048em;text-wrap:pretty}
+.depth-print .depth-note {font:410 min(1.65cqw,3.2cqh)/1.26 "Inter Tight",sans-serif;text-wrap:pretty}
+.depth-print .depth-pages:not([hidden]) {display:flex;position:absolute;align-items:center;justify-content:center;height:min(8cqh,64px)}
+.depth-print button {display:grid;place-items:center;background:transparent;border:0;width:clamp(24px,2.8cqw,40px);height:100%;padding:0}
+.depth-print button::after {display:block;content:'';border-radius:1em;background:currentColor;width:.5em;height:.5em}
+.depth-print button[aria-pressed=true]::after {width:1.55em;background-color:var(--beam)}
+@container(max-aspect-ratio:11/10) {
+  .depth-print .depth-copy {top:5%;left:5%;width:90%;transform:none}
+  .depth-print h2 {font-size:min(12cqw,6.6cqh)}
+  .depth-print .depth-caption {font-size:min(3cqw,2cqh)}
+  .depth-print .depth-note {font-size:min(4.6cqw,2.5cqh);max-width:35ch}
+  .depth-print button {width:34px}
+}

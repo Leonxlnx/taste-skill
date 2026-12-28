@@ -1,0 +1,62 @@
+[data-wb-programme] :is(summary, button) {
+  cursor: pointer;
+  min-block-size: 44px;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+[data-wb-programme] :is(summary, button, a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[data-wb-programme] [data-wb-back] { display: none }
+[data-wb-programme][data-wb-mounted] [data-wb-back] { display: inline-flex }
+[data-wb-programme][data-wb-mounted] {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--wb-columns, 2), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+[data-wb-programme][data-wb-mounted] > * {
+  min-inline-size: 0;
+  min-block-size: var(--wb-cell, 10rem);
+}
+[data-wb-programme][data-wb-mounted] > * > details > summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+[data-wb-programme][data-wb-mounted] summary::-webkit-details-marker { display: none }
+[data-wb-programme][data-wb-mounted] > * > details:not([open]),
+[data-wb-programme][data-wb-mounted] > * > details:not([open]) > summary {
+  block-size: 100%;
+  position: relative;
+}
+[data-wb-programme][data-wb-mounted] > * > details[open] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+}
+[data-wb-programme][data-wb-mounted] > * > details[inert] {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-programme][data-wb-mounted] > * > details:not([open]) {
+    transition: opacity .24s .13s, transform .38s .08s cubic-bezier(.22,.74,.19,1);
+  }
+  [data-wb-programme][data-wb-mounted] > * > details[inert] {
+    transform: translateX(var(--wb-exit, -5%)) scale(.94);
+    transition: opacity .18s, transform .24s ease-in, visibility 0s .24s;
+  }
+  [data-wb-programme][data-wb-mounted] > * > details[open] > [data-wb-facts] {
+    animation: wb-programme-reveal .34s .14s cubic-bezier(.22,.74,.19,1) backwards;
+  }
+}
+@keyframes wb-programme-reveal {
+  from { opacity: 0; transform: translateY(1.2em) }
+}

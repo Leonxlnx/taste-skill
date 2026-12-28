@@ -1,0 +1,33 @@
+@import "../_core/chapter.css";
+.chapter-guide{font-family:var(--face)}
+.chapter-guide .cg-frame{position:absolute;inset:0 4.5%;display:grid;align-content:center;align-items:center;grid-template-columns:58% 1fr;gap:1.55%;height:100%}
+.chapter-guide .cg-visual{margin:0;display:grid;place-items:center;position:relative;width:100%;height:min(49cqw,82cqh);border-radius:1.5cqw;overflow:hidden}
+.chapter-guide .cg-picture{position:absolute;display:block;width:90%;height:auto;max-height:87%;object-fit:contain;filter:drop-shadow(0 .15cqw .38cqw #0001);border-radius:.7cqw}
+.chapter-guide .cg-steps{position:relative;overflow:hidden;height:min(49cqw,82cqh);padding-left:3.3cqw;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 82%,transparent)}
+.chapter-guide .cg-ruler{display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:0 auto 0 0;width:1.3cqw}
+.chapter-guide .cg-ruler i{background:currentColor;height:1px;display:block;transform-origin:left center}
+.chapter-guide .cg-list{position:relative;display:grid;align-content:start;gap:3.4cqw;padding:6.5cqw 0;width:21cqw}
+.chapter-guide button{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0;text-align:left}
+.chapter-guide .cg-select{display:block;width:100%}
+.chapter-guide .cg-select small{display:inline-block;font-size:1.1cqw;font-weight:510;border:1px solid currentColor;padding:.17em .64em;border-radius:4em;line-height:1.2}
+.chapter-guide .cg-select strong{display:block;font-size:2.64cqw;font-weight:490;line-height:.96;letter-spacing:-.043em;margin:.54em 0 .28em}
+.chapter-guide .cg-select span{display:block;font-size:1.15cqw;line-height:1.08;letter-spacing:-.013em;max-width:16.5em}
+.chapter-guide .cg-colors{display:flex;gap:.45cqw;margin-top:1.2cqw}
+.chapter-guide .cg-colors button{width:2.6cqw;aspect-ratio:1;border-radius:50%}
+.chapter-guide .cg-colors button[aria-pressed=true]{outline:1.5px solid var(--ink);outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+ .chapter-guide .cg-entry,.chapter-guide .cg-picture{transition:opacity .29s ease}
+ .chapter-guide .cg-visual{transition:background .22s}
+}
+@container chapter (aspect-ratio < 1){
+ .chapter-guide .cg-frame{grid-template-columns:1fr;grid-template-rows:min(83cqw,45cqh) 1fr;inset:3.5% 5%;height:93%;gap:2%}
+ .chapter-guide .cg-visual{height:100%;border-radius:3cqw}
+ .chapter-guide .cg-steps{height:100%;padding-left:12cqw}
+ .chapter-guide .cg-list{width:68cqw;padding:8cqw 0;gap:8cqw}
+ .chapter-guide .cg-ruler{width:5.7cqw}
+ .chapter-guide .cg-select small{font-size:3.7cqw}
+ .chapter-guide .cg-select strong{font-size:7.8cqw}
+ .chapter-guide .cg-select span{font-size:4.2cqw}
+ .chapter-guide .cg-colors{gap:1.1cqw;margin-top:3.8cqw}
+ .chapter-guide .cg-colors button{width:9cqw}
+}

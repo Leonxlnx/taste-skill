@@ -1,0 +1,24 @@
+{
+  "heading": "Waterlines",
+  "ink": "#f7efd6",
+  "paper": "#07161c",
+  "distance": 3.7,
+  "density": 53000,
+  "scenes": [
+    {
+      "title": "The cast",
+      "detail": "A line against the setting sun.",
+      "image": "media/community/fishing.webp"
+    },
+    {
+      "title": "The net",
+      "detail": "A boat draws a fine line across the water.",
+      "image": "media/community/boat.webp"
+    },
+    {
+      "title": "The bend",
+      "detail": "A canoe slips into the shade of the trees.",
+      "image": "media/community/canoe.webp"
+    }
+  ]
+}

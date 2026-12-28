@@ -1,0 +1,40 @@
+.runway-word {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.runway-word *, .runway-word *::before, .runway-word *::after { box-sizing:border-box }
+.runway-word [hidden] { display:none !important }
+.runway-word button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.runway-word button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.runway-word .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.runway-word .fill { position:absolute; inset:0; width:100%; height:100% }
+.runway-word .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.runway-word .reader::-webkit-scrollbar { display:none }
+.runway-word .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.runway-word .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.runway-word .scene { background:var(--horizon) }
+.runway-word .runway { position:absolute; width:100%; height:700%; bottom:0; left:0; background:var(--paper); transform-origin:center bottom; overflow:hidden }
+.runway-word .intro { position:absolute; left:5%; width:90%; bottom:79cqh; text-align:center }
+.runway-word .lead { font:700 min(4.2cqw,7.8cqh)/1 "Archivo",Arial,sans-serif; letter-spacing:-.05em; text-wrap:balance }
+.runway-word .note { margin-top:1.55cqh; font:400 min(1.7cqw,3cqh)/1.1 "Space Grotesk",sans-serif }
+.runway-word .word { position:absolute; bottom:5.7cqh; left:50%; font:400 100px/.72 "Bebas Neue",Impact,sans-serif; letter-spacing:-.025em; white-space:nowrap; margin:0; transform-origin:50% 100%; text-transform:uppercase }
+.runway-word .bend { position:absolute; width:123%; left:-11.5%; bottom:-23cqh; height:40cqh; background:var(--ink); border-radius:50% }
+.runway-word .plate { position:absolute; width:85%; height:154cqh; left:50%; bottom:0; background:var(--horizon); overflow:hidden }
+.runway-word .plate .photo { filter:brightness(.77); object-position:center 61% }
+.runway-word .sign { position:absolute; z-index:2; left:50%; top:34cqh; text-align:center; width:74cqw; color:var(--paper) }
+.runway-word .marker { font:400 min(14cqw,25cqh)/.93 "Bebas Neue",Impact,sans-serif; -webkit-text-stroke:.08cqw var(--ink); text-transform:uppercase }
+.runway-word .caption { max-width:10em; margin:3cqh auto 0; color:white; font:600 min(3.9cqw,6cqh)/1 "Archivo",Arial,sans-serif; letter-spacing:-.043em; text-wrap:balance; text-shadow:0 1px 14px #101e26 }
+.runway-word .alternate .photo:last-child { display:none }
+@container (max-aspect-ratio: 1/1) {
+  .runway-word .alternate .photo:first-child { display:none }
+  .runway-word .alternate .photo:last-child { display:block }
+  .runway-word .lead { font-size:9cqw }
+  .runway-word .note { font-size:4cqw }
+  .runway-word .plate { width:95% }
+  .runway-word .marker { font-size:27cqw }
+  .runway-word .caption { font-size:8cqw; max-width:8.5em }
+}

@@ -1,3 +1,4 @@
+import { visibleMarkup } from './source-markup.mjs';
 // opening-drift.mjs: the dealt opening move is built (motion-1 left it open; clean-6b item 6). plan.json opening { id,
 // row } names a move of assets/openings: the page lays data-opening="<id>" on the hero and loads the openings runtime
 // (openings.js), or the gate's deal-drift FAILs, as a missing big moment does. The section the opening lands on
@@ -13,7 +14,7 @@ const name = (attrs, tag) => { const m = /\sid\s*=\s*["']?([\w-]+)/i.exec(attrs)
 function stageOnLanding(html) {
   const stack = [];
   let landing = -1;
-  const src = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, '');
+  const src = visibleMarkup(html);
   for (const m of src.matchAll(/<(\/?)([a-z][\w-]*)\b([^>]*)>/gi)) {
     const close = m[1] === '/', tag = m[2].toLowerCase(), attrs = m[3] || '';
     if (close) {

@@ -1,0 +1,26 @@
+{
+  "images": [
+    "media/retail/vase-19839.webp",
+    "media/retail/vase-19892.webp",
+    "media/retail/vase-9335.webp",
+    "media/retail/vase-9336.webp",
+    "media/retail/vase-19979.webp"
+  ],
+  "titles": [
+    "Leaf green",
+    "Slender neck",
+    "Yellow glaze",
+    "Vertical ribs",
+    "Loop handles"
+  ],
+  "title": "Art pottery",
+  "colors": [
+    "#ebc951",
+    "#3c2616",
+    "#51301b"
+  ],
+  "start": 0,
+  "blur": 2.8,
+  "scale": 1,
+  "speed": 1
+}

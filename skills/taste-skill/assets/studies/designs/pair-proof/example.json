@@ -1,0 +1,65 @@
+{
+  "headline": "Last train to the coast",
+  "body": "The tracks bend toward the sea just before the last stop. Through the open window, two gulls sail past at the speed of the train.",
+  "paper": "#fff4e8",
+  "ink": "#302825",
+  "accent": "#892f42",
+  "pairs": [
+    {
+      "display": "Fraunces",
+      "body": "Inter Tight",
+      "weight": 820,
+      "italic": false,
+      "upper": false
+    },
+    {
+      "display": "Barlow Condensed",
+      "body": "Newsreader",
+      "weight": 700,
+      "italic": false,
+      "upper": true
+    },
+    {
+      "display": "Bodoni Moda",
+      "body": "Roboto Flex",
+      "weight": 620,
+      "italic": true,
+      "upper": false
+    },
+    {
+      "display": "Inter Tight",
+      "body": "Fraunces",
+      "weight": 810,
+      "italic": false,
+      "upper": false
+    },
+    {
+      "display": "Instrument Serif",
+      "body": "Inter Tight",
+      "weight": 400,
+      "italic": true,
+      "upper": false
+    },
+    {
+      "display": "Roboto Flex",
+      "body": "Newsreader",
+      "weight": 420,
+      "italic": false,
+      "upper": false
+    },
+    {
+      "display": "Anton",
+      "body": "Roboto Flex",
+      "weight": 400,
+      "italic": false,
+      "upper": true
+    },
+    {
+      "display": "Newsreader",
+      "body": "Inter Tight",
+      "weight": 740,
+      "italic": true,
+      "upper": false
+    }
+  ]
+}

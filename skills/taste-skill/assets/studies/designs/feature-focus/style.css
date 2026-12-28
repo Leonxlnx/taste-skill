@@ -1,0 +1,261 @@
+.feature-focus {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container: feature-focus / size;
+  background: var(--ff-ground);
+  color: var(--ff-ink);
+  font-family: var(--ff-font);
+}
+.feature-focus *, .feature-focus *::before, .feature-focus *::after { box-sizing: border-box }
+.feature-focus .ff-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.feature-focus [hidden] { display: none !important }
+.feature-focus button {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.feature-focus button:active { opacity: .75 }
+.feature-focus button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.feature-focus .ff-scene,
+.feature-focus .ff-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.feature-focus .ff-scene { user-select: none }
+.feature-focus .ff-view {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity min(.4s,var(--ff-time)) ease-in-out;
+}
+.feature-focus .ff-view.ff-active { opacity: 1 }
+.feature-focus .ff-photo {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+  max-height: none;
+  display: block;
+  filter: brightness(1.28);
+}
+.feature-focus .ff-overview {
+  position: absolute;
+  left: 66.3%;
+  top: 50%;
+  width: min(66cqw,114cqh);
+  height: min(44cqw,76cqh);
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse 51% 51% at center, #000 57%, #000e 68%, #0007 79%, #0002 91%, transparent 99%);
+  filter: brightness(1.55);
+  user-select: none;
+  pointer-events: none;
+}
+.feature-focus .ff-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ff-ground) 20%, transparent 50%);
+  pointer-events: none;
+}
+.feature-focus .ff-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: clamp(272px,29.4cqw,520px);
+  max-width: 40cqw;
+  max-height: calc(100% - 32px);
+  left: max(66px,6.25cqw);
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  gap: clamp(6px,1.34cqh,12px);
+  font-size: clamp(15px,1.25cqw,18px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.feature-focus .ff-list::-webkit-scrollbar { display: none }
+.feature-focus .ff-option {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  height: var(--ff-compact,56px);
+  border-radius: 28px;
+  overflow: hidden;
+  text-align: left;
+  letter-spacing: -.025em;
+  transition: height .6s ease-in-out, background-color .25s ease;
+}
+.feature-focus .ff-label {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: .75em;
+  padding: 0 1.5em 0 .76em;
+  overflow-wrap: anywhere;
+  transition: opacity .4s ease-in-out;
+}
+.feature-focus .ff-plus {
+  display: grid;
+  place-items: center;
+  width: 1.33em;
+  height: 1.33em;
+  flex: none;
+  border: 1.2px solid currentColor;
+  border-radius: 50%;
+}
+.feature-focus .ff-plus::before, .feature-focus .ff-plus::after,
+.feature-focus .ff-close::before, .feature-focus .ff-close::after {
+  content: "";
+  grid-area: 1/1;
+  background: currentColor;
+  width: .6em;
+  height: 1.5px;
+}
+.feature-focus .ff-plus::after { transform: rotate(90deg) }
+.feature-focus .ff-copy {
+  position: absolute;
+  display: block;
+  width: 100%;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  opacity: 0;
+  text-align: left;
+  font-size: clamp(15px,1.18cqw,19px);
+  font-weight: 400;
+  line-height: 1.47;
+  padding: clamp(19px,1.94cqw,32px);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  transform: translateY(-10px);
+  transition: opacity .4s ease-in-out, transform .6s ease-in-out;
+}
+.feature-focus .ff-copy strong { font-weight: 600 }
+.feature-focus .ff-option[aria-expanded=true] {
+  width: 100%;
+  height: var(--ff-height,160px);
+}
+.feature-focus .ff-option[aria-expanded=true] .ff-copy {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.feature-focus .ff-option[aria-expanded=true] .ff-label { opacity: 0; pointer-events: none }
+@media (hover: hover) {
+  .feature-focus .ff-option[aria-expanded=false]:hover { background-color: var(--ff-panel) }
+}
+.feature-focus .ff-round {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ff-panel);
+}
+.feature-focus .ff-round:hover { filter: brightness(1.35) }
+.feature-focus .ff-close { top: 16px; right: 16px }
+.feature-focus .ff-close::before, .feature-focus .ff-close::after { width: 16px; height: 2px }
+.feature-focus .ff-close::before { transform: rotate(45deg) }
+.feature-focus .ff-close::after { transform: rotate(-45deg) }
+.feature-focus :is(.ff-prev,.ff-next) { left: max(6px,calc(max(66px,6.25cqw)/2 - 22px)) }
+.feature-focus .ff-prev { top: calc(50% - 54px) }
+.feature-focus .ff-next { top: calc(50% + 10px) }
+.feature-focus :is(.ff-prev,.ff-next)::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+.feature-focus .ff-prev::after { transform: translateY(2px) rotate(45deg) }
+.feature-focus .ff-next::after { transform: translateY(-2px) rotate(-135deg) }
+@container feature-focus (max-height: 620px) and (aspect-ratio > 1/1) {
+  .feature-focus .ff-list { --ff-compact: 44px; font-size: 15px }
+}
+@container feature-focus (max-aspect-ratio: 1/1) {
+  .feature-focus .ff-overview {
+    top: 46%;
+    left: 50%;
+    width: min(154cqw,110cqh);
+    height: min(103cqw,74cqh);
+  }
+  .feature-focus .ff-scene::after { display: none }
+  .feature-focus .ff-list {
+    flex-direction: row;
+    align-items: flex-end;
+    bottom: max(20px,4cqh);
+    top: auto;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 52cqh;
+    gap: 12px;
+    padding: 0 24px;
+    transform: none;
+    overflow: auto hidden;
+    font-size: clamp(15px,4.1cqw,18px);
+    scroll-padding-inline: 24px;
+    overscroll-behavior-x: contain;
+  }
+  .feature-focus .ff-option {
+    background: var(--ff-panel);
+    min-height: 56px;
+    max-width: calc(100cqw - 48px);
+    transition: height .42s ease-out;
+  }
+  .feature-focus .ff-label { padding: 0 1.55em 0 .8em; transition-duration: .42s }
+  .feature-focus .ff-copy {
+    padding: clamp(19px,6.15cqw,28px);
+    font-size: clamp(14px,3.6cqw,18px);
+    line-height: 1.43;
+    letter-spacing: -.016em;
+    transition: transform .42s ease-out, opacity .42s ease-out;
+  }
+  .feature-focus .ff-open {
+    padding-inline: 40px;
+    overflow: hidden auto;
+    align-items: flex-start;
+  }
+  .feature-focus .ff-open .ff-option[aria-expanded=false] { display: none }
+  .feature-focus .ff-open .ff-option[aria-expanded=true] {
+    background: var(--ff-panel);
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+  .feature-focus .ff-close { top: 16px; right: 16px }
+  .feature-focus :is(.ff-prev,.ff-next) {
+    bottom: max(20px,4cqh);
+    top: auto;
+    width: 54px;
+    height: 56px;
+    border-radius: 28px;
+  }
+  .feature-focus .ff-prev { left: -20px; padding-left: 21px }
+  .feature-focus .ff-next { right: -20px; left: auto; padding-right: 21px }
+  .feature-focus .ff-prev::after { transform: rotate(-45deg) }
+  .feature-focus .ff-next::after { transform: rotate(135deg) }
+  .feature-focus :is(.ff-prev,.ff-next):focus-visible { outline-offset: -6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-focus .ff-view, .feature-focus .ff-option, .feature-focus .ff-label,
+  .feature-focus .ff-copy { transition: none }
+}

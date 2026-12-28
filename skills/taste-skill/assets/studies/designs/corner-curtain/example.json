@@ -1,0 +1,21 @@
+{
+  "label": "Lower left photo wipe",
+  "colors": [
+    "#e37647",
+    "#f7dec3",
+    "#245d6c",
+    "#ffbe82",
+    "#122a3a"
+  ],
+  "before": {
+    "src": "media/community/climb.webp",
+    "alt": "Three friends hiking on a forest path"
+  },
+  "after": {
+    "src": "media/equipment/paper.webp",
+    "alt": "Scissors and twine on brown paper with cut stems"
+  },
+  "distance": 1.55,
+  "start": 0.625,
+  "delay": 0.084
+}

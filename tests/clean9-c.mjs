@@ -36,6 +36,7 @@
 //           lead named the client; the thumbnail scene keeps its statement in one place (heading-slide passes the kit's
 //           demo, WARNs the r25 page); the tick-row enquiry section shows no "Ticked" count
 //   TASTE_SKILL_TMP=<dir> node tests/clean9-c.mjs [--only 1,2,...]
+import { textOnly } from '../skills/taste-skill/scripts/lib/source-markup.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -326,7 +327,7 @@ try {
     assert.ok(top.twin && top.inert && top.vis === 'hidden', 'the header\'s button steps aside over the hero\'s: ' + JSON.stringify(top));
     assert.ok(!later.twin && !later.inert && later.vis === 'visible' && later.op > 0.9, 'and comes back once it has gone: ' + JSON.stringify(later));
     assert.deepEqual(W.map((f) => f.msg), [], 'the kit\'s header and hero');
-    const t2 = await open('i5-keep.html', lamp(':is(header, .nav) [data-twin-on] { opacity: 1 !important; visibility: visible !important; }').replace(/data-twin-on/g, 'data-twin-on'));
+    const t2 = await open('i5-keep.html', lamp(':is(header, .nav) [data-twin-on] { opacity: 1 !important; visibility: visible !important; }'));
     let W2; try { await t2.ev('document.querySelectorAll("header .btn").forEach((b) => { b.inert = false; })'); W2 = sc.twinFindings(await probe(t2, 'twinWalk')); } finally { await t2.close(); }
     assert.ok(W2.some((f) => f.check === 'twin-action' && /Order the lamp/.test(f.msg) && /the header/.test(f.msg)), 'a header that keeps its button: ' + W2.map((f) => f.msg).join(' | '));
     ok('item 5: the kit\'s header button steps aside over the hero\'s "Order the lamp" and comes back past it; twin-action passes it and WARNs a header that keeps its button (' + W2[0].msg.slice(0, 90) + ')');
@@ -402,7 +403,7 @@ try {
     // the kit's doors hero: its h1 a claim, the doors under it
     const doors = fs.readFileSync(path.join(assets, 'layout', 'hero-bleed-doors.html'), 'utf8');
     const h1 = (doors.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
-    assert.ok(h1 && !/<a\b/.test(h1) && nameList({ text: h1.replace(/<[^>]+>/g, ''), links: 0 }, ['Ofenhaus']) === '', 'the doors hero\'s h1 is a claim: ' + h1);
+    assert.ok(h1 && !/<a\b/.test(h1) && nameList({ text: textOnly(h1).trim(), links: 0 }, ['Ofenhaus']) === '', 'the doors hero\'s h1 is a claim: ' + h1);
     assert.match(doors, /<p class="hero__doors">(?:<a [^>]+>[^<]+<\/a>\s*){2,4}<\/p>/, 'the doors stand under the h1 as links');
     ok('item 8: nameList names an h1 of door links or capitalised names alone and passes a claim and the client\'s name; the kit\'s doors hero sets a claim as its h1, the doors under it');
     // the tick-row enquiry section: no count of the ticked rows

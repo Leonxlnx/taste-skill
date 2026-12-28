@@ -1,0 +1,27 @@
+.headline-fit {
+  width: 100%; height: 100%; container-type: size; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--hf-paper); color: var(--hf-rule);
+}
+.headline-fit .hf-input {
+  width: min(76cqw, 390px); color: inherit; background: transparent;
+  border: none; border-bottom: 1px solid currentColor; border-radius: 0;
+  margin: 3cqh max(24px, 3cqw) 2.8cqh; padding: .48em 0;
+  font: 400 clamp(16px, 1.4cqw, 24px)/1.2 'IBM Plex Mono', monospace;
+}
+.headline-fit .hf-space { flex: 1; position: relative; margin: 0 max(24px, 3cqw) 5cqh; }
+.headline-fit .hf-box {
+  position: absolute; inset: 0 auto 0 0; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+}
+.headline-fit .hf-canvas { position: absolute; inset: 2%; width: 96%; height: 96%; }
+.headline-fit .hf-grip {
+  position: absolute; top: 50%; right: 0; width: 44px; height: 56px;
+  transform: translate(50%, -50%); touch-action: none;
+  background: transparent; padding: 0; cursor: ew-resize; border: 0; color: inherit;
+}
+.headline-fit .hf-grip::before {
+  content: ''; display: block; width: 15px; height: 25px; margin: auto;
+  background: var(--hf-paper); border: 2px solid currentColor;
+}
+.headline-fit .hf-grip:is(:focus-visible, :hover, :active)::before { background: currentColor; }
+.headline-fit :focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }

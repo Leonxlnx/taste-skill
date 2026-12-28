@@ -1,0 +1,100 @@
+[data-wb-press] [data-press-art] {
+  display: grid;
+  isolation: isolate;
+}
+
+[data-wb-press] [data-press-layer] {
+  display: block;
+  width: 100%;
+  height: auto;
+  grid-area: 1 / 1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+[data-wb-press] [data-press-controls] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+}
+
+[data-wb-press] [data-press-stop] {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .55em;
+  min-height: 44px;
+  min-width: 44px;
+  width: 100%;
+  margin: 0;
+  padding: .3em 0;
+  color: inherit;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-wb-press] [data-press-stop][aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-thickness: .12em;
+}
+
+[data-wb-press] [data-press-range] {
+  grid-column: 1 / -1;
+  min-width: 0;
+  height: 44px;
+  width: calc(66.667% + 24px);
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+[data-wb-press] [data-press-range]::-webkit-slider-runnable-track {
+  background: currentColor;
+  height: 2px;
+}
+
+[data-wb-press] [data-press-range]::-moz-range-track {
+  background: currentColor;
+  height: 2px;
+}
+
+[data-wb-press] [data-press-range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-wb-press] [data-press-range]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-wb-press] :is([data-press-stop], [data-press-range]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+[data-wb-press] [data-press-notes] { display: grid; }
+[data-wb-press] [data-press-note] { grid-area: 1 / 1; }
+[data-wb-press] [data-press-note][aria-hidden="true"] { visibility: hidden; }
+
+@media (forced-colors: active) {
+  [data-wb-press] [data-press-range] {
+    appearance: auto;
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}

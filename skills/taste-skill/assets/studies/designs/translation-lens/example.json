@@ -1,0 +1,20 @@
+{
+  "original": [
+    "Under the ice",
+    "a river still",
+    "runs."
+  ],
+  "translation": [
+    "Sous la glace",
+    "une rivière",
+    "coule."
+  ],
+  "deep": "#060d21",
+  "current": "#2354be",
+  "foam": "#89f7bd",
+  "violet": "#ab79ed",
+  "ink": "#fbf7f0",
+  "translationInk": "#bff9dd",
+  "lensSize": 0.17,
+  "speed": 1
+}

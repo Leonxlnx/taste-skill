@@ -1,0 +1,20 @@
+@import "../_core/chapter.css";
+.distortion-desk .study-stage{font-family:var(--face);--pad:min(4.4cqw,7.3cqh);--control:clamp(12px,2.1cqw,3.8cqh)}
+.distortion-desk .dd-wall{position:absolute;inset:0;width:100%;height:100%}
+.distortion-desk .dd-flat:not([hidden]){position:absolute;top:50%;left:50%;aspect-ratio:3/15.16;display:grid;grid-template-columns:repeat(3,1fr)}
+.distortion-desk .dd-flat img{box-sizing:border-box;object-fit:cover;height:100%;width:100%;min-height:0;min-width:0;padding:1%}
+.distortion-desk h2{position:absolute;top:var(--pad);left:var(--pad);white-space:pre-line;font-size:min(7.21cqw,13cqh);line-height:.89;font-weight:510;letter-spacing:-.05em;margin:0;pointer-events:none}
+.distortion-desk .dd-toolbar{display:flex;position:absolute;bottom:var(--pad);left:var(--pad);align-items:stretch;gap:1.55cqw;font-size:var(--control);font-weight:490;color:#161616}
+.distortion-desk .dd-set,.distortion-desk .dd-amount{display:flex;background-color:#ffffffda;backdrop-filter:blur(16px);border:1px solid #fff6;padding:.17em;border-radius:4em;align-items:center}
+.distortion-desk button{appearance:none;display:block;font:inherit;color:inherit;background:none;border:0;padding:.44em .73em;line-height:1;letter-spacing:-.024em;cursor:pointer;border-radius:4em}
+.distortion-desk button[aria-pressed=true]{color:white;background:#1d1d1f}
+.distortion-desk .dd-amount{position:relative;display:flex;gap:3em;justify-content:space-between;font-size:1em;padding:.35em .9em;overflow:hidden;isolation:isolate;letter-spacing:-.022em}
+.distortion-desk .dd-amount:before{content:'';position:absolute;inset:0 auto 0 0;background:#0002;border-radius:4em;width:var(--knob);z-index:-1}
+.distortion-desk .dd-amount input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.distortion-desk .dd-amount:focus-within{outline:2px solid currentColor;outline-offset:3px}
+.distortion-desk .dd-amount output{font-size:.77em;font-weight:590;font-variant-numeric:tabular-nums}
+@container chapter (aspect-ratio < .91){
+ .distortion-desk h2{font-size:14.5cqw;top:8cqw}
+ .distortion-desk .dd-toolbar{font-size:4.7cqw;align-items:flex-start;flex-direction:column;gap:2.5cqw}
+ .distortion-desk .dd-amount{width:100%;box-sizing:border-box;min-height:2.4em}
+}
