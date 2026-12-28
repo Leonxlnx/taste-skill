@@ -90,7 +90,7 @@ export function motion(root, options, slug, init) {
   function toggle(){
     if(s.reduced){s.reduced=false;s.paused=false}
     else s.paused=!s.paused
-    resume=0;last=0;label();redraw()
+    resume=0;last=0;label();redraw();options.onPlayback?.(!s.paused&&!s.reduced)
   }
   function pointer(e){
     const r=node.getBoundingClientRect()
@@ -137,12 +137,14 @@ export function motion(root, options, slug, init) {
     else return
     e.preventDefault();interrupt()
   })
-  listen(media,'change',()=>{s.reduced=media.matches;label();redraw()})
+  listen(media,'change',()=>{s.reduced=media.matches;label();redraw();options.onPlayback?.(!s.paused&&!s.reduced)})
   listen(page,'visibilitychange',()=>{last=0;redraw()})
   resize()
-  return ()=>{
+  const remove=()=>{
     if(done)return
     done=true;alive=false;stop.abort();resizeObserver.disconnect();viewObserver.disconnect()
     win.cancelAnimationFrame(raf);model.dispose?.();node.remove()
   }
+  remove.togglePlayback=toggle
+  return remove
 }

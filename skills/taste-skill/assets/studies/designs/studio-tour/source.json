@@ -1,0 +1,19 @@
+{
+  "name": "Studio project tour",
+  "source": "Garcy Studio",
+  "url": "https://www.garcy.studio/#/moment",
+  "section": "Moment → Selected projects → Back",
+  "observed": "2026-12-28",
+  "interaction": "Drag the reel, then scroll or tap the down arrow. Pan the project wall in either direction, open a photograph and return to the reel.",
+  "adaptation": "Both scenes share one container and a project list. The gallery preserves its position when you go back. Audio and the entry screen are omitted.",
+  "kind": "layout",
+  "references": [
+    11,
+    12
+  ],
+  "credit": "https://www.awwwards.com/sites/garcy-studio",
+  "parts": [
+    "spiral-reel",
+    "curved-wall"
+  ]
+}

@@ -11,7 +11,8 @@ export interface Options {
   /** Control from outside using seek() instead of an inner scroller. */
   controlled?: boolean
   step?: number
-  photo: Photo
+  /** Omit when an underlying section supplies the backdrop. */
+  photo?: Photo
   colors: string[]
   accent?: string
   active?: number

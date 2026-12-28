@@ -3,6 +3,7 @@ export interface Options {
   label?: string
   background?: string
   autoplay?: boolean
+  onPlayback?: (playing: boolean) => void
   items: ImageItem[]
   ink?: string
   heading: string
@@ -14,4 +15,4 @@ export interface Options {
   ratio?: number
   start?: number
 }
-export declare function mount(root: HTMLElement, options: Options): () => void
+export declare function mount(root: HTMLElement, options: Options): { (): void; togglePlayback?(): void }

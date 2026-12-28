@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run without a browser or network. Check every export, not just the two layouts.
+// Validate each component and layout without a browser or network.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -19,7 +19,7 @@ const refs=new Set(catalog.flatMap(t=>t.references))
 const cli=(...args)=>execFileSync(process.execPath,[path.join(kit,'scripts/studies.mjs'),...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']})
 assert.equal(ids.size,catalog.length)
 assert(components.length>=30)
-assert(layouts.length>=2)
+assert(layouts.length>=4)
 assert.deepEqual([...refs].sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i+1))
 assert.deepEqual(JSON.parse(cli('--list','--json')),catalog)
 assert(JSON.parse(cli('--find','Garcy','--json')).some(t=>t.id==='curved-wall'))

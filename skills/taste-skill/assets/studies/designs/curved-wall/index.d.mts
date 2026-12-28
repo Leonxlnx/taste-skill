@@ -6,6 +6,9 @@ export interface Options {
   items: ImageItem[]
   ink?: string
   width?: number
+  phoneWidth?: number
+  onBack?: () => void
+  backLabel?: string
   stride?: number
   brightness?: number
   homeLabel?: string

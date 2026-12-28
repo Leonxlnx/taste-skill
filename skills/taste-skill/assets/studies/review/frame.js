@@ -19,7 +19,7 @@ function render(p=data){
     frame=i
     if(parent!==window)parent.postMessage({type:'observed-state',slug,index:i},location.origin)
   }
-  if(slug==='gallery-index')cfg.onChange=mark
+  if(['gallery-index','studio-tour','event-program'].includes(slug))cfg.onChange=mark
   release=mount(root,cfg)
   if(slug==='gallery-index')mark(cfg.start||0)
   if(slug==='photo-essay'){

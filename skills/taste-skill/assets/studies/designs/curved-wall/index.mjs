@@ -24,7 +24,8 @@ export function mount(root, options = {}) {
       if(key==='ArrowUp'||key==='ArrowDown')s.row=Math.round(s.row)+d
       else s.target=Math.round(s.target)+d
     }
-    action(options.homeLabel||'Home',home)
+    if(options.onBack)action(options.backLabel||'Back',options.onBack)
+    else action(options.homeLabel||'Home',home)
     action(options.nextLabel||'Next',()=>{stepTo(state,1);ctx.redraw()})
     const spotlight=el('div',node,'cw-inspect')
     spotlight.setAttribute('role','group');spotlight.hidden=true
@@ -39,7 +40,14 @@ export function mount(root, options = {}) {
       spotlight.hidden=false;controls.inert=true
       close.focus({preventScroll:true})
     }
-    listen(spotlight,'click',hide)
+    // Touch can synthesize a click on the newly revealed overlay after pointerup.
+    let inside=false
+    listen(spotlight,'pointerdown',()=>{inside=true})
+    listen(spotlight,'pointercancel',()=>{inside=false})
+    listen(spotlight,'click',e=>{
+      if(inside||!e.detail||e.target===close)hide()
+      inside=false
+    })
     listen(node,'keydown',e=>{
       if(e.key==='Escape'&&!spotlight.hidden){hide();e.stopPropagation()}
       if(e.target!==node||!['Enter',' '].includes(e.key))return
@@ -62,7 +70,7 @@ export function mount(root, options = {}) {
       resize(s){
         tall=s.w<s.h*.85
         gap=clamp(s.w*.005,3,14)
-        pw=s.w*(tall?.68:(options.width??.348))
+        pw=s.w*(tall?(options.phoneWidth??.7):(options.width??.348))
         ph=pw*(tall?1.26:1.074)
         camera=s.w*(tall?1.15:1.32)
         step=2*Math.atan((pw+gap)/(2*camera))

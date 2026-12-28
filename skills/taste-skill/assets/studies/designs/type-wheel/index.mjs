@@ -94,7 +94,10 @@ export function mount(root, options) {
     }
   }
   function close(){detail.hidden=true;list.inert=false;nav.focus({preventScroll:true})}
-  listen(detail,'click',close)
+  let closing=false
+  listen(detail,'pointerdown',()=>{closing=true})
+  listen(detail,'pointercancel',()=>{closing=false})
+  listen(detail,'click',e=>{if(closing||!e.detail)close();closing=false})
   listen(nav,'keydown',e=>{
     if(!detail.hidden){if(e.key==='Escape')close();return}
     const dir={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]

@@ -1,0 +1,271 @@
+{
+  "label": "Field workshop",
+  "distance": 5.1,
+  "start": 0.137,
+  "name": "Field notes\nWorkshop",
+  "place": "Riverside\nJune 14",
+  "menuLabel": "Sections",
+  "buttons": [
+    "Prints",
+    "Agenda"
+  ],
+  "intro": "One morning by the river\nA photography workshop",
+  "coverLabel": "View the print collection",
+  "cover": {
+    "src": "media/valley/trees.webp",
+    "alt": "Alpine meadow with fir trees and a long valley of blue ridges"
+  },
+  "description": [
+    {
+      "title": "One walk",
+      "text": "Meet at the trailhead. We’ll take one camera each and follow the bank through the trees."
+    },
+    {
+      "title": "Five prints",
+      "text": "At the studio, choose five frames. Lay them out together and make a small edition to take home."
+    }
+  ],
+  "header": [
+    "#f5f0e2",
+    "#65ee29",
+    "#14221f",
+    "#293b37",
+    "#216a3d"
+  ],
+  "curtain": {
+    "label": "Lower left photo wipe",
+    "colors": [
+      "#66f32b",
+      "#f4f2e9",
+      "#216a3d",
+      "#cbff69",
+      "#172421"
+    ],
+    "before": {
+      "src": "media/community/climb.webp",
+      "alt": "Three friends hiking on a forest path"
+    },
+    "after": {
+      "src": "media/equipment/paper.webp",
+      "alt": "Scissors and twine on brown paper with cut stems"
+    },
+    "delay": 0.099
+  },
+  "prints": {
+    "label": "Print collection",
+    "background": "#efede6",
+    "grain": 0.035,
+    "items": [
+      {
+        "src": "media/prints/trees.webp",
+        "alt": "Spare our trees",
+        "wide": [
+          13,
+          5,
+          24,
+          76,
+          -2
+        ],
+        "narrow": [
+          3,
+          0,
+          45,
+          33,
+          -1
+        ]
+      },
+      {
+        "src": "media/prints/wildlife.webp",
+        "alt": "The national parks preserve wild life",
+        "wide": [
+          31,
+          28,
+          25,
+          66,
+          -4
+        ],
+        "narrow": [
+          41,
+          9,
+          54,
+          34,
+          0
+        ]
+      },
+      {
+        "src": "media/valley/trees.webp",
+        "alt": "Alpine meadow with fir trees and a long valley of blue ridges",
+        "wide": [
+          50,
+          8,
+          35,
+          57,
+          6
+        ],
+        "narrow": [
+          4,
+          35,
+          57,
+          22,
+          -1
+        ]
+      },
+      {
+        "src": "media/valley/house.webp",
+        "alt": "Weathered red barn on a lakeshore below snowy peaks",
+        "wide": [
+          7,
+          65,
+          21,
+          28,
+          -9
+        ],
+        "narrow": [
+          39,
+          71,
+          55,
+          17,
+          1
+        ]
+      },
+      {
+        "src": "media/prints/hawks.webp",
+        "alt": "Know your birds",
+        "wide": [
+          55,
+          60,
+          17,
+          40,
+          5
+        ],
+        "narrow": [
+          44,
+          54,
+          46,
+          19,
+          0
+        ]
+      },
+      {
+        "src": "media/prints/airport.webp",
+        "alt": "New York City municipal airports",
+        "wide": [
+          77,
+          4,
+          19,
+          29,
+          6
+        ],
+        "narrow": [
+          9,
+          61,
+          34,
+          15,
+          0
+        ]
+      },
+      {
+        "src": "media/prints/plains.webp",
+        "alt": "Plains farms need trees",
+        "wide": [
+          74,
+          52,
+          16,
+          43,
+          17
+        ],
+        "narrow": [
+          6,
+          77,
+          32,
+          21,
+          -1
+        ]
+      },
+      {
+        "src": "media/valley/larches.webp",
+        "alt": "Golden larches on a mountainside under a blue sky",
+        "wide": [
+          83,
+          59,
+          9,
+          21,
+          23
+        ],
+        "narrow": [
+          68,
+          35,
+          29,
+          20,
+          0
+        ]
+      },
+      {
+        "src": "media/prints/birds.webp",
+        "alt": "Protect birds",
+        "wide": [
+          37,
+          53,
+          9,
+          21,
+          -4
+        ],
+        "narrow": [
+          54,
+          25,
+          18,
+          8,
+          -4
+        ]
+      },
+      {
+        "src": "media/valley/hills.webp",
+        "alt": "Green alpine slopes with cloud on the peaks",
+        "wide": [
+          31,
+          10,
+          12,
+          11,
+          7
+        ],
+        "narrow": [
+          28,
+          6,
+          40,
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "agenda": {
+    "label": "Field workshop agenda",
+    "font": "\"Anton\",Impact,sans-serif",
+    "ink": "#14221f",
+    "background": "#fcfaf2",
+    "colors": [
+      "#0b0b0b",
+      "#cbf28a",
+      "#fff",
+      "#17492c",
+      "#cbf28a",
+      "#5ce737"
+    ],
+    "tabs": [
+      {
+        "tab": "Schedule",
+        "heading": "08:30\nMeet at the trailhead",
+        "accent": "09:00\nForest walk",
+        "details": "Bring a camera and a water bottle."
+      },
+      {
+        "tab": "Workshop",
+        "heading": "Field notes\nA walk in the woods",
+        "accent": "Natural light\nand shadow",
+        "details": "Take one photograph at each stop."
+      }
+    ],
+    "accent": "#5bec29",
+    "active": 0
+  }
+}

@@ -50,7 +50,7 @@ export function mount(root, options = {}) {
           if(img.getAttribute('src')!==items[id].src)img.src=items[id].src
           let yaw=mod(a+Math.PI/2,Math.PI)-Math.PI/2
           if(narrow)yaw*=.79
-          const tilt=narrow?Math.sin(a+.7)*.34:0
+          const tilt=narrow?Math.sin(a+.7)*.07:0
           const shade=.34+.66*((Math.cos(a)+1)*.5)
           Object.assign(img.style,{width:pw+'px',height:ph+'px',zIndex:String(Math.round(z+r+1)),
             filter:'brightness('+shade+')',opacity:clamp((1.45-Math.abs(position))*5),

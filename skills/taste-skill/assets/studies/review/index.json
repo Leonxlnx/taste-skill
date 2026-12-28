@@ -49,6 +49,47 @@
     ]
   },
   {
+    "id": "studio-tour",
+    "name": "Studio project tour",
+    "source": "Garcy Studio",
+    "url": "https://www.garcy.studio/#/moment",
+    "section": "Moment → Selected projects → Back",
+    "observed": "2026-12-28",
+    "interaction": "Drag the reel, then scroll or tap the down arrow. Pan the project wall in either direction, open a photograph and return to the reel.",
+    "adaptation": "Both scenes share one container and a project list. The gallery preserves its position when you go back. Audio and the entry screen are omitted.",
+    "kind": "layout",
+    "references": [
+      11,
+      12
+    ],
+    "credit": "https://www.awwwards.com/sites/garcy-studio",
+    "parts": [
+      "spiral-reel",
+      "curved-wall"
+    ]
+  },
+  {
+    "id": "event-program",
+    "name": "Event program",
+    "source": "Chande Bootcamp 2026",
+    "url": "https://chandebootcamp.com/",
+    "section": "Community history → Events at bootcamp → Event Agenda",
+    "observed": "2026-12-28",
+    "interaction": "Scroll through the layered photographs and printed program into the schedule. The header jumps between chapters. On a phone the print stack runs down two columns.",
+    "adaptation": "The three observed moments form a shortened workshop program. A new photo essay, public-domain prints and editable workshop details replace the event identity.",
+    "kind": "layout",
+    "references": [
+      9,
+      10
+    ],
+    "credit": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+    "parts": [
+      "corner-curtain",
+      "postcard-stack",
+      "agenda-aperture"
+    ]
+  },
+  {
     "id": "cylinder-gallery",
     "name": "Cylinder gallery",
     "source": "Premotio",

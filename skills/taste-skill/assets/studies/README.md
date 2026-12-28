@@ -2,7 +2,7 @@
 
 Browse the reference sites, test the interaction, then take the smallest piece that fits your project. Each entry identifies a real section, what the visitor can do there and the changes in this implementation. The full kit works locally with Node.js. The gallery requires no login, package install or network connection.
 
-From the skill folder, run `node scripts/studies.mjs --gallery` and open the printed loopback address. Start with **Motion index** to switch between seven arrangements or **Community photo essay** to scrub through four chapters. Open **Index** to search and filter the collection by source. **Notes** links to the observed site and the implementation. Use **Phone** to check the narrower layout.
+From the skill folder, run `node scripts/studies.mjs --gallery` and open the printed loopback address. Start with **Motion index** to switch between seven arrangements or **Community photo essay** to scroll through four chapters. In `studio-tour`, follow the spiral into a wall of projects and open a detail. In `event-program`, jump from the print collection to the workshop schedule. Open **Index** to search and filter the collection by source. **Notes** links to the observed site and the implementation. Use **Phone** to check the narrower layout.
 
 Use **Customize** to change the example. Expand a photo item to replace it, then use **Get files** to download the project or **Save JSON** to save only your settings. Edits live in this tab until reload. Files stay on the device. Source captures are private review material and are excluded from exports.
 
@@ -55,6 +55,6 @@ export default function Page() {
 | [Polestar 5](https://www.polestar.com/global/polestar-5/) and [Polestar 4](https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/) | `glyph-reveal`, `panorama-sequence`, `finish-studio`, `shadow-specifications` |
 | [Google Arts & Culture](https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g) artwork viewer | `art-inspector` |
 
-The composed layouts `gallery-index` and `photo-essay` import their independent parts. Each source record names what changed. The KISS recording shows the visual states. Keyboard, swipe and click behavior are adaptations. The Polestar finish example uses one photograph. Replacing it requires updating the editable outline, trim and preserved areas.
+The four layouts `gallery-index`, `photo-essay`, `studio-tour` and `event-program` import their independent parts. Each source record names what changed. The KISS recording shows the visual states. Keyboard, swipe and click behavior are adaptations. The Polestar finish example uses one photograph. Replacing it requires updating the editable outline, trim and preserved areas.
 
 The demonstration media have individual credits in `media/*/credits.json`. Exports include only the selected credits. Keep the OFL notices with the fonts. Replace sample text, photos, statistics and links with material for the actual project and confirm its usage rights. The originating companies and designers retain their original work.
