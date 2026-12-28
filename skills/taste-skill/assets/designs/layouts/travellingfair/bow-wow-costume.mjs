@@ -4,6 +4,7 @@ export const meta={
   use:'Invent a parade character, then take its three-piece materials list to the Bow Wharf costume tent.',
   interaction:'Tap or swipe any part of the figure to trade pieces. Up and Down choose a row, Left and Right swap it. Read the updated list below the book.',
   defaults:{
+    brandName:'Bow Wow!',
     paper:'#ffc4d8',ink:'#241933',accent:'#eb392f',font:'Fraunces, Georgia, serif',
     mat:'#27309c',gold:'#ffe268',stock:'#fffbe5',blue:'#2947bb',
     session:'Bow Wow! costume tent, 1 pm',prompt:'Tap a line to swap it.',
@@ -32,6 +33,7 @@ function terrier(api,holder,dark,spot,stock){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {paper,ink,accent,stock,mat,gold}=p
   for(const key of ['stock','mat','gold'])root.style.setProperty('--'+key,p[key])
   api.css(`
@@ -116,7 +118,17 @@ export function mount(root,p,api){
       }
     }
   })
-  const note=api.el('div',{class:'tape'},desk,p.session)
+  const session=p.session===meta.defaults.session?brandName+p.session.slice(meta.brand.length):p.session
+  const longer=session!==p.session&&session.length>p.session.length
+  const note=api.el('div',{class:'tape'},desk,longer?null:session)
+  if(longer){
+    // Allow a second balanced line inside the torn edges. Leave the prompt at its original size.
+    const title=api.el('div',{},note,session)
+    title.style.textWrap='balance'
+    title.style.overflowWrap='anywhere'
+    title.style.fontSize='.86em'
+    note.style.paddingInline='.65em'
+  }
   api.el('span',{},note,p.prompt)
   const stamp=make('puppy','0 0 160 112')
   terrier(api,stamp,stock,accent,mat)

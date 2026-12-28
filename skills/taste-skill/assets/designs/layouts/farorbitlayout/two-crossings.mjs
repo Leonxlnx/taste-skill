@@ -3,7 +3,7 @@ export const meta={
   parts:['snow-parasol'],tags:['woodblock','Japan','weather','reading'],
   use:'Read a pair of close observations of Japanese woodblock prints, following travellers from Meguro to Senju.',
   interaction:'Roll the parasol, use the arrows on the print, or follow the words below the story to change seasons.',
-  defaults:{paper:'#eef4ee',ink:'#152c3e',accent:'#aa3023',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'River Almanac',paper:'#eef4ee',ink:'#152c3e',accent:'#aa3023',font:'Newsreader, Georgia, serif',
     imprint:'River Almanac',images:['@woodcut/5','@woodcut/4'],duration:1980,
     views:[
       {title:'Snow at Meguro',observation:'A white line follows the curve of Hiroshige’s bridge. The snow lies just as thick on the narrow rail as it does under the travellers’ feet.',link:'Cross over to Senju'},
@@ -12,6 +12,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const passages=[0,1].map(i=>({...meta.defaults.views[i],...p.views?.[i]}))
   api.css(`
     .folio{position:absolute;inset:0;display:grid;grid-template-rows:61% 39%}
@@ -49,7 +50,8 @@ export function mount(root,p,api){
       button{font-size:2.15cqw}
     }
   `)
-  const folio=api.el('section',{class:'folio','aria-label':p.imprint},root)
+  const imprint=String(p.imprint&&p.imprint!==meta.defaults.imprint?p.imprint:brandName)
+  const folio=api.el('section',{class:'folio','aria-label':imprint},root)
   const landscape=api.el('div',{class:'landscape'},folio)
   const lens=api.part('snow-parasol',landscape,{images:p.images,paper:p.paper,ink:p.ink,accent:p.accent,
     places:passages.map(view=>view.title),duration:p.duration})
@@ -57,7 +59,19 @@ export function mount(root,p,api){
   const stamp=api.svg('svg',{viewBox:'0 0 42 42','aria-hidden':true},colophon)
   api.svg('circle',{cx:21,cy:21,r:19},stamp)
   api.svg('path',{d:'M2 23Q12 11 22 22T40 23M4 28Q13 17 21 27T38 29M8 34Q14 24 20 32T32 36M22 18A6 6 0 1 1 32 19'},stamp)
-  api.el('span',{},colophon,p.imprint)
+  const publisher=api.el('span',{},colophon,imprint)
+  if(imprint!==meta.brand){
+    publisher.style.whiteSpace='nowrap'
+    publisher.style.maxHeight='none'
+    function fit(){
+      publisher.style.fontSize=''
+      const em=stamp.getBoundingClientRect().height/1.5
+      const space=root.clientHeight*.34
+      if(em&&space>0&&publisher.scrollHeight>space)publisher.style.fontSize=em*space/publisher.scrollHeight+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const poem=api.el('div',{class:'poem'},folio)
   const passage=api.el('div',{class:'passage','aria-live':'polite','aria-atomic':'true'},poem)
   const head=api.el('h2',{},passage)

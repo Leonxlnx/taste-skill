@@ -3,14 +3,21 @@ export const meta={
   parts:['camellia-sails'],tags:['tomatoes','wordmark','print','cutaway','packaging'],
   use:'Introduce Pom Pom chopped tomatoes with two pieces of fruit set into the lettering.',
   interaction:'Cut either tomato by pressing it. Use the knife to slice the pair together, then put them back.',
-  defaults:{paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:3150,
+  defaults:{brandName:'Pom Pom',paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:3150,
     images:['@kitchen/3'],line:'Chopped tomatoes',fruit:'#f13621',leaf:'#155031'}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg:s}=api
   api.css(`
     .label{position:absolute;inset:0;isolation:isolate;background:var(--accent);color:var(--ink);user-select:none;--flesh:#f13621;--leaf:#155031}
     .name{display:flex;position:absolute;inset:18% 1.75% 21%;margin:0;gap:1.05%}
+    .name.custom{display:grid;grid-template-columns:24% 52% 24%;grid-template-rows:100%;place-items:center;gap:0}
+    .custom .word{width:100%;height:auto;max-height:100%;aspect-ratio:300/355}
+    .custom .word+.word{grid-column:3}
+    .custom .fruit{inset:0;width:100%;height:100%}
+    .custom .pluck{left:2%;top:19%;width:96%;height:79%}
+    .imprint{grid-row:1;grid-column:2;width:100%;height:100%;pointer-events:none}
     .word{position:relative;flex:1;min-width:0;transform:rotate(-2.2deg)}
     .word+.word{transform:rotate(2.2deg)}
     .letter,.face,.knife svg{display:block;width:100%;height:100%;overflow:visible}
@@ -36,6 +43,9 @@ export function mount(root,p,api){
     @container (aspect-ratio < 11/10){
       .name{inset:13% 5% 16%;flex-direction:column;gap:2.4%}
       .word{min-height:0;transform:rotate(-2.5deg)}
+      .name.custom{grid-template-columns:repeat(2,1fr);grid-template-rows:43% 57%}
+      .custom .word,.custom .word+.word{grid-column:auto;grid-row:2;height:min(38cqh,62cqw);width:auto;max-width:100%}
+      .imprint{grid-column:1/-1}
       .word+.word{transform:rotate(1.7deg)}
       .fruit,.pluck{height:104%;top:-6%}
       .pluck{height:78%;top:16%}
@@ -52,7 +62,7 @@ export function mount(root,p,api){
       .caption{width:42%;left:29%}
     }
   `)
-  const wrap=el('section',{class:'label','aria-label':meta.brand},root)
+  const wrap=el('section',{class:'label','aria-label':brand},root)
   wrap.style.setProperty('--flesh',p.fruit)
   wrap.style.setProperty('--leaf',p.leaf)
   const caption=el('p',{class:'caption'},wrap)
@@ -62,7 +72,8 @@ export function mount(root,p,api){
   const line=s('text',{'text-anchor':'middle'},crown)
   const copy=String(p.line||meta.defaults.line)
   s('textPath',{href:'#caption-arch',startOffset:'50%',textLength:Math.min(612,Math.max(165,copy.length*30)),lengthAdjust:'spacingAndGlyphs'},line,copy)
-  const name=el('div',{class:'name',role:'group','aria-label':'Pom Pom'},wrap)
+  const original=brand===meta.brand
+  const name=el('div',{class:original?'name':'name custom',role:'group','aria-label':brand},wrap)
   const path=(parent,d,fill,attrs={})=>s('path',{d,fill,...attrs},parent)
   const red='var(--flesh)',green='var(--leaf)',wine='var(--ink)',pink='var(--paper)',lemon='var(--accent)'
   const calyx='M144 99Q146 44 105 25Q101 17 111 9Q155 31 156 96Q176 54 208 46Q186 63 179 82Q210 67 253 86Q214 83 178 105Q215 102 231 137Q209 118 172 120L146 102Q129 137 123 161Q111 133 127 110Q91 109 54 131Q72 90 123 94Q94 68 69 70Q112 53 144 99Z'
@@ -121,8 +132,8 @@ export function mount(root,p,api){
     const word=el('div',{class:'word'},name)
     const mark=s('svg',{class:'letter',viewBox:'0 0 620 417',preserveAspectRatio:'none','aria-hidden':'true'},word)
     // The right side of the P and the first diagonal of the M tuck in behind the fruit.
-    const left=path(mark,'M4 20Q27 9 81 8C149 8 179 43 179 131C179 211 157 266 79 267L83 402Q47 408 8 401ZM78 67L79 203Q107 206 107 136Q107 59 78 67Z',wine,{'fill-rule':'evenodd'})
-    const right=path(mark,'M390 401L393 20Q431 6 478 12L504 192L528 12Q575 5 613 19L617 400Q589 408 549 402L550 223L526 382L480 382L457 219L459 403Q432 409 390 401Z',wine)
+    const left=original&&path(mark,'M4 20Q27 9 81 8C149 8 179 43 179 131C179 211 157 266 79 267L83 402Q47 408 8 401ZM78 67L79 203Q107 206 107 136Q107 59 78 67Z',wine,{'fill-rule':'evenodd'})
+    const right=original&&path(mark,'M390 401L393 20Q431 6 478 12L504 192L528 12Q575 5 613 19L617 400Q589 408 549 402L550 223L526 382L480 382L457 219L459 403Q432 409 390 401Z',wine)
     const fruit=el('div',{class:'fruit','aria-hidden':'true'},word)
     const clip=s('clipPath',{clipPathUnits:'objectBoundingBox',id:'slice-'+i},s('defs',{},mark))
     const matrix='scale(.00333333333 .00281690141)'+(i?' translate(300 0) scale(-1 1)':'')
@@ -132,6 +143,23 @@ export function mount(root,p,api){
     api.on(button,'click',()=>change(pair.map((v,k)=>k===i?1-v.goal:v.goal)))
     return {turn,left,right,button,fruit,goal:0,progress:0}
   })
+  if(!original){
+    // Leave both tomatoes interactive, using the centre of the label for the whole new name.
+    const chars=Array.from(brand.toUpperCase())
+    const middle=Math.ceil(chars.length/2)
+    const gap=chars.reduce((at,c,i)=>c===' '&&Math.abs(i-middle)<Math.abs(at-middle)?i:at,-1)
+    const cut=gap>0?gap:middle
+    const halves=[chars.slice(0,cut).join('').trim(),chars.slice(cut).join('').trim()]
+    const lines=chars.length<=7?[chars.join('')]:halves
+    const art=s('svg',{class:'imprint',viewBox:'0 0 640 460','aria-hidden':'true'},name)
+    const widths=lines.map(line=>Array.from(line).reduce((sum,c)=>sum+(/[I!.,' ]/.test(c)?.25:/[MW]/.test(c)?.73:.51),0))
+    const size=Math.min(lines.length===1?400:212,810/Math.max(...widths))
+    lines.forEach((line,i)=>{
+      const y=230+size*(.40+1.04*(i-(lines.length-1)/2))
+      s('text',{x:320,y,fill:wine,'text-anchor':'middle','font-size':size,'letter-spacing':'-.02em',
+        textLength:Math.min(604,size*widths[i]),lengthAdjust:'spacingAndGlyphs'},art,line)
+    })
+  }
   const knife=el('button',{type:'button',class:'knife'},wrap)
   const utensil=s('svg',{viewBox:'0 0 560 107','aria-hidden':'true',preserveAspectRatio:'none'},knife)
   path(utensil,'M4 19L362 18L362 100C181 100 59 90 4 19Z',wine)
@@ -155,8 +183,8 @@ export function mount(root,p,api){
       const x=v.progress=values[i],kick=Math.sin(x*Math.PI)
       v.fruit.style.clipPath=x>0&&x<1?'url(#slice-'+i+')':'none'
       v.turn.seek(x)
-      v.left.setAttribute('transform','translate('+(-4*kick)+' 0)')
-      v.right.setAttribute('transform','translate('+(3*kick)+' 0)')
+      if(v.left)v.left.setAttribute('transform','translate('+(-4*kick)+' 0)')
+      if(v.right)v.right.setAttribute('transform','translate('+(3*kick)+' 0)')
       v.fruit.style.transform='translateY('+(-2.4*kick)+'%) rotate('+(kick*(i?-6:6))+'deg)'
     })
   }

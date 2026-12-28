@@ -4,12 +4,13 @@ export const meta={
   use:'Finish a visit to the press with a personalised bookplate the reader can print and paste into a book.',
   interaction:'Edit the name, turn the paper to switch between Tilda and Cleo, then save the selected print as a scalable SVG. Leave the line blank to write by hand.',
   ratio:1.6,
-  defaults:{paper:'#f9df56',ink:'#191a2b',accent:'#fa5438',font:'Fraunces, Georgia, serif',name:'Milo',duration:1420}
+  defaults:{brandName:'Tangelo',paper:'#f9df56',ink:'#191a2b',accent:'#fa5438',font:'Fraunces, Georgia, serif',name:'Milo',duration:1420}
 }
 
 const imprint='M2 19L103 16L100 52L79 53L83 143L37 146L39 55L5 59Z M151 55L152 44L193 47L190 145L151 144L152 134C131 160 89 144 89 99C89 55 124 30 151 55Z M152 93C152 65 124 68 125 96C126 127 154 123 152 93Z M203 47L241 45L241 58C257 35 301 37 301 80L303 143L262 146L263 89C264 69 242 70 242 90L243 144L205 145Z M375 54L376 44L416 46L413 138C411 190 363 207 312 180L323 151C354 166 381 166 375 132C350 156 311 137 311 99C309 49 351 31 375 54Z M375 93C376 66 347 68 348 95C348 122 375 119 375 93Z M465 107C469 125 494 120 506 110L524 132C491 161 425 150 425 98C425 26 535 24 526 101Z M463 86L491 82C490 61 465 65 463 86Z M532 15L574 11L571 145L535 146Z M582 93C582 25 688 27 690 95C692 162 583 166 582 93Z M649 96C650 66 619 65 621 97C623 129 651 123 649 96Z M636 38C641 8 666 1 689 3C681 30 663 39 636 38Z M630 37C612 37 599 28 598 12C617 10 630 19 630 37Z'
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .desk{position:absolute;inset:0;--cream:#fffbe6;--green:#006451;--blue:#2442a3;--print:min(36.5cqw,63cqh);isolation:isolate}
     .desk h2,.desk p{margin:0}
@@ -82,7 +83,7 @@ export function mount(root,p,api){
       .stack{top:46.5%}
     }
   `)
-  const stage=api.el('section',{class:'desk','aria-label':'Tangelo bookplate workshop'},root)
+  const stage=api.el('section',{class:'desk','aria-label':brandName+' bookplate workshop'},root)
   const v=api.svg
   const svg=(host,viewBox,cls)=>v('svg',{viewBox,class:cls,'aria-hidden':true},host)
   const group=(host,transform)=>v('g',{transform},host)
@@ -214,6 +215,32 @@ export function mount(root,p,api){
     draw(scene,'M169 335L188 334L183 342ZM159 347L181 344L175 351ZM403 345L389 337L389 344ZM400 355L386 351L391 357Z',k)
     for(const x of [73,420])blossom(scene,x,358,r,.6)
   }
+  // Size the publisher's name in the drawing's own units, including detached print artwork.
+  function pressName(host,cx,cy,width,height,fill){
+    const pen=api.el('canvas').getContext('2d')
+    pen.font='900 100px Archivo, Arial, sans-serif'
+    const lines=[brandName]
+    if(width<5*height&&brandName.length>13){
+      const spaces=Array.from(brandName.matchAll(/\s+/gu))
+      const split=spaces.sort((a,b)=>Math.abs(a.index-brandName.length/2)-Math.abs(b.index-brandName.length/2))[0]
+      if(split)lines.splice(0,1,brandName.slice(0,split.index),brandName.slice(split.index+split[0].length))
+    }
+    const boxes=lines.map(line=>pen.measureText(line))
+    const widths=boxes.map((b,i)=>Math.max(.15,b.width/100-.042*(Array.from(lines[i]).length-1)))
+    const rise=Math.max(.73,...boxes.map(b=>(b.actualBoundingBoxAscent||0)/100))
+    const fall=Math.max(.22,...boxes.map(b=>(b.actualBoundingBoxDescent||0)/100))
+    const step=rise+fall+.045,stack=step*lines.length+.23
+    const size=Math.min(height/stack,width*1.14/Math.max(...widths))
+    const top=cy-size*stack/2
+    lines.forEach((text,i)=>{
+      api.svg('text',{x:cx,y:top+size*(.25+rise+step*i),fill,'font-family':'Archivo, Arial, sans-serif',
+        'font-size':size,'font-weight':900,'letter-spacing':'-.042em','text-anchor':'middle',
+        textLength:Math.min(width,widths[i]*size),lengthAdjust:'spacingAndGlyphs'},host,text)
+    })
+    const x=cx+Math.min(width,widths[0]*size)/2-size*.23
+    api.svg('path',{d:'M0 0C5 -30 30 -37 53 -35C45 -8 27 1 0 0Z M-6 -1C-24 -1 -37 -10 -38 -26C-19 -28 -6 -19 -6 -1Z',
+      transform:'translate('+x+' '+(top+.21*size)+') scale('+(.0054*size)+')',fill},host)
+  }
   const plates=[tiger,croc].map((illustrate,i)=>{
     const page=api.el('div',{class:'sheet'})
     const scene=v('svg',{viewBox:'0 0 520 640',width:'91mm',height:'112mm',role:'img'},page)
@@ -224,7 +251,8 @@ export function mount(root,p,api){
     v('text',{...attrs,y:423,'font-size':31,'font-weight':600,'letter-spacing':'-.9'},scene,'This book belongs to')
     const name=v('text',{...attrs,y:505,'font-size':84,'font-weight':700,'letter-spacing':'-2'},scene)
     draw(scene,'M81 525Q240 522 438 526L434 529L82 528Z',i?g:r)
-    draw(group(scene,'translate(200 547) scale(.172)'),imprint,k,{'fill-rule':'evenodd'})
+    if(brandName===meta.brand)draw(group(scene,'translate(200 547) scale(.172)'),imprint,k,{'fill-rule':'evenodd'})
+    else pressName(scene,260,562,139,49,k)
     for(const direction of [1,-1]){
       const twig=group(scene,'translate(260 560) scale('+direction+' 1)')
       draw(twig,'M78 4L121 -3L83 7ZM95 -2Q76 -2 79 -16Q91 -16 95 -2ZM106 4Q109 20 127 10Q123 -1 106 4Z',g)
@@ -272,7 +300,8 @@ export function mount(root,p,api){
     const data=new XMLSerializer().serializeToString(plates[current].scene)
     if(url)URL.revokeObjectURL(url)
     url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml;charset=utf-8'}))
-    const download=api.el('a',{href:url,download:current?'tangelo-cleo.svg':'tangelo-tilda.svg',hidden:''},stage)
+    const stem=Array.from(brandName.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')).slice(0,50).join('').replace(/^-|-$/g,'')||'bookplate'
+    const download=api.el('a',{href:url,download:stem+(current?'-cleo.svg':'-tilda.svg'),hidden:''},stage)
     download.click()
     download.remove()
   })

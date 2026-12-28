@@ -4,7 +4,7 @@ export const meta={
   use:'Match a commute to one of three Vico tyre profiles, from a smooth centre strip to deep gravel blocks.',
   interaction:'Swipe the tread or use the arrows to change width, tread and the landscape under the wheel.',
   ratio:1.58,
-  defaults:{paper:'#d9efdf',ink:'#102e27',accent:'#ffdf4f',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Vico Cycles',paper:'#d9efdf',ink:'#102e27',accent:'#ffdf4f',font:'Archivo, Arial, sans-serif',
     landscape:'#278775',water:'#71bdb7',duration:3400}
 }
 
@@ -95,6 +95,8 @@ function routes(api,art,p){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const mark=brandName===meta.brand?'VICO':brandName.toUpperCase()
   api.css(`
     .ride{position:absolute;inset:0;isolation:isolate}
     .route{position:absolute;left:0;bottom:0;height:30%;width:min(67cqw,82cqh);pointer-events:none}
@@ -111,7 +113,7 @@ export function mount(root,p,api){
       p{top:11%;font-size:min(4.6cqw,3.2cqh)}
     }
   `)
-  const stage=api.el('section',{class:'ride','aria-label':'Vico tyre guide'},root)
+  const stage=api.el('section',{class:'ride','aria-label':(brandName===meta.brand?'Vico':brandName)+' tyre guide'},root)
   const art=api.svg('svg',{class:'route',preserveAspectRatio:'none','aria-hidden':'true'},stage)
   const scenes=routes(api,art,p)
   const defs=api.svg('defs',{},art)
@@ -121,7 +123,7 @@ export function mount(root,p,api){
     return api.svg('rect',{x:0,y:0,width:900,height:310},clip)
   })
   const host=api.el('div',{class:'rubber'},stage)
-  const tyre=api.part('rainline-rubber',host,{paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,mark:'VICO',surface:1})
+  const tyre=api.part('rainline-rubber',host,{paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,mark,surface:1})
   api.el('h2',{},stage,'Where do you ride?')
   const description=api.el('p',{'aria-live':'polite'},stage)
   const captions=['Smooth centre for city streets.','Low blocks for mixed paths.','Deep blocks for loose gravel.']

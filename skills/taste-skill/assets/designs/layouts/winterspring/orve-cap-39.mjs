@@ -3,12 +3,37 @@ export const meta={
   parts:['ceramic-rehaut','pinion-hours'],ratio:1.6,tags:['horology','watch','coast','movement'],
   use:'Introduce a steel dive watch and let the reader look through its dial at the setting train.',
   interaction:'Lift the dial to reveal the movement. Drag the hands or use the arrow keys to set the time. Lower the dial to restore the exterior.',
-  defaults:{paper:'#0b2331',ink:'#f6f5ee',accent:'#a34334',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'Orvé',paper:'#0b2331',ink:'#f6f5ee',accent:'#a34334',font:'Newsreader, Georgia, serif',
     images:['@coast/0'],day:24,description:'Five gears mesh beneath the dial.',duration:3950}
 }
 
-function wordmark(api,host,cls='signature'){
-  const logo=api.svg('svg',{class:cls,viewBox:'0 0 342 97',fill:'currentColor',role:'img','aria-label':'Orvé'},host)
+function wordmark(api,host,brandName,cls='signature'){
+  const logo=api.svg('svg',{class:cls,viewBox:'0 0 342 97',fill:'currentColor',role:'img','aria-label':brandName},host)
+  if(brandName!==meta.brand){
+    // Retain the serif weight at the masthead and give the tiny dial
+    // lettering a second line when the maker's name has a natural break.
+    const dial=cls==='stamp',text=brandName.toUpperCase()
+    const lines=[text]
+    if(dial&&text.length>8){
+      const gap=Array.from(text.matchAll(/\s+/gu),m=>m.index)
+        .sort((a,b)=>Math.abs(a-text.length/2)-Math.abs(b-text.length/2))[0]
+      if(gap)lines.splice(0,1,text.slice(0,gap),text.slice(gap).trimStart())
+    }
+    const width=dial?344:888,height=120
+    logo.setAttribute('viewBox','0 0 '+width+' '+height)
+    logo.setAttribute('data-lettering','')
+    const measure=api.el('canvas').getContext('2d')
+    const face='Newsreader, Georgia, serif'
+    measure.font='500 100px '+face
+    const lengths=lines.map(row=>measure.measureText(row).width+4*Array.from(row).length)
+    const scale=Math.min(lines.length===2?.52:1,(width-8)/Math.max(1,...lengths))
+    lines.forEach((row,i)=>{
+      const y=height/2+(i-(lines.length-1)/2)*55+33*scale
+      api.svg('text',{x:width/2,y,'text-anchor':'middle','font-family':face,'font-weight':500,
+        'font-size':100*scale,textLength:Math.max(1,lengths[i]*scale),lengthAdjust:'spacingAndGlyphs'},logo,row)
+    })
+    return logo
+  }
   const paths=[
     'M41 19C69 19 82 35 82 57C82 80 66 96 41 96C15 96 0 80 0 57C0 35 15 19 41 19ZM41 22C23 22 15 37 15 57C15 78 24 93 41 93C59 93 67 77 67 57C67 37 59 22 41 22Z',
     'M98 21H132C151 21 164 26 164 40Q164 56 141 60C151 61 154 66 162 78Q171 92 179 92V94H166C155 94 151 87 144 75C137 63 135 61 125 61H122V83Q122 92 132 92V94H98V92Q109 92 109 83V32Q109 23 98 23ZM122 24V58H129Q150 58 150 40Q150 24 130 24Z',
@@ -46,6 +71,7 @@ function silhouette(){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .sea,.light,.portrait{position:absolute;inset:0;width:100%;height:100%}
     .sea{object-fit:cover;object-position:49% 52%;filter:saturate(.72) contrast(1.05);opacity:.84}
@@ -58,6 +84,8 @@ export function mount(root,p,api){
     .portrait{pointer-events:none;mask-image:linear-gradient(transparent 8%,#000 18% 76%,transparent 87%)}
     .model{position:absolute;left:50.5%;top:47%;font-size:min(.072cqw,.125cqh);filter:drop-shadow(8em 13em 13em #02142479)}
     .case{position:absolute;left:-270.5em;top:-551em;width:565em;height:1290em}
+    .signature[data-lettering]{width:min(68cqw,48cqh);height:min(9.2cqw,6.45cqh)}
+    .stamp[data-lettering]{width:124em;left:-62em;top:-114em}
     .stamp{position:absolute;left:-40em;top:-102em;width:80em;color:#e5e9dd}
     .depth{position:absolute;left:-44em;top:66em;width:88em;text-align:center;color:#e8e7d8}
     .depth span{font:500 10em/1.1 Archivo,Arial,sans-serif;letter-spacing:.11em}
@@ -88,8 +116,8 @@ export function mount(root,p,api){
   const make=api.el
   if(p.images?.[0])make('img',{src:p.images[0],alt:'',class:'sea',draggable:false},root)
   make('div',{class:'light'},root)
-  wordmark(api,root)
-  const title=make('h1',{'aria-label':'Cap 39'},root)
+  wordmark(api,root,brandName)
+  const title=make('h1',{'aria-label':brandName===meta.brand?'Cap 39':brandName+' Cap 39'},root)
   make('span',{class:'name'},title,'Cap')
   make('span',{class:'size'},title,'39')
   const portrait=make('div',{class:'portrait'},root)
@@ -99,7 +127,7 @@ export function mount(root,p,api){
   const start={hour:10,minute:10}
   let minutes=start.hour*60+start.minute,painted=minutes
   const dial=api.part('ceramic-rehaut',face,{watchOnly:true,minutes,accent:p.accent,ink:'#0b1c26',paper:p.paper,day:p.day})
-  wordmark(api,model,'stamp').setAttribute('aria-hidden','true')
+  wordmark(api,model,brandName,'stamp').setAttribute('aria-hidden','true')
   make('span',{},make('div',{class:'depth','aria-hidden':'true'},model),'CAP 39')
   const wheels=make('div',{class:'wheels',inert:''},model)
   api.on(wheels,'timechange',e=>{

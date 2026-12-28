@@ -3,7 +3,7 @@ export const meta={
   parts:['calendar-seam'],tags:['calendar','appointment','time zones','availability'],
   use:'Choose a shared quarter-hour start for a review in London and read the local time at a second office.',
   interaction:'Move the blue invitation or press Find time to skip busy minutes. Choose another city by its name to check the meeting there. Use the arrow keys to fine-tune the start.',
-  defaults:{paper:'#fafcff',ink:'#182336',accent:'#2359da',font:'"DM Sans",system-ui,sans-serif',images:['@alpine/9'],
+  defaults:{brandName:'Alba',paper:'#fafcff',ink:'#182336',accent:'#2359da',font:'"DM Sans",system-ui,sans-serif',images:['@alpine/9'],
     date:'2026-05-12',people:['Mira Day','Lou Chen'],event:'Review',city:'New York',offset:30,minutes:45,duration:2800,
     calendars:[[[0,45,'Dailies'],[165,195,'Studio']],[[60,105,'Site visit'],[210,240,'Proofing']]]}
 }
@@ -22,6 +22,7 @@ function clock(zone){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .air{position:absolute;inset:0;isolation:isolate;color:#fff;background:#445369;--s:min(1cqw,1.56cqh)}
     .hills,.air::before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
@@ -125,8 +126,23 @@ export function mount(root,p,api){
   const sun=api.svg('svg',{viewBox:'0 0 50 42','aria-hidden':true,fill:'currentColor'},brand)
   for(let n=-5;n<=5;n++)api.svg('path',{d:'M24 24 22.9 1h4.2L26 24Z',transform:'rotate('+(n*16)+' 25 25)'},sun)
   api.svg('path',{d:'M1 27h48l-4 4H5ZM9 34h32l-5 4H14Z'},sun)
-  api.el('span',{},brand,meta.brand)
-  api.el('span',{class:'origin'},paper,'London time')
+  api.el('span',{},brand,brandName)
+  const origin=api.el('span',{class:'origin'},paper,'London time')
+  if(brandName!==meta.brand){
+    brand.style.whiteSpace='nowrap'
+    brand.style.width='max-content'
+    function fitName(){
+      brand.style.fontSize=''
+      const limit=paper.clientWidth*.825-origin.offsetWidth
+      const natural=brand.offsetWidth
+      if(limit>0&&natural>limit){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(brand).fontSize)
+        brand.style.fontSize=size*limit/natural+'px'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const box=api.el('div',{class:'calendar'},paper)
   const child=api.part('calendar-seam',box,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,startHour:first.h,
     date,people:p.people,event:p.event,minutes:length,offset:initial,calendars})

@@ -3,14 +3,35 @@ export const meta={
   parts:['cotton-rim'],ratio:1.55,tags:['basketball','streetball','schedule','illustration'],
   use:'Post the running order for a free three-on-three day at the waterfront courts.',
   interaction:'Use the painted arrows to look up each time slot. Tap the ball to shoot, drag to slow the shot or step through the flight with the keyboard.',
-  defaults:{paper:'#2545bc',ink:'#171535',accent:'#ff602c',font:'Barlow Condensed, Impact, sans-serif',duration:1780,
+  defaults:{brandName:'Bankshot',paper:'#2545bc',ink:'#171535',accent:'#ff602c',font:'Barlow Condensed, Impact, sans-serif',duration:1780,
     date:'Saturday 14 August',location:'Pier 6, Brooklyn',
     schedule:[['10 AM','Open runs','Come solo. We’ll make teams of three.'],['1 PM','Knockouts','First to eleven. Winners stay on.'],['4 PM','Finals','The last two teams play best of three.']]}
 }
 
 // Eight block letters cut to sit on the slant of the court.
-function title(api,parent){
-  const s=api.svg,svg=s('svg',{class:'bill',role:'img','aria-label':'Bankshot',preserveAspectRatio:'none'},parent)
+function title(api,parent,brandName){
+  const s=api.svg,svg=s('svg',{class:'bill',role:'img','aria-label':brandName,preserveAspectRatio:'none'},parent)
+  if(brandName!==meta.brand){
+    let last
+    return single=>{
+      if(single===last)return
+      last=single
+      const rows=single?[brandName]:nameParts(brandName,brandName.includes(' ')?0:6)
+      const width=single?852:441
+      svg.replaceChildren()
+      svg.setAttribute('viewBox','0 0 '+width+' '+rows.length*165)
+      rows.forEach((text,i)=>{
+        const plane=s('g',{transform:'translate('+(width/2+13)+' '+i*164+') skewX(-11)'},svg)
+        const size=Math.min(192,(single?2590:1440)/Math.max(1,text.length))
+        for(const [fill,x,dy] of [['var(--ink)',4,13],['var(--accent)',2,7],['#fff9de',0,0]]){
+          const face=s('text',{x,y:76+size*.35+dy,'font-size':size,'font-weight':900,'text-anchor':'middle',fill,lengthAdjust:'spacingAndGlyphs'},plane,text)
+          face.style.textTransform='uppercase'
+          const advance=face.getComputedTextLength?.()||Array.from(text).length*size*.54
+          face.setAttribute('textLength',Math.min(width-47,advance))
+        }
+      })
+    }
+  }
   const letters=[
     'M0 0H76L94 18V58L82 72L96 86V132L78 150H0ZM34 29V59H55L60 54V34L55 29ZM34 89V121H56L62 115V94L57 89Z',
     'M-2 150L16 0H79L98 150H63L61 125H33L30 150ZM36 96H58L50 31H45Z',
@@ -35,7 +56,16 @@ function title(api,parent){
     rows[1].setAttribute('transform',single?'translate(452 0) skewX(-11)':'translate(30 164) skewX(-11)')
   }
 }
+function nameParts(name,threshold=0){
+  const letters=Array.from(name)
+  const gaps=Array.from(name.matchAll(/\s+/gu),m=>m.index)
+  const mid=name.length/2
+  if(letters.length<=threshold)return [name]
+  const cut=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):letters.slice(0,Math.ceil(letters.length/2)).join('').length
+  return cut<name.length?[name.slice(0,cut),name.slice(cut)]:[name]
+}
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .court,.paint{position:absolute;inset:0;width:100%;height:100%}
     .paint{pointer-events:none}
@@ -73,17 +103,17 @@ export function mount(root,p,api){
     }
   `)
   const e=api.el,s=api.svg
-  const scene=e('section',{class:'court','aria-label':'Bankshot streetball schedule'},root)
+  const scene=e('section',{class:'court','aria-label':brandName+' streetball schedule'},root)
   const paint=s('svg',{class:'paint','aria-hidden':true},scene)
   const floor=s('path',{fill:'#e5bfc4'},paint),line=s('path',{stroke:'#fff8e4',fill:'none'},paint)
-  const logo=title(api,scene)
+  const logo=title(api,scene,brandName)
   const facts=e('div',{class:'event'},scene)
   e('span',{},facts,'Free 3×3 · '+p.date)
   e('span',{},facts,p.location)
   const box=e('div',{class:'shot'},scene)
   // The title and time slots occupy the empty sky and apron outside the moving shot.
   facts.style.zIndex=1
-  const shot=api.part('cotton-rim',box,{paper:p.paper,ink:p.ink,accent:p.accent,text:'BANK',font:p.font,duration:p.duration})
+  const shot=api.part('cotton-rim',box,{paper:p.paper,ink:p.ink,accent:p.accent,text:brandName===meta.brand?'BANK':brandName.toUpperCase(),font:p.font,duration:p.duration})
   api.resize((w,h)=>{
     if(!w||!h)return
     logo(w<h)

@@ -5,6 +5,7 @@ export const meta={
   use:'Browse nine fashion photographs, from a portrait among red berries to a white dress in motion. Each cover opens to a short styling note.',
   interaction:'Pull a seam or tap a neighbouring portrait. Arrow keys move through the covers. Open the portrait by its title, then tap the photograph or press Escape to return.',
   defaults:{
+    brandName:'Soie',
     paper:'#180910',ink:'#FFFAF1',accent:'#640B24',font:'Instrument Serif, Georgia, serif',duration:1990,
     images:[0,2,8,1,7,6,9,4,3].map(i=>'@fashion/'+i),
     essays:[
@@ -34,6 +35,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const files=(p.images||[]).filter(Boolean)
   const entry=i=>Array.isArray(p.essays?.[i])?p.essays[i]:['The portrait','']
   api.css(`
@@ -81,14 +83,60 @@ export function mount(root,p,api){
     }
   `)
   const glass=api.el('div',{class:'optics'},root)
-  const cover=api.el('div',{class:'cover',role:'group','aria-label':'Soie — portrait issue'})
+  const cover=api.el('div',{class:'cover',role:'group','aria-label':brandName+' — portrait issue'})
   const inside=api.el('div',{class:'inside',role:'article','aria-label':'Styling notes'})
   const lens=api.transition('split-diopter',glass,cover,inside,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font})
   const host=api.el('div',{class:'cloth'},cover)
   const portraits=api.part('satin-divide',host,{images:files,ink:p.paper,paper:p.accent,accent:p.ink,duration:Math.min(1550,p.duration)})
   const mast=api.svg('svg',{class:'mast',viewBox:'0 0 474 162',preserveAspectRatio:'none','aria-hidden':true},cover)
   // Hand-drawn high-contrast capitals. Each letter yields separately to the pull of the drape.
-  const letters=[
+  // Divide an extended name at a natural break before fitting the lettering.
+  function lines(name){
+    if(name.length<14)return [name]
+    const breaks=Array.from(name.matchAll(/\s+/g),m=>m.index)
+    const at=breaks.sort((a,b)=>Math.abs(a-name.length/2)-Math.abs(b-name.length/2))[0]
+    return at==null?[name]:[name.slice(0,at),name.slice(at).trim()]
+  }
+  function setMasthead(){
+    // Individual type pieces still lift under the moving seam.
+    const groups=lines(brandName.normalize().toUpperCase()).map(line=>{
+      const group=api.svg('g',{'font-family':p.font,'font-size':193,'font-weight':400},mast)
+      const chars=Array.from(line)
+      const run=chars.map(c=>{
+        const letter=api.svg('text',{y:0},group,c)
+        letter.style.whiteSpace='pre'
+        return letter
+      })
+      return {group,run,chars}
+    })
+    function align(){
+      const boxes=groups.map(({group,chars,run})=>{
+        let x=0
+        run.forEach((g,i)=>{
+          g.setAttribute('x',x)
+          x+=Math.max(1,(g.getComputedTextLength()||48)-(chars[i]===' '?-10:5))
+        })
+        return group.getBBox()
+      })
+      const width=Math.max(...boxes.map(b=>b.width)),height=Math.max(...boxes.map(b=>b.height))
+      if(!width||!height)return
+      const sy=Math.min((groups.length===1?154:74)/height,600/width)
+      const sx=Math.min(452/width,sy*1.46)
+      groups.forEach(({group,run},i)=>{
+        const box=boxes[i]
+        const left=237-sx*(box.x+box.width*.5)
+        const line=(i-(groups.length-1)/2)*(sy*height+4)
+        const top=82+line-sy*(box.y+box.height*.5)
+        group.setAttribute('transform','translate('+left+' '+top+') scale('+sx+' '+sy+')')
+        for(const letter of run)letter.dataset.mid=String((left+Number(letter.getAttribute('x'))*sx)/474)
+      })
+    }
+    align()
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)align()})
+    return groups.flatMap(r=>r.run)
+  }
+  const custom=brandName!==meta.brand
+  const letters=custom?setMasthead():[
     'M101 4H104V49H101C95 21 80 4 54 4C35 4 20 14 20 31C20 46 36 53 62 61C98 72 112 86 112 111C112 140 90 161 56 161C35 161 22 151 13 151Q6 151 5 159H2V105H5C10 139 31 158 57 158C81 158 95 145 95 128C95 111 78 102 49 93C17 83 4 68 4 46C4 18 25 1 54 1C73 1 86 11 94 11Q99 11 101 4Z',
     'M118 81C118 35 149 1 192 1C236 1 266 35 266 81C266 127 236 161 192 161C149 161 118 127 118 81ZM154 81C154 135 166 158 192 158C219 158 230 135 230 81C230 27 219 4 192 4C166 4 154 27 154 81Z',
     'M266 4H340V7C323 7 320 8 320 20V142C320 154 323 155 340 155V158H266V155C283 155 286 154 286 142V20C286 8 283 7 266 7Z',
@@ -130,7 +178,8 @@ export function mount(root,p,api){
   function lift(x,force){
     pull=force
     letters.forEach((g,i)=>{
-      const peak=force*Math.exp(-((x-[.12,.41,.64,.87][i])**2)/.115)
+      const centre=custom?Number(g.dataset?.mid??(i+.5)/letters.length):[.12,.41,.64,.87][i]
+      const peak=force*Math.exp(-((x-centre)**2)/.115)
       g.setAttribute('transform','translate('+peak*10+' '+(-Math.abs(peak)*13)+') skewX('+(-peak*4)+')')
     })
   }

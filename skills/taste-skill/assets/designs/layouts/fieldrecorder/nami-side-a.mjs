@@ -4,10 +4,11 @@ export const meta={
   tags:['field recordings','cassette','chapters','ocean'],
   use:'Find one of three coastal takes on a thirty-minute side of a field tape.',
   interaction:'Choose a landscape to wind the tape to its cue. Scrub directly across the cassette or use its arrow keys to move by a minute.',
-  defaults:{paper:'#0b2333',ink:'#f3f6eb',accent:'#ff6842',font:'"Instrument Serif",Georgia,serif',images:['@coast/5','@coast/0','@coast/7'],recording:'North pier',takes:['Sea mist','The swell','Gull colony'],duration:5100}
+  defaults:{brandName:'Nami Audio',paper:'#0b2333',ink:'#f3f6eb',accent:'#ff6842',font:'"Instrument Serif",Georgia,serif',images:['@coast/5','@coast/0','@coast/7'],recording:'North pier',takes:['Sea mist','The swell','Gull colony'],duration:5100}
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .recording{position:absolute;inset:0;isolation:isolate;overflow:hidden}
     .take,.still,.wash{position:absolute;inset:0}
@@ -102,7 +103,10 @@ export function mount(root,p,api) {
   api.on(host,'position',e=>reflect(e.detail.value))
   api.on(host,'pointerdown',()=>api.stop(),true)
   api.on(host,'keydown',()=>api.stop(),true)
-  const tape=api.part('oxide-twins',host,{paper:'transparent',ink:'#0b1821',accent:p.accent,font:'"Archivo",Arial,sans-serif',title:'Nami FR–2  /  '+p.recording,side:'A',minutes:30,start,duration:p.duration})
+  const imprint=brandName===meta.brand?'Nami':brandName
+  // The shell has room for 38 characters. Keep the model and recording on longer imprints.
+  const divider=brandName!==meta.brand&&imprint.length+String(p.recording).length>28?'/':'  /  '
+  const tape=api.part('oxide-twins',host,{paper:'transparent',ink:'#0b1821',accent:p.accent,font:'"Archivo",Arial,sans-serif',title:imprint+' FR–2'+divider+p.recording,side:'A',minutes:30,start,duration:p.duration})
   function seek(t){tape.seek(t)}
   function windTo(end,notify){
     const from=value

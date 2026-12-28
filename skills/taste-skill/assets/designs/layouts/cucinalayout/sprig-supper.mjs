@@ -3,7 +3,7 @@ export const meta={
   parts:['erbario-da-cucina','vellum-dogear'],tags:['cookbook','herbs','illustration','pairing','page'],
   use:'Leaf through a small collection of finishing techniques by selecting a botanical engraving.',
   interaction:'Pick rosemary, sage or thyme to turn to its supper suggestion. Arrow keys move between sprigs.',
-  defaults:{paper:'#e5ecff',ink:'#19392e',accent:'#90305b',font:'Instrument Serif, Georgia, serif',duration:4650,
+  defaults:{brandName:'Sprig',paper:'#e5ecff',ink:'#19392e',accent:'#90305b',font:'Instrument Serif, Georgia, serif',duration:4650,
     title:'Sprig',instruction:'Pick a herb to see how to use it.',
     images:['@kitchen/5','@kitchen/7','@kitchen/0'],
     pairings:['Rosemary & sea salt','Sage & broth','Thyme & tomatoes'],
@@ -13,12 +13,13 @@ export const meta={
       'Warm cherry tomatoes in olive oil with a sprig of thyme. Remove the sprig and spoon the tomatoes around the burrata. Serve with basil and sourdough.']}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg}=api
   api.css(`
     .book{position:absolute;inset:0;display:grid;grid-template-columns:58% 42%}
     .folio{display:grid;grid-template-rows:34% 55% 11%;min-width:0;min-height:0}
     .mast{display:flex;align-items:end;justify-content:center;gap:3.3cqw;padding-bottom:2cqh}
-    h1{font-size:min(14.5cqw,26cqh);font-weight:400;line-height:.96;letter-spacing:-.071em;margin:0;white-space:nowrap;overflow:hidden;padding:.04em .07em .12em .02em;text-overflow:ellipsis;max-width:67%}
+    h1{--name-size:min(14.5cqw,26cqh);font-size:var(--name-size);font-weight:400;line-height:.96;letter-spacing:-.071em;margin:0;white-space:nowrap;overflow:hidden;padding:.04em .07em .12em .02em;text-overflow:ellipsis;max-width:67%}
     .wood{color:var(--accent);height:min(7.5cqw,14cqh);width:5.7cqw;flex:none;align-self:center;transform:translateY(4cqh)}
     .wood:last-child{transform:translateY(4cqh) scaleX(-1)}
     .herbs{width:100%;height:100%;min-height:0}
@@ -34,7 +35,7 @@ export function mount(root,p,api){
       .book{grid-template-columns:100%;grid-template-rows:56% 44%}
       .folio{grid-template-rows:28% 62% 10%}
       .mast{padding:0;gap:6cqw;align-items:center}
-      h1{font-size:min(26cqw,14cqh)}
+      h1{--name-size:min(26cqw,14cqh)}
       .wood{width:10cqw;height:8cqh;transform:none}.wood:last-child{transform:scaleX(-1)}
       .invitation{font-size:min(3.75cqw,2.16cqh);padding-top:0}
     }
@@ -48,7 +49,7 @@ export function mount(root,p,api){
       .folio{grid-template-rows:29% 60% 11%}.mast{padding:0}
     }
   `)
-  const book=el('section',{class:'book','aria-label':'Sprig supper ideas'},root)
+  const book=el('section',{class:'book','aria-label':brand+' supper ideas'},root)
   const folio=el('div',{class:'folio'},book),mast=el('div',{class:'mast'},folio)
   function blossom(){
     const wood=svg('svg',{class:'wood',viewBox:'0 0 84 120','aria-hidden':true},mast)
@@ -57,7 +58,21 @@ export function mount(root,p,api){
     for(let i=0;i<8;i++)svg('path',{d:'M30 30C4 10 49 -6 30 30Z',transform:'rotate('+i*45+' 30 30)',fill:'currentColor'},wood)
     svg('circle',{cx:30,cy:30,r:6.5,stroke:'currentColor','stroke-width':1.8,fill:'var(--paper)'},wood)
   }
-  blossom();el('h1',{},mast,p.title);blossom()
+  blossom()
+  const heading=el('h1',{},mast,p.title===meta.defaults.title?brand:p.title)
+  blossom()
+  if(brand!==meta.brand&&p.title===meta.defaults.title){
+    folio.style.gridTemplateColumns='minmax(0,1fr)'
+    heading.style.textOverflow='clip'
+    // The ornaments reserve the same space on both sides of the title.
+    function fit(){
+      heading.style.removeProperty('font-size')
+      const width=heading.clientWidth,full=heading.scrollWidth
+      if(width>0&&full>width)heading.style.fontSize='calc(var(--name-size) * '+(.975*width/full)+')'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const plant=el('div',{class:'herbs'},folio)
   el('p',{class:'invitation'},folio,p.instruction)
   const herbs=api.part('erbario-da-cucina',plant,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration*.65,pairings:p.pairings})

@@ -4,12 +4,13 @@ export const meta={
   tags:['photography','annual','portrait','optical','lettering'],
   use:'Introduce a photography annual with two interchangeable cover sitters and a six-image film of the inside plates.',
   interaction:'Move over the cover or tap to assemble a portrait. Swipe or press Left and Right for the other sitter. Press the double F to play or pause the issue film.',
-  defaults:{paper:'#d1dce5',ink:'#10161c',accent:'#ff401c',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Frame Shift',paper:'#d1dce5',ink:'#10161c',accent:'#ff401c',font:'Archivo, Arial, sans-serif',
     line:'A photography annual',film:'Six plates',subjects:['James Lynch','Adeline Ravoux'],credits:['Jack Delano, 1942','Vincent van Gogh, 1890'],
     images:['@people/0','@art/0','@people/3','@people/2','@studio/8','@coast/0'],duration:4850}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .cover{position:absolute;inset:0;isolation:isolate}
     .sitter,.reel,.imprint,.word{position:absolute}
@@ -43,7 +44,7 @@ export function mount(root,p,api){
       .reel{width:min(31%,19cqh);height:min(25cqw,13%);top:auto;bottom:3.4%;right:5.5%;transform:rotate(3deg)}
     }
   `)
-  const cover=api.el('section',{class:'cover','aria-label':'Frame Shift'},root)
+  const cover=api.el('section',{class:'cover','aria-label':brandName},root)
   const host=api.el('div',{class:'sitter'},cover)
   const sources=p.images.filter(Boolean)
   const pictures=sources.length?Array.from({length:6},(_,i)=>sources[i%sources.length]):[]
@@ -73,7 +74,34 @@ export function mount(root,p,api){
     svg.setAttribute('viewBox','0 -1 '+(x+14.6)+' 122')
     return paths
   }
-  const first=lettering('FRAME','first'),last=lettering('SHIFT','last')
+  // Match the slant of the cut lettering without imposing its nine-letter alphabet.
+  function typeset(word,cl){
+    if(!word)return []
+    const svg=api.svg('svg',{class:'word '+cl,preserveAspectRatio:'none','aria-hidden':true,viewBox:'0 -8 490 145'},cover)
+    const line=api.svg('g',{transform:'translate(20 0) skewX(-8.5)'},svg)
+    const text=api.svg('text',{'font-family':p.font,'font-size':155,'font-weight':900,'letter-spacing':-5,
+      stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round'},line)
+    text.style.whiteSpace='pre'
+    const run=Array.from(word,ch=>({path:api.svg('tspan',{y:117},text,ch),at:117}))
+    function fit(){
+      const width=text.getComputedTextLength?.()||run.length*98
+      const scale=Math.min(1.13,454/width)
+      const x=cl==='last'?454-width*scale:0
+      text.setAttribute('transform','translate('+x+' 0) scale('+scale+' 1)')
+    }
+    fit()
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+    return run
+  }
+  const custom=brandName!==meta.brand
+  function masthead(){
+    if(!custom)return [lettering('FRAME','first'),lettering('SHIFT','last')]
+    const letters=Array.from(brandName.normalize().toUpperCase()),mid=Math.ceil(letters.length/2)
+    const space=letters.reduce((at,c,i)=>/\s/.test(c)&&Math.abs(i-mid)<Math.abs(at-mid)?i:at,-1)
+    const cut=space>0?space:letters.length>8?mid:letters.length
+    return [typeset(letters.slice(0,cut).join('').trim(),'first'),typeset(letters.slice(cut).join('').trim(),'last')]
+  }
+  const [first,last]=masthead()
   const imprint=api.el('div',{class:'imprint'},cover)
   api.el('h2',{},imprint,p.line)
   const caption=api.el('div',{'aria-live':'polite'},imprint)
@@ -89,7 +117,8 @@ export function mount(root,p,api){
   function register(t){
     for(const [j,row] of [first,last].entries())row.forEach(({path,at},i)=>{
       const offset=11*Math.sin(t*Math.PI)**2*Math.sin((3*t+i*.32+j)*Math.PI)
-      path.setAttribute('transform','translate('+at+' '+offset+')')
+      if(custom)path.setAttribute('y',at+offset)
+      else path.setAttribute('transform','translate('+at+' '+offset+')')
     })
   }
   function seek(t){sitter.seek(t);film.seek(t);label(Number(t>.55));register(t)}

@@ -4,12 +4,13 @@ export const meta = {
   tags:['slit scan','sports','motion','photo editor','shutter'],
   use:'Explore how a slit scan samples a moving crop of a sports photograph, one column at a time.',
   interaction:'Scrub the filmstrip or use the arrow keys to vary the spread. Tap the big picture to compare the original, or choose another photograph from the angled strips.',
-  defaults:{paper:'#162ec0',ink:'#fcfbf7',accent:'#fff05c',font:'"DM Sans",sans-serif',
+  defaults:{brandName:'Drift',paper:'#162ec0',ink:'#fcfbf7',accent:'#fff05c',font:'"DM Sans",sans-serif',
     images:['@motion/9','@motion/2','@motion/1','@motion/8'],
     subjects:['Skateboard trick','Runners in spray','Run through snow','Relay start'],frames:16,travel:.14,duration:3500}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .stage{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);
       --controls:min(23cqh,15.2cqw);--lift:4.4cqh;--roll:0px}
@@ -45,10 +46,10 @@ export function mount(root,p,api){
     }
   `)
   const shots=(Array.isArray(p.images)?p.images:[]).filter(Boolean).slice(0,4)
-  const stage=api.el('section',{class:shots.length<2?'stage solo':'stage','aria-label':'Drift slit scan editor'},root)
+  const stage=api.el('section',{class:shots.length<2?'stage solo':'stage','aria-label':brandName+' slit scan editor'},root)
   const host=api.el('div',{class:'camera'},stage)
   api.el('div',{class:'shade','aria-hidden':'true'},stage)
-  const mark=api.svg('svg',{class:'logotype',role:'img','aria-label':'Drift',viewBox:'0 -8 405 116',
+  const mark=api.svg('svg',{class:'logotype',role:'img','aria-label':brandName,viewBox:'0 -8 405 116',
     preserveAspectRatio:'xMinYMax meet'},stage)
   const defs=api.svg('defs',{},mark)
   // The title is another exposure. Sampling the same vertical camera
@@ -63,6 +64,33 @@ export function mount(root,p,api){
     'M307 0H380V27H359V100H327V27H307Z'
   ].join(' ')
   const italics=api.svg('g',{transform:'translate(24 0) skewX(-13)',fill:'currentColor'},mark)
+  function fitName(width,height,cx,cy){
+    const meter=api.el('canvas').getContext('2d')
+    meter.font='900 100px Archivo, Arial, sans-serif'
+    const text=brandName.toUpperCase()
+    const cuts=Array.from(text.matchAll(/\s+/gu))
+    let rows=[text]
+    if(cuts.length&&meter.measureText(text).width>165*width/height){
+      const cut=cuts.reduce((a,b)=>Math.abs(a.index-text.length/2)<Math.abs(b.index-text.length/2)?a:b)
+      rows=[text.slice(0,cut.index),text.slice(cut.index+cut[0].length)]
+    }
+    const boxes=rows.map(row=>meter.measureText(row))
+    const rise=Math.max(.74,...boxes.map(b=>b.actualBoundingBoxAscent/100))
+    const fall=Math.max(.035,...boxes.map(b=>b.actualBoundingBoxDescent/100))
+    const pitch=rise+fall+.055,stack=pitch*rows.length-.055
+    const widths=boxes.map((b,i)=>Math.max(.15,b.width/100-.045*Array.from(rows[i]).length))
+    const longest=Math.max(...widths),size=Math.min(height/stack,1.22*width/longest)
+    const unit=Math.min(size*1.065,width/longest)
+    return rows.map((row,i)=>({text:row,attrs:{x:cx,y:cy+size*(rise+pitch*i-stack/2),
+      'font-size':size,'font-weight':900,'font-family':'Archivo,Arial,sans-serif','letter-spacing':'-.045em',
+      'text-anchor':'middle',textLength:unit*widths[i],lengthAdjust:'spacingAndGlyphs'}}))
+  }
+  const rows=brandName===meta.brand?null:fitName(370,95,190,50)
+  if(rows){
+    const type=api.svg('g',{id:'drift-letters'},defs)
+    for(const row of rows)api.svg('text',row.attrs,type,row.text)
+  }
+  const motion=rows?Math.min(1,rows[0].attrs['font-size']/116):1
   const strips=[]
   const columns=17
   for(let i=0;i<columns;i++){
@@ -70,7 +98,8 @@ export function mount(root,p,api){
     const clip=api.svg('clipPath',{id},defs)
     api.svg('rect',{x:start-.14,y:-12,width:380/columns+.28,height:124},clip)
     const slit=api.svg('g',{'clip-path':'url(#'+id+')'},italics)
-    strips.push(api.svg('path',{d:lettering,'fill-rule':'evenodd'},slit))
+    strips.push(rows?api.svg('use',{href:'#drift-letters'},slit):
+      api.svg('path',{d:lettering,'fill-rule':'evenodd'},slit))
   }
   let spread=Math.min(36,Math.max(0,+p.frames||0))
   function expose(frames){
@@ -78,7 +107,7 @@ export function mount(root,p,api){
     const travel=Math.min(.3,Math.max(0,+p.travel||0))
     for(let i=0;i<columns;i++){
       const sample=Math.round(frames*i/(columns-1))
-      const dy=frames?-.83*Math.min(8,travel*54)*Math.cos(sample/36*7.54+.13):0
+      const dy=frames?-.83*motion*Math.min(8,travel*54)*Math.cos(sample/36*7.54+.13):0
       strips[i].setAttribute('transform','translate(0 '+dy+')')
     }
   }

@@ -3,7 +3,7 @@ export const meta={
   parts:['pigment-concordance'],ratio:1.55,tags:['exhibition','painting','CSS','palette','colour'],
   use:'Send a visitor away with three CSS colours drawn from paintings in the Cleveland Museum of Art.',
   interaction:'Pick Blue, Ochre or Green with the brush labels or the arrow keys. Copy the three custom properties together. A selectable sheet opens if the clipboard is unavailable.',
-  defaults:{paper:'#f8f8f3',ink:'#1a2126',accent:'#a72f1c',font:'Fraunces, Georgia, serif',
+  defaults:{brandName:'Afterpaint',paper:'#f8f8f3',ink:'#1a2126',accent:'#a72f1c',font:'Fraunces, Georgia, serif',
     images:['@art/0','@art/4','@art/6'],artists:['Van Gogh','Cézanne','Maufra'],
     titles:['Adeline Ravoux','Mount Sainte-Victoire','The Cliffs at Beg-ar-Fry, Saint-Jean-du-Doigt'],
     colours:['Blue','Ochre','Green'],samples:[['#0b3346','#709bc0','#164654'],['#e3ae69','#d6975b','#ac673e'],['#80ad8c','#547553','#7c8621']],
@@ -17,6 +17,7 @@ function contrast(hex){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .desk{position:absolute;inset:0;font:500 min(1.38cqw,2.38cqh)/1.2 'DM Sans',Arial,sans-serif;letter-spacing:-.03em}
     .mast{position:absolute;inset:3% 35.8% 79% 4.1%;display:flex;align-items:center;gap:3.3cqw}
@@ -65,8 +66,10 @@ export function mount(root,p,api){
     }
   `)
   const fallback=meta.defaults
-  const get=key=>fallback[key].map((v,i)=>String(p[key]?.[i]||v))
-  const artists=get('artists'),titles=get('titles'),colours=get('colours')
+  // Artist and work labels belong to image slots. Never fill a cleared slot with demo attribution.
+  const labels=key=>fallback[key].map((_,i)=>String(p[key]?.[i]??'').trim())
+  const artists=labels('artists'),titles=labels('titles')
+  const colours=fallback.colours.map((v,i)=>String(p.colours?.[i]||v))
   const samples=fallback.samples.map((row,i)=>row.map((v,j)=>{
     const value=p.samples?.[i]?.[j]
     return typeof value==='string'&&/^#[a-f\d]{6}$/i.test(value)?value.toLowerCase():v
@@ -88,14 +91,31 @@ export function mount(root,p,api){
     d:'M29 96Q20 77 19 50L17 12L27 17L31 7L37 15L46 4L54 57Q59 81 47 97Q37 106 29 96Z M29 84A7 7 0 1 0 43 84A7 7 0 1 0 29 84',
     fill,transform:'rotate('+angle+' 36 84)','fill-rule':'evenodd'
   },stamp))
-  api.el('span',{},brand,'Afterpaint')
+  const imprint=api.el('span',{},brand,brandName)
+  if(brandName!==meta.brand){
+    // Leave the neighbouring source credit its original column.
+    const breaks=Array.from(brandName.matchAll(/\s+/g),m=>m.index)
+    const cut=breaks.sort((a,b)=>Math.abs(a-brandName.length/2)-Math.abs(b-brandName.length/2))[0]
+    imprint.style.whiteSpace='pre'
+    if(cut&&brandName.length>11)imprint.textContent=brandName.slice(0,cut)+'\n'+brandName.slice(cut).trimStart()
+    const fit=()=>{
+      brand.style.fontSize=''
+      const em=stamp.getBoundingClientRect().width
+      const share=root.clientWidth<=1.2*root.clientHeight?.50:.58
+      const scale=Math.min(1,mast.clientWidth*share/Math.max(1,brand.scrollWidth),mast.clientHeight*.96/Math.max(1,brand.scrollHeight))
+      if(em&&scale>0&&scale<1)brand.style.fontSize=em*scale+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   api.el('p',{class:'source'},mast,p.credit)
   const art=api.el('div',{class:'art'},desk)
   const study=api.part('pigment-concordance',art,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,
-    images:p.images,artists:artists.map(a=>a.slice(0,21)),colours,samples,duration:p.duration})
+    images:p.images,artists:artists.filter(Boolean).map(a=>a.slice(0,21)),colours,samples,duration:p.duration})
   const tail=api.el('section',{class:'stub','aria-label':'Takeaway palette'},desk)
   const swatches=titles.map((title,i)=>{
-    const block=api.el('div',{class:'swatch',title:artists[i]+' — '+title},tail)
+    const label=[artists[i],title].filter(Boolean).join(' — ')
+    const block=api.el('div',{class:'swatch',title:label||null},tail)
     api.el('span',{class:'work'},block,title)
     const value=api.el('span',{class:'value'},block)
     return {block,value}

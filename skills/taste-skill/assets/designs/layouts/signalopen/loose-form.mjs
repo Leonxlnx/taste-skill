@@ -4,6 +4,7 @@ export const meta={
   use:'Introduce a graphic design practice with loose sheets that open into an archive of twelve posters.',
   interaction:'Flick the loose sheets or press Space to scatter them. Catch a foreground print or open the poster file. Swipe or arrow through the file. Escape closes it.',
   defaults:{
+    brandName:'Loose Form',
     paper:'#F4F5F7',ink:'#101014',accent:'#2647D9',font:'DM Sans, Arial, sans-serif',duration:3400,
     images:Array.from({length:12},(_,i)=>'@prints/'+i),
     names:['Everyday Concrete','Passage','Nazaré','Oxbow','Fonderie','Corvus','Refraction','Shell Chair','Körper und Raum','Breaks','Herbaria','Light and substance'],
@@ -26,6 +27,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const files=(p.images||[]).filter(Boolean),n=files.length
   const wrap=i=>n?(i%n+n)%n:0
   const name=i=>String(p.names?.[i]||'Poster '+(i+1))
@@ -87,7 +89,7 @@ export function mount(root,p,api){
     @container(aspect-ratio < 4 / 5){.loose{bottom:53.4%}.form{top:49.4%}}
   `)
   const binder=api.el('div',{class:'binder'},root)
-  const cover=api.el('div',{class:'cover',role:'group','aria-label':'Loose Form, graphic design studio'})
+  const cover=api.el('div',{class:'cover',role:'group','aria-label':brandName+', graphic design studio'})
   const file=api.el('div',{class:'file',role:'region','aria-label':'Poster file'})
   const lift=api.transition('index-lift',binder,cover,file,{paper:p.paper,ink:p.ink,accent:p.accent})
   const host=api.el('div',{class:'gust'},cover)
@@ -106,15 +108,40 @@ export function mount(root,p,api){
   const glyph=(parent,x,d)=>api.svg('path',{d,'fill-rule':'evenodd',transform:'translate('+x+' 0)'},parent)
   const o='M0 62C0 37 15 22 40 22C65 22 80 37 80 62C80 87 65 102 40 102C15 102 0 87 0 62ZM21 62C21 77 28 86 40 86C52 86 59 77 59 62C59 47 52 38 40 38C28 38 21 47 21 62Z'
   const upper=word('loose',381),lower=word('form',318)
-  glyph(upper,0,'M0 0H22V81H66V100H0Z')
-  glyph(upper,65,o)
-  glyph(upper,147,o)
-  glyph(upper,228,'M69 47H49C48 40 43 36 34 36C25 36 21 39 21 44C21 49 26 50 42 53C62 57 70 62 70 76C70 93 56 102 35 102C13 102 1 93 0 76H21C22 84 27 88 36 88C44 88 50 85 50 80C50 75 46 73 31 70C10 66 1 61 1 47C1 31 14 22 35 22C56 22 68 31 69 47Z')
-  glyph(upper,300,'M79 67H21C22 80 29 87 41 87C49 87 54 84 57 77H78C74 94 59 102 40 102C15 102 0 86 0 62C0 38 16 22 40 22C66 22 81 39 79 67ZM21 54H58C57 43 50 37 40 37C30 37 23 43 21 54Z')
-  glyph(lower,0,'M0 0H73V19H22V42H59V60H22V100H0Z')
-  glyph(lower,62,o)
-  glyph(lower,146,'M0 24H20V39C25 28 33 22 47 23V44C31 42 21 48 21 65V100H0Z')
-  glyph(lower,196,'M0 24H20V34C25 26 32 22 43 22C53 22 60 26 64 35C71 26 79 22 90 22C110 22 120 33 120 54V100H99V56C99 44 95 39 86 39C77 39 70 46 70 57V100H50V56C50 44 45 39 36 39C27 39 21 46 21 57V100H0Z')
+  if(brandName===meta.brand){
+    glyph(upper,0,'M0 0H22V81H66V100H0Z')
+    glyph(upper,65,o)
+    glyph(upper,147,o)
+    glyph(upper,228,'M69 47H49C48 40 43 36 34 36C25 36 21 39 21 44C21 49 26 50 42 53C62 57 70 62 70 76C70 93 56 102 35 102C13 102 1 93 0 76H21C22 84 27 88 36 88C44 88 50 85 50 80C50 75 46 73 31 70C10 66 1 61 1 47C1 31 14 22 35 22C56 22 68 31 69 47Z')
+    glyph(upper,300,'M79 67H21C22 80 29 87 41 87C49 87 54 84 57 77H78C74 94 59 102 40 102C15 102 0 86 0 62C0 38 16 22 40 22C66 22 81 39 79 67ZM21 54H58C57 43 50 37 40 37C30 37 23 43 21 54Z')
+    glyph(lower,0,'M0 0H73V19H22V42H59V60H22V100H0Z')
+    glyph(lower,62,o)
+    glyph(lower,146,'M0 24H20V39C25 28 33 22 47 23V44C31 42 21 48 21 65V100H0Z')
+    glyph(lower,196,'M0 24H20V34C25 26 32 22 43 22C53 22 60 26 64 35C71 26 79 22 90 22C110 22 120 33 120 54V100H99V56C99 44 95 39 86 39C77 39 70 46 70 57V100H50V56C50 44 45 39 36 39C27 39 21 46 21 57V100H0Z')
+  }else{
+    // Keep each word on its own floating sheet whenever the name has a natural break.
+    const chars=Array.from(brandName.normalize()),mid=Math.ceil(chars.length/2)
+    const gap=chars.reduce((at,c,i)=>/\s/.test(c)&&Math.abs(i-mid)<Math.abs(at-mid)?i:at,-1)
+    const cut=gap>0?gap:chars.length>8?mid:chars.length
+    const rows=[chars.slice(0,cut).join('').trim(),chars.slice(cut).join('').trim()]
+    if(!rows[1])upper.style.bottom='41%'
+    rows.forEach((value,i)=>{
+      if(!value)return
+      const type=api.svg('text',{'font-family':p.font,'font-size':135,'font-weight':850,'letter-spacing':-8},i?lower:upper,value)
+      const width=i?313:376
+      function align(){
+        const box=type.getBBox()
+        if(!box.width||!box.height)return
+        const sy=Math.min(100/box.height,2.1*width/box.width)
+        const sx=Math.min(width/box.width,sy*1.35)
+        const x=2+(i?width-box.width*sx:0)-box.x*sx
+        const y=51-(box.y+box.height*.5)*sy
+        type.setAttribute('transform','translate('+x+' '+y+') scale('+sx+' '+sy+')')
+      }
+      align()
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)align()})
+    })
+  }
   const button=(cls,label,parent)=>api.el('button',{class:cls,type:'button','aria-label':label},parent)
   const tab=button('file-tab',p.action||'Poster file',cover)
   const insignia=api.svg('svg',{'aria-hidden':true,viewBox:'0 0 47 38'},tab)

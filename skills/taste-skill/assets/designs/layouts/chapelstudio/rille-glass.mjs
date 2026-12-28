@@ -5,6 +5,7 @@ export const meta={
   interaction:'Pull the two glass sheets apart to see the room. Choose a sample from the fan or use the room name to change the view. Arrow keys move a focused sheet.',
   ratio:1.55,
   defaults:{
+    brandName:'Rille',
     paper:'#edf2ef',ink:'#112e2c',accent:'#447995',font:'"DM Sans", Arial, sans-serif',
     images:['@rooms/1','@rooms/8','@rooms/2'],rooms:['Concrete hall','Spiral stair','Reading room'],
     glass:'#98f2d9',flutes:26,
@@ -18,6 +19,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .showroom{position:absolute;inset:0;isolation:isolate;--ledge:76%;--ease:cubic-bezier(.18,.72,.24,1)}
     .window{position:absolute;inset:0 0 calc(100% - var(--ledge));background:var(--ink)}
@@ -59,14 +61,30 @@ export function mount(root,p,api){
   const room=api.el('div',{class:'showroom'},root)
   const aperture=api.el('div',{class:'window'},room)
   const ledge=api.el('div',{class:'sill'},room)
-  const mark=api.svg('svg',{class:'signature',viewBox:'0 0 299 135',role:'img','aria-label':'Rille',fill:'currentColor','fill-rule':'evenodd'},ledge)
+  const mark=api.svg('svg',{class:'signature',viewBox:'0 0 299 135',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},ledge)
   // The R runs underneath the following stems. Narrow vertical cuts echo the fins on the samples.
-  api.svg('path',{d:`M2 5H57C89 5 102 20 102 40C102 60 85 71 62 73C82 76 90 89 98 105C109 126 116 127 129 123L130 126C117 133 98 134 88 126C79 120 74 105 67 91C61 79 55 74 43 74H38V113L54 116V119H2V116L15 113V11L2 8ZM38 9V70H49C69 70 77 59 77 39C77 19 70 9 50 9Z
+  if(brandName===meta.brand)api.svg('path',{d:`M2 5H57C89 5 102 20 102 40C102 60 85 71 62 73C82 76 90 89 98 105C109 126 116 127 129 123L130 126C117 133 98 134 88 126C79 120 74 105 67 91C61 79 55 74 43 74H38V113L54 116V119H2V116L15 113V11L2 8ZM38 9V70H49C69 70 77 59 77 39C77 19 70 9 50 9Z
       M108 47L135 36V111L145 116V119H105V116L115 112V54L108 50Z
       M112 15A12 12 0 1 1 136 15A12 12 0 1 1 112 15
       M145 10L173 0V111L183 116V119H144V116L153 112V17L145 13Z
       M184 10L212 0V111L222 116V119H183V116L192 112V17L184 13Z
       M244 72C244 97 253 109 271 109C282 109 289 103 295 94L298 96C292 112 279 122 261 122C239 122 223 104 223 81C223 55 239 36 263 36C284 36 296 48 297 72ZM244 68H276C276 49 271 40 262 40C251 40 246 49 244 68Z`},mark)
+  else{
+    const centre=brandName.length/2
+    const cut=[...brandName.matchAll(/\s+/g)].sort((a,b)=>Math.abs(a.index-centre)-Math.abs(b.index-centre))[0]?.index
+    const rows=cut&&brandName.length>11?[brandName.slice(0,cut),brandName.slice(cut).trim()]:[brandName]
+    const studio=api.svg('g',{'font-family':'Newsreader, Georgia, serif','font-weight':540,'font-size':100,'letter-spacing':'-.05em'},mark)
+    rows.forEach((row,i)=>api.svg('text',{x:0,y:i*99},studio,row))
+    mark.setAttribute('preserveAspectRatio','xMinYMid meet')
+    mark.setAttribute('viewBox',[-3,-82,Math.max(...rows.map(s=>s.length))*57,rows.length*102].join(' '))
+    function fit(){
+      if(api.signal.aborted)return
+      const b=studio.getBBox?.()
+      if(b?.width&&b.height)mark.setAttribute('viewBox',[b.x-3,b.y-1,b.width+6,b.height+2].join(' '))
+    }
+    api.resize(fit)
+    mark.ownerDocument?.fonts?.ready?.then(fit)
+  }
   const desc=api.el('div',{class:'description'},ledge)
   const pair=api.el('span',{class:'pair ellipsis','aria-live':'polite'},desc)
   const next=api.el('button',{class:'room',type:'button'},desc)

@@ -3,7 +3,7 @@ export const meta={
   parts:['resin-rakes'],tags:['surfing','equipment','illustration','fin profiles'],
   use:'Show longboard surfers how the outline of a single fin changes the line of a turn.',
   interaction:'Press the fins to line up the pins. Choose a profile below to trace its turn. Arrow keys move between profiles.',
-  defaults:{paper:'#d7f0dc',ink:'#153d4b',accent:'#e33b2d',font:'Fraunces, Georgia, serif',duration:1480,
+  defaults:{brandName:'Onda',paper:'#d7f0dc',ink:'#153d4b',accent:'#e33b2d',font:'Fraunces, Georgia, serif',duration:1480,
     profiles:[
       ['Dolphin','A rounded tip and a little sweep make it easy to link one turn to the next.'],
       ['Sweep','The tip reaches back past the base. The board draws a long arc down the line.'],
@@ -12,10 +12,17 @@ export const meta={
 }
 
 // The terminal returns under the entire name like a swell breaking back on itself.
-function signature(api,host){
-  const s=api.svg,svg=s('svg',{viewBox:'0 0 655 211',class:'onda',role:'img','aria-label':'Onda',preserveAspectRatio:'none'},host)
+function signature(api,host,brandName){
+  const s=api.svg,svg=s('svg',{viewBox:'0 0 655 211',class:'onda',role:'img','aria-label':brandName,preserveAspectRatio:'none'},host)
   const g=s('g',{transform:'translate(39 2) skewX(-11)',fill:'var(--ink)','fill-rule':'evenodd'},svg)
-  for(const d of [
+  if(brandName!==meta.brand){
+    const names=nameParts(brandName,13)
+    names.forEach((label,i)=>{
+      const size=names.length===1?173:82
+      const type=s('text',{x:306,y:names.length===1?134:66+82*i,'font-size':size,'font-weight':900,'letter-spacing':'-.065em','text-anchor':'middle',lengthAdjust:'spacingAndGlyphs'},g,label)
+      type.setAttribute('textLength',Math.min(595,type.getComputedTextLength?.()||Array.from(label).length*size*.57))
+    })
+  }else for(const d of [
     'M3 94C3 41 43 2 110 2C171 2 190 34 190 80C190 131 154 173 88 173C31 173 3 141 3 94ZM74 99C74 133 80 148 94 148C110 148 120 115 120 71C120 44 117 26 103 26C83 26 74 60 74 99Z',
     'M193 62Q222 62 250 49L249 73Q271 49 302 49C338 49 341 69 341 101V146Q341 161 354 165L275 168V100Q275 78 265 79Q252 80 252 100V168H189Z',
     'M347 122C347 78 378 50 411 50Q437 50 446 64V14L509 3V146Q509 158 522 164L446 170V153Q432 173 402 173C366 173 347 154 347 122ZM414 121Q414 148 425 148Q445 148 445 101Q445 76 436 76C419 76 414 105 414 121Z',
@@ -23,7 +30,16 @@ function signature(api,host){
   ])s('path',{d},g)
   s('path',{d:'M3 207C185 154 379 209 642 173C525 224 174 180 3 207Z',fill:'var(--accent)'},svg)
 }
+function nameParts(name,threshold=0){
+  const letters=Array.from(name)
+  const gaps=Array.from(name.matchAll(/\s+/gu),m=>m.index)
+  const mid=name.length/2
+  if(letters.length<=threshold)return [name]
+  const cut=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):letters.slice(0,Math.ceil(letters.length/2)).join('').length
+  return cut<name.length?[name.slice(0,cut),name.slice(cut)]:[name]
+}
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .study{position:absolute;inset:0;background:linear-gradient(115deg,#ffffff30,transparent 58%,#66512614);isolation:isolate}
     .mast{position:absolute;left:1.9%;top:6%;width:18.9%;height:88%;pointer-events:none}
@@ -57,9 +73,9 @@ export function mount(root,p,api){
       .cast{height:56%;top:10%}
     }
   `)
-  const e=api.el,s=api.svg,study=e('section',{class:'study','aria-label':'Onda single fin guide'},root)
+  const e=api.el,s=api.svg,study=e('section',{class:'study','aria-label':brandName+' single fin guide'},root)
   const mast=e('div',{class:'mast'},study)
-  signature(api,mast)
+  signature(api,mast,brandName)
   const intro=e('div',{class:'intro'},study)
   e('h2',{},intro,'Single fin guide')
   const prompt=e('span',{},intro)
@@ -67,7 +83,7 @@ export function mount(root,p,api){
   s('path',{d:'M1 13H24L14 3M24 13L14 23M59 13H36L46 3M36 13L46 23',fill:'none',stroke:'currentColor','stroke-width':3},arrows)
   e('span',{},prompt,'Press fins to compare')
   const cast=e('div',{class:'cast'},study)
-  const fins=api.part('resin-rakes',cast,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:'Onda'})
+  const fins=api.part('resin-rakes',cast,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:brandName})
   const names=e('div',{class:'names',role:'group','aria-label':'Explore a turn'},study)
   const wake=e('div',{class:'wake'},study)
   const water=s('svg',{viewBox:'0 0 342 140','aria-hidden':true},wake)

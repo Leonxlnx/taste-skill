@@ -3,9 +3,10 @@ export const meta={
   parts:['sling-catenary'],tags:['pendants','glass','catenary','dimensions'],
   use:'Compare the profiles and dimensions of three hand-blown shades on a single suspended cable.',
   interaction:'Light a glass shade by choosing it or its name. Pull the cable to change the drop. When the cable has focus, use 1, 2 or 3 for the shades and arrow keys for the drop.',
-  defaults:{paper:'#d1dddd',ink:'#163533',accent:'#3e756f',font:'"Instrument Serif",Georgia,serif',names:['Pear','Lens','Flute'],drop:53,active:1,duration:2800}
+  defaults:{brandName:'Ligenne',paper:'#d1dddd',ink:'#163533',accent:'#3e756f',font:'"Instrument Serif",Georgia,serif',names:['Pear','Lens','Flute'],drop:53,active:1,duration:2800}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .suspension{position:absolute;inset:0 auto 0 0;width:100%}
     .signature{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -37,8 +38,13 @@ export function mount(root,p,api){
   `)
   const host=api.el('div',{class:'suspension'},root)
   const mark=api.svg('svg',{class:'signature','aria-hidden':true},root)
-  const letters=[...meta.brand.toUpperCase()].map(ch=>api.svg('text',{'text-anchor':'middle'},mark,ch))
-  api.el('div',{class:'mark','aria-hidden':true},root,meta.brand)
+  const letters=[...brandName.toUpperCase()].map(ch=>api.svg('text',{'text-anchor':'middle'},mark,ch))
+  const advance=Math.min(18.6,325/letters.length)
+  const imprint=api.el('div',{class:'mark','aria-hidden':true},root,brandName)
+  if(letters.length>16){
+    imprint.style.letterSpacing=imprint.style.textIndent='.2em'
+    imprint.style.fontSize='min('+Math.min(3.35,74/letters.length)+'cqw,2.2cqh)'
+  }
   const profiles=[
     'M-12 -83Q-17 -68 -40 -49Q-59 -34 -59 -6Q-58 82 0 82Q58 82 59 -6Q59 -34 40 -49Q17 -68 12 -83Z',
     'M-15 -62C-25 -45 -88 -62 -104 -13C-120 40 -45 59 0 59C45 59 120 40 104 -13C88 -62 25 -45 15 -62Z',
@@ -95,9 +101,9 @@ export function mount(root,p,api){
     host.style.transform='translateX('+travel+'px)'
     if(!compact){
       letters.forEach((letter,i)=>{
-        const x=(i-3)*18.6, y=level(x)-19*k
+        const x=(i-(letters.length-1)/2)*advance, y=level(x)-19*k
         const angle=Math.atan(-Math.sinh(x/a))*180/Math.PI
-        letter.setAttribute('transform','translate('+(W/2+x*k)+' '+y+') rotate('+angle+') scale('+k+')')
+        letter.setAttribute('transform','translate('+(W/2+x*k)+' '+y+') rotate('+angle+') scale('+(k*(advance/18.6))+')')
       })
     }
   }

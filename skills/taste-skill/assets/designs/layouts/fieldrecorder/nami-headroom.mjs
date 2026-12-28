@@ -4,16 +4,34 @@ export const meta={
   tags:['stereo balance','hi-fi','VU meters','rotary control'],
   use:'Pan a simulated reference tone and compare the FR–2’s two meters.',
   interaction:'Turn the balance dial or drag across the meters. Double-click or press Space to center. The arrows make fine adjustments.',
-  defaults:{paper:'#bec5c5',ink:'#11191b',accent:'#d52a18',font:'"Archivo",Arial,sans-serif',channels:['L','R'],balance:.34,duration:3900}
+  defaults:{brandName:'Nami Audio',paper:'#bec5c5',ink:'#11191b',accent:'#d52a18',font:'"Archivo",Arial,sans-serif',channels:['L','R'],balance:.34,duration:3900}
 }
 
-function wordmark(api,parent) {
-  const logo=api.svg('svg',{class:'nami',viewBox:'0 0 237 66',role:'img','aria-label':'Nami Audio',fill:'currentColor'},parent)
+function wordmark(api,parent,brandName) {
+  const logo=api.svg('svg',{class:'nami',viewBox:'0 0 237 66',role:'img','aria-label':brandName,fill:'currentColor'},parent)
+  if(brandName!==meta.brand) {
+    function stamp(text,y,size) {
+      if(/[^\x20-\x7e]/.test(text))size*=.88
+      const row=api.svg('text',{x:2,y,'font-size':size,'font-weight':900,'letter-spacing':'-.052em',lengthAdjust:'spacingAndGlyphs'},logo,text)
+      const measured=row.getComputedTextLength?.()
+      const width=measured||size*Array.from(text).reduce((em,c)=>em+(/[ilI!.:,' ]/.test(c) ? .24 : /[mwMW@]|[^\x00-\xff]/.test(c) ? .87 : .54),0)
+      row.setAttribute('textLength',Math.min(231,width))
+    }
+    const breaks=Array.from(brandName.matchAll(/\s+/gu),m=>m.index)
+    if(brandName.length>14&&breaks.length) {
+      const middle=brandName.length/2
+      const split=breaks.reduce((a,b)=>Math.abs(a-middle)<Math.abs(b-middle)?a:b)
+      stamp(brandName.slice(0,split),25,30)
+      stamp(brandName.slice(split),57,30)
+    } else stamp(brandName,51,60)
+    return logo
+  }
   api.svg('path',{'fill-rule':'evenodd',d:'M0 65V40Q0 14 29 14T58 40V65H39V39Q39 29 29 29T19 39V65ZM120 65H102V60Q96 66 86 66C52 66 52 14 86 14Q96 14 102 20V15H120ZM102 40C102 25 80 25 80 40S102 55 102 40ZM125 65V39C125 12 156 7 169 22C182 7 213 12 213 39V65H194V38C194 26 178 26 178 38V65H160V38C160 26 144 26 144 38V65ZM218 15H237V65H218Z'},logo)
   api.svg('path',{d:'M218 0H237V11H218Z',fill:'var(--accent)'},logo)
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .case{position:absolute;inset:0;isolation:isolate;background:linear-gradient(180deg,#191c1e,#454747 1%,#121617 1.8%,#0a0d0e 98%,#222729 99%,#151819)}
     .alloy{position:absolute;inset:3.1% 0 3.3%;background:
@@ -65,7 +83,7 @@ export function mount(root,p,api) {
     pin.style.setProperty('--turn',a+'deg')
   }
   const maker=el('div',{class:'maker'},body)
-  wordmark(api,maker)
+  wordmark(api,maker,brandName)
   el('span',{class:'model'},maker,'FR–2')
   const speaker=S('svg',{class:'speaker','aria-hidden':true},body)
   const holes=S('pattern',{id:'nh-punch',patternUnits:'userSpaceOnUse',width:12,height:13},S('defs',{},speaker))

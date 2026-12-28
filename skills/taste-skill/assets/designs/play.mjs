@@ -19,6 +19,46 @@ export async function load(row){
   return {entry,parts:Object.fromEntries(deps.map(d=>[d.meta.id,d]))}
 }
 const pairs={
+  "lightwell-dive": [
+    "@coast/4",
+    "@coast/0"
+  ],
+  "mirror-horizon": [
+    "@coast/7",
+    "@coast/9"
+  ],
+  "monolith-pair": [
+    "@fashion/1",
+    "@fashion/4"
+  ],
+  "noon-corner": [
+    "@city/2",
+    "@city/8"
+  ],
+  "northlight-lapse": [
+    "@fashion/4",
+    "@fashion/8"
+  ],
+  "onyx-inlay": [
+    "@city/8",
+    "@city/6"
+  ],
+  "opal-transom": [
+    "@coast/6",
+    "@coast/3"
+  ],
+  "petal-block": [
+    "@city/2",
+    "@city/0"
+  ],
+  "solar-scrim": [
+    "@city/0",
+    "@city/8"
+  ],
+  "villa-plan": [
+    "@city/7",
+    "@city/5"
+  ],
   "camellia-sails": [
     "@art/3",
     "@art/8"
@@ -59,46 +99,6 @@ const pairs={
     "@motion/0",
     "@motion/9"
   ],
-  "brass-rebate": [
-    "@city/5",
-    "@city/0"
-  ],
-  "canopy-occlusion": [
-    "@garden/2",
-    "@garden/5"
-  ],
-  "correspondence-fold": [
-    "@people/1",
-    "@people/8"
-  ],
-  "deckle-break": [
-    "@art/5",
-    "@art/0"
-  ],
-  "linen-takeup": [
-    "@coast/0",
-    "@coast/1"
-  ],
-  "loose-proof": [
-    "@fashion/8",
-    "@fashion/0"
-  ],
-  "pleated-crossing": [
-    "@city/3",
-    "@city/8"
-  ],
-  "sprocket-advance": [
-    "@fashion/5",
-    "@fashion/1"
-  ],
-  "sunbreak-louvres": [
-    "@alpine/1",
-    "@alpine/9"
-  ],
-  "vellum-dogear": [
-    "@art/3",
-    "@art/9"
-  ],
   "gallery-elbow": [
     "@garden/7",
     "@garden/8"
@@ -138,6 +138,46 @@ const pairs={
   "volley-line": [
     "@motion/9",
     "@motion/3"
+  ],
+  "brass-rebate": [
+    "@city/5",
+    "@city/0"
+  ],
+  "canopy-occlusion": [
+    "@garden/2",
+    "@garden/5"
+  ],
+  "correspondence-fold": [
+    "@people/1",
+    "@people/8"
+  ],
+  "deckle-break": [
+    "@art/5",
+    "@art/0"
+  ],
+  "linen-takeup": [
+    "@coast/0",
+    "@coast/1"
+  ],
+  "loose-proof": [
+    "@fashion/8",
+    "@fashion/0"
+  ],
+  "pleated-crossing": [
+    "@city/3",
+    "@city/8"
+  ],
+  "sprocket-advance": [
+    "@fashion/5",
+    "@fashion/1"
+  ],
+  "sunbreak-louvres": [
+    "@alpine/1",
+    "@alpine/9"
+  ],
+  "vellum-dogear": [
+    "@art/3",
+    "@art/9"
   ],
   "anamorphic-chase": [
     "@alpine/7",
@@ -258,46 +298,6 @@ const pairs={
   "wound-caption": [
     "@motion/3",
     "@motion/7"
-  ],
-  "lightwell-dive": [
-    "@coast/4",
-    "@coast/0"
-  ],
-  "mirror-horizon": [
-    "@coast/7",
-    "@coast/9"
-  ],
-  "monolith-pair": [
-    "@fashion/1",
-    "@fashion/4"
-  ],
-  "noon-corner": [
-    "@city/2",
-    "@city/8"
-  ],
-  "northlight-lapse": [
-    "@fashion/4",
-    "@fashion/8"
-  ],
-  "onyx-inlay": [
-    "@city/8",
-    "@city/6"
-  ],
-  "opal-transom": [
-    "@coast/6",
-    "@coast/3"
-  ],
-  "petal-block": [
-    "@city/2",
-    "@city/0"
-  ],
-  "solar-scrim": [
-    "@city/0",
-    "@city/8"
-  ],
-  "villa-plan": [
-    "@city/7",
-    "@city/5"
   ],
   "cobalt-cornet": [
     "@alpine/6",

@@ -4,7 +4,7 @@ export const meta={
   use:'Let a reader open a book from the press and play inside its first spread.',
   interaction:'Open any cover. Slide the moon, steer Pip’s light or pull the beetle’s wings. Escape returns to the books. On small screens the arrows turn the stack.',
   ratio:1.6,
-  defaults:{
+  defaults:{brandName:'Tangelo',
     paper:'#f5bcca',ink:'#191a2b',accent:'#2442a3',font:'Fraunces, Georgia, serif',heading:'What shall we read?',
     passages:[
       'At half past twelve the moon slipped out in her slippers. “Just a moment,” she whispered, “I’d like to try on your halo.”',
@@ -17,6 +17,7 @@ export const meta={
 const imprint='M2 19L103 16L100 52L79 53L83 143L37 146L39 55L5 59Z M151 55L152 44L193 47L190 145L151 144L152 134C131 160 89 144 89 99C89 55 124 30 151 55Z M152 93C152 65 124 68 125 96C126 127 154 123 152 93Z M203 47L241 45L241 58C257 35 301 37 301 80L303 143L262 146L263 89C264 69 242 70 242 90L243 144L205 145Z M375 54L376 44L416 46L413 138C411 190 363 207 312 180L323 151C354 166 381 166 375 132C350 156 311 137 311 99C309 49 351 31 375 54Z M375 93C376 66 347 68 348 95C348 122 375 119 375 93Z M465 107C469 125 494 120 506 110L524 132C491 161 425 150 425 98C425 26 535 24 526 101Z M463 86L491 82C490 61 465 65 463 86Z M532 15L574 11L571 145L535 146Z M582 93C582 25 688 27 690 95C692 162 583 166 582 93Z M649 96C650 66 619 65 621 97C623 129 651 123 649 96Z M636 38C641 8 666 1 689 3C681 30 663 39 636 38Z M630 37C612 37 599 28 598 12C617 10 630 19 630 37Z'
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .table{position:absolute;inset:0;isolation:isolate;--cream:#fffbe5;--red:#fa5638;--green:#066750}
     .table button{padding:0;border:0;background:none;cursor:pointer}
@@ -45,6 +46,7 @@ export function mount(root,p,api){
     .lettering{inset:0;width:100%;height:100%;overflow:visible}
     .press{left:41.5%;bottom:4.7%;width:20%;fill:var(--face)}
     .b0 .press{fill:var(--cream)}
+    .press.named{width:44%;left:29.5%}
     .table .opener{display:block;width:100%;height:100%;border-radius:inherit;touch-action:manipulation}
     .table .opener:focus-visible{outline:3px solid var(--accent);outline-offset:7px}
     .board{transition:translate .34s cubic-bezier(.16,.78,.28,1)}
@@ -72,7 +74,7 @@ export function mount(root,p,api){
     .table.tall .instruction,.table.tall .return{font-size:min(4.35cqw,5.7cqh)}
     .table.tall .prose h3{font-size:min(9.2cqw,11cqh)}
   `)
-  const table=api.el('section',{class:'table','aria-label':'Tangelo picture books'},root)
+  const table=api.el('section',{class:'table','aria-label':brandName+' picture books'},root)
   const headline=api.el('h2',{class:String(p.heading).length>24?'long':''},table,p.heading)
   const cue=api.el('p',{class:'desktop-cue'},table)
   const svg=(host,viewBox,cls)=>api.svg('svg',{viewBox,class:cls,'aria-hidden':true},host)
@@ -83,6 +85,32 @@ export function mount(root,p,api){
   sprig()
   function arrow(host,right=false){
     cut(svg(host,'0 0 68 36'),'M4 17L21 1L25 5L13 16L64 14L64 21L13 20L25 31L21 35Z','currentColor',{transform:right?'translate(68 0) scale(-1 1)':null})
+  }
+  // Size the publisher's name in the drawing's own units, including detached print artwork.
+  function pressName(host,cx,cy,width,height,fill){
+    const pen=api.el('canvas').getContext('2d')
+    pen.font='900 100px Archivo, Arial, sans-serif'
+    const lines=[brandName]
+    if(width<5*height&&brandName.length>13){
+      const spaces=Array.from(brandName.matchAll(/\s+/gu))
+      const split=spaces.sort((a,b)=>Math.abs(a.index-brandName.length/2)-Math.abs(b.index-brandName.length/2))[0]
+      if(split)lines.splice(0,1,brandName.slice(0,split.index),brandName.slice(split.index+split[0].length))
+    }
+    const boxes=lines.map(line=>pen.measureText(line))
+    const widths=boxes.map((b,i)=>Math.max(.15,b.width/100-.042*(Array.from(lines[i]).length-1)))
+    const rise=Math.max(.73,...boxes.map(b=>(b.actualBoundingBoxAscent||0)/100))
+    const fall=Math.max(.22,...boxes.map(b=>(b.actualBoundingBoxDescent||0)/100))
+    const step=rise+fall+.045,stack=step*lines.length+.23
+    const size=Math.min(height/stack,width*1.14/Math.max(...widths))
+    const top=cy-size*stack/2
+    lines.forEach((text,i)=>{
+      api.svg('text',{x:cx,y:top+size*(.25+rise+step*i),fill,'font-family':'Archivo, Arial, sans-serif',
+        'font-size':size,'font-weight':900,'letter-spacing':'-.042em','text-anchor':'middle',
+        textLength:Math.min(width,widths[i]*size),lengthAdjust:'spacingAndGlyphs'},host,text)
+    })
+    const x=cx+Math.min(width,widths[0]*size)/2-size*.23
+    api.svg('path',{d:'M0 0C5 -30 30 -37 53 -35C45 -8 27 1 0 0Z M-6 -1C-24 -1 -37 -10 -38 -26C-19 -28 -6 -19 -6 -1Z',
+      transform:'translate('+x+' '+(top+.21*size)+') scale('+(.0054*size)+')',fill},host)
   }
   const prologue=[
     ['Half past Moon','#a8dfd1',p.ink,{paper:'#a8dfd1',ink:p.ink,accent:'#ffe24d',rays:'#f45438',night:p.accent},'Slide the moon across the sun.'],
@@ -123,7 +151,8 @@ export function mount(root,p,api){
         cut(v,'M0 0Q-26 -34 4 -46Q24 -21 0 0ZM3 -35L-3 -10L1 -14Z',face,{transform:'translate('+x+' '+y+') rotate('+a+')','fill-rule':'evenodd'})
       }
     }
-    cut(svg(dress,'0 0 693 196','press'),imprint,'inherit',{'fill-rule':'evenodd'})
+    if(brandName===meta.brand)cut(svg(dress,'0 0 693 196','press'),imprint,'inherit',{'fill-rule':'evenodd'})
+    else pressName(svg(dress,'0 0 432 62','press named'),216,31,420,59,'inherit')
     const open=api.el('button',{class:'opener',type:'button','aria-label':'Open '+title,'aria-expanded':'false'},board)
     const page=api.el('div',{class:'sheet'},book)
     const prose=api.el('div',{class:'prose'},page)

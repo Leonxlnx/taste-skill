@@ -3,7 +3,7 @@ export const meta={
   tags:['decorative arts','stained glass','pattern design','SVG'],parts:['trellis-dissection'],ratio:1.55,
   use:'Isolate a piece of a Tiffany lampshade, then unfold a new ornamental repeat based on its shape. Take home one seamless vector tile.',
   interaction:'Choose leaf, grapes or trellis. Open the patterned border, change the repeat size and save the tile. Escape returns to the shade.',
-  defaults:{paper:'#0d1d1b',ink:'#ffefc9',accent:'#deb875',font:'"Instrument Serif",Georgia,serif',
+  defaults:{brandName:'Vitrum',paper:'#0d1d1b',ink:'#ffefc9',accent:'#deb875',font:'"Instrument Serif",Georgia,serif',
     images:['@studio/6'],title:'Grape Trellis',credit:'Tiffany Studios, c. 1905–10',duration:3400}
 }
 
@@ -56,6 +56,7 @@ function tile(api,field,p,motif){
   dot(base,100,100,3.6,tones[3])
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .room{position:absolute;inset:0;--selvage:min(18cqw,26cqh);--label:min(1.6cqw,2.7cqh)}
     .lamp{position:absolute;inset:0 var(--selvage) 0 0}
@@ -83,7 +84,7 @@ export function mount(root,p,api){
       .tools strong{font-size:min(9cqw,6cqh);text-align:center;grid-column:1/-1;grid-row:1}
     }
   `)
-  const room=api.el('section',{class:'room','aria-label':'Vitrum stained glass studies'},root)
+  const room=api.el('section',{class:'room','aria-label':brandName+' stained glass studies'},root)
   const host=api.el('div',{class:'lamp'},room)
   const lamp=api.part('trellis-dissection',host,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,images:p.images,title:p.title,credit:p.credit,duration:p.duration*.76})
   const wall=api.svg('svg',{class:'wall','aria-hidden':'true'},room)
@@ -150,7 +151,8 @@ export function mount(root,p,api){
     const file=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})
     if(url)URL.revokeObjectURL(url)
     url=URL.createObjectURL(file)
-    const anchor=api.el('a',{href:url,download:'vitrum-'+['leaf','grapes','trellis'][current]+'.svg',hidden:''},room)
+    const imprint=brandName.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,48).replace(/^-+|-+$/g,'')||'repeat'
+    const anchor=api.el('a',{href:url,download:imprint+'-'+['leaf','grapes','trellis'][current]+'.svg',hidden:''},room)
     anchor.click();anchor.remove()
   })
   select(0)

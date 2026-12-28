@@ -3,12 +3,13 @@ export const meta={
   parts:['rostrum-pass'],tags:['photography','exposure','test strip','detail'],ratio:1.55,
   use:'Compare half-stop changes on an exposure strip and follow the edge of a splash through a moving enlargement.',
   interaction:'Trace a path over the wide frame, then scrub the close-up. Arrow keys move the crop, Enter plots, Space plays, Escape restores. Choose a test exposure by tapping a strip or using its arrow keys.',
-  defaults:{font:'Archivo, Arial, sans-serif',paper:'#230e19',ink:'#ffb6d2',accent:'#fff6e8',
+  defaults:{brandName:'Blur School',font:'Archivo, Arial, sans-serif',paper:'#230e19',ink:'#ffb6d2',accent:'#fff6e8',
     images:['@motion/2'],duration:4750,heading:'Highlights',zoom:3.3,
     assignment:'Catch a splash in side light at 1/1000\u00a0s. How bright can you go before the drops merge?',
     tip:'Trace the spray to see it up close.'}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .study{position:absolute;inset:0;display:grid;grid-template-columns:18% 82%;grid-template-rows:68% 32%}
     .lettering{position:relative;grid-area:1/1/3/2;color:var(--ink);margin:0}
@@ -51,7 +52,7 @@ export function mount(root,p,api){
       .strip-caption{font-size:min(4.04cqw,2.32cqh)}.exposure{gap:.7cqh}
     }
   `)
-  const sheet=api.el('section',{class:'study','aria-label':'Blur School exposure study'},root)
+  const sheet=api.el('section',{class:'study','aria-label':brandName+' exposure study'},root)
   const title=api.el('h2',{class:'lettering'},sheet)
   const banner=api.svg('svg',{viewBox:'0 0 800 178',preserveAspectRatio:'none'},title)
   api.svg('text',{x:3,y:132,textLength:782,lengthAdjust:'spacingAndGlyphs'},banner,p.heading)

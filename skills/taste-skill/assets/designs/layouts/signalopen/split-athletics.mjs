@@ -4,6 +4,7 @@ export const meta={
   use:'Explore ten sports photographs with a simulated photo-finish camera. Pick a new cover from the twisting filmstrip.',
   interaction:'Pull sideways to aim the finish camera and up to lengthen its trail. Tap or use arrows for another exposure. Open Filmstrip to pull a new frame into the cover. Escape returns without changing it.',
   defaults:{
+    brandName:'Split',
     paper:'#0D0B19',ink:'#FAFAFC',accent:'#DEFF2D',font:'Archivo, Arial, sans-serif',duration:2110,
     images:[0,7,2,1,8,5,3,4,9,6].map(i=>'@motion/'+i),
     phoneStart:1,
@@ -24,6 +25,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const files=(p.images||[]).filter(Boolean),n=files.length
   const rotate=i=>[...files.slice(i),...files.slice(0,i)]
   api.css(`
@@ -59,9 +61,9 @@ export function mount(root,p,api){
     }
   `)
   const mount=api.el('div',{class:'splice'},root)
-  const race=api.el('div',{class:'race',role:'region','aria-label':'Split — sports photography'})
+  const race=api.el('div',{class:'race',role:'region','aria-label':brandName+' — sports photography'})
   const film=api.el('div',{class:'sequence',role:'region','aria-label':'Choose the next cover'})
-  const cut=api.transition('racing-solidus',mount,race,film,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,text:'SPLIT'})
+  const cut=api.transition('racing-solidus',mount,race,film,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,text:brandName.toUpperCase()})
   const track=api.el('div',{class:'finish'},race)
   const strip=api.el('div',{class:'curl'},film)
   const camera=api.part('race-finish',track,{paper:p.paper,ink:p.paper,accent:p.accent,angle:17,stretch:.43,images:files,duration:p.duration})
@@ -70,6 +72,23 @@ export function mount(root,p,api){
   function lettering(parent,cls){
     const svg=api.svg('svg',{class:cls,viewBox:'0 0 553 104','aria-hidden':true,preserveAspectRatio:'none'},parent)
     const word=api.svg('g',{transform:'translate(32 1) skewX(-17)'},svg)
+    if(brandName!==meta.brand){
+      const caps=brandName.toUpperCase()
+      const type=api.svg('text',{'font-family':p.font,'font-size':147,'font-weight':900,'letter-spacing':-5},word,caps)
+      const ruler=api.el('canvas').getContext('2d')
+      function fit(){
+        ruler.font='900 147px '+p.font
+        const m=ruler.measureText(caps)
+        const width=type.getComputedTextLength()||m.width||1
+        const height=Math.max(1,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)
+        const sy=Math.min(98/height,1030/width),sx=Math.min(511/width,sy*1.44)
+        const x=260-width*sx*.5,y=51+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*sy*.5
+        type.setAttribute('transform','translate('+x+' '+y+') scale('+sx+' '+sy+')')
+      }
+      fit()
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+      return svg
+    }
     const mark=d=>api.svg('path',{d,'fill-rule':'evenodd'},word)
     mark('M129 33H85Q84 22 65 22Q49 22 49 28Q49 33 65 35L94 38C120 41 131 50 131 67C131 91 110 102 66 102C21 102 0 90 0 66H45Q46 79 66 79Q84 79 84 73Q84 67 69 65L40 62C14 59 3 49 3 33C3 10 24 0 67 0Q126 0 129 33Z')
     mark('M135 2H208Q259 2 259 40Q259 78 209 78H179V100H135ZM179 28V52H202Q214 52 214 40Q214 28 202 28Z')

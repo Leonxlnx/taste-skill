@@ -5,6 +5,7 @@ export const meta={
   use:'Open an illustrated essay about work on the railroad, then study the untrimmed photographs and their details.',
   interaction:'Pull the prints towards the margins. Open the photographs to browse with the arrows. Escape returns to the cover.',
   defaults:{
+    brandName:'Roundhouse Editions',
     paper:'#faf8f3', ink:'#1c1917', accent:'#9a2c20', font:'"Instrument Serif", Georgia, serif',
     lines:['THE','RAILROAD','AT','WORK'], duration:920,
     placement:[[79.6,61.4,31.2,33],[26.5,65,21.4,23],[14.4,55.4,13.8,15.2],
@@ -24,6 +25,7 @@ export const meta={
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .book,.inside{position:absolute;inset:0;isolation:isolate}
     .jacket{position:absolute;inset:7.6% 0 9.7%}
@@ -70,7 +72,7 @@ export function mount(root,p,api) {
   `)
   const cover=api.el('div',{class:'book'},root)
   // A small winged driving wheel serves as the publisher's device.
-  const seal=api.svg('svg',{class:'wheel',viewBox:'-52 -21 104 42',role:'img','aria-label':meta.brand},cover)
+  const seal=api.svg('svg',{class:'wheel',viewBox:'-52 -21 104 42',role:'img','aria-label':brandName},cover)
   const jet=api.svg('g',{fill:'var(--accent)'},seal)
   for(const s of [-1,1]) {
     api.svg('path',{transform:'scale('+s+' 1)',d:'M12 -14 H51 L46 -8 H17 Z M18 -6 H44 L39 0 H18 Z M18 2 H37 L32 8 H16 Z'},jet)

@@ -3,11 +3,12 @@ export const meta={
   parts:['lacquer-signet'],ratio:1.58,tags:['correspondence','paper','wax','personalisation'],
   use:'Pair an envelope with sealing wax, then press a personal die into the wax.',
   interaction:'Choose paper and wax, enter up to three initials and press the seal. Tap the envelope to strike the die again.',
-  defaults:{paper:'#0d332f',ink:'#ffedce',accent:'#ba2638',font:'Instrument Serif, Georgia, serif',text:'JL',
+  defaults:{brandName:'Billet doux',paper:'#0d332f',ink:'#ffedce',accent:'#ba2638',font:'Instrument Serif, Georgia, serif',text:'JL',
     stocks:[['Petal','#f0cfc6','#69223a'],['Oat','#f1e4c9','#665126'],['Mist','#c2d7dd','#27495b']],
     waxes:[['Garnet'],['Honey','#dda646'],['Juniper','#357466']],duration:1550}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,svg,on}=api
   api.css(`
     .counter{--width:min(60cqw,89cqh);position:absolute;inset:0;display:grid;grid-template-columns:1fr var(--width) 1fr;
@@ -79,7 +80,22 @@ export function mount(root,p,api){
     svg('circle',{cx:151,cy:64,r:2.5,fill:'var(--paper)'},mark)
     svg('path',{d:'M175 69Q184 86 165 92Q152 96 157 102Q163 111 186 94M179 69Q185 58 168 48Q155 42 160 35Q164 30 180 38',fill:'none',stroke:'currentColor','stroke-width':1.8},mark)
   }
-  swallow();el('span',{},name,meta.brand);swallow()
+  swallow();el('span',{},name,brandName);swallow()
+  if(brandName!==meta.brand){
+    // Size the entire engraving so both swallows remain in the margin.
+    name.style.width='max-content'
+    name.style.whiteSpace='nowrap'
+    function fitName(){
+      name.style.fontSize=''
+      const limit=table.clientWidth*.91,natural=name.offsetWidth
+      if(limit>0&&natural>limit){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(name).fontSize)
+        name.style.fontSize=size*limit/natural+'px'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const stock=el('div',{class:'stock',role:'group','aria-label':'Envelope colour'},table)
   const letter=el('div',{class:'letter'},table),host=el('div',{class:'die'},letter)
   const wax=el('div',{class:'wax',role:'group','aria-label':'Sealing wax'},table)

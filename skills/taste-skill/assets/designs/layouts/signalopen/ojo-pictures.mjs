@@ -4,6 +4,7 @@ export const meta={
   use:'Turn a spiral of portraits, street photographs and landscapes, then watch a silent montage of eleven shots.',
   interaction:'Pull the spiral, tap a still or use the arrow keys to turn it. Press the Ojo mark to screen the cut. Drag the film or use the arrows to scrub, Space to pause and Escape to return.',
   defaults:{
+    brandName:'Ojo Pictures',
     paper:'#030303',ink:'#FAF9F4',accent:'#FF4931',font:'Archivo, Arial, sans-serif',
     images:['@fashion/2','@city/8','@fashion/7','@coast/8','@motion/9','@city/9','@fashion/0','@coast/4',
       '@fashion/4','@motion/2','@city/6','@fashion/6','@alpine/4','@fashion/9','@motion/7','@coast/7',
@@ -44,6 +45,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const files=(p.images||[]).filter(Boolean)
   const alts=files.map((_,i)=>String(p.alts?.[i]||'Photograph '+(i+1)))
   const order=(p.cut?.length?p.cut:meta.defaults.cut).map(i=>Math.abs(Math.trunc(+i)||0)%Math.max(1,files.length))
@@ -90,23 +92,45 @@ export function mount(root,p,api){
     }
   `)
   const host=api.el('div',{class:'change'},root)
-  const cover=api.el('div',{class:'cover',role:'group','aria-label':'Ojo Pictures'})
-  const cinema=api.el('div',{class:'cinema',role:'region','aria-label':'Ojo Pictures, silent showreel'})
+  const cover=api.el('div',{class:'cover',role:'group','aria-label':brandName})
+  const cinema=api.el('div',{class:'cinema',role:'region','aria-label':brandName+', silent showreel'})
   const gate=api.transition('anamorphic-chase',host,cover,cinema,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font})
   const spiral=api.el('div',{class:'spiral'},cover)
   const reel=api.part('rising-reel',spiral,{images:files,alts,paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration})
   api.el('div',{class:'shade'},cover)
-  const mark=api.el('button',{class:'mark',type:'button','aria-label':'Ojo Pictures — play the showreel'},cover)
+  const mark=api.el('button',{class:'mark',type:'button','aria-label':brandName+' — play the showreel'},cover)
   const logo=api.svg('svg',{class:'title',viewBox:'0 0 310 143',fill:'currentColor','aria-hidden':true},mark)
-  // Two offset optical counters and a low hook give the logotype its own sight line.
+  // Detach the two moving eyes from the original monogram on a renamed reel.
+  const custom=brandName!==meta.brand
+  const optics=custom?api.svg('g',{transform:'translate(76 0) scale(.51)'},logo):logo
   const eyes=[66,244].map(cx=>{
-    api.svg('ellipse',{cx,cy:75,rx:65,ry:45},logo)
-    return api.svg('ellipse',{class:'iris',cx,cy:75,rx:25.5,ry:31.7},logo)
+    api.svg('ellipse',{cx,cy:75,rx:65,ry:45},optics)
+    return api.svg('ellipse',{class:'iris',cx,cy:75,rx:25.5,ry:31.7},optics)
   })
-  api.svg('path',{d:'M136 32H174V103Q174 142 122 142H97L102 127H111Q136 127 136 106Z'},logo)
-  api.svg('path',{class:'spark',d:'M139 1Q139 -1 142 0L175 12Q180 14 175 16L142 28Q139 29 139 26Z'},logo)
-  const films=api.svg('text',{x:176,y:141,'font-family':'var(--font)','font-size':16,'font-weight':640,'letter-spacing':3,textLength:104,lengthAdjust:'spacingAndGlyphs'},logo,'PICTURES')
-  films.style.fontFamily='var(--font)'
+  if(!custom)api.svg('path',{d:'M136 32H174V103Q174 142 122 142H97L102 127H111Q136 127 136 106Z'},logo)
+  api.svg('path',{class:'spark',d:'M139 1Q139 -1 142 0L175 12Q180 14 175 16L142 28Q139 29 139 26Z'},optics)
+  if(!custom){
+    const films=api.svg('text',{x:176,y:141,'font-family':'var(--font)','font-size':16,'font-weight':640,'letter-spacing':3,textLength:104,lengthAdjust:'spacingAndGlyphs'},logo,'PICTURES')
+    films.style.fontFamily='var(--font)'
+  }else{
+    const chars=Array.from(brandName.normalize()),mid=chars.length/2
+    const breakAt=chars.reduce((at,c,i)=>/\s/.test(c)&&Math.abs(i-mid)<Math.abs(at-mid)?i:at,-1)
+    const rows=chars.length>13&&breakAt>0
+      ?[chars.slice(0,breakAt).join('').trim(),chars.slice(breakAt).join('').trim()]:[brandName]
+    rows.forEach((row,i)=>{
+      const name=api.svg('text',{'font-family':p.font,'font-size':85,'font-weight':850,'letter-spacing':-4},logo,row)
+      function fit(){
+        const b=name.getBBox()
+        if(!b.width||!b.height)return
+        const sy=Math.min((rows.length>1?33:61)/b.height,440/b.width)
+        const sx=Math.min(304/b.width,sy*1.22)
+        const x=155-(b.x+b.width*.5)*sx,y=(rows.length>1?86+i*38:102)-(b.y+b.height*.5)*sy
+        name.setAttribute('transform','translate('+x+' '+y+') scale('+sx+' '+sy+')')
+      }
+      fit()
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+    })
+  }
   function look(x,y,s=1){
     eyes.forEach((iris,i)=>iris.setAttribute('transform','translate('+(x*19+(i?-1:1)*1.3)+' '+(75*(1-s)+y*6)+') scale(1 '+s+')'))
   }

@@ -5,15 +5,50 @@ export const meta = {
   interaction:'Flick the posters sideways, select a leaf or its title to read it, or open the poster index. Arrows step through the file. Escape returns to the ring.',
   ratio:1.55,
   defaults:{
+    brandName:'Half Turn',
     paper:'#F5F6F8',ink:'#08090C',accent:'#193ED7',font:'DM Sans, Arial, sans-serif',
     images:Array.from({length:12},(_,i)=>'@prints/'+i),
+    workIds:Array.from({length:12},(_,i)=>'print-'+(i+1)),
     titles:['Everyday Concrete','Passage','Nazaré','Oxbow','Fonderie','Corvus','Refraction','Shell Chair','Körper und Raum','Breaks','Herbaria','Light and Substance'],
-    formats:['500 × 625 mm','400 × 500 mm','800 × 1000 mm','600 × 750 mm'],
+    formats:Array.from({length:12},(_,i)=>['500 × 625 mm','400 × 500 mm','800 × 1000 mm','600 × 750 mm'][i%4]),
+    credits:['Photograph by Joel Filipe','Photograph by chuttersnap','Photograph by Dmytro Barylo','Photograph by Neal Herbert, NPS','','Photograph by Jacob W. Frank, NPS','','Photograph by Andrew Jasso','Photograph by Sergej Majboroda','Photograph by William P. Gottlieb','Photograph by Rodion Kutsaev',''],
+    alts:["A block of concrete beside a red rectangle","Red light down a narrow passage","A surfer under a wave at Nazaré","A bison in profile","A silver ring on a red field","A raven against the sky","A thin beam of red light","A black shell chair","A ladder behind a large red K","Drums in close-up","Black flowers printed on yellow","Overlapping translucent geometric shapes"],
+    notes:["Look for the thin line of blue beside each window.","Watch the door frame split as the print moves.","A second horizon forms at the crest of the wave.","The outline of the horn shows where the inks part.","Slide the blue reflection off the metal.","The bird’s beak makes a fine registration mark.","Follow the sharp edge of the light.","Print the chair twice and the wire legs give away the slightest slip.","Align a single rung. Then check the rest of the ladder.","Watch the curved rims as one screen turns.","Separate the petals from their shadows.","Slide the transparent shapes over one another."],
+    focusYs:[.66,.47,.54,.52,.62,.65,.56,.76,.44,.49,.59,.56],
     duration:2500
   }
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const rename=brandName!==meta.brand
+  // Keep the original cap height relationship. Split at a space if there is
+  // one, otherwise cut a single name between complete graphemes.
+  function setWords(pair){
+    if(!rename)return
+    const points=typeof Intl.Segmenter==='function'
+      ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(brandName),g=>g.segment)
+      : Array.from(brandName)
+    const breaks=points.flatMap((c,i)=>/\s/.test(c)?[i]:[])
+    const half=points.length/2
+    const cut=breaks.sort((a,b)=>Math.abs(a-half)-Math.abs(b-half))[0]??Math.ceil(half)
+    const words=[points.slice(0,cut),points.slice(cut)].map(letters=>letters.join('').trim())
+    const letters=pair.map((svg,i)=>api.svg('text',{
+      'font-size':115,'font-weight':730,'letter-spacing':'-.065em',fill:'currentColor'
+    },svg,words[i]))
+    function fit(){
+      if(api.signal.aborted)return
+      const boxes=letters.map(g=>g.getBBox())
+      const widths=[231,251]
+      const scale=Math.min(1.2,...boxes.map((b,i)=>Math.min((widths[i]-3)/Math.max(1,b.width),101/Math.max(1,b.height))))
+      letters.forEach((g,i)=>{
+        const b=boxes[i],left=i?widths[i]-b.width*scale-1:1
+        g.setAttribute('transform','translate('+(left-b.x*scale)+' '+(51.5-(b.y+b.height/2)*scale)+') scale('+scale+')')
+      })
+    }
+    fit()
+    root.ownerDocument.fonts?.ready.then(fit)
+  }
   api.css(`
     .ht{position:absolute;inset:0;isolation:isolate;background:var(--paper);--top:max(4cqh,25px);--mid:46.5%;--bottom:max(8cqh,39px);--ease:cubic-bezier(.16,.76,.19,1)}
     .machine{position:absolute;width:100%;height:90%;left:0;top:var(--mid);transform:translateY(-50%)}
@@ -77,11 +112,13 @@ export function mount(root,p,api) {
   `)
   const stage=api.el('div',{class:'ht'},root)
   const host=api.el('div',{class:'machine'},stage)
-  const heading=api.el('div',{class:'logotype',role:'img','aria-label':'Half Turn'},stage)
+  const heading=api.el('div',{class:'logotype',role:'img','aria-label':brandName},stage)
   // Two hand-lettered halves share a cap height and a cut across the joints.
+  const pair=[]
   function word(name,width,d){
     const svg=api.svg('svg',{class:'word '+name,viewBox:'0 0 '+width+' 103',fill:'currentColor','aria-hidden':'true'},heading)
-    api.svg('path',{d,'fill-rule':'evenodd'},svg)
+    pair.push(svg)
+    if(!rename)api.svg('path',{d,'fill-rule':'evenodd'},svg)
   }
   word('half',231,`
     M0 2H20V42H56V2H76V101H56V60H20V101H0Z
@@ -95,6 +132,7 @@ export function mount(root,p,api) {
     M138 26H157V40C161 29 169 24 181 24H183V44H177C165 44 158 52 158 66V101H138Z
     M187 26H206L207 36C212 28 220 24 229 24C244 24 251 34 251 52V101H231V57C231 47 228 41 220 41C212 41 207 48 207 58V101H187Z`)
 
+  setWords(pair)
   const key=api.el('button',{class:'index-key',type:'button','aria-expanded':'false','aria-controls':'ht-index'},stage)
   const mill=api.svg('svg',{class:'mill',viewBox:'-21 -21 42 42','aria-hidden':'true'},key)
   for(let i=0;i<12;i++){
@@ -130,7 +168,7 @@ export function mount(root,p,api) {
   let active=0,open=false,indexing=false
   const items=photos.map((src,i)=>{
     const item=api.el('button',{class:'entry',type:'button'},files)
-    api.el('img',{src,alt:'',decoding:'async',draggable:'false'},item)
+    api.el('img',{src,alt:p.alts?.[i]||'',decoding:'async',draggable:'false'},item)
     api.el('span',{},item,titleAt(i))
     api.on(item,'click',()=>{
       setIndex(false,true)
@@ -159,15 +197,23 @@ export function mount(root,p,api) {
     const i=active%n
     stage.classList.toggle('lifted',open)
     name.textContent=titleAt(i)
-    size.textContent=open?'Return to file':formats[i%formats.length]
+    size.textContent=open?'Return to file':formats[i%formats.length]||'Inspect print'
     caption.setAttribute('aria-label',(open?'Return to file from ':'Inspect ')+name.textContent)
     mill.style.transform='rotate('+(active*10)+'deg)'
     items.forEach((item,j)=>item.setAttribute('aria-current',String(i===j)))
+  }
+  function choose(index){
+    const i=index%n
+    if(photos[i])root.dispatchEvent(new CustomEvent('select',{bubbles:true,composed:true,
+      detail:{id:p.workIds?.[i]||'print-'+(i+1),index:i,title:titleAt(i),format:formats[i%formats.length]||'',
+        credit:p.credits?.[i]||'',alt:p.alts?.[i]||titleAt(i),text:p.notes?.[i]||'',focusY:p.focusYs?.[i]??.5}
+    }))
   }
   function select(index,open){
     book.root.dispatchEvent(new CustomEvent('proofselect',{detail:{index,open}}))
   }
   api.on(host,'proofchange',e=>report(e.detail))
+  api.on(host,'proofpick',e=>choose(e.detail.index))
   const book=api.part('radial-proofbook',host,{...p,images:photos})
   setIndex(false)
   api.on(key,'click',()=>setIndex(!indexing))

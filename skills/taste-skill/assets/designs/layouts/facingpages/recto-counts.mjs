@@ -4,12 +4,14 @@ export const meta={
   use:'Test all three Czech forms in a counting book against the English edition. A live number sets both the flock size and the wording.',
   interaction:'Type a digit into the large numeral, drag across the birds, or use the plus, minus or arrow keys. Examine what happens at two and five.',
   defaults:{
+    brandName:'Recto',
     paper:'#cde4f0',ink:'#171636',accent:'#ffcf38',font:'Fraunces, Georgia, serif',duration:5300,
     count:4,forms:{one:'vlaštovka',few:'vlaštovky',other:'vlaštovek'},english:['swallow','swallows']
   }
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const clamp=n=>Math.min(9,Math.max(1,Math.round(Number(n)||1)))
   const forms={...meta.defaults.forms,...p.forms}
   let count=clamp(p.count)
@@ -47,7 +49,7 @@ export function mount(root,p,api){
       .numeral{font-size:59cqw}
     }
   `)
-  const leaf=api.el('section',{class:'leaf','aria-label':'Recto counting book in Czech and English'},root)
+  const leaf=api.el('section',{class:'leaf','aria-label':brandName+' counting book in Czech and English'},root)
   const sky=api.el('div',{class:'flock'},leaf)
   const rule=api.el('div',{class:'rule'},leaf)
   const mark=api.svg('svg',{viewBox:'0 0 90 80','aria-hidden':true,fill:'currentColor'},rule)

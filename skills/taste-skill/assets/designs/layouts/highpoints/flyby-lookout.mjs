@@ -3,12 +3,13 @@ export const meta={
   ratio:1.6,parts:['swift-migration'],tags:['seabirds','coast','photography','lettering','conservation'],
   use:'Open a spring seabird count with two views of the coast. Follow the flock from the surf to a sea stack.',
   interaction:'Move the binoculars over the surf. Tap to follow the birds to the rock. Left and right arrows change views.',
-  defaults:{paper:'#162954',ink:'#f1f8db',accent:'#e1fd57',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Flyby',paper:'#162954',ink:'#f1f8db',accent:'#e1fd57',font:'Archivo, Arial, sans-serif',
     images:['@coast/7','@coast/1'],campaign:'Spring\nSeabird Count',
     actions:['Look toward the stack','Return to the surf'],descriptions:['Birds above the surf','A sea stack seen from shore'],duration:1750}
 }
 export function mount(root,p,api){
   const {el,svg,on}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css('.flyby{position:absolute;inset:0;display:grid;grid-template-rows:26% 62% 12%;justify-items:center;isolation:isolate}'+
     '.mast{display:flex;align-items:center;justify-content:space-between;width:91%;padding:1cqh 0 0;gap:4%}'+
     '.signature{display:block;width:60%;height:78%;overflow:visible;color:var(--accent)}'+
@@ -33,12 +34,32 @@ export function mount(root,p,api){
   const cover=el('div',{class:'flyby'},root)
   const mast=el('div',{class:'mast'},cover)
   // The cut of both Ys follows the split primaries on the bird.
-  const mark=svg('svg',{class:'signature',viewBox:'0 0 506 117',preserveAspectRatio:'none',role:'img','aria-label':'Flyby'},mast)
-  const face=svg('g',{transform:'translate(18 2) skewX(-9)',fill:'currentColor','fill-rule':'evenodd'},mark)
-  svg('path',{d:'M0 0H91L82 26H34V46H78L70 70H34V113H0Z M95 0H129V87H181L171 113H95Z'},face)
-  svg('path',{d:'M139 0H177L197 43L218 0H254L213 75V113H180V75Z'},face)
-  svg('path',{d:'M257 0H320C338 0 354 8 354 28Q354 46 338 53Q358 59 358 80C358 103 342 113 318 113H257ZM289 23V44H308C325 44 325 23 310 23ZM289 66V90H309C328 90 328 66 308 66Z'},face)
-  svg('path',{d:'M348 0H386L406 43L427 0H488L469 12H450L465 15L448 25H436L447 28L422 75V113H389V75Z'},face)
+  const mark=svg('svg',{class:'signature',viewBox:'0 0 506 117',preserveAspectRatio:'none',role:'img','aria-label':brandName},mast)
+  if(brandName===meta.brand){
+    const face=svg('g',{transform:'translate(18 2) skewX(-9)',fill:'currentColor','fill-rule':'evenodd'},mark)
+    svg('path',{d:'M0 0H91L82 26H34V46H78L70 70H34V113H0Z M95 0H129V87H181L171 113H95Z'},face)
+    svg('path',{d:'M139 0H177L197 43L218 0H254L213 75V113H180V75Z'},face)
+    svg('path',{d:'M257 0H320C338 0 354 8 354 28Q354 46 338 53Q358 59 358 80C358 103 342 113 318 113H257ZM289 23V44H308C325 44 325 23 310 23ZM289 66V90H309C328 90 328 66 308 66Z'},face)
+    svg('path',{d:'M348 0H386L406 43L427 0H488L469 12H450L465 15L448 25H436L447 28L422 75V113H389V75Z'},face)
+  }else{
+    // Keep the forward rake, with real type for names that have no drawn glyphs.
+    mark.style.minWidth='0'
+    const lockup=svg('g',{fill:'currentColor','font-size':100,'font-weight':900,'letter-spacing':'-.045em'},mark)
+    const type=svg('g',{transform:'skewX(-9)'},lockup)
+    const copy=brandName.toUpperCase()
+    const gaps=Array.from(copy.matchAll(/\s+/g),m=>m.index)
+    const split=gaps.sort((a,b)=>Math.abs(a-copy.length/2)-Math.abs(b-copy.length/2))[0]
+    const rows=copy.length>8&&split?[copy.slice(0,split),copy.slice(split).trimStart()]:[copy]
+    rows.forEach((row,i)=>svg('text',{x:0,y:i*96},type,row))
+    const guessed=Math.max(...rows.map(row=>Array.from(row).length))*74+24
+    mark.setAttribute('viewBox','-5 -90 '+guessed+' '+(110+96*(rows.length-1)))
+    function fit(){
+      const box=lockup.getBBox?.()
+      if(box?.width&&box.height)mark.setAttribute('viewBox',[box.x-2,box.y-2,box.width+4,box.height+4].join(' '))
+    }
+    api.resize((w,h)=>{mark.setAttribute('preserveAspectRatio',w<h?'xMidYMid meet':'xMinYMid meet');fit()})
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   el('div',{class:'project'},mast,p.campaign)
   const finder=el('button',{class:'finder',type:'button'},cover)
   const lens=el('span',{class:'glass','aria-hidden':true},finder)

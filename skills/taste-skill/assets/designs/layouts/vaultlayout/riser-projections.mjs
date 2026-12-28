@@ -4,7 +4,7 @@ export const meta={
   tags:['projection design','public art','urbanism','photography','maquette'],
   use:'Try three photographic commissions on a five-wall projection model. Each commission keeps its own arrangement.',
   interaction:'Choose a series on the floor. Pull a wall up, tap to isolate it or tab to a roof and use the arrows. Press the active name again to run the choreography.',
-  defaults:{
+  defaults:{brandName:'Riser',
     paper:'#B4B6F1',ink:'#171831',accent:'#DEFA8B',font:'Archivo,Arial,sans-serif',duration:2790,
     projects:['Figures','Gardens','City'],
     images:['@fashion/0','@fashion/3','@fashion/1','@fashion/5','@fashion/7',
@@ -14,6 +14,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .ground{position:absolute;inset:0;isolation:isolate;overflow:hidden}
     .lot{position:absolute;width:112%;height:94%;left:-6%;top:-1%;transform-origin:50% 77%}
@@ -24,6 +25,10 @@ export function mount(root,p,api){
       font-size:min(10.3cqw,12.95cqh);font-weight:850;line-height:.77;letter-spacing:-.086em}
     .riser svg{width:.9em;height:.87em;fill:currentColor;margin-top:.02em}
     .riser span{display:block}
+    .riser.named{font-size:min(10.3cqw,11.75cqh)}
+    .riser.named>div{width:2.38em}
+    .riser.named span{line-height:.98;letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
+    .riser.named small{white-space:nowrap}
     .riser small{display:block;margin:.42em 0 0 .11em;font-weight:600;letter-spacing:-.045em;font-size:.23em;line-height:1}
     .reels{position:absolute;bottom:4.7%;right:4.15%;display:flex;align-items:center;gap:.55em;
       font-size:min(3.3cqw,5.3cqh);line-height:1;letter-spacing:-.067em;
@@ -37,6 +42,7 @@ export function mount(root,p,api){
     @container(max-aspect-ratio:1/1){
       .lot{width:min(111%,73cqh);height:73.8%;top:1.2%;left:50%;translate:-50% 0}
       .riser{top:75%;left:5.25%;font-size:min(16cqw,11cqh)}
+      .riser.named{font-size:min(15cqw,9.3cqh)}
       .reels{font-size:min(7.5cqw,4.7cqh);right:5.75%;bottom:4.8%;flex-direction:column;align-items:flex-end;gap:0}
       .reels button{min-height:min(44px,6.45cqh);padding:.08em 0;max-width:34cqw}
       .reels button::before{bottom:.015em}
@@ -55,7 +61,25 @@ export function mount(root,p,api){
     api.svg('path',{d:'M'+x+' '+y+'h29V96H'+x+'Z'},glyph)
   }
   const lock=api.el('div',{},brand)
-  api.el('span',{},lock,'Riser')
+  const project=api.el('span',{},lock,brandName)
+  if(brandName!==meta.brand){
+    brand.classList.add('named')
+    // Fit only the title. Leave the stepped mark and caption at their original angle.
+    function fitName(){
+      const width=lock.clientWidth,height=glyph.clientHeight*1.13
+      if(!width||!height)return
+      let min=0,max=1.05
+      for(let i=0;i<10;i++){
+        const size=(min+max)/2
+        project.style.fontSize=size+'em'
+        if(project.scrollWidth>width||project.offsetHeight>height)max=size
+        else min=size
+      }
+      project.style.fontSize=min*.97+'em'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   api.el('small',{},lock,'Projection studies')
   const reels=api.el('div',{class:'reels',role:'group','aria-label':'Projection series'},ground)
   const models=[]

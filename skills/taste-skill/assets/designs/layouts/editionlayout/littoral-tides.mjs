@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Pull the water up or down, tap the tide control, or use the up and down arrows. Swipe across the sea, press left or right, or select the verse to turn the page.',
   ratio:1.6,
   defaults:{
+    brandName:'Littoral',
     paper:'#09262E',ink:'#F8F9F2',accent:'#CFEEF0',font:'Instrument Serif, Georgia, serif',
     text:'Littoral',images:['@coast/1','@coast/0','@coast/7','@coast/5','@coast/9'],
     poems:[
@@ -19,6 +20,7 @@ export const meta = {
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .lt{position:absolute;inset:0;isolation:isolate;--gutter:5.25cqw;--foot:max(9.2cqh,32px)}
     .sea,.light{position:absolute;inset:0;width:100%;height:100%}
@@ -56,7 +58,7 @@ export function mount(root,p,api){
   const stage=api.el('div',{class:'lt'},root)
   const host=api.el('div',{class:'sea'},stage)
   api.el('div',{class:'light'},stage)
-  const title=String(p.text||meta.defaults.text)
+  const title=p.text===meta.defaults.text?brandName:String(p.text||brandName)
   const type=api.el('canvas',{class:'type',role:'img','aria-label':title},stage)
   const source=api.el('canvas')
   const ctx=type.getContext('2d')
@@ -161,7 +163,7 @@ export function mount(root,p,api){
     if(directed)directed=e.detail
     else render(e.detail)
   })
-  const sea=api.part('soundings',host,{...p,images:photos})
+  const sea=api.part('soundings',host,{...p,text:title,images:photos})
   api.resize((width,height)=>{w=width;h=height;typeset()})
   const fonts=root.ownerDocument.fonts
   if(fonts)fonts.load('400 160px '+family,title).then(()=>{if(!api.signal.aborted)typeset()}).catch(()=>{})

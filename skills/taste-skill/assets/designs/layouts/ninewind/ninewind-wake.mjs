@@ -4,6 +4,7 @@ export const meta={
   use:'Close the account of a first tack with a poem that reads back from the water.',
   interaction:'Pull the water sideways, tap the sea or use the arrow keys to advance the poem. The last line leads back to the beginning.',
   defaults:{
+    brandName:'Ninewind',
     paper:'#051d2e',ink:'#fffbe5',accent:'#ff493d',font:'"Instrument Serif",Georgia,serif',
     images:['@coast/0','@coast/6','@coast/1'],duration:8700,
     openings:['Behind us,\na crooked','It frays into\na stitch of','Back ashore\nI still feel the'],
@@ -13,6 +14,8 @@ export const meta={
 
 export function mount(root,p,api){
   const {el,on,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const initial=brandName.normalize('NFC').toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]||Array.from(brandName)[0]
   api.css(`
     .poem{position:absolute;inset:0;cursor:grab;user-select:none;touch-action:pan-y pinch-zoom}
     .poem:active{cursor:grabbing}
@@ -67,11 +70,19 @@ export function mount(root,p,api){
     line(143,89,47,181,p.ink,.88)
     sail(main,p.ink);sail(jib,p.accent)
     c.fillStyle=p.accent;c.beginPath();c.moveTo(143,6);c.lineTo(99,13);c.lineTo(143,20);c.fill()
-    // The November check on the mainsail belongs to the school's N.
-    for(let i=0;i<16;i++){
-      const row=Math.floor(i/4),col=i%4
-      c.fillStyle=(row+col)%2?p.ink:'#1548ac'
-      c.fillRect(108+col*6,110+row*6,6.1,6.1)
+    if(initial==='N'){
+      // The November check on the mainsail belongs to the school's N.
+      for(let i=0;i<16;i++){
+        const row=Math.floor(i/4),col=i%4
+        c.fillStyle=(row+col)%2?p.ink:'#1548ac'
+        c.fillRect(108+col*6,110+row*6,6.1,6.1)
+      }
+    }else{
+      // The initial stays on the same small panel, including in the reflection.
+      c.fillStyle='#1548ac';c.fillRect(108,110,24,24)
+      c.font='900 23px Archivo,Arial,sans-serif'
+      c.textAlign='center';c.textBaseline='middle'
+      c.fillStyle=p.ink;c.fillText(initial,120,122,21)
     }
     c.fillStyle=p.paper;c.fill(new Path2D('M15 179Q142 185 249 175L216 196L52 197Z'))
     c.fillStyle=p.ink;c.fill(new Path2D('M17 180Q142 184 249 175L235 182Q145 188 28 186Z'))
@@ -112,7 +123,7 @@ export function mount(root,p,api){
       verse.style.scale=String(Math.min(1,13/Math.max(...lines[i].split('\n').map(s=>s.length)),2/lines[i].split('\n').length))
       verse.style.transformOrigin='0 0'
       label.textContent=i===2?'Read again':'Next line'
-      poem.setAttribute('aria-label',lines[i].replace(/\s+/g,' ')+' '+words[i]+' '+label.textContent)
+      poem.setAttribute('aria-label',(brandName===meta.brand?'':brandName+' · ')+lines[i].replace(/\s+/g,' ')+' '+words[i]+' '+label.textContent)
     }
     verse.style.opacity=String(1-.8*Math.abs(d*2)**3)
     verse.style.transform='translateY('+(-d*13)+'%)'

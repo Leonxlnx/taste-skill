@@ -3,11 +3,12 @@ export const meta={
   ratio:1.6,tags:['motion','sequencing','beat editor','fashion','variable lettering'],
   use:'Cut five stills to a fixed running time. Each letter of Pulse gets the same share of the word as its shot gets of the film.',
   interaction:'Click a letter to cue its shot. Drag a picture vertically, sideways on a phone, or use the plus and minus keys to give the shot more or fewer beats. Tap a shot to run from there. Play cut starts from the first.',
-  defaults:{paper:'#db2928',ink:'#ffe3c3',accent:'#28111c',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Pulse',paper:'#db2928',ink:'#ffe3c3',accent:'#28111c',font:'Archivo, Arial, sans-serif',
     images:['@fashion/0','@fashion/9','@fashion/8','@fashion/4','@fashion/5'],beats:[2,2,4,2,2],duration:5000}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .pulse{position:absolute;inset:0;display:grid;grid-template-rows:27fr 60fr 13fr;padding:3.3cqh 2.95cqw 1cqh;
       background:var(--paper);color:var(--ink);font-weight:620;letter-spacing:-.04em}
@@ -47,8 +48,9 @@ export function mount(root,p,api){
     }
   `)
   const {el,svg,on}=api
-  const scene=el('section',{class:'pulse','aria-label':'Pulse five-shot editor'},root)
-  const name=el('div',{class:'name',role:'group','aria-label':'Pulse. Cue a shot by its letter.'},scene)
+  const custom=brandName!==meta.brand
+  const scene=el('section',{class:'pulse','aria-label':brandName+' five-shot editor'},root)
+  const name=el('div',{class:'name',role:'group','aria-label':brandName+(custom?'. Cue a shot by its segment.':'. Cue a shot by its letter.')},scene)
   const paths=[
     'M0 1H62Q100 1 100 35Q100 69 62 69H40V99H0ZM40 26V46H49Q60 46 60 36Q60 26 49 26Z',
     'M0 1H39V64Q39 74 50 74T61 64V1H100V65Q100 100 50 100T0 65Z',
@@ -60,10 +62,18 @@ export function mount(root,p,api){
   const shots=paths.map((_,i)=>p.images?.[i%p.images.length]).filter(Boolean)
   const duration=Math.max(1,+p.duration||5000)
   let beats=base.slice(),selected=2
+  const segments=[]
   const word=paths.map((d,i)=>{
     const b=el('button',{class:'glyph',type:'button'},name)
     const letter=svg('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none','aria-hidden':true},b)
-    svg('path',{fill:'currentColor','fill-rule':'evenodd',d},letter)
+    if(!custom)svg('path',{fill:'currentColor','fill-rule':'evenodd',d},letter)
+    else{
+      letter.setAttribute('overflow','hidden')
+      const type=svg('text',{fill:'currentColor','font-size':100,'font-weight':900,
+        'font-stretch':brandName.length<6?'125%':'100%','letter-spacing':'-.045em'},letter,brandName.toUpperCase())
+      const line=svg('rect',{fill:'currentColor'},letter)
+      segments.push({letter,type,line})
+    }
     on(b,'click',()=>cue(i))
     on(b,'keydown',e=>{
       const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key]
@@ -97,13 +107,39 @@ export function mount(root,p,api){
   el('small',{},rate,'BPM')
   const sum=()=>beats.reduce((a,b)=>a+b,0)
   const label=b=>b+(b===1?' beat':' beats')
+  // A custom name can have any number of letters. Five adjacent viewports
+  // divide the same word at the shot boundaries, including on a vertical strip.
+  function fitSegments(w=root.clientWidth,h=root.clientHeight){
+    const tall=w<=h
+    const length=tall?name.clientHeight:name.clientWidth
+    const depth=tall?name.clientWidth:name.clientHeight
+    const box=segments[0].type.getBBox()
+    if(!length||!depth||!box.width||!box.height)return
+    const sy=Math.min(.91*depth/box.height,2*length/box.width)
+    const sx=Math.min(.992*length/box.width,1.42*sy)
+    const x=(length-box.width*sx)/2-box.x*sx
+    const y=(.92*depth-box.height*sy)/2-box.y*sy
+    const turn=tall?'translate('+depth+' 0) rotate(90) ':''
+    const total=sum()
+    let start=0
+    segments.forEach(({letter,type,line},i)=>{
+      const span=length*beats[i]/total
+      letter.setAttribute('viewBox',(tall?[0,start,depth,span]:[start,0,span,depth]).join(' '))
+      type.setAttribute('transform',turn+'translate('+x+' '+y+') scale('+sx+' '+sy+')')
+      line.setAttribute('transform',turn+'translate(0 '+depth*.964+')')
+      line.setAttribute('width',length)
+      line.setAttribute('height',depth*.033)
+      start+=span
+    })
+  }
   function reflect(){
     const total=sum()
     word.forEach((b,i)=>{
       b.style.flexGrow=beats[i]
       b.setAttribute('aria-pressed',String(i===selected))
-      b.setAttribute('aria-label','PULSE'[i]+', cue shot '+(i+1)+', '+label(beats[i]))
+      b.setAttribute('aria-label',(custom?brandName:meta.brand.toUpperCase()[i])+', cue shot '+(i+1)+', '+label(beats[i]))
     })
+    if(custom)fitSegments()
     meter.textContent=label(beats[selected])
     minus.disabled=beats[selected]===1
     plus.disabled=beats[selected]===6
@@ -145,5 +181,9 @@ export function mount(root,p,api){
   function play(){api.tween(duration,seek)}
   on(run,'click',play)
   reflect()
+  if(custom){
+    api.resize(fitSegments)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitSegments()})
+  }
   return {seek,play}
 }

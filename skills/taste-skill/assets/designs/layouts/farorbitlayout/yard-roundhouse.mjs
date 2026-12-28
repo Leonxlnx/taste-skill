@@ -4,7 +4,7 @@ export const meta={
   use:'Browse a hanging length of film and read a photographic essay about railway work in the American Midwest.',
   interaction:'Pull the film or use the arrow keys to advance a frame. Open the essay to read the full plates, then use the arrows or swipe to turn the page. Escape returns to the cover.',
   defaults:{paper:'#e84b3e',ink:'#161712',accent:'#fff2d6',font:'Anton, Impact, sans-serif',
-    title:'Roundhouse',byline:'Jack Delano',years:'1942–43',duration:4100,
+    title:'Roundhouse',byline:'Jack Delano',years:'1942–43',source:'Library of Congress',duration:4100,
     images:[3,0,4,2,9,6,7,1,5,8].map(i=>'@people/'+i),
     plates:[
       {title:'The switch',date:'February 1943',note:'A switchman grips a lever in the Indiana Harbor Belt yard. Above him, a red signal stands out against the blue.'},
@@ -75,8 +75,11 @@ export function mount(root,p,api){
     }
   `)
   const binding=api.el('div',{class:'binding'},root)
-  const cover=api.el('section',{class:'cover','aria-label':p.title+' by '+p.byline})
-  const reader=api.el('section',{class:'reader','aria-label':'Photographs by '+p.byline+', Library of Congress'})
+  const byline=String(p.byline??'').trim(),years=String(p.years??'').trim()
+  const source=String(p.source??meta.defaults.source).trim()
+  const cover=api.el('section',{class:'cover','aria-label':[p.title,byline].filter(Boolean).join(' by ')})
+  const description=[byline?'Photographs by '+byline:'Photographs',source].filter(Boolean).join(', ')
+  const reader=api.el('section',{class:'reader','aria-label':description})
   const cut=api.transition('negative-carrier',binding,cover,reader,{paper:p.accent,ink:p.ink,accent:p.paper})
   const heading=api.svg('svg',{class:'heading',preserveAspectRatio:'none','aria-hidden':true},cover)
   const title=String(p.title).toUpperCase()
@@ -100,8 +103,8 @@ export function mount(root,p,api){
   const by=api.el('div',{},credit)
   const wheel=api.svg('svg',{class:'wheel',viewBox:'0 0 84 60','aria-hidden':true},by)
   api.svg('path',{'fill-rule':'evenodd',d:'M0 10H19C29 -3 55 -3 65 10H84L77 17H60A22 22 0 1 0 60 43H77L84 50H65C55 63 29 63 19 50H0L7 43H24A22 22 0 0 1 24 17H7ZM42 14A16 16 0 1 1 42 46A16 16 0 1 1 42 14M42 25A5 5 0 1 0 42 35A5 5 0 1 0 42 25'},wheel)
-  api.el('span',{},by,p.byline)
-  api.el('span',{},by,p.years)
+  if(byline)api.el('span',{},by,byline)
+  if(years)api.el('span',{},by,years)
   function action(box,cls,name,label){
     const button=api.el('button',{class:cls,type:'button','aria-label':name},box)
     if(label&&cls!=='back')api.el('span',{},button,label)
@@ -129,7 +132,10 @@ export function mount(root,p,api){
     index=i
     const item=plates[i]
     photo.src=p.images[i];photo.alt=item.title
-    subject.textContent=item.title;when.textContent=item.date;note.textContent=item.note
+    subject.textContent=item.title
+    when.textContent=item.date??''
+    when.hidden=!when.textContent.trim()
+    note.textContent=item.note??''
     legend.scrollTop=0
     if(announce)root.dispatchEvent(new CustomEvent('select',{detail:{index:i},bubbles:true,composed:true}))
   }

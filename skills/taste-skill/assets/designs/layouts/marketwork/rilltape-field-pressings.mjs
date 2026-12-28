@@ -3,12 +3,13 @@ export const meta={
   tags:['cassette','field recording','photography','collecting'],parts:['mistral-cassette'],ratio:1.62,
   use:'Pull one of three field recordings off the shelf to inspect its landscape, cassette label and running time.',
   interaction:'Choose a spine or use the arrow keys to switch editions. Spin either hub, pull across the case, or press it to wind the tape.',
-  defaults:{paper:'#122028',ink:'#fff9e3',accent:'#eaff4b',font:'Anton, Impact, sans-serif',
+  defaults:{brandName:'Rilltape',paper:'#122028',ink:'#fff9e3',accent:'#eaff4b',font:'Anton, Impact, sans-serif',
     images:['@coast/0','@coast/6','@alpine/9','@alpine/4','@city/5','@city/6'],
     editions:[['Undertow','Ocean swell','46 min'],['Icefield','Glacier drift','32 min'],['Airshaft','Concrete echo','38 min']],
     duration:4100}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,on,svg}=api
   api.css(`
     .scene,.view,.view:after,.view img{position:absolute;inset:0;width:100%;height:100%}
@@ -96,7 +97,7 @@ export function mount(root,p,api){
   })
   function settings(){
     const art=photo(2*current+1)
-    return {paper:'transparent',ink:p.ink,accent:p.accent,font:'Space Grotesk, Arial, sans-serif',text:meta.brand.toUpperCase(),
+    return {paper:'transparent',ink:p.ink,accent:p.accent,font:'Space Grotesk, Arial, sans-serif',text:brandName.toUpperCase(),
       images:art?[art]:[],line:editions[current][1],duration:p.duration}
   }
   const cassette=api.part('mistral-cassette',tape,settings())

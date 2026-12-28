@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Open the story by tapping the sea or pressing Enter. Pull sideways to raise the cloth by hand. The arrow keys open and close it.',
   ratio:1.64,
   defaults:{
+    brandName:'Ninewind',
     paper:'#081f39',ink:'#fffdf0',accent:'#ff4439',font:'"Newsreader",Georgia,serif',
     images:['@coast/8','@coast/7'],title:'My first tack',
     memory:'Halfway through the turn, the sail went quiet. For the first time that day I could hear the gulls.',
@@ -14,6 +15,7 @@ export const meta = {
 
 export function mount(root,p,api){
   const {el,svg,on}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .pages,.face,.water,.face::after,.turn{position:absolute;inset:0;width:100%;height:100%}
     .face{overflow:hidden;isolation:isolate;background:var(--paper)}
@@ -61,38 +63,61 @@ export function mount(root,p,api){
     if(p.images?.length)el('img',{class:'water',src:p.images[i%p.images.length],alt:'',draggable:false},f)
     return f
   })
-  const mast=el('div',{class:'mast',role:'img','aria-label':'Ninewind Sailing School'},faces[0])
-  // A pair of independently set pieces lets the lettering run over two lines.
-  // The November and Whiskey flags form the dots of the lowercase i’s.
-  function half(name,width){
-    const sheet=svg('svg',{class:name,viewBox:'0 -1 '+width+' 124',preserveAspectRatio:'none','aria-hidden':true},mast)
-    return svg('g',{transform:'translate(24 0) skewX(-11)'},sheet)
-  }
-  const glyph=(g,x,d)=>svg('path',{d,transform:'translate('+x+' 0)','fill-rule':'evenodd'},g)
-  function signal(g,x,checker){
-    const flag=svg('g',{transform:'translate('+x+' 0)'},g)
-    const panel=(x,y,w,h,fill)=>svg('rect',{x,y,width:w,height:h,fill},flag)
-    panel(0,0,35,27,'#0e439d')
-    if(checker){
-      for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)panel(8.75*x,6.75*y,8.75,6.75,'var(--ink)')
-    }else{
-      panel(5.8,4.5,23.4,18,'var(--ink)')
-      panel(11.6,9,11.8,9,'var(--accent)')
+  const mast=el('div',{class:'mast',role:'img','aria-label':brandName+' Sailing School'},faces[0])
+  let fitMast
+  if(brandName===meta.brand){
+    // A pair of independently set pieces lets the lettering run over two lines.
+    // The November and Whiskey flags form the dots of the lowercase i’s.
+    function half(name,width){
+      const sheet=svg('svg',{class:name,viewBox:'0 -1 '+width+' 124',preserveAspectRatio:'none','aria-hidden':true},mast)
+      return svg('g',{transform:'translate(24 0) skewX(-11)'},sheet)
     }
-    svg('rect',{x:.35,y:.35,width:34.3,height:26.3,fill:'none',stroke:'#fff8df','stroke-width':.45,'stroke-dasharray':'1.5 .8',opacity:.8},flag)
-    glyph(g,x,'M0 33H35V120H0Z')
+    const glyph=(g,x,d)=>svg('path',{d,transform:'translate('+x+' 0)','fill-rule':'evenodd'},g)
+    function signal(g,x,checker){
+      const flag=svg('g',{transform:'translate('+x+' 0)'},g)
+      const panel=(x,y,w,h,fill)=>svg('rect',{x,y,width:w,height:h,fill},flag)
+      panel(0,0,35,27,'#0e439d')
+      if(checker){
+        for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2)panel(8.75*x,6.75*y,8.75,6.75,'var(--ink)')
+      }else{
+        panel(5.8,4.5,23.4,18,'var(--ink)')
+        panel(11.6,9,11.8,9,'var(--accent)')
+      }
+      svg('rect',{x:.35,y:.35,width:34.3,height:26.3,fill:'none',stroke:'#fff8df','stroke-width':.45,'stroke-dasharray':'1.5 .8',opacity:.8},flag)
+      glyph(g,x,'M0 33H35V120H0Z')
+    }
+    const n='M0 33H35V45C42 36 53 30 71 30C93 30 105 41 105 64V120H69V72C69 62 65 57 56 57C43 57 36 64 36 76V120H0Z'
+    const first=half('first',425)
+    glyph(first,0,'M0 120V21L-10 0H43L87 64V0H124V120H84L37 51V120Z')
+    signal(first,131,true)
+    glyph(first,172,n)
+    glyph(first,282,'M110 84H36Q38 101 57 101Q70 101 75 93H109Q100 122 56 122C23 122 0 106 0 76C0 47 23 30 56 30Q113 30 110 84ZM36 67H75Q74 51 56 51Q39 51 36 67Z')
+    const last=half('second',458)
+    glyph(last,0,'M0 33H37L49 86L63 33H98L112 86L124 33H161L132 120H93L80 74L67 120H28Z')
+    signal(last,163,false)
+    glyph(last,204,n)
+    glyph(last,314,'M110 0V120H75V109Q64 122 44 122C16 122 0 104 0 76S16 30 44 30Q63 30 74 42V0ZM75 76C75 63 68 56 56 56S36 63 36 76Q36 96 56 96Q75 96 75 76Z')
+  }else{
+    // Lettered signal flags belong only to the original name.
+    api.css('.mast .renamed{grid-column:1/-1;width:100%;min-width:0}'+
+      '@container(max-aspect-ratio:9/10){.mast .renamed{height:min(37cqh,65cqw)}}')
+    const sheet=svg('svg',{class:'renamed',preserveAspectRatio:'xMidYMid meet','aria-hidden':true},mast)
+    const block=svg('g',{'font-family':'Archivo,Arial,sans-serif','font-size':100,'font-weight':900,
+      'letter-spacing':'-.052em','text-anchor':'middle'},sheet)
+    const ink=svg('g',{transform:'skewX(-11)'},block)
+    const lines=[0,1].map(i=>svg('text',{x:0,y:105*i},ink))
+    const gaps=Array.from(brandName.matchAll(/\s+/g),m=>m.index)
+    const split=gaps.sort((a,b)=>Math.abs(a-brandName.length/2)-Math.abs(b-brandName.length/2))[0]
+    fitMast=(w,h)=>{
+      const stacked=split&&(w<=.9*h||brandName.length>15)
+      const rows=stacked?[brandName.slice(0,split),brandName.slice(split).trimStart()]:[brandName,'']
+      lines.forEach((line,i)=>{line.textContent=rows[i]})
+      const box=block.getBBox?.()
+      const width=72*Math.max(...rows.map(row=>Array.from(row).length))+54
+      const bounds=box?.width&&box.height?[box.x-3,box.y-3,box.width+6,box.height+6]:[-width/2,-92,width,stacked?220:115]
+      sheet.setAttribute('viewBox',bounds.join(' '))
+    }
   }
-  const n='M0 33H35V45C42 36 53 30 71 30C93 30 105 41 105 64V120H69V72C69 62 65 57 56 57C43 57 36 64 36 76V120H0Z'
-  const first=half('first',425)
-  glyph(first,0,'M0 120V21L-10 0H43L87 64V0H124V120H84L37 51V120Z')
-  signal(first,131,true)
-  glyph(first,172,n)
-  glyph(first,282,'M110 84H36Q38 101 57 101Q70 101 75 93H109Q100 122 56 122C23 122 0 106 0 76C0 47 23 30 56 30Q113 30 110 84ZM36 67H75Q74 51 56 51Q39 51 36 67Z')
-  const last=half('second',458)
-  glyph(last,0,'M0 33H37L49 86L63 33H98L112 86L124 33H161L132 120H93L80 74L67 120H28Z')
-  signal(last,163,false)
-  glyph(last,204,n)
-  glyph(last,314,'M110 0V120H75V109Q64 122 44 122C16 122 0 104 0 76S16 30 44 30Q63 30 74 42V0ZM75 76C75 63 68 56 56 56S36 63 36 76Q36 96 56 96Q75 96 75 76Z')
   el('span',{class:'school'},mast,'Sailing School')
   const memory=String(p.memory||meta.defaults.memory)
   const story=el('p',{class:'story'},faces[1],memory)
@@ -111,11 +136,27 @@ export function mount(root,p,api){
     const index=Number(v>=.5)
     if(index===current)return
     current=index
-    label.textContent=index?'Ninewind':String(p.title||meta.defaults.title)
+    label.textContent=index?brandName:String(p.title||meta.defaults.title)
     turn.dataset.open=String(!!index)
     turn.setAttribute('aria-expanded',String(!!index))
     turn.setAttribute('aria-label',index?'Close the story':'Read '+label.textContent)
     cap.style.setProperty('scale',String(Math.min(1,Math.sqrt(22/label.textContent.length))))
+    if(fitMast)fitReturn()
+  }
+  function fitReturn(){
+    cap.style.fontSize=''
+    label.style.whiteSpace=current?'nowrap':''
+    if(!current)return
+    const size=cap.clientHeight
+    const needed=label.scrollWidth+1.83*size
+    if(size&&cap.clientWidth&&needed>cap.clientWidth)cap.style.fontSize=(size*cap.clientWidth/needed*.98)+'px'
+  }
+  if(fitMast){
+    // Both sheets are in their live slots before measuring either label.
+    api.resize((w,h)=>{fitMast(w,h);fitReturn()})
+    root.ownerDocument?.fonts?.ready.then(()=>{
+      if(!api.signal.aborted){fitMast(root.clientWidth,root.clientHeight);fitReturn()}
+    })
   }
   function travel(to){
     const a=t

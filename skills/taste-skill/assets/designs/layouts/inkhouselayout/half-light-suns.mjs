@@ -3,10 +3,19 @@ export const meta={
   tags:['colour theory','simultaneous contrast','optical illusion','lesson'],parts:['suns-of-one-colour'],
   use:'Ask a class to judge a pair of suns, slide them together, then repeat the experiment with different inks.',
   interaction:'Vote below the water or pull the suns together. After the reveal, separate them or try the next colour combination.',
-  ratio:1.6,defaults:{paper:'#ffe690',ink:'#20236c',accent:'#ff4934',font:'"DM Sans",Arial,sans-serif',
+  ratio:1.6,defaults:{brandName:'Half Light',paper:'#ffe690',ink:'#20236c',accent:'#ff4934',font:'"DM Sans",Arial,sans-serif',
     question:'Which sun looks brighter?',duration:2380}
 }
+function nameParts(name,threshold=0){
+  const letters=Array.from(name)
+  const gaps=Array.from(name.matchAll(/\s+/gu),m=>m.index)
+  const mid=name.length/2
+  if(letters.length<=threshold)return [name]
+  const cut=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):letters.slice(0,Math.ceil(letters.length/2)).join('').length
+  return cut<name.length?[name.slice(0,cut),name.slice(cut)]:[name]
+}
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .lesson{position:absolute;inset:0;background:linear-gradient(to right,var(--light) 50%,var(--dark) 50%);color:var(--dark);isolation:isolate}
     .lesson:before{content:'';position:absolute;inset:54% 0 0;background:linear-gradient(to right,var(--dark) 50%,var(--light) 50%)}
@@ -50,14 +59,23 @@ export function mount(root,p,api){
   `)
   const sets=[[p.paper,p.ink,p.accent],['#f7b3dc','#3b1832','#a370ed'],['#cff785','#004847','#48baff'],['#d2daff','#351171','#ec48aa']]
   let palette=0,revealed=false,chosen=-1,join=0,portrait=false
-  const scene=api.el('section',{class:'lesson','aria-label':'Half Light colour experiment'},root)
+  const scene=api.el('section',{class:'lesson','aria-label':brandName+' colour experiment'},root)
   const top=api.el('div',{class:'top'},scene)
   const mark=api.el('div',{class:'imprint'},top)
-  api.el('span',{},mark,'Half')
+  const [left,right='']=brandName===meta.brand?['Half','Light']:nameParts(brandName)
+  const first=api.el('span',{},mark,left)
   const logo=api.svg('svg',{viewBox:'0 0 52 22','aria-hidden':true},mark)
   api.svg('path',{fill:'var(--dark)',d:'M11 0a11 11 0 1 0 0 22H26V11H11Z'},logo)
   api.svg('path',{fill:'var(--light)',d:'M41 22a11 11 0 1 0 0-22H26v11h15Z'},logo)
-  api.el('span',{},mark,'Light')
+  const last=api.el('span',{},mark,right)
+  if(brandName!==meta.brand){
+    const size=Math.min(1,11/Math.max(1,Array.from(left).length,Array.from(right).length))
+    for(const side of [first,last]){
+      side.style.fontSize=size+'em'
+      side.style.minWidth='0'
+      side.style.overflowWrap='anywhere'
+    }
+  }
   const caption=api.el('div',{'aria-live':'polite','aria-atomic':'true'},top)
   const headline=api.el('h2',{class:'dual'},caption)
   const fact=api.el('div',{class:'fact dual'},caption)

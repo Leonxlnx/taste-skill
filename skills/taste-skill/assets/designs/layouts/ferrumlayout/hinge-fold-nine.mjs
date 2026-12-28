@@ -3,12 +3,20 @@ export const meta={
   parts:['lathe-gain'],ratio:1.58,tags:['drums','instrument','product','sound'],
   use:'Introduce a nine-step drum machine with a playable rendering of the instrument.',
   interaction:'Press Play for one bar or strike individual pads. Turn the silver gain control, or use its arrow keys, to set playback level. Scrubbing is silent.',
-  defaults:{paper:'#d8fa42',ink:'#1a1b1e',accent:'#5934f9',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Hinge Audio',paper:'#d8fa42',ink:'#1a1b1e',accent:'#5934f9',font:'Archivo, Arial, sans-serif',
     title:'Nine-step drum machine',guide:'Set the gain, then play the pads.',gain:1,
     pattern:[0,2,2,1,2,0,1,0,2],duration:2700}
 }
-function signature(api,host){
-  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':'Hinge Audio',fill:'currentColor'},host)
+function signature(api,host,brandName){
+  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':brandName,fill:'currentColor'},host)
+  if(brandName!==meta.brand){
+    const type=api.svg('text',{x:5,y:81,'font-size':/[^\x20-\x7e]/.test(brandName)?84:100,'font-weight':900,'letter-spacing':'-.045em',lengthAdjust:'spacingAndGlyphs'},logo,brandName)
+    type.style.textTransform='uppercase'
+    const measured=type.getComputedTextLength?.()
+    const width=measured||Array.from(brandName.toUpperCase()).reduce((w,c)=>w+(/[I!.:,' ]/.test(c) ? 25 : /[MW@]|[^\x00-\xff]/.test(c) ? 90 : 64),0)
+    type.setAttribute('textLength',Math.min(780,width))
+    return logo
+  }
   const strokes=[
     'M0 2H23V43L58 29V2H81V94H58V51L23 65V94H0Z',
     'M89 2H112V94H89Z',
@@ -94,6 +102,7 @@ function soundEngine(root,api,db,finish){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
   .fold{position:absolute;left:50%;top:5.4%;transform:translateX(-50%);margin:0;width:min(91cqw,157cqh);height:min(31cqh,27cqw)}
   .fold svg{display:block;width:100%;height:100%}
@@ -158,7 +167,7 @@ export function mount(root,p,api){
     screw.style[a]='calc(1.55 * var(--u))'
     screw.style[b]='calc(1.55 * var(--u))'
   }
-  signature(api,deck)
+  signature(api,deck,brandName)
   const speaker=api.el('div',{class:'speaker','aria-hidden':'true'},deck)
   const edge=Array.from({length:35},(_,i)=>i)
   // Each punched column follows the amplitude envelope of a short drum hit.

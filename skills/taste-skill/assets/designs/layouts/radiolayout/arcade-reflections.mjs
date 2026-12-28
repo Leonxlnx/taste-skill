@@ -4,6 +4,7 @@ export const meta={
   use:'A silent installation about the time between a direct sound and its first wall reflection.',
   interaction:'Open the hall. Drag the sound source on the floor, or use the arrow keys to trace the two paths to the microphone.',
   defaults:{
+    brandName:'Arcade',
     paper:'#101817',ink:'#f1eada',accent:'#f6ae66',font:'Instrument Serif, Georgia, serif',
     title:'Arcade',invitation:'Trace an echo',caption:'The sound of a room',
     images:['@rooms/3'],source:[3,9],microphone:[14,8],duration:6200
@@ -11,6 +12,8 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const hallName=p.title===meta.defaults.title?brandName:p.title
   api.css(`
     .entrance,.model,.doors{position:absolute;inset:0;isolation:isolate;background:var(--paper)}
     .entrance,.model{width:100%;height:100%}
@@ -85,10 +88,50 @@ export function mount(root,p,api){
     return {arch,img,i}
   })
   const title=api.svg('svg',{class:'inscription',viewBox:'0 -234 1000 260',preserveAspectRatio:'none'},portico)
-  api.svg('text',{x:488,y:0,textLength:950,lengthAdjust:'spacingAndGlyphs','text-anchor':'middle'},title,p.title)
+  const inscription=api.svg('text',{x:488,y:0,textLength:950,lengthAdjust:'spacingAndGlyphs','text-anchor':'middle'},title,hallName)
   api.el('div',{class:'caption'},portico,p.caption)
   const note=api.el('div',{class:'instruction'},study)
-  api.el('strong',{},note,p.title)
+  const heading=api.el('strong',{},note,hallName)
+  if(hallName!==meta.brand){
+    // Divide an extended name at a natural break before fitting the lettering.
+    function lines(name){
+      if(name.length<14)return [name]
+      const breaks=Array.from(name.matchAll(/\s+/g),m=>m.index)
+      const at=breaks.sort((a,b)=>Math.abs(a-name.length/2)-Math.abs(b-name.length/2))[0]
+      return at==null?[name]:[name.slice(0,at),name.slice(at).trim()]
+    }
+    const rows=lines(hallName).map((text,i)=>{
+      const row=i?api.svg('text',{x:488,y:0,'text-anchor':'middle'},title,text):inscription
+      row.removeAttribute('textLength')
+      row.textContent=text
+      return row
+    })
+    // Fit the painted area, including descenders, above the door handles.
+    function fit(){
+      const boxes=rows.map(row=>row.getBBox())
+      const width=Math.max(...boxes.map(b=>b.width)),height=Math.max(...boxes.map(b=>b.height))
+      if(width&&height){
+        // The tall phone view needs a different horizontal measure.
+        const aspect=(title.clientWidth||1000)/(title.clientHeight||260)
+        const sx=Math.min(1.48,950/width)
+        const sy=Math.min(1.05,(rows.length===2?119:247)/height,1.33*sx*aspect*.26)
+        rows.forEach((row,i)=>{
+          const box=boxes[i]
+          const x=500-sx*(box.x+box.width/2)
+          const line=(i-(rows.length-1)/2)*(height*sy+12)
+          const y=-104+line-sy*(box.y+box.height/2)
+          row.setAttribute('transform','translate('+x+' '+y+') scale('+sx+' '+sy+')')
+        })
+      }
+      heading.style.fontSize=''
+      if(heading.clientWidth&&heading.scrollWidth>heading.clientWidth){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(heading).fontSize)
+        heading.style.fontSize=size*.975*heading.clientWidth/heading.scrollWidth+'px'
+      }
+    }
+    api.resize(fit)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   api.el('span',{},note,'Move the source on the floor. The wall shows the echo’s delay.')
   const layout=api.el('div',{class:'room'},study)
   const hall=api.part('echo-portico',layout,{paper:p.paper,ink:p.ink,accent:p.accent,source:p.source,microphone:p.microphone})
@@ -112,7 +155,7 @@ export function mount(root,p,api){
       isOpen=open
       label.textContent=open?'Return to the hall':p.invitation
       enter.setAttribute('aria-expanded',open)
-      enter.setAttribute('aria-label',open?'Return to the hall':p.title+' · '+p.caption+' · '+p.invitation)
+      enter.setAttribute('aria-label',open?'Return to the hall':hallName+' · '+p.caption+' · '+p.invitation)
       gesture.style.transform=open?'rotate(180deg)':''
       study.inert=!open
     }

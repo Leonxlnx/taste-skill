@@ -3,10 +3,11 @@ export const meta={
   parts:['paper-tide'],tags:['lighting','pendant','pleating','dimensions'],
   use:'Try the proportions of a pleated pendant above a console. Read its height and diameter as it opens.',
   interaction:'Pull the shade vertically, or select Extend shade or Fold up to compare the extremes. Arrow keys move the rim in smaller steps.',
-  defaults:{paper:'#f4f2e7',ink:'#282422',accent:'#ffd496',font:'"Instrument Serif",Georgia,serif',wall:'#4b353e',name:'Tide',material:'Pleated paper pendant',extension:36,pleats:32,duration:2550}
+  defaults:{brandName:'Ligenne',paper:'#f4f2e7',ink:'#282422',accent:'#ffd496',font:'"Instrument Serif",Georgia,serif',wall:'#4b353e',name:'Tide',material:'Pleated paper pendant',extension:36,pleats:32,duration:2550}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .room{position:absolute;inset:0 auto 0 0;width:137%}
     .stock{--size:min(1cqw,1.56cqh);position:absolute;left:5.1%;top:0;width:calc(27.5 * var(--size));filter:drop-shadow(.8cqw 2.4cqh 1.8cqw #11050966);pointer-events:none}
@@ -68,7 +69,14 @@ export function mount(root,p,api){
   const imprint=api.el('div',{class:'imprint'},face)
   const mark=api.svg('svg',{viewBox:'0 0 32 32',fill:'currentColor','aria-hidden':true},imprint)
   for(let n=0;n<3;n++)api.svg('path',{d:'M1 22 17 2 31 22 17 13Z',transform:'translate(0 '+(n*5)+') scale(1 .86)'},mark)
-  api.el('span',{},imprint,meta.brand)
+  const studio=api.el('span',{},imprint,brandName)
+  if(brandName!==meta.brand){
+    mark.style.flex='none'
+    studio.style.fontSize=Math.max(.78,Math.min(1,13/[...brandName].length))+'em'
+    studio.style.lineHeight='1.04'
+    studio.style.overflowWrap='anywhere'
+    studio.style.textWrap='balance'
+  }
   const heading=api.el('h2',{'aria-label':p.name},face)
   const word=api.svg('svg',{viewBox:'0 0 224 128','aria-hidden':true},heading)
   const type=api.svg('text',{x:112,y:114,'text-anchor':'middle',textLength:224,lengthAdjust:'spacingAndGlyphs',fill:'currentColor'},word,p.name)

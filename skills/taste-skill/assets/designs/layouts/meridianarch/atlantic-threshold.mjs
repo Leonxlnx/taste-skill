@@ -3,12 +3,43 @@ export const meta={
   parts:['opal-transom'],ratio:1.6,tags:['ocean','wordmark','window','residence'],
   use:'Close the visit to Casa da Bruma with a window cut into the atelier’s signature. Open the glazing to see the sea beyond it.',
   interaction:'Press the wordmark or the window control to open and close the view. Drag across the image to pause between the panes. Up and Down choose a position.',
-  defaults:{paper:'#fafaf7',ink:'#222628',accent:'#123d93',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'Marés',paper:'#fafaf7',ink:'#222628',accent:'#123d93',font:'Newsreader, Georgia, serif',
     images:['@coast/2','@coast/0'],closed:'We left the last room empty.',open:'The sea fills it.',duration:1980}
 }
 
-function imprint(api,host,stencil) {
-  const mark=stencil||api.svg('svg',{class:'imprint',viewBox:'0 0 310 90',role:'img','aria-label':'Marés',fill:'currentColor'},host)
+function imprint(api,host,brandName,stencil) {
+  const mark=stencil||api.svg('svg',{class:'imprint',viewBox:'0 0 310 90',role:'img','aria-label':brandName,fill:'currentColor'},host)
+  if(brandName!==meta.brand){
+    // Leave the original cut lettering untouched. The substitute uses the
+    // same 310 × 90 field, with a second line for longer studio names.
+    const probe=api.el('canvas').getContext('2d')
+    probe.font='850 100px Archivo,Arial,sans-serif'
+    const words=brandName.split(/\s+/)
+    let rows=[brandName],best=probe.measureText(brandName).width
+    if(best>735){
+      for(let i=1;i<words.length;i++){
+        const pair=[words.slice(0,i).join(' '),words.slice(i).join(' ')]
+        const width=Math.max(...pair.map(line=>probe.measureText(line).width))
+        if(width<best){rows=pair;best=width}
+      }
+    }
+    const letters=rows.map(line=>api.svg('text',{x:155,'text-anchor':'middle','font-family':'Archivo,Arial,sans-serif',
+      'font-weight':850,'letter-spacing':'-.043em'},mark,line))
+    function fitName(){
+      const metrics=rows.map(line=>probe.measureText(line))
+      const ascent=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent||74))
+      const descent=Math.max(...metrics.map(m=>m.actualBoundingBoxDescent??21))
+      const height=ascent+descent+100*(rows.length-1)
+      const scale=Math.min(1.09,84/height,300/Math.max(1,...metrics.map(m=>m.width)))
+      letters.forEach((letter,i)=>{
+        letter.setAttribute('font-size',100*scale)
+        letter.setAttribute('y',45+scale*(ascent-height/2+100*i))
+      })
+    }
+    fitName()
+    mark.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+    return mark
+  }
   const glyph=d=>api.svg('path',{d,'fill-rule':'evenodd'},mark)
   glyph('M0 88V10H20L44 55 68 10H88V88H69V41L44 86 19 41V88Z')
   glyph('M94 49C96 35 108 29 122 29C139 29 150 37 150 52V88H133V81C129 87 121 90 112 90C100 90 92 83 92 73C92 60 102 56 115 54L129 52Q133 51 132 48C132 44 128 42 122 42Q112 42 111 49ZM132 62L120 64Q110 65 110 71Q110 77 118 77C126 77 132 72 132 65Z')
@@ -19,6 +50,7 @@ function imprint(api,host,stencil) {
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .window{--sea:var(--accent);--chalk:var(--paper);--lead:var(--ink);--hand:var(--font);position:absolute;inset:0;cursor:pointer;touch-action:pan-y;user-select:none}
     .pane{--ink:var(--lead);--paper:var(--chalk);--accent:var(--sea);font-family:var(--hand);display:block;width:100%;height:100%;position:relative;overflow:hidden;background:var(--accent);color:var(--paper)}
@@ -31,6 +63,7 @@ export function mount(root,p,api) {
     .open h2,.open .imprint{z-index:2}
     .open::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(to bottom,var(--paper),transparent 40%,transparent 55%,var(--ink));opacity:.85}
     .open .imprint{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);width:min(17cqw,32cqh)}
+    .open .imprint.long{width:min(26cqw,42cqh)}
     .latch{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);min-height:44px;background:transparent;color:var(--paper);cursor:pointer;border:none;padding:.25em 0;display:flex;align-items:center;gap:.85em;font:450 min(1.55cqw,2.52cqh)/1.3 'Archivo',Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap}
     .latch span{padding-block:.18em;border-bottom:1px solid currentColor}
     .latch svg{display:block;width:1.34em;height:1.42em;transition:scale .3s ease}
@@ -41,23 +74,25 @@ export function mount(root,p,api) {
       .open h2{width:84%;left:8%;font-size:min(13.65cqw,8cqh);top:8%;height:22%}
       .latch{bottom:8%;font-size:min(4.5cqw,2.9cqh)}
       .open .imprint{width:39cqw;bottom:21.5%}
+      .open .imprint.long{width:min(55cqw,53cqh)}
     }
   `)
   const defs=api.svg('svg',{width:0,height:0,'aria-hidden':true},root)
   const clip=api.svg('clipPath',{id:'mares-window',clipPathUnits:'objectBoundingBox'},api.svg('defs',{},defs))
   const top=api.svg('rect',{x:0,y:0,width:1,height:0},clip)
   const bottom=api.svg('rect',{x:0,y:1,width:1,height:0},clip)
-  imprint(api,null,clip)
+  imprint(api,null,brandName,clip)
   const letters=Array.from(clip.children).slice(2)
   const viewport=api.el('div',{class:'window'},root)
   const closed=api.el('div',{class:'pane'})
-  const cut=api.el('div',{class:'stencil',role:'img','aria-label':'Marés cut from the surf'},closed)
+  const cut=api.el('div',{class:'stencil',role:'img','aria-label':brandName+' cut from the surf'},closed)
   api.el('img',{src:p.images?.[0],alt:'',draggable:false},cut)
   const first=api.el('h2',{},closed,p.closed)
   const open=api.el('div',{class:'pane open'})
   api.el('img',{src:p.images?.[1%p.images.length],alt:'A wave breaking near the shore',draggable:false},open)
   const last=api.el('h2',{},open,p.open)
-  imprint(api,open)
+  const identity=imprint(api,open,brandName)
+  if(brandName!==meta.brand&&brandName.length>8)identity.classList.add('long')
   const glass=api.transition('opal-transom',viewport,closed,open,{paper:p.ink,ink:p.accent,accent:p.paper,font:p.font,duration:p.duration})
   const control=api.el('button',{class:'latch',type:'button'},root)
   const sash=api.svg('svg',{viewBox:'0 0 32 34',fill:'none',stroke:'currentColor','stroke-width':1.5,'aria-hidden':true},control)

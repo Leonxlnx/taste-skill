@@ -3,7 +3,7 @@ export const meta={
   parts:['form-slipcase'],ratio:1.55,tags:['publishing','packaging','cloth','photography','edition'],
   use:'Try four book cloths on the annual’s case and inspect its three separate volumes.',
   interaction:'Press a fabric cutting to rebind the case. Choose a spine or use Left and Right to take a volume out. Press the cover to turn it over, or Escape to put it back.',
-  defaults:{paper:'#bdcdda',ink:'#11171c',accent:'#fa431f',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Frame Shift',paper:'#bdcdda',ink:'#11171c',accent:'#fa431f',font:'Archivo, Arial, sans-serif',
     title:'The light issue',series:'Frame Shift annual',names:['Sittings','Yard light','Drift'],
     copy:'Sittings, Yard light and Drift. Three sewn volumes, each with a line study on the back cover.',
     clothNames:['Persimmon','Midnight','Kelp','Damson'],dyes:['#162643','#355a53','#672b40'],
@@ -11,6 +11,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .edition{position:absolute;inset:0;isolation:isolate}
     .books{position:absolute;top:0;left:0;width:69%;height:100%}
@@ -55,17 +56,49 @@ export function mount(root,p,api){
       .cloth{height:min(16cqw,8.7cqh)}
     }
   `)
-  const edition=api.el('section',{class:'edition','aria-label':p.series},root)
+  const custom=brandName!==meta.brand
+  const caps=brandName.toUpperCase()
+  const initials=caps.split(/\s+/).map(w=>w.match(/[\p{L}\p{N}]/u)?.[0]).filter(Boolean)
+  const monogram=custom?(initials.slice(0,2).join('')||Array.from(caps)[0]):'FS'
+  const series=custom&&p.series===meta.defaults.series?brandName+' annual':p.series
+  let imprint=series
+  if(custom&&p.series===meta.defaults.series){
+    // Fit the small type on the slipcase. Keep the full name on the proof.
+    const measure=api.el('canvas').getContext('2d')
+    measure.font='600 19px Archivo, Arial, sans-serif'
+    const fits=s=>measure.measureText(s).width-.76*s.length<282
+    if(!fits(series))imprint=fits(brandName)?brandName:monogram+' annual'
+  }
+  const edition=api.el('section',{class:'edition','aria-label':series},root)
   const host=api.el('div',{class:'books'},edition)
-  const options={paper:p.paper,ink:p.ink,accent:p.accent,title:'FS',series:p.series,names:p.names,images:p.images,
+  const options={paper:p.paper,ink:p.ink,accent:p.accent,title:monogram,series:imprint,names:p.names,images:p.images,
     font:'Anton, Impact, sans-serif',cloth:['#f0f3f0','#c5dcf4','#ff8762'],duration:p.duration}
   const books=api.part('form-slipcase',host,options)
   const proof=api.el('div',{class:'proof'},edition)
   const content=api.el('div',{class:'content'},proof)
-  const mark=api.svg('svg',{class:'mark',viewBox:'0 -1 188 122',preserveAspectRatio:'none',role:'img','aria-label':'Frame Shift'},content)
+  const mark=api.svg('svg',{class:'mark',viewBox:'0 -1 188 122',preserveAspectRatio:'none',role:'img','aria-label':brandName},content)
   const line=api.svg('g',{transform:'translate(18 0) skewX(-8.5)'},mark)
-  api.svg('path',{d:'M0 0H80V23H34V42H72V65H34V120H0Z'},line)
-  api.svg('path',{transform:'translate(79 0)',d:'M89 38H55V31Q55 19 45 19Q36 19 36 28Q36 36 49 42L66 50Q91 62 91 84Q91 121 45 121Q0 121 0 84V78H35V86Q35 101 46 101Q56 101 56 91Q56 82 43 75L25 66Q1 54 1 33Q1 -1 46 -1Q89 -1 89 32Z'},line)
+  if(!custom){
+    api.svg('path',{d:'M0 0H80V23H34V42H72V65H34V120H0Z'},line)
+    api.svg('path',{transform:'translate(79 0)',d:'M89 38H55V31Q55 19 45 19Q36 19 36 28Q36 36 49 42L66 50Q91 62 91 84Q91 121 45 121Q0 121 0 84V78H35V86Q35 101 46 101Q56 101 56 91Q56 82 43 75L25 66Q1 54 1 33Q1 -1 46 -1Q89 -1 89 32Z'},line)
+  }else{
+    const letters=Array.from(caps),mid=Math.ceil(letters.length/2)
+    const space=letters.reduce((at,c,i)=>/\s/.test(c)&&Math.abs(i-mid)<Math.abs(at-mid)?i:at,-1)
+    const cut=space>0?space:letters.length>8?mid:0
+    const rows=cut?[letters.slice(0,cut).join('').trim(),letters.slice(cut).join('').trim()]:[caps]
+    rows.forEach((value,i)=>{
+      const size=rows.length===1?98:51
+      const stamp=api.svg('text',{x:0,y:rows.length===1?100:51+i*56,'font-family':'Anton, Impact, sans-serif',
+        'font-size':size,lengthAdjust:'spacingAndGlyphs'},line,value)
+      const fit=()=>{
+        stamp.removeAttribute('textLength')
+        const width=stamp.getComputedTextLength?.()||size*.55*Array.from(value).length
+        stamp.setAttribute('textLength',Math.min(167,width*1.14))
+      }
+      fit()
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+    })
+  }
   const text=api.el('div',{class:'text'},content)
   api.el('h2',{},text,p.title)
   api.el('p',{},text,p.copy)

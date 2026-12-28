@@ -3,12 +3,13 @@ export const meta={
   parts:['dolly-burn'],tags:['photography','zoom','exposure','teaching'],ratio:1.6,
   use:'Try an in-camera zoom burst on a passing rider, then set the shutter dial for a field exercise.',
   interaction:'Turn the engraved dial or use its arrows to pick a shutter time. Drag outwards from a point on the photograph to improvise a burst. On the picture, arrows move the centre and plus or minus changes the trails.',
-  defaults:{paper:'#17161b',ink:'#fcf8f2',accent:'#ffafd0',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Blur School',paper:'#17161b',ink:'#fcf8f2',accent:'#ffafd0',font:'Archivo, Arial, sans-serif',
     images:['@motion/7'],duration:2650,heading:'Zoom burst',tip:'Pull out from any point on the photograph.',
     speeds:[30,15,8,4,2],focalLengths:[40,50,62,75,90],start:35}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .exposure{position:absolute;inset:0;isolation:isolate;overflow:hidden}
     .photograph{position:absolute;inset:0 12% 0 0}
@@ -59,7 +60,7 @@ export function mount(root,p,api){
       h2{font-size:12cqw}.lesson{font-size:4.34cqw}.turn{font-size:3.78cqw}
     }
   `)
-  const section=api.el('section',{class:'exposure','aria-label':'Blur School zoom exercise'},root)
+  const section=api.el('section',{class:'exposure','aria-label':brandName+' zoom exercise'},root)
   const photo=api.el('div',{class:'photograph'},section)
   const image=api.part('dolly-burn',photo,{images:p.images,paper:p.paper,accent:p.accent,
     zoom:.76,sharpRadius:.195,focusX:.464,focusY:.409,duration:p.duration})

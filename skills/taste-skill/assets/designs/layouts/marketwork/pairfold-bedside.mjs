@@ -3,11 +3,12 @@ export const meta={
   tags:['furniture','wood','cabinetry','finishes','comparison'],ratio:1.55,parts:['bookmatch-bureau'],
   use:'Choose two different door materials or build a matching pair. One lacquer runs through the handles and the drawer interiors of both pieces.',
   interaction:'Use the arrows on each material strip to change that cabinet. Pull the grain sideways to move its seam, or tap a door to open it. Pick a shared lacquer below.',
-  defaults:{paper:'#faf9f4',ink:'#22221f',accent:'#ba3326',font:'Manrope, Arial, sans-serif',
+  defaults:{brandName:'Pairfold',paper:'#faf9f4',ink:'#22221f',accent:'#ba3326',font:'Manrope, Arial, sans-serif',
     images:['@material/9','@material/6','@material/8'],finishes:[['Wood',610],['Stone',820],['Metal',690]],
     walls:['#e4d9c6','#c9d5d9'],lacquers:[['Poppy'],['Pine','#144136'],['Cobalt','#23369e']],duration:4400}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,on,svg}=api
   api.css(`
     .pair{position:absolute;inset:0;display:grid;grid-template-rows:81% 19%;isolation:isolate}
@@ -74,7 +75,7 @@ export function mount(root,p,api){
   const brand=el('div',{class:'brand'},pair)
   const symbol=svg('svg',{viewBox:'0 0 112 77','aria-hidden':true},brand)
   svg('path',{d:'M52 0C22 0 0 9 0 38S22 76 52 76V53C35 53 24 51 24 38S35 23 52 23ZM60 0C90 0 112 9 112 38S90 76 60 76V53C77 53 88 51 88 38S77 23 60 23ZM42 30H70V46H42Z',fill:'currentColor'},symbol)
-  el('span',{},brand,meta.brand)
+  el('span',{},brand,brandName)
   el('p',{class:'hint'},pair,'Slide the grain to set the match. Tap a door to open.')
   const foot=el('div',{class:'finish'},pair)
   const controls=el('div',{class:'swatches',role:'group','aria-label':'Handle and drawer lacquer'},foot)
@@ -82,6 +83,20 @@ export function mount(root,p,api){
   const estimate=el('div',{class:'estimate'},foot)
   el('span',{},estimate,'The pair')
   const price=el('output',{'aria-label':'Combined price'},estimate)
+  function fitName(){
+    if(brandName===meta.brand)return
+    brand.style.width='max-content'
+    brand.style.whiteSpace='nowrap'
+    brand.style.fontSize=''
+    brand.style.height=''
+    const w=pair.clientWidth,narrow=w<1.1*pair.clientHeight
+    const limit=narrow?w*.86-estimate.offsetWidth:w*.7
+    const natural=brand.offsetWidth
+    if(limit<=0||natural<=limit)return
+    const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(brand).fontSize)
+    brand.style.height=size+'px'
+    brand.style.fontSize=size*limit/natural+'px'
+  }
   const finishes=meta.defaults.finishes.map(([label,amount],i)=>[String(p.finishes?.[i]?.[0]||label),Math.max(1,Math.round(Number(p.finishes?.[i]?.[1])||amount))])
   const paints=meta.defaults.lacquers.map(([label,colour],i)=>[String(p.lacquers?.[i]?.[0]||label),i?p.lacquers?.[i]?.[1]||colour:p.accent])
   const photo=i=>p.images?.[i%(p.images?.length||1)]||null
@@ -145,6 +160,7 @@ export function mount(root,p,api){
   function update(announce=true){
     const total=states.reduce((sum,state)=>sum+finishes[state.index][1],0)
     price.textContent='£'+total.toLocaleString('en-GB')
+    if(announce)fitName()
     swatches.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===paint)))
     if(announce)root.dispatchEvent(new CustomEvent('select',{detail:{
       index:paint,finish:paints[paint][0],total,pair:states.map(s=>({material:finishes[s.index][0],position:s.grain}))
@@ -159,5 +175,9 @@ export function mount(root,p,api){
     })
   }
   update(false)
+  if(brandName!==meta.brand){
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   return {seek,play(){api.tween(p.duration,seek)}}
 }

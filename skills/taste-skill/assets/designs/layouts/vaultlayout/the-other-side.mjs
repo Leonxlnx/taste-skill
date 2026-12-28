@@ -4,7 +4,7 @@ export const meta={
   tags:['digital exhibition','painting','perspective','landscape','portraiture'],
   use:'Walk through nested paintings on two routes through works from the Cleveland Museum of Art.',
   interaction:'Press an arch to enter it. Swipe left or right, or use the arrow keys to walk in either direction. Open air and Quiet rooms lead to different paintings.',
-  defaults:{
+  defaults:{brandName:'The Other Side',
     paper:'#112318',ink:'#FFF9E6',accent:'#FCDF91',font:'"Instrument Serif",Georgia,serif',duration:5150,
     images:[5,1,6,2,4,9,0,8,7,3].map(i=>'@art/'+i),
     routes:['Open air','Quiet rooms'],
@@ -24,6 +24,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .garden{position:absolute;inset:0;isolation:isolate;overflow:hidden}
     .doorways{position:absolute;top:0;left:-11.82%;width:112%;height:100%;transform-origin:55.2% 53%}
@@ -50,10 +51,11 @@ export function mount(root,p,api){
   `)
   const garden=api.el('div',{class:'garden'},root)
   const host=api.el('div',{class:'doorways'},garden)
-  const arch=api.svg('svg',{class:'lettering',role:'img','aria-label':'The Other Side'},garden)
+  const arch=api.svg('svg',{class:'lettering',role:'img','aria-label':brandName},garden)
   const line=api.svg('path',{id:'walk-arch',fill:'none'},arch)
   const title=api.svg('text',{'text-anchor':'middle'},arch)
-  const letters=api.svg('textPath',{href:'#walk-arch',startOffset:'50%',lengthAdjust:'spacingAndGlyphs'},title,'THE OTHER SIDE')
+  const letters=api.svg('textPath',{href:'#walk-arch',startOffset:'50%',lengthAdjust:'spacingAndGlyphs'},title,brandName.toUpperCase())
+  const meter=brandName===meta.brand?null:api.el('canvas').getContext('2d')
   // Set the cap line around the first opening. Leave a long straight return on a narrow page.
   api.resize((w,h)=>{
     w=Math.max(w,1);h=Math.max(h,1)
@@ -62,10 +64,15 @@ export function mount(root,p,api){
     arch.setAttribute('viewBox','0 0 '+w+' '+h)
     line.setAttribute('d','M'+(x-rx)+' '+(y+tail)+'V'+y+'A'+rx+' '+ry+' 0 0 1 '+(x+rx)+' '+y+'V'+(y+tail))
     const length=.5*Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)))+tail*2
-    const size=Math.min(.15*h,.149*w,length/7.6)
+    let advance=8.15
+    if(meter){
+      meter.font='100px '+p.font
+      advance=Math.max(.1,meter.measureText(letters.textContent).width/100+.06*Array.from(letters.textContent).length)
+    }
+    const size=Math.min(.15*h,.149*w,length/7.6,meter?length*.99/advance:Infinity)
     title.setAttribute('font-size',size)
     title.setAttribute('letter-spacing',size*.06)
-    letters.setAttribute('textLength',Math.min(size*8.15,length*.953))
+    letters.setAttribute('textLength',Math.min(size*advance,length*.953))
   })
   const route=api.el('div',{class:'routes',role:'group','aria-label':'Painting route'},garden)
   let iris

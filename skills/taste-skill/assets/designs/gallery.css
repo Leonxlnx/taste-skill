@@ -92,7 +92,7 @@ dialog::backdrop{background:#15170f55}
 #edit:hover,#edit[aria-expanded=true]{background:#363732}
 .reader-main{display:flex;min-width:0;min-height:0;position:relative}
 #mat{min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;position:relative;min-width:0;background:#e6e6e3}
-#mat,#well,#art{width:100%;height:100%}
+#mat,#well,#motion-track,#motion-stage,#art{width:100%;height:100%}
 #well{overflow:hidden;flex-shrink:0;min-height:0;min-width:0;position:relative}
 #mat.phone #well{width:min(390px,100%);height:min(820px,100%);box-shadow:0 2px 20px #0001}
 #mat.phone #art{position:absolute;top:0;left:0;transform-origin:top left}
@@ -315,3 +315,37 @@ input[type=color]::-webkit-color-swatch{border-radius:5px;border:1px solid #0002
 #fields .tie-images input{margin:0;width:17px;height:17px;accent-color:currentColor}
 #fields .preset-message{color:#8f3418;overflow-wrap:anywhere}
 #fields .zip-series{display:flex;width:100%;margin-top:8px;white-space:normal;overflow-wrap:anywhere;padding-block:10px}
+
+#motion-stage{position:relative;overflow:clip}
+#well.scrolling{overflow-y:auto;overflow-anchor:none;scrollbar-width:thin;overscroll-behavior:contain}
+#well.scrolling:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#well.scrolling #motion-stage::after{content:"";position:absolute;inset:0;z-index:5;cursor:ns-resize;touch-action:pan-y pinch-zoom}
+#well.scrolling #art{position:relative;isolation:isolate}
+#well.scrolling #art:focus-within{z-index:6}
+#mat.phone #well.scrolling #art{position:absolute}
+#scroll-view[aria-pressed=true]{background:var(--ink);color:#fff}
+#scroll-view:disabled{opacity:.42}
+@media(max-width:370px){.reader-bottom{padding-inline:6px;gap:3px}.reader-bottom .arrows{gap:1px}}
+
+#fields .share-name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:3px}
+#fields .share-name:empty{display:none}
+#fields .share-name button{font-size:13px;letter-spacing:-.01em;line-height:1.3;text-align:left;white-space:normal}
+#fields .brand-font{overflow-wrap:anywhere}
+#fields .brand-font input{flex-shrink:0}
+
+#fields .chapter-picker{padding-block:12px 4px}
+#fields .chapter-picker summary{font-size:14px;letter-spacing:-.02em}
+#fields .chapter-choices{display:grid;gap:7px;margin:12px 0}
+#fields .chapter-choice{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,34px);gap:4px;align-items:center}
+#fields .chapter-choice label{margin:0;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:450;line-height:1.2;overflow-wrap:anywhere;cursor:pointer}
+#fields .chapter-choice input{appearance:auto;width:17px;height:17px;flex-shrink:0;margin:0;accent-color:currentColor}
+#fields .chapter-choice input:disabled{cursor:default}
+#fields .chapter-choice button{padding:0;width:34px;height:34px;font-size:18px;line-height:1}
+#fields .chapter-choice button:disabled{opacity:.42}
+#fields .chapter-choice:has(input:not(:checked)) label span{opacity:.58}
+#fields .chapter-picker p{margin-bottom:0}
+
+#fields .share-prints{display:flex;flex-flow:column;align-items:flex-start;gap:6px;margin-top:8px}
+#fields .share-prints .under{font-size:13px;text-align:left;white-space:normal}
+#fields .share-prints .description{margin:0}
+#fields .share-prints .description:empty{display:none}

@@ -4,12 +4,13 @@ export const meta={
   use:'Match a fresh pasta cut to a sauce by comparing the breadth of its ribbons.',
   interaction:'Choose a ribbon or tap the knot for another cut. Drag the knot to turn it. Arrow keys also change the pasta.',
   ratio:1.55,
-  defaults:{paper:'#162ec2',ink:'#f6f7ff',accent:'#ffcf52',font:'Archivo, Arial, sans-serif',duration:3750,
+  defaults:{brandName:'Lunga',paper:'#162ec2',ink:'#f6f7ff',accent:'#ffcf52',font:'Archivo, Arial, sans-serif',duration:3750,
     cuts:['Linguine','Tagliatelle','Pappardelle'],widths:[3,7,18],
     sauces:['Lemon & parsley','Walnut & sage','Wild mushroom ragù'],
     notes:['Toss the fine strands in olive oil with lemon zest and chopped flat-leaf parsley.','Crisp sage leaves in brown butter. Add toasted walnuts and fold in the ribbons.','Tear the mushrooms into broad strips to match the pasta. Sear them before adding the tomatoes.']}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg}=api
   api.css(`
     .guide{position:absolute;inset:0;display:grid;grid-template-columns:16% minmax(0,1fr) 25%;align-items:center}
@@ -48,8 +49,8 @@ export function mount(root,p,api){
     }
     @container (aspect-ratio > 2/1){.guide{grid-template-columns:14% 54% 32%}.index{gap:4cqh}.spec{font-size:3.35cqh}.match{padding-right:8cqw}}
   `)
-  const guide=el('section',{class:'guide','aria-label':'Lunga pasta and sauce pairings'},root)
-  const name=el('h1',{class:'name','aria-label':'Lunga'},guide)
+  const guide=el('section',{class:'guide','aria-label':brand+' pasta and sauce pairings'},root)
+  const name=el('h1',{class:'name','aria-label':brand},guide)
   // The G takes a square bite out of the round bowl. The A has the same narrow counter as the U.
   const mark=svg('svg',{viewBox:'0 0 124 495',preserveAspectRatio:'none','aria-hidden':true},name)
   const letters=[
@@ -60,7 +61,17 @@ export function mount(root,p,api){
     'M382 122L411 2H465L494 122H455L452 103H424L421 122ZM428 77H448L438 27Z'
   ]
   for(const [cls,tr] of [['along','translate(0 495) rotate(-90)'],['across','scale(.2505 3.992)']]){
-    svg('path',{class:cls,d:letters.join(' '),fill:'currentColor','fill-rule':'evenodd',transform:tr},mark)
+    if(brand===meta.brand){
+      svg('path',{class:cls,d:letters.join(' '),fill:'currentColor','fill-rule':'evenodd',transform:tr},mark)
+    }else{
+      // Both orientations share the same 495 by 124 lettering bed.
+      const label=brand.toUpperCase()
+      const units=Array.from(label).reduce((sum,c)=>sum+(/[I!.,' ]/.test(c)?.32:/[MW]/.test(c)?.92:.68),0)
+      const size=Math.min(143,640/units)
+      svg('text',{class:cls,transform:tr,x:247.5,y:62+.34*size,fill:'currentColor',
+        'font-size':size,'font-weight':900,'letter-spacing':'-.04em','text-anchor':'middle',
+        textLength:Math.min(480,size*units),lengthAdjust:'spacingAndGlyphs'},mark,label)
+    }
   }
   const mount=el('div',{class:'plate'},guide)
   const index=el('div',{class:'index'},guide),choose=el('div',{class:'choices',role:'group','aria-label':'Ribbon widths'},index)

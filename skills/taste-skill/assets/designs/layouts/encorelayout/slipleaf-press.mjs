@@ -3,7 +3,7 @@ export const meta={
   parts:['botanical-bindery'],ratio:1.55,tags:['souvenir','bookmarks','garden','photography','PDF'],
   use:'Finish a botanical photo essay by building a personal set of paper bookmarks. The PDF fits up to five on an A4 sheet with trim marks and photo credits.',
   interaction:'Pull a volume open or use the arrows. Add or remove its bookmark, or press a bookmark to put it back. Save the finished set for printing.',
-  defaults:{paper:'#edb9cd',ink:'#162f28',accent:'#e3fa87',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'SlipLeaf Press',paper:'#edb9cd',ink:'#162f28',accent:'#e3fa87',font:'Newsreader, Georgia, serif',
     images:['@garden/3','@garden/0','@garden/2','@garden/4','@garden/1'],
     volumes:['Peony','Calla','Fern','Banana','Arum'],
     credits:['Z3lvs','Bernard Spragg','Rowan Heuvel','Gkm563','Erwin Bosman'],
@@ -38,6 +38,7 @@ function pressPage(jpeg,width,height,BlobClass){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .desk{position:absolute;inset:0;isolation:isolate;overflow:hidden;
       background:linear-gradient(123deg,#ffffff24,transparent 58%,#41201219)}
@@ -98,9 +99,30 @@ export function mount(root,p,api){
       transform:'translate(37 0) scale('+sign+' 1)'},flower)
   }
   s('path',{d:'M37 1Q57 16 37 40Q17 16 37 1Z'},flower)
-  el('span',{},mark,'SlipLeaf\nPress')
-  const volumes=meta.defaults.volumes.map((v,i)=>String(p.volumes?.[i]||v).slice(0,30))
-  const authors=meta.defaults.credits.map((v,i)=>String(p.credits?.[i]||v))
+  const publisher=el('span',{},mark,brandName===meta.brand?'SlipLeaf\nPress':brandName)
+  if(brandName!==meta.brand){
+    const gaps=Array.from(brandName.matchAll(/\s+/g),m=>m.index)
+    const cut=gaps.sort((a,b)=>Math.abs(a-brandName.length/2)-Math.abs(b-brandName.length/2))[0]
+    publisher.style.whiteSpace='pre'
+    publisher.style.flex='none'
+    publisher.style.letterSpacing='-.055em'
+    function fit(){
+      const phone=root.clientWidth<=root.clientHeight
+      mark.style.fontSize=''
+      publisher.textContent=!phone&&cut?brandName.slice(0,cut)+'\n'+brandName.slice(cut).trimStart():brandName
+      const flowerWidth=flower.getBoundingClientRect().width
+      const em=flowerWidth/(phone?.78:1)
+      const size=Math.min(1,.98*mark.clientWidth/Math.max(1,flowerWidth+em*.16+publisher.scrollWidth),
+        .98*mark.clientHeight/Math.max(1,publisher.scrollHeight))
+      if(em&&size>0&&size<1)mark.style.fontSize=em*size+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
+  const fileStem=brandName===meta.brand?'slipleaf':brandName.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,48).replace(/^-|-$/g,'')||'press'
+  const volumes=meta.defaults.volumes.map((v,i)=>String(p.volumes?.[i]??v).trim().slice(0,30)||'No. '+(i+1))
+  const authors=meta.defaults.credits.map((v,i)=>String(p.credits?.[i]??v).trim())
   const urls=volumes.map((_,i)=>p.images?.[i%p.images.length]||'')
   const tray=el('div',{class:'tray',role:'group','aria-label':'Chosen bookmarks'},base)
   const empty=el('p',{class:'empty'},tray,'Choose a cover for your bookmark.')
@@ -177,14 +199,21 @@ export function mount(root,p,api){
         ctx.save();ctx.translate(x,y)
         ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
         ctx.fillStyle=fg
-        ctx.font='600 42px '+p.font;ctx.fillText('SlipLeaf Press',204,94,350)
+        ctx.font='600 42px '+p.font
+        if(brandName!==meta.brand){
+          const width=ctx.measureText(brandName).width
+          if(width>350)ctx.font='600 '+Math.floor(42*350/width)+'px '+p.font
+        }
+        ctx.fillText(brandName,204,94,350)
         const pic=prints[i].photo
         const scale=Math.max(362/pic.naturalWidth,1170/pic.naturalHeight)
         const a=362/scale,b=1170/scale
         ctx.drawImage(pic,(pic.naturalWidth-a)/2,(pic.naturalHeight-b)/2,a,b,23,148,362,1170)
         ctx.font='500 108px '+p.font;ctx.fillText(volumes[i],204,1453,360)
-        ctx.font='400 23px Arial, sans-serif';ctx.fillText('Photograph by',204,1583,353)
-        ctx.font='600 29px Arial, sans-serif';ctx.fillText(authors[i],204,1626,353)
+        if(authors[i]){
+          ctx.font='400 23px Arial, sans-serif';ctx.fillText('Photograph by',204,1583,353)
+          ctx.font='600 29px Arial, sans-serif';ctx.fillText(authors[i],204,1626,353)
+        }
         ctx.beginPath();ctx.strokeStyle='#393934';ctx.lineWidth=1.5
         for(const a of [-1,1])for(const b of [-1,1]){
           const x=a>0?w:0,y=b>0?h:0
@@ -199,7 +228,7 @@ export function mount(root,p,api){
       if(api.signal.aborted)return
       release()
       url=win.URL.createObjectURL(pressPage(data,page.width,page.height,win.Blob))
-      const link=el('a',{href:url,download:'slipleaf-bookmarks.pdf',hidden:''},base)
+      const link=el('a',{href:url,download:fileStem+'-bookmarks.pdf',hidden:''},base)
       link.click();link.remove()
     }catch{failed=true}
     finally{

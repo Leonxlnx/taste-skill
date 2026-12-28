@@ -3,11 +3,12 @@ export const meta={
   parts:['carbon-copies'],ratio:1.55,tags:['type','monogram','radial repeat','rotation','vector editor'],
   use:'Turn a single typed character into a radial monogram. All the copies stay linked to the source letter and share the same pivot.',
   interaction:'Select the large initial and type a character. Adjust the number of copies with minus and plus. Drag the ring or use the arrow keys to change its sweep. Switch between a fan and a full circle.',
-  defaults:{paper:'#ffbfd5',ink:'#29146e',accent:'#c8194c',font:'DM Sans, Arial, sans-serif',
+  defaults:{brandName:'Bend',paper:'#ffbfd5',ink:'#29146e',accent:'#c8194c',font:'DM Sans, Arial, sans-serif',
     face:'Bodoni Moda, Georgia, serif',text:'R',copies:8,sweep:267,duration:3500}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .impose{position:absolute;inset:0;--type:min(2.05cqw,3.55cqh);font-size:var(--type);font-weight:550;letter-spacing:-.04em}
     .bend{display:block;position:absolute;left:5cqw;top:7.6cqh;width:min(11cqw,19cqh)}
@@ -62,9 +63,34 @@ export function mount(root,p,api){
       .controls{bottom:4.7%;gap:1.7cqh}
       .controls p{max-width:15em;font-size:1.12em}
     }
+    .bend.named span{display:block;width:100%;min-width:0;font:900 20px/.98 Archivo,"Arial Black",sans-serif;
+      letter-spacing:-.056em;text-wrap:wrap;overflow-wrap:normal}
+    .bend.named{display:flex;align-items:center;width:min(28cqw,45cqh);height:min(5.2cqw,8cqh)}
+    @container (max-aspect-ratio: 1/1){
+      .bend.named{width:25cqw;height:min(17cqw,13cqh)}
+    }
   `)
   function bend(parent){
-    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':'Bend',fill:'currentColor','fill-rule':'evenodd'},parent)
+    if(brandName!==meta.brand){
+      const lockup=api.el('div',{class:'bend named',role:'img','aria-label':brandName},parent)
+      const title=api.el('span',{dir:'auto','aria-hidden':true},lockup,brandName)
+      function fit(){
+        const w=lockup.clientWidth,h=lockup.clientHeight
+        if(!w||!h)return
+        let min=0,max=h
+        for(let i=0;i<11;i++){
+          const size=(min+max)/2
+          title.style.fontSize=size+'px'
+          if(title.scrollWidth>w||title.offsetHeight>h)max=size
+          else min=size
+        }
+        title.style.fontSize=min*.97+'px'
+      }
+      api.resize(fit)
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+      return lockup
+    }
+    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},parent)
     const letters=[
       'M0 4H68C99 4 116 18 116 42Q116 66 94 74C112 78 122 90 122 109C122 139 103 153 72 153H0ZM42 37V62H60C69 62 74 57 74 49S68 37 59 37ZM42 91V120H62C74 120 79 115 79 105S72 91 61 91Z',
       'M236 105H163C164 119 171 126 183 126Q196 126 201 115H236C230 141 211 156 182 156C146 156 124 133 124 98C124 63 148 39 181 39C218 39 239 64 236 105ZM163 85H198Q197 69 181 69Q166 69 163 85Z',

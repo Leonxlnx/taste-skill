@@ -4,7 +4,7 @@ export const meta={
   tags:['poetry','woodblock','Japanese prints','composition','gallery'],
   use:'Make a three-line poem by choosing the order of three Japanese woodblock prints.',
   interaction:'Pull the pictures sideways or use the arrow keys. Select a print and keep its line. Press a saved print to remove it. The third choice opens the poem. Escape takes back the last line.',
-  defaults:{
+  defaults:{brandName:'Three Lines',
     paper:'#E5EDEB',ink:'#142F49',accent:'#AB3028',font:'"Newsreader",Georgia,serif',duration:2930,
     images:[2,9,1,5,7,0,6].map(i=>'@woodcut/'+i),
     lines:['the reeds lean closer','a spark falls through the sky','umbrellas cross the river','snow on the railing','a road between the trees','a fork of lightning','the rain runs sideways'],
@@ -17,6 +17,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .desk,.leaf{position:absolute;inset:0;isolation:isolate}
     .stream{position:absolute;width:123%;height:109%;top:-5.5%;left:-11.5%}
@@ -77,7 +78,21 @@ export function mount(root,p,api){
   for(const y of [0,20,40]){
     api.svg('path',{transform:'translate(0 '+y+')',d:'M0 39C23 41 25 4 51 9Q75 16 88 0Q77 32 50 23C28 15 26 49 0 39Z',fill:'currentColor'},knot)
   }
-  api.el('span',{},logo,'Three Lines')
+  api.el('span',{},logo,brandName)
+  if(brandName!==meta.brand){
+    logo.style.width='max-content'
+    logo.style.maxWidth='none'
+    function fitName(){
+      logo.style.fontSize=''
+      const w=root.clientWidth,h=root.clientHeight
+      if(!w||!h)return
+      const room=w*(w<=h ? .84 : .49)
+      const ratio=room/Math.max(1,logo.offsetWidth)
+      if(ratio<1)logo.style.fontSize=parseFloat(getComputedStyle(logo).fontSize)*ratio*.985+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const studio=api.el('div',{class:'leaf'},desk)
   const host=api.el('div',{class:'stream'},studio)
   const actions=api.el('div',{class:'actions'},studio)

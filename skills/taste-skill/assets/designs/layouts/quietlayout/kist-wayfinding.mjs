@@ -3,11 +3,12 @@ export const meta={
   parts:['signal-palette'],tags:['signage','wayfinding','colour','contrast','architecture'],
   use:'Choose a print colour for a gallery directory and its exit signs. Preview both orientations of ink and stock in the same hall.',
   interaction:'Pick an ink, drag through its shades or use the arrow keys. Snap finds a nearby shade at the contrast target. Swap reverses the printed faces.',
-  defaults:{paper:'#f9faf6',ink:'#13151b',accent:'#1942db',font:'"Archivo",Arial,sans-serif',images:['@rooms/1'],
+  defaults:{brandName:'Kist',paper:'#f9faf6',ink:'#13151b',accent:'#1942db',font:'"Archivo",Arial,sans-serif',images:['@rooms/1'],
     level:'2',rooms:['Exhibitions','Bookshop','Terrace'],text:'Exit',destination:'To street level',mix:[.98,.11],target:4.5,duration:3200}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .hall{position:absolute;inset:0;isolation:isolate;--u:min(1cqw,1.52cqh);background:#555551}
     .hall img,.hall::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-3}
@@ -75,8 +76,36 @@ export function mount(root,p,api){
   const panel=api.el('div',{class:'face'},sign)
   const logo=api.el('div',{class:'logo'},panel)
   const mark=api.svg('svg',{viewBox:'0 0 30 30',fill:'currentColor','aria-hidden':true},logo)
-  api.svg('path',{d:'M0 0h8v30H0ZM11 0h19L15 15l15 15H11V19l4-4-4-4Z'},mark)
-  api.el('span',{},logo,meta.brand)
+  const initial=brandName.toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]||Array.from(brandName)[0]
+  if(initial==='K'){
+    api.svg('path',{d:'M0 0h8v30H0ZM11 0h19L15 15l15 15H11V19l4-4-4-4Z'},mark)
+  }else{
+    api.svg('text',{x:15,y:25.5,'text-anchor':'middle','font-size':28,'font-weight':900,'letter-spacing':0},mark,initial)
+  }
+  const lettering=api.el('span',{},logo,brandName)
+  if(brandName!==meta.brand){
+    // Balance long names inside the top corner, without displacing the floor number.
+    logo.style.width='92%'
+    logo.style.minWidth='0'
+    mark.style.flex='none'
+    lettering.style.overflowWrap='anywhere'
+    lettering.style.textWrap='balance'
+    function fitName(){
+      logo.style.fontSize=''
+      const limit=panel.clientHeight*(root.clientWidth<=root.clientHeight?.19:.117)
+      if(!limit||lettering.offsetHeight<=limit)return
+      let hi=parseFloat(root.ownerDocument.defaultView.getComputedStyle(logo).fontSize),lo=1
+      for(let j=0;j<7;j++){
+        const mid=(hi+lo)/2
+        logo.style.fontSize=mid+'px'
+        if(lettering.offsetHeight>limit)hi=mid
+        else lo=mid
+      }
+      logo.style.fontSize=lo+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   api.el('div',{class:'floor',title:'Level '+p.level},panel,p.level)
   const list=api.el('div',{class:'rooms'},panel)
   meta.defaults.rooms.forEach((v,i)=>{

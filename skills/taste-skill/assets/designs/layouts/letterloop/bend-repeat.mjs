@@ -3,10 +3,11 @@ export const meta={
   ratio:1.55,tags:['pattern','repeat','live corners','vector editor','textiles'],
   use:'Round the tips and recesses of a flower while watching the entire half-drop repeat change. Check the joins by panning a length of the finished pattern.',
   interaction:'Pull a point on the centre flower, or tab through the two corner groups and use the arrows. View pattern opens a seamless proof. Drag the cloth or use the arrow keys to inspect it. Switch between a straight and a half-drop repeat.',
-  defaults:{paper:'#210f48',ink:'#ff9dcc',accent:'#dcff57',font:'DM Sans, Arial, sans-serif',tip:18,recess:22,duration:3900}
+  defaults:{brandName:'Bend',paper:'#210f48',ink:'#ff9dcc',accent:'#dcff57',font:'DM Sans, Arial, sans-serif',tip:18,recess:22,duration:3900}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .print{position:absolute;inset:0;font-size:min(2.06cqw,3.32cqh);font-weight:550;letter-spacing:-.043em}
     .cloth{position:absolute;inset:0 0 17%;overflow:hidden}
@@ -40,9 +41,32 @@ export function mount(root,p,api){
       .press{top:80%}
       .press p{max-width:16em;font-size:1.18em;justify-self:center}
     }
+    .bend.named span{display:block;width:100%;min-width:0;font:900 20px/.98 Archivo,"Arial Black",sans-serif;
+      letter-spacing:-.056em;text-wrap:wrap;overflow-wrap:normal}
+    .bend.named{display:flex;align-items:center;text-align:center;width:calc(var(--tile)*.117);height:calc(var(--tile)*.091)}
   `)
+  let fitName
   function bend(parent){
-    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':'Bend',fill:'currentColor','fill-rule':'evenodd'},parent)
+    if(brandName!==meta.brand){
+      const lockup=api.el('div',{class:'bend named',role:'img','aria-label':brandName},parent)
+      const title=api.el('span',{dir:'auto','aria-hidden':true},lockup,brandName)
+      function fit(){
+        const w=lockup.clientWidth,h=lockup.clientHeight
+        if(!w||!h)return
+        let min=0,max=h
+        for(let i=0;i<11;i++){
+          const size=(min+max)/2
+          title.style.fontSize=size+'px'
+          if(title.scrollWidth>w||title.offsetHeight>h)max=size
+          else min=size
+        }
+        title.style.fontSize=min*.97+'px'
+      }
+      fitName=fit
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+      return lockup
+    }
+    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},parent)
     const letters=[
       'M0 4H68C99 4 116 18 116 42Q116 66 94 74C112 78 122 90 122 109C122 139 103 153 72 153H0ZM42 37V62H60C69 62 74 57 74 49S68 37 59 37ZM42 91V120H62C74 120 79 115 79 105S72 91 61 91Z',
       'M236 105H163C164 119 171 126 183 126Q196 126 201 115H236C230 141 211 156 182 156C146 156 124 133 124 98C124 63 148 39 181 39C218 39 239 64 236 105ZM163 85H198Q197 69 181 69Q166 69 163 85Z',
@@ -123,6 +147,7 @@ export function mount(root,p,api){
     scale=Math.min(w/505,h/453)
     worldW=w/scale;worldH=h/scale
     cloth.style.setProperty('--tile',560*scale+'px')
+    fitName?.()
     draw()
   })
   function describe(){

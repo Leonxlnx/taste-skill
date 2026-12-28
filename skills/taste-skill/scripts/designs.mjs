@@ -3,7 +3,7 @@
   Usage: node designs.mjs --find "photo carousel" [--kind component] [--limit 5] [--json]
          node designs.mjs --list [--kind layout] [--role chooser] [--limit 20] [--json]
          node designs.mjs --show <id> [--json]
-         node designs.mjs --take <id> [--to <new-folder>] [--images folder] [--preset file.json] [--brand palette.json] [--series] [--json]
+         node designs.mjs --take <id> [--to <new-folder>] [--images folder] [--preset file.json] [--brand palette.json] [--series] [--chapters id,id] [--json]
          node designs.mjs --gallery [--port 47560]
 
   Search layouts, components, editable type and transitions. Use one singular kind
@@ -15,10 +15,14 @@
   an offline preview and only that design's dependencies. It never replaces a directory.
   With --take, --series exports the selected layout and its companion chapters.
   They share one runtime and a typed Series.tsx. Each can also be used alone.
+  --chapters picks two or more IDs in reading order, including the selected ID.
+  For example, --take half-turn --chapters half-turn,half-turn-postcard.
   --images uses local JPEG, PNG, WebP or AVIF in numeric filename order. A shorter
-  set repeats. Keep files under 22 MB each. Use --preset for specific bindings.
+  set repeats in fixed-size layouts. Half Turn takes the first 36 as a print list.
+  Keep files under 22 MB each. Use --preset for specific bindings or saved settings.
+  Pass works in a Half Turn series preset to share images, titles and credits.
   --gallery serves only the built-in collection over loopback until interrupted.
-  Use --brand to apply common palette and font roles from JSON or a workbook
+  Use --brand to apply a shared project name, palette and font from JSON or a workbook
   result. Explicit --preset props take precedence.
   No API key, downloads or project scan. See assets/designs/README.md.
 */
@@ -35,12 +39,12 @@ const flag={type:'boolean'}
 function validate(args) {
   const {values:v}=parseArgs({args,options:{
     find:string,list:flag,show:string,take:string,gallery:flag,port:string,
-    series:flag,kind:string,role:string,limit:string,images:string,brand:string,preset:string,to:string,json:flag
+    series:flag,chapters:string,kind:string,role:string,limit:string,images:string,brand:string,preset:string,to:string,json:flag
   }})
   if(Object.values(v).some(value=>typeof value==='string'&&!value.trim()))throw Error('Use a nonempty argument.')
   const shapes={
     find:['kind','role','limit','json'],list:['kind','role','limit','json'],
-    show:['json'],take:['images','brand','preset','to','json','series'],gallery:['port']
+    show:['json'],take:['images','brand','preset','to','json','series','chapters'],gallery:['port']
   }
   const ops=Object.keys(shapes).filter(k=>v[k]!==undefined)
   if(ops.length!==1)throw Error('Choose one of --find, --list, --show, --take or --gallery. See --help.')

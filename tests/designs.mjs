@@ -121,7 +121,7 @@ try {
   writeFileSync(styleFile,JSON.stringify({palette:{ink:'unavailable'}}))
   run(['--take','half-turn','--brand',styleFile,'--to','invalid'],false)
   assert(!existsSync(join(scratch,'invalid')))
-  writeFileSync(styleFile,JSON.stringify({palette:{ink:'#022e60',paper:'#ffaaff',action:'#dd4433',font:'Archivo, sans-serif'}}))
+  writeFileSync(styleFile,JSON.stringify({brandName:'Papier & Licht',palette:{ink:'#022e60',paper:'#ffaaff',action:'#dd4433',font:'Archivo, sans-serif'}}))
   const images=join(scratch,'pictures')
   mkdirSync(images)
   const contents=readFileSync(join(base,media['@art/1']))
@@ -133,7 +133,7 @@ try {
   const result=JSON.parse(run(args))
   assert.deepEqual(result.parts,['radial-proofbook'])
   const manifest=readdirSync(target)
-  for(const k of ['LICENSE','Design.tsx','preview.html','index.html','index.mjs','index.d.mts','runtime.mjs','half-turn.mjs','radial-proofbook.mjs','README.md'])assert(manifest.includes(k),k)
+  for(const k of ['LICENSE','Design.tsx','ScrollDesign.tsx','scroll.mjs','preview.html','index.html','index.mjs','index.d.mts','runtime.mjs','half-turn.mjs','radial-proofbook.mjs','README.md'])assert(manifest.includes(k),k)
   const first=read(join(target,'preview.html'))
   assert(first.includes('data:text/javascript;base64,')&&!first.includes("from './index.mjs'"))
   assert(!manifest.includes('folio-concertina.mjs'))
@@ -145,6 +145,18 @@ try {
   assert.equal(entry.defaults.accent,'#dd4433')
   assert.equal(entry.defaults.font,'Archivo, sans-serif')
   assert.equal(typeof entry.mountDesign,'function')
+  assert.equal(typeof entry.bindScroll,'function')
+  assert.equal(entry.defaults.brandName,'Papier & Licht')
+  assert.deepEqual(entry.defaults.titles,['one'])
+  assert.deepEqual(entry.defaults.credits,[''])
+  assert.deepEqual(entry.defaults.workIds,['print-1'])
+  assert.equal(result.images,1)
+  assert(first.includes('id="use-scroll"'))
+  const single=JSON.parse(read(join(target,'settings.json')))
+  assert.deepEqual(single.props.images,['./media/input-0.webp'])
+  assert.deepEqual(single.overrides['radial-proofbook'],{duration:860})
+  assert(read(join(target,'index.d.mts')).includes('bindScroll'))
+  assert(read(join(target,'ScrollDesign.tsx')).includes('bindScroll('))
   run(args,false)
   assert.equal(read(join(target,'preview.html')),first)
   const from=join(scratch,'other')
@@ -163,10 +175,14 @@ try {
   assert.deepEqual(seriesEntry.chapters.map(x=>x.id),order)
   assert.equal(typeof seriesEntry.mountChapter,'function')
   assert.equal(typeof seriesEntry.playOnEntry,'function')
+  assert.equal(typeof seriesEntry.createPrintLink,'function')
+  assert.equal(typeof seriesEntry.bindScroll,'function')
   const settings=join(complete.folder,complete.settings)
   const combined=JSON.parse(read(settings))
   assert.equal(combined.brand,complete.brand)
   assert.deepEqual(Object.keys(combined.chapters),order)
+  assert.deepEqual(combined.order,order)
+  for(const item of Object.values(combined.chapters))assert.equal(item.props.brandName,'Papier & Licht')
   assert.equal(combined.chapters['half-turn'].props.paper,'#feefa3')
   assert.equal(combined.chapters['half-turn'].overrides['radial-proofbook'].duration,860)
   assert.equal(combined.chapters['half-turn-air'].props.paper,'#ffaaff')
@@ -179,6 +195,50 @@ try {
   assert(!existsSync(join(scratch,'parts-only')))
   run(['--take','half-turn','--preset',settings,'--to','wrong-kind'],false)
   assert(!existsSync(join(scratch,'wrong-kind')))
+  // A subset is a real export. Only its dependencies and the supplied works
+  // should ship. Reopening its settings must preserve the order and credits.
+  const selection=['half-turn','half-turn-postcard']
+  const choices={brand:'Half Turn',works:[
+    {id:'water',image:'@prints/2',title:'At sea',credit:'Photograph by A. Lee',format:'20 × 32 cm'},
+    {id:'sound',image:'@prints/9',title:'Stage left',alt:'A snare drum'}
+  ]}
+  const album=join(scratch,'album.json')
+  writeFileSync(album,JSON.stringify(choices))
+  const subset=JSON.parse(run(['--take','half-turn','--chapters',selection.join(','),'--preset',album,'--to','two','--json']))
+  assert.deepEqual(subset.chapters,selection)
+  assert.equal(subset.images,2)
+  assert.deepEqual(subset.parts,['radial-proofbook','four-way-broadside'])
+  assert(!existsSync(join(subset.folder,'half-turn-air.mjs')))
+  assert(!existsSync(join(subset.folder,'spot-pull.mjs')))
+  assert.equal(readdirSync(join(subset.folder,'media')).length,2)
+  const twoFile=join(subset.folder,subset.settings)
+  const small=JSON.parse(read(twoFile))
+  assert.deepEqual(small.order,selection)
+  for(const id of selection){
+    const p=small.chapters[id].props
+    assert.deepEqual(p.titles,['At sea','Stage left'])
+    assert.deepEqual(p.workIds,['water','sound'])
+    assert.deepEqual(p.credits,['Photograph by A. Lee',''])
+    assert.deepEqual(p.formats,['20 × 32 cm',''])
+  }
+  const savedPair=JSON.parse(run(['--take','half-turn','--series','--preset',twoFile,'--to','two-again','--json']))
+  assert.deepEqual(JSON.parse(read(join(savedPair.folder,savedPair.settings))),small)
+  for(const choose of ['half-turn','half-turn,half-turn','half-turn,other','half-turn-air,half-turn-postcard']){
+    run(['--take','half-turn','--chapters',choose,'--to','not-a-sequence'],false)
+    assert(!existsSync(join(scratch,'not-a-sequence')))
+  }
+  for(const wrong of [
+    {id:'half-turn',props:{titlee:'Typo'}},
+    {id:'half-turn',props:{images:['https://example.invalid/test.png']}},
+    {id:'half-turn',overrides:{'radial-proofbook':{duration:-1}}},
+    {id:'half-turn',overrides:{unknown:{}}},
+    {...choices,works:[choices.works[0],choices.works[0]]},
+    {...choices,works:[{...choices.works[0],focusY:1.04}]}
+  ]){
+    writeFileSync(album,JSON.stringify(wrong))
+    run(['--take','half-turn','--series','--preset',album,'--to','bad-preset'],false)
+    assert(!existsSync(join(scratch,'bad-preset')))
+  }
   const second=JSON.parse(run(['--take','sprout-spectrum','--json']))
   assert(read(join(second.folder,'Design.tsx')).includes('slot="to"'))
   assert(!read(join(second.folder,'Design.tsx')).includes('\\n  to:'))

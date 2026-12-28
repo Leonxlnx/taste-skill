@@ -6,6 +6,7 @@ export const meta = {
   ratio:1.55,
   defaults:{
     paper:'#ae372f',ink:'#211e23',accent:'#fafaf6',font:'DM Sans, sans-serif',duration:3400,
+    alts: Array.from({length:10}, (_,i) => 'Print '+(i+1)+' of 10'),
     images:['@coast/4','@coast/0','@coast/9','@coast/1','@coast/3','@coast/7','@coast/2','@coast/5','@coast/6','@coast/8']
   }
 }
@@ -101,7 +102,9 @@ export function mount(root,p,api) {
   })
   function announce() {
     const id=mod(Math.round(pos),n)
-    voice.textContent=p.alts?.[id] || `Print ${id+1} of ${n}`
+    const alt = String(p.alts?.[id] ?? '').trim()
+    voice.textContent = alt && (n === meta.defaults.images.length || alt !== meta.defaults.alts[id])
+      ? alt : `Print ${id+1} of ${n}`
   }
   announce()
   function slide(target,v=0) {

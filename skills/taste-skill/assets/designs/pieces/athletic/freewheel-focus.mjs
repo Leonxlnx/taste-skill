@@ -57,7 +57,25 @@ export function mount(root,p,api){
   }
   const crank=s('g',{},axle)
   s('path',{d:'M0 -33L275 -22A24 24 0 0 1 275 22L0 33A33 33 0 0 1 0 -33',fill:p.accent,stroke:p.ink,'stroke-width':4},crank)
-  s('text',{x:51,y:11,'font-weight':900,'font-size':30,textLength:176,lengthAdjust:'spacingAndGlyphs',fill:p.ink,transform:'skewX(-11)'},crank,String(p.text).slice(0,20))
+  if(p.text===meta.defaults.text||p.text==='CADENZ'){
+    s('text',{x:51,y:11,'font-weight':900,'font-size':30,textLength:176,lengthAdjust:'spacingAndGlyphs',fill:p.ink,transform:'skewX(-11)'},crank,String(p.text))
+  }else{
+    // Fit the natural letter widths in the original printing area, following its local angle.
+    const label=String(p.text??'')
+    const chars=Array.from(label)
+    const gaps=Array.from(label.matchAll(/\s+/gu),m=>m.index)
+    const mid=label.length/2
+    const gap=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):0
+    const cut=chars.length>13&&gap?gap:chars.length>19?chars.slice(0,Math.ceil(chars.length/2)).join('').length:0
+    const rows=(cut?[label.slice(0,cut),label.slice(cut)]:[label]).map(line=>
+      s('text',{x:139,y:0,'font-size':100,'text-anchor':'middle','font-weight':900,fill:p.ink,transform:'skewX(-11)'},crank,line))
+    const width=Math.max(1,...rows.map(row=>row.getComputedTextLength?.()||Array.from(row.textContent).length*76))
+    const size=Math.min(31/rows.length,17600/width)
+    rows.forEach((row,i)=>{
+      row.setAttribute('font-size',size)
+      row.setAttribute('y',0+(i-(rows.length-1)/2+.33)*size)
+    })
+  }
   for(const [cx,r] of [[0,25],[275,18]]){
     s('circle',{cx,r,fill:silver,stroke:p.ink,'stroke-width':4},crank)
     s('path',{d:'M-10 0L-5 -9H5L10 0L5 9H-5Z',fill:p.ink,transform:`translate(${cx} 0)`},crank)

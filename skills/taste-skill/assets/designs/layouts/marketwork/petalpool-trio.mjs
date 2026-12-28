@@ -3,11 +3,12 @@ export const meta={
   tags:['bath','botanicals','packaging','sampler'],parts:['pivoine-crimp'],ratio:1.55,
   use:'Assemble a box of three single-bath sachets, including repeats. The crimped packets in the box follow the order of selection.',
   interaction:'Use plus and minus to fill or change the box. Press and slide on a wrapper to squeeze it, or focus it and hold Space.',
-  defaults:{paper:'#fff8e4',ink:'#29132e',accent:'#ffabc6',font:'DM Sans, Arial, sans-serif',
+  defaults:{brandName:'Petalpool',paper:'#fff8e4',ink:'#29132e',accent:'#ffabc6',font:'DM Sans, Arial, sans-serif',
     images:['@garden/0','@garden/3','@garden/4'],scents:[['Flare','Calla & pepper'],['Velvet','Peony & iris'],['Grove','Banana leaf']],
     fields:['#b8b6ff','#d7ec75'],duration:3200}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,on,svg}=api
   api.css(`
     .shop{position:absolute;inset:0;display:grid;grid-template-rows:27% 59% 14%;
@@ -60,18 +61,48 @@ export function mount(root,p,api){
   const fields=[p.fields?.[0]||meta.defaults.fields[0],p.accent,p.fields?.[1]||meta.defaults.fields[1]]
   shop.style.setProperty('--a',fields[0]);shop.style.setProperty('--c',fields[2])
   const lead=el('div',{class:'lead'},shop)
-  const mark=svg('svg',{viewBox:'0 0 944 126',role:'img','aria-label':meta.brand},lead)
-  const letter=(x,d)=>svg('path',{d,transform:'translate('+x+' 0)',fill:'currentColor','fill-rule':'evenodd'},mark)
-  const cap='M0 3H55Q106 3 106 48Q106 92 55 92H45V123H0ZM45 35V61H51Q64 61 64 48Q64 35 51 35Z'
-  const ell='M0 3H46V86H89V123H0Z'
-  letter(0,cap)
-  letter(109,'M0 3H84V36H43V46H80V77H43V89H85V123H0Z')
-  letter(198,'M0 3H108V40H77V123H31V40H0Z')
-  letter(286,'M34 3H95L130 123H83L79 105H50L46 123H0ZM64 32L56 77H73Z')
-  letter(419,ell);letter(512,cap)
-  // Two petal-shaped counters let the colours of the shop print through the mark.
-  for(const x of [621,739])letter(x,'M57 0C99 0 115 24 115 63C115 104 97 126 57 126C18 126 0 104 0 63C0 24 17 0 57 0ZM49 50Q26 38 38 60Q14 71 43 75Q37 102 56 81Q79 105 72 75Q101 71 76 60Q87 37 66 50Q58 20 49 50Z')
-  letter(855,ell)
+  const mark=svg('svg',{viewBox:'0 0 944 126',role:'img','aria-label':brandName},lead)
+  const flower='M57 0C99 0 115 24 115 63C115 104 97 126 57 126C18 126 0 104 0 63C0 24 17 0 57 0ZM49 50Q26 38 38 60Q14 71 43 75Q37 102 56 81Q79 105 72 75Q101 71 76 60Q87 37 66 50Q58 20 49 50Z'
+  if(brandName===meta.brand){
+    const letter=(x,d)=>svg('path',{d,transform:'translate('+x+' 0)',fill:'currentColor','fill-rule':'evenodd'},mark)
+    const cap='M0 3H55Q106 3 106 48Q106 92 55 92H45V123H0ZM45 35V61H51Q64 61 64 48Q64 35 51 35Z'
+    const ell='M0 3H46V86H89V123H0Z'
+    letter(0,cap)
+    letter(109,'M0 3H84V36H43V46H80V77H43V89H85V123H0Z')
+    letter(198,'M0 3H108V40H77V123H31V40H0Z')
+    letter(286,'M34 3H95L130 123H83L79 105H50L46 123H0ZM64 32L56 77H73Z')
+    letter(419,ell);letter(512,cap)
+    // Two petal-shaped counters let the colours of the shop print through the mark.
+    for(const x of [621,739])letter(x,flower)
+    letter(855,ell)
+  }else{
+    // Keep the flower-shaped counter in every O of the new printing.
+    const blocks=brandName.toUpperCase().split('O')
+    const ink=svg('g',{fill:'currentColor','font-family':'Archivo,Arial,sans-serif','font-size':100,'font-weight':900},mark)
+    const probe=el('canvas').getContext('2d')
+    function printName(){
+      probe.font='900 100px Archivo,Arial,sans-serif'
+      const cap=probe.measureText('H').actualBoundingBoxAscent||72
+      const metrics=probe.measureText(brandName.toUpperCase())
+      const top=Math.max(cap,metrics.actualBoundingBoxAscent||cap),bottom=Math.max(2,metrics.actualBoundingBoxDescent||0)
+      let x=0
+      ink.replaceChildren()
+      blocks.forEach((text,i)=>{
+        if(i){
+          svg('path',{d:flower,'fill-rule':'evenodd',transform:'translate('+x+' '+(-cap)+') scale('+(cap/126)+')'},ink)
+          x+=cap*.96
+        }
+        if(!text)return
+        const part=svg('text',{x,y:0,'letter-spacing':'-.04em'},ink,text)
+        part.style.whiteSpace='pre'
+        x+=part.getComputedTextLength?.()||probe.measureText(text).width
+      })
+      const scale=Math.min(1.7,930/Math.max(1,x),121/(top+bottom))
+      ink.setAttribute('transform','translate('+(472-x*scale/2)+' '+(63+(top-bottom)*scale/2)+') scale('+scale+')')
+    }
+    printName()
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)printName()})
+  }
   el('p',{},lead,'Mix three bath soaks for £18.')
   const rack=el('div',{class:'flavours'},shop)
   const photo=i=>p.images?.[i%(p.images?.length||1)]||null

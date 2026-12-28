@@ -5,10 +5,12 @@ export const meta = {
   interaction:'Pull or tap the print to change it. Select the message to edit it. Save the two panels on one sheet and fold down the centre.',
   ratio:1.55,
   defaults:{
+    brandName:'Half Turn',
     paper:'#F5F6F8',ink:'#08090C',accent:'#193ED7',font:'DM Sans, Arial, sans-serif',
     images:Array.from({length:12},(_,i)=>'@prints/'+i),
+    workIds:Array.from({length:12},(_,i)=>'print-'+(i+1)),
     titles:['Everyday Concrete','Passage','Nazaré','Oxbow','Fonderie','Corvus','Refraction','Shell Chair','Körper und Raum','Breaks','Herbaria','Light and Substance'],
-    formats:['500 × 625 mm','400 × 500 mm','800 × 1000 mm','600 × 750 mm'],
+    formats:Array.from({length:12},(_,i)=>['500 × 625 mm','400 × 500 mm','800 × 1000 mm','600 × 750 mm'][i%4]),
     credits:['Photograph by Joel Filipe','Photograph by chuttersnap','Photograph by Dmytro Barylo','Photograph by Neal Herbert, NPS','','Photograph by Jacob W. Frank, NPS','','Photograph by Andrew Jasso','Photograph by Sergej Majboroda','Photograph by William P. Gottlieb','Photograph by Rodion Kutsaev',''],
     note:'I saw this and thought of you.',duration:1650
   }
@@ -57,13 +59,17 @@ export function mount(root,p,api){
       .hint{font-size:clamp(9px,2.5cqh,12px)}
     }
   `)
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const files=(p.images||[]).filter(Boolean)
   const n=files.length
+  const selectedLabels=new Map()
   const get=(key,i,fallback='')=>{
+    const label=selectedLabels.get(i)?.[key]
+    if(typeof label==='string')return label
     const a=Array.isArray(p[key])?p[key]:[]
     return String(a.length?a[i%a.length]??fallback:fallback)
   }
-  const stage=api.el('section',{class:'table','aria-label':'Make a Half Turn postcard'},root)
+  const stage=api.el('section',{class:'table','aria-label':'Make a '+brandName+' postcard'},root)
   const host=api.el('div',{class:'front'},stage)
   const card=api.el('div',{class:'back'},stage)
   const W=1200,H=1500
@@ -111,9 +117,16 @@ export function mount(root,p,api){
     ctx.translate(96,107)
     ctx.scale(.95,.95)
     ctx.fillStyle=p.ink
-    ctx.fill(mark[0],'evenodd')
-    ctx.translate(252,0)
-    ctx.fill(mark[1],'evenodd')
+    if(brandName===meta.brand){
+      ctx.fill(mark[0],'evenodd')
+      ctx.translate(252,0)
+      ctx.fill(mark[1],'evenodd')
+    }else{
+      type(125,730,-.063)
+      const size=Math.min(125,125*618/Math.max(1,ctx.measureText(brandName).width))
+      type(size,730,-.063)
+      ctx.fillText(brandName,0,50+size*.35,618)
+    }
     ctx.restore()
     // The twelve leaves of the poster file double as a cancellation mark.
     ctx.save()
@@ -163,7 +176,7 @@ export function mount(root,p,api){
     return result
   }
   function draw(){
-    const title=get('titles',selected,'Half Turn'),format=get('formats',selected),credit=get('credits',selected)
+    const title=get('titles',selected,brandName),format=get('formats',selected),credit=get('credits',selected)
     const text=note.value.trim()
     stationery()
     let size=116,lines=linesFor(text,size)
@@ -214,8 +227,26 @@ export function mount(root,p,api){
     selected=i
     draw()
     hint.textContent=help
-    root.dispatchEvent(new CustomEvent('select',{detail:{index:selected},bubbles:true,composed:true}))
+    const id=get('workIds',selected,'print-'+(selected+1))
+    root.dispatchEvent(new CustomEvent('select',{detail:{id,index:selected,title:get('titles',selected)},bubbles:true,composed:true}))
   }
+  // A connected index can change the front without discarding the visitor's
+  // note, focus or edits. Incoming choices must not echo back to that index.
+  api.on(root,'printselect',e=>{
+    const {id,index,work}=e.detail??{}
+    let i=id!=null?files.findIndex((_,j)=>(p.workIds?.[j]||'print-'+(j+1))===id):index
+    if(i===-1&&work&&Number.isInteger(index)&&n)i=index%n
+    if(!Number.isInteger(i)||i<0||i>=n)return
+    if(work&&typeof work.image==='string'){
+      files[i]=work.image
+      selectedLabels.set(i,{workIds:id,titles:work.title,formats:work.format,credits:work.credit})
+    }
+    api.stop()
+    base=selected=i
+    book.update({images:ordered()})
+    draw()
+    hint.textContent=help
+  })
   api.on(host,'select',e=>{
     e.stopPropagation()
     if(n)choose((base+e.detail.index)%n)
@@ -232,6 +263,7 @@ export function mount(root,p,api){
   api.on(save,'click',async()=>{
     if(!note.hidden)note.blur()
     const index=selected
+    const printName=get('titles',index)
     save.disabled=true
     saveLabel.textContent='Saving…'
     try{
@@ -251,8 +283,9 @@ export function mount(root,p,api){
       if(!blob)throw new Error('Empty image')
       release()
       url=URL.createObjectURL(blob)
-      const name=get('titles',index,'print').replace(/[^\p{L}\p{N}]+/gu,'-').toLowerCase()
-      const a=api.el('a',{href:url,download:'half-turn-'+name+'.png',hidden:''},stage)
+      const slug=s=>Array.from(s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')).slice(0,52).join('')
+      const name=slug(printName)||'print'
+      const a=api.el('a',{href:url,download:(slug(brandName)||'card')+'-'+name+'.png',hidden:''},stage)
       a.click()
       a.remove()
       hint.textContent='2400 × 1500 PNG. Fold in half, picture out.'

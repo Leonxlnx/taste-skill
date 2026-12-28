@@ -4,16 +4,34 @@ export const meta={
   tags:['cutaway','tape speed','transport','mechanics'],
   use:'Trace tape from the supply pack, through the FR–2 head assembly and back to the take-up reel.',
   interaction:'Press the vermilion play key or the mechanism to engage the head and advance the tape. Press again to release. Space and Enter work too.',
-  defaults:{paper:'#10191d',ink:'#e2eaec',accent:'#ff4934',font:'"Archivo",Arial,sans-serif',unit:'cm per second',duration:2140}
+  defaults:{brandName:'Nami Audio',paper:'#10191d',ink:'#e2eaec',accent:'#ff4934',font:'"Archivo",Arial,sans-serif',unit:'cm per second',duration:2140}
 }
 
-function wordmark(api,parent) {
-  const logo=api.svg('svg',{class:'nami',viewBox:'0 0 237 66',role:'img','aria-label':'Nami Audio',fill:'currentColor'},parent)
+function wordmark(api,parent,brandName) {
+  const logo=api.svg('svg',{class:'nami',viewBox:'0 0 237 66',role:'img','aria-label':brandName,fill:'currentColor'},parent)
+  if(brandName!==meta.brand) {
+    function stamp(text,y,size) {
+      if(/[^\x20-\x7e]/.test(text))size*=.88
+      const row=api.svg('text',{x:2,y,'font-size':size,'font-weight':900,'letter-spacing':'-.052em',lengthAdjust:'spacingAndGlyphs'},logo,text)
+      const measured=row.getComputedTextLength?.()
+      const width=measured||size*Array.from(text).reduce((em,c)=>em+(/[ilI!.:,' ]/.test(c) ? .24 : /[mwMW@]|[^\x00-\xff]/.test(c) ? .87 : .54),0)
+      row.setAttribute('textLength',Math.min(231,width))
+    }
+    const breaks=Array.from(brandName.matchAll(/\s+/gu),m=>m.index)
+    if(brandName.length>14&&breaks.length) {
+      const middle=brandName.length/2
+      const split=breaks.reduce((a,b)=>Math.abs(a-middle)<Math.abs(b-middle)?a:b)
+      stamp(brandName.slice(0,split),25,30)
+      stamp(brandName.slice(split),57,30)
+    } else stamp(brandName,51,60)
+    return logo
+  }
   api.svg('path',{'fill-rule':'evenodd',d:'M0 65V40Q0 14 29 14T58 40V65H39V39Q39 29 29 29T19 39V65ZM120 65H102V60Q96 66 86 66C52 66 52 14 86 14Q96 14 102 20V15H120ZM102 40C102 25 80 25 80 40S102 55 102 40ZM125 65V39C125 12 156 7 169 22C182 7 213 12 213 39V65H194V38C194 26 178 26 178 38V65H160V38C160 26 144 26 144 38V65ZM218 15H237V65H218Z'},logo)
   api.svg('path',{d:'M218 0H237V11H218Z',fill:'var(--accent)'},logo)
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .well{position:absolute;inset:0;isolation:isolate;background:linear-gradient(140deg,#64787e25,transparent 58%,#01040585)}
     .drawing{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -45,7 +63,7 @@ export function mount(root,p,api) {
   S('path',{d:'M193 4H328V39C292 86 269 146 267 205H219C222 142 246 88 282 44H193ZM478 60H431C429 47 421 39 407 39C385 39 376 58 376 91C386 80 399 74 417 74C456 74 480 101 480 139C480 181 451 209 408 209C356 209 329 175 329 110C329 39 356 0 408 0C448 0 473 21 478 60ZM380 140C380 160 391 172 408 172C425 172 434 159 434 140C434 121 424 109 408 109C391 109 380 121 380 140Z','fill-rule':'evenodd'},number)
   const legend=el('div',{class:'legend'},rate)
   el('p',{class:'unit'},legend,p.unit)
-  wordmark(api,legend)
+  wordmark(api,legend,brandName)
   function material(id,stops,x2=1,y2=.76) {
     const gradient=S('linearGradient',{id,x2,y2},defs)
     stops.forEach((v,i)=>S('stop',{offset:i/(stops.length-1),'stop-color':v},gradient))

@@ -3,12 +3,13 @@ export const meta = {
   parts:['parallax-print'], ratio:1.6, tags:['eyewear','fashion','lenticular','comparison'],
   use:'Compare the fit and silhouette of two round sunglasses on a lenticular campaign print.',
   interaction:'Pull the portrait sideways. Choose either pair below for its full exposure or press the middle mark to realign the two. The arrow keys adjust the angle.',
-  defaults:{paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Doppel',paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
     images:['@fashion/4','@fashion/9'],focalHeights:[.323,.315],focalWidths:[.485,.48],zoom:[1,1.72],lenses:92,duration:3900,
     frames:[['Orbit','Mirror','54–21','€240'],['Drift','Smoke','52–19','€225']]}
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .exposure,.relief,.sun{position:absolute;inset:0}
     .sun{isolation:isolate;user-select:none;touch-action:pan-y;cursor:ew-resize}
@@ -56,7 +57,7 @@ export function mount(root,p,api) {
     focalHeights:[p.focalHeights?.[1]??.315,p.focalHeights?.[0]??.323],lenses:p.lenses,paper:p.paper,ink:p.paper,accent:p.ink})
   e('div',{class:'relief'},root)
   // Wide lettering echoes the loop of each lens.
-  const signature=s('svg',{class:'signature',viewBox:'0 0 655 116',preserveAspectRatio:'none',role:'img','aria-label':'Doppel'},root)
+  const signature=s('svg',{class:'signature',viewBox:'0 0 655 116',preserveAspectRatio:'none',role:'img','aria-label':brandName},root)
   const bowl='M0 2H58C92 2 108 15 108 41S91 81 60 81H39V114H0ZM39 30V54H56C66 54 70 50 70 42S66 30 56 30Z'
   const glyphs=[
     [0,'M0 2H57C93 2 112 22 112 58S93 114 57 114H0ZM40 33V83H51C65 83 71 74 71 58S65 33 51 33Z'],
@@ -64,7 +65,19 @@ export function mount(root,p,api) {
     [239,bowl],[351,bowl],[463,'M0 2H98V30H39V44H94V70H39V86H99V114H0Z'],
     [566,'M0 2H40V82H89V114H0Z']
   ]
-  for(const [x,d] of glyphs)s('path',{d,transform:'translate('+x+' 0)','fill-rule':'evenodd'},signature)
+  if(brandName===meta.brand){
+    for(const [x,d] of glyphs)s('path',{d,transform:'translate('+x+' 0)','fill-rule':'evenodd'},signature)
+  }else{
+    signature.setAttribute('preserveAspectRatio','xMidYMax meet')
+    const type={'font-family':'var(--font)','font-weight':900,'font-size':100,'letter-spacing':-5}
+    const lines=s('text',type,signature,brandName.toUpperCase())
+    function fitMark(){
+      const {x,y,width,height}=lines.getBBox()
+      if(width>0&&height>0)signature.setAttribute('viewBox',[x-5,y,width+10,height].join(' '))
+    }
+    api.resize(fitMark)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitMark()})
+  }
   const choices=e('div',{class:'choices',role:'group','aria-label':'Frame comparison'},root)
   function frame(index) {
     const [name,colour,fit,price]=frames[index]

@@ -5,6 +5,7 @@ export const meta={
   interaction:'Choose a floor by name or on the model. Use Up and Down to follow the stairs. Full view opens the reference photograph, and Escape returns to the plan.',
   ratio:1.55,
   defaults:{
+    brandName:'Scala',
     paper:'#e7ecfa',ink:'#161542',accent:'#99e4c3',wall:'#fcfcff',font:'Archivo, Arial, sans-serif',
     images:['@rooms/1','@rooms/2','@rooms/7','@alpine/1'],
     levels:[
@@ -18,6 +19,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .house{position:absolute;inset:0;isolation:isolate;--ease:cubic-bezier(.68,0,.2,1);--face:#fff}
     .aperture,.landing,.landing img,.aperture::after{position:absolute;inset:0;width:100%;height:100%}
@@ -68,7 +70,27 @@ export function mount(root,p,api){
   const levels=(Array.isArray(p.levels)&&p.levels.length?p.levels:meta.defaults.levels).slice(0,6)
   const photos=shots.slice(0,levels.length).map(src=>api.el('img',{src,alt:'',draggable:'false'},photo))
   const name=api.el('div',{class:'name'},house)
-  api.el('strong',{},name,p.title)
+  const renamed=brandName!==meta.brand&&p.title===meta.defaults.title
+  const heading=api.el('strong',{},name,renamed?brandName:p.title)
+  if(renamed){
+    const centre=brandName.length/2
+    const cut=[...brandName.matchAll(/\s+/g)].sort((a,b)=>Math.abs(a.index-centre)-Math.abs(b.index-centre))[0]?.index
+    const split=!!cut&&brandName.length>12
+    if(split){
+      heading.textContent=brandName.slice(0,cut)+'\n'+brandName.slice(cut).trim()
+      heading.setAttribute('aria-label',brandName)
+    }
+    Object.assign(heading.style,{width:'max-content',whiteSpace:'pre',lineHeight:'1.03',letterSpacing:'-.058em',overflow:'visible'})
+    function fit(){
+      if(api.signal.aborted||!name.clientWidth)return
+      heading.style.removeProperty('font-size')
+      const em=heading.clientHeight/(split?2.18:1.15)
+      const factor=Math.min(split ? .49 : .95,.98*name.clientWidth/Math.max(1,heading.clientWidth))
+      if(em)heading.style.fontSize=em*factor+'px'
+    }
+    api.resize(fit)
+    name.ownerDocument?.fonts?.ready?.then(fit)
+  }
   api.el('span',{},name,p.subtitle)
   const host=api.el('div',{class:'directory'},house)
   const plan=api.part('house-of-prints',host,{

@@ -3,7 +3,7 @@ export const meta={
   parts:['cairn-crossing'],tags:['walking','Alps','route','distance','elevation'],ratio:1.55,
   use:'Compare three illustrative walks from the inn. The time describes the whole walk and the profile measures the selected stretch.',
   interaction:'Follow a yellow arrow to the next walk. Isolate the climb or slide the two cairns to measure a stretch. The arrow keys work on the signs and the cairns.',
-  defaults:{paper:'#c8e1e9',ink:'#103d40',accent:'#ffdb6c',font:'Newsreader, Georgia, serif',duration:2350,
+  defaults:{brandName:'Pension Egli',paper:'#c8e1e9',ink:'#103d40',accent:'#ffdb6c',font:'Newsreader, Georgia, serif',duration:2350,
     images:['@alpine/3','@alpine/1','@alpine/7'],
     walks:[
       {title:'Dairy loop',time:'1 h 45',note:'Up the old milk road and home through the orchard.',photo:'Farmhouse below the peaks',km:5.2,
@@ -16,6 +16,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,svg,on}=api
   const walks=meta.defaults.walks.map((w,i)=>{
     const data={...w,...p.walks?.[i]}
@@ -86,7 +87,7 @@ export function mount(root,p,api){
       .sign{min-height:7cqh}
     }
   `)
-  const stage=el('section',{class:'outing','aria-label':'Walks from Pension Egli'},root)
+  const stage=el('section',{class:'outing','aria-label':'Walks from '+brandName},root)
   const sheet=el('div',{class:'sheet'},stage)
   function sign(dir){
     const button=el('button',{class:'sign '+(dir<0?'prev':'next'),type:'button'},sheet)

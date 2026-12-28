@@ -4,6 +4,7 @@ export const meta={
   use:'Pass around the six simple recipes that neighbours are bringing to the long table at Bow Wharf.',
   interaction:'Touch a neighbour’s place or use the arrow keys to print their recipe on the red tea towel.',
   defaults:{
+    brandName:'Bow Wow!',
     paper:'#164335',ink:'#192e29',accent:'#f8da68',font:'Fraunces, Georgia, serif',
     cloth:'#a51f36',linen:'#ee745b',stock:'#fff7dd',ceramic:'#193eae',
     event:'Bow Wow! supper',when:'4 pm at Bow Wharf',
@@ -20,6 +21,7 @@ export const meta={
   }
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {paper,ink,accent,stock,ceramic,linen,cloth}=p
   for(const key of ['cloth','stock'])root.style.setProperty('--'+key,p[key])
   api.css(`
@@ -71,12 +73,37 @@ export function mount(root,p,api){
     guests:p.guests,dishes:p.dishes,duration:p.duration*.41})
   const towel=api.el('div',{class:'towel'},meal)
   const loom=api.el('div',{class:'loom'},towel)
-  const letter=api.svg('svg',{class:'letter',viewBox:'0 0 380 116',role:'img','aria-label':p.event+' · '+p.when},loom)
+  const event=p.event===meta.defaults.event?brandName+p.event.slice(meta.brand.length):p.event
+  const letter=api.svg('svg',{class:'letter',viewBox:'0 0 380 116',role:'img','aria-label':event+' · '+p.when},loom)
   const mark=(g,d,fill,attrs)=>api.svg('path',{d,fill,...attrs},g)
   const oval=(g,cx,cy,rx,ry,fill,angle=0)=>api.svg('ellipse',{cx,cy,rx,ry,fill,transform:'rotate('+angle+' '+cx+' '+cy+')'},g)
   // Two ink passes on the cloth. Each line is a separate piece of typesetting.
-  api.svg('text',{x:190,y:58,fill:stock,'text-anchor':'middle','font-size':48,'font-weight':730,
-    textLength:355,lengthAdjust:'spacingAndGlyphs',transform:'rotate(-3 190 51)'},letter,p.event)
+  const title=api.svg('text',{x:190,y:58,fill:stock,'text-anchor':'middle','font-size':48,'font-weight':730,
+    textLength:355,lengthAdjust:'spacingAndGlyphs',transform:'rotate(-3 190 51)'},letter,event)
+  if(event!==p.event){
+    // Keep the second ink pass free for the time, even with a two-line event.
+    const fitEvent=()=>{
+      title.removeAttribute('textLength')
+      title.setAttribute('font-size',48)
+      title.textContent=event
+      const length=title.getComputedTextLength()
+      if(length>465){
+        const words=event.split(/\s+/)
+        const gap=j=>Math.abs(words.slice(0,j).join(' ').length-words.slice(j).join(' ').length)
+        let cut=1
+        for(let i=2;i<words.length;i++)if(gap(i)<gap(cut))cut=i
+        title.replaceChildren()
+        title.setAttribute('font-size',34)
+        const rows=[words.slice(0,cut),words.slice(cut)]
+        rows.forEach((row,i)=>{
+          const line=api.svg('tspan',{x:190,y:i?63:29,lengthAdjust:'spacingAndGlyphs'},title,row.join(' ')+(i?'':' '))
+          if(line.getComputedTextLength()>355)line.setAttribute('textLength',355)
+        })
+      }else if(!length||length>355)title.setAttribute('textLength',355)
+    }
+    api.resize(fitEvent)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitEvent()})
+  }
   api.svg('text',{x:190,y:103,fill:accent,'font-family':'DM Sans, sans-serif','text-anchor':'middle',
     'font-size':36,'font-weight':770,textLength:335,lengthAdjust:'spacingAndGlyphs',transform:'rotate(-3 190 89)'},letter,p.when)
   const food=api.svg('svg',{class:'food',viewBox:'0 0 300 236','aria-hidden':true},loom)

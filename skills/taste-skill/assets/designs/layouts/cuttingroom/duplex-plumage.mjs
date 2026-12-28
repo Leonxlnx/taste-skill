@@ -3,13 +3,15 @@ export const meta={
   tags:['duotone','proof','photography','spot color','printmaking'],
   use:'Proof an ornithology series in two inks. Keep the ink pair when moving between transparencies and uncover the source color at any point.',
   interaction:'Pick a slide and choose shadow and highlight colors. Drag across the print to compare. Arrow keys move the split. Space switches between the original and the proof.',
-  defaults:{paper:'#edeee5',ink:'#073832',accent:'#d9fb6b',font:'DM Sans, Arial, sans-serif',brand:'Duplex',
+  defaults:{brandName:'Duplex',paper:'#edeee5',ink:'#073832',accent:'#d9fb6b',font:'DM Sans, Arial, sans-serif',brand:'Duplex',
     images:['@wild/6','@wild/2','@wild/0'],subjects:['Green-winged macaw','Keel-billed toucan','Mandarin duck'],
     shadows:['#0b1169','#87342a','#301524','#0f1215'],
     highlights:['#e9edf8','#ffac93','#eec2ff','#ffdb71'],duration:5100}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const displayName=brandName===meta.brand?p.brand:brandName
   api.css(`
     .table{position:absolute;inset:0;background:linear-gradient(131deg,#ffffff22,transparent 46%,#10120612),var(--paper);
       font-family:var(--font);--w:min(77cqw,132cqh);--h:min(80cqh,62cqw);--cx:calc(50cqw - var(--w)*.515)}
@@ -71,10 +73,30 @@ export function mount(root,p,api){
     }
   `)
   const {el,svg,on}=api
-  const scene=el('section',{class:'table','aria-label':p.brand+' duotone proofs'},root)
+  const scene=el('section',{class:'table','aria-label':displayName+' duotone proofs'},root)
   const sleeve=el('div',{class:'contact'},scene)
   const logo=el('div',{class:'brand'},sleeve)
-  el('span',{},logo,p.brand)
+  const lettering=el('span',{},logo,displayName)
+  if(displayName!==meta.brand){
+    // Leave room for the film perforations in either orientation.
+    logo.style.width='100%'
+    logo.style.letterSpacing='-.05em'
+    Object.assign(lettering.style,{overflow:'visible',textAlign:'center',lineHeight:'1.08',
+      whiteSpace:'normal',textWrap:'balance',overflowWrap:displayName.length>13?'anywhere':'normal'})
+    function fitName(w,h){
+      const height=sleeve.clientHeight*(w>h?.13:.65)
+      let low=0,high=logo.clientWidth*.34
+      for(let i=0;i<9;i++){
+        const size=(low+high)/2
+        lettering.style.fontSize=size+'px'
+        if(lettering.scrollWidth<=logo.clientWidth&&lettering.offsetHeight<=height)low=size
+        else high=size
+      }
+      lettering.style.fontSize=low+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName(root.clientWidth,root.clientHeight)})
+  }
   const strip=el('div',{class:'slides',role:'group','aria-label':'Choose a transparency'},sleeve)
   const stock=el('div',{class:'press'},scene)
   el('div',{class:'leaf'},stock);el('div',{class:'leaf'},stock)

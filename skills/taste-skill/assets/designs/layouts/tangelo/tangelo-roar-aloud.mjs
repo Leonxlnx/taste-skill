@@ -4,7 +4,7 @@ export const meta = {
   use:'Introduce a picture book press with a tiger who leads a five-vowel warm-up.',
   interaction:'Tap a vowel or move between letters with the arrow keys. Read the new line in Tilda’s voice.',
   ratio:1.6,
-  defaults:{
+  defaults:{brandName:'Tangelo',
     paper:'#2442a3',ink:'#fffae4',accent:'#ff603c',font:'Fraunces, Georgia, serif',
     headline:'Picture books for big voices.',cue:'Tap a vowel and roar along with Tilda.',
     voices:['Aaa! Tilda opens wide.','Eee! A mouse on the stairs!','Iii! An icy paw in the pond.','Ooo! A moon as round as pie.','Uuu! A long, low rumble.'],
@@ -16,6 +16,7 @@ export const meta = {
 const tangelo = 'M2 19L103 16L100 52L79 53L83 143L37 146L39 55L5 59Z M151 55L152 44L193 47L190 145L151 144L152 134C131 160 89 144 89 99C89 55 124 30 151 55Z M152 93C152 65 124 68 125 96C126 127 154 123 152 93Z M203 47L241 45L241 58C257 35 301 37 301 80L303 143L262 146L263 89C264 69 242 70 242 90L243 144L205 145Z M375 54L376 44L416 46L413 138C411 190 363 207 312 180L323 151C354 166 381 166 375 132C350 156 311 137 311 99C309 49 351 31 375 54Z M375 93C376 66 347 68 348 95C348 122 375 119 375 93Z M465 107C469 125 494 120 506 110L524 132C491 161 425 150 425 98C425 26 535 24 526 101Z M463 86L491 82C490 61 465 65 463 86Z M532 15L574 11L571 145L535 146Z M582 93C582 25 688 27 690 95C692 162 583 166 582 93Z M649 96C650 66 619 65 621 97C623 129 651 123 649 96Z M636 38C641 8 666 1 689 3C681 30 663 39 636 38Z M630 37C612 37 599 28 598 12C617 10 630 19 630 37Z'
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .overture{position:absolute;inset:0;--blueblack:#191a2b;--yellow:#fae354;--mint:#98dbc3;--tiger:min(100cqw,130cqh)}
     h1,h2,p{margin:0}
@@ -67,16 +68,44 @@ export function mount(root,p,api){
       .bird{width:16%}
     }
   `)
-  const stage=api.el('section',{class:'overture','aria-label':'Tangelo picture books'},root)
+  const stage=api.el('section',{class:'overture','aria-label':brandName+' picture books'},root)
   const art=api.el('div',{class:'roar'},stage)
   const tiger=api.part('tiger-diction',art,{paper:p.paper,ink:'#191a2b',accent:p.accent,font:p.font,duration:p.duration,tongue:'#fc8091'})
   const svg=(host,viewBox,cls)=>api.svg('svg',{viewBox,class:cls,'aria-hidden':true},host)
   const cut=(g,d,fill)=>api.svg('path',{d,fill},g)
   const group=(g,transform)=>api.svg('g',{transform},g)
-  const word=svg(api.el('h1',{'aria-label':'Tangelo'},stage),'0 0 693 196')
-  const logo=cut(word,tangelo,'currentColor')
-  logo.setAttribute('fill-rule','evenodd')
-  cut(word,'M9 29L33 23L18 29ZM49 132L45 114L49 123ZM100 96Q100 69 122 61Q107 72 100 96ZM223 52L232 50L219 54ZM319 99L320 85L323 80ZM361 184L386 177L380 181ZM512 79L515 91L512 89ZM547 21L565 17L561 20ZM587 99Q586 73 606 61Q591 75 587 99ZM645 32L671 14L661 23Z','var(--paper)').setAttribute('opacity','.8')
+  // Size the publisher's name in the drawing's own units, including detached print artwork.
+  function pressName(host,cx,cy,width,height,fill){
+    const pen=api.el('canvas').getContext('2d')
+    pen.font='900 100px Archivo, Arial, sans-serif'
+    const lines=[brandName]
+    if(width<5*height&&brandName.length>13){
+      const spaces=Array.from(brandName.matchAll(/\s+/gu))
+      const split=spaces.sort((a,b)=>Math.abs(a.index-brandName.length/2)-Math.abs(b.index-brandName.length/2))[0]
+      if(split)lines.splice(0,1,brandName.slice(0,split.index),brandName.slice(split.index+split[0].length))
+    }
+    const boxes=lines.map(line=>pen.measureText(line))
+    const widths=boxes.map((b,i)=>Math.max(.15,b.width/100-.042*(Array.from(lines[i]).length-1)))
+    const rise=Math.max(.73,...boxes.map(b=>(b.actualBoundingBoxAscent||0)/100))
+    const fall=Math.max(.22,...boxes.map(b=>(b.actualBoundingBoxDescent||0)/100))
+    const step=rise+fall+.045,stack=step*lines.length+.23
+    const size=Math.min(height/stack,width*1.14/Math.max(...widths))
+    const top=cy-size*stack/2
+    lines.forEach((text,i)=>{
+      api.svg('text',{x:cx,y:top+size*(.25+rise+step*i),fill,'font-family':'Archivo, Arial, sans-serif',
+        'font-size':size,'font-weight':900,'letter-spacing':'-.042em','text-anchor':'middle',
+        textLength:Math.min(width,widths[i]*size),lengthAdjust:'spacingAndGlyphs'},host,text)
+    })
+    const x=cx+Math.min(width,widths[0]*size)/2-size*.23
+    api.svg('path',{d:'M0 0C5 -30 30 -37 53 -35C45 -8 27 1 0 0Z M-6 -1C-24 -1 -37 -10 -38 -26C-19 -28 -6 -19 -6 -1Z',
+      transform:'translate('+x+' '+(top+.21*size)+') scale('+(.0054*size)+')',fill},host)
+  }
+  const word=svg(api.el('h1',{'aria-label':brandName},stage),'0 0 693 196')
+  if(brandName===meta.brand){
+    const logo=cut(word,tangelo,'currentColor')
+    logo.setAttribute('fill-rule','evenodd')
+    cut(word,'M9 29L33 23L18 29ZM49 132L45 114L49 123ZM100 96Q100 69 122 61Q107 72 100 96ZM223 52L232 50L219 54ZM319 99L320 85L323 80ZM361 184L386 177L380 181ZM512 79L515 91L512 89ZM547 21L565 17L561 20ZM587 99Q586 73 606 61Q591 75 587 99ZM645 32L671 14L661 23Z','var(--paper)').setAttribute('opacity','.8')
+  }else pressName(word,346.5,98,663,184,'currentColor')
   const copy=api.el('div',{class:'invitation'},stage)
   const head=api.el('h2',{},copy,p.headline)
   const line=api.el('p',{'aria-live':'polite'},copy,p.cue)

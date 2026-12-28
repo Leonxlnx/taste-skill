@@ -4,18 +4,20 @@ export const meta={
   tags:['decorative arts','Tiffany','museum','archive','glass'],
   use:'Locate five natural motifs in glass from the Cleveland Museum of Art. Compare a close crop with the whole object and its museum record.',
   interaction:'Move along the index or tap a name. The arrow keys choose an object too. Press the lit detail for the full photograph and record. Press again or use Escape to return.',
-  defaults:{
+  defaults:{brandName:'The Glass Register',
     paper:'#070908',ink:'#F8F6EA',accent:'#DBF09D',font:'"Newsreader", Georgia, serif',duration:3960,
     images:[2,8,5,4,6].map(i=>'@studio/'+i),
     items:['Daffodil','Nautilus','Poppy','Mushroom','Grape vine'],
     titles:['Daffodil Table Lamp','Nautilus Reading Lamp','Poppy Inkwell','Mushroom Night Lamp','Grape Trellis Hanging Shade'],
     dates:['c. 1910–13','c. 1899–1902','c. 1898–1906','c. 1896–1902','c. 1905–10'],
     makers:['Tiffany Studios','Tiffany Glass & Decorating Company','Clara Wolcott Driscoll, Tiffany Glass & Decorating Company and Tiffany Studios','Tiffany Glass & Decorating Company and Tiffany Studios','Tiffany Studios'],
+    sources:Array(5).fill('Cleveland Museum of Art'),
     credits:['Bequest of Charles Maurer, 2018.263','Bequest of Virginia Hubbell, 1997.298','Bequest of Charles Maurer, 2018.289','Bequest of Charles Maurer, 2018.288','Bequest of Charles Maurer, 2018.270']
   }
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .ledger{position:absolute;inset:0;isolation:isolate}
     .nameplate{position:absolute;inset:5% auto auto 4.2%;display:flex;align-items:center;gap:.45em;z-index:3;pointer-events:none;
@@ -77,9 +79,23 @@ export function mount(root,p,api){
     api.svg('path',{d:'M0 -7Q-16 -23 0 -49Q16 -23 0 -7Z',transform:'rotate('+(i*30)+')',
       stroke:'currentColor','stroke-width':2.4,fill:'none'},bloom)
   }
-  api.el('span',{},name,'The Glass Register')
+  api.el('span',{},name,brandName)
+  if(brandName!==meta.brand){
+    name.style.width='max-content'
+    name.style.maxWidth='none'
+    function fitName(){
+      name.style.fontSize=''
+      const w=root.clientWidth,h=root.clientHeight
+      if(!w||!h)return
+      const room=w*(w<=h*.9 ? .86 : .37)
+      const ratio=room/Math.max(1,name.offsetWidth)
+      if(ratio<1)name.style.fontSize=parseFloat(getComputedStyle(name).fontSize)*ratio*.985+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const count=5
-  const get=(k,i)=>String(p[k]?.[i]??meta.defaults[k][i])
+  const get=(k,i)=>String(p[k]?.[i]??meta.defaults[k][i]).trim()
   const index=api.el('div',{class:'register'},grid)
   const ruler=api.part('ruler-index',index,{
     paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,duration:1520,
@@ -105,10 +121,14 @@ export function mount(root,p,api){
     if(i===current)return
     current=i
     plates.forEach((plate,j)=>plate.toggleAttribute('data-lit',j===i))
-    const caption=get('titles',i)+', '+get('dates',i)
-    title.textContent=get('titles',i)
-    maker.textContent=get('makers',i)+' · '+get('dates',i)
-    credit.textContent='Cleveland Museum of Art\n'+get('credits',i)
+    const work=get('titles',i)||get('items',i)||'Photograph '+(i+1)
+    const date=get('dates',i)
+    const caption=[work,date].filter(Boolean).join(', ')
+    title.textContent=work
+    maker.textContent=[get('makers',i),date].filter(Boolean).join(' · ')
+    credit.textContent=[get('sources',i),get('credits',i)].filter(Boolean).join('\n')
+    maker.hidden=!maker.textContent
+    credit.hidden=!credit.textContent
     text.textContent=expanded?'Back to the register':caption
     photo.setAttribute('aria-label',expanded?'Back to the register':'See full photograph and record for '+caption)
   }

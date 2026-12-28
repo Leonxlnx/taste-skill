@@ -4,6 +4,7 @@ export const meta={
   use:'Pair a sailor’s memory of a tack with a moving sail and a little boat tracing the turn.',
   interaction:'Drag the sail or slide the boat along its wake. Tap for the next moment. Use the arrows to scrub, or Space to replay.',
   defaults:{
+    brandName:'Ninewind',
     paper:'#103ba2',ink:'#fffdf0',accent:'#fa3829',sun:'#ffe672',font:'"Archivo",Arial,sans-serif',
     images:['@coast/0'],mark:'NW',duration:5950,
     titles:['The\nlean','The\nhush','The\nrush'],
@@ -17,6 +18,12 @@ export const meta={
 
 export function mount(root,p,api){
   const {el,svg,on}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  // The sail carries a two-letter mark. A separately edited sail number wins.
+  const words=brandName.normalize('NFC').toUpperCase().match(/[\p{L}\p{N}]+/gu)||[]
+  const initials=words.length>1?Array.from(words[0])[0]+Array.from(words.at(-1))[0]:
+    Array.from(words[0]||brandName).slice(0,2).join('')
+  const mark=brandName!==meta.brand&&p.mark===meta.defaults.mark?initials:p.mark
   api.css(`
     .study{position:absolute;inset:0;cursor:ew-resize;user-select:none;touch-action:pan-y pinch-zoom;outline-offset:-6px}
     .study:focus-visible{outline:3px solid var(--ink);outline-offset:-7px}
@@ -45,10 +52,10 @@ export function mount(root,p,api){
       .hint{font-size:1.68cqw}
     }
   `)
-  const stage=el('div',{class:'study',tabindex:'0',role:'slider','aria-label':'A tack, from the lean to the rush',
+  const stage=el('div',{class:'study',tabindex:'0',role:'slider','aria-label':(brandName===meta.brand?'':brandName+' · ')+'A tack, from the lean to the rush',
     'aria-valuemin':'0','aria-valuemax':'100','aria-orientation':'horizontal'},root)
   const rig=el('div',{class:'rig',inert:'','aria-hidden':'true'},stage)
-  const sail=api.part('batten-study',rig,{paper:p.ink,ink:'#072345',accent:p.accent,font:'"Anton",Impact,sans-serif',images:p.images,text:p.mark})
+  const sail=api.part('batten-study',rig,{paper:p.ink,ink:'#072345',accent:p.accent,font:'"Anton",Impact,sans-serif',images:p.images,text:mark})
   const patch=svg('svg',{class:'patch',preserveAspectRatio:'none','aria-hidden':true},stage)
   const paper=svg('path',{fill:'var(--paper)'},patch)
   const seam=(color,width,opacity,dash)=>svg('path',{stroke:color,'stroke-width':width,'stroke-opacity':opacity,

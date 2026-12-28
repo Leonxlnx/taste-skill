@@ -3,13 +3,28 @@ export const meta={
  tags:['porcelain','selection','brushwork','table setting'],parts:['indigo-scallop','pulled-loop'],
  use:'Choose a single piece or assemble a breakfast pair with a personal rim motif and handle profile.',
  interaction:'Toggle the plate and mug on the blue cloth to price a set. Choose a motif, rotate the plate or fit a handle. On narrow screens the two product titles switch views.',
- defaults:{paper:'#fffefb',ink:'#102c9d',accent:'#193fb7',slip:'#fffdf4',font:'Newsreader, Georgia, serif',
+ defaults:{brandName:'Ao Ware',paper:'#fffefb',ink:'#102c9d',accent:'#193fb7',slip:'#fffdf4',font:'Newsreader, Georgia, serif',
    title:'Breakfast for one',products:['Twin carp','Pinstripe'],motifs:['Bellflower','Reeds','Current'],handles:['Low arch','Ribbon','High loop'],
    descriptions:['Turn the rim or choose a motif.','Fit a handle to the striped mug.'],prices:[4800,3600],currency:'¥',duration:4600}
 }
 
-function wordmark(parent,api){
- const mark=api.el('div',{class:'signature',role:'img','aria-label':'Ao Ware'},parent)
+function wordmark(parent,api,brandName){
+ const mark=api.el('div',{class:'signature',role:'img','aria-label':brandName},parent)
+ if(brandName!==meta.brand){
+  // The hand-cut lettering is specific to Ao Ware. Fit new type in its original space.
+  const svg=api.svg('svg',{viewBox:'-2 -82 '+(60*[...brandName].length+4)+' 104',fill:'currentColor','aria-hidden':true},mark)
+  svg.style.width='100%'
+  svg.style.aspectRatio='644 / 124'
+  const text=api.svg('text',{'font-size':100,'font-weight':650,'letter-spacing':'-.04em'},svg,brandName)
+  function fit(){
+   if(api.signal.aborted||!mark.clientWidth)return
+   const b=text.getBBox?.()
+   if(b?.width&&b.height)svg.setAttribute('viewBox',[b.x-2,b.y-2,b.width+4,b.height+4].join(' '))
+  }
+  api.resize(fit)
+  mark.ownerDocument?.fonts?.ready?.then(fit)
+  return mark
+ }
  const first=api.svg('svg',{viewBox:'0 0 217 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  const last=api.svg('svg',{viewBox:'239 0 405 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  // A curved crossbar borrows the lip of a shallow dish.
@@ -23,6 +38,7 @@ function wordmark(parent,api){
 }
 
 export function mount(root,p,api){
+ const brandName=String(p.brandName??'').trim()||meta.brand
  api.css(`
   .place{position:absolute;inset:0;--type:'DM Sans',Arial,sans-serif;--unit:min(1cqw,1.8cqh)}
   .linen{position:absolute;left:38.2%;width:23.6%;height:94%;top:0;padding:0 2.5cqw 2cqh;color:var(--slip);background-color:var(--ink);
@@ -88,7 +104,7 @@ export function mount(root,p,api){
  page.style.setProperty('--slip',p.slip)
  const field=(k,i)=>String(p[k]?.[i]||meta.defaults[k][i])
  const cloth=api.el('div',{class:'linen'},page)
- wordmark(cloth,api)
+ wordmark(cloth,api,brandName)
  api.el('h2',{},cloth,p.title)
  const list=api.el('div',{class:'choices',role:'group','aria-label':'Include in the set'},cloth)
  const total=api.el('output',{class:'total','aria-live':'polite'},cloth)

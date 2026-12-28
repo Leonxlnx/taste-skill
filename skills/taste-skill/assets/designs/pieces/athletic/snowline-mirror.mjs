@@ -28,7 +28,25 @@ export function mount(root,p,api){
   s('rect',{x:-1600,y:-96,width:3200,height:192,fill:p.ink},rig)
   for(const sign of [-1,1]){
     s('rect',{x:-1600,y:sign*81-6,width:3200,height:12,fill:p.accent},rig)
-    s('text',{x:sign*629,y:34,'font-size':92,'font-weight':900,'text-anchor':'middle',textLength:305,lengthAdjust:'spacingAndGlyphs',fill:p.paper},rig,String(p.text).slice(0,14))
+    if(p.text===meta.defaults.text||p.text==='KAMM'){
+      s('text',{x:sign*629,y:34,'font-size':92,'font-weight':900,'text-anchor':'middle',textLength:305,lengthAdjust:'spacingAndGlyphs',fill:p.paper},rig,String(p.text))
+    }else{
+      // Fit the natural letter widths in the original printing area, following its local angle.
+      const label=String(p.text??'')
+      const chars=Array.from(label)
+      const gaps=Array.from(label.matchAll(/\s+/gu),m=>m.index)
+      const mid=label.length/2
+      const gap=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):0
+      const cut=chars.length>7&&gap?gap:chars.length>14?chars.slice(0,Math.ceil(chars.length/2)).join('').length:0
+      const rows=(cut?[label.slice(0,cut),label.slice(cut)]:[label]).map(line=>
+        s('text',{x:sign*532,y:0,'font-size':100,'text-anchor':'middle','font-weight':900,fill:p.paper},rig,line))
+      const width=Math.max(1,...rows.map(row=>row.getComputedTextLength?.()||Array.from(row.textContent).length*92))
+      const size=Math.min(81/rows.length,12400/width)
+      rows.forEach((row,i)=>{
+        row.setAttribute('font-size',size)
+        row.setAttribute('y',0+(i-(rows.length-1)/2+.33)*size)
+      })
+    }
     const clip=s('g',{transform:`scale(${sign} 1)`},rig)
     s('rect',{x:395,y:-113,width:63,height:225,fill:'url(#snowline-gasket)',rx:15,stroke:p.ink,'stroke-width':3},clip)
     s('rect',{x:436,y:-86,width:11,height:172,rx:5,fill:p.ink},clip)
@@ -60,7 +78,9 @@ export function mount(root,p,api){
   api.resize((w,h)=>{
     const ratio=w/Math.max(1,h)
     base=ratio<.75?-54:ratio<1.17?-30:-8
-    const width=ratio<.75?816:ratio<1.17?970:Math.max(970,Math.min(1480,ratio*626))
+    const crop=ratio<.75?816:ratio<1.17?970:Math.max(970,Math.min(1480,ratio*626))
+    // Give the inner strap print enough clearance on near-square canvases.
+    const width=p.text===meta.defaults.text||p.text==='KAMM'?crop:Math.max(crop,ratio<.75?824:ratio<1.17?1120:1212)
     const height=width/Math.max(.25,ratio)
     pic.setAttribute('viewBox',`${-width/2} ${-height/2} ${width} ${height}`)
     pose(x,y)

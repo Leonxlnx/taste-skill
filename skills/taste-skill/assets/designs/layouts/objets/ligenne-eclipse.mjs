@@ -3,10 +3,11 @@ export const meta={
   parts:['alabaster-eclipse'],tags:['wall light','brass','alabaster','shutter'],
   use:'Compare the light cast by five positions of a brass shutter on a carved stone wall lamp.',
   interaction:'Choose a crescent to set the shutter, or drag the brass face to an intermediate angle. Use the arrow keys to fine-tune.',
-  defaults:{paper:'#773733',ink:'#ffedcc',accent:'#bf9150',font:'"Instrument Serif",Georgia,serif',name:'Eclipse',material:'Alabaster and brass',rotation:-36,duration:2650}
+  defaults:{brandName:'Ligenne',paper:'#773733',ink:'#ffedcc',accent:'#bf9150',font:'"Instrument Serif",Georgia,serif',name:'Eclipse',material:'Alabaster and brass',rotation:-36,duration:2650}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .alcove{position:absolute;inset:0 auto 0 0;width:121.8%}
     .type{position:absolute;top:50%;left:10.7%;width:min(77cqh,39cqw);transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none}
@@ -49,7 +50,14 @@ export function mount(root,p,api){
   const name=api.svg('svg',{viewBox:'0 0 510 158',role:'img','aria-label':p.name},type)
   api.svg('text',{x:255,y:123,'text-anchor':'middle',textLength:507,lengthAdjust:'spacingAndGlyphs',fill:'currentColor'},name,p.name)
   const caption=api.el('div',{class:'caption'},type)
-  api.el('strong',{},caption,meta.brand)
+  const studio=api.el('strong',{},caption,brandName)
+  if(brandName!==meta.brand){
+    studio.style.fontSize=Math.max(1.1,Math.min(1.55,19/[...brandName].length))+'em'
+    studio.style.maxWidth='48%'
+    studio.style.lineHeight='1.04'
+    studio.style.textWrap='balance'
+    studio.style.overflowWrap='anywhere'
+  }
   api.el('span',{},caption,p.material)
   const row=api.el('div',{class:'phases',role:'group','aria-label':'Shutter positions'},root)
   const angles=[-72,-36,0,36,72]

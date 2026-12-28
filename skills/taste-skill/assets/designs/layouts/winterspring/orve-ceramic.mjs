@@ -3,12 +3,36 @@ export const meta={
   parts:['ceramic-rehaut'],ratio:1.55,tags:['horology','watch','ceramic','configuration'],
   use:'Compare the three minute scales supplied with the Cap 39 on the same dial.',
   interaction:'Drag an insert to the watch, tap the crystal, or choose a name. The arrow keys cycle the fitted insert.',
-  defaults:{paper:'#d1e1e2',ink:'#101e27',accent:'#a34334',font:'Newsreader, Georgia, serif',day:24,
+  defaults:{brandName:'Orvé',paper:'#d1e1e2',ink:'#101e27',accent:'#a34334',font:'Newsreader, Georgia, serif',day:24,
     names:['Oxide','Midnight','Tidal'],notes:['Elapsed time, with each of the first fifteen minutes marked.','A countdown scale with a mark for every minute.','A red first quarter on a sea green minute scale.'],duration:2750}
 }
 
-function wordmark(api,host,cls='signature'){
-  const logo=api.svg('svg',{class:cls,viewBox:'0 0 342 97',fill:'currentColor',role:'img','aria-label':'Orvé'},host)
+function wordmark(api,host,brandName,cls='signature'){
+  const logo=api.svg('svg',{class:cls,viewBox:'0 0 342 97',fill:'currentColor',role:'img','aria-label':brandName},host)
+  if(brandName!==meta.brand){
+    // Use the second line of the tiny dial when the name has a natural break.
+    const text=brandName.toUpperCase()
+    const lines=[text]
+    if(text.length>8){
+      const gap=Array.from(text.matchAll(/\s+/gu),m=>m.index)
+        .sort((a,b)=>Math.abs(a-text.length/2)-Math.abs(b-text.length/2))[0]
+      if(gap)lines.splice(0,1,text.slice(0,gap),text.slice(gap).trimStart())
+    }
+    const width=344,height=120
+    logo.setAttribute('viewBox','0 0 '+width+' '+height)
+    logo.setAttribute('data-lettering','')
+    const measure=api.el('canvas').getContext('2d')
+    const face='Newsreader, Georgia, serif'
+    measure.font='500 100px '+face
+    const lengths=lines.map(row=>measure.measureText(row).width+4*Array.from(row).length)
+    const scale=Math.min(lines.length===2?.52:1,(width-8)/Math.max(1,...lengths))
+    lines.forEach((row,i)=>{
+      const y=height/2+(i-(lines.length-1)/2)*55+33*scale
+      api.svg('text',{x:width/2,y,'text-anchor':'middle','font-family':face,'font-weight':500,
+        'font-size':100*scale,textLength:Math.max(1,lengths[i]*scale),lengthAdjust:'spacingAndGlyphs'},logo,row)
+    })
+    return logo
+  }
   const paths=[
     'M41 19C69 19 82 35 82 57C82 80 66 96 41 96C15 96 0 80 0 57C0 35 15 19 41 19ZM41 22C23 22 15 37 15 57C15 78 24 93 41 93C59 93 67 77 67 57C67 37 59 22 41 22Z',
     'M98 21H132C151 21 164 26 164 40Q164 56 141 60C151 61 154 66 162 78Q171 92 179 92V94H166C155 94 151 87 144 75C137 63 135 61 125 61H122V83Q122 92 132 92V94H98V92Q109 92 109 83V32Q109 23 98 23ZM122 24V58H129Q150 58 150 40Q150 24 130 24Z',
@@ -20,10 +44,12 @@ function wordmark(api,host,cls='signature'){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .drawing{position:absolute;top:0;left:var(--origin);width:var(--tray);height:var(--height)}
     .tray{position:absolute;inset:0;mask-image:linear-gradient(to right,#000 95.6%,transparent 100%)}
     .dial{position:absolute;left:var(--caseX);top:var(--caseY);font-size:var(--scale);pointer-events:none;color:#edf0e3}
+    .signature[data-lettering]{width:124em;left:-62em;top:-114em}
     .signature{position:absolute;left:-40em;top:-102em;width:80em}
     .dial b{position:absolute;top:6.62em;left:-4.4em;width:8.8em;text-align:center;font:500 10em/1.1 Archivo,Arial,sans-serif;letter-spacing:.11em}
     .collection{position:absolute;inset:0;pointer-events:none}
@@ -39,11 +65,11 @@ export function mount(root,p,api){
     .vertical .note{display:none}
     .vertical .reading{display:-webkit-box;position:absolute;top:var(--base);left:50%;width:82%;max-width:34ch;transform:translateX(-50%);text-align:center;text-wrap:balance;font-size:min(4cqw,2.5cqh);line-height:1.45;margin:0}
   `)
-  const stage=api.el('div',{class:'fitting',role:'group','aria-label':'Cap 39 ceramic bezels'},root)
+  const stage=api.el('div',{class:'fitting',role:'group','aria-label':(brandName===meta.brand?'':brandName+' ')+'Cap 39 ceramic bezels'},root)
   const drawing=api.el('div',{class:'drawing'},stage)
   const tray=api.el('div',{class:'tray'},drawing)
   const dial=api.el('div',{class:'dial','aria-hidden':'true'},stage)
-  wordmark(api,dial)
+  wordmark(api,dial,brandName)
   api.el('b',{},dial,'CAP 39')
   const collection=api.el('div',{class:'collection'},stage)
   const controls=[],notes=[]

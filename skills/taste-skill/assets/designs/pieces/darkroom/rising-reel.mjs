@@ -7,6 +7,7 @@ export const meta = {
   defaults: {
     paper: '#050505', ink: '#f6f5f2', accent: '#fafaf7', font: 'Manrope, sans-serif',
     duration: 3900,
+    alts: Array.from({length:26}, (_,i) => 'Project '+(i+1)+' of 26'),
     images: [
       '@fashion/2','@fashion/3','@motion/7','@city/0','@prints/9',
       '@fashion/8','@fashion/9','@motion/9','@garden/0','@city/9',
@@ -75,7 +76,9 @@ export function mount(root, p, api) {
   }
   function announce() {
     const n = mod(Math.round(position),count)
-    voice.textContent = p.alts?.[n] || `Project ${n+1} of ${count}`
+    const alt = String(p.alts?.[n] ?? '').trim()
+    voice.textContent = alt && (count === meta.defaults.images.length || alt !== meta.defaults.alts[n])
+      ? alt : `Project ${n+1} of ${count}`
   }
   api.resize((w,h)=>{
     w=Math.max(w,1)

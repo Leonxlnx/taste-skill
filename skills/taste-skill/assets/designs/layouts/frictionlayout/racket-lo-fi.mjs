@@ -3,15 +3,23 @@ export const meta={
   ratio:1.55,tags:['skateboard','shop','screen print','product'],
   use:'Pick a screen print for a complete skateboard, inspect both sides and adjust quantities in a local bag.',
   interaction:'Tap, swipe or press Space on the deck to flip it. Pick an ink, add a board and use the quantity controls to change or remove it.',
-  defaults:{paper:'#edff70',ink:'#201625',accent:'#5320d1',font:'Anton, Impact, sans-serif',
-    images:['@motion/9'],text:'RACKET',price:119,duration:1320,inks:['Violet','Cherry','Bottle green']}
+  defaults:{brandName:'Racket',paper:'#edff70',ink:'#201625',accent:'#5320d1',font:'Anton, Impact, sans-serif',
+    images:['@motion/9'],alt:'The grip tape frames a skateboarder in midair above the steps, with palm trees in the distance.',text:'RACKET',price:119,duration:1320,inks:['Violet','Cherry','Bottle green']}
 }
 
 // Slit counters and a low kick on the K hold their shape on a second pass of ink.
-function printMark(api,parent){
+function printMark(api,parent,brandName){
   const s=api.svg
-  const mark=s('svg',{class:'logotype',viewBox:'0 0 1010 270',preserveAspectRatio:'none',role:'img','aria-label':'Racket'},parent)
+  const mark=s('svg',{class:'logotype',viewBox:'0 0 1010 270',preserveAspectRatio:'none',role:'img','aria-label':brandName},parent)
   const plate=s('g',{transform:'translate(70 11) skewX(-15)','fill-rule':'evenodd',fill:'currentColor'},mark)
+  if(brandName!==meta.brand){
+    const size=Math.min(252,3650/Math.max(1,Array.from(brandName).length))
+    const type=s('text',{x:464,y:size*.87,'font-size':size,'text-anchor':'middle','letter-spacing':'-.018em',lengthAdjust:'spacingAndGlyphs'},plate,brandName)
+    type.style.textTransform='uppercase'
+    const span=type.getComputedTextLength?.()||Array.from(brandName).length*size*.53
+    type.setAttribute('textLength',Math.min(span,914))
+    return
+  }
   const letters=[
     'M0 0H107L148 23V119L116 135L153 232L77 241L59 148L56 151V235H-4ZM56 45V103L85 92V42Z',
     'M144 232L168 121L191 5L302 0L317 238L245 232L247 191L217 193L209 232ZM224 146L247 145L249 35Z',
@@ -24,6 +32,7 @@ function printMark(api,parent){
   s('path',{d:'M-10 73L34 66L-7 76ZM170 83L219 78L165 86ZM321 153L384 144L318 156ZM477 17L533 11L472 20ZM603 166L564 171L605 162ZM642 200L688 192L639 204ZM883 85L851 94L891 82Z',fill:'var(--paper)'},plate)
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .rack{position:absolute;inset:0;isolation:isolate}
     .logotype{position:absolute;left:2.6%;width:95%;top:1.65%;height:34%;transform:rotate(-1.6deg);overflow:visible}
@@ -71,13 +80,13 @@ export function mount(root,p,api){
       .tip{top:21%;width:16%}
     }
   `)
-  const e=api.el,s=api.svg,scene=e('section',{class:'rack','aria-label':'Racket complete skateboard'},root)
+  const e=api.el,s=api.svg,scene=e('section',{class:'rack','aria-label':brandName+' complete skateboard'},root)
   const colors=[p.accent,'#d51646','#006953']
   const names=colors.map((_,i)=>String(p.inks?.[i]||meta.defaults.inks[i]))
   const cost=Math.max(1,Math.round(Number(p.price)||119))
-  printMark(api,scene)
+  printMark(api,scene,brandName)
   const deckBox=e('div',{class:'board'},scene)
-  const board=api.part('kicktail-ply',deckBox,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:p.text,images:p.images,alt:'The grip tape frames a skateboarder in midair above the steps, with palm trees in the distance.'})
+  const board=api.part('kicktail-ply',deckBox,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:p.text===meta.defaults.text?brandName.toUpperCase():p.text,images:p.images,alt:p.images?.[0]?String(p.alt??''):''})
   // Expose the lettering behind the turned-up nose, leaving room for the truck axles.
   api.resize(()=>{
     const w=deckBox.clientWidth,h=deckBox.clientHeight

@@ -1,6 +1,6 @@
 // Only the selected example, dependencies and locally chosen media enter this package.
 // Uploaded photos are read as File objects. There are no requests to external hosts.
-import {visitAliases,facePlan,addEntry,addPreview,seriesLayouts,addSeries,finishSeries} from './assemble.mjs'
+import {visitAliases,albumMedia,facePlan,addEntry,addPreview,seriesLayouts,addSeries,finishSeries} from './assemble.mjs'
 import {makeZip} from './archive.mjs'
 import {pairFor} from './play.mjs'
 const idPattern=/^[a-z][a-z0-9-]*$/
@@ -12,10 +12,10 @@ async function local(path,binary=false){
   if(!res.ok)throw Error('Could not read '+path)
   return binary?new Uint8Array(await res.arrayBuffer()):(await res.text()).replaceAll('\r\n','\n')
 }
-export async function projectZip({source,m,preset,uploads,series,configs}){
+export async function projectZip({source,m,preset,uploads,series,configs,chapters}){
   if(!idPattern.test(m.id)||!source.byId.has(m.id))throw Error('Invalid selection')
   const files=new Map(),aliases=new Set()
-  const rows=series?seriesLayouts(source,m,series):[m]
+  const rows=series?seriesLayouts(source,m,series,chapters):[m]
   const parts=[...new Set(rows.flatMap(r=>r.parts||[]))].map(id=>source.byId.get(id))
   const active=series?configs:preset
   const pathMap=Object.create(null)
@@ -25,6 +25,8 @@ export async function projectZip({source,m,preset,uploads,series,configs}){
     return local(item.url)
   }))
   files.set('runtime.mjs',await local('runtime.mjs'))
+  files.set('scroll.mjs',await local('scroll.mjs'))
+  if(series&&rows.some(r=>r.id==='half-turn'))files.set('edition.mjs',await local('edition.mjs'))
   for(const [i,item] of [...rows,...parts].entries()){
     const data=modules[i]
     files.set(item.id+'.mjs',data)
@@ -33,6 +35,7 @@ export async function projectZip({source,m,preset,uploads,series,configs}){
   }
   visitAliases(pair,aliases)
   visitAliases(active,aliases)
+  albumMedia(rows,series?configs:{[m.id]:preset},aliases)
   const notices=new Set(),pending=[]
   for(const alias of aliases){
     const src=source.media[alias],match=imageURL.exec(src)

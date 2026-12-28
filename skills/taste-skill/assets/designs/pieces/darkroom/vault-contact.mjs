@@ -6,6 +6,7 @@ export const meta = {
   ratio:1.78,
   defaults:{
     paper:'#080807',ink:'#ecece8',accent:'#ffffff',font:'DM Sans, sans-serif',duration:4100,overview:false,
+    alts: Array.from({length:31}, (_,i) => 'Photograph '+(i+1)+' of 31'),
     images:[
       '@fashion/4','@fashion/9','@city/9','@garden/0','@prints/10',
       '@motion/6','@fashion/3','@studio/6','@motion/2','@city/2',
@@ -143,7 +144,9 @@ export function mount(root,p,api) {
   })
   function announce() {
     const id=index(Math.round(cx),Math.round(cy))
-    voice.textContent=p.alts?.[id] || `Photograph ${id+1} of ${n}`
+    const alt = String(p.alts?.[id] ?? '').trim()
+    voice.textContent = alt && (n === meta.defaults.images.length || alt !== meta.defaults.alts[id])
+      ? alt : `Photograph ${id+1} of ${n}`
     root.dispatchEvent(new CustomEvent('contactchange',{bubbles:true,composed:true,
       detail:{index:id,open:zoom>0.8}}))
   }

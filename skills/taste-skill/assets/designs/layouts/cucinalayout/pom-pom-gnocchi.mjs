@@ -3,7 +3,7 @@ export const meta={
   parts:['latta-rossa','signpainters-pull'],tags:['tomato','packaging','recipe','tin','gnocchi'],ratio:1.55,
   use:'Turn a tin of chopped tomatoes to read the shopping list, then open a two-person dinner recipe.',
   interaction:'Drag or tap the tin to turn the label. Choose One-tin gnocchi for the full recipe and Back to the tin to close it.',
-  defaults:{paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:4300,
+  defaults:{brandName:'Pom Pom',paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:4300,
     images:['@kitchen/3','@kitchen/9'],product:'Pom Pom',line:'Chopped tomatoes',
     recipe:'One-tin gnocchi',serves:'Serves two',
     ingredients:['400 g tomatoes','500 g gnocchi','Garlic & chilli oil','Spinach & breadcrumbs'],
@@ -11,6 +11,7 @@ export const meta={
       'Boil the gnocchi as directed on the packet. Drain and toss in the sauce with a handful of spinach. Finish with toasted breadcrumbs.']}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg}=api
   api.css(`
     .counter{position:absolute;inset:0;isolation:isolate}
@@ -56,12 +57,27 @@ export function mount(root,p,api){
       .word{width:34%;height:64%;top:14%}.copy{width:37%}
     }
   `)
-  const counter=el('section',{class:'counter','aria-label':'Pom Pom chopped tomatoes'},root)
+  const counter=el('section',{class:'counter','aria-label':brand+' chopped tomatoes'},root)
   const paint=el('div',{class:'paint'},counter)
   const front=el('div',{class:'packet'}),dish=el('article',{class:'dish'})
+  // Balance the lettering on either side of the tin, breaking at a word space when possible.
+  const chars=Array.from(brand.toUpperCase())
+  const middle=Math.ceil(chars.length/2)
+  const gap=chars.reduce((at,c,i)=>c===' '&&Math.abs(i-middle)<Math.abs(at-middle)?i:at,-1)
+  const cut=gap>0?gap:middle
+  const halves=[chars.slice(0,cut).join('').trim(),chars.slice(cut).join('').trim()]
+  if(!halves[1])halves[1]=halves[0]
   // Tapered stems, a pear-shaped counter and a lobed O cut from a single colour.
   for(const side of ['left','right']){
     const word=svg('svg',{class:'word '+side,viewBox:'0 0 411 336',preserveAspectRatio:'none','aria-hidden':true},front)
+    if(brand!==meta.brand){
+      const line=halves[side==='left'?0:1]
+      const units=Array.from(line).reduce((sum,c)=>sum+(/[I!.,' ]/.test(c)?.25:/[MW]/.test(c)?.73:.51),0)
+      const size=Math.min(326,560/units)
+      svg('text',{x:205.5,y:168+.4*size,'font-size':size,'letter-spacing':'-.02em','text-anchor':'middle',
+        textLength:Math.min(385,units*size),lengthAdjust:'spacingAndGlyphs',fill:'currentColor'},word,line)
+      continue
+    }
     svg('path',{fill:'currentColor','fill-rule':'evenodd',d:[
       'M4 20Q16 10 54 9C108 6 137 18 137 108C137 182 117 210 69 210L74 314Q52 329 13 321ZM65 59L68 160C84 160 85 143 84 108Q83 56 65 59Z',
       'M198 2C237 -4 259 20 258 165C257 299 248 334 195 333C147 334 136 302 136 174C136 38 146 5 198 2ZM198 53C186 53 187 86 187 170C187 257 185 281 196 281C208 281 206 245 207 164C208 74 208 53 198 53Z',
@@ -69,7 +85,8 @@ export function mount(root,p,api){
     ].join(' ')},word)
   }
   const holder=el('div',{class:'tin'},front),items=(Array.isArray(p.ingredients)&&p.ingredients.length?p.ingredients:meta.defaults.ingredients).map(String)
-  const tin=api.part('latta-rossa',holder,{paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,product:p.product,line:p.line,pairings:items,images:(p.images||[]).slice(0,1),duration:p.duration*.57})
+  const product=p.product===meta.defaults.product?brand:p.product
+  const tin=api.part('latta-rossa',holder,{paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,product,line:p.line,pairings:items,images:(p.images||[]).slice(0,1),duration:p.duration*.57})
   const hint=el('div',{class:'cue'},front)
   const spin=svg('svg',{viewBox:'0 0 92 32',fill:'none',stroke:'currentColor','stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true},hint)
   svg('path',{d:'M11 7C-12 21 21 27 47 27S106 19 80 7M10 19L13 5L1 4M82 19L79 5L91 4'},spin)

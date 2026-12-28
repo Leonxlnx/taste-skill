@@ -3,14 +3,25 @@ export const meta={
   tags:['alpine','eyewear','lookbook','daylight'],
   use:'Let visitors preview three alpine scenes and matching mirror finishes on a pair of snow goggles.',
   interaction:'Move across the glass to pan. Tap a sun or drag along the dial to change the light. The dial also accepts arrow keys.',
-  defaults:{paper:'#dbeaf3',ink:'#131e3e',accent:'#4962fb',font:'Unbounded, Arial, sans-serif',
-    images:['@alpine/0','@alpine/5','@alpine/9'],duration:2450,light:['Dawn','Noon','Dusk']}
+  defaults:{brandName:'Kamm Optik',paper:'#dbeaf3',ink:'#131e3e',accent:'#4962fb',font:'Unbounded, Arial, sans-serif',
+    images:['@alpine/0','@alpine/5','@alpine/9'],
+    alts:['Pink light falls across layers of Alpine ridges.','Snow covers steep cliffs in the Italian Alps.','The sky glows orange above the jagged skyline seen from Seceda.'],duration:2450,light:['Dawn','Noon','Dusk']}
 }
 
-function logotype(api,scene){
-  const s=api.svg,svg=s('svg',{class:'kamm',role:'img','aria-label':'Kamm Optik',viewBox:'0 0 572 128'},scene)
+function logotype(api,scene,brandName){
+  const s=api.svg,svg=s('svg',{class:'kamm',role:'img','aria-label':brandName,viewBox:'0 0 572 128'},scene)
   const g=s('g',{fill:'currentColor','fill-rule':'evenodd'},svg)
-  for(const d of [
+  if(brandName!==meta.brand){
+    const space=brandName.indexOf(' ')
+    const lines=space>0?[brandName.slice(0,space),brandName.slice(space)]:[brandName]
+    lines.forEach((label,i)=>{
+      const size=i?27:96
+      const type=s('text',{x:2,y:i?119:80,'font-size':size,'font-weight':i?650:900,'letter-spacing':i?3:-4,lengthAdjust:'spacingAndGlyphs'},g,label)
+      type.style.textTransform='uppercase'
+      const advance=type.getComputedTextLength?.()||Array.from(label).length*(size*.85+(i?3:0))
+      type.setAttribute('textLength',Math.min(486,advance))
+    })
+  }else for(const d of [
     'M0 5H31V34L66 5H110L61 43L105 83H59L31 55V83H0Z',
     'M82 83L129 5H169L218 83H181L174 70H124L117 83ZM135 50H164L149 25Z',
     'M196 5H242L273 43L305 5H343V83H311V39L274 85H268L230 39V83H222L196 42Z',
@@ -18,7 +29,7 @@ function logotype(api,scene){
   ])s('path',{d},g)
   const sun=s('g',{transform:'translate(537 43)',stroke:'var(--signal)','stroke-width':6.2},svg)
   for(let i=0;i<6;i++)s('path',{d:'M0 -34V34',transform:'rotate('+(i*30)+')'},sun)
-  s('text',{x:0,y:119,'font-size':24,textLength:144,lengthAdjust:'spacingAndGlyphs',fill:'currentColor','font-weight':640,'letter-spacing':4},svg,'OPTIK')
+  if(brandName===meta.brand)s('text',{x:0,y:119,'font-size':24,textLength:144,lengthAdjust:'spacingAndGlyphs',fill:'currentColor','font-weight':640,'letter-spacing':4},svg,'OPTIK')
   return sun
 }
 function daylight(api,button,index){
@@ -33,6 +44,7 @@ function daylight(api,button,index){
   for(let j=0;j<(index===1?12:5);j++)s('path',{d:'M0 -24V-33',transform:'translate(0 '+y+') rotate('+((j-2.0)*30)+')'},group)
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .sky{position:absolute;inset:0;isolation:isolate;background:var(--sky);transition:background-color .45s}
     .glass{position:absolute;left:0;top:-2%;width:100%;height:83%;mask-image:linear-gradient(to bottom,#000 93%,transparent)}
@@ -55,15 +67,19 @@ export function mount(root,p,api){
       .kamm{width:34cqw}
     }
   `)
-  const e=api.el,s=api.svg,scene=e('section',{class:'sky','aria-label':'Kamm mirror finishes'},root)
+  const imprint=brandName===meta.brand?'Kamm':brandName
+  const e=api.el,s=api.svg,scene=e('section',{class:'sky','aria-label':imprint+' mirror finishes'},root)
   const box=e('div',{class:'glass'},scene)
-  const mark=logotype(api,scene)
+  const mark=logotype(api,scene,brandName)
   const photos=p.images?.length?p.images:['']
   const moods=['#d7532f',p.accent,'#933c91']
   const ground=['#f5d6c6',p.paper,'#d7cbea']
-  const reflections=['Pink light falls across layers of Alpine ridges.','Snow covers steep cliffs in the Italian Alps.','The sky glows orange above the jagged skyline seen from Seceda.']
-  const props=i=>({images:[photos[i%photos.length]],accent:moods[i],paper:ground[i],alt:reflections[i%photos.length]})
-  const glass=api.part('snowline-mirror',box,{...props(1),ink:p.ink,text:'KAMM',font:p.font,duration:p.duration})
+  const props=i=>{
+    const index=i%photos.length
+    const alt=photos[index]&&Array.isArray(p.alts)?String(p.alts[index]??''):''
+    return {images:[photos[index]],accent:moods[i],paper:ground[i],alt}
+  }
+  const glass=api.part('snowline-mirror',box,{...props(1),ink:p.ink,text:imprint.toUpperCase(),font:p.font,duration:p.duration})
   const dial=e('div',{class:'dial',role:'group','aria-label':'Scene and lens finish'},scene)
   const scale=s('svg',{class:'scale',viewBox:'0 0 1000 240',preserveAspectRatio:'none','aria-hidden':true},dial)
   const arc=x=>16+123*((x-500)/500)**2

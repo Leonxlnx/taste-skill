@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Throw the sheets with a swipe, or click the windmill to reverse their flight. Space, Enter and the arrow keys also move the posters.',
   ratio:1.55,
   defaults:{
+    brandName:'Half Turn',
     paper:'#F5F6F8',ink:'#08090C',accent:'#193ED7',font:'DM Sans, Arial, sans-serif',
     images:Array.from({length:12},(_,i)=>'@prints/'+i),
     duration:2750
@@ -12,6 +13,35 @@ export const meta = {
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const rename=brandName!==meta.brand
+  // Keep the original cap height relationship. Split at a space if there is
+  // one, otherwise cut a single name between complete graphemes.
+  function setWords(pair){
+    if(!rename)return
+    const points=typeof Intl.Segmenter==='function'
+      ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(brandName),g=>g.segment)
+      : Array.from(brandName)
+    const breaks=points.flatMap((c,i)=>/\s/.test(c)?[i]:[])
+    const half=points.length/2
+    const cut=breaks.sort((a,b)=>Math.abs(a-half)-Math.abs(b-half))[0]??Math.ceil(half)
+    const words=[points.slice(0,cut),points.slice(cut)].map(letters=>letters.join('').trim())
+    const letters=pair.map((svg,i)=>api.svg('text',{
+      'font-size':115,'font-weight':730,'letter-spacing':'-.065em',fill:'currentColor'
+    },svg,words[i]))
+    function fit(){
+      if(api.signal.aborted)return
+      const boxes=letters.map(g=>g.getBBox())
+      const widths=[231,251]
+      const scale=Math.min(1.2,...boxes.map((b,i)=>Math.min((widths[i]-3)/Math.max(1,b.width),101/Math.max(1,b.height))))
+      letters.forEach((g,i)=>{
+        const b=boxes[i],left=i?widths[i]-b.width*scale-1:1
+        g.setAttribute('transform','translate('+(left-b.x*scale)+' '+(51.5-(b.y+b.height/2)*scale)+') scale('+scale+')')
+      })
+    }
+    fit()
+    root.ownerDocument.fonts?.ready.then(fit)
+  }
   api.css(`
     .wind,.sky,.launch,.lettering{position:absolute;inset:0}
     .wind{isolation:isolate;overflow:hidden;background:var(--paper);--cap:min(22.9cqw,39cqh)}
@@ -51,13 +81,14 @@ export function mount(root,p,api) {
   const stage=api.el('div',{class:'wind'},root)
   const sky=api.el('div',{class:'sky','aria-hidden':'true',inert:''},stage)
   const pages=api.part('paper-updraft',sky,{...p,images:files,left:'',right:''})
-  const heading=api.el('h1',{class:'lettering','aria-label':'Half Turn'},stage)
+  const heading=api.el('h1',{class:'lettering','aria-label':brandName},stage)
   // Use the two original cuts of the exhibition mark at equal cap height.
   const glyphs=[["half","231","\n    M0 2H20V42H56V2H76V101H56V60H20V101H0Z\n    M82 51C83 34 96 24 118 24C140 24 150 34 150 52V101H132L131 92C125 99 118 103 105 103C89 103 79 94 79 81C79 65 91 59 109 56L123 54C128 53 131 51 131 47C131 41 126 38 117 38C107 38 102 42 101 51Z\n    M131 64C127 66 121 67 114 68C103 70 99 73 99 79C99 85 104 89 112 89C123 89 131 82 131 71Z\n    M156 2H176V101H156Z\n    M179 26H190V24C190 8 200 0 217 0H231V16H220C213 16 210 19 210 26H231V42H210V101H190V42H179Z"],["turn","251","\n    M0 2H82V20H51V101H31V20H0Z\n    M62 26H82V70C82 81 87 86 96 86C106 86 112 78 112 68V26H132V101H113L112 91C107 98 99 103 88 103C71 103 62 93 62 75Z\n    M138 26H157V40C161 29 169 24 181 24H183V44H177C165 44 158 52 158 66V101H138Z\n    M187 26H206L207 36C212 28 220 24 229 24C244 24 251 34 251 52V101H231V57C231 47 228 41 220 41C212 41 207 48 207 58V101H187Z"]].map(([word,w,d])=>{
     const mark=api.svg('svg',{class:'glyph '+word,viewBox:'0 0 '+w+' 103','aria-hidden':'true'},heading)
-    api.svg('path',{d,'fill-rule':'evenodd'},mark)
+    if(!rename)api.svg('path',{d,'fill-rule':'evenodd'},mark)
     return mark
   })
+  setWords(glyphs)
   const leaves=files.length?[10,9].map((i,j)=>api.el('img',{
     class:'leaf '+(j?'b':'a'),src:files[i%files.length],alt:'',draggable:false
   },stage)):[]

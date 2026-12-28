@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Pull the prints in any direction or use the arrow keys. Tap any painting, or press Enter for the central one. Try a frame finish, then return to the same point in the drawer.',
   ratio:1.55,
   defaults:{
+    brandName:'On Loan',
     paper:'#591335',ink:'#F9E8ED',accent:'#FFB6D7',ground:'#DDDDD5',
     font:'Instrument Serif, Georgia, serif',duration:3900,
     images:Array.from({length:10},(_,i)=>'@art/'+i),
@@ -24,6 +25,7 @@ export const meta = {
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .ol{position:absolute;inset:0;isolation:isolate;--edge:28%;--ease:cubic-bezier(.15,.83,.21,1);--small:clamp(14px,1.3cqw,22px);--sans:"DM Sans",Arial,sans-serif}
     .table{position:absolute;inset:0 0 auto;width:100%;height:calc(104% - var(--edge))}
@@ -106,8 +108,20 @@ export function mount(root,p,api){
   const jacket=api.el('div',{class:'jacket'},stage)
   const stock=api.svg('svg',{class:'stock',viewBox:'0 0 1200 240',preserveAspectRatio:'none','aria-hidden':'true'},jacket)
   api.svg('path',{d:'M0 0H531Q537 0 541 6C555 32 566 38 600 38S645 32 659 6Q663 0 669 0H1200V240H0Z'},stock)
-  const logo=api.svg('svg',{class:'logo',viewBox:'0 0 377 119',role:'img','aria-label':'On Loan'},jacket)
-  api.svg('text',{x:0,y:107,textLength:371,lengthAdjust:'spacingAndGlyphs'},logo,'On Loan')
+  const logo=api.svg('svg',{class:'logo',viewBox:'0 0 377 119',role:'img','aria-label':brandName},jacket)
+  const imprint=api.svg('text',{x:0,y:107,textLength:371,lengthAdjust:'spacingAndGlyphs'},logo,brandName)
+  if(brandName!==meta.brand){
+    const fitName=()=>{
+      imprint.removeAttribute('textLength')
+      const box=imprint.getBBox()
+      if(!box.width||!box.height){imprint.setAttribute('textLength',371);return}
+      const scale=Math.min(1,369/box.width,113/box.height)
+      const x=188.5-(box.x+box.width/2)*scale,y=59.5-(box.y+box.height/2)*scale
+      imprint.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const ticket=api.el('button',{class:'ticket',type:'button'},jacket)
   const sample=api.el('img',{alt:'',draggable:'false'},api.el('span',{class:'sample'},ticket))
   const slip=api.el('span',{class:'slip'},ticket)
@@ -147,7 +161,7 @@ export function mount(root,p,api){
   choose(0)
   let w=1,h=1,active=0,framed=false
   const images=(p.images||[]).filter(Boolean)
-  const work=i=>p.works?.[i]||['Untitled print','On Loan','']
+  const work=i=>p.works?.[i]||['Untitled print',brandName,'']
   function caption(i){
     const [name,maker,date]=work(i)
     return [name,[maker,date].filter(Boolean).join(', ')]

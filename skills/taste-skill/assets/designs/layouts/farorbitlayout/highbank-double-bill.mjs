@@ -4,7 +4,7 @@ export const meta={
   tags:['astronomy','event','programme','poster'],
   use:'Put the two screenings of a single observatory evening on opposite sides of a turning print.',
   interaction:'Turn the print by its rim, press Space or choose the next screening to see its time and synopsis.',
-  defaults:{paper:'#edfb51',ink:'#101014',accent:'#192abf',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Highbank Observatory',paper:'#edfb51',ink:'#101014',accent:'#192abf',font:'Archivo, Arial, sans-serif',
     images:['@cosmos/1'],venue:'Highbank\nObservatory',date:'14 Nov',duration:1450,
     films:[
       {name:'Saturn',time:'19.00',text:'Take a seat in the back row and watch Saturn’s rings fill the dome. Can you spot the tiny moon just above them?'},
@@ -13,6 +13,8 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const venue=String(p.venue&&p.venue!==meta.defaults.venue?p.venue:brandName===meta.brand?meta.defaults.venue:brandName)
   const films=[0,1].map(i=>({...meta.defaults.films[i],...p.films?.[i]}))
   api.css(`
     .sheet{position:absolute;inset:0;display:grid;grid-template-columns:63% 37%;overflow:hidden}
@@ -52,7 +54,7 @@ export function mount(root,p,api){
       .when{font-size:11.2cqw}
     }
   `)
-  const sheet=api.el('section',{class:'sheet','aria-label':p.venue+' double bill'},root)
+  const sheet=api.el('section',{class:'sheet','aria-label':venue+' double bill'},root)
   const plate=api.el('div',{class:'plate'},sheet)
   const poster=api.part('saturn-turnover',plate,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,
     images:p.images,names:films.map(f=>f.name),duration:p.duration})
@@ -62,7 +64,26 @@ export function mount(root,p,api){
   // Two halves of a dome around the open observing slit.
   api.svg('path',{d:'M1 57C1 31 16 13 40 9L54 57ZM60 57 46 8Q62 6 76 17L85 10 92 19 84 26Q95 40 95 57ZM1 63H95V71H1Z'},dome)
   api.svg('circle',{cx:91,cy:4,r:4},dome)
-  api.el('span',{},logo,p.venue)
+  const venueType=api.el('span',{},logo,venue)
+  if(venue!==meta.defaults.venue){
+    // Leave the date its full column even when a venue has an unbroken name.
+    const gaps=Array.from(venue.matchAll(/\s+/g),m=>m.index)
+    const cut=gaps.sort((a,b)=>Math.abs(a-venue.length/2)-Math.abs(b-venue.length/2))[0]
+    if(cut&&venue.length>8&&!venue.includes('\n'))venueType.textContent=venue.slice(0,cut)+'\n'+venue.slice(cut).trimStart()
+    venueType.style.whiteSpace='pre'
+    venueType.style.flex='none'
+    logo.style.minWidth='0'
+    function fit(){
+      logo.style.fontSize=''
+      const w=root.clientWidth,phone=w<root.clientHeight*1.1
+      const em=dome.getBoundingClientRect().width/2.84
+      const room=phone?w*.413:stub.clientWidth-.092*w
+      const ratio=Math.min(1,room/Math.max(1,2.84*em+venueType.scrollWidth))
+      if(em&&ratio>0&&ratio<1)logo.style.fontSize=em*ratio+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const act=api.el('div',{class:'act','aria-live':'polite','aria-atomic':'true'},stub)
   const when=api.el('div',{class:'when'},act)
   const date=api.el('span',{},when,p.date)

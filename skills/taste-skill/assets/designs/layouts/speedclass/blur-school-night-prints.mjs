@@ -3,11 +3,12 @@ export const meta={
   parts:['quay-projection'],ratio:1.6,tags:['photography','projection','night','installation'],
   use:'Finish a field class by testing the legibility of a photograph at architectural scale. Students can preview a picture from their own device.',
   interaction:'Aim the light, swipe or tap across the grain silos, or press an arrow key to compare frames. Project a local photograph, then remove it to return to the class edit.',
-  defaults:{font:'Archivo, Arial, sans-serif',paper:'#100f2b',ink:'#080817',accent:'#ffb1d0',duration:2200,
+  defaults:{brandName:'Blur School',font:'Archivo, Arial, sans-serif',paper:'#100f2b',ink:'#080817',accent:'#ffb1d0',duration:2200,
     images:['@motion/0','@motion/2','@motion/4','@motion/7','@motion/5'],
     heading:'NIGHT PRINTS',question:'Which frame reads from across the water?',guide:'Swipe the silos to compare photographs.'}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .harbour{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff7f9}
     .projection{position:absolute;inset:0}
@@ -49,7 +50,7 @@ export function mount(root,p,api){
       p{font-size:7.6cqw}.guide{font-size:4.22cqw}
     }
   `)
-  const section=api.el('section',{class:'harbour','aria-label':'Blur School outdoor projection'},root)
+  const section=api.el('section',{class:'harbour','aria-label':brandName+' outdoor projection'},root)
   const light=api.el('div',{class:'projection'},section)
   const screen=api.part('quay-projection',light,{images:p.images,paper:p.paper,ink:p.ink,accent:p.accent,duration:p.duration})
   // Set a raised letter sign on the same roof slope as the silo bank.

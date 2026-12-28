@@ -40,7 +40,26 @@ export function mount(root,p,api){
   s('circle',{r:92,fill:'url(#cotton-leather)'},cover)
   const seam='M-92 0C-35 22 47 22 92 0M-8 -91C-41 -48 -42 56 -8 91M-73 -55C-65 -5 -57 27 -77 51M63 -68C15 -57 10 66 64 66'
   for(const [w,color] of [[7,'#ffa675'],[5,p.ink]])s('path',{d:seam,fill:'none',stroke:color,'stroke-width':w},cover)
-  s('text',{x:0,y:-17,'font-size':26,'font-weight':900,'text-anchor':'middle',fill:p.ink,transform:'rotate(14)',textLength:86,lengthAdjust:'spacingAndGlyphs',stroke:p.accent,'stroke-width':6,'paint-order':'stroke'},cover,String(p.text).slice(0,14))
+  if(p.text===meta.defaults.text||p.text==='BANK'){
+    s('text',{x:0,y:-17,'font-size':26,'font-weight':900,'text-anchor':'middle',fill:p.ink,transform:'rotate(14)',textLength:86,lengthAdjust:'spacingAndGlyphs',stroke:p.accent,'stroke-width':6,'paint-order':'stroke'},cover,String(p.text))
+  }else{
+    // Fit the natural letter widths in the original printing area, following its local angle.
+    const label=String(p.text??'')
+    const chars=Array.from(label)
+    const gaps=Array.from(label.matchAll(/\s+/gu),m=>m.index)
+    const mid=label.length/2
+    const gap=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):0
+    const cut=chars.length>8&&gap?gap:chars.length>15?chars.slice(0,Math.ceil(chars.length/2)).join('').length:0
+    const rows=(cut?[label.slice(0,cut),label.slice(cut)]:[label]).map(line=>
+      s('text',{x:0,y:0,'font-size':100,'text-anchor':'middle','font-weight':900,fill:p.ink,transform:'rotate(14)',stroke:p.accent,'paint-order':'stroke'},cover,line))
+    const width=Math.max(1,...rows.map(row=>row.getComputedTextLength?.()||Array.from(row.textContent).length*76))
+    const size=Math.min(27/rows.length,8600/width)
+    rows.forEach((row,i)=>{
+      row.setAttribute('font-size',size)
+      row.setAttribute('y',-26+(i-(rows.length-1)/2+.33)*size)
+      row.setAttribute('stroke-width',size*0.18)
+    })
+  }
   s('circle',{r:92,fill:'url(#cotton-shade)'},sphere)
   const netShade=cord(7,p.ink,field),net=cord(5,'#fff7dd',field)
   netShade.setAttribute('opacity',.58)

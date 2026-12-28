@@ -4,6 +4,7 @@ export const meta={
   use:'Check how a coastal guide reads with right-to-left type and navigation. The same photograph moves across the page without being flipped.',
   interaction:'Press the large arrow or either language name to turn the spread. Choose the next walk in either edition. Use the arrow keys to switch reading direction.',
   defaults:{
+    brandName:'Recto',
     paper:'#092e42',ink:'#f7fbef',accent:'#c8f89d',font:'Instrument Serif, Georgia, serif',duration:2200,
     images:['@coast/7','@coast/1','@coast/3'],
     walks:[
@@ -15,6 +16,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .spread{position:absolute;inset:0;display:grid;grid-template-rows:24% 76%}
     h2{margin:0;min-height:0;display:grid;align-items:center;padding:2cqh 4.7cqw 0}
@@ -37,7 +39,7 @@ export function mount(root,p,api){
       .turn{font-size:20.1cqw}
     }
   `)
-  const spread=api.el('section',{class:'spread','aria-label':'Recto bidirectional preview'},root)
+  const spread=api.el('section',{class:'spread','aria-label':brandName+' bidirectional preview'},root)
   const heading=api.el('h2',{},spread)
   const toggle=api.el('button',{class:'turn',type:'button'},heading)
   api.el('span',{class:'a'},toggle,'Read')

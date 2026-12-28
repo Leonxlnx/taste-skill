@@ -3,7 +3,7 @@ export const meta={
   parts:['echo-portico'],tags:['audio','acoustics','room modelling','delay'],
   use:'Compare the arrival of a short click along two paths in an 18 by 14 metre room. The plot and the audio use the same synthetic pulse and propagation times.',
   interaction:'Place the source on the floor or use the arrow keys. Press Listen to play the paths. Switch off either path to isolate the other.',
-  defaults:{paper:'#eef1ef',ink:'#182624',accent:'#d83b28',font:'"Archivo",Arial,sans-serif',source:[3.5,9.5],microphone:[14,8],duration:4500}
+  defaults:{brandName:'Sonet',paper:'#eef1ef',ink:'#182624',accent:'#d83b28',font:'"Archivo",Arial,sans-serif',source:[3.5,9.5],microphone:[14,8],duration:4500}
 }
 
 const constrain=(v,lo,hi)=>Math.max(lo,Math.min(hi,v))
@@ -17,9 +17,10 @@ function pulse(t){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .studio{position:absolute;inset:0;--u:min(1cqw,1.56cqh);font-variant-numeric:tabular-nums}
-    .name{position:absolute;top:7%;left:5.7%;display:flex;align-items:center;font-size:calc(4.5 * var(--u));font-weight:690;letter-spacing:-.073em;gap:.22em;line-height:1}
+    .name{position:absolute;z-index:1;pointer-events:none;top:7%;left:5.7%;display:flex;align-items:center;font-size:calc(4.5 * var(--u));font-weight:690;letter-spacing:-.073em;gap:.22em;line-height:1}
     .name svg{width:1.07em;height:.9em}
     .room{position:absolute;left:50%;top:1.8%;transform:translateX(-50%);width:min(73cqw,116cqh);height:68%}
     .audition{position:absolute;right:5.7%;top:8%;font-size:calc(1.47 * var(--u));display:flex;align-items:center;justify-content:center;gap:.46em;border-radius:4em;background:var(--ink);color:var(--paper);padding:.8em 1.24em;letter-spacing:-.03em;min-width:7em}
@@ -62,7 +63,26 @@ export function mount(root,p,api){
   for(const [i,n] of [5,12,20,7,14,9,3].entries()){
     api.svg('path',{d:'M'+(3.5+7.5*i)+' '+(24-n)+'v'+n*2,stroke:i===2?'var(--accent)':null},glyph)
   }
-  api.el('span',{},brand,meta.brand)
+  api.el('span',{},brand,brandName)
+  if(brandName!==meta.brand){
+    // Leave the pitched roof clear on desktop, and the Listen control on mobile.
+    brand.style.width='max-content'
+    brand.style.whiteSpace='nowrap'
+    function fitName(){
+      brand.style.fontSize=''
+      brand.style.height=''
+      const w=studio.clientWidth,h=studio.clientHeight
+      const limit=w*(w>1.2*h?.225:.555)
+      const natural=brand.offsetWidth
+      if(limit>0&&natural>limit){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(brand).fontSize)
+        brand.style.height=size+'px'
+        brand.style.fontSize=size*limit/natural+'px'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const start=point(p.source,meta.defaults.source),end=point(p.microphone,meta.defaults.microphone)
   const room=api.el('div',{class:'room'},studio)
   const child=api.part('echo-portico',room,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,source:start,microphone:end})

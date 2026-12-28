@@ -3,13 +3,15 @@ export const meta={
   parts:['sunflower-parallax'],tags:['botany','infrared','magnifier','photography'],
   use:'Superimpose an etching on the Sunflower Galaxy, then use a moving loupe to inspect the infrared photograph.',
   interaction:'Pull the glass plates together or tap to align them. Choose Inspect M63 and move the magnifier with a pointer or the arrow keys.',
-  defaults:{paper:'#e1d7ed',ink:'#371b43',accent:'#875623',font:'Instrument Serif, Georgia, serif',
+  defaults:{brandName:'Night Garden',paper:'#e1d7ed',ink:'#371b43',accent:'#875623',font:'Instrument Serif, Georgia, serif',
     imprint:'Night Garden',plate:'Helianthus',images:['@cosmos/7'],duration:3300,
+    photoName:'M63',photoMedium:'infrared',alt:'Infrared photograph of the Sunflower Galaxy',
     comparison:'Slide the etched sunflower over the galaxy that shares its name. Where the seeds would be, a bright knot of stars.',
     detail:'Follow the spiral arms out from the centre. Infrared image by NASA, JPL-Caltech and the SINGS Team.'}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .study{position:absolute;inset:0;background:linear-gradient(123deg,#fff7,transparent 58%,#65557720)}
     .spine{position:absolute;left:2.1cqw;width:12.3cqw;top:4.7cqh;bottom:4.7cqh;pointer-events:none;
@@ -50,7 +52,8 @@ export function mount(root,p,api){
       .plate{width:min(86cqw,55cqh)}
     }
   `)
-  const study=api.el('section',{class:'study','aria-label':p.imprint},root)
+  const imprint=String(p.imprint&&p.imprint!==meta.defaults.imprint?p.imprint:brandName)
+  const study=api.el('section',{class:'study','aria-label':imprint},root)
   const spine=api.el('div',{class:'spine'},study)
   const blossom=api.svg('svg',{class:'blossom',viewBox:'-52 -52 104 104','aria-hidden':true},spine)
   for(let i=0;i<13;i++){
@@ -58,19 +61,40 @@ export function mount(root,p,api){
   }
   api.svg('circle',{r:9,fill:'var(--paper)'},blossom)
   api.svg('circle',{r:4,fill:'var(--accent)'},blossom)
-  const name=api.svg('svg',{class:'name',preserveAspectRatio:'none','aria-label':p.imprint,role:'img'},spine)
-  const mark=api.svg('text',{x:0,y:121,textLength:640,lengthAdjust:'spacingAndGlyphs','font-size':Math.min(151,1920/Math.max(1,String(p.imprint).length))},name,p.imprint)
-  api.resize((w,h)=>{
-    name.setAttribute('viewBox',w<h?'0 0 640 158':'0 0 158 640')
-    mark.setAttribute('transform',w<h?'translate(0 0)':'translate(0 640) rotate(-90)')
-  })
+  const name=api.svg('svg',{class:'name',preserveAspectRatio:'none','aria-label':imprint,role:'img'},spine)
+  if(imprint===meta.brand){
+    const mark=api.svg('text',{x:0,y:121,textLength:640,lengthAdjust:'spacingAndGlyphs','font-size':Math.min(151,1920/Math.max(1,String(p.imprint).length))},name,p.imprint)
+    api.resize((w,h)=>{
+      name.setAttribute('viewBox',w<h?'0 0 640 158':'0 0 158 640')
+      mark.setAttribute('transform',w<h?'translate(0 0)':'translate(0 640) rotate(-90)')
+    })
+  }else{
+    // Rotate the fitted word, preserving the proportions of the serif face.
+    name.setAttribute('preserveAspectRatio','xMidYMid meet')
+    const bounds=api.svg('g',{},name)
+    const word=api.svg('text',{x:0,y:0,'font-size':150},bounds,imprint)
+    function fit(){
+      const across=root.clientWidth<root.clientHeight
+      word.setAttribute('transform',across?'translate(0 0)':'rotate(-90)')
+      const box=bounds.getBBox?.()
+      const length=84*Array.from(imprint).length+22
+      const frame=box?.width&&box.height?[box.x-3,box.y-3,box.width+6,box.height+6]:
+        across?[-5,-140,length,185]:[-140,-length,185,length+5]
+      name.setAttribute('viewBox',frame.join(' '))
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const bench=api.el('div',{class:'bench'},study)
   const table=api.el('div',{class:'table'},bench)
   const pair=api.part('sunflower-parallax',table,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,
     text:p.plate,images:p.images,duration:p.duration})
   const loupe=api.el('div',{class:'loupe',hidden:true},bench)
-  const plate=api.el('div',{class:'plate',tabindex:'0',role:'group','aria-label':'M63, infrared. Move the loupe with arrow keys. Home returns to the centre.'},loupe)
-  api.el('img',{src:p.images[0],alt:'Infrared photograph of the Sunflower Galaxy',draggable:false},plate)
+  const photoName=String(p.photoName??'').trim()
+  const subject=[photoName,String(p.photoMedium??'').trim()].filter(Boolean).join(', ')
+  const instructions='Move the loupe with arrow keys. Home returns to the centre.'
+  const plate=api.el('div',{class:'plate',tabindex:'0',role:'group','aria-label':subject?subject+'. '+instructions:instructions},loupe)
+  api.el('img',{src:p.images[0],alt:String(p.alt??'').trim(),draggable:false},plate)
   const glass=api.el('div',{class:'glass','aria-hidden':true},plate)
   const detail=api.el('img',{src:p.images[0],alt:'',draggable:false},glass)
   const caption=api.el('div',{class:'caption'},study)
@@ -80,7 +104,8 @@ export function mount(root,p,api){
   api.svg('circle',{cx:10.8,cy:10.8,r:9.6},icon)
   api.svg('path',{d:'M17.5 17.5 25 25M6 10.8H15.6'},icon)
   const plus=api.svg('path',{d:'M10.8 6V15.6'},icon)
-  const word=api.el('span',{},button,'Inspect M63')
+  const inspectLabel=photoName?'Inspect '+photoName:'Inspect'
+  const word=api.el('span',{},button,inspectLabel)
   let u=.56,v=.46,open=false
   const limit=x=>Math.min(.92,Math.max(.08,x))
   function inspect(x,y){
@@ -102,7 +127,7 @@ export function mount(root,p,api){
     loupe.hidden=!open
     button.setAttribute('aria-expanded',String(open))
     plus.style.display=open?'none':''
-    word.textContent=open?'Both plates':'Inspect M63'
+    word.textContent=open?'Both plates':inspectLabel
     line.textContent=open?p.detail:p.comparison
     if(focus)(open?plate:button).focus({preventScroll:true})
   }

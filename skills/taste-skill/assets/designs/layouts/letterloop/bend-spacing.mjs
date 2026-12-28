@@ -3,11 +3,12 @@ export const meta={
   parts:['equal-interval'],ratio:1.55,tags:['smart guides','photographs','editorial','alignment','overprint'],
   use:'Space a botanical triptych under a masthead. The measured gutters turn into a finished cover with a choice of two type layers.',
   interaction:'Drag the middle photograph, or nudge it with the arrow keys. Centre photo snaps both axes. Open the cover proof to move the title in front of the photographs or behind them.',
-  defaults:{paper:'#d7f0e2',ink:'#142e24',accent:'#bd1750',font:'DM Sans, Arial, sans-serif',
+  defaults:{brandName:'Bend',paper:'#d7f0e2',ink:'#142e24',accent:'#bd1750',font:'DM Sans, Arial, sans-serif',
     title:'Flora',face:'Bodoni Moda, Georgia, serif',images:['@garden/1','@garden/0','@garden/5'],offset:[26,10],duration:3700}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .cover{position:absolute;inset:0;isolation:isolate;font-weight:550;letter-spacing:-.043em;font-size:min(1.95cqw,3.55cqh)}
     .headline{position:absolute;left:4.7%;width:90.6%;height:34%;top:1.3%;pointer-events:none;overflow:visible}
@@ -42,9 +43,34 @@ export function mount(root,p,api){
       .line{bottom:2.9%;gap:1.3cqh}
       .bend{width:19cqw}
     }
+    .bend.named span{display:block;width:100%;min-width:0;font:900 20px/.98 Archivo,"Arial Black",sans-serif;
+      letter-spacing:-.056em;text-wrap:wrap;overflow-wrap:normal}
+    .bend.named{display:flex;align-items:center;width:min(34cqw,52cqh);height:min(5.15cqw,7.3cqh)}
+    @container (max-aspect-ratio: 11/10){
+      .bend.named{width:76cqw;height:min(7cqw,4.4cqh);text-align:center}
+    }
   `)
   function bend(parent){
-    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':'Bend',fill:'currentColor','fill-rule':'evenodd'},parent)
+    if(brandName!==meta.brand){
+      const lockup=api.el('div',{class:'bend named',role:'img','aria-label':brandName},parent)
+      const title=api.el('span',{dir:'auto','aria-hidden':true},lockup,brandName)
+      function fit(){
+        const w=lockup.clientWidth,h=lockup.clientHeight
+        if(!w||!h)return
+        let min=0,max=h
+        for(let i=0;i<11;i++){
+          const size=(min+max)/2
+          title.style.fontSize=size+'px'
+          if(title.scrollWidth>w||title.offsetHeight>h)max=size
+          else min=size
+        }
+        title.style.fontSize=min*.97+'px'
+      }
+      api.resize(fit)
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+      return lockup
+    }
+    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},parent)
     const letters=[
       'M0 4H68C99 4 116 18 116 42Q116 66 94 74C112 78 122 90 122 109C122 139 103 153 72 153H0ZM42 37V62H60C69 62 74 57 74 49S68 37 59 37ZM42 91V120H62C74 120 79 115 79 105S72 91 61 91Z',
       'M236 105H163C164 119 171 126 183 126Q196 126 201 115H236C230 141 211 156 182 156C146 156 124 133 124 98C124 63 148 39 181 39C218 39 239 64 236 105ZM163 85H198Q197 69 181 69Q166 69 163 85Z',

@@ -3,11 +3,12 @@ export const meta={
   parts:['rose-engine-loupe'],ratio:1.55,tags:['horology','engraving','initials','magnification'],
   use:'Preview initials in the silver centre of the Cap 39’s engine-turned caseback.',
   interaction:'Edit up to four letters. Move the glass by touch, pointer or arrow keys. Click or press Space to change the magnification.',
-  defaults:{paper:'#061725',ink:'#ecefea',accent:'#397e9c',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'Orvé',paper:'#061725',ink:'#ecefea',accent:'#397e9c',font:'Newsreader, Georgia, serif',
     initials:'OV',metal:'#03243a',engravingFont:'"Bodoni Moda", Georgia, serif',duration:4550}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .field{position:absolute;inset:0 0 29% 0;overflow:hidden}
     .glass{position:absolute;left:45%;top:50%;transform:translate(-40.6%,-52.6%);width:124cqw;height:max(107cqh,70cqw)}
@@ -36,11 +37,16 @@ export function mount(root,p,api){
   area.style.setProperty('--engraving',p.engravingFont)
   const phrase=api.el('label',{},area)
   api.el('span',{},phrase,'Engrave')
-  const input=api.el('input',{type:'text','aria-label':'Cap 39 caseback initials, up to four letters',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',maxlength:4},phrase)
+  const input=api.el('input',{type:'text','aria-label':(brandName===meta.brand?'':brandName+' ')+'Cap 39 caseback initials, up to four letters',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',maxlength:4},phrase)
   api.el('span',{class:'back'},phrase,'on the caseback.')
   api.el('p',{},area,'Enter up to four letters. Tap the glass to change magnification.')
   const clean=v=>Array.from(String(v??'').normalize('NFC').toUpperCase().replace(/[^\p{L}\p{M}]/gu,'')).slice(0,4).join('')
+  // Only the sample engraving follows the maker. Personal initials take precedence.
   let text=clean(p.initials)
+  if(brandName!==meta.brand&&p.initials===meta.defaults.initials){
+    const words=brandName.match(/\p{L}[\p{L}\p{M}]*/gu)||[]
+    text=clean(words.length>1?words.map(w=>Array.from(w)[0]).join(''):Array.from(words[0]||'').slice(0,2).join(''))
+  }
   function size(){
     input.style.width=([3,3,3,3.8,4.92][Array.from(input.value).length]||4.92)+'em'
   }

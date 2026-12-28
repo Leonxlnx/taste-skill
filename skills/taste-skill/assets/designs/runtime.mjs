@@ -11,7 +11,18 @@ export function attach(host, entry, props = {}, options = {}) {
   const win = doc.defaultView
   const shadow = host.shadowRoot || host.attachShadow({mode:'open'})
   scope.get(host)?.destroy()
+  const previous = shadow.firstElementChild
+  if (shadow.childNodes.length === 1 && previous?.matches('slot[data-taste-fallback]')) previous.remove()
   if (shadow.childNodes.length) throw new Error('Use an empty shadow host for ' + meta.id)
+  // A shadow root cannot be detached. Return the original light DOM to the
+  // reader on unmount or a failed mount. Preserve form state and listeners.
+  function showFallback() {
+    if (!host.childNodes.length || shadow.childNodes.length) return
+    const slot = doc.createElement('slot')
+    slot.setAttribute('data-taste-fallback','')
+    if (meta.kind === 'transition' && host.querySelector(':scope > [slot="from"]')) slot.name = 'from'
+    shadow.append(slot)
+  }
   let settings = {...props}, life
   const handle = {
     get root() { return life?.root },
@@ -30,10 +41,16 @@ export function attach(host, entry, props = {}, options = {}) {
       scope.delete(host)
       const old = life
       life = null
-      old?.dispose()
+      try { old?.dispose() } finally { showFallback() }
     }
   }
   function rebuild() {
+    try { mount() } catch (error) {
+      showFallback()
+      throw error
+    }
+  }
+  function mount() {
     life?.dispose()
     life = null
     const input = {...structuredClone(meta.defaults),...settings}

@@ -4,7 +4,7 @@ export const meta = {
   tags:['foundry','lettering','type design','typography','comparison'],
   use:'Compare the shape of one lowercase character against a whole line of companion capitals as the cut changes.',
   interaction:'Drag the dot through the letters, scrub either number or focus a value and use the arrow keys. Pin an outline, change the cut and compare the two wordmarks.',
-  defaults:{paper:'#e3ec60',ink:'#171914',accent:'#bf2252',font:'"Manrope",sans-serif',weight:64,aperture:58,duration:5200}
+  defaults:{brandName:'Gauge',paper:'#e3ec60',ink:'#171914',accent:'#bf2252',font:'"Manrope",sans-serif',weight:64,aperture:58,duration:5200}
 }
 
 // Lettering for the spine. Vertical strokes, overshoots, joins and open
@@ -44,6 +44,7 @@ function capitals(weight,aperture){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .sheet{position:absolute;inset:0;background:var(--paper);--band:21.5cqw;--ledge:11cqh;
       font-family:var(--font);color:var(--ink);overflow:hidden}
@@ -73,11 +74,34 @@ export function mount(root,p,api){
       .store{left:calc(var(--band) + (100cqw - var(--band))*.14)}
     }
   `)
-  const sheet=api.el('section',{class:'sheet','aria-label':'Gauge type specimen'},root)
+  const sheet=api.el('section',{class:'sheet','aria-label':brandName+' type specimen'},root)
   const spine=api.el('div',{class:'spine'},sheet)
-  const title=api.svg('svg',{class:'title',viewBox:'0 -2 425 104',preserveAspectRatio:'none',role:'img','aria-label':'Gauge'},spine)
+  const title=api.svg('svg',{class:'title',viewBox:'0 -2 425 104',preserveAspectRatio:'none',role:'img','aria-label':brandName},spine)
+  function fitName(width,height,cx,cy){
+    const meter=api.el('canvas').getContext('2d')
+    meter.font='900 100px Archivo, Arial, sans-serif'
+    const text=brandName.toUpperCase()
+    const cuts=Array.from(text.matchAll(/\s+/gu))
+    let rows=[text]
+    if(cuts.length&&meter.measureText(text).width>165*width/height){
+      const cut=cuts.reduce((a,b)=>Math.abs(a.index-text.length/2)<Math.abs(b.index-text.length/2)?a:b)
+      rows=[text.slice(0,cut.index),text.slice(cut.index+cut[0].length)]
+    }
+    const boxes=rows.map(row=>meter.measureText(row))
+    const rise=Math.max(.74,...boxes.map(b=>b.actualBoundingBoxAscent/100))
+    const fall=Math.max(.035,...boxes.map(b=>b.actualBoundingBoxDescent/100))
+    const pitch=rise+fall+.055,stack=pitch*rows.length-.055
+    const widths=boxes.map((b,i)=>Math.max(.15,b.width/100-.045*Array.from(rows[i]).length))
+    const longest=Math.max(...widths),size=Math.min(height/stack,1.22*width/longest)
+    const unit=Math.min(size*1.065,width/longest)
+    return rows.map((row,i)=>({text:row,attrs:{x:cx,y:cy+size*(rise+pitch*i-stack/2),
+      'font-size':size,'font-weight':900,'font-family':'Archivo,Arial,sans-serif','letter-spacing':'-.045em',
+      'text-anchor':'middle',textLength:unit*widths[i],lengthAdjust:'spacingAndGlyphs'}}))
+  }
+  const rows=brandName===meta.brand?null:fitName(411,93,212.5,50)
   const makeLine=(attrs)=>{
     const line=api.svg('g',{'fill-rule':'evenodd',...attrs},title)
+    if(rows)return rows.map(row=>api.svg('text',{...row.attrs,visibility:'hidden','vector-effect':'non-scaling-stroke'},line,row.text))
     return [0,87,174,262,352].map(x=>api.svg('path',{transform:'translate('+x+' 0)','vector-effect':'non-scaling-stroke'},line))
   }
   const letters=makeLine({fill:'currentColor'})
@@ -88,17 +112,29 @@ export function mount(root,p,api){
   api.svg('path',{d:'M17 7V2H2V17H7'},icon)
   api.svg('path',{d:'M10 10H25V25H10Z',class:'impression'},icon)
   const caption=api.el('span',{},pin,'Pin an outline')
-  let state=capitals(+p.weight,+p.aperture),pinned=false
-  const paint=(nodes,shapes)=>nodes.forEach((path,i)=>path.setAttribute('d',shapes[i]))
+  // The custom specimen uses weight, width and tracking. Its pinned line keeps its own settings.
+  const shape=(weight,aperture)=>rows?{weight,aperture}:capitals(weight,aperture)
+  let state=shape(+p.weight,+p.aperture),pinned=false
+  const paint=(nodes,shapes)=>nodes.forEach((node,i)=>{
+    if(!rows){node.setAttribute('d',shapes?.[i]||'');return}
+    node.setAttribute('visibility',shapes?'visible':'hidden')
+    if(!shapes)return
+    const u=Math.min(1,Math.max(0,shapes.weight*.01||0))
+    const v=Math.min(1,Math.max(0,shapes.aperture*.01||0))
+    node.setAttribute('font-weight',Math.round(100+800*u))
+    node.style.fontVariationSettings='"wdth" '+(62+63*v)
+    node.setAttribute('letter-spacing',(-.06+.075*v)+'em')
+    node.setAttribute('textLength',rows[i].attrs.textLength*(.82+.18*v))
+  })
   api.on(pin,'click',()=>{
     pinned=!pinned
-    paint(outline,pinned?state:['','','','',''])
+    paint(outline,pinned?state:null)
     pin.setAttribute('aria-pressed',String(pinned))
     caption.textContent=pinned?'Clear outline':'Pin an outline'
   })
   api.on(host,'counterformchange',event=>{
     const {weight,aperture}=event.detail
-    state=capitals(weight,aperture)
+    state=shape(weight,aperture)
     paint(letters,state)
   })
   paint(letters,state)

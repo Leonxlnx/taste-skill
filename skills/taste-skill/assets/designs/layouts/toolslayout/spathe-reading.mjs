@@ -4,13 +4,14 @@ export const meta = {
   tags:['botany','magazine','copyediting','proofreading','photography'],
   use:'Review two line edits in a botanical journal and read the chosen words in a finished spread.',
   interaction:'Select a marked phrase to try the suggested edit. Apply or undo it, then choose Read proof for a clean page. Back to edits keeps the current wording.',
-  defaults:{paper:'#f8edf0',ink:'#371624',accent:'#af1742',font:'"Newsreader",Georgia,serif',
+  defaults:{brandName:'Spathe',paper:'#f8edf0',ink:'#371624',accent:'#af1742',font:'"Newsreader",Georgia,serif',
     images:['@garden/0'],subject:'A scarlet calla curving around a pale column of flowers',
     masthead:'Spathe',segments:['','In the evening',', the red calla ','curled itself',' around a tiny column of gold.'],
     revisions:['At dusk','folded'],duration:4100}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .spread{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--paper)}
     .bloom{position:absolute;inset:0 auto 0 0;width:68%;height:100%;object-fit:cover;object-position:44% 50%}
@@ -49,7 +50,8 @@ export function mount(root,p,api){
       .toggle{left:51.55cqw}
     }
   `)
-  const spread=api.el('section',{class:'spread','aria-label':p.masthead+' editorial proof'},root)
+  const mastheadText=p.masthead==null||p.masthead===meta.defaults.masthead?brandName:String(p.masthead)
+  const spread=api.el('section',{class:'spread','aria-label':mastheadText+' editorial proof'},root)
   const edge=api.svg('svg',{class:'edge','aria-hidden':'true'},spread)
   const defs=api.svg('defs',{},edge)
   for(const [id,d] of [
@@ -65,9 +67,24 @@ export function mount(root,p,api){
   // the curling edge between the photographic and typeset surfaces.
   function masthead(parent,hidden){
     const name=api.svg('svg',{class:'name',viewBox:'0 0 670 280',preserveAspectRatio:'none',
-      role:hidden?null:'img','aria-label':hidden?null:p.masthead,'aria-hidden':hidden?'true':null},parent)
+      role:hidden?null:'img','aria-label':hidden?null:mastheadText,'aria-hidden':hidden?'true':null},parent)
     const title=api.svg('text',{x:5,y:211,textLength:651,lengthAdjust:'spacingAndGlyphs'},name)
-    title.textContent=String(p.masthead)
+    title.textContent=mastheadText
+    if(mastheadText===meta.defaults.masthead||!mastheadText)return
+    const meter=api.el('canvas').getContext('2d')
+    function fitMasthead(){
+      meter.font='280px "Instrument Serif",Georgia,serif'
+      const box=meter.measureText(mastheadText)
+      const width=Math.max(1,box.width-280*.043*Array.from(mastheadText).length)
+      const rise=Math.max(197,box.actualBoundingBoxAscent),fall=Math.max(12,box.actualBoundingBoxDescent)
+      const scale=Math.min(1,748/width,262/(rise+fall))
+      title.style.fontSize=280*scale+'px'
+      title.style.letterSpacing='-.043em'
+      title.setAttribute('textLength',Math.min(646,width*scale*1.04))
+      title.setAttribute('y',140+(rise-fall)*scale/2)
+    }
+    fitMasthead()
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitMasthead()})
   }
   masthead(spread,false)
   const page=api.el('div',{class:'page','aria-hidden':'true'},spread)

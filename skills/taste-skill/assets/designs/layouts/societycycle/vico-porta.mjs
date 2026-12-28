@@ -4,7 +4,7 @@ export const meta={
   use:'Try a laptop, U-lock and flask in the Porta rolltop. The webbing buckle closes as the last object goes in.',
   interaction:'Tap any object to pack it and its outline to unpack it. Pack all three at once or empty the bag.',
   ratio:1.58,
-  defaults:{paper:'#ffdf4a',ink:'#161927',accent:'#2648cd',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Vico Cycles',paper:'#ffdf4a',ink:'#161927',accent:'#2648cd',font:'Archivo, Arial, sans-serif',
     flask:'#ee4a36',lock:'#9ae2ce',duration:2700}
 }
 
@@ -48,6 +48,8 @@ function webbing(api,parent,p){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const mark=brandName===meta.brand?'VICO':brandName.toUpperCase()
   api.css(`
     .test{position:absolute;inset:0}
     .webbing{display:block;position:absolute;left:2.5%;top:100%;width:100cqh;height:min(22cqh,17cqw);transform-origin:0 0;transform:rotate(-90deg)}
@@ -78,10 +80,10 @@ export function mount(root,p,api){
       button{min-height:0}
     }
   `)
-  const stage=api.el('section',{class:'test','aria-label':'Vico Porta rolltop pannier'},root)
+  const stage=api.el('section',{class:'test','aria-label':(brandName===meta.brand?'Vico':brandName)+' Porta rolltop pannier'},root)
   const fasten=webbing(api,stage,p)
   const host=api.el('div',{class:'table'},stage)
-  const bag=api.part('rolltop-portage',host,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,mark:'VICO',flask:p.flask,lock:p.lock})
+  const bag=api.part('rolltop-portage',host,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,mark,flask:p.flask,lock:p.lock})
   const caption=api.el('div',{class:'caption'},stage)
   const copy=api.el('div',{},caption)
   api.el('h2',{},copy,'Pack the pannier')

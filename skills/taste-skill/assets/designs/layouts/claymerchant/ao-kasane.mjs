@@ -3,13 +3,28 @@ export const meta={
  tags:['porcelain','configurator','order summary','tableware'],parts:['supper-nest','correspondence-fold'],
  use:'Specify a set of nesting bowls, then unfold a packing list showing the exact colours and price of the individual pieces.',
  interaction:'Lift the stack or use the plus and minus controls to set the quantity. Pick a glaze sequence and review the set. Return to adjust it at any time.',
- defaults:{paper:'#fffefb',ink:'#102c9d',accent:'#1e4fd6',seal:'#ec451e',font:'Newsreader, Georgia, serif',title:'Kasane',
+ defaults:{brandName:'Ao Ware',paper:'#fffefb',ink:'#102c9d',accent:'#1e4fd6',seal:'#ec451e',font:'Newsreader, Georgia, serif',title:'Kasane',
    subtitle:'16 cm nesting bowls',description:'The unglazed foot sits inside the bowl below, leaving a little room for your fingers.',
    finishes:['Cobalt','Ink wash','Milk'],unitPrice:3800,currency:'¥',quantity:4,duration:4500}
 }
 
-function wordmark(parent,api){
- const mark=api.el('div',{class:'signature',role:'img','aria-label':'Ao Ware'},parent)
+function wordmark(parent,api,brandName){
+ const mark=api.el('div',{class:'signature',role:'img','aria-label':brandName},parent)
+ if(brandName!==meta.brand){
+  // The hand-cut lettering is specific to Ao Ware. Fit new type in its original space.
+  const svg=api.svg('svg',{viewBox:'-2 -82 '+(60*[...brandName].length+4)+' 104',fill:'currentColor','aria-hidden':true},mark)
+  svg.style.width='100%'
+  svg.style.aspectRatio='644 / 124'
+  const text=api.svg('text',{'font-size':100,'font-weight':650,'letter-spacing':'-.04em'},svg,brandName)
+  function fit(){
+   if(api.signal.aborted||!mark.clientWidth)return
+   const b=text.getBBox?.()
+   if(b?.width&&b.height)svg.setAttribute('viewBox',[b.x-2,b.y-2,b.width+4,b.height+4].join(' '))
+  }
+  api.resize(fit)
+  mark.ownerDocument?.fonts?.ready?.then(fit)
+  return mark
+ }
  const first=api.svg('svg',{viewBox:'0 0 217 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  const last=api.svg('svg',{viewBox:'239 0 405 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  // A curved crossbar borrows the lip of a shallow dish.
@@ -22,9 +37,14 @@ function wordmark(parent,api){
  return mark
 }
 
-function makersSeal(parent,api,red,slip){
+function makersSeal(parent,api,red,slip,brandName){
  const s=api.svg('svg',{class:'seal',viewBox:'0 0 60 62','aria-hidden':true},parent)
  api.svg('path',{fill:red,d:'M5 3Q19 1 34 3L52 2Q58 3 58 8L57 34L58 53Q59 59 52 59L26 58L9 60Q2 60 3 53L2 35L3 24L2 10Q2 4 5 3Z'},s)
+ if(brandName!==meta.brand){
+  const initial=brandName.toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]??[...brandName][0]
+  api.svg('text',{x:30,y:46,'text-anchor':'middle','font-size':42,'font-weight':700,fill:slip},s,initial)
+  return s
+ }
  api.svg('path',{fill:'none',stroke:slip,'stroke-width':2.7,d:'M11 13Q28 12 49 13M14 20L47 20M8 27Q25 26 52 27M30 7L30 26M15 54Q19 45 17 33L44 32L43 53L36 52M18 39Q32 38 44 39M18 45L43 45'},s)
  return s
 }
@@ -97,6 +117,7 @@ function brushSample(button,tones,key,api){
 }
 
 export function mount(root,p,api){
+ const brandName=String(p.brandName??'').trim()||meta.brand
  api.css(`
   .mail,.view{position:absolute;inset:0;width:100%;height:100%}
   .view{--type:'DM Sans',Arial,sans-serif;--unit:min(1cqw,1.66cqh);--width:min(94cqw,150cqh);--axis:calc(48.5% + .271*var(--width));--base:calc(1.43*var(--unit));background:var(--paper);text-align:center;overflow:hidden}
@@ -162,8 +183,9 @@ export function mount(root,p,api){
  const fold=api.transition('correspondence-fold',box,edit,read,{paper:p.paper,ink:p.ink,accent:'#b5caff',font:p.font})
  function identity(parent){
   const id=api.el('div',{class:'identity'},parent)
-  wordmark(id,api)
-  makersSeal(id,api,p.seal,p.paper)
+  const logo=wordmark(id,api,brandName)
+  if(brandName!==meta.brand&&[...brandName].length>12)logo.style.width='calc(17.5 * var(--unit))'
+  makersSeal(id,api,p.seal,p.paper,brandName)
  }
  const tones=[
   [p.ink,'#fcf9eb',p.accent,'#fcf9eb',p.ink,'#fcf9eb'],

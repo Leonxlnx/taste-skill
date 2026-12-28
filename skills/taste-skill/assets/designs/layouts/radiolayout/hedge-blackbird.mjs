@@ -4,6 +4,7 @@ export const meta={
   use:'A little book in which five notes set the five lines of a poem. Each pitch class chooses a different line.',
   interaction:'Pull a note up or down, then open the poem. Tap the blackbird to trace the tune silently.',
   defaults:{
+    brandName:'Hedge Press',
     paper:'#fff9d6',ink:'#101e23',accent:'#db3c1f',font:'Newsreader, Georgia, serif',images:['@garden/7'],
     book:'Blackbird',publisher:'Hedge Press',pitches:[1,5,2,7,4],syllables:['tu','ri','lo','wi','li'],
     duration:5350,
@@ -18,6 +19,8 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const publisher=p.publisher===meta.defaults.publisher?brandName:p.publisher
   api.css(`
     .garden{position:absolute;inset:0;background:#173415;isolation:isolate}
     .leaves,.garden::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -112,7 +115,15 @@ export function mount(root,p,api){
     const press=api.el('div',{class:'press'},sheet)
     const cut=api.svg('svg',{viewBox:'0 0 68 80','aria-hidden':'true'},press)
     api.svg('path',{d:'M31 78V56C13 53 5 38 1 11C24 18 32 30 31 44L11 24L33 52L34 28Q19 11 34 1Q49 12 38 28L37 50L55 26L39 42Q37 24 67 11Q60 52 38 56L39 78ZM8 54Q19 55 29 62L29 72Q11 69 8 54ZM61 54Q57 69 41 72L41 62Q50 56 61 54Z'},cut)
-    api.el('span',{},press,p.publisher)
+    const imprint=api.el('span',{},press,publisher)
+    if(publisher!==meta.brand){
+      imprint.style.maxWidth='100%'
+      imprint.style.textAlign='center'
+      imprint.style.textWrap='balance'
+      imprint.style.overflowWrap='anywhere'
+      imprint.style.whiteSpace='normal'
+      if(String(publisher).length>12)imprint.style.fontSize=sheet===recto?'.77em':'.92em'
+    }
   }
   const footer=api.el('div',{class:'read'},garden)
   const instruction=api.el('span',{},footer)

@@ -4,10 +4,11 @@ export const meta = {
   tags:['audio','typography','tape','transcript','editor'],
   use:'Cut an interval from a spoken take by editing its transcript. The reels and seconds counter follow the length of the tape.',
   interaction:'Select a word and cut it, then undo the edit. Watch the seconds removed on the mechanical counter. Play advances the reels and removes the hesitation.',
-  defaults:{paper:'#e9e9e5',ink:'#202122',accent:'#df4125',font:'"DM Sans",sans-serif',brand:'Cutline',duration:2600}
+  defaults:{brandName:'Cutline',paper:'#e9e9e5',ink:'#202122',accent:'#df4125',font:'"DM Sans",sans-serif',brand:'Cutline',duration:2600}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .deck{position:absolute;inset:0;--d:min(45cqw,80cqh);--cy:47%;--roll-x:calc(var(--d) * -.075);
       background:var(--paper);color:var(--ink);font-family:var(--font);overflow:hidden}
@@ -45,7 +46,8 @@ export function mount(root,p,api){
       .track{top:73.3%}
     }
   `)
-  const stage=api.el('section',{class:'deck','aria-label':p.brand+' transcript editor'},root)
+  const editorName=brandName===meta.brand?(String(p.brand??'').trim()||brandName):brandName
+  const stage=api.el('section',{class:'deck','aria-label':editorName+' transcript editor'},root)
   const svg=api.svg
   api.el('div',{class:'tape','aria-hidden':'true'},stage)
   function makeReel(side){
@@ -111,7 +113,21 @@ export function mount(root,p,api){
   const logo=api.el('div',{class:'logo'},stage)
   const mark=svg('svg',{viewBox:'0 0 48 48','aria-hidden':'true'},logo)
   svg('path',{fill:'currentColor',d:'M1 22C1 11 8 4 19 4H31L22 19H17Q11 19 10 24L1 39ZM47 26C47 37 40 44 29 44H17L26 29H31Q37 29 38 24L47 9ZM9 44L33 4H40L16 44Z'},mark)
-  api.el('span',{},logo,p.brand)
+  api.el('span',{},logo,editorName)
+  if(editorName!==meta.brand){
+    logo.style.width='max-content'
+    logo.style.maxWidth='none'
+    function fitName(){
+      logo.style.fontSize=''
+      const w=root.clientWidth,h=root.clientHeight
+      if(!w||!h)return
+      const room=w*(w<=h*1.1 ? .48 : .58)
+      const ratio=room/Math.max(1,logo.offsetWidth)
+      if(ratio<1)logo.style.fontSize=parseFloat(getComputedStyle(logo).fontSize)*ratio*.985+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const clock=api.el('output',{class:'clock'},stage)
   const face=api.el('span',{class:'digits','aria-hidden':'true'},clock)
   const digits=Array.from('00.00',c=>api.el('span',{class:c==='.'?'period':'digit'},face,c))

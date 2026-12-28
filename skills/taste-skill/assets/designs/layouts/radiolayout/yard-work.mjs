@@ -4,6 +4,7 @@ export const meta={
   use:'A percussion commission in response to Jack Delano’s wartime railway photographs. Rewrite nine strokes to suggest the sound of the shop.',
   interaction:'Tap a sound to change it. Watch conducts silently. Hear plays your phrase once. Open the photograph for the original frame and score notes.',
   defaults:{
+    brandName:'Yard Work',
     paper:'#f8d3e2',ink:'#171416',accent:'#bc153d',font:'Anton, Impact, sans-serif',
     images:['@people/5'],title:'Yard Work',credit:'Jack Delano, 1942–43',instrument:'Nine hits for the roundhouse',
     hits:['BOOM','KAK','TSH'],pattern:[0,1,2,2,3,1,0,1,2],duration:3550,
@@ -12,6 +13,8 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const project=p.title===meta.defaults.title?brandName:p.title
   api.css(`
     .press,.poster,.negative{position:absolute;inset:0;width:100%;height:100%;isolation:isolate}
     .poster{background:var(--paper);overflow:hidden}
@@ -100,11 +103,39 @@ export function mount(root,p,api){
   api.el('div',{class:'halftone','aria-hidden':'true'},sheet)
   const name=api.el('div',{class:'slug'},sheet)
   const logo=api.svg('svg',{viewBox:'0 0 82 66','aria-hidden':'true'},name)
-  api.svg('path',{d:'M0 5H23L35 25L50 5H73L46 42V61H26V42ZM51 46L78 10V25L51 61Z'},logo)
-  api.el('span',{},name,p.title)
+  if(project===meta.brand){
+    api.svg('path',{d:'M0 5H23L35 25L50 5H73L46 42V61H26V42ZM51 46L78 10V25L51 61Z'},logo)
+  }else{
+    const initial=String(project).toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]||Array.from(String(project))[0]||''
+    api.svg('text',{x:1,y:56,textLength:54,lengthAdjust:'spacingAndGlyphs','font-family':'Unbounded, Arial, sans-serif',
+      'font-size':65,'font-weight':890},logo,initial)
+    api.svg('path',{d:'M59 39L80 10V25L59 54Z'},logo)
+  }
+  const labelName=api.el('span',{},name,project)
   api.el('div',{class:'opening'},sheet,p.instrument)
   const essay=api.el('div',{class:'essay'},picture)
-  api.el('h2',{},essay,p.title)
+  const heading=api.el('h2',{},essay,project)
+  if(project!==meta.brand){
+    function fit(w,h){
+      labelName.style.fontSize=''
+      labelName.style.letterSpacing='-.075em'
+      if(labelName.clientWidth&&labelName.scrollWidth>labelName.clientWidth){
+        labelName.style.fontSize=.97*labelName.clientWidth/labelName.scrollWidth+'em'
+      }
+      // Reserve the space below the title for the score notes on the reverse.
+      heading.style.fontSize=''
+      const limit=h*(w>h?.22:.093)
+      if(limit>0&&heading.offsetHeight>limit){
+        let size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(heading).fontSize)
+        for(let i=0;i<8&&heading.offsetHeight>limit;i++){
+          size*=.88
+          heading.style.fontSize=size+'px'
+        }
+      }
+    }
+    api.resize(fit)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit(root.clientWidth,root.clientHeight)})
+  }
   api.el('p',{},essay,p.notes)
   api.el('small',{},essay,p.credit)
   const button=api.el('button',{class:'flip',type:'button'},root)
@@ -121,7 +152,7 @@ export function mount(root,p,api){
     picture.inert=!open
     button.toggleAttribute('data-frame',open)
     button.setAttribute('aria-expanded',open)
-    button.setAttribute('aria-label',open?'Back to score':p.title+' · Score notes')
+    button.setAttribute('aria-label',open?'Back to score':project+' · Score notes')
     if(open)button.setAttribute('aria-description',p.notes+' '+p.credit)
     else button.removeAttribute('aria-description')
     label.textContent=open?'Back to score':'Score notes'

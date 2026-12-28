@@ -3,12 +3,20 @@ export const meta={
   parts:['wave-throw'],ratio:1.55,tags:['drums','tone','synthesis','crossfader'],
   use:'Audition the Fold 9 kick oscillator at any point between its sine and square shapes.',
   interaction:'Slide the fader or use the arrow keys. Release to reshape the coil. Hear the kick plays three short hits with the chosen blend.',
-  defaults:{paper:'#151619',ink:'#f3f5f4',accent:'#d8fa42',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Hinge Audio',paper:'#151619',ink:'#f3f5f4',accent:'#d8fa42',font:'Archivo, Arial, sans-serif',
     title:'Kick tone',guide:'Slide from a round sine wave to the harder edge of a square wave.',blend:36,duration:2650}
 }
 
-function signature(api,host){
-  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':'Hinge Audio',fill:'currentColor'},host)
+function signature(api,host,brandName){
+  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':brandName,fill:'currentColor'},host)
+  if(brandName!==meta.brand){
+    const type=api.svg('text',{x:5,y:81,'font-size':/[^\x20-\x7e]/.test(brandName)?84:100,'font-weight':900,'letter-spacing':'-.045em',lengthAdjust:'spacingAndGlyphs'},logo,brandName)
+    type.style.textTransform='uppercase'
+    const measured=type.getComputedTextLength?.()
+    const width=measured||Array.from(brandName.toUpperCase()).reduce((w,c)=>w+(/[I!.:,' ]/.test(c) ? 25 : /[MW@]|[^\x00-\xff]/.test(c) ? 90 : 64),0)
+    type.setAttribute('textLength',Math.min(780,width))
+    return logo
+  }
   const strokes=[
     'M0 2H23V43L58 29V2H81V94H58V51L23 65V94H0Z',
     'M89 2H112V94H89Z',
@@ -62,6 +70,7 @@ function coil(api,host){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .coil{position:absolute;left:20.7%;top:50%;width:min(59.5cqw,114cqh);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
     .coil svg{display:block;width:100%;height:100%;overflow:visible}
@@ -95,7 +104,7 @@ export function mount(root,p,api){
   const art=coil(api,api.el('div',{class:'coil'},root))
   const panel=api.el('div',{class:'panel'},root)
   const series=api.el('div',{class:'series'},panel)
-  signature(api,series)
+  signature(api,series,brandName)
   api.el('span',{},series,'Fold 9')
   api.el('h2',{},panel,p.title)
   api.el('p',{},panel,p.guide)

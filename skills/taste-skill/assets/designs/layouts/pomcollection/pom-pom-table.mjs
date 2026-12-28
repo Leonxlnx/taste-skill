@@ -3,11 +3,12 @@ export const meta={
   parts:['nido-di-pasta'],tags:['portions','tomatoes','pasta','menu','calculator'],
   use:'Scale a pasta supper for one to eight guests and compare three cuts of ribbon pasta.',
   interaction:'Use the plus and minus signs to set the places. Tap the pasta to change the cut, or drag it to turn it over.',
-  defaults:{paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:4250,
+  defaults:{brandName:'Pom Pom',paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:4250,
     places:4,pastaGrams:80,tomatoGrams:200,oilSpoons:1,cuts:['Linguine','Tagliatelle','Pappardelle'],
     heading:'Table for',farewell:'Buon appetito!'}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg:s}=api
   api.css(`
     .table{position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;user-select:none;background:var(--paper)}
@@ -59,7 +60,7 @@ export function mount(root,p,api){
       .cue{bottom:7.5%;font-size:min(4.55cqw,5.25cqh)}
     }
   `)
-  const table=el('section',{class:'table','aria-label':'Pom Pom pasta portions'},root)
+  const table=el('section',{class:'table','aria-label':brand+' pasta portions'},root)
   el('div',{class:'cloth','aria-hidden':'true'},table)
   const book=el('div',{class:'book'},table)
   const left=el('div',{class:'page tangle'},book)
@@ -111,19 +112,27 @@ export function mount(root,p,api){
   const start=clamp(p.places)
   const weights=['pastaGrams','tomatoGrams','oilSpoons'].map(k=>Math.max(0,Number.isFinite(+p[k])?+p[k]:meta.defaults[k]))
   let amount=start,cut=1
+  function fitProduct(){
+    const line=rows[1].name
+    line.style.removeProperty('font-size')
+    const width=line.clientWidth,full=line.scrollWidth
+    if(width>0&&full>width)line.style.fontSize='calc(min(7.65cqw,6.1cqh) * '+(.975*width/full)+')'
+  }
   function render(count,index){
+    const changed=count!==amount
     amount=count;cut=index
     number.textContent=count
     less.setAttribute('aria-disabled',String(count===1))
     more.setAttribute('aria-disabled',String(count===8))
-    const names=['dried '+cuts[index].toLowerCase(),'Pom Pom tomatoes','olive oil']
+    const names=['dried '+cuts[index].toLowerCase(),brand+' tomatoes','olive oil']
     rows.forEach(({weight,name},i)=>{
       const measure=Math.round(weights[i]*count*100)/100
       weight.textContent=measure+(i===2?' tbsp':' g')
       name.textContent=names[i]
       if(i===0&&names[i].length>17)name.style.fontSize='min('+Math.max(4,117/names[i].length)+'cqw,6.1cqh)'
-      else name.style.removeProperty('font-size')
+      else if(i!==1||brand===meta.brand)name.style.removeProperty('font-size')
     })
+    if(changed&&brand!==meta.brand)fitProduct()
   }
   function bounce(t){
     const relief=Math.sin(t*Math.PI)*(1-t)
@@ -157,5 +166,11 @@ export function mount(root,p,api){
     nido.seek(t)
   }
   render(start,cut)
+  if(brand!==meta.brand){
+    amounts.style.gridTemplateColumns='minmax(0,1fr)'
+    rows[1].name.style.textOverflow='clip'
+    api.resize(fitProduct)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fitProduct()})
+  }
   return {seek,play(){api.tween(p.duration,seek)}}
 }

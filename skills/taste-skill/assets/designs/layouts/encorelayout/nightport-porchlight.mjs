@@ -3,12 +3,13 @@ export const meta={
   parts:['earthset-cinema'],ratio:1.75,tags:['film poem','credits','photograph','moon','cinema'],
   use:'Close a short film poem with a final shot and its photographic credit.',
   interaction:'Play or pause the ending, drag the horizon to scrub or use the timeline with the arrow keys. Replay returns to the full photograph.',
-  defaults:{paper:'#05050a',ink:'#f7f6ec',accent:'#c9daff',font:'Instrument Serif, Georgia, serif',
+  defaults:{brandName:'Nightport',paper:'#05050a',ink:'#f7f6ec',accent:'#c9daff',font:'Instrument Serif, Georgia, serif',
     images:['@cosmos/9'],text:'Porchlight',verse:'A light left on for me\nin all that dark.',
     photograph:'Earthset behind the Moon from Orion',credit:'NASA, Artemis II crew, art002e021278',duration:12400}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .theatre{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--paper)}
     .screen{position:absolute;inset:0 0 12%;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;
@@ -64,7 +65,7 @@ export function mount(root,p,api){
   el('p',{class:'access'},room,p.text+' · '+p.verse)
   const credits=el('div',{class:'credits'},room)
   el('h2',{},credits,p.text)
-  el('p',{class:'verse'},credits,'A Nightport film poem')
+  el('p',{class:'verse'},credits,brandName===meta.brand?'A Nightport film poem':'A film poem by '+brandName)
   const moon=s('svg',{class:'crescent',viewBox:'0 0 136 32','aria-hidden':true},credits)
   for(const [x,angle] of [[11,0],[125,180]]){
     s('path',{d:'M0 -10A10 10 0 1 0 0 10A14 14 0 0 1 0 -10',fill:'currentColor',
@@ -81,7 +82,25 @@ export function mount(root,p,api){
   s('path',{d:'M8 45V28C8 2 48 -3 53 24Q44 8 33 12Q18 15 18 29V51L8 55Z',fill:'currentColor'},seal)
   s('path',{d:'M56 13V32C56 57 16 62 11 35Q20 51 31 47Q46 44 46 30V8L56 4Z',fill:'currentColor'},seal)
   s('path',{d:'M32 14Q33 28 44 29Q33 30 32 44Q31 30 20 29Q31 28 32 14',fill:'var(--accent)'},seal)
-  el('span',{},brand,'Nightport')
+  const studio=el('span',{},brand,brandName)
+  if(brandName!==meta.brand){
+    const spaces=Array.from(brandName.matchAll(/\s+/g),m=>m.index)
+    const cut=spaces.sort((a,b)=>Math.abs(a-brandName.length/2)-Math.abs(b-brandName.length/2))[0]
+    if(cut&&brandName.length>12)studio.textContent=brandName.slice(0,cut)+'\n'+brandName.slice(cut).trimStart()
+    studio.style.whiteSpace='pre'
+    brand.style.width='max-content'
+    brand.style.lineHeight='.98'
+    function fit(){
+      brand.style.fontSize=''
+      const tall=root.clientWidth<=root.clientHeight
+      const size=seal.getBoundingClientRect().height/1.35
+      const scale=Math.min(1,root.clientWidth*(tall?.49:.25)/Math.max(1,brand.scrollWidth),
+        bar.clientHeight*(tall?.59:.9)/Math.max(1,brand.scrollHeight))
+      if(size&&scale>0&&scale<1)brand.style.fontSize=size*scale+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const track=el('div',{class:'track'},bar)
   const orbit=s('svg',{viewBox:'0 0 1000 100',preserveAspectRatio:'none','aria-hidden':true},track)
   const arc={d:'M0 72 Q500 -15 1000 72',fill:'none',stroke:'currentColor','vector-effect':'non-scaling-stroke'}

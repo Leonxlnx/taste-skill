@@ -35,7 +35,26 @@ export function mount(root,p,api){
   for(let i=0;i<5;i++){
     s('path',{d:`M${85+i*205} 120l14 33 37 1 -29 23 10 36 -32 -20 -32 20 9 -36 -28 -23 37 -1Z`,fill:p.paper,transform:'translate(-10 -28)'},print)
   }
-  s('text',{x:550,y:227,transform:'skewX(-11)','font-size':212,fill:p.paper,'text-anchor':'middle',textLength:506,lengthAdjust:'spacingAndGlyphs',stroke:p.accent,'stroke-width':10,'paint-order':'stroke'},print,String(p.text).slice(0,21))
+  if(p.text===meta.defaults.text||p.text==='RACKET'){
+    s('text',{x:550,y:227,transform:'skewX(-11)','font-size':212,fill:p.paper,'text-anchor':'middle',textLength:506,lengthAdjust:'spacingAndGlyphs',stroke:p.accent,'stroke-width':10,'paint-order':'stroke'},print,String(p.text))
+  }else{
+    // Fit the natural letter widths in the original printing area, following its local angle.
+    const label=String(p.text??'')
+    const chars=Array.from(label)
+    const gaps=Array.from(label.matchAll(/\s+/gu),m=>m.index)
+    const mid=label.length/2
+    const gap=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):0
+    const cut=chars.length>10&&gap?gap:chars.length>16?chars.slice(0,Math.ceil(chars.length/2)).join('').length:0
+    const rows=(cut?[label.slice(0,cut),label.slice(cut)]:[label]).map(line=>
+      s('text',{x:526,y:0,'font-size':100,'text-anchor':'middle',fill:p.paper,transform:'skewX(-11)',stroke:p.accent,'paint-order':'stroke'},print,line))
+    const width=Math.max(1,...rows.map(row=>row.getComputedTextLength?.()||Array.from(row.textContent).length*63))
+    const size=Math.min(190/rows.length,49200/width)
+    rows.forEach((row,i)=>{
+      row.setAttribute('font-size',size)
+      row.setAttribute('y',135+(i-(rows.length-1)/2+.33)*size)
+      row.setAttribute('stroke-width',size*0.065)
+    })
+  }
   s('use',{href:'#kick-profile',fill:p.ink},top)
   s('use',{href:'#kick-profile',fill:'url(#kick-grit)'},top)
   const cut=s('clipPath',{id:'kick-window'},defs)

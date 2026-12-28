@@ -3,13 +3,14 @@ export const meta={
   parts:['crown-glass'],ratio:1.55,tags:['perfumery','accords','glass','botanical'],
   use:'Explore the three stages of a botanical perfume through the changing contents of its crystal flacon.',
   interaction:'Choose a time to see the dominant accord. Move over the bottle to roll the glass lens and tap to change its focus. Arrow keys work on the lens and the time choices.',
-  defaults:{paper:'#e8edf0',ink:'#15201d',accent:'#fffdec',font:'"Instrument Serif", Georgia, serif',
+  defaults:{brandName:'Slow Flora',paper:'#e8edf0',ink:'#15201d',accent:'#fffdec',font:'"Instrument Serif", Georgia, serif',
     images:['@garden/7','@garden/0','@garden/2'],duration:6600,diameter:.67,
     notes:[['First spray','Fig leaf','A snap of green fig and crushed stems.','#e0eaa7'],
       ['Half an hour','Calla lily','Soft lily petals open in the warmth of skin.','#efb0a1'],
       ['After dusk','Fern moss','Cool fern settles into a bed of oakmoss.','#9fcdc3']]}
 }
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .still{position:absolute;inset:0;isolation:isolate;overflow:hidden;
       background:radial-gradient(ellipse at 38% 36%,var(--accent),transparent 82%),var(--paper)}
@@ -21,6 +22,7 @@ export function mount(root,p,api) {
     .name span{position:absolute;top:44%;font-size:min(18cqw,26cqh);line-height:1;letter-spacing:-.061em;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
     .name span:first-child{left:18%}.name span:last-child{left:82%}
     .flacon{position:absolute;left:50%;top:4.8%;height:min(71cqh,77cqw);aspect-ratio:500/680;transform:translateX(-50%)}
+    .name.solo+.flacon{left:71%}
     .drop-shadow{position:absolute;left:6%;top:96.6%;width:112%;height:5.7%;border-radius:50%;background:#2914057d;filter:blur(.93cqmin);transform:skewX(41deg)}
     .drop-shadow:after{content:'';position:absolute;left:6%;width:140%;top:-105%;height:200%;background:
       radial-gradient(ellipse,#fff9,transparent 35%),radial-gradient(ellipse,#2c361f85,transparent 72%);filter:blur(.86cqmin)}
@@ -50,6 +52,7 @@ export function mount(root,p,api) {
       .name{display:flex;position:absolute;left:0;right:0;top:2%;justify-content:center;gap:.26em;font-size:min(19cqw,11.4cqh)}
       .name span{position:static;transform:none;font-size:inherit;line-height:1}
       .flacon{top:44%;height:min(111cqw,56cqh);max-height:none}
+      .name.solo+.flacon{left:50%}
       .copy{top:75%;font-size:clamp(17px,min(5.8cqw,3.5cqh),32px);width:84%;left:8%}
       .notes{left:2%;right:2%;bottom:3.1%}
       .notes b{font-size:clamp(20px,min(7.7cqw,5cqh),45px)}
@@ -68,8 +71,14 @@ export function mount(root,p,api) {
     tint.style.setProperty('--hue',row[3])
     return tint
   })
-  const brand=e('div',{class:'name',role:'heading','aria-level':2,'aria-label':'Slow Flora'},scene)
-  for(const name of ['Slow','Flora'])e('span',{'aria-hidden':true},brand,name)
+  const brand=e('div',{class:'name',role:'heading','aria-level':2,'aria-label':brandName},scene)
+  // Set a two-part name around the bottle, keeping a single word intact beside it.
+  const breaks=Array.from(brandName.matchAll(/\s+/g),m=>m.index)
+  const middle=brandName.length/2
+  const split=breaks.sort((a,b)=>Math.abs(a-middle)-Math.abs(b-middle))[0]
+  const parts=split?[brandName.slice(0,split),brandName.slice(split).trim()]:[brandName]
+  if(parts.length===1)brand.classList.add('solo')
+  const words=parts.map(word=>e('span',{'aria-hidden':true},brand,word))
   const bottle=e('div',{class:'flacon'},scene)
   e('div',{class:'drop-shadow'},bottle)
   const fluid=e('div',{class:'fluid'},bottle)
@@ -116,7 +125,31 @@ export function mount(root,p,api) {
   path('M122 22Q128 6 150 7H351Q366 7 375 16Q364 11 345 11H157Q132 12 122 22Z','#fff',{opacity:.39})
   layer(135,104,230,4,2,'url(#metal)')
   const print=s('g',{fill:'var(--accent)','text-anchor':'middle'},glass)
-  s('text',{x:250,y:589,'font-family':'var(--font)','font-size':49,'letter-spacing':-1.6},print,'Slow Flora')
+  const label=s('text',{x:250,y:589,'font-family':'var(--font)','font-size':49,'letter-spacing':-1.6},print,brandName)
+  if(brandName!==meta.brand){
+    function fitName(){
+      const w=root.clientWidth,h=root.clientHeight
+      if(!w||!h)return
+      const scale=Math.min(1,352/Math.max(1,label.getComputedTextLength()))
+      label.setAttribute('transform','translate(250 589) scale('+scale+') translate(-250 -589)')
+      if(w<=h){
+        words.forEach(word=>{word.style.transform='';word.style.left=''})
+        const last=words[words.length-1]
+        const width=last.offsetLeft+last.offsetWidth-words[0].offsetLeft
+        brand.style.transform='scale('+Math.min(1,w*.92/Math.max(1,width))+')'
+      }else{
+        brand.style.transform=''
+        const side=parts.length===1?w*.48:(w-bottle.offsetWidth)/2
+        const size=Math.min(1,(side-w*.04)/Math.max(1,...words.map(word=>word.offsetWidth)))
+        words.forEach((word,i)=>{
+          word.style.left=(i?w-side/2:side/2)+'px'
+          word.style.transform='translate(-50%,-50%) scale('+size+')'
+        })
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   s('text',{x:250,y:618,'font-family':'Manrope, sans-serif','font-size':12,'letter-spacing':2.5},print,'EAU DE PARFUM   75 ml')
   const description=e('div',{class:'copy','aria-live':'polite'},scene)
   const nav=e('div',{class:'notes',role:'group','aria-label':'Explore the fragrance over time'},scene)

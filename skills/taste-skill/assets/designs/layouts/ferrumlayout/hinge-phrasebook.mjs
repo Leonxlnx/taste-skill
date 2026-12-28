@@ -3,13 +3,21 @@ export const meta={
   parts:['mouth-drums'],ratio:1.55,tags:['drums','rhythm','performance','sound'],
   use:'Play and recompose three nine-step patterns on a working spread from the Fold 9 manual.',
   interaction:'Choose a pattern, then tap a word to change its sound or insert a rest. Watch follows the hits silently. Hear plays a bar. Edits stay with each pattern.',
-  defaults:{paper:'#4d33ef',ink:'#1a1b1e',accent:'#d8fa42',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Hinge Audio',paper:'#4d33ef',ink:'#1a1b1e',accent:'#d8fa42',font:'Archivo, Arial, sans-serif',
     stock:'#f1f3f5',title:'Fold 9 patterns',guide:'Tap a word to change the hit. A dash gives you a rest.',
     names:['Lurch','Offset','Skips'],hits:['DUM','KA','TSS'],duration:2700,
     patterns:[[0,2,2,1,2,0,1,0,2],[0,3,1,2,0,2,2,1,3],[2,1,0,3,2,2,0,3,1]]}
 }
-function signature(api,host){
-  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':'Hinge Audio',fill:'currentColor'},host)
+function signature(api,host,brandName){
+  const logo=api.svg('svg',{class:'hinge',viewBox:'0 0 794 96',role:'img','aria-label':brandName,fill:'currentColor'},host)
+  if(brandName!==meta.brand){
+    const type=api.svg('text',{x:5,y:81,'font-size':/[^\x20-\x7e]/.test(brandName)?84:100,'font-weight':900,'letter-spacing':'-.045em',lengthAdjust:'spacingAndGlyphs'},logo,brandName)
+    type.style.textTransform='uppercase'
+    const measured=type.getComputedTextLength?.()
+    const width=measured||Array.from(brandName.toUpperCase()).reduce((w,c)=>w+(/[I!.:,' ]/.test(c) ? 25 : /[MW@]|[^\x00-\xff]/.test(c) ? 90 : 64),0)
+    type.setAttribute('textLength',Math.min(780,width))
+    return logo
+  }
   const strokes=[
     'M0 2H23V43L58 29V2H81V94H58V51L23 65V94H0Z',
     'M89 2H112V94H89Z',
@@ -27,6 +35,7 @@ function signature(api,host){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   root.style.setProperty('--stock',p.stock)
   api.css(`
   .spread{position:absolute;inset:7.8% 6.7% 8.5% 6%;display:grid;grid-template-columns:31.5% minmax(0,1fr);
@@ -83,7 +92,7 @@ export function mount(root,p,api){
   const spread=api.el('div',{class:'spread'},root)
   const guide=api.el('div',{class:'guide'},spread)
   const heading=api.el('div',{class:'heading'},guide)
-  signature(api,heading)
+  signature(api,heading,brandName)
   api.el('h2',{},heading,p.title)
   api.el('p',{},guide,p.guide)
   const parts=api.el('div',{class:'parts',role:'group','aria-label':'Choose a pattern'},guide)

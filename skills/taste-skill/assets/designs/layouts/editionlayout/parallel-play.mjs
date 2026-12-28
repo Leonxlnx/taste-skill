@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Roam the wall with a drag or the arrows. Tap a photograph to center it, keep that frame, then pick its partner. Swap the pair or select either print to replace it.',
   ratio:1.6,
   defaults:{
+    brandName:'Parallel Play',
     paper:'#090909',ink:'#FFFFFF',accent:'#DEFB81',font:'Archivo, Arial, sans-serif',
     images:[
       '@fashion/0','@city/8','@fashion/3','@city/2','@fashion/1','@city/9','@fashion/4',
@@ -28,6 +29,7 @@ export const meta = {
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .pp{position:absolute;inset:0;isolation:isolate;--ease:cubic-bezier(.15,.83,.21,1);--size:min(6.6cqw,10cqh);--control:clamp(15px,1.35cqw,22px)}
     .wall,.spread,.scrim{position:absolute;inset:0}
@@ -88,12 +90,28 @@ export function mount(root,p,api){
   const host=api.el('div',{class:'wall'},stage)
   api.el('div',{class:'scrim center'},stage)
   api.el('div',{class:'scrim shade'},stage)
-  const stamp=api.el('div',{class:'stamp',role:'img','aria-label':'Parallel Play'},stage)
-  api.el('span',{},stamp,'PARALLEL')
+  const stamp=api.el('div',{class:'stamp',role:'img','aria-label':brandName},stage)
+  // Balance the two lines, reserving two capitals of space for the slashes.
+  const words=brandName.toUpperCase().split(/\s+/)
+  const gap=i=>Math.abs(words.slice(0,i).join(' ').length-words.slice(i).join(' ').length-2)
+  let split=words.length>1?1:0
+  for(let i=2;i<words.length;i++)if(gap(i)<gap(split))split=i
+  if(split)api.el('span',{},stamp,words.slice(0,split).join(' '))
   const lower=api.el('span',{class:'lower'},stamp)
   const mark=api.svg('svg',{viewBox:'0 0 125 72','aria-hidden':'true'},lower)
   api.svg('path',{d:'M0 72L41 0H82L41 72ZM48 72L89 0H125L84 72Z'},mark)
-  api.el('span',{},lower,'PLAY')
+  api.el('span',{},lower,words.slice(split).join(' '))
+  if(brandName!==meta.brand){
+    stamp.style.width='max-content'
+    stamp.style.lineHeight='.87'
+    const fitName=()=>{
+      stamp.style.fontSize=''
+      const limit=stage.clientWidth*.88
+      if(limit>0&&stamp.offsetWidth>limit)stamp.style.fontSize='calc(var(--size) * '+limit/stamp.offsetWidth+')'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const action=api.el('button',{class:'act',type:'button'},stage)
   const saved=api.el('img',{class:'saved',alt:'',draggable:'false'},action)
   const caption=api.el('span',{},action)

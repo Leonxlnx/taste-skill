@@ -3,13 +3,14 @@ export const meta={
   parts:['airglow-loom','lantern-crossing'],tags:['installation','photography','projection','atmosphere'],
   use:'Manipulate a wall projection, then compare the pulled bands of light with the photograph that supplied them.',
   interaction:'Drag the projected image or use the arrow keys to move and widen its opening. Switch the projector to the original photograph and back.',
-  defaults:{paper:'#0d0e13',ink:'#f3f5ff',accent:'#becaff',font:'Manrope, Arial, sans-serif',
+  defaults:{brandName:'Spill',paper:'#0d0e13',ink:'#f3f5ff',accent:'#becaff',font:'Manrope, Arial, sans-serif',
     images:['@cosmos/8','@rooms/1'],duration:5100,name:'Spill',title:'Airglow',
     note:'Drag the sky across the wall. A single column of light spills out from each edge of the photograph.',
     source:'The Large Magellanic Cloud hangs above a band of airglow at Earth’s rim. Photograph by Don Pettit, NASA.'}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .hall{position:absolute;inset:0;--wall:8cqw;--sky:5.5cqh;--height:64cqh;--foot:calc(var(--sky) + var(--height));
       background:var(--paper);overflow:hidden}
@@ -55,7 +56,8 @@ export function mount(root,p,api){
       button{font-size:min(4.95cqw,3cqh);padding:.35em .1em;margin-bottom:auto}
     }
   `)
-  const hall=api.el('section',{class:'hall','aria-label':p.name+' projection room'},root)
+  const roomName=String(p.name&&p.name!==meta.defaults.name?p.name:brandName)
+  const hall=api.el('section',{class:'hall','aria-label':roomName+' projection room'},root)
   const set=api.el('div',{'aria-hidden':'true'},hall)
   api.el('div',{class:'ceiling'},set)
   // The concrete wall at the right of the room photograph is mirrored across the screen.
@@ -79,7 +81,26 @@ export function mount(root,p,api){
     const x=i*11.4
     api.svg('path',{d:'M'+x+' 27Q'+(x+2)+' '+(9-i*2)+' '+(x+9)+' '+(9-i*2)+'L'+(x+9)+' 27Q'+(x+7)+' '+(45+i*2)+' '+x+' '+(45+i*2)+'Z'},logo)
   }
-  api.el('span',{},brand,p.name)
+  const lettering=api.el('span',{},brand,roomName)
+  if(roomName!==meta.brand){
+    const spaces=Array.from(roomName.matchAll(/\s+/g),m=>m.index)
+    const cut=spaces.sort((a,b)=>Math.abs(a-roomName.length/2)-Math.abs(b-roomName.length/2))[0]
+    lettering.style.whiteSpace='pre'
+    lettering.style.flex='none'
+    lettering.style.letterSpacing='-.052em'
+    function fit(){
+      const phone=root.clientWidth<1.1*root.clientHeight
+      brand.style.fontSize=''
+      lettering.textContent=!phone&&cut&&roomName.length>7?roomName.slice(0,cut)+'\n'+roomName.slice(cut).trimStart():roomName
+      const em=logo.getBoundingClientRect().width/1.1
+      const room=notes.clientWidth*(phone?.93:.285)
+      const scale=Math.min(1,room/Math.max(1,1.32*em+lettering.scrollWidth),
+        notes.clientHeight*(phone?.21:.87)/Math.max(1,lettering.scrollHeight))
+      if(em&&scale>0&&scale<1)brand.style.fontSize=scale*em+'px'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const note=api.el('p',{'aria-live':'polite'},notes,p.note)
   const change=api.el('button',{type:'button'},notes)
   const label=api.el('span',{},change)

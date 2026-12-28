@@ -5,12 +5,14 @@ export const meta = {
   interaction:'Pull either side of the roof or tap a wall. Street view and Elevation reset both sides. Tab to a roof corner to adjust it with the arrow keys.',
   ratio:1.55,
   defaults:{
+    brandName:'Fold',
     paper:'#fa426d', ink:'#131016', accent:'#fffdf6', font:'Archivo, Arial, sans-serif',
     images:['@city/1'],subject:'A corner in Paris',duration:3400
   }
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .plate{position:absolute;inset:0;isolation:isolate;user-select:none;--cap:25%;--start:32%}
     .fold{position:absolute;inset:3.1% 3.1% auto;width:93.8%;height:var(--cap);overflow:visible;pointer-events:none}
@@ -44,15 +46,49 @@ export function mount(root,p,api){
   const host=api.el('div',{class:'elevation'},plate)
   const facade=api.part('corner-true',host,{images:p.images,paper:p.paper,ink:p.ink,accent:p.accent})
   // The openings in the lettering use the same corner radius as the window reveals.
-  const mark=api.svg('svg',{viewBox:'0 0 1000 200',preserveAspectRatio:'none',class:'fold',role:'img','aria-label':'Fold',fill:'currentColor','fill-rule':'evenodd'},plate)
-  const halves=[
+  const mark=api.svg('svg',{viewBox:'0 0 1000 200',preserveAspectRatio:'none',class:'fold',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},plate)
+  // A replacement name is printed once, then clipped at the same hinge as the original.
+  function foldName(){
+    const panels=[0,500].map(x=>{
+      const face=api.svg('g',{},mark)
+      const viewport=api.svg('svg',{x,width:500,height:200,viewBox:x+' 0 500 200',overflow:'hidden'},face)
+      return {face,viewport}
+    })
+    const ink=api.svg('text',{id:'fold-ink','text-anchor':'middle','font-size':100,'font-weight':900,'letter-spacing':'-.045em'},panels[0].viewport)
+    api.svg('use',{href:'#fold-ink'},panels[1].viewport)
+    const name=brandName.toUpperCase()
+    const cut=[...name.matchAll(/\s+/g)].sort((a,b)=>Math.abs(a.index-name.length/2)-Math.abs(b.index-name.length/2))[0]?.index
+    let stacked
+    function fit(){
+      const w=mark.clientWidth,h=mark.clientHeight
+      if(api.signal.aborted||!w||!h)return
+      const split=!!cut&&name.length>7&&w<4*h
+      const rows=split?[name.slice(0,cut),name.slice(cut).trim()]:[name]
+      if(stacked!==split){
+        ink.textContent=''
+        rows.forEach((text,i)=>api.svg('tspan',{x:0,y:i*89},ink,text))
+        stacked=split
+      }
+      const b=ink.getBBox?.()
+      const width=b?.width||Math.max(...rows.map(s=>s.length))*68
+      const height=b?.height||104+(rows.length-1)*89
+      const cx=b?.width?b.x+width/2:0,cy=b?.height?b.y+height/2:height/2-82
+      const size=Math.min(w/width,h/height)
+      const sx=Math.min(986/width,1130*size/w),sy=Math.min(199/height,238*size/h)
+      ink.setAttribute('transform','translate(500 100) scale('+sx+' '+sy+') translate('+(-cx)+' '+(-cy)+')')
+    }
+    api.resize(fit)
+    mark.ownerDocument?.fonts?.ready?.then(fit)
+    return panels.map(part=>part.face)
+  }
+  const halves=brandName===meta.brand?[
     api.svg('path',{d:`M0 0H224V50H83V82H215V130H83V200H0Z
       M304 0H423Q493 0 493 61V139Q493 200 423 200H304Q234 200 234 139V61Q234 0 304 0Z
       M337 50Q316 50 316 70V130Q316 150 337 150H390Q411 150 411 130V70Q411 50 390 50Z`},mark),
     api.svg('path',{d:`M507 0H590V147H718V200H507Z
       M730 0H915Q1000 0 1000 72V128Q1000 200 915 200H730Z
       M813 50V150H883Q916 150 916 123V77Q916 50 883 50Z`},mark)
-  ]
+  ]:foldName()
   api.el('div',{class:'location'},plate,p.subject)
   let position=0,custom=false
   const clamp=x=>Math.max(0,Math.min(1,x))

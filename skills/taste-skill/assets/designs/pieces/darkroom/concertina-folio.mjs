@@ -6,6 +6,7 @@ export const meta = {
   ratio:1.88,
   defaults:{
     paper:'#dbe1e3',ink:'#1a2529',accent:'#fafaf7',font:'Manrope, sans-serif',duration:4300,
+    alts: Array.from({length:10}, (_,i) => 'Spread '+(i+1)+' of 10'),
     images:['@alpine/6','@alpine/2','@alpine/8','@alpine/0','@alpine/3','@alpine/9','@alpine/1','@alpine/5','@alpine/4','@alpine/7']
   }
 }
@@ -109,7 +110,9 @@ export function mount(root,p,api) {
   })
   function announce() {
     const i=mod(Math.round(pos),n)
-    voice.textContent=p.alts?.[i]||`Spread ${i+1} of ${n}`
+    const alt = String(p.alts?.[i] ?? '').trim()
+    voice.textContent = alt && (n === meta.defaults.images.length || alt !== meta.defaults.alts[i])
+      ? alt : `Spread ${i+1} of ${n}`
   }
   announce()
   function move(x,z,v=0) {

@@ -3,11 +3,13 @@ export const meta={
   parts:['freewheel-focus'],tags:['cycling','speed calculator','gearing','photography'],
   use:'Estimate road speed from a chosen rear sprocket and cadence, using a fixed chainring and wheel rollout.',
   interaction:'Slide the rear cog and cadence scales, or focus either and press the arrow keys. Turn or tap the crank to switch between the race and the street scene.',
-  defaults:{paper:'#344942',ink:'#101918',accent:'#e5ff83',font:'Archivo, Arial, sans-serif',
-    images:['@motion/0','@motion/7'],duration:1510,chainring:48,rollout:2105,cadence:90}
+  defaults:{brandName:'Cadenz',paper:'#344942',ink:'#101918',accent:'#e5ff83',font:'Archivo, Arial, sans-serif',
+    images:['@motion/0','@motion/7'],
+    alts:['Two racing cyclists streak past a green verge.','A cyclist bends over the handlebars beside a stone wall in Cambridge.'],duration:1510,chainring:48,rollout:2105,cadence:90}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .ride,.drive,.shade{position:absolute;inset:0;width:100%;height:100%}
     .ride{isolation:isolate;color:#f9fff4;background:var(--ink);font-variant-numeric:tabular-nums}
@@ -52,9 +54,10 @@ export function mount(root,p,api){
     }
   `)
   const e=api.el,s=api.svg
-  const scene=e('section',{class:'ride','aria-label':'Cadenz gear calculator'},root)
+  const scene=e('section',{class:'ride','aria-label':brandName+' gear calculator'},root)
   const box=e('div',{class:'drive'},scene)
-  const crank=api.part('freewheel-focus',box,{images:p.images,paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:'CADENZ',alts:['Two racing cyclists streak past a green verge.','A cyclist bends over the handlebars beside a stone wall in Cambridge.']})
+  const alts=Array.isArray(p.images)&&Array.isArray(p.alts)?p.images.map((src,i)=>src?String(p.alts[i]??''):''):[]
+  const crank=api.part('freewheel-focus',box,{images:p.images,paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration,text:brandName.toUpperCase(),alts})
   e('div',{class:'shade','aria-hidden':true},scene)
   const meter=e('div',{class:'meter'},scene)
   const limit=(v,min,max)=>Math.max(min,Math.min(max,Math.round(Number(v)||min)))

@@ -4,12 +4,38 @@ export const meta={
   use:'Compare four frame enamels, then try light and dark lettering on the chosen paint.',
   interaction:'Choose an enamel sample, then select a Vico transfer to change both the down tube and fork graphics.',
   ratio:1.58,
-  defaults:{paper:'#fff4ee',ink:'#251321',accent:'#e23847',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Vico Cycles',paper:'#fff4ee',ink:'#251321',accent:'#e23847',font:'Archivo, Arial, sans-serif',
     colors:['#5163e3','#ffc92d','#26a795'],names:['Corsa','Azzurro','Taxi','Laguna'],transfer:'#fff9f0',duration:3600}
 }
 
-function sign(api,parent){
-  const m=api.svg('svg',{class:'vico',viewBox:'0 0 516 112',preserveAspectRatio:'none',fill:'currentColor',role:'img','aria-label':'Vico Cycles'},parent)
+function sign(api,parent,brandName){
+  const m=api.svg('svg',{class:'vico',viewBox:'0 0 516 112',preserveAspectRatio:'none',fill:'currentColor',role:'img','aria-label':brandName},parent)
+  if(brandName!==meta.brand){
+    // Balance long workshop names across the same slanted sign.
+    const text=brandName.toUpperCase(),lines=[text]
+    const measure=api.el('canvas').getContext('2d')
+    measure.font='900 100px Archivo, Arial, sans-serif'
+    const width=row=>measure.measureText(row).width
+    if(width(text)>820){
+      const cuts=Array.from(text.matchAll(/\s+/gu),m=>m.index)
+      const score=i=>Math.max(width(text.slice(0,i)),width(text.slice(i+1)))
+      const split=cuts.sort((a,b)=>score(a)-score(b))[0]
+      if(split)lines.splice(0,1,text.slice(0,split),text.slice(split).trimStart())
+    }
+    const metrics=lines.map(row=>measure.measureText(row))
+    const rise=Math.max(70,...metrics.map(b=>b.actualBoundingBoxAscent||0))
+    const fall=Math.max(1,...metrics.map(b=>b.actualBoundingBoxDescent||0))
+    const max=Math.max(1,...metrics.map(b=>b.width))
+    const scale=Math.min(1.36,(lines.length===2?46:98)/(rise+fall),620/max)
+    const group=api.svg('g',{transform:'translate(258 56) skewX(-11)'},m)
+    lines.forEach((row,i)=>{
+      const y=(rise-fall)*scale/2+(i-(lines.length-1)/2)*54
+      api.svg('text',{x:0,y,'font-family':'Archivo, Arial, sans-serif','font-weight':900,
+        'font-size':100*scale,'text-anchor':'middle',textLength:Math.max(1,Math.min(474,scale*metrics[i].width)),
+        lengthAdjust:'spacingAndGlyphs'},group,row)
+    })
+    return m
+  }
   api.svg('path',{'fill-rule':'evenodd',transform:'translate(22 0) skewX(-11)',d:
     'M0 4H49L69 71L82 39H122L89 108H36Z M97 4H139L126 30H86Z '+
     'M145 4H189V108H145Z '+
@@ -18,10 +44,40 @@ function sign(api,parent){
   return m
 }
 
+// The original enamel drawing includes a fixed V on the steerer. For a
+// new maker, print the three transfers in the same frame coordinates.
+function transfers(api,frame,mark,ink){
+  const art=api.svg('svg',{'aria-hidden':'true',class:'custom-paint',preserveAspectRatio:'xMidYMid slice',fill:ink},frame)
+  const stripe=api.svg('g',{transform:'translate(750 107) rotate(-4)',opacity:.78},art)
+  for(let x=-642;x<-575;x+=20)api.svg('path',{d:'M'+x+' -66l-58 129h8l58 -129Z'},stripe)
+  const type=api.el('canvas').getContext('2d')
+  type.font='900 100px Archivo, Arial, sans-serif'
+  const first=Array.from(mark).find(c=>/\p{L}|\p{N}/u.test(c))||Array.from(mark)[0]
+  const head=api.svg('g',{transform:'translate(722 14) rotate(-17) translate(-7 214) skewX(-9)'},art)
+  api.svg('text',{x:0,y:40,'font-size':120,'font-weight':900,'text-anchor':'middle',
+    textLength:Math.max(1,Math.min(94,type.measureText(first).width*1.2)),lengthAdjust:'spacingAndGlyphs'},head,first)
+  const down=api.svg('g',{transform:'translate(823 333) rotate(-36)'},art)
+  const natural=Math.max(1,type.measureText(mark).width)
+  const scale=Math.min(1.06,485/natural)
+  api.svg('text',{x:-330,y:33*scale,'font-size':100*scale,'font-weight':900,'text-anchor':'middle',
+    textLength:Math.min(348,natural*scale),lengthAdjust:'spacingAndGlyphs'},down,mark)
+  api.resize((w,h)=>{
+    const ratio=(frame.clientWidth||w)/Math.max(1,frame.clientHeight||h)
+    const height=1080/Math.max(.01,ratio)
+    art.setAttribute('viewBox',ratio<1.28?'380 -16 650 690':'0 '+(300-height/2)+' 1080 '+height)
+    art.style.height=ratio<1.28?'77%':'100%'
+  })
+  return art
+}
+
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const mark=brandName===meta.brand?'VICO':brandName.toUpperCase()
   api.css(`
     .workshop{position:absolute;inset:0;isolation:isolate;background:color-mix(in srgb,var(--paper),var(--paint) 14%)}
     .frame{position:absolute;inset:0}
+    .paint-layer,.custom-paint{position:absolute;inset:0;width:100%;height:100%}
+    .custom-paint{pointer-events:none}
     .mast{position:absolute;left:5.8%;top:5.3%;display:flex;align-items:center;gap:1.35cqw}
     .mast .vico{width:24cqh;height:5.25cqh}
     h2{margin:0;font-size:4.7cqh;font-weight:595;letter-spacing:-.059em;line-height:1}
@@ -63,30 +119,34 @@ export function mount(root,p,api){
       .workshop{padding-block:6.5cqh 8.5cqh}
     }
   `)
-  const sheet=api.el('section',{class:'workshop','aria-label':'Ponte E paint and graphics'},root)
+  const sheet=api.el('section',{class:'workshop','aria-label':(brandName===meta.brand?'':brandName+' ')+'Ponte E paint and graphics'},root)
   const mast=api.el('div',{class:'mast'},sheet)
-  sign(api,mast)
+  sign(api,mast,brandName)
   api.el('h2',{},mast,'Paint shop')
-  const host=api.el('div',{class:'frame'},sheet)
+  const frame=api.el('div',{class:'frame'},sheet)
+  const custom=brandName!==meta.brand
+  const host=custom?api.el('div',{class:'paint-layer'},frame):frame
   api.el('p',{class:'title'},sheet,'Frame colour')
   const colors=[p.accent,...meta.defaults.colors.map((c,i)=>p.colors?.[i]||c)]
   const names=meta.defaults.names.map((name,i)=>p.names?.[i]||name)
   const inks=[p.transfer,p.ink]
   let finish=0,letter=0
-  const tube=api.part('chainstay-enamel',host,{mark:'VICO',paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,
-    colors:colors.slice(1),names,decal:inks[0]})
+  const tube=api.part('chainstay-enamel',host,{mark,paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,
+    colors:colors.slice(1),names,decal:custom?'transparent':inks[0]})
+  const graphics=custom?transfers(api,frame,mark,inks[0]):null
   const letters=api.el('div',{class:'letters',role:'group','aria-label':'Lettering colour'},sheet)
   api.el('p',{class:'decal-label'},letters,'Lettering')
   const buttons=inks.map((ink,i)=>{
     const b=api.el('button',{class:'transfer',type:'button','aria-label':i?'Ink lettering':'Chalk lettering','aria-pressed':String(i===letter)},letters)
-    sign(api,b).setAttribute('aria-hidden','true')
+    sign(api,b,brandName).setAttribute('aria-hidden','true')
     b.style.color=ink
     api.on(b,'click',()=>{
       api.stop()
       if(letter===i){tube.seek(finish/3);return}
       letter=i
       buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(i===j)))
-      tube.update({decal:ink})
+      if(graphics)graphics.setAttribute('fill',ink)
+      else tube.update({decal:ink})
       tube.seek(finish/3)
       root.dispatchEvent(new CustomEvent('select',{detail:{index:finish,lettering:letter},bubbles:true,composed:true}))
     })

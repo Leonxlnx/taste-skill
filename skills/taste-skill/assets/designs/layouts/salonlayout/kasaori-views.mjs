@@ -3,10 +3,12 @@ export const meta={
   parts:['eventail-soie'],ratio:1.55,tags:['silk','fans','woodblock','accessories','textile'],
   use:'Select an Edo woodblock print for a silk folding fan and check which part of the landscape lands on its pleats.',
   interaction:'Pull down a hanging print or press its title image. Try the arrow keys on the prints or drag either outer stick of the fan toward its pin.',
-  defaults:{paper:'#0b2333',ink:'#f7f0da',accent:'#deb876',font:'"Newsreader", Georgia, serif',images:['@woodcut/5','@woodcut/3','@woodcut/1'],
+  defaults:{brandName:'Kasaori',paper:'#0b2333',ink:'#f7f0da',accent:'#deb876',font:'"Newsreader", Georgia, serif',images:['@woodcut/5','@woodcut/3','@woodcut/1'],
+    artists:Array(3).fill('Utagawa Hiroshige'),
     views:[['Snow','Meguro Drum Bridge'],['Moon','The Moon-Viewing Promontory'],['Rain','Shin-Ōhashi Bridge']],line:'Silk fan   ·   23 cm   ·   ¥17,600',duration:3800}
 }
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .edition{position:absolute;inset:0;user-select:none;isolation:isolate;overflow:hidden}
     .land,.wash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -17,6 +19,8 @@ export function mount(root,p,api) {
       mask:linear-gradient(90deg,transparent,black 2% 98%,transparent),linear-gradient(transparent,black 3% 98%,transparent);mask-composite:intersect}
     .maker{position:absolute;top:7%;left:5%;display:flex;align-items:center;gap:1cqw;font-size:min(3cqw,5.1cqh);font-weight:550;letter-spacing:-.056em;pointer-events:none}
     .maker svg{display:block;width:1em;height:1em;flex:none;margin-top:-.14em}
+    .maker.named{width:44%;height:1.55em}
+    .maker.named span{flex:1;min-width:0;text-wrap:balance;line-height:1.04;letter-spacing:-.04em}
     .rack{position:absolute;top:0;right:5.7%;width:26.3%;height:44%;display:flex;justify-content:space-between;align-items:flex-start}
     .scroll{cursor:grab;width:27%;padding:0;border:0;background:none;position:relative;touch-action:pinch-zoom;outline-offset:6px;max-height:100%}
     .scroll:active{cursor:grabbing}
@@ -36,6 +40,7 @@ export function mount(root,p,api) {
     .caption strong{width:100%;font-size:min(11.9cqw,16cqh);font-weight:370;letter-spacing:-.073em;line-height:1.04;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .caption cite,.caption span{font-size:clamp(14px,min(1.6cqw,2.4cqh),37px);line-height:1.27;text-wrap:balance;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
     .caption cite{font-style:italic}
+    .caption cite:empty,.caption span:empty{display:none}
     .caption small{margin-top:4.7cqh;font:500 clamp(12px,min(1.15cqw,1.95cqh),23px)/1.35 Manrope,Arial,sans-serif;letter-spacing:.02em;white-space:pre-wrap;max-width:100%}
     @container (max-aspect-ratio:6/5){
       .rack{width:33%;right:4%;height:39%}.caption{left:60%;right:3%;top:55%}
@@ -46,6 +51,7 @@ export function mount(root,p,api) {
       .fan{left:-2%;width:104%;top:auto;bottom:1.5%;height:56%;transform:rotate(-6deg)}
       .rack{top:0;width:42%;right:6%;height:31%}
       .maker{left:6.6%;font-size:min(7.5cqw,5cqh);top:6%;gap:2cqw}
+      .maker.named{width:42%;height:min(1.7em,8cqh)}
       .caption{top:15.5%;left:6%;right:50%;text-align:left;justify-items:start}
       .caption strong{font-size:min(17cqw,11cqh);line-height:1.02}
       .caption span,.caption cite{font-size:clamp(13px,min(3.8cqw,2.4cqh),25px)}
@@ -59,14 +65,16 @@ export function mount(root,p,api) {
     }
   `)
   const e=api.el,s=api.svg
-  const series=meta.defaults.views.map((v,i)=>v.map((d,k)=>String(p.views?.[i]?.[k]||d)))
+  const series=meta.defaults.views.map((v,i)=>v.map((d,k)=>String(p.views?.[i]?.[k]??d).trim()))
+  const artists=meta.defaults.artists.map((artist,i)=>String(p.artists?.[i]??artist).trim())
+  const workTitle=i=>series[i][1]||series[i][0]||'Print '+(i+1)
   const image=i=>p.images?.length?p.images[i%p.images.length]:null
   const body=e('div',{class:'edition'},root)
   const land=series.map((v,i)=>e('img',{src:image(i),alt:'',class:'land',draggable:false},body))
   e('div',{class:'wash'},body)
   const slot=e('div',{class:'fan'},body)
   const settings=i=>({images:image(i)?[image(i)]:[],paper:'transparent',ink:'#160e0c',accent:p.accent,font:p.font,
-    text:'KASAORI',alt:series[i][1]+' by Utagawa Hiroshige'})
+    text:brandName.toUpperCase(),alt:[workTitle(i),artists[i]].filter(Boolean).join(' by ')})
   const fan=api.part('eventail-soie',slot,settings(0))
   const maker=e('div',{class:'maker'},body)
   const crest=s('svg',{viewBox:'0 0 88 82',fill:'var(--accent)','aria-hidden':true},maker)
@@ -74,15 +82,31 @@ export function mount(root,p,api) {
     s('path',{d:'M42 67L36 8Q44 3 52 8L46 67Z',transform:'rotate('+(i-4)*16+' 44 67)'},crest)
   }
   s('circle',{cx:44,cy:71,r:4.5},crest)
-  e('span',{},maker,'Kasaori')
-  const rack=e('div',{class:'rack',role:'group','aria-label':'Choose a Hiroshige print for the fan'},body)
+  const imprint=e('span',{},maker,brandName)
+  if(brandName!==meta.brand){
+    maker.classList.add('named')
+    function fitName(){
+      if(!maker.clientWidth)return
+      imprint.style.fontSize=''
+      for(let scale=.95;scale>.1;scale*=.93){
+        if(imprint.scrollWidth<=imprint.clientWidth&&imprint.offsetHeight<=maker.clientHeight)break
+        imprint.style.fontSize=scale+'em'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
+  const shared=artists.every(artist=>artist&&artist===meta.defaults.artists[0])
+  const descriptor=shared?artists[0].split(/\s+/).pop()+' ':''
+  const rack=e('div',{class:'rack',role:'group','aria-label':'Choose a '+descriptor+'print for the fan'},body)
   const caption=e('div',{class:'caption','aria-live':'polite'},body)
   const name=e('strong',{},caption)
   const title=e('cite',{},caption)
-  e('span',{},caption,'Utagawa Hiroshige')
+  const artist=e('span',{},caption)
   e('small',{},caption,p.line)
   const hangers=series.map(([name,work],i)=>{
-    const btn=e('button',{class:'scroll',type:'button','aria-label':name+', '+work,title:work},rack)
+    const label=name&&work&&name!==work?name+', '+work:workTitle(i)
+    const btn=e('button',{class:'scroll',type:'button','aria-label':label,title:workTitle(i)},rack)
     const spine=e('span',{class:'spine'},btn)
     if(image(i))e('img',{src:image(i),alt:'',draggable:false},spine)
     e('span',{class:'roller'},btn)
@@ -125,7 +149,9 @@ export function mount(root,p,api) {
     if(i!==current)fan.update(settings(i))
     current=i
     hangers.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
-    name.textContent=series[i][0];title.textContent=series[i][1]
+    name.textContent=series[i][0]
+    title.textContent=series[i][1]===series[i][0]?'':series[i][1]
+    artist.textContent=artists[i]
     name.style.fontSize=series[i][0].length>5?'min(7.5cqw,11cqh)':''
   }
   function fold(from,to,t,initial){

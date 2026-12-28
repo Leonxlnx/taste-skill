@@ -5,6 +5,7 @@ export const meta={
   interaction:'Pick a studio sign, move the walker or press the illustrated cover to visit the next event. Left and Right follow the route.',
   ratio:1.55,
   defaults:{
+    brandName:'Open Late',
     paper:'#fffefa',ink:'#13141e',accent:'#fa4c85',font:'"Barlow Condensed", Impact, sans-serif',
     green:'#96d8b8',blue:'#3949cd',yellow:'#e1f65b',images:['@city/0'],duration:8700,
     streets:['Oriole Road','West Canal','Ribbon Lane'],
@@ -19,6 +20,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .walk{position:absolute;inset:0;isolation:isolate;background:var(--blue)}
     .underpass{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.38;filter:contrast(1.3)}
@@ -56,9 +58,9 @@ export function mount(root,p,api){
   const district=api.el('div',{class:'district'},sheet)
   api.el('div',{class:'folds','aria-hidden':'true'},sheet)
   const cover=api.el('button',{class:'cover',type:'button'},sheet)
-  const print=api.svg('svg',{class:'title',viewBox:'0 0 228 194',preserveAspectRatio:'none',fill:'currentColor','fill-rule':'evenodd',role:'img','aria-label':'Open Late'},cover)
+  const print=api.svg('svg',{class:'title',viewBox:'0 0 228 194',preserveAspectRatio:'none',fill:'currentColor','fill-rule':'evenodd',role:'img','aria-label':brandName},cover)
   // Two lines of ink cut with the same knife as the street signs.
-  api.svg('path',{d:`M0 24Q0 2 28 1Q57 0 56 24L57 70Q56 92 30 94Q1 95 1 71ZM23 24L24 72Q24 78 30 78Q35 78 35 71L34 23Q34 17 28 17Q23 17 23 24
+  if(brandName===meta.brand)api.svg('path',{d:`M0 24Q0 2 28 1Q57 0 56 24L57 70Q56 92 30 94Q1 95 1 71ZM23 24L24 72Q24 78 30 78Q35 78 35 71L34 23Q34 17 28 17Q23 17 23 24
      M62 4L91 2Q117 2 117 21V42Q117 62 96 62H86L87 92H64ZM85 19L86 46H90Q95 45 95 39V25Q95 18 89 19Z
      M121 4L167 2L167 21H144L144 35H163V54L144 55L145 73L168 72L169 91L122 92Z
      M171 2H192L208 44L207 3L226 1L228 91L207 92L191 50L192 92L173 93Z
@@ -66,6 +68,30 @@ export function mount(root,p,api){
      M56 192L66 100L103 98L119 190L93 192L91 175L80 176L80 192ZM80 157L89 156L84 119Z
      M111 99L169 97L170 119L154 120L156 191L130 192L128 120H111Z
      M174 99L225 98L226 118L199 119V133L221 132V152L199 153V171L227 170L228 191L175 192Z`},print)
+  else{
+    // Keep word boundaries on the folded cover. A long programme name can take a third line.
+    const words=brandName.toUpperCase().split(/\s+/)
+    const lines=Math.min(words.length,brandName.length>16?3:2)
+    const block=api.svg('g',{'text-anchor':'middle','font-size':100,'font-weight':900,'letter-spacing':'-.033em'},print)
+    let longest=1
+    for(let n=lines;n>0;n--){
+      const target=words.join(' ').length/n
+      let row=words.shift()
+      while(words.length>=n&&(n===1||row.length+(words[0].length+1)/2<target))row+=' '+words.shift()
+      longest=Math.max(longest,row.length)
+      api.svg('text',{x:0,y:(lines-n)*81},block,row)
+    }
+    print.setAttribute('preserveAspectRatio','xMidYMid meet')
+    const width=longest*54
+    print.setAttribute('viewBox',[-width/2,-82,width,100+81*(lines-1)].join(' '))
+    function fit(){
+      if(api.signal.aborted)return
+      const b=block.getBBox?.()
+      if(b?.width&&b.height)print.setAttribute('viewBox',[b.x-2,b.y-1,b.width+4,b.height+2].join(' '))
+    }
+    api.resize(fit)
+    print.ownerDocument?.fonts?.ready?.then(fit)
+  }
   const cat=api.svg('svg',{class:'cat',viewBox:'0 0 278 201','aria-hidden':'true',fill:'currentColor'},cover)
   const cut=(d,fill='currentColor',attrs={},g=cat)=>api.svg('path',{d,fill,...attrs},g)
   cut('M102 91C65 105 53 89 49 67C46 49 70 27 52 13C31 -3 1 15 7 28C12 39 29 20 35 30C40 43 12 60 28 94Q47 128 104 117Z','currentColor',{class:'tip'})
@@ -112,7 +138,7 @@ export function mount(root,p,api){
     active=i
     hand.setAttribute('transform','rotate('+(points[i].hour*30)+')')
     hint.textContent=i===points.length-1?'Walk back':'Walk on'
-    cover.setAttribute('aria-label','Open Late. '+hint.textContent+' to '+points[(i+1)%points.length].name)
+    cover.setAttribute('aria-label',brandName+'. '+hint.textContent+' to '+points[(i+1)%points.length].name)
   }
   render(0)
   if(points.length===1){cover.disabled=true;next.hidden=true;next.style.display='none';cover.style.cursor='auto'}

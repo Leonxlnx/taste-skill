@@ -3,21 +3,29 @@
     "layout": [
       "half-turn",
       "casa-da-bruma",
-      "hinge-fold-nine",
+      "one-room-supper",
       "bend-width",
-      "egli-still-water",
-      "ligenne-folio",
-      "tangelo-roar-aloud",
+      "cloudpost-collection",
+      "hinge-fold-nine",
+      "bogenhaus-vitrine",
       "ao-first-pour",
-      "offshoot-print-fair",
+      "how-long-is-a-crossing",
+      "tangelo-roar-aloud",
+      "egli-still-water",
       "vico-ponte",
-      "fold-paris",
+      "sottovoce-light",
+      "ligenne-folio",
+      "offshoot-print-fair",
+      "doppel-sun",
+      "frame-shift-cover",
+      "traversa-daylight",
       "ninewind-open-water",
       "nami-field-kit",
       "bow-wow-costume",
-      "doppel-sun",
-      "frame-shift-cover",
       "blur-school-reel",
+      "traversa-goods-hall",
+      "cloudpost-still-air",
+      "fold-paris",
       "flyby-lookout",
       "recto-equivalents",
       "pom-pom-gnocchi",
@@ -268,7 +276,8 @@
     "crux": "Scroll narratives",
     "idler": "Analogue sound",
     "copyroom": "Editing and language",
-    "envelope": "Lighting and furniture"
+    "envelope": "Lighting and furniture",
+    "subtitles": "Subtitles and timing"
   },
   "series": {
     "Half Turn": [
@@ -390,6 +399,42 @@
       "nami-side-a",
       "nami-tape-path",
       "nami-headroom"
+    ],
+    "One Room": [
+      "one-room-supper",
+      "one-room-passage",
+      "one-room-pairings",
+      "one-room-wall"
+    ],
+    "Sottovoce": [
+      "sottovoce-light",
+      "sottovoce-watch",
+      "sottovoce-pause",
+      "sottovoce-print"
+    ],
+    "Longhand": [
+      "how-long-is-a-crossing",
+      "walking-in-rain",
+      "the-weight-of-white",
+      "the-last-boat"
+    ],
+    "Bogenhaus": [
+      "bogenhaus-vitrine",
+      "bogenhaus-acrylic",
+      "bogenhaus-tide",
+      "bogenhaus-shortlist"
+    ],
+    "Traversa": [
+      "traversa-goods-hall",
+      "traversa-daylight",
+      "traversa-stalls",
+      "traversa-lining"
+    ],
+    "Cloudpost": [
+      "cloudpost-collection",
+      "cloudpost-still-air",
+      "cloudpost-landfall",
+      "cloudpost-by-hand"
     ]
   }
 }

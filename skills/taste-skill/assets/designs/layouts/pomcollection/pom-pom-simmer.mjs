@@ -3,13 +3,14 @@ export const meta={
   parts:['risograph-drift'],tags:['tomato','sauce','cooking','dial','illustration'],
   use:'Follow the texture of a pan of Pom Pom from loose pieces to a thick sauce. The spoon shows when to stop.',
   interaction:'Turn the hob dial, press a texture name or tap the spoon. Arrow keys move the dial one stop at a time.',
-  defaults:{paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:5300,
+  defaults:{brandName:'Pom Pom',paper:'#ffbbd0',ink:'#8f1024',accent:'#fff286',font:'Anton, Impact, sans-serif',duration:5300,
     images:['@kitchen/3'],fruit:'#f13621',textures:['Loose','Crushed','Thick'],
     notes:['Tip the chopped tomatoes into a wide pan, juice and all.',
       'Simmer gently. Press the soft pieces against the pan with the back of a spoon.',
       'Stir as the sauce thickens. Stop when the spoon leaves a clear trail.']}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg:s}=api
   api.css(`
     .hob{position:absolute;inset:0;isolation:isolate;color:var(--accent);background:var(--ink);user-select:none;--fruit:#f13621}
@@ -53,7 +54,7 @@ export function mount(root,p,api){
       .dial{top:46%;height:35%}
     }
   `)
-  const wrap=el('section',{class:'hob','aria-label':'Pom Pom · A slow simmer'},root)
+  const wrap=el('section',{class:'hob','aria-label':brand+' · A slow simmer'},root)
   wrap.style.setProperty('--fruit',p.fruit)
   const ink='var(--ink)',pink='var(--paper)',cream='var(--accent)',fruit='var(--fruit)'
   const files=(p.images||[]).filter(Boolean)
@@ -163,7 +164,24 @@ export function mount(root,p,api){
   shape(pointer,'M-35 -65Q0 -79 35 -65L49 74Q0 86 -49 74Z',nickel)
   shape(pointer,'M-28 -65Q0 -75 28 -65L36 66Q0 80 -36 66Z',shell)
   const stamp=s('g',{transform:'rotate(-90)'},pointer)
-  s('text',{class:'emboss',x:0,y:11,'text-anchor':'middle',textLength:99,lengthAdjust:'spacingAndGlyphs'},stamp,'POM POM')
+  if(brand===meta.brand){
+    s('text',{class:'emboss',x:0,y:11,'text-anchor':'middle',textLength:99,lengthAdjust:'spacingAndGlyphs'},stamp,'POM POM')
+  }else{
+    // A longer maker's stamp uses two lines within the raised grip.
+    const chars=Array.from(brand.toUpperCase())
+    const middle=Math.ceil(chars.length/2)
+    const gap=chars.reduce((at,c,i)=>c===' '&&Math.abs(i-middle)<Math.abs(at-middle)?i:at,-1)
+    const cut=gap>0?gap:middle
+    const halves=[chars.slice(0,cut).join('').trim(),chars.slice(cut).join('').trim()]
+    const lines=chars.length<=8?[chars.join('')]:halves
+    lines.forEach((line,i)=>{
+      const units=Array.from(line).reduce((sum,c)=>sum+(/[I!.,' ]/.test(c)?.25:/[MW]/.test(c)?.73:.51),0)
+      const size=Math.min(lines.length===1?30:22,138/units)
+      const y=lines.length===1?size*.4:(i?11.8:-11.8)+size*.4
+      const type=s('text',{class:'emboss',x:0,y,'text-anchor':'middle',textLength:Math.min(111,units*size),lengthAdjust:'spacingAndGlyphs'},stamp,line)
+      type.style.fontSize=size+'px'
+    })
+  }
   const note=el('p',{class:'note','aria-live':'polite','aria-atomic':'true'},wrap)
   let current=0,goal=0,last=-1,drag,previous=-1
   const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x)

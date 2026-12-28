@@ -4,8 +4,9 @@ export const meta={
   use:'Turn a duotone sleeve from a cyclist in motion to the running order on the reverse.',
   interaction:'Click the pressing or choose Track list. Drag across the sleeve to scrub the print change. Use the arrow keys to select a face.',
   defaults:{
+    brandName:'Railcut',
     paper:'#dee3ed',ink:'#0929a8',accent:'#fff54a',font:'Anton, Impact, sans-serif',
-    text:'SLIPSTREAM',artist:'Roue Libre',label:'Railcut',images:['@motion/7'],duration:1510,
+    text:'SLIPSTREAM',artist:'Roue Libre',label:'Railcut',images:['@motion/7'],alt:'A cyclist leans over the handlebars as a stone wall streaks past.',duration:1510,
     tracks:[
       ['A','Out of the Gate','4.12'],['A','Slipstream','6.27'],['A','Crosswind','5.53'],
       ['B','False Flat','5.31'],['B','On the Rivet','7.04'],['B','Red Kite','3.46']
@@ -15,6 +16,8 @@ export const meta={
 
 export function mount(root,p,api){
   const {el,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const imprint=p.label===meta.defaults.label?brandName:String(p.label??brandName)
   const tracks=Array.isArray(p.tracks)&&p.tracks.length?p.tracks:meta.defaults.tracks
   api.css(`
     .pressing{width:100%;height:100%;background:var(--paper);position:relative;
@@ -105,7 +108,19 @@ export function mount(root,p,api){
   const circle=svg('svg',{viewBox:'0 0 100 100'},label)
   svg('path',{id:'railcut-orbit',d:'M50 50m-28 0a28 28 0 1 1 56 0a28 28 0 1 1-56 0',fill:'none'},circle)
   const rim=svg('text',{'text-anchor':'middle'},circle)
-  svg('textPath',{href:'#railcut-orbit',startOffset:'25%'},rim,String(p.label).toUpperCase())
+  const lettering=svg('textPath',{href:'#railcut-orbit',startOffset:'25%'},rim,imprint.toUpperCase())
+  if(imprint!==meta.brand){
+    // Leave the bottom half of the 28-unit orbit to the album title.
+    const ruler=api.el('canvas').getContext('2d')
+    function fitOrbit(){
+      ruler.font='780 11px Archivo,Arial,sans-serif'
+      const text=lettering.textContent
+      const advance=ruler.measureText(text).width+.2*Array.from(text).length
+      lettering.setAttribute('font-size',11*Math.min(1,75/Math.max(1,advance)))
+    }
+    fitOrbit()
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitOrbit()})
+  }
   svg('textPath',{href:'#railcut-orbit',startOffset:'75%'},rim,String(p.text).toUpperCase())
   const side=el('span',{class:'side'},label,'A')
   el('span',{class:'rpm'},label,'33⅓')
@@ -124,7 +139,7 @@ export function mount(root,p,api){
     const filter=svg('filter',{id:'railcut-streak',primitiveUnits:'objectBoundingBox','color-interpolation-filters':'sRGB'},svg('defs',{},vector))
     svg('feGaussianBlur',{stdDeviation:'.047 0',edgeMode:'duplicate'},filter)
     const plate=el('div',{class:'print'},race)
-    el('img',{src,alt:'A cyclist leans over the handlebars as a stone wall streaks past.',draggable:false},plate)
+    el('img',{src,alt:src?String(p.alt??''):'',draggable:false},plate)
     wake=el('img',{src,class:'wake',alt:'',draggable:false},plate)
     el('img',{src,alt:'',draggable:false},photo)
   }
@@ -151,11 +166,34 @@ export function mount(root,p,api){
   const bar=el('div',{class:'colophon'},stage)
   const mark=el('div',{class:'logotype'},bar)
   rails(mark)
-  el('span',{},mark,p.label)
+  const publisher=el('span',{},mark,imprint)
   const flip=el('button',{class:'flip',type:'button'},bar)
   const action=el('span',{},flip)
   const turn=svg('svg',{viewBox:'0 0 40 36',fill:'none','aria-hidden':true},flip)
   svg('path',{d:'M33 16A13.3 13.3 0 1 0 31.7 25M23.5 10.5L33.5 17 38.5 6',stroke:'currentColor','stroke-width':3},turn)
+  if(imprint!==meta.brand){
+    mark.style.flex=flip.style.flex='none'
+    Object.assign(publisher.style,{lineHeight:'1.04',textWrap:'balance'})
+  }
+  function fitPublisher(){
+    if(imprint===meta.brand||!bar.clientWidth)return
+    const style=node=>root.ownerDocument.defaultView.getComputedStyle(node)
+    Object.assign(mark.style,{fontSize:'',width:'max-content',whiteSpace:'nowrap'})
+    const room=Math.max(1,Math.floor(bar.clientWidth-flip.offsetWidth-parseFloat(style(bar).columnGap)-2))
+    const full=mark.scrollWidth
+    if(full<=room)return
+    const size=parseFloat(style(mark).fontSize)
+    if(full>room*1.28&&/\s/u.test(imprint)){
+      mark.style.width=room+'px'
+      mark.style.whiteSpace='normal'
+      for(const ratio of [1,.86,.75]){
+        const em=ratio*size
+        mark.style.fontSize=em+'px'
+        if(mark.scrollWidth<=room&&mark.offsetHeight<=Math.min(bar.clientHeight,2.14*em))return
+      }
+    }
+    Object.assign(mark.style,{width:'max-content',whiteSpace:'nowrap',fontSize:(size*room/full)+'px'})
+  }
   let position=0,reverse=null,drag=null
   const clamp=x=>Math.max(0,Math.min(1,x))
   function seek(t){
@@ -174,6 +212,7 @@ export function mount(root,p,api){
       reverse=reading
       side.textContent=reading?'B':'A'
       action.textContent=reading?'Front cover':'Track list'
+      fitPublisher()
       touch.setAttribute('aria-label',(reading?'Show the cover of ':'Show the track list for ')+p.text+' by '+p.artist)
     }
   }
@@ -215,6 +254,7 @@ export function mount(root,p,api){
       move(e.key==='ArrowRight'?1:0)
     }
   })
-  api.resize(()=>seek(position))
+  api.resize(()=>{seek(position);fitPublisher()})
+  if(imprint!==meta.brand)root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitPublisher()})
   return {seek,play:toggle}
 }

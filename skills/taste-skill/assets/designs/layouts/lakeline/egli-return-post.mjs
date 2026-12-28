@@ -3,7 +3,7 @@ export const meta={
   parts:['salt-postmark'],tags:['arrival','inn','postcard','rail','boat'],ratio:1.55,
   use:'Give guests a short arrival note and walking directions for the last few minutes of their journey.',
   interaction:'Choose the train or the steamer for directions. Turn the postcard over by dragging, tapping or using the left and right arrows.',
-  defaults:{paper:'#fff8e4',ink:'#103d40',accent:'#ffdb83',font:'Newsreader, Georgia, serif',duration:1210,
+  defaults:{brandName:'Pension Egli',paper:'#fff8e4',ink:'#103d40',accent:'#ffdb83',font:'Newsreader, Georgia, serif',duration:1210,
     images:['@alpine/0','@alpine/3','@garden/2'],text:'Bis bald!',heading:'The walk to Egli',
     address:'Pension Egli\nBy the blue boathouse',
     routes:[
@@ -15,7 +15,18 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,svg,on}=api
+  const renamed=brandName!==meta.brand
+  const autoHeading=renamed&&p.heading===meta.defaults.heading
+  const autoAddress=renamed&&p.address===meta.defaults.address
+  const headingText=autoHeading?'The walk to '+brandName:p.heading
+  const address=autoAddress?brandName+meta.defaults.address.slice(meta.brand.length):String(p.address)
+  const words=brandName.toUpperCase().split(/\s+/)
+  const initials=Array.from(brandName.toUpperCase().match(/[\p{L}\p{N}]+/gu)||[brandName],w=>Array.from(w)[0]).slice(0,2).join('')
+  const town=words[0].length<=12?words[0]:initials
+  const tail=words.slice(1).join(' ')
+  const stamp=tail&&tail.length<=12?tail:'POST'
   const routes=meta.defaults.routes.map((r,i)=>({...r,...p.routes?.[i]}))
   api.css(`
     .arrival{position:absolute;inset:0;background:var(--ink);color:var(--paper);text-align:center;isolation:isolate}
@@ -79,8 +90,8 @@ export function mount(root,p,api){
       .way{top:64%}
     }
   `)
-  const stage=el('section',{class:'arrival','aria-label':'Arriving at Pension Egli'},root)
-  el('h2',{class:'heading'},stage,p.heading)
+  const stage=el('section',{class:'arrival','aria-label':'Arriving at '+brandName},root)
+  const heading=el('h2',{class:'heading'},stage,headingText)
   const desk=el('div',{class:'postcard'},stage)
   const mountPoint=el('div',{class:'print'},desk)
   const path=(g,d,attr={})=>svg('path',{d,...attr},g)
@@ -135,7 +146,7 @@ export function mount(root,p,api){
   function letter(){
     return{paper:p.paper,ink:p.ink,accent:'#a33827',font:p.font,duration:p.duration,
       images:p.images?.length?[p.images[index%p.images.length],p.images[2%p.images.length]]:[],
-      text:String(p.text),note:String(routes[index].letter),signature:'Mara & Urs',recipient:String(p.address),town:'PENSION',date:'EGLI'}
+      text:String(p.text),note:String(routes[index].letter),signature:'Mara & Urs',recipient:address,town,date:stamp}
   }
   // The wide card has room for a divided back. On small prints the note
   // goes above the address and lies flat once it has turned over.
@@ -144,10 +155,10 @@ export function mount(root,p,api){
   const paper=el('span',{class:'letter','aria-hidden':true},turn)
   const message=el('span',{class:'short-note'},paper)
   el('span',{class:'sign-off'},paper,'Mara & Urs')
-  el('span',{class:'short-address'},paper,p.address)
+  const recipient=el('span',{class:'short-address'},paper,address)
   const frank=svg('svg',{class:'frank',viewBox:'0 0 92 83',fill:'none',stroke:'currentColor','stroke-width':1.45},paper)
   for(const r of [33,37])circle(frank,51,39,r)
-  svg('text',{x:51,y:45,'font-size':30,'font-weight':540,'letter-spacing':-1.6,'text-anchor':'middle',stroke:'none',fill:'currentColor'},frank,'PE')
+  svg('text',{x:51,y:45,'font-size':30,'font-weight':540,'letter-spacing':-1.6,'text-anchor':'middle',stroke:'none',fill:'currentColor'},frank,initials)
   for(let i=0;i<3;i++)path(frank,'M0 '+(50+i*5)+'q8 -5 16 0t16 0t16 0t16 0')
   const fish=svg('svg',{class:'perch',viewBox:'0 0 128 54',fill:'currentColor'},paper)
   path(fish,'M2 32Q13 24 11 7Q28 10 38 22Q49 21 62 14L60 5L67 8L72 2L76 9L83 3L89 11Q111 10 126 27L119 29L125 32Q112 41 93 43L84 52L77 43Q62 42 46 32Q28 26 16 42L11 37ZM102 18Q95 27 99 37Q100 29 106 21ZM112 22a3.1 3.1 0 1 0 .1 .1ZM84 16L84 32L90 17ZM69 17L72 30L76 16ZM55 21L61 29L61 20Z',{'fill-rule':'evenodd'})
@@ -155,7 +166,7 @@ export function mount(root,p,api){
   function describe(){
     message.textContent=routes[index].shortLetter||routes[index].letter
     turn.setAttribute('aria-pressed',String(back))
-    turn.setAttribute('aria-label',back?[message.textContent,'Mara & Urs.',String(p.address).replace(/\n/g,', ')+'.','Turn to the photograph.'].join(' '):p.text+' Turn the postcard over to read.')
+    turn.setAttribute('aria-label',back?[message.textContent,'Mara & Urs.',address.replace(/\n/g,', ')+'.','Turn to the photograph.'].join(' '):p.text+' Turn the postcard over to read.')
   }
   function draw(t){
     position=t
@@ -174,7 +185,25 @@ export function mount(root,p,api){
   }
   function play(){if(compact)flip(back?0:1);else card.play()}
   describe()
+  function fitName(){
+    if(autoHeading){
+      heading.style.fontSize=''
+      if(heading.clientWidth&&heading.scrollWidth>heading.clientWidth){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(heading).fontSize)
+        heading.style.fontSize=size*.975*heading.clientWidth/heading.scrollWidth+'px'
+      }
+    }
+    if(autoAddress){
+      // Leave space for the perch at the end of the first ruled line.
+      const probe=el('canvas').getContext('2d')
+      probe.font='520 100px "DM Sans",Arial,sans-serif'
+      const nameWidth=probe.measureText(brandName).width
+      recipient.style.fontSize=Math.min(4.65,6750/Math.max(1,nameWidth))+'cqw'
+    }
+  }
+  if(renamed)root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
   api.resize(()=>{
+    fitName()
     const small=Math.min(desk.clientWidth*.84,desk.clientHeight*1.29)<545
     if(compact===small)return
     compact=small;turn.hidden=!compact;mountPoint.inert=compact

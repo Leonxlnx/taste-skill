@@ -4,7 +4,7 @@ export const meta={
   use:'Match five hues on a macaw’s wing to a feather enlarged behind its portrait.',
   interaction:'Pick a quill or use the arrow keys to travel from the blue tips to the red coverts.',
   defaults:{paper:'#fff4c6',ink:'#431d29',accent:'#d83b36',font:'Fraunces, Georgia, serif',
-    images:['@wild/6','@wild/4'],names:['Petrol','Lagoon','Citron','Saffron','Carmine'],duration:4100}
+    alt:'A red macaw in profile',images:['@wild/6','@wild/4'],names:['Petrol','Lagoon','Citron','Saffron','Carmine'],duration:4100}
 }
 
 export function mount(root,p,api){
@@ -26,7 +26,7 @@ export function mount(root,p,api){
   const src=i=>p.images[i%p.images.length]
   const field=api.el('div',{class:'field'},root)
   const wing=api.el('img',{class:'wing',src:src(1),alt:''},field)
-  const face=api.el('img',{class:'face',src:src(0),alt:'A red macaw in profile'},root)
+  const face=api.el('img',{class:'face',src:src(0),alt:String(p.alt??'').trim()},root)
   const name=api.el('span',{class:'name','aria-hidden':true},root)
   const hues=[[.47,.85],[.71,.685],[.37,.567],[.338,.43],[.718,.24]]
   const names=hues.map((_,i)=>String(p.names[i]??meta.defaults.names[i]))

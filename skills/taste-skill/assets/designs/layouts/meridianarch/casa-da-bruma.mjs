@@ -3,13 +3,44 @@ export const meta={
   parts:['petal-block'],ratio:1.6,tags:['atelier','architecture','coast','diptych'],
   use:'Pair coastal and architectural photographs to introduce an imagined retreat for writers.',
   interaction:'Press the photographs or the blue tile to turn inland. Press again to return to the headland. The arrow keys choose a view.',
-  defaults:{paper:'#fafaf7',ink:'#202526',accent:'#123d93',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'Marés',paper:'#fafaf7',ink:'#202526',accent:'#123d93',font:'Newsreader, Georgia, serif',
     title:'Casa da Bruma',intro:'Above the cliffs, six rooms for writers share a courtyard.',
     images:['@coast/3','@city/0','@rooms/2','@city/4'],duration:2030}
 }
 
-function imprint(api,host) {
-  const mark=api.svg('svg',{class:'imprint',viewBox:'0 0 310 90',role:'img','aria-label':'Marés',fill:'currentColor'},host)
+function imprint(api,host,brandName) {
+  const mark=api.svg('svg',{class:'imprint',viewBox:'0 0 310 90',role:'img','aria-label':brandName,fill:'currentColor'},host)
+  if(brandName!==meta.brand){
+    // Leave the original cut lettering untouched. The substitute uses the
+    // same 310 × 90 field, with a second line for longer studio names.
+    const probe=api.el('canvas').getContext('2d')
+    probe.font='850 100px Archivo,Arial,sans-serif'
+    const words=brandName.split(/\s+/)
+    let rows=[brandName],best=probe.measureText(brandName).width
+    if(best>735){
+      for(let i=1;i<words.length;i++){
+        const pair=[words.slice(0,i).join(' '),words.slice(i).join(' ')]
+        const width=Math.max(...pair.map(line=>probe.measureText(line).width))
+        if(width<best){rows=pair;best=width}
+      }
+    }
+    const letters=rows.map(line=>api.svg('text',{x:155,'text-anchor':'middle','font-family':'Archivo,Arial,sans-serif',
+      'font-weight':850,'letter-spacing':'-.043em'},mark,line))
+    function fitName(){
+      const metrics=rows.map(line=>probe.measureText(line))
+      const ascent=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent||74))
+      const descent=Math.max(...metrics.map(m=>m.actualBoundingBoxDescent??21))
+      const height=ascent+descent+100*(rows.length-1)
+      const scale=Math.min(1.09,84/height,300/Math.max(1,...metrics.map(m=>m.width)))
+      letters.forEach((letter,i)=>{
+        letter.setAttribute('font-size',100*scale)
+        letter.setAttribute('y',45+scale*(ascent-height/2+100*i))
+      })
+    }
+    fitName()
+    mark.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+    return mark
+  }
   const glyph=d=>api.svg('path',{d,'fill-rule':'evenodd'},mark)
   glyph('M0 88V10H20L44 55 68 10H88V88H69V41L44 86 19 41V88Z')
   glyph('M94 49C96 35 108 29 122 29C139 29 150 37 150 52V88H133V81C129 87 121 90 112 90C100 90 92 83 92 73C92 60 102 56 115 54L129 52Q133 51 132 48C132 44 128 42 122 42Q112 42 111 49ZM132 62L120 64Q110 65 110 71Q110 77 118 77C126 77 132 72 132 65Z')
@@ -28,11 +59,13 @@ function rosette(api,host) {
 }
 
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .edition{position:absolute;inset:0;container:mar-cover/size}
     .cover{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:17% 61% 22%;padding-inline:3.5cqw}
     .mast,.foot{display:flex;align-items:center;justify-content:space-between;gap:4cqw;min-height:0;min-width:0}
     .imprint{display:block;color:var(--accent);width:min(19.8cqw,36cqh);flex:none}
+    .imprint.long{width:min(27cqw,42cqh)}
     .mast p{margin:0;width:26.3em;max-width:48%;font:450 min(1.48cqw,2.38cqh)/1.21 'Archivo',Arial,sans-serif;letter-spacing:-.023em;text-wrap:balance;text-align:right}
     .aperture{width:100%;height:100%;position:relative;cursor:pointer;min-height:0}
     .spread{position:relative;display:grid;width:100%;height:100%;gap:1.1cqw;grid-template-columns:30fr 70fr;grid-template-rows:minmax(0,1fr);background:var(--paper)}
@@ -46,6 +79,7 @@ export function mount(root,p,api) {
     @container mar-cover (aspect-ratio < 11/10) {
       .cover{padding-inline:5.25cqw;grid-template-rows:17% 57% 26%}
       .imprint{width:min(34.8cqw,30cqh)}
+      .imprint.long{width:min(39cqw,36cqh)}
       .mast p{max-width:51%;font-size:min(3.62cqw,2.12cqh);line-height:1.2}
       .spread,.spread.inside{grid-template-columns:100%;grid-template-rows:31fr 69fr;gap:1.7cqw}
       .spread.inside{grid-template-rows:64fr 36fr}
@@ -65,9 +99,10 @@ export function mount(root,p,api) {
   const edition=api.el('div',{class:'edition'},root)
   const sheet=api.el('div',{class:'cover'},edition)
   const mast=api.el('div',{class:'mast'},sheet)
-  imprint(api,mast)
+  const identity=imprint(api,mast,brandName)
+  if(brandName!==meta.brand&&brandName.length>8)identity.classList.add('long')
   const deck=api.el('p',{},mast,p.intro)
-  const aperture=api.el('div',{class:'aperture',role:'group','aria-label':'Casa da Bruma in photographs'},sheet)
+  const aperture=api.el('div',{class:'aperture',role:'group','aria-label':p.title+' in photographs'},sheet)
   function pair(i,alts){
     const spread=api.el('div',{class:i?'spread inside':'spread'})
     alts.forEach((alt,j)=>api.el('img',{src:p.images?.[(i+j)%p.images.length],alt,draggable:false},spread))

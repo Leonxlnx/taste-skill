@@ -4,11 +4,13 @@ export const meta={
   use:'Try the same melody in eight keys. Hear the transposed notes or pick them out on a working piano.',
   interaction:'Pull the staff up or down or pick a key below it. Hear plays both bars. Click the piano or use the arrow keys and Space to play individual notes.',
   tags:['piano','sheet music','transposition','audio','notation'],
-  defaults:{paper:'#ffdfec',ink:'#37152d',accent:'#ba1744',font:'Newsreader, Georgia, serif',
+  defaults:{brandName:'Trill',paper:'#ffdfec',ink:'#37152d',accent:'#ba1744',font:'Newsreader, Georgia, serif',
     brand:'Trill',key:'F',lyrics:['When','the','wren','comes','back','in','May.'],duration:4600}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const displayName=brandName===meta.brand?p.brand:brandName
   api.css(`
     .song{position:absolute;inset:0;--span:min(86cqw,135cqh);--floor:25%;--width:18;
       --ivory:color-mix(in srgb,#fffcfa 75%,var(--paper));--ebony:color-mix(in srgb,var(--ink) 35%,#0d0a11)}
@@ -69,7 +71,7 @@ export function mount(root,p,api){
     }
   `)
   const {el,svg,on}=api
-  const song=el('section',{class:'song','aria-label':p.brand+' transposition study'},root)
+  const song=el('section',{class:'song','aria-label':displayName+' transposition study'},root)
   const head=el('header',{},song)
   const logo=el('div',{class:'name'},head)
   const bird=svg('svg',{viewBox:'0 0 142 122','aria-hidden':true},logo)
@@ -79,7 +81,7 @@ export function mount(root,p,api){
   svg('circle',{fill:'var(--paper)',cx:104,cy:35,r:3.3},bird)
   svg('path',{d:'M120 18l7-10M127 21l12-5M55 100l-3 10H42M74 100l2 10H66',
     stroke:'var(--ink)','stroke-width':3.3,fill:'none','stroke-linecap':'round'},bird)
-  el('span',{},logo,p.brand)
+  const lettering=el('span',{},logo,displayName)
   const listen=el('button',{class:'hear',type:'button'},head)
   const disc=svg('svg',{viewBox:'0 0 44 44','aria-hidden':true},listen)
   svg('circle',{cx:22,cy:22,r:21,fill:'currentColor'},disc)
@@ -186,6 +188,23 @@ export function mount(root,p,api){
     })
   }
   focus(60+key);indicate(first)
+  if(displayName!==meta.brand){
+    // Size the quaver and the text together within the space left by the transport.
+    Object.assign(lettering.style,{overflow:'visible',whiteSpace:'normal',textWrap:'balance',lineHeight:'1.05'})
+    logo.style.letterSpacing='-.055em'
+    function fitName(){
+      let low=0,high=head.clientHeight*.82
+      for(let i=0;i<9;i++){
+        const size=(low+high)/2
+        logo.style.fontSize=size+'px'
+        if(lettering.scrollWidth<=lettering.clientWidth&&logo.offsetHeight<=head.clientHeight*.92)low=size
+        else high=size
+      }
+      logo.style.fontSize=low+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   api.resize((w,h)=>{if(w<=.8*h&&active?.hasAttribute('data-end'))focus(60+key)})
   on(listen,'click',()=>{
     api.stop()

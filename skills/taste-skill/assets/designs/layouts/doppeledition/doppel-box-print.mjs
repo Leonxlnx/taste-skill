@@ -3,11 +3,12 @@ export const meta={
   tags:['eyewear','packaging','lettering','personalisation'],parts:['split-case'],ratio:1.55,
   use:'Try a short name and a paper colour on the sun collection box before choosing a gift wrap.',
   interaction:'Edit the large name on the hanging tag and choose a paper sample. Turn the box by dragging or using the arrows. Tap the box to lift its lid.',
-  defaults:{paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
-    images:['@fashion/9'],text:'DOPPEL',colours:['Citron','Chalk','Ink'],duration:3600}
+  defaults:{brandName:'Doppel',paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
+    images:['@fashion/9'],alt:'A model in dark round sunglasses and a leather jacket',text:'DOPPEL',colours:['Citron','Chalk','Ink'],duration:3600}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const e=api.el,s=api.svg
   api.css(`
     .wrap{position:absolute;inset:0;background:var(--paper);isolation:isolate;color:var(--ink);--s:min(35.6cqw,52cqh)}
@@ -56,7 +57,7 @@ export function mount(root,p,api){
   `)
   const stage=e('div',{class:'wrap'},root)
   const portrait=e('div',{class:'portrait'},stage)
-  const picture=e('img',{src:p.images?.[0],alt:'A model in dark round sunglasses and a leather jacket',draggable:false},portrait)
+  const picture=e('img',{src:p.images?.[0],alt:p.images?.[0]?String(p.alt??''):'',draggable:false},portrait)
   const rope=s('svg',{class:'line','aria-hidden':true,fill:'none','stroke-linecap':'round'},stage)
   function thread(host){
     return [['#0008',5],['#aba99b',3],['var(--ink)',1.55]].map(([stroke,weight],i)=>
@@ -66,7 +67,10 @@ export function mount(root,p,api){
   const carton=e('div',{class:'case'},stage)
   const trims=[[p.accent,p.paper],[p.ink,p.paper],[p.paper,p.ink]]
   const names=meta.defaults.colours.map((v,i)=>String(p.colours?.[i]||v))
-  const initial=String(p.text||'DOPPEL').trim().slice(0,10)||'DOPPEL'
+  const imprint=brandName.toUpperCase()
+  const lettering=p.text===meta.defaults.text?imprint:String(p.text??'').trim()||imprint
+  const limit=brandName===meta.brand?10:Math.max(10,imprint.length,lettering.length)
+  const initial=lettering.slice(0,limit)
   const box=api.part('split-case',carton,{text:initial,paper:'transparent',ink:p.paper,accent:p.accent,font:p.font,duration:p.duration*.65})
   const tag=e('div',{class:'tag',role:'group','aria-label':'Personalise the box preview'},stage)
   const stock=s('svg',{class:'stock','aria-hidden':true},tag)
@@ -85,7 +89,7 @@ export function mount(root,p,api){
   const writing=e('span',{class:'legend'},label,'Box lettering')
   const pen=s('svg',{viewBox:'0 0 26 26','aria-hidden':true,stroke:'currentColor',fill:'none','stroke-width':1.9},writing)
   s('path',{d:'M3 17L18 2L24 8L9 23L2 24ZM14 6L20 12M3 17L9 23'},pen)
-  const input=e('input',{type:'text',value:initial,spellcheck:false,autocomplete:'off',maxlength:10,placeholder:'DOPPEL','aria-label':'Box lettering, up to 10 characters'},label)
+  const input=e('input',{type:'text',value:initial,spellcheck:false,autocomplete:'off',maxlength:limit,placeholder:imprint,'aria-label':'Box lettering, up to '+limit+' characters'},label)
   const chooser=e('div',{},inset)
   const legend=e('div',{class:'legend'},chooser,'Paper colour')
   const choice=e('span',{class:'choice'},legend,names[0])
@@ -109,12 +113,12 @@ export function mount(root,p,api){
   const measure=e('canvas').getContext('2d')
   function fit(){
     measure.font='840 100px '+p.font
-    const width=Math.max(1,measure.measureText((input.value.trim()||'DOPPEL').toUpperCase()).width)
+    const width=Math.max(1,measure.measureText((input.value.trim()||imprint).toUpperCase()).width)
     input.style.fontSize=Math.max(1,Math.min(tag.clientWidth*.203,98*input.clientWidth/width))+'px'
   }
   function preview(){
     api.stop()
-    box.update({text:input.value.trim().toUpperCase()||'DOPPEL',accent:trims[selected][0],ink:trims[selected][1]})
+    box.update({text:input.value.trim().toUpperCase()||imprint,accent:trims[selected][0],ink:trims[selected][1]})
     box.seek(time)
   }
   function choose(i){

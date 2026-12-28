@@ -3,10 +3,19 @@ export const meta={
   tags:['graphic design','drawing','workshop','timer'],parts:['workshop-lockup'],ratio:1.6,
   use:'Choose a timed paper exercise in folding, offsetting, rotating or masking. Each exercise has a different poster and a question for the critique.',
   interaction:'Pull the image across the initials or choose a word. Start the clock when ready. Switching exercises pauses the clock for that brief.',
-  defaults:{paper:'#bdebd9',ink:'#101512',accent:'#264ac8',font:'Anton,Impact,sans-serif',
+  defaults:{brandName:'Form',paper:'#bdebd9',ink:'#101512',accent:'#264ac8',font:'Anton,Impact,sans-serif',
     images:['@prints/0','@prints/11','@prints/9','@prints/5'],seconds:[120,90,60,90],duration:3400}
 }
+function nameParts(name,threshold=0){
+  const letters=Array.from(name)
+  const gaps=Array.from(name.matchAll(/\s+/gu),m=>m.index)
+  const mid=name.length/2
+  if(letters.length<=threshold)return [name]
+  const cut=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):letters.slice(0,Math.ceil(letters.length/2)).join('').length
+  return cut<name.length?[name.slice(0,cut),name.slice(cut)]:[name]
+}
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   const lessons=[
     ['Fold','Fold a sheet into thirds. Draw a building that changes shape as the sheet opens.','Which fold changes the silhouette most?'],
     ['Offset','Draw a solid shape. Trace it twice in different colours, shifting it each time.','Where do two colours begin to read as a new shape?'],
@@ -50,17 +59,27 @@ export function mount(root,p,api){
     }
     @container(min-aspect-ratio: 2/1){.brief{grid-template-columns:15% 1fr 28%}.press svg{max-height:12cqh}}
   `)
-  const studio=api.el('section',{class:'studio','aria-label':'Form poster drills'},root)
+  const studio=api.el('section',{class:'studio','aria-label':brandName+' poster drills'},root)
   const board=api.el('div',{class:'board'},studio)
   const deck=api.part('workshop-lockup',board,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,images:p.images,departments:lessons.map(row=>row[0]),duration:p.duration})
   const brief=api.el('div',{class:'brief'},studio)
   const mark=api.el('div',{class:'press'},brief)
-  const brand=api.svg('svg',{viewBox:'0 0 240 64',role:'img','aria-label':'Form',fill:'currentColor'},mark)
-  // F cut from three strips. O from a folded semicircle. R keeps its diagonal.
-  api.svg('path',{d:'M0 2H56V18H20V26H47V42H20V62H0Z'},brand)
-  api.svg('path',{d:'M89 1A31 31 0 1 1 89 63A31 31 0 1 1 89 1M89 18A14 14 0 1 0 89 46A14 14 0 1 0 89 18','fill-rule':'evenodd'},brand)
-  api.svg('path',{d:'M122 2H154C183 2 185 34 167 41L181 62H159L142 33V62H122ZM142 17V31H151A7 7 0 0 0 151 17Z','fill-rule':'evenodd'},brand)
-  api.svg('path',{d:'M181 62V2H198L210 25L222 2H240V62H222V36L210 57L199 36V62Z'},brand)
+  const brand=api.svg('svg',{viewBox:'0 0 240 64',role:'img','aria-label':brandName,fill:'currentColor'},mark)
+  if(brandName===meta.brand){
+    // F cut from three strips. O from a folded semicircle. R keeps its diagonal.
+    api.svg('path',{d:'M0 2H56V18H20V26H47V42H20V62H0Z'},brand)
+    api.svg('path',{d:'M89 1A31 31 0 1 1 89 63A31 31 0 1 1 89 1M89 18A14 14 0 1 0 89 46A14 14 0 1 0 89 18','fill-rule':'evenodd'},brand)
+    api.svg('path',{d:'M122 2H154C183 2 185 34 167 41L181 62H159L142 33V62H122ZM142 17V31H151A7 7 0 0 0 151 17Z','fill-rule':'evenodd'},brand)
+    api.svg('path',{d:'M181 62V2H198L210 25L222 2H240V62H222V36L210 57L199 36V62Z'},brand)
+  }else{
+    const lines=nameParts(brandName,13)
+    lines.forEach((label,i)=>{
+      const size=lines.length===1?73:34
+      const type=api.svg('text',{x:120,y:lines.length===1?57:26+i*32,'font-size':size,'font-weight':950,'letter-spacing':'-.055em','text-anchor':'middle',lengthAdjust:'spacingAndGlyphs'},brand,label)
+      type.style.textTransform='uppercase'
+      type.setAttribute('textLength',Math.min(235,type.getComputedTextLength?.()||Array.from(label).length*size*.66))
+    })
+  }
   api.el('span',{},mark,'Poster drills')
   const task=api.el('p',{class:'task','aria-live':'polite'},brief)
   const clock=api.el('div',{class:'clock'},brief)

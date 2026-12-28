@@ -4,6 +4,7 @@ export const meta = {
   use:'Introduce a translation desk for picture books with a line that can be read in four languages.',
   interaction:'Pick a word or a bundle of threads to read the translator’s note. Change the target language in the sentence. Arrow keys move along and between lines.',
   defaults:{
+    brandName:'Recto',
     paper:'#fff2f1',ink:'#30172d',accent:'#cf2542',font:'Newsreader, Georgia, serif',duration:5400,
     heading:'Translation tools for picture books', language:'fr',
     source:['Two','white','gulls','dive.'],
@@ -31,6 +32,7 @@ export const meta = {
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const source=Array.isArray(p.source)&&p.source.length?p.source:meta.defaults.source
   const versions=p.translations?.filter?.(v=>v?.words?.length) || []
   const books=versions.length?versions:meta.defaults.translations
@@ -66,11 +68,24 @@ export function mount(root,p,api){
       .intro{font-size:7.3cqw}
     }
   `)
-  const front=api.el('section',{class:'front','aria-label':'Recto translation desk'},root)
+  const front=api.el('section',{class:'front','aria-label':brandName+' translation desk'},root)
   const name=api.el('div',{class:'name'},front)
   const mark=api.svg('svg',{viewBox:'0 0 90 80','aria-hidden':true,fill:'currentColor'},name)
   api.svg('path',{d:'M0 16Q22 16 42 39V80Q22 57 0 57ZM90 16Q68 16 48 39V80Q68 57 90 57ZM13 0Q33 4 42 18V31Q29 16 13 12ZM77 0Q57 4 48 18V31Q61 16 77 12Z'},mark)
-  api.el('span',{},name,'Recto')
+  api.el('span',{},name,brandName)
+  if(brandName!==meta.brand){
+    // Size the word and its open book together, never widening a short name.
+    name.style.width='max-content'
+    name.style.whiteSpace='nowrap'
+    name.style.letterSpacing='-.065em'
+    const fitName=()=>{
+      name.style.fontSize=''
+      const limit=front.clientWidth*.91
+      if(limit>0&&name.offsetWidth>limit)name.style.fontSize=name.offsetHeight*limit/name.offsetWidth+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   api.el('h2',{class:'intro'},front,p.heading)
   const box=api.el('div',{class:'strand'},front)
   const gloss=api.el('div',{class:'gloss'},front)

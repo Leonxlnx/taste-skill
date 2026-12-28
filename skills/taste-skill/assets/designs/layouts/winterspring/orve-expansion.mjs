@@ -3,10 +3,11 @@ export const meta={
   parts:['concertina-steel'],ratio:1.55,tags:['horology','bracelet','wrist','fit'],
   use:'Try the Cap 39’s steel expansion bracelet against a bare wrist and two wetsuit thicknesses.',
   interaction:'Pull along the links or use the arrow keys to set a wrist size. Choose a sleeve thickness to see the extra reach of the twenty links.',
-  defaults:{paper:'#641c2a',ink:'#fff5ed',accent:'#becdd0',font:'Newsreader, Georgia, serif',wrist:172,duration:3500}
+  defaults:{brandName:'Orvé',paper:'#641c2a',ink:'#fff5ed',accent:'#becdd0',font:'Newsreader, Georgia, serif',wrist:172,duration:3500}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .steel,.pull{position:absolute;inset:0}
     .steel{pointer-events:none}
@@ -47,7 +48,7 @@ export function mount(root,p,api){
   `)
   const host=api.el('div',{class:'steel',inert:'','aria-hidden':'true'},root)
   const steel=api.part('concertina-steel',host,{paper:p.paper,ink:'#131923',accent:p.accent})
-  const pull=api.el('div',{class:'pull',role:'slider',tabindex:0,'aria-label':'Cap 39 wrist circumference in millimetres','aria-valuemin':160,'aria-valuemax':190},root)
+  const pull=api.el('div',{class:'pull',role:'slider',tabindex:0,'aria-label':(brandName===meta.brand?'':brandName+' ')+'Cap 39 wrist circumference in millimetres','aria-valuemin':160,'aria-valuemax':190},root)
   const measure=api.el('div',{class:'measure','aria-hidden':'true'},root)
   api.el('p',{class:'instruction'},measure,'Pull the links to set your wrist size.')
   const readout=api.el('div',{class:'wrist'},measure)

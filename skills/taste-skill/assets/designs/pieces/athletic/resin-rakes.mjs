@@ -45,7 +45,25 @@ export function mount(root,p,api){
     s('path',{d,fill:'url(#rake-weave)'},graphic)
     s('path',{d,fill:'url(#rake-resin)'},graphic)
     s('path',{d,fill:'none',stroke:'white',opacity:.42,'stroke-width':15},graphic)
-    s('text',{x:-12,y:-56,'font-size':42,'font-weight':700,'text-anchor':'middle',fill:p.paper,textLength:105,lengthAdjust:'spacingAndGlyphs',transform:'skewX(-11)'},graphic,String(p.text).slice(0,20))
+    if(p.text===meta.defaults.text||p.text==='Onda'){
+      s('text',{x:-12,y:-56,'font-size':42,'font-weight':700,'text-anchor':'middle',fill:p.paper,textLength:105,lengthAdjust:'spacingAndGlyphs',transform:'skewX(-11)'},graphic,String(p.text))
+    }else{
+      // Fit the natural letter widths in the original printing area, following its local angle.
+      const label=String(p.text??'')
+      const chars=Array.from(label)
+      const gaps=Array.from(label.matchAll(/\s+/gu),m=>m.index)
+      const mid=label.length/2
+      const gap=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):0
+      const cut=chars.length>8&&gap?gap:chars.length>14?chars.slice(0,Math.ceil(chars.length/2)).join('').length:0
+      const rows=(cut?[label.slice(0,cut),label.slice(cut)]:[label]).map(line=>
+        s('text',{x:-12,y:0,'font-size':100,'text-anchor':'middle','font-weight':700,fill:p.paper,transform:'skewX(-11)'},graphic,line))
+      const width=Math.max(1,...rows.map(row=>row.getComputedTextLength?.()||Array.from(row.textContent).length*76))
+      const size=Math.min(42/rows.length,11000/width)
+      rows.forEach((row,i)=>{
+        row.setAttribute('font-size',size)
+        row.setAttribute('y',-69+(i-(rows.length-1)/2+.33)*size)
+      })
+    }
     s('path',{d:'M-118 0H117V19L108 29H-112L-118 21Z',fill:colors[i],stroke:p.ink,'stroke-width':1.4},solid)
     s('path',{d:'M-117 4H115',stroke:'#fff8','stroke-width':3},solid)
     const edge=s('path',{d,fill:'none',stroke:colors[i],'stroke-width':3.5},g)

@@ -3,10 +3,11 @@ export const meta={
   parts:['punto-croce'],tags:['embroidery','monogram','textiles','personalisation'],ratio:1.55,
   use:'Try the pattern for a cross-stitch monogram kit on the worktable, with four skeins and a printed alphabet to choose from.',
   interaction:'Choose an initial and a skein for a fresh pattern. Drag on the linen to stitch, start on a cross to unpick it, or use the arrow keys and Space. Reset restores the pattern.',
-  defaults:{paper:'#fff4db',ink:'#182d36',accent:'#ba1c31',font:'"Bodoni Moda", Georgia, serif',images:['@material/0'],
+  defaults:{brandName:'Piquet',paper:'#fff4db',ink:'#182d36',accent:'#ba1c31',font:'"Bodoni Moda", Georgia, serif',images:['@material/0'],
     text:'P',palette:[['Currant','#bb1532'],['Cobalt','#174094'],['Pine','#17644c'],['Aubergine','#643154']],duration:2900}
 }
 export function mount(root,p,api) {
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .table,.backdrop{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
     .table{isolation:isolate;user-select:none;background:#923121}
@@ -22,6 +23,10 @@ export function mount(root,p,api) {
     .brand{position:absolute;top:5%;left:0;width:100%;height:20%;display:grid;place-items:center;align-content:center;gap:.45cqh;pointer-events:none}
     .brand strong{font:italic 780 min(5.55cqw,8.85cqh)/1 var(--font);letter-spacing:-.099em;color:var(--accent);padding-right:.1em}
     .brand small{font:630 min(1.25cqw,2cqh)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.023em}
+    .brand.named{padding-inline:9%;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+    .brand.named strong{width:100%;height:100%;min-width:0;display:flex;align-items:center}
+    .brand.named small{flex:none}
+    .brand.named span{display:block;min-width:0;width:100%;line-height:1.06;text-align:center;text-wrap:balance;letter-spacing:-.06em}
     .alphabet{position:absolute;inset:29% 10% 18%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}
     .alphabet button,.skeins button{border:0;cursor:pointer;background:transparent;padding:0;position:relative;min-width:0;min-height:0}
     .alphabet button{display:grid;place-items:center;font:590 min(2.56cqw,4.07cqh)/1 var(--font)}
@@ -46,6 +51,7 @@ export function mount(root,p,api) {
       .ring{width:100%;left:0;height:min(60cqh,108cqw);top:36%;mask:linear-gradient(transparent 0%,black 4% 95%,transparent)}
       .book{left:4%;width:61%;height:36%;top:82%;transform:translateY(-50%) rotate(-3deg)}
       .brand{top:7%;height:21%;display:flex;justify-content:center;gap:3cqw}
+      .brand.named{padding-inline:7%;gap:2.5cqw}
       .brand strong{font-size:min(9.2cqw,6.6cqh)}
       .brand small{max-width:10ch;text-align:center;font-size:clamp(11px,min(3cqw,2cqh),22px)}
       .alphabet{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));inset:31% 6.5% 22%}
@@ -79,8 +85,23 @@ export function mount(root,p,api) {
   const book=e('div',{class:'book'},scene)
   e('div',{class:'paper'},book)
   const title=e('div',{class:'brand'},book)
-  e('strong',{},title,'Piquet')
+  const heading=e('strong',{},title)
   e('small',{},title,'Monogram kit')
+  if(brandName===meta.brand)heading.textContent=brandName
+  else{
+    title.classList.add('named')
+    const imprint=e('span',{},heading,brandName)
+    function fitName(){
+      if(!heading.clientWidth)return
+      imprint.style.fontSize=''
+      for(let scale=.95;scale>.1;scale*=.93){
+        if(imprint.scrollWidth<=imprint.clientWidth&&imprint.offsetHeight<=heading.clientHeight)break
+        imprint.style.fontSize=scale+'em'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const rows=e('div',{class:'alphabet',role:'group','aria-label':'Choose the initial for a new pattern'},book)
   const rack=e('div',{class:'skeins',role:'group','aria-label':'Choose thread for a new pattern'},scene)
   const palette=meta.defaults.palette.map((d,i)=>[String(p.palette?.[i]?.[0]||d[0]),p.palette?.[i]?.[1]||d[1]])

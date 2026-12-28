@@ -6,6 +6,7 @@ export const meta = {
   ratio:1.55,
   defaults:{
     paper:'#151714',ink:'#f3ede4',accent:'#ffffff',font:'Manrope, sans-serif',duration:4450,
+    alts: Array.from({length:10}, (_,i) => 'View '+(i+1)+' of 10'),
     images:['@city/4','@coast/1','@city/9','@garden/7','@city/6','@alpine/8','@city/3','@coast/8','@city/0','@alpine/0']
   }
 }
@@ -96,7 +97,9 @@ export function mount(root,p,api) {
   })
   function announce() {
     const id=mod(Math.round(pos),n)
-    voice.textContent=p.alts?.[id] || `View ${id+1} of ${n}`
+    const alt = String(p.alts?.[id] ?? '').trim()
+    voice.textContent = alt && (n === meta.defaults.images.length || alt !== meta.defaults.alts[id])
+      ? alt : `View ${id+1} of ${n}`
   }
   announce()
   function enter(target,v=0) {

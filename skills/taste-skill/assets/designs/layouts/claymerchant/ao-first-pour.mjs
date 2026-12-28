@@ -3,13 +3,28 @@ export const meta={
  parts:['kyusu-pour'],ratio:1.58,tags:['ceramics','tea','wordmark','porcelain'],
  use:'Introduce a porcelain studio with a working side-handled teapot and its matching cup.',
  interaction:'Hold the teapot to pour or tap for a sip. Tap the cup to empty it. The pot accepts Space, Enter and arrow keys.',
- defaults:{paper:'#fffefb',ink:'#102c9d',accent:'#193fd5',seal:'#ec451e',tea:'#c3a743',font:'Newsreader, Georgia, serif',
+ defaults:{brandName:'Ao Ware',paper:'#fffefb',ink:'#102c9d',accent:'#193fd5',seal:'#ec451e',tea:'#c3a743',font:'Newsreader, Georgia, serif',
    product:'Kyūsu & cup',location:'Arita, Japan',price:'¥16,500',capacity:180,
    note:'A side-handled pot and one fluted cup. We glaze the pair together, down to the foot of each piece.',duration:3250}
 }
 
-function wordmark(parent,api){
- const mark=api.el('div',{class:'signature',role:'img','aria-label':'Ao Ware'},parent)
+function wordmark(parent,api,brandName){
+ const mark=api.el('div',{class:'signature',role:'img','aria-label':brandName},parent)
+ if(brandName!==meta.brand){
+  // The hand-cut lettering is specific to Ao Ware. Fit new type in its original space.
+  const svg=api.svg('svg',{viewBox:'-2 -82 '+(60*[...brandName].length+4)+' 104',fill:'currentColor','aria-hidden':true},mark)
+  svg.style.width='100%'
+  svg.style.aspectRatio='644 / 124'
+  const text=api.svg('text',{'font-size':100,'font-weight':650,'letter-spacing':'-.04em'},svg,brandName)
+  function fit(){
+   if(api.signal.aborted||!mark.clientWidth)return
+   const b=text.getBBox?.()
+   if(b?.width&&b.height)svg.setAttribute('viewBox',[b.x-2,b.y-2,b.width+4,b.height+4].join(' '))
+  }
+  api.resize(fit)
+  mark.ownerDocument?.fonts?.ready?.then(fit)
+  return mark
+ }
  const first=api.svg('svg',{viewBox:'0 0 217 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  const last=api.svg('svg',{viewBox:'239 0 405 124',fill:'currentColor','fill-rule':'evenodd','aria-hidden':true},mark)
  // A curved crossbar borrows the lip of a shallow dish.
@@ -22,14 +37,20 @@ function wordmark(parent,api){
  return mark
 }
 
-function makersSeal(parent,api,red,slip){
+function makersSeal(parent,api,red,slip,brandName){
  const s=api.svg('svg',{class:'seal',viewBox:'0 0 60 62','aria-hidden':true},parent)
  api.svg('path',{fill:red,d:'M5 3Q19 1 34 3L52 2Q58 3 58 8L57 34L58 53Q59 59 52 59L26 58L9 60Q2 60 3 53L2 35L3 24L2 10Q2 4 5 3Z'},s)
+ if(brandName!==meta.brand){
+  const initial=brandName.toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]??[...brandName][0]
+  api.svg('text',{x:30,y:46,'text-anchor':'middle','font-size':42,'font-weight':700,fill:slip},s,initial)
+  return s
+ }
  api.svg('path',{fill:'none',stroke:slip,'stroke-width':2.7,d:'M11 13Q28 12 49 13M14 20L47 20M8 27Q25 26 52 27M30 7L30 26M15 54Q19 45 17 33L44 32L43 53L36 52M18 39Q32 38 44 39M18 45L43 45'},s)
  return s
 }
 
 export function mount(root,p,api){
+ const brandName=String(p.brandName??'').trim()||meta.brand
  api.css(`
   .spread{position:absolute;inset:0;--measure:min(100cqw,188cqh);--small:min(1.34cqw,2.38cqh);--sans:'DM Sans',Arial,sans-serif}
   .signature{display:flex;position:absolute;left:50%;top:5.2%;width:min(87cqw,151cqh);transform:translateX(-50%);align-items:flex-start;justify-content:space-between}
@@ -65,6 +86,11 @@ export function mount(root,p,api){
     .description{margin-top:.55em;-webkit-line-clamp:3}
     .hint{margin-top:.55em}
   }
+  @container (aspect-ratio < 7/10){
+   .named .origin{left:50%;top:3.6cqh;transform:translate(-50%,-50%);flex-direction:row;justify-content:center;gap:.8em;width:84%}
+   .named .signature{top:11.2%;width:89%;height:15.5%}
+   .named .signature svg{height:100%}
+  }
   @container (min-aspect-ratio: 7/10) and (max-aspect-ratio: 23/20){
    .signature{width:min(88cqw,88cqh);top:5%;display:flex}
    .signature svg{width:33.69%}
@@ -77,12 +103,12 @@ export function mount(root,p,api){
    .seal{width:3.8em}
   }
  `)
- const spread=api.el('section',{class:'spread','aria-label':'Ao Ware porcelain'},root)
- wordmark(spread,api)
+ const spread=api.el('section',{class:brandName===meta.brand?'spread':'spread named','aria-label':brandName+' porcelain'},root)
+ wordmark(spread,api,brandName)
  const tea=api.el('div',{class:'pour'},spread)
  const entry=api.el('div',{class:'edition'},spread)
  const origin=api.el('div',{class:'origin'},entry)
- makersSeal(origin,api,p.seal,p.paper)
+ makersSeal(origin,api,p.seal,p.paper,brandName)
  api.el('span',{},origin,p.location)
  const info=api.el('div',{class:'info'},entry)
  api.el('h1',{},info,p.product)

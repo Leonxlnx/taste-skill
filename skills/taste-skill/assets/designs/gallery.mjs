@@ -1,3 +1,5 @@
+import {createPrintLink} from './edition.mjs'
+import {bindScroll} from './scroll.mjs'
 import {findDesigns,words} from './rank.mjs'
 import {list,load,localMedia,ready,appendPair,pairFor} from './play.mjs'
 import {attachVisible as attach} from './play.mjs'
@@ -22,6 +24,7 @@ const icons={
   notes:'M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-7 5zM7 8h10M7 12h6',
   replay:'M4 10A8.3 8.3 0 1 1 6 18M4 4v6h6',
   pause:'M8 5v14m8-14v14',play:'M7 4l13 8L7 20z',
+  scroll:'M5 5v14M19 5v14M12 3v18m-3.5-14.5L12 3l3.5 3.5m-7 11L12 21l3.5-3.5',
   home:'M6 5v14m12-13L9 12l9 6z',
   search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.2 5.2L21 21',
   dense:'M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z',
@@ -125,7 +128,7 @@ function endSeries(){
   run=null
   old.observer.disconnect()
   cancelAnimationFrame(old.frame)
-  for(const entry of old.pages)entry.handle?.destroy()
+  for(const entry of old.pages){entry.disconnect?.();entry.handle?.destroy()}
   ribbon.replaceChildren()
   $('series-index').replaceChildren()
   stream.close()
@@ -168,6 +171,7 @@ async function loadChapter(state,entry) {
     const host=dom('div','chapter-live',null,box)
     const handle=attach(host,data.entry,d.props,{parts:data.parts,resolveImage:localMedia,overrides:d.overrides})
     entry.handle=handle
+    entry.disconnect=state.connect?.(m.id,host,handle)
     await ready(host)
     if(state!==run)return
     entry.cover.remove()
@@ -189,8 +193,11 @@ function openSeries(m) {
   closeReader()
   const state={pages:[],index:-1,from,frame:0}
   run=state
-  document.title=m.brand+' — Taste'
-  $('series-title').textContent=m.brand
+  if(series.some(r=>r.id==='half-turn'))state.connect=createPrintLink()
+  const names=new Set(series.filter(r=>r.defaults.brandName).map(r=>draft(r).props.brandName||r.defaults.brandName))
+  const brand=names.size===1?[...names][0]:m.brand
+  document.title=brand+' — Taste'
+  $('series-title').textContent=brand
   const observer=state.observer=new IntersectionObserver(notes=>{
     if(run!==state)return
     for(const entry of notes){
@@ -243,7 +250,7 @@ let openEditor=false
 
 const order=new Map(Object.values(study.first||{}).flatMap(rows=>rows.map((id,i)=>[id,i])))
 const key=val=>String(val??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const searchAliases={"Measurements and proportions":"Messungen und Mengen","Watches and jewellery":"Uhren und Schmuck","Design tools":"Gestaltungswerkzeuge","Animated brand marks":"Animierte Markenzeichen","Bicycle mechanisms":"Fahrradtechnik","Photographs in space":"Räumliche Fotoobjekte","Drawing gestures":"Zeichenbewegungen","Scroll narratives":"Scroll-Erzählungen","Analogue sound":"Analoge Audiotechnik","Editing and language":"Redaktion und Sprache","Lighting and furniture":"Licht und Möbel","Interactive menus":"Interaktive Menüs","Figures and tools":"Figuren und Werkzeuge","Visual comparison":"Visuelle Vergleiche","Community":"Gemeinschaft","Photographic spaces":"Fotografische Räume","Moving backgrounds":"Bewegte Hintergründe","Shifting space":"Raumwechsel","Interactive objects":"Interaktive Objekte","Wordplay":"Wortspiele","Film equipment":"Filmtechnik","Refraction":"Lichtbrechung","Surfaces":"Oberflächen","Motion studies":"Bewegungsstudien","Picture stories":"Bildgeschichten","Drawing trails":"Zeichenspuren","Light and weather":"Licht und Wetter","Instruments":"Instrumente","Coast and sea":"Küste und Meer","Type and paper":"Schrift und Papier","Type in space":"Schrift im Raum","Picture books":"Bilderbücher","Scene changes":"Bühnenwechsel","Image projection":"Bildprojektion","Graphic transitions":"Grafische Übergänge","Physics":"Physik","Light and type":"Licht und Schrift","Book design":"Buchgestaltung","Sports motion":"Sport in Bewegung","Everyday lettering":"Schrift im Alltag","Poster design":"Plakatgestaltung","Changes of perspective":"Perspektivwechsel","Ceramics":"Keramik","Colour studies":"Farbstudien","Type specimens":"Schriftmuster","Image composition":"Bildgestaltung","Pictures in motion":"Bilder in Bewegung","Clothing and textiles":"Kleidung und Stoff","Landscape":"Landschaft","Photo archives":"Fotoarchive","3D gallery":"Räumliche Galerie","Space and depth":"Raum und Tiefe","Image and text":"Bild und Text","Navigation":"Navigation","Optics":"Optik","Product":"Produkt","Motion pictures":"Bewegtbild","Data and nature":"Daten und Natur","Graphic masks":"Grafische Masken","Paper and space":"Papier und Raum","Kinetic type":"Kinetische Schrift","Materials and print":"Material und Druck","Maps":"Karten","Fashion":"Mode","Organic type":"Organische Schrift","Sound":"Klang","Architecture":"Architektur","Fluid transitions":"Fließende Übergänge","Art":"Kunst","Light and film":"Licht und Film","Natural forms":"Naturformen","Type masks":"Typografische Masken","Hand lettering":"Gezeichnete Schrift","Reading":"Leseerlebnis","3D type":"Räumliche Schrift","Craft":"Handwerk","Kitchen":"Küche","Astronomy":"Astronomie","Nature and art":"Natur und Kunst","Photography":"Fotografie","Directories":"Verzeichnisse","Sports":"Sport","Opening":"Einstieg","Feature":"Funktion","Story":"Geschichte","Gallery":"Galerie","Chooser":"Auswahl","Closing":"Abschluss","Galleries":"Galerien","Spatial":"Räumlich","Typography":"Typografie","Products and tools":"Produkt und Tools","Data and maps":"Zahlen und Karten","Nature":"Natur","Paper and print":"Papier und Druck","Components":"Komponenten","Text effects":"Texteffekte","Transitions":"Übergänge"}
+const searchAliases={"Subtitles and timing":"Untertitel und Timing","Measurements and proportions":"Messungen und Mengen","Watches and jewellery":"Uhren und Schmuck","Design tools":"Gestaltungswerkzeuge","Animated brand marks":"Animierte Markenzeichen","Bicycle mechanisms":"Fahrradtechnik","Photographs in space":"Räumliche Fotoobjekte","Drawing gestures":"Zeichenbewegungen","Scroll narratives":"Scroll-Erzählungen","Analogue sound":"Analoge Audiotechnik","Editing and language":"Redaktion und Sprache","Lighting and furniture":"Licht und Möbel","Interactive menus":"Interaktive Menüs","Figures and tools":"Figuren und Werkzeuge","Visual comparison":"Visuelle Vergleiche","Community":"Gemeinschaft","Photographic spaces":"Fotografische Räume","Moving backgrounds":"Bewegte Hintergründe","Shifting space":"Raumwechsel","Interactive objects":"Interaktive Objekte","Wordplay":"Wortspiele","Film equipment":"Filmtechnik","Refraction":"Lichtbrechung","Surfaces":"Oberflächen","Motion studies":"Bewegungsstudien","Picture stories":"Bildgeschichten","Drawing trails":"Zeichenspuren","Light and weather":"Licht und Wetter","Instruments":"Instrumente","Coast and sea":"Küste und Meer","Type and paper":"Schrift und Papier","Type in space":"Schrift im Raum","Picture books":"Bilderbücher","Scene changes":"Bühnenwechsel","Image projection":"Bildprojektion","Graphic transitions":"Grafische Übergänge","Physics":"Physik","Light and type":"Licht und Schrift","Book design":"Buchgestaltung","Sports motion":"Sport in Bewegung","Everyday lettering":"Schrift im Alltag","Poster design":"Plakatgestaltung","Changes of perspective":"Perspektivwechsel","Ceramics":"Keramik","Colour studies":"Farbstudien","Type specimens":"Schriftmuster","Image composition":"Bildgestaltung","Pictures in motion":"Bilder in Bewegung","Clothing and textiles":"Kleidung und Stoff","Landscape":"Landschaft","Photo archives":"Fotoarchive","3D gallery":"Räumliche Galerie","Space and depth":"Raum und Tiefe","Image and text":"Bild und Text","Navigation":"Navigation","Optics":"Optik","Product":"Produkt","Motion pictures":"Bewegtbild","Data and nature":"Daten und Natur","Graphic masks":"Grafische Masken","Paper and space":"Papier und Raum","Kinetic type":"Kinetische Schrift","Materials and print":"Material und Druck","Maps":"Karten","Fashion":"Mode","Organic type":"Organische Schrift","Sound":"Klang","Architecture":"Architektur","Fluid transitions":"Fließende Übergänge","Art":"Kunst","Light and film":"Licht und Film","Natural forms":"Naturformen","Type masks":"Typografische Masken","Hand lettering":"Gezeichnete Schrift","Reading":"Leseerlebnis","3D type":"Räumliche Schrift","Craft":"Handwerk","Kitchen":"Küche","Astronomy":"Astronomie","Nature and art":"Natur und Kunst","Photography":"Fotografie","Directories":"Verzeichnisse","Sports":"Sport","Opening":"Einstieg","Feature":"Funktion","Story":"Geschichte","Gallery":"Galerie","Chooser":"Auswahl","Closing":"Abschluss","Galleries":"Galerien","Spatial":"Räumlich","Typography":"Typografie","Products and tools":"Produkt und Tools","Data and maps":"Zahlen und Karten","Nature":"Natur","Paper and print":"Papier und Druck","Components":"Komponenten","Text effects":"Texteffekte","Transitions":"Übergänge"}
 const searchLabels=(...labels)=>labels.flatMap(n=>[n,searchAliases[n]])
 const searchData=new Map()
 for(const m of readyRows){
@@ -473,6 +480,66 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pop'))pop(fal
 $('load-more').onclick=more
 window.addEventListener('scroll',()=>{if(!reader.open&&mini)stopMini()},{passive:true})
 setMode(readLocal('compact',false))
+// In the reader the well is the only scroll container. Ordinary page scrolling
+// outside the dialog, the series rail and the editor remain independent.
+const scrollButton=$('scroll-view')
+const track=$('motion-track'), stage=$('motion-stage')
+const preference=matchMedia('(prefers-reduced-motion: reduce)')
+let scrollMotion=null
+function direct(){
+  if(!scrollMotion)return
+  scrollMotion.destroy()
+  scrollMotion=null
+  stage.style.removeProperty('height')
+  well.classList.remove('scrolling')
+  well.scrollTop=0
+  well.removeAttribute('tabindex')
+  pressed('scroll-view',false)
+  define(scrollButton,"Play on scroll")
+  size()
+  stopTrack()
+}
+function place(t){
+  if(scrollMotion)well.scrollTop=Math.round(scrollMotion.distance*t)
+  scrub(t)
+}
+function drive(t,focus){
+  if(!instance||scrollMotion||preference.matches)return
+  stopTrack()
+  well.classList.add('scrolling')
+  well.tabIndex=0
+  stage.style.height=well.clientHeight+'px'
+  scrollMotion=bindScroll(track,stage,instance,{root:well,onProgress:point=>{
+    // Resize notifications can reach the driver first. Retain the reader's
+    // old frame until the new sticky stage has been measured.
+    if(stage.style.height!==well.clientHeight+'px'){size();return}
+    progress(point)
+  }})
+  pressed('scroll-view',true)
+  define(scrollButton,"Return to direct interaction")
+  size()
+  place(t)
+  if(focus){
+    well.focus({preventScroll:true})
+    notice("Scroll down or up inside the preview.")
+  }
+}
+function followPreference(){
+  scrollButton.disabled=preference.matches||!instance
+  if(preference.matches){
+    const wasPlaying=autoFrame||scrollMotion
+    direct()
+    stopTrack()
+    if(wasPlaying)scrub(1)
+  }
+}
+scrollButton.disabled=preference.matches||!instance
+preference.addEventListener('change',followPreference)
+scrollButton.onclick=()=>{
+  if(scrollMotion){direct();notice("Direct interaction restored.")}
+  else drive(0,true)
+}
+art.addEventListener('focusin',direct)
 function progress(t) {
   cue=t
   $('scrub').value=String(Math.round(t*1000))
@@ -494,6 +561,7 @@ function scrub(t){
 }
 function play(){
   if(!instance)return
+  direct()
   if(autoFrame){stopTrack();return}
   if(reduce()){scrub(cue===1?0:1);stopTrack();return}
   if(cue>=.999)progress(0)
@@ -509,11 +577,19 @@ function play(){
   autoFrame=requestAnimationFrame(tick)
 }
 function destroyArt(){
+  direct()
   stopTrack()
   instance?.destroy();instance=null
+  scrollButton.disabled=true
   art.replaceChildren()
 }
 function size(){
+  if(scrollMotion&&stage.style.height!==well.clientHeight+'px'){
+    stage.style.height=well.clientHeight+'px'
+    const prior=scrollMotion, point=cue
+    prior.refresh()
+    requestAnimationFrame(()=>{if(prior===scrollMotion)place(point)})
+  }
   if(!mobile||innerWidth<670){
     art.style.cssText=''
     return
@@ -521,6 +597,8 @@ function size(){
   const scale=Math.min(1,well.clientWidth/390,well.clientHeight/800)
   Object.assign(art.style,{width:'390px',height:'800px',transform:'scale('+scale+')',top:(well.clientHeight-800*scale)/2+'px',left:(well.clientWidth-390*scale)/2+'px'})
 }
+// Resize the preview before the driver sees the window's new viewport.
+window.addEventListener('resize',size)
 new ResizeObserver(size).observe(well)
 function fitPhone(v) {
   mobile=v
@@ -541,6 +619,7 @@ function fail(err) {
 }
 let partProps = {}
 function render(keep=false){
+  const scrollAgain=keep&&scrollMotion
   partProps={}
   destroyArt()
   if(!current||!edition)return
@@ -550,7 +629,9 @@ function render(keep=false){
   if(current.kind==='transition')appendPair(art,current,d)
   try {
     instance=attach(art,edition.entry,d.props,{parts:edition.parts,resolveImage:localMedia,overrides:d.overrides,inspectPart:(id,local)=>{partProps[id]=local}})
-    if(keep&&cue>0)scrub(cue)
+    scrollButton.disabled=preference.matches
+    if(scrollAgain)drive(cue,false)
+    else if(keep&&cue>0)scrub(cue)
     else progress(0)
     stopTrack()
     return instance
@@ -589,7 +670,7 @@ async function inspect(m){
     const handle=render()
     if(handle&&m.kind==='transition'&&!reduce()){
       await ready(art)
-      if(token===id&&handle===instance&&cue===0&&!autoFrame)play()
+      if(token===id&&handle===instance&&cue===0&&!autoFrame&&!scrollMotion)play()
     }
   }catch(e){if(token===id)fail(e)}
 }
@@ -717,7 +798,10 @@ function showPanel(view){
   const fields=$('fields')
   fields.replaceChildren()
   const m=current
-  const options={dom,m,chapters,d:draft(m),source,lookup,series:study.series,draft,effective:id=>({...source.byId.get(id).defaults,...partProps[id]}),openLinked,apply,showPanel,notice,copy,download,restore(next){
+  const options={dom,m,chapters,d:draft(m),source,lookup,series:study.series,draft,effective:id=>{
+    const defaults=source.byId.get(id).defaults,local=partProps[id]||{}
+    return Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,local[k]??v]))
+  },openLinked,apply,showPanel,notice,copy,download,restore(next){
     if(current!==m||!edition)return false
     const old=draft(m)
     drafts.set(m.id,next)
@@ -757,7 +841,7 @@ $('comment').onclick=()=>{if(!$('inspector').hidden&&panel==='review')closePanel
 $('collapse').onclick=closePanel
 $('expand').onclick=()=>cinema(true)
 $('shrink').onclick=()=>cinema(false)
-$('scrub').oninput=e=>{stopTrack();scrub(+e.target.value/1000);stopTrack()}
+$('scrub').oninput=e=>{stopTrack();place(+e.target.value/1000);stopTrack()}
 $('replay').onclick=play
 $('reset-view').onclick=()=>render(false)
 $('art').addEventListener('pointerdown',stopTrack,true)

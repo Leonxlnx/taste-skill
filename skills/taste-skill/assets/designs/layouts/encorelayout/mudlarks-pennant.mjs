@@ -3,7 +3,7 @@ export const meta={
   parts:['dugout-twill'],ratio:1.55,tags:['fan souvenir','baseball','apparel','SVG'],
   use:'Give supporters a numbered team pennant at the end of a baseball season recap.',
   interaction:'Tap either digit on the pinstripes, use the arrows or type two digits. Save the matching illustrated pennant as a scalable SVG.',
-  defaults:{paper:'#073e38',ink:'#f7efd7',accent:'#bd2433',felt:'#fac546',font:'Barlow Condensed, Impact, sans-serif',
+  defaults:{brandName:'Mudlarks',paper:'#073e38',ink:'#f7efd7',accent:'#bd2433',felt:'#fac546',font:'Barlow Condensed, Impact, sans-serif',
     team:'Mudlarks',number:'28',duration:1650}
 }
 
@@ -48,8 +48,20 @@ function pennant(api,parent,team,cloth,cream,red,gold){
     'text-anchor':'middle',textLength:194,lengthAdjust:'spacingAndGlyphs'}
   const shadow=s('text',{...glyph,fill:red,transform:'translate(4 5)'},flag)
   const digits=s('text',{...glyph,fill:cloth,stroke:cream,'stroke-width':6,'paint-order':'stroke'},flag)
-  s('text',{x:532,y:301,'font-family':'Arial, sans-serif','font-size':33,'font-weight':900,'letter-spacing':1.7,
-    'text-anchor':'middle',textLength:196,lengthAdjust:'spacingAndGlyphs',fill:cloth},flag,team.toUpperCase())
+  if(team===meta.brand){
+    s('text',{x:532,y:301,'font-family':'Arial, sans-serif','font-size':33,'font-weight':900,'letter-spacing':1.7,
+      'text-anchor':'middle',textLength:196,lengthAdjust:'spacingAndGlyphs',fill:cloth},flag,team.toUpperCase())
+  }else{
+    // Keep the entire name on the felt, including the copy saved as an SVG.
+    const caps=team.toUpperCase()
+    const gaps=Array.from(caps.matchAll(/\s+/g),m=>m.index)
+    const cut=gaps.sort((a,b)=>Math.abs(a-caps.length/2)-Math.abs(b-caps.length/2))[0]
+    const rows=cut&&caps.length>10?[caps.slice(0,cut),caps.slice(cut).trimStart()]:[caps]
+    const size=Math.min(rows.length>1?21:33,310/Math.max(...rows.map(row=>Array.from(row).length)))
+    rows.forEach((row,i)=>s('text',{x:526,y:rows.length>1?282+18*i:296,'font-family':'Arial, sans-serif',
+      'font-size':size,'font-weight':900,'letter-spacing':.7,'text-anchor':'middle',
+      textLength:Math.min(185,Array.from(row).length*size*.76),lengthAdjust:'spacingAndGlyphs',fill:cloth},flag,row))
+  }
   path('M672 198L680 221L709 230L680 239L672 262L665 239L637 230L665 221Z',red)
   return {flag,set(n){
     title.textContent=team+' pennant, number '+n
@@ -58,6 +70,7 @@ function pennant(api,parent,team,cloth,cream,red,gold){
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .field{position:absolute;inset:0;isolation:isolate;overflow:hidden}
     .drop{position:absolute;top:-3%;width:68%;left:-6%;height:111%;transform:rotate(-7deg);transform-origin:53% 37%;
@@ -92,14 +105,30 @@ export function mount(root,p,api){
   const win=root.ownerDocument.defaultView
   const colors=['paper','ink','accent','felt'].map(k=>/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(p[k])?p[k]:meta.defaults[k])
   const [field,cream,red,gold]=colors
-  const team=String(p.team||meta.defaults.team).slice(0,20)
+  const team=String(p.team&&p.team!==meta.defaults.team?p.team:brandName)
   const num=n=>String(n).replace(/\D/g,'').padStart(2,'0').slice(-2)
   const ground=api.el('div',{class:'field'},root)
   ground.style.setProperty('--felt',gold)
   const drop=api.el('div',{class:'drop'},ground)
   const shirt=api.el('div',{class:'shirt'},drop)
   let number=num(p.number),url=''
-  api.part('dugout-twill',shirt,{number,paper:cream,ink:field,accent:red,text:team,font:p.font,duration:900})
+  const longName=team.toUpperCase().length>20
+  api.part('dugout-twill',shirt,{number,paper:cream,ink:field,accent:red,text:longName?'':team,font:p.font,duration:900})
+  if(longName){
+    // The jersey component's built-in name tape ends at 20 characters.
+    // An extended arc on the same cloth leaves both number controls live.
+    api.css('.name-tape{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}')
+    const tape=api.svg('svg',{class:'name-tape','aria-hidden':true},drop)
+    api.svg('path',{id:'mudlarks-neck',d:'M173 238Q425 60 677 238',fill:'none'},api.svg('defs',{},tape))
+    const word=api.svg('text',{fill:field,'font-size':Math.min(61,1060/Array.from(team).length),
+      'font-weight':900,'text-anchor':'middle','letter-spacing':1.5},tape)
+    api.svg('textPath',{href:'#mudlarks-neck',startOffset:'50%',textLength:460,lengthAdjust:'spacingAndGlyphs'},word,team.toUpperCase())
+    api.resize(()=>{
+      const ratio=shirt.clientWidth/Math.max(1,shirt.clientHeight)
+      const width=Math.max(625,Math.min(1530,ratio*626)),height=width/Math.max(.35,ratio)
+      tape.setAttribute('viewBox',[425-width/2,302-height/2,width,height].join(' '))
+    })
+  }
   const heading=api.svg('svg',{class:'saying',viewBox:'0 0 510 230',role:'img','aria-label':'Take home your number.'},ground)
   for(const [text,x,y,width] of [['TAKE HOME',35,105,436],['YOUR NUMBER',0,213,504]]){
     api.svg('text',{x,y,'font-size':145,textLength:width,lengthAdjust:'spacingAndGlyphs'},heading,text)

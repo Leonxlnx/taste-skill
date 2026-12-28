@@ -5,6 +5,7 @@ export const meta = {
   interaction:'Pull the blue screen, or turn it by either cross. Use the registration control to bring the two impressions together. Arrow keys move the screen and Shift with an arrow rotates it.',
   ratio:1.55,
   defaults:{
+    brandName:'Half Turn',focusY:.76,alt:'',
     paper:'#F5F6F8',ink:'#08090C',accent:'#193ED7',font:'DM Sans, Arial, sans-serif',
     images:['@prints/7'],title:'Shell Chair',format:'600 × 750 mm',credit:'Photograph by Andrew Jasso',
     text:'Print the chair twice and the wire legs give away the slightest slip.',
@@ -55,13 +56,14 @@ export function mount(root,p,api){
       .control{font-size:clamp(11px,1.8cqw,16px)}
     }
   `)
-  const stage=api.el('article',{class:'study','aria-label':'Half Turn. A two-ink study of '+p.title},root)
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const stage=api.el('article',{class:'study','aria-label':brandName+'. A two-ink study of '+p.title},root)
   const proof=api.el('div',{class:'proof'},stage)
   const images=(p.images||[]).filter(Boolean)
-  const screen=api.part('spot-pull',proof,{...p,images,focusY:.76})
+  const screen=api.part('spot-pull',proof,{...p,images})
   const notes=api.el('div',{class:'notes'},stage)
   const original=api.el('figure',{},notes)
-  if(images.length)api.el('img',{src:images[0],class:'original',alt:p.title+' poster',draggable:false},original)
+  if(images.length)api.el('img',{src:images[0],class:'original',alt:p.alt||p.title+' poster',draggable:false},original)
   const caption=api.el('figcaption',{},original)
   for(const key of ['title','format','credit'])api.el('span',{class:key},caption,p[key])
   api.el('p',{class:'copy'},notes,p.text)

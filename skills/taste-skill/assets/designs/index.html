@@ -65,7 +65,7 @@
       </div>
     </div>
     <div class="reader-main">
-      <div id="mat"><div id="well"><div id="art"></div></div><p id="load-warning" role="status" hidden></p></div>
+      <div id="mat"><div id="well" role="region" aria-label="Preview"><div id="motion-track"><div id="motion-stage"><div id="art"></div></div></div></div><p id="load-warning" role="status" hidden></p></div>
       <aside id="inspector" hidden>
         <div class="inspector-top"><div id="switch" class="mode">
           <button data-panel="edit" aria-pressed="true">Design</button>
@@ -79,6 +79,7 @@
       <button class="icon" id="replay" data-icon="replay" aria-label="Play" title="Play"></button>
       <input id="scrub" aria-label="Animation progress" type="range" min="0" max="1000" value="0">
       <button class="icon" id="reset-view" data-icon="home" aria-label="Reset preview" title="Reset preview"></button>
+      <button class="icon" id="scroll-view" data-icon="scroll" aria-pressed="false" aria-controls="well" aria-label="Play on scroll" title="Play on scroll"></button>
       <div class="transport"></div>
       <button id="comment" data-icon="notes" aria-label="Review design" title="Review design"><span>Feedback</span></button>
       <div class="arrows">

@@ -3,11 +3,12 @@ export const meta={
   tags:['rotoscope','motion graphics','portrait','animation','drawing'],parts:['electric-cels','sprocket-advance'],ratio:1.6,
   use:'Trace a portrait at three levels of light. Slip the transparent drawings out of register, then compare the inked frame with the photograph.',
   interaction:'Pull the lines away from the face and release. Pick a pencil to change the ink. Use Original to compare. Arrow keys move the cels and Space realigns them.',
-  defaults:{paper:'#0c1010',ink:'#fffcf1',accent:'#46ffd1',font:'Manrope, Arial, sans-serif',
+  defaults:{brandName:'Roto',paper:'#0c1010',ink:'#fffcf1',accent:'#46ffd1',font:'Manrope, Arial, sans-serif',
     images:['@fashion/9'],pencils:['#ff668e','#effa42'],duration:3700}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .stand,.gate,.raw,.cel,.cover{position:absolute;inset:0;width:100%;height:100%}
     .stand{isolation:isolate;overflow:clip}
@@ -45,7 +46,7 @@ export function mount(root,p,api){
     }
   `)
   const {el,svg,on}=api
-  const scene=el('section',{class:'stand','aria-label':'Roto pencil test'},root)
+  const scene=el('section',{class:'stand','aria-label':brandName+' pencil test'},root)
   const stage=el('div',{class:'gate'},scene)
   const raw=el('button',{class:'raw',type:'button','aria-label':'Return to the inked frame'})
   el('img',{src:p.images?.[0],alt:'',draggable:false},raw)
@@ -57,20 +58,35 @@ export function mount(root,p,api){
   el('div',{class:'cover'},scene)
   const path=(g,d,fill='currentColor',opts={})=>svg('path',{d,fill,...opts},g)
   // A single brush-built signature, set low enough to leave the glasses exposed.
-  const signature=svg('svg',{class:'script',role:'img','aria-label':'Roto',viewBox:'0 0 542 242'},scene)
+  const signature=svg('svg',{class:'script',role:'img','aria-label':brandName,viewBox:'0 0 542 242'},scene)
   const letters=svg('g',{transform:'translate(2 2)'},signature)
-  path(letters,'M45 195 Q91 113 140 51 Q153 35 162 44 Q170 55 158 72 Q102 145 71 201 Q59 221 49 216 Q38 211 45 195Z')
-  path(letters,'M48 109 C14 131 -1 114 13 89 C39 45 146 5 212 19 C282 34 245 94 177 117 Q142 128 121 130 C148 141 148 193 174 207 C193 218 233 217 261 209 Q222 237 186 233 C122 230 131 166 98 144 Q86 139 98 125 C114 109 155 116 204 72 C255 23 139 23 52 85 C29 101 31 109 54 100Z')
-  function loop(x,y){
-    path(letters,'M0 26 C-57 45 -95 125 -49 131 C-10 136 34 75 29 45 C27 29 13 18 0 26ZM-6 44 C0 52 6 55 12 57 C6 86 -35 120 -43 111 C-50 101 -36 66 -6 44Z','currentColor',
-      {transform:'translate('+x+' '+y+')','fill-rule':'evenodd'})
+  if(brandName===meta.brand){
+    path(letters,'M45 195 Q91 113 140 51 Q153 35 162 44 Q170 55 158 72 Q102 145 71 201 Q59 221 49 216 Q38 211 45 195Z')
+    path(letters,'M48 109 C14 131 -1 114 13 89 C39 45 146 5 212 19 C282 34 245 94 177 117 Q142 128 121 130 C148 141 148 193 174 207 C193 218 233 217 261 209 Q222 237 186 233 C122 230 131 166 98 144 Q86 139 98 125 C114 109 155 116 204 72 C255 23 139 23 52 85 C29 101 31 109 54 100Z')
+    function loop(x,y){
+      path(letters,'M0 26 C-57 45 -95 125 -49 131 C-10 136 34 75 29 45 C27 29 13 18 0 26ZM-6 44 C0 52 6 55 12 57 C6 86 -35 120 -43 111 C-50 101 -36 66 -6 44Z','currentColor',
+        {transform:'translate('+x+' '+y+')','fill-rule':'evenodd'})
+    }
+    loop(254,62)
+    path(letters,'M246 108 C255 83 274 98 282 106 Q293 118 321 100 C304 137 265 134 246 108Z')
+    path(letters,'M373 34 C384 18 409 19 396 43 Q335 124 330 155 C323 185 373 155 402 125 Q387 167 341 189 C311 203 295 182 302 153 Q311 117 373 34Z')
+    path(letters,'M300 75 C330 68 420 63 460 72 Q481 76 471 83 C424 82 345 92 299 98 C280 101 280 84 300 75Z')
+    loop(451,68)
+    path(letters,'M438 117 C450 89 465 99 476 111 Q499 133 536 108 Q517 144 475 137 C461 134 447 124 438 117Z')
+  }else{
+    // Reserve the brush underline and the selected pencil's ink for the new signature.
+    const word=svg('text',{'font-family':'Newsreader, Georgia, serif','font-style':'italic',
+      'font-size':180,'font-weight':730,'letter-spacing':'-.065em',fill:'currentColor'},letters,brandName)
+    function fitName(){
+      const box=word.getBBox()
+      if(!box.width||!box.height)return
+      const scale=Math.min(1,514/box.width,175/box.height)
+      const left=268-(box.x+box.width/2)*scale,top=185-(box.y+box.height)*scale
+      word.setAttribute('transform','translate('+left+' '+top+') scale('+scale+')')
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
   }
-  loop(254,62)
-  path(letters,'M246 108 C255 83 274 98 282 106 Q293 118 321 100 C304 137 265 134 246 108Z')
-  path(letters,'M373 34 C384 18 409 19 396 43 Q335 124 330 155 C323 185 373 155 402 125 Q387 167 341 189 C311 203 295 182 302 153 Q311 117 373 34Z')
-  path(letters,'M300 75 C330 68 420 63 460 72 Q481 76 471 83 C424 82 345 92 299 98 C280 101 280 84 300 75Z')
-  loop(451,68)
-  path(letters,'M438 117 C450 89 465 99 476 111 Q499 133 536 108 Q517 144 475 137 C461 134 447 124 438 117Z')
   path(letters,'M236 228 C323 209 418 205 527 205 Q552 204 536 193 C482 180 323 193 236 228Z')
   const compare=el('button',{class:'compare',type:'button'},scene)
   const symbol=svg('svg',{viewBox:'0 0 32 32','aria-hidden':true},compare)

@@ -20,7 +20,7 @@ node "<skill>/scripts/designs.mjs" --show radial-proofbook --json
 node "<skill>/scripts/designs.mjs" --take radial-proofbook --to ./print-wheel --images ./covers
 ```
 
-Search returns a short list with paths to local stills. Open two different options at the same width before choosing a crop. Omit `--kind` to search across all four kinds. Use `--list --kind transition` to browse one family of work. To see the collection in a browser, run `--gallery`, open the printed loopback address and stop the process when done. Search, preview, switch to phone, scrub a transition, try keyboard input and change the content. Browser notes and pins stay in local storage on the same origin. Use a fixed available port with `--port` to return to them later.
+Search returns a short list with paths to local stills. Open two different options at the same width before choosing a crop. Omit `--kind` to search across all four kinds. Use `--list --kind transition` to browse one family of work. To see the collection in a browser, run `--gallery`, open the printed loopback address and stop the process when done. Search, preview, switch to phone, scrub a transition, try keyboard input and change the content. Notes and pins stay in local storage on the same origin. Photos and unsaved content edits live in this tab. Use a fixed available port with `--port` to return to them later.
 
 Look first at the frame before the user moves. Two images that must be compared need a different treatment from an archive of thirty prints. A text effect cannot rescue a vague headline. If the task calls for a quiet reading surface, give it one.
 
@@ -34,12 +34,13 @@ Look first at the frame before the user moves. Two images that must be compared 
 
 ## Carry a brand between layouts
 
-Open the related thumbnails under a brand to inspect how its parts work across the sequence. The inspector can remember colours and type in the current tab. Save the style as JSON to reuse it later, or open a workbook result that contains a `palette`. The typeface has a separate checkbox so you can keep a headline's original width. Undo the last transfer if the result obscures a subject. The displayed contrast ratio compares solid ink with solid paper. Read text over actual images at more than one point in the animation.
+Open the related thumbnails under a brand to inspect how its parts work across the sequence. The inspector can remember colours and type in the current tab. Where you see **Project name**, change the name in place or copy it to the other chapters. Undo preserves later individual edits. Save the style as JSON to reuse it later, or open a workbook result that contains a `palette`. The typeface has a separate checkbox so you can keep a headline's original width. Undo the last transfer if the result obscures a subject. The displayed contrast ratio compares solid ink with solid paper. Read text over actual images at more than one point in the animation.
 
 Pass a palette file to the command to do the same from a script. Only matching fields are applied. A design can expose a subset. Its specific `--preset` values and part overrides still take precedence. An external font needs to be available in the host project.
 
 ```json
 {
+  "brandName": "Paper Trail",
   "paper": "#f0eee3",
   "ink": "#132c25",
   "accent": "#ab3a24",
@@ -53,20 +54,21 @@ node "<skill>/scripts/designs.mjs" --take half-turn --to ./edition --brand ./pal
 
 ## Edit a set of images or objects
 
-Use the list controls for individual values. For a table of records, edit the fields in each row or switch to JSON to paste the full list. Reorder photos by dragging, using the arrow controls or pressing Alt and an arrow key. Check any linked captions, focal points and credits. The editor moves recognized lists of equal length together unless you turn this off. Reordering cannot correct a crop or a description for a newly chosen image.
+Use the list controls for individual values. For a table of records, edit the fields in each row or switch to JSON to paste the full list. Reorder photos by dragging, using the arrow controls or pressing Alt and an arrow key. Check any linked captions, focal points and credits. The editor moves recognized lists of equal length together unless you turn this off. For recognized photo fields the editor proposes a title from the filename and clears sample credit lines. A new picture can still need alt text, rights, crop or subject notes. Check the rendered result, especially on the phone and in any print output.
 
-Download the project to keep your changes. The ZIP contains `settings.json` alongside the referenced files. Import those settings and the requested images to resume a single design in the gallery, or pass that file to `--preset`. Keep the `media` folder next to the file when using the command. Repeat `--images` on a new extraction if that folder supplied your replacements. Use explicit relative paths in a preset for a selection you want to recall exactly.
+Download the project to keep your changes. The ZIP contains `settings.json` alongside the referenced files. Import those settings and the requested images to resume a single design in the gallery, or pass that file to `--preset`. Keep the `media` folder next to the file when using the command. Use explicit relative paths for a selection you want to recall exactly. Each source path must be a single filename inside that adjacent `media` folder. Validation errors name the affected chapter and field. Fix those before exporting.
 
 ## Export a sequence
 
-When a layout has a curated series, open it in reading order. Keep the chapters that support the same task as the content you are building. The entire series is available from the gallery and the command. Select any layout from the set.
+When a layout has a curated series, open it in reading order. Keep the chapters that support the same task as the content you are building. The gallery's **Chapters and order** controls can omit or rearrange sections. Use the same order with `--chapters`. Include the selected ID and at least one other distinct chapter from the same series. Use `--series` for the whole set.
 
 ```sh
 node "<skill>/scripts/designs.mjs" --take half-turn --series --to ./print-run
+node "<skill>/scripts/designs.mjs" --take half-turn --chapters half-turn,half-turn-postcard --to ./postcards
 node "<skill>/scripts/designs.mjs" --take half-turn --series --to ./new-run --brand ./palette.json --preset ./print-run/settings.json
 ```
 
-A single preset changes its named selection. Start with that layout's ID when you pass it with `--series`. A series file has the brand name and a `chapters` object keyed by layout ID. Values are individual presets. A partial set works too. An explicit setting wins over a shared palette. To import only one section into the gallery, open it and choose the matching series file.
+A single preset changes its named selection. Start with that layout's ID when you pass it with `--series`. The series file stores the original catalog `brand`, the selected `order` and a `chapters` object keyed by layout ID. Values are individual presets. Keep the catalog brand stable when editing a visible project name. You can supply a new order with `--chapters` when using a saved file. An explicit setting wins over a shared palette. To import only one section into the gallery, open it and choose the matching series file.
 
 The combined export keeps one copy of each required module. Read the ordered `chapters` array from `index.mjs`, call `mountChapter(element, id, options)` on a separate host for each section and release it with `destroy()`. For a single entrance on reaching the viewport, call `playOnEntry(element, controller)` and run the returned cleanup before destroying the controller. Moving focus into the section or using it first cancels the entrance.
 
@@ -83,6 +85,77 @@ export function PrintSelection() {
   return <Chapter id="half-turn-register" options={{props: {frequency: 24}}} />
 }
 ```
+
+### Connect a print to its postcard
+
+In the Half Turn index, choose up to 36 images. Edit titles and credits before choosing **Use these prints throughout the series**. This changes the available pictures across the four layouts. During reading, opening a print selects it for the ink study and postcard, even if the visitor has already written a note. The sample HTML and React `Series` connect the sections.
+
+With `--images`, Half Turn uses up to 36 files in numeric order and derives the initial titles from their filenames. To bind specific credits, create this `edition.json` beside a `media` folder. Give each work a stable, unique ID. Use `focusY` from 0 at the top to 1 at the bottom, and add `text` for a custom ink study caption.
+
+```json
+{
+  "brand": "Half Turn",
+  "works": [
+    {"id":"dusk", "image":"./media/tides.webp", "title":"Tides", "alt":"Two skiffs by a pier", "credit":"Studio Navis", "format":"26 × 40 cm", "focusY":0.6},
+    {"id":"noon", "image":"./media/almanac.webp", "title":"Almanac", "alt":"Poppies against sky", "credit":"Studio Navis", "format":"30 × 40 cm"}
+  ]
+}
+```
+
+```sh
+node "<skill>/scripts/designs.mjs" --take half-turn --chapters half-turn,half-turn-postcard --preset ./edition.json --brand ./palette.json --to ./pair
+```
+
+To place your own text between two chapters, share a link within that pair. Each edition has its own state. Keep the hosts at a measurable height and provide your own fallback copy.
+
+```tsx
+'use client'
+
+import { useState } from 'react'
+import { Chapter } from './pair/Series'
+import { createPrintLink } from './pair/index.mjs'
+
+export function PrintAndSend() {
+  const [connect] = useState(createPrintLink)
+  return <>
+    <Chapter id="half-turn" connect={connect} fallback={<p>Choose Tides or Almanac.</p>} />
+    <h2>Write a note for the back of your print</h2>
+    <Chapter id="half-turn-postcard" connect={connect} fallback={<p>Prints by Studio Navis</p>} />
+  </>
+}
+```
+
+In a browser module, call `const connect = createPrintLink()` once. Pass `{connect}` as the third argument to each `mountChapter` call. Destroy each handle when its section unmounts.
+
+## Link progress to scrolling
+
+Try the scroll toggle in the viewer or the single export's `preview.html`. Use this for a change that benefits from a reversible reading pace. Keep drag controls, long text and form input reachable. The reader honours reduced motion. Check the still frame contains the information a visitor needs.
+
+```tsx
+import ScrollDesign from './print-wheel/ScrollDesign'
+
+export function Wheel() {
+  return <ScrollDesign travel={1.5} still={0} fallback={<p>Printed covers from the archive</p>} />
+}
+```
+
+For native HTML, use an unpadded track with one direct child of a defined height. Set an `inset` in pixels if a persistent navigation bar occupies the top of the viewport. The default `travel` is 1.5 times the stage height. An optional `root` selects a scrolling ancestor. If the stage is taller than the viewport, the visitor can scroll through it freely.
+
+```js
+import { bindScroll, mountDesign } from './print-wheel/index.mjs'
+
+export function showWheel(track, host) {
+  host.style.height = '100svh'
+  const view = mountDesign(host)
+  const scroll = bindScroll(track, host, view, { travel: 1.5, still: 0 })
+  return () => {
+    scroll.destroy()
+    view.destroy()
+  }
+}
+```
+
+For an individual React chapter, pass `scroll={{ travel: 1.5, still: 0 }}` to `Chapter`. Avoid binding every chapter in succession. Reserve the effect for the part of the story that needs it.
 
 ## What a single export contains
 

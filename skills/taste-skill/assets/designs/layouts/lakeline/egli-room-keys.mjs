@@ -3,7 +3,7 @@ export const meta={
   parts:['noon-corner'],tags:['rooms','hotel','pricing','keys','interior'],ratio:1.55,
   use:'Compare the three rooms and work out a price for the whole stay, including breakfast.',
   interaction:'Choose an enamel key or swipe the room. Use the left and right arrows on the keys, then change the number of nights below.',
-  defaults:{paper:'#eef2e8',ink:'#103d3c',accent:'#aa392a',font:'Newsreader, Georgia, serif',duration:1140,
+  defaults:{brandName:'Pension Egli',paper:'#eef2e8',ink:'#103d3c',accent:'#aa392a',font:'Newsreader, Georgia, serif',duration:1140,
     images:['@rooms/9','@rooms/4','@rooms/0'],
     rooms:[
       {name:'Garden room',rate:165,detail:'A double on the ground floor. No stairs, and just a few steps to the apple trees.',alt:'Daylight falling across a bed near a large window'},
@@ -12,6 +12,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,svg,on}=api
   const rooms=meta.defaults.rooms.map((item,i)=>({...item,...p.rooms?.[i]}))
   const photos=p.images?.length?p.images:[null]
@@ -82,7 +83,7 @@ export function mount(root,p,api){
       .included{font-size:min(1.75cqw,2.9cqh)}
     }
   `)
-  const house=el('section',{class:'house','aria-label':'Choose a room at Pension Egli'},root)
+  const house=el('section',{class:'house','aria-label':'Choose a room at '+brandName},root)
   const room=el('div',{class:'room'},house)
   const planes=[0,1].map(()=>{
     const face=el('div',{class:'view'})

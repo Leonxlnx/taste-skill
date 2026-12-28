@@ -3,11 +3,13 @@ export const meta={
   tags:['acoustics','materials','manufacture','print'],parts:['chladni-cut','weight-piston'],ratio:1.55,
   use:'Select an acoustic mode for a screen-printed speaker grille, then inspect the pattern before or after punching.',
   interaction:'Scrub across the plate, pick two mode numbers, or switch between solid steel and perforated metal.',
-  defaults:{paper:'#e3e5e9',ink:'#111115',accent:'#fa321b',font:'Unbounded, Arial, sans-serif',
+  defaults:{brandName:'FRET',paper:'#e3e5e9',ink:'#111115',accent:'#fa321b',font:'Unbounded, Arial, sans-serif',
     brand:'FRET',product:'Chladni speaker grille',finish:'Screen print on steel',modes:[[1,2],[2,5],[3,7],[4,6],[5,9]],duration:4800}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const lettering=p.brand===meta.defaults.brand?brandName.toUpperCase():p.brand
   api.css(`
     .table{position:absolute;inset:0;isolation:isolate}
     .name{position:absolute;top:50%;left:13%;width:96cqh;height:min(46cqh,34cqw);transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none}
@@ -59,7 +61,7 @@ export function mount(root,p,api){
   `)
   const table=api.el('div',{class:'table'},root)
   const name=api.el('div',{class:'name'},table)
-  const stamp=api.part('weight-piston',name,{text:p.brand,font:p.font,paper:'transparent',ink:p.ink,accent:p.accent})
+  const stamp=api.part('weight-piston',name,{text:lettering,font:p.font,paper:'transparent',ink:p.ink,accent:p.accent})
   stamp.seek(1)
   const blank=api.el('div',{class:'blank'},table)
   const art=api.el('div',{class:'print'},blank)

@@ -4,6 +4,7 @@ export const meta={
   use:'Explore seven live scores written for a pier and the water below it.',
   interaction:'Scrub across the illuminated sign, select a day or use the arrow keys to change the score, start time and seascape.',
   defaults:{
+    brandName:'Bathyscope',
     text:'Bathyscope',venue:'Live sound at North Pier',paper:'#071832',ink:'#f3f5ff',accent:'#faf071',
     font:'"Barlow Condensed", Impact, sans-serif',duration:3420,
     images:['@coast/0','@coast/1','@coast/7','@coast/3','@coast/9','@coast/5','@coast/6'],
@@ -21,6 +22,8 @@ export const meta={
 
 export function mount(root,p,api){
   const {el,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const wordmark=p.text===meta.defaults.text?brandName:String(p.text??brandName)
   const shows=Array.isArray(p.programme)&&p.programme.length?p.programme:meta.defaults.programme
   const shots=Array.isArray(p.images)?p.images:[]
   api.css(`
@@ -89,8 +92,22 @@ export function mount(root,p,api){
   const brand=el('div',{class:'brand'},mast)
   const mark=svg('svg',{viewBox:'0 0 78 54',fill:'none','aria-hidden':true},brand)
   const waves=[0,1,2].map(i=>svg('path',{stroke:'currentColor','stroke-width':6.3,transform:'translate(0 '+(3+13*i)+')'},mark))
-  el('span',{},brand,p.text)
+  el('span',{},brand,wordmark)
   el('div',{class:'venue'},mast,p.venue)
+  if(wordmark!==meta.brand){
+    brand.style.whiteSpace='nowrap'
+    brand.style.width='max-content'
+    function fitMast(){
+      brand.style.fontSize=''
+      const space=mast.clientWidth-2,full=brand.scrollWidth
+      if(space>0&&full>space){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(brand).fontSize)
+        brand.style.fontSize=(size*space/full)+'px'
+      }
+    }
+    api.resize(fitMast)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitMast()})
+  }
   const board=el('div',{class:'board'},pier)
   const sign=api.part('marquee-days',board,{
     items:shows.map(x=>String(x[0])),paper:'transparent',ink:p.ink,accent:p.accent,font:p.font,duration:2280

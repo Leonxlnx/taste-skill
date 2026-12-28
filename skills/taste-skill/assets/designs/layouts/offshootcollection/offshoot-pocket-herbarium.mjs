@@ -5,6 +5,7 @@ export const meta={
   use:'Finish the day at Fern House with a pocket herbarium to bind. Each illustrated cover comes with its own printable sheet.',
   interaction:'Choose a book by pressing its cover or using the arrows. Open the binding guide or save the selected A4 sheet as a vector file.',
   defaults:{
+    brandName:'Offshoot',
     paper:'#d6fe8a',ink:'#102c20',accent:'#55e038',font:'Unbounded, Arial, sans-serif',
     stock:'#fffeef',blue:'#173c9c',petal:'#f79cba',date:'18 May',venue:'Fern House, Leeds',
     time:'15.30',title:['Pocket','herbarium'],name:'Offshoot',
@@ -118,11 +119,11 @@ function cover(api,p,i){
 
 // Two half sheets nest with their unprinted sides touching. The outer spread
 // has the cover on the right, and the inner spread accepts two impressions.
-function sheet(api,p,face,plant){
+function sheet(api,p,face,plant,imprint){
   const {svg}=api
   const page=svg('svg',{viewBox:'0 0 840 1188',width:'210mm',height:'297mm',
     'font-family':'Arial, sans-serif',fill:p.ink,role:'img','aria-label':plant+' pocket herbarium. Cut across the centre and fold along the dotted guides.'})
-  svg('title',{},page,p.name+' · '+plant)
+  svg('title',{},page,imprint+' · '+plant)
   svg('rect',{width:840,height:1188,fill:'white'},page)
   const front=face.cloneNode(true)
   front.setAttribute('x',420);front.setAttribute('width',420);front.setAttribute('height',594)
@@ -131,7 +132,16 @@ function sheet(api,p,face,plant){
     svg('text',{x,y,'font-family':font,'font-size':size,'font-weight':weight,
       textLength:width,lengthAdjust:width?'spacingAndGlyphs':null},page,copy)
   }
-  write(34,84,p.name,63,346,770,p.font)
+  // The loose SVG may be opened without the display font. Keep the advance in the file.
+  let size=63,width=346
+  if(imprint!==meta.brand){
+    const ruler=api.el('canvas').getContext('2d')
+    ruler.font='770 63px '+p.font
+    const natural=Math.max(1,ruler.measureText(imprint).width)
+    width=Math.min(width,natural)
+    size*=Math.min(1,1.08*width/natural)
+  }
+  write(34,84,imprint,size,width,770,p.font)
   write(38,121,p.date+'  /  '+p.venue,21,Math.min(338,(String(p.date).length+String(p.venue).length+4)*10.4),600)
   write(38,214,'This field book belongs to',21,null,600)
   svg('path',{d:'M38 278H376',stroke:p.ink,'stroke-width':1.4},page)
@@ -152,6 +162,10 @@ function sheet(api,p,face,plant){
 
 export function mount(root,p,api){
   const {el,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const imprint=p.name===meta.defaults.name?brandName:String(p.name??brandName)
+  const slug=imprint.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,'-')
+  const fileStem=Array.from(slug).slice(0,48).join('').replace(/^-+|-+$/g,'')||'field-book'
   api.css(`
     .bindery{position:relative;width:100%;height:100%;--desk:var(--accent);background:var(--desk);--space:17%;overflow:hidden}
     .turn{position:absolute;inset:0 0 var(--space)}
@@ -282,14 +296,14 @@ export function mount(root,p,api){
       book.setAttribute('aria-label',side?'Select '+names[i]:'Open the binding guide for '+names[i])
     })
     if(!pages[chosen]){
-      const page=sheet(api,p,covers[chosen].face,name)
+      const page=sheet(api,p,covers[chosen].face,name,imprint)
       const source=new XMLSerializer().serializeToString(page)
       urls[chosen]=URL.createObjectURL(new Blob([source],{type:'image/svg+xml;charset=utf-8'}))
       pages[chosen]=page
     }
     paper.replaceChildren(pages[chosen])
     save.href=urls[chosen]
-    save.download='offshoot-'+['ginkgo','wood-anemone','dandelion'][chosen]+'.svg'
+    save.download=fileStem+'-'+['ginkgo','wood-anemone','dandelion'][chosen]+'.svg'
     save.setAttribute('aria-label','Save the '+name+' herbarium as a printable A4 SVG')
   }
   api.resize((w,h)=>{tall=w<=h;arrange(false)})

@@ -4,6 +4,7 @@ export const meta = {
   use:'A silent rehearsal poster for the opening unison in a five-vowel choral work.',
   interaction:'Choose a vowel, swipe the mouth, or cue all five syllables. Sing along on a single note.',
   defaults:{
+    brandName:'Voce Viva',
     paper:'#ffe74f',ink:'#260c23',accent:'#eb2041',font:'Archivo, Arial, sans-serif',
     ensemble:'Voce Viva',credit:'A study for voices in unison',cue:'Cue the chorus',
     directions:['Open wide','Lift the cheeks','Spread the lips','Round the lips','Narrow the opening'],
@@ -12,6 +13,8 @@ export const meta = {
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const ensemble=p.ensemble===meta.defaults.ensemble?brandName:p.ensemble
   api.css(`
     .rehearsal{position:absolute;inset:0;isolation:isolate;color:var(--ink);font-family:var(--font)}
     .bill{position:absolute;top:3.4%;left:0;right:0;height:12%;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:center;pointer-events:none}
@@ -62,8 +65,25 @@ export function mount(root,p,api){
   const logo=api.el('div',{class:'signature'},head)
   const sign=api.svg('svg',{viewBox:'0 0 78 64','aria-hidden':'true',fill:'currentColor'},logo)
   // Two open songbooks make the V ligature.
-  api.svg('path',{d:'M0 5Q15 4 25 15L37 60Q23 50 11 51ZM27 10Q32 5 41 3L40 52ZM41 60L46 7Q56 1 66 3L58 21Q70 16 78 18L63 54Q48 52 41 60Z'},sign)
-  api.el('strong',{},logo,p.ensemble)
+  if(ensemble===meta.brand){
+    api.svg('path',{d:'M0 5Q15 4 25 15L37 60Q23 50 11 51ZM27 10Q32 5 41 3L40 52ZM41 60L46 7Q56 1 66 3L58 21Q70 16 78 18L63 54Q48 52 41 60Z'},sign)
+  }else{
+    // Keep an open score in place of the V monogram.
+    api.svg('path',{d:'M2 9Q22 5 37 16V57Q22 46 2 50ZM76 9Q56 5 41 16V57Q56 46 76 50Z'},sign)
+    api.svg('path',{d:'M10 21Q20 20 30 25M10 31Q20 30 30 35M48 25Q58 20 68 21M48 35Q58 30 68 31',fill:'none',stroke:p.paper,'stroke-width':3},sign)
+  }
+  const choir=api.el('strong',{},logo,ensemble)
+  if(ensemble!==meta.brand){
+    function fit(){
+      choir.style.fontSize=''
+      choir.style.letterSpacing='-.075em'
+      if(choir.clientWidth&&choir.scrollWidth>choir.clientWidth){
+        choir.style.fontSize=.97*choir.clientWidth/choir.scrollWidth+'em'
+      }
+    }
+    api.resize(fit)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   api.el('small',{},head,p.credit)
   const word=api.el('div',{class:'word','aria-hidden':'true'},scene)
   const glyph=cls=>api.svg('path',{'fill-rule':'evenodd'},api.svg('svg',{class:cls,viewBox:'0 0 300 500',preserveAspectRatio:'none'},word))

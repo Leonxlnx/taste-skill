@@ -3,12 +3,13 @@ export const meta={
   tags:['eyewear','fashion','portrait','diptych'],parts:['mutual-orbit'],ratio:1.55,
   use:'Introduce a sun collection with a pair of fashion photographs set into a single oversize frame.',
   interaction:'Open either lens for the full portrait. Press the photograph or Escape to see the pair again. The arrows switch between portraits.',
-  defaults:{paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Doppel',paper:'#0f0f0e',ink:'#f6f7f2',accent:'#eaff54',font:'Archivo, Arial, sans-serif',
     images:['@fashion/1','@fashion/4'],foci:[[.313,.24,2.1],[.49,.34,1.26]],
     portraits:['Dark round glasses beneath a fedora','Window reflections in mirrored round lenses'],duration:5100}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const e=api.el,s=api.svg
   api.css(`
     .print{position:absolute;inset:0;background:var(--accent);color:var(--paper);user-select:none;--cap:min(23cqw,22.4cqh)}
@@ -36,6 +37,18 @@ export function mount(root,p,api){
   // The cut of the campaign masthead is identical to the stamp on the folded frames.
   function mast(parent,attrs){
     const name=s('svg',{viewBox:'0 0 655 116',preserveAspectRatio:'none',...attrs},parent)
+    if(brandName!==meta.brand){
+      name.setAttribute('preserveAspectRatio','xMidYMid meet')
+      const type={'font-family':'var(--font)','font-weight':900,'font-size':100,'letter-spacing':-5}
+      const lines=s('text',type,name,brandName.toUpperCase())
+      function fitMark(){
+        const {x,y,width,height}=lines.getBBox()
+        if(width>0&&height>0)name.setAttribute('viewBox',[x-5,y,width+10,height].join(' '))
+      }
+      api.resize(fitMark)
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitMark()})
+      return name
+    }
     const p='M0 2H58C92 2 108 15 108 41S91 81 60 81H39V114H0ZM39 30V54H56C66 54 70 50 70 42S66 30 56 30Z'
     for(const [x,d] of [[0,'M0 2H57C93 2 112 22 112 58S93 114 57 114H0ZM40 33V83H51C65 83 71 74 71 58S65 33 51 33Z'],
       [114,'M61 0C99 0 122 22 122 58S99 116 61 116 0 94 0 58 23 0 61 0ZM61 31C47 31 41 41 41 58S47 85 61 85 81 75 81 58 75 31 61 31Z'],
@@ -45,7 +58,7 @@ export function mount(root,p,api){
     return name
   }
   const page=e('div',{class:'print'},root)
-  mast(page,{class:'headline',role:'img','aria-label':'Doppel'})
+  mast(page,{class:'headline',role:'img','aria-label':brandName})
   const set=e('div',{class:'set',role:'group','aria-label':'Two sun portraits'},page)
   const host=e('div',{class:'negative',inert:'','aria-hidden':'true'},set)
   const takes=[0,1].map(i=>{

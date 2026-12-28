@@ -4,6 +4,7 @@ export const meta={
   use:'Review two translators’ choices for an original poem inspired by Monet’s Water Lilies. Compare any English draft with the French source.',
   interaction:'Scrub the miniature manuscripts or use the arrow keys to visit a draft. Choose Read in parallel to compare it to the original. Press the poem to replay the edits.',
   defaults:{
+    brandName:'Recto',
     paper:'#180f2c',ink:'#fffbf2',accent:'#d9fcaa',font:'Newsreader, Georgia, serif',duration:7600,
     images:['@art/2'],authors:['Léa','Finn'],
     original:['Un morceau de ciel','flotte sur l’étang.','Un poisson passe.','Le jour se plisse.'],
@@ -13,6 +14,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const first=Array.isArray(p.lines)&&p.lines.length?p.lines:meta.defaults.lines
   const source=Array.isArray(p.original)&&p.original.length?p.original:meta.defaults.original
   const edits=(Array.isArray(p.edits)?p.edits:meta.defaults.edits).filter(v=>v&&Number.isInteger(v[1])&&v[1]>=0&&v[1]<first.length)
@@ -56,7 +58,7 @@ export function mount(root,p,api){
       .parallel{bottom:22%}
     }
   `)
-  const pond=api.el('section',{class:'pond','aria-label':'Recto translation history'},root)
+  const pond=api.el('section',{class:'pond','aria-label':brandName+' translation history'},root)
   if(p.images?.length)api.el('img',{class:'picture',src:p.images[0],alt:''},pond)
   api.el('div',{class:'wash'},pond)
   const marks=api.svg('svg',{class:'marks',viewBox:'0 0 174 133','aria-hidden':true},pond)

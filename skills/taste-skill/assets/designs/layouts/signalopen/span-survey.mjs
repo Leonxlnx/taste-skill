@@ -5,6 +5,7 @@ export const meta={
   use:'Explore six pairs of architectural photographs. Each pleated print alternates between two views of a recurring shape.',
   interaction:'Aim the truss lettering with a drag. Pull a plate forward or use arrows, then open its study by name. Drag the pleats or press Left and Right to turn the print. Escape returns to the survey.',
   defaults:{
+    brandName:'Span',
     paper:'#2448DE',ink:'#FBFCFF',accent:'#A8DDFE',font:'Archivo, Arial, sans-serif',duration:3400,text:'SPAN',
     images:['@city/8','@city/2','@city/1','@city/7','@city/4','@city/9'],
     pairs:['@rooms/8','@rooms/1','@city/5','@city/6','@rooms/7','@rooms/3'],
@@ -21,6 +22,8 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const headline=p.text===meta.defaults.text?brandName.toUpperCase():p.text
   const files=(p.images||[]).filter(Boolean)
   const pair=(p.pairs||[]).filter(Boolean)
   const name=i=>String(p.names?.[i]||'Architectural study '+(i+1))
@@ -63,12 +66,17 @@ export function mount(root,p,api){
     }
   `)
   const host=api.el('div',{class:'box'},root)
-  const yard=api.el('div',{class:'yard',role:'region','aria-label':p.text+' — architectural photographs'})
+  const yard=api.el('div',{class:'yard',role:'region','aria-label':headline+' — architectural photographs'})
   const relief=api.el('div',{class:'relief',role:'region','aria-label':'Pleated photographic diptych'})
   const turn=api.transition('gallery-elbow',host,yard,relief,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font})
   const sign=api.el('div',{class:'sign'},yard)
   const row=api.el('div',{class:'row'},yard)
-  const letters=api.part('space-truss',sign,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,text:p.text,duration:p.duration})
+  if(headline!==meta.defaults.text){
+    // Longer lettering needs a taller projection to keep the cross-bracing legible.
+    const stretch=Math.max(1,Math.min(1.6,Array.from(String(headline)).length/7))
+    sign.style.scale='1 '+stretch
+  }
+  const letters=api.part('space-truss',sign,{paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,text:headline,duration:p.duration})
   const stack=api.part('quarry-run',row,{paper:'transparent',ink:'#06112D',accent:p.accent,images:files,duration:1450})
   const study=api.el('button',{class:'study',type:'button'},yard)
   const title=api.el('span',{'aria-live':'polite'},study)

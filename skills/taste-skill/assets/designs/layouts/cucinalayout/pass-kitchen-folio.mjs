@@ -3,7 +3,7 @@ export const meta={
   parts:['mise-en-pieces','register-shift'],tags:['kitchen','photography','print','editorial','collage'],
   use:'Open three photographs of kitchen work to read individual captions and photographer credits.',
   interaction:'Pull a torn edge to recompose the photographs or tap a frame to enlarge it. Tap again to see the spread. Pull the red ink on the masthead to shift the print.',
-  defaults:{paper:'#fafcff',ink:'#073275',accent:'#f0472a',font:'Archivo, Arial, sans-serif',duration:3960,
+  defaults:{brandName:'Pass',paper:'#fafcff',ink:'#073275',accent:'#f0472a',font:'Archivo, Arial, sans-serif',duration:3960,
     masthead:'PASS',images:['@kitchen/1','@kitchen/6','@kitchen/4'],
     headlines:['At the rollers','A pinch of green','Linguine al pesto','Before the first bite'],
     captions:['In Mérida, Mexico, fresh ribbons leave the rollers and fall between flour-dusted fingers.',
@@ -13,6 +13,7 @@ export const meta={
     credits:['Jorge Zapata','Kristin Hardwick','Benoît Prieur']}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg}=api
   api.css(`
     .folio{position:absolute;inset:0;display:grid;grid-template-columns:37% 1fr 17%;grid-template-rows:minmax(0,1fr) 29%;grid-template-areas:'print print print' 'name copy fork'}
@@ -37,8 +38,9 @@ export function mount(root,p,api){
       p{max-width:58ch}
     }
   `)
-  const field=(k,i)=>String(p[k]?.[i]||meta.defaults[k][i])
-  const folio=el('article',{class:'folio','aria-label':'Pass kitchen photographs'},root)
+  // Empty slots are intentional when a photograph has no caption or credit.
+  const field=(k,i)=>String(p[k]?.[i]??'')
+  const folio=el('article',{class:'folio','aria-label':brand+' kitchen photographs'},root)
   const print=el('div',{class:'print'},folio),title=el('div',{class:'name'},folio)
   const caption=el('div',{class:'copy','aria-live':'polite','aria-atomic':'true'},folio)
   const headline=el('h2',{},caption),description=el('p',{},caption),credit=el('cite',{},caption)
@@ -57,14 +59,16 @@ export function mount(root,p,api){
   const blue=strike('var(--ink)'),red=strike('var(--accent)')
   blue.setAttribute('transform','rotate(24 85 110)')
   const spread=api.part('mise-en-pieces',print,{images:p.images,paper:p.paper,ink:'#131520',accent:p.accent,captions:[0,1,2].map(i=>field('headlines',i)),duration:p.duration*.65})
-  const press=api.part('register-shift',title,{text:p.masthead,paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration*.5})
+  const masthead=p.masthead===meta.defaults.masthead?brand.toUpperCase():p.masthead
+  const press=api.part('register-shift',title,{text:masthead,paper:p.paper,ink:p.ink,accent:p.accent,font:p.font,duration:p.duration*.5})
   let current=-2,drag
   function report(i){
     if(current===i)return
     current=i
     const n=i<0?3:i
     headline.textContent=field('headlines',n);description.textContent=field('captions',n)
-    credit.textContent=i<0?'':'Photograph by '+field('credits',i)
+    const byline=i<0?'':field('credits',i).trim()
+    credit.textContent=byline?'Photograph by '+byline:''
     caption.scrollTop=0
   }
   api.on(print,'select',e=>report(e.detail.index))

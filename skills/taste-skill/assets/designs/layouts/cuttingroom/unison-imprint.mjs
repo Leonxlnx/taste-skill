@@ -3,11 +3,13 @@ export const meta={
   tags:['vector','identity','screen print','tote','boolean paths'],parts:['arch-compound'],ratio:1.55,
   use:'Cut a symbol from two banks of arcs and proof the resulting vector on a hanging canvas bag.',
   interaction:'Pull an arch or nudge it with arrow keys. Release to print it. Try any of the four path operations to compare the same mark in one ink.',
-  defaults:{paper:'#e4e6ff',ink:'#211749',accent:'#5931e3',font:'Archivo, Arial, sans-serif',
+  defaults:{brandName:'Unison',paper:'#e4e6ff',ink:'#211749',accent:'#5931e3',font:'Archivo, Arial, sans-serif',
     brand:'Unison',imprint:'Bogen',cloth:'#ffe049',images:['@material/0'],duration:5100}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const displayName=brandName===meta.brand?p.brand:brandName
   api.css(`
     .bench{position:absolute;inset:0;--half:55%;--wall:color-mix(in srgb,var(--accent) 74%,var(--paper))}
     .brand{position:absolute;left:5cqw;top:11.2%;display:flex;align-items:center;
@@ -35,12 +37,35 @@ export function mount(root,p,api){
     }
   `)
   const {el,svg}=api
-  const scene=el('section',{class:'bench','aria-label':p.brand+' vector proof'},root)
+  const scene=el('section',{class:'bench','aria-label':displayName+' vector proof'},root)
   const brand=el('div',{class:'brand'},scene)
   const union=svg('svg',{viewBox:'0 0 116 100','aria-hidden':true},brand)
   const path=(parent,d,fill='currentColor',attrs={})=>svg('path',{d,fill,...attrs},parent)
-  path(union,'M0 5H25V58Q25 76 41 76T57 58V5H81V58Q81 99 41 99T0 58ZM34 5H58V58Q58 76 74 76T90 58V5H115V58Q115 99 74 99T34 58Z','currentColor',{'fill-rule':'evenodd'})
-  el('span',{},brand,p.brand)
+  if(displayName===meta.brand)path(union,'M0 5H25V58Q25 76 41 76T57 58V5H81V58Q81 99 41 99T0 58ZM34 5H58V58Q58 76 74 76T90 58V5H115V58Q115 99 74 99T34 58Z','currentColor',{'fill-rule':'evenodd'})
+  else{
+    // The original symbol overlaps two U shapes. Repeat the new initial in its place.
+    const initial=Array.from(String(displayName).trim())[0]?.toUpperCase()||''
+    for(const x of [38,78])svg('text',{x,y:82,fill:'currentColor','text-anchor':'middle',
+      'font-size':96,'font-weight':900,textLength:67,lengthAdjust:'spacingAndGlyphs'},union,initial)
+  }
+  const lettering=el('span',{},brand,displayName)
+  if(displayName!==meta.brand){
+    brand.style.width='max-content'
+    brand.style.letterSpacing='-.06em'
+    Object.assign(lettering.style,{minWidth:'0',overflow:'visible',whiteSpace:'normal',textWrap:'balance'})
+    const fitName=(w,h)=>{
+      let low=0,high=w>h?Math.min(w*.066,h*.10):Math.min(w*.102,h*.064)
+      for(let i=0;i<9;i++){
+        const size=(low+high)/2
+        brand.style.fontSize=size+'px'
+        if(lettering.scrollWidth<=lettering.clientWidth&&brand.offsetHeight<=h*.105)low=size
+        else high=size
+      }
+      brand.style.fontSize=low+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName(root.clientWidth,root.clientHeight)})
+  }
   const host=el('div',{class:'tool'},scene)
   const tool=api.part('arch-compound',host,{ink:p.ink,paper:p.paper,accent:p.accent,font:p.font,duration:p.duration})
   const wall=el('div',{class:'wall'},scene)

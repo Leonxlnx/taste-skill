@@ -3,13 +3,14 @@ export const meta={
   parts:['punch-through'], tags:['photography','workshop','shutter','typography'], ratio:1.6,
   use:'Open an independent field class with a moving die cut and an expandable study of motion across a slit shutter.',
   interaction:'Pull sideways on the repeated print or use the arrow keys to open the shutter and read the first assignment. Tap the lettering to wind to a different negative.',
-  defaults:{paper:'#ffafd0',ink:'#1a101a',accent:'#bf225b',font:'Archivo, Arial, sans-serif',duration:2050,
+  defaults:{brandName:'Blur School',paper:'#ffafd0',ink:'#1a101a',accent:'#bf225b',font:'Archivo, Arial, sans-serif',duration:2050,
     text:'BLUR', name:'School of motion photography', introduction:'A one-afternoon field class',
     brief:'Pan with a runner at 1/30 s', hint:'Keep turning after the shutter closes.',
     images:['@motion/1','@motion/0','@motion/2','@motion/7','@motion/5']}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .cover{position:absolute;inset:0;display:grid;grid-template-rows:48% 11% 41%;background:var(--paper)}
     .headline{position:relative;width:105%;left:-2.5%;height:100%;margin:0}
@@ -43,11 +44,44 @@ export function mount(root,p,api){
       .cover{grid-template-rows:48% 16% 36%}
     }
   `)
-  const sheet=api.el('section',{class:'cover','aria-label':'Blur School photography class'},root)
-  const word=api.el('div',{class:'headline',role:'heading','aria-level':2,'aria-label':p.text},sheet)
-  const negative=api.part('punch-through',word,{
-    text:p.text,images:p.images.slice(1).length?p.images.slice(1):p.images,
+  const sheet=api.el('section',{class:'cover','aria-label':brandName+' photography class'},root)
+  const custom=brandName!==meta.brand&&p.text===meta.defaults.text
+  const heading=custom?brandName:p.text
+  const word=api.el('div',{class:'headline',role:'heading','aria-level':2,'aria-label':heading},sheet)
+  const plate=custom?api.el('div',{},word):word
+  function lettering(){
+    if(!custom)return heading
+    const letters=Array.from(heading.toUpperCase())
+    if(letters.length<4){
+      const width=105*letters.length/4
+      word.style.width=width+'%';word.style.left=(100-width)/2+'%'
+    }
+    const w=Math.max(1,word.clientWidth),h=Math.max(1,word.clientHeight)
+    let cut=heading
+    // The die divides its string into equal spans. Centre the nearest word space on the fold.
+    if(letters.length*h/w*.44>=2.25){
+      const middle=letters.length/2
+      const gap=letters.reduce((at,c,i)=>/\s/.test(c)&&Math.abs(i-middle)<Math.abs(at-middle)?i:at,-1)
+      if(gap>0&&Math.abs(gap-middle)<=middle*.53){
+        const left=letters.slice(0,gap).join(''),right=letters.slice(gap+1).join('')
+        cut=left+' '.repeat(Math.max(1,Math.abs(2*gap+1-letters.length)))+right
+      }
+    }
+    // Keep a tall phone from turning two lines into three mid-word fragments.
+    const height=Math.min(h,6*w/(.44*Array.from(cut.toUpperCase()).length))
+    plate.style.height=height+'px'
+    plate.style.transformOrigin='top left'
+    plate.style.transform='scaleY('+h/height+')'
+    return cut
+  }
+  let printed=lettering()
+  const negative=api.part('punch-through',plate,{
+    text:printed,images:p.images.slice(1).length?p.images.slice(1):p.images,
     paper:p.paper,ink:p.ink,accent:p.accent,font:'Anton, Impact, sans-serif',duration:p.duration*.65
+  })
+  if(custom)api.resize(()=>{
+    const next=lettering()
+    if(next!==printed){printed=next;negative.update({text:next})}
   })
   const line=api.el('div',{class:'lockup'},sheet)
   const name=api.el('div',{class:'identity'},line)

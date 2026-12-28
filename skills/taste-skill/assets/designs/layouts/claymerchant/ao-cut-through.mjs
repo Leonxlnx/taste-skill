@@ -3,7 +3,7 @@ export const meta={
  tags:['porcelain','marbling','neriage','material'],parts:['marbled-wedge'],
  use:'Show how the studio varies the balance of blue and white porcelain in its marbled dishes.',
  interaction:'Move the cutting wire across the clay, then release to see the mix in the dish. Arrow keys make fine adjustments.',
- defaults:{paper:'#0e2e9f',ink:'#fffefb',accent:'#193dc1',slip:'#fffdf5',font:'Newsreader, Georgia, serif',
+ defaults:{brandName:'Ao Ware',paper:'#0e2e9f',ink:'#fffefb',accent:'#193dc1',slip:'#fffdf5',font:'Newsreader, Georgia, serif',
    title:'Neriage',story:'We stack white porcelain with clay stained blue, then fold, slice and press the layers into a dish. The pattern runs right through it.',
    hint:'Slide the wire to try a different mix.',bodies:['Cobalt clay','White clay'],grams:1200,share:36,duration:3200}
 }
@@ -78,6 +78,7 @@ function dish(surface,p,api){
 }
 
 export function mount(root,p,api){
+ const brandName=String(p.brandName??'').trim()||meta.brand
  api.css(`
   .work{position:absolute;inset:0;--type:'DM Sans',Arial,sans-serif;--side:min(100cqw,188cqh);--left:calc(50cqw - var(--side)*.5)}
   .basin{position:absolute;top:50%;left:calc(var(--left) + var(--side)*.56);transform:translateY(-50%);width:min(72cqw,112cqh);height:auto;overflow:visible}
@@ -103,7 +104,7 @@ export function mount(root,p,api){
     .basin{width:62cqw;top:21.5%}
   }
  `)
- const page=api.el('section',{class:'work','aria-label':'The Ao Ware workshop'},root)
+ const page=api.el('section',{class:'work','aria-label':'The '+brandName+' workshop'},root)
  const show=dish(page,p,api)
  const essay=api.el('div',{class:'essay'},page)
  api.el('h2',{},essay,p.title)

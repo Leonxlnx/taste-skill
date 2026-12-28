@@ -5,6 +5,7 @@ export const meta={
   use:'Browse a month of short films, then step inside a chosen frame for a programme note.',
   interaction:'Flick the titles or use the arrow keys to advance the film. Tap the active title, press Enter, or choose Programme note. Escape returns to the list.',
   defaults:{
+    brandName:'Kino Mira',
     paper:'#e81010',ink:'#fff2ec',accent:'#ffacab',font:'"Instrument Serif",Georgia,serif',
     text:'Kino Mira',series:'June matinées',images:['@fashion/4','@garden/0','@coast/4','@city/6'],
     alts:[
@@ -26,6 +27,8 @@ export const meta={
 
 export function mount(root,p,api){
   const {el,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const wordmark=p.text===meta.defaults.text?brandName:String(p.text??brandName)
   const films=Array.isArray(p.films)&&p.films.length?p.films:meta.defaults.films
   const images=Array.isArray(p.images)?p.images:[]
   api.css(`
@@ -113,8 +116,34 @@ export function mount(root,p,api){
   const signature=el('div',{class:'signature'},mast)
   const mark=svg('svg',{viewBox:'0 0 60 48',fill:'currentColor','aria-hidden':true},signature)
   for(let i=0;i<3;i++)svg('path',{d:'M0 0L17 11V37L0 48Z',transform:'translate('+(i*21)+' 0)'},mark)
-  el('span',{},signature,p.text)
-  el('div',{class:'season'},mast,p.series)
+  const lettering=el('span',{},signature,wordmark)
+  const season=el('div',{class:'season'},mast,p.series)
+  if(wordmark!==meta.brand){
+    Object.assign(season.style,{flex:'none',maxWidth:'40%'})
+    signature.style.flex='none'
+    Object.assign(lettering.style,{lineHeight:'1.03',textWrap:'balance'})
+    function fitSignature(){
+      if(!mast.clientWidth)return
+      const style=node=>root.ownerDocument.defaultView.getComputedStyle(node)
+      Object.assign(signature.style,{fontSize:'',width:'max-content',whiteSpace:'nowrap'})
+      const room=Math.max(1,Math.floor(mast.clientWidth-season.offsetWidth-parseFloat(style(mast).columnGap)-2))
+      const full=signature.scrollWidth
+      if(full<=room)return
+      const size=parseFloat(style(signature).fontSize)
+      if(full>room*1.28&&/\s/u.test(wordmark)){
+        signature.style.width=room+'px'
+        signature.style.whiteSpace='normal'
+        for(const ratio of [1,.86,.75]){
+          const em=ratio*size
+          signature.style.fontSize=em+'px'
+          if(signature.scrollWidth<=room&&signature.offsetHeight<=Math.min(mast.clientHeight,2.14*em))return
+        }
+      }
+      Object.assign(signature.style,{width:'max-content',whiteSpace:'nowrap',fontSize:(size*room/full)+'px'})
+    }
+    api.resize(fitSignature)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitSignature()})
+  }
   const selector=el('div',{class:'selector'},house)
   api.part('rouge-repertoire',selector,{items:films.map(f=>f[0]),paper:p.paper,ink:p.ink,accent:p.accent,font:p.font})
   const bar=el('div',{class:'schedule'},house)

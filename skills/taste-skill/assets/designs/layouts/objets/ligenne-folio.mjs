@@ -3,9 +3,10 @@ export const meta={
   parts:['folio-reader'],tags:['lighting','reading','editorial','articulation'],
   use:'Aim a task lamp across an illustrated book. Check how the beam reaches the text, the gutter and the far edge of the plate.',
   interaction:'Choose the title page or the print to light it. Drag the lamp or use its arrow keys for fine adjustment.',
-  defaults:{paper:'#fff9e3',ink:'#171e32',accent:'#c9ce4f',font:'Newsreader,Georgia,serif',name:'Folio',description:'A reading lamp by Ligenne',aim:24,duration:2450}
+  defaults:{brandName:'Ligenne',paper:'#fff9e3',ink:'#171e32',accent:'#c9ce4f',font:'Newsreader,Georgia,serif',name:'Folio',description:'A reading lamp by Ligenne',aim:24,duration:2450}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .study{position:absolute;inset:0;background:#0e1524;--x:30%}
     .desk{position:absolute;left:0;top:-2%;height:78%;width:100%}
@@ -23,6 +24,7 @@ export function mount(root,p,api){
     .title svg{width:93%;max-width:49cqh;overflow:visible}
     .title text{font:400 136px var(--font);letter-spacing:-7px}
     .byline{font:500 min(1.38cqw,2.38cqh)/1.16 "DM Sans",Arial,sans-serif;letter-spacing:-.03em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+    .byline.credit{display:block;max-width:100%;text-wrap:balance;overflow:visible}
     .engraving{display:block;position:absolute;width:84%;height:84%;top:13%;left:8%;color:var(--ink);background:#e2d6af}
     @container(min-aspect-ratio:6/5){
       .title{top:5%}
@@ -58,11 +60,13 @@ export function mount(root,p,api){
   const study=api.el('div',{class:'study'},root)
   const desk=api.el('div',{class:'desk'},study)
   const book=api.el('div',{class:'book',role:'group','aria-label':'Aim the light at a page'},study)
-  const verso=api.el('button',{class:'leaf',type:'button','aria-label':'Light the title page. '+p.name+'. '+p.description},book)
+  const credit=p.description===meta.defaults.description&&brandName!==meta.brand
+  const description=credit?'A reading lamp by '+brandName:p.description
+  const verso=api.el('button',{class:'leaf',type:'button','aria-label':'Light the title page. '+p.name+'. '+description},book)
   const title=api.el('span',{class:'title'},verso)
   const word=api.svg('svg',{viewBox:'0 0 295 116',role:'img','aria-label':p.name},title)
   api.svg('text',{x:0,y:101,textLength:286,lengthAdjust:'spacingAndGlyphs',fill:'currentColor'},word,p.name)
-  api.el('span',{class:'byline'},title,p.description)
+  api.el('span',{class:credit?'byline credit':'byline'},title,description)
   const plate=api.el('button',{class:'leaf plate',type:'button','aria-label':'Light the landscape print'},book)
   // Recut the little red sun in the book as a two-colour panorama at reading scale.
   const engraving=api.svg('svg',{viewBox:'0 0 500 245',preserveAspectRatio:'xMidYMid slice',class:'engraving','aria-hidden':true},plate)

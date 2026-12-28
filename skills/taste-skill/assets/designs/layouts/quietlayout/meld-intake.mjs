@@ -3,7 +3,7 @@ export const meta={
   tags:['issue tracker','triage','developer tools','matching'],ratio:1.6,parts:['trace-twin'],
   use:'Triage three incoming bugs by matching the location, error and context of each one to an existing report.',
   interaction:'Choose an open issue, browse its possible matches, then mark one as the original. Each link stays in the queue until you undo it.',
-  defaults:{paper:'#0d0e13',ink:'#f6f7fc',accent:'#afb4ff',font:'"DM Sans",system-ui,sans-serif',duration:4300,
+  defaults:{brandName:'Meld',paper:'#0d0e13',ink:'#f6f7fc',accent:'#afb4ff',font:'"DM Sans",system-ui,sans-serif',duration:4300,
     issues:[
       {report:{id:'AUD-48',title:'Export clips the last beat',trace:['tail.ts:81','EARLY_END','48 kHz']},
        candidates:[
@@ -24,6 +24,7 @@ export const meta={
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .loom{position:absolute;inset:0;isolation:isolate;--u:min(1cqw,1.58cqh);--ghost:color-mix(in srgb,var(--ink) 57%,transparent)}
     .cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
@@ -86,9 +87,30 @@ export function mount(root,p,api){
   }
   const mast=api.el('div',{class:'mast'},page)
   const glyph=api.svg('svg',{viewBox:'0 0 56 48','aria-hidden':true,fill:'currentColor'},mast)
-  api.svg('path',{d:'M1 42V7A5 5 0 0 1 9.5 3.5L29 23 48.5 3.5A4.4 4.4 0 0 1 56 6.6V42H45V21L32 34a4.25 4.25 0 0 1-6 0L12 20v22Z'},glyph)
-  api.svg('path',{d:'M17 3h12l6 6-6 6Z',fill:'var(--ink)'},glyph)
-  api.el('span',{},mast,meta.brand)
+  const initial=brandName.toUpperCase().match(/[\p{L}\p{N}]/u)?.[0]||Array.from(brandName)[0]
+  if(initial==='M'){
+    api.svg('path',{d:'M1 42V7A5 5 0 0 1 9.5 3.5L29 23 48.5 3.5A4.4 4.4 0 0 1 56 6.6V42H45V21L32 34a4.25 4.25 0 0 1-6 0L12 20v22Z'},glyph)
+    api.svg('path',{d:'M17 3h12l6 6-6 6Z',fill:'var(--ink)'},glyph)
+  }else{
+    api.svg('text',{x:28,y:42,'text-anchor':'middle','font-weight':900,'font-size':50,'letter-spacing':0},glyph,initial)
+  }
+  api.el('span',{},mast,brandName)
+  if(brandName!==meta.brand){
+    mast.style.whiteSpace='nowrap'
+    mast.style.width='max-content'
+    mast.style.marginInline='auto'
+    function fitName(){
+      mast.style.fontSize=''
+      const w=page.clientWidth,limit=w*(w<=page.clientHeight*1.2?.775:.56)
+      const natural=mast.offsetWidth
+      if(limit>0&&natural>limit){
+        const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(mast).fontSize)
+        mast.style.fontSize=size*limit/natural+'px'
+      }
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const status=api.el('output',{'aria-live':'polite'},page)
   const queue=api.el('div',{class:'queue',role:'group','aria-label':'Incoming issues'},page)
   const tray=api.el('div',{class:'inbox'},page)

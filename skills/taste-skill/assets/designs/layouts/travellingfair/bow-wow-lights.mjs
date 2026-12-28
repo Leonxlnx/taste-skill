@@ -4,6 +4,7 @@ export const meta={
   use:'Plan where to meet the lantern procession and follow a family from the wharf to the final chorus.',
   interaction:'Light a time, navigate with the arrow keys or take the next walk link under the towpath. Each stop has a different activity.',
   defaults:{
+    brandName:'Bow Wow!',
     paper:'#192359',ink:'#fff2c6',accent:'#ffcf56',font:'Instrument Serif, Georgia, serif',
     night:'#10183e',ridge:'#655d8c',lantern:'#f96752',
     stops:['Bow Wharf','Bell Tent','Moon Stage'],times:['6:10','6:35','7:00'],
@@ -12,6 +13,7 @@ export const meta={
   }
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {paper,ink,accent,night,ridge,lantern}=p
   root.style.setProperty('--night',night)
   api.css(`
@@ -49,7 +51,9 @@ export function mount(root,p,api){
   const box=api.el('div',{class:'river'},reach)
   const fit=(data,key)=>meta.defaults[key].map((fallback,i)=>String(data?.[i]||fallback))
   const stops=fit(p.stops,'stops'),times=fit(p.times,'times'),notes=fit(p.notes,'notes')
-  const details=times.map(s=>p.series+' at '+s+' pm')
+  const series=p.series===meta.defaults.series?brandName+p.series.slice(meta.brand.length):p.series
+  if(notes[2]===meta.defaults.notes[2])notes[2]=notes[2].replace(meta.brand,()=>brandName)
+  const details=times.map(s=>series+' at '+s+' pm')
   const river=api.part('canal-lanterns',box,{paper,ink,accent,night,lantern,ridge,font:p.font,
     stops,details,times,naturalAspect:true,duration:p.duration*.32})
   const svg=(holder,className,viewBox,fit='none')=>api.svg('svg',{class:className,viewBox,preserveAspectRatio:fit,'aria-hidden':true},holder)

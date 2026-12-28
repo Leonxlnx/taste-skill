@@ -4,6 +4,7 @@ export const meta={
   use:'Open an East London street fair by teaching the two voices and actions of its parade chant.',
   interaction:'Tap the answering horn, then the calling horn. Space or the arrow keys pass the chant between the two sides. Follow the actions by the rooftops.',
   defaults:{
+    brandName:'Bow Wow!',
     paper:'#fff07c',ink:'#23268b',accent:'#ff493d',font:'Anton, Impact, sans-serif',
     invitation:'A free family fair at Bow Wharf, London',
     date:'Sunday 10 October, noon till dusk',
@@ -37,6 +38,7 @@ function terrier(api,holder,dark,spot,stock){
 
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {ink,paper,accent}=p
   api.css(`
     .call{position:absolute;inset:17% 0 15%}
@@ -71,7 +73,18 @@ export function mount(root,p,api){
     return {head,ear,bark}
   })
   const box=api.el('div',{class:'call'},root)
-  const chant=api.part('balcony-response',box,{paper,ink,accent,font:p.font,calls:p.calls,responses:p.replies,duration:p.duration*.42})
+  const calls=p.calls.slice(),replies=p.replies.slice()
+  if(brandName!==meta.brand){
+    // Trade the halves of a longer name between the horns. Echo a single word.
+    const words=brandName.split(/\s+/)
+    const gap=i=>Math.abs(words.slice(0,i).join(' ').length-words.slice(i).join(' ').length)
+    let cut=1
+    for(let i=2;i<words.length;i++)if(gap(i)<gap(cut))cut=i
+    if(calls[0]===meta.defaults.calls[0])calls[0]=words.slice(0,cut).join(' ')
+    if(replies[0]===meta.defaults.replies[0])replies[0]=words.slice(cut).join(' ')||brandName
+    if(replies[3]===meta.defaults.replies[3])replies[3]=brandName
+  }
+  const chant=api.part('balcony-response',box,{paper,ink,accent,font:p.font,calls,responses:replies,duration:p.duration*.42})
   const base=api.el('div',{class:'cue'},root)
   const move=api.el('div',{class:'move','aria-live':'polite'},base)
   // Two ends of the wharf. The cinema chimney and the gas holder are the bookends of the chant.
@@ -105,7 +118,13 @@ export function mount(root,p,api){
   const swap=index=>{
     if(last===index)return
     last=index
-    move.textContent=p.moves[index]||meta.defaults.moves[index%meta.defaults.moves.length]
+    const step=index%meta.defaults.moves.length
+    let cue=p.moves[index]||meta.defaults.moves[step]
+    if(brandName!==meta.brand&&cue===meta.defaults.moves[step]){
+      const reply=step===1?0:step===7?3:-1
+      if(reply>=0)cue=cue.replace(meta.defaults.replies[reply],()=>replies[reply]||brandName)
+    }
+    move.textContent=cue
   }
   function flourish(value,kick){
     phase=value

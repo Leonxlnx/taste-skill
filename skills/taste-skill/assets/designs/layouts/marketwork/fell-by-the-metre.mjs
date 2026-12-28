@@ -3,11 +3,12 @@ export const meta={
   tags:['weaving','tailoring','plaid','fabric','estimator'],parts:['twill-sett'],ratio:1.55,
   use:'Set the accent stripe on a length of woven wool. The mill ticket carries the live thread order and the cost of the cut.',
   interaction:'Pull the cloth sideways or use the arrow keys to change the stripe. Press to magnify it. Pick a yarn bundle and choose a cut length for a price.',
-  defaults:{paper:'#f4f0db',ink:'#0b3437',accent:'#c53332',font:'DM Sans, Arial, sans-serif',
+  defaults:{brandName:'Fell',paper:'#f4f0db',ink:'#0b3437',accent:'#c53332',font:'DM Sans, Arial, sans-serif',
     stripe:'#88cdb7',threads:20,metre:68,duration:2900,
     yarns:[['Rowan'],['Firth','#152b5e','#8ec9e4','#ce6344'],['Gorse','#3a4829','#e0aa29','#d6acbb']]}
 }
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   const {el,on,svg}=api
   api.css(`
     .cloth,.counter{position:absolute;inset:0}
@@ -76,7 +77,25 @@ export function mount(root,p,api){
   const cut='var(--paper)'
   path(ram,'M54 43C57 20 24 13 24 35C24 53 48 52 46 37C44 29 34 31 35 38C35 41 39 42 40 39M61 27Q52 39 62 47Q55 59 64 66M80 27Q70 39 80 47Q73 59 82 66M99 27Q89 39 99 47Q92 59 101 66','none',{stroke:cut,'stroke-width':3.7,'stroke-linecap':'round'})
   svg('circle',{cx:19,cy:40,r:2.2,fill:cut},ram)
-  el('span',{},name,meta.brand)
+  const mill=el('span',{},name,brandName)
+  if(brandName!==meta.brand){
+    // Fit the mill name and ram between the ticket's two cut edges.
+    mill.style.whiteSpace='nowrap'
+    mill.style.flex='none'
+    name.style.width='100%'
+    name.style.minWidth='0'
+    name.style.justifyContent='center'
+    paper.style.gridTemplateColumns='minmax(0,1fr)'
+    function fitName(){
+      name.style.fontSize=''
+      const size=parseFloat(root.ownerDocument.defaultView.getComputedStyle(name).fontSize)
+      const natural=mill.offsetWidth+1.3*size
+      const limit=name.clientWidth*.97
+      if(limit>0&&natural>limit)name.style.fontSize=size*limit/natural+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   el('div',{class:'descr'},paper,'Pure wool tartan')
   const skeins=el('div',{class:'skeins',role:'group','aria-label':'Yarn colours'},paper)
   const sett=el('div',{class:'sett'},paper)

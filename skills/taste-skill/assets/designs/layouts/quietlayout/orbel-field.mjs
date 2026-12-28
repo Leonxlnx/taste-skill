@@ -3,13 +3,14 @@ export const meta={
   parts:['scheimpflug'],tags:['lens','focus','photography','loupe'],
   use:'Place a narrow strip of focus across a photograph and inspect the original detail at the same point through a movable loupe.',
   interaction:'Draw a focus line outside the loupe or tilt with the arrow keys. Drag the glass, or focus it and use the arrows. Adjust its magnification on the scale. Space on the photograph compares the full image.',
-  defaults:{paper:'#171919',ink:'#f6f7f5',accent:'#ffcf52',font:'"Manrope",system-ui,sans-serif',images:['@coast/4','@alpine/2','@city/3'],
+  defaults:{brandName:'Orbel',paper:'#171919',ink:'#f6f7f5',accent:'#ffcf52',font:'"Manrope",system-ui,sans-serif',images:['@coast/4','@alpine/2','@city/3'],
     points:['59.7% 49.5%','47.4% 58.7%','53.1% 52.1%'],
     subjects:['Surfer off Malé','Hiker above the Aletsch Glacier','Spiral stairwell'],tilt:-7,aperture:.88,focalWidth:.128,zoom:2.5,duration:5400}
 }
 
 const limit=(n,a,b)=>Math.max(a,Math.min(b,n))
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .proof{position:absolute;inset:0;--u:min(1cqw,1.58cqh);user-select:none;background:var(--paper)}
     .photo{position:absolute;inset:0 0 17.4%;overflow:hidden}
@@ -87,7 +88,30 @@ export function mount(root,p,api){
   const brand=api.el('div',{class:'make'},table)
   const logo=api.svg('svg',{viewBox:'0 0 32 32',fill:'none',stroke:'currentColor','stroke-width':3.1,'aria-hidden':true},brand)
   for(const [cx,r] of [[16,14],[18.4,8.2],[20.7,2.3]])api.svg('circle',{cx,cy:16,r},logo)
-  api.el('span',{},brand,meta.brand)
+  const lettering=api.el('span',{},brand,brandName)
+  if(brandName!==meta.brand){
+    // Keep the lens mark circular, with space for two lines beside the filmstrip.
+    brand.style.width='93%'
+    brand.style.minWidth='0'
+    logo.style.flex='none'
+    lettering.style.overflowWrap='anywhere'
+    lettering.style.textWrap='balance'
+    function fitName(){
+      brand.style.fontSize=''
+      const limit=table.clientHeight*(stage.clientWidth<=stage.clientHeight*.8?.33:.72)
+      if(!limit||lettering.offsetHeight<=limit)return
+      let hi=parseFloat(root.ownerDocument.defaultView.getComputedStyle(brand).fontSize),lo=1
+      for(let j=0;j<7;j++){
+        const mid=(lo+hi)/2
+        brand.style.fontSize=mid+'px'
+        if(lettering.offsetHeight>limit)hi=mid
+        else lo=mid
+      }
+      brand.style.fontSize=lo+'px'
+    }
+    api.resize(fitName)
+    root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fitName()})
+  }
   const controls=api.el('div',{class:'control'},table)
   const toggle=api.el('button',{class:'toggle',type:'button','aria-label':'Show loupe','aria-pressed':true,title:'Hide loupe'},controls)
   const sym=api.svg('svg',{viewBox:'0 0 28 28',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','aria-hidden':true},toggle)

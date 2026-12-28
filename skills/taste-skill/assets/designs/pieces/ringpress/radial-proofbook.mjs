@@ -117,13 +117,20 @@ export function mount(root,p,api){
       if(t===1&&after)after()
     })
   }
-  function inspect(index){
+  // A visitor can go straight to another section. Notify the parent at
+  // selection time, even if the lift animation pauses outside the viewport.
+  function choose(index){
+    root.dispatchEvent(new CustomEvent('proofpick',{bubbles:true,composed:true,detail:{index}}))
+  }
+  function inspect(index,explicit=false){
     api.stop()
     speed=0
-    if(selected>=0){
+    if(selected>=0&&!explicit){
       putAway()
       return
     }
+    if(!explicit)choose(index)
+    const previous=selected===index?lifted:0
     const a=phase,delta=wrap(start-index*pitch-a)
     selected=index
     const ms=610+Math.abs(delta)*160
@@ -131,7 +138,7 @@ export function mount(root,p,api){
       const r=Math.min(1,t/.64),s=Math.max(0,(t-.49)/.51)
       phase=a+delta*(r*r*(3-2*r))
       speed=delta*6*r*(1-r)*1000/(ms*.64)
-      lifted=s*s*(3-2*s)
+      lifted=previous+(1-previous)*s*s*(3-2*s)
       draw()
     })
   }
@@ -142,12 +149,13 @@ export function mount(root,p,api){
       return
     }
     const target=(index%count+count)%count
+    if(open)choose(target)
     const go=()=>{
-      if(open)inspect(target)
+      if(open)inspect(target,true)
       else turnTo(phase+wrap(start-target*pitch-phase),620)
     }
-    if(selected===target&&open)return
-    if(selected>=0)putAway(go)
+    if(selected===target&&open)go()
+    else if(selected>=0)putAway(go)
     else go()
   })
   api.on(stage,'pointerdown',e=>{

@@ -5,6 +5,7 @@ export const meta = {
   use:'Open an illustrated print fair poster into the timetable for a day in a glasshouse.',
   interaction:'Choose See the workshops to open the programme through six rising arcs. Return with the poster link or Escape.',
   defaults:{
+    brandName:'Offshoot',
     paper:'#d6fe8a',ink:'#102c20',accent:'#55e038',font:'Unbounded, Arial, sans-serif',
     text:'OFFSHOOT',subject:'Botanical\nprint fair',date:'18 May',venue:'Fern House, Leeds',
     images:['@garden/0','@garden/7','@garden/2'],
@@ -18,6 +19,8 @@ export const meta = {
 
 export function mount(root,p,api){
   const {el,svg}=api
+  const brandName=String(p.brandName??'').trim()||meta.brand
+  const headline=p.text===meta.defaults.text?brandName.toUpperCase():p.text??brandName.toUpperCase()
   api.css(`
     .fair,.page{width:100%;height:100%;position:relative;overflow:hidden}
     .fair{--leaf:var(--ink);--pulp:var(--paper);--bud:var(--accent)}
@@ -114,7 +117,7 @@ export function mount(root,p,api){
   const sun=print(poster,'sun',0,9,.265,.54)
   const fan=print(poster,'fan',1,22,.114,.18)
   const word=el('div',{class:'word'},poster)
-  const title=api.part('weight-piston',word,{text:p.text,ink:p.ink,accent:'#22692f',paper:'transparent',font:p.font})
+  const title=api.part('weight-piston',word,{text:headline,ink:p.ink,accent:'#22692f',paper:'transparent',font:p.font})
   const imprint=el('div',{class:'imprint'},poster)
   const mark=svg('svg',{viewBox:'0 0 96 96',fill:'currentColor','aria-hidden':true},imprint)
   for(let turn=0;turn<6;turn++)svg('path',{d:'M48 46C34 38 29 11 48 0C67 11 62 38 48 46Z',transform:'rotate('+(turn*60)+' 48 48)'},mark)

@@ -3,10 +3,11 @@ export const meta={
   parts:['indigo-swashes'],ratio:1.6,tags:['vector editor','illustration','width profile','wordmark'],
   use:'Taper the brush stroke crossing a display wordmark. Reverse the pressure profile without moving the path and check the finished lettering without guides.',
   interaction:'Pull either end of a width handle or focus it and use the arrow keys. Flip pressure exchanges the entry and exit weights. Hide guides gives a clean proof.',
-  defaults:{paper:'#1844e5',ink:'#f7f6ec',accent:'#e1ff44',guide:'#11182c',font:'DM Sans, Arial, sans-serif',widths:[32,106,65],duration:3400}
+  defaults:{brandName:'Bend',paper:'#1844e5',ink:'#f7f6ec',accent:'#e1ff44',guide:'#11182c',font:'DM Sans, Arial, sans-serif',widths:[32,106,65],duration:3400}
 }
 
 export function mount(root,p,api){
+  const brandName=String(p.brandName??'').trim()||meta.brand
   api.css(`
     .work{position:absolute;inset:0;--type:min(2.05cqw,3.55cqh);--center:42cqh;--sw:min(102cqw,172cqh)}
     .bend,.pen,.proof{position:absolute;left:50%;transform:translate(-50%,-50%);display:block}
@@ -36,9 +37,33 @@ export function mount(root,p,api){
       .bend{height:min(64cqh,129cqw);width:min(89cqw,52cqh)}
       p{max-width:15em}
     }
+    .bend.named span{display:block;width:100%;min-width:0;font:900 20px/.98 Archivo,"Arial Black",sans-serif;
+      letter-spacing:-.056em;text-wrap:wrap;overflow-wrap:normal}
+    .bend.named{display:flex;align-items:center;text-align:center;pointer-events:none}
+    .bend.named span{font-stretch:106%}
+    .bend.named .phrase{overflow-wrap:normal;line-height:1.04}
   `)
   function bend(parent){
-    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':'Bend',fill:'currentColor','fill-rule':'evenodd'},parent)
+    if(brandName!==meta.brand){
+      const lockup=api.el('div',{class:'bend named',role:'img','aria-label':brandName},parent)
+      const title=api.el('span',{class:/\s/u.test(brandName)?'phrase':null,dir:'auto','aria-hidden':true},lockup,brandName)
+      function fit(){
+        const w=lockup.clientWidth,h=lockup.clientHeight
+        if(!w||!h)return
+        let min=0,max=h
+        for(let i=0;i<11;i++){
+          const size=(min+max)/2
+          title.style.fontSize=size+'px'
+          if(title.scrollWidth>w||title.offsetHeight>h)max=size
+          else min=size
+        }
+        title.style.fontSize=min*.97+'px'
+      }
+      api.resize(fit)
+      root.ownerDocument.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+      return lockup
+    }
+    const mark=api.svg('svg',{class:'bend',viewBox:'0 0 473 156',role:'img','aria-label':brandName,fill:'currentColor','fill-rule':'evenodd'},parent)
     const letters=[
       'M0 4H68C99 4 116 18 116 42Q116 66 94 74C112 78 122 90 122 109C122 139 103 153 72 153H0ZM42 37V62H60C69 62 74 57 74 49S68 37 59 37ZM42 91V120H62C74 120 79 115 79 105S72 91 61 91Z',
       'M236 105H163C164 119 171 126 183 126Q196 126 201 115H236C230 141 211 156 182 156C146 156 124 133 124 98C124 63 148 39 181 39C218 39 239 64 236 105ZM163 85H198Q197 69 181 69Q166 69 163 85Z',
@@ -50,8 +75,10 @@ export function mount(root,p,api){
   }
   const scene=api.el('div',{class:'work'},root)
   const logo=bend(scene)
-  logo.setAttribute('preserveAspectRatio','none')
-  api.resize((w,h)=>logo.setAttribute('viewBox',w*20<=21*h?'0 0 236 319':'0 0 473 156'))
+  if(brandName===meta.brand){
+    logo.setAttribute('preserveAspectRatio','none')
+    api.resize((w,h)=>logo.setAttribute('viewBox',w*20<=21*h?'0 0 236 319':'0 0 473 156'))
+  }
   const host=api.el('div',{class:'pen'},scene)
   const initial=meta.defaults.widths.map((v,i)=>Math.min(116,Math.max(12,Math.round(Number(p.widths?.[i])||v))))
   let widths=initial.slice(),clean=false,flipped=false

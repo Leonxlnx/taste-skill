@@ -1,12 +1,99 @@
 import {colorKeys,contrast,fitIdentity,identity,readIdentity} from './identity.mjs'
+import {pairedFields} from './captions.mjs'
+import {photoEdits,isImageList,checkChapter,editedImages,printEdits} from './content.mjs'
 import {localMedia,pairFor} from './play.mjs'
 const names={
-  pairs:"Comparison images",paper:"Background",ink:"Text color",font:"Font family",accent:"Accent",images:"Images",duration:"Duration (ms)",text:'Text',title:"Title",items:"Items",labels:"Labels",headline:"Headline",description:"Description",image:"Photo",captions:"Captions",subtitle:"Subtitle",speed:"Speed",direction:"Direction",scale:"Scale",subject:"Subject",date:"Date",venue:"Venue",color:"Color",weight:"Weight",angle:"Angle",count:"Count"
+  notes:"Notes",focusYs:"Vertical focus by image",brandName:"Project name",formats:"Formats",workIds:"Work IDs",titles:"Image titles",credits:"Image credits",focusY:"Vertical focus",alt:"Alt text",pairs:"Comparison images",paper:"Background",ink:"Text color",font:"Font family",accent:"Accent",images:"Images",duration:"Duration (ms)",text:'Text',title:"Title",items:"Items",labels:"Labels",headline:"Headline",description:"Description",image:"Photo",captions:"Captions",subtitle:"Subtitle",speed:"Speed",direction:"Direction",scale:"Scale",subject:"Subject",date:"Date",venue:"Venue",color:"Color",weight:"Weight",angle:"Angle",count:"Count"
 }
 const collections={prints:"Posters",coast:"Coast",alpine:"Alps",city:"Architecture",garden:"Botany",people:"Railway archive",art:"Paintings",studio:"Design objects",motion:"Sports",fashion:"Fashion",kitchen:"Kitchen",atelier:"Product",rooms:"Interiors",wild:"Wildlife",woodcut:"Woodcuts",cosmos:"Space",assembly:"Workshop",material:'Material'}
 const fonts=['Manrope','Archivo','Barlow Condensed','DM Sans','Space Grotesk','Bodoni Moda','Newsreader','Fraunces','IBM Plex Mono','Anton','Instrument Serif','Unbounded','Syne','Space Mono']
 const bands=/^#[0-9a-f]{6}$/i
-function imagePanel(el,key,input,set,env,links){
+// The same File may be used in several drafts, each with its own lifetime.
+// Keep an independent object URL in each draft, but one file in a series ZIP.
+function collectFiles(draft){
+  const active=JSON.stringify([draft.props,draft.overrides,draft.pair])
+  for(const url of Object.keys(draft.files))if(!active.includes(url)){
+    URL.revokeObjectURL(url)
+    delete draft.files[url]
+  }
+}
+
+function copyPrints(values,files,target){
+  const props={...values}
+  const keys=new Map(Object.entries(target.files).map(([url,file])=>[file,url]))
+  if(values.images)props.images=values.images.map(src=>{
+    const file=files[src]
+    if(!file)return src
+    if(!keys.has(file)){
+      const url=URL.createObjectURL(file)
+      target.files[url]=file
+      keys.set(file,url)
+    }
+    return keys.get(file)
+  })
+  return props
+}
+
+const transfers=new WeakMap()
+function sharePrints(el,env){
+  const {m,d,dom,source,lookup}=env
+  const targets=(env.series?.[m.brand]||[]).filter(id=>id!==m.id).map(id=>lookup.get(id)).filter(Boolean)
+  if(!targets.length)return
+  const row=dom('div','share-prints',null,el)
+  const apply=dom('button','under',"Use these prints throughout the series",row)
+  const undo=dom('button','under undo-prints',"Undo name change",row)
+  undo.hidden=!transfers.has(d)
+  const note=dom('p','description',null,row)
+  note.setAttribute('role','status')
+  apply.onclick=()=>{
+    try{
+      const data={...m.defaults,...d.props}
+      const works=data.images.map((image,i)=>({
+        id:data.workIds[i]||'print-'+(i+1),image,
+        title:data.titles[i],credit:data.credits[i],format:data.formats[i],
+        alt:data.alts[i],text:data.notes[i],focusY:data.focusYs[i]
+      }))
+      const sheet=printEdits(works,targets,{media:{...source.media,...d.files}})
+      const history=targets.map(item=>{
+        const target=env.draft(item)
+        const patch=copyPrints(sheet[item.id],d.files,target)
+        const before={}
+        for(const key of Object.keys(patch))before[key]=target.props[key]
+        const files={...target.files}
+        Object.assign(target.props,patch)
+        collectFiles(target)
+        return {item,target,before,patch,files}
+      })
+      transfers.set(d,history)
+      undo.hidden=false
+      note.textContent="The opening, ink study and postcard now use these prints."
+      undo.focus({preventScroll:true})
+    }catch(error){note.textContent=error.message.slice(0,200)}
+  }
+  undo.onclick=()=>{
+    let retained=false
+    for(const entry of transfers.get(d)||[]){
+      const {item,target,before,patch,files}=entry
+      if(env.draft(item)!==target||target.props.images!==patch.images){
+        retained=true
+        continue
+      }
+      const previous=copyPrints(before,files,target)
+      for(const [key,value] of Object.entries(previous)){
+        if(target.props[key]!==patch[key]){retained=true;continue}
+        if(value===undefined)delete target.props[key]
+        else target.props[key]=value
+      }
+      collectFiles(target)
+    }
+    transfers.delete(d)
+    undo.hidden=true
+    note.textContent=retained?"Later edits were kept.":"Transfer undone."
+    apply.focus({preventScroll:true})
+  }
+}
+
+function imagePanel(el,key,input,set,env,links,album=false){
   const {dom,source,d}=env
   const files=dom('input','',null,el)
   files.type='file';files.accept='image/png,image/jpeg,image/webp,image/avif';files.multiple=true;files.hidden=true
@@ -49,8 +136,8 @@ function imagePanel(el,key,input,set,env,links){
     const next=values.slice()
     next.splice(j,0,next.splice(i,1)[0])
     selected=j
-    if(linked.checked)links?.sort(i,j,next.length)
-    update(next)
+    if(linked.checked)links?.sort?.(i,j,next.length)
+    update(next,true)
     if(focus)list.children[j].focus({preventScroll:true})
   }
   moveBefore.onclick=()=>reorder(selected,selected-1,false)
@@ -58,9 +145,11 @@ function imagePanel(el,key,input,set,env,links){
   order.onclick=()=>{editing=!editing;draw()}
   const groupMedia=key=>Object.keys(source.media).filter(s=>s.startsWith('@'+key+'/')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
   const draw=()=>{
+    if(values.length<2)editing=false
+    edit.hidden=values.length<2
     list.replaceChildren()
     pair.hidden=!editing
-    tie.hidden=!links||!editing
+    tie.hidden=!links?.sort||!editing
     order.setAttribute('aria-pressed',String(editing))
     order.textContent=editing?"Done":"Reorder images"
     const cat=values[0]?.split('/')[0]?.slice(1)
@@ -98,33 +187,31 @@ function imagePanel(el,key,input,set,env,links){
     }
     pick(Math.max(0,Math.min(selected,values.length-1)))
   }
-  function update(next){
+  function update(next,reordered=false){
+    if(!reordered)links?.replace(values,next,linked.checked)
     values=next
     set(key,next)
     draw()
     // Drop unused object URLs after a local image is replaced.
-    const all=JSON.stringify([d.props,d.overrides,d.pair])
-    for(const url of Object.keys(d.files))if(!all.includes(url)){
-      URL.revokeObjectURL(url)
-      delete d.files[url]
-    }
+    collectFiles(d)
   }
   pool.onchange=()=>{
     if(!pool.value)return
     const media=groupMedia(pool.value)
-    if(media.length)update(Array.from({length:Math.max(values.length,1)},(_,i)=>media[i%media.length]))
+    if(media.length)update(album&&linked.checked?media.slice(0,36):Array.from({length:Math.max(values.length,1)},(_,i)=>media[i%media.length]))
   }
   const load=files=>{
     const candidates=[...files].filter(isImage)
     if(!candidates.length){env.notice("Choose a JPEG, PNG, WebP or AVIF file up to 20 MB.");return}
-    const urls=candidates.slice(0,replace>=0?1:values.length||12).map(f=>{
+    if(album&&replace<0&&candidates.length>36){env.notice("Choose up to 36 prints.");return}
+    const urls=candidates.slice(0,replace>=0?1:album?36:values.length||12).map(f=>{
       const url=URL.createObjectURL(f)
       d.files[url]=f
       return url
     })
     if(replace>=0){
       const next=[...values];next[replace]=urls[0];update(next)
-    }else update(Array.from({length:values.length||urls.length},(_,i)=>urls[i%urls.length]))
+    }else update(album&&linked.checked?urls:Array.from({length:values.length||urls.length},(_,i)=>urls[i%urls.length]))
     replace=-1
   }
   const btn=dom('button','drop-area',"Choose your photos",el)
@@ -134,6 +221,7 @@ function imagePanel(el,key,input,set,env,links){
   files.onchange=()=>{load(files.files);files.value=''}
   dom('p','description',"Photos stay on your device. Select a photo to replace it.",el)
   draw()
+  return {sort(i,j,size){if(size===values.length)reorder(i,j,false)}}
 }
 const isImage=file=>/^image\/(png|jpeg|webp|avif)$/i.test(file.type)&&file.size<=20e6
 
@@ -144,7 +232,7 @@ function brandPanel(el,env){
   const {m,d,dom,notice,download,apply}=env
   const body=dom('details','brand-panel',null,el)
   const summary=dom('summary','',null,body)
-  summary.append(document.createTextNode("Reuse colours and type"))
+  summary.append(document.createTextNode("Reuse a brand"))
   body.open=!!d.identityOpen
   body.ontoggle=()=>{d.identityOpen=body.open}
   const board=dom('div','brand-card',null,body)
@@ -165,6 +253,7 @@ function brandPanel(el,env){
   const read=()=>readIdentity({...m.defaults,...d.props})
   const refresh=()=>{
     const style=read()
+    sample.textContent=style.brandName||m.brand||m.title
     board.style.backgroundColor=style.paper||'transparent'
     sample.style.color=style.ink||'#171716'
     sample.style.fontFamily=style.font||'inherit'
@@ -186,10 +275,10 @@ function brandPanel(el,env){
     options()
     notice("Style saved for this tab")
   }
-  keep.onclick=()=>remember(m.brand||m.title,read())
-  save.title="Download colours and type as JSON"
+  keep.onclick=()=>remember(d.props.brandName||m.brand||m.title,read())
+  save.title="Save brand as JSON"
   save.onclick=()=>download(m.id+'-brand.json',JSON.stringify(read(),null,2))
-  pick.title="Load colour values or a workbook result"
+  pick.title="Load brand or workbook result"
   pick.onclick=()=>upload.click()
   upload.onchange=async()=>{
     const file=upload.files[0]
@@ -199,7 +288,7 @@ function brandPanel(el,env){
       if(file.size>2e6)throw Error('2 MB')
       const style=identity(JSON.parse(await file.text()))
       if(body.isConnected)remember(file.name,style)
-    }catch{notice("Check the JSON for six-digit hex colours or a font family.")}
+    }catch{notice("Check your JSON file. It can contain a project name, hex colours and a font family.")}
   }
   const reopen=()=>{
     d.identityOpen=true
@@ -223,18 +312,27 @@ function brandPanel(el,env){
       const forget=dom('button','under',"Clear",row)
       forget.onclick=()=>{pinnedIdentity=null;options();keep.focus()}
       const set=fitIdentity(m.defaults,style)
-      if(!Object.keys(set).length)dom('p','description',"No matching colour or type settings.",scope)
+      if(!Object.keys(set).length)dom('p','description',"These designs have no brand fields in common.",scope)
       else{
         const type=dom('label','brand-font',null,scope)
         const box=dom('input','',null,type)
         box.type='checkbox'
         type.hidden=!set.font
-        box.checked=!!set.font&&!colorKeys.some(k=>k in set)
-        box.disabled=box.checked
+        const colours=colorKeys.some(k=>k in set)
+        box.checked=!!set.font&&!colours
+        box.disabled=box.checked&&!set.brandName
         type.append(document.createTextNode("Include typeface"+(set.font?' · '+set.font.split(',')[0].replaceAll('"','') :'')))
+        const label=dom('label','brand-font name-option',null,scope)
+        const name=dom('input','',null,label)
+        name.type='checkbox'
+        label.hidden=!set.brandName
+        name.checked=!!set.brandName&&!set.font&&!colours
+        name.disabled=name.checked
+        label.append(document.createTextNode("Use name"+(set.brandName?' · '+set.brandName:'')))
         const perform=dom('button','strong',"Use on this design",scope)
+        name.onchange=box.onchange=()=>{perform.disabled=!colours&&!box.checked&&!name.checked}
         perform.onclick=()=>{
-          const values=fitIdentity(m.defaults,style,box.checked)
+          const values=fitIdentity(m.defaults,style,box.checked,name.checked)
           const changes=Object.keys(values).map(k=>[k,d.props[k]])
           previousStyles.set(d,changes)
           Object.assign(d.props,values)
@@ -363,35 +461,119 @@ function editList(group,id,key,original,set,env){
     }catch(e){input.setAttribute('aria-invalid','true');env.notice("Check the data format. "+e.message.slice(0,80))}
   }
   populate()
-  return (i,j,size)=>{
-    if(!Array.isArray(current)||current.length!==size)return
-    const next=current.slice()
-    next.splice(j,0,next.splice(i,1)[0])
+  function revise(next){
     apply(next)
     const expanded=!!controls.querySelector('.more-fields[open]')
     populate()
     if(expanded&&controls.querySelector('.more-fields'))controls.querySelector('.more-fields').open=true
   }
+  return {revise,moveColumns(i,j,size){
+    if(!Array.isArray(current)||!current.every(v=>Array.isArray(v)&&v.length===size))return
+    revise(current.map(line=>{
+      const copy=line.slice()
+      copy.splice(j,0,copy.splice(i,1)[0])
+      return copy
+    }))
+  },sort(i,j,size){
+    if(!Array.isArray(current))return
+    const next=current.slice()
+    if(env.m.id==='frame-shift-cover'&&['credits','subjects'].includes(key)){
+      while(next.length<size)next.push('')
+    }
+    if(next.length!==size&&!(env.m.id==='pass-kitchen-folio'&&next.length===size+1))return
+    next.splice(j,0,next.splice(i,1)[0])
+    revise(next)
+  }}
 }
 
-function inputs(el,base,patch,apply,env){
+// A name is a deliberate edit. Sharing colours should not normally rename another project.
+const lastNames=new WeakMap()
+function nameField(input,group,base,set,env){
+  const {m,d,lookup,dom}=env
+  input.maxLength=60
+  input.value=d.props.brandName??base
+  input.autocomplete='organization'
+  input.spellcheck=false
+  const sequence=env.series?.[m.brand]
+  const targets=sequence?.includes(m.id)?sequence.map(id=>lookup.get(id)).filter(row=>row&&row.id!==m.id&&typeof row.defaults.brandName==='string'):[]
+  const actions=dom('div','share-name',null,group)
+  function show(){
+    actions.replaceChildren()
+    const name=input.value.trim()
+    if(!targets.length)return
+    const toWrite=targets.filter(t=>(env.draft(t).props.brandName??t.defaults.brandName)!==name)
+    const apply=dom('button','under',"Apply name to series",actions)
+    apply.disabled=!name||!toWrite.length
+    apply.onclick=()=>{
+      const changes=toWrite.map(t=>{
+        const target=env.draft(t)
+        const old=target.props.brandName
+        target.props.brandName=name
+        return {target,old,name}
+      })
+      lastNames.set(d,changes)
+      show()
+      actions.querySelector('.undo-name')?.focus({preventScroll:true})
+      env.notice("Name applied to series")
+    }
+    const previous=lastNames.get(d)
+    if(!previous)return
+    const undo=dom('button','under undo-name',"Undo name change",actions)
+    undo.onclick=()=>{
+      for(const {target,old,name} of previous){
+        if(target.props.brandName!==name)continue
+        if(old===undefined)delete target.props.brandName
+        else target.props.brandName=old
+      }
+      lastNames.delete(d)
+      show()
+      input.focus({preventScroll:true})
+    }
+  }
+  input.oninput=()=>{
+    set('brandName',input.value.trim()||base)
+    show()
+  }
+  input.onchange=()=>{input.value=input.value.trim()||base;show()}
+  show()
+}
+
+function inputs(el,base,patch,apply,env,row=env.m){
   const {dom}=env
   const props={...base,...patch}
   const refs=new Map()
-  const labels=['titles','names','captions','labels','alts','credits','artists','years','focalPoints','focalHeights','subjects','locations','descriptions','places']
-  const paired=labels.filter(k=>Array.isArray(props[k])&&props[k].length===props.images?.length)
-  const links=paired.length?{sort(i,j,size){for(const k of paired)refs.get(k)?.(i,j,size)}}:null
+  const partial=row.id==='pass-kitchen-folio'||row.id==='frame-shift-cover'
+  const paired=pairedFields(row).filter(k=>Array.isArray(props[k])&&(props[k].length===props.images?.length||partial))
+  function refreshLabels(before,after,linked,group='images'){
+    const changed=photoEdits(row,patch,before,after,src=>env.d.files[src]?.name||'',group)
+    for(const [key,value] of Object.entries(changed)){
+      if(linked||key==='credit'||key==='credits')refs.get(key)?.revise(value)
+    }
+  }
+  const links={
+    sort:paired.length?(i,j,size)=>{
+      for(const k of paired)refs.get(k)?.sort?.(i,j,size)
+      if(row.id==='afterpaint-tearoff'||row.id==='pigment-concordance')refs.get('samples')?.moveColumns(i,j,size)
+    }:null,
+    replace:refreshLabels
+  }
+  const compared={replace:(a,b)=>refreshLabels(a,b,true,'pairs')}
   const swatches=dom('div','swatches',null,el)
   const set=(k,v)=>{patch[k]=v;if(patch===env.d.props)identityActions.get(env.d)?.();apply()}
   for(const [key,value] of Object.entries(props)){
     if(value===null||value===undefined)continue
     const color=typeof value==='string'&&bands.test(value)
     const group=dom('div','tweak',null,color?swatches:el)
+    group.dataset.prop=key
     const id='input-'+key+'-'+(env.serial=(env.serial||0)+1)
     const label=dom('label','',names[key]||key.replace(/([A-Z])/g,' $1'),group)
     label.htmlFor=id
-    if((key==='images'||key==='pairs')&&Array.isArray(value)&&value.every(v=>typeof v==='string')){
-      label.removeAttribute('for');imagePanel(group,key,value,set,env,key==='images'?links:null);continue
+    if(isImageList(key,row.defaults[key])&&Array.isArray(value)&&value.every(v=>typeof v==='string')){
+      label.removeAttribute('for')
+      const album=row.brand==='Half Turn'&&key==='images'&&row.id!=='half-turn-register'
+      refs.set(key,imagePanel(group,key,value,set,env,key==='images'?links:compared,album))
+      if(row.id==='half-turn'&&key==='images')sharePrints(group,env)
+      continue
     }
     const multi=Array.isArray(value)||typeof value==='object'
     if(multi){
@@ -402,9 +584,12 @@ function inputs(el,base,patch,apply,env){
       group.setAttribute('aria-labelledby',label.id)
       continue
     }
-    const tag=key==='font'?'select':typeof value==='string'&&(value.length>39||value.includes('\n'))?'textarea':'input'
+    const tag=key==='font'?'select':key==='brandName'?'input':typeof value==='string'&&(value.length>39||value.includes('\n'))?'textarea':'input'
     const input=dom(tag,'',null,group);input.id=id
-    if(key==='font'){
+    refs.set(key,{revise(v){input.value=v;set(key,v)}})
+    if(key==='brandName'&&typeof value==='string'&&patch===env.d.props){
+      nameField(input,group,base[key],set,env)
+    }else if(key==='font'){
       for(const choice of [...new Set([base[key],value,...fonts.map(f=>'"'+f+'", '+(/Serif|Bodoni|Newsreader|Fraunces/.test(f)?'serif':'sans-serif'))])]){
         const opt=dom('option','',choice.split(',')[0].replaceAll('"',''),input)
         opt.value=choice
@@ -414,6 +599,10 @@ function inputs(el,base,patch,apply,env){
     }else if(typeof value==='number'){
       input.type='number';input.step=Number.isInteger(value)?'1':'0.01'
       if(key==='duration'){input.min='100';input.max='30000';input.step='10'}
+      else if(key==='focusY'||key==='focusX'){
+        const percent=row.defaults[key]>1
+        input.min='0';input.max=percent?'100':'1';input.step=percent?'1':'.01'
+      }
       else {input.min=String(value<0?-Math.max(1,Math.abs(value))*4:0);input.max=String(Math.max(100,Math.abs(value)*4))}
       input.value=value
       input.onchange=()=>{if(input.value!==''&&Number.isFinite(+input.value)){input.value=String(Math.max(+input.min,Math.min(+input.max,+input.value)));set(key,+input.value)}}
@@ -493,7 +682,7 @@ export function editPanel(el,env){
         if(!details.open||details.childElementCount>1)return
         const base=env.effective?.(id) || sub.defaults
         const clean=Object.fromEntries(Object.entries(base).filter(([k,v])=>v!==undefined&&typeof v!=='function'))
-        inputs(details,clean,d.overrides[id]??={},apply,env)
+        inputs(details,clean,d.overrides[id]??={},apply,env,sub)
       }
     }
   }
@@ -533,10 +722,18 @@ function restoreControl(parent,steps,uploads,env){
       const sourceText=(await data[0].text()).replace(/^\uFEFF/,'')
       let raw
       try{raw=parseFields(sourceText)}catch{throw Error("Invalid JSON file")}
-      if(rawObject(raw?.chapters)&&raw.brand===m.brand&&Object.hasOwn(raw.chapters,m.id))raw=raw.chapters[m.id]
+      if(rawObject(raw)&&raw.brand===m.brand&&(raw.chapters||raw.works)){
+        const shared=raw.works?printEdits(raw.works,[m],source)[m.id]:null
+        if(shared&&!raw.chapters?.[m.id])raw={id:m.id,props:shared}
+        else if(rawObject(raw.chapters)&&Object.hasOwn(raw.chapters,m.id)){
+          raw=raw.chapters[m.id]
+          if(shared)raw={...raw,props:{...shared,...raw.props}}
+        }
+      }
       const transition=m.kind==='transition'
       keys(raw,['id','props','overrides',...(transition?['words','pair']:[])])
       require(raw.id===m.id,"This file belongs to a different design.")
+      raw=editedImages(checkChapter(raw,m,source),m)
       const photos=new Map(uploads)
       for(const f of chosen){
         if(f===data[0])continue
@@ -557,38 +754,15 @@ function restoreControl(parent,steps,uploads,env){
         files[url]=f
         return url
       }
-      const fields=(v,base,k)=>{
-        if(Array.isArray(base)){
-          require(Array.isArray(v)&&v.length<=1000&&(!base.length||v.length))
-          if(k==='images'||k==='pairs')return v.map(photo)
-          return v.map((item,i)=>fields(item,base[i%base.length],k))
-        }
-        if(rawObject(base)){
-          keys(v,Object.keys(base))
-          return Object.fromEntries(Object.entries(v).map(([field,value])=>[field,fields(value,base[field],field)]))
-        }
-        require(v!==undefined&&typeof base===typeof v&&!rawObject(v)&&!Array.isArray(v))
-        if(typeof v==='number'){
-          const limit=Math.max(100,Math.abs(base)*4)
-          if(k==='duration')require(v>=100&&v<=30000)
-          else require(Math.abs(v)<=limit)
-        }
-        if(typeof v==='string'){
-          if(k==='font')try{identity({font:v})}catch{throw Error("Check the font names.")}
-          if(bands.test(base))require(bands.test(v))
-          require(v.length<=50000&&!/(?:url|expression)\s*\(|@import|<\s*\/?script\b/i.test(v))
-        }
-        return v
-      }
-      const props=fields(raw.props??{},m.defaults)
+      const resolvePhotos=(values,row)=>Object.fromEntries(
+        Object.entries(values||{}).map(([k,v])=>[k,isImageList(k,row.defaults[k])?v.map(photo):v])
+      )
+      const props=resolvePhotos(raw.props,m)
       const overrides={}
-      keys(raw.overrides??{},m.parts||[])
-      for(const [id,part] of Object.entries(raw.overrides??{})){
-        overrides[id]=fields(part,env.effective(id))
+      for(const [id,part] of Object.entries(raw.overrides||{})){
+        overrides[id]=resolvePhotos(part,source.byId.get(id))
       }
       const pair=raw.pair??null,words=raw.words??null
-      if(pair!==null)require(Array.isArray(pair)&&pair.length===2)
-      if(words!==null)require(Array.isArray(words)&&words.length===2&&words.every(t=>typeof t==='string'&&t.length<=10000))
       const next={props,overrides,files,pair:pair?.map(photo)||null,words}
       await Promise.all(Object.keys(files).map(async url=>{
         const img=new Image()
@@ -614,6 +788,7 @@ function settingsFor(m,d,uploads=new Map(),used=new Set()){
     if(typeof value!=='string'||!Object.hasOwn(d.files,value))return value
     if(names.has(value))return names.get(value)
     const file=d.files[value]
+    for(const [path,existing] of uploads)if(existing===file){names.set(value,path);return path}
     const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif' })[file.type]
     const initial=file.name.replace(/\.(?:jpe?g|png|webp|avif)$/i,'')
     const stem=initial.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/^\.+/,'').slice(0,120).trim()||'photo'
@@ -629,6 +804,72 @@ function settingsFor(m,d,uploads=new Map(),used=new Set()){
   return {named,uploads}
 }
 
+// Reorder a local export without rearranging the reference collection.
+function chapterPicker(el,ids,button,{m,dom,lookup}){
+  const fold=dom('details','chapter-picker',null,el)
+  const summary=dom('summary','',null,fold)
+  const rows=dom('div','chapter-choices',null,fold)
+  const message=dom('p','description',null,fold)
+  message.setAttribute('aria-live','polite')
+  const chosen=new Set(ids)
+  const entries=[...ids]
+  const order=()=>entries.filter(id=>chosen.has(id))
+  const status=()=>{
+    summary.textContent="Chapters and order"+' · '+chosen.size+' / '+ids.length
+    message.textContent=chosen.size<2?"Choose at least two chapters for a series.":"The open chapter stays in the export."
+    button.disabled=chosen.size<2
+  }
+  const render=()=>{
+    rows.replaceChildren()
+    for(const [index,id] of entries.entries()){
+      const row=dom('div','chapter-choice',null,rows)
+      row.dataset.id=id
+      const title=lookup.get(id).title
+      const label=dom('label','',null,row)
+      const input=dom('input','',null,label)
+      input.type='checkbox'
+      input.checked=chosen.has(id)
+      input.disabled=id===m.id
+      input.onchange=()=>{
+        if(input.checked)chosen.add(id)
+        else chosen.delete(id)
+        status()
+      }
+      dom('span','',title,label)
+      const move=(by,target)=>{
+        const to=index+by
+        if(to<0||to>=entries.length)return
+        entries.splice(index,1)
+        entries.splice(to,0,id)
+        render()
+        const control=rows.children[to].querySelector(target)
+        const backup=rows.children[to].querySelector('button:not(:disabled)')
+        const restored=control.disabled?backup:control
+        restored?.focus({preventScroll:true})
+        restored?.scrollIntoView({block:'nearest'})
+        message.textContent=title+' · '+(to+1)+' / '+entries.length
+      }
+      input.onkeydown=e=>{
+        if(e.altKey&&['ArrowUp','ArrowDown'].includes(e.key)){
+          e.preventDefault()
+          move(e.key==='ArrowDown'?1:-1,'input')
+        }
+      }
+      for(const by of [-1,1]){
+        const way=by<0?'up':'down'
+        const step=dom('button','soft '+way,by<0?'↑':'↓',row)
+        step.type='button'
+        step.disabled=by<0?index===0:index===entries.length-1
+        step.setAttribute('aria-label',title+' · '+(by<0?"Move chapter up":"Move chapter down"))
+        step.onclick=()=>move(by,'.'+way)
+      }
+    }
+    status()
+  }
+  render()
+  return {order,status,fold}
+}
+
 export function codePanel(el,env){
   const {dom,m,d,download,copy}=env
   const {named,uploads}=settingsFor(m,d)
@@ -639,9 +880,12 @@ export function codePanel(el,env){
   const sequence=env.series?.[m.brand]
   const together=sequence?.includes(m.id)&&sequence.length>1&&sequence.every(id=>env.lookup.has(id))
   const all=together?dom('button','soft zip-series',m.brand+' · '+"Download series",el):null
+  const picker=together?chapterPicker(el,sequence,all,env):null
   const pack=async(button,whole)=>{
     if(button.disabled)return
     const label=button.textContent
+    const chapters=whole?picker.order():undefined
+    if(picker)picker.fold.inert=true
     zip.disabled=true
     if(all)all.disabled=true
     button.textContent="Preparing ZIP…"
@@ -651,25 +895,29 @@ export function codePanel(el,env){
       if(whole){
         files=new Map()
         const used=new Set()
-        configs=Object.fromEntries(sequence.map(id=>{
+        configs=Object.fromEntries(chapters.map(id=>{
           const row=env.lookup.get(id)
           const settings=settingsFor(row,env.draft(row),files,used)
           return [id,JSON.parse(settings.named)]
         }))
       }
-      const data=await projectZip({source:env.source,m,preset:JSON.parse(named),uploads:files,series:whole?env.series:null,configs})
+      const data=await projectZip({source:env.source,m,preset:JSON.parse(named),uploads:files,series:whole?env.series:null,configs,chapters})
       download(m.id+(whole?'-series':'')+'.zip',data,'application/zip')
       env.notice("ZIP created")
     } catch (error) {
       env.notice("Could not export. "+error.message)
-    } finally {zip.disabled=false;if(all)all.disabled=false;button.textContent=label}
+    } finally {
+      zip.disabled=false
+      if(picker){picker.fold.inert=false;picker.status()}
+      button.textContent=label
+    }
   }
   zip.type='button'
   zip.onclick=()=>pack(zip,false)
   if(all){
     all.type='button'
     all.onclick=()=>pack(all,true)
-    dom('p','description',"The series includes every chapter of this brand with your edits from this tab.",el)
+    dom('p','description',"Your edits for the selected chapters are included in the ZIP.",el)
   }
   dom('p','description',"Unzip and open preview.html directly. The package includes editable React, Next.js and HTML code with its images and fonts.",el)
   dom('h3','',"Preset",el)

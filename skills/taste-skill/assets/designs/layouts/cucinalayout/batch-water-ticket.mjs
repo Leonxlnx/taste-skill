@@ -3,11 +3,12 @@ export const meta={
   parts:['crumb-tide'],tags:['dough','baking','water','hydration','calculator'],ratio:1.55,
   use:'Start with the flour for a loaf, two baguettes or a tray of focaccia and find the water weight for a chosen hydration.',
   interaction:'Choose a bread to load its flour and starting hydration. Drag the waterline up or down, tap a height or use the arrow keys to fine-tune the percentage.',
-  defaults:{paper:'#f4f8ff',ink:'#171928',accent:'#084abe',font:'Archivo, Arial, sans-serif',duration:2900,
+  defaults:{brandName:'Batch',paper:'#f4f8ff',ink:'#171928',accent:'#084abe',font:'Archivo, Arial, sans-serif',duration:2900,
     title:'Batch',images:['@kitchen/5'],breads:['Tin loaf','Baguettes','Focaccia'],flour:[450,380,500],hydration:[65,70,78],
     prompt:'Drag the waterline to set hydration.'}
 }
 export function mount(root,p,api){
+  const brand=String(p.brandName??'').trim()||meta.brand
   const {el,svg}=api
   api.css(`
     .worktop,.crust{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;background:var(--ink)}
@@ -29,7 +30,7 @@ export function mount(root,p,api){
     @container (aspect-ratio < 11/10){.paper{width:min(87cqw,76cqh);height:min(84cqh,132cqw);top:50%;right:50%;transform:translate(50%,-50%) rotate(2.8deg)}}
     @container (aspect-ratio > 2/1){.paper{right:13%;width:91cqh}}
   `)
-  const bench=el('section',{class:'worktop','aria-label':'Batch bread hydration calculator'},root)
+  const bench=el('section',{class:'worktop','aria-label':brand+' bread hydration calculator'},root)
   const files=(p.images||[]).filter(Boolean)
   if(files.length)el('img',{class:'crust',src:files[0],alt:'',draggable:false},bench)
   const paper=el('div',{class:'paper'},bench),ticket=el('div',{class:'ticket'},paper)
@@ -37,10 +38,22 @@ export function mount(root,p,api){
   const edge=(i,bottom)=>i+'% '+(bottom?100-(i%2)*.74:i%2*.74)+'%'
   ticket.style.clipPath='polygon('+teeth.map(i=>edge(i,false)).concat(teeth.map(i=>edge(100-i,true))).join(',')+')'
   const head=el('div',{class:'head'},ticket)
-  el('h1',{},head,p.title)
+  const heading=el('h1',{},head,p.title===meta.defaults.title?brand:p.title)
   const description=el('p',{},head,'Flour & water')
   el('br',{},description)
   el('span',{},description,'calculator')
+  if(brand!==meta.brand&&p.title===meta.defaults.title){
+    ticket.style.gridTemplateColumns='minmax(0,1fr)'
+    heading.style.textOverflow='clip'
+    // Fit the printed name again when the custom face finishes loading.
+    function fit(){
+      heading.style.removeProperty('font-size')
+      const width=heading.clientWidth,full=heading.scrollWidth
+      if(width>0&&full>width)heading.style.fontSize='calc(min(19.2cqw,14.4cqh) * '+(.975*width/full)+')'
+    }
+    api.resize(fit)
+    root.ownerDocument?.fonts?.ready.then(()=>{if(!api.signal.aborted)fit()})
+  }
   const options=el('div',{class:'types',role:'group','aria-label':'Starting recipes'},ticket)
   el('p',{class:'prompt'},ticket,p.prompt)
   const water=el('div',{class:'water'},ticket)

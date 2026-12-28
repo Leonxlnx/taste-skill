@@ -3,10 +3,19 @@ export const meta={
   tags:['art education','German','painting','vocabulary'],parts:['a-readers-things'],ratio:1.55,
   use:'Learn three German nouns by finding the objects in Berthe Morisot’s Reading.',
   interaction:'Pick the English word or picture for the German noun. Ask for a clue or try another detail, then move to the next noun.',
-  defaults:{paper:'#f8d4dc',ink:'#371931',accent:'#2831a2',font:'"Instrument Serif",Georgia,serif',
+  defaults:{brandName:'Blick',paper:'#f8d4dc',ink:'#371931',accent:'#2831a2',font:'"Instrument Serif",Georgia,serif',
     images:['@art/3'],credit:'Berthe Morisot, Reading, 1873',duration:2150}
 }
+function nameParts(name,threshold=0){
+  const letters=Array.from(name)
+  const gaps=Array.from(name.matchAll(/\s+/gu),m=>m.index)
+  const mid=name.length/2
+  if(letters.length<=threshold)return [name]
+  const cut=gaps.length?gaps.reduce((a,b)=>Math.abs(a-mid)<=Math.abs(b-mid)?a:b):letters.slice(0,Math.ceil(letters.length/2)).join('').length
+  return cut<name.length?[name.slice(0,cut),name.slice(cut)]:[name]
+}
 export function mount(root,p,api){
+  const brandName=String(p.brandName ?? '').trim() || meta.brand
   api.css(`
     .page{position:absolute;inset:0;--body:"DM Sans",Arial,sans-serif;--small:min(1.63cqw,2.7cqh)}
     .verse{position:absolute;width:68%;height:min(91%,55cqw);left:0;top:50%;transform:translateY(-49%)}
@@ -58,7 +67,7 @@ export function mount(root,p,api){
     {de:'der Fächer',en:'the fan',clue:'It opens in a half circle to stir the air.'}
   ]
   const order=[1,0,2]
-  const stage=api.el('section',{class:'page','aria-label':'Blick. German at the museum.'},root)
+  const stage=api.el('section',{class:'page','aria-label':brandName+'. German at the museum.'},root)
   const name=api.el('div',{class:'name'},stage)
   const brand=api.el('div',{class:'signature'},name)
   const eye=api.svg('svg',{class:'eye',viewBox:'0 0 96 66','aria-hidden':true,fill:'currentColor'},brand)
@@ -67,7 +76,22 @@ export function mount(root,p,api){
   const pupil=api.svg('g',{},eye)
   api.svg('circle',{cx:42,cy:36,r:12},pupil)
   api.svg('circle',{cx:39,cy:31,r:3.3,fill:'var(--paper)'},pupil)
-  api.el('span',{},brand,'Blick')
+  if(brandName===meta.brand)api.el('span',{},brand,brandName)
+  else{
+    const names=nameParts(brandName,12)
+    const word=api.svg('svg',{fill:'currentColor',role:'img','aria-label':brandName},brand)
+    const size=names.length===1?98:51
+    let widest=1
+    names.forEach((label,i)=>{
+      const line=api.svg('text',{x:4,y:names.length===1?84:43+55*i,'font-size':size,'letter-spacing':'-.063em',lengthAdjust:'spacingAndGlyphs'},word,label)
+      const width=Math.min(387,line.getComputedTextLength?.()||Array.from(label).length*size*.55)
+      line.setAttribute('textLength',width)
+      widest=Math.max(widest,width)
+    })
+    word.setAttribute('viewBox','0 0 '+(widest+12)+' 114')
+    word.style.width=(widest+12)/100+'em'
+    word.style.height='1.14em'
+  }
   api.el('span',{class:'strap'},name,'German at the museum')
   const ask=api.el('div',{class:'ask','aria-live':'polite','aria-atomic':'true'},stage)
   const bubble=api.svg('svg',{class:'cloud',viewBox:'0 0 400 270',preserveAspectRatio:'none','aria-hidden':true,fill:'none',stroke:'currentColor','stroke-width':3.7,'stroke-linecap':'round','stroke-linejoin':'round'},ask)
