@@ -313,7 +313,7 @@ try {
     for (const p of ['/.env', '/home/.ssh/id', '/sub/../.env']) { const r = await at(p); check(r.status !== 200 && !/hidden/.test(r.body), `${p} is refused to a page in sub/.env/.ssh/ (${r.status})`); }
   } finally { await srv2.close(); }
 
-  const { writeFile, LinkError } = await import(pathToFileURL(path.join(LIB, 'files.mjs')).href);
+  const { writeFile, moveFile, LinkError } = await import(pathToFileURL(path.join(LIB, 'files.mjs')).href);
   const proj = path.join(TMP, 'proj'), outside = path.join(TMP, 'outside');
   fs.mkdirSync(proj); fs.mkdirSync(outside);
   fs.writeFileSync(path.join(outside, 'canary.txt'), 'canary');
@@ -335,6 +335,20 @@ try {
     } else console.log('skip - no file link could be made here (symlink rights): the folder-link cases above cover the check');
     writeFile(path.join(proj, 'shots', 'ok.json'), '{"ok":1}');
     check(fs.readFileSync(path.join(proj, 'shots', 'ok.json'), 'utf8') === '{"ok":1}' && !fs.readdirSync(path.join(proj, 'shots')).some((n) => n.endsWith('.tmp')), 'a plain write lands, with no temporary file left');
+
+    // Simulate a cross-device rename without requiring a second filesystem (#319).
+    const source = path.join(proj, 'move me.txt'), target = path.join(proj, 'report.txt');
+    fs.writeFileSync(source, 'keep');
+    fs.writeFileSync(target, 'old');
+    const rename = fs.renameSync, exdev = Object.assign(new Error('cross-device rename'), { code: 'EXDEV' });
+    try {
+      fs.renameSync = () => { throw exdev; };
+      let moveError, writeError;
+      try { moveFile(source, target); } catch (e) { moveError = e; }
+      check(moveError === exdev && fs.existsSync(source) && fs.readFileSync(source, 'utf8') === 'keep', 'a failed move keeps the source and reports the rename error');
+      try { writeFile(target, 'new'); } catch (e) { writeError = e; }
+      check(writeError === exdev && fs.readFileSync(target, 'utf8') === 'old' && !fs.readdirSync(proj).some(n => n.endsWith('.tmp')), 'a failed write removes only its temporary file and reports the rename error');
+    } finally { fs.renameSync = rename; }
   } finally { process.chdir(cwd); }
 
   // ---------------------------------------------------------------- 7. the Stop hook
