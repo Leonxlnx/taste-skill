@@ -19,6 +19,10 @@ try {
     if (u === origin + '/big') return new Response(stream(5000));
     if (u === origin + '/big-default') return new Response(stream(MAX_BYTES + 1));
     if (u === origin + '/huge-length') return new Response('x', { headers: { 'content-length': String(MAX_BYTES + 1) } });
+    if (u === origin + '/body-stall') return new Response(new ReadableStream({
+      start(c) { c.enqueue(new Uint8Array([65])); },
+      pull() { return new Promise((res, rej) => init.signal.addEventListener('abort', () => rej(init.signal.reason))); }
+    }));
     if (u === origin + '/slow') {
       const hold = setTimeout(() => {}, 10000);
       return new Promise((res, rej) => init.signal.addEventListener('abort', () => { clearTimeout(hold); rej(init.signal.reason); }));
@@ -46,6 +50,15 @@ try {
 
   err = await fails(() => getPage(origin + '/slow', origin, { signal: AbortSignal.timeout(120) }));
   assert(err && !/^net:/.test(err), 'a caller-supplied signal keeps its own error');
+
+  // A server that sends headers and one byte, then stalls its body, must give the same net: error.
+  const hold = setTimeout(() => {}, 5000);
+  try {
+    err = await fails(async () => (await getPage(origin + '/body-stall', origin, { timeoutMs: 120 })).text());
+    assert.match(err, /^net: 127\.0\.0\.1 did not answer within 120 ms/, 'a body that stalls after headers gives a net: timeout');
+    err = await fails(async () => (await getPage(origin + '/body-stall', origin, { signal: AbortSignal.timeout(120) })).text());
+    assert(err && !/^net:/.test(err), 'a caller signal on a stalled body keeps its own error');
+  } finally { clearTimeout(hold); }
 
   err = await fails(() => getPage(origin + '/redirect', origin));
   assert.match(err, /^net: example\.org is not a host the skill fetches from/, 'getPage still refuses an off-origin redirect');

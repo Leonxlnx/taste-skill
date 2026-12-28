@@ -48,16 +48,34 @@ async function follow(url, init, ok) {
 // TrueType file of one CJK face about 20, the icon sets' JSON under 10); bake.mjs gives its Overpass query more of both
 export const TIMEOUT_MS = 60000, MAX_BYTES = 32 * 1024 * 1024;
 const NULL_BODY = new Set([101, 204, 205, 304]);
-// the response with its body cut off at max bytes: a content-length over it is refused at once, a body that grows past
-// it errors as it is read (text(), json(), arrayBuffer() reject with the "net:" message)
-function capped(r, max, url) {
-  const host = new URL(url).hostname;
+const duration = (ms) => ms >= 1000 ? Math.round(ms / 1000) + ' s' : Math.round(ms) + ' ms';
+const timedOut = (host, ms) => new Error(`net: ${host} did not answer within ${duration(ms)} (init.timeoutMs sets another)`);
+// the response with its body cut off at max bytes and its aborts named: a content-length over it is
+// refused at once, and a body that grows past it or stalls while being read errors as it is read
+// (text(), json(), arrayBuffer() reject with the "net:" message)
+function capped(r, max, url, { signal, ownSignal, timeoutMs }) {
+  const host = hostOf(url);
   const over = (n) => new Error(`net: ${host} sent ${n} bytes or more, over the ${max}-byte cap (init.maxBytes sets another)`);
   const len = Number(r.headers.get('content-length'));
   if (len > max) { try { r.body?.cancel(); } catch { /* drained */ } throw over(len); }
   if (!r.body || NULL_BODY.has(r.status)) return r;
+  const reader = r.body.getReader();
   let n = 0;
-  const body = r.body.pipeThrough(new TransformStream({ transform(chunk, ctl) { n += chunk.byteLength; if (n > max) ctl.error(over(n)); else ctl.enqueue(chunk); } }));
+  const body = new ReadableStream({
+    async pull(ctl) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) return ctl.close();
+        n += value.byteLength;
+        if (n > max) { ctl.error(over(n)); try { await reader.cancel(); } catch { /* drained */ } return; }
+        ctl.enqueue(value);
+      } catch (e) {
+        if (!ownSignal && signal?.aborted) ctl.error(timedOut(host, timeoutMs));
+        else ctl.error(e);
+      }
+    },
+    cancel(reason) { return reader.cancel(reason); }
+  });
   return new Response(body, { status: r.status, statusText: r.statusText, headers: r.headers });
 }
 // one request path for both exports: default time and size, caller overrides, caller signal kept as it is
@@ -67,10 +85,10 @@ async function send(url, ok, init = {}) {
   let r;
   try { r = await follow(url, { ...rest, signal, headers: { 'User-Agent': UA, ...(rest.headers || {}) } }, ok); }
   catch (e) {
-    if (!rest.signal && e && e.name === 'TimeoutError') throw new Error(`net: ${hostOf(url)} did not answer within ${timeoutMs >= 1000 ? Math.round(timeoutMs / 1000) + ' s' : Math.round(timeoutMs) + ' ms'} (init.timeoutMs sets another)`);
+    if (!rest.signal && e && e.name === 'TimeoutError') throw timedOut(hostOf(url), timeoutMs);
     throw e;
   }
-  return capped(r, maxBytes, url);
+  return capped(r, maxBytes, url, { signal, ownSignal: !!rest.signal, timeoutMs });
 }
 // a GET (or a POST with init.method and init.body) to one of HOSTS, over https; init.timeoutMs and init.maxBytes set
 // another time and size than TIMEOUT_MS and MAX_BYTES (a caller's init.signal replaces the time)
