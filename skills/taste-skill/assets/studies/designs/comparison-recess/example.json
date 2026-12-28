@@ -1,0 +1,23 @@
+{
+  "heading": "An arrangement for two",
+  "image": "media/scenes/chairs.webp",
+  "alt": "Two yellow armchairs, a small round table and a window.",
+  "intro": "A pair of armchairs faces the light.",
+  "ink": "#143935",
+  "paper": "#f7f4e3",
+  "distance": 2.7,
+  "details": [
+    {
+      "title": "Shade",
+      "copy": "The left armrest lies just outside the brightest part of the window.",
+      "x": 0.227,
+      "y": 0.644
+    },
+    {
+      "title": "Light",
+      "copy": "Sunlight traces a pale edge around the curve of the right chair.",
+      "x": 0.765,
+      "y": 0.638
+    }
+  ]
+}

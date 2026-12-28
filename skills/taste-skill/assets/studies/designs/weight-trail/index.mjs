@@ -37,7 +37,7 @@ export function mount(root, options = {}) {
   if (typeof options.image === 'string' && options.image) {
     const photo = make('img', panel, 'wt-photo')
     photo.alt = options.alt || ''
-    if (/^(?:\/?media\/[\w./-]+|blob:|data:image\/|https?:\/\/)/i.test(options.image)) photo.src = options.image
+    if (/^(?:\/(?![\/\\])|(?:\.\/)?media\/[\w./-]+|blob:|data:image\/(?:png|webp|jpeg|gif|avif)[;,]|https?:\/\/)/i.test(options.image)) photo.src = options.image
     else photo.remove()
   }
   let frame = 0, disposed = false, running = false, cursor = -1, radius = 90

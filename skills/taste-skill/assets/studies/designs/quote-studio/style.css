@@ -1,0 +1,45 @@
+.quote-studio { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.quote-studio * { box-sizing:border-box }
+.quote-studio button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.quote-studio :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.quote-studio [hidden] { display:none !important }
+.quote-studio .bar,.quote-studio .settings { position:absolute; display:flex; background:var(--panel); align-items:center; justify-content:space-between; color:var(--ink); font:550 14px/1 'Archivo',Arial,sans-serif }
+.quote-studio .bar { top:0; left:0; width:100%; padding:11px 20px; height:62px }
+.quote-studio h2 { margin:0; font-size:22px; font-weight:690; letter-spacing:-.04em }
+.quote-studio .export { background:var(--accent); color:var(--paper); padding:12px 19px; border-radius:4px; font-weight:720; transition:filter var(--duration) }
+.quote-studio .export:hover { filter:brightness(1.13) }
+.quote-studio .stage { display:grid; place-items:center; position:absolute; inset:62px 0 100px; overflow:hidden }
+.quote-studio .frame { position:relative }
+.quote-studio .poster { width:100%; height:100%; display:block }
+.quote-studio .text { position:absolute; box-sizing:border-box; transform-origin:0 0; border:0; outline:none; padding:0; margin:0; overflow:hidden; resize:none; opacity:0 }
+.quote-studio .text:focus { opacity:1; outline:1px dashed currentColor; outline-offset:8px }
+.quote-studio .grip { position:absolute; height:100%; top:0; width:42px; display:grid; place-items:center; touch-action:none; cursor:ew-resize }
+.quote-studio .grip:after { content:''; width:9px; height:24px; border:1px solid #2224; border-radius:8px; background:var(--ink); transition:height var(--duration) }
+.quote-studio .grip:hover:after,.quote-studio .grip:focus-visible:after { height:42px }
+.quote-studio .grip.left { left:-21px } .quote-studio .grip.right { right:-21px }
+.quote-studio .settings { bottom:0; left:50%; transform:translateX(-50%); width:min(660px,96cqw); gap:18px; border:1px solid #fff2; border-bottom:none; border-radius:15px 15px 0 0; padding:20px 30px }
+.quote-studio .group { display:grid; gap:9px; white-space:nowrap; justify-items:start }
+.quote-studio .group span { font-size:13px; font-weight:430; opacity:.87 }
+.quote-studio .group select { line-height:1; font:inherit; border:1px solid #fff3; border-radius:4px; color:var(--ink); background:var(--paper); height:34px; padding:0 8px; cursor:pointer }
+.quote-studio .toggle { position:relative; height:34px; width:44px }
+.quote-studio .toggle:before,.quote-studio .toggle:after { content:''; position:absolute; border-radius:30px }
+.quote-studio .toggle:before { inset:6px 0; background:#fff3; transition:background var(--duration) }
+.quote-studio .toggle:after { top:10px; left:5px; width:14px; height:14px; background:var(--ink); transition:transform var(--duration) }
+.quote-studio .toggle[aria-pressed=true]:before { background:var(--accent) }
+.quote-studio .toggle[aria-pressed=true]:after { transform:translateX(20px); background:var(--paper) }
+.quote-studio .pad { width:41px; height:34px; border-radius:4px; font-variant-numeric:tabular-nums }
+.quote-studio .pad[aria-pressed=true] { color:var(--accent); background:var(--paper) }
+.quote-studio .pad:hover { box-shadow:inset 0 0 0 1px var(--accent) }
+@container (max-width:570px) {
+  .quote-studio .bar { padding:9px 14px }
+  .quote-studio .settings { display:grid; grid-template-columns:1fr 1fr; gap:15px 12px; padding:15px; max-width:365px }
+  .quote-studio .stage { bottom:160px }
+  .quote-studio .pad { width:clamp(29px,9cqw,38px) }
+  .quote-studio .settings .group { gap:6px }
+}
+@container (max-height:430px) {
+  .quote-studio .settings { padding-block:6px }
+  .quote-studio .bar { height:48px }
+  .quote-studio .stage { top:48px }
+}
+@media (prefers-reduced-motion:reduce) { .quote-studio *, .quote-studio *::before, .quote-studio *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

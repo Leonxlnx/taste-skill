@@ -1,0 +1,51 @@
+.vertical-ligatures {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--vli-ink); background: var(--vli-paper);
+}
+.vertical-ligatures * { box-sizing: border-box; }
+.vertical-ligatures button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.vertical-ligatures :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.vertical-ligatures .vli-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.vertical-ligatures .vli-stage { grid-template-columns: 35% minmax(0,1fr); }
+.vertical-ligatures .vli-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.vertical-ligatures .vli-column { width: 100%; height: 100%; position: relative; }
+.vertical-ligatures .vli-poem {
+  font: 300 44px/1 'Inter Tight',sans-serif; font-kerning: none;
+  width: 84%; height: 73%; position: absolute; left: 9%; top: 6%;
+}
+.vertical-ligatures .vli-line { position: absolute; display: flex; width: max-content; white-space: pre; }
+.vertical-ligatures.vli-joined .vli-line { transform: translateX(var(--vli-start)); }
+.vertical-ligatures .vli-stem {
+  position: absolute; top: .85em; transform-origin: center top; transform: scaleY(0);
+  width: max(1px,.035em); background: currentColor; margin-left: -.0175em;
+}
+.vertical-ligatures.vli-joined .vli-stem { transform: scaleY(1); }
+.vertical-ligatures .vli-toggle {
+  position: absolute; left: 9%; bottom: 4%; min-height: 44px;
+  font: 450 clamp(13px,1.35cqw,20px)/1.2 'Inter Tight',sans-serif;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.vertical-ligatures .vli-toggle:focus-visible { outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vertical-ligatures .vli-line, .vertical-ligatures .vli-stem {
+    transition: transform calc(.46 * var(--vli-duration)) ease;
+  }
+  .vertical-ligatures .vli-line, .vertical-ligatures.vli-joined .vli-stem { transition-delay: calc(.54 * var(--vli-duration)); }
+  .vertical-ligatures.vli-joined .vli-line { transition-delay: 0s; }
+}
+@container (max-aspect-ratio: 4/5) {
+  .vertical-ligatures .vli-stage { grid-template-columns: 49% minmax(0,1fr); }
+  .vertical-ligatures .vli-photo { object-position: 34% center; }
+  .vertical-ligatures .vli-poem { top: 9%; height: 67%; }
+}
+@container (max-height: 370px) {
+  .vertical-ligatures .vli-poem { height: 67%; top: 4%; }
+  .vertical-ligatures .vli-toggle { min-height: 32px; bottom: 1%; }
+}

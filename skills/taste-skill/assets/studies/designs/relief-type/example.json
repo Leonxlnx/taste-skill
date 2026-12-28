@@ -1,0 +1,17 @@
+{
+  "lines": [
+    "COPPER",
+    "SUNSET"
+  ],
+  "depth": 68,
+  "light": 69,
+  "labels": [
+    "Depth",
+    "Reflection"
+  ],
+  "paper": "#311523",
+  "ink": "#ffb078",
+  "shadow": "#9b2b35",
+  "shine": "#fff1d2",
+  "strip": "#f4d7c0"
+}

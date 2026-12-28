@@ -1,0 +1,119 @@
+{
+  "title": "Long walks",
+  "open": "Routes",
+  "close": "Close",
+  "contrast": "High contrast",
+  "search": "Find a route",
+  "empty": "No matching routes",
+  "featured": "From the notebook",
+  "feature": 4,
+  "shortcuts": [
+    1,
+    6,
+    12
+  ],
+  "groups": [
+    {
+      "title": "By the sea",
+      "items": [
+        {
+          "title": "Rock pools",
+          "src": "media/transit/cliff.webp",
+          "description": "Follow the line of surf around the exposed rock."
+        },
+        {
+          "title": "The island road",
+          "src": "media/scenes/island.webp",
+          "description": "A narrow road runs between the trees and the edge of a reef."
+        },
+        {
+          "title": "Over the break",
+          "src": "media/transit/surf.webp",
+          "description": "From a high place the breaking wave looks like a field of lace."
+        }
+      ]
+    },
+    {
+      "title": "High ground",
+      "items": [
+        {
+          "title": "Above the cloud",
+          "src": "media/valley/hills.webp",
+          "description": "The hillside disappears into a strip of low cloud."
+        },
+        {
+          "title": "Through the larches",
+          "src": "media/valley/larches.webp",
+          "description": "Yellow larches catch the light along the ridge."
+        }
+      ]
+    },
+    {
+      "title": "The forest",
+      "items": [
+        {
+          "title": "Among friends",
+          "src": "media/community/climb.webp",
+          "description": "A path threads between tall trunks and a bank of ferns."
+        },
+        {
+          "title": "Last rays",
+          "src": "media/community/sunset.webp",
+          "description": "The sun falls low enough to shine between the trees."
+        }
+      ]
+    },
+    {
+      "title": "By rail",
+      "items": [
+        {
+          "title": "Platform",
+          "src": "media/cuts/city.webp",
+          "description": "A train pauses under a row of amber lamps."
+        },
+        {
+          "title": "Window seat",
+          "src": "media/cuts/bench.webp",
+          "description": "From the carriage, the flat fields appear to travel backward."
+        }
+      ]
+    },
+    {
+      "title": "Shelter",
+      "items": [
+        {
+          "title": "The little barn",
+          "src": "media/valley/house.webp",
+          "description": "The red boards of a barn stand out against a pale mountain."
+        },
+        {
+          "title": "At the fence",
+          "src": "media/valley/hut.webp",
+          "description": "A low fence marks the point where a clearing becomes forest."
+        }
+      ]
+    },
+    {
+      "title": "Passages",
+      "items": [
+        {
+          "title": "A garden gate",
+          "src": "media/scenes/gateway.webp",
+          "description": "Two potted trees wait beside an arched opening."
+        },
+        {
+          "title": "Stone arch",
+          "src": "media/scenes/seaarch.webp",
+          "description": "The bright grass beyond the arch draws the eye outdoors."
+        }
+      ]
+    }
+  ],
+  "ground": "#f47b2b",
+  "ink": "#251119",
+  "accent": "#601651",
+  "paper": "#fff8eb",
+  "font": "\"Archivo\",Arial,sans-serif",
+  "display": "\"Barlow Condensed\",Impact,sans-serif",
+  "duration": 560
+}

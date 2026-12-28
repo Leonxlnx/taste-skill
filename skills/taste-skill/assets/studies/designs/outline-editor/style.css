@@ -1,0 +1,34 @@
+.outline-editor {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--ole-ink); background: var(--ole-paper);
+}
+.outline-editor * { box-sizing: border-box; }
+.outline-editor button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.outline-editor :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.outline-editor .ole-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.outline-editor .ole-stage { font: 520 min(5.5cqw,7cqh)/1.05 'Fraunces', Georgia, serif; }
+.outline-editor .ole-board { display: block; position: absolute; top: 16%; width: 100%; height: 68%; touch-action: none; }
+.outline-editor .ole-opening, .outline-editor .ole-closing {
+  position: absolute; width: 94%; text-align: center; letter-spacing: -.05em; pointer-events: none;
+}
+.outline-editor .ole-opening { bottom: 80%; }
+.outline-editor .ole-closing { top: 80%; font-style: italic; }
+.outline-editor .ole-reset {
+  position: absolute; top: 4%; right: 3%; height: max(42px,8cqh); aspect-ratio: 1.95;
+  border: 1px solid; border-radius: 50%; font: 500 min(2.6cqw,2.2cqh)/1 'Inter Tight',sans-serif;
+  transform: rotate(12deg);
+}
+.outline-editor .ole-reset:is(:hover,:focus-visible) { color: var(--ole-paper); background: var(--ole-ink); }
+@container (max-aspect-ratio: 4/5) {
+  .outline-editor .ole-stage { font-size: min(9cqw,6cqh); }
+  .outline-editor .ole-opening { bottom: 68%; }
+  .outline-editor .ole-closing { top: 68%; }
+  .outline-editor .ole-reset { height: min(12cqw,8cqh); font-size: 3.5cqw; right: 6%; }
+}

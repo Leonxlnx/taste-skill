@@ -1,0 +1,19 @@
+{
+  "title": "Soft corners",
+  "src": "media/transit/surf.webp",
+  "alt": "White foam spilling across a green wave",
+  "positions": [
+    61,
+    26,
+    34,
+    72
+  ],
+  "custom": false,
+  "width": 520,
+  "height": 390,
+  "copy": "Copy",
+  "duration": 220,
+  "paper": "#ffb88c",
+  "ink": "#152c26",
+  "accent": "#e9ff6f"
+}

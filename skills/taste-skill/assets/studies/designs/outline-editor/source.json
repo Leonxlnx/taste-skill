@@ -1,0 +1,11 @@
+{
+  "name": "Outline editor",
+  "source": "Raphaël Bastide",
+  "url": "https://raphaelbastide.com/avara/",
+  "section": "Avara, editable outline",
+  "observed": "2026-12-28",
+  "interaction": "Drag any corner of the lettering, use brackets to select a point and the arrow keys to move it, or reset the word.",
+  "adaptation": "A question set in heavy Archivo on citron replaces the greeting, with tangerine handles and live contours traced from the chosen text.",
+  "kind": "type",
+  "references": []
+}

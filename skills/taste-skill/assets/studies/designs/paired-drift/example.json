@@ -1,0 +1,43 @@
+{
+  "heading": "Forest floor",
+  "ink": "#211d1a",
+  "paper": "#232720",
+  "distance": 1.04,
+  "pairs": [
+    {
+      "title": "Flecks",
+      "note": "White against vermilion",
+      "left": "media/scenes/smallcap.webp",
+      "right": "media/scenes/cap.webp",
+      "tone": "#e6ac8b"
+    },
+    {
+      "title": "Folds",
+      "note": "Dark grooves in pale folds",
+      "left": "media/scenes/stipe.webp",
+      "right": "media/scenes/gills.webp",
+      "tone": "#c2cbb8"
+    },
+    {
+      "title": "Shelters",
+      "note": "A gathering in the moss",
+      "left": "media/scenes/golden.webp",
+      "right": "media/scenes/cluster.webp",
+      "tone": "#f1cb75"
+    },
+    {
+      "title": "Fans",
+      "note": "Fine lines from a single point",
+      "left": "media/scenes/brown.webp",
+      "right": "media/scenes/fan.webp",
+      "tone": "#dfbaba"
+    },
+    {
+      "title": "Umbrellas",
+      "note": "A roof of fallen leaves",
+      "left": "media/scenes/agaric.webp",
+      "right": "media/scenes/under.webp",
+      "tone": "#d3c3a9"
+    }
+  ]
+}

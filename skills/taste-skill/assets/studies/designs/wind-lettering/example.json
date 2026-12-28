@@ -1,0 +1,19 @@
+{
+  "title": [
+    "AFTER",
+    "THE STORM"
+  ],
+  "lines": [
+    "A FIELD",
+    "OF GRASS",
+    "BOWS TO",
+    "THE SEA."
+  ],
+  "direction": 298,
+  "strength": 48,
+  "motion": true,
+  "duration": 4500,
+  "paper": "#24302c",
+  "ink": "#d9ffa0",
+  "dial": "#fff6df"
+}

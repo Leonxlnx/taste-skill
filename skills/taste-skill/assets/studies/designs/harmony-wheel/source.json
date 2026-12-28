@@ -1,0 +1,11 @@
+{
+  "name": "Harmony wheel",
+  "source": "Figma",
+  "url": "https://www.figma.com/color-wheel/",
+  "section": "Colour wheel and palette settings",
+  "observed": "2026-12-28",
+  "interaction": "Drag the wheel marker to change hue and saturation, then switch the harmony to produce a new set of related colours and values.",
+  "adaptation": "A yellow chartreuse ground and an indigo instrument panel surround a condensed heading. Copy controls keep the computed swatches available without leaving the tool.",
+  "kind": "interaction",
+  "references": []
+}

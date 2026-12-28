@@ -1,0 +1,55 @@
+.window-emblem {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.window-emblem *, .window-emblem *::before, .window-emblem *::after { box-sizing:border-box }
+.window-emblem [hidden] { display:none !important }
+.window-emblem button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.window-emblem button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.window-emblem .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.window-emblem .fill { position:absolute; inset:0; width:100%; height:100% }
+.window-emblem .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.window-emblem .reader::-webkit-scrollbar { display:none }
+.window-emblem .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.window-emblem .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.window-emblem .scene { font-family:"IBM Plex Mono",monospace }
+.window-emblem .cover { background:#433331; overflow:hidden }
+.window-emblem .cover .photo { object-position:50% 46% }
+.window-emblem .card { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--paper) }
+.window-emblem .year, .window-emblem .number { position:absolute; top:4cqh; left:3.2cqw; font-size:clamp(13px,1.3cqw,26px); text-transform:uppercase; font-weight:600 }
+.window-emblem .number { right:3.2cqw; left:auto }
+.window-emblem .pass { z-index:2; position:absolute; left:50%; display:flex; align-items:stretch; font:400 160px/1 "Anton","Arial Narrow",sans-serif; white-space:nowrap; letter-spacing:-.032em; text-transform:uppercase }
+.window-emblem .pass:focus-visible { outline-offset:9px; outline-width:6px }
+.window-emblem .word { padding:0 .11em .04em 0; display:block }
+.window-emblem .tag { overflow:hidden }
+.window-emblem .suffix { display:block; width:max-content; background:var(--ink); color:var(--paper); padding:.01em .155em .065em .12em; transform-origin:right center; font:italic 600 147px/1 "Bodoni Moda",Georgia,serif; text-transform:none; letter-spacing:-.087em }
+.window-emblem .edge { display:flex; position:absolute; left:0; bottom:0; width:100%; overflow:hidden; padding:.46em .1em; background:var(--ink); color:var(--paper); text-transform:uppercase; white-space:nowrap; font-size:clamp(13px,.97cqw,22px); line-height:1 }
+.window-emblem .repeat { flex:none; margin-right:1.75em; letter-spacing:.11em }
+.window-emblem .archive { position:absolute; inset:14cqh 8.3cqw 6cqh; display:grid; grid-template-columns:46% 46%; gap:8%; align-items:center; overflow:hidden }
+.window-emblem .caption { grid-column:1; grid-row:1; position:relative }
+.window-emblem .title { margin:.25em 0 .42em; font:500 min(7cqw,11.72cqh)/.93 "Archivo",Arial,sans-serif; text-wrap:balance; letter-spacing:-.08em }
+.window-emblem .byline { font-size:clamp(14px,1.23cqw,22px); text-transform:uppercase }
+.window-emblem .copy { max-width:32ch; margin:0; text-wrap:pretty; font:500 clamp(16px,1.58cqw,27px)/1.21 "Archivo",Arial,sans-serif; letter-spacing:-.025em }
+.window-emblem .exhibit { grid-column:2; grid-row:1; position:relative; justify-self:center; width:100%; height:77cqh; overflow:hidden; cursor:zoom-in }
+.window-emblem .exhibit .photo { object-fit:contain; transform-origin:41% 28% }
+.window-emblem .exhibit[aria-pressed=true] { cursor:zoom-out }
+.window-emblem .exhibit[aria-pressed=true] .photo { transform:scale(2.42) }
+.window-emblem .action { position:absolute; bottom:0; right:0; color:var(--paper); background:var(--ink); padding:1.05em 1.25em; font-size:clamp(14px,1.15cqw,22px) }
+@media(prefers-reduced-motion:no-preference) {
+  .window-emblem .exhibit .photo { transition:transform .68s cubic-bezier(.16,.83,.26,1) }
+}
+@container(max-aspect-ratio:92/100) {
+  .window-emblem .year, .window-emblem .number { font-size:3.3cqw; top:4cqh; left:4.7cqw }
+  .window-emblem .number { left:auto; right:4.7cqw }
+  .window-emblem .archive { inset:11cqh 6cqw 4cqh; grid-template-columns:1fr; grid-template-rows:55% 41%; gap:4% }
+  .window-emblem .caption { grid-row:2; align-self:start }
+  .window-emblem .exhibit { height:100%; grid-column:1 }
+  .window-emblem .title { font-size:min(10.8cqw,6.6cqh) }
+  .window-emblem .pass::before { content:""; position:absolute; inset:-18% -3% }
+  .window-emblem .byline { margin:0; font-size:3.55cqw }
+  .window-emblem .copy { max-width:36ch; font-size:min(4.5cqw,2.38cqh) }
+}

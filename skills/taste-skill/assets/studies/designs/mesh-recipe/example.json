@@ -1,0 +1,16 @@
+{
+  "title": "Flow fields",
+  "seed": 247,
+  "colors": [
+    "#173945",
+    "#599787",
+    "#dde0a6",
+    "#f78544"
+  ],
+  "shuffle": "Shuffle",
+  "save": "Save PNG",
+  "duration": 290,
+  "paper": "#102e31",
+  "ink": "#f3f6df",
+  "accent": "#bfdb67"
+}

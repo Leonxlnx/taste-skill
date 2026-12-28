@@ -859,7 +859,7 @@ The [2.5 workflow](skills/taste-skill/references/kit.md) remains available for a
 
 These are available in the full repository. The default 2.6 workflow above can run without them.
 
-[Website studies](skills/taste-skill/assets/studies/README.md) includes 183 editable components and 6 layouts based on observed interactions. Run `node skills/taste-skill/scripts/studies.mjs --gallery` from the repository root. Choose **Customize** and **Get files** to export the current settings with React, TypeScript, plain HTML and the selected media.
+[Website studies](skills/taste-skill/assets/studies/README.md) includes 232 editable components and 6 layouts based on observed interactions. Run `node skills/taste-skill/scripts/studies.mjs --gallery` from the repository root. Choose **Customize** and **Get files** to export the current settings with React, TypeScript, plain HTML and the selected media.
 
 | Tool | What it does |
 | --- | --- |

@@ -1,0 +1,43 @@
+{
+  "title": "Pocket sundial",
+  "open": "Views",
+  "close": "Close",
+  "next": "Next view →",
+  "views": [
+    {
+      "name": "The hinge",
+      "description": "Two ivory leaves open like the covers of a book. A brass hinge keeps them together.",
+      "src": "media/instruments/instrument-188849-0.webp",
+      "preview": "media/instruments/instrument-188849-1.webp"
+    },
+    {
+      "name": "The thread",
+      "description": "The fine line running from one leaf to the other casts a shadow across the scales.",
+      "src": "media/instruments/instrument-188849-2.webp",
+      "preview": "media/instruments/instrument-188849-5.webp"
+    },
+    {
+      "name": "The compass",
+      "description": "A compass sits in the middle of the horizontal leaf, surrounded by fine lines that mark the hours.",
+      "src": "media/instruments/instrument-188849-3.webp",
+      "preview": "media/instruments/instrument-188849-3.webp"
+    },
+    {
+      "name": "The scales",
+      "description": "Several rings of numbers share the same center. Look closely at the space between the markings.",
+      "src": "media/instruments/instrument-188849-4.webp",
+      "preview": "media/instruments/instrument-188849-4.webp"
+    },
+    {
+      "name": "The cover",
+      "description": "Folded shut, the instrument reveals another set of markings on the outside of the case.",
+      "src": "media/instruments/instrument-188849-7.webp",
+      "preview": "media/instruments/instrument-188849-6.webp"
+    }
+  ],
+  "ground": "#f7a887",
+  "ink": "#2b1712",
+  "accent": "#8b382b",
+  "font": "\"Roboto Flex\",Arial,sans-serif",
+  "duration": 680
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Motion test",
+  "controls": [
+    0.13,
+    0.94,
+    0.46,
+    1.12
+  ],
+  "comparisons": [
+    {
+      "name": "Linear",
+      "controls": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Ease",
+      "controls": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "name": "In",
+      "controls": [
+        0.42,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Out",
+      "controls": [
+        0,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "name": "In/out",
+      "controls": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    }
+  ],
+  "play": "Run",
+  "duration": 1150,
+  "paper": "#132133",
+  "ink": "#f8faf6",
+  "flame": "#ff7947",
+  "mint": "#9de9ca"
+}

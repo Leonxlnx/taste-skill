@@ -1,0 +1,69 @@
+{
+  "title": "Up and Out",
+  "fragments": [
+    "UP",
+    "AND",
+    "OUT"
+  ],
+  "menu": "Menu",
+  "previous": "Previous",
+  "next": "Next",
+  "search": "Find a frame",
+  "empty": "No frames match.",
+  "entries": [
+    {
+      "group": "Skate",
+      "title": "Last light",
+      "caption": "Three riders gather against the sunset at the edge of the park.",
+      "src": "media/cuts/shadows.webp"
+    },
+    {
+      "group": "Skate",
+      "title": "The gap",
+      "caption": "Sunlight draws a sharp line around a skater in the air.",
+      "src": "media/cuts/jump.webp"
+    },
+    {
+      "group": "Skate",
+      "title": "Sunset",
+      "caption": "A small figure clears the lip of a dusk-colored bowl.",
+      "src": "media/cuts/sunset.webp"
+    },
+    {
+      "group": "Climb",
+      "title": "The face",
+      "caption": "A climber pauses where the wall curves overhead.",
+      "src": "media/cuts/face.webp"
+    },
+    {
+      "group": "Climb",
+      "title": "The rope",
+      "caption": "A single line follows a crack in the stone.",
+      "src": "media/cuts/rope.webp"
+    },
+    {
+      "group": "Climb",
+      "title": "The hold",
+      "caption": "The climber reaches across a pale section of rock.",
+      "src": "media/cuts/hand.webp"
+    },
+    {
+      "group": "Run",
+      "title": "First lane",
+      "caption": "A red track winds through the center of the city.",
+      "src": "media/cuts/lane.webp"
+    },
+    {
+      "group": "Run",
+      "title": "The bend",
+      "caption": "Striped lanes make a tight turn around the infield.",
+      "src": "media/cuts/track.webp"
+    }
+  ],
+  "ground": "#e3fed6",
+  "ink": "#431375",
+  "accent": "#772ade",
+  "font": "\"Space Grotesk\",Arial,sans-serif",
+  "display": "\"Anton\",Impact,sans-serif",
+  "duration": 510
+}

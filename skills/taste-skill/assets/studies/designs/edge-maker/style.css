@@ -1,0 +1,42 @@
+.edge-maker { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.edge-maker * { box-sizing:border-box }
+.edge-maker button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.edge-maker :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.edge-maker [hidden] { display:none !important }
+.edge-maker .layout { height:100%; overflow:auto; display:grid; grid-template-rows:minmax(320px,57%) minmax(160px,1fr); font:620 15px/1 'Archivo',Arial,sans-serif; font-variant-numeric:tabular-nums }
+.edge-maker .controls { display:grid; align-content:center; justify-items:center; gap:clamp(28px,6cqh,65px); padding:0 12px 18px }
+.edge-maker h2 { font-size:clamp(46px,8cqw,128px); line-height:.86; text-align:center; font-weight:890; margin:0; letter-spacing:-.08em }
+.edge-maker .board,.edge-maker .row,.edge-maker .fill,.edge-maker .strength,.edge-maker .segments { display:flex; align-items:center; justify-content:center }
+.edge-maker .board { max-width:1100px; gap:12px; padding:16px; background:var(--panel); border:2px solid; border-radius:17px }
+.edge-maker .row { background:var(--paper); border-radius:8px; padding:3px }
+.edge-maker .choice,.edge-maker .roll { height:42px; padding:0 14px; border-radius:6px; transition:background var(--duration),color var(--duration) }
+.edge-maker .choice[aria-pressed=true],.edge-maker .roll,.edge-maker .save { background:var(--ink); color:var(--panel) }
+.edge-maker .choice:hover { box-shadow:inset 0 0 0 1px currentColor }
+.edge-maker .fill,.edge-maker .strength { gap:6px; height:44px; cursor:pointer }
+.edge-maker .fill input { cursor:pointer; padding:0; background:none; border:none; width:35px; height:35px }
+.edge-maker .fill input::-webkit-color-swatch-wrapper { padding:0 }
+.edge-maker .fill input::-webkit-color-swatch { border:1px solid var(--ink); border-radius:50% }
+.edge-maker .hex { font:600 14px/1 Consolas,monospace }
+.edge-maker .strength { gap:0 }
+.edge-maker .strength input { color:inherit; font:inherit; width:52px; border:none; padding:6px 0; background:transparent; text-align:right }
+.edge-maker .segments { gap:4px; background:var(--paper); border-radius:6px; height:42px; padding:0 10px }
+.edge-maker .segments input { width:clamp(90px,9cqw,140px); accent-color:var(--ink); cursor:pointer }
+.edge-maker .count { min-width:20px; text-align:center }
+.edge-maker .output { position:relative; border-top:2px solid; background:var(--stage) }
+.edge-maker canvas { display:block; width:100%; height:100% }
+.edge-maker .save { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); border:2px solid; padding:0 24px; height:56px; border-radius:50px; white-space:nowrap; font-size:17px }
+.edge-maker :is(.save,.roll):hover { background:var(--panel); color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink) }
+@container (max-width:970px) {
+  .edge-maker .board { flex-wrap:wrap; max-width:530px }
+  .edge-maker .layout { grid-template-rows:minmax(385px,58%) minmax(155px,1fr) }
+}
+@container (max-width:555px) {
+  .edge-maker .board { max-width:337px; gap:12px 20px; padding:16px 8px }
+  .edge-maker .row { width:100% }
+  .edge-maker .choice { flex:1 }
+  .edge-maker .segments input { width:111px }
+  .edge-maker .controls { gap:35px }
+  .edge-maker h2 { font-size:13cqw }
+  .edge-maker .layout { grid-template-rows:minmax(450px,63%) minmax(150px,1fr) }
+}
+@media (prefers-reduced-motion:reduce) { .edge-maker *, .edge-maker *::before, .edge-maker *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

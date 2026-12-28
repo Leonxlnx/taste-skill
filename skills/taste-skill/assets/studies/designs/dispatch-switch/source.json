@@ -1,0 +1,11 @@
+{
+  "name": "Editorial menu switch",
+  "source": "NASA",
+  "url": "https://www.nasa.gov/",
+  "section": "NASA.gov · Explore, search and News & Events",
+  "observed": "2026-12-28",
+  "interaction": "Switch between a full-width editorial index, a compact list of dispatches and a keyboard-searchable topic field above the same story.",
+  "adaptation": "A workshop magazine in deep red and lilac pairs textile photographs and large serif headlines with the two scales of navigation and their shared masthead.",
+  "kind": "navigation",
+  "references": []
+}

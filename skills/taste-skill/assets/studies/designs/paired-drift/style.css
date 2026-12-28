@@ -1,0 +1,37 @@
+.paired-drift {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.paired-drift *, .paired-drift *::before, .paired-drift *::after { box-sizing:border-box }
+.paired-drift [hidden] { display:none !important }
+.paired-drift button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.paired-drift button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.paired-drift .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.paired-drift .fill { position:absolute; inset:0; width:100%; height:100% }
+.paired-drift .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.paired-drift .reader::-webkit-scrollbar { display:none }
+.paired-drift .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.paired-drift .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.paired-drift .half { position:absolute; inset:0 50% 0 0; overflow:hidden; background:var(--paper) }
+.paired-drift .half.right { left:50%; right:0 }
+.paired-drift .half .photo { position:absolute; inset:0; height:calc(100% + 1px) }
+.paired-drift .heading { position:absolute; left:2.2cqw; top:3cqh; margin:0; max-width:9ch; font:600 clamp(26px,3.8cqw,76px)/.88 "Fraunces",Georgia,serif; color:#f8f2e5; text-shadow:0 2px 6px #0006; letter-spacing:-.07em }
+.paired-drift .ticket { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38cqw; height:clamp(86px,12cqh,158px); overflow:hidden; box-shadow:0 5px 16px #24130420; cursor:s-resize }
+.paired-drift .label { display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr 1fr; gap:.3em; padding:1.22cqw; align-items:start }
+.paired-drift .name { font:550 clamp(21px,2.4cqw,48px)/.95 "Fraunces",Georgia,serif; letter-spacing:-.04em }
+.paired-drift .count { justify-self:end; font:500 clamp(13px,1.05cqw,22px)/1 "IBM Plex Mono",monospace }
+.paired-drift .note { grid-column:1/-1; align-self:end; font:500 clamp(14px,1.17cqw,22px)/1.13 "Inter Tight",sans-serif; letter-spacing:.005em }
+.paired-drift .ticket:hover .name { text-decoration:underline; text-underline-offset:.14em; text-decoration-thickness:1px }
+.paired-drift .ticket:focus-visible { outline-offset:3px; outline-color:white }
+@container (max-aspect-ratio:1/1) {
+  .paired-drift .half { inset:0 0 50% }
+  .paired-drift .half.right { inset:50% 0 0 }
+  .paired-drift .ticket { width:90cqw; height:max(95px,13.7cqh) }
+  .paired-drift .label { padding:3.1cqw }
+  .paired-drift .name { font-size:7.25cqw }
+  .paired-drift .heading { left:5cqw; top:4cqh; font-size:10cqw }
+}

@@ -1,0 +1,14 @@
+{
+  "lead": "ALL ABOARD",
+  "lines": [
+    "NIGHT",
+    "EXPRESS",
+    "EASTBOUND"
+  ],
+  "rays": "#79c6ab",
+  "duration": 4850,
+  "streaks": 225,
+  "motion": true,
+  "paper": "#123436",
+  "ink": "#ffdd97"
+}

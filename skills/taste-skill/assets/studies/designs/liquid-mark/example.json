@@ -1,0 +1,23 @@
+{
+  "heading": "Nightfall",
+  "next": "Dawn",
+  "intro": "Clouds gather above the valley.",
+  "ending": "The first light lands on the canopy.",
+  "paper": "#171715",
+  "ink": "#f6f7ed",
+  "distance": 1.55,
+  "photos": [
+    {
+      "image": "media/scenes/cloud.webp",
+      "alt": "Clouds settling between dark mountain ridges"
+    },
+    {
+      "image": "media/scenes/fog.webp",
+      "alt": "A forested slope above the fog"
+    },
+    {
+      "image": "media/scenes/dawn.webp",
+      "alt": "Sunlight on a tree canopy shrouded in mist"
+    }
+  ]
+}

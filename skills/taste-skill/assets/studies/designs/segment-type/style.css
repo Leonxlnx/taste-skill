@@ -1,0 +1,52 @@
+.segment-type {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--sgt-ink); background: var(--sgt-paper);
+}
+.segment-type * { box-sizing: border-box; }
+.segment-type button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.segment-type :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.segment-type .sgt-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.segment-type .sgt-stage { grid-template-rows: 1fr auto; padding: 0 3cqw min(5cqh,4cqw); }
+.segment-type .sgt-title {
+  color: transparent; display: flex; width: max-content; white-space: pre; margin-top: 5cqh;
+  font: 680 120px/1 'Roboto Flex',sans-serif; font-variation-settings: 'wdth' 112; font-optical-sizing: none;
+}
+.segment-type .sgt-unit { position: relative; }
+.segment-type .sgt-layer {
+  position: absolute; top: 0; left: 0; color: var(--sgt-ink); transform-origin: left center;
+}
+.segment-type .sgt-layer-0 { clip-path: inset(0 0 62% 0); }
+.segment-type .sgt-layer-1 { clip-path: inset(38% 0 38% 0); }
+.segment-type .sgt-layer-2 { clip-path: inset(62% 0 0 0); }
+.segment-type .sgt-controls {
+  display: grid; width: 100%; gap: 2cqw; grid-template-columns: repeat(3,minmax(0,1fr)) auto;
+  align-items: center; font: 500 clamp(13px,1.3cqw,20px)/1.1 'Space Grotesk',sans-serif;
+}
+.segment-type .sgt-control { display: flex; align-items: center; gap: .75em; }
+.segment-type .sgt-input { flex: 1; min-width: 0; margin: 0; height: 44px; cursor: ew-resize; accent-color: var(--sgt-ink); }
+.segment-type .sgt-input:focus-visible { outline-offset: 0; }
+.segment-type .sgt-shuffle {
+  border: 1px solid; border-radius: 3px; min-height: 42px; padding: .65em 1.65em;
+}
+.segment-type .sgt-shuffle:is(:hover,:focus-visible) { background: var(--sgt-ink); color: var(--sgt-paper); }
+.segment-type .sgt-input:active { accent-color: var(--sgt-accent); }
+@container (max-width: 650px) {
+  .segment-type .sgt-controls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4cqw; }
+  .segment-type .sgt-control { flex-direction: column; gap: 0; }
+  .segment-type .sgt-input { flex: auto; width: 100%; }
+  .segment-type .sgt-shuffle { grid-column: 1 / -1; }
+  .segment-type .sgt-stage { padding: 0 5cqw min(6cqh,6cqw); }
+}
+@container (max-height: 270px) {
+  .segment-type .sgt-controls { display: flex; gap: 2cqw; font-size: 11px; }
+  .segment-type .sgt-control { flex: 1; min-width: 0; }
+  .segment-type .sgt-input { height: 28px; }
+  .segment-type .sgt-shuffle { min-height: 32px; padding: .3em .6em; }
+}

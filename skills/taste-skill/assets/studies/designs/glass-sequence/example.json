@@ -1,0 +1,38 @@
+{
+  "heading": "Hot shop",
+  "intro": "A few turns of the wrist change the shape of the glass. Follow the glow from the furnace to the table.",
+  "cover": "media/scenes/torch.webp",
+  "alt": "Glass tubes meet over an orange flame",
+  "next": "Next photograph",
+  "home": "Return to the workshop",
+  "distance": 5.7,
+  "paper": "#0a3841",
+  "ink": "#f6dfb6",
+  "scenes": [
+    {
+      "image": "media/scenes/hotshop.webp",
+      "title": "At the door",
+      "caption": "Even a small opening lets enough light through to draw a line along the iron."
+    },
+    {
+      "image": "media/scenes/crafter.webp",
+      "title": "Long reach",
+      "caption": "A long rod spans the space between the maker’s hands and the mouth of the furnace."
+    },
+    {
+      "image": "media/scenes/smelt.webp",
+      "title": "Shared work",
+      "caption": "A bright gather passes through the middle of the workshop, with another pair of hands close by."
+    },
+    {
+      "image": "media/scenes/bubble.webp",
+      "title": "The turn",
+      "caption": "The round form reflects the furnace behind it. The edge has already cooled to a deep amber."
+    },
+    {
+      "image": "media/scenes/glasses.webp",
+      "title": "At the table",
+      "caption": "The light comes through the glass now. Each foot casts a small pool of colour."
+    }
+  ]
+}

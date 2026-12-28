@@ -1,0 +1,24 @@
+.type-orbits {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--tor-ink); background: var(--tor-paper);
+}
+.type-orbits * { box-sizing: border-box; }
+.type-orbits button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.type-orbits :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.type-orbits .tor-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.type-orbits .tor-disc {
+  position: relative; display: grid; place-items: center; container-type: size; width: min(94cqw,90cqh);
+  height: min(94cqw,90cqh); font: 700 1rem/1 'Space Grotesk',sans-serif;
+}
+.type-orbits .tor-center { font-size: 11cqw; }
+.type-orbits .tor-ring { display: block; position: absolute; inset: 0; }
+.type-orbits .tor-glyph {
+  width: 1.5em; height: 1em; position: absolute; left: calc(50% - .75em); top: calc(50% - .5em); text-align: center;
+}

@@ -1,0 +1,48 @@
+.image-press { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.image-press * { box-sizing:border-box }
+.image-press button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.image-press :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.image-press [hidden] { display:none !important }
+.image-press .scene,.image-press .layer,.image-press .crop { position:absolute; inset:0; width:100%; height:100% }
+.image-press .scene { user-select:none; touch-action:none; cursor:ew-resize }
+.image-press .layer { clip-path:inset(0 0 0 var(--split)) }
+.image-press .crop { object-fit:cover; transform:scale(var(--zoom)); transition:transform var(--duration) cubic-bezier(.15,.6,.22,1); pointer-events:none }
+.image-press .divider { position:absolute; top:0; height:100%; left:var(--split); display:grid; place-items:center; width:44px; transform:translateX(-50%); touch-action:none; cursor:inherit; background:linear-gradient(to right,transparent 21px,var(--panel) 21px 23px,transparent 23px) }
+.image-press .grip { background:var(--ink); color:var(--panel); width:58px; height:58px; border-radius:50%; display:grid; place-content:center; font:500 32px/1 'Space Grotesk',sans-serif; white-space:pre; margin:0 -7px; padding-bottom:6px; box-shadow:0 3px 22px #0003 }
+.image-press .divider:focus-visible .grip { outline:3px solid var(--panel); outline-offset:3px }
+.image-press .panel,.image-press .zoom { position:absolute; bottom:24px; color:var(--ink); box-shadow:0 8px 32px #1f261923; border-radius:12px; background:var(--panel); font:550 16px/1.18 'Space Grotesk',sans-serif; font-variant-numeric:tabular-nums }
+.image-press :is(.line,.slider,.left) { display:flex; align-items:center; gap:12px }
+.image-press .left { left:24px; padding:19px; min-width:190px; justify-content:space-between }
+.image-press .right { right:24px; padding:17px; width:clamp(235px,24cqw,345px) }
+.image-press .line output { margin-left:auto }
+.image-press .ratio { color:var(--accent); background:var(--ink); padding:4px 6px; border-radius:4px; font-size:14px }
+.image-press .slider { margin:19px 0; font-size:14px }
+.image-press .slider input { accent-color:var(--ink); flex:1; min-width:35px; width:0; cursor:pointer }
+.image-press .value { min-width:20px; text-align:right }
+.image-press .save { width:100%; height:44px; background:var(--accent); border-radius:7px; font-weight:700; transition:filter var(--duration) }
+.image-press .save:hover { filter:brightness(.93) }
+.image-press .zoom { display:flex; align-items:center; left:50%; transform:translateX(-50%); padding:5px }
+.image-press .zoom button { display:grid; place-items:center; width:43px; height:43px; font-size:21px; border-radius:8px }
+.image-press .zoom button:hover:not(:disabled) { background:var(--accent) }
+.image-press .zoom button:disabled { opacity:.4; cursor:default }
+.image-press .zoom .reset { font-size:14px; width:53px }
+@container (max-width:760px) {
+  .image-press .zoom { bottom:auto; top:15px }
+}
+@container (max-width:690px) {
+  .image-press .scene { cursor:ns-resize }
+  .image-press .layer { clip-path:inset(var(--split) 0 0 0) }
+  .image-press .divider { height:44px; width:100%; top:var(--split); left:0; transform:translateY(-50%); background:linear-gradient(to bottom,transparent 21px,var(--panel) 21px 23px,transparent 23px) }
+  .image-press .grip { transform:rotate(90deg); margin:-7px 0 }
+  .image-press .panel { left:50%; right:auto; transform:translateX(-50%); width:min(340px,92cqw); padding:12px 15px; font-size:15px }
+  .image-press .left { bottom:168px } .image-press .right { bottom:18px }
+  .image-press .slider { margin:12px 0 }
+}
+@container (max-height:510px) and (max-width:690px) {
+  .image-press .left { bottom:auto; top:8px; width:auto; left:8px; transform:none; min-width:0; padding:12px; font-size:12px; gap:7px }
+  .image-press .zoom { left:auto; right:8px; top:8px; transform:none; padding:0 }
+  .image-press .zoom button { width:36px; height:36px }
+  .image-press .right { bottom:6px; padding:10px }
+  .image-press .slider { margin:7px 0 }
+}
+@media (prefers-reduced-motion:reduce) { .image-press *, .image-press *::before, .image-press *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

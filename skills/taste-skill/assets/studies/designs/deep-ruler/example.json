@@ -1,0 +1,88 @@
+{
+  "title": "Earth, to scale",
+  "caption": "A brief history of life",
+  "description": "Drag to travel. Use the numbered stops or arrow keys to reach an event.",
+  "unit": "million years ago",
+  "scaleNote": "million years per pixel",
+  "today": "Today",
+  "previous": "Previous event",
+  "next": "Next event",
+  "indexLabel": "Events",
+  "label": "Earth history",
+  "decimals": 1,
+  "locale": "en",
+  "start": 0,
+  "pixels": 20,
+  "tick": 10,
+  "duration": 1280,
+  "paper": "#f1ede0",
+  "ink": "#241c14",
+  "accent": "#a43c0e",
+  "typeface": "Newsreader",
+  "legend": "IBM Plex Mono",
+  "points": [
+    {
+      "age": 4540,
+      "title": "First\nlight",
+      "body": "The age of Earth comes from a clock inside meteorites. Their radioactive minerals have been ticking since the solar system took shape.",
+      "src": "media/epochs/star4.webp",
+      "alt": "Milky Way above the Rocky Mountains"
+    },
+    {
+      "age": 3500,
+      "title": "Microbial\ncities",
+      "body": "Microbes formed sticky, layered mats. Grains of sediment settled between the layers and left stone records called stromatolites.",
+      "src": "media/epochs/mats0.webp",
+      "alt": "Grand Prismatic Spring in Yellowstone"
+    },
+    {
+      "age": 2400,
+      "title": "A breath\nof oxygen",
+      "body": "Cyanobacteria used sunlight to make food. Slowly the oxygen they released changed the composition of the air.",
+      "src": "media/epochs/mats2.webp",
+      "alt": "Microbial mats at New Blue Spring"
+    },
+    {
+      "age": 800,
+      "title": "Many\nas one",
+      "body": "Genetic clues point to animals by roughly this time. Cells could share the work of finding food, moving and growing.",
+      "src": "media/epochs/seabed1.webp",
+      "alt": "Wind-sculpted sand ripples"
+    },
+    {
+      "age": 580,
+      "title": "Life on\nthe floor",
+      "body": "Soft creatures shaped like fronds and discs occupied the seafloor. Their fossils look unlike most animals alive today.",
+      "src": "media/epochs/seabed2.webp",
+      "alt": "Ridges of sandstone at Redstone"
+    },
+    {
+      "age": 510,
+      "title": "Shells &\nspines",
+      "body": "Armoured trilobites walked the seabed. In the Cambrian, hard shells made a new kind of fossil record possible.",
+      "src": "media/epochs/trilo2.webp",
+      "alt": "A trilobite preserved in stone"
+    },
+    {
+      "age": 252,
+      "title": "A quiet\nocean",
+      "body": "At the end of the Permian most marine species disappeared. The surviving groups began a long recovery.",
+      "src": "media/epochs/lava3.webp",
+      "alt": "Active vents at Kīlauea"
+    },
+    {
+      "age": 52,
+      "title": "Fossil\nLake",
+      "body": "Fish sank into the fine mud of a lake in what is now Wyoming. Some skeletons still show every fin ray.",
+      "src": "media/epochs/trilo4.webp",
+      "alt": "Priscacara serrata from Fossil Butte"
+    },
+    {
+      "age": 0,
+      "title": "The living\nedge",
+      "body": "The ice at Johns Hopkins Glacier reaches the water. As the glacier moves, it grinds the mountains into fresh sediment.",
+      "src": "media/epochs/glacier0.webp",
+      "alt": "Face of Johns Hopkins Glacier in Alaska"
+    }
+  ]
+}

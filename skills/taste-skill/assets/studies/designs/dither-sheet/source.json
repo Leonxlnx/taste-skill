@@ -1,0 +1,11 @@
+{
+  "name": "Dither sheet",
+  "source": "Dither it!",
+  "url": "https://ditherit.com/",
+  "section": "Image canvas, dither mode and palette",
+  "observed": "2026-12-28",
+  "interaction": "Change the ink count to remap the image, then toggle the comparison to inspect the error-diffused pixels beside the original.",
+  "adaptation": "A magnified dahlia and a printmaker’s ink palette replace the test chart, with physical pixel scaling and a downloadable proof.",
+  "kind": "interaction",
+  "references": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Verse poster",
+  "source": "Raycast",
+  "url": "https://ray.so/",
+  "section": "Code Images editor · resize and padding",
+  "observed": "2026-12-28",
+  "interaction": "Pull either edge to resize the artwork from its centre, edit the text and change the padding before exporting a PNG.",
+  "adaptation": "Original three-line verse, heavy Fraunces letters and hot gradient paper replace the source code, window detail and lavender field.",
+  "kind": "type",
+  "references": []
+}

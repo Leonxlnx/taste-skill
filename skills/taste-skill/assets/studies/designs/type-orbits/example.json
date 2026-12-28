@@ -1,0 +1,23 @@
+{
+  "center": "N",
+  "phrases": [
+    "LOW TIDE",
+    "QUIET WATER",
+    "SOUND THE DEPTHS",
+    "FOLLOW THE COAST",
+    "PAST THE BREAKWATER",
+    "STEER FOR THE CHANNEL LIGHTS"
+  ],
+  "colors": [
+    "#ffd588",
+    "#ff9471",
+    "#efb96b",
+    "#66d0bb",
+    "#9ee1c1",
+    "#edf1bc"
+  ],
+  "duration": 41000,
+  "motion": true,
+  "paper": "#092a32",
+  "ink": "#f6efd8"
+}

@@ -1,0 +1,56 @@
+.easing-race { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.easing-race * { box-sizing:border-box }
+.easing-race button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.easing-race :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.easing-race [hidden] { display:none !important }
+.easing-race .wrap { height:100%; display:grid; grid-template-columns:42% 1fr; font-family:'Space Grotesk',sans-serif }
+.easing-race .panel { position:relative; border-right:1px solid #fff3; background:linear-gradient(to bottom,transparent 11%,#fff1 90%) }
+.easing-race .editor { position:absolute; inset:6cqh 4.3cqw }
+.easing-race .graph { position:absolute; width:100%; height:100% }
+.easing-race .handle { width:clamp(28px,2.4cqw,42px); aspect-ratio:1; position:absolute; transform:translate(-50%,-50%); border-radius:50%; cursor:grab; touch-action:none; box-shadow:0 0 0 4px var(--paper),0 0 0 5px currentColor }
+.easing-race .handle:active { cursor:grabbing }
+.easing-race .h0,.easing-race .t0 { color:var(--flame); background:var(--flame) }
+.easing-race .h1,.easing-race .t1 { color:var(--mint); background:var(--mint) }
+.easing-race .right { align-self:center; padding:3cqh 5.3cqw; min-width:0 }
+.easing-race h2 { font:780 min(5.4cqw,8cqh)/.98 Archivo,Arial,sans-serif; margin:0; letter-spacing:-.07em }
+.easing-race .row { display:flex; align-items:center; justify-content:space-between; margin:2cqh 0 4.3cqh; gap:1em }
+.easing-race .value { font:500 clamp(13px,1.3cqw,23px)/1.35 Consolas,monospace; color:var(--mint) }
+.easing-race .copy { font-size:clamp(13px,1.2cqw,22px); min-height:42px; text-decoration:underline; text-underline-offset:.2em }
+.easing-race .controls { display:grid; grid-template-columns:1fr 2fr 5em; gap:1.55cqw; align-items:center; font-size:clamp(13px,1.4cqw,24px) }
+.easing-race .play { min-height:44px; padding:.7em 1.4em; border-radius:2px; background:var(--flame); color:var(--paper); font-weight:750 }
+.easing-race .play:hover { background:var(--ink) }
+.easing-race .controls input { min-width:0; margin:0; width:100%; accent-color:var(--flame); cursor:pointer }
+.easing-race .controls span { text-align:right; font-variant-numeric:tabular-nums }
+.easing-race .tracks { margin:5cqh 0; display:grid; gap:2.4cqh }
+.easing-race .runway { background:linear-gradient(transparent calc(50% - .5px),#ffffff66 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)); border-right:1px solid #fff6 }
+.easing-race .token { width:min(8.7cqh,6.1cqw); aspect-ratio:1; display:block; padding:5px; border-radius:4px }
+.easing-race .token canvas { width:100%; height:100% }
+.easing-race .shelf { border-top:1px solid #ffffff36; padding-top:3.2cqh; display:flex; gap:1.3cqw }
+.easing-race .swatch { display:grid; flex:1; min-width:0; justify-items:center; padding:.7cqw .15cqw 1cqw; background:#fff1; font-size:clamp(11px,1.15cqw,19px); line-height:1 }
+.easing-race .swatch:hover { background:#fff3 }
+.easing-race .swatch[aria-pressed=true] { background:var(--mint); color:var(--paper) }
+.easing-race .swatch canvas { width:min(5.2cqw,8cqh); aspect-ratio:1; margin-bottom:.35em }
+@container (max-aspect-ratio:1) {
+ .easing-race .wrap { grid-template-columns:1fr; grid-template-rows:43% 57% }
+ .easing-race .panel { border:0; border-bottom:1px solid #fff3 }
+ .easing-race .editor { inset:2cqh 12cqw }
+ .easing-race .right { padding:2cqh 5.5cqw }
+ .easing-race h2 { font-size:min(10cqw,6cqh) }
+ .easing-race .row { margin:.6cqh 0 1.8cqh; gap:.3em }
+ .easing-race .value { font-size:clamp(10px,3cqw,17px) }
+ .easing-race .controls { gap:3cqw; font-size:14px }
+ .easing-race .play { padding:.35em 1em }
+ .easing-race .tracks { margin:2.3cqh 0; gap:1.2cqh }
+ .easing-race .token { width:min(6.6cqh,12cqw) }
+ .easing-race .shelf { padding-top:2cqh }
+ .easing-race .swatch { padding:1cqh .25em }
+ .easing-race .swatch canvas { width:min(11cqw,6cqh) }
+}
+@container (max-height:450px) and (min-aspect-ratio:1) {
+ .easing-race .row { margin:0 0 .4cqh }
+ .easing-race .value { font-size:10px }
+ .easing-race .tracks { margin:3cqh 0 }
+ .easing-race .play { min-height:36px }
+}
+
+@media (prefers-reduced-motion:reduce) { .easing-race *, .easing-race *::before, .easing-race *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

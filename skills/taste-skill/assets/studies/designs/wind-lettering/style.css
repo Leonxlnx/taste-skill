@@ -1,0 +1,30 @@
+.wind-lettering {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--wl-ink); background: var(--wl-paper);
+}
+.wind-lettering * { box-sizing: border-box; }
+.wind-lettering button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.wind-lettering :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.wind-lettering .wl-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.wind-lettering .wl-stage { touch-action: none; cursor: crosshair; }
+.wind-lettering .wl-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wind-lettering .wl-gauge {
+  display: grid; gap: .9em; justify-items: start; color: var(--wl-dial);
+  position: absolute; top: 45%; right: 7%; font: 400 clamp(14px,1.25cqw,26px)/1 'IBM Plex Mono', monospace;
+}
+.wind-lettering .wl-dial {
+  position: relative; display: block; width: 3.75em; aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid currentColor;
+}
+.wind-lettering .wl-needle { width: 2px; height: 48%; position: absolute; left: 50%; bottom: 50%; transform-origin: bottom; background: currentColor; }
+@container (max-aspect-ratio: 1/1) {
+  .wind-lettering .wl-gauge { top: auto; right: 9%; bottom: 3%; display: flex; align-items: center; }
+  .wind-lettering .wl-dial { width: 3em; }
+}

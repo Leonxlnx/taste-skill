@@ -1,0 +1,46 @@
+{
+  "title": "Mean wind by season",
+  "instructions": "Drag or use the arrow keys to turn the map. Scroll or press plus and minus to zoom. Select a point or press Enter to read the wind. Press Escape to dismiss.",
+  "mask": "media/portfolios/land.webp",
+  "fields": [
+    {
+      "label": "January",
+      "src": "media/wind/january.webp"
+    },
+    {
+      "label": "April",
+      "src": "media/wind/april.webp"
+    },
+    {
+      "label": "July",
+      "src": "media/wind/july.webp"
+    },
+    {
+      "label": "October",
+      "src": "media/wind/october.webp"
+    }
+  ],
+  "initial": 0,
+  "period": "Mean wind · 1991–2020\nNOAA PSL",
+  "play": "Animate the currents",
+  "pause": "Pause the currents",
+  "unavailable": "The map could not be loaded.",
+  "font": "IBM Plex Mono",
+  "paper": "#130d1d",
+  "ink": "#fff4d9",
+  "ocean": "#28153a",
+  "land": "#492552",
+  "stream": "#ff551c",
+  "trails": "#ffdf9a",
+  "coastline": "#ffcca8",
+  "longitude": 42,
+  "latitude": -10,
+  "radius": 0.45,
+  "zoom": 1,
+  "gridOpacity": 0.11,
+  "range": 16,
+  "peak": 10,
+  "particles": 5600,
+  "speed": 0.82,
+  "autoplay": true
+}

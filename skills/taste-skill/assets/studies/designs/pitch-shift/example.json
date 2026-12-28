@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "WIDE AS",
+    "THE WIND"
+  ],
+  "labels": [
+    "Proportional",
+    "Fixed pitch"
+  ],
+  "passage": "A loose latch at the landing. A hairline under the door. The wind gets into every room and lifts the curtains.",
+  "duration": 6500,
+  "motion": true,
+  "paper": "#f4e8d2",
+  "ink": "#291e15",
+  "accent": "#8b3a23"
+}

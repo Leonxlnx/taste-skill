@@ -1,0 +1,199 @@
+{
+  "title": "Below sea level",
+  "menu": "Explore",
+  "close": "Close",
+  "next": "Next plate",
+  "previous": "Previous",
+  "open": "Full frame",
+  "entries": [
+    {
+      "title": "The water column",
+      "subtitle": "A turtle under a silver canopy",
+      "note": "A school of fish parts around a lone swimmer.",
+      "src": "media/scenes/shoal.webp"
+    },
+    {
+      "title": "Moon jelly",
+      "subtitle": "Pale discs against deep blue",
+      "note": "A pair of bright bells drifts toward the surface.",
+      "src": "media/cuts/moon.webp"
+    },
+    {
+      "title": "A slow bloom",
+      "subtitle": "Blue and violet jellyfish",
+      "note": "In a dense cluster, the shape of one jellyfish runs into the next.",
+      "src": "media/cuts/swarm.webp"
+    },
+    {
+      "title": "Amber bells",
+      "subtitle": "Two drifting companions",
+      "note": "The light from above picks out long, delicate tentacles.",
+      "src": "media/cuts/pair.webp"
+    },
+    {
+      "title": "An island road",
+      "subtitle": "Where the forest meets a reef",
+      "note": "A strip of road follows the shallow water at the edge of a forest.",
+      "src": "media/scenes/island.webp"
+    },
+    {
+      "title": "On the rocks",
+      "subtitle": "Surf at the foot of a cliff",
+      "note": "Broken lines of foam trace the indentations in the rock.",
+      "src": "media/transit/cliff.webp"
+    },
+    {
+      "title": "Over the break",
+      "subtitle": "Foam viewed from above",
+      "note": "Looking straight down, a line of white water becomes a branching shape.",
+      "src": "media/transit/surf.webp"
+    },
+    {
+      "title": "Open sea",
+      "subtitle": "A whitecap on the horizon",
+      "note": "One small wave cuts a pale line across the open sea.",
+      "src": "media/transit/ocean.webp"
+    },
+    {
+      "title": "Offshore",
+      "subtitle": "A white catamaran",
+      "note": "A low horizon makes room for the open water in front of the boat.",
+      "src": "media/scenes/cat.webp"
+    },
+    {
+      "title": "At anchor",
+      "subtitle": "An overhead view of a sailing boat",
+      "note": "From above, the white hull looks almost still on turquoise water.",
+      "src": "media/scenes/surface.webp"
+    },
+    {
+      "title": "The fishing boat",
+      "subtitle": "A net stretched over the water",
+      "note": "The fine mesh catches the pink light of the sky at dusk.",
+      "src": "media/community/boat.webp"
+    },
+    {
+      "title": "Last cast",
+      "subtitle": "Fishing in silhouette",
+      "note": "The orange sky turns the line, the rod and the figure into a single outline.",
+      "src": "media/community/fishing.webp"
+    },
+    {
+      "title": "Tentacles",
+      "subtitle": "The long wake of a jellyfish",
+      "note": "Translucent threads spread out behind the bell.",
+      "src": "media/cuts/tentacles.webp"
+    },
+    {
+      "title": "Into the dark",
+      "subtitle": "Jellyfish in low light",
+      "note": "The shapes in the foreground almost disappear against a field of color.",
+      "src": "media/cuts/deep.webp"
+    }
+  ],
+  "menus": [
+    {
+      "title": "Subjects",
+      "groups": [
+        {
+          "title": "Marine life",
+          "items": [
+            1,
+            2,
+            3,
+            12,
+            13
+          ]
+        },
+        {
+          "title": "Coastlines",
+          "items": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "Open water",
+          "items": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "Fishing",
+          "items": [
+            10,
+            11
+          ]
+        }
+      ],
+      "feature": "Start here",
+      "featured": 0
+    },
+    {
+      "title": "Light",
+      "groups": [
+        {
+          "title": "Daylight",
+          "items": [
+            4,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "title": "At dusk",
+          "items": [
+            10,
+            11
+          ]
+        },
+        {
+          "title": "Below the surface",
+          "items": [
+            0,
+            2,
+            12,
+            13
+          ]
+        }
+      ],
+      "feature": "Blue light",
+      "featured": 1
+    },
+    {
+      "title": "Viewpoints",
+      "groups": [
+        {
+          "title": "Aerial views",
+          "items": [
+            4,
+            6,
+            9
+          ]
+        },
+        {
+          "title": "From the shore",
+          "items": [
+            5,
+            7,
+            10,
+            11
+          ]
+        }
+      ],
+      "feature": "Underwater",
+      "featured": 3
+    }
+  ],
+  "ground": "#c2e8de",
+  "ink": "#092829",
+  "accent": "#006051",
+  "paper": "#082f34",
+  "text": "#d3fff2",
+  "font": "\"Archivo\",Arial,sans-serif",
+  "duration": 460
+}

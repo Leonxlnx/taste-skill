@@ -1,0 +1,59 @@
+{
+  "title": "Photo grid",
+  "columns": 5,
+  "rows": 5,
+  "columnGap": 7,
+  "rowGap": 7,
+  "inspect": "Get grid CSS",
+  "clear": "Clear layout",
+  "duration": 180,
+  "placements": [
+    [
+      0,
+      0,
+      2,
+      4
+    ],
+    [
+      2,
+      0,
+      3,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "photos": [
+    {
+      "src": "media/studio/sign.webp",
+      "alt": "Red signs against a pale wall"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete terraces against a blue sky"
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "Light crossed by a handrail"
+    },
+    {
+      "src": "media/studio/type.webp",
+      "alt": "A vintage roadside sign"
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "A shaft of light on a stair"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Red doors along a corridor"
+    }
+  ],
+  "paper": "#ead9ca",
+  "ink": "#28251f",
+  "accent": "#38cecd"
+}

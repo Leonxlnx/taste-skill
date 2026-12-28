@@ -13,7 +13,7 @@ export function mount(root, options = {}) {
   }
   function photo(node, src, alt = '') {
     node.alt = alt
-    if (typeof src === 'string' && /^(?:\/?media\/[\w./-]+|blob:|data:image\/|https?:\/\/)/i.test(src)) node.src = src
+    if (typeof src === 'string' && /^(?:\/(?![\/\\])|(?:\.\/)?media\/[\w./-]+|blob:|data:image\/(?:png|webp|jpeg|gif|avif)[;,]|https?:\/\/)/i.test(src)) node.src = src
     else node.remove()
   }
   const panel = make('div', root, 'margin-wrap')

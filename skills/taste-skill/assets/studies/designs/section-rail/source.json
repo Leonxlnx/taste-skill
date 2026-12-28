@@ -1,0 +1,11 @@
+{
+  "name": "Collapsing search rail",
+  "source": "MIT",
+  "url": "https://www.mit.edu/",
+  "section": "Homepage resource sidebar and Research section masthead",
+  "observed": "2026-12-28",
+  "interaction": "Choose a subject to fold a full search sidebar into a vertical section title and reopen it to find a different subject.",
+  "adaptation": "A photographic field manual connects close-ups of lenses to practical lessons through a cobalt-blue index, orange lettering and a continuous sidebar contraction.",
+  "kind": "navigation",
+  "references": []
+}

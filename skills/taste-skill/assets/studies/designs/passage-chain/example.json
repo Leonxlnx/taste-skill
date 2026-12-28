@@ -1,0 +1,35 @@
+{
+  "heading": "A way to the sea",
+  "distance": 3.85,
+  "paper": "#1b211a",
+  "ink": "#ffedc7",
+  "steps": [
+    {
+      "image": "media/scenes/gateway.webp",
+      "title": "The courtyard",
+      "opening": {
+        "left": 0.484,
+        "top": 0.278,
+        "width": 0.143,
+        "height": 0.487,
+        "radius": 0.085,
+        "half": true
+      }
+    },
+    {
+      "image": "media/scenes/seaarch.webp",
+      "title": "Through the shade",
+      "opening": {
+        "left": 0.204,
+        "top": 0.242,
+        "width": 0.552,
+        "height": 0.603,
+        "radius": 0.134
+      }
+    },
+    {
+      "image": "media/scenes/sparkle.webp",
+      "title": "Above the water"
+    }
+  ]
+}

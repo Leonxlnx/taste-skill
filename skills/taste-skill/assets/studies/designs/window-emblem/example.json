@@ -1,0 +1,20 @@
+{
+  "heading": "Air",
+  "suffix": "Mail",
+  "year": "c. 1937",
+  "number": "NYC",
+  "edge": "WPA Poster Archive ✳",
+  "title": "Municipal Airports",
+  "creator": "Harry Herzog, New York",
+  "caption": "Two planes cross a red sky above the city. The one flying closer leaves the picture at the wingtip.",
+  "background": "media/scenes/airfield.webp",
+  "alt": "A vintage aircraft beyond the white airfield fence",
+  "poster": "media/prints/airport.webp",
+  "detailLabel": "View detail +",
+  "returnLabel": "Full print −",
+  "viewLabel": "View the poster",
+  "homeLabel": "Back to the airfield",
+  "ink": "#b9311f",
+  "paper": "#ffecc3",
+  "distance": 1.64
+}

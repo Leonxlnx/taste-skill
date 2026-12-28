@@ -1,0 +1,11 @@
+{
+  "name": "Stretched margin",
+  "source": "Romain Granai",
+  "url": "https://romaingranai.xyz/",
+  "section": "About, elastic text while scrolling",
+  "observed": "2026-12-28",
+  "interaction": "Scroll to draw tall letters in from the edges and settle them into the close-set passage at the center.",
+  "adaptation": "The oversized introduction becomes a story about the tide in violet Bricolage Grotesque, with a calmer center for reading.",
+  "kind": "type",
+  "references": []
+}

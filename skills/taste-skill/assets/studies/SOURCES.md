@@ -1,6 +1,6 @@
 # Website references
 
-183 independent components and 6 layouts draw on 153 websites, including reference recordings and additional visual influences. Each number matches the gallery. An L identifies a layout. A dagger (†) marks a phone layout adapted from a desktop reference.
+232 independent components and 6 layouts draw on 205 websites, including reference recordings and additional visual influences. Each number matches the gallery. An L identifies a layout. A dagger (†) marks a phone layout adapted from a desktop reference.
 
 Click a site to visit the observed page. A component name opens its source notes with the interaction, date and adaptation. For the media and font licenses in an export, see `credits.json` and the included font licenses.
 
@@ -11,6 +11,7 @@ Click a site to visit the observed page. A component name opens its source notes
 | Acme Cups | [acmecups.nz/products/roman-cup-medium-kawakawa](<https://acmecups.nz/products/roman-cup-medium-kawakawa>) | [133 · Pour scale](designs/pour-scale/source.json) |
 | Active Theory | [activetheory.net](<https://activetheory.net/>) | [80 · Spatial project selector †](designs/prism-selector/source.json) |
 | AI for Devs | [aifordevs.org/articles](<https://aifordevs.org/articles>) | [119 · Cover to article](designs/article-flight/source.json) |
+| Airbnb | [airbnb.com](<https://www.airbnb.com/>) | [230 · Three-part trip planner †](designs/itinerary-bar/source.json) |
 | Alexandra Căpitănescu | [alexandracapitanescu.com/en#merch](<https://alexandracapitanescu.com/en#merch>) | [132 · Rack turn †](designs/rack-turn/source.json) |
 | Almada Label | [almadalabel.com/pages/autumn-winter-26-runway](<https://almadalabel.com/pages/autumn-winter-26-runway>) | [135 · Look ledger †](designs/look-ledger/source.json) |
 | Apple | [apple.com/iphone-18-pro](<https://www.apple.com/iphone-18-pro/>) | [08 · Feature focus](designs/feature-focus/source.json), [23 · Aperture comparison](designs/aperture-comparison/source.json), [L6 · The travelling dial](designs/solar-journal/source.json) (also informed by this site) |
@@ -18,6 +19,8 @@ Click a site to visit the observed page. A component name opens its source notes
 | Armada | [armadasnow.com/en-us/collections/mens-apparel](<https://www.armadasnow.com/en-us/collections/mens-apparel>) | [77 · Collection variants †](designs/collection-variants/source.json) |
 | Arrow Type | [recursive.design](<https://www.recursive.design/>) | [35 · Letter lattice](designs/letter-lattice/source.json) |
 | Artemii Lebedev | [artemiilebedev.com](<https://artemiilebedev.com/>) | [120 · Full frame to contact strip †](designs/strip-switch/source.json) |
+| ARTIS: From the Milky Way to a Microbe | [artis.onform.studio](<https://artis.onform.studio/>) | [210 · Clouds open onto a map †](designs/cloud-atlas/source.json) |
+| Atlas of Uzbekistan | [lab.dbit.one/atlas](<https://lab.dbit.one/atlas/>) | [211 · Through the gates †](designs/passage-chain/source.json) |
 | Attio Offsite | [offsite.attio.com](<https://offsite.attio.com/>) | [126 · Unfolding photo index †](designs/gallery-unfold/source.json) |
 | Autopilot | [launch.joinautopilot.com](<https://launch.joinautopilot.com/>) | [74 · Expanding catalogue †](designs/expanding-catalogue/source.json) |
 | Avilus | [avilus.com](<https://www.avilus.com/>) | [139 · Height markers †](designs/height-markers/source.json) |
@@ -104,6 +107,12 @@ Click a site to visit the observed page. A component name opens its source notes
 | Awwwards | [awwwards.com/inspiration/onto-work-onto](<https://www.awwwards.com/inspiration/onto-work-onto>) | [165 · Floating project switch](designs/feature-dock/source.json) (reference) |
 | Awwwards | [awwwards.com/inspiration/infinite-slider-gallery-index-non-linear-studio](<https://www.awwwards.com/inspiration/infinite-slider-gallery-index-non-linear-studio>) | [166 · Floating archive field](designs/blur-atlas/source.json) (reference) |
 | Awwwards | [awwwards.com/inspiration/yza-voku-archive-yza-voku](<https://www.awwwards.com/inspiration/yza-voku-archive-yza-voku>) | [167 · Centered archive captions](designs/caption-axis/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/the-camera-closes-in-on-the-stern-a-wave-edge-opens-the-interior-venus-aurelia-105](<https://www.awwwards.com/inspiration/the-camera-closes-in-on-the-stern-a-wave-edge-opens-the-interior-venus-aurelia-105>) | [209 · Waterline dive](designs/waterline-dive/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/clouds-open-on-the-park-artis-a-concept-by-onform](<https://www.awwwards.com/inspiration/clouds-open-on-the-park-artis-a-concept-by-onform>) | [210 · Clouds open onto a map](designs/cloud-atlas/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/flight-through-the-arches-atlas-of-uzbekistan](<https://www.awwwards.com/inspiration/flight-through-the-arches-atlas-of-uzbekistan>) | [211 · Through the gates](designs/passage-chain/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/chapter-transition-noren](<https://www.awwwards.com/inspiration/chapter-transition-noren>) | [212 · Triptych chapter change](designs/triptych-run/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/the-opening-productivity-2021-2026](<https://www.awwwards.com/inspiration/the-opening-productivity-2021-2026>) | [218 · Negative to print](designs/negative-lift/source.json) (reference) |
+| Awwwards | [awwwards.com/inspiration/search-bar-morphs-into-a-chat-cheese-ai](<https://www.awwwards.com/inspiration/search-bar-morphs-into-a-chat-cheese-ai>) | [219 · Floating process still](designs/glass-sequence/source.json) (reference) |
 | Bang & Olufsen | [customiser.bang-olufsen.com/en/beosound-shape/gamma/design](<https://customiser.bang-olufsen.com/en/beosound-shape/gamma/design>) | [68 · Photo honeycomb](designs/photo-honeycomb/source.json) |
 | Bartosz Ciechanowski | [ciechanow.ski/cameras-and-lenses](<https://ciechanow.ski/cameras-and-lenses/>) | [153 · Exposure page](designs/exposure-page/source.json) |
 | Basement Studio | [basement.studio](<https://basement.studio/>) | [91 · Structure wipe](designs/structure-wipe/source.json) |
@@ -137,6 +146,9 @@ Click a site to visit the observed page. A component name opens its source notes
 | commons.wikimedia.org | [commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg](<https://commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg>) | [177 · Floating photographs](designs/counter-stack/source.json) (also informed by this site) |
 | commons.wikimedia.org | [commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg](<https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg>) | [177 · Floating photographs](designs/counter-stack/source.json) (also informed by this site) |
 | Coutumes | [coutumes.com](<https://coutumes.com/>) | [99 · Ink under the pointer †](designs/weight-trail/source.json) |
+| CSS Grid Generator | [cssgrid-generator.netlify.app](<https://cssgrid-generator.netlify.app/>) | [202 · Span editor](designs/span-editor/source.json) |
+| Cuberto | [cuberto.com](<https://cuberto.com/>) | [216 · Opening display cases †](designs/opening-cases/source.json) |
+| Cubic Bézier by Lea Verou | [cubic-bezier.com](<https://cubic-bezier.com/>) | [200 · Easing race](designs/easing-race/source.json) |
 | David Jonathan Ross | [djr.com/fit](<https://djr.com/fit>) | [40 · Fitted headline](designs/headline-fit/source.json) |
 | Davide Baratta | [davidebaratta.com](<https://www.davidebaratta.com/>) | [162 · Diptych index †](designs/twin-index/source.json) |
 | Dazed MENA 100 | [dazed100.dazed.me/razan-alsoghayer](<https://dazed100.dazed.me/razan-alsoghayer>) | [55 · Card to reading pane †](designs/card-profile/source.json) |
@@ -146,33 +158,52 @@ Click a site to visit the observed page. A component name opens its source notes
 | Dinamo | [dinamopipeline.com](<https://dinamopipeline.com/>) | [33 · Variable type player](designs/type-broadcast/source.json) |
 | Dirty Hands | [dirtyhands.space](<https://dirtyhands.space/>) | [109 · Moving text wrap †](designs/margin-wrap/source.json) |
 | Distill | [distill.pub/2016/misread-tsne](<https://distill.pub/2016/misread-tsne/>) | [145 · Moiré essay](designs/moire-essay/source.json) |
+| Dither it! | [ditherit.com](<https://ditherit.com/>) | [201 · Dither sheet](designs/dither-sheet/source.json) |
+| Dogstudio | [dogstudio.co](<https://dogstudio.co/>) | [227 · Viewpoint selector †](designs/dial-selector/source.json) |
 | Dondre Green | [dondregreen.com](<https://www.dondregreen.com/>) | [173 · Gathered frames](designs/frame-gather/source.json) |
 | Dondre Green | [dondregreen.com/stories](<https://www.dondregreen.com/stories>) | [178 · Focus register](designs/focus-register/source.json) |
+| Duten | [duten.com](<https://www.duten.com/>) | [228 · Multilingual word finder †](designs/language-finder/source.json) |
 | e2vc | [e2.vc](<https://e2.vc/>) | [112 · Bouncing letters †](designs/bouncing-letters/source.json) |
+| Eagle’s Nest | [eaglesnest.sergesyutkin.com](<https://eaglesnest.sergesyutkin.com/>) | [219 · Floating process still](designs/glass-sequence/source.json) |
+| Earth Nullschool | [earth.nullschool.net](<https://earth.nullschool.net/>) | [196 · Current atlas](designs/current-atlas/source.json) |
+| Elias Hanzer | [eliashanzer.com/phase](<https://www.eliashanzer.com/phase/>) | [189 · Segment type †](designs/segment-type/source.json) |
 | Emotion Agency | [emotion-agency.com](<https://emotion-agency.com/>) | [97 · Pollen halo](designs/pollen-halo/source.json) |
 | Equinox | [equinox.com](<https://www.equinox.com/>) | [102 · Scattered headline and clock †](designs/split-counter/source.json) |
 | Esther | [esther.studiofreight.dev](<https://esther.studiofreight.dev/>) | [73 · Product spine †](designs/product-spine/source.json) |
 | Evan Wallace | [madebyevan.com/webgl-water](<https://madebyevan.com/webgl-water/>) | [50 · Ripple basin](designs/ripple-basin/source.json) |
+| Fancy Border Radius | [9elements.github.io/fancy-border-radius](<https://9elements.github.io/fancy-border-radius/>) | [204 · Radius crop](designs/radius-crop/source.json) |
+| Figma | [figma.com/color-wheel](<https://www.figma.com/color-wheel/>) | [198 · Harmony wheel](designs/harmony-wheel/source.json) |
 | Fitosauna | [fitosauna.com](<https://fitosauna.com/>) | [71 · Detail wheel †](designs/detail-wheel/source.json) |
 | FIX Dessert Chocolatier | [fixchocolatier.com/hero-bars/cant-get-knafeh-of-it](<https://www.fixchocolatier.com/hero-bars/cant-get-knafeh-of-it>) | [142 · Panorama box †](designs/panorama-box/source.json) |
 | flareshoot | [flareshoot.com/work](<https://flareshoot.com/work>) | [53 · Seven-blade shutter †](designs/shutter-blades/source.json) |
 | Folger Shakespeare Library | [folger.edu/explore/shakespeares-works/hamlet/read/1/1](<https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/>) | [152 · Scene and line locator †](designs/scene-lines/source.json) |
 | Fontshare | [fontshare.com/pairs](<https://www.fontshare.com/pairs>) | [39 · Type pairing proofs](designs/pair-proof/source.json) |
+| Form and Agency | [formandagency.net](<https://formandagency.net/>) | [194 · Vertical ligatures †](designs/vertical-ligatures/source.json) |
 | Garcy Studio | [garcy.studio/#/moment](<https://www.garcy.studio/#/moment>) | [L3 · Studio project tour](designs/studio-tour/source.json), [04 · Spiral reel](designs/spiral-reel/source.json) |
 | Garcy Studio | [garcy.studio/projects](<https://www.garcy.studio/projects/>) | [16 · Curved project wall](designs/curved-wall/source.json) |
 | Gavril&Co | [gavrilenko.fr/en/projects/pimpan](<https://www.gavrilenko.fr/en/projects/pimpan/>) | [118 · Next-cover handoff †](designs/teaser-morph/source.json) |
+| Get Waves | [getwaves.io](<https://getwaves.io/>) | [205 · Edge maker](designs/edge-maker/source.json) |
 | Gini Vini | [ginivini.com](<https://www.ginivini.com/>) | [83 · Panning portrait menu †](designs/panorama-dock/source.json) |
 | Goodhandover | [goodhandover.co.uk/web-effects/depth-map-relighting](<https://goodhandover.co.uk/web-effects/depth-map-relighting/>) | [181 · Light on embroidery](designs/relief-light/source.json) |
 | Google Arts & Culture | [artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g](<https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g>) | [10 · Artwork inspector](designs/art-inspector/source.json) |
+| Google Fonts and Vectro Type | [fonts.withgoogle.com/kablammo](<https://fonts.withgoogle.com/kablammo>) | [184 · Burst lettering †](designs/burst-lettering/source.json) |
 | Grilli Type | [gt-flexa.com](<https://gt-flexa.com/>) | [38 · Elastic typesetting](designs/elastic-format/source.json), [41 · Axis in motion](designs/axis-orbit/source.json) |
+| Grilli Type | [gt-planar.com](<https://gt-planar.com/>) | [187 · Speed title †](designs/speed-title/source.json) |
+| Grilli Type | [gt-alpina.com](<https://gt-alpina.com/>) | [193 · Pitch shift †](designs/pitch-shift/source.json) |
+| Harvard University | [harvard.edu](<https://www.harvard.edu/>) | [229 · Photographic section directory †](designs/campus-directory/source.json) |
+| Hot Type | [exat.hottype.co](<https://exat.hottype.co/>) | [190 · Stroke duet †](designs/stroke-duet/source.json), [191 · Type orbits †](designs/type-orbits/source.json) |
 | Igloo Inc | [igloo.inc](<https://www.igloo.inc/>) | [98 · Strata tower](designs/strata-tower/source.json) |
+| IKEA | [ikea.com/us/en](<https://www.ikea.com/us/en/>) | [225 · Arched image rail †](designs/image-index/source.json) |
 | img-auto-parallax | [img-auto-parallax.vercel.app](<https://img-auto-parallax.vercel.app/>) | [176 · Landscape parallax](designs/depth-print/source.json) |
 | Immersive Garden | [immersive-g.com](<https://immersive-g.com/>) | [81 · Ripple phrase menu †](designs/phrase-ripple/source.json) |
 | jammie | [jammie.ai](<https://jammie.ai/>) | [115 · Headline to runway](designs/runway-word/source.json) |
 | Jonas Reymondin | [jonasreymondin.com](<https://jonasreymondin.com/>) | [179 · Synchronized filmstrip](designs/echo-reel/source.json) |
 | José Adrian Buctuanon | [joseadrianbuctuanon.dev](<https://joseadrianbuctuanon.dev/>) | [105 · Word spotlight †](designs/word-spotlight/source.json) |
 | Josh W. Comeau | [joshwcomeau.com/css/interactive-guide-to-flexbox](<https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/>) | [154 · Elastic measure](designs/elastic-measure/source.json) |
+| Josh W. Comeau | [joshwcomeau.com/shadow-palette](<https://www.joshwcomeau.com/shadow-palette/>) | [207 · Shadow table](designs/shadow-table/source.json) |
+| Josh Worth | [joshworth.com/dev/pixelspace/pixelspace_solarsystem.html](<https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html>) | [232 · A lifetime to scale](designs/deep-ruler/source.json) |
 | Kesbeke | [kesbeke.onform.studio/#potten](<https://kesbeke.onform.studio/#potten>) | [134 · Tile takeover †](designs/tile-takeover/source.json) |
+| Keyboard Layout Editor | [keyboard-layout-editor.com](<https://www.keyboard-layout-editor.com/>) | [197 · Key legends](designs/key-legends/source.json) |
 | Kheiro | [kheiro.gr/product/uniform](<https://kheiro.gr/product/uniform/>) | [130 · Zipper viewer †](designs/zipper-viewer/source.json) |
 | KIKK | [kikk.be](<https://www.kikk.be/>) | [96 · Comet lettering](designs/comet-lettering/source.json) |
 | KISS Branding | [kissbranding.co.uk](<https://kissbranding.co.uk/>) | [06 · Infinite type menu †](designs/type-wheel/source.json) |
@@ -183,19 +214,32 @@ Click a site to visit the observed page. A component name opens its source notes
 | LUCERRÁ | [lucerra.co](<https://lucerra.co/>) | [61 · Exposure threshold †](designs/light-threshold/source.json) |
 | Lusion | [lusion.co](<https://lusion.co/>) | [44 · Ceramic tumble](designs/ceramic-tumble/source.json) |
 | M-Mode | [m-mode.cam/#street](<https://m-mode.cam/#street>) | [137 · Shutter roll †](designs/shutter-roll/source.json) |
+| M+ Hong Kong | [mplus.org.hk/en](<https://www.mplus.org.hk/en/>) | [223 · Two-column visitor desk †](designs/visitor-desk/source.json) |
+| Má Sài Gòn (Space) | [masaigon.space](<https://masaigon.space/>) | [220 · Color surge](designs/color-surge/source.json) |
 | Maggie Appleton | [maggieappleton.com/garden-history](<https://maggieappleton.com/garden-history>) | [147 · Article minimap](designs/article-minimap/source.json) |
 | MAPP MTL Perspectives | [perspectives.mappmtl.com](<https://perspectives.mappmtl.com/>) | [163 · Paired print selector †](designs/paired-plates/source.json) |
 | Maria Vasilyeva | [mariavasilyeva.com](<https://www.mariavasilyeva.com/>) | [174 · Branching contact sheet](designs/contact-branch/source.json) |
 | Mark Clennon | [markclennon.com/motion](<https://www.markclennon.com/motion>) | [157 · Mirrored motion archive †](designs/mirror-scroll/source.json) |
 | Mecha Corporation | [mechacorp.ai](<https://www.mechacorp.ai/>) | [128 · Contour view †](designs/contour-mode/source.json) |
+| MERSI Architecture | [mersi-architecture.com](<https://www.mersi-architecture.com/>) | [214 · Opposing pairs](designs/paired-drift/source.json) |
+| Mesh Gradient | [meshgradient.in](<https://meshgradient.in/>) | [203 · Mesh recipe](designs/mesh-recipe/source.json) |
 | Miami Party Decor | [miamipartydecor.com/collections/marquee-numbers](<https://miamipartydecor.com/collections/marquee-numbers/>) | [136 · Address tiles †](designs/address-tiles/source.json) |
 | mimom Portfolio | [mimom.net](<https://mimom.net/>) | [117 · Angled index to feature †](designs/angled-cover/source.json) |
+| MIT | [mit.edu](<https://www.mit.edu/>) | [226 · Collapsing search rail †](designs/section-rail/source.json) |
 | Money in Check | [moneyincheck.org](<https://moneyincheck.org/>) | [104 · Outlined reading †](designs/outline-reading/source.json) |
 | Monolith | [monolith.odama.io](<https://monolith.odama.io/>) | [62 · Story chain †](designs/story-chain/source.json) |
 | monopo london | [monopo.london](<https://monopo.london/>) | [42 · Translation lens](designs/translation-lens/source.json) |
+| Naked City Films | [nakedcityfilms.com](<https://www.nakedcityfilms.com/>) | [217 · Window to emblem †](designs/window-emblem/source.json) |
+| NASA | [nasa.gov](<https://www.nasa.gov/>) | [222 · Editorial menu switch †](designs/dispatch-switch/source.json) |
 | Nathan Trost | [nathantrost.com](<https://www.nathantrost.com/>) | [122 · Signal break †](designs/tracking-change/source.json) |
+| naturalearthdata.com | [naturalearthdata.com/downloads/110m-physical-vectors/110m-land](<https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/>) | [196 · Current atlas](designs/current-atlas/source.json) (also informed by this site) |
+| naturalhistory.si.edu | [naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins](<https://naturalhistory.si.edu/education/teaching-resources/life-science/early-life-earth-animal-origins>) | [232 · A lifetime to scale](designs/deep-ruler/source.json) (also informed by this site) |
 | Non-Linear Studio | [non-linear.studio/archive](<https://non-linear.studio/archive>) | [166 · Floating archive field †](designs/blur-atlas/source.json) |
+| Noren Senigallia | [norensenigallia.com/en/cuisine](<https://www.norensenigallia.com/en/cuisine>) | [212 · Triptych chapter change †](designs/triptych-run/source.json) |
+| nps.gov | [nps.gov/articles/000/permian-period.htm](<https://www.nps.gov/articles/000/permian-period.htm>) | [232 · A lifetime to scale](designs/deep-ruler/source.json) (also informed by this site) |
+| nps.gov | [nps.gov/fobu/learn/nature/geology.htm](<https://www.nps.gov/fobu/learn/nature/geology.htm>) | [232 · A lifetime to scale](designs/deep-ruler/source.json) (also informed by this site) |
 | Nutshell by Nicky Case | [ncase.me/nutshell](<https://ncase.me/nutshell/>) | [149 · Nested glossary](designs/nested-glossary/source.json) |
+| Occupant Fonts | [variable.occupantfonts.com](<https://variable.occupantfonts.com/>) | [186 · Breathing initial †](designs/breathing-initial/source.json) |
 | Odama | [odama.io](<https://odama.io/>) | [121 · Comparison to accordion †](designs/stacked-options/source.json) |
 | One Grain | [onegrain.world/#granite](<https://onegrain.world/#granite>) | [127 · A field of grains †](designs/grain-field/source.json) |
 | onsenSPA Niseko | [onsenspa-niseko.com](<https://onsenspa-niseko.com/>) | [54 · Frost and thaw †](designs/frost-thaw/source.json), [108 · Letter in ink †](designs/written-passage/source.json) |
@@ -215,23 +259,34 @@ Click a site to visit the observed page. A component name opens its source notes
 | Polestar | [polestar.com/global/polestar-5](<https://www.polestar.com/global/polestar-5/>) | [17 · Panoramic photo sequence](designs/panorama-sequence/source.json), [19 · Glyph reveal](designs/glyph-reveal/source.json) |
 | Prägen Hatlen | [pragenhatlen.com](<https://www.pragenhatlen.com/>) | [131 · Exploded frame †](designs/exploded-frame/source.json) |
 | Premotio | [premotio.com](<https://premotio.com/>) | [L1 · Motion index](designs/gallery-index/source.json), [01 · Cylinder gallery](designs/cylinder-gallery/source.json), [02 · Split headline in motion](designs/crossing-images/source.json), [05 · Oblique image index](designs/angled-index/source.json), [09 · Distortion controls](designs/distortion-desk/source.json), [11 · Sliding contact sheet](designs/print-grid/source.json), [15 · Counter-rotating rings](designs/double-orbit/source.json), [18 · Graduated category picker](designs/category-scale/source.json), [20 · Vertical picture drum](designs/film-drum/source.json), [24 · Depth field](designs/depth-field/source.json), [26 · Nested image reveal](designs/inset-reveal/source.json), [28 · Picture trail](designs/pointer-trail/source.json), [29 · Radial card fan](designs/radial-fan/source.json), [30 · Scrolling feature guide](designs/chapter-guide/source.json) |
+| Productivity (2021–2026) by Paul Duan | [xianzhaoduan.com/undergrad-vis](<https://xianzhaoduan.com/undergrad-vis/>) | [218 · Negative to print †](designs/negative-lift/source.json) |
+| psl.noaa.gov | [psl.noaa.gov/data/gridded/data.ncep.reanalysis.html](<https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html>) | [196 · Current atlas](designs/current-atlas/source.json) (also informed by this site) |
+| Randoma11y | [randoma11y.com](<https://randoma11y.com/>) | [206 · Type contrast](designs/type-contrast/source.json) |
+| Raphaël Bastide | [raphaelbastide.com/avara](<https://raphaelbastide.com/avara/>) | [188 · Outline editor †](designs/outline-editor/source.json) |
 | Ravi Klaassens | [raviklaassens.com](<https://www.raviklaassens.com/>) | [89 · Petal drift](designs/petal-drift/source.json) |
+| Raycast | [ray.so](<https://ray.so/>) | [208 · Verse poster](designs/quote-studio/source.json) |
 | Recto / Verso | [recto.bratiiev.com/#lighter](<https://recto.bratiiev.com/#lighter>) | [56 · Burn-through image †](designs/ember-edge/source.json) |
 | Red Blob Games | [redblobgames.com/grids/hexagons](<https://www.redblobgames.com/grids/hexagons/>) | [146 · Bond diagram](designs/bond-diagram/source.json) |
 | Resn | [resn.co.nz](<https://resn.co.nz/>) | [92 · Prism hold](designs/prism-hold/source.json) |
 | Rijkscollection | [rijkscollection.net](<https://rijkscollection.net/>) | [64 · Walkable exhibition](designs/exhibition-room/source.json) |
 | Rijksmuseum | [rijksmuseum.nl/en/collection](<https://www.rijksmuseum.nl/en/collection>) | [67 · Collection chapters](designs/collection-rail/source.json), [113 · Wall with quick actions](designs/work-actions/source.json), [114 · Floating collection search](designs/collection-search/source.json), [L5 · Print archive](designs/collection-guide/source.json) |
+| Romain Granai | [romaingranai.xyz](<https://romaingranai.xyz/>) | [195 · Stretched margin †](designs/stretched-margin/source.json) |
 | Root Food | [root-food.com](<https://root-food.com/>) | [78 · Expanding chapter spines †](designs/chapter-spines/source.json) |
 | San Rita | [sanrita.ca](<https://sanrita.ca/>) | [90 · Dune atlas](designs/dune-atlas/source.json) |
 | Sease | [ski.sease.it](<https://ski.sease.it/>) | [140 · Drop pairing †](designs/drop-pairing/source.json) |
+| SFMOMA | [sfmoma.org](<https://www.sfmoma.org/>) | [231 · Two-level broadside †](designs/broadside-menu/source.json) |
 | Sidewave | [sidewave.it](<https://sidewave.it/>) | [107 · Running focus †](designs/focus-sweep/source.json) |
 | Siena Film Foundation | [siena.film](<https://siena.film/>) | [82 · Two-part ticket menu †](designs/ticket-switchboard/source.json) |
 | Silk | [weavesilk.com](<https://weavesilk.com/>) | [47 · Filament loom](designs/filament-loom/source.json) |
 | Snøhetta | [snohetta.com/projects](<https://www.snohetta.com/projects>) | [158 · Portfolio globe †](designs/project-globe/source.json) |
 | Sofia Ossman | [sofiaossman.com/play/shop](<https://www.sofiaossman.com/play/shop/>) | [69 · Portrait blocks †](designs/portrait-blocks/source.json) |
+| Squoosh | [squoosh.app](<https://squoosh.app/>) | [199 · Image press](designs/image-press/source.json) |
 | Stefan Vitasović | [stefanvitasovic.dev](<https://stefanvitasovic.dev/>) | [172 · Sliced photograph](designs/slat-portrait/source.json) |
+| STELA | [stela-concept.vercel.app/#reveal](<https://stela-concept.vercel.app/#reveal>) | [213 · Recessed comparison](designs/comparison-recess/source.json) |
 | Stripe | [stripe.com/de](<https://stripe.com/de>) | [43 · Silk ribbon](designs/silk-ribbon/source.json) |
+| Stripe | [stripe.com](<https://stripe.com/>) | [221 · Adaptive topic menu †](designs/direction-panel/source.json) |
 | Studio Freight | [studiofreight.com](<https://www.studiofreight.com/>) | [86 · Mosaic index](designs/atlas-mosaic/source.json) |
+| Studiogusto | [studiogusto.com](<https://www.studiogusto.com/>) | [215 · Liquid mark †](designs/liquid-mark/source.json) |
 | Super Evil Genius Corp | [superevilgeniuscorp.com](<https://www.superevilgeniuscorp.com/>) | [84 · Pixel lettering directory †](designs/pixel-directory/source.json) |
 | Takamitsu Motoyoshi | [photoyoshi.com](<https://photoyoshi.com/>) | [164 · Color channel index †](designs/channel-focus/source.json) |
 | The Metropolitan Museum of Art | [metmuseum.org/art/collection](<https://www.metmuseum.org/art/collection>) | [65 · Illustrated passage](designs/linked-passage/source.json) |
@@ -250,10 +305,12 @@ Click a site to visit the observed page. A component name opens its source notes
 | The Pudding | [pudding.cool/2018/08/pockets](<https://pudding.cool/2018/08/pockets/>) | [144 · Size overlays](designs/size-overlays/source.json) |
 | The Rock Ramp | [therockramp.com/boulder-buddy](<https://therockramp.com/boulder-buddy>) | [129 · Blueprint planner †](designs/blueprint-planner/source.json) |
 | Thisissand | [thisissand.com](<https://thisissand.com/>) | [51 · Sand strata](designs/sand-strata/source.json) |
+| Three Zero Five Studio | [threezerofive.studio](<https://threezerofive.studio/>) | [185 · Wind lettering †](designs/wind-lettering/source.json) |
 | Too Much Type | [toomuchtype.com](<https://toomuchtype.com/>) | [34 · Glyph desktop](designs/glyph-desktop/source.json) |
 | Topaz Labs | [topazlabs.com/gigapixel](<https://www.topazlabs.com/gigapixel>) | [175 · Detail window](designs/detail-window/source.json) |
 | Trionn | [trionn.com](<https://trionn.com/>) | [111 · Letters in flight †](designs/letter-burst/source.json) |
 | Tufte CSS | [edwardtufte.github.io/tufte-css](<https://edwardtufte.github.io/tufte-css/>) | [148 · Margin annotations](designs/margin-annotations/source.json) |
+| Typearture and Just van Rossum | [nabla.typearture.com](<https://nabla.typearture.com/>) | [192 · Relief type †](designs/relief-type/source.json) |
 | Undercase Type | [fraunces.undercase.xyz](<https://fraunces.undercase.xyz/>) | [31 · Optical size proof](designs/optical-proof/source.json), [32 · Rolling type picker](designs/instance-picker/source.json) |
 | Unseen Studio | [unseen.co](<https://unseen.co/>) | [93 · Floodline](designs/floodline/source.json) |
 | unsplash.com | [unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc](<https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc>) | [48 · Mosaic bloom](designs/mosaic-bloom/source.json) (also informed by this site), [169 · Cross-stitch lens](designs/stitch-reveal/source.json) (also informed by this site) |
@@ -281,9 +338,13 @@ Click a site to visit the observed page. A component name opens its source notes
 | unsplash.com | [unsplash.com/photos/a-coat-hanging-on-the-wall-next-to-a-coat-rack-bvPJo2swrnw](<https://unsplash.com/photos/a-coat-hanging-on-the-wall-next-to-a-coat-rack-bvPJo2swrnw>) | [174 · Branching contact sheet](designs/contact-branch/source.json) (also informed by this site) |
 | unsplash.com | [unsplash.com/photos/climbing-rope-and-carabiners-attached-to-rock-face-of-rock-1n08psrrdlM](<https://unsplash.com/photos/climbing-rope-and-carabiners-attached-to-rock-face-of-rock-1n08psrrdlM>) | [180 · Rotating picture cube](designs/cube-takeover/source.json) (also informed by this site) |
 | unsplash.com | [unsplash.com/photos/a-woman-climbing-up-a-mountain-with-a-rope-zljB8hHbEVQ](<https://unsplash.com/photos/a-woman-climbing-up-a-mountain-with-a-rope-zljB8hHbEVQ>) | [180 · Rotating picture cube](designs/cube-takeover/source.json) (also informed by this site) |
+| usgs.gov | [usgs.gov/observatories/yvo/news/when-earths-history-did-yellowstones-volcanism-begin-lets-look-calendar-find](<https://www.usgs.gov/observatories/yvo/news/when-earths-history-did-yellowstones-volcanism-begin-lets-look-calendar-find>) | [232 · A lifetime to scale](designs/deep-ruler/source.json) (also informed by this site) |
 | UZU | [nzn.co.jp](<https://nzn.co.jp/>) | [63 · Split horizon †](designs/split-horizon/source.json) |
 | Van Gogh Museum | [vangoghmuseum.nl/en/art-and-stories/art](<https://www.vangoghmuseum.nl/en/art-and-stories/art>) | [66 · Pinned chapter covers](designs/stacked-chapters/source.json) |
 | Vanta | [vantajs.com](<https://www.vantajs.com/>) | [45 · Turning shoal](designs/shoal-flight/source.json) |
+| Venus Aurelia 105 | [venusaurelia.com/en](<https://venusaurelia.com/en>) | [209 · Waterline dive †](designs/waterline-dive/source.json) |
+| w3.org | [w3.org/WAI/WCAG21/Understanding/contrast-minimum.html](<https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html>) | [206 · Type contrast](designs/type-contrast/source.json) (also informed by this site) |
+| Walker Art Center | [walkerart.org](<https://walkerart.org/>) | [224 · Parallel section index †](designs/parallel-ledger/source.json) |
 | Walton Family Foundation | [opportunity.waltonfamilyfoundation.org](<https://opportunity.waltonfamilyfoundation.org/>) | [L2 · Community photo essay](designs/photo-essay/source.json), [03 · Photographic headline](designs/photo-headline/source.json), [13 · Photo-framed question](designs/question-orbit/source.json), [21 · Proportion in spokes](designs/spoke-count/source.json), [25 · Drifting photo passage](designs/photo-passage/source.json) |
 | Webstars Studio | [webstars.studio/lab/slavistica](<https://webstars.studio/lab/slavistica>) | [169 · Cross-stitch lens](designs/stitch-reveal/source.json) |
 | Webstars Studio | [webstars.studio/lab/osnowa](<https://webstars.studio/lab/osnowa>) | [170 · Warp threads](designs/warp-threads/source.json) |

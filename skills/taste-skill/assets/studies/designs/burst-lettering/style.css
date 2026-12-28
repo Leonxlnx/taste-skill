@@ -1,0 +1,36 @@
+.burst-lettering {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--blg-ink); background: var(--blg-paper);
+}
+.burst-lettering * { box-sizing: border-box; }
+.burst-lettering button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.burst-lettering :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.burst-lettering .blg-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.burst-lettering .blg-stage {
+  background-image: repeating-radial-gradient(ellipse at 48% 49%,
+    transparent 0 3cqw, color-mix(in srgb, currentColor 5%, transparent) 3.1cqw 5.3cqw);
+}
+.burst-lettering .blg-shape {
+  position: relative; display: grid; place-items: center;
+  width: min(81cqw, 156cqh); aspect-ratio: 1.99;
+  transform: rotate(-5deg); container-type: size; height: min(40.704cqw,78.39cqh);
+}
+.burst-lettering .blg-face, .burst-lettering .blg-edge { position: absolute; inset: 0; }
+.burst-lettering .blg-edge { background: var(--blg-edge); }
+.burst-lettering .blg-face { background: var(--blg-burst); }
+.burst-lettering .blg-label {
+  position: relative; display: flex; justify-content: center; align-items: center; white-space: pre;
+  background: var(--blg-ink); border-radius: 48% / 50%; width: 77%; height: 54%;
+  font: 400 min(calc(122cqw / var(--blg-count)),44cqh)/1 Honk, 'Anton', sans-serif;
+}
+.burst-lettering .blg-glyph { display: block; }
+@container (max-aspect-ratio: 1/1) {
+  .burst-lettering .blg-shape { width: 94cqw; height: 72cqw; aspect-ratio: auto; }
+}

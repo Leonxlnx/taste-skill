@@ -1,0 +1,144 @@
+{
+  "title": "Edit suite",
+  "columns": 4,
+  "note": "Select a key and type into the matching positions to change its legends.",
+  "duration": 120,
+  "keys": [
+    {
+      "labels": [
+        "Mark",
+        "",
+        "",
+        "",
+        "IN"
+      ],
+      "plastic": "#fed49b",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Mark",
+        "",
+        "",
+        "",
+        "OUT"
+      ],
+      "plastic": "#fed49b",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Edit",
+        "",
+        "",
+        "",
+        "CUT"
+      ],
+      "plastic": "#564641",
+      "legend": "#fff0d6"
+    },
+    {
+      "labels": [
+        "Edit",
+        "",
+        "",
+        "",
+        "JOIN"
+      ],
+      "plastic": "#564641",
+      "legend": "#fff0d6"
+    },
+    {
+      "labels": [
+        "View",
+        "",
+        "",
+        "",
+        "−"
+      ],
+      "plastic": "#f2dcbc",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "View",
+        "",
+        "",
+        "",
+        "+"
+      ],
+      "plastic": "#f2dcbc",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Speed",
+        "",
+        "",
+        "",
+        "½"
+      ],
+      "plastic": "#a6baba",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Speed",
+        "",
+        "",
+        "",
+        "2×"
+      ],
+      "plastic": "#a6baba",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Jump",
+        "",
+        "",
+        "",
+        "PREV"
+      ],
+      "plastic": "#554943",
+      "legend": "#fff0d6"
+    },
+    {
+      "labels": [
+        "Jump",
+        "",
+        "",
+        "",
+        "NEXT"
+      ],
+      "plastic": "#554943",
+      "legend": "#fff0d6"
+    },
+    {
+      "labels": [
+        "Go",
+        "",
+        "",
+        "",
+        "▶"
+      ],
+      "plastic": "#e96926",
+      "legend": "#241b17"
+    },
+    {
+      "labels": [
+        "Hold",
+        "",
+        "",
+        "",
+        "Ⅱ"
+      ],
+      "plastic": "#e96926",
+      "legend": "#241b17"
+    }
+  ],
+  "paper": "#c5b9ab",
+  "ink": "#282322",
+  "stock": "#fff7ed",
+  "accent": "#00ffe3"
+}

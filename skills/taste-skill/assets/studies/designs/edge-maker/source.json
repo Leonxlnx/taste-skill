@@ -1,0 +1,11 @@
+{
+  "name": "Edge maker",
+  "source": "Get Waves",
+  "url": "https://getwaves.io/",
+  "section": "Wave generator",
+  "observed": "2026-12-28",
+  "interaction": "Change the segment count, switch between steps and curves, then flip and shuffle the boundary before saving it.",
+  "adaptation": "Red contours sit on a cornflower-blue field under an oversize Archivo headline, with labelled shape controls and a transparent PNG export.",
+  "kind": "background",
+  "references": []
+}

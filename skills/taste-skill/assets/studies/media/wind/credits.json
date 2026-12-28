@@ -1,0 +1,54 @@
+[
+  {
+    "file": "january.webp",
+    "title": "January monthly mean wind components, 1991–2020, sigma 0.995",
+    "creator": "NCEP Reanalysis data provided by NOAA PSL, Boulder, Colorado, USA",
+    "source": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+    "license": "Public domain, NOAA PSL. Credit the source.",
+    "licenseUrl": "https://psl.noaa.gov/data/obs/download/DownloadUsage.html",
+    "data": [
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/uwnd.sig995.mon.ltm.1991-2020.nc",
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/vwnd.sig995.mon.ltm.1991-2020.nc"
+    ],
+    "encoding": "R eastward, G northward, m/s = (value - 128) * 16 / 127. 144 longitudes by 73 latitudes, north to south from 180° west."
+  },
+  {
+    "file": "april.webp",
+    "title": "April monthly mean wind components, 1991–2020, sigma 0.995",
+    "creator": "NCEP Reanalysis data provided by NOAA PSL, Boulder, Colorado, USA",
+    "source": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+    "license": "Public domain, NOAA PSL. Credit the source.",
+    "licenseUrl": "https://psl.noaa.gov/data/obs/download/DownloadUsage.html",
+    "data": [
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/uwnd.sig995.mon.ltm.1991-2020.nc",
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/vwnd.sig995.mon.ltm.1991-2020.nc"
+    ],
+    "encoding": "R eastward, G northward, m/s = (value - 128) * 16 / 127. 144 longitudes by 73 latitudes, north to south from 180° west."
+  },
+  {
+    "file": "july.webp",
+    "title": "July monthly mean wind components, 1991–2020, sigma 0.995",
+    "creator": "NCEP Reanalysis data provided by NOAA PSL, Boulder, Colorado, USA",
+    "source": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+    "license": "Public domain, NOAA PSL. Credit the source.",
+    "licenseUrl": "https://psl.noaa.gov/data/obs/download/DownloadUsage.html",
+    "data": [
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/uwnd.sig995.mon.ltm.1991-2020.nc",
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/vwnd.sig995.mon.ltm.1991-2020.nc"
+    ],
+    "encoding": "R eastward, G northward, m/s = (value - 128) * 16 / 127. 144 longitudes by 73 latitudes, north to south from 180° west."
+  },
+  {
+    "file": "october.webp",
+    "title": "October monthly mean wind components, 1991–2020, sigma 0.995",
+    "creator": "NCEP Reanalysis data provided by NOAA PSL, Boulder, Colorado, USA",
+    "source": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+    "license": "Public domain, NOAA PSL. Credit the source.",
+    "licenseUrl": "https://psl.noaa.gov/data/obs/download/DownloadUsage.html",
+    "data": [
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/uwnd.sig995.mon.ltm.1991-2020.nc",
+      "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/vwnd.sig995.mon.ltm.1991-2020.nc"
+    ],
+    "encoding": "R eastward, G northward, m/s = (value - 128) * 16 / 127. 144 longitudes by 73 latitudes, north to south from 180° west."
+  }
+]

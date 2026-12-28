@@ -1,0 +1,62 @@
+.type-contrast { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.type-contrast * { box-sizing:border-box }
+.type-contrast button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.type-contrast :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.type-contrast [hidden] { display:none !important }
+.type-contrast .page { height:100%; overflow:auto; display:flex; flex-direction:column; font:500 15px/1.1 'Archivo',Arial,sans-serif }
+.type-contrast .controls { padding:0 clamp(16px,3cqw,52px) 25px }
+.type-contrast .bar,.type-contrast .target,.type-contrast .cards,.type-contrast .info { display:flex; align-items:center }
+.type-contrast .bar { min-height:82px; gap:28px; border-bottom:1px solid }
+.type-contrast h2 { font-size:clamp(24px,2.4cqw,42px); letter-spacing:-.055em; margin:0; font-weight:800 }
+.type-contrast .target { gap:6px; margin-left:auto }
+.type-contrast .target span { margin-right:12px }
+.type-contrast .mark { width:42px; height:42px; border:1px solid; border-radius:50%; font-variant-numeric:tabular-nums }
+.type-contrast :is(.mark[aria-pressed=true],.generate) { color:var(--paper); background:var(--ink) }
+.type-contrast .generate { padding:15px 25px; border-radius:2px; font-size:16px; font-weight:660 }
+.type-contrast .generate:after { content:'↗'; padding-left:13px }
+.type-contrast :is(.generate,.mark):hover { box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink) }
+.type-contrast .cards { gap:20px; margin-top:23px }
+.type-contrast .card { position:relative; flex:1; min-width:0 }
+.type-contrast .colour { display:grid; gap:8px }
+.type-contrast .hex { font:600 19px/1.1 Consolas,monospace; color:inherit; width:100%; background:transparent; padding:0 60px 0 16px; border:1px solid; border-radius:0; height:56px; text-transform:uppercase }
+.type-contrast .picker { position:absolute; width:42px; height:42px; right:8px; bottom:7px; padding:0; border:0; background:none; cursor:pointer }
+.type-contrast .picker::-webkit-color-swatch-wrapper { padding:2px }
+.type-contrast .picker::-webkit-color-swatch { border-radius:50%; border:1px solid #20252366 }
+.type-contrast .result { margin-top:22px; display:flex; align-items:center; gap:3cqw }
+.type-contrast .info { flex-direction:column; align-items:flex-start; gap:8px; font-size:14px }
+.type-contrast .status { font-weight:750 }
+.type-contrast .score { font:730 clamp(36px,4cqw,72px)/1 'Archivo',Arial,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:-.055em }
+.type-contrast .preview { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border-top:1px solid var(--ink); background:var(--ink); min-height:390px }
+.type-contrast .preview > div { background:var(--fg); color:var(--bg); transition:color var(--duration),background-color var(--duration); overflow-wrap:anywhere; min-width:0 }
+.type-contrast .preview .second { background:var(--bg); color:var(--fg) }
+.type-contrast .specimen { padding:3cqw; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between }
+.type-contrast .glyph { font:500 min(40cqh,25cqw)/.87 'Bodoni Moda',Georgia,serif; margin-left:-.03em }
+.type-contrast h3 { font-size:clamp(27px,3.8cqw,78px); letter-spacing:-.065em; margin:0 0 10px }
+.type-contrast p { font-size:clamp(15px,1.36cqw,22px); line-height:1.26; margin:0; max-width:32ch }
+.type-contrast .sample { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:min(1.7cqw,2.7cqh); font:570 min(16cqw,25cqh)/.85 'Archivo',Arial,sans-serif; text-align:center; letter-spacing:.12em }
+.type-contrast .sample span:first-child { padding-left:.11em }
+.type-contrast .sample span:nth-child(2) { font-size:.47em; letter-spacing:.19em }
+.type-contrast .sample span:nth-child(3) { font-size:.26em; letter-spacing:.24em }
+.type-contrast .sample span:nth-child(4) { font-size:.17em; letter-spacing:.32em }
+.type-contrast .sample span:nth-child(5) { font-size:.12em; letter-spacing:.35em }
+.type-contrast .sample span:nth-child(6) { font-size:.088em; letter-spacing:.43em }
+@container (max-width:760px) {
+  .type-contrast .controls { padding-bottom:18px }
+  .type-contrast .bar { flex-wrap:wrap; gap:14px; padding:14px 0 }
+  .type-contrast .target { order:1; flex-basis:100% }
+  .type-contrast .generate { margin-left:auto; padding:12px }
+  .type-contrast .cards { margin-top:15px; flex-direction:column; gap:11px; align-items:stretch }
+  .type-contrast .hex { height:44px; font-size:17px }
+  .type-contrast .picker { bottom:1px; right:4px }
+  .type-contrast .result { justify-content:space-between; margin-top:15px }
+  .type-contrast .preview { grid-template-columns:1fr 1fr; grid-template-rows:minmax(265px,1fr) 212px; min-height:478px }
+  .type-contrast .specimen { padding:5cqw }
+  .type-contrast .glyph { font-size:min(28cqw,114px) }
+  .type-contrast .sample { grid-column:1/-1; font-size:76px }
+  .type-contrast p { font-size:14px }
+}
+@container (max-width:349px) {
+  .type-contrast .score { font-size:28px }
+  .type-contrast .generate { font-size:14px; padding:10px }
+}
+@media (prefers-reduced-motion:reduce) { .type-contrast *, .type-contrast *::before, .type-contrast *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

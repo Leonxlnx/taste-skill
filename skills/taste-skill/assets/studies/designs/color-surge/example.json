@@ -1,0 +1,37 @@
+{
+  "heading": "After the Rain",
+  "series": "Close studies",
+  "intro": "Four flowers in low light. Follow the curl of a petal from the outside edge to the centre.",
+  "open": "Enter the garden",
+  "back": "← Return",
+  "next": "Next flower",
+  "previous": "Previous flower",
+  "duration": 1580,
+  "warm": "#ff872c",
+  "pale": "#a8d883",
+  "deep": "#db4820",
+  "paper": "#200f06",
+  "ink": "#fff8e6",
+  "scenes": [
+    {
+      "image": "media/scenes/dahlia.webp",
+      "title": "Dahlia",
+      "caption": "Layer after layer of curled petals catches the light along a single edge."
+    },
+    {
+      "image": "media/scenes/magnolia.webp",
+      "title": "Magnolia",
+      "caption": "Pale petals stand out against the dark green of the leaves."
+    },
+    {
+      "image": "media/scenes/cereus.webp",
+      "title": "Night bloom",
+      "caption": "Long narrow petals reach beyond the white centre."
+    },
+    {
+      "image": "media/scenes/petal.webp",
+      "title": "White trumpet",
+      "caption": "A thin line runs through each fold, all the way to the throat."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+.glass-sequence {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.glass-sequence *, .glass-sequence *::before, .glass-sequence *::after { box-sizing:border-box }
+.glass-sequence [hidden] { display:none !important }
+.glass-sequence button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.glass-sequence button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.glass-sequence .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.glass-sequence .fill { position:absolute; inset:0; width:100%; height:100% }
+.glass-sequence .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.glass-sequence .reader::-webkit-scrollbar { display:none }
+.glass-sequence .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.glass-sequence .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.glass-sequence .screen { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); overflow:hidden; background:#231311; cursor:s-resize }
+.glass-sequence .screen:focus-visible { outline-offset:-6px; outline:3px solid var(--ink) }
+.glass-sequence .screen .photo { position:absolute; left:0; top:0 }
+.glass-sequence .intro, .glass-sequence .pair { pointer-events:none }
+.glass-sequence .intro { position:absolute; inset:0; padding:3.75cqh 3.4cqw; display:flex; align-items:flex-start; justify-content:space-between; color:#fff9e6; background:linear-gradient(to bottom,#110804b8,transparent 46%) }
+.glass-sequence .title, .glass-sequence .heading { margin:0; font:600 min(8.7cqw,14.4cqh)/.9 "Barlow Condensed","Arial Narrow",sans-serif; letter-spacing:-.04em; text-transform:uppercase }
+.glass-sequence .heading { font-size:min(10.2cqw,17cqh) }
+.glass-sequence .opening, .glass-sequence .copy { font:450 clamp(16px,1.42cqw,31px)/1.21 "Archivo",Arial,sans-serif; text-wrap:pretty; letter-spacing:-.021em; margin:0 }
+.glass-sequence .opening { width:43%; max-width:32ch; margin-top:.54em; font-size:clamp(20px,2.1cqw,50px) }
+.glass-sequence .title, .glass-sequence .copy { position:absolute; left:2.9%; width:45% }
+.glass-sequence .title { text-shadow:0 2px 6px #0001; text-wrap:balance }
+.glass-sequence .copy { left:auto; right:3.2%; width:22.45% }
+@container(max-aspect-ratio:92/100) {
+  .glass-sequence .intro { padding:7.7cqh 6cqw; display:block; background:linear-gradient(to bottom,#130702b8,transparent 62%) }
+  .glass-sequence .heading { font-size:20cqw }
+  .glass-sequence .opening { font-size:min(5.5cqw,3.8cqh); width:94%; max-width:29ch; margin-top:1.2em }
+  .glass-sequence .screen::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#081819a3,#0711114d) }
+  .glass-sequence .pair { display:flex; flex-direction:column; justify-content:center; gap:1.75cqh; padding:0 6cqw; color:#fff9e6; text-shadow:0 1px 5px #1c110b96 }
+  .glass-sequence .title { position:static; width:100%; font-size:min(15.6cqw,8.5cqh) }
+  .glass-sequence .copy { position:static; width:84%; font-size:min(4.8cqw,2.65cqh); line-height:1.22 }
+}

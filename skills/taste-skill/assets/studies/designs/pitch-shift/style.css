@@ -1,0 +1,37 @@
+.pitch-shift {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--pft-ink); background: var(--pft-paper);
+}
+.pitch-shift * { box-sizing: border-box; }
+.pitch-shift button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.pitch-shift :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.pitch-shift .pft-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.pitch-shift { display: grid; grid-template-rows: 1fr auto; text-align: center; }
+.pitch-shift .pft-stage { color: var(--pft-accent); min-height: 0; align-items: end; }
+.pitch-shift .pft-piece { width: 100%; }
+.pitch-shift .pft-labels {
+  width: min(81cqw,97cqh); margin: 0 auto 6cqh; display: flex; align-items: center; gap: 5cqw;
+  font: 500 min(2.6cqw,2.1cqh)/1.1 'IBM Plex Mono',monospace; text-transform: uppercase;
+}
+.pitch-shift .pft-track { display: block; position: relative; flex: 1; height: 1em; }
+.pitch-shift .pft-marker {
+  display: block; position: absolute; top: 50%; width: .9em; height: .9em; border-radius: 50%;
+  background: currentColor; transform: translate(-50%,-50%);
+}
+.pitch-shift .pft-title { display: block; font: 530 8cqw/.98 Fraunces,serif; font-optical-sizing: none; }
+.pitch-shift .pft-row { display: flex; justify-content: center; }
+.pitch-shift .pft-cell { display: flex; justify-content: center; align-items: center; white-space: pre; }
+.pitch-shift .pft-passage {
+  width: min(69cqw,43em); margin: 9cqh auto 12cqh; font: 400 min(2.8cqw,2.65cqh)/1.25 'IBM Plex Mono',monospace;
+  text-align: left; text-wrap: pretty;
+}
+@container (max-aspect-ratio: 4/5) {
+  .pitch-shift .pft-passage { width: 78cqw; margin-bottom: 20cqh; font-size: min(3.75cqw,2.4cqh); }
+}

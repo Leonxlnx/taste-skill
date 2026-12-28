@@ -1,0 +1,47 @@
+.shadow-table { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.shadow-table * { box-sizing:border-box }
+.shadow-table button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.shadow-table :is(button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.shadow-table [hidden] { display:none !important }
+.shadow-table .wrap { height:100%; display:grid; grid-template-columns:46% 54%; font-family:'Space Grotesk',sans-serif }
+.shadow-table .stage { display:grid; grid-template-rows:repeat(3,1fr); padding:3cqh 4cqw 6cqh; overflow:hidden }
+.shadow-table .row { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.55cqh }
+.shadow-table .name { font:600 clamp(12px,1.05cqw,20px)/1 Archivo,sans-serif; text-transform:uppercase; letter-spacing:.03em }
+.shadow-table .plate { height:auto; aspect-ratio:2.08; max-height:21cqh; transition:box-shadow var(--duration) linear; background:white }
+.shadow-table .plate img { width:100%; height:100%; object-fit:cover; display:block; border:clamp(5px,.72cqw,14px) solid #fbfbf9 }
+.shadow-table .panel { padding:4cqw; align-self:center }
+.shadow-table h2 { font:630 min(5.5cqw,9cqh)/1 'Space Grotesk',sans-serif; letter-spacing:-.08em; margin:0 }
+.shadow-table p { font:460 clamp(14px,1.4cqw,25px)/1.36 Archivo,sans-serif; max-width:32ch; margin:1.4em 0 2em }
+.shadow-table .controls { display:grid; grid-template-columns:1fr 1fr; gap:4cqh 3cqw; font-size:clamp(14px,1.25cqw,21px); font-weight:550 }
+.shadow-table .slider { display:grid; grid-template-columns:1fr auto; row-gap:.6em; min-width:0 }
+.shadow-table .slider input { grid-column:1/-1; grid-row:2; width:100%; margin:0; accent-color:var(--accent); cursor:pointer }
+.shadow-table .value { font-family:Consolas,monospace }
+.shadow-table .pad { display:block; width:100%; height:auto; aspect-ratio:1; position:relative; margin-top:.8em; cursor:crosshair; touch-action:none; border:1px solid; background:radial-gradient(circle,#2626265c 1px,transparent 1.4px) center/10% 10% }
+.shadow-table .pad::before,.shadow-table .pad::after { content:""; position:absolute; background:currentColor; opacity:.34 }
+.shadow-table .pad::before { width:1px; height:100%; top:0; left:50% }
+.shadow-table .pad::after { top:50%; left:0; height:1px; width:100% }
+.shadow-table .emitter { position:absolute; transform:translate(-50%,-50%); width:clamp(24px,2.7cqw,40px); aspect-ratio:1; border-radius:50%; background:var(--accent); border:2px solid; z-index:1; cursor:grab }
+.shadow-table .more { display:flex; flex-direction:column; justify-content:space-between }
+.shadow-table .colour input { display:block; width:100%; height:clamp(38px,9cqh,120px); margin:.65em 0 0; cursor:pointer; padding:0 2px; border:1px solid; background:none }
+.shadow-table .tint { display:flex; align-items:center; justify-content:space-between }
+.shadow-table .tint input { width:1.4em; height:1.4em; accent-color:var(--accent); cursor:pointer }
+@container (max-aspect-ratio:1) {
+ .shadow-table .wrap { grid-template-columns:1fr; grid-template-rows:42% 58% }
+ .shadow-table .stage { display:flex; overflow:auto hidden; scroll-snap-type:x mandatory; padding:2cqh 4cqw 5cqh; gap:2cqw; scrollbar-width:thin }
+ .shadow-table .row { flex:0 0 82%; scroll-snap-align:center }
+ .shadow-table .row .plate { width:88%!important; max-height:29cqh; aspect-ratio:1.55 }
+ .shadow-table .panel { padding:2cqh 6cqw }
+ .shadow-table h2 { font-size:clamp(26px,9cqw,54px) }
+ .shadow-table p { margin:.85em 0 1.3em }
+ .shadow-table .controls { gap:3cqh 5cqw; font-size:14px }
+ .shadow-table .colour input { height:clamp(35px,5.4cqh,56px) }
+ .shadow-table .pad { max-height:23cqh }
+}
+@container (max-height:490px) and (min-aspect-ratio:1) {
+ .shadow-table .controls { gap:3cqh 2.5cqw; font-size:13px }
+ .shadow-table .panel { padding:3cqw }
+ .shadow-table .pad { max-height:39cqh }
+ .shadow-table p { margin:.7em 0 1em; font-size:13px }
+}
+
+@media (prefers-reduced-motion:reduce) { .shadow-table *, .shadow-table *::before, .shadow-table *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

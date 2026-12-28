@@ -1,0 +1,23 @@
+{
+  "title": "Ink proof",
+  "colors": [
+    "#171625",
+    "#ffeed1",
+    "#f44253",
+    "#f5a1d0",
+    "#8c3363",
+    "#134b86",
+    "#88b842",
+    "#efbc28"
+  ],
+  "pixelSize": 2,
+  "amount": 4,
+  "compare": "Compare",
+  "save": "Save PNG",
+  "src": "media/transit/pink.webp",
+  "alt": "Close-up of a pink and white dahlia",
+  "duration": 350,
+  "paper": "#ae302c",
+  "ink": "#241f25",
+  "stock": "#fff7ed"
+}

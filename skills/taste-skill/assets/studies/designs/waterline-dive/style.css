@@ -1,0 +1,34 @@
+.waterline-dive {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.waterline-dive *, .waterline-dive *::before, .waterline-dive *::after { box-sizing:border-box }
+.waterline-dive [hidden] { display:none !important }
+.waterline-dive button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.waterline-dive button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.waterline-dive .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.waterline-dive .fill { position:absolute; inset:0; width:100%; height:100% }
+.waterline-dive .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.waterline-dive .reader::-webkit-scrollbar { display:none }
+.waterline-dive .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.waterline-dive .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.waterline-dive .scene { background:var(--paper) }
+.waterline-dive .scene::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,#03171d69,transparent 25%),linear-gradient(to left,#08252862,transparent 43%) }
+.waterline-dive .heading { position:absolute; z-index:1; top:4cqh; left:3.9cqw; margin:0; font:420 clamp(25px,3.8cqw,76px)/1 "Newsreader",Georgia,serif; letter-spacing:-.06em }
+.waterline-dive .path { position:absolute; top:50%; right:4cqw; transform:translateY(-50%); display:flex; flex-direction:column; align-items:flex-end; z-index:1 }
+.waterline-dive .marker { display:flex; align-items:center; gap:1.55cqw; min-height:46px; text-align:right; font:500 clamp(15px,1.33cqw,26px)/1.1 "Archivo",sans-serif; letter-spacing:-.015em; text-shadow:0 1px 5px #073138 }
+.waterline-dive .marker::after { content:''; display:block; width:.48em; height:.48em; border-radius:50%; border:1px solid currentColor }
+.waterline-dive .marker[aria-current=true] { color:var(--accent); font:440 clamp(28px,4cqw,78px)/1.11 "Newsreader",serif; letter-spacing:-.048em }
+.waterline-dive .marker[aria-current=true]::after { width:.22em; height:.22em; background:currentColor }
+.waterline-dive .marker:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+@container (max-aspect-ratio:1/1) {
+  .waterline-dive .scene::after { background:linear-gradient(#042d3d85,transparent 22% 58%,#011c25ad) }
+  .waterline-dive .heading { font-size:9cqw; left:5cqw }
+  .waterline-dive .path { top:auto; bottom:4.7cqh; right:6cqw; transform:none }
+  .waterline-dive .marker { gap:3cqw }
+  .waterline-dive .marker[aria-current=true] { font-size:10cqw }
+}

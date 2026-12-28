@@ -1,0 +1,122 @@
+{
+  "title": "Glassworks",
+  "cover": "media/scenes/torch.webp",
+  "headline": "Glass in motion",
+  "introduction": "A photographic walk through the hot shop.",
+  "menu": "Menu",
+  "close": "Close",
+  "back": "All chapters",
+  "quick": "Shortcuts",
+  "chapters": [
+    {
+      "title": "The flame",
+      "src": "media/scenes/torch.webp",
+      "intro": "An orange point of light marks the start of a new form.",
+      "items": [
+        {
+          "name": "A point of light",
+          "body": "In a dark room the brightest point is the tip of the flame. It catches the edge of the glass as the maker turns it."
+        },
+        {
+          "name": "Reflections",
+          "body": "A second flame appears in the polished surface of the work. Look for its repeated outline."
+        }
+      ]
+    },
+    {
+      "title": "The room",
+      "src": "media/scenes/hotshop.webp",
+      "intro": "Look around the workshop, from the furnace to the open floor.",
+      "items": [
+        {
+          "name": "The furnace",
+          "body": "A rectangle of orange light turns the edges of the room almost black."
+        },
+        {
+          "name": "At the bench",
+          "body": "From the bench, the tools cast long shadows across the floor."
+        },
+        {
+          "name": "Through the door",
+          "body": "A narrow opening frames a view of the hottest part of the room."
+        }
+      ]
+    },
+    {
+      "title": "The maker",
+      "src": "media/scenes/crafter.webp",
+      "intro": "Meet the people working in the heat of the studio.",
+      "items": [
+        {
+          "name": "The glassworker",
+          "body": "The maker’s body is a silhouette between the door of the furnace and the cooler daylight of the workshop."
+        },
+        {
+          "name": "Hands at work",
+          "body": "A shift of the hand changes the angle of the long metal rod."
+        }
+      ]
+    },
+    {
+      "title": "In concert",
+      "src": "media/scenes/smelt.webp",
+      "intro": "Several pairs of hands help shape a single piece.",
+      "items": [
+        {
+          "name": "In the round",
+          "body": "A team gathers around the piece as it comes away from the heat."
+        },
+        {
+          "name": "A shared view",
+          "body": "The bright center of the image holds the attention of each person in the group."
+        }
+      ]
+    },
+    {
+      "title": "The bubble",
+      "src": "media/scenes/bubble.webp",
+      "intro": "A hollow form grows at the far end of the pipe.",
+      "items": [
+        {
+          "name": "Hot glass",
+          "body": "Color moves from yellow to a dark amber across the surface of the hot glass."
+        },
+        {
+          "name": "At the edge",
+          "body": "The form almost disappears where its outer surface catches the surrounding light."
+        },
+        {
+          "name": "Beyond the pipe",
+          "body": "The eye follows the pipe from the foreground to the maker behind the glass."
+        }
+      ]
+    },
+    {
+      "title": "The vessels",
+      "src": "media/scenes/glasses.webp",
+      "intro": "Color remains long after the glass has cooled.",
+      "items": [
+        {
+          "name": "Overlapping colors",
+          "body": "Where two vessels overlap, one color passes through another and forms a deeper shade."
+        },
+        {
+          "name": "Rims and stems",
+          "body": "Against a plain background, the rims describe wide ellipses and the stems look almost weightless."
+        }
+      ]
+    }
+  ],
+  "shortcuts": [
+    1,
+    4,
+    0,
+    5
+  ],
+  "font": "\"Inter Tight\",Arial,sans-serif",
+  "display": "\"Unbounded\",Arial,sans-serif",
+  "ground": "#0a0922",
+  "ink": "#f7f0ff",
+  "accent": "#ff8a78",
+  "duration": 550
+}

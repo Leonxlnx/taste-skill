@@ -1,0 +1,42 @@
+.breathing-initial {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size; isolation: isolate;
+  color: var(--bi-ink); background: var(--bi-paper);
+}
+.breathing-initial * { box-sizing: border-box; }
+.breathing-initial button {
+  appearance: none; padding: 0; border: 0; margin: 0; border-radius: 0; cursor: pointer;
+  background: none; color: inherit; text-align: inherit; font: inherit; letter-spacing: inherit;
+}
+.breathing-initial :focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.breathing-initial .bi-stage {
+  position: relative; display: grid; width: 100%; height: 100%; place-items: center;
+  overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+.breathing-initial .bi-copy {
+  height: 100%; width: 100%; padding: 8cqh 8cqw; margin: 0;
+  display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  align-items: center; gap: 5cqw; overflow: auto; overscroll-behavior: contain;
+  font: 430 clamp(18px,1.92cqw,38px)/1.32 'Newsreader', Georgia, serif;
+}
+.breathing-initial .bi-title {
+  font: 640 2.85em/.98 'Fraunces', Georgia, serif; margin: 0;
+  letter-spacing: -.042em; word-spacing: .06em; text-wrap: balance;
+}
+.breathing-initial .bi-paragraph { margin: 1.2em 0 0; max-width: 32ch; }
+.breathing-initial .bi-stage {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: 1em; height: auto; padding: 0 0 1em;
+}
+.breathing-initial .bi-glyph {
+  display: block; font: 450 min(31.3cqw,58cqh)/.93 'Roboto Flex', sans-serif;
+  color: var(--bi-accent); transform-origin: 50% 88%;
+}
+.breathing-initial .bi-caption { font: italic 520 .91em/1.16 'Newsreader', Georgia, serif; }
+@container (max-width: 780px) {
+  .breathing-initial .bi-copy { display: flex; flex-direction: column; gap: 6cqw; padding: 7cqw; }
+  .breathing-initial .bi-title { font-size: 2.25em; }
+  .breathing-initial .bi-paragraph { font-size: 1.08em; margin-top: .8em; }
+  .breathing-initial .bi-stage { flex: 0 0 auto; justify-content: start; gap: .6em; }
+  .breathing-initial .bi-glyph { font-size: 64cqw; }
+}

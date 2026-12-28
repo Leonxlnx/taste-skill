@@ -1,0 +1,54 @@
+{
+  "title": "Optics Manual",
+  "indexLabel": "Browse the lessons",
+  "search": "Find a topic",
+  "home": "Index",
+  "empty": "No lesson matches your words.",
+  "cover": "media/company/lens-cluster.webp",
+  "intro": "A practical guide to the light that reaches the camera.",
+  "entries": [
+    {
+      "title": "Aperture",
+      "lead": "Closing the aperture changes how much of the scene appears sharp.",
+      "body": "Choose a wide aperture to separate a subject from the background. Stop down to bring more of a still life into focus. To keep the same exposure, adjust shutter speed or sensitivity as you work.",
+      "src": "media/company/lens-barrels.webp"
+    },
+    {
+      "title": "Focus",
+      "lead": "A small shift in focus can change which detail carries a portrait.",
+      "body": "Set a single point on the nearer eye. Make another frame with the point on the rim of the glasses or the edge of a collar. Compare the images at the same size, looking at where your attention lands first.",
+      "src": "media/company/lens-trio.webp"
+    },
+    {
+      "title": "Shutter",
+      "lead": "A fast shutter can hold a moving car almost still. A slower exposure leaves a trace of its route.",
+      "body": "Stand clear of the road. Follow the subject before you release the shutter, then continue the movement after the exposure ends. Look for an image with crisp wheels or lettering against a streaked background.",
+      "src": "media/company/road.webp"
+    },
+    {
+      "title": "Light",
+      "lead": "With light behind a face, the outline can tell most of the story.",
+      "body": "Move a narrow light slightly behind the subject. Watch for a bright edge on the cheek and a pinpoint of reflection on the frame of the glasses. Flag the lens if the shadows begin to wash out.",
+      "src": "media/company/portrait-rim.webp"
+    },
+    {
+      "title": "Focal length",
+      "lead": "Longer lenses narrow the angle of view. A change of viewpoint changes perspective.",
+      "body": "Take two pictures from the same place with different focal lengths. Crop the wider view to the same framing as the longer one. Repeat after walking closer and compare the distances between objects.",
+      "src": "media/company/lens-inscription.webp"
+    },
+    {
+      "title": "Contrast",
+      "lead": "Bright patches and deep shadow compete for attention.",
+      "body": "Choose the part of the frame where you want the most separation between light and dark. Adjust the angle of a reflector to lift the surrounding shadows, taking care to keep texture in the brightest area.",
+      "src": "media/company/portrait-face.webp"
+    }
+  ],
+  "ground": "#f7f9ff",
+  "ink": "#10131e",
+  "accent": "#1937de",
+  "paper": "#dbe3ff",
+  "highlight": "#ff601e",
+  "font": "\"Archivo\",Arial,sans-serif",
+  "duration": 620
+}

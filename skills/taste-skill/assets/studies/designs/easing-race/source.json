@@ -1,0 +1,11 @@
+{
+  "name": "Easing race",
+  "source": "Cubic Bézier by Lea Verou",
+  "url": "https://cubic-bezier.com/",
+  "section": "Preview and compare",
+  "observed": "2026-12-28",
+  "interaction": "Drag either Bézier handle, select a reference curve and race both previews over the same duration.",
+  "adaptation": "A navy testing bench pairs the taller editable graph with orange and mint runners, a compact comparison library and a portable CSS value.",
+  "kind": "interaction",
+  "references": []
+}

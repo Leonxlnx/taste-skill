@@ -1,0 +1,11 @@
+{
+  "name": "Image press",
+  "source": "Squoosh",
+  "url": "https://squoosh.app/",
+  "section": "Sample image · compression view",
+  "observed": "2026-12-28",
+  "interaction": "Drag the seam across the photograph, zoom into both halves and adjust JPEG quality to compare encoded sizes.",
+  "adaptation": "A sunlit field replaces the animal close-up, with compact green controls and a measured PNG baseline for local JPEG exports.",
+  "kind": "interaction",
+  "references": []
+}

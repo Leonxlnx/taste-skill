@@ -1,0 +1,11 @@
+{
+  "name": "Arched image rail",
+  "source": "IKEA",
+  "url": "https://www.ikea.com/us/en/",
+  "section": "Products and Rooms menus in the shopping header",
+  "observed": "2026-12-28",
+  "interaction": "Switch a category dropdown to a horizontally draggable row of shaped picture links, then follow a photograph into the collection.",
+  "adaptation": "A decorative arts collection uses bronze, pale green, archival object photographs and a material index with a moving preview.",
+  "kind": "navigation",
+  "references": []
+}
