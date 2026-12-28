@@ -3,7 +3,6 @@
   Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --roles [--json]
-         node workbook.mjs --components | --component <id>
          node workbook.mjs --transitions [--json] | --transition <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
@@ -30,8 +29,6 @@
   recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
   Repeat --image for up to eight views of one subject. Use trusted local JPEG, PNG, AVIF or WebP files up to 12 MiB each.
   Only this option needs local Chromium. With --replay supply the same material.
-  --components lists visual components. --component <id> exports that design.
-  See designs.mjs --help for layouts, type, transitions, previews and search.
   --transitions lists reusable behaviors for existing views, with --transition <name> to export one.
   --find returns up to three motion ideas without changing a project.
   --track exports a single self-contained module for an explicit motion ID.
@@ -42,7 +39,7 @@ import './lib/help.mjs'
 import { parseArgs } from 'node:util'
 import { randomInt } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
-import { extname, join, resolve } from 'node:path'
+import { extname, resolve } from 'node:path'
 import { writeNew } from './lib/files.mjs'
 import { reserve } from './lib/style-folders.mjs'
 import { readBrief } from '../assets/workbook/brief.mjs'
@@ -63,7 +60,7 @@ async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
     roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
     transition:{type:'string'},transitions:{type:'boolean'},
-    component:{type:'string'},components:{type:'boolean'},image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
   if(v.transitions||v.transition!==undefined){
     const {transitions,exportTransition}=await import('../assets/workbook/transitions.mjs')
@@ -95,15 +92,6 @@ async function run(){
     const hits=search(v.find,v.event)
     return console.log(v.json?JSON.stringify(hits,null,2):describe(hits))
   }
-  if(v.components||v.component!==undefined) {
-    if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <id> alone.')
-    const {readDesigns,takeDesign}=await import('../assets/designs/library.mjs')
-    const rows=readDesigns().items.filter(m=>m.kind==='component')
-    if(v.components)return console.log(rows.map(m=>m.id+'   '+m.use).join('\n'))
-    if(!rows.some(m=>m.id===v.component))throw Error('Choose an ID from --components or search with designs.mjs --find.')
-    const {folder,preview}=await takeDesign({take:v.component})
-    return console.log(join(folder,preview))
-  }
   if(v.inspect!==undefined||v.library){
     if(args.length||Object.keys(v).length!==1)throw Error('Use --inspect <id> or --library alone.')
     if(!v.library)return console.log(JSON.stringify(inspect(v.inspect),null,2))
@@ -123,8 +111,8 @@ async function run(){
   }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
-  const {css,html,otherCover,proof,palette,effects,disclosures,response,pieces,travel,designs}=blueprint(brief,selection)
-  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces,designs},null,2))
+  const {css,html,otherCover,proof,palette,effects,disclosures,response,pieces,travel}=blueprint(brief,selection)
+  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces},null,2))
   const folder=reserve('.taste-skill/workbook')
   const add=(name,data)=>writeNew(folder+'/'+name,data)
   const extra=(name,dir='')=>add(name,readFileSync(new URL('../assets/workbook/'+dir+name,import.meta.url)))

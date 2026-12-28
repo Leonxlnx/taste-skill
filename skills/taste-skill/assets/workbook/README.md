@@ -63,7 +63,7 @@ The opening is automatic. Keep `feature` for one capability. Someone trying a pr
 | `roadmap` | Updates and roadmap | Read the latest product updates |
 | `booking` | Availability and booking | Choose dates and check availability and the total |
 
-You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. For a structural sketch use `workbook.mjs --library`. For interactive examples use `designs.mjs --gallery` and check the phone preview. Keep its sample names, claims and subject out of your build.
+You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. For a structural sketch use `workbook.mjs --library`.
 
 ## Use color from the work
 
@@ -172,24 +172,9 @@ function enhance(details) {
 
 `hover` uses the root or your `trigger` for hover and focus. `toggle` follows a boolean. `scrub` uses `seek(fraction)`. Call `play()` on `act`, `swap` or `enter` when the corresponding action really happens. These three start in their finished state. A success mark belongs to a successful operation. Keep it out of the initial state. `mount` returns null for missing or duplicate parts or an unavailable animation API.
 
-## See a component inside a layout
-
-A layout demonstrates one part of a page. Start with a moment that needs a particular relationship between the material and an action. A series of covers might need to rotate together while the selected cover remains readable.
-
-```sh
-node "<skill>/scripts/designs.mjs" --find "photo carousel" --kind layout --limit 3
-node "<skill>/scripts/designs.mjs" --show half-turn --json
-node "<skill>/scripts/designs.mjs" --show radial-proofbook --json
-node "<skill>/scripts/designs.mjs" --take radial-proofbook --images ./covers
-```
-
-Look at the full composition, then follow its part IDs. Inspect the inputs and real behavior before taking a module. The new folder contains an offline preview, editable source, TypeScript declarations, a React client and the assets that selection uses. Replace preview material with the project's copy, media and identity. Check the interaction under real conditions. A pair of images to compare calls for a different composition from an archive of thirty prints.
-
-Use `node "<skill>/scripts/designs.mjs" --gallery` to see layouts, individual components, type effects and live transitions. Try the phone frame and pause halfway through an action. The [design guide](../designs/README.md) covers framework integration and presets.
-
 ## Browse the page plan
 
-The optional `workbook.mjs --library` sheet lets you compare the underlying arrangements, typography and timelines without a server. It contains structural sketches. Use the design gallery above to try compositions with finished art direction.
+The optional `workbook.mjs --library` sheet lets you compare the underlying arrangements, typography and timelines without a server. It contains structural sketches.
 
 ## Check type over a photograph
 

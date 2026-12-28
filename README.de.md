@@ -178,16 +178,6 @@ Beim kompakten Paket führst du `scripts/look.mjs` direkt aus. Der Stop-Hook von
 
 Du hast den Skill schon? Führe den Installationsbefehl einfach erneut aus; der Installationsname hat sich nicht geändert. Du suchst einen der älteren Skills? Siehe [Verschobene Skills](#verschobene-skills).
 
-## Ein Layout auf diesem Branch ausprobieren
-
-Öffne ein Layout in Handybreite und probiere aus, wie die einzelnen Teile zusammenspielen. Ändere Text, Bilder oder Farben und spiel die Bewegung erneut ab. Starte dazu diesen Befehl mit Node 22 oder neuer im Stammordner des Repositorys und öffne die angezeigte lokale Adresse.
-
-```sh
-node skills/taste-skill/scripts/designs.mjs --gallery
-```
-
-Die [Sammlung](skills/taste-skill/assets/designs/README.md) enthält Layouts, wiederverwendbare Komponenten, Texteffekte und Übergänge zwischen interaktiven Ansichten. Du kannst einzelne Entwürfe für HTML oder React mit TypeScript exportieren. Das [Workbook](skills/taste-skill/assets/workbook/README.md) hilft bei der Seitenplanung. Die kompakte ZIP-Datei enthält die Sammlung nicht.
-
 ## So funktioniert 2.6
 
 Beschreibe, was jemand auf der Seite tun soll. Ein Tonstudio braucht für seinen Belegungsplan ein `dashboard`, für die Vermietung der Räume eine Seite vom Typ `place`. Weitere Typen sind `product`, `software`, `portfolio` und `site`. Führe die passenden Befehle im Projektordner aus. Ersetze `<skill>` durch den Pfad zum Skill.

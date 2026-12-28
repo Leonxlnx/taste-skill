@@ -99,7 +99,6 @@ jobs:
           node tests/field/gestures.mjs
           node tests/field/rotation.mjs --check
           node tests/field/sequence.mjs --check
-          node tests/designs.mjs
           node tests/pack.mjs
       - name: Text files are clean UTF-8 (no double encoding)
         run: node tests/text-encoding.mjs

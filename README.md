@@ -196,16 +196,6 @@ From a clone, `./install.sh` links both design and copywriting into Claude Code.
 
 Already have the skill? Run the install command again; the install name did not change. Looking for one of the older skills? See [Moved skills](#moved-skills).
 
-## Try a layout on this branch
-
-Open a layout, try the interaction at phone width and inspect its parts. Change the wording, images or palette and replay the movement. Run the command from this checkout with Node 22 or later. Open the local address it prints.
-
-```sh
-node skills/taste-skill/scripts/designs.mjs --gallery
-```
-
-The [design collection](skills/taste-skill/assets/designs/README.md) includes layouts, reusable components, type effects and transitions between live views. Export a selection for plain HTML or React with TypeScript. Use the [workbook](skills/taste-skill/assets/workbook/README.md) to plan the whole page. The compact ZIP omits the collection.
-
 ## How 2.6 works
 
 **Give it the job and material.** For example, a studio needs to allocate two recording rooms without double-booking. The operator must be able to move a session and recover from a conflict. That calls for a working dashboard. A website selling the same studio’s services has a different purpose and needs a different design.

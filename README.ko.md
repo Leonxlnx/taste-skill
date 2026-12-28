@@ -178,16 +178,6 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 이미 설치했다면 설치 명령을 다시 실행하세요. 설치 이름은 바뀌지 않았습니다. 이전 스킬을 찾고 있다면 [이전된 스킬](#moved-skills)을 확인하세요.
 
-## 이 브랜치에서 레이아웃 사용해 보기
-
-모바일 너비에서 레이아웃을 열고 각 구성 요소가 어떻게 작동하는지 확인해 보세요. 문구, 이미지, 색상을 바꾸고 움직임을 다시 재생할 수도 있습니다. 복제한 저장소의 루트에서 Node 22 이상으로 아래 명령을 실행하고 출력된 로컬 주소를 여세요.
-
-```sh
-node skills/taste-skill/scripts/designs.mjs --gallery
-```
-
-[디자인 모음](skills/taste-skill/assets/designs/README.md)에는 레이아웃, 재사용 가능한 컴포넌트, 텍스트 효과, 화면 전환이 포함됩니다. 원하는 항목을 HTML 또는 TypeScript 기반 React 코드로 내보낼 수 있습니다. 전체 페이지를 설계할 때는 [워크북 가이드](skills/taste-skill/assets/workbook/README.md)를 참고하세요. 간소화된 ZIP에는 디자인 모음이 포함되지 않습니다.
-
 ## 2.6 작동 방식
 
 사용자가 무엇을 할 수 있어야 하는지 적어 주세요. 예를 들어 녹음실의 예약 관리 화면은 `dashboard`, 대관 안내 페이지는 `place`에 해당합니다. 그 밖에 `product`, `software`, `portfolio`, `site`를 선택할 수 있습니다. 프로젝트 폴더에서 `<skill>`을 스킬 폴더 경로로 바꾼 뒤 필요한 명령을 실행하세요.

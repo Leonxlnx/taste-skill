@@ -1,5 +1,5 @@
 // node tests/workbook-components.mjs
-// Test the small behavior contracts separately from the design collection.
+// Check application behavior contracts and prevent retired export paths from returning.
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
@@ -7,7 +7,6 @@ import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { bindings, identify, recommend } from '../skills/taste-skill/assets/workbook/bindings.mjs'
-import { readDesigns } from '../skills/taste-skill/assets/designs/library.mjs'
 
 const items=bindings()
 const ids=items.map(x=>x.name).sort()
@@ -177,22 +176,9 @@ const run=(args,success=true)=>{
   return p.stdout.trim()
 }
 try {
-  const catalog=readDesigns().items.filter(m=>m.kind==='component')
-  const active=run(['--components']).split('\n').map(line=>line.split(' ')[0])
-  assert.deepEqual(active,catalog.map(m=>m.id))
-  assert(!ids.some(key=>active.includes(key)))
-  for(const name of ['../press','unknown','press','folio-concertina','half-turn','sprout-spectrum'])
-    run(['--component',name],false)
-  run(['--component','radial-proofbook','--json'],false)
+  assert.doesNotMatch(run(['--help']),/--components?\b/)
+  for(const args of [['--components'],['--component','../press'],['--component','press'],['--component','press','--json']])
+    run(args,false)
   assert.deepEqual(readdirSync(temp),[])
-  const demo=run(['--component','radial-proofbook'])
-  const out=join(temp,'radial-proofbook')
-  assert.equal(demo,join(out,'preview.html'))
-  for(const n of ['Design.tsx','radial-proofbook.mjs','index.mjs','index.d.mts','runtime.mjs','LICENSE'])
-    assert(readdirSync(out).includes(n),n)
-  const html=readFileSync(demo,'utf8')
-  assert.match(html,/data:text\/javascript;base64,/)
-  run(['--component','radial-proofbook'],false)
-  assert.equal(readFileSync(demo,'utf8'),html)
 } finally {rmSync(temp,{recursive:true,force:true})}
-console.log('Application bindings, published component IDs and isolated export OK')
+console.log('Application bindings and CLI isolation OK')

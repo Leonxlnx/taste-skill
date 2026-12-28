@@ -178,16 +178,6 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 已经装过这个 skill？再运行一次安装命令即可，安装名没有变。想找旧版的其他 skill？见[已迁移的 skill](#已迁移的-skill)。
 
-## 在当前分支试用布局
-
-在手机宽度下打开一个布局，试用其中的各个组件。替换文案、图片或配色，然后重播动画。在本地仓库的根目录中使用 Node 22 或更高版本运行以下命令，打开输出的本地地址。
-
-```sh
-node skills/taste-skill/scripts/designs.mjs --gallery
-```
-
-[设计库](skills/taste-skill/assets/designs/README.md)包含布局、可复用组件、文字动效和交互视图之间的过渡效果。可将所选内容导出为 HTML 或使用 TypeScript 的 React 代码。[工作簿指南](skills/taste-skill/assets/workbook/README.md)可帮助你规划整个页面。精简版 ZIP 不包含设计库。
-
 ## 2.6 的工作方式
 
 先说明用户需要完成的任务。例如，录音棚内部的预约管理界面用 `dashboard`，对外介绍场地租赁的页面用 `place`。其他类型包括 `product`、`software`、`portfolio` 和 `site`。在项目目录中将 `<skill>` 替换为技能目录的路径，按需运行命令。
