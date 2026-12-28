@@ -289,7 +289,7 @@ function operate(data){
   one('paper').oninput=showPaper;
   one('reset').onclick=()=>{
     if(!initial)return;
-    data.paper=initial.paper;action(initial.options);options=initial.options;
+    action(initial.options);options=initial.options;data.paper=initial.paper;
     one('progress').value=0;plate.setAttribute('progress',0);changeTool('crop');
   };
   one('undo').onclick=()=>{

@@ -149,6 +149,16 @@ async function browserTest(html){
       if(!el('count').textContent.startsWith('1 piece '))return 'largest';
       el('undo').click();await frame();
       if(!el('count').textContent.startsWith('12 pieces '))return 'undo';
+      const initial=el('flags').textContent;
+      el('mode').value='sample';el('mode').dispatchEvent(new Event('change'));
+      await frame();
+      el('paper').value='#123456';el('paper').dispatchEvent(new Event('input'));
+      el('reset').click();await frame();
+      if(el('flags').textContent!==initial)return 'reset settings';
+      el('undo').click();await frame();
+      if(el('mode').value!=='sample')return 'undo reset sample';
+      if(el('paper').value!=='#123456')return 'undo reset paper: '+el('paper').value;
+      el('undo').click();await frame();
       el('fill').value='hull';el('fill').dispatchEvent(new Event('change'));
       await frame();
       const f=el('flags').textContent;
