@@ -9973,6 +9973,7 @@ async function pageExists(u) {
     }
     if (!isLocal()) return true;
     const r = await getPage(u, new URL(url).origin, { method: 'GET' });
+    try { await r.body?.cancel(); } catch { /* drained */ }
     return r.status < 400;
   } catch { return true; }
 }
