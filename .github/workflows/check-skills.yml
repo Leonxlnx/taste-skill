@@ -77,6 +77,8 @@ jobs:
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)
         run: node tests/security-static.mjs
+      - name: getPage keeps the same time and size caps as request
+        run: node tests/net-getpage.mjs
       - name: The craft gallery (pairs, moves, no network; no browser)
         run: node tests/craft.mjs --no-browser
       - name: Static toolbox exports
