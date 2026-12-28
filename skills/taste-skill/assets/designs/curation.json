@@ -1,0 +1,82 @@
+{
+  "first": {
+    "layout": [
+      "half-turn",
+      "fold-paris",
+      "offshoot-print-fair",
+      "rille-glass",
+      "open-late-walk",
+      "fret-acoustic",
+      "sea-of-questions",
+      "scala-reading-house",
+      "hedge-blackbird",
+      "railroad-at-work",
+      "yard-work",
+      "sonet-arrivals",
+      "vesper-almanac",
+      "alba-overlap",
+      "leave-it-long",
+      "on-loan",
+      "bathyscope-sound-week",
+      "sky-islands",
+      "littoral-tides"
+    ],
+    "component": [
+      "radial-proofbook",
+      "proof-table",
+      "questions-for-tides",
+      "gyre-of-posters",
+      "ruler-index",
+      "dew-tally",
+      "paper-updraft",
+      "rouge-repertoire",
+      "longest-day-june",
+      "summer-drift",
+      "soundings",
+      "seed-compass",
+      "house-of-prints",
+      "thrush-script",
+      "corner-true",
+      "marquee-days"
+    ],
+    "text": [
+      "folio-concertina",
+      "ferrite-type",
+      "maree-engraving",
+      "raster-torque",
+      "silk-basting",
+      "optic-cylinder",
+      "die-strike",
+      "weight-piston",
+      "brass-flipdots",
+      "reed-projection"
+    ],
+    "transition": [
+      "sprout-spectrum",
+      "foliage-register",
+      "deckle-break",
+      "camellia-sails",
+      "negative-carrier",
+      "risograph-drift",
+      "correspondence-fold",
+      "rubin-interval"
+    ]
+  },
+  "hide": [],
+  "families": {
+    "ringpress": "3D gallery",
+    "darkroom": "Space and depth",
+    "fieldletter": "Image and text",
+    "wayfinding": "Navigation",
+    "flightcase": "Bilder in Bewegung",
+    "ecology": "Data and nature",
+    "chromacut": "Graphic masks",
+    "cutpaper": "Paper and space",
+    "typeset": "Kinetic type",
+    "pressroom": "Materials and print",
+    "mapatelier": "Maps",
+    "sonicart": "Sound",
+    "portico": "Architecture",
+    "switchboard": "Product"
+  }
+}

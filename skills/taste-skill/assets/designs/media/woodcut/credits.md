@@ -1,0 +1,20 @@
+# Weather on the road
+
+Ten Japanese woodblock prints trace journeys by river and on foot. A fork of lightning over Fuji gives way to rain on the bridge, snow in the city, smoke from a fire and fireworks over the water.
+
+The files retain the source compositions and have been resized and encoded as WebP files.
+
+All photographs courtesy of the [Cleveland Museum of Art](https://www.clevelandart.org/open-access). The museum marks each selected image [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The links lead to the collection records and original print JPEGs.
+
+| File | Subject | Maker or artist | Collection credit | Size |
+| --- | --- | --- | --- | --- |
+| [0.webp](0.webp) | [Rain Below the Mountain (from the series Thirty-six Views of Mt. Fuji)](https://clevelandart.org/art/1940.1002), early 1830s | Katsushika Hokusai (Japanese, 1760–1849) | Bequest of James Parmelee · [1940.1002](https://openaccess-cdn.clevelandart.org/1940.1002/1940.1002_print.jpg) | 1600 × 1080 |
+| [1.webp](1.webp) | [Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo](https://clevelandart.org/art/1921.318), 1857 | Utagawa Hiroshige (Japanese, 1797–1858) | Gift from J. H. Wade · [1921.318](https://openaccess-cdn.clevelandart.org/1921.318/1921.318_print.jpg) | 1075 × 1600 |
+| [2.webp](2.webp) | [Ōmori, from the series Famous Places in the Eastern Capital](https://clevelandart.org/art/1985.335), early 1830s | Utagawa Kuniyoshi (Japanese, 1797–1861) | The Kelvin Smith Collection, given by Mrs. Kelvin Smith · [1985.335](https://openaccess-cdn.clevelandart.org/1985.335/1985.335_print.jpg) | 1600 × 1134 |
+| [3.webp](3.webp) | [The Moon-Viewing Promontory, from One Hundred Views of Famous Places in Edo](https://clevelandart.org/art/1985.320), 1857 | Utagawa Hiroshige (Japanese, 1797–1858) | The Kelvin Smith Collection, given by Mrs. Kelvin Smith · [1985.320](https://openaccess-cdn.clevelandart.org/1985.320/1985.320_print.jpg) | 1090 × 1600 |
+| [4.webp](4.webp) | [The Weir at Senju in Musashi Province (from the series Thirty-Six Views of Mt. Fuji)](https://clevelandart.org/art/1924.964), early 1830s | Katsushika Hokusai (Japanese, 1760–1849) | Gift of Mrs. Francis F. Prentiss for the Dudley P. Allen Collection · [1924.964](https://openaccess-cdn.clevelandart.org/1924.964/1924.964_print.jpg) | 1600 × 1087 |
+| [5.webp](5.webp) | [Meguro Drum Bridge and Sunset Hill, from One Hundred Views of Famous Places in Edo](https://clevelandart.org/art/1924.971), 1857 | Utagawa Hiroshige (Japanese, 1797–1858) | Gift of Mrs. Francis F. Prentiss for the Dudley P. Allen Collection · [1924.971](https://openaccess-cdn.clevelandart.org/1924.971/1924.971_print.jpg) | 1043 × 1600 |
+| [6.webp](6.webp) | [Driving Rain at Shōno, from Fifty-Three Stations of the Tokaidō](https://clevelandart.org/art/1948.306), 1833 | Utagawa Hiroshige (Japanese, 1797–1858) | Gift of Mrs. T. Wingate Todd from the Collection of Dr. T. Wingate Todd · [1948.306](https://openaccess-cdn.clevelandart.org/1948.306/1948.306_print.jpg) | 1600 × 1068 |
+| [7.webp](7.webp) | [Cryptomeria Avenue](https://clevelandart.org/art/2016.80), after 1937 | Yoshida Hiroshi (Japanese, 1876–1950) | Gift of the Norman W. Zaworski Trust · [2016.80](https://openaccess-cdn.clevelandart.org/2016.80/2016.80_print.jpg) | 1104 × 1600 |
+| [8.webp](8.webp) | [Poem by Minamoto no Muneyuki from the series One Hundred Poems by One Hundred Poets Explained by the Nurse](https://clevelandart.org/art/1985.327), 1835–36 | Katsushika Hokusai (Japanese, 1760–1849) | The Kelvin Smith Collection, given by Mrs. Kelvin Smith · [1985.327](https://openaccess-cdn.clevelandart.org/1985.327/1985.327_print.jpg) | 1600 × 1112 |
+| [9.webp](9.webp) | [Fireworks at Ryōgoku, from the series One Hundred Views of Famous Places in Edo](https://clevelandart.org/art/1940.986), 1858 | Utagawa Hiroshige (Japanese, 1797–1858) | Bequest of James Parmelee · [1940.986](https://openaccess-cdn.clevelandart.org/1940.986/1940.986_print.jpg) | 1056 × 1600 |
