@@ -1,0 +1,11 @@
+{
+  "name": "Ripple basin",
+  "source": "Evan Wallace",
+  "url": "https://madebyevan.com/webgl-water/",
+  "section": "WebGL Water, pool interaction",
+  "observed": "2026-12-28",
+  "interaction": "Trace waves across the water, drag the submerged sphere or start a drag outside the pool to orbit the basin.",
+  "adaptation": "A warm mineral ground, jade tiles and amber sphere shift the cutaway into a sunlit courtyard, with a tighter crop on phones.",
+  "kind": "background",
+  "references": []
+}

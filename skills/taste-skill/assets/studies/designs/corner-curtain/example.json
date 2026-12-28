@@ -1,11 +1,11 @@
 {
   "label": "Lower left photo wipe",
   "colors": [
-    "#66f32b",
-    "#f4f2e9",
-    "#216a3d",
-    "#cbff69",
-    "#172421"
+    "#e37647",
+    "#f7dec3",
+    "#245d6c",
+    "#ffbe82",
+    "#122a3a"
   ],
   "before": {
     "src": "media/community/climb.webp",
@@ -17,5 +17,5 @@
   },
   "distance": 1.55,
   "start": 0.625,
-  "delay": 0.099
+  "delay": 0.084
 }

@@ -9,6 +9,7 @@ import { bundle } from '../assets/studies/review/bundle.mjs'
 
 const root=fs.realpathSync(fileURLToPath(new URL('../assets/studies/',import.meta.url)))
 const help=`node scripts/studies.mjs --list [--json]
+node scripts/studies.mjs --sources [--json]
 node scripts/studies.mjs --find "photo" [--json]
 node scripts/studies.mjs --show gallery-index [--json]
 node scripts/studies.mjs --take gallery-index --out ./gallery-index [--json]
@@ -44,6 +45,11 @@ async function start(args){
   const [command,...rest]=args.filter(v=>v!=='--json')
   const rows=JSON.parse(read('review/index.json'))
   const say=(record,display)=>console.log(machine?JSON.stringify(record,null,2):display)
+  if(command==='--sources'&&!rest.length){
+    const sources=JSON.parse(read('review/sources.json'))
+    say(sources,sources.map(s=>s.name+'\n'+s.links.map(l=>'  '+l.url+'  ·  '+l.studies.map(t=>t.id).join(', ')).join('\n')).join('\n\n'))
+    return
+  }
   if(command==='--gallery'&&!rest.length){
     const site=await serveFolder(root)
     const address=site.url(path.join(root,'review','index.html'))
@@ -56,7 +62,7 @@ async function start(args){
   if(command==='--list'&&!rest.length||command==='--find'&&rest.length){
     const words=rest.join(' ').toLowerCase().split(/\s+/)
     const matches=rows.filter(r=>{
-      const terms=[r.id,r.source,r.kind,r.name,r.section,r.interaction].join(' ').toLowerCase()
+      const terms=[r.id,r.source,r.kind,r.name,r.section,r.interaction,r.url,r.credit,...(r.additionalSources||[])].join(' ').toLowerCase()
       return words.every(w=>terms.includes(w))
     })
     say(matches,matches.map(r=>[r.id,r.kind,r.name,r.source].join('  ·  ')).join('\n')||'No matches.')

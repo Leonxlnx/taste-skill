@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic bloom",
+  "source": "Koalas to the Max",
+  "url": "https://www.koalastothemax.com/",
+  "section": "Progressive circle subdivision",
+  "observed": "2026-12-28",
+  "interaction": "Sweep through the circles to divide them into finer samples, then press to open a wider patch of the photograph.",
+  "adaptation": "A partial opening exposes the colors of Ben Kupke’s poppy on warm paper, with a larger brush for touch and square-edged cells at the finest detail.",
+  "kind": "background",
+  "references": [],
+  "additionalSources": [
+    "https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Crossings",
+  "prompt": "Drag to weave a line.",
+  "warm": "#bd3b1b",
+  "cool": "#302178",
+  "paper": "#f8f2e7",
+  "strands": 46,
+  "tension": 1,
+  "speed": 1
+}

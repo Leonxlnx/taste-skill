@@ -1,0 +1,41 @@
+.ceramic-tumble {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ceramic-tumble > h2 {
+  position: absolute;
+  margin: 0;
+  top: 11%;
+  transform: translateY(-50%);
+  left: 28%;
+  width: 39%;
+  font: 475 min(2.94cqw, 5cqh) / 1.02 'Inter Tight', Arial, sans-serif;
+  letter-spacing: -.038em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ceramic-tumble > canvas {
+  position: absolute;
+  display: block;
+  inset: 22% 5% 5%;
+  width: 90%;
+  height: 73%;
+  border-radius: 1.55cqw;
+  cursor: grab;
+}
+
+.ceramic-tumble > canvas:active { cursor: grabbing; }
+.ceramic-tumble:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+@container (max-aspect-ratio: 9/10) {
+  .ceramic-tumble > h2 { top: 9%; left: 4%; width: 88%; font-size: min(7.5cqw, 5.2cqh); }
+  .ceramic-tumble > canvas { inset: 18% 4% 5%; width: 92%; height: 77%; border-radius: 3cqw; }
+}

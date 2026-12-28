@@ -1,0 +1,62 @@
+{
+  "frames": [
+    {
+      "words": [
+        "DRIFT",
+        "SWELL",
+        "UP",
+        "FALL"
+      ],
+      "divide": 64,
+      "left": 38,
+      "right": 67
+    },
+    {
+      "words": [
+        "SEA",
+        "FOAM",
+        "WASH",
+        "AWAY"
+      ],
+      "divide": 36,
+      "left": 69,
+      "right": 32
+    },
+    {
+      "words": [
+        "HIGH",
+        "TIDE",
+        "LOW",
+        "WATER"
+      ],
+      "divide": 51,
+      "left": 57,
+      "right": 44
+    },
+    {
+      "words": [
+        "IN",
+        "OUT",
+        "EBB",
+        "FLOW"
+      ],
+      "divide": 28,
+      "left": 43,
+      "right": 71
+    }
+  ],
+  "paper": "#f3ede1",
+  "panes": [
+    "#b8e4de",
+    "#003f4c",
+    "#e36843",
+    "#132526"
+  ],
+  "inks": [
+    "#0d4351",
+    "#f5e1ba",
+    "#f6ebd6",
+    "#b6ddc9"
+  ],
+  "period": 2700
+}

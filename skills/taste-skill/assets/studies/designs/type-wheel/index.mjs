@@ -40,7 +40,7 @@ export function mount(root, options) {
   const caption=el('span','',detail)
   el('span','tw-close',detail,'×')
   const len=links.length
-  let active=options.start||0,pos=active,old=-1,step=0,shift=0,raf=0,then=0,lastWheel=0,delta=0,drag=null,dead=false
+  let active=Math.round(options.start||0),pos=active,old=-1,step=0,shift=0,raf=0,then=0,lastWheel=0,delta=0,drag=null,dead=false
   const index=i=>mod(i,len)
   function draw(){
     const rounded=Math.round(pos)

@@ -61,9 +61,6 @@ dialog::backdrop{background:#1212162e;backdrop-filter:blur(8px)}
 #details a{text-decoration:underline;text-underline-offset:3px}
 #details p{margin:18px 0}
 #query{outline:none;border:none;padding:8px 0;flex:1;min-width:0;font-size:20px;font-weight:460;letter-spacing:-.022em}
-#types{display:flex;align-items:center;gap:3px;overflow:auto;padding:10px 12px;flex-shrink:0;border-bottom:var(--line);scrollbar-width:thin}
-#types button{font-size:13px;min-height:32px}
-#types button[aria-pressed=true]{background:var(--ink);color:white}
 #results,#form{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
 #results{padding:0 12px 12px}
 #results h2{color:var(--muted);font-weight:480;font-size:14px;padding:18px 9px 9px;margin:0}
@@ -125,3 +122,20 @@ label.control{display:flex;align-items:center;justify-content:space-between;gap:
   h1{font-size:18px}
 }
 @media(max-width:360px){#edit,nav button,#browse{padding:0 7px}}
+
+#filters{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 13px;border-bottom:var(--line)}
+#filters button,#filters select{font-size:14px;min-height:34px}
+#filters [aria-pressed=true]{background:var(--ink);color:white}
+#filters select{background:var(--canvas);padding:5px 8px;max-width:29%;border-radius:8px;border:0;text-overflow:ellipsis}
+#category{margin-left:auto}
+.page-row{padding:9px 10px 13px;overflow-wrap:anywhere;border-bottom:var(--line)}
+.page-row div{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:9px 0 0}
+.page-row a{line-height:1.55}
+@media(max-width:630px){#filters{display:grid;grid-template-columns:1fr 1fr}#filters select{max-width:100%;margin:0;width:100%}.row{grid-template-columns:30px minmax(0,1fr) minmax(0,25%)}}
+
+.control select{max-width:60%;min-width:0;background:var(--canvas);padding:8px 6px;border:0;border-radius:8px}
+.quick{border-bottom:var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 11px}
+.quick label{position:relative;cursor:pointer;background:var(--canvas);border-radius:8px;font-size:13px;font-weight:550;padding:9px 12px;overflow:hidden}
+.quick label:focus-within{outline:2px solid currentColor}
+.quick label input{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%}
+.quick small{display:block;color:var(--muted);font-size:13px;line-height:1.35}

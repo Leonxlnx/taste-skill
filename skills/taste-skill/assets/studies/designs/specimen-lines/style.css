@@ -1,0 +1,45 @@
+.specimen-lines {
+  width: 100%; height: 100%; position: relative; overflow: hidden; container-type: size;
+  background: var(--sl-paper); color: var(--sl-ink); font-family: 'Inter Tight', sans-serif;
+}
+.specimen-lines .sl-scroll {
+  height: 100%; box-sizing: border-box; padding: 3cqh 2.7cqw; overflow: auto;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+.specimen-lines .sl-row { width: 100%; margin-bottom: 3.2cqh; position: relative; }
+.specimen-lines .sl-row::before { content: ''; display: block; height: clamp(42px, 3.8cqw, 62px); }
+.specimen-lines .sl-word, .specimen-lines .sl-measure {
+  color: var(--sl-color); white-space: pre; font-family: var(--sl-family), Georgia, serif;
+  font-optical-sizing: none; line-height: .96; min-height: .96em; outline: none;
+}
+.specimen-lines .sl-word { text-align: center; overflow-wrap: anywhere; white-space: pre-wrap; caret-color: var(--sl-accent); }
+.specimen-lines .sl-measure { position: absolute; top: 0; left: 0; visibility: hidden; font-size: 100px; width: max-content; }
+.specimen-lines .sl-stats, .specimen-lines .sl-tools {
+  display: grid; align-items: center; position: absolute; inset: 0 0 auto;
+  font-size: clamp(13px, 1.12cqw, 18px); font-variant-numeric: tabular-nums;
+  height: clamp(36px, 3.1cqw, 50px);
+}
+.specimen-lines .sl-stats { grid-template-columns: repeat(4, 1fr); opacity: .8; }
+.specimen-lines .sl-tools {
+  display: none; grid-template-columns: 19% minmax(0, 1fr) 12% 12% 50px;
+  max-width: 930px; background: var(--sl-ink); color: var(--sl-paper);
+}
+.specimen-lines .sl-row[data-open] .sl-tools { display: grid; }
+.specimen-lines .sl-row[data-open] .sl-stats { display: none; }
+.specimen-lines .sl-tools :is(select, button) {
+  font: inherit; background: var(--sl-ink); color: inherit; border: 0;
+  padding-inline: .5em; cursor: pointer; min-width: 0; height: 100%;
+}
+.specimen-lines .sl-tools [aria-pressed=true] { background: var(--sl-accent); }
+.specimen-lines .sl-tools .sl-restore { font-size: 1.4em; }
+.specimen-lines .sl-label { display: flex; padding-inline: 1em; gap: 1em; }
+.specimen-lines .sl-range { min-width: 0; width: 100%; cursor: ew-resize; accent-color: var(--sl-paper); }
+.specimen-lines .sl-track { white-space: nowrap; }
+.specimen-lines .sl-tools :focus-visible { outline: 1px solid currentColor; outline-offset: -3px; }
+@container (max-width: 700px) {
+  .specimen-lines .sl-row { margin-bottom: 1.6cqh; }
+  .specimen-lines .sl-tools { grid-template-columns: 26% 1fr 14% 14% 34px; }
+  .specimen-lines .sl-stats { grid-template-columns: 1fr auto; }
+  .specimen-lines .sl-track, .specimen-lines .sl-stats .sl-number:nth-last-child(-n+2) { display: none; }
+  .specimen-lines .sl-label { padding-inline: .45em; }
+}

@@ -1,0 +1,13 @@
+{
+  "lead": "A field guide to the shifting coast.",
+  "description": "Follow the tide through barrier islands, salt marshes and the hidden life of the intertidal zone.",
+  "paper": "#f9f8ef",
+  "ink": "#12262b",
+  "secondary": "#405c64",
+  "tide": "#007c79",
+  "shoal": "#a4eeca",
+  "surf": "#e5f89a",
+  "trench": "#7278b6",
+  "speed": 1,
+  "flex": 1
+}

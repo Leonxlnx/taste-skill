@@ -1,0 +1,23 @@
+.axis-orbit { width: 100%; height: 100%; overflow: hidden; position: relative; container-type: size; }
+.axis-orbit .ao-field {
+  position: absolute; inset: 9% 5%; overflow: hidden; cursor: grab; background: transparent;
+  touch-action: none; user-select: none; padding: 0; border: 1px solid currentColor;
+  transition: color .28s;
+}
+.axis-orbit .ao-field:active { cursor: grabbing; }
+.axis-orbit .ao-field:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.axis-orbit .ao-rule, .axis-orbit .ao-point {
+  position: absolute; left: 50%; top: 50%; display: block; height: 1px; background: currentColor;
+}
+.axis-orbit .ao-point { border-radius: 50%; }
+.axis-orbit .ao-caption {
+  font: 520 min(9.8cqw, 16cqh)/.95 'Roboto Flex', sans-serif;
+  letter-spacing: -.022em; position: absolute; bottom: 5%; left: 4%;
+}
+.axis-orbit [data-axis=width] .ao-caption { left: 26%; right: 26%; text-align: center; }
+.axis-orbit [data-axis=slant] .ao-caption { right: 4%; left: auto; }
+@container (max-aspect-ratio: 1/1) {
+  .axis-orbit .ao-field { inset: 14% 5%; }
+  .axis-orbit .ao-caption { font-size: 11cqw; }
+}
+@media (prefers-reduced-motion: reduce) { .axis-orbit .ao-field { transition: none; } }

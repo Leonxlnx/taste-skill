@@ -1,15 +1,15 @@
 {
   "label": "Community photo essay",
-  "background": "#fcfaf7",
-  "ink": "#161415",
-  "font": "\"Instrument Serif\",Georgia,serif",
+  "background": "#eee6d4",
+  "ink": "#19392f",
+  "font": "\"Newsreader\",Georgia,serif",
   "lines": [
-    "WHERE",
-    "COMMUNITY",
-    "TAKES",
-    "SHAPE"
+    "HOW",
+    "A PLACE",
+    "BECOMES",
+    "HOME"
   ],
-  "italicLine": 1,
+  "italicLine": 3,
   "items": [
     {
       "src": "media/valley/house.webp",
@@ -42,5 +42,5 @@
   ],
   "distance": 1.04,
   "start": 0,
-  "paper": 0.042
+  "paper": 0.024
 }

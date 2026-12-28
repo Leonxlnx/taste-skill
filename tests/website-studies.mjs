@@ -22,6 +22,25 @@ assert(components.length>=30)
 assert(layouts.length>=4)
 assert.deepEqual([...refs].sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i+1))
 assert.deepEqual(JSON.parse(cli('--list','--json')),catalog)
+const ledger=JSON.parse(cli('--sources','--json'))
+assert.deepEqual(ledger,JSON.parse(read('review/sources.json')))
+const urls=ledger.flatMap(site=>site.links.map(page=>{
+  const parsed=new URL(page.url)
+  assert.equal(parsed.protocol,'https:')
+  assert.equal(parsed.hostname.replace(/^www\./,''),site.domain)
+  assert(page.studies.length)
+  for(const study of page.studies)assert(ids.has(study.id))
+  return page.url
+}))
+assert.equal(urls.length,new Set(urls).size)
+const directory=read('SOURCES.md').toString()
+for(const entry of catalog){
+  for(const url of [entry.url,entry.credit,...(entry.additionalSources||[])].filter(Boolean)){
+    const page=ledger.flatMap(site=>site.links).find(row=>row.url===url)
+    assert(page?.studies.some(s=>s.id===entry.id),entry.id+' absent from the source list')
+    assert(directory.includes('(<'+url.replace(/[<>|]/g,encodeURIComponent)+'>)'),entry.id+' absent from the printed source list')
+  }
+}
 assert(JSON.parse(cli('--find','Garcy','--json')).some(t=>t.id==='curved-wall'))
 assert.equal(JSON.parse(cli('--show','photo-essay','--json')).example.result.value,7)
 assert.throws(()=>cli('--show','../'))

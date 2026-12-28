@@ -1,7 +1,6 @@
 {
   "label": "Studio project wall",
   "background": "#080808",
-  "autoplay": false,
   "ink": "#fff",
   "width": 0.348,
   "stride": 5,

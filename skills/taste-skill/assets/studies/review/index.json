@@ -7,7 +7,7 @@
     "section": "Preset categories, full sequence",
     "observed": "2026-12-28",
     "interaction": "Choose one of seven image arrangements. The active word and the image gallery move together.",
-    "adaptation": "The preview can be manipulated directly, with keyboard, touch and pointer controls for each mode.",
+    "adaptation": "Seven independently editable arrangements share a set of historical prints. A cream ground, wider lettering and new labels distinguish the collection from the source.",
     "kind": "layout",
     "references": [
       3,
@@ -32,7 +32,7 @@
     "section": "Opening, the second question and community investment",
     "observed": "2026-12-28",
     "interaction": "Scroll through the headline, photographic passage and orbiting chapter title into a survey result.",
-    "adaptation": "This short sequence connects four independently editable chapters. The longer article, original identity and site navigation are omitted.",
+    "adaptation": "An essay about belonging moves from a warm paper opening to a dark question and an amber survey diagram. Each part can be used or edited separately.",
     "kind": "layout",
     "references": [
       5,
@@ -76,7 +76,7 @@
     "section": "Community history → Events at bootcamp → Event Agenda",
     "observed": "2026-12-28",
     "interaction": "Scroll through the layered photographs and printed program into the schedule. The header jumps between chapters. On a phone the print stack runs down two columns.",
-    "adaptation": "The three observed moments form a shortened workshop program. A new photo essay, public-domain prints and editable workshop details replace the event identity.",
+    "adaptation": "The three observed moments form a shortened riverside workshop program. A new palette, photographs, public-domain prints and editable agenda replace the original event identity.",
     "kind": "layout",
     "references": [
       9,
@@ -125,7 +125,7 @@
     "section": "Opening, Where Opportunity Takes Root",
     "observed": "2026-12-28",
     "interaction": "Move forward through the photographs until the full four-line headline comes into view.",
-    "adaptation": "A community photo essay replaces the original imagery. Its title can be edited line by line.",
+    "adaptation": "A new essay on belonging uses a forest ink title on warm stock, with the emphasis on the final line. Its photo layers still leave at staggered speeds.",
     "kind": "story",
     "references": [
       5
@@ -169,7 +169,7 @@
     "section": "Menu, as recorded on Awwwards",
     "observed": "2026-12-28",
     "interaction": "The active line shifts right while the neighboring labels fall away toward the edges.",
-    "adaptation": "The published recording and the supplied still confirm the appearance. Wheel, swipe and keyboard behavior are adaptations.",
+    "adaptation": "The recorded menu and supplied still inform the shifting indentation. New titles, an amber-on-slate palette and Fraunces change its identity. Keyboard, wheel and swipe behavior are adaptations.",
     "kind": "navigation",
     "references": [
       13
@@ -184,7 +184,7 @@
     "section": "Event Agenda, between photographs and Kick-off",
     "observed": "2026-12-28",
     "interaction": "Advance into the schedule through concentric bands that rise from the bottom center.",
-    "adaptation": "The day, agenda rows, background and bands are editable. Reverse the scroll to restore the photograph.",
+    "adaptation": "The photo workshop opens through five bands in river blue, orange and sand. Its two agendas have separately editable tab and type colors.",
     "kind": "transition",
     "references": [
       10
@@ -247,7 +247,7 @@
     "section": "Community story, center image panel",
     "observed": "2026-12-28",
     "interaction": "Scroll to reveal the next photograph through stacked bands that share the bottom left corner.",
-    "adaptation": "A pair of landscape images replaces the cycling and invitation pictures. The bands scrub in either direction.",
+    "adaptation": "Two landscape photographs replace the invitation. The wipe contracts through navy, sunlit orange and estuary blue at adjustable delays.",
     "kind": "transition",
     "references": [
       9
@@ -262,7 +262,7 @@
     "section": "Chapter 02, What does opportunity mean today?",
     "observed": "2026-12-28",
     "interaction": "Move into a chapter while upright picture clusters gather clockwise around a centered question.",
-    "adaptation": "The question, highlighted phrase, photos and color samples are replaceable.",
+    "adaptation": "A question about belonging takes the center of a dark forest-green chapter. New photography and warm accents follow the observed orbit.",
     "kind": "story",
     "references": [
       7
@@ -328,7 +328,7 @@
     "section": "Preset categories",
     "observed": "2026-12-28",
     "interaction": "Select a large label to move the arrow, expand the nearest ruler marks and change the adjacent preview.",
-    "adaptation": "A change event connects arbitrary previews. On narrow screens the active row stays near the center.",
+    "adaptation": "The ruler still follows the chosen word. An archival print collection supplies a different vocabulary, letterforms and paper color.",
     "kind": "navigation",
     "references": [
       3
@@ -366,7 +366,7 @@
     "section": "Survey finding about community investment",
     "observed": "2026-12-28",
     "interaction": "As the photograph comes into view, lines grow from the center and fill dots clockwise to the stated proportion.",
-    "adaptation": "The same published survey finding is credited. Values, labels and the background image are editable.",
+    "adaptation": "The original survey finding remains credited. An amber center, canoe photograph and new typography differentiate this scene.",
     "kind": "data",
     "references": [
       8
@@ -418,7 +418,7 @@
     "section": "Passage from the opener into the first question",
     "observed": "2026-12-28",
     "interaction": "Scroll through multiple planes of imagery, with a smaller photograph crossing the upper edge of a larger one.",
-    "adaptation": "An editable selection of people, water and landscape photographs moves through a local scroll area.",
+    "adaptation": "A new sequence of riverside and neighborhood photographs moves through layers of rust and pine accents on a warm ground.",
     "kind": "story",
     "references": [
       6
@@ -485,6 +485,261 @@
     "interaction": "Select successive step headings to bring their description and visual into view.",
     "adaptation": "Editable close-up photographs replace the recorded software demonstration.",
     "kind": "story",
+    "references": []
+  },
+  {
+    "id": "optical-proof",
+    "name": "Optical size proof",
+    "source": "Undercase Type",
+    "url": "https://fraunces.undercase.xyz/",
+    "section": "With and without optical sizing",
+    "observed": "2026-12-28",
+    "interaction": "Drag the divider across two independently typeset copies of the same article to see how optical size affects spacing and line breaks.",
+    "adaptation": "The original split proof becomes a botanical essay in moss and apricot, with small running heads, italic emphasis and three contrasting type sizes.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "instance-picker",
+    "name": "Rolling type picker",
+    "source": "Undercase Type",
+    "url": "https://fraunces.undercase.xyz/",
+    "section": "Instance gratification",
+    "observed": "2026-12-28",
+    "interaction": "Select an axis value to bring it to the common center line and recut the editable headline in place.",
+    "adaptation": "The aligned lists now set a recital poster in aubergine and melon, with compact technical headings, chartreuse selections and a new three-line rhythm.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "type-broadcast",
+    "name": "Variable type player",
+    "source": "Dinamo",
+    "url": "https://dinamopipeline.com/",
+    "section": "Pipeline player and lower font selector",
+    "observed": "2026-12-28",
+    "interaction": "Hover the lower edge to raise the typeface tray, select a face, then pause or scrub its animated axes.",
+    "adaptation": "Tidal place names, a coastal palette, squared swatches and a fine two-axis mixer replace the high-chroma stream and its catalog controls.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "glyph-desktop",
+    "name": "Glyph desktop",
+    "source": "Too Much Type",
+    "url": "https://toomuchtype.com/",
+    "section": "Letter icons and contextual font editor",
+    "observed": "2026-12-28",
+    "interaction": "Arrange individual glyphs by dragging or using the arrow keys, then open a glyph to resize, replace, duplicate or remove it.",
+    "adaptation": "The desktop becomes a paper type drawer with a looser modular arrangement, oversized open-font specimens, restrained ink colors and a compact contextual editor.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "letter-lattice",
+    "name": "Letter lattice",
+    "source": "Arrow Type",
+    "url": "https://www.recursive.design/",
+    "section": "Recursive Sans & Mono opening specimen",
+    "observed": "2026-12-28",
+    "interaction": "Drag the projected alphabet through two axes to bring different rows and depths of the typeface into focus.",
+    "adaptation": "The original monospaced stack becomes a mineral-blue lattice of serif letters, with a shorter refrain, spacious intervals and warm light on the nearest planes.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "glyph-measure",
+    "name": "Glyph measuring sheet",
+    "source": "Pangram Pangram Foundry",
+    "url": "https://pangrampangram.com/products/neue-montreal",
+    "section": "Neue Montreal glyphs set overview",
+    "observed": "2026-12-28",
+    "interaction": "Point to a glyph or focus it to update the enlarged letter, Unicode code point and measured reference lines.",
+    "adaptation": "A serif atlas replaces the geometric sans grid, with a lavender proof sheet, ink-colored selections and a compact pinned measuring panel on phones.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "specimen-lines",
+    "name": "Inline specimen editor",
+    "source": "Klim Type Foundry",
+    "url": "https://klim.co.nz/fonts/soehne/",
+    "section": "Söhne specimens",
+    "observed": "2026-12-28",
+    "interaction": "Select an oversized line to expose its own cut, spacing and formatting controls, then edit that line in place.",
+    "adaptation": "The monochrome waterfall becomes a riverside lexicon on yellow paper, with alternating italic cuts, two ink colors and a compact contextual toolbar.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "elastic-format",
+    "name": "Elastic typesetting",
+    "source": "Grilli Type",
+    "url": "https://gt-flexa.com/",
+    "section": "Font fits format",
+    "observed": "2026-12-28",
+    "interaction": "Watch four fitted words give one another space as the layout changes, or pause and step through the arrangements with the arrow keys.",
+    "adaptation": "Tide verbs move through four marine-colored fields with measured letter bounds and a new pause-and-step interaction for the automatic sequence.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "pair-proof",
+    "name": "Type pairing proofs",
+    "source": "Fontshare",
+    "url": "https://www.fontshare.com/pairs",
+    "section": "Pairs gallery, headline and body text fields",
+    "observed": "2026-12-28",
+    "interaction": "Edit either text field to set the same copy across contrasting headline and body pairs, then star and shortlist the combinations.",
+    "adaptation": "The news gallery becomes a travel broadsheet in wine and peach with original copy, eight open-font combinations and compact phone controls.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "headline-fit",
+    "name": "Fitted headline",
+    "source": "David Jonathan Ross",
+    "url": "https://djr.com/fit",
+    "section": "Fit live text field and resizable proof",
+    "observed": "2026-12-28",
+    "interaction": "Type a headline and drag the right edge to fit it to a new width without changing the height of the specimen.",
+    "adaptation": "Gold high-contrast serifs, a plum proof sheet, an underlined field and a larger accessible grip turn the condensed red tester into a title-setting tool.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "axis-orbit",
+    "name": "Axis in motion",
+    "source": "Grilli Type",
+    "url": "https://gt-flexa.com/",
+    "section": "Flexible fluidity diagram",
+    "observed": "2026-12-28",
+    "interaction": "Watch the moving point control weight, width and slant in turn, or drag along its path and tap to advance.",
+    "adaptation": "A dark ground, luminous moving shapes and oversized lowercase legends restyle the animated diagram with added drag and keyboard control.",
+    "kind": "type",
+    "references": []
+  },
+  {
+    "id": "translation-lens",
+    "name": "Translation lens",
+    "source": "monopo london",
+    "url": "https://monopo.london/",
+    "section": "Opening multilingual canvas",
+    "observed": "2026-12-28",
+    "interaction": "Move a circular lens over the lines to read their translation, then press to switch languages across the whole field.",
+    "adaptation": "An English and French poem in staggered serif lines replaces the agency statement, with a colder aurora, moving refraction and a tap-to-swap reading mode.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "silk-ribbon",
+    "name": "Silk ribbon",
+    "source": "Stripe",
+    "url": "https://stripe.com/de",
+    "section": "Homepage masthead, diagonal moving threads",
+    "observed": "2026-12-28",
+    "interaction": "Fine strands flow across the right side of the heading while the pointer bends the weave and a press reverses the central fold.",
+    "adaptation": "An estuary field guide pairs a short lead with layered sea-glass and lime threads on warm paper, adding direct control of the bend and fold.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "ceramic-tumble",
+    "name": "Ceramic tumble",
+    "source": "Lusion",
+    "url": "https://lusion.co/",
+    "section": "Opening showreel, tumbling shapes",
+    "observed": "2026-12-28",
+    "interaction": "Pass through the rolling cluster to part the pieces and press to send a stronger impulse through the pile.",
+    "adaptation": "Scalloped stoneware beads with jade, copper and chalk glazes spin in a cream frame beneath a pottery heading, with an added impulse on press.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "shoal-flight",
+    "name": "Turning shoal",
+    "source": "Vanta",
+    "url": "https://www.vantajs.com/",
+    "section": "Birds, interactive opening field",
+    "observed": "2026-12-28",
+    "interaction": "Move a pointer to lead a flock through a turn, then press to scatter the nearest members before they regroup.",
+    "adaptation": "Articulated blue and silver fish wheel over pale water beneath a marine heading, using a press-to-scatter response and a broad looping path.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "pigment-current",
+    "name": "Pigment current",
+    "source": "Pavel Dobryakov",
+    "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+    "section": "WebGL Fluid Simulation, interactive dye field",
+    "observed": "2026-12-28",
+    "interaction": "Drag to inject a stream of dye into the current and release to watch it curl into the previous stroke.",
+    "adaptation": "Blue, copper and malachite diffuse into warm paper, with successive strokes cycling through three subtractive dyes and tracing a lingering wake.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "filament-loom",
+    "name": "Filament loom",
+    "source": "Silk",
+    "url": "https://weavesilk.com/",
+    "section": "Opening canvas and bilateral stroke",
+    "observed": "2026-12-28",
+    "interaction": "Press and trace a line to draw a second reflected bundle simultaneously, with each filament lagging behind the turn.",
+    "adaptation": "Vermilion and indigo hairlines cross over warm paper, with an opening loop study and a fading print left by each pass.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "mosaic-bloom",
+    "name": "Mosaic bloom",
+    "source": "Koalas to the Max",
+    "url": "https://www.koalastothemax.com/",
+    "section": "Progressive circle subdivision",
+    "observed": "2026-12-28",
+    "interaction": "Sweep through the circles to divide them into finer samples, then press to open a wider patch of the photograph.",
+    "adaptation": "A partial opening exposes the colors of Ben Kupke’s poppy on warm paper, with a larger brush for touch and square-edged cells at the finest detail.",
+    "kind": "background",
+    "references": [],
+    "additionalSources": [
+      "https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc"
+    ]
+  },
+  {
+    "id": "thread-constellation",
+    "name": "Thread constellation",
+    "source": "particles.js",
+    "url": "https://vincentgarreau.com/particles.js/",
+    "section": "Interactive particle network, default scene",
+    "observed": "2026-12-28",
+    "interaction": "Pass through drifting points to part their connections, then hold to pull nearby beads into a tighter web.",
+    "adaptation": "Small plum beads and translucent rose triangles replace pinpricks on scarlet, with a shallow central opening and a tension wave on press.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "ripple-basin",
+    "name": "Ripple basin",
+    "source": "Evan Wallace",
+    "url": "https://madebyevan.com/webgl-water/",
+    "section": "WebGL Water, pool interaction",
+    "observed": "2026-12-28",
+    "interaction": "Trace waves across the water, drag the submerged sphere or start a drag outside the pool to orbit the basin.",
+    "adaptation": "A warm mineral ground, jade tiles and amber sphere shift the cutaway into a sunlit courtyard, with a tighter crop on phones.",
+    "kind": "background",
+    "references": []
+  },
+  {
+    "id": "sand-strata",
+    "name": "Sand strata",
+    "source": "Thisissand",
+    "url": "https://thisissand.com/",
+    "section": "Falling grain surface after Play Now",
+    "observed": "2026-12-28",
+    "interaction": "Hold to pour grains into a mound, move to spread them along the slope and begin another pour to change the mineral color.",
+    "adaptation": "The blank ground opens on an established sediment bed with a pale sky, muted iron and slate bands, and a fresh mineral color on every press.",
+    "kind": "background",
     "references": []
   }
 ]

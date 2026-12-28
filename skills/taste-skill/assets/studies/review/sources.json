@@ -1,0 +1,696 @@
+[
+  {
+    "domain": "apple.com",
+    "name": "Apple",
+    "links": [
+      {
+        "url": "https://www.apple.com/iphone-18-pro/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "feature-focus",
+            "ref": "08"
+          },
+          {
+            "role": "site",
+            "id": "aperture-comparison",
+            "ref": "23"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "recursive.design",
+    "name": "Arrow Type",
+    "links": [
+      {
+        "url": "https://www.recursive.design/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "letter-lattice",
+            "ref": "35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "awwwards.com",
+    "name": "Awwwards",
+    "links": [
+      {
+        "url": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "photo-essay",
+            "ref": "L2"
+          },
+          {
+            "role": "recording",
+            "id": "photo-headline",
+            "ref": "03"
+          },
+          {
+            "role": "recording",
+            "id": "question-orbit",
+            "ref": "13"
+          },
+          {
+            "role": "recording",
+            "id": "spoke-count",
+            "ref": "21"
+          },
+          {
+            "role": "recording",
+            "id": "photo-passage",
+            "ref": "25"
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/sites/garcy-studio",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "studio-tour",
+            "ref": "L3"
+          },
+          {
+            "role": "recording",
+            "id": "spiral-reel",
+            "ref": "04"
+          },
+          {
+            "role": "recording",
+            "id": "curved-wall",
+            "ref": "16"
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "event-program",
+            "ref": "L4"
+          },
+          {
+            "role": "recording",
+            "id": "corner-curtain",
+            "ref": "12"
+          },
+          {
+            "role": "recording",
+            "id": "postcard-stack",
+            "ref": "22"
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/menu-infinite-kiss-branding",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "type-wheel",
+            "ref": "06"
+          }
+        ]
+      },
+      {
+        "url": "https://www.awwwards.com/inspiration/event-agenda-chande-bootcamp-2026",
+        "studies": [
+          {
+            "role": "recording",
+            "id": "agenda-aperture",
+            "ref": "07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "chandebootcamp.com",
+    "name": "Chande Bootcamp 2026",
+    "links": [
+      {
+        "url": "https://chandebootcamp.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "event-program",
+            "ref": "L4"
+          },
+          {
+            "role": "site",
+            "id": "agenda-aperture",
+            "ref": "07"
+          },
+          {
+            "role": "site",
+            "id": "corner-curtain",
+            "ref": "12"
+          },
+          {
+            "role": "site",
+            "id": "postcard-stack",
+            "ref": "22"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "djr.com",
+    "name": "David Jonathan Ross",
+    "links": [
+      {
+        "url": "https://djr.com/fit",
+        "studies": [
+          {
+            "role": "site",
+            "id": "headline-fit",
+            "ref": "40"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "dinamopipeline.com",
+    "name": "Dinamo",
+    "links": [
+      {
+        "url": "https://dinamopipeline.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "type-broadcast",
+            "ref": "33"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "madebyevan.com",
+    "name": "Evan Wallace",
+    "links": [
+      {
+        "url": "https://madebyevan.com/webgl-water/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ripple-basin",
+            "ref": "50"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fontshare.com",
+    "name": "Fontshare",
+    "links": [
+      {
+        "url": "https://www.fontshare.com/pairs",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pair-proof",
+            "ref": "39"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "garcy.studio",
+    "name": "Garcy Studio",
+    "links": [
+      {
+        "url": "https://www.garcy.studio/#/moment",
+        "studies": [
+          {
+            "role": "site",
+            "id": "studio-tour",
+            "ref": "L3"
+          },
+          {
+            "role": "site",
+            "id": "spiral-reel",
+            "ref": "04"
+          }
+        ]
+      },
+      {
+        "url": "https://www.garcy.studio/projects/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "curved-wall",
+            "ref": "16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "artsandculture.google.com",
+    "name": "Google Arts & Culture",
+    "links": [
+      {
+        "url": "https://artsandculture.google.com/asset/the-great-wave-off-kanagawa/MgHm0BHMRIT73g",
+        "studies": [
+          {
+            "role": "site",
+            "id": "art-inspector",
+            "ref": "10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "gt-flexa.com",
+    "name": "Grilli Type",
+    "links": [
+      {
+        "url": "https://gt-flexa.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "elastic-format",
+            "ref": "38"
+          },
+          {
+            "role": "site",
+            "id": "axis-orbit",
+            "ref": "41"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "kissbranding.co.uk",
+    "name": "KISS Branding",
+    "links": [
+      {
+        "url": "https://kissbranding.co.uk/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "type-wheel",
+            "ref": "06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "klim.co.nz",
+    "name": "Klim Type Foundry",
+    "links": [
+      {
+        "url": "https://klim.co.nz/fonts/soehne/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "specimen-lines",
+            "ref": "37"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "koalastothemax.com",
+    "name": "Koalas to the Max",
+    "links": [
+      {
+        "url": "https://www.koalastothemax.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "mosaic-bloom",
+            "ref": "48"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "lusion.co",
+    "name": "Lusion",
+    "links": [
+      {
+        "url": "https://lusion.co/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "ceramic-tumble",
+            "ref": "44"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "monopo.london",
+    "name": "monopo london",
+    "links": [
+      {
+        "url": "https://monopo.london/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "translation-lens",
+            "ref": "42"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "pangrampangram.com",
+    "name": "Pangram Pangram Foundry",
+    "links": [
+      {
+        "url": "https://pangrampangram.com/products/neue-montreal",
+        "studies": [
+          {
+            "role": "site",
+            "id": "glyph-measure",
+            "ref": "36"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "vincentgarreau.com",
+    "name": "particles.js",
+    "links": [
+      {
+        "url": "https://vincentgarreau.com/particles.js/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "thread-constellation",
+            "ref": "49"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "paveldogreat.github.io",
+    "name": "Pavel Dobryakov",
+    "links": [
+      {
+        "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "pigment-current",
+            "ref": "46"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "polestar.com",
+    "name": "Polestar",
+    "links": [
+      {
+        "url": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "finish-studio",
+            "ref": "14"
+          },
+          {
+            "role": "site",
+            "id": "shadow-specifications",
+            "ref": "27"
+          }
+        ]
+      },
+      {
+        "url": "https://www.polestar.com/global/polestar-5/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "panorama-sequence",
+            "ref": "17"
+          },
+          {
+            "role": "site",
+            "id": "glyph-reveal",
+            "ref": "19"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "premotio.com",
+    "name": "Premotio",
+    "links": [
+      {
+        "url": "https://premotio.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "gallery-index",
+            "ref": "L1"
+          },
+          {
+            "role": "site",
+            "id": "cylinder-gallery",
+            "ref": "01"
+          },
+          {
+            "role": "site",
+            "id": "crossing-images",
+            "ref": "02"
+          },
+          {
+            "role": "site",
+            "id": "angled-index",
+            "ref": "05"
+          },
+          {
+            "role": "site",
+            "id": "distortion-desk",
+            "ref": "09"
+          },
+          {
+            "role": "site",
+            "id": "print-grid",
+            "ref": "11"
+          },
+          {
+            "role": "site",
+            "id": "double-orbit",
+            "ref": "15"
+          },
+          {
+            "role": "site",
+            "id": "category-scale",
+            "ref": "18"
+          },
+          {
+            "role": "site",
+            "id": "film-drum",
+            "ref": "20"
+          },
+          {
+            "role": "site",
+            "id": "depth-field",
+            "ref": "24"
+          },
+          {
+            "role": "site",
+            "id": "inset-reveal",
+            "ref": "26"
+          },
+          {
+            "role": "site",
+            "id": "pointer-trail",
+            "ref": "28"
+          },
+          {
+            "role": "site",
+            "id": "radial-fan",
+            "ref": "29"
+          },
+          {
+            "role": "site",
+            "id": "chapter-guide",
+            "ref": "30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "weavesilk.com",
+    "name": "Silk",
+    "links": [
+      {
+        "url": "https://weavesilk.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "filament-loom",
+            "ref": "47"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "stripe.com",
+    "name": "Stripe",
+    "links": [
+      {
+        "url": "https://stripe.com/de",
+        "studies": [
+          {
+            "role": "site",
+            "id": "silk-ribbon",
+            "ref": "43"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "thisissand.com",
+    "name": "Thisissand",
+    "links": [
+      {
+        "url": "https://thisissand.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "sand-strata",
+            "ref": "51"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "toomuchtype.com",
+    "name": "Too Much Type",
+    "links": [
+      {
+        "url": "https://toomuchtype.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "glyph-desktop",
+            "ref": "34"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "fraunces.undercase.xyz",
+    "name": "Undercase Type",
+    "links": [
+      {
+        "url": "https://fraunces.undercase.xyz/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "optical-proof",
+            "ref": "31"
+          },
+          {
+            "role": "site",
+            "id": "instance-picker",
+            "ref": "32"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "unsplash.com",
+    "name": "unsplash.com",
+    "links": [
+      {
+        "url": "https://unsplash.com/photos/close-up-of-a-vibrant-orange-poppy-flower-Y3fpqj3bsQc",
+        "studies": [
+          {
+            "role": "related",
+            "id": "mosaic-bloom",
+            "ref": "48"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "vantajs.com",
+    "name": "Vanta",
+    "links": [
+      {
+        "url": "https://www.vantajs.com/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "shoal-flight",
+            "ref": "45"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "opportunity.waltonfamilyfoundation.org",
+    "name": "Walton Family Foundation",
+    "links": [
+      {
+        "url": "https://opportunity.waltonfamilyfoundation.org/",
+        "studies": [
+          {
+            "role": "site",
+            "id": "photo-essay",
+            "ref": "L2"
+          },
+          {
+            "role": "site",
+            "id": "photo-headline",
+            "ref": "03"
+          },
+          {
+            "role": "site",
+            "id": "question-orbit",
+            "ref": "13"
+          },
+          {
+            "role": "site",
+            "id": "spoke-count",
+            "ref": "21"
+          },
+          {
+            "role": "site",
+            "id": "photo-passage",
+            "ref": "25"
+          }
+        ]
+      }
+    ]
+  }
+]

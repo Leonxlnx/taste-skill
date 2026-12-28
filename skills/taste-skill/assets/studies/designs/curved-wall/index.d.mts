@@ -2,7 +2,6 @@ export interface ImageItem { src: string; alt: string; title: string; category?:
 export interface Options {
   label?: string
   background?: string
-  autoplay?: boolean
   items: ImageItem[]
   ink?: string
   width?: number

@@ -8,8 +8,11 @@ Use **Customize** to change the example. Expand a photo item to replace it, then
 
 ## Find and export from the command line
 
+Browse [the complete website list](SOURCES.md) for the pages, recorded interactions and other visual sources behind each entry. The same list is searchable in **Index → Sources**. Use `--sources --json` for a machine-readable list of domains, URLs and study IDs.
+
 ```sh
 node scripts/studies.mjs --list --json
+node scripts/studies.mjs --sources --json
 node scripts/studies.mjs --find "photo"
 node scripts/studies.mjs --show photo-essay --json
 node scripts/studies.mjs --take photo-essay --out ./story

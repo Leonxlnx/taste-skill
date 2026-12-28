@@ -26,20 +26,20 @@
     }
   ],
   "header": [
-    "#f5f0e2",
-    "#65ee29",
-    "#14221f",
-    "#293b37",
-    "#216a3d"
+    "#fff1d7",
+    "#fc9658",
+    "#122a3a",
+    "#284e5d",
+    "#854321"
   ],
   "curtain": {
     "label": "Lower left photo wipe",
     "colors": [
-      "#66f32b",
-      "#f4f2e9",
-      "#216a3d",
-      "#cbff69",
-      "#172421"
+      "#e37647",
+      "#f7dec3",
+      "#245d6c",
+      "#ffbe82",
+      "#122a3a"
     ],
     "before": {
       "src": "media/community/climb.webp",
@@ -49,7 +49,7 @@
       "src": "media/equipment/paper.webp",
       "alt": "Scissors and twine on brown paper with cut stems"
     },
-    "delay": 0.099
+    "delay": 0.084
   },
   "prints": {
     "label": "Print collection",
@@ -240,16 +240,15 @@
   },
   "agenda": {
     "label": "Field workshop agenda",
-    "font": "\"Anton\",Impact,sans-serif",
-    "ink": "#14221f",
-    "background": "#fcfaf2",
+    "font": "\"Bebas Neue\",Impact,sans-serif",
+    "ink": "#122a3a",
+    "background": "#fff1d7",
     "colors": [
-      "#0b0b0b",
-      "#cbf28a",
-      "#fff",
-      "#17492c",
-      "#cbf28a",
-      "#5ce737"
+      "#122a3a",
+      "#98d5d3",
+      "#ffe8cb",
+      "#ce5531",
+      "#ffbc75"
     ],
     "tabs": [
       {
@@ -265,7 +264,8 @@
         "details": "Take one photograph at each stop."
       }
     ],
-    "accent": "#5bec29",
-    "active": 0
+    "accent": "#aa3619",
+    "active": 0,
+    "selection": "#fca05c"
   }
 }

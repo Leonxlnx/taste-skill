@@ -15,6 +15,8 @@ export interface Options {
   photo?: Photo
   colors: string[]
   accent?: string
+  /** Background of the selected tab. */
+  selection?: string
   active?: number
   tabs: {tab:string;heading:string;accent:string;details?:string}[]
 }

@@ -1,19 +1,18 @@
 {
   "label": "Field workshop agenda",
-  "font": "\"Anton\",Impact,sans-serif",
-  "ink": "#14221f",
-  "background": "#fcfaf2",
+  "font": "\"Bebas Neue\",Impact,sans-serif",
+  "ink": "#122a3a",
+  "background": "#fff1d7",
   "photo": {
     "src": "media/community/bank.webp",
     "alt": "People sitting by a river in a lush, green environment"
   },
   "colors": [
-    "#0b0b0b",
-    "#cbf28a",
-    "#fff",
-    "#17492c",
-    "#cbf28a",
-    "#5ce737"
+    "#122a3a",
+    "#98d5d3",
+    "#ffe8cb",
+    "#ce5531",
+    "#ffbc75"
   ],
   "tabs": [
     {
@@ -29,8 +28,9 @@
       "details": "Take one photograph at each stop."
     }
   ],
-  "accent": "#5bec29",
+  "accent": "#aa3619",
   "distance": 1.72,
   "start": 0.69,
-  "active": 0
+  "active": 0,
+  "selection": "#fca05c"
 }

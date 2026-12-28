@@ -1,0 +1,16 @@
+{
+  "sky": "#e5eee7",
+  "haze": "#f8ead2",
+  "minerals": [
+    "#522e3e",
+    "#9d4c40",
+    "#d07142",
+    "#e3b46e",
+    "#f7d8aa",
+    "#799c93",
+    "#395d69"
+  ],
+  "rate": 1,
+  "elevation": 0.45,
+  "speed": 1
+}

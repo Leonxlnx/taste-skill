@@ -218,7 +218,7 @@ Avant de composer la page, ouvrez `sources.jpg` dans `.taste-skill/look/`. Aprè
 
 Les outils suivants font partie du kit complet. Le paquet compact suffit pour les étapes ci-dessus.
 
-Les [études de sites](skills/taste-skill/assets/studies/README.md) regroupent 30 composants modifiables et quatre mises en page adaptés de sites existants. Lancez `node skills/taste-skill/scripts/studies.mjs --gallery` à la racine du dépôt. Choisissez **Customize** puis **Get files** pour télécharger votre version avec les fichiers React, TypeScript, HTML et les médias sélectionnés.
+Les [études de sites](skills/taste-skill/assets/studies/README.md) regroupent 51 composants modifiables et 4 mises en page adaptés de sites existants. Lancez `node skills/taste-skill/scripts/studies.mjs --gallery` à la racine du dépôt. Choisissez **Customize** puis **Get files** pour télécharger votre version avec les fichiers React, TypeScript, HTML et les médias sélectionnés.
 
 [Comment fonctionne la version 2.5](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 

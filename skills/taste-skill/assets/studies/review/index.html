@@ -50,7 +50,12 @@
   </footer>
   <dialog id="library">
     <div class="bar"><input id="query" type="search" aria-label="Find a study or website" placeholder="Find a study or website" autocomplete="off" spellcheck="false"><button aria-label="Close index" data-close>×</button></div>
-    <div id="types" role="group" aria-label="Filter by source"></div>
+    <div id="filters">
+      <button id="template-tab" aria-pressed="true">Templates</button>
+      <button id="source-tab" aria-pressed="false">Sources</button>
+      <select id="category" aria-label="Filter by interaction"><option value="">All interactions</option></select>
+      <select id="website" aria-label="Filter by website"><option value="">All websites</option></select>
+    </div>
     <div id="results"></div>
   </dialog>
   <dialog id="notes">

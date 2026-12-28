@@ -11,6 +11,7 @@ export function mount(root, options = {}){
     })
     const body=el('section','aa-content',stage)
     body.style.setProperty('--tab',options.accent||'#69f52d')
+    body.style.setProperty('--chosen',options.selection||options.accent||'#69f52d')
     const circle=el('div','aa-body',body)
     const buttons=el('div','aa-tabs',circle)
     const heading=el('h2','',circle)

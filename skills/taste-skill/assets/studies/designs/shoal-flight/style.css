@@ -1,0 +1,47 @@
+.shoal-flight {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shoal-flight > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shoal-flight:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.shoal-flight { color: #102e4c; background: #e6eedf; cursor: crosshair; }
+.shoal-flight > div {
+  position: absolute;
+  pointer-events: none;
+  width: 43%;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow-wrap: anywhere;
+}
+.shoal-flight > div > h2 {
+  margin: 0;
+  font: 400 min(7cqw, 12cqh) / .99 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.shoal-flight > div > p {
+  margin: .7em 0 0;
+  font: 450 min(1.86cqw, 3.3cqh) / 1.16 'Inter Tight', Arial, sans-serif;
+  letter-spacing: -.022em;
+}
+@container (max-aspect-ratio: 9/10) {
+  .shoal-flight > div { top: 25%; width: 89%; left: 6%; }
+  .shoal-flight > div > h2 { font-size: 15cqw; }
+  .shoal-flight > div > p { font-size: 5.2cqw; }
+}

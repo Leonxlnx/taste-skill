@@ -1,0 +1,24 @@
+.letter-lattice {
+  width: 100%; height: 100%; overflow: hidden; background: var(--ll-paper);
+  color: var(--ll-front); display: flex; flex-direction: column; container-type: size;
+}
+.letter-lattice .ll-stage {
+  display: block; position: relative; flex: 1; min-height: 0; width: 100%;
+  border: none; background: none; color: inherit; margin: 0; padding: 0;
+  overflow: hidden; isolation: isolate; cursor: grab; touch-action: none; user-select: none;
+}
+.letter-lattice .ll-stage:active { cursor: grabbing; }
+.letter-lattice .ll-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.letter-lattice .ll-letter {
+  display: block; position: absolute; top: 50%; left: 50%; pointer-events: none;
+  font: normal calc(var(--ll-unit) * .96)/1 Fraunces, Georgia, serif;
+  color: color-mix(in srgb, var(--ll-front) var(--ll-light), var(--ll-back));
+}
+.letter-lattice .ll-caption {
+  font: 370 min(3.1cqw, 5cqh)/1.07 'Inter Tight', sans-serif;
+  letter-spacing: -.03em; margin: 0; padding: 2.6cqh 3cqw;
+  border-top: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+}
+@container (max-aspect-ratio: 4/5) {
+  .letter-lattice .ll-caption { font-size: min(8.7cqw, 5.2cqh); padding: 3cqh 5cqw; }
+}

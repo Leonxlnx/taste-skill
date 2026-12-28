@@ -1,0 +1,39 @@
+{
+  "samples": [
+    "Low tide",
+    "Seabird",
+    "The Narrows",
+    "Foam line",
+    "Daybreak",
+    "Soundings"
+  ],
+  "faces": [
+    {
+      "family": "Roboto Flex",
+      "paper": "#ba4929",
+      "ink": "#ffecd1"
+    },
+    {
+      "family": "Fraunces",
+      "paper": "#102e32",
+      "ink": "#e3f49b"
+    },
+    {
+      "family": "Newsreader",
+      "paper": "#fae9c2",
+      "ink": "#3a2a3e"
+    },
+    {
+      "family": "Inter Tight",
+      "paper": "#233145",
+      "ink": "#9ed9d1"
+    },
+    {
+      "family": "Bodoni Moda",
+      "paper": "#b4cac2",
+      "ink": "#1a3339"
+    }
+  ],
+  "period": 5300,
+  "start": 1
+}

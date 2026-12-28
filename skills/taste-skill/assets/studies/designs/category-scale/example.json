@@ -1,17 +1,17 @@
 {
   "labels": [
-    "Carousels",
-    "Rings",
-    "Grids",
-    "Rolls",
-    "Fields",
-    "Reveals",
-    "Trails"
+    "Cylinder",
+    "Two rings",
+    "Contact sheet",
+    "Drum",
+    "Depth",
+    "Layers",
+    "Trail"
   ],
   "label": "Image arrangements",
-  "color": "#1d1d1f",
-  "background": "#f5f5f7",
-  "font": "\"Inter Tight\", Arial, sans-serif",
+  "color": "#1e2924",
+  "background": "#f4f0e9",
+  "font": "\"Space Grotesk\",Arial,sans-serif",
   "start": 0,
   "transition": 490
 }

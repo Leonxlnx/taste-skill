@@ -1,35 +1,36 @@
 {
   "label": "Photographic series",
-  "background": "#e20000",
-  "ink": "#fff5f0",
-  "scale": 0.216,
-  "indent": 0.135,
+  "background": "#182e37",
+  "ink": "#f5d894",
+  "scale": 0.195,
+  "indent": 0.105,
   "start": 2,
   "items": [
     {
-      "title": "Thresholds",
+      "title": "Inside Out",
       "src": "media/form/flight.webp",
       "alt": "Fire-red steel stairs"
     },
     {
-      "title": "Interior Light",
+      "title": "After Hours",
       "src": "media/form/seat.webp",
       "alt": "Black armchair in window light"
     },
     {
-      "title": "Selected Work",
+      "title": "In Passing",
       "src": "media/form/passage.webp",
       "alt": "Red doors along an empty passage"
     },
     {
-      "title": "Night Signal",
+      "title": "Night Light",
       "src": "media/form/ray.webp",
       "alt": "A thin red light in darkness"
     },
     {
-      "title": "Open Air",
+      "title": "Outdoors",
       "src": "media/form/sky.webp",
       "alt": "Concrete terraces against a blue sky"
     }
-  ]
+  ],
+  "font": "\"Fraunces\",Georgia,serif"
 }

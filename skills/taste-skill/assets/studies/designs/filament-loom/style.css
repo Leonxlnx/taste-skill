@@ -1,0 +1,43 @@
+.filament-loom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filament-loom > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.filament-loom:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.filament-loom { color: #302178; background: #f8f2e7; cursor: crosshair; }
+.filament-loom > div { pointer-events: none; }
+.filament-loom > div > h2,
+.filament-loom > div > p {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.filament-loom > div > h2 {
+  bottom: calc(47% + 28cqmin);
+  font: italic 400 min(8.9cqw, 6.7cqh) / .95 'Newsreader', Georgia, serif;
+  letter-spacing: -.05em;
+}
+.filament-loom > div > p {
+  top: calc(53% + 29cqmin);
+  font: 450 min(4.3cqw, 2cqh) / 1.16 'Inter Tight', Arial, sans-serif;
+  letter-spacing: -.02em;
+}

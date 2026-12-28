@@ -1,16 +1,16 @@
 {
   "label": "A community in photographs",
   "headline": {
-    "background": "#fcfaf7",
-    "ink": "#161415",
-    "font": "\"Instrument Serif\",Georgia,serif",
+    "background": "#eee6d4",
+    "ink": "#19392f",
+    "font": "\"Newsreader\",Georgia,serif",
     "lines": [
-      "WHERE",
-      "COMMUNITY",
-      "TAKES",
-      "SHAPE"
+      "HOW",
+      "A PLACE",
+      "BECOMES",
+      "HOME"
     ],
-    "italicLine": 1,
+    "italicLine": 3,
     "items": [
       {
         "src": "media/valley/house.webp",
@@ -41,10 +41,10 @@
         "alt": "Three friends hiking on a forest path"
       }
     ],
-    "paper": 0.042
+    "paper": 0.024
   },
   "passage": {
-    "background": "#fcfaf7",
+    "background": "#eee6d4",
     "items": [
       {
         "src": "media/community/bank.webp",
@@ -72,20 +72,20 @@
       }
     ],
     "colors": [
-      "#5b7276",
-      "#537653",
-      "#d6a54e"
+      "#92482c",
+      "#43786c",
+      "#e7ba6c"
     ],
     "depth": 1,
-    "paper": 0.04
+    "paper": 0.024
   },
   "question": {
-    "background": "#fbf3e7",
-    "ink": "#161415",
-    "font": "\"Newsreader\",Georgia,serif",
+    "background": "#1f403a",
+    "ink": "#f8ecd0",
+    "font": "\"Fraunces\",Georgia,serif",
     "chapter": "[ 02 ]",
-    "before": "What makes a ",
-    "emphasis": "place",
+    "before": "When does a ",
+    "emphasis": "neighborhood",
     "after": "\nfeel like home?",
     "items": [
       {
@@ -134,14 +134,14 @@
       }
     ],
     "colors": [
-      "#d4a557",
-      "#a99d88",
-      "#4d805a",
-      "#536f76"
+      "#edb372",
+      "#a2c9c4",
+      "#d26944",
+      "#eccb9c"
     ],
-    "paper": 0.051,
+    "paper": 0.025,
     "step": 0.15,
-    "size": 1
+    "size": 0.85
   },
   "result": {
     "total": 10,
@@ -159,8 +159,8 @@
     },
     "font": "\"Newsreader\",Georgia,serif",
     "ink": "#fffcf3",
-    "shade": "rgba(6,23,20,.43)",
-    "accent": "#f1ee2b",
+    "shade": "rgba(13,40,33,.52)",
+    "accent": "#ffcf84",
     "duration": 1210
   }
 }
