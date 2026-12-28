@@ -32,20 +32,20 @@ const pairs={
     "@city/4"
   ],
   "lacquer-bridge": [
-    "@wild/2",
-    "@wild/5"
+    "@fashion/7",
+    "@fashion/4"
   ],
   "negative-carrier": [
     "@people/3",
     "@people/1"
   ],
   "risograph-drift": [
-    "@coast/1",
-    "@coast/4"
+    "@motion/2",
+    "@motion/5"
   ],
   "rubin-interval": [
-    "@alpine/5",
-    "@alpine/8"
+    "@fashion/1",
+    "@fashion/2"
   ],
   "signpainters-pull": [
     "@art/1",
@@ -56,8 +56,8 @@ const pairs={
     "@garden/1"
   ],
   "twist-gusset": [
-    "@studio/4",
-    "@studio/7"
+    "@motion/0",
+    "@motion/9"
   ],
   "brass-rebate": [
     "@city/5",
@@ -80,16 +80,16 @@ const pairs={
     "@coast/1"
   ],
   "loose-proof": [
-    "@people/9",
-    "@people/2"
+    "@fashion/8",
+    "@fashion/0"
   ],
   "pleated-crossing": [
     "@city/3",
     "@city/8"
   ],
   "sprocket-advance": [
-    "@studio/8",
-    "@studio/1"
+    "@fashion/5",
+    "@fashion/1"
   ],
   "sunbreak-louvres": [
     "@alpine/1",
@@ -98,6 +98,166 @@ const pairs={
   "vellum-dogear": [
     "@art/3",
     "@art/9"
+  ],
+  "gallery-elbow": [
+    "@garden/7",
+    "@garden/8"
+  ],
+  "index-lift": [
+    "@garden/4",
+    "@garden/9"
+  ],
+  "meridian-lock": [
+    "@coast/8",
+    "@coast/3"
+  ],
+  "mutual-orbit": [
+    "@fashion/1",
+    "@fashion/6"
+  ],
+  "quadrant-reflow": [
+    "@city/0",
+    "@city/1"
+  ],
+  "reading-measure": [
+    "@art/5",
+    "@art/7"
+  ],
+  "rising-link": [
+    "@alpine/2",
+    "@alpine/0"
+  ],
+  "saddle-crossing": [
+    "@garden/7",
+    "@garden/2"
+  ],
+  "shelf-capture": [
+    "@fashion/0",
+    "@fashion/8"
+  ],
+  "volley-line": [
+    "@motion/9",
+    "@motion/3"
+  ],
+  "anamorphic-chase": [
+    "@alpine/7",
+    "@alpine/6"
+  ],
+  "bellows-push": [
+    "@alpine/7",
+    "@alpine/4"
+  ],
+  "fresnel-zones": [
+    "@art/0",
+    "@art/9"
+  ],
+  "intensifier-tubes": [
+    "@garden/8",
+    "@garden/3"
+  ],
+  "iodine-tide": [
+    "@alpine/2",
+    "@alpine/8"
+  ],
+  "lantern-crossing": [
+    "@fashion/8",
+    "@fashion/3"
+  ],
+  "latent-silver": [
+    "@people/2",
+    "@people/8"
+  ],
+  "line-hold": [
+    "@garden/7",
+    "@garden/5"
+  ],
+  "prism-throw": [
+    "@city/9",
+    "@city/3"
+  ],
+  "split-diopter": [
+    "@garden/9",
+    "@garden/5"
+  ],
+  "atlas-molt": [
+    "@people/4",
+    "@people/7"
+  ],
+  "barley-weather": [
+    "@people/3",
+    "@people/2"
+  ],
+  "basalt-rift": [
+    "@art/5",
+    "@art/0"
+  ],
+  "carp-in-counterflow": [
+    "@fashion/5",
+    "@fashion/1"
+  ],
+  "curl-of-foam": [
+    "@motion/2",
+    "@motion/0"
+  ],
+  "hoarfrost-lattice": [
+    "@art/4",
+    "@art/6"
+  ],
+  "nautilus-cut": [
+    "@city/1",
+    "@city/7"
+  ],
+  "paddy-descent": [
+    "@art/8",
+    "@art/7"
+  ],
+  "swift-migration": [
+    "@motion/1",
+    "@motion/7"
+  ],
+  "wild-pea-seam": [
+    "@city/2",
+    "@city/7"
+  ],
+  "ascender-bank": [
+    "@city/4",
+    "@city/2"
+  ],
+  "asterisk-clutch": [
+    "@garden/2",
+    "@garden/4"
+  ],
+  "capital-keystone": [
+    "@art/3",
+    "@art/8"
+  ],
+  "double-storey": [
+    "@motion/5",
+    "@motion/1"
+  ],
+  "galley-strike": [
+    "@alpine/3",
+    "@alpine/9"
+  ],
+  "octothorpe-weave": [
+    "@city/9",
+    "@city/2"
+  ],
+  "parenthetical-pivot": [
+    "@coast/9",
+    "@coast/4"
+  ],
+  "racing-solidus": [
+    "@motion/0",
+    "@motion/6"
+  ],
+  "type-compressor": [
+    "@garden/9",
+    "@garden/2"
+  ],
+  "wound-caption": [
+    "@motion/3",
+    "@motion/7"
   ]
 }
 export function pairFor(m){return [...pairs[m.id]]}

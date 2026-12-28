@@ -41,7 +41,7 @@ function imagePanel(el,key,input,set,env){
     if(!candidates.length){env.notice("Choose a JPEG, PNG, WebP or AVIF file up to 20 MB.");return}
     const urls=candidates.slice(0,values.length||12).map(f=>{
       const url=URL.createObjectURL(f)
-      d.files[url]=f.name
+      d.files[url]=f
       return url
     })
     if(replace>=0){
@@ -165,12 +165,46 @@ export function codePanel(el,env){
   const preset={id:m.id,props:d.props,overrides:d.overrides}
   if(d.pair)preset.pair=d.pair
   if(d.words)preset.words=d.words
-  const named=JSON.stringify(preset,(key,value)=>typeof value==='string'&&Object.hasOwn(d.files,value)?'./media/'+d.files[value]:value,2)
+  const uploads=new Map(),names=new Map(),used=new Set()
+  const named=JSON.stringify(preset,(key,value)=>{
+    if(typeof value!=='string'||!Object.hasOwn(d.files,value))return value
+    if(names.has(value))return names.get(value)
+    const file=d.files[value]
+    const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif' })[file.type]
+    const initial=file.name.replace(/\.(?:jpe?g|png|webp|avif)$/i,'')
+    const stem=initial.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/^\.+/,'').slice(0,120).trim()||'photo'
+    const suffix=initial!==file.name?file.name.slice(initial.length):'.'+ext
+    let name=stem+suffix,n=1
+    while(used.has(name.toLowerCase()))name=stem+'-'+(++n)+suffix
+    used.add(name.toLowerCase())
+    const path='./media/'+name
+    uploads.set(path,file)
+    names.set(value,path)
+    return path
+  },2)
   const file=m.id+'.json'
   dom('h3','',m.title,el)
   dom('p','description',m.use,el).lang='en'
+  const zip=dom('button','strong',"Download source ZIP",el)
+  zip.type='button'
+  zip.onclick=async()=>{
+    if(zip.disabled)return
+    const label=zip.textContent
+    zip.disabled=true
+    zip.textContent="Preparing ZIP…"
+    try {
+      const {projectZip}=await import('./bundle.mjs')
+      const data=await projectZip({source:env.source,m,preset:JSON.parse(named),uploads})
+      download(m.id+'.zip',data,'application/zip')
+      env.notice("ZIP created")
+    } catch (error) {
+      env.notice("Could not export. "+error.message)
+    } finally {zip.disabled=false;zip.textContent=label}
+  }
+  dom('p','description',"Unzip and open preview.html directly. The package includes editable React, Next.js and HTML code with its images and fonts.",el)
+  dom('h3','',"Preset",el)
   const steps=dom('div','subtools',null,el)
-  dom('button','strong',"Save preset",steps).onclick=()=>download(file,named)
+  dom('button','soft',"Save preset",steps).onclick=()=>download(file,named)
   dom('button','soft',"Copy preset",steps).onclick=()=>copy(named)
   const data=dom('pre','',named,el)
   data.tabIndex=0
@@ -180,7 +214,7 @@ export function codePanel(el,env){
   dom('p','description',hasChanges?"Save the preset in your project folder. Replace <skill> with the installation path and run this command from that folder.":"Replace <skill> with the installation path and run this command from your project folder.",el)
   dom('pre','',cmd,el)
   dom('button','soft',"Copy command",el).onclick=()=>copy(cmd)
-  if(Object.keys(d.files).length)dom('p','description',"Put your photos in a media folder next to the preset file. Keep their original filenames.",el)
+  if(uploads.size)dom('p','description',"For the command, place your photos in a media folder next to the preset using the names shown above. The ZIP already includes these files.",el)
   dom('p','description',"Replace the sample content with your own before publishing.",el)
   dom('h3','',"Source files",el)
   for(const sub of [m,...(m.parts||[]).map(k=>env.source.byId.get(k))]){

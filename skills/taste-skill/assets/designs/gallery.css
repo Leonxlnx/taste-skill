@@ -81,8 +81,8 @@ body.compact #shelf[data-kind=layout]{--cols:3}
 body:has(dialog[open]){overflow:hidden}
 dialog{color:var(--ink);background:var(--surface);border:0;padding:0}
 dialog::backdrop{background:#15170f55}
-#reader[open]{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;margin:0;overflow:hidden}
-.reader-top,.reader-bottom{height:64px;gap:10px;padding:0 20px;background:#fff}
+#reader[open]{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;margin:0;overflow:hidden}
+.reader-top,.reader-bottom{min-width:0;height:64px;gap:10px;padding:0 20px;background:#fff}
 .reader-bottom{min-height:58px;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 .identity{display:flex;align-items:baseline;gap:12px;min-width:0}
 #reader-title{font-size:18px;letter-spacing:-.04em;font-weight:630;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -199,7 +199,7 @@ input[type=color]::-webkit-color-swatch{border-radius:5px;border:1px solid #0002
   .reader-mode{display:none}
   .reader-top .top-tools{margin-left:auto}
   .identity{gap:0}
-  #reader-title{font-size:15px}
+  #reader-title{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;line-height:1.04;white-space:normal;overflow-wrap:anywhere}
   #keep,#expand,#edit,#close{min-width:36px}
   .mode#switch{font-size:12px}
   #switch button{padding-inline:9px}
