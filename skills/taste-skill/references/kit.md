@@ -2,6 +2,8 @@
 
 Use this guide only to continue a build already using the template kit and gate, or when the user explicitly wants that workflow. New 2.6 projects use the shorter process in [SKILL.md](../SKILL.md). The old template dimensions and section counts apply to kit builds only.
 
+For a targeted edit to an approved kit page, keep its existing plan and approved visual choices. Check the requested edit through the existing gate. When a finding conflicts with a specifically approved design decision, report the conflict; use a documented waiver only for an eligible false positive, not to conceal a real defect. Do not reset the gate or redeal the page to satisfy a cosmetic preference.
+
 `<skill>` is the folder containing SKILL.md, one level above this guide. Run its commands from the page's folder (Node 22+, Chrome, Edge or Chromium).
 
 ## What good looks like

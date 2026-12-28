@@ -14,7 +14,7 @@ hooks:
 
 # Taste Skill 2.6
 
-Respect the brief, language, identity, stack, accessibility and behavior. Scope edits. Critique the biggest issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
+Respect the brief, language, identity, stack, accessibility and behavior. Keep approved layouts; scope edits. Critique the biggest issue first. For an existing 2.5 kit build with an armed gate or an explicit kit request, follow [the kit workflow](references/kit.md) instead.
 
 ## Direction
 
@@ -42,7 +42,7 @@ Use `.ts-button` where offered. For one control run `node "<skill>/scripts/butto
 
 ## Build
 
-**Full websites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count each tool or gallery once. Exclude navigation, breaks, notes, credits, dialogs and footer.
+**New full websites, landing pages and portfolios.** At least **eight distinct sections** including the opening unless asked for less. Count each tool or gallery once. Exclude navigation, breaks, notes, credits, dialogs and footer.
 
 Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with evidence each time. Explain the offer on first scroll. Change scale midway.
 
@@ -55,7 +55,7 @@ Adapt `sequence.txt`, `body.html` and `body.css`. Answer one new question with e
 
 Link `font.css` and keep `OFL.txt`. Set real words. Adjust width and breaks before tightening. Check accents and gaps. Menu near 16px at native spacing. See `sign.mjs --help` for drawn names.
 
-Use space. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
+Use space. Unless requested, skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02, eyebrows, uppercase mono labels, card trios, badges and glow. Serif for supplied identity or request only.
 
 Use original or licensed assets. Take color from material or light. Reserve cream for visible surfaces. Avoid preset purple and neon. Use one-color icons. Match photo lighting. Keep illustration separate. Label samples and proposals. Never invent claims, commands, terms, features or success.
 
@@ -65,4 +65,4 @@ node "<skill>/scripts/look.mjs" index.html --kind <kind>
 
 Trusted local HTML or loopback only. Add `--full` for complete sites. Inspect `.taste-skill/look/`. Regroup scattered text at quarter size. Check type, crops and wording at full size. Compare the weakest view to a peer and fix it.
 
-Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report results and gaps.
+Test the main action and keyboard return. For trusted offline HTML try `--task steps.json --motion task`. Skip submissions, external links and downloads. Report style exceptions, results and gaps.
