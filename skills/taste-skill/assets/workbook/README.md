@@ -63,7 +63,7 @@ The opening is automatic. Keep `feature` for one capability. Someone trying a pr
 | `roadmap` | Updates and roadmap | Read the latest product updates |
 | `booking` | Availability and booking | Choose dates and check availability and the total |
 
-You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. Use `--library` to try the layouts on a phone. An entry’s example explains the composition. Keep its sample names, claims and subject out of your build.
+You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. For a structural sketch use `workbook.mjs --library`. For interactive examples use `designs.mjs --gallery` and check the phone preview. Keep its sample names, claims and subject out of your build.
 
 ## Use color from the work
 

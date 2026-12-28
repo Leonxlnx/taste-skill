@@ -48,7 +48,7 @@ function section(row,i,pieces,spec,turn,seen,designs,finish) {
     ...notes.map(t=>'   '+t),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
     ...designs.filter(t=>t.index===i).map(t=>'   Inspect '+t.kind+'   designs.mjs --show '+t.id+
-      (t.layout?'   Example layout '+t.layout:'')+(t.parts.length?'   Parts '+t.parts.join(', '):'')),
+      (t.layout?'   Example layout '+t.layout:'')+(t.parts.length?'   Parts '+t.parts.join(', '):'')+'\n   '+t.use),
     ...pieces.filter(t=>t.index===i).map(t=>'   Behavior   '+t.name+'/README.md   '+t.summary),
     ...row.effects.map(e=>'   '+e.event+'   '+e.id+'   '+e.job+'   '+Object.keys(e.actors).join(', '))].join('\n')
 }
