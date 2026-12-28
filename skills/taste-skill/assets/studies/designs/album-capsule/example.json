@@ -1,0 +1,71 @@
+{
+  "title": "Ornament studies",
+  "close": "Close",
+  "groups": [
+    {
+      "title": "Vessels",
+      "pieces": [
+        {
+          "title": "Leaf fall",
+          "src": "media/retail/vase-19979.webp",
+          "detail": "media/retail/vase-19979.webp"
+        },
+        {
+          "title": "Marigold",
+          "src": "media/retail/vase-9335.webp",
+          "detail": "media/retail/vase-9335.webp"
+        },
+        {
+          "title": "Bottle green",
+          "src": "media/retail/vase-19892.webp",
+          "detail": "media/retail/vase-19892.webp"
+        }
+      ]
+    },
+    {
+      "title": "Flowers",
+      "pieces": [
+        {
+          "title": "Iris",
+          "src": "media/retail/iris.webp",
+          "detail": "media/retail/iris.webp"
+        },
+        {
+          "title": "Mallows",
+          "src": "media/retail/mallows.webp",
+          "detail": "media/retail/mallows.webp"
+        },
+        {
+          "title": "Dragonfly",
+          "src": "media/retail/dragonfly.webp",
+          "detail": "media/retail/dragonfly.webp"
+        }
+      ]
+    },
+    {
+      "title": "Dress",
+      "pieces": [
+        {
+          "title": "Midnight",
+          "src": "media/retail/dress-106570.webp",
+          "detail": "media/retail/dress-106570-detail.webp"
+        },
+        {
+          "title": "Champagne",
+          "src": "media/retail/dress-105416.webp",
+          "detail": "media/retail/dress-105416-detail.webp"
+        },
+        {
+          "title": "Pearl",
+          "src": "media/retail/dress-159422.webp",
+          "detail": "media/retail/dress-159422-detail.webp"
+        }
+      ]
+    }
+  ],
+  "ground": "#e86625",
+  "ink": "#251608",
+  "accent": "#fff7ed",
+  "font": "\"Bebas Neue\",Impact,sans-serif",
+  "duration": 670
+}

@@ -1,0 +1,45 @@
+{
+  "title": "The path after snow",
+  "intro": "Overnight the snow took the road away. By breakfast it had drawn a different one.",
+  "chapters": [
+    {
+      "heading": "The first window",
+      "level": 1,
+      "text": "From the kitchen I could see the outbuildings and the upper field, all of it pale except for the side of the barn. The dark line I usually followed up the hill was gone. I waited for the light to reach the gate, then pulled on my boots.",
+      "image": "media/valley/house.webp",
+      "caption": "The barn at the end of the field."
+    },
+    {
+      "heading": "Across the field",
+      "level": 2,
+      "text": "A few narrow tracks crossed mine at right angles. They ran in pairs for a while and then spread apart under the lowest branches of a pine. I turned where they turned. The slope was easy enough here to walk without watching my feet.",
+      "image": "",
+      "caption": ""
+    },
+    {
+      "heading": "The south ridge",
+      "level": 1,
+      "text": "An hour later I could see a second valley. The road I had been looking for ran along the far bank, where a little wind had carried the snow away. Even from this distance I could make out the two dark stripes left by a car.",
+      "image": "media/brand/pasture.webp",
+      "caption": "Beyond the trees, the far side of the valley."
+    },
+    {
+      "heading": "A pause in the trees",
+      "level": 2,
+      "text": "There was a sound like a sheet shaken out of a window. A branch released its load. The others held still. I stood close to the trunk and listened to the snow landing piece by piece.",
+      "image": "media/valley/frost.webp",
+      "caption": "The last stand of trees below the ridge."
+    },
+    {
+      "heading": "Back by the gate",
+      "level": 1,
+      "text": "On the way back I passed my own tracks, softened at the edges but still leading to the gate. From the kitchen they made a fine dark line through the white field. By evening they were the only road I could see.",
+      "image": "",
+      "caption": ""
+    }
+  ],
+  "paper": "#e8edf2",
+  "ink": "#182d42",
+  "accent": "#23588f",
+  "duration": 540
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Where the joints fall",
+  "lead": "Look along the second row. Moving it a half length changes the rhythm of the entire wall.",
+  "bonds": [
+    {
+      "lead": "In a ",
+      "name": "stack bond",
+      "text": ", every upright joint meets the one below it. The eye follows an unbroken line from the bottom of the wall to the top.",
+      "shift": 0
+    },
+    {
+      "lead": "With a ",
+      "name": "running bond",
+      "text": ", each joint sits over the middle of the brick below. Follow any column of ends and it returns every other row.",
+      "shift": 0.5
+    }
+  ],
+  "width": 20,
+  "height": 7,
+  "unit": "cm",
+  "duration": 470,
+  "paper": "#f8f3e7",
+  "ink": "#28251f",
+  "mortar": "#ede3d2",
+  "brick": "#af4a35"
+}

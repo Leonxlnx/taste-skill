@@ -1,0 +1,11 @@
+{
+  "name": "Interval stories",
+  "source": "Apple AirPods Pro",
+  "url": "https://www.apple.com/airpods-pro/",
+  "section": "Get the highlights · timed gallery",
+  "observed": "2026-12-28",
+  "interaction": "An editorial sequence advances with a small filling capsule for the current stop. The separate playback button freezes time. A swipe or dot brings the next scene into position, with a different caption placement and the edge of the following frame still visible.",
+  "adaptation": "Each stop in a winter photo essay accepts an image, a silent video, a duration and its own caption placement. The separate controls move below the photographs on both sizes.",
+  "kind": "gallery",
+  "references": []
+}

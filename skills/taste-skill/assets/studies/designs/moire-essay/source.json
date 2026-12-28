@@ -1,0 +1,11 @@
+{
+  "name": "Moiré essay",
+  "source": "Distill",
+  "url": "https://distill.pub/2016/misread-tsne/",
+  "section": "How to Use t-SNE Effectively, interactive opening figure",
+  "observed": "2026-12-28",
+  "interaction": "Choose a print screen and adjust its relative angle and spacing while the animated figure and its explanation update.",
+  "adaptation": "The dimensionality experiment becomes a printmaking essay with overlapping inks, live screen samples and controls for pausing the alignment study.",
+  "kind": "editorial",
+  "references": []
+}

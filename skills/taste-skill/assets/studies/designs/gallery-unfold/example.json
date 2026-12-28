@@ -1,0 +1,63 @@
+{
+  "title": [
+    "High",
+    "Country"
+  ],
+  "summary": "A walk from the water’s edge to the last houses before the snow.",
+  "open": "All photographs",
+  "back": "Cover",
+  "paper": "#d7e8df",
+  "ink": "#182f2c",
+  "duration": 1590,
+  "featured": 5,
+  "photos": [
+    {
+      "image": "media/valley/house.webp",
+      "title": "At the water’s edge"
+    },
+    {
+      "image": "media/valley/larches.webp",
+      "title": "The first yellow needles"
+    },
+    {
+      "image": "media/valley/field.webp",
+      "title": "Boulders in the grass"
+    },
+    {
+      "image": "media/valley/hills.webp",
+      "title": "A bank of cloud"
+    },
+    {
+      "image": "media/valley/boardwalk.webp",
+      "title": "Across the plain"
+    },
+    {
+      "image": "media/valley/village.webp",
+      "title": "The valley below"
+    },
+    {
+      "image": "media/valley/window.webp",
+      "title": "Room with a view"
+    },
+    {
+      "image": "media/valley/trees.webp",
+      "title": "Blue ridges"
+    },
+    {
+      "image": "media/brand/pasture.webp",
+      "title": "The snow line"
+    },
+    {
+      "image": "media/valley/frost.webp",
+      "title": "Frost in the pines"
+    },
+    {
+      "image": "media/valley/hut.webp",
+      "title": "At the forest edge"
+    },
+    {
+      "image": "media/brand/snow.webp",
+      "title": "Only the roofs"
+    }
+  ]
+}

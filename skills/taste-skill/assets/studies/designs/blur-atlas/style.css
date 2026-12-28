@@ -1,0 +1,62 @@
+.blur-atlas {
+  --ground: #d7aebc;
+  --ink: #450629;
+  --accent: #fde8e5;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Bodoni Moda",Georgia,serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.blur-atlas, .blur-atlas * { box-sizing: border-box }
+.blur-atlas button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.blur-atlas button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.blur-atlas img { display: block; user-select: none; -webkit-user-drag: none }
+.blur-atlas .field, .blur-atlas .viewer, .blur-atlas .close { position:absolute; inset:0 }
+.blur-atlas .field { cursor:grab; touch-action:none; outline-offset:-3px; user-select:none }
+.blur-atlas .field:active { cursor:grabbing }
+.blur-atlas .object { position:absolute; inset:0 auto auto 0; width:var(--cw); height:var(--ch); touch-action:none; display:grid; place-items:center }
+.blur-atlas .object img { width:84%; height:67%; min-height:0; min-width:0; object-fit:cover; pointer-events:none; transition:scale .3s }
+.blur-atlas .object:is(:hover,:focus-visible) img { scale:1.08 }
+.blur-atlas h2 {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; margin:0;
+  line-height:1; font-size:11.2cqw; font-weight:850; letter-spacing:-.08em;
+  transition:filter calc(var(--time)*.66),opacity calc(var(--time)*.66); text-shadow:0 0 .45em var(--ground);
+}
+.blur-atlas:is(.moving,.reading) h2 { filter:blur(var(--blur)); opacity:.8 }
+.blur-atlas .viewer { display:grid; place-items:center; opacity:0; transition:opacity calc(var(--time)*.57) }
+.blur-atlas.reading .viewer { opacity:1 }
+.blur-atlas .close { cursor:zoom-out; background:#1b0718b3 }
+.blur-atlas .card { position:relative; width:36cqw; height:45cqh; display:grid; grid-template-rows:minmax(0,1fr) auto; place-items:center; pointer-events:none }
+.blur-atlas .card img { width:100%; height:100%; object-fit:contain; min-height:0; min-width:0 }
+.blur-atlas .label { font-size:clamp(17px,1.7cqw,38px); font-weight:700; color:var(--accent); margin-top:.4em }
+@container (aspect-ratio < 1/1) {
+  .blur-atlas h2 { font-size:17cqw }
+  .blur-atlas .card { width:80cqw; height:60cqh }
+  .blur-atlas .object img { width:82%; height:62% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blur-atlas *, .blur-atlas *::before, .blur-atlas *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

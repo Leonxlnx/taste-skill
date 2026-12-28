@@ -43,7 +43,7 @@ function numeric(owner,key,initial){
   if(initial<low||initial>high)return {}
   return {min:String(low),max:String(high),step:String(step)}
 }
-const shortHex=v=>typeof v==='string'&&/^#[a-f0-9]{3}$/i.test(v)?'#'+v.slice(1).replace(/./g,'function make(wherefunction make(where'):v
+const shortHex=v=>typeof v==='string'&&/^#[a-f0-9]{3}$/i.test(v)?'#'+v.slice(1).replace(/./g,c=>c+c):v
 function make(where,tag,text){
   const node=document.createElement(tag)
   where.append(node);if(text!=null)node.textContent=text

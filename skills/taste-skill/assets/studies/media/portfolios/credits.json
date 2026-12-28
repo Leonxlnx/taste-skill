@@ -1,0 +1,10 @@
+[
+  {
+    "file": "land.webp",
+    "title": "Land at 1:110m, equirectangular mask from Natural Earth physical vectors",
+    "creator": "Natural Earth, Tom Patterson, Nathaniel Vaughn Kelso and contributors",
+    "source": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "license": "Public domain",
+    "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/"
+  }
+]

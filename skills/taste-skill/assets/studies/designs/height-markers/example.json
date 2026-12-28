@@ -1,0 +1,48 @@
+{
+  "title": "Seats in profile",
+  "action": "Dimensions",
+  "close": "Close",
+  "duration": 735,
+  "items": [
+    {
+      "name": "Painted rocker",
+      "country": "United States",
+      "period": "c. 1823",
+      "note": "Maple, pine and mahogany. A narrow, curved base allows the high back and seat to rock together.",
+      "height": 114.3,
+      "width": 52.7,
+      "depth": 68.6,
+      "top": 6,
+      "bottom": 6,
+      "src": "media/objects/rocker.webp"
+    },
+    {
+      "name": "Gilt armchair",
+      "country": "France",
+      "period": "c. 1700–10",
+      "note": "Velvet cushions meet a caned back. Carved walnut scrolls trace the arms and the front legs.",
+      "height": 144.8,
+      "width": 70.2,
+      "depth": 71.1,
+      "top": 9,
+      "bottom": 10,
+      "src": "media/objects/armchair.webp"
+    },
+    {
+      "name": "Tapestry chair",
+      "country": "France",
+      "period": "c. 1715–20",
+      "note": "Beauvais wool and silk upholstery runs continuously down the back of this carved beech chair.",
+      "height": 125.7,
+      "width": 69.9,
+      "depth": 59.7,
+      "top": 4,
+      "bottom": 4,
+      "src": "media/objects/gilded.webp"
+    }
+  ],
+  "paper": "#eeeef0",
+  "ink": "#ffffff",
+  "accent": "#ffd19e",
+  "stage": "#281d1b"
+}

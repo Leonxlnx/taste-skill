@@ -1,0 +1,40 @@
+.ceiling-turn {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.ceiling-turn *, .ceiling-turn *::before, .ceiling-turn *::after { box-sizing:border-box }
+.ceiling-turn [hidden] { display:none !important }
+.ceiling-turn button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.ceiling-turn button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.ceiling-turn .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.ceiling-turn .fill { position:absolute; inset:0; width:100%; height:100% }
+.ceiling-turn { background:radial-gradient(ellipse at 75% 3%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 65%),var(--paper); font-family:"Archivo",sans-serif }
+.ceiling-turn .section { display:flex; flex-direction:column; padding:3cqh 4cqw 6cqh; overflow:auto }
+.ceiling-turn .cover { justify-content:safe end; align-items:start; gap:1.6cqh }
+.ceiling-turn .heading { margin:0; color:var(--primary); background:linear-gradient(116deg,var(--ink) -5%,var(--primary) 55%,var(--secondary)); background-clip:text; -webkit-text-fill-color:transparent; font:400 min(16.6cqw,20cqh)/.93 "Anton",Impact,sans-serif; text-transform:uppercase; letter-spacing:-.048em; white-space:pre-line; padding:0 .06em .02em 0; filter:drop-shadow(0 0 .11em color-mix(in srgb,var(--primary) 27%,transparent)) }
+.ceiling-turn .heading { width:max-content; max-width:91cqw; transform-origin:left center }
+.ceiling-turn .inside { padding-top:27cqh; gap:4.7cqh }
+.ceiling-turn .inside .heading { font-size:min(18cqw,19cqh); line-height:1 }
+.ceiling-turn .copy { max-width:32em; margin:0; font-size:min(3.2cqw,5.9cqh); line-height:1.08; letter-spacing:-.035em }
+.ceiling-turn .stills { display:grid; grid-template-columns:repeat(6,1fr); gap:.85cqw }
+.ceiling-turn .card { margin:0; display:flex; flex-direction:column; min-width:0 }
+.ceiling-turn .stills .photo { height:31cqh; border-radius:.4cqw }
+.ceiling-turn .caption { margin-top:1.2cqh; font-size:clamp(13px,1.15cqw,27px); letter-spacing:-.025em }
+.ceiling-turn .ceiling { position:absolute; left:50%; pointer-events:none; transform-origin:center }
+.ceiling-turn .tube { position:absolute; height:max(2px,.21cqw); border-radius:99px; background:var(--ink); box-shadow:0 0 .3cqw .15cqw var(--lamp),0 0 1.5cqw .34cqw var(--lamp),0 0 5cqw .6cqw color-mix(in srgb,var(--lamp) 54%,transparent) }
+.ceiling-turn .switcher { position:absolute; left:50%; top:3cqh; display:flex; justify-content:safe center; transform:translateX(-50%); max-width:92%; background:color-mix(in srgb,var(--paper) 89%,transparent); padding:.3em; border-radius:99px; border:1px solid color-mix(in srgb,var(--ink) 20%,transparent); overflow:auto }
+.ceiling-turn .link { text-align:center; white-space:nowrap; padding:.75em 1.2em; border-radius:99px; font-size:clamp(14px,1.12cqw,22px); font-weight:550; letter-spacing:-.015em }
+.ceiling-turn .link[aria-current=true], .ceiling-turn .link:hover { background:var(--ink); color:var(--paper) }
+@container (max-aspect-ratio:1/1) {
+  .ceiling-turn .cover { padding-bottom:7cqh }
+  .ceiling-turn .heading { width:auto; font-size:23cqw; line-height:1; white-space:normal; overflow-wrap:anywhere }
+  .ceiling-turn .inside .heading { font-size:19cqw }
+  .ceiling-turn .inside { padding-top:24cqh; gap:3cqh }
+  .ceiling-turn .stills { grid-template-columns:repeat(3,1fr); gap:2.4cqh 1.5cqw }
+  .ceiling-turn .stills .photo { height:18cqh }
+  .ceiling-turn .copy { font-size:7cqw }
+}

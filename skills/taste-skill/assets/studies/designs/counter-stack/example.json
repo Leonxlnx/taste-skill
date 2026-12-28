@@ -1,0 +1,23 @@
+{
+  "images": [
+    "media/equipment/bundle.webp",
+    "media/equipment/desk.webp",
+    "media/equipment/paper.webp",
+    "media/equipment/tailor.webp",
+    "media/equipment/book.webp",
+    "media/equipment/screen.webp"
+  ],
+  "titles": [
+    "Wrapped eucalyptus",
+    "Window light",
+    "Paper and twine",
+    "Cutting table",
+    "A book at breakfast",
+    "Desk lamp"
+  ],
+  "paper": "#ded7c9",
+  "reach": 0.31,
+  "fan": 0.9,
+  "scale": 1.04,
+  "speed": 1
+}

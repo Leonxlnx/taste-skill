@@ -1,0 +1,67 @@
+{
+  "title": "Working surfaces",
+  "heading": "Photographs",
+  "close": "Close",
+  "frames": [
+    {
+      "title": "After hours",
+      "subject": "Painting",
+      "note": "A single lamp gathers the brushes, card and tools into one pool of light.",
+      "src": "media/studio/desk.webp"
+    },
+    {
+      "title": "Cutting table",
+      "subject": "Sewing",
+      "note": "Thread, pins and a length of tape leave an outline of the work on a clear table.",
+      "src": "media/equipment/tailor.webp"
+    },
+    {
+      "title": "The proof",
+      "subject": "Paper",
+      "note": "Two pairs of eyes check the marks on a single sheet.",
+      "src": "media/studio/proof.webp"
+    },
+    {
+      "title": "Side by side",
+      "subject": "Design",
+      "note": "Plants hang over a shared desk, framing an exchange between two people.",
+      "src": "media/studio/atelier.webp"
+    },
+    {
+      "title": "Cut stems",
+      "subject": "Floristry",
+      "note": "Lengths of twine lie beside a pair of scissors and a handful of stems.",
+      "src": "media/equipment/paper.webp"
+    },
+    {
+      "title": "By hand",
+      "subject": "Workshop",
+      "note": "A row of small tools marks the edge of a busy workbench.",
+      "src": "media/objects/tools.webp"
+    },
+    {
+      "title": "North light",
+      "subject": "Writing",
+      "note": "A desk turned toward the window catches the last of the light.",
+      "src": "media/equipment/desk.webp"
+    },
+    {
+      "title": "Pocket set",
+      "subject": "Photography",
+      "note": "A pair of glasses, an old camera and a wristwatch sit in a clean row.",
+      "src": "media/objects/retro.webp"
+    },
+    {
+      "title": "Clear space",
+      "subject": "Office",
+      "note": "A lamp leans over a spare table and an empty screen.",
+      "src": "media/equipment/screen.webp"
+    }
+  ],
+  "start": 2,
+  "ground": "#241811",
+  "ink": "#f7e6d8",
+  "accent": "#f78d59",
+  "font": "\"IBM Plex Mono\",monospace",
+  "duration": 560
+}

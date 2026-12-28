@@ -1,0 +1,18 @@
+{
+  "name": "The travelling dial",
+  "source": "Apple AirPods Pro",
+  "url": "https://www.apple.com/airpods-pro/",
+  "section": "Highlights · Take a closer look · Intelligent noise control · Audio performance",
+  "observed": "2026-12-28",
+  "interaction": "The page moves from a timed gallery into selectable details, a headline surrounded by moving rings and a scroll sequence that alternates viewpoints and captions.",
+  "adaptation": "A field journal pairs a day in the landscape with a 16th-century portable sundial. Four components share a vertical scroll surface. Each chapter’s photography, typography, captions and motion can be edited separately.",
+  "kind": "layout",
+  "references": [],
+  "additionalSources": ["https://www.apple.com/iphone-18-pro/"],
+  "parts": [
+    "interval-stories",
+    "feature-focus",
+    "wavefront-halo",
+    "cutaway-scroll"
+  ]
+}

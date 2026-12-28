@@ -1,0 +1,33 @@
+.gallery-unfold {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.gallery-unfold *, .gallery-unfold *::before, .gallery-unfold *::after { box-sizing:border-box }
+.gallery-unfold [hidden] { display:none !important }
+.gallery-unfold button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.gallery-unfold button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.gallery-unfold .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.gallery-unfold .fill { position:absolute; inset:0; width:100%; height:100% }
+.gallery-unfold { font-family:"Newsreader",Georgia,serif }
+.gallery-unfold .cover { display:flex; align-items:center; font-size:min(10.3cqw,17cqh); letter-spacing:-.07em; font-weight:420 }
+.gallery-unfold .left, .gallery-unfold .right { position:absolute; line-height:1 }
+.gallery-unfold .summary, .gallery-unfold .caption { position:absolute; left:50%; bottom:5%; width:29em; max-width:76%; transform:translateX(-50%); font:500 clamp(15px,1.56cqw,29px)/1.14 "Inter Tight",sans-serif; letter-spacing:-.025em; text-align:center; text-wrap:balance; margin:0 }
+.gallery-unfold .caption { pointer-events:none; bottom:7% }
+.gallery-unfold .controls { position:absolute; z-index:4; left:50%; top:1.75cqh; transform:translateX(-50%); min-width:32%; background:var(--ink); color:var(--paper) }
+.gallery-unfold .controls button { width:100%; min-height:44px; padding:.75em 1.15em; font:500 clamp(14px,1.23cqw,25px)/1.15 "Inter Tight",Arial,sans-serif; text-align:center }
+.gallery-unfold .controls button:hover { text-decoration:underline; text-underline-offset:.2em }
+.gallery-unfold .listing .frame { position:absolute; transform:translate(-50%,-50%); overflow:hidden; background:var(--ink); cursor:zoom-in }
+.gallery-unfold .frame:focus-visible { outline-offset:3px }
+.gallery-unfold .frame:hover .photo { transform:scale(1.055) }
+@media (prefers-reduced-motion:no-preference) {
+  .gallery-unfold .frame .photo { transition:transform 300ms ease-out }
+}
+@container (max-aspect-ratio:91/100) {
+  .gallery-unfold .controls { min-width:67%; top:3cqh }
+  .gallery-unfold .cover { font-size:11.2cqw; letter-spacing:-.082em }
+  .gallery-unfold .summary, .gallery-unfold .caption { font-size:4.7cqw; bottom:8% }
+}

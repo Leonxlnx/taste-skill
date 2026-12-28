@@ -1,0 +1,41 @@
+.blueprint-planner { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.blueprint-planner * { box-sizing:border-box }
+.blueprint-planner button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.blueprint-planner button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.blueprint-planner [hidden] { display:none !important }
+
+.blueprint-planner { display:flex }
+.blueprint-planner .drawing { position:relative; flex:1; min-width:0; background-image:linear-gradient(#c0ffff0c 1px, transparent 1px), linear-gradient(90deg,#c0ffff0c 1px,transparent 1px); background-size:28px 28px }
+.blueprint-planner h2 { margin:0; font:750 min(7cqw,14cqh)/.98 "Inter Tight",Arial,sans-serif; text-transform:uppercase; letter-spacing:-.052em; padding:3cqh 2.7cqw; border-bottom:1px solid #fff4 }
+.blueprint-planner canvas { display:block; width:100%; position:absolute; inset:22% 0 0; height:78%; touch-action:none; cursor:grab }
+.blueprint-planner canvas:active { cursor:grabbing }
+.blueprint-planner canvas:focus-visible { outline:2px solid var(--accent); outline-offset:-4px }
+.blueprint-planner .specs { width:27%; border-left:1px solid #fff7; display:flex; flex-direction:column; font-family:Consolas,monospace; overflow-y:auto; font-size:clamp(13px,1.22cqw,24px) }
+.blueprint-planner .caption { margin:0; padding:2cqw; min-height:20%; flex-shrink:0; display:flex; align-items:flex-end; background:var(--ink); color:var(--paper); line-height:1.28 }
+.blueprint-planner .field { padding:2.6cqh 1.5cqw; border-bottom:1px solid #fff5; display:grid; gap:1.5cqh }
+.blueprint-planner .bar { display:flex; gap:3px }
+.blueprint-planner .bar button { flex:1; min-height:clamp(36px,5.6cqh,65px); border:1px solid #ffffff72; font-size:.9em }
+.blueprint-planner .bar button:hover { border-color:currentColor }
+.blueprint-planner .bar button[aria-pressed=true] { background:var(--accent); color:var(--paper); border-color:var(--accent) }
+.blueprint-planner .bar button:focus-visible { outline:2px solid var(--ink); outline-offset:1px }
+.blueprint-planner .output { padding:2.8cqh 1.5cqw; margin-top:auto; display:grid; gap:1.8cqh; font-size:.92em }
+.blueprint-planner .output strong { font:520 3.25cqw/1 "Inter Tight",Arial,sans-serif; letter-spacing:-.04em; color:var(--accent) }
+@container (aspect-ratio < 1/1) {
+  .blueprint-planner .drawing { position:absolute; inset:0 0 42% }
+  .blueprint-planner h2 { font-size:10cqw; padding:3cqh 4cqw 2cqh }
+  .blueprint-planner canvas { top:18%; height:82% }
+  .blueprint-planner .specs { position:absolute; inset:58% 0 0; width:auto; border:0; border-top:1px solid #fff7; font-size:clamp(13px,3.8cqw,22px) }
+  .blueprint-planner .caption { padding:1.5cqh 4cqw; min-height:0 }
+  .blueprint-planner .field { grid-template-columns:23% 1fr; gap:0; align-items:center; padding:1.22cqh 4cqw }
+  .blueprint-planner .bar button { min-height:clamp(32px,5cqh,54px) }
+  .blueprint-planner .output { padding:1.8cqh 4cqw; gap:.9cqh }
+  .blueprint-planner .output strong { font-size:min(7cqw,4.2cqh) }
+}
+@container (aspect-ratio >= 1/1) and (width < 850px) {
+  .blueprint-planner .specs { width:34% }
+  .blueprint-planner .bar button { min-height:32px; font-size:11px }
+  .blueprint-planner .caption { min-height:0 }
+  .blueprint-planner .field { padding:1.7cqh 1cqw }
+  .blueprint-planner h2 { font-size:6.5cqw }
+}
+@media (prefers-reduced-motion:reduce) { .blueprint-planner *, .blueprint-planner *::before, .blueprint-planner *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

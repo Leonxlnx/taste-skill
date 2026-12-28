@@ -1,0 +1,55 @@
+.stacked-options {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.stacked-options *, .stacked-options *::before, .stacked-options *::after { box-sizing:border-box }
+.stacked-options [hidden] { display:none !important }
+.stacked-options button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.stacked-options button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.stacked-options .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.stacked-options .fill { position:absolute; inset:0; width:100%; height:100% }
+.stacked-options .reader { overflow-x:hidden; overflow-y:auto; scrollbar-width:none; overscroll-behavior-y:contain }
+.stacked-options .reader::-webkit-scrollbar { display:none }
+.stacked-options .reader:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.stacked-options .scene { height:100cqh; position:sticky; top:0; overflow:hidden; isolation:isolate }
+.stacked-options .scene { font-family:"Archivo",Arial,sans-serif }
+.stacked-options .label { position:absolute; left:2%; top:13%; font-size:clamp(15px,1.35cqw,26px) }
+.stacked-options .heading { position:absolute; left:51%; top:12%; width:44%; margin:0; font:500 min(4.7cqw,7.1cqh)/.94 "Bricolage Grotesque",sans-serif; letter-spacing:-.06em; text-wrap:balance }
+.stacked-options .cloud { position:absolute; width:min(43%,55cqh); top:62%; left:25%; transform:translate(-50%,-50%) }
+.stacked-options .card { position:absolute; overflow:hidden; display:flex; flex-direction:column; padding:0 1.15cqw; border-radius:.72cqw }
+.stacked-options .choice, .stacked-options .question { display:flex; width:100%; align-items:center; justify-content:space-between; flex-shrink:0; gap:5px }
+.stacked-options .choice { font:550 min(3.55cqw,5.55cqh)/1 "Bricolage Grotesque",sans-serif; letter-spacing:-.055em; height:7.85cqh }
+.stacked-options .choice::after { content:'↘'; font-size:.75em }
+.stacked-options[data-stacked=true] .choice::after, .stacked-options .question::after { content:'+' }
+.stacked-options[data-stacked=true] .choice[aria-expanded=true]::after, .stacked-options .question[aria-expanded=true]::after { content:'−' }
+.stacked-options .choice:hover, .stacked-options .question:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.14em }
+.stacked-options .detail { flex:1; display:flex; flex-direction:column; min-height:0; gap:2.5cqh; padding:1.4cqh 0 2.4cqh }
+.stacked-options .detail .photo { flex:1; min-height:0; max-height:40cqh; border-radius:.35cqw }
+.stacked-options .body { margin:0; max-width:32em; font-weight:450; line-height:1.19; letter-spacing:-.015em; text-wrap:pretty; font-size:clamp(14px,min(1.47cqw,2.4cqh),28px) }
+.stacked-options .faq { position:absolute; left:2%; width:40%; bottom:4%; max-height:66%; overflow:auto }
+.stacked-options .row { border-bottom:1px solid currentColor }
+.stacked-options .question { font-weight:500; font-size:clamp(14px,min(1.7cqw,3cqh),32px); padding:2cqh 0; letter-spacing:-.035em }
+.stacked-options .answer { display:flex; align-items:start; gap:1.4cqw; padding-bottom:1.6cqh }
+.stacked-options .answer .photo { width:21%; aspect-ratio:1.1; height:auto }
+.stacked-options .answer .body { font-size:clamp(14px,min(1.32cqw,2.2cqh),26px) }
+@container (max-aspect-ratio:92/100) {
+  .stacked-options .label { top:3%; left:4%; font-size:4cqw }
+  .stacked-options .heading { top:7.6%; left:4%; width:86%; font-size:min(10.5cqw,5.1cqh) }
+  .stacked-options .cloud { top:33%; left:50%; width:54% }
+  .stacked-options .choice { font-size:min(5.5cqw,4.7cqh); height:5.6cqh }
+  .stacked-options .card { padding:0 1.9cqw; border-radius:1.8cqw }
+  .stacked-options .detail { padding-top:.35cqh; gap:1.6cqh }
+  .stacked-options .detail .photo { max-height:initial }
+  .stacked-options .body { font-size:clamp(12px,3.55cqw,19px); overflow:auto; overflow-wrap:anywhere; max-height:36cqh }
+  .stacked-options[data-stacked=true] .body { max-height:12cqh }
+  .stacked-options .faq { bottom:51%; left:4%; width:92%; max-height:29% }
+  .stacked-options .question { padding:1.2cqh 0; font-size:4cqw }
+  .stacked-options .answer .body { font-size:3.55cqw }
+  .stacked-options[data-stacked=true] .detail { flex-direction:row; gap:3cqw }
+  .stacked-options[data-stacked=true] .detail .photo { width:45%; flex:none }
+  .stacked-options[data-stacked=true] .detail .body { max-height:100%; font-size:4.15cqw }
+}

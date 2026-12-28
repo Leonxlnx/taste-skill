@@ -1,0 +1,11 @@
+{
+  "name": "Wavefront halo",
+  "source": "Apple AirPods Pro",
+  "url": "https://www.apple.com/airpods-pro/",
+  "section": "Intelligent noise control · animated rings",
+  "observed": "2026-12-28",
+  "interaction": "A small label and large centered heading sit within rippling concentric lines. A prismatic outer edge changes continuously while the type stays still. A corner control pauses the motion.",
+  "adaptation": "A night-time ocean title uses a new procedural shader with freely adjustable wavelengths, radius, brightness and speed. A canvas renderer provides a fallback.",
+  "kind": "background",
+  "references": []
+}

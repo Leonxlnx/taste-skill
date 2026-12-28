@@ -1,0 +1,11 @@
+{
+  "name": "Wall with quick actions",
+  "source": "Rijksmuseum",
+  "url": "https://www.rijksmuseum.nl/en/collection",
+  "section": "Collection · Art works · actions and comparison prompt",
+  "observed": "2026-12-28",
+  "interaction": "Open a photograph’s + menu, keep a set, find the same subject, or pick two photographs to see them side by side.",
+  "adaptation": "A daylight architecture archive replaces the paintings, with a serif heading, gold action squares and an ink-blue viewing room. The original shows a sign-in prompt for comparison. This version implements the two-image view locally without an account.",
+  "kind": "gallery",
+  "references": []
+}

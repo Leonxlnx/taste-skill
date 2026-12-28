@@ -1,0 +1,45 @@
+{
+  "heading": "Bird notes",
+  "description": "Four small observations on prints by Utagawa Hiroshige.",
+  "topicLabel": "Habitat",
+  "all": "All prints",
+  "back": "All notes",
+  "paper": "#f8f2df",
+  "ink": "#28251d",
+  "accent": "#8b382b",
+  "duration": 850,
+  "entries": [
+    {
+      "title": "The line of the dive",
+      "topic": "Riverbank",
+      "plate": "Kingfisher and Irises",
+      "image": "media/retail/kingfisher.webp",
+      "lead": "The small bird is all angle. Its beak points down past the petals, continuing the line of its back.",
+      "text": "At first it seems to hang in place. Follow the stems from the bottom of the sheet and the direction changes. The flowers reach up while the bird falls between them."
+    },
+    {
+      "title": "A white shape in the reeds",
+      "topic": "Riverbank",
+      "plate": "White Heron and Iris",
+      "image": "media/retail/heron.webp",
+      "lead": "The broad body of the heron has almost the same tone as the paper behind it.",
+      "text": "The dark stroke that runs down the neck does most of the work. Look again at the leaves. Their sharp edges make the curve of the bird appear softer."
+    },
+    {
+      "title": "Above the mallows",
+      "topic": "In flower",
+      "plate": "Swallows and Kingfisher with Rose Mallows",
+      "image": "media/retail/mallows.webp",
+      "lead": "A burst of petals interrupts the long, clear stretch of air above the flowers.",
+      "text": "The birds follow different paths into the frame. The open space between their wings gives a sense of the distance still to travel."
+    },
+    {
+      "title": "The first buds",
+      "topic": "In flower",
+      "plate": "Swallows and Budding Wild Cherry",
+      "image": "media/retail/swallows.webp",
+      "lead": "Two swallows turn beside a flowering branch. One wing is hardly wider than a brushstroke.",
+      "text": "The branch continues beyond the sheet. The birds turn back toward the centre and draw the eye with them."
+    }
+  ]
+}

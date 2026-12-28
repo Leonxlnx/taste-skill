@@ -1,0 +1,11 @@
+{
+  "name": "Cutaway scroll",
+  "source": "Apple AirPods Pro",
+  "url": "https://www.apple.com/airpods-pro/",
+  "section": "Audio performance · internal and exterior views",
+  "observed": "2026-12-28",
+  "interaction": "As a large product view enters the pinned stage, its angle changes. It moves to one side to make room for a note, then the image switches to an internal detail and the caption moves across. Smaller screens put the text below the object.",
+  "adaptation": "Replaceable museum photographs guide the reader through a pocket sundial. Choose the crop, side, timing and scroll length for each stage. The sequence can share its scroll container with other sections.",
+  "kind": "story",
+  "references": []
+}

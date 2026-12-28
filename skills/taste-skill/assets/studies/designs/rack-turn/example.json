@@ -1,0 +1,23 @@
+{
+  "title": "Silk robes",
+  "note": "Two Japanese kimono. Unfolded, the back becomes a single field for the pattern.",
+  "garments": [
+    {
+      "name": "Gold and vermilion",
+      "fabric": "Silk kimono",
+      "front": "media/objects/kimono-2.webp",
+      "back": "media/objects/kimono-3.webp"
+    },
+    {
+      "name": "Branches on plum",
+      "fabric": "Silk kimono",
+      "front": "media/objects/kimono-red-2.webp",
+      "back": "media/objects/kimono-red-3.webp"
+    }
+  ],
+  "duration": 575,
+  "front": "Front",
+  "back": "Back",
+  "paper": "#c4b8fd",
+  "ink": "#251b46"
+}

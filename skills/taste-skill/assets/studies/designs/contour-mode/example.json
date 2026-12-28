@@ -1,0 +1,33 @@
+{
+  "heading": "Glazed\nvessels",
+  "night": "Dark",
+  "lines": "Contours",
+  "day": "Daylight",
+  "previous": "Previous vessel",
+  "next": "Next vessel",
+  "duration": 1040,
+  "ink": "#171819",
+  "paper": "#f6f2e6",
+  "light": "#ff708d",
+  "isolate": true,
+  "objects": [
+    {
+      "title": "Leaf green",
+      "detail": "A narrow neck and two small lugs.",
+      "date": "ca. 1898–1909",
+      "image": "media/retail/vase-19839.webp"
+    },
+    {
+      "title": "Ochre",
+      "detail": "The rim breaks into pointed folds.",
+      "date": "1899–1910",
+      "image": "media/retail/vase-9335.webp"
+    },
+    {
+      "title": "Olive",
+      "detail": "Long stems rise to meet the lip.",
+      "date": "ca. 1898–1909",
+      "image": "media/retail/vase-19979.webp"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+.mirror-scroll {
+  --ground: #001d39;
+  --ink: #d9edea;
+  --accent: #89e2fa;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  font-family: "Archivo",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ground);
+  color: var(--ink);
+}
+.mirror-scroll, .mirror-scroll * { box-sizing: border-box }
+.mirror-scroll button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mirror-scroll button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+.mirror-scroll img { display: block; user-select: none; -webkit-user-drag: none }
+.mirror-scroll .belt, .mirror-scroll .viewer { position:absolute; inset:0 }
+.mirror-scroll .belt { touch-action:none; user-select:none; outline-offset:-3px; cursor:ns-resize }
+.mirror-scroll .plane {
+  position:absolute; width:var(--width); height:var(--height); left:calc(50% - var(--width)/2); top:50%;
+  transform-origin:50% 0; touch-action:none; overflow:hidden; background:var(--ground); will-change:transform;
+}
+.mirror-scroll .plane[aria-current=true] { cursor:zoom-in }
+.mirror-scroll .plane img, .mirror-scroll .viewer img { width:100%; height:100%; object-fit:cover }
+.mirror-scroll .plane img { pointer-events:none }
+.mirror-scroll .plane img+img { position:absolute; inset:0; transform:scaleY(-1) }
+.mirror-scroll .label, .mirror-scroll .heading {
+  position:absolute; z-index:1; top:50%; transform:translateY(-50%); font-size:clamp(17px,2.9cqw,63px);
+  font-weight:850; letter-spacing:-.055em; line-height:.97; left:2cqw; max-width:23cqw; text-align:left;
+}
+.mirror-scroll .heading { left:auto; right:2cqw; color:var(--accent); font-style:italic; font-weight:440 }
+.mirror-scroll .viewer { z-index:2; opacity:0; transition:opacity calc(var(--time)*.47); cursor:zoom-out }
+.mirror-scroll.expanded .viewer { opacity:1 }
+.mirror-scroll .close {
+  position:absolute; right:2cqw; top:3cqh; color:var(--ground); background:var(--accent);
+  font-size:clamp(14px,1.3cqw,24px); font-weight:700; padding:.7em 1.1em; border-radius:3em;
+}
+@container (aspect-ratio < 1/1) {
+  .mirror-scroll .label, .mirror-scroll .heading {
+    left:3cqw; top:auto; bottom:3cqh; max-width:88cqw; transform:none; padding:.24em .55em; background:var(--ground);
+    font-size:7.3cqw;
+  }
+  .mirror-scroll .heading { bottom:auto; top:3cqh; left:auto; right:3cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mirror-scroll *, .mirror-scroll *::before, .mirror-scroll *::after {
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

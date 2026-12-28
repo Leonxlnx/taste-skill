@@ -1,0 +1,33 @@
+{
+  "images": [
+    "media/valley/boardwalk.webp",
+    "media/valley/house.webp",
+    "media/valley/trees.webp",
+    "media/valley/field.webp",
+    "media/valley/frost.webp"
+  ],
+  "titles": [
+    "A path to the peaks",
+    "At the water’s edge",
+    "Valley of firs",
+    "High pasture",
+    "Frost line"
+  ],
+  "notes": [
+    "A narrow boardwalk cuts across the plain and points toward the snow.",
+    "A timber barn marks the point where the road meets the lake.",
+    "The dark tips of the firs give way to a succession of blue ridges.",
+    "Grass and boulders climb toward the last pockets of snow.",
+    "The first light of morning catches the tops of the trees."
+  ],
+  "eyebrow": "Mountain studies",
+  "colors": [
+    "#dae6e9",
+    "#15372d",
+    "#a43821"
+  ],
+  "depth": 0.063,
+  "horizon": 0.38,
+  "response": 9.5,
+  "speed": 1
+}

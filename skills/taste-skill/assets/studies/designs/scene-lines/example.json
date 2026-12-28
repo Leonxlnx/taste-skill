@@ -1,0 +1,118 @@
+{
+  "title": "The waiting room",
+  "scenes": [
+    {
+      "name": "Before dawn",
+      "summary": "A passenger brings a stopped watch to the ticket window.",
+      "lines": [
+        {
+          "speaker": "Mina",
+          "line": "Has the train gone?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "Which train?"
+        },
+        {
+          "speaker": "Mina",
+          "line": "There was only one on the board."
+        },
+        {
+          "speaker": "Porter",
+          "line": "Then you’re early. We write the next one up at six."
+        },
+        {
+          "speaker": "Mina",
+          "line": "My watch says half past."
+        },
+        {
+          "speaker": "Porter",
+          "line": "It said that yesterday."
+        },
+        {
+          "speaker": "Mina",
+          "line": "You remember me?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "I remember the watch. I used to have one with a blue face."
+        },
+        {
+          "speaker": "Mina",
+          "line": "How did you get yours to run?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "I took it down to the sea. The man at the end of the pier knows clocks."
+        },
+        {
+          "speaker": "Mina",
+          "line": "Then I’m in luck. That’s where I’m going."
+        },
+        {
+          "speaker": "Porter",
+          "line": "Leave the window open when you get there. I like to hear the gulls."
+        }
+      ]
+    },
+    {
+      "name": "The platform",
+      "summary": "The porter carries a letter down to the tracks.",
+      "lines": [
+        {
+          "speaker": "Porter",
+          "line": "Could I trouble you to carry this?"
+        },
+        {
+          "speaker": "Mina",
+          "line": "A letter?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "For my brother. He keeps the little shop at the end of the pier."
+        },
+        {
+          "speaker": "Mina",
+          "line": "The one who repairs clocks."
+        },
+        {
+          "speaker": "Porter",
+          "line": "He did. Now he spends most days feeding the birds."
+        },
+        {
+          "speaker": "Mina",
+          "line": "Will he remember you?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "He’ll remember the watch."
+        },
+        {
+          "speaker": "Mina",
+          "line": "What was wrong with yours?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "The minute hand caught on the hour hand."
+        },
+        {
+          "speaker": "Mina",
+          "line": "Every hour?"
+        },
+        {
+          "speaker": "Porter",
+          "line": "Only when they met."
+        },
+        {
+          "speaker": "Mina",
+          "line": "I’ll tell him you sent me."
+        }
+      ]
+    }
+  ],
+  "paper": "#f9f4e7",
+  "ink": "#28251f",
+  "accent": "#663775",
+  "marker": "#f2d293",
+  "duration": 410
+}

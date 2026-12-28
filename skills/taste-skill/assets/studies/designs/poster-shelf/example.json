@@ -1,0 +1,70 @@
+{
+  "title": "Public posters",
+  "heading": "Places to go.\nThings to protect.",
+  "covers": "Covers",
+  "spines": "Spines",
+  "close": "Back to shelf",
+  "books": [
+    {
+      "title": "Buckingham Fountain",
+      "credit": "John Buczak",
+      "tint": "#253a98",
+      "ratio": 0.667,
+      "src": "media/prints/fountain.webp"
+    },
+    {
+      "title": "New York City municipal airports",
+      "credit": "Harry Herzog",
+      "tint": "#a9353e",
+      "ratio": 0.78,
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "title": "The national parks preserve wild life",
+      "credit": "Frank S. Nicholson",
+      "tint": "#5f4b35",
+      "ratio": 0.81,
+      "src": "media/prints/wildlife.webp"
+    },
+    {
+      "title": "They like winter in New York State",
+      "credit": "Jack Rivolta",
+      "tint": "#3046a3",
+      "ratio": 0.66,
+      "src": "media/prints/winter.webp"
+    },
+    {
+      "title": "Prevent forest fire",
+      "credit": "Work Projects Administration",
+      "tint": "#971e14",
+      "ratio": 0.75,
+      "src": "media/prints/fire.webp"
+    },
+    {
+      "title": "Pueblos of the Southwest",
+      "credit": "Dorothy Waugh",
+      "tint": "#763d25",
+      "ratio": 0.71,
+      "src": "media/prints/pueblos.webp"
+    },
+    {
+      "title": "Protect birds",
+      "credit": "Work Projects Administration",
+      "tint": "#166060",
+      "ratio": 0.67,
+      "src": "media/prints/birds.webp"
+    },
+    {
+      "title": "Plains farms need trees",
+      "credit": "Work Projects Administration",
+      "tint": "#345341",
+      "ratio": 0.71,
+      "src": "media/prints/plains.webp"
+    }
+  ],
+  "duration": 640,
+  "ground": "#c5c6ff",
+  "ink": "#25153a",
+  "accent": "#ffffff",
+  "font": "\"Bricolage Grotesque\",Arial,sans-serif"
+}

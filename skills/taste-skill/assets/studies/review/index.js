@@ -73,6 +73,29 @@ function configure(){
   })
 }
 function send(options){iframe.contentWindow.postMessage({type:'update',options},location.origin)}
+// Carry custom text and uploaded pictures into the standalone window. The
+// address contains a temporary channel ID only. No settings are persisted.
+const solo=$('solo')
+solo.addEventListener('click',()=>{
+  const entry=selected
+  if(!('BroadcastChannel' in window)||typeof crypto.randomUUID!=='function')return
+  const destination=new URL(solo.href)
+  destination.hash=''
+  if(!edits.has(entry.id)){solo.href=destination.href;return}
+  const draft=structuredClone(data())
+  const ticket=crypto.randomUUID()
+  const channel=new BroadcastChannel('studies-view-'+ticket)
+  const timeout=setTimeout(()=>channel.close(),30000)
+  channel.onmessage=e=>{
+    if(e.data!==entry.id)return
+    clearTimeout(timeout)
+    channel.postMessage({id:entry.id,draft})
+    channel.close()
+  }
+  destination.hash='preview='+ticket
+  solo.href=destination.href
+  setTimeout(()=>{if(selected===entry&&solo.href===destination.href)solo.hash=''},0)
+})
 function showEdit(on){
   $('edit').setAttribute('aria-expanded',String(on))
   $('editor').hidden=!on
@@ -132,7 +155,9 @@ function showShot(i){
   if(!shots.length)return
   mod=(i+shots.length)%shots.length
   const file=shots[mod],supplied=file.startsWith('references/')
-  const label=supplied?'Your reference':selected.id==='type-wheel'||file.includes('/award-')?'Awwwards':
+  const fallback=portrait&&!selected.proof.phone.length
+  const label=supplied?'Your reference':fallback?'Desktop reference':
+    selected.id==='type-wheel'||file.includes('/award-')?'Awwwards':
     portrait&&selected.proof.phone.length?'Phone capture':'Site capture'
   $('ref').alt=label+' · '+selected.name+' · '+selected.source
   $('ref').src='/'+file
@@ -169,6 +194,7 @@ function describe(t){
   make(root,'p',t.section)
   make(root,'p',t.interaction)
   make(root,'p',t.adaptation)
+  if(phoneAdaptations.has(t.id))make(root,'p','The reference shows desktop behavior. The phone interaction is an adaptation.')
   for(const url of [...new Set([t.credit,...(t.additionalSources||[])].filter(q=>q&&q!==t.url))]){
     const link=make(make(root,'p'),'a',url.replace(/^https:\/\/(www\.)?/,'')+' ↗')
     link.href=url;link.target='_blank';link.rel='noopener'
@@ -193,6 +219,7 @@ function describe(t){
 $('about').onclick=()=>describe(selected)
 let sourceMode=false,previews=true
 const catalogSources=await fetch('/review/sources.json').then(r=>r.json())
+const phoneAdaptations=new Set(catalogSources.flatMap(s=>s.links.flatMap(p=>p.studies.filter(t=>t.role==='site'&&t.phoneReference===false).map(t=>t.id))))
 const entriesById=new Map(catalog.map(t=>[t.id,t]))
 const kinds={navigation:'Navigation',type:'Typography',background:'Backgrounds',gallery:'Galleries',transition:'Transitions',interaction:'Interactions',product:'Products',data:'Data',layout:'Layouts',story:'Stories',editorial:'Editorial',effect:'Effects'}
 function filters(id,values){

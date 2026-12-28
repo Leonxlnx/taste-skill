@@ -1,0 +1,27 @@
+.relief-light {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.relief-light canvas { display:block; width:100%; height:100%; }
+.relief-light button { font:inherit; color:inherit; cursor:pointer; }
+.relief-light:focus-visible, .relief-light button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.relief-light h2, .relief-light p { margin:0; }
+.relief-light {font-family:"Inter Tight",sans-serif}
+.relief-light>canvas {cursor:crosshair}
+.relief-light .light-bar {position:absolute;left:6.7%;right:6.7%;height:17.6%;top:0;display:flex;align-items:center;justify-content:space-between}
+.relief-light .light-modes {display:flex;gap:.45em}
+.relief-light h2 {font:italic 400 min(4.3cqw,8.4cqh)/.98 "Newsreader",serif;letter-spacing:-.043em}
+.relief-light .light-modes button {color:inherit;background:transparent;font:490 min(1.31cqw,2.7cqh) "Inter Tight",sans-serif;border:1px solid currentColor;padding:.67em 1.1em}
+.relief-light .light-modes button[aria-pressed=true] {border-width:0;background-color:var(--lamp-foreground);color:var(--lamp-background)}
+@container(max-aspect-ratio:1/1){
+  .relief-light .light-bar {height:23.1%;left:5%;right:5%;flex-direction:column;justify-content:center;align-items:flex-start;gap:2.9cqh}
+  .relief-light h2 {font-size:min(11.9cqw,7.3cqh)}
+  .relief-light .light-modes button {font-size:min(4cqw,2.7cqh)}
+}

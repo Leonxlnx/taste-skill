@@ -1,0 +1,49 @@
+{
+  "collection": [
+    {
+      "name": "Cove",
+      "tone": "#e74e2c",
+      "type": "#ffd36c",
+      "note": "Photo coaster · A basalt headland above the break.",
+      "src": "media/transit/cliff.webp"
+    },
+    {
+      "name": "Frost",
+      "tone": "#a597f7",
+      "type": "#262447",
+      "note": "Photo coaster · Ice crystals against a blue pane.",
+      "src": "media/transit/freeze.webp"
+    },
+    {
+      "name": "Tide",
+      "tone": "#ffd950",
+      "type": "#702120",
+      "note": "Photo coaster · A line of foam cuts the surface.",
+      "src": "media/transit/ocean.webp"
+    },
+    {
+      "name": "Dunes",
+      "tone": "#afcab4",
+      "type": "#163535",
+      "note": "Photo coaster · A pale bank of cloud above dry hills.",
+      "src": "media/transit/dunes.webp"
+    },
+    {
+      "name": "Surf",
+      "tone": "#034a4e",
+      "type": "#ffcccb",
+      "note": "Photo coaster · A plunge into deep green water.",
+      "src": "media/transit/surf.webp"
+    },
+    {
+      "name": "Bloom",
+      "tone": "#ff94b1",
+      "type": "#8b113b",
+      "note": "Photo coaster · Red petals on a field of stems.",
+      "src": "media/transit/field.webp"
+    }
+  ],
+  "duration": 1030,
+  "paper": "#f4f5f1",
+  "ink": "#251824"
+}

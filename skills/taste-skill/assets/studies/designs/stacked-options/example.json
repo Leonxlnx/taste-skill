@@ -1,0 +1,51 @@
+{
+  "label": "Citrus",
+  "heading": "Where does the flavour live?",
+  "faq": "Kitchen notes",
+  "paper": "#f4f4e7",
+  "ink": "#182d19",
+  "distance": 1.55,
+  "choices": [
+    {
+      "title": "Peel",
+      "image": "media/cuts/lemons.webp",
+      "description": "Scratch the yellow skin with a nail. The fine mist on your fingers carries the scent of lemon.",
+      "tone": "#dfed57",
+      "ink": "#1a321f"
+    },
+    {
+      "title": "Pith",
+      "image": "media/cuts/half.webp",
+      "description": "The soft white layer just beneath the skin leaves a bitter edge on the tongue.",
+      "tone": "#fc7051",
+      "ink": "#35170a"
+    },
+    {
+      "title": "Flesh",
+      "image": "media/cuts/blood.webp",
+      "description": "Inside each segment, tiny sacs of juice burst between the teeth. Sweetness arrives with the acid.",
+      "tone": "#2d3723",
+      "ink": "#faf1d1"
+    }
+  ],
+  "questions": [
+    {
+      "question": "What is zest?",
+      "answer": "Zest is the thin coloured part of the skin. Turn the fruit as you grate so you leave the white layer behind.",
+      "image": "media/cuts/orange.webp"
+    },
+    {
+      "question": "Why rub zest into sugar?",
+      "answer": "The grains press into the tiny oil glands in the peel. Rub until the sugar is damp and fragrant."
+    },
+    {
+      "question": "How do you cut a segment?",
+      "answer": "Slice off the ends, then pare away the rind and pith. Follow the membranes with a small knife to free each segment.",
+      "image": "media/cuts/lemon.webp"
+    },
+    {
+      "question": "What gives marmalade its bite?",
+      "answer": "The strips of peel bring bitterness to the sweet preserve. Thicker strips give each spoonful more chew."
+    }
+  ]
+}

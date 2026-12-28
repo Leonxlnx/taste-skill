@@ -1,0 +1,18 @@
+{
+  "name": "Landscape parallax",
+  "source": "img-auto-parallax",
+  "url": "https://img-auto-parallax.vercel.app/",
+  "section": "Opening interactive photograph and carousel",
+  "observed": "2026-12-28",
+  "interaction": "Move across a photograph to shift the foreground against its skyline, then drag horizontally or use the dots to change landscapes.",
+  "adaptation": "Alpine photographs replace the mixed city scenes, with mist-blue paper, serif field notes and a local depth estimate based on slope and brightness.",
+  "kind": "gallery",
+  "references": [],
+  "additionalSources": [
+    "https://commons.wikimedia.org/wiki/File:Rural_Mountain_Hiking_(Unsplash).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lyngen_Alps,_Norway_(Unsplash).jpg",
+    "https://commons.wikimedia.org/wiki/File:Villages_in_the_mountain_valley_(Unsplash).jpg",
+    "https://commons.wikimedia.org/wiki/File:Grassy_snowy_mountains,_Geiranger_(Unsplash).jpg",
+    "https://commons.wikimedia.org/wiki/File:A_cabin_among_the_snowy_forest_(Unsplash).jpg"
+  ]
+}

@@ -1,0 +1,47 @@
+.drop-pairing { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.drop-pairing * { box-sizing:border-box }
+.drop-pairing button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.drop-pairing button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.drop-pairing [hidden] { display:none !important }
+.drop-pairing .aside { position:absolute; inset:0 67% 0 0; display:flex; flex-direction:column; padding:5cqh 3cqw 2cqh; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin }
+.drop-pairing h2 { font:600 clamp(28px,3.8cqw,76px)/1 'Space Grotesk',sans-serif; letter-spacing:-.05em; margin:0 }
+.drop-pairing p { font:400 clamp(14px,1.3cqw,21px)/1.35 'Inter Tight',sans-serif; margin:1em 0; max-width:32ch }
+.drop-pairing .list { margin:auto 0; display:grid; gap:1.75cqh; padding:1cqh .4cqw 2cqh }
+.drop-pairing .sample { display:flex; align-items:center; text-align:left; gap:1.45cqw; cursor:grab; touch-action:none; user-select:none }
+.drop-pairing .sample:active { cursor:grabbing }
+.drop-pairing .sample img { height:clamp(47px,11cqh,146px); aspect-ratio:.86; object-fit:cover; opacity:.72; transition:opacity .2s, transform .2s }
+.drop-pairing .sample:is(:hover,:focus-visible) img { opacity:1; transform:rotate(-4deg) }
+.drop-pairing .sample[aria-pressed=true] img { opacity:1 }
+.drop-pairing .sample[aria-pressed=true] strong { color:var(--accent) }
+.drop-pairing strong { display:block; font-size:clamp(15px,1.45cqw,26px); line-height:1.1; font-weight:620; letter-spacing:-.022em }
+.drop-pairing strong + span { display:block; font-size:clamp(12px,1.05cqw,20px); margin-top:.4em; opacity:.78 }
+.drop-pairing .pair { position:absolute; inset:0 0 0 33%; background:var(--ink); color:var(--paper); display:grid; grid-template-columns:1fr 1fr; overflow:hidden }
+.drop-pairing .card { position:relative; height:100%; min-width:0; display:grid; grid-template-rows:1fr auto; transition:opacity .2s }
+.drop-pairing .card + .card { border-left:1px solid var(--paper) }
+.drop-pairing .photo { overflow:hidden; min-height:0; position:relative }
+.drop-pairing .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.drop-pairing .details { padding:2cqw; display:grid; gap:.3em }
+.drop-pairing .details span { margin-top:0 }
+.drop-pairing .action { width:100%; min-height:44px; margin-top:1.6cqh; border:1px solid var(--paper); font-size:clamp(14px,1.14cqw,20px); font-weight:590 }
+.drop-pairing .action[aria-pressed=true] { border-color:var(--paper); background:var(--paper); color:var(--ink) }
+.drop-pairing .action:hover { box-shadow:inset 0 0 0 2px var(--accent) }
+.drop-pairing .ghost { pointer-events:none; position:absolute; transform:translate(-50%,-50%) rotate(-4deg); display:flex; background:var(--paper); color:var(--ink); box-shadow:0 14px 40px #0005; gap:1em; align-items:center; padding:10px 24px 10px 10px; white-space:nowrap; z-index:2 }
+.drop-pairing .ghost img { height:clamp(52px,11cqh,100px); aspect-ratio:.85; object-fit:cover }
+.drop-pairing.carrying .card:not(.over) { opacity:.53 }
+.drop-pairing .card.over::after { content:""; position:absolute; inset:0; border:5px solid var(--accent); pointer-events:none }
+@container (max-aspect-ratio:1) {
+ .drop-pairing .aside { inset:0 0 65% 0; padding:3cqh 4cqw 1cqh }
+ .drop-pairing h2 { font-size:8cqw }
+ .drop-pairing p { max-width:100%; margin:.5em 0; font-size:min(3.65cqw,2.4cqh) }
+ .drop-pairing .list { grid-template-columns:repeat(5,1fr); gap:1.3cqw; margin:auto 0; padding:0 }
+ .drop-pairing .sample { flex-direction:column; align-items:start; gap:1.2cqh }
+ .drop-pairing .sample img { width:100%; height:min(12cqh,21cqw); aspect-ratio:auto }
+ .drop-pairing .sample strong { font-size:clamp(10px,2.9cqw,15px) }
+ .drop-pairing .sample strong + span { display:none }
+ .drop-pairing .pair { inset:35% 0 0 }
+ .drop-pairing .details { padding:4cqw }
+ .drop-pairing .ghost { padding:7px 12px 7px 7px }
+ .drop-pairing .ghost img { height:57px }
+}
+
+@media (prefers-reduced-motion:reduce) { .drop-pairing *, .drop-pairing *::before, .drop-pairing *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

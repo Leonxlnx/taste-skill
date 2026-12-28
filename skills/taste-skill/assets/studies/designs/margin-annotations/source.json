@@ -1,0 +1,11 @@
+{
+  "name": "Margin annotations",
+  "source": "Tufte CSS",
+  "url": "https://edwardtufte.github.io/tufte-css/",
+  "section": "Sidenotes, footnotes and marginal notes",
+  "observed": "2026-12-28",
+  "interaction": "Follow the superscripts to illustrated margin notes, then use the same marks on a narrow screen to read each note inside its paragraph.",
+  "adaptation": "The typesetting essay becomes a study of bird posters, pairing red superscripts with inset reproductions and collapsible notes on both screen sizes.",
+  "kind": "editorial",
+  "references": []
+}

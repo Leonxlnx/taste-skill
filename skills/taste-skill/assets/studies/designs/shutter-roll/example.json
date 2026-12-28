@@ -1,0 +1,31 @@
+{
+  "title": "A study in orange",
+  "description": "From a distant dune to a poppy petal. Adjust the exposure, switch to black and white or press the shutter for the next frame.",
+  "frames": [
+    {
+      "name": "Dune crest",
+      "alt": "A tree below the shadow of a bright orange dune",
+      "image": "media/transit/dune.webp"
+    },
+    {
+      "name": "Afternoon light",
+      "alt": "Red poppies in a sunlit field",
+      "image": "media/transit/field.webp"
+    },
+    {
+      "name": "Cloud break",
+      "alt": "High clouds over a low line of distant dunes",
+      "image": "media/transit/dunes.webp"
+    },
+    {
+      "name": "One petal",
+      "alt": "An orange poppy against a deep green background",
+      "image": "media/transit/poppy.webp"
+    }
+  ],
+  "duration": 280,
+  "paper": "#171c35",
+  "ink": "#f3f6ff",
+  "accent": "#ff8a4c",
+  "studio": "#4654c7"
+}

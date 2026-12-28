@@ -1,0 +1,53 @@
+{
+  "index": [
+    "Rock pool",
+    "Inlet",
+    "Foam"
+  ],
+  "entries": [
+    {
+      "term": "Rock pool",
+      "before": "A pocket of seawater left in the rocks when the ",
+      "related": "tide",
+      "after": " goes out. Stand still above one and wait for the surface to settle.",
+      "image": "media/transit/cliff.webp",
+      "alt": "Water meeting a rocky shore"
+    },
+    {
+      "term": "Tide",
+      "before": "The regular rise and fall of the sea. At high water a pool disappears into the waves. At ",
+      "related": "low water",
+      "after": " it has an edge of its own.",
+      "image": "media/transit/ocean.webp",
+      "alt": "A single wave across a blue sea"
+    },
+    {
+      "term": "Low water",
+      "before": "The lowest level the sea reaches in a tidal cycle. On this shore, the waterline leaves dark ledges in the open air.",
+      "related": "",
+      "after": "",
+      "image": "",
+      "alt": ""
+    },
+    {
+      "term": "Inlet",
+      "before": "A narrow arm of the sea running into the land. Water moves through its entrance with each change of the ",
+      "related": "tide",
+      "after": ".",
+      "image": "media/transit/cliff.webp",
+      "alt": "A sheltered cleft in the coastline"
+    },
+    {
+      "term": "Foam",
+      "before": "A mass of small bubbles where wind and waves stir the water. A pale fringe can mark the edge of a ",
+      "related": "rock pool",
+      "after": ".",
+      "image": "media/transit/surf.webp",
+      "alt": "White foam left by a breaking wave"
+    }
+  ],
+  "duration": 280,
+  "paper": "#e6f4f3",
+  "ink": "#092c39",
+  "accent": "#1e5961"
+}

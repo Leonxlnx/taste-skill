@@ -1,0 +1,31 @@
+{
+  "title": "Mandoline",
+  "epoch": "Italy, 17th century",
+  "medium": "Carved ribs and an openwork rose",
+  "expanded": false,
+  "views": [
+    {
+      "src": "media/objects/mandolin-4.webp",
+      "title": "The rose",
+      "note": "A thin wheel of interlocking leaves fills the sound hole. Follow the curls from the centre out to the dark edge."
+    },
+    {
+      "src": "media/objects/mandolin-2.webp",
+      "title": "The bowl",
+      "note": "Thin ribs meet along dark seams. Turn the instrument over and the shallow arcs run the length of the bowl."
+    },
+    {
+      "src": "media/objects/mandolin-3.webp",
+      "title": "The neck",
+      "note": "Tiny landscapes divide the neck into panels. The spacing narrows as it approaches the body."
+    },
+    {
+      "src": "media/objects/mandolin-5.webp",
+      "title": "The profile",
+      "note": "The board lies flat above a deep shell. From the side you can see exactly where the two meet."
+    }
+  ],
+  "duration": 510,
+  "paper": "#dbf342",
+  "ink": "#201d19"
+}

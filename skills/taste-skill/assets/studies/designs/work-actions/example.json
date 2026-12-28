@@ -1,0 +1,97 @@
+{
+  "title": "Built lines",
+  "actions": "Actions",
+  "save": "Keep",
+  "unsave": "Remove from set",
+  "savedLabel": "My set",
+  "inspect": "See photograph",
+  "compare": "Compare",
+  "cancel": "Cancel",
+  "second": "Choose a second photograph",
+  "close": "Close",
+  "reset": "See all",
+  "related": "Same subject",
+  "empty": "Your set is empty. Open a photograph’s + menu to keep it here.",
+  "ink": "#252545",
+  "paper": "#f5f2e9",
+  "accent": "#ffcf52",
+  "headFont": "\"Bodoni Moda\",serif",
+  "font": "\"Space Grotesk\",sans-serif",
+  "typeColor": "#fff8eb",
+  "columns": 4,
+  "saved": [],
+  "items": [
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "Diagonal shadow falling across a stair landing",
+      "title": "Descending line",
+      "group": "Shadow"
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "White overhangs frame a patch of blue",
+      "title": "Cut in the sky",
+      "group": "Concrete"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "Crimson corridor with a row of doors",
+      "title": "Vanishing point",
+      "group": "Passages"
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "Black chair in oblique light",
+      "title": "Window seat",
+      "group": "Furniture"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "An alternating pattern of windows and dark facades",
+      "title": "Along the avenue",
+      "group": "Concrete"
+    },
+    {
+      "src": "media/valley/window.webp",
+      "alt": "Two yellow chairs facing an empty hotel room",
+      "title": "Twin chairs",
+      "group": "Furniture"
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "Columns and walls under a bright roof",
+      "title": "Passage through brick",
+      "group": "Passages"
+    },
+    {
+      "src": "media/form/flight-two.webp",
+      "alt": "Tall grey walls beneath a pale sky",
+      "title": "Courtyard in grey",
+      "group": "Concrete"
+    },
+    {
+      "src": "media/form/structure.webp",
+      "alt": "Receding beams on a building facade",
+      "title": "Seen from below",
+      "group": "Concrete"
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "Light through the opening of a wall",
+      "title": "Half a window",
+      "group": "Shadow"
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Stairs suspended behind red steel bars",
+      "title": "Steel steps",
+      "group": "Passages"
+    },
+    {
+      "src": "media/equipment/desk.webp",
+      "alt": "An unoccupied wooden desk and lamp beside a window",
+      "title": "Working room",
+      "group": "Furniture"
+    }
+  ]
+}

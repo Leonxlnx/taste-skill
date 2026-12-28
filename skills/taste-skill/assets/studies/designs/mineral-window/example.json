@@ -1,0 +1,13 @@
+{
+  "image": "media/transit/dune.webp",
+  "eyebrow": "Light on the dunes",
+  "title": "Sand glass",
+  "description": "Wind draws a single line between sunlight and shade.",
+  "tint": "#ffe1af",
+  "ink": "#211916",
+  "columns": 15,
+  "radius": 0.22,
+  "refraction": 0.54,
+  "restore": 1.55,
+  "speed": 1
+}

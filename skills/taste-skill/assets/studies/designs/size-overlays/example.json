@@ -1,0 +1,34 @@
+{
+  "title": "How much wall does a picture need?",
+  "lead": "Start with the same short edge on four prints. The square uses the least wall space. A panorama takes twice as much, even before you leave room for a frame.",
+  "prompt": "Compare the small, middle and large proofs. Each outline shares the same scale.",
+  "sizes": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "unit": "cm",
+  "formats": [
+    {
+      "name": "Square",
+      "ratio": 1
+    },
+    {
+      "name": "Portrait",
+      "ratio": 0.8
+    },
+    {
+      "name": "Landscape",
+      "ratio": 1.5
+    },
+    {
+      "name": "Panorama",
+      "ratio": 2
+    }
+  ],
+  "paper": "#eef2dc",
+  "ink": "#253730",
+  "accent": "#ba3922"
+}

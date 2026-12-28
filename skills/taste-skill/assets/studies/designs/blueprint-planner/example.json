@@ -1,0 +1,17 @@
+{
+  "title": "Open shelving",
+  "intro": "Set the number of openings, then turn the unit to check the footprint.",
+  "bays": 4,
+  "rows": 3,
+  "span": 36,
+  "rise": 30,
+  "depth": 32,
+  "thickness": 2,
+  "duration": 540,
+  "paper": "#073779",
+  "ink": "#d9f9ff",
+  "accent": "#e0ff56",
+  "edge": "#14498c",
+  "top": "#2864af",
+  "face": "#78c3e8"
+}

@@ -1,0 +1,134 @@
+{
+  "title": "Field notes",
+  "all": "All plates",
+  "previous": "Prev",
+  "next": "Next",
+  "close": "Close",
+  "ground": "#0a2e2c",
+  "ink": "#d9ffdb",
+  "accent": "#ff957f",
+  "font": "\"Space Grotesk\",Arial,sans-serif",
+  "duration": 540,
+  "frames": [
+    {
+      "title": "Foam line",
+      "category": "Water",
+      "src": "media/transit/surf.webp"
+    },
+    {
+      "title": "October gold",
+      "category": "Land",
+      "src": "media/valley/larches.webp"
+    },
+    {
+      "title": "Lone tree",
+      "category": "Land",
+      "src": "media/transit/dune.webp"
+    },
+    {
+      "title": "Petal rows",
+      "category": "Botany",
+      "src": "media/transit/pink.webp"
+    },
+    {
+      "title": "Frosted pines",
+      "category": "Land",
+      "src": "media/valley/frost.webp"
+    },
+    {
+      "title": "First swell",
+      "category": "Water",
+      "src": "media/transit/ocean.webp"
+    },
+    {
+      "title": "Dune shade",
+      "category": "Land",
+      "src": "media/transit/dunes.webp"
+    },
+    {
+      "title": "Dry plain",
+      "category": "Land",
+      "src": "media/valley/boardwalk.webp"
+    },
+    {
+      "title": "Orange cup",
+      "category": "Botany",
+      "src": "media/transit/poppy.webp"
+    },
+    {
+      "title": "Fishing boat",
+      "category": "Water",
+      "src": "media/community/boat.webp"
+    },
+    {
+      "title": "Boulder field",
+      "category": "Land",
+      "src": "media/valley/field.webp"
+    },
+    {
+      "title": "Ice crystals",
+      "category": "Water",
+      "src": "media/transit/freeze.webp"
+    },
+    {
+      "title": "Cloud belt",
+      "category": "Land",
+      "src": "media/valley/hills.webp"
+    },
+    {
+      "title": "Rose spiral",
+      "category": "Botany",
+      "src": "media/transit/white.webp"
+    },
+    {
+      "title": "Between trees",
+      "category": "Water",
+      "src": "media/community/canoe.webp"
+    },
+    {
+      "title": "Chapel",
+      "category": "Land",
+      "src": "media/brand/snow.webp"
+    },
+    {
+      "title": "At dusk",
+      "category": "Water",
+      "src": "media/community/fishing.webp"
+    },
+    {
+      "title": "Poppy field",
+      "category": "Botany",
+      "src": "media/transit/field.webp"
+    },
+    {
+      "title": "Rock shelf",
+      "category": "Water",
+      "src": "media/community/bank.webp"
+    },
+    {
+      "title": "Weathered wood",
+      "category": "Land",
+      "src": "media/valley/house.webp"
+    },
+    {
+      "title": "Black rock",
+      "category": "Water",
+      "src": "media/transit/cliff.webp"
+    },
+    {
+      "title": "Valley road",
+      "category": "Land",
+      "src": "media/valley/village.webp"
+    },
+    {
+      "title": "Eucalyptus",
+      "category": "Botany",
+      "src": "media/equipment/bundle.webp"
+    },
+    {
+      "title": "Deep winter",
+      "category": "Land",
+      "src": "media/brand/pasture.webp"
+    }
+  ]
+}

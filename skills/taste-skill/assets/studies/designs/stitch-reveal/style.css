@@ -1,0 +1,33 @@
+.stitch-reveal {
+  position:relative;
+  width:100%;
+  height:100%;
+  container-type:size;
+  isolation:isolate;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.stitch-reveal canvas { display:block; width:100%; height:100%; }
+.stitch-reveal button { font:inherit; color:inherit; cursor:pointer; }
+.stitch-reveal:focus-visible, .stitch-reveal button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.stitch-reveal h2, .stitch-reveal p { margin:0; }
+.stitch-reveal { font-family: "Inter Tight",sans-serif; }
+.stitch-reveal .sewn-copy {position:absolute; left:6.4%; top:21%; width:38%; pointer-events:none;}
+.stitch-reveal .sewn-lead {font:500 min(1.05cqw,2.1cqh) "IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.12em;}
+.stitch-reveal h2 {margin:min(2.4cqw,3.8cqh) 0; font:400 min(8.65cqw,13cqh)/.93 "Newsreader",serif;letter-spacing:-.055em;}
+.stitch-reveal h2 span, .stitch-reveal h2 em {display:block}
+.stitch-reveal h2 em {color:var(--sewn);font-weight:300}
+.stitch-reveal .sewn-note {font-size:min(1.7cqw,2.65cqh);line-height:1.28;text-wrap:pretty;max-width:28ch;}
+.stitch-reveal .sewn-switch:not([hidden]) {display:flex;position:absolute;left:6.4%;width:35%;top:75%;gap:3%}
+.stitch-reveal .sewn-switch button {flex:1;background:transparent;border:1px solid currentColor;padding:.5em .35em .3em;font:italic 400 min(2.55cqw,3.8cqh)/1.1 "Newsreader",serif}
+.stitch-reveal .sewn-switch button[aria-pressed=true], .stitch-reveal .sewn-switch button:hover {color:var(--sewn);background:#ffffff0b}
+@container(max-aspect-ratio:104/100) {
+  .stitch-reveal .sewn-copy {top:5.75%;left:7%;width:86%}
+  .stitch-reveal .sewn-lead {font-size:min(2.8cqw,1.58cqh)}
+  .stitch-reveal h2 {margin:2cqh 0 1.2cqh;font-size:min(14.5cqw,7.85cqh)}
+  .stitch-reveal .sewn-note {font-size:min(4cqw,2cqh);max-width:37ch}
+  .stitch-reveal .sewn-switch:not([hidden]) {left:7%;width:86%;top:87%}
+  .stitch-reveal .sewn-switch button {font-size:min(7cqw,3.6cqh)}
+}

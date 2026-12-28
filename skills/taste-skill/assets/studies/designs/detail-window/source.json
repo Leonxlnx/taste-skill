@@ -1,0 +1,14 @@
+{
+  "name": "Detail window",
+  "source": "Topaz Labs",
+  "url": "https://www.topazlabs.com/gigapixel",
+  "section": "Gigapixel, interactive comparison window",
+  "observed": "2026-12-28",
+  "interaction": "Move a square of full detail across the softened print, then hold and drag to magnify both layers in register.",
+  "adaptation": "Hiroshige’s rose mallows from The Met replace the portrait, with a green paper ground, a vermilion grip and local downsampling for comparison.",
+  "kind": "interaction",
+  "references": [],
+  "additionalSources": [
+    "https://www.metmuseum.org/art/collection/search/36721"
+  ]
+}

@@ -1,0 +1,57 @@
+.article-flight {
+  box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; container-type:size; font:400 16px/1.1 "Inter Tight",Arial,sans-serif;
+  text-align:left; color:var(--ink,#211f1a); background:var(--paper,#eeeae1);
+}
+.article-flight *, .article-flight *::before, .article-flight *::after { box-sizing:border-box }
+.article-flight [hidden] { display:none !important }
+.article-flight button {
+  appearance:none; padding:0; border:0; background:none; color:inherit;
+  font:inherit; text-align:inherit; margin:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.article-flight button:focus-visible { outline:3px solid currentColor; outline-offset:-4px; box-shadow:inset 0 0 0 5px var(--paper,#fff) }
+.article-flight .photo { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none }
+.article-flight .fill { position:absolute; inset:0; width:100%; height:100% }
+.article-flight { font-family:"Space Grotesk",sans-serif }
+.article-flight .listing, .article-flight .article { overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:6cqh 5cqw 10cqh; background:var(--paper) }
+.article-flight .mast { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:7cqh }
+.article-flight .title, .article-flight .heading { margin:0; font:500 min(10cqw,17cqh)/.93 "Fraunces",Georgia,serif; color:var(--accent); letter-spacing:-.06em }
+.article-flight .brief { width:21em; max-width:32%; font-size:clamp(15px,1.36cqw,24px); text-wrap:pretty; line-height:1.28 }
+.article-flight .layout { display:grid; grid-template-columns:18% 1fr; gap:4cqw }
+.article-flight .filters { border-top:3px solid var(--accent); padding-top:2cqh }
+.article-flight .label, .article-flight .topic { font:400 clamp(12px,1.03cqw,19px)/1.28 "IBM Plex Mono",monospace; color:var(--accent) }
+.article-flight .tab { display:block; font-size:clamp(15px,1.37cqw,25px); margin-top:1.6cqh; padding:.28em .38em }
+.article-flight .tab[aria-pressed=true], .article-flight .tab:hover { color:var(--paper); background:var(--accent) }
+.article-flight .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5.5cqh 1.4cqw; align-items:start; border-top:3px solid var(--accent); padding-top:2cqh }
+.article-flight .card { display:grid; align-items:center; gap:1.8cqh; min-width:0 }
+.article-flight .feature { grid-column:1/-1; grid-template-columns:55% 1fr; gap:2.4cqw }
+.article-flight .cover, .article-flight .print { display:block; aspect-ratio:1.7; overflow:hidden; width:100%; background:#dbd1b3 }
+.article-flight .copy { display:flex; flex-direction:column; gap:1.3cqh }
+.article-flight .headline { font:450 clamp(18px,2.1cqw,44px)/1.03 "Fraunces",Georgia,serif; letter-spacing:-.036em; text-wrap:balance }
+.article-flight .feature .headline { font-size:clamp(24px,3.8cqw,72px) }
+.article-flight .card:hover .headline { color:var(--accent) }
+.article-flight .lead { line-height:1.28; font-size:clamp(14px,1.2cqw,22px); text-wrap:pretty }
+.article-flight .article { padding-top:4cqh }
+.article-flight .back { padding:12px 0; color:var(--accent); font-size:clamp(16px,1.35cqw,24px); text-decoration:underline; text-underline-offset:.35em }
+.article-flight .opening { display:grid; grid-template-columns:1fr 46%; gap:4cqw; align-items:start; margin:7cqh 0 10cqh }
+.article-flight .heading { font-size:min(7cqw,14cqh) }
+.article-flight .body { display:grid; grid-template-columns:20% 1fr; gap:5cqw; padding-top:3cqh; border-top:3px solid var(--accent) }
+.article-flight .prose { font:400 clamp(20px,2.4cqw,48px)/1.26 "Newsreader",Georgia,serif; max-width:27em; letter-spacing:-.015em }
+.article-flight p { margin:0 0 .8em; text-wrap:pretty }
+.article-flight .flight { position:absolute; left:0; top:0; pointer-events:none; background:#dbd1b3 }
+@container (max-aspect-ratio: 1/1) {
+  .article-flight .mast { display:block; margin-bottom:4cqh }
+  .article-flight .title { font-size:17cqw }
+  .article-flight .brief { margin-top:2cqh; max-width:94%; font-size:4.15cqw }
+  .article-flight .layout, .article-flight .body, .article-flight .opening { display:block }
+  .article-flight .filters { display:flex; align-items:center; flex-wrap:wrap; gap:.3em; padding:1.1cqh 0 }
+  .article-flight .filters .label { display:none }
+  .article-flight .tab { margin:0; font-size:4cqw; padding:.7em .5em }
+  .article-flight .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4cqh 3cqw }
+  .article-flight .feature { grid-template-columns:1fr; gap:2cqh }
+  .article-flight .feature .headline { font-size:8cqw }
+  .article-flight .card:not(.feature) .lead { display:none }
+  .article-flight .heading { font-size:13cqw; margin-bottom:4cqh }
+  .article-flight .opening { margin:4cqh 0 }
+  .article-flight .prose { margin-top:2cqh; font-size:5.6cqw }
+}

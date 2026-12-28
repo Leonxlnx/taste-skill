@@ -1,0 +1,22 @@
+{
+  "images": [
+    "media/retail/twilight.webp",
+    "media/retail/moon.webp",
+    "media/retail/sunshower.webp",
+    "media/brand/kajikazawa.webp"
+  ],
+  "titles": [
+    "Twilight moon",
+    "Bamboo on the bank",
+    "A sudden shower",
+    "At Kajikazawa"
+  ],
+  "title": "River views",
+  "colors": [
+    "#f3d9d4",
+    "#302443"
+  ],
+  "blur": 8,
+  "scale": 1,
+  "speed": 1
+}

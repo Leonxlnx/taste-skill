@@ -1,0 +1,55 @@
+{
+  "title": "When two screens meet",
+  "dek": "Two regular patterns can produce a third that neither printer put on the page.",
+  "body": "Hold the angle near zero and look for the broadest bands. Now turn one screen just a little. Each crossing moves by a fraction, yet the bands travel across the page.",
+  "samples": [
+    {
+      "name": "Lines",
+      "shape": "line",
+      "angle": 4,
+      "ratio": 1,
+      "detail": "Two rows of lines cross. The broad bands appear where their gaps line up."
+    },
+    {
+      "name": "Dots",
+      "shape": "dot",
+      "angle": 8,
+      "ratio": 1,
+      "detail": "The dots fall into larger clusters, with a second grid visible from farther away."
+    },
+    {
+      "name": "Woven",
+      "shape": "grid",
+      "angle": 9,
+      "ratio": 1,
+      "detail": "Every thread has a partner crossing it. Watch the corners of the broad diamonds."
+    },
+    {
+      "name": "Fine lines",
+      "shape": "line",
+      "angle": 1,
+      "ratio": 1.09,
+      "detail": "A change of spacing makes a beat even with the angle close to zero."
+    },
+    {
+      "name": "Offset dots",
+      "shape": "dot",
+      "angle": 0,
+      "ratio": 1.08,
+      "detail": "The two dot grids meet in rows of small dark islands."
+    },
+    {
+      "name": "Open mesh",
+      "shape": "grid",
+      "angle": 30,
+      "ratio": 1.18,
+      "detail": "A wider mesh reveals more of the sheet between the lines."
+    }
+  ],
+  "duration": 20000,
+  "motion": true,
+  "paper": "#f8f6ec",
+  "ink": "#18262b",
+  "first": "#126d83",
+  "second": "#bd4a35"
+}

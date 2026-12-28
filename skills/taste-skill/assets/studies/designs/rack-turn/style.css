@@ -1,0 +1,48 @@
+.rack-turn { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.rack-turn * { box-sizing:border-box }
+.rack-turn button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.rack-turn button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.rack-turn [hidden] { display:none !important }
+.rack-turn .room { height:100%; transition:filter var(--duration),opacity var(--duration) }
+.rack-turn .soft { filter:blur(16px); opacity:.15 }
+.rack-turn .intro { padding:5cqh 6cqw; display:flex; align-items:center; justify-content:space-between; height:26% }
+.rack-turn h2 { font:755 clamp(40px,8cqw,180px)/.95 'Roboto Flex',Arial,sans-serif; margin:0; letter-spacing:-.026em; font-optical-sizing:none }
+.rack-turn p { margin:0; max-width:24ch; font:500 clamp(14px,1.3cqw,22px)/1.3 Archivo,sans-serif }
+.rack-turn .rail { display:flex; justify-content:center; border-top:3px solid; gap:3cqw; height:68%; padding:4cqh 2cqw; perspective:1000px }
+.rack-turn .card { position:relative; height:100%; width:min(35cqw,42cqh); transition:transform var(--duration) cubic-bezier(.15,.83,.3,1),filter var(--duration); transform-origin:top; filter:brightness(.92) }
+.rack-turn .card img { width:100%; height:100%; object-fit:cover; background:#fff; display:block; box-shadow:0 12px 30px #1f13362f }
+.rack-turn .card::before { content:""; position:absolute; top:-4.3cqh; height:4.4cqh; width:45%; border-inline:1px solid; left:27%; box-sizing:border-box }
+.rack-turn .card span { position:absolute; left:0; top:calc(100% + 1.5cqh); font:700 clamp(14px,1.2cqw,20px)/1 'Space Grotesk',sans-serif; transition:opacity 210ms }
+.rack-turn .card:is(:hover,:focus-visible) { transform:rotateY(-7deg) scale(1.055); filter:brightness(1.05); z-index:1 }
+.rack-turn .rail:has(.card:is(:hover,:focus-visible)) .card:not(:hover,:focus-visible) { filter:brightness(.62) }
+.rack-turn .modal { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3cqh }
+.rack-turn .exit { position:absolute; top:4cqh; right:5cqw; width:48px; height:48px; line-height:1; font-size:30px; border:1px solid; border-radius:50%; z-index:2 }
+.rack-turn .spin { height:min(62cqh,99cqw); width:min(43cqh,70cqw); cursor:grab; touch-action:none; perspective:1400px; transform-origin:top left }
+.rack-turn .spin:active { cursor:grabbing }
+.rack-turn .axis { display:block; width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform var(--duration) cubic-bezier(.2,.8,.2,1) }
+.rack-turn .axis.dragging { transition:none }
+.rack-turn .axis img { display:block; width:100%; height:100%; backface-visibility:hidden; position:absolute; inset:0; object-fit:cover; box-shadow:0 17px 25px #20152a22 }
+.rack-turn .reverse { transform:rotateY(180deg) }
+.rack-turn .info { text-align:center }
+.rack-turn .name { font:750 clamp(22px,3cqw,48px)/1 'Roboto Flex',Arial,sans-serif; letter-spacing:-.024em }
+.rack-turn .fabric { font-size:clamp(14px,1.25cqw,22px); margin-top:.5em }
+.rack-turn .faces { display:inline-flex; margin-top:2cqh; border:1px solid }
+.rack-turn .faces button { min-width:106px; min-height:44px; font-size:14px; font-weight:650 }
+.rack-turn .faces [aria-pressed=true],.rack-turn .exit:hover { background:var(--ink); color:var(--paper) }
+@container (max-aspect-ratio:1) {
+  .rack-turn .intro { flex-direction:column; justify-content:center; align-items:start; gap:3cqh; height:33% }
+  .rack-turn h2 { font-size:min(14cqw,10cqh) }
+  .rack-turn p { max-width:32ch }
+  .rack-turn .rail { height:min(56cqh,75cqw) }
+  .rack-turn .card { width:43cqw }
+  .rack-turn .card span { font-size:13px }
+  .rack-turn .spin { width:min(78cqw,42cqh); height:min(111cqw,60cqh) }
+}
+@container (max-height:460px) {
+  .rack-turn h2 { font-size:14cqh }
+  .rack-turn .name { font-size:21px }
+  .rack-turn .spin { height:55cqh; width:39cqh }
+  .rack-turn .faces button { min-height:35px }
+}
+
+@media (prefers-reduced-motion:reduce) { .rack-turn *, .rack-turn *::before, .rack-turn *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

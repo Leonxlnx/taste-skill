@@ -1,0 +1,61 @@
+.reader-settings {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--rs-ink); background: var(--rs-paper);
+}
+.reader-settings * { box-sizing: border-box; }
+.reader-settings :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.reader-settings button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.reader-settings :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.reader-settings .rs-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.reader-settings .rs-view:focus-visible { outline-offset: -5px; }
+
+.reader-settings { --rs-rule: color-mix(in srgb, currentColor 32%, transparent); --rs-action: var(--rs-accent); }
+.reader-settings.rs-dark { background: var(--rs-night); color: var(--rs-pale); --rs-action: #ffba89; }
+.reader-settings .rs-view { font-family: 'Inter Tight', sans-serif; }
+.reader-settings .rs-layout {
+  margin: 0 auto; padding: 7cqh 0 15cqh; display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 13cqw, 205px); gap: 5.2cqw; width: min(81%, 1340px);
+}
+.reader-settings .rs-copy {
+  font: 435 calc(clamp(19px, 1.65cqw, 31px) * var(--rs-scale))/1.51 'Newsreader', Georgia, serif;
+  max-width: 33em; justify-self: center; display: flow-root;
+}
+.reader-settings.rs-wide .rs-layout { width: 92%; }
+.reader-settings.rs-wide .rs-copy { max-width: none; }
+.reader-settings .rs-title {
+  font: 500 2.85em/1 'Bodoni Moda', Georgia, serif; letter-spacing: -.033em; word-spacing: .047em;
+  border-bottom: 1px solid currentColor; padding-bottom: .28em; margin-bottom: .44em;
+}
+.reader-settings .rs-plate { float: right; width: 40%; margin: .15em 0 1.2em 1.25em; }
+.reader-settings .rs-image { width: 100%; aspect-ratio: 1.1; display: block; object-fit: cover; }
+.reader-settings .rs-caption { font: 460 .67em/1.35 'Inter Tight', sans-serif; padding: .65em 0; border-bottom: 1px solid var(--rs-rule); }
+.reader-settings .rs-heading { font: italic 550 1.55em/1.08 'Newsreader', Georgia, serif; margin: 1.09em 0 .38em; color: var(--rs-action); }
+.reader-settings .rs-settings {
+  position: sticky; top: 5cqh; text-align: left; font-size: clamp(14px, 1.08cqw, 21px); color: inherit;
+}
+.reader-settings .rs-label { font-size: 1.05em; font-weight: 630; border-bottom: 1px solid currentColor; padding-bottom: .7em; }
+.reader-settings .rs-group { border: 0; min-width: 0; margin-top: 1.3em; }
+.reader-settings .rs-name { display: block; width: 100%; border-bottom: 1px solid var(--rs-rule); padding-bottom: .6em; margin-bottom: .6em; }
+.reader-settings .rs-choice { display: flex; align-items: center; gap: .58em; min-height: 2.1em; cursor: pointer; }
+.reader-settings .rs-input { margin: 0; width: 1.08em; height: 1.08em; font: inherit; accent-color: var(--rs-action); cursor: pointer; }
+.reader-settings .rs-toggle { display: none; }
+@container (max-width: 680px) {
+  .reader-settings .rs-layout { display: flex; flex-direction: column-reverse; gap: 6cqw; width: 84%; padding-top: 4cqw; }
+  .reader-settings .rs-copy { font-size: calc(19px * var(--rs-scale)); width: 100%; }
+  .reader-settings .rs-title { font-size: min(14cqw, 2.4em); }
+  .reader-settings .rs-plate { width: 48%; margin-left: .78em; }
+  .reader-settings .rs-toggle {
+    display: block; position: sticky; top: 0; z-index: 3; width: 100%; color: var(--rs-action);
+    font: 550 16px/1 'Inter Tight', sans-serif; padding: 1em 5cqw; text-align: right;
+    border-bottom: 1px solid var(--rs-rule); background: var(--rs-paper);
+  }
+  .reader-settings.rs-dark .rs-toggle, .reader-settings.rs-dark .rs-settings { background: var(--rs-night); }
+  .reader-settings .rs-settings:not([hidden]) {
+    display: grid; grid-template-columns: 1.15fr 1fr .95fr; position: absolute; top: 48px; left: 0; z-index: 2;
+    width: 100%; padding: 2px 6cqw 15px; background: var(--rs-paper); border-bottom: 1px solid currentColor;
+  }
+  .reader-settings .rs-label { display: none; }
+  .reader-settings .rs-choice { min-height: 2.7em; gap: .35em; }
+  .reader-settings .rs-layout { position: static; }
+  .reader-settings.rs-open .rs-settings { position: sticky; top: 48px; margin-inline: -7%; width: 114%; }
+}

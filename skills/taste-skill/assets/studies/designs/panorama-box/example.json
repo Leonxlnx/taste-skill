@@ -1,0 +1,17 @@
+{
+  "description": "Open a sleeve of mountain prints and part the photographs to expose the insert.",
+  "coverTitle": "The high pass",
+  "series": "Mountain studies",
+  "cover": "media/valley/boardwalk.webp",
+  "panorama": "media/valley/trees.webp",
+  "panoramaTitle": "Valley floor",
+  "panoramaBy": "Roman Schurte",
+  "inside": "media/valley/frost.webp",
+  "insideTitle": "Winter ridge",
+  "insideBy": "Gérôme Bruneau",
+  "duration": 910,
+  "paper": "#3c2426",
+  "ink": "#fffdf0",
+  "stage": "#00625f",
+  "band": "#e64d32"
+}

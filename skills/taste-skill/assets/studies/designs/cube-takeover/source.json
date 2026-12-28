@@ -1,0 +1,15 @@
+{
+  "name": "Rotating picture cube",
+  "source": "Oscar Pico",
+  "url": "https://www.oscarpico.es/",
+  "section": "Opening two-face picture rotation and full-bleed transition",
+  "observed": "2026-12-28",
+  "interaction": "Tilt a suspended photograph to see its upper face, then scroll through the quarter-turn until that second image fills the stage.",
+  "adaptation": "Climbing photographs replace the fashion and furniture pairing, with slate-blue space, two serif and sans captions and a pointer-controlled preview.",
+  "kind": "transition",
+  "references": [],
+  "additionalSources": [
+    "https://unsplash.com/photos/climbing-rope-and-carabiners-attached-to-rock-face-of-rock-1n08psrrdlM",
+    "https://unsplash.com/photos/a-woman-climbing-up-a-mountain-with-a-rope-zljB8hHbEVQ"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "title": "Painted secretary",
+  "period": "Venice, c. 1730–35",
+  "views": [
+    {
+      "name": "Closed cabinet",
+      "src": "media/objects/desk.webp",
+      "points": [
+        {
+          "name": "Crest",
+          "note": "Look past the carved finials. A tiny landscape follows the arch above the two mirrors.",
+          "src": "media/objects/desk-4.webp",
+          "x": 59,
+          "y": 15
+        },
+        {
+          "name": "Landscape",
+          "note": "A strip of trees turns a narrow panel of varnished wood into a distant hillside.",
+          "src": "media/objects/desk-5.webp",
+          "x": 43,
+          "y": 59
+        },
+        {
+          "name": "Flowers",
+          "note": "Coloured prints were cut to shape and fixed to the painted surface before varnishing.",
+          "src": "media/objects/desk-6.webp",
+          "x": 61,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "name": "One open door",
+      "src": "media/objects/desk-1.webp",
+      "points": [
+        {
+          "name": "Crest",
+          "note": "Look past the carved finials. A tiny landscape follows the arch above the two mirrors.",
+          "src": "media/objects/desk-4.webp",
+          "x": 58,
+          "y": 14
+        },
+        {
+          "name": "Flowers",
+          "note": "Coloured prints were cut to shape and fixed to the painted surface before varnishing.",
+          "src": "media/objects/desk-6.webp",
+          "x": 77,
+          "y": 39
+        },
+        {
+          "name": "Writing flap",
+          "note": "The fall front opens into a desk. Its present silk lining was added after the cabinet was made.",
+          "src": "media/objects/desk-7.webp",
+          "x": 43,
+          "y": 68
+        }
+      ]
+    },
+    {
+      "name": "Open desk",
+      "src": "media/objects/desk-2.webp",
+      "points": [
+        {
+          "name": "Crest",
+          "note": "Look past the carved finials. A tiny landscape follows the arch above the two mirrors.",
+          "src": "media/objects/desk-4.webp",
+          "x": 62,
+          "y": 15
+        },
+        {
+          "name": "Drawers",
+          "note": "Small drawers rise in pairs either side of a central arched door. Even the drawer fronts carry miniature scenes.",
+          "src": "media/objects/desk-3.webp",
+          "x": 45,
+          "y": 38
+        },
+        {
+          "name": "Flowers",
+          "note": "Coloured prints were cut to shape and fixed to the painted surface before varnishing.",
+          "src": "media/objects/desk-6.webp",
+          "x": 76,
+          "y": 45
+        },
+        {
+          "name": "Writing flap",
+          "note": "The fall front opens into a desk. Its present silk lining was added after the cabinet was made.",
+          "src": "media/objects/desk-7.webp",
+          "x": 58,
+          "y": 68
+        }
+      ]
+    }
+  ],
+  "duration": 375,
+  "paper": "#093e32",
+  "ink": "#c8f4dc",
+  "card": "#ffe8a6"
+}

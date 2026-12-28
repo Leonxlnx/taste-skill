@@ -1,0 +1,16 @@
+{
+  "image": "media/cuts/jump.webp",
+  "title": "Last light",
+  "italic": "on concrete",
+  "body": "A skateboard lifts clear of the bowl. For one instant, the wheels hang above the sun.",
+  "credit": "Photo by Travis Macfarlane",
+  "colors": [
+    "#ebedce",
+    "#19332e",
+    "#fc591f"
+  ],
+  "bands": 33,
+  "travel": 0.27,
+  "scan": 0.39,
+  "speed": 1
+}

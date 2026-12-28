@@ -218,7 +218,7 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 다음 도구는 전체 키트용입니다. 위의 과정은 경량 패키지로 진행할 수 있습니다.
 
-[웹사이트 사례 모음](skills/taste-skill/assets/studies/README.md)에는 실제 사이트의 인터랙션을 바탕으로 만든 편집 가능한 컴포넌트 112개와 레이아웃 4개가 있습니다. 저장소 루트에서 `node skills/taste-skill/scripts/studies.mjs --gallery` 명령을 실행하세요. **Customize**에서 수정한 후 **Get files**를 누르면 설정이 반영된 React, TypeScript, HTML 파일과 선택한 미디어를 받을 수 있습니다.
+[웹사이트 사례 모음](skills/taste-skill/assets/studies/README.md)에는 실제 사이트의 인터랙션을 바탕으로 만든 편집 가능한 컴포넌트 183개와 레이아웃 6개가 있습니다. 저장소 루트에서 `node skills/taste-skill/scripts/studies.mjs --gallery` 명령을 실행하세요. **Customize**에서 수정한 후 **Get files**를 누르면 설정이 반영된 React, TypeScript, HTML 파일과 선택한 미디어를 받을 수 있습니다.
 
 [2.5의 동작 방식](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 

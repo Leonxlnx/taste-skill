@@ -1,0 +1,40 @@
+{
+  "title": "Coastlines",
+  "close": "Close",
+  "frames": [
+    {
+      "title": "Undertow",
+      "src": "media/transit/surf.webp"
+    },
+    {
+      "title": "First swell",
+      "src": "media/transit/ocean.webp"
+    },
+    {
+      "title": "Moon jelly",
+      "src": "media/cuts/moon.webp"
+    },
+    {
+      "title": "Blue hour",
+      "src": "media/community/fishing.webp"
+    },
+    {
+      "title": "Casting",
+      "src": "media/community/boat.webp"
+    },
+    {
+      "title": "Drifters",
+      "src": "media/cuts/swarm.webp"
+    },
+    {
+      "title": "Windward",
+      "src": "media/transit/cliff.webp"
+    }
+  ],
+  "perspective": 0.15,
+  "duration": 620,
+  "ground": "#001d39",
+  "ink": "#d9edea",
+  "accent": "#89e2fa",
+  "font": "\"Archivo\",Arial,sans-serif"
+}

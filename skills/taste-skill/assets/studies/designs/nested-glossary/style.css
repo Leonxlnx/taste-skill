@@ -1,0 +1,44 @@
+.nested-glossary {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--ng-ink); background: var(--ng-paper);
+}
+.nested-glossary * { box-sizing: border-box; }
+.nested-glossary :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.nested-glossary button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.nested-glossary :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.nested-glossary .ng-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.nested-glossary .ng-view:focus-visible { outline-offset: -5px; }
+
+.nested-glossary .ng-view { padding: 8cqh 8cqw; font: 460 clamp(18px,1.56cqw,26px)/1.44 'Inter Tight', sans-serif; }
+.nested-glossary .ng-book { width: min(100%, 38em); margin: 6cqh auto; }
+.nested-glossary .ng-entry { margin-bottom: 1.2em; }
+.nested-glossary .ng-trigger { border-bottom: 1.5px dashed currentColor; line-height: 1.13; color: var(--ng-accent); text-align: left; }
+.nested-glossary .ng-trigger::before { content: '+'; margin-right: .18em; }
+.nested-glossary .ng-trigger[aria-expanded="true"]::before { content: '−'; }
+.nested-glossary .ng-entry > .ng-trigger { font: 400 clamp(49px,6.6cqw,120px)/1 'Instrument Serif', Georgia, serif; }
+.nested-glossary .ng-definition {
+  display: block; position: relative; margin: 1.45em 0; border: 1px solid currentColor; padding: 1.5em;
+  background: var(--ng-paper);
+}
+.nested-glossary .ng-definition[hidden] { display: none; }
+.nested-glossary .ng-definition::before {
+  content: ''; position: absolute; top: -1px; left: var(--ng-pin, 15%); width: .89em; aspect-ratio: 1;
+  background: inherit; transform: translate(-50%,-50%) rotate(45deg); border-top: 1px solid; border-left: 1px solid;
+}
+.nested-glossary .ng-photo { display: block; width: 100%; max-height: 25cqh; object-fit: cover; margin-bottom: 1.1em; }
+.nested-glossary .ng-definition .ng-definition { font-size: .95em; margin-inline: -.5em; padding: 1.3em; }
+.nested-glossary .ng-definition .ng-definition .ng-photo { max-height: 16cqh; }
+.nested-glossary .ng-close {
+  position: absolute; z-index: 1; top: 0; right: 0; font: 450 1.25em/1 'Inter Tight', sans-serif;
+  width: 1.32em; height: 1.32em; background: var(--ng-paper);
+}
+.nested-glossary .ng-reset {
+  position: sticky; float: right; top: 0; z-index: 2; background: var(--ng-paper);
+  font-size: .85em; line-height: 2; text-decoration: underline; text-underline-offset: .26em;
+}
+@container (max-width: 720px) {
+  .nested-glossary .ng-view { padding: 3cqh 6cqw; }
+  .nested-glossary .ng-book { margin-block: 9cqh; }
+  .nested-glossary .ng-definition, .nested-glossary .ng-definition .ng-definition { padding: 1.85em 1em 1em; }
+  .nested-glossary .ng-close { width: 1.6em; height: 1.6em; }
+}

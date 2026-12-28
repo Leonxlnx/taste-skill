@@ -1,0 +1,23 @@
+{
+  "heading": "On limestone",
+  "expand": "Enlarge",
+  "collapse": "Contact sheet",
+  "paper": "#f1efdf",
+  "ink": "#282315",
+  "tint": "#d07843",
+  "duration": 1150,
+  "frames": [
+    {
+      "image": "media/cuts/face.webp",
+      "title": "Crossing the face"
+    },
+    {
+      "image": "media/cuts/hand.webp",
+      "title": "A narrow crack"
+    },
+    {
+      "image": "media/cuts/rope.webp",
+      "title": "On the rope"
+    }
+  ]
+}

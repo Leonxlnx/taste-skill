@@ -1,0 +1,43 @@
+.shutter-roll { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.shutter-roll * { box-sizing:border-box }
+.shutter-roll button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.shutter-roll button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.shutter-roll [hidden] { display:none !important }
+
+.shutter-roll { display:flex; background:var(--paper); font-family:Consolas,monospace }
+.shutter-roll .copy { width:38%; display:flex; flex-direction:column; justify-content:center; padding:4cqw 3.8cqw; border-right:1px solid #ffffff50 }
+.shutter-roll .count { color:var(--accent); font-size:clamp(14px,1.3cqw,22px) }
+.shutter-roll h2 { font:700 min(6.6cqw,12cqh)/.93 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; letter-spacing:-.025em; max-width:9ch; margin:3cqh 0 }
+.shutter-roll p { font-size:clamp(14px,min(1.31cqw,2.4cqh),22px); line-height:1.4; max-width:33ch; margin:0 }
+.shutter-roll .studio { flex:1; display:grid; place-items:center; background:var(--studio) }
+.shutter-roll .camera { width:min(38cqw,44cqh); border-radius:4cqh; padding:1.35cqh; background:#14151b; box-shadow:inset 0 0 0 1px #fff4,0 1.5cqh 3cqh #10081830 }
+.shutter-roll .finder { position:relative; overflow:hidden; aspect-ratio:.75; background:#000; border-radius:3cqh 3cqh 0 0 }
+.shutter-roll .finder img { display:block; width:100%; height:100%; object-fit:cover; transition:transform var(--duration),filter calc(var(--duration) * .55) }
+.shutter-roll .histogram { position:absolute; width:30%; right:5%; top:5%; background:#15152988; border:1px solid #ffffff60; border-radius:4px }
+.shutter-roll .caption { position:absolute; bottom:0; width:100%; padding:11% 5% 4%; font-size:clamp(12px,1.65cqh,20px); background:linear-gradient(transparent,#090917ac) }
+.shutter-roll .exposure, .shutter-roll .controls { display:flex; justify-content:space-between; align-items:center; font-size:clamp(13px,1.9cqh,20px); color:var(--ink); padding:0 6% }
+.shutter-roll .exposure { border-bottom:1px solid #fff3; padding-block:.7cqh }
+.shutter-roll .controls { min-height:10cqh; padding-block:1.4cqh }
+.shutter-roll .camera button { min-width:36px; min-height:34px }
+.shutter-roll .camera button:disabled { opacity:.32; cursor:default }
+.shutter-roll .exposure button { font-size:1.5em }
+.shutter-roll .camera button[aria-pressed=true] { color:var(--accent) }
+.shutter-roll .release { height:max(38px,7cqh); aspect-ratio:1; border-radius:50%; background:var(--ink); box-shadow:inset 0 0 0 3px #14151b,0 0 0 2px var(--ink); transition:transform 150ms }
+.shutter-roll .release:active { transform:scale(.88); background:var(--accent) }
+@container (aspect-ratio < 1/1) {
+  .shutter-roll .copy { position:absolute; inset:0 0 76%; width:auto; padding:3cqh 6cqw; border:0 }
+  .shutter-roll .count { font-size:13px }
+  .shutter-roll h2 { font-size:min(10cqw,5.8cqh); max-width:none; margin:1cqh 0 }
+  .shutter-roll p { max-width:52ch; font-size:min(3.55cqw,1.85cqh) }
+  .shutter-roll .studio { position:absolute; inset:24% 0 0 }
+  .shutter-roll .camera { width:min(79cqw,40cqh); padding:1.15cqh }
+  .shutter-roll .controls { min-height:8.7cqh }
+}
+@container (height < 495px) and (aspect-ratio >= 1/1) {
+  .shutter-roll .camera { width:min(34cqw,42cqh) }
+  .shutter-roll .copy { padding:2cqw }
+  .shutter-roll p { font-size:11px }
+  .shutter-roll .controls { padding-inline:2% }
+  .shutter-roll .camera button { min-width:30px; min-height:28px }
+}
+@media (prefers-reduced-motion:reduce) { .shutter-roll *, .shutter-roll *::before, .shutter-roll *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

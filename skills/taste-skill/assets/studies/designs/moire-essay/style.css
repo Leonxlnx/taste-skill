@@ -1,0 +1,47 @@
+.moire-essay {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--me-ink); background: var(--me-paper);
+}
+.moire-essay * { box-sizing: border-box; }
+.moire-essay :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.moire-essay button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.moire-essay :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.moire-essay .me-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.moire-essay .me-view:focus-visible { outline-offset: -5px; }
+
+.moire-essay .me-view { font: 470 clamp(16px,1.42cqw,26px)/1.44 'Newsreader', Georgia, serif; padding: 6cqh 8cqw; }
+.moire-essay .me-lead, .moire-essay .me-body { width: min(100%, 41em); margin: auto; }
+.moire-essay .me-title { font: 620 clamp(36px,5.3cqw,100px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.033em; word-spacing: .047em; }
+.moire-essay .me-dek { margin-top: .6em; font-size: 1.28em; line-height: 1.18; max-width: 33em; }
+.moire-essay .me-experiment {
+  margin: 3.5cqh auto; border-block: 1px solid currentColor; padding-block: 3.7cqh;
+  display: grid; width: min(100%, 49em); grid-template-columns: 1.3fr 1fr; gap: 1em 4cqw; align-items: center;
+}
+.moire-essay .me-drawing, .moire-essay .me-tile {
+  display: block; position: relative; overflow: hidden; isolation: isolate;
+  --me-pitch: clamp(5px,.72cqw,15px);
+}
+.moire-essay .me-drawing { width: 100%; aspect-ratio: 1.19; grid-row: span 2; }
+.moire-essay .me-sheet { position: absolute; inset: -65%; background-size: var(--me-pitch) var(--me-pitch); }
+.moire-essay .me-first { color: var(--me-first); }
+.moire-essay .me-second { color: var(--me-second); mix-blend-mode: multiply; }
+.moire-essay .me-settings { font: 470 clamp(13px,1.05cqw,19px)/1.1 'Inter Tight', sans-serif; }
+.moire-essay .me-tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45em; }
+.moire-essay .me-preview { padding: .3em; border: 1px solid transparent; }
+.moire-essay .me-tile { height: 2.45em; --me-pitch: 5px; }
+.moire-essay .me-name { display: block; padding-block: .4em .15em; }
+.moire-essay .me-preview:is(:hover,[aria-pressed="true"]) { border-color: currentColor; }
+.moire-essay .me-row, .moire-essay .me-label { display: flex; align-items: center; gap: .85em; margin-top: 1em; }
+.moire-essay .me-control { padding: .6em .85em; border: 1px solid currentColor; min-height: 38px; }
+.moire-essay .me-control:first-child { color: var(--me-paper); background: var(--me-ink); min-width: 5.2em; }
+.moire-essay .me-value { margin-left: auto; font-family: 'IBM Plex Mono', monospace; }
+.moire-essay .me-text { width: 4.2em; }
+.moire-essay .me-range { flex: 1; min-width: 0; accent-color: var(--me-first); cursor: ew-resize; }
+.moire-essay .me-caption { font-style: italic; line-height: 1.24; }
+@container (max-width: 710px) {
+  .moire-essay .me-view { padding: 5cqw; }
+  .moire-essay .me-dek { font-size: 1.14em; }
+  .moire-essay .me-experiment { margin-top: 5cqw; padding-block: 5cqw; grid-template-columns: 1fr; }
+  .moire-essay .me-drawing { aspect-ratio: 1.6; }
+  .moire-essay .me-range { height: 23px; }
+}

@@ -1,0 +1,40 @@
+.its-stories{box-sizing:border-box;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;width:100%;height:100%;min-height:320px;container-type:size;background:var(--its-paper,#ede9e0);color:var(--its-ink,#12181c);font:500 1rem/1.1 var(--its-face,"Newsreader"),serif}
+.its-stories [hidden]{display:none}
+.its-stories .its-heading{padding:clamp(16px,5cqh,65px) 7cqw clamp(13px,3cqh,40px);margin:0;font:inherit;font-size:clamp(25px,min(5.4cqw,7.6cqh),96px);letter-spacing:-.05em}
+.its-stage{grid-row:2;min-height:0;display:grid;align-items:stretch;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.its-stage:active{cursor:grabbing}
+.its-lane{box-sizing:border-box;position:relative;height:100%;display:flex;width:100cqw;gap:1.55cqw;padding:0 7cqw;transform:translate3d(calc(var(--its-shift,0px) + var(--its-dx,0px)),0,0);transition:transform .68s cubic-bezier(.2,.72,.24,1)}
+.its-lane[data-drag]{transition:none}
+.its-lane .its-item{margin:0;display:flex;align-items:flex-start;justify-content:center;text-align:center;isolation:isolate;position:relative;overflow:hidden;flex:none;width:100%;height:100%;border-radius:var(--its-curve,5px);color:white;background:#193143}
+.its-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#090d11a4,transparent 58%);z-index:-1}
+.its-item[data-place=left]{align-items:center;justify-content:flex-start;text-align:left}
+.its-item[data-place=right]{align-items:center;justify-content:flex-end;text-align:left}
+.its-item[data-place=left]::after{background:linear-gradient(to right,#071017bf,transparent 70%)}
+.its-item[data-place=right]::after{background:linear-gradient(to left,#071017bf,transparent 70%)}
+.its-item[data-tone=light]{color:#111723}
+.its-item[data-tone=light]::after{background:linear-gradient(to bottom,#fff9,transparent 57%)}
+.its-item .its-photo,.its-item .its-film{display:block;width:100%;height:100%;max-width:none;position:absolute;inset:0;object-fit:cover;pointer-events:none;z-index:-2}
+.its-caption{box-sizing:border-box;display:grid;gap:1.6cqh;padding:min(6cqh,5cqw);max-width:70%}
+.its-label{font:500 clamp(10px,1cqw,17px)/1.3 var(--its-face2,"IBM Plex Mono"),monospace;text-transform:uppercase;letter-spacing:.11em}
+.its-title{white-space:pre-line;font:inherit;font-size:clamp(22px,min(4.5cqw,7.5cqh),84px);line-height:1;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.its-foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:clamp(8px,2.7cqh,36px) 3cqw;grid-row:3}
+.its-rail,.its-foot .its-toggle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:0;color:inherit;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:50px;height:44px}
+.its-rail{padding:0 9px;min-width:0}
+.its-foot button{cursor:pointer;appearance:none;color:inherit;font:600 14px/1 system-ui,sans-serif}
+.its-foot button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.its-toggle{flex:0 0 44px}
+.its-rail .its-dot{display:flex;justify-content:center;align-items:center;background:transparent;border:0;padding:0;min-width:0;flex:0 1 27px;width:27px;height:44px;transition:width .38s,flex-basis .38s}
+.its-track{width:7px;display:block;height:7px;border-radius:20px;overflow:hidden;background:color-mix(in srgb,currentColor 42%,transparent);transition:width .38s}
+.its-dot:hover .its-track{background:color-mix(in srgb,currentColor 64%,transparent)}
+.its-rail .its-dot[aria-current=true]{flex-basis:57px;width:57px}
+.its-dot[aria-current=true] .its-track{width:76%;background:color-mix(in srgb,currentColor 23%,transparent)}
+.its-fill{display:block;width:100%;height:100%;border-radius:20px;background:currentColor;transform-origin:left center}
+@container(max-width:640px){
+ .its-stories .its-heading{font-size:clamp(26px,8cqw,50px)}
+ .its-lane{gap:3cqw}
+ .its-item[data-place]{justify-content:center;text-align:center;align-items:flex-start}
+ .its-item:not([data-tone=light])::after{background:linear-gradient(to bottom,#060c13b5,transparent 67%)}
+ .its-caption{padding:6cqh 4cqw;max-width:96%}
+ .its-title{font-size:clamp(24px,min(9cqw,7.5cqh),50px)}
+}
+@media(prefers-reduced-motion:reduce){.its-stories .its-lane,.its-stories .its-rail *{transition:none}}

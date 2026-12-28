@@ -1,0 +1,38 @@
+.tile-takeover { position:relative; width:100%; height:100%; overflow:hidden; container-type:size; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; isolation:isolate }
+.tile-takeover * { box-sizing:border-box }
+.tile-takeover button { border:0; border-radius:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.tile-takeover button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.tile-takeover [hidden] { display:none !important }
+.tile-takeover .viewport { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin }
+.tile-takeover .grid { padding:1.55cqw; display:grid; grid-template-columns:repeat(3,1fr); gap:1.3cqw }
+.tile-takeover .tile { display:grid; place-items:center; position:relative; border-radius:1.35cqw; height:min(38cqw,76cqh); background:var(--tone); color:var(--type); overflow:hidden; isolation:isolate }
+.tile-takeover .tile:focus-visible { outline:3px solid var(--ink) }
+.tile-takeover .disc,.tile-takeover .large { display:block; position:relative; width:65%; aspect-ratio:1; border-radius:50%; overflow:hidden; box-shadow:0 3px 0 #f4f3ef,0 6px 0 #5c482e,0 15px 25px #0004; transform:rotate(-8deg); transition:transform calc(var(--duration) * .45) cubic-bezier(.15,.83,.3,1) }
+.tile-takeover img { width:100%; height:100%; position:absolute; display:block; object-fit:cover; border-radius:50% }
+.tile-takeover .type { position:absolute; width:100%; top:0; left:0; font:900 6.5cqw/.94 Archivo,Arial,sans-serif; text-transform:uppercase; letter-spacing:-.08em; opacity:0; transform:translateY(-13%); transition:opacity .25s,transform calc(var(--duration) * .6) cubic-bezier(.15,.83,.3,1) }
+.tile-takeover .type span { display:block; white-space:nowrap; text-align:center; width:fit-content; position:relative; left:50%; transform:translateX(-50%) }
+.tile-takeover .type span:nth-child(odd) { transform:translateX(-66%) }
+.tile-takeover .tile:is(:hover,:focus-visible) .type { opacity:1; transform:translateY(-2%) }
+.tile-takeover .tile:is(:hover,:focus-visible) .disc { transform:translateY(-4%) scale(1.09) rotate(5deg) }
+.tile-takeover .open { position:absolute; width:49px; height:49px; display:grid; place-items:center; left:50%; top:52%; background:var(--paper); color:var(--ink); font-size:26px; border-radius:50%; transform:translate(-50%,0) scale(.5); opacity:0; transition:transform .28s,opacity .28s }
+.tile-takeover .tile:is(:hover,:focus-visible) .open { opacity:1; transform:translate(-50%,-50%) scale(1) }
+.tile-takeover .zoom { position:absolute; inset:0; background:var(--tone); color:var(--type); display:grid; place-items:center }
+.tile-takeover .large { width:min(48cqw,67cqh); transform:rotate(7deg); z-index:1 }
+.tile-takeover h2 { position:absolute; font:930 min(24cqw,41cqh)/.95 Archivo,Arial,sans-serif; margin:0; letter-spacing:-.09em; text-transform:uppercase }
+.tile-takeover p { position:absolute; bottom:4.7cqh; font:640 clamp(16px,1.8cqw,32px)/1.2 Archivo,sans-serif; max-width:76cqw; text-align:center; margin:0; letter-spacing:-.03em }
+.tile-takeover .exit { position:absolute; top:4cqh; right:3cqw; width:46px; height:46px; font-size:28px; border-radius:50%; border:2px solid; z-index:2 }
+.tile-takeover .exit:hover { background:var(--type); color:var(--tone) }
+.tile-takeover .wipe { position:absolute; inset:0; pointer-events:none; z-index:5; isolation:isolate }
+.tile-takeover .wipe:has(img) { pointer-events:all }
+.tile-takeover .disk { box-shadow:0 0 15px #0003 }
+@container (max-aspect-ratio:1) {
+ .tile-takeover .grid { grid-template-columns:repeat(2,1fr); padding:3cqw; gap:2.5cqw }
+ .tile-takeover .tile { height:max(52cqw,30cqh); border-radius:2.2cqw }
+ .tile-takeover .disc { width:77% }
+ .tile-takeover .type { font-size:11cqw }
+ .tile-takeover .large { width:78cqw }
+ .tile-takeover h2 { top:20%; font-size:21cqw }
+ .tile-takeover p { bottom:14%; font-size:19px }
+}
+
+@media (prefers-reduced-motion:reduce) { .tile-takeover *, .tile-takeover *::before, .tile-takeover *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important } }

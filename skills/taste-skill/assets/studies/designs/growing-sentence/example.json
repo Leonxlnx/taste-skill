@@ -1,0 +1,57 @@
+{
+  "lead": "One evening on the platform",
+  "sentence": [
+    "I",
+    " ",
+    "waited",
+    " for ",
+    "the train",
+    "."
+  ],
+  "expansions": [
+    {
+      "from": "I",
+      "to": [
+        "At dusk,",
+        " I"
+      ]
+    },
+    {
+      "from": "At dusk,",
+      "to": [
+        "As the platform lights came on,"
+      ]
+    },
+    {
+      "from": "waited",
+      "to": [
+        "stood ",
+        "under the clock",
+        " and waited"
+      ]
+    },
+    {
+      "from": "under the clock",
+      "to": [
+        "under the station clock, which had stopped at noon,"
+      ]
+    },
+    {
+      "from": "the train",
+      "to": [
+        "the last train to ",
+        "the coast"
+      ]
+    },
+    {
+      "from": "the coast",
+      "to": [
+        "the little port where my father kept his boat"
+      ]
+    }
+  ],
+  "duration": 450,
+  "paper": "#253b86",
+  "ink": "#ffefce",
+  "highlight": "#405ba8"
+}

@@ -1,0 +1,13 @@
+@import "../interval-stories/style.css";
+@import "../feature-focus/style.css";
+@import "../wavefront-halo/style.css";
+@import "../cutaway-scroll/style.css";
+.solar-journal{position:relative;isolation:isolate;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;outline-offset:-3px}
+.solar-journal>.sj-scenes,.solar-journal>.sj-object,.solar-journal>.sj-title{height:100%;min-height:320px}
+.solar-journal .feature-focus .ff-photo{filter:none;object-position:center}
+.solar-journal .feature-focus .ff-overview{width:min(59cqw,102cqh);height:min(55.7cqw,96.3cqh);filter:none;mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
+.solar-journal .feature-focus .ff-scene::after{background:linear-gradient(90deg,var(--ff-ground) 28%,transparent 55%)}
+@container feature-focus (max-aspect-ratio:1/1){
+ .solar-journal .feature-focus .ff-overview{width:min(112cqw,86cqh);height:min(105.7cqw,81cqh)}
+}
+.solar-journal>.sj-sequence{position:relative}

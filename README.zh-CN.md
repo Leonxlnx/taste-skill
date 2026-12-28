@@ -218,7 +218,7 @@ node "<skill>/scripts/look.mjs" index.html --kind dashboard
 
 以下工具属于完整工具包。上面的流程用精简包即可完成。
 
-[网站交互案例](skills/taste-skill/assets/studies/README.md) 包含根据真实网站交互改编的 112 个可编辑组件和 4 个组合布局。在仓库根目录运行 `node skills/taste-skill/scripts/studies.mjs --gallery`，选择 **Customize** 进行修改，再用 **Get files** 导出 React、TypeScript、HTML 文件和所选素材。
+[网站交互案例](skills/taste-skill/assets/studies/README.md) 包含根据真实网站交互改编的 183 个可编辑组件和 6 个组合布局。在仓库根目录运行 `node skills/taste-skill/scripts/studies.mjs --gallery`，选择 **Customize** 进行修改，再用 **Get files** 导出 React、TypeScript、HTML 文件和所选素材。
 
 [2.5 如何工作](skills/taste-skill/references/kit.md) · [Changelog](CHANGELOG.md)
 

@@ -1,0 +1,31 @@
+.contact-branch {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-branch::-webkit-scrollbar { display: none; }
+.contact-branch > div { height: 400%; }
+.contact-branch > div > div {
+  position: sticky;
+  top: 0;
+  height: calc(100% / 4);
+  width: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.contact-branch > div > div > canvas { display: block; width: 100%; height: 100%; }
+.contact-branch:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.contact-branch h2, .contact-branch p {position:absolute;margin:0;pointer-events:none}
+.contact-branch h2 {top:3.1%;left:3.3%;font:600 min(2.45cqw,5.3cqh)/1 "Archivo",sans-serif;letter-spacing:-.038em}
+.contact-branch p {left:3.3%;bottom:3.6%;font:italic 400 min(2.15cqw,4.4cqh)/1 "Newsreader",serif}
+@container(max-aspect-ratio:1/1){
+  .contact-branch h2 {font-size:6.5cqw;left:6.5%}
+  .contact-branch p {font-size:6.3cqw;left:6.5%}
+}

@@ -1,0 +1,13 @@
+{
+  "title": "House numbers",
+  "note": "Build a row of blue and white tiles. Tap a number twice for a pair, or remove a tile from your line.",
+  "texture": "media/museum/m436528.webp",
+  "limit": 6,
+  "clear": "Clear",
+  "review": "Preview",
+  "back": "Keep editing",
+  "duration": 315,
+  "paper": "#c0d8f6",
+  "ink": "#14234a",
+  "glaze": "#024698"
+}

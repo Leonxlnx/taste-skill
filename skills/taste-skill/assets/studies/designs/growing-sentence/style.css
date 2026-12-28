@@ -1,0 +1,31 @@
+.growing-sentence {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--gs-ink); background: var(--gs-paper);
+}
+.growing-sentence * { box-sizing: border-box; }
+.growing-sentence :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.growing-sentence button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.growing-sentence :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.growing-sentence .gs-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.growing-sentence .gs-view:focus-visible { outline-offset: -5px; }
+
+.growing-sentence .gs-view { padding: 11cqh 8cqw; }
+.growing-sentence .gs-lead { font: 470 clamp(16px,1.58cqw,26px)/1.14 'Inter Tight', sans-serif; letter-spacing: -.015em; }
+.growing-sentence .gs-story {
+  margin: 8cqh 0 7cqh; font: 530 clamp(32px,5.45cqw,110px)/1.2 'Fraunces', Georgia, serif;
+  letter-spacing: -.033em; word-spacing: .047em; font-variation-settings: 'opsz' 86;
+}
+.growing-sentence .gs-word {
+  background: var(--gs-highlight); display: inline; border-radius: .075em;
+  letter-spacing: inherit; line-height: 1; text-align: left; vertical-align: baseline;
+}
+.growing-sentence.gs-hide .gs-word { background: none; }
+.growing-sentence .gs-word:is(:hover,:focus-visible) { background: var(--gs-ink); color: var(--gs-paper); }
+.growing-sentence .gs-actions { display: flex; gap: .9em; font: 500 clamp(15px,1.28cqw,23px)/1 'Inter Tight', sans-serif; }
+.growing-sentence .gs-actions button { padding: .67em 1em; border: 1px solid currentColor; min-height: 43px; }
+.growing-sentence .gs-actions button:disabled { opacity: .53; cursor: default; }
+.growing-sentence .gs-actions button:hover:not(:disabled) { background: var(--gs-highlight); }
+@container (max-width: 720px) {
+  .growing-sentence .gs-view { padding: 8cqh 6cqw; }
+  .growing-sentence .gs-story { font-size: clamp(29px,8.85cqw,48px); line-height: 1.24; }
+}

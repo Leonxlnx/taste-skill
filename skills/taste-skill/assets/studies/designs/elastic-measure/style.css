@@ -1,0 +1,35 @@
+.elastic-measure {
+  width: 100%; height: 100%; container-type: size; position: relative; overflow: hidden;
+  color: var(--em-ink); background: var(--em-paper);
+}
+.elastic-measure * { box-sizing: border-box; }
+.elastic-measure :is(h1,h2,h3,p,figure,fieldset,legend) { margin: 0; padding: 0; }
+.elastic-measure button { appearance: none; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; }
+.elastic-measure :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.elastic-measure .em-view { position: relative; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;  }
+.elastic-measure .em-view:focus-visible { outline-offset: -5px; }
+
+.elastic-measure .em-view { padding: clamp(24px,6cqh,84px) 7cqw; font: 475 clamp(17px,1.48cqw,26px)/1.44 'Inter Tight', sans-serif; }
+.elastic-measure .em-copy { width: min(100%, 38em); margin: auto; }
+.elastic-measure .em-title { font: 700 2.85em/1 'Barlow Condensed', sans-serif; letter-spacing: -.025em; margin-bottom: .35em; }
+.elastic-measure .em-demo { margin: 1.15em -1em; background: var(--em-stage); color: var(--em-paper); padding: 1.25em; }
+.elastic-measure .em-label {
+  display: grid; width: min(100%, 465px); margin: 0 auto; grid-template-columns: 1fr auto;
+  font: 520 clamp(15px,1.15cqw,21px)/1.2 'Inter Tight', sans-serif;
+}
+.elastic-measure .em-slider { width: 100%; min-width: 0; height: 2.2em; grid-column: 1/-1; margin: .15em 0 1.15em; accent-color: var(--em-accent); cursor: ew-resize; }
+.elastic-measure .em-value { font-family: 'IBM Plex Mono', monospace; }
+.elastic-measure .em-stage { width: 100%; position: relative; }
+.elastic-measure .em-figure {
+  position: absolute; top: 0; left: 50%; display: flex; flex-wrap: wrap; align-items: center;
+  transform-origin: center top; background: var(--em-paper); color: var(--em-ink);
+}
+.elastic-measure .em-photo { display: block; min-width: 0; flex: 1.05 1 219px; width: 100%; height: 211px; object-fit: cover; object-position: center; }
+.elastic-measure .em-caption { flex: 1 1 216px; padding: 24px; min-width: 0; }
+.elastic-measure .em-heading { display: block; font: 700 34px/1 'Barlow Condensed', sans-serif; letter-spacing: -.02em; }
+.elastic-measure .em-detail { display: block; margin-top: 13px; font: 460 20px/1.26 'Inter Tight', sans-serif; }
+@container (max-width: 700px) {
+  .elastic-measure .em-view { padding: 8cqw 6cqw; }
+  .elastic-measure .em-title { font-size: 2.44em; }
+  .elastic-measure .em-demo { margin: 1.45em -4cqw; padding: 1em .82em; }
+}
