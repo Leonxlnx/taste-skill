@@ -1,8 +1,6 @@
 # Compare
 
-Use this loupe to inspect registered revisions of a label, illustration or scan. A fixed detail view keeps the same point in sight while you change versions. The expanding circle helps you spot where ink or contours moved. Different crops and viewpoints need alignment first.
-
-Load `compare.css` and give the component its own element with two images in source and edited order.
+Inspect one point across two aligned image versions. Load `compare.css`. Place exactly two opaque images with matching proportions and crop in the wrapper, source first. Supply enough resolution for the largest zoom.
 
 ```html
 <div data-wb-compare>
@@ -13,13 +11,15 @@ Load `compare.css` and give the component its own element with two images in sou
 
 ```js
 import { mount } from './compare.mjs'
-const cleanup = mount(root, { x: .54, y: .53, zoom: 2 })
+const dispose = mount(document.querySelector('[data-wb-compare]'), {
+  x: 0.54, y: 0.53, levels: [2, 4, 8], zoom: 2
+})
 ```
 
-Use opaque images of equal proportions with enough resolution for the largest zoom. Inline SVG works too. Keep IDs and definitions outside the cloned artwork, as in the demo.
+Inline SVGs also work. Give each an `aria-label`. The viewer clones the artwork, so keep shared definitions and IDs outside the two SVGs.
 
-Set `x` and `y` from zero to one. Both default to the center. Set `edited: false` to open on the source. Supply positive `levels` (default 2, 4 and 8) and a starting `zoom` from that list. Localize `labels`, `versionLabel`, `zoomLabel`, `moveLabel` and `swapLabel`. Set `--compare-ink` and `--compare-paper` for contrast.
+`x` and `y` are fractions from 0 to 1 and default to 0.5. Set `edited: false` to open on the source. Supply positive zoom levels, defaulting to 2, 4 and 8. The first level applies if `zoom` is absent from the list.
 
-Drag either view or use arrow keys. Shift moves farther. Activate the proof to recenter or the detail to swap versions.
+Localize both `labels` in image order and the `versionLabel`, `zoomLabel`, `moveLabel` and `swapLabel` controls. Set `--compare-ink` and `--compare-paper` for contrast.
 
-Return `cleanup` from a React effect or call it before replacing the images. It restores the original nodes and is safe to repeat.
+Click a location in the proof or drag either view. Arrow keys pan and Shift increases the step. Keyboard activation recenters the proof. Activating the detail swaps versions. Call `dispose()` before replacing images to restore the original nodes.

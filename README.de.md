@@ -178,15 +178,15 @@ Beim kompakten Paket führst du `scripts/look.mjs` direkt aus. Der Stop-Hook von
 
 Du hast den Skill schon? Führe den Installationsbefehl einfach erneut aus; der Installationsname hat sich nicht geändert. Du suchst einen der älteren Skills? Siehe [Verschobene Skills](#verschobene-skills).
 
-## Das Workbook auf diesem Branch ausprobieren
+## Ein Layout auf diesem Branch ausprobieren
 
-Probier eine Produktfunktion im Handyformat aus. Führe diesen Befehl im Stammordner des geklonten Repositorys mit Node 22 oder neuer aus. Öffne die angegebene HTML-Datei. Der Katalog funktioniert offline.
+Öffne ein Layout in Handybreite und probiere aus, wie die einzelnen Teile zusammenspielen. Ändere Text, Bilder oder Farben und spiel die Bewegung erneut ab. Starte dazu diesen Befehl mit Node 22 oder neuer im Stammordner des Repositorys und öffne die angezeigte lokale Adresse.
 
 ```sh
-node skills/taste-skill/scripts/workbook.mjs --library
+node skills/taste-skill/scripts/designs.mjs --gallery
 ```
 
-Die [Anleitung zum Workbook](skills/taste-skill/assets/workbook/README.md) zeigt, wie du die Seite um eine Entscheidung herum aufbaust, eine Auswahl bis zum Schluss beibehältst und passende Interaktionen exportierst. Die kompakte ZIP-Datei enthält keinen Katalog.
+Die [Sammlung](skills/taste-skill/assets/designs/README.md) enthält Layouts, wiederverwendbare Komponenten, Texteffekte und Übergänge zwischen interaktiven Ansichten. Du kannst einzelne Entwürfe für HTML oder React mit TypeScript exportieren. Das [Workbook](skills/taste-skill/assets/workbook/README.md) hilft bei der Seitenplanung. Die kompakte ZIP-Datei enthält die Sammlung nicht.
 
 ## So funktioniert 2.6
 
@@ -351,16 +351,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## Häufige Fragen
 
-**Was braucht der Skill?**  
+**Was braucht der Skill?**
 Die Skripte brauchen **Node 22+** und **Chrome, Edge oder Chromium**. Setze bei Bedarf `CHROME_PATH`. Der Browser führt den Code der Seite aus und kann externe Ressourcen laden. Prüfe nur vertrauenswürdige lokale Projekte und behalte private Aufnahmen für dich. [Sicherheit](SECURITY.md)
 
-**Woher stammen die Bilder, und darf ich sie verwenden?**  
+**Woher stammen die Bilder, und darf ich sie verwenden?**
 Verwende das Material des Kunden oder geeignete Bilder mit geklärten Nutzungsrechten. Kennzeichne Platzhalter. Das vollständige Kit enthält einen [Fotoleitfaden](skills/taste-skill/references/photos.md) und Werkzeuge für Bildnachweise.
 
-**Funktioniert er mit React, Vue, Svelte, reinem HTML?**  
+**Funktioniert er mit React, Vue, Svelte, reinem HTML?**
 Ja. Behalte den vorhandenen Stack bei und prüfe eine lokale Entwicklungsadresse oder den statischen Export. In einem leeren Ordner reichen HTML, CSS und JavaScript.
 
-**Wann bekommt eine Seite Shader oder Scroll-Effekte?**  
+**Wann bekommt eine Seite Shader oder Scroll-Effekte?**
 Wenn Bewegung eine Veränderung am eigentlichen Motiv sichtbar macht. Prüfe auch die ruhenden Ansichten und den Modus für reduzierte Bewegung. Bei einem Dashboard zählt meistens die direkte Rückmeldung auf eine Aktion.
 
 ## Das Projekt unterstützen

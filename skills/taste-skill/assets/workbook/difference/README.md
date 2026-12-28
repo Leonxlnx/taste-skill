@@ -1,22 +1,39 @@
 # Difference
 
-Review layout shifts between two revisions of the same page. This is useful for catching a moved headline or a shrunken link. It measures integer layout boxes. It misses color changes, substitutions inside unchanged boxes, additions and removals.
+Compare integer layout boxes in two revisions of the same page. This catches moves and size changes. It skips unmatched elements, color changes and substitutions inside unchanged boxes.
 
-Load `difference.css` and give the host a definite height. Pass two trusted, equally sized HTML elements. Give each a fixed width and height in CSS, with media queries if needed. Mark direct, positioned children with matching unique labels such as `data-watch="Story title"`. Leave their transforms free. Avoid IDs since both snapshots are cloned. Optional `data-commit` values identify each revision.
+Load `difference.css` and give the host a definite height. Supply trusted, equally sized HTML elements with fixed dimensions at each breakpoint. Match their direct, positioned children with unique `data-watch` labels. Leave transforms free and avoid IDs in the snapshots because both are cloned.
+
+```html
+<style>
+  .page { width: 640px; height: 480px }
+  .page > [data-watch] { position: absolute; left: 20px }
+  .page[data-commit="b"] > [data-watch] { left: 45px }
+</style>
+<div id="review" style="height: 32rem"></div>
+<template id="revisions">
+  <section class="page" data-commit="a">
+    <h1 data-watch="Story title">Tides</h1>
+  </section>
+  <section class="page" data-commit="b">
+    <h1 data-watch="Story title">Tides</h1>
+  </section>
+</template>
+```
+
+Here the optional `data-commit` labels distinguish two styles. The second headline moves 25px to the right.
 
 ```js
 import { mount } from './difference.mjs'
-const dispose = mount(host, {
-  name: 'Understory', base, head,
-  description: 'Cover with a red moth',
-  onReview({label, decision, base, head}) {
+const [base, head] = document.querySelector('#revisions').content.children
+const dispose = mount(document.querySelector('#review'), {
+  name: 'Layout review', base, head, description: 'Story cover',
+  onReview({ label, decision, base, head }) {
     // Store the decision and both rectangles here.
   }
 })
-// On unmount
-dispose()
 ```
 
 Select a marker to magnify its change. In the focused preview, arrows select changes or pan when enlarged. Plus and minus zoom. Escape fits the page. Base and Head hide annotations.
 
-Accept or Flag advances to the next unresolved change. Repeat a decision to clear it. The callback receives `accepted`, `flagged` or `null`. Decisions stay in memory per label and pair of rectangles until disposal. Remounting replaces the previous instance. Cleanup is safe to repeat.
+Accept or Flag advances to the next unresolved change. Repeat a decision to clear it. The callback receives `accepted`, `flagged` or `null` and two `{ x, y, w, h }` rectangles in pixels. Decisions stay in memory per label and rectangle pair. Remounting replaces the previous instance. Call `dispose()` on unmount.

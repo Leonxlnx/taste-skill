@@ -7,7 +7,7 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 ## Unreleased
 
 - Plan a complete site in the [workbook](skills/taste-skill/assets/workbook/README.md). A project brief connects the offer, audience, evidence and next action. Reuse an existing identity or start with a color sampled from a local image.
-- Explore the offline catalog with `workbook.mjs --library`. Try the working examples, inspect layouts at phone width and export motion modules with reduced motion support.
+- Explore [layouts and their parts](skills/taste-skill/assets/designs/README.md) with `designs.mjs --gallery`. Try the interaction with different copy or images. Search with `--find` and extract one editable design with `--take` for HTML or React with TypeScript. The source export includes local media, a preview and font notices.
 - Check what happens after a visitor changes a selection. The browser review can flag mismatched values, hidden type and forced wrapping. The writing guide now checks whether a button delivers what its label promises.
 - Start from one draw with `--from auto`. Give the opening its own image pool and count the usable photos across the whole page with `--views`.
 - Build around a real decision after the first screen. The story editor now joins the selected layouts, artwork and light in `body.html`. Follow the same room, meal or document into the final action. Dashboards stay in the task.

@@ -3,9 +3,8 @@
   Usage: node workbook.mjs <kind> brief.json [--image view.webp] [--seed 17 | --replay pick.json] [--json]
          node workbook.mjs --inspect <entry-id>
          node workbook.mjs --roles [--json]
-         node workbook.mjs --components | --component <name>
+         node workbook.mjs --components | --component <id>
          node workbook.mjs --transitions [--json] | --transition <name>
-         node workbook.mjs --scenes [--find "task"] [--json] | --scene <name>
          node workbook.mjs --find "copy link" [--event act] [--json]
          node workbook.mjs --track <motion-id>
          node workbook.mjs --library
@@ -31,20 +30,19 @@
   recent choices. TASTE_SKILL_RECENT=off disables the short local history of catalog hashes.
   Repeat --image for up to eight views of one subject. Use trusted local JPEG, PNG, AVIF or WebP files up to 12 MiB each.
   Only this option needs local Chromium. With --replay supply the same material.
-  --components lists actions. --component <name> exports a working local example.
+  --components lists visual components. --component <id> exports that design.
+  See designs.mjs --help for layouts, type, transitions, previews and search.
   --transitions lists reusable behaviors for existing views, with --transition <name> to export one.
-  --scenes pairs React interactions with the material each one needs.
-  --scene <name> exports one React source example. Supply your own media.
   --find returns up to three motion ideas without changing a project.
   --track exports a single self-contained module for an explicit motion ID.
-  --library builds a searchable offline catalog with interactive previews.
+  --library builds a searchable offline sheet of grids, typography and timelines.
   No API key or network required. See assets/workbook/README.md.
 */
 import './lib/help.mjs'
 import { parseArgs } from 'node:util'
 import { randomInt } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
-import { extname, resolve } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import { writeNew } from './lib/files.mjs'
 import { reserve } from './lib/style-folders.mjs'
 import { readBrief } from '../assets/workbook/brief.mjs'
@@ -65,7 +63,7 @@ async function run(){
   const {values:v,positionals:args}=parseArgs({allowPositionals:true,options:{
     roles:{type:'boolean'},find:{type:'string'},event:{type:'string'},track:{type:'string'},
     transition:{type:'string'},transitions:{type:'boolean'},
-    scene:{type:'string'},scenes:{type:'boolean'},component:{type:'string'},components:{type:'boolean'},image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
+    component:{type:'string'},components:{type:'boolean'},image:{type:'string',multiple:true},inspect:{type:'string'},library:{type:'boolean'},seed:{type:'string'},replay:{type:'string'},json:{type:'boolean'}
   }})
   if(v.transitions||v.transition!==undefined){
     const {transitions,exportTransition}=await import('../assets/workbook/transitions.mjs')
@@ -86,13 +84,6 @@ async function run(){
     }))
     return console.log(v.json?JSON.stringify(rows,null,2):rows.map(t=>t.role+'   '+t.layouts+'   '+t.title).join('\n'))
   }
-  if(v.scenes&&v.find!==undefined){
-    if(args.length||Object.keys(v).some(k=>!['scenes','find','json'].includes(k)))
-      throw Error('Use --scenes --find "interaction" with optional --json.')
-    const {findScenes,prompts}=await import('../assets/workbook/scene-search.mjs')
-    const hits=findScenes(v.find)
-    return console.log(v.json?JSON.stringify(hits,null,2):prompts(hits))
-  }
   if(v.find!==undefined||v.event!==undefined||v.track!==undefined){
     const {search,describe,exportTrack}=await import('../assets/workbook/motion-search.mjs')
     if(v.track!==undefined){
@@ -104,24 +95,14 @@ async function run(){
     const hits=search(v.find,v.event)
     return console.log(v.json?JSON.stringify(hits,null,2):describe(hits))
   }
-  if(v.scenes||v.scene!==undefined){
-    if(v.scenes&&args.length===0&&Object.keys(v).every(k=>k==='scenes'||k==='json')){
-      const {scenes}=await import('../assets/workbook/scenes.mjs')
-      return console.log(v.json?JSON.stringify(scenes(),null,2):scenes().map(({name,action,needs})=>name+'   '+action+'   '+needs).join('\n'))
-    }
-    if(v.scene===undefined||args.length||Object.keys(v).length!==1)
-      throw Error('Use --scenes with optional --json or --scene <name> alone.')
-    const {exportScene}=await import('../assets/workbook/scene-files.mjs')
-    return console.log(exportScene(v.scene))
-  }
   if(v.components||v.component!==undefined) {
-    if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <name> alone.')
-    if(v.components){
-      const {components}=await import('../assets/workbook/components.mjs')
-      return console.log(components().map(({name,summary})=>name+'   '+summary).join('\n'))
-    }
-    const {example}=await import('../assets/workbook/examples.mjs')
-    return console.log(example(v.component))
+    if(args.length||Object.keys(v).length!==1)throw Error('Use --components or --component <id> alone.')
+    const {readDesigns,takeDesign}=await import('../assets/designs/library.mjs')
+    const rows=readDesigns().items.filter(m=>m.kind==='component')
+    if(v.components)return console.log(rows.map(m=>m.id+'   '+m.use).join('\n'))
+    if(!rows.some(m=>m.id===v.component))throw Error('Choose an ID from --components or search with designs.mjs --find.')
+    const {folder,preview}=await takeDesign({take:v.component})
+    return console.log(join(folder,preview))
   }
   if(v.inspect!==undefined||v.library){
     if(args.length||Object.keys(v).length!==1)throw Error('Use --inspect <id> or --library alone.')
@@ -142,8 +123,8 @@ async function run(){
   }
   const seed=v.seed===undefined?randomInt(0x100000000):Number(v.seed)
   const selection=recentDraw(kind,!v.json&&!replay,recent=>plan(brief,{seed,recent,replay}))
-  const {css,html,otherCover,proof,palette,effects,disclosures,response,pieces,travel,scene}=blueprint(brief,selection)
-  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces,scene},null,2))
+  const {css,html,otherCover,proof,palette,effects,disclosures,response,pieces,travel,designs}=blueprint(brief,selection)
+  if(v.json)return console.log(JSON.stringify({ticket:selection.ticket,palette,fit:proof?.fit,response,pieces,designs},null,2))
   const folder=reserve('.taste-skill/workbook')
   const add=(name,data)=>writeNew(folder+'/'+name,data)
   const extra=(name,dir='')=>add(name,readFileSync(new URL('../assets/workbook/'+dir+name,import.meta.url)))
@@ -162,7 +143,7 @@ async function run(){
     add('selected.json',JSON.stringify(effects,null,2)+'\n')
   }
   if(pieces.length){
-    const {attach}=await import('../assets/workbook/examples.mjs')
+    const {attach}=await import('../assets/workbook/bindings.mjs')
     for(const {name}of pieces)attach(folder+'/'+name,name)
   }
   if(disclosures){

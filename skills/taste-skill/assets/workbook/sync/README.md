@@ -1,16 +1,38 @@
 # Sync
 
-Use one undo history when several responsive layouts share a setting. The improv workshop preview lets you take the last place from any layout and see whether the other layouts offer a waitlist. All reservations live in memory. There is no checkout or account.
+Share one undo history across several live layouts. Use this for small, synchronous edits in memory. Load `sync.css` and pass the `data-wb-sync` wrapper as `root`.
 
-This works for small, local, synchronous edits. Server writes, independent histories and concurrent collaborators need separate coordination.
+```html
+<section data-wb-sync>
+  <button type="button" data-sync-action="toggle">Switch layout</button>
+  <button type="button" data-sync-action="undo">Undo</button>
+  <button type="button" data-sync-action="redo">Redo</button>
+  <div data-sync-track style="height: 8rem">
+    <div data-sync-panel="list">List view</div>
+    <div data-sync-panel="grid" hidden>Grid view</div>
+  </div>
+</section>
+```
 
-## Integration
+Repeat the track for each preview. Give every track a size and the same panel keys. Use opaque backgrounds on its direct child panels and keep shared controls outside moving layers.
 
-Load `sync.css` and import `mount` from `sync.mjs`. Pass a wrapper with `data-wb-sync` and an options object. In React, return the cleanup from an effect.
+```js
+import { mount } from './sync.mjs'
 
-- Supply `initial` or a nonempty `history` of immutable states, oldest first. The default `limit` is 80.
-- Mark native buttons and form controls with `data-sync-action`. Reserve `undo` and `redo` for history. Other actions call `reduce(state, action, control)`. Return a new state, or the same object for no change.
-- Use `render(state, previous, action)` to update content and return a shared panel key. Put opaque `data-sync-panel="key"` siblings inside each sized `data-sync-track`. Keep controls outside the moving layers.
-- Undo and redo shortcuts work inside the wrapper. A new edit discards redo history. Reduced motion switches immediately.
+const dispose = mount(root, {
+  initial: 'list',
+  reduce(state, action, control) {
+    if (action !== 'toggle') return state
+    return state === 'list' ? 'grid' : 'list'
+  },
+  render(state, previous, action) {
+    return state
+  }
+})
+```
 
-Call the returned cleanup before removing the wrapper. It leaves the last state visible and safely tolerates repeated calls.
+`render` updates content and returns the shared panel key. The first action is `init`. Button clicks and form control changes call `reduce` except for the reserved `undo` and `redo` actions. Return a new immutable state for an edit or the same state to skip it.
+
+A nonempty `history` overrides `initial`. List states oldest first. The default `limit` is 80, with a minimum of 2. A new edit discards redo history. Use Ctrl/Command+Z to undo and Ctrl/Command+Shift+Z or Ctrl/Command+Y to redo. Text inputs retain native shortcuts.
+
+Reduced motion switches panels immediately. Call `dispose()` on removal to leave the last state visible. Coordinate persistence and concurrent changes in the application.

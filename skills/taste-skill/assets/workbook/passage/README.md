@@ -1,9 +1,41 @@
 # Passage
 
-Use Passage for an essay or research reader with short, numbered excerpts. Each saved quote follows the line breaks of the reading list. Returning from the list focuses the original citation. Long selections, rich text and arbitrary user selections need a different approach.
+Save short, numbered quotations from a reading column. Returning from a note centers the quotation and focuses its save button. Use predetermined excerpts with a single text node in each `mark`.
 
-Load `passage.css`. Follow the structure in `demo.html` inside a `[data-wb-passage]` root with a defined height. Each `[data-citation]` contains one plain text `mark` and a `[data-save]` button with a unique `[data-number]` and a `[data-action]` label. Set `aria-pressed` for the initial selection. Keep the list, count, disclosure, empty state and `template[data-note]` inside the root.
+Load `passage.css` and set a height on the root. Repeat the citation for each excerpt, with a unique number. Keep the note template and the empty list inside the root.
 
-Call `const dispose = mount(root, { onChange })`. The optional callback receives an array of saved number strings in article order after each change. The demo keeps the selection in memory. Use the callback to store it elsewhere. Translate the toggle labels with the `save` and `saved` options. Match the flight colors to your page with `--passage-ink` and `--passage-paper`.
+```html
+<div data-wb-passage style="height: 32rem">
+  <div data-reader>
+    <article>
+      <p data-citation>
+        <mark>The fog lifted at noon.</mark>
+        <button type="button" data-save aria-pressed="false">
+          <span data-action>Save</span> <span data-number>1</span>
+        </button>
+      </p>
+    </article>
+    <aside>
+      <h2>Notes <span data-count></span>
+        <button type="button" data-toggle aria-expanded="false"
+                aria-controls="saved-notes" aria-label="Toggle notes">Show or hide</button>
+      </h2>
+      <div id="saved-notes" data-stack>
+        <p data-empty>No saved notes.</p>
+        <ol data-list></ol>
+      </div>
+    </aside>
+  </div>
+  <template data-note>
+    <li>
+      <span data-number></span><blockquote></blockquote>
+      <button type="button" data-return>Return to passage</button>
+      <button type="button" data-remove>Remove note</button>
+    </li>
+  </template>
+</div>
+```
 
-Call `dispose()` before replacing the markup. It removes generated notes and listeners and stops active motion. In React, return the cleanup function from your effect.
+Import `mount` from `./passage.mjs` and call `const dispose = mount(root, { onChange })`. Set `aria-pressed="true"` on saved citations before mounting. After each change, `onChange(numbers)` receives the saved number strings in article order. Store them in the app to restore the list later.
+
+Override `save` and `saved` to translate the button labels. Set `--passage-ink` and `--passage-paper` for the moving text. Call `dispose()` before replacing the markup to stop motion, remove generated notes and detach listeners.

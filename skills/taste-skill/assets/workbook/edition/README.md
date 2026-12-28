@@ -1,8 +1,6 @@
-## Edition
+# Edition
 
-Use Edition for a print sold in either of two inks or both together. Dragging a tab wipes its ink across the proof. Releasing it snaps to the nearer edge. Tapping the only active ink swaps it for its partner. Use ordinary swatches when colours never overlap.
-
-Load `edition.css` and give the proof a size and enough room for the tabs to straddle its edges.
+Choose one or both inks for a print. Link `edition.css` and size the proof with room for its tabs to straddle the edges. Give it exactly two direct ink children.
 
 ```html
 <div data-wb-edition role="group" aria-label="Inks">
@@ -17,13 +15,14 @@ Load `edition.css` and give the proof a size and enough room for the tabs to str
 </div>
 ```
 
-Size the artwork to fill each plate. Use transparent, aligned layers. The first opens from the left. Set `aria-pressed` for the starting selection. Both buttons support Space, Enter and arrow keys. Escape cancels a drag.
+Size both transparent, aligned layers to fill their plates. The first opens from the left. Set `aria-pressed` for the initial selection. If both are false, both inks start enabled.
 
 ```js
 import { mount } from './edition.mjs'
-const dispose = mount(proof, { onChange: inks => quote(inks) })
+const proof = document.querySelector('[data-wb-edition]')
+const dispose = mount(proof, { onChange: inks => console.log(inks) })
 ```
 
-The optional callback receives selected ink names in document order on mount and each committed change. Return `dispose` from a React effect or call it before removing the proof. Repeated cleanup is safe.
+Drag a tab and release to snap to the nearer edge. Tapping the only active ink swaps it for its partner. Space, Enter and arrow keys also change the selection. Escape cancels a drag. For a proof rotated clockwise by 90°, set `--wb-axis: y` for vertical input and adjust `--wb-touch` to allow horizontal page gestures.
 
-The demo rotates the sheet clockwise on phones and sets `--wb-axis: y` for vertical input. Its bag lasts until reload. No data leaves the page.
+The optional callback receives one or two ink names in document order on mount and each committed change. Use these names to update pricing and the chosen product in the application. Call `dispose()` to release any drag and restore the original tab states.

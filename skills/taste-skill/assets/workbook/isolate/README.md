@@ -1,9 +1,28 @@
 # Isolate
 
-Use this for illustrations where a detail only makes sense in context. The volcano keeps the vent in view as you follow a branch of molten rock or a cloud of ash. Use separate pictures when the subjects have no shared geography.
+Focus on one subject in an illustration while keeping its surroundings visible. Load `isolate.css` and use the section as `root`. Give each button a unique key and reserve the empty key for the overview.
 
-Load `isolate.css` and mark the host with `data-wb-isolate`. Give each native button a unique `data-isolate-pick` value and use an empty value for the whole picture. Match subjects with `data-isolate-layer` groups and optional `data-isolate-note` captions. Place captions in a polite live region. Give the illustration its own accessible description.
+```html
+<section data-wb-isolate>
+  <button type="button" data-isolate-pick="">Overview</button>
+  <button type="button" data-isolate-pick="trail">Trail</button>
+  <button type="button" data-isolate-pick="pond">Pond</button>
+  <svg viewBox="0 0 240 120" role="img" aria-label="A trail leading to a pond">
+    <g data-isolate-plane>
+      <g data-isolate-layer="pond"><ellipse cx="180" cy="50" rx="40" ry="25" fill="#599bbb"></ellipse></g>
+      <g data-isolate-layer="trail"><path d="M10 95 70 40 145 60" fill="none" stroke="#996b3d"></path></g>
+      <g data-isolate-detail="trail"><circle cx="70" cy="40" r="5"></circle></g>
+    </g>
+  </svg>
+  <div aria-live="polite">
+    <p data-isolate-note="trail">The trail bends at the marker.</p>
+    <p data-isolate-note="pond">The pond is east of the trail.</p>
+  </div>
+</section>
+```
 
-A `data-isolate-detail` group appears only for its subject. To draw a route within it, add `data-isolate-trace` and `pathLength="1"` to a stroked path. Keep shapes in a common SVG viewBox. For camera movement, wrap the scene in `data-isolate-plane` and define `--isolate-frame` as a CSS transform for each host `data-isolate-view` value. Choose framing by hand for your artwork. Check the edges on narrow screens.
+Match layers, optional details and captions by key. To draw a route, put a stroked path with `data-isolate-trace` and `pathLength="1"` inside a detail group. For camera movement, set `--isolate-frame` to a CSS transform on each `[data-isolate-view="key"]` state. Check framing at narrow widths. Adjust background opacity with `--isolate-context`.
 
-Import `mount` from `./isolate.mjs`. Call `mount(root, { initial: 'lava', onChange(key) {} })` after rendering. Both options are optional. A second press or Escape restores the overview. Left and right arrows cycle through buttons. Home and End select the first and last. Return the cleanup function from a React effect or call it before replacing content. It restores the original attributes and safely handles repeat calls.
+Import `mount` from `./isolate.mjs` and call `const dispose = mount(root, { initial: 'trail', onChange(key) {} })`. The initial selection falls back to the pressed button, then the overview. The callback runs only on subsequent changes.
+
+Left and Right cycle subjects. Home and End select the first and last. Press the selected button again or use Escape on a button to restore the overview. Call `dispose()` before replacing the content to restore original attributes.

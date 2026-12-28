@@ -1,13 +1,29 @@
 # Spread
 
-Use Spread when a shopper can fill a small box with repeated products of the same shape. Each press places a matching print in the first open slot. Removing a bar leaves its slot open. Undo restores the previous contents of that exact slot. Variable sizes and stock allocation need a different planner.
+Fill a small box with repeated products of the same shape. Each press fills the first open slot. Removing an item leaves its slot open and Undo restores that exact slot. Review becomes available when the box is full.
 
-Load `spread.css` and import `mount` from `spread.mjs`. Follow the demo markup inside `[data-wb-spread]`.
+Load `spread.css`. Give each product button a unique name, an integer price in cents and noninteractive artwork without IDs. The module clones `data-wrap` into the box. Set `--spread-ratio` on the root to match the artwork.
 
-- Each `button[data-item]` carries a unique product name and integer `data-cents`. Include an empty `[data-price]` and a noninteractive `[data-wrap]` with cloneable art. Keep IDs outside the art. Set `--spread-ratio` to match its dimensions.
-- Provide an empty `ol[data-box]`, `[data-count]`, `[data-total]`, and `ul[data-lines]`. Use `[data-status]` as a polite live region.
-- Mark editing groups with `data-building` and the summary with `data-receipt`. Keep the box outside both. Provide `data-undo`, `data-review`, and `data-edit` buttons. Use native buttons with `type="button"`.
+```html
+<div data-wb-spread style="--spread-ratio: 2 / 3">
+  <div data-building>
+    <button type="button" data-item="Mint" data-cents="350">
+      <span data-wrap aria-hidden="true">◆</span>
+      Mint <span data-price></span>
+    </button>
+    <button type="button" data-undo>Undo</button>
+    <button type="button" data-review>Review</button>
+  </div>
+  <ol data-box></ol>
+  <output data-count></output> <output data-total></output>
+  <div data-receipt>
+    <ul data-lines></ul>
+    <button type="button" data-edit>Edit</button>
+  </div>
+  <span data-status role="status"></span>
+</div>
+```
 
-`mount(root, options)` defaults to three slots and US dollars. Options include positive integer `capacity`, `locale`, a two-decimal `currency`, and `onReview(names, totalCents)`. Names follow slot order, including duplicates. Nothing is submitted or stored.
+Keep the box outside the editing and receipt groups so it stays visible. Import `mount` from `./spread.mjs` and call `const dispose = mount(root, options)`. The defaults are `capacity: 3`, `locale: 'en-US'` and `currency: 'USD'`. Use a positive integer capacity and a two-decimal currency.
 
-Return the cleanup function from a React effect or call it before replacing the markup. Repeated cleanup is safe.
+The optional `onReview(names, totalCents)` receives product names in slot order, including duplicates. Handle storage, submission and stock checks in the app. Call `dispose()` before replacing the markup or on unmount.

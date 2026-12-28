@@ -1,20 +1,25 @@
 # Request waterfall
 
-Use this comparison for a request with two concurrent prerequisites. A renderer needs both invoice data and a font. Making the font 704 ms faster moves rendering forward just 480 ms because the invoice still takes time. The hatched area shows where the wait goes. The time scale stays fixed.
+Show how two concurrent prerequisites affect elapsed time on one fixed scale. Load `waterfall.css` and pass an empty element as `root`. The chart uses the timings you supply.
 
-Use a separate trace viewer for retries, streaming responses or arbitrary dependency graphs. This component models a single change using supplied timings. It collects no data.
+```js
+import { mount } from './waterfall.mjs'
 
-```html
-<link rel="stylesheet" href="./waterfall.css">
-<div id="trace"></div>
-<script type="module">
-  import { mount } from './waterfall.mjs'
-  const dispose = mount(document.getElementById('trace'))
-</script>
+const dispose = mount(root, {
+  title: 'Build document',
+  setup: [['Authenticate', 72]],
+  input: ['Read invoice', 248],
+  source: ['Load font', 728, 24],
+  finish: [['Render PDF', 232], ['Send response', 104]],
+  group: 'Font source',
+  choices: ['Remote font', 'Bundled font']
+})
 ```
 
-Pass options as the second argument. `setup` and `finish` are ordered lists of `[name, milliseconds]`. Supply at least one finishing stage. `input` takes one such pair. The concurrent `source` takes `[name, original, faster]`. Use positive integer milliseconds. The original source must take at least as long as the input.
+`setup` and `finish` run in order. Include at least one finishing stage. Each pair holds a name and a positive integer duration in milliseconds. After setup, `input` and `source` start together. Supply the source name, original duration and faster duration. The original must exceed the faster duration and be at least as long as the input.
 
-Set `title`, `choices` (two labels), `group`, `locale`, `waitText`, `savedText` and `optimized` as needed. `describe({ ready, start, wait, earlier, saved, total })` returns plain text after each change. These values are milliseconds. See `demo.html?lang=de` for German.
+Here loading the font 704 ms earlier saves 480 ms overall because rendering waits for both inputs. Use `optimized: true` to start with the faster source. Supply two choice labels in original and faster order.
 
-Set `--wf-accent` and `--wf-surface` on the host. Call `dispose()` on removal or return it from a React effect. Repeated cleanup is safe.
+`describe({ ready, start, wait, earlier, saved, total })` returns plain text on mount and after each transition. In milliseconds, `ready` marks input completion, `start` marks the first finishing stage, `wait` is the delay between them, `earlier` is the source reduction, `saved` is the overall reduction and `total` is elapsed time.
+
+Localize the labels, summary, `locale`, `waitText` and `savedText` together. Set `--wf-accent` and `--wf-surface` on the host. Call `dispose()` on removal.

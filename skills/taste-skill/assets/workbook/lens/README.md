@@ -1,19 +1,26 @@
 # Lens
 
-Use Lens when a reader needs to inspect a small detail without losing its place in a whole print, drawing or map. It suits a single flat work. A tile viewer is a better fit for a gigapixel scan. Video, canvas, interactive SVG and graphics with internal IDs cannot be duplicated faithfully here.
+Inspect a detail in one flat print, drawing or map. The locator clones the first child of the stage. Use a static image or SVG without internal IDs or interactive elements. Use a tiled viewer for very large scans.
 
-Link `lens.css`. Give the wrapper `data-wb-lens` and set `--wb-lens-ratio` to the artwork’s width divided by its height. Place these controls inside it, using the `data-lens-` prefix for each name.
+Link `lens.css`. Set `--wb-lens-ratio` to the artwork’s width divided by its height. Reserve a smaller column or row for the map and leave its button empty. Optional `data-lens-notes` can share the map’s grid cell.
 
-* `stage` is a button with `aria-pressed="false"` and one static SVG or image inside.
-* `map` is an empty, labelled button. Give it a smaller column or row.
-* `toggle` switches between views.
-* `tools` contains `minus` and `plus` buttons and a `level` output.
-* Optional `notes` share the map’s grid cell.
+```html
+<div data-wb-lens style="--wb-lens-ratio: 3 / 2">
+  <button type="button" data-lens-stage aria-pressed="false">
+    <img src="map.jpg" alt="Map of the river valley">
+  </button>
+  <div style="width: 30%">
+    <button type="button" data-lens-map aria-label="Move the viewing area"></button>
+  </div>
+  <button type="button" data-lens-toggle>Toggle detail</button>
+  <div data-lens-tools>
+    <button type="button" data-lens-minus aria-label="Zoom out">−</button>
+    <output data-lens-level>100%</output>
+    <button type="button" data-lens-plus aria-label="Zoom in">+</button>
+  </div>
+</div>
+```
 
-Use native buttons with accessible names and `type="button"`. Reserve both footprints in the layout. Lens sets `data-lens-open` during inspection.
+Import `mount` from `./lens.mjs`. Call `const dispose = mount(root, { zoom: 3, maxZoom: 8 })` after rendering. These are the defaults. The maximum stays between 2 and 16 and the opening zoom between 2 and that maximum.
 
-Call `mount(root, { zoom: 3, maxZoom: 8 })` after rendering. These defaults are optional. Maximum zoom ranges from 2 to 16. Return the cleanup function from a React effect or call it before removing the work.
-
-Click a detail, drag either view or use the arrow keys. Plus and minus adjust scale. Escape restores the whole work.
-
-The demonstration print and catalogue entry are fictional.
+Click a detail to open it. Drag either view or use the arrow keys to pan. Plus and minus adjust scale. Escape restores the whole work. Call `dispose()` before removing the artwork.

@@ -77,14 +77,6 @@ code{font-size:.92em;white-space:pre-wrap;overflow-wrap:anywhere}
 }
 @media(max-width:420px){#position{font-size:14px}#detail{padding-inline:12px}.tools button{padding-inline:11px}.scheme{padding:6px;gap:3px}.result{padding:10px}.bar{gap:8px}.bar span{width:32%}}
 
-.thumb.live img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
-#view .example{display:block;inline-size:100%;height:clamp(420px,62vh,900px);border:0;border-radius:8px;background:var(--field)}
-#view .example+.strip a{color:inherit;text-underline-offset:.2em}
-#detail:has(.example) h2{max-inline-size:34ch;font-size:clamp(1.35rem,2.1vw,2.25rem)}
-#detail:has(.example) #notes{display:none}
-@media(min-width:851px) and (max-width:1180px){nav button{padding-inline:1.55vw}}
-@media(max-width:480px){nav button{font-size:.875rem;padding-inline:.15rem}#detail:has(.example){--pad:12px;padding-inline:var(--pad)}#detail:has(.example) #view{margin-inline:calc(-1 * var(--pad))}#view .example{border-radius:0;height:72svh}#view .example+.strip{padding-inline:var(--pad)}}
-
 /* Try a real crop before exporting a neutral layout. */
 .board .tile.sample-photo{padding:0;position:relative;display:block}
 .board .cover .tile.sample-photo{position:absolute;inset:0}

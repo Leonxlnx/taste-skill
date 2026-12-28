@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
+import { writeNew } from '../../scripts/lib/files.mjs'
+
 // Optional, task-specific implementations. Match a verb with the thing
 // it acts on in a single decision. Never introduce a medium or a feature
-// to justify a demo. English and German clues are hints, not copy.
+// to justify a binding. English and German clues are hints, not copy.
 const options = [
   ['interval','Select and enlarge a date interval while keeping the original scale and summary.',
     /chart|series|line graph|zeitreihe|diagramm|kurve/,
@@ -101,7 +104,7 @@ const options = [
   ['revision','Keep or undo a proposed edit in place.',
     /\b(?:accept|reject|undo|restore|review(?=\s[^.!?;]{0,48}\b(?:edits?|revisions?|changes?|diff|fix(?:es)?)\b)|approve|suggest|apply|roll (?:it )?back)\b|annehmen|übernehm|ablehn|rückgängig|prüfen|bestätig/,
     /\b(?:edits?|revisions?|changes?|diff|corrections?|suggestions?|replacements?|wording|fix(?:es)?)\b|änderung|korrektur|vorschlag/],
-  ['subtitle','Edit cue boundaries in a silent scene and export SRT.',
+  ['subtitle','Edit cue boundaries and receive the revised caption timings.',
     /edit|timing|retime|fit|drag|save|export|change|korrigier|speicher|bearbeit|verschieb/,
     /subtitle|captions? (?:track|timing|editor|ends?)|video[^.!?]{0,60}caption|caption[^.!?]{0,60}video|\bsrt\b|untertitel/],
   ['records','Check extracted fields against the exact text that supplied them.',
@@ -135,7 +138,7 @@ const options = [
   ['stock','Link a material and size to real price, availability and a bag.',
     /weave|fabric|finish|material|textile|linen|leather|wool|stoff|gewebe|oberfläche|leder|filz/,
     /sizes?|variant|stock|availability|small|large|größe|gröss|bestand|verfügbar/],
-  ['edition','Change ink plates and carry the selected print into the bag.',
+  ['edition','Change ink plates and receive the selected ink names.',
     /buy|select|sell|\bbag\b|basket|\bcart\b|choose|bestellen|kauf|wählen|warenkorb/,
     /\binks?\b|risograph|\briso\b|(?:print|poster) and (?:its )?size|print layers?|layers? [^.!?]{0,60}poster|kunstdruck|druckfarbe|druckplatte/],
   ['press','Reveal the overlap in a two-ink print.',
@@ -162,11 +165,11 @@ const options = [
 ]
 
 const byName=new Map(options.map(([name,summary])=>[name,summary]))
-export function components() {
+export function bindings() {
   return Array.from(byName,([name,summary])=>({name,summary}))
 }
 export function identify(name){
-  if(!byName.has(name))throw Error('Use --components to list the supported names.')
+  if(!byName.has(name))throw Error('Unknown workbook binding.')
   return name==='disclose'?'disclosure':name
 }
 // An application review may follow a photo change. A photo credit may
@@ -191,7 +194,7 @@ export function recommend(brief) {
   for(const [index,spec]of brief.parts.entries()){
     if(spec.role==='end'||spec.role==='help')continue
     const text=' '+spec.goal.normalize('NFC').toLowerCase().replace(/[-_/]/g,' ')+' '
-    // Examples with multiple actions should be split before matching.
+    // Split unrelated actions before matching.
     // Avoid prescribing a module on a negative instruction.
     if(/\b(?:never|without(?! (?:losing|moving|resetting|leaving)\b)|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne(?! [^,.!?]{0,64}zu (?:verlieren|löschen|verlassen|ändern)\b))\b/.test(text))continue
     const match=options.find(([name,,...groups])=>name!=='disclose'&&!chosen.has(name)&&
@@ -203,4 +206,12 @@ export function recommend(brief) {
     if(results.length>=limit)break
   }
   return results
+}
+
+export function attach(folder,slug) {
+  const name=identify(slug)
+  for(const file of [name+'.css', name+'.mjs', name+'.d.mts', 'README.md']) {
+    const url=new URL('./'+slug+'/'+file,import.meta.url)
+    writeNew(folder+'/'+file,readFileSync(url))
+  }
 }

@@ -1,36 +1,29 @@
 // node tests/workbook-components.mjs
-// A library item has to exist as code, run independently of a project
-// and stay out of an unrelated project. Browser checks live separately.
+// Test the small behavior contracts separately from the design collection.
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { components, identify, recommend } from '../skills/taste-skill/assets/workbook/components.mjs'
-import { liveExamples, standalone } from '../skills/taste-skill/assets/workbook/examples.mjs'
+import { bindings, identify, recommend } from '../skills/taste-skill/assets/workbook/bindings.mjs'
+import { readDesigns } from '../skills/taste-skill/assets/designs/library.mjs'
 
-const items=components()
+const items=bindings()
 const ids=items.map(x=>x.name).sort()
 assert.equal(ids.length,50)
 assert.equal(new Set(ids).size,ids.length)
-const examples=liveExamples()
-assert.deepEqual(examples.map(x=>x.id).sort(),ids)
-for(const {id,html,photo}of examples){
-  assert.match(photo,/^data:image\/webp;base64,UklGR/)
-  assert.match(html,/default-src 'none'/,id)
-  assert.match(html,/form-action 'none'/,id)
-  assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]+rel=["']?stylesheet|import\s*\{\s*(mount|disclosures)/i,id)
+for(const id of ids){
   const stem=identify(id)
+  const folder=new URL('../skills/taste-skill/assets/workbook/'+id+'/',import.meta.url)
+  assert(!readdirSync(folder).some(file=>/^(demo\.html|thumb\.webp)$/.test(file)))
+  assert.doesNotMatch(readFileSync(new URL('README.md',folder),'utf8'),/demo\.html|thumb\.webp|--component |--scene /)
   const types=readFileSync(new URL('../skills/taste-skill/assets/workbook/'+id+'/'+stem+'.d.mts',import.meta.url),'utf8')
   assert.match(types,/export (?:declare )?function (?:mount|disclosures)\b/,id)
   assert.doesNotMatch(types.replace(/\/\*[\s\S]*?\*\//g,''),/\bany\b|\bfrom ['"]\.\./,id)
-  assert.equal(standalone(id),html)
-  assert.match(html,/<style>[\s\S]+?<\/style>/)
 }
 for(const name of ['..','../press','subtitle/foo','unknown','constructor','prototype','__proto__','',null]){
   assert.throws(()=>identify(name))
-  assert.throws(()=>standalone(name))
 }
 const sample={
   sorting:'Sort the table while keeping the selected row',
@@ -184,21 +177,22 @@ const run=(args,success=true)=>{
   return p.stdout.trim()
 }
 try {
-  assert.equal(run(['--components']).split('\n').length,items.length)
-  run(['--component','../press'],false)
-  run(['--component','unknown'],false)
-  run(['--component','press','--json'],false)
+  const catalog=readDesigns().items.filter(m=>m.kind==='component')
+  const active=run(['--components']).split('\n').map(line=>line.split(' ')[0])
+  assert.deepEqual(active,catalog.map(m=>m.id))
+  assert(!ids.some(key=>active.includes(key)))
+  for(const name of ['../press','unknown','press','folio-concertina','half-turn','sprout-spectrum'])
+    run(['--component',name],false)
+  run(['--component','radial-proofbook','--json'],false)
   assert.deepEqual(readdirSync(temp),[])
-  const demo=run(['--component','press'])
-  assert.equal(demo,'.taste-skill/press/demo.html')
-  assert.equal(readFileSync(join(temp,demo),'utf8'),standalone('press'))
-  assert.deepEqual(readdirSync(join(temp,'.taste-skill','press')).sort(),['README.md','demo.html','press.css','press.d.mts','press.mjs'])
-  assert.equal(run(['--component','press']),'.taste-skill/press-2/demo.html')
-  assert.equal(run(['--component','budget']),'.taste-skill/budget/demo.html')
-  const folder=join(temp,'.taste-skill','budget')
-  assert.deepEqual(readdirSync(folder).sort(),['README.md','budget.css','budget.d.mts','budget.mjs','demo.html'])
-  const types=new URL('../skills/taste-skill/assets/workbook/budget/budget.d.mts',import.meta.url)
-  assert.equal(readFileSync(join(folder,'budget.d.mts'),'utf8'),readFileSync(types,'utf8'))
-  assert.equal(readFileSync(join(folder,'demo.html'),'utf8'),standalone('budget'))
+  const demo=run(['--component','radial-proofbook'])
+  const out=join(temp,'radial-proofbook')
+  assert.equal(demo,join(out,'preview.html'))
+  for(const n of ['Design.tsx','radial-proofbook.mjs','index.mjs','index.d.mts','runtime.mjs','LICENSE'])
+    assert(readdirSync(out).includes(n),n)
+  const html=readFileSync(demo,'utf8')
+  assert.match(html,/data:text\/javascript;base64,/)
+  run(['--component','radial-proofbook'],false)
+  assert.equal(readFileSync(demo,'utf8'),html)
 } finally {rmSync(temp,{recursive:true,force:true})}
-console.log('Workbook components, offline exports, isolation, recommendation limits and opt-outs OK')
+console.log('Application bindings, published component IDs and isolated export OK')

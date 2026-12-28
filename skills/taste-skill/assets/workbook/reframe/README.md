@@ -1,25 +1,33 @@
-# Reframe a timetable
+# Reframe
 
-Use Reframe to compare a working booking flow at several widths. The fictional Marina cable railway keeps one selected departure, direction and fare as the board moves. Change cabins, switch directions or add riders, then save an illustrated SVG plan. The sample uses a fixed schedule. It collects no data and sells no tickets.
-
-Load `reframe.css` and import `mount` from `./reframe.mjs`.
+Resize one working preview without replacing the page or resetting its controls. Link `reframe.css` and use the outer section as `root`.
 
 ```html
-<main data-wb-reframe>
-  <button data-rf-width="1120">Desktop</button>
-  <button data-rf-width="768">Tablet</button>
-  <button data-rf-width="390">Phone</button>
+<section data-wb-reframe>
+  <button type="button" data-rf-width="1120">Desktop</button>
+  <button type="button" data-rf-width="768">Tablet</button>
+  <button type="button" data-rf-width="390">Phone</button>
   <output data-rf-readout aria-live="off"></output>
-  <div data-rf-viewport tabindex="0">
+  <div data-rf-viewport tabindex="0" role="region" aria-label="Preview">
     <article data-rf-page>
-      <header data-rf-part>Route</header>
-      <section data-rf-part>Departures</section>
-      <form data-rf-part>Fares</form>
+      <header data-rf-part>Overview</header>
+      <section data-rf-part><label>Title <input></label></section>
     </article>
   </div>
-</main>
+</section>
 ```
 
-Use flex or grid for the page. Put each moving section directly inside it and style the contents with `@container reframe`. Keep transforms inside the parts. Use a device or browser viewport to test viewport media queries or device features.
+Use flex or grid for the page. Put each moving section directly inside it and apply transforms to descendants. Style the contents with `@container reframe`. The browser viewport stays the same, so viewport media queries and device features need separate testing.
 
-`mount(root, { initial: 768, duration: 580, onChange })` returns a cleanup function. Call it before replacing the page or return it from a React effect. All options are optional. Duration is in milliseconds. The callback receives the chosen preset width. By default the widest fitting preset opens. The smallest shrinks to fit. Wider choices scroll inside the preview.
+```js
+import { mount } from './reframe.mjs'
+const dispose = mount(root, {
+  initial: 768,
+  duration: 480,
+  onChange(width) { console.log(width) }
+})
+```
+
+All options are optional. Supply positive preset widths in pixels. The initial choice follows `initial`, then `aria-pressed="true"`, then the widest preset that fits. The smallest shrinks to fit. Wider selections scroll inside the preview.
+
+Left and Right cycle through buttons. On a new user selection, `onChange(width)` receives the preset width before shrinking. The optional readout shows the rendered width. Duration defaults to 480 ms. Call `dispose()` before replacing the page to restore width, buttons and readout.

@@ -1,18 +1,25 @@
 # Signet
 
-Use this on a home link when the existing mark has a few independent shapes. Pupil Film Lab’s four lids open from their outer corners to expose the red iris, then close in reverse order. The lettering and pupil stay still. Skip flat images, indivisible wordmarks and identities with strict rules against moving their parts.
+Animate selected parts of an existing SVG home link on mouse entry or keyboard focus. Load `signet.css` and keep the link accessible. Mark only the paths or groups that should move. Their order determines the stagger.
 
-Keep the original SVG inside an accessible link such as `<a data-wb-signet href="/" aria-label="Studio home">`. Add `data-signet-part` only to the paths or groups that should move. Their DOM order determines the stagger. Set each part’s destination and pivot in the artwork’s own CSS.
+```html
+<a data-wb-signet href="/" aria-label="Studio home">
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+    <path data-signet-part class="cap" d="M6 22 24 6 42 22Z"></path>
+    <path d="M12 25H36V42H12Z"></path>
+  </svg>
+</a>
+```
+
+Set each part’s pivot and destination in the artwork’s coordinates. The motion adds to existing transforms. A translation such as `translate(3px, -2px)` also works.
 
 ```css
-.upper-left {
-  transform-origin: 0 116px;
-  --signet-out: rotate(-6.5deg);
+.cap {
+  transform-origin: 6px 22px;
+  --signet-out: rotate(-8deg);
 }
 ```
 
-For a sliding piece, try `--signet-out: translate(3px, -2px)`. Choose distances in the artwork’s coordinate system. The effect adds to the existing transform.
+Import `mount` from `./signet.mjs`. Call `const dispose = mount(link, { travel: 220, stagger: 32 })`. These defaults are milliseconds. Use a positive travel time and a nonnegative delay between parts.
 
-Load `signet.css` and import `mount` from `signet.mjs`. Call `const dispose = mount(link, { travel: 220, stagger: 32 })`. Both values are optional milliseconds. Call `dispose()` on removal or return it from a React effect.
-
-Mouse entry or keyboard focus triggers one exposure. Early exit retraces the motion. Activation works immediately. Touch, reduced motion and browsers without additive animation retain the static link.
+The mark opens and returns once. An early exit retraces the motion. Activation works immediately. Touch, reduced motion and browsers without additive animation retain the static link. Call `dispose()` on removal to cancel motion and detach listeners.

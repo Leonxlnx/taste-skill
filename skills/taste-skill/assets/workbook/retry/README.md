@@ -1,11 +1,36 @@
 # Retry
 
-Use this form when each record can commit independently. A page editor can keep two confirmed assignments and repair a single conflict. Use a transaction for changes that must succeed together, such as exchanging two occupied pages.
+Save independent records together and retry only outstanding rows. Use a transaction for changes that must succeed together. The built-in status and submit labels are in German and refer to pages.
 
-Load `retry.css` and import `mount` from `retry.mjs`. Copy the form in `demo.html`. Each unique `data-entry` needs one labeled text input, a status span and a `data-fix` region containing the error text and optional suggestion button. Keep the shared counter, meter and submit button. The interface text is German.
+Load `retry.css`. Repeat the entry for each record with a unique `data-entry` value and error span ID. Keep the inner wrapper in `data-fix`. Its suggestion button is optional.
 
-Call `const dispose = mount(form, { save })`. The async adapter receives `{ id, value, signal }` for each outstanding row. Return `{ ok: true }` only after a confirmed write. For a conflict return `{ invalid: true, message, suggestion: { value, label } }`. Omit the suggestion if needed. Throw or return `{ message }` for a retryable failure. Make remote writes idempotent in case a response goes missing.
+```html
+<form data-wb-retry lang="de">
+  <div data-entry="cover">
+    <label>Seite <input type="text" value="1"></label>
+    <span data-copy>Titel</span>
+    <span data-status></span>
+    <div data-fix inert>
+      <div>
+        <span id="cover-error"></span>
+        <button type="button" hidden></button>
+      </div>
+    </div>
+  </div>
+  <div data-controls>
+    <div>
+      <span data-count role="status"></span>
+      <div data-meter aria-hidden="true"></div>
+    </div>
+    <button type="submit" data-save>Speichern</button>
+  </div>
+</form>
+```
 
-Confirmed fields stay read-only. Focus moves to the conflict only if the editor stayed at the submitting control. Call `dispose()` on unmount to abort outstanding work and remove listeners. Repeated cleanup is safe. Remounting starts a fresh batch.
+Import `mount` from `./retry.mjs` and call `const dispose = mount(form, { save })`. The module calls `save({ id, value, signal })` concurrently for outstanding rows. Return a result or a promise for one.
 
-The demo assigns pages locally in memory. Reloading clears both assignments and history.
+- Return `{ ok: true }` after a confirmed write. Saved fields stay read-only.
+- Return `{ invalid: true, message, suggestion: { value, label } }` for a conflict. The suggestion is optional. Correct invalid fields before resubmitting.
+- Throw or return `{ message }` for a retryable failure. Make remote writes idempotent in case a response goes missing.
+
+Focus moves to a conflict if it stayed on the submitting control. Pass `signal` to the request and call `dispose()` on unmount to abort pending work and remove listeners. Remounting starts a fresh batch.

@@ -19,10 +19,9 @@
 */
 import './lib/help.mjs'
 import { parseArgs } from 'node:util'
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { readDesigns } from '../assets/designs/library.mjs'
+import { readDesigns, takeDesign } from '../assets/designs/library.mjs'
 import { kinds, findDesigns, describeDesign, briefDesign } from '../assets/designs/rank.mjs'
 
 const base=fileURLToPath(new URL('../assets/designs/',import.meta.url))
@@ -56,11 +55,7 @@ async function run(args) {
   const source=readDesigns()
   const {items,priority}=source
   if(v.take) {
-    const [{generate},{pairFor},{writeNew,lockDir}]=await Promise.all([
-      import('../assets/designs/portable.mjs'),import('../assets/designs/play.mjs'),import('./lib/files.mjs')
-    ])
-    const license=readFileSync(join(base,'LICENSE'),'utf8')
-    const result=generate({source,base,id:v.take,target:v.to,presetFile:v.preset,images:v.images,pairFor,writeNew,lockDir,license})
+    const result=await takeDesign(v)
     console.log(v.json?JSON.stringify(result):join(result.folder,result.preview))
     return
   }

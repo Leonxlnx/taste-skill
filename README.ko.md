@@ -178,15 +178,15 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 이미 설치했다면 설치 명령을 다시 실행하세요. 설치 이름은 바뀌지 않았습니다. 이전 스킬을 찾고 있다면 [이전된 스킬](#moved-skills)을 확인하세요.
 
-## 이 브랜치에서 워크북 사용해 보기
+## 이 브랜치에서 레이아웃 사용해 보기
 
-모바일 화면 너비로 제품 기능을 직접 사용해 보세요. 복제한 저장소의 루트에서 Node 22 이상으로 아래 명령을 실행하고 출력된 경로의 HTML 파일을 여세요. 카탈로그는 오프라인에서도 작동합니다.
+모바일 너비에서 레이아웃을 열고 각 구성 요소가 어떻게 작동하는지 확인해 보세요. 문구, 이미지, 색상을 바꾸고 움직임을 다시 재생할 수도 있습니다. 복제한 저장소의 루트에서 Node 22 이상으로 아래 명령을 실행하고 출력된 로컬 주소를 여세요.
 
 ```sh
-node skills/taste-skill/scripts/workbook.mjs --library
+node skills/taste-skill/scripts/designs.mjs --gallery
 ```
 
-[워크북 가이드](skills/taste-skill/assets/workbook/README.md)에서 사용자의 결정을 중심으로 페이지를 구성하고, 선택한 항목을 마지막 단계까지 유지하고, 필요한 인터랙션을 내보내는 방법을 확인하세요. 간소화된 ZIP에는 카탈로그가 포함되지 않습니다.
+[디자인 모음](skills/taste-skill/assets/designs/README.md)에는 레이아웃, 재사용 가능한 컴포넌트, 텍스트 효과, 화면 전환이 포함됩니다. 원하는 항목을 HTML 또는 TypeScript 기반 React 코드로 내보낼 수 있습니다. 전체 페이지를 설계할 때는 [워크북 가이드](skills/taste-skill/assets/workbook/README.md)를 참고하세요. 간소화된 ZIP에는 디자인 모음이 포함되지 않습니다.
 
 ## 2.6 작동 방식
 
@@ -264,16 +264,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## 자주 묻는 질문
 
-**무엇이 필요한가요?**  
+**무엇이 필요한가요?**
 스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 필요합니다. 필요하면 `CHROME_PATH`를 지정하세요. 브라우저는 페이지의 스크립트를 실행하고 외부 리소스를 불러올 수 있습니다. 신뢰할 수 있는 로컬 프로젝트만 검사하고 비공개 화면은 외부에 공유하지 마세요. [보안 안내](SECURITY.md)
 
-**사진은 어디서 가져오며, 사용해도 되나요?**  
+**사진은 어디서 가져오며, 사용해도 되나요?**
 클라이언트가 제공한 이미지 또는 용도에 맞는 라이선스가 있는 자료를 우선 사용하세요. 임시 이미지는 구분해서 표시하세요. 전체 키트에는 [사진 안내](skills/taste-skill/references/photos.md)와 출처 표기 도구가 포함됩니다.
 
-**React, Vue, Svelte, 일반 HTML에서도 사용할 수 있나요?**  
+**React, Vue, Svelte, 일반 HTML에서도 사용할 수 있나요?**
 네. 기존 프로젝트의 기술 스택을 유지하고 로컬 개발 주소 또는 정적 빌드 결과물을 검사합니다. 빈 폴더에서는 HTML, CSS, JavaScript로 시작할 수 있습니다.
 
-**어떤 페이지에 셰이더나 스크롤 효과를 사용하나요?**  
+**어떤 페이지에 셰이더나 스크롤 효과를 사용하나요?**
 대상의 변화를 이해하는 데 움직임이 도움이 될 때 사용합니다. 정지 상태와 동작 줄이기 설정도 확인하세요. 대시보드에서는 대개 사용자 조작에 즉시 반응하는 것이 더 중요합니다.
 
 ## 프로젝트 후원

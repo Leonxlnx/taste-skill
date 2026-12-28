@@ -1,20 +1,44 @@
 # Sorting a cost sheet
 
-Use this for one day of itemised costs. A pinned row stays easy to follow as you sort. Filtering it out keeps the pin but removes its amount and row from the export. Reset brings back the original selection, filter and order. The bars use the largest cost in the full sheet as their scale.
+Sort a fixed table of costs in one currency. A pin follows its row through each sort. Filtering out the row keeps the pin but excludes its cost from totals and the CSV. Preview bars use the largest cost in the full sheet.
 
-Choose another approach for virtualised tables, multiple currencies or records that stream in during use.
+Link `sorting.css` and render at least one row. Repeat the row and filter buttons for your records and statuses. Use `data-filter=""` for all records.
 
-## Markup
-
-Copy the `[data-wb-sorting]` structure from `demo.html` and link `sorting.css`. Keep the hooks on the controls, outputs, empty preview list and read-only CSV field. Give the table at least one row. Each needs a nonnegative integer `data-cents`, a `data-status` matching a filter, a 24-hour `time[datetime]`, a `[data-item]` name and a `[data-pin]` button. Use `aria-pressed` for the initial pin and filter. Keep the starting order consistent with `aria-sort`.
-
-## Mount
+```html
+<div data-wb-sorting>
+  <button type="button" data-filter="" aria-pressed="true">All</button>
+  <button type="button" data-filter="paid">Paid</button>
+  <button type="button" data-restore>Reset</button>
+  <table>
+    <thead><tr>
+      <th aria-sort="ascending"><button type="button" data-sort="time">Time</button></th>
+      <th><button type="button" data-sort="item">Item</button></th>
+      <th><button type="button" data-sort="cost">Cost</button></th>
+      <th>Pin</th>
+    </tr></thead>
+    <tbody data-records>
+      <tr data-cents="350" data-status="paid">
+        <td><time datetime="09:10">09:10</time></td>
+        <td data-item>Paper</td><td>£3.50</td>
+        <td><button type="button" data-pin aria-pressed="true">Pin paper</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <output data-count></output> <output data-total></output>
+  <span data-pinned></span> <span data-position></span>
+  <ol data-preview></ol>
+  <button type="button" data-copy>Copy CSV</button>
+  <span data-message role="status"></span>
+  <textarea data-csv readonly hidden aria-label="CSV"></textarea>
+</div>
+```
 
 ```js
 import { mount } from './sorting.mjs'
+const root = document.querySelector('[data-wb-sorting]')
 const dispose = mount(root, { locale: 'en-GB', currency: 'GBP', duration: 500 })
 ```
 
-These defaults assume two decimal places. Duration is in milliseconds. Reduced motion takes effect immediately. Copy CSV uses the visible order and marks the pinned record. If clipboard access fails, the selected text is available for manual copying.
+The options shown are defaults. Duration is in milliseconds. Use nonnegative integer cents, two decimal places and 24-hour times. Match the initial order to `aria-sort` and set `aria-pressed` on the initial pin and filter. Reset restores all three. Add `data-sort="status"` for a status column or `data-subtotal="paid"` for a filtered subtotal.
 
-Call `dispose()` before replacing rows or return it from a React effect. Repeated cleanup is safe.
+Copy CSV includes the visible rows in order and marks the pin. If clipboard access fails, the text area opens with the CSV selected. Reduced motion skips animation. Call `dispose()` before replacing rows or on unmount.

@@ -51,12 +51,6 @@
   }
   function preview(node,r){
     if(area==='layouts')return scheme(node,r,true)
-    if(area==='live'){
-      const preview=text('img',node)
-      preview.alt=''
-      preview.src=r.photo
-      return
-    }
     if(area==='motion'){
       const chart=text('div',node,'','chart')
       const {tracks,total}=compileMotion(r)
@@ -312,22 +306,6 @@
       'Section':r.sub[1]+'px at weight '+r.sub[0], 'Control':r.control[1]+'px at weight '+r.control[0]}
   }
 
-  function showLive(r) {
-    const frame=text('iframe',view,null,'example')
-    frame.title=r.job
-    frame.setAttribute('sandbox','allow-scripts allow-downloads')
-    frame.referrerPolicy='no-referrer'
-    frame.srcdoc=r.html
-    const strip=text('div',view,null,'strip')
-    action(strip,'Restart',()=>{frame.srcdoc=r.html})
-    const link=text('a',strip,'Open full size')
-    link.href='./examples/'+r.id+'.html'
-    link.target='_blank'
-    link.rel='noopener noreferrer'
-    el('comment').textContent='Use the behavior with your own content. Export the example and its source files with the command below.'
-    return {}
-  }
-
   function show(i,explicit=false){
     cleanup()
     cleanup=()=>{}
@@ -345,7 +323,7 @@
     heading.textContent=row.job
     el('comment').textContent=row.detail||''
     const out=el('export')
-    text('code',text('span',out),(area==='live'?'--component ':area==='motion'?'--track ':'--inspect ')+row.id)
+    text('code',text('span',out),(area==='motion'?'--track ':'--inspect ')+row.id)
     let data=row.actors??row.slots
     if(area==='layouts')showLayout(row)
     if(area==='motion'){
@@ -353,14 +331,12 @@
       action(out,'Save JS',()=>download(row.id+'.mjs',trackSource(row,motion.runtime,motion.adapter)))
     }
     if(area==='type')data=showType(row)
-    if(area==='live')data=showLive(row)
     const dl=text('dl',el('notes'))
     for(let [key,value] of Object.entries(data)){
       text('dt',dl,area==='layouts'?titleOf(slots[key]):titleOf(key))
       text('dd',dl,value)
     }
-    if(area==='live')action(out,'Save HTML',()=>download(row.id+'.html',row.html))
-    else action(out,'Save JSON',()=>download(row.id+'.json',JSON.stringify(row,null,2)))
+    action(out,'Save JSON',()=>download(row.id+'.json',JSON.stringify(row,null,2)))
     const button=list.children[cursor]
     button.setAttribute('aria-current','true')
     if(!compactScreen.matches)button.scrollIntoView({block:'nearest'})
@@ -405,7 +381,7 @@
     group.replaceChildren()
     query.value=''
     const rows=records.filter(t=>t.area===area)
-    el('range').textContent=rows.length+' '+({layouts:'layouts',motion:'timelines',type:'specimens',live:'interactions'})[area]
+    el('range').textContent=rows.length+' '+({layouts:'layouts',motion:'timelines',type:'specimens'})[area]
     group.add(new Option('All groups',''))
     for(const name of new Set(rows.map(r=>r.category)))group.add(new Option(groupName(name),name))
     if(target&&rows.some(r=>r.category!==target.category))group.value=target.category

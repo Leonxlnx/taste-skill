@@ -1,17 +1,17 @@
 # Handoff
 
-Use this when an object the visitor just edited also identifies the next step. The Loop 10K demo keeps one numbered bib on screen as it joins the runner’s pass. Each wave remembers its own number. The pass is local to the page and makes no booking.
+Move one visual object between two views while preserving its identity. For a race pass, put the chosen number in `data-object` and place one slot on the editing screen and one on the pass. Keep the runner’s choices and booking logic in the app.
 
 Prefer a normal page change for unrelated destinations or expensive scenes. Both scenes stay mounted. The shared object is visual and should contain no controls.
 
-Load `handoff.css`, size both slots with CSS and give them the same aspect ratio. Keep their ancestors free of transforms. Each slot can set `--handoff-angle` to a CSS angle.
+Load `handoff.css`. Give both slots nonzero dimensions and the same aspect ratio. Keep `data-scene` and `data-object` as direct children of `data-stage`. Avoid transforms on slot ancestors. Each slot can set `--handoff-angle` to a CSS angle.
 
 ```html
 <div data-wb-handoff>
   <div data-stage>
-    <section data-scene><div data-slot></div></section>
-    <section data-scene inert><div data-slot></div></section>
-    <div data-object hidden>Shared artwork</div>
+    <section data-scene><div data-slot style="width: 80px; height: 60px"></div></section>
+    <section data-scene inert><div data-slot style="width: 160px; height: 120px"></div></section>
+    <div data-object hidden>No. 38</div>
   </div>
   <button type="button" data-switch>
     <span data-first-label>View pass</span>

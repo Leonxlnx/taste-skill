@@ -1,22 +1,34 @@
 # Revision
 
-Review one edit where it will appear. Use this for a corrected price, a replacement phrase or several related changes. Each pair reserves the larger version’s space, so surrounding text stays put. Prefer a document diff for long passages or edits where reflow itself matters.
-
-Load `revision.css` and import `mount` from `revision.mjs`. Within one root, put each changed fragment and its replacement in a shared wrapper. Keep unchanged words outside it.
+Review one edit in place. Each slot reserves the larger version’s space so the surrounding text stays put. Load `revision.css` and use the section as `root`.
 
 ```html
-<span data-revision-slot><span>£24</span><strong>£27</strong></span>
+<section>
+  <p>Price <span data-revision-slot><span>£24</span><strong>£27</strong></span></p>
+  <div data-revision-stack>
+    <div data-revision-when="review">
+      <div data-revision-switch>
+        <button type="button" data-revision="original">Original</button>
+        <button type="button" data-revision="suggestion">Suggestion</button>
+      </div>
+      <button type="button" data-revision="accept">Accept</button>
+      <button type="button" data-revision="reject">Reject</button>
+    </div>
+    <div data-revision-when="resolved">
+      <button type="button" data-revision="undo">Undo</button>
+    </div>
+  </div>
+</section>
 ```
 
-Group two native buttons with `data-revision-switch`. Set their `data-revision` values to `original` and `suggestion`. Include `accept` and `reject` buttons in the same `data-revision-when="review"` panel. Give a sibling `resolved` panel an `undo` button. Use `type="button"` throughout. Put both panels in `data-revision-stack` to reserve their height.
-
 ```js
+import { mount } from './revision.mjs'
 const dispose = mount(root, {
   initial: 'suggestion',
-  onChange({ state, view }) { updateDraft(state, view) }
+  onChange({ state, view }) { console.log(state, view) }
 })
 ```
 
-For existing markup, pass `pairs` as an array of wrapper elements, root-relative selectors or ordered sibling pairs. States are `review`, `accepted` and `rejected`. Undo restores the previous preview. The host owns persistence. Theme the highlight with `--wb-revision-mark`.
+Repeat slots for linked changes. Each must contain exactly two elements, original first. Keep unchanged words outside. For existing markup, supply `pairs` as wrapper elements, root-relative selectors or ordered sibling pairs. Set `--wb-revision-mark` for the highlight.
 
-Call `dispose()` before replacing the content. It restores attributes and removes listeners. A React effect can return the cleanup function directly.
+`initial` selects `original` or the default `suggestion`. The callback runs on changes. State starts at `review`. Accept shows the suggestion in `accepted` and Reject shows the original in `rejected`. Undo restores the previous preview. Save decisions in the application. Call `dispose()` before replacing the content to restore attributes and remove listeners.

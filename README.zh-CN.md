@@ -178,15 +178,15 @@ pi install git:github.com/Leonxlnx/taste-skill
 
 已经装过这个 skill？再运行一次安装命令即可，安装名没有变。想找旧版的其他 skill？见[已迁移的 skill](#已迁移的-skill)。
 
-## 在当前分支试用设计工作簿
+## 在当前分支试用布局
 
-先在手机宽度下试用一项产品功能。在本地仓库的根目录中使用 Node 22 或更高版本运行以下命令，打开输出路径指向的 HTML 文件。目录支持离线浏览。
+在手机宽度下打开一个布局，试用其中的各个组件。替换文案、图片或配色，然后重播动画。在本地仓库的根目录中使用 Node 22 或更高版本运行以下命令，打开输出的本地地址。
 
 ```sh
-node skills/taste-skill/scripts/workbook.mjs --library
+node skills/taste-skill/scripts/designs.mjs --gallery
 ```
 
-参阅[工作簿指南](skills/taste-skill/assets/workbook/README.md)，了解如何围绕用户要做的决定组织页面，让用户的选择在后续步骤中保持一致，并导出所需的交互。精简版 ZIP 不包含此目录。
+[设计库](skills/taste-skill/assets/designs/README.md)包含布局、可复用组件、文字动效和交互视图之间的过渡效果。可将所选内容导出为 HTML 或使用 TypeScript 的 React 代码。[工作簿指南](skills/taste-skill/assets/workbook/README.md)可帮助你规划整个页面。精简版 ZIP 不包含设计库。
 
 ## 2.6 的工作方式
 
@@ -262,16 +262,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## 常见问题
 
-**这个 skill 需要什么？**  
+**这个 skill 需要什么？**
 脚本需要 **Node 22 或更高版本**以及 **Chrome、Edge 或 Chromium**。可通过 `CHROME_PATH` 指定浏览器路径。浏览器会执行页面脚本，也可能加载外部资源。请只检查可信的本地项目，妥善保管包含隐私的截图。[安全说明](SECURITY.md)
 
-**图片从哪里来？我可以使用吗？**  
+**图片从哪里来？我可以使用吗？**
 优先使用客户提供的素材或授权范围符合用途的图片。明确标出占位素材。完整工具包包含[摄影指南](skills/taste-skill/references/photos.md)和署名工具。
 
-**它能用于 React、Vue、Svelte 和纯 HTML 吗？**  
+**它能用于 React、Vue、Svelte 和纯 HTML 吗？**
 可以。保留现有技术栈，用本地开发地址或静态导出文件检查效果。新项目可以直接使用 HTML、CSS 和 JavaScript。
 
-**页面什么时候会用到着色器或滚动效果？**  
+**页面什么时候会用到着色器或滚动效果？**
 当动效有助于看清主体的变化时再使用。也要检查静止画面以及系统开启减少动态效果后的表现。仪表板通常更需要在操作后立即给出反馈。
 
 ## 支持本项目

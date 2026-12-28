@@ -1,11 +1,34 @@
 # Weave
 
-Use this for a short run of posters with a shared title and a few carefully fitted word choices. Each row moves like a ribbon cut into seven strips. Alternate strips pass behind the title. Keep dates, directions and other essential details in ordinary text. The cuts can obscure individual letters, especially in long names.
+Compose a poster from a fixed title and short word choices. Each row splits into seven strips that pass alternately over and under the title. Keep dates, directions and other essential details in ordinary text because the cuts can obscure letters.
 
-Load `weave.css` and import `mount` from `weave.mjs`. Inside a `data-wb-weave` root, provide one SVG with a `data-weave-axis` group for the title. Put each crossing inside the SVG’s `defs` as a `g` with `data-weave-row="subject"`. Set its position with an SVG transform. Each child is one word carrying `data-weave-value`. Fit words into a 400 by 100 box starting at zero, or set `data-weave-size="width height"` in SVG units. Keep IDs outside the cloned words.
+Load `weave.css`. Place the title in `data-weave-axis`. Match each row in `defs` to a radio group by name and each direct child to a radio value. Check one value per group.
 
-Match each row to a named radio group in a form, with one checked value. Call `const dispose = mount(root, { onChange })`. The optional callback receives the checked values by name and the root at startup and on change. Update the SVG’s accessible title and description there.
+```html
+<div data-wb-weave>
+  <svg viewBox="0 0 400 180" role="img" aria-label="River poster">
+    <defs>
+      <g data-weave-row="subject" transform="translate(0 40)" font-size="80">
+        <text data-weave-value="tide" y="80">TIDE</text>
+        <text data-weave-value="flow" y="80">FLOW</text>
+      </g>
+    </defs>
+    <g data-weave-axis><text x="100" y="110" font-size="60" fill="blue">RIVER</text></g>
+  </svg>
+  <form data-weave-editor>
+    <label><input type="radio" name="subject" value="tide" checked>Tide</label>
+    <label><input type="radio" name="subject" value="flow">Flow</label>
+    <button type="button" data-weave-preview>Preview</button>
+  </form>
+  <div data-weave-tools>
+    <button type="button" data-weave-edit>Edit</button>
+    <button type="button" data-weave-print>Print</button>
+  </div>
+</div>
+```
 
-For print preview, put a `data-weave-preview` button in `data-weave-editor` and `data-weave-edit` and `data-weave-print` buttons in `data-weave-tools`. Printing uses the browser’s dialog for the entire page. The demo supplies the page layout.
+Fit words inside a 400 by 100 box starting at zero or set `data-weave-size="width height"` on the row in SVG units. Keep IDs outside the cloned words.
 
-Call `dispose()` on unmount. It removes the generated layers and listeners.
+Import `mount` from `./weave.mjs` and call `const dispose = mount(root, { onChange })`. The optional `onChange(values, root)` receives the checked values by name at startup and on change. Update the poster’s accessible label and any ink colors there.
+
+Preview and print controls are optional. Printing opens the browser dialog for the entire page. Use print CSS to size the poster and hide unrelated content. Call `dispose()` on unmount to remove generated layers and listeners.

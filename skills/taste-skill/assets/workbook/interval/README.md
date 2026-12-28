@@ -1,6 +1,6 @@
 # Interval
 
-Use this for a short series of evenly spaced, nonnegative totals. The demo uses all 144 monthly observations in the AirPassengers series, originally reported in thousands. The vertical scale stays fixed so the peaks remain comparable when the selected months spread out. Irregular dates, negative observations and very dense signals need a different plot.
+Compare a range of evenly spaced observations on a fixed vertical scale. Supply at least two points with short, nonempty labels and finite, nonnegative values. The chart gives each point the same width, so it suits weekly totals or monthly counts. Use a different plot for irregular dates, negative values or very dense signals.
 
 Link `interval.css` and provide an element with enough height for the plot.
 
@@ -17,7 +17,9 @@ Link `interval.css` and provide an element with enough height for the plot.
 </script>
 ```
 
-Indices are inclusive and zero-based. Select at least two observations. Omit the indices to start with the whole series and its midpoint. Optional `format(value)`, `scale(value)`, `tick(point, step)` and ascending `strides` control exact values, short numbers and horizontal labels. Keep labels short. Supply `labels` for start, end, marker, low, high, expand and back.
+Indices are inclusive and zero-based. Keep `start < end` and the marker inside the range. The defaults select the full series and its midpoint rounded down.
+
+Use nonnegative `ticks` for the vertical axis. The highest tick or observation sets the ceiling, with a fallback of 1 for an all-zero scale. `format(value)` controls exact values and `scale(value)` formats short numbers. Use `tick(point, step)` for horizontal labels and ascending positive integers for `strides`. The `labels` object accepts `start`, `end`, `marker`, `low`, `high`, `expand` and `back`.
 
 Drag across bars to select, or move either grip. Tap a bar to mark it. Tapping outside extends the range. Low and High jump to the earliest matching observation. Sliders accept arrows, Page Up, Page Down, Home and End.
 

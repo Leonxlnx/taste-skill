@@ -1,14 +1,36 @@
 # Specimen book
 
-A shelf works when covers carry information. A reader can compare bindings, open a volume at its last spread and return to the same shelf position. Use a list for a large searchable catalogue. This component keeps every page in the DOM.
+Open a volume at its last spread, then return to the same shelf position. Keep the collection small because all pages stay in the DOM.
 
-Load `specimenbook.css` and import `mount` from `./specimenbook.mjs`. Pass the element with `data-wb-specimenbook`. See `demo.html` for the markup.
+Load `specimenbook.css`. Pair each shelf button with a reader article in the same order. Make them direct children of their containers. Each article needs at least one spread with two page elements, left first.
 
-* Put `data-shelf` and a hidden `data-reader` inside `data-stage`. Pair shelf buttons with hidden `data-book` articles in order. Name each using `aria-label`.
-* Each button contains its own `data-cover`. Add spine artwork alongside or set `data-face` on a face-out button. Use opaque artwork without interactive children.
-* Each article contains `data-spread` wrappers, each with two page elements, left first. Set the numeric width-to-height ratios `--wb-page` and `--wb-spine`, plus `--wb-height`.
-* Provide a `data-index` navigation and a hidden `data-tools` navigation with `data-back`, `data-prev`, `data-next` buttons and a `data-count` output. The demo adds browsing controls and a fit button for narrow screens.
+```html
+<div data-wb-specimenbook>
+  <div data-stage>
+    <div data-shelf>
+      <button type="button" data-face aria-label="Tides">
+        <span data-cover>Tides</span>
+      </button>
+    </div>
+    <div data-reader hidden>
+      <article data-book aria-label="Tides" hidden>
+        <div data-spread><div>Low water</div><div>High water</div></div>
+      </article>
+    </div>
+  </div>
+  <nav data-index aria-label="Shelf">
+    <button type="button" data-open>Open <span data-name></span></button>
+  </nav>
+  <nav data-tools aria-label="Reader" hidden>
+    <button type="button" data-back>Back to shelf</button>
+    <button type="button" data-prev>Previous</button>
+    <output data-count></output>
+    <button type="button" data-next>Next</button>
+    <button type="button" data-fit aria-pressed="false">Fit both pages</button>
+  </nav>
+</div>
+```
 
-`mount(root, { initial: 1 })` selects the second book. Optional `format(index, total)` receives a zero-based spread index and spread count. Arrow keys move between volumes or pages. Escape returns to the shelf.
+Give covers and pages opaque backgrounds. Keep controls out of the cover. For a spine view, remove `data-face` and add spine artwork beside `data-cover`. Adjust `--wb-height` and the numeric width-to-height ratios `--wb-page` and `--wb-spine`. Optional buttons `data-earlier` and `data-later` browse the shelf. `data-fit` is optional on narrow screens.
 
-Call the returned cleanup before replacing the markup. Cleanup is repeatable and clears reading positions.
+Import `mount` from `./specimenbook.mjs` and call `const dispose = mount(root, { initial: 0 })`. The initial volume and the spread index in `format(index, total)` are zero-based. The optional formatter receives the spread count as `total`. Left and Right move through books or pages. Escape returns to the shelf. Call `dispose()` on unmount to clear reading positions.

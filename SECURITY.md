@@ -107,6 +107,8 @@ Chrome is started with `--remote-debugging-pipe`: the DevTools protocol runs ove
 
 ## Local servers
 
+`designs.mjs --gallery` uses the same server on loopback. It serves the installed design collection until you stop the process. Choose a free port with `--port` or let the operating system choose one. Browser bookmarks and notes are stored locally for that origin. Keep sensitive information out of those fields.
+
 A page is served to that browser over http, because Chrome runs no module script from `file://`. `scripts/lib/serve.mjs` is the only server:
 
 - it listens on `127.0.0.1` only, on an OS-assigned port or in the script's documented range (skipping 3000), for the length of the run (`effects.mjs serve` and `moments.mjs serve` until you stop them);
@@ -176,6 +178,8 @@ The remaining names appear in links, credits, namespaces and examples. They incl
 `tests/security-static.mjs` fails when a host outside these three lists appears in the skill's code or pages.
 
 ## What it writes, and where
+
+`designs.mjs --take` writes one new folder with editable examples and a self-contained HTML preview. Both may include the contents of local files you selected with `--images` or referenced in `--preset`. Use trusted media and inspect the folder before sharing it. The preview contains its own copy even after you replace the media files. `--find`, `--list` and `--show` only read installed metadata.
 
 - **The project**: the page and its assets when you ask for them (`photos.mjs fetch` and `grade`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`look/` for the local previews above, `build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
 - **Outputs you name**: `--out`, `--json`, `--save`, `--tiles` paths.

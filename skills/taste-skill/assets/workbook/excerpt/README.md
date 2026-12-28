@@ -1,17 +1,23 @@
 # Excerpt
 
-Use Excerpt when several claims depend on different passages in one long source. A reader can inspect the evidence without losing their place. Use ordinary links for separate documents. This component expects selectable HTML text in a vertical scrolling region. It cannot locate words in scans or virtualized pages.
+Connect several claims to passages in one long, selectable HTML document. Load `excerpt.css` and put the complete article in a bounded, vertically scrolling reader. Use the section as `root`.
 
-The demo illustrates a fictional printmaker’s journal. The linocut, figures and first-person account were written for this example.
+```html
+<section data-wb-excerpt>
+  <button type="button" data-excerpt-cite aria-controls="delivery">Delivery date</button>
+  <button type="button" data-excerpt-cite aria-controls="returns">Returns</button>
+  <div data-excerpt-reader role="region" aria-label="Terms" tabindex="0" style="max-height: 24rem">
+    <article>
+      <p><span id="delivery">Orders ship on Fridays.</span></p>
+      <p><span id="returns">Returns are accepted for 30 days.</span></p>
+    </article>
+  </div>
+  <div data-excerpt-status role="status"></div>
+</section>
+```
 
-Load `excerpt.css`. Put `data-wb-excerpt` on a wrapper containing these elements.
+Match each button’s `aria-controls` to a unique inline passage ID. The optional status element announces the selected quotation. Set `--excerpt-stroke` to a light, contrasting highlight.
 
-- Give each native button `type="button"`, `data-excerpt-cite` and an `aria-controls` value matching an inline passage’s unique ID.
-- Give the reading pane `data-excerpt-reader`, an accessible name, a bounded height and `tabindex="0"`. Put the article inside.
-- Optionally add an empty `data-excerpt-status` element with `role="status"` for spoken quotations.
+Import `mount` from `./excerpt.mjs` and call `const dispose = mount(root, { align: 0.38 })`. Alignment ranges from 0 at the top to 1 at the bottom and defaults to 0.38.
 
-Import `mount` from `excerpt.mjs`. Call `mount(root, { align: 0.38 })` after rendering. Alignment ranges from 0 at the top to 1 at the bottom. Set `--excerpt-stroke` to a light, contrasting ink.
-
-Select the same citation again or press Escape to return. Switching citations keeps the original bookmark. Scrolling by hand starts a new reading position. Reduced motion skips the animated travel and sweep.
-
-Call the returned cleanup before replacing the content. Repeated cleanup is safe. Nothing is collected or sent.
+Switching citations keeps the original reading position. Press the active citation again or Escape to return. Manual scrolling clears the bookmark. Reduced motion skips the animated scroll and highlight sweep. Call `dispose()` before replacing the content to restore button and status state.

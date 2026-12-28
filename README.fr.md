@@ -178,15 +178,15 @@ Avec la version compacte, exécutez directement `scripts/look.mjs`. Le hook Stop
 
 Vous avez déjà la skill ? Relancez la commande d'installation ; le nom d'installation n'a pas changé. Vous cherchez l'une des anciennes skills ? Voir [Skills déplacées](#skills-déplacées).
 
-## Essayer le guide de conception sur cette branche
+## Essayer une mise en page sur cette branche
 
-Testez une action au format mobile. À la racine du dépôt cloné, lancez la commande suivante avec Node 22 ou une version ultérieure. Ouvrez le fichier HTML indiqué. Le catalogue fonctionne hors ligne.
+Ouvrez une mise en page au format mobile et testez chacun de ses composants. Modifiez le texte, les images ou les couleurs, puis rejouez le mouvement. À la racine du dépôt cloné, lancez la commande suivante avec Node 22 ou une version ultérieure et ouvrez l’adresse locale indiquée.
 
 ```sh
-node skills/taste-skill/scripts/workbook.mjs --library
+node skills/taste-skill/scripts/designs.mjs --gallery
 ```
 
-Le [guide de conception](skills/taste-skill/assets/workbook/README.md) explique comment organiser une page autour d’une décision, conserver le choix du visiteur jusqu’à la fin et exporter les interactions utiles. Le catalogue est absent de l’archive ZIP compacte.
+La [collection](skills/taste-skill/assets/designs/README.md) propose des mises en page, des composants réutilisables, des effets typographiques et des transitions entre vues interactives. Exportez votre sélection en HTML ou en React avec TypeScript. Le [guide de conception](skills/taste-skill/assets/workbook/README.md) vous aide à préparer la page entière. La collection est absente de l’archive ZIP compacte.
 
 ## Fonctionnement de la version 2.6
 

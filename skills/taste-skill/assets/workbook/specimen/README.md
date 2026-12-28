@@ -1,11 +1,28 @@
 # Specimen
 
-Try a name at different scales and orientations before choosing a face. A single line moves between the settings, keeping the lettering editable throughout. Use a page layout tool for paragraphs or precise print dimensions.
+Fit an editable line to different positions and orientations. Load `specimen.css` and give the stage a definite height. Use each button’s `data-use` value as the matching scene name.
 
-Load `specimen.css` and import `mount` from `specimen.mjs`. Call `const dispose = mount(root, { text: 'Torino', context: 'spine' })`. Both options are optional. Call `dispose()` on removal or return it from a React effect. Repeated calls are safe.
+```html
+<section data-wb-specimen>
+  <label>Text <input data-copy value="Torino"></label>
+  <button type="button" data-use="cover">Cover</button>
+  <button type="button" data-use="spine">Spine</button>
+  <div data-stage style="height: 24rem">
+    <span data-imprint></span>
+    <div data-scene="cover">
+      <div data-slot style="position: absolute; inset: 20% 10%"></div>
+    </div>
+    <div data-scene="spine" data-vertical>
+      <div data-slot style="position: absolute; inset: 5% 42%"></div>
+    </div>
+  </div>
+</section>
+```
 
-Mark the wrapper `data-wb-specimen`. Include a text input with `data-copy` and buttons with `data-use` values matching the scene names. Give `data-stage` a definite height. Inside it, add a `span` with `data-imprint` and one `data-scene` element per use. Position an empty `data-slot` inside each scene to bound the line. Use `data-vertical` on a scene for a clockwise quarter turn.
+Import `mount` from `./specimen.mjs` and call `const dispose = mount(section, { text: 'Torino', context: 'spine' })`. Text defaults to the input value. Context defaults to `data-context` on the section, then the first scene.
 
-An optional shared `data-plate` inside the stage fits each scene’s `data-frame`. Keep hidden scenes measurable. Style the active one with `[data-active]` and the wrapper with `[data-context]`.
+Each empty slot bounds the lettering. `data-vertical` turns it clockwise by 90°. Keep all scenes measurable. Style the selected scene with `[data-active]`. If the stage contains a shared `data-plate`, give every scene a sized `data-frame` to fit it.
 
-Optional controls include `data-face` for CSS family names, `data-cut` for values like `700 italic`, `data-size` for percentage of fit and `data-tracking` for thousandths of an em. Supply your own licensed fonts through CSS. The demo uses system fonts and limits input to 18 characters. No data leaves the page.
+Load fonts through CSS. Optional controls use `data-face` for a CSS family, `data-cut` for weight and style such as `700 italic`, `data-size` for percentage of fit and `data-tracking` for thousandths of an em. Optional `data-pixels` and `data-units` outputs show size and tracking.
+
+Call `dispose()` on removal to stop motion, disconnect observation and remove the measuring span.

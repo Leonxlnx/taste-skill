@@ -14,17 +14,17 @@ Load `thread.css`. Reserve 52px to the right of the reading column for the comme
 ```js
 import { mount } from './thread.mjs'
 
-const drafts = {}
+const saved = { turn: { notes: [{ name: 'Jo Bell', text: 'Which corner?' }] } }
 const root = document.querySelector('[data-wb-thread]')
 const dispose = mount(root, {
   author: 'Nell March',
-  threads: { turn: { notes: [{ name: 'Jo Bell', text: 'Which corner?' }] } },
-  onChange(id, thread) { drafts[id] = thread }
+  threads: saved,
+  onChange(id, thread) { saved[id] = thread }
 })
 ```
 
 Select words in an unmarked, plain text paragraph and press Ctrl or Command with Enter to start a discussion. The same shortcut posts a note. Tab reaches each comment button. Escape returns focus to the anchor.
 
-Each change supplies the quote, start offset, notes and resolution state. Pass saved entries back as `threads`. The demo keeps posted notes and decisions in memory until reload. Unposted drafts survive closing and reopening until unmount.
+Posting, resolving or reopening calls `onChange(id, thread)` with the quote, start offset, notes and resolution state. Store each entry by paragraph ID and pass the entries back as `threads` on remount. In plain paragraphs, `start` is a UTF-16 offset and `quote` must still match there. Existing marks supply the quote and use `start: null`. Unposted drafts survive closing and reopening until unmount.
 
 Call `dispose()` before replacing the prose or from an effect cleanup. Repeated calls are safe.

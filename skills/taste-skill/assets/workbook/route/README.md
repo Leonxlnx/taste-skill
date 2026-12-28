@@ -1,9 +1,28 @@
 # Route
 
-Use Route when each chapter can stand on its own and readers may jump between chapters. The chosen index title moves to the reader. Each chapter keeps its scroll position until unmount. For a single essay with cross-chapter selection or native page search, keep a continuous document.
+Move between chapters while keeping a separate scroll position for each until unmount. Load `route.css`. Give the root and every article unique, URL-safe IDs.
 
-Load `route.css` and import `mount` from `route.mjs`. Give the `data-wb-route` root a unique ID. Inside `data-route-stage`, place a header with a hidden `data-route-back` button, a `data-route-index` nav of fragment links and one `data-route-page` article per link. Match each link to a unique, URL-safe article ID. Mark each link title and matching heading with `data-route-name`. Give each article a labelled, focusable `data-route-copy` body. The title, art and keys in the demo are optional. Keep link names accessible when reducing them to numbers.
+```html
+<section data-wb-route id="contents">
+  <div data-route-stage>
+    <header>
+      <button type="button" data-route-back hidden>Contents</button>
+    </header>
+    <nav data-route-index aria-label="Chapters">
+      <a href="#arrival"><span data-route-name>Arrival</span></a>
+    </nav>
+    <article data-route-page id="arrival">
+      <h2 data-route-name id="arrival-title">Arrival</h2>
+      <div data-route-copy role="region" aria-labelledby="arrival-title" tabindex="0">
+        <p>We reached the harbor at dawn.</p>
+      </div>
+    </article>
+  </div>
+</section>
+```
 
-Call `const dispose = mount(root)` and return `dispose` from your React effect. Call it before replacing content. Pass `{ history: true }` to own the page fragments and support direct links and browser history. Leave it off when another router owns fragments. Escape returns to the index.
+Add one index link and matching article per chapter. Mark the link title and heading with `data-route-name` and match their typefaces. Give each scrollable body an accessible name and keyboard focus. Optional `data-route-art` and `data-route-key` elements belong inside links. Keep accessible names when shortening links to numbers. Use `data-route-title` for an optional index title.
 
-Set `--route-height`, `--route-min`, `--route-gap` and `--route-rail` for your layout. Size the stage for the chapter count. Match the heading and link typefaces. The demo uses original fictional interviews and inline artwork. No analytics or storage.
+Import `mount` from `./route.mjs` and call `const dispose = mount(document.querySelector('#contents'))`. Pass `{ history: true }` as the second argument to support direct links and browser history when the reader owns page fragments. Escape or the back button returns to the index and focuses the chapter link.
+
+Set `--route-height`, `--route-min`, `--route-gap` and `--route-rail` for the stage and index. Allow enough space for every chapter link. Call `dispose()` before replacing content to restore visibility and link state.

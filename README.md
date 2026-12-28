@@ -196,15 +196,15 @@ From a clone, `./install.sh` links both design and copywriting into Claude Code.
 
 Already have the skill? Run the install command again; the install name did not change. Looking for one of the older skills? See [Moved skills](#moved-skills).
 
-## Preview the workbook on this branch
+## Try a layout on this branch
 
-Pick a product action and try it at phone width. From the root of this checkout, run the following command with Node 22 or later. Open the HTML file it prints. The catalog works offline.
+Open a layout, try the interaction at phone width and inspect its parts. Change the wording, images or palette and replay the movement. Run the command from this checkout with Node 22 or later. Open the local address it prints.
 
 ```sh
-node skills/taste-skill/scripts/workbook.mjs --library
+node skills/taste-skill/scripts/designs.mjs --gallery
 ```
 
-Use the [workbook guide](skills/taste-skill/assets/workbook/README.md) to plan a page around a decision, keep the same selection through the page and export the interactions you need. The compact ZIP omits the catalog.
+The [design collection](skills/taste-skill/assets/designs/README.md) includes layouts, reusable components, type effects and transitions between live views. Export a selection for plain HTML or React with TypeScript. Use the [workbook](skills/taste-skill/assets/workbook/README.md) to plan the whole page. The compact ZIP omits the collection.
 
 ## How 2.6 works
 
@@ -901,16 +901,16 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 
 ## Common Questions
 
-**What does the skill need?**  
+**What does the skill need?**
 Node 22 or newer and Chrome, Edge or Chromium. In the full kit, ffmpeg is optional for WebP output and photo crops. The local browser loads whatever the page references. The full Claude hook checks only an armed kit build. See [SECURITY.md](SECURITY.md).
 
-**Where do the pictures come from, and can I use them?**  
+**Where do the pictures come from, and can I use them?**
 Start with the client’s material. Use licensed, clearly identified stand-ins only when they depict the right subject. The full kit offers a [photograph guide](skills/taste-skill/references/photos.md) and credit tooling. Never present someone else’s work as a client project.
 
-**Does it work with React, Vue, Svelte, plain HTML?**  
+**Does it work with React, Vue, Svelte, plain HTML?**
 Yes. Keep the existing stack and design system. Point the browser check at the local development URL or a static export. A new empty folder can use plain HTML, CSS and JavaScript.
 
-**When does a page get shaders or scroll effects?**  
+**When does a page get shaders or scroll effects?**
 Use movement to clarify a change in the actual subject, and check its resting states and reduced-motion behavior. A dashboard usually needs clear feedback during a task. A portfolio might use an ambitious transition from an overview into one work.
 
 ## Support the project

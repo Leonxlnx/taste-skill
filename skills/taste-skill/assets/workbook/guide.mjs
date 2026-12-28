@@ -9,8 +9,8 @@ import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
 import { coverInk } from './cover-ink.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
-import { recommend } from './components.mjs'
-import { sceneFor, sceneResult } from './scenes.mjs'
+import { recommend } from './bindings.mjs'
+import { recommendDesigns } from '../designs/recommend.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
 import { actionCSS } from './action.mjs'
 import { finishNote } from './closing.mjs'
@@ -37,7 +37,7 @@ const picture = {
   surface:'Put the main decision on the working surface, near what it changes.'
 }
 const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ')
-function section(row,i,pieces,spec,turn,seen,scene,finish) {
+function section(row,i,pieces,spec,turn,seen,designs,finish) {
   const ordinary=row.role==='help'&&!spec.faq
   const label=spec.faq?'faq':ordinary?'details':row.role
   const notes=[turn?.note,finish,purpose(row.role)?.tip,ordinary&&'Keep this visible beside the choice it affects.'].filter(t=>t&&!seen.has(t))
@@ -47,9 +47,9 @@ function section(row,i,pieces,spec,turn,seen,scene,finish) {
   return [String(i+1)+'. '+(turn?.joined?'with '+i+'   ':'')+label+' '+note(row.goal),
     ...notes.map(t=>'   '+t),
     '   '+row.wide+(row.back?' over '+row.back:'')+' → '+row.phone+'   '+regions.join('   '),
-    ...(scene?.index===i?['   React option   --scene '+scene.name+'   '+scene.action+' Needs '+scene.needs[0].toLowerCase()+scene.needs.slice(1)]:[]),
-    ...(scene?.index===i&&sceneResult(scene.name)?['   WithResult in Example.tsx   '+sceneResult(scene.name)]:[]),
-    ...pieces.filter(t=>t.index===i).map(t=>'   See '+t.name+'/README.md   '+t.summary),
+    ...designs.filter(t=>t.index===i).map(t=>'   Inspect '+t.kind+'   designs.mjs --show '+t.id+
+      (t.layout?'   Example layout '+t.layout:'')+(t.parts.length?'   Parts '+t.parts.join(', '):'')),
+    ...pieces.filter(t=>t.index===i).map(t=>'   Behavior   '+t.name+'/README.md   '+t.summary),
     ...row.effects.map(e=>'   '+e.event+'   '+e.id+'   '+e.job+'   '+Object.keys(e.actors).join(', '))].join('\n')
 }
 
@@ -72,8 +72,13 @@ export function blueprint(brief,selection) {
   const disclosures=brief.motion!=='still'&&brief.parts.some(s=>s.faq)
   const travel=!!brief.carry&&['normal','showcase'].includes(brief.motion)
   const across=handoff(brief)
-  const scene=sceneFor(brief)
-  const pieces=recommend(brief), path=sequence(brief)
+  const designs=recommendDesigns(brief)
+  const path=sequence(brief)
+  // Reuse a specific application behavior only for a matching interface task.
+  // Never bring the old demonstration pages or their visual styling into a site.
+  const pieces=['software','dashboard'].includes(brief.kind)
+    ? recommend(brief).filter(t=>['ui','data'].includes(brief.parts[t.index].source)&&!designs.some(d=>d.index===t.index))
+    : []
   const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
   const strategy=evidence(brief)
   const glance=firstRead(brief,head)
@@ -114,8 +119,9 @@ export function blueprint(brief,selection) {
       'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
     ...(path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
-    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,scene,finish[i])),
+    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,designs,finish[i])),
     '',
+    ...(designs.length?['Inspect these suggestions before writing code. Use only a part whose behavior makes the decision clearer. Supply the actual work and recheck the crop on a phone.']:[]),
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(brief.carry?['Try two choices. Check the visible result and what must stay fixed. Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
     ...(across?[across]:travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
@@ -158,5 +164,5 @@ export function blueprint(brief,selection) {
   }).filter(Boolean).join('\n\n')+'\n</div>\n'
   const otherCover=other?'<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+
     linkHTML(template(other,'title',extras[0]),path[0])+'\n</div>\n':null
-  return {response,css,html,otherCover,proof,palette,effects,disclosures,pieces,travel,scene}
+  return {response,css,html,otherCover,proof,palette,effects,disclosures,pieces,travel,designs}
 }

@@ -1,18 +1,23 @@
 # Press
 
-Use Press to show how two transparent inks combine. In *The lido*, sliding between the plates reveals exactly where the archways turn blue. Each pass covers a growing strip of paper at full strength. Multiply blending illustrates overlap, so use a physical proof for a colour match.
+Show where two transparent inks overlap. Link `press.css`. Use aligned images or inline SVGs with matching dimensions and crop. Multiply blending approximates the overlap. Use a physical proof for a color match.
 
-## Markup
+```html
+<section data-wb-press>
+  <figure data-press-art aria-label="Blue lines across a yellow circle">
+    <img data-press-layer src="lines.svg" alt="Blue lines">
+    <img data-press-layer src="circle.svg" alt="Yellow circle">
+  </figure>
+  <div data-press-controls>
+    <button type="button" data-press-stop>Blue</button>
+    <button type="button" data-press-stop>Overprint</button>
+    <button type="button" data-press-stop>Yellow</button>
+    <input data-press-range type="range" aria-label="Ink coverage"
+      min="0" max="200" step="1" value="100">
+  </div>
+</section>
+```
 
-Load `press.css` and wrap the following in `[data-wb-press]`. The demo includes a complete example.
+Keep the stops in order. At 0 only the first ink shows, at 100 both show and at 200 only the second shows. The slider changes coverage at full ink strength. For optional captions, put three `data-press-note` paragraphs in `data-press-notes` in stop order. The nearest stop selects the visible note.
 
-- Put two transparent images or inline SVGs marked `data-press-layer` in a `[data-press-art]` figure. Give the figure an accessible description. Match both layers’ dimensions, crop and registration.
-- In `[data-press-controls]`, add three labelled `button type="button"` elements with `data-press-stop`. Order them first ink, overprint, second ink.
-- Add a labelled range input in the same group with `data-press-range min="0" max="200" step="1" value="100"`.
-- Optionally put three `[data-press-note]` paragraphs in `[data-press-notes]` in stop order. The closest stop supplies the visible note.
-
-## Lifecycle
-
-Import `mount` from `./press.mjs` and call `const dispose = mount(root, { duration: 680 })` after rendering. Duration sets milliseconds between adjacent stops. Reduced motion makes button changes immediate. Call `dispose()` on removal or return it from a React effect. Remount after replacing the plates or labels.
-
-Press runs locally and collects no data.
+Import `mount` from `./press.mjs` and call `const dispose = mount(section, { duration: 680 })`. Duration defaults to 680 ms between adjacent stops. Reduced motion makes button changes immediate. Call `dispose()` on removal to restore the range, layers and accessibility attributes. Remount after replacing plates or labels.
