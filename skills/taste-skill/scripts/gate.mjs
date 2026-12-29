@@ -385,6 +385,11 @@ function refsOf(file, text, root) {
       if (a.srcset) for (const s of a.srcset.split(',')) add(s.trim().split(/\s+/)[0]);
     }
     for (const m of text.matchAll(/<script(?=[\t\n\f\r />])([^>]*)>([\s\S]*?)<\/script(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) if (!/\bsrc\s*=/.test(m[1])) for (const r of jsRefs(m[2])) add(r);
+    // A hero or card can set its picture directly on the element, including through a CSS variable. Rendered markup
+    // (React, for one) writes the quotes inside url() as entities.
+    for (const [tag] of text.matchAll(/<[a-z](?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
+      if (/\sstyle\s*=/i.test(tag)) for (const r of cssRefs((attrs(tag).style || '').replace(/&(?:quot|#39|#x27|apos);/gi, '"'))) add(r);
+    }
     for (const m of text.matchAll(/<style(?=[\t\n\f\r />])[^>]*>([\s\S]*?)<\/style(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) for (const r of cssRefs(m[1])) add(r);
   } else if (/^\.(m?js)$/.test(ext)) for (const r of jsRefs(text)) add(r);
   else if (ext === '.css') for (const r of cssRefs(text)) add(r);
