@@ -1000,7 +1000,15 @@ function mountPrint(el, def, schema, opts) {
 
   // the layer that takes the pointer, the keys and the focus ring, above the canvas; a button when
   // a click does something, else a picture
-  const label = el.getAttribute('aria-label') || def.label || def.name;
+  // The host is an empty div (generic role): aria-label on it is prohibited by ARIA 1.2, so a page
+  // names the object with data-print-label. Older pages may still use aria-label; read it once, then
+  // move the name onto the real .print3d__hit button/picture and never put it back on the bare div.
+  const customLabel = el.getAttribute('data-print-label');
+  const legacyLabel = el.getAttribute('aria-label');
+  // A legacy aria-label is migrated to data-print-label on destroy, so a remount keeps the page's name.
+  const restoreLabel = customLabel || legacyLabel;
+  const label = customLabel || legacyLabel || def.label || def.name;
+  el.removeAttribute('data-print-label');
   el.removeAttribute('aria-label');
   const hit = document.createElement('div');
   hit.className = 'print3d__hit';
@@ -1788,7 +1796,7 @@ function mountPrint(el, def, schema, opts) {
       still.remove(); hit.remove(); pauseBtn?.remove();
       el.classList.remove('print3d');
       el.style.backgroundColor = ''; el.style.transition = ''; delete el.dataset.printPaper;
-      el.setAttribute('aria-label', label);
+      if (restoreLabel) el.setAttribute('data-print-label', restoreLabel);
     },
   };
   return ctrl;

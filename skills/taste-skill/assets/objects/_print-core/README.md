@@ -21,7 +21,9 @@ takes one small step on a click (the lamp switches on, the cards fan out).
   page shows the render.
 - No caption under it, and no words calling it a render, a drawing, an illustration, a model, a
   sample or a stand-in. The section's heading and text say what the product is. Leave
-  `aria-label` alone or name the thing plainly ("A desk lamp, switched on").
+  `data-print-label` alone or name the thing plainly ("A desk lamp, switched on"). The host is an
+  empty div, so `aria-label` on it is prohibited by ARIA; a legacy `aria-label` is still read once
+  and moved onto the printed button or picture.
 
 | id | the render | prints | click |
 |---|---|---|---|

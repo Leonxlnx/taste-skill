@@ -9575,9 +9575,9 @@ function lib(itemContext) {
       out.hours = [...pairs.values()].map(({ ids, ...p }) => p); }
     // what the page's pictures say they show: alt texts, picture labels, the objects and prints it mounts
     out.picLabels = [];
-    for (const e of document.querySelectorAll('img[alt], [role="img"][aria-label], video[aria-label], video[title], [data-object], [data-print], [data-product] [aria-label], svg[aria-label], canvas[aria-label], [data-ui][aria-label], .app-frame[aria-label], svg > title')) {
+    for (const e of document.querySelectorAll('img[alt], [role="img"][aria-label], video[aria-label], video[title], [data-object], [data-print], [data-print-label], [data-product] [aria-label], svg[aria-label], canvas[aria-label], [data-ui][aria-label], .app-frame[aria-label], svg > title')) {
       if (e.closest('nav, header, footer')) continue;
-      const t = (e.getAttribute('alt') || e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-object') || e.getAttribute('data-print') || (e.tagName.toLowerCase() === 'title' ? e.textContent : '') || '').trim();
+      const t = (e.getAttribute('alt') || e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-print-label') || e.getAttribute('data-object') || e.getAttribute('data-print') || (e.tagName.toLowerCase() === 'title' ? e.textContent : '') || '').trim();
       if (t && out.picLabels.length < 60) out.picLabels.push(t.slice(0, 160));
     }
     // what the hero shows (a physical product's page shows the product in its hero: a photograph, a video, or a render the page mounts:
@@ -9973,6 +9973,7 @@ async function pageExists(u) {
     }
     if (!isLocal()) return true;
     const r = await getPage(u, new URL(url).origin, { method: 'GET' });
+    try { await r.body?.cancel(); } catch { /* drained */ }
     return r.status < 400;
   } catch { return true; }
 }

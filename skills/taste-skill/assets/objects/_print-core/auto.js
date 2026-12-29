@@ -18,7 +18,8 @@
   data-print-loop     in a group (the same [data-print-group], else the same section), the one object
                       that turns by itself; the others hold still until hovered or clicked. Without
                       it the first object of the group turns.
-  aria-label          what the object shows, if the meta's label does not fit the page
+  data-print-label    what the object shows, if the meta's label does not fit the page (an aria-label
+                      on this empty div is prohibited by ARIA; older pages still work as a fallback)
 
   The controllers: (await import('.../auto.js')).prints, a Map from element to controller
   (pause(), resume(), step(on), set(params), setPalette(p), destroy()).

@@ -1110,7 +1110,7 @@
     card.className = 'card' + (i === 0 ? ' is-wide' : '');
     card.id = 'thing-' + o.id;
     card.innerHTML = `<div class="panel panel--top" data-fx="${ground}" data-fx-seed="${11 + i * 7}" data-fx-palette='${esc(JSON.stringify(pal))}' data-fx-params='${esc(JSON.stringify({ ...STILL, calm: 0.2, calmX: 0.5, calmY: 0.55 }))}' style="--calm-k:0%;background-color:${pal.bg}">
-        <div data-print="${esc(o.id)}" data-print-place="tile" data-print-palette='${esc(JSON.stringify({ bg: pal.bg, surface: pal.surface, ink: pal.ink, accent: pal.accent }))}' aria-label="${esc(o.name)}, printed in ${esc(o.effect)}"></div>
+        <div data-print="${esc(o.id)}" data-print-place="tile" data-print-palette='${esc(JSON.stringify({ bg: pal.bg, surface: pal.surface, ink: pal.ink, accent: pal.accent }))}' data-print-label="${esc(o.name)}, printed in ${esc(o.effect)}"></div>
       </div>
       <h3>${esc(o.name)}</h3><p>${esc(o.line)} Printed in ${esc(o.effect === 'engrave' ? 'engraving' : o.effect)}.</p>`;
     $('#things').append(card);

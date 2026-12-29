@@ -26,11 +26,12 @@ const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test)$/i;
 
 export const allowedHost = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && Object.hasOwn(HOSTS, x.hostname.toLowerCase()); } catch { return false; } };
 export const isLocalUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && LOCAL.test(x.hostname); } catch { return false; } };
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return String(u); } };
 
 async function follow(url, init, ok) {
   let u = String(url);
   for (let hop = 0; hop <= 5; hop++) {
-    if (!ok(u)) throw new Error(`net: ${new URL(u).hostname} is not a host the skill fetches from (lib/net.mjs HOSTS)`);
+    if (!ok(u)) throw new Error(`net: ${hostOf(u)} is not a host the skill fetches from (lib/net.mjs HOSTS)`);
     const r = await fetch(u, { ...init, redirect: 'manual' });
     if (r.status >= 300 && r.status < 400 && r.headers.get('location')) {
       u = new URL(r.headers.get('location'), u).href;
@@ -59,18 +60,23 @@ function capped(r, max, url) {
   const body = r.body.pipeThrough(new TransformStream({ transform(chunk, ctl) { n += chunk.byteLength; if (n > max) ctl.error(over(n)); else ctl.enqueue(chunk); } }));
   return new Response(body, { status: r.status, statusText: r.statusText, headers: r.headers });
 }
-// a GET (or a POST with init.method and init.body) to one of HOSTS, over https; init.timeoutMs and init.maxBytes set
-// another time and size than TIMEOUT_MS and MAX_BYTES (a caller's init.signal replaces the time)
-export async function request(url, init = {}) {
+// one request path for both exports: default time and size, caller overrides, caller signal kept as it is
+async function send(url, ok, init = {}) {
   const { timeoutMs = TIMEOUT_MS, maxBytes = MAX_BYTES, ...rest } = init;
   const signal = rest.signal || AbortSignal.timeout(timeoutMs);
   let r;
-  try { r = await follow(url, { ...rest, signal, headers: { 'User-Agent': UA, ...(rest.headers || {}) } }, allowedHost); }
-  catch (e) { if (!rest.signal && e && e.name === 'TimeoutError') throw new Error(`net: ${new URL(url).hostname} did not answer within ${Math.round(timeoutMs / 1000)} s (init.timeoutMs sets another)`); throw e; }
+  try { r = await follow(url, { ...rest, signal, headers: { 'User-Agent': UA, ...(rest.headers || {}) } }, ok); }
+  catch (e) {
+    if (!rest.signal && e && e.name === 'TimeoutError') throw new Error(`net: ${hostOf(url)} did not answer within ${timeoutMs >= 1000 ? Math.round(timeoutMs / 1000) + ' s' : Math.round(timeoutMs) + ' ms'} (init.timeoutMs sets another)`);
+    throw e;
+  }
   return capped(r, maxBytes, url);
 }
-// the page under test: the same origin as the page (origin), or a local one
+// a GET (or a POST with init.method and init.body) to one of HOSTS, over https; init.timeoutMs and init.maxBytes set
+// another time and size than TIMEOUT_MS and MAX_BYTES (a caller's init.signal replaces the time)
+export const request = (url, init = {}) => send(url, allowedHost, init);
+// the page under test: the same origin as the page (origin), or a local one; same time and size caps as request()
 export function getPage(url, origin, init = {}) {
   const same = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && (x.origin === origin || LOCAL.test(x.hostname)); } catch { return false; } };
-  return follow(url, init, same);
+  return send(url, same, init);
 }
