@@ -123,6 +123,8 @@ export function aperture(input) {
       return {n,border};
     }
     let parts=0,biggest=0,removed=0;
+    // pixels of pieces dropped by omit, kept out of the fill below: a ring or hull would otherwise bring them back
+    const dropped=omit.length?new Uint8Array(size):null;
     for(let i=0;i<size;i++){
       if(!selected[i])continue;
       const {n}=paint(i,selected,1,0);
@@ -130,7 +132,7 @@ export function aperture(input) {
       if(omit.length){
         let skip=false;
         for(let j=0;j<n&&!skip;j++)skip=skips[queue[j]];
-        if(skip){removed++;continue}
+        if(skip){for(let j=0;j<n;j++)dropped[queue[j]]=1;removed++;continue}
       }
       if(largest){mask.fill(0);parts=0}
       biggest=Math.max(n,biggest);parts++;
@@ -142,6 +144,7 @@ export function aperture(input) {
       const {n,border}=paint(i,mask,0,1);
       if(!border)for(let j=0;j<n;j++)mask[queue[j]]=255;
     }
+    if(dropped&&removed)for(let i=0;i<size;i++)if(dropped[i])mask[i]=0;
     let left=w,right=0,top=h,bottom=0,area=0;
     for(let i=0;i<size;i++){
       if(mask[i]<2||data[i*4+3]<32){mask[i]=0;continue}
