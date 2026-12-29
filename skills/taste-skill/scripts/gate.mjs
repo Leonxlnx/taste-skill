@@ -388,7 +388,7 @@ function refsOf(file, text, root) {
     // A hero or card can set its picture directly on the element, including through a CSS variable. Rendered markup
     // (React, for one) writes the quotes inside url() as entities.
     for (const [tag] of text.matchAll(/<[a-z](?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
-      if (/\sstyle\s*=/i.test(tag)) for (const r of cssRefs((attrs(tag).style || '').replace(/&(?:quot|#39|#x27|apos);/gi, '"'))) add(r);
+      if (/\sstyle\s*=/i.test(tag)) for (const r of cssRefs((attrs(tag).style || '').replace(/&(?:quot|apos|#0*3[49]|#x0*2[27]);/gi, '"'))) add(r);
     }
     for (const m of text.matchAll(/<style(?=[\t\n\f\r />])[^>]*>([\s\S]*?)<\/style(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) for (const r of cssRefs(m[1])) add(r);
   } else if (/^\.(m?js)$/.test(ext)) for (const r of jsRefs(text)) add(r);

@@ -36,11 +36,13 @@ try {
   assert.equal(fp(), hero, 'a data-style attribute affects the fingerprint');
   w('Café hero.png', 'replacement');
   assert.notEqual(fp(), hero, 'a new inline background keeps the old fingerprint');
-  w('index.html', '<main style="background-image:url(&quot;rendered.png&quot;)"></main>');
-  w('rendered.png', 'png');
-  const rendered = fp();
-  w('rendered.png', 'replacement');
-  assert.notEqual(fp(), rendered, 'a background with escaped quotes keeps the old fingerprint');
+  for (const quote of ['&quot;', '&#34;', '&#x22;', '&#39;', '&#x27;']) {
+    w('index.html', `<main style="background-image:url(${quote}rendered.png${quote})"></main>`);
+    w('rendered.png', 'png');
+    const rendered = fp();
+    w('rendered.png', 'replacement');
+    assert.notEqual(fp(), rendered, `a background quoted with ${quote} keeps the old fingerprint`);
+  }
   console.log('ok - the fingerprint follows a background in a style attribute');
   console.log('ok - the fingerprint follows share.jpg (og:image by its live address), credits.json and the favicon, and holds when nothing changes');
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
