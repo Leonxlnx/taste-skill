@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Gallery card sections resolve their icons
+        run: node tests/gallery-card-urls.mjs
