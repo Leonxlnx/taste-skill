@@ -41,7 +41,8 @@ export default function init(root) {
   };
   const click = e => { const t = e.target.closest('[role="tab"]'); if (t) choose(t, false); };
   const key = e => {
-    const i = tabs.indexOf(document.activeElement);
+    // system.js handles the same key first and moves the focus, so count from the tab that was pressed
+    const i = tabs.indexOf(e.target.closest('[role="tab"]'));
     if (i < 0) return;
     const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
     if (n == null) return;
