@@ -43,6 +43,17 @@ function masks(){
   assert.equal(cut(lights,{largest:true}).report.parts,1);
   assert.equal(cut(lights,{box:[0,0,45,95]}).report.parts,6);
   assert.equal(cut(lights,{sample:[21,14],level:10}).report.parts,15);
+  // an omitted piece inside a ring stays out of the mask after the hole or hull is filled (#320)
+  const ringSquare=canvas(60,60,(x,y)=>((x>=5&&x<55&&y>=5&&y<55&&(x<10||x>=50||y<10||y>=50))||(x>=25&&x<35&&y>=25&&y<35))?0:255);
+  for(const fill of ['holes','hull','none']){
+    const without=cut(ringSquare,{mode:'dark',omit:[[50,50]],fill});
+    assert.equal(without.report.removed,1,fill+': one piece omitted');
+    assert.equal(without.report.parts,1,fill+': only the ring is cut');
+    assert.equal(without.mask[30*60+30],0,fill+': the omitted square is not in the mask');
+    assert.equal(without.mask[30*60+7],255,fill+': the ring is in the mask');
+    assert.equal(without.mask[30*60+52],255,fill+': the ring is in the mask');
+  }
+  assert.equal(cut(ringSquare,{mode:'dark',fill:'holes'}).mask[30*60+30],255,'without omit the square is part of the cut');
   const ring=canvas(160,160,(x,y)=>{
     const d=Math.hypot(x-80,y-80);
     return d<64&&d>36?0:255;
