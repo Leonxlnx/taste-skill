@@ -1005,6 +1005,8 @@ function mountPrint(el, def, schema, opts) {
   // move the name onto the real .print3d__hit button/picture and never put it back on the bare div.
   const customLabel = el.getAttribute('data-print-label');
   const legacyLabel = el.getAttribute('aria-label');
+  // A legacy aria-label is migrated to data-print-label on destroy, so a remount keeps the page's name.
+  const restoreLabel = customLabel || legacyLabel;
   const label = customLabel || legacyLabel || def.label || def.name;
   el.removeAttribute('data-print-label');
   el.removeAttribute('aria-label');
@@ -1794,7 +1796,7 @@ function mountPrint(el, def, schema, opts) {
       still.remove(); hit.remove(); pauseBtn?.remove();
       el.classList.remove('print3d');
       el.style.backgroundColor = ''; el.style.transition = ''; delete el.dataset.printPaper;
-      if (customLabel) el.setAttribute('data-print-label', customLabel);
+      if (restoreLabel) el.setAttribute('data-print-label', restoreLabel);
     },
   };
   return ctrl;

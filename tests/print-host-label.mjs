@@ -20,7 +20,7 @@ assert.match(core, /const label = customLabel \|\| legacyLabel \|\| def\.label \
 assert.match(core, /el\.removeAttribute\('data-print-label'\);\s*el\.removeAttribute\('aria-label'\);/, 'mount clears both host attributes');
 const destroy = core.slice(core.indexOf('destroy() {'));
 assert(!/\bel\.setAttribute\(\s*['"]aria-label['"]/.test(destroy), 'destroy never writes a prohibited aria-label back onto the bare div');
-assert.match(destroy, /if \(customLabel\) el\.setAttribute\('data-print-label', customLabel\);/, 'destroy restores only the custom data attribute');
+assert.match(destroy, /if \(restoreLabel\) el\.setAttribute\('data-print-label', restoreLabel\);/, 'destroy restores the custom or migrated legacy label as a data attribute');
 
 assert.match(read('skills/taste-skill/assets/objects/_print-core/auto.js'), /data-print-label/, 'auto.js documents data-print-label');
 assert.match(read('skills/taste-skill/assets/objects/_print-core/README.md'), /data-print-label/, 'the print README documents data-print-label');
