@@ -842,6 +842,25 @@
     }
     return out.join('\n');
   }
+  // ui/cards.html is written for the ui/ folder: its relative urls (icons/zendesk.svg) resolve against
+  // assets/ui/ when the page is shown there, not against assets/effects/ where this page lives. Rewrite
+  // them against ui/ as the sections are copied in.
+  function fixCardUrls(root) {
+    const base = A('ui/');
+    const abs = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i;
+    const url = (v) => (abs.test(v) ? v : new URL(v, base).href);
+    for (const el of $$('[src], [srcset], [poster], [href], [data-src]', root)) {
+      for (const attr of ['src', 'poster', 'href', 'data-src']) {
+        const v = el.getAttribute(attr);
+        if (v) el.setAttribute(attr, url(v));
+      }
+      const set = el.getAttribute('srcset');
+      if (set) el.setAttribute('srcset', set.split(',').map((s) => {
+        const [u, ...d] = s.trim().split(/\s+/);
+        return [u ? url(u) : u, ...d].filter(Boolean).join(' ');
+      }).join(', '));
+    }
+  }
   const cardlib = $('#cardlib');
   let cardTheme = ['light', 'dark'].includes(q.get('cards')) ? q.get('cards') : (kind === 'light' ? 'light' : 'dark');
   const cardGroups = [];
@@ -852,7 +871,9 @@
     style.textContent = scopeCSS([...doc.querySelectorAll('head style')].map(s => s.textContent).join('\n'), '#cardlib');
     document.head.append(style);
     const secs = [...doc.querySelectorAll('main section.sec')];
-    cardlib.replaceChildren(...secs.map(s => document.importNode(s, true)));
+    const nodes = secs.map(s => document.importNode(s, true));
+    for (const n of nodes) fixCardUrls(n);
+    cardlib.replaceChildren(...nodes);
     for (const sec of $$(':scope > .sec', cardlib)) {
       sec.id = 'cards-' + sec.id;
       const tag = sec.querySelector('.sec__tag');
