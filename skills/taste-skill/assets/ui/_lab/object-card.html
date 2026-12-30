@@ -29,7 +29,7 @@
 </head>
 <body>
 <main>
-  <h2>The thing itself, printed in code. <span>A lamp in halftone, a phone in engraving; each leans toward the pointer.</span></h2>
+  <h2>The thing itself, printed in code. <span>A lamp in halftone, a globe in engraving; each leans toward the pointer.</span></h2>
   <div class="g2">
     <article class="card">
       <div class="panel panel--top" data-fx="grain-gradient" data-fx-seed="31" data-fx-palette='{"bg":"#d9ccb7","surface":"#ece5d9","ink":"#2a2622","muted":"#6f675c","accent":"#a8794a"}' data-fx-params='{"speed":0,"grainMotion":0,"calm":0.2,"calmX":0.5,"calmY":0.5,"tint":0.6,"contrast":0.55}' style="--calm-k:0%">
@@ -40,10 +40,10 @@
     </article>
     <article class="card">
       <div class="panel panel--top" data-fx="grain-gradient" data-fx-seed="12" data-fx-palette='{"bg":"#c6d3df","surface":"#e1e8ee","ink":"#25303a","muted":"#5d6873","accent":"#3f6a92"}' data-fx-params='{"speed":0,"grainMotion":0,"calm":0.2,"calmX":0.5,"calmY":0.5,"tint":0.6,"contrast":0.55}' style="--calm-k:0%">
-        <div data-print="print-phone" data-print-place="tile" data-print-params='{"effect":"engrave"}' data-print-palette='{"bg":"#c6d3df","surface":"#e1e8ee","ink":"#25303a","accent":"#3f6a92"}' aria-label="A phone, printed in engraving"></div>
+        <div data-print="print-globe" data-print-place="tile" data-print-params='{"effect":"engrave"}' data-print-palette='{"bg":"#c6d3df","surface":"#e1e8ee","ink":"#25303a","accent":"#3f6a92"}' aria-label="A desk globe, printed in engraving"></div>
       </div>
-      <h3>On your phone</h3>
-      <p>Every approval and report in the app, for iPhone and Android.</p>
+      <h3>A globe that turns when you click it</h3>
+      <p>Click the globe and it spins on its tilted axis; the coastlines and grid are cut into the engraving.</p>
     </article>
   </div>
 </main>
@@ -55,7 +55,7 @@
   import ui from '../ui.js';
   const q = new URLSearchParams(location.search);
   if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
-  // lab only: ?a=print-lamp:halftone&b=print-book:engrave swaps an object or its print, to compare
+  // lab only: ?a=print-lamp:halftone&b=print-globe:engrave swaps an object or its print, to compare
   [...document.querySelectorAll('[data-print]')].forEach((el, i) => {
     const v = q.get('ab'[i]);
     if (!v || !/^print-[a-z]+(:[a-z]+)?$/.test(v)) return;
