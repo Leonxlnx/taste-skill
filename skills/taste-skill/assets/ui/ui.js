@@ -210,18 +210,40 @@ const boxOf = root => {
   resume(). One button per place, shared by every loop in it. Returns a function that removes it.
   Nothing is added under reduced motion (those hold still by themselves).
   Keep the button in the medium it controls. A bare fragment is its own frame.
+  When the box is a role="img" picture, the disc goes in the picture's parent instead (pauseHost).
 */
+export function pauseHost(box) {
+  for (let pic = box.closest('[role="img"]'); pic && pic.parentElement; pic = box.closest('[role="img"]')) box = pic.parentElement;
+  return box;
+}
+// How far the controlled box sits from the host's bottom-right corner; the disc keeps its 12px inset from
+// the box itself, so a host larger than the box does not push the disc away from what it pauses.
+export function pauseOffset(boxRect, picRect) {
+  if (!boxRect.width || !boxRect.height || !picRect.width || !picRect.height) return null;
+  return {
+    right: Math.max(0, Math.round(boxRect.right - picRect.right)),
+    bottom: Math.max(0, Math.round(boxRect.bottom - picRect.bottom)),
+  };
+}
+function placePause(btn, host, source) {
+  const o = host !== source ? pauseOffset(host.getBoundingClientRect(), source.getBoundingClientRect()) : null;
+  if (!o) { btn.style.right = ''; btn.style.bottom = ''; return; }
+  btn.style.right = `${o.right + 12}px`;
+  btn.style.bottom = `${o.bottom + 12}px`;
+}
 export function pausable(box, ctl) {
   if (box && !box.matches('.panel__screen, .panel, .frame, .hero__window, .ly-collage, figure, [data-media-frame]')) box = boxOf(box);
   if (!box || reduced()) return () => {};
-  const key = box;
-  let p = boxes.get(key);
+  // Entries are keyed by the controlled box, so two role="img" pictures under one parent keep one disc
+  // each; the disc is mounted in the host (the parent a picture climbed to), anchored on its own picture.
+  const source = box, host = pauseHost(box);
+  let p = boxes.get(source);
   if (!p) {
-    if (box.querySelector(':scope > .loop-pause')) return () => {};
+    if (source.querySelector(':scope > .loop-pause')) return () => {};
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ui-pause loop-pause';
-    p = { btn, ctls: new Set(), paused: false, off: () => {} };
+    p = { btn, ctls: new Set(), paused: false, off: () => {}, ro: null };
     const show = () => {
       const label = `${p.paused ? 'Play' : 'Pause'} animation`;
       btn.innerHTML = p.paused ? ICON_PLAY : ICON_PAUSE;
@@ -231,13 +253,18 @@ export function pausable(box, ctl) {
     };
     btn.addEventListener('click', () => { p.paused = !p.paused; show(); p.ctls.forEach(c => (p.paused ? c.pause() : c.resume())); });
     show();
-    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-    box.append(btn);
-    boxes.set(key, p);
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.append(btn);
+    boxes.set(source, p);
+    placePause(btn, host, source);
+    if (host !== source && typeof ResizeObserver === 'function') {
+      p.ro = new ResizeObserver(() => placePause(btn, host, source));
+      p.ro.observe(host); p.ro.observe(source);
+    }
   }
   p.ctls.add(ctl);
   if (p.paused) ctl.pause();
-  return () => { p.ctls.delete(ctl); if (!p.ctls.size) { p.btn.remove(); p.off(); boxes.delete(key); } };
+  return () => { p.ctls.delete(ctl); if (!p.ctls.size) { p.ro?.disconnect(); p.btn.remove(); p.off(); boxes.delete(source); } };
 }
 const addPause = (root, ctl) => pausable(boxOf(root), ctl);
 
