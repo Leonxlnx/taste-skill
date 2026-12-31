@@ -67,7 +67,9 @@ for (const [lang, sents] of [['Russian', ru], ['Arabic', ar]]) {
     'Eleve sua marca a um novo patamar.',
     'Não é só um café, é uma experiência.',
     'Mais do que uma padaria, somos uma família.',
+    'Somos mais do que uma agência, somos uma parceira.',
     'O futuro da contabilidade chegou.',
+    'O futuro do varejo é agora',
     'Diga adeus às planilhas.',
     'Mergulhe neste universo de sabores.',
     'Soluções completas para a sua empresa.',
@@ -92,6 +94,15 @@ for (const [lang, sents] of [['Russian', ru], ['Arabic', ar]]) {
     'O mouse registra dois cliques por segundo.',
     'Agende em poucos cliques.',
     'Não procure mais o recibo, ele está no caixa.',
+    'Reservar mais do que um quarto é uma opção para famílias de seis pessoas.',
+    'Para mais do que um quarto, é uma boa ideia ligar antes.',
+    'O futuro do prédio chegou a ser discutido pela prefeitura em março.',
+    'O futuro do parque chegou à Câmara em março.',
+    'O futuro do terreno é agora responsabilidade da prefeitura.',
+    'A escada rolante leva o visitante ao próximo nível.',
+    'Libere o poder especial ao vencer a fase 3.',
+    'Soluções completas para os exercícios estão na página 40.',
+    'Se já achou o recibo, não procure mais.',
   ];
   const hits = (list) => findings(lint(['pt.md', list.join('\n\n') + '\n']), 'copy-portuguese-stock').flatMap((f) => f.hits || []);
   const found = hits(stock);

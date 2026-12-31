@@ -38,7 +38,7 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
   only X but also Y", "Here's the thing", "Let that sink in", "X, reimagined", and "from startups to
   enterprises" or any false range that means "everyone".
 - **Stock lines in Portuguese** [copy-portuguese-stock]: "em um mercado cada vez mais competitivo",
-  "desbloqueie o potencial", "leve X para o próximo nível", "não é só um X, é um Y", "diga adeus a",
+  "desbloqueie o potencial", "leve o seu X para o próximo nível", "não é só um X, é um Y", "diga adeus a",
   "mergulhe neste universo", "tudo na palma da sua mão". Most are English stock lines in translation.
 - **Residue** [copy-residue]: "Certainly!", "I hope this helps", "[Company Name]", lorem ipsum,
   `{{tokens}}`, markdown asterisks or `##` on the rendered page, a `[NEED]` left in, a placeholder logo

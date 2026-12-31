@@ -355,18 +355,19 @@ const ARABIC_SLOP_AND_CALQUES = [
   /بوابتك نحو/u,
 ];
 // Brazilian Portuguese stock lines. \b does not see accented letters, so each phrase is bounded by \p{L}.
+// The slogan form only: "mais do que um quarto" is also a quantity, and "chegou a ser discutido" is not an arrival.
 const PORTUGUESE_STOCK = [
   /(?<!\p{L})(?:n[oa]|em um|num) (?:mundo|mercado|cenário) (?:(?:tão )?(?:acelerad|competitiv|digital|dinâmic)\p{L}* (?:de hoje|em que vivemos|dos dias de hoje)|cada vez mais (?:acelerad|competitiv|conectad|digital|dinâmic)\p{L}*)(?!\p{L})/iu,
-  /(?<!\p{L})(?:desbloqueie|destrave|libere|liberte) (?:todo )?(?:o|seu|o seu) (?:verdadeiro |máximo )?(?:poder|potencial)(?!\p{L})/iu,
-  /(?<!\p{L})(?:levar?|leve|leva|elevar?|eleve|eleva) (?:[oa]s? )?(?:(?:seu|sua|seus|suas) )?[^.!?\n]{1,40}? (?:ao|a um|para o|para um) (?:próximo|novo|outro) (?:nível|patamar)(?!\p{L})/iu,
-  /(?<!\p{L})(?:não (?:é|somos) (?:só|apenas|somente)|mais (?:do )?que) uma? [^.!?\n,;:—–]{1,40}(?:[,;:]| [—–])? (?:é|somos) uma?(?!\p{L})/iu,
-  /(?<!\p{L})o futuro d[aeo]s? [^.!?\n]{1,30}? (?:chegou|já chegou|é agora|começa (?:aqui|agora))(?!\p{L})/iu,
+  /(?<!\p{L})(?:desbloqueie|destrave|libere|liberte) (?:todo )?(?:o|seu|o seu) (?:verdadeiro |máximo )?(?:potencial|poder(?! (?!d[aeo]s? )\p{L}))(?!\p{L})/iu,
+  /(?<!\p{L})(?:levar?|leve|leva|elevar?|eleve|eleva) (?:[oa]s? )?(?:seu|sua|seus|suas) [^.!?\n]{1,40}? (?:ao|a um|para o|para um) (?:próximo|novo|outro) (?:nível|patamar)(?!\p{L})/iu,
+  /(?<!\p{L})(?:não (?:é|somos) (?:só|apenas|somente)|(?:(?<!\p{L} )|(?<=(?<!\p{L})(?:é|somos) ))mais (?:do )?que) uma? [^.!?\n,;:—–]{1,40}(?:[,;:]| [—–-]) (?:é|somos) uma?(?!\p{L})/iu,
+  /(?<!\p{L})o futuro d[aeo]s? [^.!?\n,;:—–]{1,30}? (?:(?:já )?chegou(?: para ficar)?|é agora|começa (?:aqui|agora))(?! ?[\p{L}\d])/iu,
   /(?<!\p{L})diga adeus (?:a|à|ao|às|aos)(?!\p{L})/iu,
   /(?<!\p{L})mergulhe (?:n[oa]s?|neste|nesse|nesta|nessa) (?:universo|mundo|jornada|experiência)(?!\p{L})/iu,
-  /(?<!\p{L})soluções (?:completas|integradas|inovadoras|personalizadas) para(?!\p{L})/iu,
+  /(?<!\p{L})soluções (?:completas|integradas|inovadoras|personalizadas) para (?:[ao]s? )?(?:seu|sua|seus|suas|você|vocês|empresas?|negócios?)(?!\p{L})/iu,
   /(?<!\p{L})tudo na palma da sua mão(?!\p{L})/iu,
   /(?<!\p{L})(?:em|com) (?:apenas|só) (?:poucos|alguns|uns) cliques(?!\p{L})/iu,
-  /(?<!\p{L})não (?:procure|busque) mais(?=[.!:,])/iu,
+  /(?<![\p{L},;] ?)não (?:procure|busque) mais(?=[.!:,])/iu,
 ];
 const STOCK = [/in today'?s (fast-paced|digital|modern|ever-changing|busy)/i, /unlock the (power|potential)/i, /harness the power/i, /the future of [a-z]+ is (here|now)/i, /say goodbye to/i,
   /whether you'?re an? /i, /look no further/i, /join (thousands|millions|hundreds) of/i, /trusted by (teams|businesses|companies|brands|people) (worldwide|everywhere|around the world)/i, /imagine a world/i,
