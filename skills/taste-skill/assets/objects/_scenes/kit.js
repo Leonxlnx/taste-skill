@@ -471,6 +471,16 @@ export function hasWebGL() {
 const liveScenes = new Set();
 // pause discs shared by the scenes in one box
 const pauses = new WeakMap();
+export const PAUSE_BOX = '[data-ui-pause-host], .panel__screen, .panel, .frame';
+// The box a scene's pause disc goes in: the panel or frame it sits in, else the stage element itself; never the
+// picture itself or a box inside one. A scene that carries its own name sets role="img" on el (the element
+// stage() was given), and a button inside role="img" fails axe nested-interactive and never reaches a screen
+// reader, so the disc moves up to the picture's parent (the disc is absolute, it keeps the same corner).
+export function pauseHost(el) {
+  let box = el.closest(PAUSE_BOX) || el;
+  for (let pic = box.closest('[role="img"]'); pic && pic.parentElement; pic = box.closest('[role="img"]')) box = pic.parentElement;
+  return box;
+}
 
 export function stage(el, spec) {
   injectStyles();
@@ -850,8 +860,8 @@ export function stage(el, spec) {
   ro.observe(el);
 
   /* the pause disc, in the bottom-right corner of the panel or frame, for an object that moves by itself */
-  const box = el.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || el;
   function syncPause() {
+    const box = pauseHost(el);
     const loops = typeof spec.loops === 'function' ? spec.loops(s) : !!spec.loops;
     const want = loops && !s.fallen && !destroyed && !reducedMotion();
     let p = pauses.get(box);
