@@ -137,16 +137,41 @@
   };
 
   // Masked split text. Lines rise out of their own mask; words and characters are for short headings.
+  // An element whose role takes a name from its author (heading, link, button, landmark, img…) keeps the whole
+  // line in aria-label. A generic or paragraph host cannot (ARIA prohibits it, axe aria-prohibited-attr, #250),
+  // so its split words stay readable as ordinary text: no aria-label, and the words are not aria-hidden.
+  const NAMABLE_TAG = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
+  const NAMELESS_ROLE = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
+  // ARIA 1.2 role tokens; a role attribute is a fallback list and the first recognised token is the effective role
+  const VALID_ROLE = /^(?:alert|alertdialog|application|article|banner|blockquote|button|caption|cell|checkbox|code|columnheader|combobox|complementary|contentinfo|definition|deletion|dialog|directory|document|emphasis|feed|figure|form|generic|grid|gridcell|group|heading|img|insertion|landmark|link|list|listbox|listitem|log|main|mark|marquee|math|menu|menubar|menuitem|menuitemcheckbox|menuitemradio|meter|navigation|none|note|option|paragraph|presentation|progressbar|radio|radiogroup|region|row|rowgroup|rowheader|scrollbar|search|searchbox|separator|slider|spinbutton|status|strong|subscript|suggestion|superscript|switch|tab|table|tablist|tabpanel|term|textbox|time|timer|toolbar|tooltip|tree|treegrid|treeitem|command|composite|input|range|roletype|section|sectionhead|select|structure|widget|window|doc-[a-z-]+)$/;
+  const canName = (el) => {
+    const role = el.getAttribute && el.getAttribute('role');
+    if (role) {
+      const effective = String(role).trim().toLowerCase().split(/\s+/).find((t) => VALID_ROLE.test(t));
+      if (effective) return !NAMELESS_ROLE.test(effective);
+    }
+    const tag = el.tagName;
+    if (/^(?:A|AREA)$/i.test(tag)) return !!(el.hasAttribute && el.hasAttribute('href'));   // a link without href has no link role
+    if (/^(?:HEADER|FOOTER)$/i.test(tag)) {   // scoped inside these, HTML maps them to generic, not banner/contentinfo
+      for (let p = el.parentElement; p; p = p.parentElement) if (/^(?:ARTICLE|ASIDE|MAIN|NAV|SECTION)$/i.test(p.tagName)) return false;
+      return true;
+    }
+    return NAMABLE_TAG.test(tag);
+  };
+  Stage.canName = canName;
   Stage.split = (el, type = 'lines') => {
     if (!el) return [];
+    const named = canName(el);
     if (window.SplitText && live) {
-      const s = SplitText.create(el, { type: type === 'lines' ? 'lines' : type === 'words' ? 'lines,words' : 'lines,words,chars', mask: 'lines', aria: 'auto', autoSplit: false });
+      const s = SplitText.create(el, { type: type === 'lines' ? 'lines' : type === 'words' ? 'lines,words' : 'lines,words,chars', mask: 'lines', aria: named ? 'auto' : 'none', autoSplit: false });
       return type === 'lines' ? s.lines : type === 'words' ? s.words : s.chars;
     }
-    // fallback: words in inline-block spans, the full text kept for screen readers
+    // fallback: words in inline-block spans; a host that can take a name keeps the full text in aria-label and hides
+    // its words from AT, any other host leaves the words themselves readable
     if (!el.dataset.split) {
-      el.setAttribute('aria-label', el.textContent.trim());
-      const words = el.textContent.trim().split(/\s+/).map((w) => { const span = document.createElement('span'); span.setAttribute('aria-hidden', 'true'); span.style.display = 'inline-block'; span.textContent = w; return span; });
+      const text = el.textContent.trim().replace(/\s+/g, ' ');
+      if (named) el.setAttribute('aria-label', text);
+      const words = text.split(/\s+/).map((w) => { const span = document.createElement('span'); if (named) span.setAttribute('aria-hidden', 'true'); span.style.display = 'inline-block'; span.textContent = w; return span; });
       el.replaceChildren(...words.flatMap((span, i) => (i ? [' ', span] : [span])));
       el.dataset.split = 'words';
     }

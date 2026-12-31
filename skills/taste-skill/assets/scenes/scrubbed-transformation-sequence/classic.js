@@ -373,7 +373,8 @@
   // the element for measuring.
   function words(el) {
     if (!el) return [];
-    const out = window.SplitText ? SplitText.create(el, { type: 'words', aria: 'auto' }).words : Stage.split(el, 'words');
+    const named = Stage.canName ? Stage.canName(el) : true;
+    const out = window.SplitText ? SplitText.create(el, { type: 'words', aria: named ? 'auto' : 'none' }).words : Stage.split(el, 'words');
     el.__xfWords = out;
     return out;
   }
