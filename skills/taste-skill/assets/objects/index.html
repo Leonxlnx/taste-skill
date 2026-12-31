@@ -263,7 +263,7 @@
           <div class="slot" data-slot='{"kind":"print","id":"print-lamp","place":"hero","ground":"g3","params":{"size":0.98,"x":0.14,"y":-0.06,"angle":-24}}'></div></article>
         <article class="card"><h3>Focus mode</h3><p>Alerts wait until you switch it off.</p>
           <div class="panel gr dk" style="--pg: var(--g4)"><div class="grain"></div>
-            <div class="slot" data-slot='{"kind":"print","id":"print-lamp","place":"card","ground":"g4","params":{"effect":"dither","step":1,"turn":0}}' aria-label="A desk lamp, switched on"></div></div></article>
+            <div class="slot" data-slot='{"kind":"print","id":"print-lamp","place":"card","ground":"g4","params":{"effect":"dither","step":1,"turn":0}}' data-slot-label="A desk lamp, switched on"></div></div></article>
       </div>
     </div>
   </section>
@@ -462,10 +462,10 @@
       </div>
       <div class="duo">
         <article class="big gr" style="--pg: var(--g1)">
-          <div class="slot" data-slot='{"kind":"scene","id":"product-turntable","ground":"g1","params":{"form":"camera"}}' aria-label="A camera on a turntable"></div></article>
+          <div class="slot" data-slot='{"kind":"scene","id":"product-turntable","ground":"g1","params":{"form":"camera"}}' data-slot-label="A camera on a turntable"></div></article>
         <article class="card"><h3>See it from every side</h3><p>Check each piece from all angles before you rent it.</p>
           <div class="panel gr" style="--pg: var(--g2)">
-            <div class="slot" data-slot='{"kind":"scene","id":"product-turntable","ground":"g2","params":{"form":"chair","start":-40,"autoplay":0}}' aria-label="A side chair"></div></div></article>
+            <div class="slot" data-slot='{"kind":"scene","id":"product-turntable","ground":"g2","params":{"form":"chair","start":-40,"autoplay":0}}' data-slot-label="A side chair"></div></div></article>
       </div>
     </div>
   </section>
@@ -554,7 +554,8 @@
       if (!s.want) return;
       const host = document.createElement('div');
       host.className = 'host';
-      if (el.hasAttribute('aria-label')) host.setAttribute('aria-label', el.getAttribute('aria-label'));
+      const label = el.dataset.slotLabel || el.getAttribute('aria-label');
+      if (label) host.setAttribute('aria-label', label);
       el.appendChild(host);
       const cfg = s.cfg, palette = paletteFor(cfg);
       let ctrl;
