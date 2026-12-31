@@ -55,6 +55,9 @@ assert.equal(canName(E('p')), false, 'p is paragraph');
 assert.equal(canName(E('h2')), true, 'heading is namable');
 assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'img' } })), true, 'role=img is namable');
 assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'paragraph' } })), false, 'role=paragraph is not namable');
+assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'paragraph button' } })), false, 'role fallback list: first recognised token is paragraph');
+assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'unknown button' } })), true, 'role fallback list: an unknown token is skipped to the next recognised role (button)');
+assert.equal(canName(Object.assign(E('span'), { attrs: { role: 'unknown' } })), false, 'no recognised role token falls back to the tag (span)');
 // contextual header/footer roles: a bare header/footer is banner/contentinfo, but inside these ancestors it is generic
 {
   const article = E('article', '');
