@@ -110,7 +110,7 @@ function picture(checkVisibility) {
   assert.equal(hidden.hasAttribute('aria-hidden'), false, 'still not swept while off screen');
 
   shown = true;   // the browser now draws the section
-  io.fire([{ target: root, isIntersecting: true }]);
+  io.fire([{ target: root, isIntersecting: true, intersectionRatio: 0.5, boundingClientRect: { width: 700, height: 640 } }]);
   assert.equal(io.targets.has(root), false, 'coming on screen drops the observation');
   frame();
   assert.equal(hidden.hasAttribute('aria-hidden'), false, 'the sweep keeps its two-frame delay');
@@ -119,6 +119,30 @@ function picture(checkVisibility) {
 
   untidy(root);
   assert.equal(hidden.hasAttribute('aria-hidden'), false);
+}
+
+// 2b. A root under display: none: Chrome reports its zero-size origin rect as intersecting (ratio 0). It must keep
+//     waiting without re-running tidy (which would loop every two frames), then sweep once it has a box shown.
+{
+  let shown = false;
+  const { root, hidden } = picture(() => shown);
+  tidy(root);
+  frames(2);
+  assert.equal(io.targets.has(root), true, 'a display:none root waits on the observer');
+  assert.equal(root._seen.length, 1, 'checkVisibility asked once so far');
+  for (let i = 0; i < 5; i++) {
+    io.fire([{ target: root, isIntersecting: true, intersectionRatio: 0, boundingClientRect: { width: 0, height: 0 } }]);
+    frames(2);
+  }
+  assert.equal(hidden.hasAttribute('aria-hidden'), false, 'a zero-size hidden root is not swept');
+  assert.equal(root._seen.length, 1, 'a zero-size intersecting entry does not restart tidy');
+  assert.equal(io.targets.has(root), true, 'the root stays observed, not re-observed in a loop');
+
+  shown = true;   // display is switched on; the observer now reports a real box
+  io.fire([{ target: root, isIntersecting: true, intersectionRatio: 0.5, boundingClientRect: { width: 320, height: 200 } }]);
+  assert.equal(io.targets.has(root), false, 'the shown root is unobserved');
+  frames(2);
+  assert.equal(hidden.getAttribute('aria-hidden'), 'true', 'swept after it is shown');
 }
 
 // 3. A scheduled sweep is cancelled on either frame (after a restart begins while the picture is fading out)
@@ -145,7 +169,7 @@ function picture(checkVisibility) {
   assert.equal(io.targets.has(root), true);
   untidy(root);
   assert.equal(io.targets.has(root), false, 'untidy unobserves a waiting root');
-  io.fire([{ target: root, isIntersecting: true }]);   // stale entry, delivered after untidy()
+  io.fire([{ target: root, isIntersecting: true, intersectionRatio: 1, boundingClientRect: { width: 700, height: 640 } }]);   // stale entry, delivered after untidy()
   frames(3);
   assert.equal(hidden.hasAttribute('aria-hidden'), false, 'a stale entry does not sweep a released root');
   assert.equal(io.targets.has(root), false, 'a stale entry does not re-observe the root');
@@ -161,7 +185,7 @@ function picture(checkVisibility) {
   io.fire([{ target: root, isIntersecting: false }]);
   assert.equal(io.targets.has(root), false, 'a disconnected root is unobserved');
   root._connected = true;
-  io.fire([{ target: root, isIntersecting: true }]);
+  io.fire([{ target: root, isIntersecting: true, intersectionRatio: 1, boundingClientRect: { width: 300, height: 300 } }]);
   frames(2);
   assert.equal(io.targets.has(root), false, 'a dropped root is not swept or re-observed');
 }

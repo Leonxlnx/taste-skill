@@ -257,7 +257,11 @@ const waiting = new WeakSet();
 const onScreen = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => {
   for (const e of es) {
     if (!waiting.has(e.target)) continue;
-    if (e.isIntersecting) { waiting.delete(e.target); onScreen.unobserve(e.target); tidy(e.target); }
+    // A display: none root has a zero-size rect at the viewport origin, which the observer can report as
+    // intersecting (ratio 0): keep waiting until it has a box on screen, or the two frames would loop forever.
+    const box = e.boundingClientRect;
+    const shown = e.isIntersecting && (e.intersectionRatio > 0 || !!(box && box.width > 0 && box.height > 0));
+    if (shown) { waiting.delete(e.target); onScreen.unobserve(e.target); tidy(e.target); }
     else if (!e.target.isConnected) { waiting.delete(e.target); onScreen.unobserve(e.target); }
   }
 }) : null;
