@@ -56,6 +56,61 @@ for (const [lang, sents] of [['Russian', ru], ['Arabic', ar]]) {
   check(hits.length === 2 && hits.every((h, i) => h.sentence === sentences[i]), 'Arabic: both spellings report their own sentence', JSON.stringify(hits));
 }
 
+// Brazilian Portuguese stock lines: each one is a finding, and plain sentences that share their words are not.
+{
+  const stock = [
+    'Em um mercado cada vez mais competitivo, sua marca precisa de presença.',
+    'No mundo acelerado de hoje, ninguém tem tempo a perder.',
+    'Desbloqueie o potencial da sua equipe.',
+    'Libere todo o potencial do seu negócio.',
+    'Leve o seu negócio para o próximo nível.',
+    'Eleve sua marca a um novo patamar.',
+    'Não é só um café, é uma experiência.',
+    'Mais do que uma padaria, somos uma família.',
+    'Somos mais do que uma agência, somos uma parceira.',
+    'O futuro da contabilidade chegou.',
+    'O futuro do varejo é agora',
+    'Diga adeus às planilhas.',
+    'Mergulhe neste universo de sabores.',
+    'Soluções completas para a sua empresa.',
+    'Tudo na palma da sua mão.',
+    'Agende em apenas alguns cliques.',
+    'Não procure mais: a sua casa está aqui.',
+  ];
+  const plain = [
+    'O mercado de hoje fecha às 14h.',
+    'O Mercado Municipal abre cada vez mais cedo.',
+    'Libere o acesso do entregador pela portaria.',
+    'Leve o casaco para o próximo passeio.',
+    'O elevador leva o visitante ao próximo andar.',
+    'O curso não é só para professores, mas também para estagiários.',
+    'A entrada não é pela frente, é pela lateral.',
+    'O prazo não é uma semana, é uma tarde.',
+    'O futuro do prédio será decidido em março.',
+    'Ela disse adeus à cidade em 1998.',
+    'Mergulhe o saquinho em água quente por três minutos.',
+    'A solução completa para o exercício 3 está na página 40.',
+    'O filhote cabe na palma da mão.',
+    'O mouse registra dois cliques por segundo.',
+    'Agende em poucos cliques.',
+    'Não procure mais o recibo, ele está no caixa.',
+    'Reservar mais do que um quarto é uma opção para famílias de seis pessoas.',
+    'Para mais do que um quarto, é uma boa ideia ligar antes.',
+    'O futuro do prédio chegou a ser discutido pela prefeitura em março.',
+    'O futuro do parque chegou à Câmara em março.',
+    'O futuro do terreno é agora responsabilidade da prefeitura.',
+    'A escada rolante leva o visitante ao próximo nível.',
+    'Libere o poder especial ao vencer a fase 3.',
+    'Soluções completas para os exercícios estão na página 40.',
+    'Se já achou o recibo, não procure mais.',
+  ];
+  const hits = (list) => findings(lint(['pt.md', list.join('\n\n') + '\n']), 'copy-portuguese-stock').flatMap((f) => f.hits || []);
+  const found = hits(stock);
+  check(found.length === stock.length, `Portuguese: ${stock.length} stock lines are found`, JSON.stringify(found.map((h) => h.match)));
+  const wrong = hits(plain);
+  check(wrong.length === 0, 'Portuguese: plain sentences pass', JSON.stringify(wrong));
+}
+
 fs.rmSync(TMP, { recursive: true, force: true });
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
 console.log('copy-lint Unicode checks passed');
