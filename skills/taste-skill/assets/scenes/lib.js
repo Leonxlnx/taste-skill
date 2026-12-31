@@ -27,9 +27,12 @@
   track(p, keys, e)     a value keyframed as [[p, v], ...].
   ease                  linear, in, out, inOut, in2, out2, out5, quint, expo, back, outBack, smooth(t), smoothstep(a, b, x)
   clamp, lerp, mix, damp
-  split(el, { chars })  wraps the words of el in <span class="w"> (and the letters in <span class="c">);
-                        the host keeps its text for readers (aria-label). Returns the spans.
-  unsplit(el)           puts the plain text back.
+  split(el, { chars })  wraps the words of el in <span class="w"> (and the letters in <span class="c">).
+                        A host whose role may take an author name (heading, link, button, landmark, img, ...) keeps
+                        the full text in aria-label and its words/letters are aria-hidden; any other host (a p,
+                        a bare span/div) gets no aria-label and its words stay readable text (ARIA prohibits a
+                        name on paragraph/generic, axe aria-prohibited-attr, #348). Returns the spans.
+  unsplit(el)           puts the plain text back (from the split text itself, never from a label).
   fitLine(el, w, opts)  the font size at which el's text fits one line in width w.
   fontsReady(ms)        resolves when the fonts are in, or after ms.
   gl(canvas, frag, opts) one WebGL context drawing a full-screen fragment shader. Returns
@@ -236,16 +239,21 @@ export function ready() {
 }
 
 /* ------------------------------------------------------------------ text */
+const NAMABLE_TAG = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
+const NAMELESS_ROLE = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
+export const canName = (el) => { const role = el.getAttribute && el.getAttribute('role'); return role ? !NAMELESS_ROLE.test(role) : NAMABLE_TAG.test(el.tagName); };
 export function split(el, { chars = false, cls = 'w', ccls = 'c' } = {}) {
   if (!el || el.dataset.split) return [...el.querySelectorAll(chars ? '.' + ccls : '.' + cls)];
   const text = el.textContent.replace(/\s+/g, ' ').trim();
-  el.setAttribute('aria-label', text);
+  const named = canName(el);
+  if (named) el.setAttribute('aria-label', text);
   el.dataset.split = chars ? 'chars' : 'words';
   const frag = document.createDocumentFragment();
   const out = [];
   text.split(' ').forEach((w, i) => {
     if (i) frag.appendChild(document.createTextNode(' '));
-    const ws = document.createElement('span'); ws.className = cls; ws.setAttribute('aria-hidden', 'true');
+    const ws = document.createElement('span'); ws.className = cls;
+    if (named) ws.setAttribute('aria-hidden', 'true');
     if (chars) { for (const ch of [...w]) { const cs = document.createElement('span'); cs.className = ccls; cs.textContent = ch; ws.appendChild(cs); out.push(cs); } }
     else { ws.textContent = w; out.push(ws); }
     frag.appendChild(ws);
@@ -255,7 +263,8 @@ export function split(el, { chars = false, cls = 'w', ccls = 'c' } = {}) {
 }
 export function unsplit(el) {
   if (!el || !el.dataset.split) return;
-  el.textContent = el.getAttribute('aria-label') || el.textContent;
+  const text = el.textContent.replace(/\s+/g, ' ').trim();
+  el.textContent = text;
   el.removeAttribute('aria-label'); delete el.dataset.split;
 }
 /** the font size (px) at which el's text fits one line in width w */
