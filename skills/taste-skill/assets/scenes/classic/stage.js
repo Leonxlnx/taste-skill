@@ -137,16 +137,26 @@
   };
 
   // Masked split text. Lines rise out of their own mask; words and characters are for short headings.
+  // An element whose role takes a name from its author (heading, link, button, landmark, img…) keeps the whole
+  // line in aria-label. A generic or paragraph host cannot (ARIA prohibits it, axe aria-prohibited-attr, #250),
+  // so its split words stay readable as ordinary text: no aria-label, and the words are not aria-hidden.
+  const NAMABLE_TAG = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
+  const NAMELESS_ROLE = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
+  const canName = (el) => { const role = el.getAttribute && el.getAttribute('role'); return role ? !NAMELESS_ROLE.test(role) : NAMABLE_TAG.test(el.tagName); };
+  Stage.canName = canName;
   Stage.split = (el, type = 'lines') => {
     if (!el) return [];
+    const named = canName(el);
     if (window.SplitText && live) {
-      const s = SplitText.create(el, { type: type === 'lines' ? 'lines' : type === 'words' ? 'lines,words' : 'lines,words,chars', mask: 'lines', aria: 'auto', autoSplit: false });
+      const s = SplitText.create(el, { type: type === 'lines' ? 'lines' : type === 'words' ? 'lines,words' : 'lines,words,chars', mask: 'lines', aria: named ? 'auto' : 'none', autoSplit: false });
       return type === 'lines' ? s.lines : type === 'words' ? s.words : s.chars;
     }
-    // fallback: words in inline-block spans, the full text kept for screen readers
+    // fallback: words in inline-block spans; a host that can take a name keeps the full text in aria-label and hides
+    // its words from AT, any other host leaves the words themselves readable
     if (!el.dataset.split) {
-      el.setAttribute('aria-label', el.textContent.trim());
-      const words = el.textContent.trim().split(/\s+/).map((w) => { const span = document.createElement('span'); span.setAttribute('aria-hidden', 'true'); span.style.display = 'inline-block'; span.textContent = w; return span; });
+      const text = el.textContent.trim().replace(/\s+/g, ' ');
+      if (named) el.setAttribute('aria-label', text);
+      const words = text.split(/\s+/).map((w) => { const span = document.createElement('span'); if (named) span.setAttribute('aria-hidden', 'true'); span.style.display = 'inline-block'; span.textContent = w; return span; });
       el.replaceChildren(...words.flatMap((span, i) => (i ? [' ', span] : [span])));
       el.dataset.split = 'words';
     }
