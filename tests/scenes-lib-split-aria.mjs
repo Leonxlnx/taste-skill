@@ -15,7 +15,7 @@ const libPath = path.join(fileURLToPath(new URL('../skills/taste-skill/assets/',
 // --- minimal DOM mock for split()/unsplit(): child nodes, textContent, attributes, dataset, class lookup
 function E(tag, text = '') {
   const el = {
-    tagName: tag.toUpperCase(), attrs: {}, childNodes: [],
+    tagName: tag.toUpperCase(), attrs: {}, childNodes: [], parentElement: null,
     get children() { return el.childNodes.filter((c) => typeof c !== 'string'); },
     get textContent() { return el.childNodes.map((c) => (typeof c === 'string' ? c : c.textContent)).join(''); },
     set textContent(v) { el.childNodes = [String(v)]; },
@@ -55,6 +55,30 @@ assert.equal(canName(E('p')), false, 'p is paragraph');
 assert.equal(canName(E('h2')), true, 'heading is namable');
 assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'img' } })), true, 'role=img is namable');
 assert.equal(canName(Object.assign(E('div'), { attrs: { role: 'paragraph' } })), false, 'role=paragraph is not namable');
+// contextual header/footer roles: a bare header/footer is banner/contentinfo, but inside these ancestors it is generic
+{
+  const article = E('article', '');
+  const header = E('header', 'Line one'); header.parentElement = article;
+  const footer = E('footer', 'Line two'); const section = E('section', ''); footer.parentElement = section; section.parentElement = E('main', '');
+  assert.equal(canName(E('header', 'x')), true, 'a top-level header is banner and may be named');
+  assert.equal(canName(E('footer', 'x')), true, 'a top-level footer is contentinfo and may be named');
+  assert.equal(canName(header), false, 'a header inside article is generic and may not be named');
+  assert.equal(canName(footer), false, 'a footer inside a section/main is generic and may not be named');
+  const words = split(header);
+  assert.equal(header.getAttribute('aria-label'), null, 'nested header gets no aria-label');
+  assert.equal(words.every((w) => !w.hasAttribute('aria-hidden')), true, 'nested header words stay readable');
+  unsplit(header);
+}
+// anchors: only a link with href has the link role
+{
+  assert.equal(canName(E('a', 'x')), false, 'an <a> without href is generic');
+  const a = E('a', 'Two words'); a.attrs.href = '#x';
+  assert.equal(canName(a), true, 'an <a href> is a link and may be named');
+  split(a);
+  assert.equal(a.getAttribute('aria-label'), 'Two words', 'link gets the accessible name');
+  assert.equal(a.children.every((w) => w.getAttribute('aria-hidden') === 'true'), true, 'link words are hidden');
+  unsplit(a);
+}
 
 // 2. generic hosts: no aria-label, words stay readable, still split into .w spans
 for (const [name, el] of [['span', E('span', 'Poured  glaze, left to run')], ['p', E('p', 'Fired once, kept for life.')]]) {
