@@ -38,6 +38,7 @@ html:not(.sc-js) [data-big-scene="product-plays-its-story"] .ps__replay { displa
 
 /* the figure and the month's bars */
 [data-big-scene="product-plays-its-story"] .ps__num { font: var(--display-weight, 500) clamp(40px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; display: inline-flex; }
+[data-big-scene="product-plays-its-story"] .ps__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [data-big-scene="product-plays-its-story"] .ps__wheel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
 [data-big-scene="product-plays-its-story"] .ps__wheel > span { display: block; white-space: pre; line-height: 1; will-change: transform; }
 [data-big-scene="product-plays-its-story"] .ps__bars { display: grid; grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr)); gap: 8px; align-items: end; min-height: 0; padding-top: 8px; }
