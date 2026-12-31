@@ -481,6 +481,22 @@ export function pauseHost(el) {
   for (let pic = box.closest('[role="img"]'); pic && pic.parentElement; pic = box.closest('[role="img"]')) box = pic.parentElement;
   return box;
 }
+// How far the picture sits from the box's bottom-right corner (a parent can be bigger than the scene). The disc
+// keeps its 12px inset from the picture, not from the parent, so it stays on the animation it pauses.
+export function pauseOffset(boxRect, picRect) {
+  if (!boxRect.width || !boxRect.height || !picRect.width || !picRect.height) return null;
+  return {
+    right: Math.max(0, Math.round(boxRect.right - picRect.right)),
+    bottom: Math.max(0, Math.round(boxRect.bottom - picRect.bottom)),
+  };
+}
+function placePause(btn, box, el) {
+  const pic = el.closest('[role="img"]');
+  const o = pic && pic !== box && box.contains(pic) ? pauseOffset(box.getBoundingClientRect(), pic.getBoundingClientRect()) : null;
+  if (!o) { btn.style.right = ''; btn.style.bottom = ''; return; }
+  btn.style.right = `${o.right + 12}px`;
+  btn.style.bottom = `${o.bottom + 12}px`;
+}
 
 export function stage(el, spec) {
   injectStyles();
@@ -856,7 +872,11 @@ export function stage(el, spec) {
       hideT = setTimeout(() => { if (!lc.visible && !released) freeze(); }, config.releaseMs);
     },
   });
-  const ro = new ResizeObserver(() => { if (frozen) { snap?.remove(); snap = null; wake(); return; } if (!s.canvas) return; fit(); lc.redraw(); });
+  const ro = new ResizeObserver(() => {
+    const p = pauses.get(pauseHost(el));
+    if (p) placePause(p.btn, pauseHost(el), el);
+    if (frozen) { snap?.remove(); snap = null; wake(); return; } if (!s.canvas) return; fit(); lc.redraw();
+  });
   ro.observe(el);
 
   /* the pause disc, in the bottom-right corner of the panel or frame, for an object that moves by itself */
@@ -883,6 +903,8 @@ export function stage(el, spec) {
       if (box !== el && getComputedStyle(box).position === 'static') box.style.position = 'relative';
       box.appendChild(btn);
       pauses.set(box, p);
+      placePause(btn, box, el);
+      if (box !== el) ro.observe(box);
     }
     p.set.add(s);
     p.paused = [...p.set].every(x => x.paused);

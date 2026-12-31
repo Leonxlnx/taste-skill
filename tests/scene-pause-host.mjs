@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pauseHost, PAUSE_BOX } from '../skills/taste-skill/assets/objects/_scenes/kit.js';
+import { pauseHost, pauseOffset, PAUSE_BOX } from '../skills/taste-skill/assets/objects/_scenes/kit.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const kitPath = path.join(here, '..', 'skills', 'taste-skill', 'assets', 'objects', '_scenes', 'kit.js');
@@ -82,9 +82,19 @@ for (const [kind, opts] of [
   assert.equal(pauseHost(el), outside, 'nested role="img" ancestors are climbed out of');
 }
 
-// 7. the source keeps the helper wired into syncPause, and PAUSE_BOX still lists the four box kinds
+// 7. when the box had to climb out of the picture, the disc is anchored to the picture's corner, not the parent's:
+//    a wrapper larger than the scene would otherwise put the disc at the wrapper's edge, far from the animation
+assert.deepEqual(pauseOffset({ left: 0, top: 0, right: 200, bottom: 200, width: 200, height: 200 }, { left: 0, top: 0, right: 200, bottom: 200, width: 200, height: 200 }), { right: 0, bottom: 0 }, 'a scene filling its box adds no offset');
+assert.deepEqual(pauseOffset({ left: 0, top: 0, right: 400, bottom: 300, width: 400, height: 300 }, { left: 50, top: 40, right: 250, bottom: 220, width: 200, height: 180 }), { right: 150, bottom: 80 }, 'a smaller scene inside a larger wrapper is measured from its own bottom-right corner');
+assert.equal(pauseOffset({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }, { left: 0, top: 0, right: 100, bottom: 100, width: 100, height: 100 }), null, 'an unlaid-out box gives no offset');
+
+// 8. the source keeps the helper wired into syncPause, anchors the disc and re-measures on resize
 assert.equal(PAUSE_BOX, '[data-ui-pause-host], .panel__screen, .panel, .frame', 'PAUSE_BOX keeps the four box selectors');
 assert.match(src, /function syncPause\(\) \{\s*const box = pauseHost\(el\);/, 'syncPause resolves its box through pauseHost(el)');
 assert.doesNotMatch(src, /const box = el\.closest\('\[data-ui-pause-host\]/, 'no other code path appends the disc to the raw box');
+assert.match(src, /placePause\(btn, box, el\);/, 'a new disc is placed against the picture corner');
+assert.match(src, /btn\.style\.right = `\$\{o\.right \+ 12\}px`/, 'the disc keeps its 12px inset from the picture');
+assert.match(src, /ro\.observe\(box\)/, 'a climbed-out box is observed so the disc follows a resize');
+assert.match(src, /const p = pauses\.get\(pauseHost\(el\)\);\s*if \(p\) placePause\(p\.btn, pauseHost\(el\), el\);/, 'a resize re-anchors the disc');
 
 console.log('scene pause host: disc stays in the panel/frame and climbs out of every role="img" picture');
