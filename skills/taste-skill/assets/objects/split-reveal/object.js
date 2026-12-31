@@ -113,6 +113,8 @@ export default {
     handle.setAttribute('aria-label', params.handleLabel || 'Move the line between the print and the photograph');
     handle.setAttribute('aria-valuemin', '0');
     handle.setAttribute('aria-valuemax', '100');
+    // a slider must carry aria-valuenow from the moment it is in the DOM (#346): the frame loop (or a keyboard move) redraws it later
+    handle.setAttribute('aria-valuenow', String(Math.round(rest * 100)));
     Object.assign(handle.style, {
       position: 'absolute', top: '50%', left: '0', width: '40px', height: '40px', marginLeft: '-20px', marginTop: '-20px', borderRadius: '50%',
       zIndex: '3', cursor: 'ew-resize', display: 'grid', placeItems: 'center', touchAction: 'none',
