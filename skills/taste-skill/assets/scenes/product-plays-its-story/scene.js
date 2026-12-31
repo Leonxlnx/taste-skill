@@ -39,8 +39,9 @@ export default function mount(root, opts = {}) {
   const nums = [...root.querySelectorAll('.ps__num[data-from]')].map(el => {
     const to = el.textContent.trim(), from = el.dataset.from;
     if (from.length !== to.length) return { el, to, from, wheels: null, at: Number(el.dataset.at ?? 0.28) };
-    el.setAttribute('aria-label', to);
     el.textContent = '';
+    // the number as text for readers; a <b> cannot take aria-label (ARIA prohibits a name on generic, #344)
+    const sr = document.createElement('span'); sr.className = 'ps__sr'; sr.textContent = to; el.appendChild(sr);
     const wheels = [];
     [...to].forEach((ch, i) => {
       const a = from[i];

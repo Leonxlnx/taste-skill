@@ -829,7 +829,7 @@ if (browser && want('ui-scenes')) {
       await new Promise((r) => setTimeout(r, 900));
       out.push(await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const q = (x) => s.querySelector(x);
         return { cls: s.className, film: q('.fw__film') ? getComputedStyle(q('.fw__film')).transform : null, state: q('.ws__win')?.dataset.state || null,
-          side: q('.ps__flip') ? (q('.ps__flip').dataset.side || 'back') : null, num: q('.ps__num') ? (q('.ps__num').getAttribute('aria-label') || q('.ps__num').textContent) : null,
+          side: q('.ps__flip') ? (q('.ps__flip').dataset.side || 'back') : null, num: q('.ps__num') ? (q('.ps__num .ps__sr')?.textContent || q('.ps__num').textContent) : null,
           note: q('.ps__note') ? q('.ps__note').textContent : null, done: s.querySelectorAll('.ps__log li[data-done]').length, hidden: [...s.querySelectorAll('h2, h3, p, .fw__win, .ws__win, .ps__grid')].filter((e) => getComputedStyle(e).visibility === 'hidden' || +getComputedStyle(e).opacity < 0.99).length }; })()`));
     }
     return out;
