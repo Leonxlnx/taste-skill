@@ -244,27 +244,52 @@ const addPause = (root, ctl) => pausable(boxOf(root), ctl);
 /* ---------------------------------------------------------------- the finished picture, tidied */
 /* A finished picture keeps some text hidden on purpose (the other state of a button, a tag shown on hover, a label cut where it
    would meet the edge). That text is hidden from assistive technology too (aria-hidden), so nothing in a fragment reads as
-   present but invisible; it is taken off again when the fragment starts to move. */
+   present but invisible. A hidden control (opacity 0 keeps a button focusable) is made inert as well, so the tab order skips it
+   and no focusable node sits under aria-hidden; both are taken off again when the fragment starts to move. */
 const tidying = new WeakMap();
-function sweep(root) {
+const SETTLE = 450;   // a state that fades out (260ms at most) is swept again once its opacity has settled
+const FOCUSABLE = 'a[href], area[href], button, input, select, textarea, iframe, summary, audio[controls], video[controls], [tabindex], [contenteditable]';
+export function sweep(root) {
   const walk = (el, up) => {
     if (typeof SVGElement === 'function' && el instanceof SVGElement) return;
     const cs = getComputedStyle(el);
     const self = cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05;
-    if (self && !up && cs.display !== 'none' && el.textContent.trim()) {
-      if (!el.hasAttribute('aria-hidden')) { el.setAttribute('aria-hidden', 'true'); el.dataset.uiAh = ''; }
-    } else if (el.dataset.uiAh != null && !(self && !up)) { el.removeAttribute('aria-hidden'); delete el.dataset.uiAh; }
+    if (self && !up && cs.display !== 'none') {
+      const control = el.matches(FOCUSABLE) || !!el.querySelector(FOCUSABLE);
+      if (el.textContent.trim() || control) {
+        if (!el.hasAttribute('aria-hidden')) { el.setAttribute('aria-hidden', 'true'); el.dataset.uiAh = ''; }
+        if (control && !el.inert) { el.inert = true; el.dataset.uiInert = ''; }
+      }
+    } else if (!(self && !up)) {
+      if (el.dataset.uiAh != null) { el.removeAttribute('aria-hidden'); delete el.dataset.uiAh; }
+      if (el.dataset.uiInert != null) { el.inert = false; delete el.dataset.uiInert; }
+    }
     for (const c of el.children) walk(c, up || self);
   };
   for (const c of root.children) walk(c, false);
 }
 function tidy(root) {
   if (tidying.has(root)) return;
-  tidying.set(root, requestAnimationFrame(() => requestAnimationFrame(() => { tidying.delete(root); if (root.isConnected) sweep(root); })));
+  const state = { raf: 0, timer: 0 };
+  tidying.set(root, state);
+  state.raf = requestAnimationFrame(() => {
+    state.raf = requestAnimationFrame(() => {
+      state.raf = 0;
+      if (root.isConnected) sweep(root);
+      state.timer = setTimeout(() => {
+        state.timer = 0; tidying.delete(root);
+        if (root.isConnected) sweep(root);
+      }, SETTLE);
+    });
+  });
 }
-function untidy(root) {
-  if (tidying.has(root)) { cancelAnimationFrame(tidying.get(root)); tidying.delete(root); }
-  for (const el of root.querySelectorAll('[data-ui-ah]')) { el.removeAttribute('aria-hidden'); delete el.dataset.uiAh; }
+export function untidy(root) {
+  const state = tidying.get(root);
+  if (state) { if (state.raf) cancelAnimationFrame(state.raf); if (state.timer) clearTimeout(state.timer); tidying.delete(root); }
+  for (const el of root.querySelectorAll('[data-ui-ah], [data-ui-inert]')) {
+    if (el.dataset.uiAh != null) { el.removeAttribute('aria-hidden'); delete el.dataset.uiAh; }
+    if (el.dataset.uiInert != null) { el.inert = false; delete el.dataset.uiInert; }
+  }
 }
 
 /* ---------------------------------------------------------------- the loop */

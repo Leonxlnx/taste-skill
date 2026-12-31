@@ -13,7 +13,8 @@
 .ui-app .ui-app__on { color: var(--u-ink); }
 .ui-app .ui-app__on::before { opacity: 0.7; }
 .ui-app.is-on .ui-app__on { opacity: 1; transform: none; }
-.ui-app.is-on .ui-app__connect { opacity: 0; pointer-events: none; }
+/* the hidden Connect button leaves the tab order and the accessibility tree too; visibility waits out the fade */
+.ui-app.is-on .ui-app__connect { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 200ms var(--u-ease), transform 260ms var(--u-ease), visibility 0s linear 200ms; }
 .ui-app__spin { display: none; width: 10px; height: 10px; }
 .ui-app.is-busy .ui-app__spin { display: inline-block; }
 .ui-apps .ui-pointer { transition: transform 720ms var(--u-ease), opacity 300ms ease; }
