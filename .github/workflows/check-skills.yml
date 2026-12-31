@@ -69,6 +69,8 @@ jobs:
         run: node tests/diagram-bowtie.mjs
       - name: Open-now lines read hours past midnight
         run: node tests/open-now.mjs
+      - name: A form counts a group of radios as one field (no browser)
+        run: node tests/form-radio.mjs
       - name: copy-lint skips inline code in drafts
         run: node tests/copy-lint-inline.mjs
       - name: copy-lint reads sentences and headings in any script
