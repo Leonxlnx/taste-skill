@@ -234,10 +234,12 @@ function placePause(btn, host, source) {
 export function pausable(box, ctl) {
   if (box && !box.matches('.panel__screen, .panel, .frame, .hero__window, .ly-collage, figure, [data-media-frame]')) box = boxOf(box);
   if (!box || reduced()) return () => {};
-  const source = box, key = pauseHost(box);
-  let p = boxes.get(key);
+  // Entries are keyed by the controlled box, so two role="img" pictures under one parent keep one disc
+  // each; the disc is mounted in the host (the parent a picture climbed to), anchored on its own picture.
+  const source = box, host = pauseHost(box);
+  let p = boxes.get(source);
   if (!p) {
-    if (key.querySelector(':scope > .loop-pause')) return () => {};
+    if (source.querySelector(':scope > .loop-pause')) return () => {};
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ui-pause loop-pause';
@@ -251,18 +253,18 @@ export function pausable(box, ctl) {
     };
     btn.addEventListener('click', () => { p.paused = !p.paused; show(); p.ctls.forEach(c => (p.paused ? c.pause() : c.resume())); });
     show();
-    if (getComputedStyle(key).position === 'static') key.style.position = 'relative';
-    key.append(btn);
-    boxes.set(key, p);
-    placePause(btn, key, source);
-    if (key !== source && typeof ResizeObserver === 'function') {
-      p.ro = new ResizeObserver(() => placePause(btn, key, source));
-      p.ro.observe(key); p.ro.observe(source);
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.append(btn);
+    boxes.set(source, p);
+    placePause(btn, host, source);
+    if (host !== source && typeof ResizeObserver === 'function') {
+      p.ro = new ResizeObserver(() => placePause(btn, host, source));
+      p.ro.observe(host); p.ro.observe(source);
     }
   }
   p.ctls.add(ctl);
   if (p.paused) ctl.pause();
-  return () => { p.ctls.delete(ctl); if (!p.ctls.size) { p.ro?.disconnect(); p.btn.remove(); p.off(); boxes.delete(key); } };
+  return () => { p.ctls.delete(ctl); if (!p.ctls.size) { p.ro?.disconnect(); p.btn.remove(); p.off(); boxes.delete(source); } };
 }
 const addPause = (root, ctl) => pausable(boxOf(root), ctl);
 

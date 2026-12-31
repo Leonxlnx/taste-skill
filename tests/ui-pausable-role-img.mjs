@@ -166,9 +166,47 @@ const ctl = () => ({ pauses: 0, resumes: 0, pause() { this.pauses++; }, resume()
   assert.equal(observers[0].gone, true);
 }
 
+// 5b. two independent role=img pictures under one parent keep their own disc, position and toggle
+{
+  created.length = 0; observers.length = 0;
+  const host = E('div', { rect: rect(0, 0, 600, 400) });
+  const picA = E('div', { classes: ['panel'], attrs: { role: 'img', 'aria-label': 'First' }, rect: rect(20, 20, 220, 200) });
+  const picB = E('div', { classes: ['panel'], attrs: { role: 'img', 'aria-label': 'Second' }, rect: rect(320, 120, 520, 320) });
+  host.append(picA, picB);
+  const a = ctl(), b = ctl();
+  const offA = pausable(picA, a);
+  const offB = pausable(picB, b);
+  assert.equal(created.length, 2, 'each picture gets its own pause button');
+  const [btnA, btnB] = created;
+  assert.notEqual(btnA, btnB);
+  assert.equal(btnA.parentElement, host, 'first disc mounts in the shared parent, outside role=img');
+  assert.equal(btnB.parentElement, host, 'second disc mounts in the shared parent, outside role=img');
+  assert.equal(btnA.style.right, '392px', 'first disc anchors to the first picture corner');
+  assert.equal(btnA.style.bottom, '212px');
+  assert.equal(btnB.style.right, '92px', 'second disc anchors to the second picture corner');
+  assert.equal(btnB.style.bottom, '92px');
+  btnA.click();
+  assert.equal(a.pauses, 1, 'first disc pauses the first control');
+  assert.equal(a.resumes, 0);
+  assert.equal(b.pauses, 0, 'first disc leaves the second control playing');
+  assert.equal(btnB.getAttribute('aria-label'), 'Pause animation', 'second disc stays independent');
+  btnB.click();
+  assert.equal(b.pauses, 1, 'second disc pauses the second control');
+  assert.equal(a.pauses, 1, 'first control is not paused twice');
+  offA();
+  assert.equal(host.children.includes(btnA), false, 'first disc leaves with its control');
+  assert.equal(host.children.includes(btnB), true, 'second disc stays');
+  assert.equal(observers[0].gone, true, 'first observer is disconnected');
+  assert.equal(observers[1].gone, false, 'second observer is untouched');
+  offB();
+  assert.equal(host.children.filter((c) => c._cls.has('loop-pause')).length, 0, 'both discs are gone with their controls');
+}
+
 // 6. source keeps the helper wired in
-assert.match(uiSrc, /const source = box, key = pauseHost\(box\);/, 'pausable resolves its host through pauseHost');
-assert.match(uiSrc, /placePause\(btn, key, source\);/, 'new disc is placed against the picture corner');
+assert.match(uiSrc, /const source = box, host = pauseHost\(box\);/, 'pausable resolves its host through pauseHost');
+assert.match(uiSrc, /let p = boxes\.get\(source\);/, 'entries are keyed by the controlled box');
+assert.match(uiSrc, /placePause\(btn, host, source\);/, 'new disc is placed against the picture corner');
+assert.doesNotMatch(uiSrc, /boxes\.get\(key\)/, 'no entry is keyed by the climbed-to host');
 assert.match(uiSrc, /btn\.style\.right = `\$\{o\.right \+ 12\}px`/, 'the disc keeps its 12px inset from the picture');
 
 console.log('ui pausable disc stays out of role=img pictures and on the picture corner');
