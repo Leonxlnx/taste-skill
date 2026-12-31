@@ -246,6 +246,21 @@ const addPause = (root, ctl) => pausable(boxOf(root), ctl);
    would meet the edge). That text is hidden from assistive technology too (aria-hidden), so nothing in a fragment reads as
    present but invisible; it is taken off again when the fragment starts to move. */
 const tidying = new WeakMap();
+/* content-visibility: auto lets the browser skip the style and layout of an off-screen section, and one
+   getComputedStyle inside such a section makes it work both out there and then (tens of ms a section on a
+   phone; several can fall in one frame while a page loads). A picture in a skipped section, or under
+   display: none, is therefore swept two frames after it first comes on screen. Until then the text it
+   hides with opacity stays in the accessibility tree, as it does for the first two frames today. A root
+   with display: contents has no box, never intersects and is not swept. An observer entry queued before
+   untidy() is ignored. */
+const waiting = new WeakSet();
+const onScreen = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!waiting.has(e.target)) continue;
+    if (e.isIntersecting) { waiting.delete(e.target); onScreen.unobserve(e.target); tidy(e.target); }
+    else if (!e.target.isConnected) { waiting.delete(e.target); onScreen.unobserve(e.target); }
+  }
+}) : null;
 function sweep(root) {
   const walk = (el, up) => {
     if (typeof SVGElement === 'function' && el instanceof SVGElement) return;
@@ -258,12 +273,21 @@ function sweep(root) {
   };
   for (const c of root.children) walk(c, false);
 }
-function tidy(root) {
+export function tidy(root) {
   if (tidying.has(root)) return;
-  tidying.set(root, requestAnimationFrame(() => requestAnimationFrame(() => { tidying.delete(root); if (root.isConnected) sweep(root); })));
+  // the second frame's id replaces the first, so untidy() can cancel either
+  tidying.set(root, requestAnimationFrame(() => tidying.set(root, requestAnimationFrame(() => {
+    tidying.delete(root);
+    if (!root.isConnected) return;
+    if (onScreen && root.checkVisibility && !root.checkVisibility({ contentVisibilityAuto: true })) {
+      waiting.add(root); onScreen.observe(root); return;
+    }
+    sweep(root);
+  }))));
 }
-function untidy(root) {
+export function untidy(root) {
   if (tidying.has(root)) { cancelAnimationFrame(tidying.get(root)); tidying.delete(root); }
+  if (onScreen && waiting.delete(root)) onScreen.unobserve(root);
   for (const el of root.querySelectorAll('[data-ui-ah]')) { el.removeAttribute('aria-hidden'); delete el.dataset.uiAh; }
 }
 
