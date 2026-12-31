@@ -19,7 +19,7 @@ const src = fs.readFileSync(stagePath, 'utf8');
 // --- minimal DOM mock for the classic stage script (no GSAP: `live` is false, so Stage.split uses its fallback)
 function E(tag, text = '') {
   const el = {
-    tagName: tag.toUpperCase(), attrs: {}, childNodes: [], style: {},
+    tagName: tag.toUpperCase(), attrs: {}, childNodes: [], style: {}, parentElement: null,
     get children() { return el.childNodes.filter((c) => typeof c !== 'string'); },
     get textContent() { return el.childNodes.map((c) => (typeof c === 'string' ? c : c.textContent)).join(''); },
     set textContent(v) { el.childNodes = [String(v)]; },
@@ -109,6 +109,21 @@ assert.equal(typeof Stage.canName, 'function', 'the stage exposes its host test 
 assert.equal(Stage.canName(E('span', 'x')), false, 'canName: span is not namable');
 assert.equal(Stage.canName(E('p', 'x')), false, 'canName: p is not namable');
 assert.equal(Stage.canName(E('h2', 'x')), true, 'canName: heading is namable');
+{
+  const article = E('article', '');
+  const header = E('header', 'Line one'); header.parentElement = article;
+  const footer = E('footer', 'Line two'); const section = E('section', ''); footer.parentElement = section; section.parentElement = E('main', '');
+  assert.equal(Stage.canName(E('header', 'x')), true, 'canName: top-level header is banner');
+  assert.equal(Stage.canName(E('footer', 'x')), true, 'canName: top-level footer is contentinfo');
+  assert.equal(Stage.canName(header), false, 'canName: header inside article is generic');
+  assert.equal(Stage.canName(footer), false, 'canName: footer inside a section/main is generic');
+  const words = Stage.split(header, 'words');
+  assert.equal(header.getAttribute('aria-label'), null, 'nested header gets no aria-label');
+  assert.equal(words.every((w) => !w.hasAttribute('aria-hidden')), true, 'nested header words stay readable');
+  assert.equal(Stage.canName(E('a', 'x')), false, 'canName: <a> without href is generic');
+  const link = E('a', 'Two words'); link.attrs.href = '#x';
+  assert.equal(Stage.canName(link), true, 'canName: <a href> is a link');
+}
 
 // 6. The scrubbed-transformation-sequence runner splits labels and the closing line itself and used to pass
 //    aria:'auto' to SplitText for every host; it now asks Stage.canName first, so it agrees with Stage.split

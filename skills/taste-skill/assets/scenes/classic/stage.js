@@ -142,7 +142,17 @@
   // so its split words stay readable as ordinary text: no aria-label, and the words are not aria-hidden.
   const NAMABLE_TAG = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
   const NAMELESS_ROLE = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
-  const canName = (el) => { const role = el.getAttribute && el.getAttribute('role'); return role ? !NAMELESS_ROLE.test(role) : NAMABLE_TAG.test(el.tagName); };
+  const canName = (el) => {
+    const role = el.getAttribute && el.getAttribute('role');
+    if (role) return !NAMELESS_ROLE.test(role);
+    const tag = el.tagName;
+    if (/^(?:A|AREA)$/i.test(tag)) return !!(el.hasAttribute && el.hasAttribute('href'));   // a link without href has no link role
+    if (/^(?:HEADER|FOOTER)$/i.test(tag)) {   // scoped inside these, HTML maps them to generic, not banner/contentinfo
+      for (let p = el.parentElement; p; p = p.parentElement) if (/^(?:ARTICLE|ASIDE|MAIN|NAV|SECTION)$/i.test(p.tagName)) return false;
+      return true;
+    }
+    return NAMABLE_TAG.test(tag);
+  };
   Stage.canName = canName;
   Stage.split = (el, type = 'lines') => {
     if (!el) return [];
