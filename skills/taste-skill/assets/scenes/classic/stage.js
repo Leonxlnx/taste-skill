@@ -142,9 +142,14 @@
   // so its split words stay readable as ordinary text: no aria-label, and the words are not aria-hidden.
   const NAMABLE_TAG = /^(?:A|AREA|BUTTON|H[1-6]|SECTION|ARTICLE|ASIDE|MAIN|NAV|HEADER|FOOTER|FIGURE|IMG|INPUT|SELECT|TEXTAREA|FORM|TABLE|UL|OL|DL|FIELDSET|LEGEND|SUMMARY|DETAILS|DIALOG|IFRAME|MATH|SVG)$/i;
   const NAMELESS_ROLE = /^(?:paragraph|generic|presentation|none|caption|code|deletion|emphasis|insertion|mark|strong|subscript|superscript|time|term|definition)$/i;
+  // ARIA 1.2 role tokens; a role attribute is a fallback list and the first recognised token is the effective role
+  const VALID_ROLE = /^(?:alert|alertdialog|application|article|banner|blockquote|button|caption|cell|checkbox|code|columnheader|combobox|complementary|contentinfo|definition|deletion|dialog|directory|document|emphasis|feed|figure|form|generic|grid|gridcell|group|heading|img|insertion|landmark|link|list|listbox|listitem|log|main|mark|marquee|math|menu|menubar|menuitem|menuitemcheckbox|menuitemradio|meter|navigation|none|note|option|paragraph|presentation|progressbar|radio|radiogroup|region|row|rowgroup|rowheader|scrollbar|search|searchbox|separator|slider|spinbutton|status|strong|subscript|suggestion|superscript|switch|tab|table|tablist|tabpanel|term|textbox|time|timer|toolbar|tooltip|tree|treegrid|treeitem|command|composite|input|range|roletype|section|sectionhead|select|structure|widget|window|doc-[a-z-]+)$/;
   const canName = (el) => {
     const role = el.getAttribute && el.getAttribute('role');
-    if (role) return !NAMELESS_ROLE.test(role);
+    if (role) {
+      const effective = String(role).trim().toLowerCase().split(/\s+/).find((t) => VALID_ROLE.test(t));
+      if (effective) return !NAMELESS_ROLE.test(effective);
+    }
     const tag = el.tagName;
     if (/^(?:A|AREA)$/i.test(tag)) return !!(el.hasAttribute && el.hasAttribute('href'));   // a link without href has no link role
     if (/^(?:HEADER|FOOTER)$/i.test(tag)) {   // scoped inside these, HTML maps them to generic, not banner/contentinfo

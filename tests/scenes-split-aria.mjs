@@ -121,6 +121,9 @@ assert.equal(Stage.canName(E('h2', 'x')), true, 'canName: heading is namable');
   assert.equal(header.getAttribute('aria-label'), null, 'nested header gets no aria-label');
   assert.equal(words.every((w) => !w.hasAttribute('aria-hidden')), true, 'nested header words stay readable');
   assert.equal(Stage.canName(E('a', 'x')), false, 'canName: <a> without href is generic');
+  assert.equal(Stage.canName(Object.assign(E('div', 'x'), { attrs: { role: 'paragraph button' } })), false, 'canName: role fallback list picks the first recognised token (paragraph)');
+  assert.equal(Stage.canName(Object.assign(E('div', 'x'), { attrs: { role: 'unknown button' } })), true, 'canName: skips an unknown token to the next recognised role (button)');
+  assert.equal(Stage.canName(Object.assign(E('span', 'x'), { attrs: { role: 'unknown' } })), false, 'canName: no recognised role token falls back to the tag (span)');
   const link = E('a', 'Two words'); link.attrs.href = '#x';
   assert.equal(Stage.canName(link), true, 'canName: <a href> is a link');
 }
