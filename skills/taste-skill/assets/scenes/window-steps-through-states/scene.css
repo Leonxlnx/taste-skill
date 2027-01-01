@@ -55,7 +55,7 @@
 [data-big-scene="window-steps-through-states"] .ws__order { margin: 0; align-self: start; display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; padding: 14px; border-radius: 10px; background: var(--ws-frame); }
 [data-big-scene="window-steps-through-states"] .ws__order dt { color: var(--muted); }
 [data-big-scene="window-steps-through-states"] .ws__order dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-[data-big-scene="window-steps-through-states"] .ws__detail .ux__title { margin: 0; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+[data-big-scene="window-steps-through-states"] .ws__detail .ux__title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 [data-big-scene="window-steps-through-states"] .ws__meta { color: var(--muted); }
 [data-big-scene="window-steps-through-states"] .ws__thread { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: 10px; min-height: 0; }
 [data-big-scene="window-steps-through-states"] .ws__thread .ws__compose { grid-row: 3; align-self: end; }

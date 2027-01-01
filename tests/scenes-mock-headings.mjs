@@ -3,7 +3,8 @@
 // them with <h4>, jumping from the page <h1>/<h2> straight to h4 (axe heading-order on product-plays-its-story,
 // product-assembles-into-its-action, powers-of-ten-pullback and parts-lock-into-the-whole; the other six demos
 // used the same pattern). Those are painted UI labels, not document headings: now p.ux__title, and the mock
-// window CSS rules key on .ux__title. No browser.
+// window CSS rules key on .ux__title. The plain <p> carries the typography the old h4 got from system.css
+// (weight 500, line-height 1.3; the two rules with their own weight keep leading 1.3). No browser.
 //   node tests/scenes-mock-headings.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,14 +31,14 @@ for (const entry of fs.readdirSync(SCENES, { withFileTypes: true })) {
 assert.equal(titles, 17, `17 painted window titles converted (${fixed.join(', ')})`);
 
 const demoCss = fs.readFileSync(path.join(SCENES, '_demo', 'demo.css'), 'utf8');
-assert.match(demoCss, /\.ux__head \.ux__title \{ font-size: var\(--t-body\); \}/, 'shared .ux__head rule keys on .ux__title');
+assert.match(demoCss, /\.ux__head \.ux__title \{ font-size: var\(--t-body\); font-weight: 500; line-height: 1\.3; \}/, 'shared .ux__head rule keys on .ux__title with the old h4 weight and leading');
 
 const expects = [
   ['parts-lock-into-the-whole/demo.html', /\.hr \.pl__insp \.ux__title \{ font: 500 12px\/1\.4 var\(--font-text\);/],
-  ['film-shrinks-into-the-window/scene.css', /\.fw__side \.ux__title, \[data-big-scene="film-shrinks-into-the-window"\] \.fw__insp \.ux__title \{/],
-  ['product-plays-its-story/scene.css', /\.ps__panel \.ux__title \{/],
+  ['film-shrinks-into-the-window/scene.css', /\.fw__insp \.ux__title \{ margin: 10px 8px 6px; font-size: 12px; font-weight: 500; line-height: 1\.3; color: var\(--muted\); \}/],
+  ['product-plays-its-story/scene.css', /\.ps__panel \.ux__title \{ margin: 0; font-size: 13px; font-weight: 500; line-height: 1\.3; color: var\(--muted\);/],
   ['window-steps-through-states/scene.css', /\.ws__detail \.ux__title > span:first-child \{/],
-  ['window-steps-through-states/scene.css', /\.ws__detail \.ux__title \{/],
+  ['window-steps-through-states/scene.css', /\.ws__detail \.ux__title \{ margin: 0; font-size: 14px; font-weight: 600; line-height: 1\.3; display: flex;/],
 ];
 for (const [rel, re] of expects) assert.match(fs.readFileSync(path.join(SCENES, rel), 'utf8'), re, `${rel} keeps its title style`);
 
