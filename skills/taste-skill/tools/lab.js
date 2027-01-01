@@ -8,7 +8,7 @@ function control(label,key,choices,range){
  const wrap=document.createElement('label');const caption=document.createElement('span');caption.textContent=label;wrap.append(caption);
  const input=document.createElement(choices?'select':'input');
  if(choices){for(const [value,text] of choices)input.add(new Option(text,value))}
- else if(range){input.type='range';[input.min,input.max]=range;input.step='.01'}
+ else if(range){input.type='range';[input.min,input.max]=range;input.step=key==='pitch'?'2':'.01'}
  else input.type=['brand','second'].includes(key)?'color':['values','labels','unit','label','name','headline','mark'].includes(key)?'text':'number';
  input.dataset.key=key;input.value=options[key]??range?.[2]??'';
  if(range){const value=document.createElement('span');value.className='reading';value.dataset.value=key;caption.append(value)}
@@ -51,7 +51,7 @@ function selectTool(value,tier='show'){
  for(const [key,values] of Object.entries(tool.choices??{})){options[key]=key==='temperature'?'brand':values[0];control(titleCase(key),key,values.map(v=>[v,titleCase(v)]))}
  for(const [key,range] of Object.entries(showing?{rich:[0,1,.88]}:tool.knobs)){
  if(key.startsWith('focus')){control(titleCase(key),key,null,range);continue;}
- options[key]=range[2];control(key==='rich'?'Colour strength':titleCase(key),key,null,range)}
+ options[key]=range[2];control(key==='rich'?'Colour strength':key==='pitch'?'Repeat (px)':titleCase(key),key,null,range)}
  if(showing){const group=document.createElement('div');group.id='swatches';get('aside').append(group)}
  if(name==='pattern'||name==='gradient'&&!showing){const key=name==='pattern'?'fade':'zone',values=key==='fade'?['radial','linear','none']:['left','centre','top','none'];options[key]=values[0];control(titleCase(key),key,values.map(v=>[v,titleCase(v)]))}
  render();
@@ -65,6 +65,7 @@ function bitmap(r){
 function render(){
  revision++;
  const applicable={
+   pitch:name==='pattern'&&['gingham','awning'].includes(options.preset),
    edge:name==='frame'&&['measure','ruler'].includes(options.preset),
    label:name==='frame'&&options.preset==='measure',
    address:name==='device'&&options.preset==='browser',

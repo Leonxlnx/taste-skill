@@ -9,6 +9,7 @@ import './lib/help.mjs'
 import {watchPage} from './lib/watch-page.mjs'
 import {inspectEnding} from './lib/ending.mjs'
 import {inspectVisitorCopy} from './lib/visitor-copy.mjs'
+import {workspaceRoot,inspectDataSurfaces} from './lib/workspace-check.mjs'
 // Companion to the Taste workbook and Look. Run on a trusted local build.
 import {localUrl} from './sequence.mjs'
 import {readFileSync} from 'node:fs'
@@ -31,11 +32,20 @@ export function reviewPlan(brief,focused=false){
 }
 // Count content visible on the normal reading path. Runs in a fresh local tab.
 // Geometry can reject a blank runway, but only a reader can judge substance.
-export function measureDepth({selectors,limit}) {
+export function measureDepth({selectors,limit,focused=false}) {
   const vh=innerHeight,vw=innerWidth,sy=scrollY
   const report={width:vw,height:vh,minimum:limit,document:document.documentElement.scrollHeight,overflow:Math.max(0,document.documentElement.scrollWidth-vw),sections:[],problems:[],notes:[]}
   const trim=v=>String(v||'').trim().replace(/\s+/g,' ')
-  const rect=(el)=>el.getBoundingClientRect()
+  const rect=n=>{
+    const box=n.getBoundingClientRect()
+    if(!focused||box.width||box.height||getComputedStyle(n).display!=='contents')return box
+    // A range also includes rows outside a nested scrolling viewport.
+    const boxes=Array.from(n.children,rect).filter(b=>b.width&&b.height)
+    if(!boxes.length)return box
+    const min=key=>Math.min(...boxes.map(b=>b[key])),max=key=>Math.max(...boxes.map(b=>b[key]))
+    const left=min('left'),top=min('top')
+    return new DOMRect(left,top,max('right')-left,max('bottom')-top)
+  }
   const leaves='img,video,canvas,svg,iframe,object,button,input,textarea,select,model-viewer'
   const skip='footer,nav,[role=navigation],[role=contentinfo],dialog,template,script,style,noscript,[hidden],body>header'
   const memo=new WeakMap()
@@ -43,7 +53,7 @@ export function measureDepth({selectors,limit}) {
     if(!el||el===document.body)return true
     if(memo.has(el))return memo.get(el)
     const s=getComputedStyle(el)
-    const ok=!el.matches(skip)&&s.display!=='none'&&s.visibility!=='hidden'&&s.position!=='fixed'&&Number(s.opacity)>.01&&visible(el.parentElement)
+    const ok=!el.matches(skip)&&s.display!=='none'&&s.visibility!=='hidden'&&(focused||s.position!=='fixed')&&Number(s.opacity)>.01&&visible(el.parentElement)
     memo.set(el,ok)
     return ok
   }
@@ -64,11 +74,11 @@ export function measureDepth({selectors,limit}) {
     }
   }
   const spans=[],ids=new Set(),duplicates=new Set()
-  let prev=-Infinity
+  const intersects=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>3
   for(const [i,n] of sections.entries()){
     if(!visible(n)||!rect(n).height)continue
     if(n.matches('button,input,textarea,select,option,li,summary,[role=tab],[role=button],[role=listitem]')){report.notes.push('Ignored control or individual list item');continue}
-    const id=trim(n.dataset.chapter)||n.id||String(i+1)
+    const id=trim(n.dataset.chapter)||n.id||(focused&&sections.length===1?'Workspace':String(i+1))
     if(ids.has(id)){report.problems.push('Repeated section name '+id);continue}
     ids.add(id)
     if(sections.some(other=>other!==n&&other.contains(n))){report.problems.push(id+' is inside another counted section');continue}
@@ -117,21 +127,28 @@ export function measureDepth({selectors,limit}) {
     if(duplicates.has(key)&&key.length>4){report.problems.push(id+' repeats the same visible material');continue}
     duplicates.add(key)
     let top=base.top+sy,bottom=base.bottom+sy
-    if(top<prev-3)report.notes.push('Review the visual order of '+id)
-    prev=top
+    if(spans.some(s=>top<s.top-3&&intersects(s,base)))report.notes.push('Review the visual order of '+id)
     const section={id,top:Math.round(top),pixels:Math.round(base.height),content:Math.round(filled),images:visual.size,heading:trim(n.querySelector('h1,h2,h3')?.innerText).slice(0,96)}
     if(filled<Math.max(106,Math.min(vh*.16,138))){report.notes.push(id+' is a small insert');continue}
     if(base.height-filled>vh*.43)report.notes.push('Review unused space in '+id)
-    spans.push({...section,top,bottom,filled})
+    spans.push({...section,top,bottom,filled,left:base.left,right:base.right})
   }
+  // Parallel panes share one band of vertical space. Counting both as
+  // page depth inflates the score, but neither pane hides the other.
+  const active=[]
   let last=-Infinity,total=0
   for(const section of spans.sort((a,b)=>a.top-b.top)){
     const {id,top,bottom,filled,pixels,content,images,heading}=section
     const fresh=Math.max(0,bottom-Math.max(top,last))
     last=Math.max(last,bottom)
     const px=Math.min(filled,fresh,vh*1.65)
-    if(px<105){report.notes.push(id+' overlaps another section');continue}
-    report.sections.push({id,heading,images,pixels,content,credited:Math.round(px)})
+    for(let i=active.length-1;i>=0;i--)if(active[i].bottom<=top+3)active.splice(i,1)
+    const sibling=active.find(peer=>!intersects(section,peer))
+    const shared=sibling&&!active.some(peer=>intersects(section,peer))
+    active.push(section)
+    if(px<105&&!shared){report.notes.push(id+' overlaps another section');continue}
+    if(px<105&&!focused)continue
+    report.sections.push({id,heading,images,pixels,content,credited:Math.round(px),...(shared&&focused?{parallelTo:sibling.id}:{})})
     total+=px
   }
   report.creditedHeight=Math.floor(total)
@@ -219,7 +236,8 @@ export function measureDepth({selectors,limit}) {
       const candidates=[...document.querySelectorAll('[data-'+role+']')].filter(shown)
       const el=candidates.find(n=>rect(n).top<vh&&rect(n).bottom>0)||candidates[0]
       if(!el){issue('Missing visible '+role);continue}
-      const title=trim(el.innerText||el.value||el.getAttribute('aria-label'))
+      const field=el.matches('input:not([type=button],[type=submit],[type=reset]),textarea,select')
+      const title=trim(field?el.getAttribute('aria-label')||el.labels?.[0]?.innerText||el.placeholder:el.innerText||el.value||el.getAttribute('aria-label'))
       const s=getComputedStyle(el),b=rect(el),px=Math.round(parseFloat(s.fontSize)*10)/10
       const record=first[role]={text:title.slice(0,200),px,x:Math.round(b.left),y:Math.round(b.top),width:Math.round(b.width),bottom:Math.round(b.bottom)}
       if(!title)issue('Empty '+role)
@@ -290,7 +308,13 @@ export async function inspectDepth(urls,{selectors,driver,wait=560,ink=false,foc
             window.scrollTo({top:0,behavior:'instant'})
             await pause(ms)
           },wait)
-          const info=await evaluate(measureDepth,{selectors,limit:focused?0:limit})
+          const targets=selectors??(focused?await evaluate(workspaceRoot):undefined)
+          const info=await evaluate(measureDepth,{selectors:targets,limit:focused?0:limit,focused})
+          if(focused){
+            const measured=await evaluate(inspectDataSurfaces)
+            info.tables=measured.tables
+            info.notes.push(...measured.notes)
+          }
           info.copy=await evaluate(inspectVisitorCopy,{focused})
           info.notes.push(...info.copy.notes.map(t=>'Copy · '+t))
           if(info.width!==width)info.problems.push('Incorrect viewport. Expected '+width+', saw '+info.width)

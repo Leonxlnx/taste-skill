@@ -11,6 +11,15 @@ import { killTree } from '../skills/taste-skill/scripts/lib/proc.mjs';
 const skill=fileURLToPath(new URL('../skills/taste-skill/',import.meta.url)), dir=path.join(skill,'tools');
 const names=['gradient','grain','pattern','shape','shadow','surface','divider','palette','device','grade','chart','frame','scribble','object','typescale','share'];
 const palettes=JSON.parse(fs.readFileSync(path.join(skill,'library/palettes.json')));
+const fabric=await import('../skills/taste-skill/tools/lib/pattern.js');
+const cloth={palette:{bg:'#fff2c6',ink:'#a91d08'},amount:1,pitch:71,fade:'none'};
+const checks=fabric.generate({...cloth,preset:'gingham'}).svg;
+const canopy=fabric.generate({...cloth,preset:'awning'}).svg;
+assert(checks.includes('width="36" height="36" fill="#a91d08"'));
+assert(canopy.includes('width="36" height="72" fill="#a91d08"'));
+assert(!canopy.includes('width="36" height="36"'));
+assert(!checks.includes('viewBox='));
+for(const pitch of [0,7,241,Infinity,'<mask>'])assert.throws(()=>fabric.generate({preset:'gingham',pitch}),/pitch/);
 let count=0;
 for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>/\.[cm]?js$/.test(f))){
  assert.doesNotMatch(fs.readFileSync(path.join(dir,file),'utf8'),/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(|(?:node:)?child_process/);
@@ -191,6 +200,22 @@ try{
        }
      }return '';
    })()`);assert.equal(failure,'','rendered SVG reading zone');
+ }
+ if(n==='pattern') {
+   assert.equal(await evaluate(`(()=>{
+     const fabric=document.querySelector('[data-key="preset"]'),pitch=document.querySelector('[data-key="pitch"]');
+     if(!pitch || pitch.offsetHeight!==0 || pitch.step!=='2')return false;
+     const change=(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+     for(const name of ['gingham','awning']){
+       change(fabric,name);
+       if(!pitch.offsetHeight)return false;
+       const sample=document.querySelector('#sample0');
+       const first=getComputedStyle(sample).backgroundImage;
+       change(pitch,name==='gingham'?72:148);
+       if(first==='none'||first===getComputedStyle(document.querySelector('#sample0')).backgroundImage)return false;
+     }
+     change(fabric,'dots');return !pitch.offsetHeight
+   })()`),true,'Fabric spacing in the offline tool follows the selected pattern');
  }
  const clip=await evaluate("(()=>{const {x,y,width,height}=document.querySelector('#sample0').getBoundingClientRect();return {x:x+scrollX,y:y+scrollY,width,height,scale:1}})()");
  const shot=async()=>(await send('Page.captureScreenshot',{clip,captureBeyondViewport:true})).data;

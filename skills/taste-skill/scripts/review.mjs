@@ -109,7 +109,7 @@ export async function review(url,options={}){
  }})
  step('Comparing normal and reduced motion on desktop and phone')
  const {sites:[{views:visits}]}=await inspectVisits([safe],{
-   selectors,strict:!(advisory||focused),sizes:[[1440,900],[390,844]]
+   selectors,focused,strict:!(advisory||focused),sizes:[[1440,900],[390,844]]
  })
  // A preview URL may carry a draft choice in its query or fragment.
  const {origin,pathname}=new URL(safe)

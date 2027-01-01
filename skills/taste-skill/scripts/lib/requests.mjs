@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { direct, directions, intent } from '../direct.mjs'
 import { entry, words } from './collection.mjs'
 import { toolWorkflow } from './utility.mjs'
+import { operationalRequest, workspaces } from './workspace.mjs'
 import { refine } from './visitor-actions.mjs'
 
 const routes=JSON.parse(readFileSync(new URL('../../library/requests.json',import.meta.url),'utf8'))
@@ -49,7 +50,7 @@ function subjectFor(clean, kind){
 const patterns=Object.fromEntries(contexts)
 function reason(sentence,kind) {
   const clean=words(intent(sentence))
-  const task=toolWorkflow(clean,kind)
+  const task=toolWorkflow(clean,kind)||operationalRequest(clean,kind)
   if(task)return task
   if(kind)return {kind,topic:subjectFor(clean,kind)}
   const promotion=/\b(?:landing ?page|marketing|promote|bewerben|produktseite|webseite fur unsere app|website for our app)\b/.test(clean)
@@ -156,6 +157,7 @@ export function fromRequest(sentence,{kind,media,noImagegen=false,evidence:verif
     kind:resolved,kindSource:kind?'given':'suggested',context:id,goal,evidence,check,direction,
     basis:basis||(topic?'subject':route.jobs?.includes('*')?'general':'direction'),
     ...(noImagegen && {materials:materialNotes[resolved]}),
+    ...(resolved==='dashboard'&&Object.hasOwn(workspaces,id)&&{workspace:{name:id,...workspaces[id]}}),
     candidates:(route.candidates||[]).map(propose)
   }
 }
@@ -168,6 +170,8 @@ export function formatPlan(plan) {
   if (plan.basis==='evidence')notes.push('Basis      The separate public facts from the builder. Keep the original request intact.')
   if (plan.materials)notes.push('Assets     '+plan.materials)
   if (plan.basis==='general')notes.push('Scope      Broad request. Look at the actual offer and what a visitor can do. Retry with --evidence facts.txt if that decision is missing.')
+  if (plan.workspace)notes.push('Workspace  '+plan.workspace.instructions,'Verify     '+plan.workspace.test,
+    'Workbook   Run workbook.mjs dashboard brief.json. Inspect the '+plan.workspace.name+' binding against the real requirement.')
   if (plan.candidates.length) {
     notes.push('','Shortlist · use only when the evidence fits')
     for (const r of plan.candidates) notes.push(r.code+'  '+r.type+'  '+r.name+'  ·  '+r.site)

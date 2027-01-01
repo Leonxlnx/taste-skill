@@ -30,7 +30,7 @@ Save this as `brief.json`. Replace `<skill>` with the installed design skill dir
 node "<skill>/scripts/workbook.mjs" software brief.json
 ```
 
-Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace.
+Never ship the questions, prompts or this example. Write the actual answers. Pass a dashboard's first task as proof. Its first screen is already a workspace. For [business tools](../../references/workspaces.md), matching list, cohort and version review tasks provide a compact HTML shell and a typed behavior beside the plan. Use the same result with reduced motion.
 
 ## Choose the role by the decision
 

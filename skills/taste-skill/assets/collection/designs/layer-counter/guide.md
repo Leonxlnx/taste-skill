@@ -15,7 +15,7 @@ Import style.css and pass the contents of example.json to mount. Each item needs
 
 Lock the camera, frame, scale and support. Render each part against transparent film. Leave shadow casters active when hiding an upper part from the camera. This preserves weight and contact in every pairing. Avoid coloured spill from a variant the viewer has not chosen. Existing aligned photographs work too.
 
-Set the same aspect ratio and crop on all plates. Keep their order from back to front in HTML. With two layers and six options this needs twelve plates. Pre-rendering every possible pair would need thirty-six images. Load only the two currently selected ones.
+Set the same aspect ratio and crop on all plates. Keep their order from back to front in HTML. With two layers and six options this needs twelve plates. Pre-rendering every possible pair would need thirty-six images. Load just the current pair by default. For small compressed sets with frequent switching, pass `preload: true` to prepare up to twelve aligned views when the picker approaches the screen. This skips preloading when the browser signals data saving. Use native dimensions appropriate to the displayed size. Twelve 900 px square layers can still take roughly 37 MiB when decoded. Check response time on a cold load, after warmup and through rapid keyboard changes. Coalesce URL writes during a burst and check that reloading restores the last confirmed choice.
 
 ## Connect it
 

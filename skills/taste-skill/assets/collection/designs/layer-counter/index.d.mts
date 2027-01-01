@@ -22,6 +22,8 @@ export interface Options {
   items: Variant[]
   initial?: Record<string, string>
   advance?: boolean
+  /** Decode nearby alternatives in advance for sets of at most 12 views, when data saving is off. */
+  preload?: boolean
   onChange?: (chosen: Record<string, Variant>, active: Part, changed: Part | null) => void
   announce?: (chosen: Record<string, Variant>, active: Part) => string
   describe?: (chosen: Record<string, Variant>) => string

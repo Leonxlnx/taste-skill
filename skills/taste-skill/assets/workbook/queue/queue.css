@@ -1,0 +1,98 @@
+.wq-root {
+  --wq-paper: Canvas;
+  --wq-ink: CanvasText;
+  --wq-accent: #1c52c3;
+  --wq-on: white;
+  --wq-rule: color-mix(in srgb,var(--wq-ink) 14%,var(--wq-paper));
+  --wq-muted: color-mix(in srgb,var(--wq-ink) 71%,var(--wq-paper));
+  --wq-quiet: color-mix(in srgb,var(--wq-ink) 4%,var(--wq-paper));
+  --wq-tint: color-mix(in srgb,var(--wq-accent) 9%,var(--wq-paper));
+  --wq-height: 2.85rem;
+  color:var(--wq-ink); background:var(--wq-paper); isolation:isolate;
+  font-size:.875rem; line-height:1.45; font-variant-numeric:tabular-nums;
+  container-type:inline-size; min-width:0;
+}
+.wq-root *, .wq-root *::after {box-sizing:border-box}
+.wq-root [hidden] {display:none!important}
+.wq-root :is(button,input) {font:inherit; color:inherit; margin:0}
+.wq-root button {cursor:pointer; background:none; border:none; padding:0; text-align:inherit}
+.wq-root button:disabled {opacity:.55; cursor:default}
+.wq-root :focus-visible {outline:2px solid var(--wq-accent); outline-offset:2px}
+.wq-tools,.wq-foot,.wq-group {display:flex; align-items:center; gap:.625rem; flex-wrap:wrap}
+.wq-tools {padding-block:.8rem}
+.wq-summary {margin-inline-end:auto; font-size:.8rem; color:var(--wq-muted); overflow-wrap:anywhere}
+.wq-foot {padding-block:.8rem; justify-content:flex-end; border-block-start:1px solid var(--wq-rule)}
+.wq-root :is(.wq-button,.wq-primary,.wq-search :where(input)) {
+  min-height:2.35rem; padding:.45rem .8rem; border:1px solid var(--wq-rule);
+  border-radius:.45rem; line-height:1.25; background:var(--wq-paper); font-weight:530; max-width:100%;
+}
+.wq-root .wq-search {flex:0 1 16rem; min-width:0}
+.wq-root .wq-search input {width:100%; font-weight:400}
+.wq-root .wq-primary {background:var(--wq-accent); border-color:transparent; color:var(--wq-on)}
+.wq-region {overflow:auto; max-height:var(--wq-limit,min(70svh,48rem)); scroll-padding-block-start:3rem; scrollbar-gutter:stable}
+.wq-region table {border-spacing:0; border-collapse:separate; width:100%; font:inherit}
+.wq-region :is(th,td) {
+  padding:.55rem .85rem; text-align:start; height:var(--wq-height); font-weight:450;
+  white-space:nowrap; border:0; border-block-end:1px solid var(--wq-rule); background:var(--wq-row,var(--wq-paper));
+}
+.wq-region th[scope=row] {font-weight:600; position:sticky; inset-inline-start:0; z-index:1; white-space:normal; overflow-wrap:anywhere; min-width:8rem; max-width:36ch}
+.wq-region .wq-check {width:2.55rem; min-width:2.55rem; max-width:2.55rem; padding:.25rem; text-align:center}
+.wq-region input[type=checkbox] {
+  display:grid;place-items:center;appearance:none;margin-inline:auto;inline-size:1.75rem;block-size:1.75rem;
+  cursor:pointer;background:transparent;outline-offset:0;position:relative;
+}
+.wq-region input[type=checkbox]::before,.wq-region input[type=checkbox]::after {content:"";position:absolute}
+.wq-region input[type=checkbox]::before {
+  width:1rem;height:1rem;border:1px solid color-mix(in srgb,var(--wq-ink) 45%,var(--wq-paper));
+  border-radius:.23rem;background:var(--wq-paper);box-sizing:border-box
+}
+.wq-region input[type=checkbox]:is(:checked,:indeterminate)::before {background:var(--wq-accent);border-color:transparent}
+.wq-region input[type=checkbox]:checked::after {
+  width:.32rem;height:.55rem;border-bottom:2px solid var(--wq-on);border-right:2px solid var(--wq-on);transform:translateY(-.05rem) rotate(45deg)
+}
+.wq-region input[type=checkbox]:indeterminate::after {background:var(--wq-on);width:.5rem;height:.12rem}
+.wq-region input[type=checkbox]:disabled::before {opacity:.46;background:var(--wq-rule)}
+.wq-region input:disabled {cursor:default}
+.wq-region table[data-batch] th[scope=row] {inset-inline-start:2.55rem}
+.wq-region :is(.wq-check,th[scope=row]) {position:sticky; inset-inline-start:0; z-index:1}
+.wq-region thead th {
+  font-size:.8rem; font-weight:560; height:2.45rem; color:var(--wq-muted);
+  background:var(--wq-quiet); position:sticky; top:0; z-index:2;
+}
+.wq-region thead .wq-check {z-index:3}
+.wq-region thead th:first-child:not(.wq-check),.wq-region thead .wq-check + th {inset-inline-start:0; z-index:3}
+.wq-region thead .wq-check + th {inset-inline-start:2.55rem}
+.wq-region .wq-sort {display:inline-flex; min-height:1.8rem; align-items:center; gap:.55rem}
+.wq-region .wq-sort::after {content:""; width:.5rem; height:.5rem; opacity:.5; rotate:45deg; border-block-end:1.6px solid; border-inline-end:1.6px solid}
+.wq-region [aria-sort] .wq-sort::after {opacity:1; color:var(--wq-ink)}
+.wq-region [aria-sort=ascending] .wq-sort::after {rotate:225deg}
+.wq-region .wq-end {text-align:end}
+.wq-region .wq-open {color:var(--wq-accent); min-height:1.8rem; text-align:start}
+.wq-region tr[data-selected] {--wq-row:var(--wq-tint)}
+.wq-region .wq-empty {text-align:center; height:8rem; color:var(--wq-muted)}
+.wq-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover) {
+  .wq-root .wq-button:hover:enabled,.wq-region tbody tr:hover:not([data-selected]) {--wq-row:var(--wq-quiet); background:var(--wq-quiet)}
+  .wq-root .wq-open:hover,.wq-root .wq-sort:hover {color:var(--wq-ink)}
+  .wq-root .wq-primary:hover:enabled {filter:brightness(.93)}
+}
+@container (width < 35rem) {
+  .wq-root .wq-search {flex-basis:100%}
+  .wq-root .wq-search input {min-height:2.75rem; font-size:1rem}
+  .wq-root :is(.wq-button,.wq-primary) {min-height:2.65rem; padding-inline:.65rem}
+  .wq-tools,.wq-foot,.wq-group {gap:.4rem}
+  .wq-region table th[scope=row],.wq-region table thead th:not(.wq-check) {inset-inline-start:auto}
+  .wq-region :is(td,th):not(.wq-check) {padding-inline:.6rem}
+}
+@media (forced-colors:active) {
+  .wq-region tr[data-selected] :is(th,td) {border-block-end:2px solid Highlight}
+  .wq-region input[type=checkbox] {appearance:auto}
+  .wq-region input[type=checkbox]::before,.wq-region input[type=checkbox]::after {display:none}
+  .wq-root .wq-primary {border-color:ButtonText}
+}
+.wq-region th[aria-sort] .wq-sort {color:var(--wq-ink)}
+.wq-region th:first-child:last-child {width:auto}
+@container (width < 35rem) {
+  .wq-region table thead :is(th:first-child:not(.wq-check),.wq-check + th) {inset-inline-start:auto}
+  .wq-region {scrollbar-gutter:auto}
+}

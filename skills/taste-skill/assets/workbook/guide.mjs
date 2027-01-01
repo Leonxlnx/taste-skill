@@ -9,6 +9,8 @@ import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
 import { coverInk } from './cover-ink.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
+import { workSurface, workingCSS } from './work-surface.mjs'
+import { workspaceFor } from '../../scripts/lib/workspace.mjs'
 import { recommend } from './bindings.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
 import { actionCSS } from './action.mjs'
@@ -53,11 +55,12 @@ function section(row,i,pieces,spec,turn,seen,finish) {
 export function blueprint(brief,selection) {
   const {entries,seed,type}=selection
   const head=entries[0], app=brief.kind==='dashboard'
+  const desk=workspaceFor(brief)
   const other=alternative(brief,selection)
   const span=part(head,head.order.includes('i')?'i':'h')||1
   const width=head.reading==='dock'?710:head.reading==='seam'?694:head.reading==='nest'?544:head.reading==='edit'?672:Math.round(1312*span-36)
   const compact=['below','nest','edit','across','contact','seam','dock','frieze'].includes(head.reading)
-  const proof=type?typeProof(type,brief.title,width,app?44:compact?78:Infinity):null
+  const proof=type?typeProof(type,brief.title,width,app?28:compact?78:Infinity):null
   const colors=!brief.brand||Object.keys(brief.colors).length?ground(selection.paint?.colors??neutralProof(brief)):null
   const palette=colors?.base
   const frames=other?[...entries,other]:entries
@@ -73,7 +76,7 @@ export function blueprint(brief,selection) {
   // Reuse a specific application behavior only for a matching interface task.
   // Never bring the old demonstration pages or their visual styling into a site.
   const pieces=['software','dashboard'].includes(brief.kind)
-    ? recommend(brief).filter(t=>['ui','data'].includes(brief.parts[t.index].source))
+    ? recommend(brief).filter(t=>t.name===desk?.name||['ui','data'].includes(brief.parts[t.index].source))
     : []
   const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
   const strategy=evidence(brief)
@@ -86,20 +89,21 @@ export function blueprint(brief,selection) {
     'Offer '+note(brief.offer)+'   Reader '+note(brief.reader),
     'Action '+note(brief.action)+'   Working title '+note(brief.title),
     '',
-    strategy?.first||material[head.source],stageNote(head)??picture[head.form],
+    ...(desk?[desk.subject,desk.instructions,desk.test]:[strategy?.first||material[head.source],stageNote(head)??picture[head.form]]),
+    ...(app?['Treat plan lines as task states or related panes. One shell, one hierarchy. Preserve the active row and viewport across actions. Read references/workspaces.md.']:[]),
     ...(glance?[glance]:[]),
-    ...(head.source==='ui'||head.source==='data'||head.source==='work'?
+    ...(desk?[]:head.source==='ui'||head.source==='data'||head.source==='work'?
       [example||'When inventing a sample, build the visual from a fact that changes the outcome. Replace stock artwork with something a person using it would need to see.']:
       ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
     ...(brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
       ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
     ...(!app?[strategy?.more||'Cover the opening. Can you tell whose page this is from a middle view alone? Show a detail or consequence that the first view could not reveal.']:[]),
-    'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
+    app?'Use one compact task title. Label controls, column units and values in their working context.':'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
     face?faces[type.title[0]]+' '+type.title[1]+' / '+faces[type.text[0]]+' '+type.text[1]+'. At '+proof.fit.px+'px of room this proof uses '+proof.fit.size+'px, tracking '+type.title[4]+'em. '+
       (proof.fit.check?'Shorten or widen the title.':'Allow natural wrapping.'):
       brief.brand?'Keep brand fonts, proportions and controls.':'Use fonts that cover this script and measure the actual words.',
     palette?'One ground '+palette.paper+', ink '+palette.ink+', action '+palette.action+'. '+
-      (source?'Let the work fill the frame at a turning point. Return to the same ground for choices.':'Neutral proof only. Source final color from the work or the brand.'):
+      (app?'Keep filters, evidence and actions on compatible surfaces. Reserve distinct color meanings for attention, selection and status.':source?'Let the work fill the frame at a turning point. Return to the same ground for choices.':'Neutral proof only. Source final color from the work or the brand.'):
       'Inherit the brand palette throughout. Reserve state colors for their real meanings.',
     ...(!app?['Compare blurred thumbnails. Keep code, previews and maps in the same light. Show connected facts on one plane. Avoid symmetrically tilted cards. Use one accent and keep other pigments in the work.']:[]),
     ...(selection.paint?[(brief.swatch?'Sample '+brief.swatch+'. ':'')+selection.paint.note]:[]),
@@ -107,9 +111,9 @@ export function blueprint(brief,selection) {
     ...(!brief.brand&&parchment(palette?.paper)&&!brief.basis?
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
-    ...(face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Recheck the final wording at 320px. Fit a shorter title or free up space before squeezing letters.']:[]),
-    'Tracks show wide → phone. Repeated letters are one region.',
-    'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
+    ...(app?['Use a single type family through the controls and the records. Align number columns by unit with tabular digits. Leave long names enough room at 200% zoom.']:face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Recheck the final wording at 320px. Fit a shorter title or free up space before squeezing letters.']:[]),
+    desk?'Mount the matching behavior inside the task in layout.html. Load its CSS with page.css. Use the grids below only to test alternate states.':'Tracks show wide → phone. Repeated letters are one region.',
+    app?'Use the behavioral model with your product hierarchy. Rows in layout.html are alternate states when one replaces another.':'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
     ...(overlay?['Check the subject and type together on the real crop. Adjust --wb-focus-point. On .wb-frame try data-wb-reverse for bright ground or data-wb-lift to separate a busy picture.']:[]),
     ...(other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',
       'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
@@ -159,5 +163,5 @@ export function blueprint(brief,selection) {
   }).filter(Boolean).join('\n\n')+'\n</div>\n'
   const otherCover=other?'<div class="wb-cover">\n  <header><!-- project navigation --></header>\n'+
     linkHTML(template(other,'title',extras[0]),path[0])+'\n</div>\n':null
-  return {response,css,html,otherCover,proof,palette,effects,disclosures,pieces,travel}
+  return {response,css:desk?css+'\n'+workingCSS:css,html:desk?workSurface(desk.name):html,otherCover,proof,palette,effects,disclosures,pieces,travel}
 }

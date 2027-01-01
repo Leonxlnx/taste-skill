@@ -1,10 +1,20 @@
 import { readFileSync } from 'node:fs'
+import { workspaceFor } from '../../scripts/lib/workspace.mjs'
 import { writeNew } from '../../scripts/lib/files.mjs'
 
 // Optional, task-specific implementations. Match a verb with the thing
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['queue','Filter a list, select an explicit set of records and verify a change by stable ID.',
+    /\b(?:bulk|batch|hand off|assign several|reassign|mehrfachauswahl|gesammelt übergeben|mehrere .{0,40}zuweisen)\b/,
+    /\b(?:tickets|orders|deliveries|shipments|contacts|lieferungen|sendungen|bestellungen|kontakte)\b/],
+  ['cohort','Trace observed rates to their contributing counts on a common time axis.',
+    /\b(?:retention|drop offs?|hörerbindung|abbruchrate)\b/,
+    /\b(?:cohorts?|episodes?|listeners|viewers|zuschauer|hörer|episoden|kohorten)\b/],
+  ['proofing','Anchor review comments to the source geometry and version of an artwork.',
+    /\b(?:annotate|mark up|comment on|kommentieren|anmerken|markieren)\b/,
+    /\b(?:artworks?|proofs?|image revisions?|packaging|entwürfe|verpackungen|druckvorlagen)\b/],
   ['interval','Select and enlarge a date interval while keeping the original scale and summary.',
     /chart|series|line graph|zeitreihe|diagramm|kurve/,
     /zoom|brush|focus|range|interval|date window|zeitraum|ausschnitt|vergrößer/],
@@ -188,6 +198,10 @@ function related(name,groups,text) {
   })
 }
 export function recommend(brief) {
+  // These are direct controls with no running animation. A still working
+  // surface still needs to filter, report or accept its real input.
+  const desk=workspaceFor(brief)
+  if(desk)return [{name:desk.name,summary:byName.get(desk.name),index:desk.index}]
   if(brief.motion==='still')return []
   const chosen=new Set(),results=[]
   const limit=brief.motion==='showcase'?3:brief.motion==='calm'?1:2

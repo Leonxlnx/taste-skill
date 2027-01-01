@@ -78,18 +78,23 @@ function scrollView(v){
  ).join('')+'</ul></details>'
 }
 export function pageFor(data){
- const {url,problems,notes,arrival,depth,visits,studies,findings}=data
- const rows=depth.map(v=>'<article><h3>'+esc(v.width)+' × '+esc(v.height)+'</h3><p>'+esc(v.count)+' sections · '+esc(v.screens)+' screens</p><p>'+
- (v.ending.present?esc(v.ending.uniqueLinks)+' footer destinations · '+esc(v.ending.actions)+' actions':'No separate page footer detected')+'</p></article>').join('')
- const lead='<header><div><strong>Taste V3</strong><span>Private browser review</span></div><h1>Page review</h1><p>'+esc(url)+'</p><p>'+problems+' '+(problems===1?'problem':'problems')+' · '+notes+' '+(notes===1?'note':'notes')+' · <a href="report.json">Measurements</a></p></header>'
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Page review · Taste</title><style>'+css+'</style></head><body>'+
+ const {url,problems,notes,arrival,depth,visits,studies,findings,focused}=data
+ const title=focused?'Workspace review':'Page review'
+ const summary=v=>{
+  if(!focused)return esc(v.count)+' sections · '+esc(v.screens)+' screens</p><p>'+(v.ending.present?esc(v.ending.uniqueLinks)+' footer destinations · '+esc(v.ending.actions)+' actions':'No separate page footer detected')
+  const panels=v.sections.filter(x=>x.parallelTo).length
+  return esc(v.count)+(v.count===1?' area':' areas')+(panels?' · side by side':'')+(v.tables||[]).map((t,i)=>'</p><p>Table '+(i+1)+' · '+esc(t.rows)+' rendered rows · '+esc(t.columns)+' columns'+(t.scroll?' · scrolls horizontally':'')).join('')
+ }
+ const rows=depth.map(v=>'<article><h3>'+esc(v.width)+' × '+esc(v.height)+'</h3><p>'+summary(v)+'</p></article>').join('')
+ const lead='<header><div><strong>Taste V3</strong><span>Private browser review</span></div><h1>'+title+'</h1><p>'+esc(url)+'</p><p>'+problems+' '+(problems===1?'problem':'problems')+' · '+notes+' '+(notes===1?'note':'notes')+' · <a href="report.json">Measurements</a></p></header>'
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>'+title+' · Taste</title><style>'+css+'</style></head><body>'+
  lead+'<main>'+
  (problems?section('Problems',issueList(findings.filter(v=>v.level==='problem'))):'')+
  (notes?section('Worth a look','<details'+(notes<5?' open':'')+'><summary>Review '+notes+(notes===1?' observation':' observations')+'</summary>'+issueList(findings.filter(v=>v.level==='note'))+'</details>','Check the actual page before changing a deliberate design decision.'):'')+
- section('First paint','<div class="photos">'+arrival.map(v=>image(v.image,v.width+'px · first contentful paint at '+v.fcp+' ms')).join('')+'</div>','Open each sheet at full size. Check when the offer and the main action become readable. Timing reflects this machine during this visit.')+
- section('Page structure','<div class="columns">'+rows+'</div>')+
+ section('First paint','<div class="photos">'+arrival.map(v=>image(v.image,v.width+'px · first contentful paint at '+v.fcp+' ms')).join('')+'</div>',focused?'Look for layout shifts as records and controls appear. Check when the first useful action becomes available.':'Open each sheet at full size. Check when the offer and the main action become readable. Timing reflects this machine during this visit.')+
+ section(focused?'Workspace structure':'Page structure','<div class="columns">'+rows+'</div>',focused?'Counts describe the rendered view. Check filters, selection scope and the last column beside any open detail pane.':'')+
  (studies.length?section('Visible components and text','<div class="matches">'+studies.map(studyRow).join('')+'</div>','Rows match the page’s markers and any saved study list. Change means that the observer detected a difference on two or more samples. Test interaction-only and static designs directly.'):'')+
  section('Reading order',visits.map(scrollView).join(''),'Inspect the actual headings on each screen. Open a row to compare the sections.')+
- section('Last screen','<div class="photos end">'+depth.map(v=>image(v.lastImage,v.width+'px · reduced motion')).join('')+'</div>','Check the next useful action, overlapping controls and how the brand signs off.')+
+ section('Last screen','<div class="photos end">'+depth.map(v=>image(v.lastImage,v.width+'px · reduced motion')).join('')+'</div>',focused?'Check the last visible row or action with the keyboard open. Verify the return path after closing a record.':'Check the next useful action, overlapping controls and how the brand signs off.')+
  '</main><footer>These browser checks do not submit forms or test the visitor’s goal. Verify an actual choice on a phone, the result, the way back and keyboard access. Keep the report and its screenshots private.</footer></body></html>\n'
 }

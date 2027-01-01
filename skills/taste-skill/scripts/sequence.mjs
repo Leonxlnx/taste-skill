@@ -3,11 +3,12 @@
   Follow a trusted local site in motion and with reduced motion, then compare the results.
     node <skill>/scripts/sequence.mjs http://127.0.0.1:3000/ [other local pages]
     [--selectors chapters.json] [--mode both|motion|quiet] [--sizes 1440x900,390x844]
-    [--pace 780] [--wait 620] [--tempo] [--advisory] [--software] [--json]
+    [--pace 780] [--wait 620] [--tempo] [--focused] [--advisory] [--software] [--json]
   Browser measurements flag things to look at. View the actual page before deciding.
 */
 import './lib/help.mjs'
 import {watchPage} from './lib/watch-page.mjs'
+import {workspaceRoot} from './lib/workspace-check.mjs'
 // Companion to the workbook and depth checks. Observe a trusted local page in
 // motion, then visit the same chapters in a new reduced-motion context.
 import {parseArgs} from 'node:util'
@@ -17,13 +18,22 @@ import {setTimeout as delay} from 'node:timers/promises'
 
 // The browser driver serializes this whole function into its own browsing
 // context. No imports, staged screenshots, application internals, or writes.
-export async function watchVisit({selectors,pace=780,wait=620,strict=true}={}){
+export async function watchVisit({selectors,pace=780,wait=620,strict=true,focused=false}={}){
  const problems=new Set(),notes=new Set()
  const note=s=>notes.add(s),bad=s=>problems.add(s),expect=strict?bad:note
  const delay=ms=>new Promise(r=>setTimeout(r,ms))
  const trim=t=>String(t||'').trim().replace(/\s+/gu,' ').slice(0,125)
  const round=Math.round,bound=(v,a,b)=>Math.max(a,Math.min(v,b))
- const rect=n=>n.getBoundingClientRect()
+ const rect=n=>{
+   const box=n.getBoundingClientRect()
+   if(!focused||box.width||box.height||getComputedStyle(n).display!=='contents')return box
+   // A range also includes rows outside a nested scrolling viewport.
+   const boxes=Array.from(n.children,rect).filter(b=>b.width&&b.height)
+   if(!boxes.length)return box
+   const min=key=>Math.min(...boxes.map(b=>b[key])),max=key=>Math.max(...boxes.map(b=>b[key]))
+   const left=min('left'),top=min('top')
+   return new DOMRect(left,top,max('right')-left,max('bottom')-top)
+ }
  const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector))
  const docH=()=>Math.max(1,document.documentElement.scrollHeight)
  const gap=()=>Math.max(0,docH()-height)
@@ -58,7 +68,7 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true}={}){
    if(els.length!==1)bad('Expected one visible chapter for '+sel+'. Found '+els.length+'.')
    return els[0]
  }).filter(Boolean):all('[data-chapter]').filter(n=>!n.matches('header nav, footer, footer *, nav, nav *, [hidden],dialog *'))
- if(!targets.length)bad('Mark the sections with data-chapter or supply their selectors.')
+ if(!targets.length&&!selectors)bad(focused?'Expected one visible main workspace. Use a main landmark or pass --selectors.':'Mark the sections with data-chapter or supply their selectors.')
  const sections=targets.map((node,i)=>({
     number:i+1,name:trim(node.getAttribute('data-chapter')||node.id||selectors?.[i])||String(i+1),
     parts:new Set(),texts:new Set(),samples:0,changes:0,headings:[],ui:{},layout:'',media:0,
@@ -214,7 +224,7 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true}={}){
      else if(el.matches('select,textarea,input'))info.ui.fields++
      else info.ui.actions++
    }
-   if(info.ui.sliders||info.ui.fields>3||info.ui.actions>7)note(info.name+' has numerous choices. Tie each visible action to a useful outcome.')
+   if(!focused&&(info.ui.sliders||info.ui.fields>3||info.ui.actions>7))note(info.name+' has numerous choices. Tie each visible action to a useful outcome.')
    info.split=split
  }
  const bitmap=document.createElement('canvas')
@@ -449,13 +459,13 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true}={}){
     if(!s.samples)note(s.name+' never entered the viewport.')
     if(s.split)split++
     if(i===0||s.layout!==sections[i-1].layout)run=1
-    else if(++run===3)note('Three consecutive sections repeat '+s.layout+'. Review the last one at '+s.name+'.')
+    else if(++run===3&&!focused)note('Three consecutive sections repeat '+s.layout+'. Review the last one at '+s.name+'.')
     s.parts=Array.from(s.parts);s.texts=Array.from(s.texts)
  }
  if(!reduced){
-   if(split>=3&&width>=840)note(split+' repeated headline/paragraph splits. Change section composition.')
+   if(!focused&&split>=3&&width>=840)note(split+' repeated headline/paragraph splits. Change section composition.')
    const covered=boxes.filter(s=>s.parts.length+s.texts.length>0).length
-   if(boxes.length>=5){
+   if(!focused&&boxes.length>=5){
      if(covered<Math.ceil(.5*boxes.length))expect('Only '+covered+'/'+boxes.length+' chapters with a visible part or text effect. Review the unmarked intervals.')
      if(moving.length<2)expect('Few changes along the normal scroll. Confirm with a screen recording.')
      if(!texts.length)expect('No visible type motion. Connect typography to a change in content.')
@@ -622,7 +632,7 @@ export async function confirmSurfaces({evaluate,image},view,selectors){
        const wait=ms=>new Promise(r=>setTimeout(r,ms))
        const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
        const all=(s,root=document)=>Array.from(root.querySelectorAll(s))
-       const targets=selectors?selectors.map(sel=>all(sel).find(n=>n.getClientRects().length)):
+       const targets=selectors?selectors.map(sel=>all(sel).find(n=>n.getClientRects().length||getComputedStyle(n).display==='contents')):
          all('[data-chapter]').filter(n=>!n.matches('header nav, footer, footer *, nav, nav *, [hidden],dialog *'))
        const section=targets[number-1]
        if(!section)return null
@@ -716,7 +726,7 @@ export async function confirmSurfaces({evaluate,image},view,selectors){
  }
 }
 
-export async function inspectVisits(urls,{tempo=false,driver,selectors,pace,wait,strict=true,sizes=[[1440,900],[390,844],[320,640]],modes=[false,true],software=false}={}){
+export async function inspectVisits(urls,{tempo=false,driver,selectors,pace,wait,strict=true,focused=false,sizes=[[1440,900],[390,844],[320,640]],modes=[false,true],software=false}={}){
  const safe=urls.map(localUrl)
  const {startChrome,openTab,CPU_GL}=driver||await import('./lib/browser.mjs')
  const browser=startChrome({args:[...(software?CPU_GL:[]),'--mute-audio','--hide-scrollbars','--disable-extensions','--disable-background-networking']})
@@ -748,8 +758,9 @@ export async function inspectVisits(urls,{tempo=false,driver,selectors,pace,wait
              await Promise.race([new Promise(r=>addEventListener('load',r,{once:true})),new Promise(r=>setTimeout(r,1900))])
            }
          })
-         const info=await evaluate(tempo?watchTempo:watchVisit,{pace,wait,selectors,strict})
-         if(!tempo)await confirmSurfaces({evaluate,image:async()=>(await call('Page.captureScreenshot',{format:'png',fromSurface:true})).data},info,selectors)
+         const targets=selectors??(focused&&!tempo?await evaluate(workspaceRoot):undefined)
+         const info=await evaluate(tempo?watchTempo:watchVisit,{pace,wait,selectors:targets,strict,focused})
+         if(!tempo)await confirmSurfaces({evaluate,image:async()=>(await call('Page.captureScreenshot',{format:'png',fromSurface:true})).data},info,targets)
          if(info.width!==width)info.problems.push('Viewport mismatch. Expected '+width+', saw '+info.width+'.')
          if(info.reduced!==reduced)info.problems.push('Could not emulate reduced motion.')
          const check=guard.report()
@@ -790,9 +801,9 @@ export function report(data){
 async function run(){
  const {values:v,positionals:targets}=parseArgs({allowPositionals:true,options:{
    selectors:{type:'string'},json:{type:'boolean'},sizes:{type:'string'},mode:{type:'string'},pace:{type:'string'},
-   wait:{type:'string'},help:{type:'boolean'},tempo:{type:'boolean'},advisory:{type:'boolean'},software:{type:'boolean'}
+   wait:{type:'string'},help:{type:'boolean'},tempo:{type:'boolean'},focused:{type:'boolean'},advisory:{type:'boolean'},software:{type:'boolean'}
  }})
- const usage='node sequence.mjs http://127.0.0.1:3000/ [other local pages] [--selectors chapters.json] [--mode both|motion|quiet] [--sizes 1440x900,390x844] [--pace 780] [--wait 620] [--tempo] [--advisory] [--software] [--json]'
+ const usage='node sequence.mjs http://127.0.0.1:3000/ [other local pages] [--selectors chapters.json] [--mode both|motion|quiet] [--sizes 1440x900,390x844] [--pace 780] [--wait 620] [--tempo] [--focused] [--advisory] [--software] [--json]'
  if(v.help){console.log(usage);return}
  if(!targets.length)throw Error(usage)
  const selectors=v.selectors?JSON.parse(readFileSync(v.selectors,'utf8').replace(/^\uFEFF/,'')):undefined
@@ -801,7 +812,7 @@ async function run(){
  const modes=({both:[false,true],motion:[false],quiet:[true]})[v.mode??(v.tempo?'motion':'both')]
  if(!Array.isArray(modes))throw Error(usage)
  const sizes=v.sizes?.split(',').map(p=>{const [w,h]=p.split('x').map(Number);if(!/^\d+x\d+$/.test(p)||Math.min(w,h)<200||Math.max(w,h)>8000)throw Error('Invalid viewport.');return [w,h]})
- const data=await inspectVisits(targets,{tempo:v.tempo,selectors,pace:range('pace',260,2300),wait:range('wait',0,6000),strict:!v.advisory,modes,sizes,software:v.software})
+ const data=await inspectVisits(targets,{tempo:v.tempo,focused:v.focused,selectors,pace:range('pace',260,2300),wait:range('wait',0,6000),strict:!(v.advisory||v.focused),modes,sizes,software:v.software})
  console.log(v.json?JSON.stringify(data):report(data))
  if(data.sites.some(v=>v.views.some(s=>s.problems.length)))process.exitCode=1
 }

@@ -54,7 +54,8 @@ function install({title,action,subject,duration}){
    }
    const style=getComputedStyle(node)
    const hit=button?node.contains(document.elementFromPoint((x+a)/2,(y+b)/2)):undefined
-   return {r,opacity:+opacity.toFixed(2),hit,ink:style.color,layer:node.querySelector('[data-motion]')?.dataset.motion}
+   const disabled=button?!!node.closest(':disabled,[aria-disabled=true],[inert]'):undefined
+   return {r,opacity:+opacity.toFixed(2),hit,disabled,ink:style.color,layer:node.querySelector('[data-motion]')?.dataset.motion}
  }
  let media
  const measure=t=>{
@@ -118,7 +119,11 @@ function assess(log){
  for(const [key,name] of [['a','The primary action'],['h','The heading']]){
    const shots=used.map(f=>f[key]).filter(Boolean)
    if(!shots.length){notes.push(name+' was not detected. Check the selector.');continue}
-   if(shots.filter(t=>t.opacity<.65).length>=2)notes.push(name+' lost opacity during startup.')
+   // Initial data loading can keep a decision disabled. Check for opacity
+   // drops once it becomes usable and flag controls that never become ready.
+   const ready=shots.findIndex(t=>!t.disabled)
+   if(ready===-1)notes.push(name+' remained disabled during startup. Check the first available action.')
+   else if(shots.slice(ready).filter(t=>t.opacity<.65).length>=2)notes.push(name+' lost opacity during startup.')
    const {r}=shots.at(-1),d=t=>Math.max(...t.r.map((n,i)=>Math.abs(n-r[i])))
    if(shots.filter(t=>d(t)>Math.max(14,.05*(r[2]-r[0]))).length>=2)notes.push(name+' moved. Check the initial layout.')
    if(key==='a'&&!shots.at(-1).hit)notes.push('The center of the primary action was not reachable at rest.')

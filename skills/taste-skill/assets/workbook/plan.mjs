@@ -151,6 +151,11 @@ function chooseSheet(brief,recent,seed,exact) {
   let pool=fresh(all,s=>s.fit.includes(brief.kind))
   if(brief.voice)pool=fresh(pool,s=>s.voice===brief.voice)
   else if(['software','dashboard'].includes(brief.kind))pool=fresh(pool,s=>s.voice!=='printed')
+  // Use one clear working family across chrome, records and actions.
+  // Deliberate voice and supplied type still take precedence.
+  if(brief.kind==='dashboard'){
+    pool=fresh(pool,s=>s.title[0]===s.text[0]&&['public','figtree','mona','instrument','hubot'].includes(s.text[0]))
+  }
   pool=fresh(pool,s=>!repeated(recent,s.id,10,4))
   pool=fresh(pool,s=>!repeated(recent,s.title[0],3,3))
   const options=distinct(draw(pool,seed+'-type',s=>s.id,s=>match(s)*.7),s=>s.title[0]).slice(0,5)

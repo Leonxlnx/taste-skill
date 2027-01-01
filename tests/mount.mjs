@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {mount,matrix} from '../skills/taste-skill/scripts/mount.mjs';
+import {mount,mountInset,matrix} from '../skills/taste-skill/scripts/mount.mjs';
 import {pictureLab} from '../skills/taste-skill/scripts/lib/style-picture.mjs';
 
 const file=fileURLToPath(new URL('../skills/taste-skill/scripts/mount.mjs',import.meta.url));
@@ -35,6 +35,38 @@ for(const corners of [undefined,[panel],'-2,2,99,2,94,12,10,12','1,2,3','0,0,800
 const bad=spawnSync(process.execPath,[file,...args,'0,0'],{encoding:'utf8'});
 assert.equal(bad.status,1);
 assert.equal(bad.stdout,'');
+
+// A 2D fallback belongs to lettering only. Every projected corner must
+// stay in the measured convex face, including when a second face is skipped.
+function checkInset(face) {
+  const fallback=mountInset(key,photo,art,face);
+  const numbers=/ matrix\(([^)]+)\)/.exec(fallback);
+  if(!numbers)return false;
+  const [a,b,c,d,e,f]=numbers[1].split(',').map(Number);
+  assert(a*d-b*c>0);
+  const v=face.split(',').map(Number);
+  for(const [w,h] of [[0,0],[360,0],[360,540],[0,540]]) {
+    const x=e+a*w+c*h,y=f+b*w+d*h;
+    for(let i=0;i<8;i+=2){
+      const cross=(v[(i+2)%8]-v[i])*(y-v[i+1])-(v[(i+3)%8]-v[i+1])*(x-v[i]);
+      assert(cross>0,face+' escaped at '+x+','+y);
+    }
+  }
+  return true;
+}
+assert(!css.includes(' matrix('));
+assert(checkInset(panel));
+assert(checkInset('0,0,800,0,800,500,0,500'));
+assert(!checkInset('20,20,780,20,420,460,380,460'));
+assert.throws(()=>mountInset(...args,'0,0'),/mount\.mjs/);
+const flatCSS=mountInset(...args,banner);
+assert(flatCSS.includes('perspective('));
+const withInset=spawnSync(process.execPath,[file,'--inset',...args,banner],{encoding:'utf8'});
+assert.equal(withInset.status,0,withInset.stderr);
+assert.equal(withInset.stdout.trim(),flatCSS);
+for(let n=0;n<128;n++){
+  assert(checkInset([n,10,740,n,(750-n/3).toFixed(2),470,n/2,450].join(',')));
+}
 
 // Position the four corners exactly. The centre of the printed design is the
 // intersection of the photographed diagonals, not the average of their ends.

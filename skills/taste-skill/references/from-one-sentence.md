@@ -14,6 +14,8 @@ node "SKILL/scripts/request.mjs" --file request.txt
 
 The suggestion uses the local English and German job index. Look at `basis` in the JSON version. A subject match supplies a possible visitor task, a direction match follows the general content cues and a general suggestion is a fallback. A named business does not establish its inventory, customers, location, brand or access to imagery. Keep the actual request separate from your interpretation.
 
+For [business tools](workspaces.md), name what changes hands. Sentences about assigning shipments, comparing retention or approving a revision can select a working dashboard even without that word. Check `workspace` in the returned JSON. A landing page promoting such a tool stays a marketing task.
+
 If the topic is unclear, look for a decision. A visitor can take the last ferry back, hear one track, or choose a show time. An action match needs a concrete combination such as a vehicle and a departure. When the evidence lives elsewhere in the project, write a few **checked public facts** in a second local file. Keep the original request intact.
 
 ~~~sh

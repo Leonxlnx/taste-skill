@@ -90,6 +90,35 @@ The software pages that read as finished carry the product itself at full bleed:
 - Shaders: start when in view, stop off screen, pixel ratio capped (1.5, 0.75 for the soft ones), a still before they start and when WebGL fails, the still under `prefers-reduced-motion`.
 - No image files, no third-party code. Paint cost 20 to 450 ms on a headless CPU at 1440 x 900.
 
+## Blind printing on paper
+
+Stationers often press a botanical outline into the unprinted margin of a sheet. [BLOOM](https://www.printforlove.co.uk/bloom) leaves the type clear of the border. [Ink Tales](https://inktalesletterpress.com/pages/tale-of-paeonia) uses a floral die with a single ink. Only use this when the client actually has printed matter, such as a card, a gift wrap or a ticket.
+
+Start with the `paper` ground. Draw one existing brand shape on a transparent canvas at twice the intended display size, with a clear margin larger than four bevel radii. White on an opaque background will leave a solid plate. Use the alpha channel as the die. With the module copied from `assets/prints`, this generates the optional transparent pass at build time.
+
+```js
+import { impression } from './impression.mjs'
+
+function press(ctx) {
+  const {width, height} = ctx.canvas
+  const {data} = ctx.getImageData(0, 0, width, height)
+  const coverage = Uint8Array.from({length: width * height}, (_, i) => data[4*i+3])
+  const plate = impression({width, height, coverage}, {
+    cut: 'deboss', light: 230, radius: 3, strength: .45, shade: '#613e33'
+  })
+  const pass = document.createElement('canvas')
+  pass.width = width
+  pass.height = height
+  const result = pass.getContext('2d')
+  const imprint = result.createImageData(width, height)
+  imprint.data.set(plate.pixels)
+  result.putImageData(imprint, 0, 0)
+  return pass
+}
+```
+
+Save the pass as transparent WebP or PNG. Attach it to the edge of a figure, outside the text. A narrow photo can take a smaller crop. Check the printed silhouette at both phone and full size with the heading visible. Keep navigation, names, prices and instructions in the document. Hide the decorative pass for forced colours and in print. For an interface, keep the pattern off the data area.
+
 ## Check
 
 `ground.mjs check <page.html>` hides the text, shoots the page and measures, under every text line: contrast at the darkest 5% of the ground (4.5:1, large text 3:1) and how busy it is (lightness spread above 24 fails); tile seams at the tile period; banding (long flat runs stepping one to three levels); console errors; paint time. Pictures standing on the ground (img, video, canvas) are left out of the seam and banding scans. Exit 1 on a FAIL.

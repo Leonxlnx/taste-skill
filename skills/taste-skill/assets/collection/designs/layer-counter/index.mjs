@@ -84,47 +84,99 @@ export function mount(root, options = {}) {
     if(quiet.matches||!node.animate)return
     const jump=Number.isFinite(part.lift)?part.lift:-6
     const frames=[{transform:'translateY('+(full?jump:jump*.37)+'%)'},{transform:'translateY(0)'}]
-    const play=node.animate(frames,{duration:full?430:310,easing:'cubic-bezier(.16,.76,.25,1)'})
+    const play=node.animate(frames,{duration:full?185:145,easing:'cubic-bezier(.16,.76,.25,1)'})
     moving.set(node,play)
     play.onfinish=play.oncancel=()=>{if(moving.get(node)===play)moving.delete(node)}
   }
   function stopMotion(){for(const play of moving.values())play.cancel();moving.clear()}
   listen(quiet,'change',stopMotion)
+  // Keep the actual decoded nodes for the next turn. Each plate owns its
+  // images so showing one view can never detach it from another layer.
+  const cache=new Map(plates.map(plate=>[plate,new Map()]))
+  const limit=Math.max(1,Math.floor(12/plates.length))
+  const prepare=(plate,item,low=false)=>{
+    const views=cache.get(plate),src=item.views[plate.dataset.layer]
+    let entry=views.get(src)
+    if(entry){
+      // A warmup can become the current choice partway through decoding.
+      if(!low)entry.image.fetchPriority='auto'
+      views.delete(src)
+      views.set(src,entry)
+      return entry
+    }
+    const current=plate.querySelector('img')
+    const image=current?.getAttribute('src')===src?current:new win.Image()
+    if(image!==current){
+      image.alt=''
+      image.decoding='async'
+      if(low)image.fetchPriority='low'
+      image.src=src
+    }
+    entry={image,ready:false}
+    views.set(src,entry)
+    if(views.size>limit)views.delete(views.keys().next().value)
+    entry.decoded=image.decode().then(()=>{
+      entry.ready=true
+      return true
+    },()=>{
+      if(views.get(src)===entry)views.delete(src)
+      return false
+    })
+    return entry
+  }
+  let near
+  if(options.preload&&items.length<=limit&&!win.navigator?.connection?.saveData){
+    const warm=()=>{
+      near?.disconnect()
+      if(!alive)return
+      for(const plate of plates)for(const item of items)prepare(plate,item,true)
+    }
+    if(win.IntersectionObserver){
+      near=new win.IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))warm()
+      },{rootMargin:'460px 0px'})
+      near.observe(root)
+    }else warm()
+  }
   function show(plate,selected,animate){
     const part=lookup.get(plate.dataset.layer)
-    if(plate.dataset.selection===selected.key)return
-    const src=selected.views[part.key]
-    const original=plate.querySelector('img')
-    if(!animate&&original?.getAttribute('src')===src){
+    if(plate.dataset.selection===selected.key){
+      q.delete(plate)
+      return
+    }
+    if(q.get(plate)?.selected===selected)return
+    if(!animate&&!plate.dataset.failed&&plate.querySelector('img')?.getAttribute('src')===selected.views[part.key]){
+      q.delete(plate)
       plate.dataset.selection=selected.key
       return
     }
-    const token=Symbol()
+    const token={selected}
     q.set(plate,token)
-    const img=new win.Image()
-    img.alt='';img.decoding='async'
-    img.src=src
-    const belongs=()=>alive&&q.get(plate)===token&&state.get(part.key)===selected
-    img.decode().then(()=>{
-      if(!belongs())return
-      plate.replaceChildren(img)
+    const entry=prepare(plate,selected)
+    function paint(ok){
+      if(!alive||q.get(plate)!==token||state.get(part.key)!==selected)return
+      q.delete(plate)
+      if(!ok){
+        plate.dataset.failed='true'
+        plate.removeAttribute('data-selection')
+        // Do not show the previous choice under a new name.
+        plate.replaceChildren()
+        return
+      }
+      plate.replaceChildren(entry.image)
       plate.dataset.selection=selected.key
       delete plate.dataset.failed
       if(animate){
-        move(img,part,true)
-        // The layers resting on the chosen one rise with it.
+        move(entry.image,part,true)
         for(const lifted of plates){
           if(lifted===plate||!part.supports?.includes(lifted.dataset.layer))continue
           const next=lifted.querySelector('img')
           if(next)move(next,lookup.get(lifted.dataset.layer),false)
         }
       }
-    }).catch(()=>{
-      if(!belongs())return
-      plate.dataset.failed='true'
-      // The visible names remain authoritative when media is unavailable.
-      plate.removeAttribute('data-selection')
-    })
+    }
+    if(entry.ready)paint(true)
+    else entry.decoded.then(paint)
   }
   function refresh(changed,notify=true){
     const chosen=Object.fromEntries(state)
@@ -161,6 +213,8 @@ export function mount(root, options = {}) {
   return ()=>{
     alive=false
     stopMotion()
+    near?.disconnect()
+    cache.clear()
     q.clear()
     events.abort()
     generated?.remove()

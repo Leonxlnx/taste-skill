@@ -2,6 +2,7 @@
 // come from the installed collection or this file. Never copy the client's
 // words, links, colours, private filenames or draft copy to a preview.
 import { readBrief } from '../../assets/workbook/brief.mjs'
+import { workspaceFor } from './workspace.mjs'
 import { samplesPhoto } from './utility.mjs'
 import { intent } from '../direct.mjs'
 import { entry, words } from './collection.mjs'
@@ -47,6 +48,17 @@ function propose(ctx) {
   if(quiet.has(role))return need('Keep the route, credits or control direct. Carry the existing selection in ordinary HTML.')
   if(/\b(?:plain text only|(?:no|without) (?:any )?(?:effects?|animations?|motion)|text only|nur text|nur als text|(?:keine?|ohne) (?:animierte\w* )?(?:effekte?|animation\w*|bewegung))\b/.test(words(part.goal)))return need('Keep the requested text treatment.')
   if(!text)return need('No positive visual task in this row.')
+  if(ctx.workspace==='queue'&&!is('metrics')&&!says(/\b(?:trend\w*|chart|diagramm|line graph|zeitreihe\w*)\b/))
+    return need('Keep IDs, selection and ownership in one working list. A row history is a sequence of events. Use the queue behavior in the workbook.')
+  if(ctx.workspace==='cohort'&&(data||ui)&&opening)
+    return offer('R110 N38','Connect the time cursor to the matching rows. Use actual counts and a fixed denominator per series. Preserve missing samples as gaps.')
+  if(ctx.workspace==='proofing'&&images&&['photo','work'].includes(source)&&
+     (opening||is('workspace','compare','proof','demo'))&&
+     about(/\b(?:zoom(?:ed|ing|en|t)?|magnif\w*|loupe|lupe\w*|heranzoomen|vergro[se]\w*)\b/)&&
+     about(/\b(?:align\w*|register\w*|same (?:point|scale|framing|coordinate\w*)|overlay\w*|synchron\w*|deckungsgleich\w*|gleiche\w* (?:position|stelle|massstab)|bereinanderlegen|ubereinander\w*)\b/))
+    return offer('R214 R051','Check that both revisions share the same coordinates before linking the loupe. Use the same feature and magnification in both. Preserve the active comment and version when returning to the whole image.')
+  if(ctx.workspace==='proofing'&&art&&opening&&about(/\b(?:annotations?|markers?|pins?|mark\w*|punkt\w*|anmerk\w*|komment\w*|comment\w*)\b/))
+    return offer('R051 R143','Tie the point and the comment to an ID in one revision. Keep both at the same source coordinates under resize.')
   // A list can reuse the images from the actual selection. A contact link,
   // receipt or authored ending on its own never warrants a visual treatment.
   const picture=source==='photo'||source==='work'
@@ -299,7 +311,8 @@ export function studiesFor(kind,input) {
   const project=read(brief.offer)
   const subject=project+' '+read(brief.proof)
   const shared=subject+' '+(carry?read(carry.name):'')
-  const result={kind,motion,sections:[],board:[]}
+  const workspace=workspaceFor(brief)
+  const result={kind,motion,sections:[],board:[],...(workspace&&{workspace})}
   const picked=new Set()
   let typeCount=motion==='showcase'?2:motion==='normal'?1:0
   let layoutCount=kind==='dashboard'?0:1
@@ -316,7 +329,7 @@ export function studiesFor(kind,input) {
     const linkedPhotos=linked&&result.sections.some(item=>item.index>0&&item.index<index&&
       item.linked&&['photo','work'].includes(item.source)&&item.views>=2&&
       ['collection','gallery','compare','casework','configurator'].includes(item.role))
-    const selection=propose({kind,linkedPhotos,part,views,subject,project,shared,carry:linked,opening:index===0,still:motion==='still'})
+    const selection=propose({kind,workspace:workspace?.name,linkedPhotos,part,views,subject,project,shared,carry:linked,opening:index===0,still:motion==='still'})
     if(selection.skip){
       item.skip=selection.skip
       continue
@@ -354,6 +367,8 @@ export function studiesFor(kind,input) {
 
 export function formatStudies(plan) {
   const lines=[plan.kind+' · '+plan.motion+' · local studies']
+  if(plan.workspace)lines.push(plan.workspace.subject,plan.workspace.instructions,plan.workspace.test,
+    'Use the local '+plan.workspace.name+' behavior in the dashboard workbook. Visual studies below are optional.')
   if(plan.motion==='still')lines.push('Use the resolved frame or plain content. Turn off all motion in the page.')
   if(plan.motion==='calm')lines.push('Keep important content still. Use a short change on an intentional action only.')
   for(const part of plan.sections) {

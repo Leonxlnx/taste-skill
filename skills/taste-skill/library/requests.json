@@ -487,6 +487,42 @@
     "check": "Verify a boundary, empty input, decimal separator and a different unit. Changing a value must update every dependent result."
   },
   {
+    "id": "queue",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Work through the matching records without losing the selection.",
+    "evidence": "Realistic records with stable IDs, comparable fields and one exception. Distinguish the page from all results.",
+    "candidates": [],
+    "check": "Test sorting, a second filter, one locked row, a scoped action and recovery. Verify exported IDs."
+  },
+  {
+    "id": "cohort",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Find where a group changes, then check the records behind that point.",
+    "evidence": "A common time origin and window, exact numerators and denominators, measured zero and unavailable readings.",
+    "candidates": [
+      "R110",
+      "N38"
+    ],
+    "check": "Verify a weighted value against the rows. Check that an incomplete observation cannot imply a fall to zero."
+  },
+  {
+    "id": "proofing",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Review a specific version and tie feedback to the exact detail.",
+    "evidence": "At least two comparable versions with known dimensions, comment positions, authors and an explicit decision state.",
+    "candidates": [
+      "R051",
+      "R143"
+    ],
+    "check": "Zoom and resize. Return from the thread to the right point. Review a different version and check the first decision."
+  },
+  {
     "id": "inside",
     "kinds": [
       "dashboard"

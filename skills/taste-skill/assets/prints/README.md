@@ -1,5 +1,7 @@
 # Fold a print
 
+For a flat card with pressed detail, see [blind printing on paper](../../references/grounds.md#blind-printing-on-paper). `impression.mjs` takes one byte of coverage per pixel and returns RGBA pixels. It needs no renderer or runtime dependency.
+
 When the product is a printed object, let someone see it in use. For example, open an invitation from its folded cover to the actual schedule. A flat page is often better for reading.
 
 Run `node "<skill>/scripts/paper.mjs"` with Node 22+ inside the project. Open the reported `index.html`. It runs offline. Add an optional starting shape to the command.

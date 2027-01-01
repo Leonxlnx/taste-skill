@@ -1,0 +1,48 @@
+.wc-root {
+  --wc-1:#2460d0;--wc-2:#b14927;--wc-3:#007857;--wc-4:#9243b3;
+  --wc-paper:Canvas;--wc-ink:CanvasText;
+  --wc-muted:color-mix(in srgb,var(--wc-ink) 70%,var(--wc-paper));
+  --wc-rule:color-mix(in srgb,var(--wc-ink) 14%,var(--wc-paper));
+  color:var(--wc-ink); background:var(--wc-paper); container-type:inline-size;
+  font-size:.875rem; line-height:1.45; font-variant-numeric:tabular-nums;
+}
+.wc-root * {box-sizing:border-box}
+.wc-root [hidden]{display:none!important}
+.wc-head,.wc-steps,.wc-range {display:flex; align-items:center; justify-content:space-between; gap:.625rem}
+.wc-head {flex-wrap:wrap}
+.wc-head>div {min-width:0; overflow-wrap:anywhere}
+.wc-title {font-weight:620; font-size:1.125rem; letter-spacing:-.02em}
+.wc-window,.wc-coverage,.wc-range,.wc-tick {font-size:.815rem; color:var(--wc-muted)}
+.wc-steps {text-align:center; font-weight:550; gap:.3rem}
+.wc-when {min-width:6.25rem}
+.wc-root .wc-button {background:var(--wc-paper); color:inherit; font:inherit; font-size:1rem; border:1px solid var(--wc-rule); border-radius:.45rem; width:2.35rem; height:2.35rem; cursor:pointer}
+.wc-button[aria-disabled=true] {opacity:.45;cursor:default}
+.wc-root :focus-visible {outline:2px solid currentColor; outline-offset:4px}
+.wc-graph {height:var(--wc-height,clamp(11rem,32cqi,23rem));position:relative;margin:2.3rem .6rem .8rem 3.2rem;direction:ltr}
+.wc-plot,.wc-plot>svg,.wc-cursor {position:absolute; inset:0; width:100%;height:100%; overflow:visible}
+.wc-cursor {touch-action:pan-y pinch-zoom;cursor:crosshair}
+.wc-grid {position:absolute;left:0;right:0;border-bottom:1px solid var(--wc-rule)}
+.wc-pin {position:absolute;top:0;bottom:0;opacity:.5;border-left:1px solid}
+.wc-dot {position:absolute;width:.75rem;height:.75rem;border-radius:100%;background:currentColor;border:2px solid var(--wc-paper);transform:translate(-50%,50%)}
+.wc-tick {position:absolute;right:calc(100% + .7rem);transform:translateY(50%);white-space:nowrap}
+.wc-range {direction:ltr;margin:0 0 1.125rem 3.2rem; overflow-wrap:anywhere}
+.wc-range span+span {text-align:end}
+.wc-wrap {overflow:auto}
+.wc-wrap table {width:100%;border-spacing:0;border-collapse:separate;font:inherit}
+.wc-wrap :is(td,th) {font-weight:460; text-align:end; padding:.7rem 0 .7rem 1rem; vertical-align:middle}
+.wc-wrap th:first-child {text-align:start; padding-inline-start:0; font-weight:540; overflow-wrap:anywhere}
+.wc-wrap thead th {font-size:.8rem;color:var(--wc-muted)}
+.wc-wrap tbody :is(td,th) {border-block-start:1px solid var(--wc-rule)}
+.wc-wrap th svg {margin-inline-end:.4rem; vertical-align:baseline}
+.wc-wrap tbody td:last-child,.wc-wrap tfoot :is(td,th) {font-weight:630}
+.wc-wrap tfoot :is(td,th) {border-block-start:1px solid var(--wc-muted)}
+.wc-coverage {margin-block-start:.45rem}
+.wc-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (width < 32rem) {
+  .wc-steps {width:100%}
+  .wc-root .wc-button {width:2.75rem;height:2.75rem}
+  .wc-wrap :is(td,th) {font-size:.8rem;padding-inline-start:.5rem}
+  .wc-wrap th svg {display:block}
+}
+@media (hover:hover) {.wc-button:not([aria-disabled=true]):hover {border-color:var(--wc-muted)}}
+@media (forced-colors:active) {.wc-root {--wc-1:CanvasText;--wc-2:LinkText;--wc-3:Highlight;--wc-4:CanvasText}}

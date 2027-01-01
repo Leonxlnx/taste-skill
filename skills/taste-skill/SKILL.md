@@ -27,13 +27,13 @@ Online, study a peer’s hardest interaction and another field’s ending. Treat
 Lead with evidence. Hide the name. Which visible detail would be false for a competitor?
 
 - **Software.** Show the real screen at reading size. Trace a value from input to result. Allow checking or correcting AI output. Keep working controls. Skip prop machines, mascots, waves, glowing trails and imaginary devices.
-- **Dashboard.** Start inside the task. Reconcile filters, counts, totals and exports after edits. Keep dense work usable. Skip marketing.
+- **Dashboard or tool.** Start inside the [working view](references/workspaces.md). Choose a list, a measured comparison, a review canvas or the task itself. Fit one working type family. Keep controls near the data, reconcile scope and results, and test recovery. Treat workbook rows as states or panes. Skip the campaign opening, section count and footer.
 - **Portfolio.** Open on the work. Show a decision and its consequence at full scale. Credit collaborators. Give projects detail pages.
 - **Product or place.** Show scale, material or a real view. Keep the deciding difference beside the choice and preserve terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
 
 ## Compose the whole page
 
-Give full sites, landing pages and portfolios at least eight useful sections unless scoped shorter. Exclude navigation, dividers and footer. Count a gallery or tool once. Put prices by choices and answers by sources. Add an FAQ only on request.
+Give public sites, landing pages and portfolios at least eight useful sections unless scoped shorter. Exclude navigation, dividers and footer. Count a gallery or tool once. Put prices by choices and answers by sources. Add an FAQ only on request.
 
 Hide the opening. What can only be learned further down? Give the strongest finding a visual as ambitious as the cover. Show how a real constraint changes the result. Combine sections that prove the same point.
 
@@ -70,13 +70,13 @@ Test with the real title, narrowest crop and shortest useful sequence. Replace t
 
 Preserve surroundings on small edits. For new work compare two distinct structures on desktop and phone. Change both the subject’s scale and the action’s position. Mirroring a split repeats it.
 
-**Opening.** Hide the logo. Make the offer and next step clear in one glance. Give unfamiliar names a plain description. One short heading and at most one supporting thought. Skip paired fragments and comma slogans. Let the browser wrap. Give header and hero a shared first view (`min-height:100svh`, `auto 1fr`). Let text grow.
+**Public opening.** Hide the logo. Make the offer and next step clear in one glance. Give unfamiliar names a plain description. One short heading and at most one supporting thought. Skip paired fragments and comma slogans. Let the browser wrap. Give header and hero a shared first view (`min-height:100svh`, `auto 1fr`). Let text grow.
 
 **Every section.** Start with the title or work. Headings must make sense alone and wrap naturally in one or two lines. Drop eyebrows, section numbers, idle status, script, ornamental italics and uppercase mono labels. Reserve code type for source. Put feedback beside controls.
 
 **Continuity.** Derive paper, ink and one functional accent from the work. Match both sides of comparisons. Carry that light into demos, code and maps. Vary pace through images, scale and depth. Skip alternating fills, automatic beige or cream with orange, generic gradients, repeated rules and decorative dividers. Cross edges only to continue a story. Group related views in a bento. Keep titles with explanations. Avoid empty half-columns and vertical captions.
 
-**Detail.** Test the longest real names and values. Keep menus near 16px. Use one type family unless a second has a distinct job. Avoid novelty serifs and colored last words. Check spacing after edits. Keep icons consistent. Give the footer strong brand presence and grouped links. Use official marks only for real relationships and verified profiles. Carry the visitor’s choice into something to keep or do.
+**Detail.** Test the longest real names and values. Keep menus near 16px. Use one type family unless a second has a distinct job. Avoid novelty serifs and colored last words. Check spacing after edits. Keep icons consistent. For public pages give the footer strong brand presence and grouped links. Use official marks only for real relationships and verified profiles. Carry the visitor’s choice into something to keep or do.
 
 **Motion.** Anchor the scene. Move what explains a reveal, choice or consequence. Keep nearby text still. Cut repeated entrances. Match focus and hover. Inspect entry, midpoint, exit and a halfway reversal. Preserve the result with reduced motion.
 

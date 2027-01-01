@@ -62,7 +62,7 @@ async function run() {
     const plan=a.brief!==undefined?fromFile(a.brief,a.file):undefined
     const report=plan?formatStudies(plan):''
     if(plan&&(!a.out||!plan.board.length)){
-      const message=plan.board.length?'':'No suitable study. Keep this brief direct. No board was written.'
+      const message=plan.board.length?'':plan.workspace?'Use the workbook behavior directly. No visual board was written.':'No suitable study. Keep this brief direct. No board was written.'
       return log({...plan,...(message&&{message})},report+(message?'\n'+message:''))
     }
     const {codes,files}=await boardFor(plan?plan.board.join(','):a.board,plan)
