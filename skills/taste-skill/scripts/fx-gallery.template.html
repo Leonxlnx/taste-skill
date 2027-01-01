@@ -1058,7 +1058,8 @@
         const n = fig.querySelector('.cx-obj__name'), s = fig.querySelector('.cx-obj__spec');
         if (n) n.textContent = DITHER_OBJECTS[ditherObject][0];
         if (s) s.textContent = DITHER_OBJECTS[ditherObject][1];
-        fig.querySelector('.cx-obj__stage')?.removeAttribute('aria-label');
+        // the stage keeps its aria-label from component.html: it is role="img", so an unlabelled stage (before the
+        // section comes near and init() writes the chosen object's name) fails axe role-img-alt
       }
     }
   }
