@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Shipped SVG transforms have legal argument counts
+        run: node tests/icons-svg-transforms.mjs
