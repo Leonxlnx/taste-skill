@@ -1,0 +1,31 @@
+.wb-ics-group {
+  --_divider:color-mix(in srgb,currentColor 20%,transparent);
+  min-inline-size:0;
+  max-inline-size:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--wb-ink,CanvasText);
+  background:var(--wb-paper,Canvas);
+  overflow-wrap:anywhere;
+}
+.wb-ics-group * {box-sizing:border-box}
+.wb-ics-title {font:inherit; font-size:1.28em; font-weight:600; padding:0; margin-bottom:.72em}
+.wb-ics-list {border-block:1px solid var(--_divider)}
+.wb-ics-choice,.wb-ics-action {display:flex; align-items:center; flex-wrap:wrap; gap:.6em 1em; padding-block:.9em}
+.wb-ics-choice {cursor:pointer; padding-inline:.55em}
+.wb-ics-choice+.wb-ics-choice {border-top:1px solid var(--_divider)}
+.wb-ics-choice:has(:checked) {background:color-mix(in srgb,currentColor 6%,transparent)}
+.wb-ics-radio {margin:0; width:1.1em; height:1.1em; font-size:inherit; accent-color:var(--wb-action,#2246ad)}
+.wb-ics-copy {display:grid; flex:2 1 11em; gap:.25em}
+.wb-ics-time {flex:1 1 14em; font-variant-numeric:tabular-nums; min-inline-size:min(100%,13em)}
+.wb-ics-venue,.wb-ics-summary {font-size:.92em}
+.wb-ics-summary {flex:1 1 16em}
+.wb-ics-download {display:inline-flex; min-height:2.75em; padding:.75em 1em; align-items:center; color:var(--wb-label,Canvas); background:var(--wb-action,CanvasText); border-radius:var(--wb-radius,.35em); text-decoration:none; font-weight:550}
+.wb-ics-download:hover {text-decoration:underline; text-underline-offset:.18em}
+.wb-ics-group :is(input,a):focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.wb-ics-group .wb-ics-download:focus-visible {outline-color:var(--wb-ink,CanvasText)}
+@media(forced-colors:active){
+  .wb-ics-group {--_divider:CanvasText}
+  .wb-ics-download {border:1px solid LinkText}
+}

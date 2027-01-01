@@ -85,9 +85,14 @@ export function blueprint(brief,selection) {
   const path=sequence(brief)
   // Reuse a specific application behavior only for a matching interface task.
   // Never bring the old demonstration pages or their visual styling into a site.
-  const pieces=['software','dashboard'].includes(brief.kind)
-    ? recommend(brief).filter(t=>t.name===desk?.name||['ui','data'].includes(brief.parts[t.index].source))
-    : []
+  // Filter before choosing. A venue photo must not use up a calendar
+  // selection intended for the programme, including in still layouts.
+  const pieces=brief.kind==='place'
+    ? recommend(brief,(name,index)=>name==='calendar'&&
+        (['event','action'].includes(brief.parts[index].role)||['ui','data'].includes(brief.parts[index].source)))
+    : ['software','dashboard'].includes(brief.kind)
+      ? recommend(brief,(name,index)=>name===desk?.name||['ui','data'].includes(brief.parts[index].source))
+      : []
   const finish=entries.map((row,i)=>finishNote(row,brief.parts[i],path[i],brief))
   const strategy=evidence(brief)
   const glance=firstRead(brief,head)

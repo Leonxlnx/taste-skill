@@ -172,6 +172,10 @@ const options = [
   ['isolate','Select one part of an illustration while keeping its surroundings visible.',
     /isolate|inspect|focus|explore|examine|reveal|pick|zeige|untersuche|erkunde|isolier|hervorheb|abblend|folgen/,
     /cutaway|anatomy|illustration|cross section|layers? of|drawing|querschnitt|aufbau|schicht|zeichnung/],
+  ['calendar','Offer an importable calendar file for the exact event, using the venue time zone.',
+    /\b(?:screenings?|shows|(?:selected|chosen|film|this|the|next|a|each) show|concerts?|events?|performances?|appointments?|lessons?|visits?|bookings?|classes|tours?|slots?|date of the performance|veranstaltung\w*|konzert\w*|vorstellung\w*|vorfuhrung\w*|vorführung\w*|termin\w*|besuch\w*)\b/,
+    /\b(?:calendars?|icalendar|ics|kalender\w*)\b/,
+    /\b(?:add|export\w*|download\w*|save|import\w*|put|speichern|eintragen|hinzufügen|herunterladen|laden)\b|(?:^|\s)übernehmen\b/],
   ['programme','Open the details of an event while keeping the lineup in place.',
     /\b(?:view|details?|see|inspect|choose|pick|find|explore|browse|expand|reveal|open|check|select|auswähl\w*|ansehen|planen|aufzieh\w*)\b|öffne/,
     /\b(?:line ?up|programmes?|screenings?|films?|concerts?|artists?|gigs?|shows?|festivals?)\b|aufführung\w*|spielplan|programm|konzerte?\b/,
@@ -198,10 +202,10 @@ export function identify(name){
 // contain a source. Neither is a document edit or a checked quotation.
 function related(name,groups,text) {
   if(!groups.every(re=>re.test(text)))return false
-  if(!['revision','evidence','excerpt','weave','programme'].includes(name))return true
+  if(!['revision','evidence','excerpt','weave','programme','calendar'].includes(name))return true
   return text.split(/[.!?;]\s+/).some(part=>{
     if(!groups.every(re=>re.test(part)))return false
-    if(name==='revision'||name==='weave')return true
+    if(name==='calendar'||name==='revision'||name==='weave')return true
     if(/\bsources?\b/.test(part)&&/\b(condition|function|debugger|build|compile|editor|codebase|project files?|webpage|html|repository)\b/.test(part)&&
         !/\b(cit\w*|sentence|passage\w*|quote\w*|claim\w*|answer\w*|fact\w*|attribution)\b/.test(part))return false
     if(name==='programme')return !/\b(?:editions?|correction|mistake|source text|which claim)\b|ausgabe|korrektur/.test(part)
@@ -209,12 +213,13 @@ function related(name,groups,text) {
     return !/\b(?:image|photo|photograph|artwork|font|music|asset|video|sound|illustration) sources?\b|\bsources? (?:details? )?(?:for|of) [\p{L} ]{0,32}\b(?:images?|photographs?|photos?|prints?|illustrations?)\b/u.test(part)
   })
 }
-export function recommend(brief) {
+export function recommend(brief,allow=()=>true) {
   // These are direct controls with no running animation. A still working
   // surface still needs to filter, report or accept its real input.
   const desk=workspaceFor(brief)
   if(desk)return [{name:desk.name,summary:byName.get(desk.name),index:desk.index}]
-  if(brief.motion==='still')return []
+  const still=brief.motion==='still'
+  if(still&&brief.kind!=='place')return []
   const chosen=new Set(),results=[]
   const limit=brief.motion==='showcase'?3:brief.motion==='calm'?1:2
   for(const [index,spec]of brief.parts.entries()){
@@ -223,7 +228,8 @@ export function recommend(brief) {
     // Split unrelated actions before matching.
     // Avoid prescribing a module on a negative instruction.
     if(/\b(?:never|without(?! (?:losing|moving|resetting|leaving)\b)|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne(?! [^,.!?]{0,64}zu (?:verlieren|löschen|verlassen|ändern)\b))\b/.test(text))continue
-    const match=options.find(([name,,...groups])=>name!=='disclose'&&!chosen.has(name)&&
+    const match=options.find(([name,,...groups])=>name!=='disclose'&&(!still||name==='calendar')&&
+      !chosen.has(name)&&allow(name,index)&&
       related(name,groups,text))
     if(!match)continue
     const [name,summary]=match

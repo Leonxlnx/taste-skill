@@ -140,6 +140,14 @@ const concert=readBrief('place',{...task,media:'photo',views:4,
   sections:[['feature','Get to the venue'],['pricing','Compare prices'],['help','Ticket changes'],
     ['gallery','See the view from each seat'],['action','Pick a show'],['proof','See both rooms','photo',2]]})
 assert.deepEqual(concert.parts.map(s=>s.views),[4,1,0,0,4,0,2,1])
+for(const motion of ['normal','still','calm']){
+  const venue=readBrief('place',{...task,motion,media:'film',views:4,
+    proof:'A film season in Berlin. Browse the festival lineup.',
+    sections:[['event','Pick a screening and add it to my calendar','data',4]]})
+  const result=blueprint(venue,plan(venue,{seed:12}))
+  assert.deepEqual(result.pieces.map(t=>[t.name,t.index]),[['calendar',1]])
+  assert.match(result.response,/calendar\/README\.md/)
+}
 assert.deepEqual(data.parts.map(s=>s.views),[3,1,1,1,1,0,0,0,0])
 // Sample a mostly monochrome product with a repeated control. Ignore
 // near-white frames and preserve real colors a user explicitly supplied.

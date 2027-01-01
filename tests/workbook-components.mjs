@@ -10,7 +10,7 @@ import { bindings, identify, recommend } from '../skills/taste-skill/assets/work
 
 const items=bindings()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,57)
+assert.equal(ids.length,58)
 assert.equal(new Set(ids).size,ids.length)
 for(const id of ids){
   const stem=identify(id)
@@ -78,6 +78,7 @@ const sample={
   edition:'Choose inks before adding to cart',
   merge:'Combine alternate routes',
   isolate:'Explore the anatomy of a leaf',
+  calendar:'Save a screening to the calendar',
   programme:'Choose a concert from the programme',
   route:'Return to a chapter from the index',
   folio:'Open project details from the portfolio'
@@ -118,6 +119,9 @@ for(const data of [
   ['Estimate monthly costs for API calls','budget'],
   ['Show how many additional blocks of API usage are billed', 'budget'],
   ['Check the monthly billable usage', 'budget'],
+  ['Pick a screening and add it to my calendar','calendar'],
+  ['Vorstellung in den Kalender übernehmen','calendar'],
+  ['Einen Termin als ICS herunterladen','calendar'],
   ['Open a sample lineup of artists','programme'],
   ['Open the concert details','programme'],
   ['Browse the festival lineup','programme'],
@@ -165,6 +169,9 @@ for(const goal of [
   'Check the source of the condition in the editor',
   'Find the source of the broken build',
   'Compare three sizes of canvas print',
+  'Add a bookmark. Show the calendar',
+  'Show calendar with a download button',
+  'Download a concert poster. See next month’s calendar',
   'Save a price increase to the calendar'
 ])assert.deepEqual(actions([goal]),[],goal)
 assert.deepEqual(actions(['Toggle both ink plates']),['press'])

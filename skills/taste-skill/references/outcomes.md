@@ -33,6 +33,8 @@ Use one unit throughout, such as total metres ridden on a round trip or total co
 
 ## Files, calendars and writes
 
+For individual scheduled events use the [calendar helper](../assets/workbook/calendar/README.md). Select a different event, download again and compare the two UIDs, times and venues. Open each file in an independent reader. A repeated local hour needs a decision from the schedule owner.
+
 ```json
 [
   {"type":"effect","target":"file","requested":"show-2","confirmed":"show-2","success":true},
