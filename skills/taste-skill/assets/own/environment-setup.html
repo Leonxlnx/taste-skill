@@ -6,30 +6,30 @@
       <aside><h3>Before you run</h3><p>Install Python 3, Node or Ruby. Save this sample as <code>reading.json</code>.</p>
         <pre><code>{"station":"S4","mm":12}</code></pre><p>Run from the directory containing both files.</p></aside>
       <div class="work"><div role="tablist" aria-label="Runtime" hidden><button type="button" class="press" role="tab" aria-controls="silt-recipe-0" id="silt-tab-0">Python 3</button><button type="button" class="press" role="tab" aria-controls="silt-recipe-1" id="silt-tab-1">Node</button><button type="button" class="press" role="tab" aria-controls="silt-recipe-2" id="silt-tab-2">Ruby</button></div>
-        <article id="silt-recipe-0"><h3>Python 3</h3>
+        <div class="recipe" id="silt-recipe-0"><h3>Python 3</h3>
           <div class="code-head"><span>Source · <code>read.py</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">import json
 print(json.load(open("reading.json"))["mm"])</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">python read.py</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
-        <article id="silt-recipe-1"><h3>Node</h3>
+        </div>
+        <div class="recipe" id="silt-recipe-1"><h3>Node</h3>
           <div class="code-head"><span>Source · <code>read.cjs</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">const fs = require("node:fs");
 console.log(JSON.parse(fs.readFileSync("reading.json","utf8")).mm);</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">node read.cjs</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
-        <article id="silt-recipe-2"><h3>Ruby</h3>
+        </div>
+        <div class="recipe" id="silt-recipe-2"><h3>Ruby</h3>
           <div class="code-head"><span>Source · <code>read.rb</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">require "json"
 puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">ruby read.rb</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
+        </div>
         <p role="status"></p>
       </div>
     </div>
@@ -46,7 +46,7 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
 [data-own="environment-setup"] [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 [data-own="environment-setup"] [role="tab"] { min-height: var(--btn-h); padding: var(--s-2) var(--s-4); color: var(--muted); background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 [data-own="environment-setup"] [role="tab"][aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: 500; }
-[data-own="environment-setup"] article { margin-top: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
+[data-own="environment-setup"] .recipe { margin-top: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
 [data-own="environment-setup"] pre { margin: 0; max-width: 100%; overflow-x: auto; padding-block: var(--s-2) var(--s-4); }
 [data-own="environment-setup"] :is(pre,code,samp) { font-family: var(--font-mono); font-size: var(--t-small); }
 [data-own="environment-setup"] .code-head, [data-own="environment-setup"] .output { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: var(--t-small); }
@@ -54,10 +54,10 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
 [data-own="environment-setup"] .code-head span, [data-own="environment-setup"] .output span { color: var(--muted); }
 [data-own="environment-setup"] [data-copy] { min-height: var(--btn-h); background: transparent; border: 0; color: var(--action); cursor: pointer; padding: var(--s-1) var(--s-2); }
 [data-own="environment-setup"] .output { justify-content: flex-start; gap: var(--s-4); padding-top: var(--s-3); }
-[data-own="environment-setup"] article h3 { margin-bottom: var(--s-4); }
+[data-own="environment-setup"] .recipe h3 { margin-bottom: var(--s-4); }
 [data-own="environment-setup"] [role="status"]:not(:empty) { margin-top: var(--s-2); }
 @media (max-width: 1023px) { [data-own="environment-setup"] .setup { grid-template-columns: 1fr; } [data-own="environment-setup"] aside, [data-own="environment-setup"] .work { grid-column: 1; } [data-own="environment-setup"] aside p { max-width: 60ch; } }
-[data-own="environment-setup"] article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-own="environment-setup"] .recipe pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-own="environment-setup"] .output { align-items: baseline; }
 [data-own="environment-setup"] samp { color: var(--action); font-weight: 500; }
 </style>
@@ -82,7 +82,7 @@ for (const root of document.querySelectorAll('[data-own="environment-setup"]')) 
   const one = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const tabs = all('[role="tab"]');
-  const panels = all('article');
+  const panels = all('.recipe');
   const status = one('[role="status"]');
   let current, request = 0;
   function select(index) {
