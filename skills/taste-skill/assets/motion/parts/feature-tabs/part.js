@@ -2,7 +2,14 @@ for (const root of document.querySelectorAll('[data-part="feature-tabs"]')) {
   const frameTabs = root.querySelector('.plates'),
     choices = frameTabs.querySelector('[data-choices]');
   const buttons = [...choices.children],
-    panels = [...frameTabs.querySelectorAll('figure')];
+    // a tabpanel may not be a <figure>: each plate sits in its own div host, and the panel role, id and hiding go there
+    panels = [...frameTabs.querySelectorAll('figure')].map((figure) => {
+      const panel = document.createElement('div');
+      panel.className = 'plate-panel';
+      figure.replaceWith(panel);
+      panel.append(figure);
+      return panel;
+    });
   let current = -1,
     chosen = false;
   choices.hidden = false;
@@ -33,7 +40,6 @@ for (const root of document.querySelectorAll('[data-part="feature-tabs"]')) {
       panels[i].style.opacity = active ? 1 : 0;
       panels[i].inert = !active;
       panels[i].setAttribute('role', 'tabpanel');
-      panels[i].setAttribute('aria-label', button.textContent);
     });
   }
   function still() {

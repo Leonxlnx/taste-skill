@@ -7,7 +7,7 @@
 .plates[data-ready] .plates-media {
   display: grid;
 }
-.plates[data-ready] figure {
+.plates[data-ready] .plate-panel {
   grid-area: 1/1;
   transition: opacity 180ms var(--m-ease);
 }
