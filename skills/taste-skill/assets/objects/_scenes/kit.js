@@ -471,6 +471,20 @@ export function hasWebGL() {
 const liveScenes = new Set();
 // pause discs shared by the scenes in one box
 const pauses = new WeakMap();
+/** the element a pause disc can be mounted in: the host itself, or its nearest ancestor outside any role="img" picture */
+export function pauseHost(source) {
+  let host = source;
+  for (let pic = host.closest('[role="img"]'); pic && pic.parentElement; pic = host.closest('[role="img"]')) host = pic.parentElement;
+  return host;
+}
+/** keep the disc's 12px inset on the controlled box when it is mounted in a larger host around that box */
+export function placePause(btn, host, source) {
+  if (host === source) { btn.style.right = ''; btn.style.bottom = ''; return; }
+  const a = host.getBoundingClientRect(), b = source.getBoundingClientRect();
+  if (!a.width || !a.height || !b.width || !b.height) return;
+  btn.style.right = `${Math.max(0, Math.round(a.right - b.right)) + 12}px`;
+  btn.style.bottom = `${Math.max(0, Math.round(a.bottom - b.bottom)) + 12}px`;
+}
 
 export function stage(el, spec) {
   injectStyles();
@@ -849,30 +863,38 @@ export function stage(el, spec) {
   const ro = new ResizeObserver(() => { if (frozen) { snap?.remove(); snap = null; wake(); return; } if (!s.canvas) return; fit(); lc.redraw(); });
   ro.observe(el);
 
-  /* the pause disc, in the bottom-right corner of the panel or frame, for an object that moves by itself */
+  /* the pause disc, in the bottom-right corner of the panel or frame, for an object that moves by itself.
+     A role="img" host makes its children presentational, so the disc goes in the nearest ancestor outside the
+     picture (pauseHost) and keeps its 12px inset from the host's own corner (placePause). */
   const box = el.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || el;
   function syncPause() {
     const loops = typeof spec.loops === 'function' ? spec.loops(s) : !!spec.loops;
     const want = loops && !s.fallen && !destroyed && !reducedMotion();
-    let p = pauses.get(box);
+    const source = box, host = pauseHost(source);
+    let p = pauses.get(source);
     if (!want) {
-      if (p) { p.set.delete(s); if (!p.set.size) { p.btn.remove(); pauses.delete(box); } }
+      if (p) { p.set.delete(s); if (!p.set.size) { p.ro?.disconnect(); p.btn.remove(); pauses.delete(source); } }
       return;
     }
     if (!p) {
-      if (box.querySelector(':scope > .loop-pause')) return;   // the page put its own there
+      if (source.querySelector(':scope > .loop-pause')) return;   // the page put its own there
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'loop-pause scene-pause';
-      p = { btn, set: new Set(), paused: false };
+      p = { btn, set: new Set(), paused: false, ro: null };
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const on = !p.paused;
         p.set.forEach(x => (on ? x.pause() : x.resume()));
       });
-      if (box !== el && getComputedStyle(box).position === 'static') box.style.position = 'relative';
-      box.appendChild(btn);
-      pauses.set(box, p);
+      if (host !== el && getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.appendChild(btn);
+      pauses.set(source, p);
+      placePause(btn, host, source);
+      if (host !== source && typeof ResizeObserver === 'function') {
+        p.ro = new ResizeObserver(() => placePause(btn, host, source));
+        p.ro.observe(host); p.ro.observe(source);
+      }
     }
     p.set.add(s);
     p.paused = [...p.set].every(x => x.paused);
