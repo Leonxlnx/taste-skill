@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Code-view tabs own their tab buttons in a presentational list
+        run: node tests/sections-code-view-tablist.mjs
