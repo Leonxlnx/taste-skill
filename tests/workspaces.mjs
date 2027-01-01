@@ -8,6 +8,7 @@ import { register,review,pinTargets } from '../skills/taste-skill/assets/workboo
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 const distinctions=[
+  ["Build an inventory spreadsheet for our tile showrooms so we can count boxes at each location.",'worksheet','proof',/unmeasured/],
   ["Bau uns eine Wochenplanung für die Fotostudios, damit wir Räume und Technik ohne Doppelbuchung verteilen können.",'capacity','booking',/blocking resource/],
   ["Build a support inbox for our furniture studio so we can triage damaged deliveries and draft replies.",'inbox','proof',/case and recipient/],
   ['Inspect artwork and annotate packaging revisions','proofing','proof',/source coordinate/],
@@ -39,6 +40,17 @@ assert.deepEqual(pinTargets([{x:.3,y:.1}],80,40),[{x:24,y:4,members:[0]}])
 assert.throws(()=>pinTargets([{x:1.04,y:0}],10,14))
 assert.throws(()=>pinTargets([],20,14,0))
 const cases=[
+  ["Build an inventory spreadsheet for our tile showrooms so we can count boxes at each location.",'worksheet'],
+  ["Bau mir eine Inventurtabelle für die drei Filialen, damit wir Stückzahlen direkt eintragen können.",'worksheet'],
+  ["Edit on hand quantities for each warehouse in a grid",'worksheet'],
+  ["Interne Ansicht zum Erfassen der Bestände mehrerer Standorte",'worksheet'],
+  ["Build a spreadsheet to adjust inventory in bulk by SKU",'worksheet'],
+  ["Build a tool for our monthly stocktake",'worksheet'],
+  ["Make a dashboard for editing product counts in stock",'worksheet'],
+  ["Bau ein Tool für die Inventur in unserem Laden",'worksheet'],
+  ["Paste quantities by SKU and branch into an editable table",'worksheet'],
+  ["Bestandsliste als Tabelle mit editierbaren Mengen je Lager",'worksheet'],
+  ["Build a dashboard to assign warehouse orders to team members in bulk",'queue'],
   ['Bau uns eine App, um die Wochenbelegung unserer Tonstudios zu prüfen','capacity'],
   ['A studio needs to allocate two recording rooms without double-booking.','capacity'],
   ['Keep customer records and attachments searchable in a help desk table.','queue'],
@@ -87,12 +99,30 @@ for(const [offer,name] of cases){
   const brief={offer,title:'Desk',reader:'Operations team',proof:offer,action:'Inspect',media:name==='proofing'?'work':'data',views:2,motion:'calm',sections:[['workspace','Inspect the matching item','ui',1]]}
   const picked=studiesFor('dashboard',brief)
   assert.equal(picked.workspace.name,name,offer)
-  if(['queue','inbox','capacity'].includes(name))assert(!picked.board.length)
+  if(['queue','inbox','capacity','worksheet'].includes(name))assert(!picked.board.length)
   if(name==='cohort')assert(picked.board.includes('R110'))
   assert.equal(recommend(readBrief('dashboard',brief))[0]?.name,name)
   if(name!=='queue')assert.equal(fromRequest(offer,{kind:'portfolio'}).kind,'portfolio')
 }
 for(const text of [
+  "Landing page for an inventory spreadsheet",
+  "Make a portfolio of apps to update stock across locations",
+  "Build a product page for an adjustable desk with a table showing stock by store",
+  "On our online shop, pick a size and check stock before adding a quantity to the cart.",
+  "A website for a ceramics shop with an in stock filter",
+  "View only dashboard of inventory counts over time",
+  "An inventory dashboard to compare quantities between warehouses",
+  "Analyse sales by stock keeping unit and shop",
+  "Report on changes to inventory each month",
+  "Dashboard of warehouse staffing and check-in trends",
+  "Show all stock photography on my portfolio",
+  "Website für eine Software zur Inventur mit editierbarer Tabelle",
+  "Eine Tabelle mit Lagerbeständen zum Nachschlagen",
+  "Bau eine Übersicht der gemessenen Bestände. Keine Mengen ändern.",
+  "Landingpage für unser Inventurtool",
+  "A shopping cart to edit item quantities and see availability",
+  'Ein Dashboard für unsere Eisdiele mit Inventur.',
+  'Inventory dashboard for a flower shop',
   'Landing page for an app for scheduling shared resources',
   'Build a landing page for a support inbox with draft replies',
   'Marketing site for our studio with rooms and a weekly schedule',

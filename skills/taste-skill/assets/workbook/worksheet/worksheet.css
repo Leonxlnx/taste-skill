@@ -1,0 +1,48 @@
+/* Inherit the working typeface. Tint is always paired with a glyph or text. */
+.ws-root{--ws-line:color-mix(in srgb,var(--ws-ink,CanvasText) 16%,var(--ws-paper,Canvas));--ws-tint:color-mix(in srgb,var(--ws-accent,LinkText) 7%,var(--ws-paper,Canvas));--ws-label:clamp(6.75rem,32cqi,16rem);container-type:inline-size;color:var(--ws-ink,CanvasText);background:var(--ws-paper,Canvas);font:inherit;min-width:0;max-width:100%;text-align:start}
+.ws-root *{box-sizing:border-box}
+.ws-root :is(button,input){font:inherit;color:inherit;background:var(--ws-paper,Canvas);border:1px solid var(--ws-line);border-radius:.32rem;padding:.38rem .68rem;letter-spacing:inherit}
+.ws-root button{min-height:2.25rem;cursor:pointer}
+.ws-root button:disabled{opacity:.5;cursor:default}
+.ws-root :is(button,[tabindex]):focus-visible{outline:2px solid var(--ws-accent,LinkText);outline-offset:2px}
+.ws-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.875rem;line-height:1.28;margin-block-end:.65rem}
+.ws-bar strong{margin-inline-end:auto;font-weight:600;overflow-wrap:anywhere}
+.ws-region{border:1px solid var(--ws-line);border-radius:.58rem;overflow:auto;max-height:min(65svh,42rem);scroll-padding-top:3rem;scroll-padding-inline-start:var(--ws-label);isolation:isolate}
+.ws-root .ws-grid{border-spacing:0;border-collapse:separate;width:100%;table-layout:fixed;min-width:calc(var(--ws-label) + var(--ws-cols) * clamp(6.5rem,16cqi,8rem));margin:0;color:inherit;background:var(--ws-paper,Canvas);font:inherit;font-size:.9rem;line-height:1.36;letter-spacing:inherit}
+.ws-grid :is(th,td){position:relative;text-align:end;vertical-align:middle;overflow-wrap:anywhere;background:var(--ws-paper,Canvas);border:0;border-bottom:1px solid var(--ws-line);padding:.5rem .75rem;min-height:3rem;height:3rem}
+.ws-grid thead th{position:sticky;z-index:2;inset-block-start:0;background:var(--ws-tint);font-size:.84rem;font-weight:600}
+.ws-grid :is(th,td):first-child{width:var(--ws-label);text-align:start;position:sticky;inset-inline-start:0;z-index:1;border-inline-end:1px solid var(--ws-line);font-weight:550}
+.ws-grid thead th:first-child{z-index:3}
+.ws-grid tbody tr:last-child>*{border-bottom:0}
+.ws-grid td{font-variant-numeric:tabular-nums;cursor:text}
+.ws-grid td[aria-readonly=true]{cursor:default}
+.ws-grid td[data-changed]{font-weight:600;background:var(--ws-tint)}
+.ws-grid :is(del,small){font-size:.825em;font-weight:400;margin-inline-end:.42rem}
+.ws-grid th small{display:block;margin:0;font-variant-numeric:tabular-nums}
+.ws-root .ws-grid td:is(:focus,:focus-within,:focus-visible){outline:2px solid var(--ws-accent,LinkText);outline-offset:-2px;background:var(--ws-tint)}
+.ws-grid td input{width:100%;min-width:0;border:none;text-align:end;outline:none;border-radius:0;font-size:max(1rem,16px);background:transparent;padding:0}
+.ws-root .ws-grid td:has(input[aria-invalid=true]){outline-style:dashed}
+.ws-hint,.ws-report{font-size:.866rem;line-height:1.45;margin:.5rem 0 0;overflow-wrap:anywhere}
+.ws-report{font-weight:540;min-height:1.45em}
+.ws-report[data-error]{border-inline-start:3px solid currentColor;padding-inline-start:.5rem}
+@media (hover:hover) and (pointer:fine){
+  .ws-root button:enabled:hover,.ws-grid tbody tr:hover>th,.ws-grid td[aria-readonly=false]:hover{background:var(--ws-tint)}
+}
+@media (pointer:coarse){
+  .ws-root button{min-height:2.75rem}
+  .ws-grid td{height:3.3rem}
+}
+@container(max-width:28rem){
+  .ws-root .ws-grid{min-width:calc(var(--ws-label) + var(--ws-cols) * clamp(5rem,(100cqi - var(--ws-label) - 1.1rem)/2,7rem))}
+  .ws-grid :is(th,td){padding-inline:.4rem}
+  .ws-grid td[aria-readonly=true] small{display:block;margin:0}
+}
+@container(max-width:23rem){
+  .ws-bar strong{flex-basis:100%}
+  .ws-bar button{flex-grow:1}
+  .ws-grid th small{font-size:.875em}
+}
+@media (forced-colors:active){
+  .ws-root{--ws-line:CanvasText;--ws-paper:Canvas;--ws-ink:CanvasText;--ws-tint:Canvas;--ws-accent:Highlight}
+  .ws-root button:disabled{opacity:1;color:GrayText}
+}

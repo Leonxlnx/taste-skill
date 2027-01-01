@@ -6,6 +6,9 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['worksheet','Stage a rectangular group of counts by item and location, then check every changed key.',
+    /\b(?:edit|paste|enter|adjust|eintragen|erfassen|bearbeiten)\b/,
+    /\b(?:inventory counts|stock quantities|warehouse counts|lagerbestände|mengen je filiale)\b/],
   ['capacity','Check the full span of each booking against all its required resources.',
     /\b(?:avoid overlap|reschedule|schedule|check availability|umbuchen|belegung|doppelbuchung)\b/,
     /\b(?:shared resources|equipment|meeting rooms|resources|ressourcen|technik|räume)\b/],

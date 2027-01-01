@@ -24,7 +24,27 @@ const response=/\b(?:repl(?:y|ies|ying)|respond\w*|responses?|draft\w*|recipient
 const correspondence=/\b(?:support|customer\w*|clients?|threads?|email\w*|tickets?|teammates?|kund\w*|anfragen?|mails?|email\w*|serviceanfragen?)\b/
 const composer=/\b(?:draft (?:a |the )?(?:repl(?:y|ies)|response\w*)|reply to|respond to|antworten (?:entwerfen|auf|formulieren)|antwortentwurf\w*|beantworten)\b/
 const batch=/\b(?:bulk|batch|multiple|sammel\w*|mehrfach\w*|stapel\w*)\b/
+// An inventory report answers a question. A counting sheet accepts changes.
+// An item quantity in a cart or a shop is neither an internal stocktake nor
+// a multi-record edit. Keep those on the customer path.
+const counting=/\b(?:stock ?tak(?:e|ing)\w*|stock ?counts?|cycle count\w*|inventory count(?:ing)? (?:app|tool|sheet)|inventur\w*)\b/
+const warehouse=/\b(?:inventory|stock|on hand|skus?|warehouses?|stockrooms?|inventar\w*|bestand\w*|bestande\w*|lager\w*|artikelnummer\w*)\b/
+const amounts=/\b(?:quantit\w*|amounts?|counts?|boxes|units|pieces?|stuckzahl\w*|mengen?|anzahl\w*|bestande\w*|bestand\w*|lagerbestand\w*)\b/
+const sheet=/\b(?:spreadsheet\w*|worksheets?|data grid|grid|tables?|tabelle\w*|datenraster|listenansicht|inventurliste|inventurtabelle)\b/
+const enterAmounts=/\b(?:enter|count|edit\w*|adjust\w*|updat\w*|paste|record|recount|set quantities|eintrag\w*|eingeben|erfass\w*|bearbeit\w*|editier\w*|eingabe\w*|einfugen|andern|korrigier\w*|nachtrag\w*|zahlen|aktualisier\w*)\b/
+function countingTask(text,working){
+  if(/\b(?:stock photo\w*|stock market|stocks|shopping cart|cart|basket|add to bag|shop page|storefront|warenkorb|kursverlauf|aktien\w*|view only|read only|schreibgeschutzt|zum nachschlagen)\b/.test(text))return false
+  if(/\b(?:web ?site|webseite\w*|homepage)\b/.test(text)&&!/\b(?:admin\w*|internal|intern\w*)\b/.test(text))return false
+  const grid=sheet.test(text)
+  const entry=enterAmounts.test(text)
+  if(counting.test(text)&&!/\b(?:reports?|bericht\w*|analyse\w*|analyt\w*|trends?|over time|verlauf|compare|vergleich\w*)\b/.test(text))
+    return grid||entry||/\b(?:tool|werkzeug|app|erfassung|stocktake editor|inventur(?:tool|app|maske|eingabe))\b/.test(text)
+  return warehouse.test(text)&&entry&&(amounts.test(text)||grid||/\b(?:directly|in bulk|per warehouse|je filiale|pro standort)\b/.test(text))&&
+    (grid||working||/\b(?:skus?|warehouse\w*|filial\w*|standort\w*)\b/.test(text))
+}
+
 function deskPattern(text,working){
+  if(countingTask(text,working))return 'worksheet'
   if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
   if (working && correspondence.test(text) && composer.test(text) && !batch.test(text)) return 'inbox'
   if (mail.test(text) && /\b(?:support inbox|shared inbox|shared mailbox|helpdesk|supportpostfach|sammelpostfach|gemeinsame\w* postfach)\b/.test(text) &&
@@ -63,6 +83,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  worksheet:{
+    focus:'scope',
+    subject:'An editable count by item and location',
+    instructions:'Anchor the record key and column units while editing. Keep each location in the same column. Distinguish an unmeasured cell, a zero and a locked count. Show changes against the last accepted values before saving.',
+    test:'Paste a rectangle after sorting and hiding one column. Check a locked cell and a missing value. Undo once, revisit the original order and reconcile the changed IDs against a second edit.'
+  },
   capacity:{
     focus:'resource',
     subject:'A schedule for shared resources',

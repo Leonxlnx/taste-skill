@@ -497,6 +497,16 @@
     "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
   },
   {
+    "id": "worksheet",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Enter counts for named locations, check the exact edits and correct a mistake.",
+    "evidence": "Stable item and location keys, accepted quantities, an uncounted location and a locked cell. Keep a pending count visible while filtering.",
+    "candidates": [],
+    "check": "Sort the table and paste a two-by-two block. Retry across a locked cell, undo the successful paste and verify every affected item by key."
+  },
+  {
     "id": "inbox",
     "kinds": [
       "dashboard"

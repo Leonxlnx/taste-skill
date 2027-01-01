@@ -46,7 +46,7 @@ function propose(ctx) {
   const library=is('gallery','collection','casework','resource')
   const stats=is('metrics')||data
   if(is('careers')&&!images)return need('Keep the open roles and the application path direct.')
-  if(ctx.workspace==='capacity'||ctx.workspace==='inbox')
+  if(['capacity','inbox','worksheet'].includes(ctx.workspace))
     return need(workStep(ctx.workspace,role,opening?0:1))
   if(quiet.has(role))return need('Keep the route, credits or control direct. Carry the existing selection in ordinary HTML.')
   if(/\b(?:plain text only|(?:no|without) (?:any )?(?:effects?|animations?|motion)|text only|nur text|nur als text|(?:keine?|ohne) (?:animierte\w* )?(?:effekte?|animation\w*|bewegung))\b/.test(words(part.goal)))return need('Keep the requested text treatment.')

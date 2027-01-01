@@ -11,6 +11,7 @@ Use the product’s own design system, field names, access rules, dates and unit
 | Triage or hand off work | A list sorted by the cost of waiting | Active filters, eligibility and owner | Select one duplicate name, then sort. Verify the changed ID. |
 | Investigate a change | One aligned comparison and its source records | Unit, population, dates, selection | Recalculate a point from the records. Try an incomplete period. |
 | Review or approve work | A source-sized preview with a narrow thread | Exact version, who, evidence and decision | Resize, switch versions, return from a note. |
+| Count or adjust stock | Editable quantities by item and location | Unit, accepted value and pending edits | Paste after sorting and hiding a field. Check a locked lot, then undo once. |
 | Find a shared opening | Dated columns or a common time axis | All occupied resources and proposed interval | Change one time and check the same event on every row. |
 | Answer a case | One readable conversation with a draft | Actual recipient, evidence and status | Return from a different thread with the same sender name. |
 | Create or convert a file | The input and working result | Small file controls, real export and recovery | Replace an input, undo and reopen the saved file. |
@@ -45,6 +46,7 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
 - [Proofing](../assets/workbook/proofing/README.md) connects a revision, source point and note across resizes. A resolution is local to that note.
+- [Worksheet](../assets/workbook/worksheet/README.md) stages whole counts, checks a rectangular paste and returns a keyed patch. Use a domain view for lots, decimal units or multiple field types.
 - [Capacity](../assets/workbook/capacity/README.md) checks linked bookings, adjacent slots and the next available time. Use the pure functions with a custom time axis or mount the dated matrix.
 - [Inbox](../assets/workbook/inbox/README.md) keeps replies keyed by thread and recipient while search and status change. Evidence can be mounted in the conversation.
 - Existing patterns include [partial retries](../assets/workbook/retry/README.md), [record comparison](../assets/workbook/records/README.md), [time intervals](../assets/workbook/interval/README.md) and [local sorting](../assets/workbook/sorting/README.md). Select only the behavior supported by the real input.
@@ -66,6 +68,14 @@ A booking can block a room and equipment simultaneously. Check the full interval
 For a reply, put the identifying subject and last relevant message in reading order. Show the person and destination by the field. A third pane earns its width when a person refers to a product, evidence or contract while typing. A permanent second sidebar for actions accessed once can be removed. On narrow screens retain the current thread and the list position on return.
 
 Draft, internal note and sent message have different audiences. Label the destination before any irreversible action. Keep edits by stable conversation and recipient identity. Status, sort order and display name can all change while a reply is open. Retain new input if an earlier save finishes late. Expose actual copy or save failures and restore text focus. Use a small, meaningful change on the affected record. Avoid animating the list on each keypress.
+
+## Work across records
+
+Reach for a native table when people mostly read, compare, sort or open details. A spreadsheet earns its extra keyboard rules when people repeatedly move between editable cells. In a count sheet keep the product and location legible while the user scrolls. A fixed count, an uncounted location and an observed zero are different states. Product names can repeat. Show the code and, when needed, the lot. Use the actual unit in a heading. Use product media when it helps distinguish similar records. Keep display format separate from the stored value.
+
+Preserve identity through sort, filter and column changes. Show a compact account of edits above the working area. Name any changes outside the current view before a write. In a grid, arrow keys move the active cell. Enter or F2 opens an editor. The field keeps its own cursor keys. Escape returns without a change. Provide a visible touch route. Check that the first and last cells stay clear of pinned labels and the on-screen keyboard.
+
+Apply a paste to the visible order. Reject a block that crosses a locked record, exceeds the available area or contains invalid values. Identify the first problem and preserve the original data. Undo the whole operation in one step. Review a stale edit from another session against its source value. Confirm successful persistence before showing a saved state. Do not lose a draft when storage or a request fails.
 
 ## List defaults
 
@@ -89,6 +99,8 @@ Use `node <skill>/scripts/review.mjs http://127.0.0.1:3000/ --focused --out priv
 Keep the report private. It includes screenshots. Inspect a filtered view, a selected row and the outcome yourself. The review does not change records.
 
 ## References
+
+[Shopify catalog](https://mobbin.com/screens/0a7b552d-5351-449e-aa91-f5ef1b2a6d97?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps unsaved changes near the working list. [Airtable](https://mobbin.com/screens/d09eb34e-44ab-4eb2-9b74-db6b988ff023?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps field controls close to the data. See [bulk editing](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/bulk-editing-inventory) and the [WAI-ARIA grid interaction](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) for navigation and editing.
 
 [Asana workload](https://mobbin.com/screens/ba3b9250-52c4-47d1-988c-7969c4e8aedf?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps a time scale aligned with assignments. [Deputy schedule](https://mobbin.com/screens/a0e97f81-c13c-4ca3-ba74-1e00efd1ad19?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) groups a week by person and day. Compare those structures with [Asana’s capacity guide](https://help.asana.com/s/article/portfolio-workload-and-universal-workload) and [Google Calendar room conflicts](https://support.google.com/calendar/answer/16107253?hl=en) before choosing the scheduling model.
 

@@ -3,6 +3,12 @@
 // The action tied to a workspace state outranks a similarly named shop
 // section. In a planner "booking" is a reservation of shared equipment.
 const guidance={
+  worksheet:{
+    layout:'Use an editable matrix when several locations must be compared. Keep the product identifier visible while panning the columns. For a narrow screen, try a single working column with its own location switch and a path to the full record.',
+    entry:'Name the unit at the column. Show the difference between an unmeasured count, a zero and a locked field.',
+    detail:'Attach each change to row and location. Show the accepted value during correction. Preserve focus by key across filtering, sorting and scrolling.',
+    action:'Show the number of edited cells, including hidden ones. Review the whole patch. If a location was edited elsewhere keep the draft and reconcile that cell before committing.'
+  },
   queue:{
     layout:'Compare an in-row detail with a side inspector. Keep the deciding fields visible at laptop width. On a narrow browser, group related fields by record and preserve a path back to the same row.',
     entry:'Lead with the key, exception and owner. Align comparable fields across records.',
@@ -45,6 +51,7 @@ export function workStep(name,role,index) {
 
 export function workSurface(name){
   const instruction={
+    worksheet:'Mount one working sheet. Preserve the active product and location during edits. Provide review and correction.',
     capacity:'Mount the schedule. Keep the date, resources and alternative time visible during editing.',
     inbox:'Mount the thread list and reply editor. Keep the recipient visible and drafts isolated.',
     queue:'Mount the working list. Keep selection, filters and reversible actions together.',
@@ -75,6 +82,7 @@ export const workingCSS=`
 .wb-workspace .wb-subhead {font-size:1.125rem; line-height:1.32}
 .wb-workspace .wb-control {font-size:.875rem; line-height:1.38}
 @media (forced-colors:none) {
+  .wb-work .ws-root {--ws-paper:var(--wb-paper,Canvas); --ws-ink:var(--wb-ink,CanvasText); --ws-accent:var(--wb-action,CanvasText); --ws-on:var(--wb-label,Canvas)}
   .wb-work .wk-root {--wk-paper:var(--wb-paper,Canvas); --wk-ink:var(--wb-ink,CanvasText); --wk-accent:var(--wb-action,CanvasText); --wk-on:var(--wb-label,Canvas)}
   .wb-work .wi-root {--wi-paper:var(--wb-paper,Canvas); --wi-ink:var(--wb-ink,CanvasText); --wi-accent:var(--wb-action,CanvasText); --wi-on:var(--wb-label,Canvas)}
   .wb-work .wq-root {--wq-paper:var(--wb-paper,Canvas); --wq-ink:var(--wb-ink,CanvasText); --wq-accent:var(--wb-action,CanvasText); --wq-on:var(--wb-label,Canvas)}
