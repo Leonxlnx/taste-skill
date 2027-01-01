@@ -22,7 +22,7 @@ for (const [label, block] of [['set', set[0]], ['tween', tween[0]]]) {
 }
 const block = js.slice(js.indexOf('if (lines.length) {', js.indexOf('gsap.context')), js.indexOf('if (line) lineTw', js.indexOf('gsap.context')));
 assert.match(block, /gsap\.set\(lines, \{ yPercent: 110, opacity: 0 \}\);/, 'the title starts hidden with opacity only');
-assert.doesNotMatch(block, /autoAlpha/, 'no title-line tween falls back to autoAlpha');
+assert.doesNotMatch(block.replace(/\/\/[^\n]*/g, ''), /autoAlpha/, 'no title-line tween falls back to autoAlpha');
 
 // the demo's heading carries real words and names its section
 const id = html.match(/<h2[^>]*class="tto-title[^"]*"[^>]*id="([^"]+)"/);
