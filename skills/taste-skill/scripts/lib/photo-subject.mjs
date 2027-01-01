@@ -11,7 +11,8 @@
 //   Products and What it is lines, the plan's brief), or that name a food or a drink on a page that sells none (the
 //   bowl holds honey: the picture is of the honey). FAIL when that picture is in the hero or in the big piece
 //   ([data-big]). A few words stand for one another (stoneware is ceramic, a mug is a cup, dinnerware is plates).
-import fs from 'node:fs';
+import { visibleMarkup } from './source-markup.mjs';
+import { checkPlace, localPhotographs, sourceName } from './photo-credits.mjs';
 import path from 'node:path';
 
 const FAMILIES = [
@@ -73,52 +74,59 @@ const LIVING = /\bhand[- ]?(made|thrown|built|crafted)\b|\bthrown\b|\bstudio\b|\
 const OLD_BRIEF = /museum|\bantiques?\b|\bauction|\barchive|\bantiquarian|\bheritage\b|\bvintage dealer/i;
 // the one museum word list (photos.mjs's maker search adds a bare 'period' and years before 1970 on top of it)
 export const MUSEUM_WORDS = /museum|musée|museo|\bantiquit|\bcollections of\b|\bdynast(y|ies)\b|\baccession\b|\bantiques?\b|\bancient\b|\bmedieval\b|\bcentury\b|\bcenturies\b|\bBCE?\b|\bB\.C\.|\bcollection of\b|\b(song|tang|ming|qing|yuan|han|jin|edo|joseon|goryeo|heian|muromachi|momoyama|kamakura|nara|jomon|meiji|safavid|ottoman|byzantine|roman|etruscan|mycenaean|minoan|islamic|mamluk|timurid)\b[ ,_-]+(dynasty|period|era|empire|ware)\b|\bc\. ?\d{3,4}\b|\bNGA\b|\bLACMA\b|\bthe met\b|\brijks|\bsmithsonian\b|\bfreer\b/i;
-export const museumWords = (p) => { const t = [p.alt, decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/_/g, ' '), p.source, p.title].filter(Boolean).join(' | '); const m = t.match(MUSEUM_WORDS); return m ? m[0] : ''; };
+export const museumWords = (p) => { const t = [p.alt, sourceName(p.page).replace(/_/g, ' '), p.source, p.title].filter(Boolean).join(' | '); const m = t.match(MUSEUM_WORDS); return m ? m[0] : ''; };
 
 export function photoSubjectChecks(html, pageDir, { category = '', notes = '', brief = '' } = {}) {
   const out = [];
   if (!html || !pageDir) return out;
-  const live = html.replace(/<!--[\s\S]*?-->/g, (c) => ' '.repeat(c.length));
+  const live = visibleMarkup(html);
   const line = (k) => ((notes.match(new RegExp(`^\\s*${k}\\s*:\\s*(.+)$`, 'im')) || [])[1] || '');
   const subject = keys([category, line('Products'), line('What it is'), line('Category'), brief].join(' '));
   const named = [...keys([category, line('Products')].join(' '))].map((k) => k.replace(/^fam:/, ''));
-  if (!subject.size) return out;
   // a page that serves food or drink anywhere (a cafe beside the bouldering walls) may show it
   const sellsFood = [...subject].some((k) => FOOD.has(k) || /^fam:(coffee|bread|cake|pasta)/.test(k))
     || words([category, line('Products'), line('What it is'), line('Category')].join(' ')).some((w) => FOOD_PLACE.has(w) || FOOD_PLACE.has(stem(w)) || FOOD.has(stem(w)));
-  // the pictures' sources: every credits.json in a folder an <img> loads from
-  const imgs = [...live.matchAll(/<img\b[^>]*>/gi)].map((m) => ({ at: m.index, src: ((m[0].match(/\ssrc\s*=\s*["']([^"']+)["']/i) || [])[1] || '') })).filter((x) => x.src && !/^(data:|https?:)/i.test(x.src));
-  const credits = new Map();
-  for (const dir of new Set(imgs.map((x) => path.dirname(x.src)))) {
-    let c = null;
-    try { c = JSON.parse(fs.readFileSync(path.join(pageDir, dir, 'credits.json'), 'utf8')); } catch { continue; }
-    for (const p of (c && c.photos) || []) for (const f of [p.file, ...(p.files || [])].filter(Boolean)) credits.set(path.posix.join(dir.replace(/\\/g, '/'), f), p);
-  }
-  if (!credits.size) return out;
+  const imgs = localPhotographs(live, pageDir);
+  if (!imgs.length) return out;
   // where the hero and the big piece stand in the markup
   const mainAt = live.search(/<main\b/i);
   const heroOpen = (() => { const m = /<(section|header|div)\b[^>]*class\s*=\s*["'][^"']*\bhero\b[^"']*["'][^>]*>/i.exec(live.slice(Math.max(0, mainAt))); if (m) return { at: Math.max(0, mainAt) + m.index, tag: m[1] }; const s = /<section\b/i.exec(live.slice(Math.max(0, mainAt))); return s ? { at: Math.max(0, mainAt) + s.index, tag: 'section' } : null; })();
   const spans = [];
   if (heroOpen) spans.push({ what: 'the hero', a: heroOpen.at, b: spanEnd(live, heroOpen.at, heroOpen.tag) });
   for (const m of live.matchAll(/<([a-z][\w-]*)\b[^>]*\sdata-big\s*=\s*["']([^"']*)["'][^>]*>/gi)) spans.push({ what: `the big piece (${m[2]})`, a: m.index, b: spanEnd(live, m.index, m[1]) });
-  const seen = new Set(), museum = [];
+  const seen = new Set(), located = new Set(), museum = [];
   const briefText = [category, line('Products'), line('What it is'), line('Category'), brief].join(' ');
   const living = LIVING.test(briefText) && !OLD_BRIEF.test(briefText);
+  // Check a repeated source in the prominent frame first, even if a small
+  // thumbnail linking to it precedes the hero in the document.
+  const inside = (im) => spans.find(s => im.at >= s.a && im.at < s.b);
+  for (const im of imgs) im.frame = inside(im);
+  imgs.sort((a,b) => Number(!!b.frame) - Number(!!a.frame));
   for (const im of imgs) {
-    const p = credits.get(path.posix.normalize(im.src.replace(/\\/g, '/')));
-    if (!p || seen.has(p.id || p.file)) continue;
-    seen.add(p.id || p.file);
-    if (living) { const w = museumWords(p); if (w) museum.push({ file: im.src.split('/').pop(), w, said: String(p.alt || '').slice(0, 60) }); }
-    const title = decodeURIComponent(String(p.page || '').split('/').pop() || '').replace(/^File:/i, '').replace(/\.(jpe?g|png|webp|tiff?)$/i, '');
-    const said0 = [p.alt, /^[A-Za-z0-9_-]{8,14}$/.test(title) ? '' : title].join(' ');
+    const p = im.record;
+    const loc = checkPlace(p, im.claim);
+    if (loc === 'unknown' || loc === 'review') {
+      const key = JSON.stringify([p || im.src,im.claim]);
+      if (!located.has(key)) {
+        located.add(key);
+        out.push({ check:'photo-place', sev:'WARN', where:'img '+path.posix.basename(im.src),
+          msg:loc==='unknown' ? 'No independent place entry for this photograph.' : 'The place on the page is absent from the source locations.',
+          fix:'Check the original caption and the visible crop. Use a frame from the named place or identify the actual place near the image. Keep the verified location in the credit.' });
+      }
+    }
+    if (!subject.size || !p || seen.has(p)) continue;
+    seen.add(p);
+    if (living) { const w = museumWords(p); if (w) museum.push({ file: path.posix.basename(im.src), w, said: (p.alt || p.title).slice(0, 60) }); }
+    const title = sourceName(p.page);
+    const said0 = [p.alt, p.title, /^[A-Za-z0-9_-]{8,14}$/.test(title) ? '' : title].join(' ');
     // (a German or French title is read in English too: clean-8b item 4)
     const own = new Set([...keys(said0), ...keys(translated(said0))]);
     if (!own.size) continue;
     const shared = [...own].filter((k) => subject.has(k));
     const food = sellsFood ? [] : [...new Set(words(said0).filter((w) => FOOD.has(w) || FOOD.has(stem(w))).map(stem))];
     if (shared.length && !food.length) continue;
-    const at = spans.find((s) => im.at >= s.a && im.at < s.b);
-    const said = String(p.alt || title).slice(0, 80);
+    const at = im.frame;
+    const said = String(p.alt || p.title || title).slice(0, 80);
     // a title in another language whose words this list does not read is not judged on them alone: a WARN, never a
     // FAIL in the hero (clean-8b item 4)
     const foreign = !food.length && foreignTitle(said0);

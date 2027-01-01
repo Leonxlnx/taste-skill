@@ -11,6 +11,14 @@ On quiet pages, check aligned 1440 × 900 screens, including the last partial sc
 
 For photographs, write `data-source` and `data-subject` on the image. For a picture of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`; a picture rendered in code (a 3D still, a product render) takes `data-source="render"`, so the photograph checks leave it out. Keep one picture language across the page (photographs or drawings, never both) and use real logos.
 
+## When the place matters
+
+Check the whole opening at both widths. A side photograph, a poster frame or a new mobile crop can make the same location claim as the lead. Check the original caption, event, date, place and photographer. A photographer’s profile location says where they live. It does not identify a particular shot. If the assignment names a place, use a verified view from there. When that fails, narrow the claim or choose another frame. For portfolios, keep someone else’s work clearly attributed. Do not present it as a new commission.
+
+For a local check run `node <skill>/scripts/material.mjs check index.html --place "Oakland"`. Omit the site-wide place on a page about several places. Put `data-photo-place="Oakland"` on individual `img` elements where the page makes that claim. Keep a verified `where` in the matching `credits.json` record, for example `"Oakland, California"`. The credit can be a record in the array from `material.mjs` or the `photos` list from `photos.mjs`. Add alternate filenames under `files` if you make sizes yourself. Copy only a location established by the original source.
+
+The check reads static local image paths under the HTML folder. For an app, save the rendered DOM there first. It counts the fallback, responsive alternatives and art-directed `picture` sources in order. `matched` means a record exists. `listed` means the requested place is also listed. `notes` identify candidates by position starting at 1. `also` counts further variants in that record with the same issue. `no-credit` means the row could not be found, `place-unknown` lacks a recorded place, and `place-not-listed` asks for a manual comparison. It cannot verify the scene, rights or authorship. Check background images, remote assets, video and client-side image proxies separately.
+
 ## Where to find a photograph
 
 The library supplies licensed detail photographs of hands, tools, materials and processes. `photos.mjs pick` normally caps them at one in three pictures. For a place with no client files, `--draft-lead` allows a lead and lifts the cap. A deal is a set of candidates. Look at the actual frame before using it.

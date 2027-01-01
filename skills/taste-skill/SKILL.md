@@ -82,7 +82,7 @@ Preserve surroundings on small edits. For new work compare two distinct structur
 
 ## Build and verify
 
-For rich sites prefer React with shared state and real routes when the stack is open. Inspect local media via `scripts/look.mjs --assets <folder>`. For photos and marks use `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Match light, place and rights. Use real photos for real subjects. Generate only on request.
+For rich sites prefer React with shared state and real routes when the stack is open. Inspect local media via `scripts/look.mjs --assets <folder>`. For photos and marks use `scripts/material.mjs` with `search "public subject"`, `set <topic>` or `marks <ids>`. Inspect `sheet.jpg`, then use `photo <IDs>`. Check light, rights and [place](references/photos.md#when-the-place-matters) across crops. Use real photos for real subjects. Generate only on request.
 
 See `--help` in `scripts/`. Use `glyph.mjs` with its notice, `bento.mjs` for related choices, `gradient.mjs --image shot.jpg --sheet` for light from a photo or `reply.mjs` for action feedback.
 

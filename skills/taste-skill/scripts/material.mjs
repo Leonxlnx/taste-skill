@@ -7,6 +7,11 @@
   node material.mjs search "railway station hall" --page 2
   node material.mjs series "March railway station"
   node material.mjs photo 112621066 112628875
+  node material.mjs check index.html [--place "Oakland"]
+
+  Check works offline on local image references and nearby credits.json
+  files. Use a rendered snapshot for JS sites. The order follows each img,
+  then its srcset and picture variants. No visual or authorship verification.
 
   Search, series and marks go online. Set and photo use local files when
   available for every ID or fall back to Commons. Send only public terms,
@@ -18,7 +23,8 @@
   Find each result under .taste-skill/material with credits.json.
 */
 import './lib/help.mjs';
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import {dirname} from 'node:path';
 import { createHash, randomInt } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -114,7 +120,7 @@ function local(ids){
     const id=ids[i],size=Math.max(...p.files.map(f=>f.w));
     if(!Number.isInteger(size))fail('Check the local library.');
     const bytes=readFileSync(new URL('img/m'+id+'-'+size+'.webp',photos));
-    const credit={id,file:id+'.webp',title:p.alt,page:p.page,by:p.by,licence:p.licence};
+    const credit={id,file:id+'.webp',title:p.alt,page:p.page,by:p.by,licence:p.licence,...(p.where?{where:p.where.join(', ')}:{})};
     return {credit,bytes,w:p.width,h:p.height};
   });
 }
@@ -201,7 +207,19 @@ export async function material([mode,...args]){
   }
   if(mode==='shoot'&&!args.length)return console.log(shoots[randomInt(shoots.length)]);
   if(mode==='marks')return marks(args);
-  if(!['search','series','photo','set'].includes(mode))fail('Use set, search, series, photo, marks or shoot. See --help.');
+  if(mode==='check'){
+    const [page,flag,place]=args;
+    if(!/\.html?$/i.test(page||'')||args.length!==1&&!(args.length===3&&flag==='--place'&&place.trim()&&place.length<=200))
+      fail('Use check index.html with an optional --place "Location".');
+    const info=statSync(page);
+    if(!info.isFile()||info.size>8*2**20)fail('Choose a local HTML file up to 8 MiB.');
+    const {checkPictures}=await import('./lib/photo-credits.mjs');
+    const report=checkPictures(readFileSync(page,'utf8'),dirname(realpathSync(page)),place);
+    console.log(JSON.stringify(report));
+    if(!report.candidates)console.warn('No local picture references found. Check a rendered copy or inspect the images directly.');
+    return report;
+  }
+  if(!['search','series','photo','set'].includes(mode))fail('Use set, search, series, photo, marks, check or shoot. See --help.');
   if(mode==='set'){
     if(args.length!==1||!Object.hasOwn(sets,args[0]))fail('Choose one listed set.');
     args=sets[args[0]].map(String);
