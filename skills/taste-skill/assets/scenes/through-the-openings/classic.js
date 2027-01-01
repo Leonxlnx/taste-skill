@@ -330,8 +330,11 @@
       gsap.context(() => {
         measure();
         if (lines.length) {
-          gsap.set(lines, { yPercent: 110, autoAlpha: 0 });
-          titleTw = gsap.to(lines, { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.09, paused: true });
+          // opacity rather than autoAlpha: autoAlpha sets visibility:hidden at 0, which takes the words out of the
+          // accessibility tree and leaves the h2 empty until the title lands (axe empty-heading; aria-labelledby
+          // then names the section with nothing)
+          gsap.set(lines, { yPercent: 110, opacity: 0 });
+          titleTw = gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.09, paused: true });
         }
         if (line) lineTw = gsap.to(lineState, { a: 0, duration: 0.3, ease: 'power1.in', paused: true, onUpdate: () => render() });
         tl.to({}, { duration: 1 }, 0);
