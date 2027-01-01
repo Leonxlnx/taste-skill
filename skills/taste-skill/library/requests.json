@@ -487,6 +487,26 @@
     "check": "Verify a boundary, empty input, decimal separator and a different unit. Changing a value must update every dependent result."
   },
   {
+    "id": "capacity",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Find a free interval across all required resources and make one change.",
+    "evidence": "A dated time window, named resources, exact start and end times and a joint booking. Show which shared item causes a conflict.",
+    "candidates": [],
+    "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
+  },
+  {
+    "id": "inbox",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Read a conversation, check the evidence and prepare a reply for the right person.",
+    "evidence": "A short inbox with stable thread and recipient IDs, message history and specific evidence. Distinguish triage state from draft state.",
+    "candidates": [],
+    "check": "Start a reply, open a second conversation with the same display name, then return. Check the recipient, source, status and retained text."
+  },
+  {
     "id": "queue",
     "kinds": [
       "dashboard"

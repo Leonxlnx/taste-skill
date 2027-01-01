@@ -1,0 +1,64 @@
+.wi-root {
+  --wi-paper:#fffdf9; --wi-ink:#21241f; --wi-accent:#155946; --wi-on:white;
+  --wi-rule:color-mix(in srgb,var(--wi-ink) 15%,var(--wi-paper));
+  --wi-muted:color-mix(in srgb,var(--wi-ink) 72%,var(--wi-paper));
+  --wi-tint:color-mix(in srgb,var(--wi-accent) 8%,var(--wi-paper));
+  --wi-pad:clamp(16px,3cqi,34px);
+  display:flex; container:wi / inline-size; min-inline-size:0;
+  background:var(--wi-paper); color:var(--wi-ink);
+  font-size: .9375rem; line-height:1.45; overflow-wrap:anywhere;
+  border-block:1px solid var(--wi-rule); text-align:start;
+}
+.wi-root :where(*,::before,::after){box-sizing:border-box;min-inline-size:0}
+.wi-root :where(h2,h3,p){margin:0}
+.wi-root [hidden]{display:none!important}
+.wi-root :where(button,select,input,textarea){font:inherit;color:inherit;letter-spacing:inherit;background:var(--wi-paper);border:1px solid var(--wi-rule);border-radius:.375rem;padding:.55rem .7rem;max-width:100%}
+.wi-root :where(button,select){cursor:pointer;min-height:2.5rem}
+.wi-root :where(button:hover:not(:disabled),button:focus-visible){border-color:var(--wi-accent)}
+.wi-root :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wi-root .wi-list{flex:0 0 clamp(232px,31%,360px);padding:1.125rem 0 0;border-inline-end:1px solid var(--wi-rule)}
+.wi-title{padding-inline:1rem;font-size:1.18rem;line-height:1.3;font-weight:625;letter-spacing:-.025em}
+.wi-search{margin:.85rem 1rem;width:calc(100% - 2rem);font-size:.875rem}
+.wi-root :where(input,textarea)::placeholder{color:var(--wi-muted)}
+.wi-matches{max-block-size:max(22rem,65vh);overflow-y:auto;scrollbar-width:thin}
+.wi-root .wi-row{display:block;width:100%;text-align:inherit;border:0;border-top:1px solid var(--wi-rule);border-radius:0;padding:1rem;line-height:1.4}
+.wi-root .wi-row[aria-current]{background:var(--wi-tint)}
+.wi-root .wi-row[aria-current] .wi-name{text-decoration:underline;text-underline-offset:.2em}
+.wi-root .wi-row:hover{background:color-mix(in srgb,var(--wi-ink) 6%,var(--wi-paper))}
+.wi-root .wi-row:focus-visible{outline-offset:-3px}
+.wi-root .wi-top,.wi-header,.wi-end{display:flex;align-items:baseline;gap:.45rem .75rem;justify-content:space-between;flex-wrap:wrap}
+.wi-name{font-weight:620}
+.wi-summary{display:block;font-size:.925rem;margin:.125rem 0 .45rem}
+.wi-flag,.wi-time,.wi-meta,.wi-hint,.wi-id,.wi-live{font-size:.8125rem;color:var(--wi-muted)}
+.wi-flag{font-weight:610}
+.wi-meta,.wi-id{font-variant-numeric:tabular-nums}
+.wi-empty{display:grid;justify-items:start;gap:.5rem;padding:1rem}
+.wi-read{flex:1}
+.wi-header{padding:1.35rem var(--wi-pad);align-items:center}
+.wi-context{flex:1 1 11rem}
+.wi-subject{font-size:clamp(1.175rem,2cqi,1.52rem);font-weight:600;letter-spacing:-.028em;line-height:1.15;margin:.3rem 0}
+.wi-status{font-size:.875rem;flex:0 1 auto}
+.wi-message,.wi-composer,.wi-evidence{padding:1.25rem 0;border-top:1px solid var(--wi-rule)}
+.wi-composer,.wi-history{padding-inline:var(--wi-pad)}
+.wi-body{white-space:pre-wrap;max-width:64ch;margin:.7em 0 0;line-height:1.55}
+.wi-recipient{font-size:.875rem;font-weight:590}
+.wi-draft{display:block;resize:vertical;width:100%;min-height:5rem;margin-block:.6rem;font:inherit}
+.wi-end{align-items:center}
+.wi-hint{flex:1 1 11rem}
+.wi-root .wi-copy{color:var(--wi-on);background:var(--wi-accent);font-weight:560}
+.wi-root .wi-copy:focus-visible{outline-color:var(--wi-ink)}
+.wi-root .wi-copy:disabled{background:var(--wi-rule);color:var(--wi-muted);cursor:default}
+.wi-live{margin-top:.25rem;min-height:1.45em}
+.wi-back{display:none}
+@container wi (max-width: 46rem) {
+  .wi-root[data-pane=list] .wi-read,.wi-root[data-pane=thread] .wi-list{display:none}
+  .wi-root .wi-list{flex-basis:100%;border:0}
+  .wi-matches{max-block-size:none}
+  .wi-root .wi-back{display:block;margin:.75rem var(--wi-pad) 0}
+  .wi-draft,.wi-search,.wi-status{font-size:1rem}
+  .wi-header{padding-block:1rem}
+}
+@media (forced-colors:active){
+ .wi-root,.wi-root :where(button,select,input,textarea),.wi-root .wi-row,.wi-list,.wi-message,.wi-composer{border-color:CanvasText}
+ .wi-root .wi-row[aria-current]{outline:2px solid Highlight;outline-offset:-4px}
+}

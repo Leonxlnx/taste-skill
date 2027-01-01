@@ -11,6 +11,8 @@ Use the product’s own design system, field names, access rules, dates and unit
 | Triage or hand off work | A list sorted by the cost of waiting | Active filters, eligibility and owner | Select one duplicate name, then sort. Verify the changed ID. |
 | Investigate a change | One aligned comparison and its source records | Unit, population, dates, selection | Recalculate a point from the records. Try an incomplete period. |
 | Review or approve work | A source-sized preview with a narrow thread | Exact version, who, evidence and decision | Resize, switch versions, return from a note. |
+| Find a shared opening | Dated columns or a common time axis | All occupied resources and proposed interval | Change one time and check the same event on every row. |
+| Answer a case | One readable conversation with a draft | Actual recipient, evidence and status | Return from a different thread with the same sender name. |
 | Create or convert a file | The input and working result | Small file controls, real export and recovery | Replace an input, undo and reopen the saved file. |
 | Change a rule | The currently effective value and its scope | Default, overrides, conflicts and save state | Restore a default while retaining an unrelated change. |
 
@@ -43,6 +45,8 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
 - [Proofing](../assets/workbook/proofing/README.md) connects a revision, source point and note across resizes. A resolution is local to that note.
+- [Capacity](../assets/workbook/capacity/README.md) checks linked bookings, adjacent slots and the next available time. Use the pure functions with a custom time axis or mount the dated matrix.
+- [Inbox](../assets/workbook/inbox/README.md) keeps replies keyed by thread and recipient while search and status change. Evidence can be mounted in the conversation.
 - Existing patterns include [partial retries](../assets/workbook/retry/README.md), [record comparison](../assets/workbook/records/README.md), [time intervals](../assets/workbook/interval/README.md) and [local sorting](../assets/workbook/sorting/README.md). Select only the behavior supported by the real input.
 
 ## Set density with the real content
@@ -52,6 +56,16 @@ Design the central task at the intended laptop width before allocating space to 
 Start with one readable UI family. Check its tabular digits, narrow glyphs, currency symbols, minus sign and the actual names. Try a 22–28 px view title, 14–16 px primary values and 40–52 px single-line rows. Allow room for zoom, translations, large controls and wrapped content. Measure the rendered result. Use restrained weight changes. Use optical alignment in the icon set. A selected item needs a visible state separate from hover. Reserve stronger color for meaning, keep targets distinguishable without color and test dark and forced-color modes where supported.
 
 Keep one level of navigation visible at a time. Avoid nesting cards or rounding every field into the same shape. Align the first text column with the local toolbar and the last number with its unit. Put labels on axes. Place exact values beside a chart. Reserve badges for states people need to scan repeatedly. Prefer a comparable date or time to vague recency. A dot alone is ambiguous.
+
+## Distinguish planning from a calendar and replies from a queue
+
+For a shared schedule, compare a day matrix with a continuous timeline using the same real jobs. The matrix makes a week easy to scan. On it, a booked cell is not evidence that the whole day is occupied. List start and end times. For tight handoffs align time to a continuous horizontal scale and use that scale across every row. Use a single selection cue on every instance of the booking. Keep row and day labels visible. Put keyboard editing on an actual booking and provide an alternative to drag.
+
+A booking can block a room and equipment simultaneously. Check the full interval on each required resource. An adjacent start may equal a previous end. Name the conflict and offer an alternative only if it fits. Show when the day has no later opening. For a live service, validate and apply the linked change together on the server. On a conflict, retain the input, fetch current availability and let the user choose.
+
+For a reply, put the identifying subject and last relevant message in reading order. Show the person and destination by the field. A third pane earns its width when a person refers to a product, evidence or contract while typing. A permanent second sidebar for actions accessed once can be removed. On narrow screens retain the current thread and the list position on return.
+
+Draft, internal note and sent message have different audiences. Label the destination before any irreversible action. Keep edits by stable conversation and recipient identity. Status, sort order and display name can all change while a reply is open. Retain new input if an earlier save finishes late. Expose actual copy or save failures and restore text focus. Use a small, meaningful change on the affected record. Avoid animating the list on each keypress.
 
 ## List defaults
 
@@ -75,5 +89,9 @@ Use `node <skill>/scripts/review.mjs http://127.0.0.1:3000/ --focused --out priv
 Keep the report private. It includes screenshots. Inspect a filtered view, a selected row and the outcome yourself. The review does not change records.
 
 ## References
+
+[Asana workload](https://mobbin.com/screens/ba3b9250-52c4-47d1-988c-7969c4e8aedf?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps a time scale aligned with assignments. [Deputy schedule](https://mobbin.com/screens/a0e97f81-c13c-4ca3-ba74-1e00efd1ad19?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) groups a week by person and day. Compare those structures with [Asana’s capacity guide](https://help.asana.com/s/article/portfolio-workload-and-universal-workload) and [Google Calendar room conflicts](https://support.google.com/calendar/answer/16107253?hl=en) before choosing the scheduling model.
+
+[Plain conversations](https://mobbin.com/screens/4466bdeb-e7c0-4953-8a92-bd9e11afe69b?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) puts the response within a thread and related information alongside it. [Klaviyo helpdesk](https://mobbin.com/screens/60f81417-34b0-4bf4-9afe-f2a681c0572d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps assignment events separate from customer messages. Review [Front’s draft visibility](https://help.front.com/en/articles/2216) and [comment behavior](https://help.front.com/en/articles/2256) when specifying who can read a note. These examples inform decisions. Supply your own data, visual language and assets.
 
 [IBM Carbon](https://carbondesignsystem.com/components/data-table/usage/) connects selection and actions. [W3C’s sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) shows native sort semantics. [YouTube’s audience retention guide](https://support.google.com/youtube/answer/9314415?hl=en) demonstrates interpreting a change in context. [Acrobat callouts](https://helpx.adobe.com/acrobat/using/commenting-pdfs.html) show how evidence relates to a note. Study your actual product and a peer at working size before transferring a pattern.

@@ -1,0 +1,72 @@
+.wk-root {
+ --wk-paper:#fff;--wk-ink:#17232d;--wk-accent:#134b85;--wk-on:#fff;
+ --wk-rule:color-mix(in srgb,var(--wk-ink) 16%,var(--wk-paper));
+ --wk-muted:color-mix(in srgb,var(--wk-ink) 66%,var(--wk-paper));
+ --wk-tint:color-mix(in srgb,var(--wk-accent) 8%,var(--wk-paper));
+ color:var(--wk-ink); background:var(--wk-paper); font:inherit; font-size:.9375rem;
+ line-height:1.4; container:wk / inline-size;
+ min-width:0; overflow-wrap:anywhere; text-align:start;
+}
+.wk-root :where(*,::before,::after){box-sizing:border-box;min-width:0}
+.wk-root [hidden]{display:none!important}
+.wk-root :where(input:not([type=checkbox]),button,select){
+ font:inherit;font-size:.875rem;letter-spacing:inherit;text-align:inherit;color:inherit;
+ background:var(--wk-paper);border:1px solid var(--wk-rule);border-radius:.375rem;padding:.5rem .75rem;min-height:2.5rem;max-width:100%;
+}
+.wk-root :where(button,select){cursor:pointer}
+.wk-root :where(button,select):disabled{cursor:default}
+.wk-root :where(button:not(:disabled)):hover{border-color:var(--wk-accent)}
+.wk-root :focus-visible{outline:2px solid var(--wk-ink);outline-offset:2px}
+.wk-head,.wk-controls,.wk-resources{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.wk-head{padding-block:.65rem}
+.wk-title{margin:0 auto 0 0;font-size:clamp(1.2rem,2cqi,1.58rem);font-weight:610;line-height:1.15;letter-spacing:-.03em}
+.wk-root :is(.wk-add,.wk-save):enabled,.wk-root .wk-slot[aria-current] {background:var(--wk-accent);color:var(--wk-on);border-color:var(--wk-accent)}
+.wk-root .wk-undo:disabled,.wk-root .wk-save:disabled,.wk-root .wk-add:disabled{color:var(--wk-muted);background:var(--wk-paper)}
+.wk-root .wk-table{width:100%;margin:0;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.35}
+.wk-root :where(.wk-day,.wk-category,.wk-resource){text-align:start;font-weight:580}
+.wk-root .wk-category{width:min(27%,9rem)}
+.wk-table :where(th,td){padding:.55rem;vertical-align:top;border-block:1px solid var(--wk-rule)}
+.wk-table thead th{padding-block:.9rem}
+.wk-table td{height:5.25rem;border-inline-start:1px solid var(--wk-rule)}
+.wk-table .wk-resource{padding-block:1.1rem}
+.wk-root .wk-slot{
+ display:grid;gap:.18rem;width:100%;background:var(--wk-tint);border:1px solid transparent;
+ font-size:.84375rem;padding:.55rem .6rem;line-height:1.34;overflow-wrap:anywhere;
+}
+.wk-slot+.wk-slot{margin-top:.4rem}
+.wk-root .wk-slot:hover:not(:disabled){border-color:var(--wk-accent)}
+.wk-time{font-size:.8125rem}
+.wk-time,.wk-at,.wk-duration,.wk-suggest{font-variant-numeric:tabular-nums}
+.wk-name{font-weight:610}
+.wk-free{display:block;color:var(--wk-muted);padding:.55rem .5rem}
+.wk-message,.wk-verdict{font-size:.875rem;min-height:1.45em;padding-bottom:.6rem}
+.wk-edit{border-block:1px solid var(--wk-rule);margin-block:0 .9rem;padding-block:1.2rem}
+.wk-details{display:grid;grid-template-columns:2fr 1.3fr minmax(9rem,1fr) minmax(6rem,.8fr);gap:1rem}
+.wk-field{display:grid;gap:.3rem}
+.wk-field,.wk-resources legend{font-weight:590;font-size:.875rem}
+.wk-field :where(input,select){width:100%;font-weight:460}
+.wk-resources{margin:1rem 0 .6rem;gap:.1rem 1.5rem;border:0;padding:0}
+.wk-resources :where(legend,input){padding:0;margin:0}
+.wk-resources label{display:flex;gap:.55rem;align-items:center;font-size:.875rem;min-height:2.65rem;cursor:pointer}
+.wk-resources input{inline-size:1.04rem;block-size:1.04rem;accent-color:var(--wk-accent);flex-shrink:0}
+.wk-controls{justify-content:flex-end}
+.wk-root .wk-suggest{margin-inline-end:auto;background:var(--wk-tint);border-color:var(--wk-accent);font-weight:570}
+.wk-verdict[data-state=busy]{font-weight:620}
+@container wk (max-width:42rem){
+ .wk-title{width:100%}
+ .wk-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wk-field:has(.wk-what),.wk-field:has(.wk-days){grid-column:1/-1}
+ .wk-field :where(input,select),.wk-days{font-size:1rem}
+ .wk-root .wk-category{width:32%}
+ .wk-table :where(th,td){padding-inline:.38rem}
+}
+@container wk (max-width:22rem){
+ .wk-root .wk-small,.wk-root .wk-suggest{width:100%}
+ .wk-details{grid-template-columns:1fr}
+ .wk-head .wk-add{margin-inline-start:auto}
+ .wk-table{font-size:.8125rem}
+}
+@media (forced-colors:active){
+ .wk-root :where(th,td,input,button,select),.wk-root .wk-slot{border-color:CanvasText}
+ .wk-root .wk-slot[aria-current]{outline:2px solid Highlight}
+}

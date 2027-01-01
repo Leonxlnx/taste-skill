@@ -2,6 +2,7 @@
 // come from the installed collection or this file. Never copy the client's
 // words, links, colours, private filenames or draft copy to a preview.
 import { readBrief } from '../../assets/workbook/brief.mjs'
+import { workStep } from '../../assets/workbook/work-surface.mjs'
 import { workspaceFor } from './workspace.mjs'
 import { samplesPhoto } from './utility.mjs'
 import { intent } from '../direct.mjs'
@@ -45,6 +46,8 @@ function propose(ctx) {
   const library=is('gallery','collection','casework','resource')
   const stats=is('metrics')||data
   if(is('careers')&&!images)return need('Keep the open roles and the application path direct.')
+  if(ctx.workspace==='capacity'||ctx.workspace==='inbox')
+    return need(workStep(ctx.workspace,role,opening?0:1))
   if(quiet.has(role))return need('Keep the route, credits or control direct. Carry the existing selection in ordinary HTML.')
   if(/\b(?:plain text only|(?:no|without) (?:any )?(?:effects?|animations?|motion)|text only|nur text|nur als text|(?:keine?|ohne) (?:animierte\w* )?(?:effekte?|animation\w*|bewegung))\b/.test(words(part.goal)))return need('Keep the requested text treatment.')
   if(!text)return need('No positive visual task in this row.')

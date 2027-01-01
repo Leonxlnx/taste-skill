@@ -56,7 +56,7 @@ const examples=[
   ["Schlichte Seite für einen Online-Shop für Keramik.","product","collection"],
   ["Landing Page für unsere neue Kalender-App.","software","planning"],
   ["I need a site for a shared calendar for distributed teams.","software","planning"],
-  ["Bau einen internen Kalender für die Schichten im Café.","dashboard","inside"],
+  ["Bau einen internen Kalender für die Schichten im Café.","dashboard","capacity"],
   ["Give me an inventory dashboard for a flower shop.","dashboard","inside"],
   ["I need the landing page for our warehouse dashboard.","software","software"],
   ["Mach mir eine Website für unsere Sammlung von Icons.","site","icon-library"],

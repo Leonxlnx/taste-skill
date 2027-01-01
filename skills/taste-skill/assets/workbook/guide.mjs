@@ -9,7 +9,7 @@ import { part, layoutCSS, template } from './grid.mjs'
 import { faces, typeProof, ground } from './type.mjs'
 import { coverInk } from './cover-ink.mjs'
 import { stageNote, stageCSS } from './opening.mjs'
-import { workSurface, workingCSS } from './work-surface.mjs'
+import { workStep, workSurface, workingCSS } from './work-surface.mjs'
 import { workspaceFor } from '../../scripts/lib/workspace.mjs'
 import { recommend } from './bindings.mjs'
 import { linkCSS, linkHTML, sequence } from './sequence.mjs'
@@ -38,6 +38,16 @@ const picture = {
   surface:'Put the main decision on the working surface, near what it changes.'
 }
 const note=(s)=>JSON.stringify(s).replace(/[\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ')
+function taskLine(desk,row,i,pieces,seen) {
+  const hint=workStep(desk.name,row.role,i)
+  const show=!seen.has(hint)
+  seen.add(hint)
+  return [String(i+1)+'. '+row.role+' '+note(row.goal),
+    ...(show?['   '+hint]:[]),
+    ...pieces.filter(t=>t.index===i).map(t=>'   Behavior   '+t.name+'/README.md   '+t.summary)
+  ].join('\n')
+}
+
 function section(row,i,pieces,spec,turn,seen,finish) {
   const ordinary=row.role==='help'&&!spec.faq
   const label=spec.faq?'faq':ordinary?'details':row.role
@@ -91,11 +101,11 @@ export function blueprint(brief,selection) {
     '',
     ...(desk?[desk.subject,desk.instructions,desk.test]:[strategy?.first||material[head.source],stageNote(head)??picture[head.form]]),
     ...(app?['Treat plan lines as task states or related panes. One shell, one hierarchy. Preserve the active row and viewport across actions. Read references/workspaces.md.']:[]),
-    ...(glance?[glance]:[]),
+    ...(!desk&&glance?[glance]:[]),
     ...(desk?[]:head.source==='ui'||head.source==='data'||head.source==='work'?
       [example||'When inventing a sample, build the visual from a fact that changes the outcome. Replace stock artwork with something a person using it would need to see.']:
       ['Could another product use that main visual unchanged? Replace the prop with the real input, item or result.']),
-    ...(brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
+    ...(!desk&&brief.parts.some(p=>p.views>=3&&['gallery','collection'].includes(p.role)&&['photo','work'].includes(p.source))?
       ['Let visitors scan the collection together and open a detail directly from its work. Keep their place when they return.']:[]),
     ...(!app?[strategy?.more||'Cover the opening. Can you tell whose page this is from a middle view alone? Show a detail or consequence that the first view could not reveal.']:[]),
     app?'Use one compact task title. Label controls, column units and values in their working context.':'Begin each section with its subject. Delete pre-title lines and idle captions. Set headings upright. Leave uppercase monospace out of interface copy.',
@@ -112,25 +122,25 @@ export function blueprint(brief,selection) {
       ['This light cream reads as a stock treatment. Keep only if the client or a visible material establishes it. Otherwise take a ground from the subject.']:[]),
     '',
     ...(app?['Use a single type family through the controls and the records. Align number columns by unit with tabular digits. Leave long names enough room at 200% zoom.']:face?['Use the measured spacing in page.css. Drop broad letter-spacing overrides on headings. Keep wb-title in wb-heading. Use wb-chapter for a major turn and wb-subhead within one. Use wb-prose for copy, wb-control on buttons, wb-control wb-primary together on the main action and wb-link for text links. Recheck the final wording at 320px. Fit a shorter title or free up space before squeezing letters.']:[]),
-    desk?'Mount the matching behavior inside the task in layout.html. Load its CSS with page.css. Use the grids below only to test alternate states.':'Tracks show wide → phone. Repeated letters are one region.',
-    app?'Use the behavioral model with your product hierarchy. Rows in layout.html are alternate states when one replaces another.':'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.',
-    ...(overlay?['Check the subject and type together on the real crop. Adjust --wb-focus-point. On .wb-frame try data-wb-reverse for bright ground or data-wb-lift to separate a busy picture.']:[]),
-    ...(other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',
+    desk?'Mount the matching behavior inside the task in layout.html. Load its CSS with page.css. Match control styling to the product. Give the main task one title.':'Tracks show wide → phone. Repeated letters are one region.',
+    ...(desk?[]:[app?'Use the behavioral model with your product hierarchy. Rows in layout.html are alternate states when one replaces another.':'Use layout.html and page.css as a sketch. Change it if the proof gets lost. Never write copy to fill a slot.']),
+    ...(!desk&&overlay?['Check the subject and type together on the real crop. Adjust --wb-focus-point. On .wb-frame try data-wb-reverse for bright ground or data-wb-lift to separate a busy picture.']:[]),
+    ...(!desk&&other?['Compare the first view with other-cover.html on the same CSS. Use the same words and material. Pick the version where the action and what it changes read together at both widths.',
       'Other cover   '+other.wide+(other.back?' over '+other.back:'')+' → '+other.phone+'   '+stageNote(other)]:[]),
     ...(brief.carry?['Follow '+note(brief.carry.name)+' through plan lines '+brief.carry.rows.map(i=>i+1).join(' → ')+'. Read those views from the same state.']:[]),
-    ...(path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
-    ...entries.map((row,i)=>section(row,i,pieces,brief.parts[i],path[i],seen,finish[i])),
+    ...(!desk&&path.some(t=>t?.joined)?['Rows marked with a previous number share one scene. Keep the decision and its effect in view.']:[]),
+    ...entries.map((row,i)=>desk?taskLine(desk,brief.parts[i],i,pieces,seen):section(row,i,pieces,brief.parts[i],path[i],seen,finish[i])),
     '',
     ...(pieces.length?['Use a matching behavior with this project’s own material and type. Discard sample styling. Remove listeners on unmount.']:[]),
     ...(brief.carry?['Try two choices. Check the visible result and what must stay fixed. Reverse one and check the other state survives. Use data-wb-bind for text that must agree.']:[]),
-    ...(across?[across]:travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
+    ...(desk?[]:across?[across]:travel?['If one selected item changes place within the same view, move that actual item. See travel.md and travel.mjs for keyed list and media transitions with reversal.']:[]),
     ...(effects.length?['Bind only matching actors in selected.json via timeline.mjs. Commit UI state separately.']:[]),
     ...(disclosures?['For native FAQ motion use disclosures(container) from disclosure.mjs with disclosure.css. Call its disposer on unmount.']:[]),
     ...(['normal','showcase'].includes(brief.motion)&&!app?['Pick the claim a reader would want to test. Show two outcomes from the same starting point. Keep a reference still. Let the reader change what explains the difference. Build this even without a library match.']:[]),
     ...(['normal','showcase'].includes(brief.motion)&&!app?['Pause halfway. Reverse before it settles. Check the changing detail, focus and contrast at both widths. Keep the same result with reduced motion.']:[]),
     ...(brief.motion==='showcase'&&!app?['Carry one subject through related turns. Sketch the midpoint and result of each. Use the actual work for bespoke transitions.']:[]),
     ...(brief.motion==='still'?['Use immediate feedback without movement.']:[]),
-    ...(app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:
+    ...(desk?['Complete the task by keyboard. Check narrow widths, undo or recovery, and a second run with different records.']:app?['Check the task with the keyboard. Reconcile results, status, counts and empty states after changing a filter.']:
       ['Check the first, middle and last views together. Keep the same inks, type scale, spacing and subject. On phones keep choices comparable without opening details. Put the control by its result.']),
     ...(face?['Keep OFL.txt with the supplied fonts.']:[]),
     ''

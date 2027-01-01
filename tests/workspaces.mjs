@@ -5,6 +5,26 @@ import { recommend } from '../skills/taste-skill/assets/workbook/bindings.mjs'
 import { studiesFor } from '../skills/taste-skill/scripts/lib/section-studies.mjs'
 import { rates } from '../skills/taste-skill/assets/workbook/cohort/cohort.mjs'
 import { register,review,pinTargets } from '../skills/taste-skill/assets/workbook/proofing/proofing.mjs'
+import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
+import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
+const distinctions=[
+  ["Bau uns eine Wochenplanung für die Fotostudios, damit wir Räume und Technik ohne Doppelbuchung verteilen können.",'capacity','booking',/blocking resource/],
+  ["Build a support inbox for our furniture studio so we can triage damaged deliveries and draft replies.",'inbox','proof',/case and recipient/],
+  ['Inspect artwork and annotate packaging revisions','proofing','proof',/source coordinate/],
+  ['Handoff workspace to assign deliveries in bulk','queue','proof',/original key/],
+  ['Compare retention across podcast episodes in a dashboard','cohort','proof',/no reading from zero/]
+]
+for(const [offer,route,role,hint] of distinctions){
+  const scene=readBrief('dashboard',{
+    offer,reader:'Studio team',title:'Work',proof:offer,action:'Confirm this change',
+    media:'ui',views:1,motion:'calm',sections:[[role,'Inspect the active record','ui',1],['action','Confirm the change','ui',1]]
+  })
+  const {response,html}=blueprint(scene,plan(scene,{seed:800}))
+  assert.match(response,hint)
+  assert.ok(html.includes('data-workspace="'+route+'"'))
+  assert.match(response,new RegExp(route+'/README.md'))
+  assert.doesNotMatch(response,/party and total|=product view|=comparison|=controls|cover\.html|Check the first, middle and last/)
+}
 const overlapping=Array.from({length:50},(_,i)=>({x:i%2?0:.01,y:i%2?.02:.01}))
 for(const width of [22,128,400,1100]){
   const slots=pinTargets(overlapping,width,185,34)
@@ -19,6 +39,22 @@ assert.deepEqual(pinTargets([{x:.3,y:.1}],80,40),[{x:24,y:4,members:[0]}])
 assert.throws(()=>pinTargets([{x:1.04,y:0}],10,14))
 assert.throws(()=>pinTargets([],20,14,0))
 const cases=[
+  ['Bau uns eine App, um die Wochenbelegung unserer Tonstudios zu prüfen','capacity'],
+  ['A studio needs to allocate two recording rooms without double-booking.','capacity'],
+  ['Keep customer records and attachments searchable in a help desk table.','queue'],
+  ['Build a podcast analytics dashboard to see which episodes users keep coming back to','cohort'],
+  ["Bau uns eine Wochenplanung für die Fotostudios, damit wir Räume und Technik ohne Doppelbuchung verteilen können.","capacity"],
+  ["Build a support inbox for our furniture studio so we can triage damaged deliveries and draft replies.","inbox"],
+  ["Build a studio scheduling tool to reserve rooms and equipment","capacity"],
+  ["Create an internal shift planner for the team","capacity"],
+  ["Eine Übersicht für die Raumbelegung und Überschneidungen des Teams","capacity"],
+  ["Wir brauchen einen Schichtplan für die Teams zur Zuteilung von Personal","capacity"],
+  ["Shared mailbox to answer customer messages","inbox"],
+  ["Create a support inbox for customer conversations","inbox"],
+  ["Unser Kundenservice braucht ein Postfach für Nachrichten und Antwortentwürfe","inbox"],
+  ["Workspace for our team to reply to customer threads","inbox"],
+  ["Filter customer orders and keep the case visible in a table","queue"],
+  ["Show which shows keep viewers on our dashboard","cohort"],
   ['Bau uns eine Disposition, in der wir die verspäteten Lieferungen von heute finden und an die richtige Person übergeben können.','queue'],
   ['Wir brauchen eine übersichtliche Oberfläche, um die Verpackungsentwürfe unseres Studios zu vergleichen, zu kommentieren und für den Druck freizugeben.','proofing'],
   ['Build a dashboard for a podcast network to see which episodes keep listeners and where they drop off.','cohort'],
@@ -51,12 +87,21 @@ for(const [offer,name] of cases){
   const brief={offer,title:'Desk',reader:'Operations team',proof:offer,action:'Inspect',media:name==='proofing'?'work':'data',views:2,motion:'calm',sections:[['workspace','Inspect the matching item','ui',1]]}
   const picked=studiesFor('dashboard',brief)
   assert.equal(picked.workspace.name,name,offer)
-  if(name==='queue')assert(!picked.board.length)
+  if(['queue','inbox','capacity'].includes(name))assert(!picked.board.length)
   if(name==='cohort')assert(picked.board.includes('R110'))
   assert.equal(recommend(readBrief('dashboard',brief))[0]?.name,name)
   if(name!=='queue')assert.equal(fromRequest(offer,{kind:'portfolio'}).kind,'portfolio')
 }
 for(const text of [
+  'Landing page for an app for scheduling shared resources',
+  'Build a landing page for a support inbox with draft replies',
+  'Marketing site for our studio with rooms and a weekly schedule',
+  'Unsere Produktseite für den gemeinsamen Posteingang mit Antwortentwürfen',
+  'Build a weekly plan of activities for my trip',
+  'Let visitors book a hotel room on my website',
+  'Our website lists resources for scheduling workshops',
+  'Dashboard to show current support ticket count and response time trends',
+  'A blog covering how to reply to customers quickly',
   'A landing page for a support app to assign orders to our team',
   'Write a blog article about drop offs and audience retention',
   'Our packaging design portfolio showcases artwork approvals',

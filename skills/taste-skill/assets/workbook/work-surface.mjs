@@ -1,7 +1,52 @@
 // Only fixed behavior names enter the sketch. All actual content stays in
 // the private plan and the user's own record and copy sources.
+// The action tied to a workspace state outranks a similarly named shop
+// section. In a planner "booking" is a reservation of shared equipment.
+const guidance={
+  queue:{
+    layout:'Compare an in-row detail with a side inspector. Keep the deciding fields visible at laptop width. On a narrow browser, group related fields by record and preserve a path back to the same row.',
+    entry:'Lead with the key, exception and owner. Align comparable fields across records.',
+    detail:'Attach detail to its original key. Keep filters, order and selection stable.',
+    action:'Name the eligible count beside the operation. Reconcile selected, skipped and changed IDs. Restore focus after undo.'
+  },
+  cohort:{
+    layout:'Try chart over ranked rows and plot beside a compact evidence table. Choose the arrangement where the same point, base and outcome can be checked together. On narrow screens retain exact readings beside the active period.',
+    entry:'State the unit, population and time origin near the series.',
+    detail:'Use the chosen period for both the plot and the underlying values. Distinguish no reading from zero.',
+    action:'Retain the period, denominator and comparable scale when switching groups or exporting.'
+  },
+  proofing:{
+    layout:'Compare an uninterrupted preview with a narrow discussion against two registered panes. Choose by target size and how often the reviewer switches versions. On a narrow browser return from the note to the source point.',
+    entry:'Give the actual artifact the largest uninterrupted area. Identify the selected revision.',
+    detail:'Keep one source coordinate system across zoom, crop and resizes. Pair every note with its revision.',
+    action:'Attach a decision to one revision and report unresolved items before confirmation.'
+  },
+  capacity:{
+    layout:'Use a dated resource matrix to find who is occupied. Prefer a shared time axis if exact overlap is the decision. On a narrow browser switch day in place and keep all linked resources reachable.',
+    entry:'Give dates one axis and named resources the other. Align the time range and show the operating day.',
+    detail:'Keep the original interval visible until confirmation. Name the blocking resource and the first interval that fits all choices.',
+    action:'Recheck every affected resource. Save or revert the entire booking once. Show the resulting time and restore focus.'
+  },
+  inbox:{
+    layout:'Try list and full conversation, adding a separate evidence pane only when it prevents repeated switching. On a narrow browser open one conversation and return to the same filtered list.',
+    entry:'Preserve the case ID and reveal its subject and recipient before the first edit.',
+    detail:'Give the message, evidence and composer the reading width. Attach replies to case and recipient. Label internal notes separately.',
+    action:'Confirm the recipient at the action. Keep the draft until its actual outcome is known. A local copy cannot imply delivery.'
+  }
+}
+
+export function workStep(name,role,index) {
+  const pattern=guidance[name]
+  if(!pattern)throw Error('Unknown work surface.')
+  return index===0?pattern.layout:role==='action'?pattern.action:
+    role==='help'?'Keep help beside the decision it explains.':
+    role==='workspace'?pattern.entry:pattern.detail
+}
+
 export function workSurface(name){
   const instruction={
+    capacity:'Mount the schedule. Keep the date, resources and alternative time visible during editing.',
+    inbox:'Mount the thread list and reply editor. Keep the recipient visible and drafts isolated.',
     queue:'Mount the working list. Keep selection, filters and reversible actions together.',
     cohort:'Mount a measured comparison with the matching rows. Preserve the active period.',
     proofing:'Mount the registered artwork and its discussion. Preserve the revision ID.'
@@ -25,10 +70,13 @@ export const workingCSS=`
 .wb-workspace {max-inline-size:100%; min-inline-size:0; box-sizing:border-box; padding:clamp(1rem,3vw,2.4rem)}
 .wb-task {display:flex; align-items:center; flex-wrap:wrap; gap:.625rem 1rem; margin-block-end:1rem}
 .wb-task .wb-heading {flex:1 1 17rem}
-.wb-work {min-inline-size:0; font-variant-numeric:tabular-nums}
+.wb-work {min-inline-size:0}
+.wb-work :where(time,[data-numeric]) {font-variant-numeric:tabular-nums}
 .wb-workspace .wb-subhead {font-size:1.125rem; line-height:1.32}
 .wb-workspace .wb-control {font-size:.875rem; line-height:1.38}
 @media (forced-colors:none) {
+  .wb-work .wk-root {--wk-paper:var(--wb-paper,Canvas); --wk-ink:var(--wb-ink,CanvasText); --wk-accent:var(--wb-action,CanvasText); --wk-on:var(--wb-label,Canvas)}
+  .wb-work .wi-root {--wi-paper:var(--wb-paper,Canvas); --wi-ink:var(--wb-ink,CanvasText); --wi-accent:var(--wb-action,CanvasText); --wi-on:var(--wb-label,Canvas)}
   .wb-work .wq-root {--wq-paper:var(--wb-paper,Canvas); --wq-ink:var(--wb-ink,CanvasText); --wq-accent:var(--wb-action,CanvasText); --wq-on:var(--wb-label,Canvas)}
   .wb-work .wp-root {--wp-paper:var(--wb-paper,Canvas); --wp-ink:var(--wb-ink,CanvasText); --wp-accent:var(--wb-action,CanvasText); --wp-on:var(--wb-label,Canvas)}
   .wb-work .wc-root {--wc-paper:var(--wb-paper,Canvas); --wc-ink:var(--wb-ink,CanvasText); --wc-1:var(--wb-link,CanvasText); --wc-2:var(--wb-ink,CanvasText)}

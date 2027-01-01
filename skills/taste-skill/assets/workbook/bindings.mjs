@@ -6,6 +6,12 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['capacity','Check the full span of each booking against all its required resources.',
+    /\b(?:avoid overlap|reschedule|schedule|check availability|umbuchen|belegung|doppelbuchung)\b/,
+    /\b(?:shared resources|equipment|meeting rooms|resources|ressourcen|technik|räume)\b/],
+  ['inbox','Preserve an unsent reply for each conversation and recipient.',
+    /\b(?:draft a reply|draft replies|reply to|antworten entwerfen|antwortentwurf)\b/,
+    /\b(?:support threads?|customer conversations?|shared inbox|kundenanfragen|postfach)\b/],
   ['queue','Filter a list, select an explicit set of records and verify a change by stable ID.',
     /\b(?:bulk|batch|hand off|assign several|reassign|mehrfachauswahl|gesammelt übergeben|mehrere .{0,40}zuweisen)\b/,
     /\b(?:tickets|orders|deliveries|shipments|contacts|lieferungen|sendungen|bestellungen|kontakte)\b/],

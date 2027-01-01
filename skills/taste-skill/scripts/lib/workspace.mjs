@@ -5,13 +5,38 @@ import { intent } from '../direct.mjs'
 // The presence of data, a shop or a studio alone does not imply a work surface.
 const wrapper=/\b(?:marketing (?:site|page)|landing ?page|product page|sales page|launch page|promo\w* (?:site|page)|case stud(?:y|ies)|portfolio\w*|public website|blog|article|article about|tutorial|pricing page|produktseite|verkaufsseite|vermarkten|bewerben|vorstellen|vorstellung|werbeseite|webseite fur unsere app|showreel|arbeitsproben|magazin|aufsatz)\b/
 const screen=/\b(?:web ?app|internal|dashboard\w*|intern\w*|back ?office|admin\w*|crm|tool|console|workspace|workbench|screen|interface|table|view|queue|inbox|panel|portal|dispatch\w*|production team|oberflache|maske|ansicht|konsole|arbeitsbereich|bearbeitung|prufseite|ubersicht|tabelle\w*|verwaltung\w*|disposition|werkzeug|freigabe\w*|reports?|auswertung\w*|analys\w*|analytics)\b/
-const records=/\b(?:orders?|support tickets?|tickets?|issues?|shipments?|deliveries|invoices?|requests?|incidents?|leads?|partners?|accounts?|claims?|rows?|work orders?|bookings?|applicants?|contacts?|customers?|assets?|tasks?|cases?|packages?|inventory|warehouse|auftrage\w*|auftrag|bestellung\w*|pakete\w*|sendung\w*|lieferung\w*|rechnungen|anfragen|einsatze|eintrage|vorgange|kunden\w*|zeilen\w*|lagerbestand\w*|antrage|buchung\w*|aufgaben|falle|kontakte|storungen|retouren|datensatze\w*)\b/
+const records=/\b(?:orders?|(?:customer |client )?records?|support tickets?|tickets?|issues?|shipments?|deliveries|invoices?|requests?|incidents?|leads?|partners?|accounts?|claims?|rows?|work orders?|bookings?|applicants?|contacts?|customers?|assets?|tasks?|cases?|packages?|inventory|warehouse|auftrage\w*|auftrag|bestellung\w*|pakete\w*|sendung\w*|lieferung\w*|rechnungen|anfragen|einsatze|eintrage|vorgange|kunden\w*|zeilen\w*|lagerbestand\w*|antrage|buchung\w*|aufgaben|falle|kontakte|storungen|retouren|datensatze\w*)\b/
 const manage=/\b(?:assig\w*|reassign\w*|bulk|batch|hand ?off|dispatch\w*|triag\w*|redistribute|resolve|reconcile|process|mark (?:as|all|several)|change (?:the |their )?(?:owner|status)|select (?:all|several|multiple)|zustandig\w*|verteilen|ubergeb\w*|ubergab\w*|zuweis\w*|zuordn\w*|zuteil\w*|sammel\w*|stapel\w*|bearbeit\w*|auswahl|abarbeit\w*|abgleich\w*|mehrfach\w*|markier\w*|umplanen)\b/i
 const inspect=/\b(?:sort\w*|filter\w*|query|search\w*|durchsuch\w*|suchen|export\w*|verwalten)\b/
 const editorial=/\b(?:proof\w*|screenshots?|bildschirmfotos?|images?|photographs?|artworks?|revisions?|mockups?|layouts?|packaging|designs?|assets?|drafts?|edits|versions?|posters?|stills?|prints?|fotos?|bilder\w*|druck\w*|verpackung\w*|\w*entwurf\w*|korrektur\w*|version\w*|fassung\w*)\b/
 const approval=/\b(?:annotat\w*|redlin\w*|feedback|approv\w*|sign off|comment\w*|mark ?up|markup|freig\w*|freizugeb\w*|abnehm\w*|anmerk\w*|komment\w*|anheft\w*|druckfreigabe\w*)\b/
 const audience=/\b(?:cohorts?|sessions?|listeners?|viewers?|retention|subscribers?|signups?|customers?|audience|conversion\w*|users?|funnels?|episodes?|visitors?|streams?|kohorte\w*|zuhorer\w*|horer\w*|episoden|leser\w*|besucher\w*|anmeldungen|zuschauer\w*|nutzende|nutzer\w*|abschlussquote\w*|wiedergaben)\b/
-const compare=/\b(?:retention|keeps?|drop ?off\w*|churn\w*|cohorts?|conversions?|completion|attrition|returning|conversion rate|funnel\w*|drop ?outs?|ausstieg\w*|abspr\w*|abbrech\w*|abbruc\w*|abbruch\w*|erhalt\w*|zuruckkehr\w*|wiederkehr\w*|bindung|bleib\w*|verweil\w*|abspring\w*|haltequote\w*|kohorte\w*|horerbindung)\b/
+const compare=/\b(?:retention|keeps? (?:coming back|returning)|keeps? (?:our |the )?(?:listeners|users|subscribers|readers|viewers|customers)\b|drop ?off\w*|churn\w*|cohorts?|conversions?|completion|attrition|returning|conversion rate|funnel\w*|drop ?outs?|ausstieg\w*|abspr\w*|abbrech\w*|abbruc\w*|abbruch\w*|erhalt\w*|zuruckkehr\w*|wiederkehr\w*|bindung|bleib\w*|verweil\w*|abspring\w*|haltequote\w*|kohorte\w*|horerbindung)\b/
+
+// Distinguish shared inventory in time from a visitor booking one stay, and
+// a conversation with a recipient from a batch operation on ticket rows.
+const schedule=/\b(?:scheduling|schedule[rs]?|rota\w*|weekly (?:plan|board)|timetable|resource planning|booking (?:grid|board|calendar)|calendar|shift plan\w*|wochenbelegung\w*|wochenplan\w*|schichtplan\w*|belegungsplan\w*|raumplan\w*|raumbelegung\w*|einsatzplan\w*|ressourcenplan\w*|planungstool|kalender)\b/
+const resources=/\b(?:equipment|rooms?|spaces?|studios?|resources?|facilities|gear|tools|people|staff|crews?|vehicles?|drivers?|shifts?|stations?|workshops?|team|teams|technik|gerat\w*|werkzeuge|raume\w*|raum|technikteam|studios?|\w+studios?|schichten?|personal|ressourcen|platze|fahrzeuge|arbeitsplatze)\b/
+const booked=/\b(?:double book\w*|overlaps?|conflicts?|clashes|availability|assign|allocate|block time|book (?:shared|multiple)|doppelbuch\w*|konflikt\w*|uberschneid\w*|verfugbarkeit\w*|belegung\w*|planen|zuteil\w*|verteilen|umplanen|gemeinsam buchen)\b/
+const internalPlan=/\b(?:resource (?:calendar|schedule|planner|scheduling)|wochenbelegung\w*|shift schedul\w*|staff rota|schichtplan\w*|raumbeleg\w*|einsatzplan\w*|belegungsplan\w*|ressourcenplan\w*)\b/
+const mail=/\b(?:inbox\w*|help ?desk|shared mailbox|support desk|support threads?|conversations?|posteingang\w*|\w*postfach\w*|kundenservice|kundendienst|supportanfragen?|konversation\w*)\b/
+const response=/\b(?:repl(?:y|ies|ying)|respond\w*|responses?|draft\w*|recipient\w*|compose|message\w*|antwort\w*|beantwort\w*|ruckfrage\w*|empfanger\w*|nachricht\w*)\b/
+const correspondence=/\b(?:support|customer\w*|clients?|threads?|email\w*|tickets?|teammates?|kund\w*|anfragen?|mails?|email\w*|serviceanfragen?)\b/
+const composer=/\b(?:draft (?:a |the )?(?:repl(?:y|ies)|response\w*)|reply to|respond to|antworten (?:entwerfen|auf|formulieren)|antwortentwurf\w*|beantworten)\b/
+const batch=/\b(?:bulk|batch|multiple|sammel\w*|mehrfach\w*|stapel\w*)\b/
+function deskPattern(text,working){
+  if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
+  if (working && correspondence.test(text) && composer.test(text) && !batch.test(text)) return 'inbox'
+  if (mail.test(text) && /\b(?:support inbox|shared inbox|shared mailbox|helpdesk|supportpostfach|sammelpostfach|gemeinsame\w* postfach)\b/.test(text) &&
+      !batch.test(text) && !/\b(?:table|analytics|metrics|report\w*|tabelle|auswert\w*)\b/.test(text)) return 'inbox'
+  if (/\b(?:allocate|schedule|reschedule|assign)\b(?: \w+){0,4} (?:rooms|crews|shared equipment|shifts|studios|vehicles)\b/.test(text)) return 'capacity'
+  if (internalPlan.test(text) && (working||booked.test(text)||resources.test(text))) return 'capacity'
+  // A trailing "without double booking" may already have been removed
+  // as a negative. A shared room plus gear still defines a schedule.
+  const joint=/\b(?:raume?|raumen|rooms?|studios?)\b/.test(text)&&/\b(?:equipment|gear|technik|gerate\w*)\b/.test(text)
+  if (schedule.test(text) && resources.test(text) && (working||booked.test(text)||joint)) return 'capacity'
+  if (working && resources.test(text) && /\b(?:double book\w*|doppelbuch\w*)\b/.test(text)) return 'capacity'
+}
 
 // A website can be the document under review. Require location-specific
 // feedback before interpreting an otherwise public page request as a tool.
@@ -23,6 +48,8 @@ export function workspaceTask(text,known=false){
      !/\b(?:code review|source code|tourist\w*|map|karte|feedback from customers|kundenbewertungen)\b/.test(text))return 'proofing'
   if(!known&&/\b(?:marketing|marketingseite|webseite|website|home ?page)\b/.test(text)&&!screen.test(text))return
   const working=known||screen.test(text)
+  const desk=deskPattern(text,working)
+  if(desk)return desk
   if(!/\b(?:source code|code review|the code|git commit|diffs?|pull request)\b/.test(text)&&editorial.test(text)&&approval.test(text)&&(working||/\b(?:compare|review|mark up|vergleich\w*|pruf\w*|druckfreigabe)\b/.test(text)))return 'proofing'
   if(working&&audience.test(text)&&compare.test(text))return 'cohort'
   if(records.test(text)&&(manage.test(text)&&(working||/\b(?:team|assign\w*|bulk|reassign\w*|hand ?off|zuweis\w*|ubergeb\w*|mehre\w*|zustandig\w*)\b/.test(text))||working&&inspect.test(text)))return 'queue'
@@ -36,6 +63,18 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  capacity:{
+    focus:'resource',
+    subject:'A schedule for shared resources',
+    instructions:'Keep day and resource labels aligned with their bookings. Editing one reservation must preview conflicts across all its resources, with exact times and a feasible alternative when available. Preserve the original until the edit is valid and confirmed.',
+    test:'Try touching intervals, a resource in use on another row, an unavailable whole day and editing an existing reservation. Verify the proposed slot and check again at commit time. Confirm undo covers every linked resource.'
+  },
+  inbox:{
+    focus:'detail',
+    subject:'A conversation and a private draft',
+    instructions:'Keep the list, open message and response in reading order. Show the recipient and case ID in the composer. Keep replies separate from internal notes. Let the actual evidence inform the next action. Use one view at a time on narrow screens.',
+    test:'Use two customers with the same name. Start a reply, switch threads, filter the list and return. Confirm recipient, attachment, status and text. Check copy, recovery and clearing. Never claim delivery without an actual send.'
+  },
   queue:{
     focus:'scope',
     subject:'A working list with scoped selection',

@@ -10,7 +10,7 @@ import { bindings, identify, recommend } from '../skills/taste-skill/assets/work
 
 const items=bindings()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,53)
+assert.equal(ids.length,55)
 assert.equal(new Set(ids).size,ids.length)
 for(const id of ids){
   const stem=identify(id)
@@ -25,6 +25,8 @@ for(const name of ['..','../press','subtitle/foo','unknown','constructor','proto
   assert.throws(()=>identify(name))
 }
 const sample={
+  capacity:'Reschedule shared resources',
+  inbox:'Draft a reply to a support thread',
   queue:'Reassign the selected deliveries',
   proofing:'Annotate packaging revisions',
   cohort:'Compare retention across episodes',
