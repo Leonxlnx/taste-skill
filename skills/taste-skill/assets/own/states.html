@@ -79,8 +79,7 @@ let tabs = [];
 function select(index, focus) {
   items.forEach((li, i) => {
     const on = i === index;
-    tabs[i].setAttribute('aria-selected', String(on));
-    tabs[i].tabIndex = on ? 0 : -1;
+    tabs[i].setAttribute('aria-expanded', String(on));
     li.querySelector('.state-text').classList.toggle('is-on', on);
     li.querySelector('.state-card').hidden = !on;
   });
@@ -89,16 +88,14 @@ function select(index, focus) {
 function live() {
   if (wide.matches && !list.dataset.live) {
     list.dataset.live = '';
-    list.setAttribute('role', 'tablist');
     tabs = items.map((li, i) => {
       const h = li.querySelector('h3');
-      li.setAttribute('role', 'presentation'); h.setAttribute('role', 'presentation');
       const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'st-tab-' + i;
+      b.type = 'button'; b.id = 'st-tab-' + i;
       b.append(...h.childNodes);
       h.append(b);
       const card = li.querySelector('.state-card');
-      card.id = 'st-card-' + i; card.setAttribute('role', 'tabpanel'); card.setAttribute('aria-labelledby', b.id); card.tabIndex = 0;
+      card.id = 'st-card-' + i;
       b.setAttribute('aria-controls', card.id);
       b.addEventListener('click', () => select(i));
       b.addEventListener('keydown', e => {
@@ -113,14 +110,11 @@ function live() {
     select(0);
   } else if (!wide.matches && list.dataset.live !== undefined) {
     delete list.dataset.live;
-    list.removeAttribute('role');
     items.forEach((li, i) => {
       const h = li.querySelector('h3'), b = tabs[i];
       h.append(...b.childNodes); b.remove();
-      li.removeAttribute('role'); h.removeAttribute('role');
-      li.removeAttribute('role'); h.removeAttribute('role');
       const card = li.querySelector('.state-card');
-      card.hidden = false; card.removeAttribute('role'); card.removeAttribute('aria-labelledby'); card.removeAttribute('tabindex');
+      card.hidden = false;
       li.querySelector('.state-text').classList.remove('is-on');
     });
     tabs = [];
