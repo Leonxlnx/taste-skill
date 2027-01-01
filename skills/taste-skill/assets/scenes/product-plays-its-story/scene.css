@@ -15,7 +15,7 @@ html:not(.sc-js) [data-big-scene="product-plays-its-story"] .ps__replay { displa
 [data-big-scene="product-plays-its-story"] .ps__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px; height: clamp(440px, 62vh, 620px); font: 400 14px/1.4 var(--ui-font, var(--font-text)); color: var(--ink); }
 [data-big-scene="product-plays-its-story"] .ps__panel { position: relative; min-width: 0; min-height: 0; border-radius: var(--ps-r); background: var(--ps-panel); padding: 20px 22px; display: grid; align-content: start; gap: 10px; }
-[data-big-scene="product-plays-its-story"] .ps__panel h4 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+[data-big-scene="product-plays-its-story"] .ps__panel .ux__title { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 [data-big-scene="product-plays-its-story"] .ps__card { grid-row: 1 / -1; display: block; padding: 0; perspective: 1600px; background: transparent; }
 [data-big-scene="product-plays-its-story"] .ps__fig { grid-column: 2 / -1; grid-template-rows: auto auto minmax(0, 1fr); }
 
