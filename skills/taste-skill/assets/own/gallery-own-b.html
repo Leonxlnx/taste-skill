@@ -165,7 +165,7 @@
 [data-own="environment-setup"] [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 [data-own="environment-setup"] [role="tab"] { min-height: var(--btn-h); padding: var(--s-2) var(--s-4); color: var(--muted); background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 [data-own="environment-setup"] [role="tab"][aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: 500; }
-[data-own="environment-setup"] article { margin-top: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
+[data-own="environment-setup"] .recipe { margin-top: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
 [data-own="environment-setup"] pre { margin: 0; max-width: 100%; overflow-x: auto; padding-block: var(--s-2) var(--s-4); }
 [data-own="environment-setup"] :is(pre,code,samp) { font-family: var(--font-mono); font-size: var(--t-small); }
 [data-own="environment-setup"] .code-head, [data-own="environment-setup"] .output { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: var(--t-small); }
@@ -173,10 +173,10 @@
 [data-own="environment-setup"] .code-head span, [data-own="environment-setup"] .output span { color: var(--muted); }
 [data-own="environment-setup"] [data-copy] { min-height: var(--btn-h); background: transparent; border: 0; color: var(--action); cursor: pointer; padding: var(--s-1) var(--s-2); }
 [data-own="environment-setup"] .output { justify-content: flex-start; gap: var(--s-4); padding-top: var(--s-3); }
-[data-own="environment-setup"] article h3 { margin-bottom: var(--s-4); }
+[data-own="environment-setup"] .recipe h3 { margin-bottom: var(--s-4); }
 [data-own="environment-setup"] [role="status"]:not(:empty) { margin-top: var(--s-2); }
 @media (max-width: 1023px) { [data-own="environment-setup"] .setup { grid-template-columns: 1fr; } [data-own="environment-setup"] aside, [data-own="environment-setup"] .work { grid-column: 1; } [data-own="environment-setup"] aside p { max-width: 60ch; } }
-[data-own="environment-setup"] article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-own="environment-setup"] .recipe pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-own="environment-setup"] .output { align-items: baseline; }
 [data-own="environment-setup"] samp { color: var(--action); font-weight: 500; }
 
@@ -249,10 +249,10 @@
 [data-own="witness-selector"] figure { border-top: 1px solid var(--line); padding-block: var(--s-6) var(--s-3); }
 [data-own="witness-selector"] blockquote { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.28; letter-spacing: var(--display-tracking); max-width: 30ch; min-height: 2.56em; }
 [data-own="witness-selector"] figcaption { margin-top: var(--s-3); }
-[data-own="witness-selector"] figure:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); align-items: start; }
+[data-own="witness-selector"] figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); align-items: start; }
 [data-own="witness-selector"] figure > :not(.return-tag) { grid-column: 1; }
 [data-own="witness-selector"] .return-tag { grid-column: 2; grid-row: 1 / span 3; width: 168px; height: 72px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
-@media (max-width: 639px) { [data-own="witness-selector"] figure:not([hidden]) { grid-template-columns: 1fr; } [data-own="witness-selector"] .return-tag { grid-column: 1; grid-row: auto; width: 112px; height: 48px; margin-top: var(--s-4); } }
+@media (max-width: 639px) { [data-own="witness-selector"] figure { grid-template-columns: 1fr; } [data-own="witness-selector"] .return-tag { grid-column: 1; grid-row: auto; width: 112px; height: 48px; margin-top: var(--s-4); } }
 [data-own="witness-selector"] .return-tag text { fill: var(--ink); stroke: none; font: 500 15px var(--font-text); }
 [data-own="witness-selector"] figcaption b { font-weight: 500; }
 [data-own="witness-selector"] dl { display: flex; gap: var(--s-2) var(--s-4); flex-wrap: wrap; align-items: baseline; font-size: var(--t-small); margin: var(--s-5) 0 0; }
@@ -425,30 +425,30 @@
       <aside><h3>Before you run</h3><p>Install Python 3, Node or Ruby. Save this sample as <code>reading.json</code>.</p>
         <pre><code>{"station":"S4","mm":12}</code></pre><p>Run from the directory containing both files.</p></aside>
       <div class="work"><div role="tablist" aria-label="Runtime" hidden><button type="button" class="press" role="tab" aria-controls="silt-recipe-0" id="silt-tab-0">Python 3</button><button type="button" class="press" role="tab" aria-controls="silt-recipe-1" id="silt-tab-1">Node</button><button type="button" class="press" role="tab" aria-controls="silt-recipe-2" id="silt-tab-2">Ruby</button></div>
-        <article id="silt-recipe-0"><h3>Python 3</h3>
+        <div class="recipe" id="silt-recipe-0"><h3>Python 3</h3>
           <div class="code-head"><span>Source · <code>read.py</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">import json
 print(json.load(open("reading.json"))["mm"])</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">python read.py</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
-        <article id="silt-recipe-1"><h3>Node</h3>
+        </div>
+        <div class="recipe" id="silt-recipe-1"><h3>Node</h3>
           <div class="code-head"><span>Source · <code>read.cjs</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">const fs = require("node:fs");
 console.log(JSON.parse(fs.readFileSync("reading.json","utf8")).mm);</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">node read.cjs</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
-        <article id="silt-recipe-2"><h3>Ruby</h3>
+        </div>
+        <div class="recipe" id="silt-recipe-2"><h3>Ruby</h3>
           <div class="code-head"><span>Source · <code>read.rb</code></span><button class="press" type="button" data-copy="source" hidden>Copy source</button></div>
           <pre><code data-text="source">require "json"
 puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
           <div class="code-head"><span>Run command</span><button class="press" type="button" data-copy="run" hidden>Copy run command</button></div>
           <pre><code data-text="run">ruby read.rb</code></pre>
           <div class="output"><span>Expected output</span><samp>12</samp></div>
-        </article>
+        </div>
         <p role="status"></p>
       </div>
     </div>
@@ -521,12 +521,12 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
         <button class="press" type="button" role="tab" id="saltern-tab-2" aria-controls="saltern-account-2"><span class="initial" aria-hidden="true">J</span><span>Tern Yard</span></button>
       </div>
       <div class="account-stage">
-        <figure id="saltern-account-0"><blockquote>“The return slip gave me the shed number.”</blockquote><figcaption><b>Ada</b> at Flint Farm</figcaption>
-          <dl><dt>Equipment returned</dt><dd>Hedge trimmer · Shed 2</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag Shed 2"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">Shed 2</text></svg></figure>
-        <figure id="saltern-account-1"><blockquote>“We matched the pump by its tag.”</blockquote><figcaption><b>Bo</b> at Cinder Hall</figcaption>
-          <dl><dt>Equipment returned</dt><dd>Pump · Tag P16</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag P16"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">P16</text></svg></figure>
-        <figure id="saltern-account-2"><blockquote>“I could see both crates on the receipt.”</blockquote><figcaption><b>Jo</b> at Tern Yard</figcaption>
-          <dl><dt>Equipment returned</dt><dd>Lighting crates · 2 crates</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag 2 crates"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">2 crates</text></svg></figure>
+        <div class="account" id="saltern-account-0"><figure><blockquote>“The return slip gave me the shed number.”</blockquote><figcaption><b>Ada</b> at Flint Farm</figcaption>
+          <dl><dt>Equipment returned</dt><dd>Hedge trimmer · Shed 2</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag Shed 2"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">Shed 2</text></svg></figure></div>
+        <div class="account" id="saltern-account-1"><figure><blockquote>“We matched the pump by its tag.”</blockquote><figcaption><b>Bo</b> at Cinder Hall</figcaption>
+          <dl><dt>Equipment returned</dt><dd>Pump · Tag P16</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag P16"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">P16</text></svg></figure></div>
+        <div class="account" id="saltern-account-2"><figure><blockquote>“I could see both crates on the receipt.”</blockquote><figcaption><b>Jo</b> at Tern Yard</figcaption>
+          <dl><dt>Equipment returned</dt><dd>Lighting crates · 2 crates</dd></dl><svg class="return-tag" viewBox="0 0 112 48" role="img" aria-label="Return tag 2 crates"><path d="M2 6h84l22 18-22 18H2z"/><circle cx="88" cy="24" r="4"/><text x="12" y="29">2 crates</text></svg></figure></div>
       </div>
     </div>
   </div>
@@ -576,21 +576,21 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
     <div class="roster" data-assumed>
       <svg class="definitions" aria-hidden="true"><defs><g id="moss-animal-0"><g fill="var(--ink)"><path d="M8 37 0 17l15 9c4-10 17-16 28-10q6-12 18-7l9 8 13 2-14 6c-1 11-10 21-21 25-13 4-28-1-34-10z"/><path d="M33 47l-3 11 9 1-1 2H24l4-15m18 0 4 12h8v3H46l-5-14"/></g><path d="M17 31q17-11 34-5-9 15-25 14z" fill="var(--action)"/><circle cx="59" cy="16" r="2" fill="var(--bg)"/></g><g id="moss-animal-1"><g fill="var(--ink)"><path d="M7 43q-4-24 19-32 23-8 40 9l12 12-10 8-11 1q-6 15-37 11z"/><path d="M18 49l-3 11h15l3-10m16 0 3 10h14l-5-13"/></g><path d="M25 24q15-8 27 1l-4 18-23-1z" fill="var(--action)"/><circle cx="62" cy="24" r="2" fill="var(--bg)"/><path d="M73 29l10 3-8 5z" fill="var(--muted)"/></g><g id="moss-animal-2"><path d="M1 42q15 12 26-1 8-15 25-14 10-1 14-12t16-5l9 9q-2 8-15 8-7 12-20 13-16-1-24 9Q15 60 1 42z" fill="var(--ink)"/><path d="M40 37l-6 16-12 2m39-23 10 15 11-1" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M43 27l14-2 5 12-20 4z" fill="var(--action)"/><circle cx="76" cy="15" r="2" fill="var(--bg)"/></g></defs></svg>
       <div class="portraits" role="tablist" aria-label="Courier" hidden><button class="press" type="button" role="tab" id="moss-courier-0" aria-controls="moss-dossier-0"><svg viewBox="0 0 92 64" aria-hidden="true"><use href="#moss-animal-0"/></svg>Wren</button><button class="press" type="button" role="tab" id="moss-courier-1" aria-controls="moss-dossier-1"><svg viewBox="0 0 92 64" aria-hidden="true"><use href="#moss-animal-1"/></svg>Mole</button><button class="press" type="button" role="tab" id="moss-courier-2" aria-controls="moss-dossier-2"><svg viewBox="0 0 92 64" aria-hidden="true"><use href="#moss-animal-2"/></svg>Newt</button></div>
-      <article class="dossier" id="moss-dossier-0"><div class="profile"><h3>Wren</h3><p>Cargo · Letters</p>
+      <div class="dossier" id="moss-dossier-0"><div class="profile"><h3>Wren</h3><p>Cargo · Letters</p>
         <fieldset hidden><legend>Actions</legend><label><input type="radio" name="moss-action-0" value="0" checked>Fold</label><label><input type="radio" name="moss-action-0" value="1" >Signal</label></fieldset></div>
         <div class="poses"><figure><svg viewBox="0 0 280 210" role="img" aria-label="Fold, before and after. Wren fits a letter through a slot."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><path d="M105 26l12-4 11 4v79h-23z" fill="var(--muted)"/><path d="M104 55h16v5h-16z" fill="var(--surface)"/><use href="#moss-animal-0" transform="translate(13 62) rotate(0 43 40) scale(.78)"/><path d="M78 58h24v18H78z" fill="var(--bg)" stroke="var(--ink)"/><path d="m78 58 12 9 12-9" fill="none" stroke="var(--ink)"/></g><g transform="translate(145 47)"><path d="M105 26l12-4 11 4v79h-23z" fill="var(--muted)"/><path d="M104 55h16v5h-16z" fill="var(--surface)"/><use href="#moss-animal-0" transform="translate(37 62) rotate(-9 43 40) scale(.78)"/><path d="M94 56h25v3H94z" fill="var(--action)"/></g></svg><figcaption class="fact-line"><b>Fold</b><span>Fits a letter through a slot.</span></figcaption></figure>
         <figure><svg viewBox="0 0 280 210" role="img" aria-label="Signal, before and after. Wren rings a bell at the gate."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><path d="M107 105V29H80" fill="none" stroke="var(--muted)" stroke-width="5"/><g transform="rotate(0 85 32)" fill="var(--ink)"><path d="M83 30h4v8q8 1 8 14l3 4H71l4-4q0-12 8-14z"/><circle cx="85" cy="58" r="3"/><path d="M85 59v18" stroke="var(--ink)"/></g><use href="#moss-animal-0" transform="translate(8 62) rotate(0 43 40) scale(.78)"/></g><g transform="translate(145 47)"><path d="M107 105V29H80" fill="none" stroke="var(--muted)" stroke-width="5"/><g transform="rotate(-24 85 32)" fill="var(--ink)"><path d="M83 30h4v8q8 1 8 14l3 4H71l4-4q0-12 8-14z"/><circle cx="85" cy="58" r="3"/><path d="M85 59v18" stroke="var(--ink)"/></g><use href="#moss-animal-0" transform="translate(22 37) rotate(-16 43 40) scale(.78)"/></g></svg><figcaption class="fact-line"><b>Signal</b><span>Rings a bell at the gate.</span></figcaption></figure></div>
-      </article>
-      <article class="dossier" id="moss-dossier-1"><div class="profile"><h3>Mole</h3><p>Cargo · Parcels</p>
+      </div>
+      <div class="dossier" id="moss-dossier-1"><div class="profile"><h3>Mole</h3><p>Cargo · Parcels</p>
         <fieldset hidden><legend>Actions</legend><label><input type="radio" name="moss-action-1" value="0" checked>Dig</label><label><input type="radio" name="moss-action-1" value="1" >Brace</label><label><input type="radio" name="moss-action-1" value="2" >Lift</label></fieldset></div>
         <div class="poses"><figure><svg viewBox="0 0 280 210" role="img" aria-label="Dig, before and after. Mole opens a tunnel."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><path d="M70 108q10-55 54-50v50z" fill="var(--muted)"/><use href="#moss-animal-1" transform="translate(9 61) rotate(0 43 40) scale(.78)"/><path d="M88 95l5-3 4 5-8 2m17-7 3-6 5 4-2 5" fill="var(--action)"/></g><g transform="translate(145 47)"><path d="M70 108q10-55 54-50v50z" fill="var(--muted)"/><path d="M77 108q4-30 30-30v30z" fill="var(--ink)"/><use href="#moss-animal-1" transform="translate(33 66) rotate(8 43 40) scale(.78)"/><path d="M88 95l5-3 4 5-8 2m17-7 3-6 5 4-2 5" fill="var(--action)"/></g></svg><figcaption class="fact-line"><b>Dig</b><span>Opens a tunnel.</span></figcaption></figure>
         <figure><svg viewBox="0 0 280 210" role="img" aria-label="Brace, before and after. Mole props a crate."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><use href="#moss-animal-1" transform="translate(9 61) rotate(0 43 40) scale(.78)"/><path d="M112 88h5v20h-5z" fill="var(--muted)"/><g transform="rotate(-14 114 88)"><g transform="translate(81 61) scale(1.3)"><rect width="28" height="21" fill="var(--muted)"/><path d="M3 3l22 15m-22 0L25 3" fill="none" stroke="var(--surface)" stroke-width="1.8"/></g></g><path d="M72 102l-5 5h14z" fill="var(--action)"/></g><g transform="translate(145 47)"><use href="#moss-animal-1" transform="translate(24 61) rotate(-8 43 40) scale(.78)"/><path d="M112 88h5v20h-5z" fill="var(--muted)"/><g transform="rotate(0 96 96)"><g transform="translate(81 61) scale(1.3)"><rect width="28" height="21" fill="var(--muted)"/><path d="M3 3l22 15m-22 0L25 3" fill="none" stroke="var(--surface)" stroke-width="1.8"/></g></g><path d="M83 88l-10 20h14z" fill="var(--action)"/></g></svg><figcaption class="fact-line"><b>Brace</b><span>Props a crate.</span></figcaption></figure>
         <figure><svg viewBox="0 0 280 210" role="img" aria-label="Lift, before and after. Mole raises one parcel."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><use href="#moss-animal-1" transform="translate(13 60) rotate(5 43 40) scale(.78)"/><g transform="translate(85 84) scale(0.95)"><rect width="28" height="21" fill="var(--muted)"/><path d="M3 3l22 15m-22 0L25 3" fill="none" stroke="var(--surface)" stroke-width="1.8"/></g></g><g transform="translate(145 47)"><use href="#moss-animal-1" transform="translate(25 60) rotate(-15 43 40) scale(.78)"/><path d="M61 85l7-2 9-14 7 1-2 4-4 1-7 14-8 3z" fill="var(--ink)"/><g transform="translate(73 51) scale(0.95)"><rect width="28" height="21" fill="var(--muted)"/><path d="M3 3l22 15m-22 0L25 3" fill="none" stroke="var(--surface)" stroke-width="1.8"/></g></g></svg><figcaption class="fact-line"><b>Lift</b><span>Raises one parcel.</span></figcaption></figure></div>
-      </article>
-      <article class="dossier" id="moss-dossier-2"><div class="profile"><h3>Newt</h3><p>Cargo · Vials</p>
+      </div>
+      <div class="dossier" id="moss-dossier-2"><div class="profile"><h3>Newt</h3><p>Cargo · Vials</p>
         <h4 class="single">Wade</h4></div>
         <div class="poses"><figure><svg viewBox="0 0 280 210" role="img" aria-label="Wade, before and after. Newt crosses a shallow ford."><path d="M12 155q36-2 62 0t58 0m15 0q33-2 62 0t58 0" fill="none" stroke="var(--line-strong)"/><path d="M140 48v117" stroke="var(--line)"/><g transform="translate(8 47)"><path d="M0 103l26-12q30 10 65 0l37 8v12H0z" fill="var(--action)"/><path d="M26 103h12m25-5h15m20 7h9" stroke="var(--bg)" fill="none"/><use href="#moss-animal-2" transform="translate(0 62) rotate(0 43 40) scale(.78)"/></g><g transform="translate(145 47)"><path d="M0 103l26-12q30 10 65 0l37 8v12H0z" fill="var(--action)"/><path d="M26 103h12m25-5h15m20 7h9" stroke="var(--bg)" fill="none"/><use href="#moss-animal-2" transform="translate(52 55) rotate(-8 43 40) scale(.78)"/></g></svg><figcaption class="fact-line"><b>Wade</b><span>Crosses a shallow ford.</span></figcaption></figure></div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -857,7 +857,7 @@ for (const root of document.querySelectorAll('[data-own="environment-setup"]')) 
   const one = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const tabs = all('[role="tab"]');
-  const panels = all('article');
+  const panels = all('.recipe');
   const status = one('[role="status"]');
   let current, request = 0;
   function select(index) {
@@ -1042,16 +1042,16 @@ for (const root of document.querySelectorAll('[data-own="witness-selector"]')) {
   const one = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const tabs = all('[role="tab"]');
-  const figures = all('figure');
+  const accounts = all('.account');
   function select(index) {
-    figures.forEach((figure, i) => {
+    accounts.forEach((panel, i) => {
       const active = i === index;
       tabs[i].tabIndex = active ? 0 : -1;
       tabs[i].setAttribute('aria-selected', String(active));
-      figure.hidden = !active;
-      figure.tabIndex = 0;
-      figure.setAttribute('role', 'tabpanel');
-      figure.setAttribute('aria-labelledby', tabs[i].id);
+      panel.hidden = !active;
+      panel.tabIndex = 0;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
     });
   }
   function bindTabs(tabs, activate) {
