@@ -698,7 +698,12 @@ b.ontouchmove=()=>b.textContent='Moved'</script>`;
     // Sentinel receiving zero requests matters as much as the client's blocked-request notice.
     let hits = 0;
     const other = createStaticServer(root);
-    other.on('request', () => { hits++; });
+    other.on('request', req => {
+      // Some IDEs fetch only the favicon as soon as any loopback port opens.
+      // Count all fixture traffic, including any page-originated icon request.
+      if (req.method === 'GET' && req.url === '/favicon.ico' && !req.headers.origin && !req.headers.referer) return;
+      hits++;
+    });
     const port = await listenLocal(other, 5521, 5529);
     try {
       const probe = 'sentinel.json';
@@ -721,7 +726,14 @@ b.ontouchmove=()=>b.textContent='Moved'</script>`;
       const repeated = await task([['see','#probe'],['reopen'],['tap','#probe'],['see','#queue','Blocked']], 0);
       assert(repeated.every(view => view.findings.some(f => f.code === 'offline')));
       assert.equal(hits, 0);
-    } finally { await new Promise(resolve => other.close(resolve)); }
+    } finally {
+      // The sentinel has seen no request. A browser or local preview may still
+      // have a speculative TCP connection open. Match serveFolder's shutdown.
+      await new Promise(resolve => {
+        other.close(resolve);
+        other.closeAllConnections();
+      });
+    }
     console.log('ok - request guard blocks writes and a second local origin');
   }
 } finally {

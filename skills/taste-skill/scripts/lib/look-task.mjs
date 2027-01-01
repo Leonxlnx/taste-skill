@@ -4,6 +4,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { setTimeout as pause } from 'node:timers/promises';
 import { reviewCrop } from './look-crop.mjs';
+import { storageModes } from './look-storage.mjs';
 
 const keys = {
   Tab: 9, 'Shift+Tab': 9, Enter: 13, Escape: 27, Space: 32, Home: 36, End: 35,
@@ -30,6 +31,7 @@ export function readTask(file) {
     }
     if (!text(row[1])) throw bad();
     const [op, value, ...args] = row;
+    if (op === 'storage' && !args.length && storageModes.includes(value)) continue;
     if (op === 'drag' || op === 'tap') {
       if (op === 'tap' && !args.length) continue;
       if (args.length !== (op === 'tap' ? 2 : 4) || !args.every(percent)) throw bad();
@@ -278,7 +280,7 @@ async function pointer(call, path, mobile) {
   else await mouse('mouseReleased', path.at(-1), down);
 }
 
-export async function tryTask({ call, run, reopen, mobile, steps, capture, clock, view }) {
+export async function tryTask({ call, run, reopen, storage, mobile, steps, capture, clock, view }) {
   const task = { steps: steps.length, completed: 0, checkpoints: [] };
   view.task = task;
   let slider, missed;
@@ -286,6 +288,12 @@ export async function tryTask({ call, run, reopen, mobile, steps, capture, clock
     const [op, arg] = step;
     const at = i + 1;
     clock.step(view.width + 'px task step ' + at);
+    if (op === 'storage') {
+      await storage(arg);
+      (task.storage ??= []).push({ step: at, mode: arg });
+      task.completed = at;
+      continue;
+    }
     if (op === 'reopen') {
       await reviewCrop(run, view);
       await reopen();

@@ -16,6 +16,8 @@
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
   --deny-copy with --task simulates a blocked clipboard. Test recovery.
+  ["storage","blocked"] simulates denied localStorage. "full" blocks writes.
+  Put first to affect startup. ["storage","restore"] allows a retry.
   --at 320 checks large type at the end except with motion capture.
   --also detail.html checks large type at 320px on up to five relative paths.
   Separate storage. No automatic clicks.
@@ -48,6 +50,7 @@ import { checkProse } from './lib/look-prose.mjs';
 import { reflow } from './lib/look-reflow.mjs';
 import { pageFiles, inspectPages } from './lib/look-pages.mjs';
 import { readTask, localRequests, tryTask } from './lib/look-task.mjs';
+import { rehearsal } from './lib/look-storage.mjs';
 import { sheet, overview, inspectType, positions, quietHolds, lightPattern, compareLayouts, partial, summarize } from './lib/look-report.mjs';
 
 const sizes = [[1440, 900], [390, 844], [1024, 768], [768, 1024], [320, 720]];
@@ -231,6 +234,7 @@ function edgeWidths() {
 
 async function measure(browser, tab, url, size, options, pass, photos, clock, nextTab) {
   const { task, frames } = pass;
+  const simulation = task?.some(step => step[0] === 'storage') ? rehearsal(task) : null;
   const started = Date.now();
   const [width, height] = size;
   const mobile = width < 600;
@@ -247,6 +251,7 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     const visit = { events };
     visits.push(visit);
     if (offline) visit.requests = await localRequests(browser, tab, url);
+    if (simulation) await simulation.before(call);
     if (options['deny-copy']) await (await import('./lib/look-clipboard.mjs')).denyCopy(call);
     await Promise.all([
       call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
@@ -322,7 +327,8 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
             if (checkStep) await checkStep(run,view,step);
           }
         };
-        return tryTask({ call, run, reopen, mobile, steps: task, capture, clock, view });
+        const storage = mode => simulation.set(tab, mode);
+        return tryTask({ call, run, reopen, storage, mobile, steps: task, capture, clock, view });
       });
       for (const point of points) {
         clock.step(width + 'px frame at ' + point);

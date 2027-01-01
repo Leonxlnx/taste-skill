@@ -51,3 +51,29 @@ Here the downloaded file matches the selection. The interface offers a file and 
 - `discarded` means a cart, draft or edit was lost. Test blocked storage, a failed response and a retry. Reload in a fresh view to check a local save. Never send or purchase anything for a test.
 
 Agent code can import `checkOutcomes(cases)` from `scripts/lib/outcomes.mjs`. Its `failed` field counts contradictory cases. One failed case may have multiple findings.
+
+## Check a local save
+
+On a trusted, self-contained local HTML build, try saving A, change it to B, then fail that write. Can you still see B and retry it? Reopen only after retrying. Check for the **new** item and quantity. A green check or an earlier saved version can conceal a lost edit.
+
+Put the following steps in `retry.json` outside the served folder. Match the selectors and visible words to your page.
+
+```json
+[
+  ["tap","#choose-small"], ["tap","#save"], ["see","#summary","Small"],
+  ["tap","#choose-large"], ["storage","full"], ["tap","#save"],
+  ["see","#notice","Try again"], ["see","#current","Large"],
+  ["storage","restore"], ["tap","#save"], ["see","#summary","Large"],
+  ["reopen"], ["see","#summary","Large"]
+]
+```
+
+```sh
+node "<skill>/scripts/look.mjs" dist/index.html --quick --task retry.json --name retry
+```
+
+- `["storage","blocked"]` denies access to localStorage. Put it first in a second task to test startup without stored preferences.
+- `["storage","full"]` simulates a quota failure on ordinary localStorage writes. Reads and removals still work. Check that the last good record survives.
+- `["storage","restore"]` ends the simulation. The current mode follows `["reopen"]` into the fresh tab. Each task and width starts with separate storage.
+
+Review `task-1.jpg` and the visible error path. These steps exercise localStorage on the top page only. Test sessionStorage, IndexedDB, frames, cross-tab races and server responses separately if used. A task checks only the facts you put in `see`. Use sample data and never connect a test to a real transaction.
