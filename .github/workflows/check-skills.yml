@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Components gallery keeps the dither stage labelled
+        run: node tests/components-dither-stage-label.mjs

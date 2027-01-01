@@ -275,7 +275,8 @@
       const fig = stage.querySelector('.cx-obj');
       fig.dataset.cxObject = object;
       if (render === 'studio') fig.dataset.cxRender = 'studio'; else delete fig.dataset.cxRender;
-      fig.querySelector('.cx-obj__stage').removeAttribute('aria-label');
+      // the stage keeps its aria-label from the component markup: it is role="img", so an unlabelled stage (before the
+      // section comes near and init() writes the chosen object's name) fails axe role-img-alt
     }
     return stage;
   }
