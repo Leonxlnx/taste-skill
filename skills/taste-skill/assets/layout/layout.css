@@ -652,6 +652,9 @@ main .hero[data-work-window] .hero__grid > :is(.hero__art, .hero__media) {
 .hero[data-work-window] :is(.hero__art, .hero__media) > :is(.ly-piece--main,.app-frame,.d-win) {
   position: relative; inset: auto; width: 100%; min-height: 0; margin: 0;
 }
+/* a collage frame cuts its window at the frame's edge (see .hero--collage above): the general work-window scroll
+   rule must not make the role="img" art a scroll area whose aria-hidden pieces no keyboard visitor can reach */
+main .hero--collage[data-work-window] .hero__grid > .hero__art { overflow: hidden; }
 @media (min-width: 1024px) {
   .hero[data-work-window] .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
   .hero[data-work-window] .hero__text > * { margin: 0; }
