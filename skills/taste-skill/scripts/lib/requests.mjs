@@ -5,7 +5,7 @@ import { direct, directions, intent } from '../direct.mjs'
 import { entry, words } from './collection.mjs'
 import { toolWorkflow } from './utility.mjs'
 import { operationalRequest, workspaces } from './workspace.mjs'
-import { refine } from './visitor-actions.mjs'
+import { refine, visitorDecision } from './visitor-actions.mjs'
 
 const routes=JSON.parse(readFileSync(new URL('../../library/requests.json',import.meta.url),'utf8'))
 const contexts=[
@@ -51,6 +51,8 @@ const patterns=Object.fromEntries(contexts)
 function reason(sentence,kind) {
   const clean=words(intent(sentence))
   const task=toolWorkflow(clean,kind)||operationalRequest(clean,kind)
+  const decision=visitorDecision(clean,kind||task?.kind)
+  if(decision)return {kind:decision.kind,basis:'action',topic:decision}
   if(task)return task
   if(kind)return {kind,topic:subjectFor(clean,kind)}
   const promotion=/\b(?:landing ?page|marketing|promote|bewerben|produktseite|webseite fur unsere app|website for our app)\b/.test(clean)

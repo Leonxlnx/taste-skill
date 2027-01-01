@@ -107,7 +107,7 @@
       "L07",
       "T061"
     ],
-    "check": "Change performances and follow one event into its venue information or saved programme."
+    "check": "Change performances. Check the venue and local start time in the actual calendar file. Confirm an import only when a calendar service verifies it."
   },
   {
     "id": "service",
@@ -414,6 +414,32 @@
       "T024"
     ],
     "check": "Change one source value and follow it into the resulting record."
+  },
+  {
+    "id": "sound-edit",
+    "kinds": [
+      "software"
+    ],
+    "goal": "Hear what the editor changes in one recording and recover the original.",
+    "evidence": "A cleared excerpt, its edited output, real durations and the cuts that map one timeline to the other.",
+    "candidates": [
+      "R405",
+      "N35"
+    ],
+    "check": "Switch inside a phrase, in a removed pause and at the end. Preserve the word being heard. Stop the old player before starting the new one."
+  },
+  {
+    "id": "excursions",
+    "kinds": [
+      "site"
+    ],
+    "goal": "Choose an outing that fits the return deadline and check the whole journey.",
+    "evidence": "Comparable routes, actual distances, realistic travel times, stops, transfer rules and the chosen time window. Use an elevation profile only with measured heights.",
+    "candidates": [
+      "R109",
+      "R146"
+    ],
+    "check": "Vary the return deadline. Check every eligible option against the named ranking and unit, including a tie, no match and an exact fit. Verify the saved choice after a reload."
   },
   {
     "id": "software",

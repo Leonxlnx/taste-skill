@@ -40,6 +40,7 @@ assert.equal(compact.findings[0].where.length,2)
 const sample={...compact,arrival:[],depth:[],visits}
 assert.doesNotMatch(pageFor(sample),/<script|<img\b|<iframe|onerror=alert\(\)>/i)
 assert.match(pageFor(sample),/&lt;img/)
+await assert.rejects(review('http://127.0.0.1:8888/',{out,outcomes:[]}),/outcome cases/)
 assert.throws(()=>pageFor({...sample,arrival:[{image:'../secret.jpeg'}]}))
 console.log('PASS saved choices, private folder guard, motion evidence, manual review cases and escaped output')
 if(!process.argv.includes('--no-browser')){
@@ -47,12 +48,20 @@ if(!process.argv.includes('--no-browser')){
  const server=await serveFolder(dir)
  try{
    const url=server.url(join(dir,'index.html'))
-   const saved=await review(url+'?missing',{kept,out,focused:true,selectors:['main > section:first-child','#dates']})
+   const saved=await review(url+'?missing',{kept,out,outcomes:[
+      {type:'effect',target:'calendar',requested:'private-choice-467',confirmed:null,success:true},
+      {type:'rank',order:'max',picked:'local-422',rows:[{id:'local-422',eligible:true,value:5}]}
+    ],focused:true,selectors:['main > section:first-child','#dates']})
    assert.ok(saved.problems>0)
+    assert.deepEqual(saved.outcomes,{ranks:1,effects:1,failed:1})
+    assert.ok(saved.findings.some(f=>f.section==='Visitor result'&&f.where[0]==='Case 1'))
    assert.ok(saved.findings.some(f=>f.text.includes('missing.webp')))
    const result=readFileSync(join(out,'report.json'),'utf8')
    assert.doesNotMatch(result,/fixture-value|sensitive|personal=|\?missing/)
-   const report=JSON.parse(result)
+   const page=readFileSync(join(out,'index.html'),'utf8')
+    assert.match(page,/Calendar import is unconfirmed/)
+    assert.doesNotMatch(result+page,/private-choice-467|local-422/)
+    const report=JSON.parse(result)
    assert.equal(report.arrival.length,2)
    assert.deepEqual(report.depth.map(v=>v.width),[1440,390,320])
    assert.equal(report.visits.length,4)

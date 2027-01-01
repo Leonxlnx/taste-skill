@@ -4,7 +4,8 @@
     node <skill>/scripts/review.mjs http://127.0.0.1:3000/ --out NEW_FOLDER
       [--kept taste-studies.md | --expect N28,T031] [--focused] [--advisory]
       [--selectors chapters.json] [--title h1] [--action "[data-primary]"]
-      [--subject "#hero-photo"] [--ink] [--json]
+      [--subject "#hero-photo"] [--ink] [--json] [--outcomes results.json]
+  --outcomes checks observations from your own local action tests. See references/outcomes.md.
   Node 22+ and local Chrome, Edge or Chromium. Trusted loopback builds only.
   Writes private local images, index.html and report.json in a fresh directory.
   --focused is for a single tool or a short task. --advisory relaxes the
@@ -20,6 +21,7 @@ import {inspectArrival} from './arrival.mjs'
 import {inspectDepth} from './depth.mjs'
 import {inspectVisits,localUrl} from './sequence.mjs'
 import {pageFor} from './lib/review-page.mjs'
+import {checkOutcomes} from './lib/outcomes.mjs'
 
 const read=file=>readFileSync(file,'utf8').replace(/^\uFEFF/,'')
 const catalog=new Map(JSON.parse(read(new URL('../assets/collection/parts.json',import.meta.url))).map(
@@ -55,7 +57,7 @@ export function compareStudies(codes,views){
      check:expected&&(!normal.length||normal.some(v=>!v.visible))}
  })
 }
-export function summarize({url,codes,arrival,depth,visits}){
+export function summarize({url,codes,arrival,depth,visits,outcomes}){
  const issues=new Map(),add=(section,view,list,level)=>{
    for(const text of list){
      const key=JSON.stringify([section,level,text])
@@ -84,9 +86,12 @@ export function summarize({url,codes,arrival,depth,visits}){
      x.code+' '+x.name+' was not confirmed while scrolling. Check any required interaction, replacement or changed plan.'
    ],'note')
  }
+ if(outcomes)for(const issue of outcomes.findings)
+   add('Visitor result','Case '+issue.index,[issue.text],'problem')
  const findings=[...issues.values()]
  return {url,problems:findings.filter(f=>f.level==='problem').length,
-   notes:findings.filter(f=>f.level==='note').length,findings,studies}
+   notes:findings.filter(f=>f.level==='note').length,findings,studies,
+   ...(outcomes&&{outcomes:{ranks:outcomes.ranks,effects:outcomes.effects,failed:outcomes.failed}})}
 }
 const slug=(name,w)=>name+'-'+w+'.jpg'
 export async function review(url,options={}){
@@ -94,6 +99,7 @@ export async function review(url,options={}){
  const {out,title,action,subject,advisory=false,focused=false,ink=false,selectors}=options
  if(!out)throw Error('Choose a new private folder with --out.')
  if(selectors&&(!Array.isArray(selectors)||!selectors.length||selectors.some(s=>typeof s!=='string'||!s.trim())))throw Error('Expected an array of CSS selectors.')
+ const outcomes=options.outcomes===undefined?undefined:checkOutcomes(options.outcomes)
  const base=lockDir(resolve(out)),write=(name,data)=>writeNew(join(base,name),data)
  const step=options.onStep||(()=>{})
  step('Opening the page in two fresh browser contexts')
@@ -113,20 +119,24 @@ export async function review(url,options={}){
  })
  // A preview URL may carry a draft choice in its query or fragment.
  const {origin,pathname}=new URL(safe)
- const summary=summarize({url:origin+pathname,codes,arrival,depth,visits})
+ const summary=summarize({url:origin+pathname,codes,arrival,depth,visits,outcomes})
  const report={...summary,focused,advisory,ink,arrival,depth,visits}
  write('report.json',JSON.stringify(report,null,2)+'\n')
  write('index.html',pageFor(report))
  return {path:join(base,'index.html'),...summary}
 }
 async function run(){
- const strings=['out','kept','expect','selectors','title','action','subject']
+ const strings=['out','kept','expect','selectors','title','action','subject','outcomes']
  const flags=['focused','advisory','ink','json']
  const {positionals,values:v}=parseArgs({allowPositionals:true,options:Object.fromEntries(
    [...strings,...flags].map(k=>[k,{type:strings.includes(k)?'string':'boolean'}]))})
  if(positionals.length!==1)throw Error('node review.mjs http://127.0.0.1:3000/ --out NEW_FOLDER')
  const selectors=v.selectors===undefined?undefined:JSON.parse(read(v.selectors))
- const info=await review(positionals[0],{...v,selectors,onStep(s){if(!v.json)console.error(s+'…')}})
+ let outcomes
+ if(v.outcomes!==undefined){
+   try{outcomes=JSON.parse(read(v.outcomes))}catch{throw Error('Provide outcome observations in a readable JSON file.')}
+ }
+ const info=await review(positionals[0],{...v,selectors,outcomes,onStep(s){if(!v.json)console.error(s+'…')}})
  if(v.json)console.log(JSON.stringify(info,null,2))
  else{
    console.log(info.path)

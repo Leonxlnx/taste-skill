@@ -55,6 +55,10 @@ Make a private list of decisions for the visit. For each, connect a real piece o
 - **A place.** Show an identifying view, one reason to go, the terms of a visit, and a way to find it. The closing view can double as something worth saving.
 - **A portfolio.** Let the work choose the frame. Carry one recognisable detail from an index into a study, a full-scale use and its credit.
 
+## Test the promise in the request
+
+A sound editor needs audible evidence. Start on demand, switch between the same spoken words and preserve the phrase across cuts. Raw and edited seconds can differ. A visitor choosing a day trip needs the return deadline, transfer times and total riding distance. Confirm the recommendation across the whole eligible set. A venue needs the right performance and local time inside its calendar file. Only a provider can confirm an import. [Check these outcomes](outcomes.md) after changing the choice.
+
 ## Bring the evidence into the build
 
 Write `brief.json` yourself. Run the workbook. Choose actual materials first. Use locally licensed photographs, model frames, vector icons, product data, typography or the interface itself. If no image generator is available, choose a composition those materials can carry. Never fill a photograph-shaped hole with a drawing unrelated to the business.

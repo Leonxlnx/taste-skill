@@ -5,6 +5,7 @@ import { readBrief } from '../../assets/workbook/brief.mjs'
 import { workStep } from '../../assets/workbook/work-surface.mjs'
 import { workspaceFor } from './workspace.mjs'
 import { samplesPhoto } from './utility.mjs'
+import { audibleEdit } from './visitor-actions.mjs'
 import { intent } from '../direct.mjs'
 import { entry, words } from './collection.mjs'
 
@@ -12,6 +13,15 @@ const quiet=new Set(['help','contact','newsletter','booking','action','trust'])
 const visual=new Set(['photo','work','model','film'])
 const read=s=>words(intent(s))
 const hit=(phrase,re)=>re.test(phrase)
+
+// Read affirmative pairs before intent() removes ordinary negative requests.
+// Two images alone are insufficient. Their framing must be comparable.
+function alignedPair(goal){
+  const pair=read(goal.replace(/\b(?:with and without|without and with|mit und ohne|ohne und mit)\b/giu,' abpair '))
+  return /\babpair\b/.test(pair)&&
+    /\b(?:same|matched framing|registered|aligned|identical|fixed (?:view|crop)|selbe[mnrs]?|gleiche[mnrs]?|de[nmr]selben|dasselbe|deckungsgleich\w*|identisch\w*)\b/.test(pair)&&
+    !/\b(?:plans?|subscriptions?|features?|memberships?|tarif\w*|mitgliedschaft\w*|different (?:angles?|crops?|views?)|(?:ander\w*|unterschiedlich\w*) (?:winkel\w*|perspektiv\w*|aus(?:schnitt\w*|richtung)))\b/.test(pair)
+}
 
 function propose(ctx) {
   const {kind,part,views:n,opening,carry,subject,project,shared,still}=ctx
@@ -48,6 +58,8 @@ function propose(ctx) {
   if(is('careers')&&!images)return need('Keep the open roles and the application path direct.')
   if(['capacity','inbox','worksheet'].includes(ctx.workspace))
     return need(workStep(ctx.workspace,role,opening?0:1))
+  if(is('action','visit','booking')&&says(/\b(?:calendar file|calendar export|to (?:\w+ )?calendar|ics|icalendar|kalenderdatei|(?:in|im) (?:\w+ )?kalender)\b/))
+    return need('Keep the chosen event, local start, time zone and venue in the file. Offer the download or open the calendar. Do not claim a calendar accepted it without a verified response.')
   if(quiet.has(role))return need('Keep the route, credits or control direct. Carry the existing selection in ordinary HTML.')
   if(/\b(?:plain text only|(?:no|without) (?:any )?(?:effects?|animations?|motion)|text only|nur text|nur als text|(?:keine?|ohne) (?:animierte\w* )?(?:effekte?|animation\w*|bewegung))\b/.test(words(part.goal)))return need('Keep the requested text treatment.')
   if(!text)return need('No positive visual task in this row.')
@@ -97,6 +109,8 @@ function propose(ctx) {
   // animation just because somebody is looking at a dashboard.
   if(stock&&(stats||images)&&says(/\b(?:total|of|reserved|used|remaining|gesamt\w*|davon|von|reserviert\w*|verbleibend\w*|belegt)\b/))
     return offer(art?'R378':'R022','Use the same observed total and reserved counts on every view. Leave the actual availability in text.')
+  if(kind!=='dashboard'&&(ui||art||data)&&audibleEdit(text))
+    return offer('R405','Match the same phrase in the raw and edited excerpts. Map the playhead through actual cut times. Switching in a removed gap lands on the next retained word. Start silent and never overlap players.')
   if(stats) {
     if(says(/\b(?:forecast\w*|predic\w*|prognose\w*|vorhersag\w*)\b/))
       return offer('R320','Separate the observed series from projections at the exact last observation. Name the horizon.')
@@ -157,6 +171,9 @@ function propose(ctx) {
   }
 
   // Timed visits, actual directions and physical changes of scale.
+  if(picture&&says(/\b(?:hallenplan\w*|saalplan\w*|raumplan\w*|lageplan\w*|(?:venue|museum|hall|arena|indoor|exhibition) (?:plan|map)|plan of the (?:hall|venue))\b/)&&
+     says(/\b(?:sektor\w*|bereich\w*|raum(?:e|en)?|halle[n]?|wand\w*|wande\w*|stande|saal|zones?|rooms?|sectors?|booths?|areas?|galleries|gallery|walls?|exhibits?|entrances?)\b/))
+    return offer('R193','Bind named zones to a real floor plan. One selection updates the matching detail, availability and text list together. For a single floor omit the exploded view.')
   if(art&&says(/\b(?:floor plans?|storeys?|levels of the building|grundriss\w*|stockwerk\w*|etagen?)\b/))
     return offer('R193','Locate the same room in plan and elevation. Keep the written route available at every floor.')
   if((art||data)&&says(/\b(?:elevation|trail|ascent|contour|hohenmeter|wanderweg\w*|anstieg\w*|hohenprofil)\b/))
@@ -194,6 +211,8 @@ function propose(ctx) {
     return need('Keep showtimes and availability stationary. Carry the selected title into a compact list of times and the saved plan.')
   if(is('visit'))return need('Keep dates, directions and access information directly readable. Use a map only with verified positions.')
 
+  if(images&&picture&&is('compare','story','feature','proof','process','demo')&&alignedPair(part.goal))
+    return offer('R272 R214','Keep one crop fixed. Expose both states with labelled choices on touch and keyboard. Only use a local comparison window if the same landmark stays aligned at both widths.')
   // Inspectable commercial and editorial objects. An item count is evidence,
   // not a request for the tool to repeat an image to fill a shape.
   if(art&&says(/\b(?:before and after|retouch\w*|grading|proof types?|colour proof|restor\w*|vorher nachher|vorher und nachher|bearbeitete fassung|farbkorrektur\w*|andruck\w*|retusche|restaurier\w*)\b/)&&images&&is('compare','story','feature','proof','process','demo'))
