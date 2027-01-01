@@ -512,6 +512,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="pricing"] .pr-price { margin: 4px 10px 0; display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 14px; }
 [data-pair="pricing"] .pr-price b { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
 [data-pair="pricing"] .pr-plan dl { margin: 18px 10px 0; display: grid; grid-template-columns: 92px 1fr auto; gap: 11px 12px; align-items: center; font-size: 13px; }
+[data-pair="pricing"] .pr-plan dd.pr-val { display: grid; grid-template-columns: subgrid; grid-column: 2 / -1; align-items: center; }   /* spans the dl's bar and value columns, so the bar/seat dots and the value stay the row's second and third tracks */
 [data-pair="pricing"] .pr-plan dt { color: var(--muted); } [data-pair="pricing"] .pr-plan dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 /* the differences are drawn to one scale, not listed: 1 against 10 million, 7 against 90 days */
 [data-pair="pricing"] .pr-bar { height: 6px; border-radius: 3px; background: rgb(20 28 21 / .09); overflow: hidden; }
@@ -3074,9 +3075,9 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <path d="M163 38V96" stroke="#1d3a22" stroke-dasharray="2 3"/><rect x="158.500" y="42" width="9" height="9" rx="2" transform="rotate(45 163 46.500)" fill="#1d3a22"/></svg>
   <h5>Free<i>1 show</i></h5>
   <div class="pr-price"><b>$0</b><span>for as long as you like</span></div>
-  <dl><dt>Plays</dt><div class="pr-bar"><span style="width:10%"></span></div><dd>1 million</dd>
-      <dt>History</dt><div class="pr-bar"><span style="width:8%"></span></div><dd>7 days</dd>
-      <dt>Seats</dt><div class="pr-seats"><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><dd>3</dd></dl>
+  <dl><dt>Plays</dt><dd class="pr-val"><span class="pr-bar"><span style="width:10%"></span></span><span>1 million</span></dd>
+      <dt>History</dt><dd class="pr-val"><span class="pr-bar"><span style="width:8%"></span></span><span>7 days</span></dd>
+      <dt>Seats</dt><dd class="pr-val"><span class="pr-seats"><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span><span>3</span></dd></dl>
   <div class="pr-go">Start free plan</div>
 </div>
 
@@ -3098,9 +3099,9 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <rect x="246" y="56" width="96" height="18" rx="5" fill="#17301f" stroke="#c6f19d" stroke-opacity=".4"/><text x="254" y="68.500" font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#c6f19d">ep. 42 published</text></svg>
   <h5>Team<i>Most teams pick this</i></h5>
   <div class="pr-price"><b>$49</b><span>a month, for the whole team</span></div>
-  <dl><dt>Plays</dt><div class="pr-bar"><span style="width:100%"></span></div><dd>10 million</dd>
-      <dt>History</dt><div class="pr-bar"><span style="width:100%"></span></div><dd>90 days</dd>
-      <dt>Seats</dt><div class="pr-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><dd>No limit</dd></dl>
+  <dl><dt>Plays</dt><dd class="pr-val"><span class="pr-bar"><span style="width:100%"></span></span><span>10 million</span></dd>
+      <dt>History</dt><dd class="pr-val"><span class="pr-bar"><span style="width:100%"></span></span><span>90 days</span></dd>
+      <dt>Seats</dt><dd class="pr-val"><span class="pr-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>No limit</span></dd></dl>
   <div class="pr-go">Start 14 days of Team</div>
   <span class="pr-check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#10200f" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8.500l3 3 6-7"/></svg></span>
 </div>
