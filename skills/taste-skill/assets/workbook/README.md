@@ -73,6 +73,7 @@ Write the thing a person can finish in a single row. The workbook lists matching
 |---|---|
 | `["event","Pick a screening and save it to my calendar","data",5]` | Check the event ID, date, venue time zone and duration in the [calendar file](calendar/README.md). |
 | `["gallery","Open a project from the index and return to it","work",8]` | Restore [the selected entry](folio/README.md), focus and scroll position. |
+| `["action","Edit quantities in the shopping bag and save the list","ui",1]` | Preserve each [variant and quantity](basket/README.md). Check the subtotal, undo and a failed save before clearing anything. |
 | `["configurator","Choose fabric and size to check availability","photo",6]` | Use the same [variant](stock/README.md) for the preview, stock check, price and bag. |
 | `["visit","Check the transfer from a ferry to the connecting train","data",4]` | Verify [both legs](timetable/README.md) and the minimum connection against the actual timetable. |
 

@@ -1,0 +1,74 @@
+/* Place in a drawer, beside a catalog or on the final review page. */
+.wb-basket-body {
+  --bb-rule: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  container: wb-basket / inline-size;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.wb-basket-body * { box-sizing: border-box }
+.wb-basket-body [hidden] { display: none }
+.wb-basket-body :is(h2, p, ul) { margin: 0 }
+.wb-basket-body button {
+  appearance: none;
+  min-block-size: max(42px, 2.45em);
+  min-inline-size: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  padding: .5em;
+}
+.wb-basket-body button:disabled { opacity: .46; cursor: default }
+.wb-basket-body button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.wb-basket-heading { font-size: 1.46em; line-height: 1.15; font-weight: 580 }
+.wb-basket-lines { list-style: none; padding: 0 }
+.wb-basket-body .wb-basket-lines { margin-block-start: 1.5em }
+.wb-basket-row {
+  border-block-start: var(--bb-rule); padding-block: 1.15em .85em;
+  display: grid; align-items: start; gap: .85em;
+  grid-template-columns: minmax(0, 1fr) fit-content(43%);
+}
+.wb-basket-row:has(.wb-basket-art) { grid-template-columns: 19% minmax(0, 1fr) fit-content(34%) }
+.wb-basket-art { width: 100%; aspect-ratio: 1; object-fit: contain; align-self: start }
+.wb-basket-copy { display: grid; gap: .24em; min-inline-size: 0 }
+.wb-basket-title, .wb-basket-sum { font-weight: 600 }
+.wb-basket-amount, .wb-basket-sum { text-align: end; justify-self: end; min-inline-size: 0 }
+.wb-basket-quantities { display: flex; align-items: center; flex-wrap: wrap; margin-block-start: .28em; margin-inline-start: -.44em }
+.wb-basket-count { text-align: center; min-inline-size: 1.75em }
+.wb-basket-variant, .wb-basket-body .wb-basket-remove { font-size: .89em }
+.wb-basket-body :is(.wb-basket-more,.wb-basket-less) { font-size: 1.15em; min-inline-size: max(42px,2.1em); padding: .1em }
+.wb-basket-body .wb-basket-remove, .wb-basket-body .wb-basket-undo {
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.wb-basket-body .wb-basket-undo { padding-inline: 0 }
+.wb-basket-total { display: flex; gap: 1ch; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding-block: 1.1em; border-block-start: var(--bb-rule); font-size: 1.1em }
+.wb-basket-actions { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.wb-basket-body .wb-basket-save { color: var(--basket-paper, #fff); background: var(--basket-ink, #171717); padding: .87em 1.15em; font-weight: 570; border-radius: var(--basket-radius, .25em) }
+.wb-basket-body .wb-basket-save:focus-visible { outline-color: var(--basket-ink, #171717) }
+.wb-basket-body .wb-basket-message:not(:empty), .wb-basket-body .wb-basket-empty { padding-block: 1em }
+@container wb-basket (max-width: 30em) {
+  .wb-basket-body .wb-basket-row {
+    grid-template-columns: minmax(0, 1fr) fit-content(36%);
+    column-gap: .45em;
+    row-gap: .22em;
+  }
+  .wb-basket-body .wb-basket-row:has(.wb-basket-art) {
+    grid-template-columns: min(23cqi, 6em) minmax(0, 1fr) fit-content(33%);
+  }
+  .wb-basket-copy { display: contents }
+  .wb-basket-art { grid-column: 1; grid-row: 1 / span 3; align-self: center }
+  .wb-basket-title { grid-column: -3; grid-row: 1 }
+  .wb-basket-variant { grid-column: -3 / -1; grid-row: 2 }
+  .wb-basket-quantities { grid-row: 3; grid-column: -3 / -1; margin-block: 0 }
+  .wb-basket-amount { grid-column: -2; grid-row: 1 }
+}
+@container wb-basket (max-width: 15em) {
+  .wb-basket-quantities { margin-inline-start: 0 }
+  .wb-basket-body .wb-basket-row, .wb-basket-body .wb-basket-row:has(.wb-basket-art) { grid-template-columns: minmax(0,1fr); gap: .4em }
+  .wb-basket-body .wb-basket-row .wb-basket-art { inline-size: min(4em, 45cqi) }
+  .wb-basket-amount { justify-self: start }
+  .wb-basket-body .wb-basket-row > *:not(.wb-basket-copy), .wb-basket-copy > * { grid-column: 1; grid-row: auto }
+}

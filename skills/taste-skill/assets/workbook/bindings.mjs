@@ -160,6 +160,10 @@ const options = [
   ['signet','Animate existing parts of an identity mark on focus and hover.',
     /hover|focus|animate|point at|fokus|berühren|animiere|drüberfähr/,
     /wordmark|brand mark|studio name|\blogo\b|wortmarke|bildmarke|signet/],
+  ['basket','Review exact variants, update the item count, undo an edit and keep a local selection.',
+    /\b(?:basket|shopping bag|bag|cart|shopping list|order list|warenkorb|einkaufsliste|bestellliste)\b/,
+    /\b(?:quantit(?:y|ies)|line totals?|subtotals?|item counts?|each item|each variant|pieces?|mengen?|anzahl|zwischensumme|stück(?:e|zahl|zahlen)?)\b/,
+    /\b(?:change|edit|adjust|remove|check|save|keep|review|update|undo|ändern|entfernen|prüfen|sichern|speichern|bearbeiten|anpassen|aktualisieren)\b|(?:^|\s)(?:änder|prüf|erhöh|zähl|lösch|korrigier)\w*/],
   ['stock','Link a material and size to real price, availability and a bag.',
     /weave|fabric|finish|material|textile|linen|leather|wool|stoff|gewebe|oberfläche|leder|filz/,
     /sizes?|variant|stock|availability|small|large|größe|gröss|bestand|verfügbar/],
@@ -228,6 +232,7 @@ const publicActions={
   reserve:    ['place','site'],
   atlas:      ['place','site'],
   stock:      ['product'],
+  basket:     ['product'],
   spread:     ['product','place'],
   folio:      ['portfolio'],
   route:      ['site','portfolio']
@@ -255,6 +260,10 @@ function visitor(name,kind,{role,source,views},text) {
   if(name==='spread')return (interactive||role==='configurator')&&
     /box|assortment|sampler|schachtel|paket/.test(text)&&
     /fill|pick|put|choose|build|pack|zusammenstell|auswähl|füllen/.test(text)
+  if(name==='basket')return (interactive||['action','configurator','collection','pricing'].includes(role))&&
+    !/\b(?:gift bag|canvas bag|woven basket|laundry basket|paper bag|bike basket|bag size|bin bag|market basket analysis|tragetasche|stofftasche|wäschekorb|korbgeflecht)\b/.test(text)&&
+    (/\b(?:basket|cart|shopping bag|shopping list|order list|warenkorb|einkaufsliste|bestellliste)\b/.test(text)||
+      /\b(?:items?|totals?|prices?|subtotal|pieces?|order|line|cart|remove|checkout|quantit(?:y|ies))\b/.test(text))
   if(name==='stock')return (interactive||role==='configurator')&&
     /sizes?\b|größ|gröss/.test(text)&&/price|availability|available|stock|bag|cart|preis|bestand|verfüg|warenkorb/.test(text)&&
     /pick|select|choose|check|change|switch|compare|wähl|änder|prüf|wechsel|vergleich/.test(text)
@@ -284,7 +293,7 @@ export function recommend(brief,allow=()=>true) {
     if(/\b(?:never|without(?! (?:losing|moving|resetting|leaving)\b)|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne(?! [^,.!?]{0,64}zu (?:verlieren|löschen|verlassen|ändern)\b))\b/.test(text))continue
     if(!page&&brief.kind&&!['ui','data'].includes(spec.source))continue
     const match=(page?publicOptions:options).find(([name,,...groups])=>
-      name!=='disclose'&&(!still||name==='calendar')&&!chosen.has(name)&&allow(name,index)&&
+      name!=='disclose'&&(!still||name==='calendar'||name==='basket')&&!chosen.has(name)&&allow(name,index)&&
       (page?text.split(/[.!?;]\s+/).some(t=>visitor(name,brief.kind,spec,t)&&related(name,groups,t))
         :related(name,groups,text)))
     if(!match)continue

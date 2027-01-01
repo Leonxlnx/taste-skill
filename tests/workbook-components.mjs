@@ -10,7 +10,7 @@ import { bindings, identify, recommend } from '../skills/taste-skill/assets/work
 
 const items=bindings()
 const ids=items.map(x=>x.name).sort()
-assert.equal(ids.length,59)
+assert.equal(ids.length,60)
 assert.equal(new Set(ids).size,ids.length)
 for(const id of ids){
   const stem=identify(id)
@@ -74,6 +74,7 @@ const sample={
   specimen:'Enter your own text in the typeface',
   imprint:'Wortmarke mit dem Menü verbinden',
   signet:'Let the logo animate on focus',
+  basket:'Edit quantities in the shopping bag and verify the subtotal',
   stock:'Check which sizes are still available in this fabric',
   press:'Zwei Druckfarben mischen',
   edition:'Choose inks before adding to cart',
