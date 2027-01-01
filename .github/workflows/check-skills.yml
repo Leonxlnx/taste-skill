@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Quote stack slides put the group role on div.card hosts
+        run: node tests/quote-stack-card-role.mjs
