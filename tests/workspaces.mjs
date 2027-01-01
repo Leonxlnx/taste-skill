@@ -8,6 +8,7 @@ import { register,review,pinTargets } from '../skills/taste-skill/assets/workboo
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 const distinctions=[
+  ["Build a dashboard for our engineering team to monitor API latency and errors.",'monitor','proof',/time interval/],
   ["Build a CRM dashboard for our design studio to manage sales opportunities.",'pipeline','proof',/selected opportunity/],
   ["Build a dashboard for our bookshops to see how sales changed by location in the last four weeks.",'breakdown','proof',/matched rows/],
   ["Build an inventory spreadsheet for our tile showrooms so we can count boxes at each location.",'worksheet','proof',/unmeasured/],

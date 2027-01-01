@@ -46,6 +46,7 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 
 - [Pipeline](../assets/workbook/pipeline/README.md) connects stage moves and a due list. Use an account lookup or a sales breakdown for different questions.
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
+- [Service monitor](../assets/workbook/monitor/README.md) connects latency, errors and source rows at the same timestamp. Use it when investigating a spike in a service.
 - [Breakdown](../assets/workbook/breakdown/README.md) pairs readings by date and group. Compare additive changes and inspect gaps at the source.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
 - [Proofing](../assets/workbook/proofing/README.md) connects a revision, source point and note across resizes. A resolution is local to that note.
@@ -53,6 +54,14 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 - [Capacity](../assets/workbook/capacity/README.md) checks linked bookings, adjacent slots and the next available time. Use the pure functions with a custom time axis or mount the dated matrix.
 - [Inbox](../assets/workbook/inbox/README.md) keeps replies keyed by thread and recipient while search and status change. Evidence can be mounted in the conversation.
 - Existing patterns include [partial retries](../assets/workbook/retry/README.md), [record comparison](../assets/workbook/records/README.md), [time intervals](../assets/workbook/interval/README.md) and [local sorting](../assets/workbook/sorting/README.md). Select only the behavior supported by the real input.
+
+## Investigate service performance
+
+Decide what contributed to the spike. A time axis shared by latency and failures lets the reader compare signals with different units. Mark the same instant on both and show the routes behind that reading. A short list ordered by failed requests answers a different question from a ranking by failure rate. Include both counts and denominators before assigning blame. A coincident deployment is context, not proof of cause.
+
+Keep an engineer's selected interval fixed during refresh. Distinguish an interval with no requests, a healthy interval with traffic and zero failures, and a gap in reporting. Break the line at gaps. Handle repeated hours with explicit offsets. Give touch and keyboard users a time selector that reaches every sample. Recheck a recorded incident by comparing the plot, source rows and raw aggregate at the same time and scope.
+
+[WRITER](https://mobbin.com/screens/32414e6a-da6f-44d3-bf38-bcf415fb544f?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps the window and units with usage. [ElevenLabs](https://mobbin.com/screens/17bfb444-4520-487d-9cf1-d1cc6584be43?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) pairs latency and success over time with the underlying paths.
 
 ## Follow sales opportunities
 

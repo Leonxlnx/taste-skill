@@ -1,0 +1,127 @@
+.wm-root {
+  --wm-muted:color-mix(in srgb,var(--wm-ink,CanvasText) 71%,var(--wm-paper,Canvas));
+  --wm-rule:color-mix(in srgb,var(--wm-ink,CanvasText) 15%,var(--wm-paper,Canvas));
+  --wm-tone:var(--wm-accent,#3055c8);
+  --wm-alert:var(--wm-error,#b7482b);
+  container:wm / inline-size;
+  background:var(--wm-paper,Canvas);
+  color:var(--wm-ink,CanvasText);
+  font-size:.9375rem;
+  font-variant-numeric:tabular-nums;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  min-inline-size:0;
+}
+.wm-root * {box-sizing:border-box}
+.wm-reader {position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.wm-root [hidden] {display:none!important}
+.wm-header, .wm-outcome, .wm-nav {display:flex; align-items:center; flex-wrap:wrap; gap:.625rem}
+.wm-header {justify-content:space-between; gap:.875rem; padding-block-end:.875rem}
+.wm-heading {flex:1 1 17rem}
+.wm-title {display:block; font-size:clamp(1.05rem,3cqi,1.35rem); font-weight:620; letter-spacing:-.025em}
+.wm-period, .wm-note, .wm-label, .wm-state, .wm-mini {font-size:.84rem; color:var(--wm-muted)}
+.wm-period {margin-block-start:.1875rem}
+.wm-nav {gap:.25rem; max-width:100%; min-width:0}
+.wm-nav :is(button,select) {
+  border:1px solid var(--wm-rule);
+  background:var(--wm-paper,Canvas);
+  color:inherit;
+  font:inherit;
+  font-size:.875rem;
+  border-radius:.4rem;
+  min-height:2.5rem;
+  min-width:0;
+  max-width:100%;
+  cursor:pointer;
+  padding:.4rem .625rem;
+}
+.wm-nav :is(.wm-prev,.wm-next) {min-width:2.5rem; font-size:1.08rem; line-height:1.15}
+.wm-nav button[aria-disabled=true] {opacity:.5; cursor:default}
+.wm-nav :focus-visible {outline:2px solid var(--wm-tone); outline-offset:2px}
+@media (hover:hover) {
+  .wm-nav button:not([aria-disabled=true]):hover, .wm-nav select:hover {border-color:var(--wm-muted)}
+}
+.wm-held {padding-block:0 .875rem}
+.wm-plots {border-block:1px solid var(--wm-rule); display:grid; grid-template-columns:minmax(0,20%) minmax(0,1fr); align-items:stretch; gap:.625rem; padding-block:2.4rem 2.4rem}
+.wm-legend {display:grid; grid-template-rows:1fr 1fr; gap:.25rem; align-items:center}
+.wm-measure {min-inline-size:0}
+.wm-label {display:block}
+.wm-value {display:block; font-size:clamp(1.05rem,2.4cqi,2rem); font-weight:585; line-height:1.19; letter-spacing:-.035em; margin-top:.24em}
+.wm-graphic {
+  position:relative; margin-left:5.25rem; margin-right:1rem;
+  min-block-size:clamp(12.5rem,25cqi,18rem);
+  cursor:crosshair; touch-action:pan-y pinch-zoom;
+}
+.wm-graphic svg {position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+.wm-guide {stroke:var(--wm-rule); stroke-width:1; stroke-dasharray:2 3; vector-effect:non-scaling-stroke}
+.wm-line {stroke:var(--wm-tone); fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:2.25; vector-effect:non-scaling-stroke}
+.wm-bar {fill:var(--wm-alert)}
+.wm-gap {fill:var(--wm-rule); opacity:.77}
+.wm-idle {fill:var(--wm-rule); opacity:.28}
+.wm-tick, .wm-times {position:absolute; font-size:.775rem; line-height:1.15; color:var(--wm-muted); pointer-events:none}
+.wm-tick {right:calc(100% + .55rem); width:4.7rem; text-align:right; transform:translateY(-50%)}
+.wm-latencyMax {top:3%}
+.wm-latencyBase {top:46%}
+.wm-rateMax {top:54%}
+.wm-rateBase {top:97%}
+.wm-times {display:flex; justify-content:space-between; flex-wrap:wrap; top:calc(100% + .45rem); inset-inline:0; gap:.15rem}
+.wm-cursor {position:absolute; inset-block:0; border-left:1px dashed var(--wm-muted); pointer-events:none}
+.wm-marker {position:absolute; width:.64rem; height:.64rem; background:var(--wm-tone); border:2px solid var(--wm-paper,Canvas); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%)}
+.wm-stamp {position:absolute; width:max-content; max-width:100%; top:-1.84rem; background:var(--wm-ink,CanvasText); color:var(--wm-paper,Canvas); font-size:.78rem; padding:.2rem .48rem; border-radius:.32rem; line-height:1.28; pointer-events:none}
+.wm-hint {position:absolute; top:50%; z-index:1; pointer-events:none; font-size:.8125rem; width:max-content; max-width:100%; padding:.375rem .625rem; color:var(--wm-paper,Canvas); background:var(--wm-ink,CanvasText); border-radius:.3rem; margin-top:-1em}
+.wm-outcome {gap:.25rem .875rem; justify-content:space-between; padding-block:.875rem .625rem}
+.wm-selected {font-weight:550; letter-spacing:-.015em}
+.wm-note {margin:0 0 .65rem}
+.wm-table {table-layout:fixed; width:100%; border-collapse:collapse; text-align:end}
+.wm-table :is(td,th) {padding:.69rem .25rem; text-align:end; vertical-align:top; border-block-end:1px solid var(--wm-rule); font-weight:460}
+.wm-table .wm-th {font-size:.83rem; color:var(--wm-muted)}
+.wm-table tr>:first-child {width:35%; text-align:start; padding-inline-start:0}
+.wm-table tr>:last-child {padding-inline-end:0}
+.wm-mini {display:none}
+.wm-state {display:block}
+.wm-number {display:block}
+@container wm (max-width:45rem){
+  .wm-plots {grid-template-columns:100%; gap:.85rem}
+  .wm-legend {grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; align-items:start}
+  .wm-value {font-size:clamp(1.12rem,5.6cqi,1.65rem)}
+  .wm-graphic {margin-right:.45rem}
+  .wm-graphic:not(:only-child) {min-block-size:14.5rem; margin-top:1.65rem}
+  .wm-plots {padding-top:1rem}
+  .wm-thead {position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  .wm-table, .wm-body {display:block}
+  .wm-item {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:.5rem; border-top:1px solid var(--wm-rule); padding-block:.7rem; row-gap:.43rem}
+  .wm-table .wm-item :is(td,th) {width:auto; text-align:start; padding:0; border:none}
+  .wm-table .wm-name {grid-column:1/-1; font-weight:600}
+  .wm-mini {display:block; margin-bottom:.16rem}
+}
+@container wm (max-width:28rem){
+  .wm-nav {display:flex; width:100%}
+  .wm-nav .wm-select {flex:1 1 4.65rem; min-width:min(100%,4.65rem)}
+  .wm-nav .wm-latest {grid-column:1/-1; text-align:center;max-inline-size:100%}
+  .wm-nav :is(select,button) {min-height:44px}
+  .wm-item {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.37rem .65rem}
+  .wm-cell {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.1rem .3rem}
+  .wm-mini {font-size:.77rem}
+  .wm-graphic {margin-left:4rem}
+  .wm-tick {width:3.55rem; font-size:.72rem}
+}
+@container wm (max-width:33rem){
+  .wm-nav.wm-wide {display:grid; grid-template-columns:repeat(2,2.875rem) minmax(0,1fr); width:100%}
+  .wm-nav.wm-wide .wm-select {grid-column:1/-1; grid-row:1; width:100%}
+  .wm-nav.wm-wide .wm-latest {grid-column:auto}
+}
+@container wm (max-width:16rem){
+  .wm-legend {grid-template-columns:1fr}
+  .wm-cell {grid-column:1/-1}
+  .wm-nav {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm-nav .wm-select {grid-column:1/-1; grid-row:1}
+  .wm-tick {font-size:.68rem}
+  .wm-graphic {margin-left:2.875rem}
+  .wm-tick {width:2.5rem; right:calc(100% + .3rem)}
+  .wm-item {grid-template-columns:1fr}
+  .wm-graphic:not(:only-child) {min-block-size:19rem}
+}
+@media (forced-colors:active){
+  .wm-root {--wm-muted:CanvasText; --wm-rule:ButtonText; --wm-tone:LinkText; --wm-alert:CanvasText}
+  .wm-graphic svg {forced-color-adjust:none}
+}

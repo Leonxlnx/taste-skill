@@ -85,6 +85,24 @@ function salesPipeline(text,working){
   return deal&&(progress||/\b(?:board|open deals|sales opportunities|offene\w* angebote)\b/.test(text))
 }
 
+// An HTTP request is a measurement here. Ownership, ticket triage and
+// single-trace dependency views still have their own interactions.
+function apiReadings(text,working){
+  if(/\b(?:website for (?:a|our|my|an|the)|(?:corporate|company|agency|studio) (?:web ?site|homepage)|homepage|webseite fur|webauftritt|firmenwebsite)\b/.test(text))return false
+  const domain=/\b(?:apis?|api gateway|api\w*(?:latenz\w*|fehler\w*|monitoring)|http\w*|5xx\w*|server\w*|web services?|endpoints?|endpunkt\w*|backend\w*|microservices?|routes?|request duration|request time\w*|request latency|antwortzeit\w*|schnittstelle\w*)\b/.test(text)
+  const timing=/\b(?:latenc\w*|response times?|response durations?|request (?:latency|duration|times?)|p(?:50|90|95|99)|[59]\dth percentiles?|api\w*latenz\w*|latenz\w*|antwortzeit\w*|laufzeit\w*|reaktionszeit\w*)\b/.test(text)
+  const failures=/\b(?:errors?|error rates?|failures?|failure rates?|failed requests?|timeouts?|5xx\w*|fehlerrat\w*|fehlerquote\w*|fehler\w*|ausfall\w*|fehlgeschlagene\w* anfragen)\b/.test(text)
+  const observing=/\b(?:monitor\w*|observability|telemetry|health|on call|performance|spikes?|per minute|over time|telemetrie|uberwach\w*|leistung\w*|pro minute|zeitverlauf)\b/.test(text)
+  if(!domain||!(timing||failures))return false
+  if(/\b(?:waterfalls?|parallel (?:calls?|requests?)|critical path|dependency trace|single trace|wasserfall\w*|kritische\w* pfad)\b/.test(text))return false
+  if(/\b(?:assign\w*|reassign\w*|dispatch\w*|bulk|hand off|zuweis\w*|zuteilen|ubergeb\w*)\b/.test(text)&&records.test(text))return false
+  if(/\b(?:support (?:requests?|tickets?)|help ?desk|return labels?|medical|customer (?:issues?|requests?)|shipping routes?|delivery routes?|parcel routes?|flight routes?|lieferroute\w*|kundenanfragen|kundendienst)\b/.test(text))return false
+  if(/\b(?:configure|build|create|implement|set up|konfigur\w*|erstell\w*) (?:an? |the |our |einen? )?(?:api|endpoint|server|backend|schnittstelle) (?:to |for |that |fur |zum |der |die )/.test(text))return false
+  const windows=/\b(?:charts?|time ?series|history|trends?|throughput|rate\w*|percentiles?|per second|metrics?|rps|diagramm\w*|zeitreih\w*|verlauf|durchsatz|messwerte|perzentil\w*|metriken)\b/.test(text)
+  if(!timing&&!observing&&!windows&&!/\b(?:5xx|error rates?|failure rates?|fehlerquot\w*|fehlerrat\w*)\b/.test(text))return false
+  return working||observing
+}
+
 function deskPattern(text,working){
   if(countingTask(text,working))return 'worksheet'
   if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
@@ -114,6 +132,7 @@ export function workspaceTask(text,known=false){
   if(desk)return desk
   if(!/\b(?:source code|code review|the code|git commit|diffs?|pull request)\b/.test(text)&&editorial.test(text)&&approval.test(text)&&(working||/\b(?:compare|review|mark up|vergleich\w*|pruf\w*|druckfreigabe)\b/.test(text)))return 'proofing'
   if(salesPipeline(text,working))return 'pipeline'
+  if(apiReadings(text,working))return 'monitor'
   if(working&&audience.test(text)&&compare.test(text))return 'cohort'
   if(changeBreakdown(text,working)&&!(records.test(text)&&manage.test(text)))return 'breakdown'
   if(records.test(text)&&(manage.test(text)&&(working||/\b(?:team|assign\w*|bulk|reassign\w*|hand ?off|zuweis\w*|ubergeb\w*|mehre\w*|zustandig\w*)\b/.test(text))||working&&inspect.test(text)))return 'queue'
@@ -127,6 +146,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  monitor:{
+    focus:'live',
+    subject:'Service latency and failures in the same interval',
+    instructions:'Keep one time cursor across response time, server error rate and route counts. Label the unit, percentile, time zone, interval and data age. Preserve the selected instant on refresh. Mark missing coverage and idle intervals separately.',
+    test:'Recompute the selected rate from failed and total requests. Pool the underlying latency distribution before taking the percentile. Check the same interval by touch and keyboard. Refresh with a missing route and check the gap.'
+  },
   pipeline:{
     focus:'relationships',
     subject:'A sales pipeline with one record per opportunity',

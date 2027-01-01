@@ -3,6 +3,12 @@
 // The action tied to a workspace state outranks a similarly named shop
 // section. In a planner "booking" is a reservation of shared equipment.
 const guidance={
+  monitor:{
+    layout:'Give time one axis. Compare two aligned strips above the busiest routes with a wider plot beside its contributing endpoints. Keep the selected time, units and first rows on screen. Avoid a wall of unrelated status cards.',
+    entry:'State the time window, zone and observation time. For a recording use its date. Reserve live status for fresh readings from a real source.',
+    detail:'Use the same time interval in the chart and source rows. Preserve the chosen instant during refresh. Distinguish zero requests, zero failures, partial data and missing telemetry.',
+    action:'Show which endpoints contributed to the selection and reconcile their counts. Return to the same interval and route. Give keyboard and touch access to every reading.'
+  },
   pipeline:{
     layout:'Compare a board for moving work with a compact list ordered by next contact. Lead with the view that answers the frequent question. Keep the same opportunity selected across views.',
     entry:'Distinguish a client from each open project. Show what needs a reply, who owns it and when. Keep the stage count and any unquoted fees visible.',
@@ -63,6 +69,7 @@ export function workStep(name,role,index) {
 
 export function workSurface(name){
   const instruction={
+    monitor:'Mount the time series and source rows. Preserve the active timestamp and show the actual sampling interval.',
     pipeline:'Mount a working view of open opportunities and their next activity. Preserve the active deal and current filters.',
     breakdown:'Mount a comparison tied to the contributing groups. Explain any missing or incomplete observations.',
     worksheet:'Mount one working sheet. Preserve the active product and location during edits. Provide review and correction.',
@@ -96,6 +103,7 @@ export const workingCSS=`
 .wb-workspace .wb-subhead {font-size:1.125rem; line-height:1.32}
 .wb-workspace .wb-control {font-size:.875rem; line-height:1.38}
 @media (forced-colors:none) {
+  .wb-work .wm-root {--wm-paper:var(--wb-paper,Canvas); --wm-ink:var(--wb-ink,CanvasText); --wm-accent:var(--wb-link,CanvasText)}
   .wb-work .wl-root {--wl-paper:var(--wb-paper,Canvas); --wl-ink:var(--wb-ink,CanvasText); --wl-action:var(--wb-action,CanvasText); --wl-on:var(--wb-label,Canvas)}
   .wb-work .wd-root {--wd-paper:var(--wb-paper,Canvas); --wd-ink:var(--wb-ink,CanvasText); --wd-accent:var(--wb-link,CanvasText)}
   .wb-work .ws-root {--ws-paper:var(--wb-paper,Canvas); --ws-ink:var(--wb-ink,CanvasText); --ws-accent:var(--wb-action,CanvasText); --ws-on:var(--wb-label,Canvas)}

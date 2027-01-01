@@ -523,6 +523,19 @@
     "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
   },
   {
+    "id": "monitor",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Locate a latency spike or failure and trace it to the affected routes.",
+    "evidence": "Time-aligned distributions of request durations and server error counts. Include a healthy sample, a quiet interval and a missing reading.",
+    "candidates": [
+      "R110",
+      "N38"
+    ],
+    "check": "Choose a minute and reconcile the rate, percentile and rows. Refresh without moving the chosen time. Keep gaps visible."
+  },
+  {
     "id": "pipeline",
     "kinds": [
       "dashboard"
