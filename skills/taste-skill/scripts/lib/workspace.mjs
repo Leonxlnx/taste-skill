@@ -39,6 +39,10 @@ function countingTask(text,working){
   const entry=enterAmounts.test(text)
   if(counting.test(text)&&!/\b(?:reports?|bericht\w*|analyse\w*|analyt\w*|trends?|over time|verlauf|compare|vergleich\w*)\b/.test(text))
     return grid||entry||/\b(?:tool|werkzeug|app|erfassung|stocktake editor|inventur(?:tool|app|maske|eingabe))\b/.test(text)
+  // Assignment may change the displayed backlog or mention a stock
+  // filter. Count editing needs a quantity as the object of the edit.
+  if(/\b(?:orders?|shipments?|deliveries|tickets?|auftrage|auftrag|bestellung\w*|lieferung\w*|sendung\w*)\b/.test(text)&&manage.test(text)&&
+    !/\b(?:stock counts?|enter quantities|count boxes|paste (?:\w+ ){0,2}counts?|stuckzahl\w*|mengen? (?:eintragen|erfassen|andern))\b/.test(text))return false
   return warehouse.test(text)&&entry&&(amounts.test(text)||grid||/\b(?:directly|in bulk|per warehouse|je filiale|pro standort)\b/.test(text))&&
     (grid||working||/\b(?:skus?|warehouse\w*|filial\w*|standort\w*)\b/.test(text))
 }
@@ -55,6 +59,30 @@ function changeBreakdown(text,working){
   const comparison=/\b(?:previous|vs|versus|compare\w*|earlier|change\w*|trends?|breakdown|break down|growth|drivers?|drove|period|month\w*|week\w*|quarter\w*|year\w*|last \d+ days|by (?:\w+ ){0,2}(?:team|source|store|channel|group|region|product|location|category|branch)|tracking|track|vorjahr\w*|vorwoche\w*|vormonat\w*|vorperiode|entwicklung|verander\w*|verlauf|vergleich\w*|jahr\w*|monat\w*|quartal\w*|woch\w*|differenz\w*|pro (?:standort|filiale|tag)|nach (?:standort|filiale|artikel|kategorie)|zeitraum|gegenuber)\b/.test(text)
   const salesSummary=/\b(?:(?:revenue|sales|umsatz\w*) (?:report\w*|analytics|dashboard\w*|auswertung)|umsatz(?:bericht|ubersicht|dashboard)\w*)\b/.test(text)
   return sales&&(comparison||salesSummary)
+}
+
+// An open opportunity has a next step. A contact list or a report on
+// closed sales can mention the same people without changing a deal.
+function salesPipeline(text,working){
+  if(/\b(?:web ?site|webseite\w*|homepage|marketing|sales page|public site|portfolio\w*|landing ?page|product page|case stud\w*)\b/.test(text)&&
+    !/\b(?:internal|intern\w*|admin\w*|intranet)\b/.test(text))return false
+  if(/\b(?:read only|career\w*|recruit\w*|jobs?|schreibgeschutzt|grants?|funding|editorial|contribution|stellenausschreib\w*|forderung\w*|bewerbung\w*)\b/.test(text))return false
+  const sales=/\b(?:crm|sales|clients?|vertrieb\w*|akquise\w*|verkaufschancen?)\b/.test(text)
+  const deal=/\b(?:deals?|opportunit(?:y|ies)|leads?|prospects?|proposals?|angebote?|verkaufschancen?|vertriebschancen?|akquisechancen?)\b/.test(text)
+  const stages=/\b(?:stages?|columns?|kanban|won|lost|close dates?|next steps?|follow\w* ups?|phasen?|angebotsphasen?|erstkontakt|wiedervorlagen?|gewonnen|verloren|nach(?:zu)?fass\w*)\b/.test(text)
+  const progress=/\b(?:track\w*|move|manage\w*|advance|update|log|schieb\w*|verwalt\w*|begleit\w*|verfolg\w*)\b/.test(text)
+  if(batch.test(text)&&manage.test(text))return false
+  // A report may be a secondary view. Distinguish that from an analysis request.
+  if(/\b(?:reports?|analytics|conversion\w*|funnel\w*|forecasts?|win rate|analyse\w*|bericht\w*|abschlussquote\w*|prognose\w*)\b/.test(text)&&
+    !/\b(?:move|advance|manage|crm with open|track\w* (?:new |open )?sales opportunities|verschieb\w*|verwalten)\b/.test(text))return false
+  if(/\b(?:sales pipelines?|deal (?:boards?|flows?|pipelines?|trackers?)|dealflow|vertriebs?pipeline\w*|verkaufspipeline\w*)\b/.test(text))return true
+  if(/\b(?:erstkontakt|erstgesprach|anfrage)\b.*\bbis (?:zur?|zum) (?:zusage|auftrag|abschluss)\b/.test(text))return true
+  if(stages&&deal&&(working||progress||/\bkanban\b/.test(text)))return true
+  if(!sales)return false
+  if(/\bcrm\b/.test(text)&&/\b(?:angebotsphasen?|erstkontakt|vertriebschancen?|verkaufschancen?|akquisechancen?)\b/.test(text))return true
+  if(/\b(?:leads?|contacts?)\b/.test(text)&&!/\b(?:deals?|opportunit(?:y|ies)|proposals?)\b/.test(text))
+    return /\b(?:lead tracker|track\w* sales leads?)\b/.test(text)
+  return deal&&(progress||/\b(?:board|open deals|sales opportunities|offene\w* angebote)\b/.test(text))
 }
 
 function deskPattern(text,working){
@@ -85,6 +113,7 @@ export function workspaceTask(text,known=false){
   const desk=deskPattern(text,working)
   if(desk)return desk
   if(!/\b(?:source code|code review|the code|git commit|diffs?|pull request)\b/.test(text)&&editorial.test(text)&&approval.test(text)&&(working||/\b(?:compare|review|mark up|vergleich\w*|pruf\w*|druckfreigabe)\b/.test(text)))return 'proofing'
+  if(salesPipeline(text,working))return 'pipeline'
   if(working&&audience.test(text)&&compare.test(text))return 'cohort'
   if(changeBreakdown(text,working)&&!(records.test(text)&&manage.test(text)))return 'breakdown'
   if(records.test(text)&&(manage.test(text)&&(working||/\b(?:team|assign\w*|bulk|reassign\w*|hand ?off|zuweis\w*|ubergeb\w*|mehre\w*|zustandig\w*)\b/.test(text))||working&&inspect.test(text)))return 'queue'
@@ -98,6 +127,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  pipeline:{
+    focus:'relationships',
+    subject:'A sales pipeline with one record per opportunity',
+    instructions:'Keep the account, scope, owner and next contact together. Use a board to move work between stages or a list to compare due dates. Total only known fees in the same currency. Separate active work from wins and losses.',
+    test:'Move one of two opportunities for the same client. Verify its ID, both stage totals, the outstanding fees and the follow-up order after filtering and undo. Repeat with a keyboard and a narrow screen.'
+  },
   breakdown:{
     focus:'investigate',
     subject:'A change explained by the groups behind it',

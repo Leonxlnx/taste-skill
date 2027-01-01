@@ -6,6 +6,9 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['pipeline','Move one opportunity and reconcile the stage totals by stable ID.',
+    /\b(?:move|manage|advance|track|update|verschieben|verwalt\w*|verfolg\w*)\b/,
+    /\b(?:sales pipeline|sales opportunities|deal stages?|vertriebspipeline|vertriebschancen|verkaufschancen)\b/],
   ['breakdown','Reconcile an additive change against comparable dates and groups.',
     /\b(?:compare|break down|explain|trace|vergleichen|aufschlüsseln|erklären)\b/,
     /\b(?:sales change|sales by location|revenue by (?:group|channel)|umsatzänderung|umsatz je filiale)\b/],

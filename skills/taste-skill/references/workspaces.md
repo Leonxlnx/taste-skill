@@ -9,6 +9,7 @@ Use the product’s own design system, field names, access rules, dates and unit
 | Actual job | Give most space to | Keep attached | Example check |
 | --- | --- | --- | --- |
 | Triage or hand off work | A list sorted by the cost of waiting | Active filters, eligibility and owner | Select one duplicate name, then sort. Verify the changed ID. |
+| Follow up on a proposal | Stages for moving work or a due list for calls | Client, project, owner, fee and next step | Move one project, then check both stage counts and the other projects for this client. |
 | Investigate a change | One aligned comparison and its source records | Unit, population, dates, selection | Recalculate a point from the records. Try an incomplete period. |
 | Review or approve work | A source-sized preview with a narrow thread | Exact version, who, evidence and decision | Resize, switch versions, return from a note. |
 | Count or adjust stock | Editable quantities by item and location | Unit, accepted value and pending edits | Paste after sorting and hiding a field. Check a locked lot, then undo once. |
@@ -43,6 +44,7 @@ Run `request.mjs`, `workbook.mjs dashboard brief.json` and `parts.mjs --brief da
 
 Look for the behavior in the new workbook folder. The same choice appears in the shortlist JSON under `workspace`. These are working controls, independent of optional visual studies. Each includes plain ES modules, declarations, CSS and an integration note. Import the pure state model in React and render your own markup, or mount the HTML controls inside a ref in an effect and return the disposer. Keep rows and data sets stable between renders.
 
+- [Pipeline](../assets/workbook/pipeline/README.md) connects stage moves and a due list. Use an account lookup or a sales breakdown for different questions.
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
 - [Breakdown](../assets/workbook/breakdown/README.md) pairs readings by date and group. Compare additive changes and inspect gaps at the source.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
@@ -51,6 +53,16 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 - [Capacity](../assets/workbook/capacity/README.md) checks linked bookings, adjacent slots and the next available time. Use the pure functions with a custom time axis or mount the dated matrix.
 - [Inbox](../assets/workbook/inbox/README.md) keeps replies keyed by thread and recipient while search and status change. Evidence can be mounted in the conversation.
 - Existing patterns include [partial retries](../assets/workbook/retry/README.md), [record comparison](../assets/workbook/records/README.md), [time intervals](../assets/workbook/interval/README.md) and [local sorting](../assets/workbook/sorting/README.md). Select only the behavior supported by the real input.
+
+## Follow sales opportunities
+
+Use a board when the team often advances work through stages. Use a list ordered by the next activity when the question is who needs a reply. A studio can identify a commission by the brief cover, a supplier by the part number and customer. Skip decorative identities. For a narrow column show the project, owner and next step together. Let the title's parent take a definite share of the row. A container with only intrinsic content and inline-size containment can collapse.
+
+Keep the account, contact and opportunity keys separate. A customer can have several open proposals and one completed project. Keep the active filters when opening a brief and returning to it. Do not lose the next action when switching views. Offer an explicit stage choice for keyboard users and narrow screens, even when cards can be dragged.
+
+Count the visible opportunities. Keep amounts in one currency, show missing quotes separately and exclude closed work from the open total. A move changes two stage counts. If a filter hides the moved project, name the destination and offer undo. Keep local moves separate from sent messages and service confirmations.
+
+**References.** The stage totals and next activity on [Pipedrive](https://mobbin.com/screens/2ff3c977-7902-48b5-8361-0c89710e5c2e?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) informed the ordering. Its [priority guide](https://support.pipedrive.com/en/article/how-are-deals-ordered-in-the-pipeline-view) explains the signal behind the sort. [Attio](https://mobbin.com/screens/51026c49-e8a1-4a9e-accb-29f8aee634cc?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) and [its board guide](https://attio.com/help/reference/managing-your-data/views/create-and-manage-kanban-views) show how the status field controls grouping. [HubSpot](https://mobbin.com/screens/d0daba10-b459-4c3a-9634-5a03122476cc?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) and [its record guide](https://knowledge.hubspot.com/records/manage-records-in-board-view) informed the check of both column totals after a move. The included control uses unweighted, quoted amounts.
 
 ## Explain a change
 

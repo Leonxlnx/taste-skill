@@ -523,6 +523,16 @@
     "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
   },
   {
+    "id": "pipeline",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Find the next sales follow-up and move the right opportunity to its new stage.",
+    "evidence": "Stable opportunity IDs, named projects and owners, stage order, next activity and dates. Distinguish zero fees from amounts still to be quoted.",
+    "candidates": [],
+    "check": "Change one deal for a returning client. Compare the stage counts, filtered totals and selected project, then undo the change."
+  },
+  {
     "id": "worksheet",
     "kinds": [
       "dashboard"
