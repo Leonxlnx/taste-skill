@@ -6,6 +6,9 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['breakdown','Reconcile an additive change against comparable dates and groups.',
+    /\b(?:compare|break down|explain|trace|vergleichen|aufschlüsseln|erklären)\b/,
+    /\b(?:sales change|sales by location|revenue by (?:group|channel)|umsatzänderung|umsatz je filiale)\b/],
   ['worksheet','Stage a rectangular group of counts by item and location, then check every changed key.',
     /\b(?:edit|paste|enter|adjust|eintragen|erfassen|bearbeiten)\b/,
     /\b(?:inventory counts|stock quantities|warehouse counts|lagerbestände|mengen je filiale)\b/],

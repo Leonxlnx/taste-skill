@@ -43,6 +43,20 @@ function countingTask(text,working){
     (grid||working||/\b(?:skus?|warehouse\w*|filial\w*|standort\w*)\b/.test(text))
 }
 
+// Compare additive amounts across matched periods. Reviewing a price list,
+// a funnel rate or individual orders calls for a different surface.
+function changeBreakdown(text,working){
+  if(/\b(?:webseite|website|home ?page) (?:fur|for) (?:\w+ ){0,3}(?:tool|app|software|service|product)\b/.test(text))return false
+  const reporting=/\b(?:dashboard\w*|report\w*|analytics|analyse\w*|insights|auswert\w*|umsatz(?:bericht|ubersicht|dashboard)\w*|ubersicht|vergleich\w*|bericht\w*)\b/.test(text)
+  const chart=/\b(?:chart|diagramm|grafik)\b/.test(text)&&/\b(?:break (?:it )?down|breakdown|segment by|aufschlusseln)\b/.test(text)
+  if(!working&&!reporting&&!chart)return false
+  if(/\b(?:sales pitch|sales copy|sales team|point of sale|pos terminal|sales (?:reps?|representatives?)|forecast\w*|predic\w*|on sale|savings calculator|ticket sales page|sales funnel|vat|tax return|ausblick|prognose\w*|vorhersag\w*)\b/.test(text))return false
+  const sales=/\b(?:sales|revenue|receipts|orders? (?:volume|count|per|by|trend)|units sold|costs per|kwh|power use|energy (?:use|used|consumption|usage)|page ?views|ticket volume|shipment volume|spending by|ad spend|expenses by|absatz\w*|(?:monats|wochen|jahres|gesamt|filial|tages|netto|brutto)?umsatz\w*|verkaufszahlen|stromverbrauch|energieverbrauch|kosten je|ausgaben nach|seitenaufrufe|bestellvolumen)\b/.test(text)
+  const comparison=/\b(?:previous|vs|versus|compare\w*|earlier|change\w*|trends?|breakdown|break down|growth|drivers?|drove|period|month\w*|week\w*|quarter\w*|year\w*|last \d+ days|by (?:\w+ ){0,2}(?:team|source|store|channel|group|region|product|location|category|branch)|tracking|track|vorjahr\w*|vorwoche\w*|vormonat\w*|vorperiode|entwicklung|verander\w*|verlauf|vergleich\w*|jahr\w*|monat\w*|quartal\w*|woch\w*|differenz\w*|pro (?:standort|filiale|tag)|nach (?:standort|filiale|artikel|kategorie)|zeitraum|gegenuber)\b/.test(text)
+  const salesSummary=/\b(?:(?:revenue|sales|umsatz\w*) (?:report\w*|analytics|dashboard\w*|auswertung)|umsatz(?:bericht|ubersicht|dashboard)\w*)\b/.test(text)
+  return sales&&(comparison||salesSummary)
+}
+
 function deskPattern(text,working){
   if(countingTask(text,working))return 'worksheet'
   if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
@@ -72,6 +86,7 @@ export function workspaceTask(text,known=false){
   if(desk)return desk
   if(!/\b(?:source code|code review|the code|git commit|diffs?|pull request)\b/.test(text)&&editorial.test(text)&&approval.test(text)&&(working||/\b(?:compare|review|mark up|vergleich\w*|pruf\w*|druckfreigabe)\b/.test(text)))return 'proofing'
   if(working&&audience.test(text)&&compare.test(text))return 'cohort'
+  if(changeBreakdown(text,working)&&!(records.test(text)&&manage.test(text)))return 'breakdown'
   if(records.test(text)&&(manage.test(text)&&(working||/\b(?:team|assign\w*|bulk|reassign\w*|hand ?off|zuweis\w*|ubergeb\w*|mehre\w*|zustandig\w*)\b/.test(text))||working&&inspect.test(text)))return 'queue'
 }
 
@@ -83,6 +98,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  breakdown:{
+    focus:'investigate',
+    subject:'A change explained by the groups behind it',
+    instructions:'Keep the current period, comparison dates and unit together. Pair comparable observations. Show the prior value and current value beside each signed difference, and connect the total to the groups that make it up. Label partial coverage.',
+    test:'Reconcile the group differences with the headline. Test a new group with a zero base, a missing sample, a negative reversal and a partial period. Confirm that a filter or date change updates both the total and its evidence.'
+  },
   worksheet:{
     focus:'scope',
     subject:'An editable count by item and location',

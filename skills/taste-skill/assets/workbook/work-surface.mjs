@@ -3,6 +3,12 @@
 // The action tied to a workspace state outranks a similarly named shop
 // section. In a planner "booking" is a reservation of shared equipment.
 const guidance={
+  breakdown:{
+    layout:'Compare a wide time series with directly aligned rows against a compact change table with the timeline alongside it. Keep the date pair and unit in the same scan. Fit the answer and first contributing group on a laptop. Retain the current amount and signed change at phone width.',
+    entry:'Lead with the observed change, the date range it covers and the earlier range it compares against. Use the same axis for both. Give a clear way to inspect an unmatched day.',
+    detail:'Attach each signed difference to its stable group key. Show prior amount and current amount together. Explain zero bases, missing readings and unfinished periods separately. Reconcile the matched rows against the total.',
+    action:'Keep the pair of date ranges, selected group, unit and coverage in any export. Return to the same point after inspection.'
+  },
   worksheet:{
     layout:'Use an editable matrix when several locations must be compared. Keep the product identifier visible while panning the columns. For a narrow screen, try a single working column with its own location switch and a path to the full record.',
     entry:'Name the unit at the column. Show the difference between an unmeasured count, a zero and a locked field.',
@@ -51,6 +57,7 @@ export function workStep(name,role,index) {
 
 export function workSurface(name){
   const instruction={
+    breakdown:'Mount a comparison tied to the contributing groups. Explain any missing or incomplete observations.',
     worksheet:'Mount one working sheet. Preserve the active product and location during edits. Provide review and correction.',
     capacity:'Mount the schedule. Keep the date, resources and alternative time visible during editing.',
     inbox:'Mount the thread list and reply editor. Keep the recipient visible and drafts isolated.',
@@ -82,6 +89,7 @@ export const workingCSS=`
 .wb-workspace .wb-subhead {font-size:1.125rem; line-height:1.32}
 .wb-workspace .wb-control {font-size:.875rem; line-height:1.38}
 @media (forced-colors:none) {
+  .wb-work .wd-root {--wd-paper:var(--wb-paper,Canvas); --wd-ink:var(--wb-ink,CanvasText); --wd-accent:var(--wb-link,CanvasText)}
   .wb-work .ws-root {--ws-paper:var(--wb-paper,Canvas); --ws-ink:var(--wb-ink,CanvasText); --ws-accent:var(--wb-action,CanvasText); --ws-on:var(--wb-label,Canvas)}
   .wb-work .wk-root {--wk-paper:var(--wb-paper,Canvas); --wk-ink:var(--wb-ink,CanvasText); --wk-accent:var(--wb-action,CanvasText); --wk-on:var(--wb-label,Canvas)}
   .wb-work .wi-root {--wi-paper:var(--wb-paper,Canvas); --wi-ink:var(--wb-ink,CanvasText); --wi-accent:var(--wb-action,CanvasText); --wi-on:var(--wb-label,Canvas)}

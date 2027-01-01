@@ -44,12 +44,19 @@ Run `request.mjs`, `workbook.mjs dashboard brief.json` and `parts.mjs --brief da
 Look for the behavior in the new workbook folder. The same choice appears in the shortlist JSON under `workspace`. These are working controls, independent of optional visual studies. Each includes plain ES modules, declarations, CSS and an integration note. Import the pure state model in React and render your own markup, or mount the HTML controls inside a ref in an effect and return the disposer. Keep rows and data sets stable between renders.
 
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
+- [Breakdown](../assets/workbook/breakdown/README.md) pairs readings by date and group. Compare additive changes and inspect gaps at the source.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
 - [Proofing](../assets/workbook/proofing/README.md) connects a revision, source point and note across resizes. A resolution is local to that note.
 - [Worksheet](../assets/workbook/worksheet/README.md) stages whole counts, checks a rectangular paste and returns a keyed patch. Use a domain view for lots, decimal units or multiple field types.
 - [Capacity](../assets/workbook/capacity/README.md) checks linked bookings, adjacent slots and the next available time. Use the pure functions with a custom time axis or mount the dated matrix.
 - [Inbox](../assets/workbook/inbox/README.md) keeps replies keyed by thread and recipient while search and status change. Evidence can be mounted in the conversation.
 - Existing patterns include [partial retries](../assets/workbook/retry/README.md), [record comparison](../assets/workbook/records/README.md), [time intervals](../assets/workbook/interval/README.md) and [local sorting](../assets/workbook/sorting/README.md). Select only the behavior supported by the real input.
+
+## Explain a change
+
+Start with the amount that changed, its unit and the two dated windows. Put the finding beside its source. For a regional manager this may be one trend with a short ranked list of locations. For someone reconciling records a table may deserve the whole width. Compare the same values at the same scale. Directly name each line and retain its meaning without color.
+
+Choose the denominator deliberately. A closed shop reporting zero, a missing upload and a day still in progress have different meanings. If only matched days count, show how many were compared and which were left out. A figure for the entire network may also be useful. Label it separately if its population differs. Verify the total and the leading contributors independently. Keep the date choice, filters, unit and coverage attached when opening a record or sharing results.
 
 ## Set density with the real content
 
@@ -99,6 +106,8 @@ Use `node <skill>/scripts/review.mjs http://127.0.0.1:3000/ --focused --out priv
 Keep the report private. It includes screenshots. Inspect a filtered view, a selected row and the outcome yourself. The review does not change records.
 
 ## References
+
+[Shopify sales](https://mobbin.com/screens/7483aa3e-31eb-470c-bbe2-477a81106422?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) pairs the comparison with the same point in time. [Plausible](https://mobbin.com/screens/2a04cbd4-48bb-40bb-af58-1c5dc4545054?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) lets the reader match weekdays. [Stripe](https://mobbin.com/screens/ed214911-d939-4369-b40a-2ebd4c0be155?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps account scope visible next to the reporting window. Confirm the [measure definition](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report) and [time alignment](https://plausible.io/docs/compare-stats) with the actual data source.
 
 [Shopify catalog](https://mobbin.com/screens/0a7b552d-5351-449e-aa91-f5ef1b2a6d97?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps unsaved changes near the working list. [Airtable](https://mobbin.com/screens/d09eb34e-44ab-4eb2-9b74-db6b988ff023?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp) keeps field controls close to the data. See [bulk editing](https://help.shopify.com/en/manual/inventory-and-locations/adjusting-inventory/bulk-editing-inventory) and the [WAI-ARIA grid interaction](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) for navigation and editing.
 

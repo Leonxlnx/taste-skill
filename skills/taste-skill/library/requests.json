@@ -553,6 +553,19 @@
     "check": "Test sorting, a second filter, one locked row, a scoped action and recovery. Verify exported IDs."
   },
   {
+    "id": "breakdown",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Compare two periods and show which groups account for the difference.",
+    "evidence": "Dated measurements in a common unit, stable group IDs, comparable periods and a clear distinction between zero, missing and unfinished readings.",
+    "candidates": [
+      "R110",
+      "N38"
+    ],
+    "check": "Add up the signed changes. The rows and the total must agree. Keep the date pair and coverage visible on mobile and after filtering."
+  },
+  {
     "id": "cohort",
     "kinds": [
       "dashboard"

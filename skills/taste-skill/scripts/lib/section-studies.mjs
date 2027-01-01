@@ -65,6 +65,10 @@ function propose(ctx) {
   if(!text)return need('No positive visual task in this row.')
   if(ctx.workspace==='queue'&&!is('metrics')&&!says(/\b(?:trend\w*|chart|diagramm|line graph|zeitreihe\w*)\b/))
     return need('Keep IDs, selection and ownership in one working list. A row history is a sequence of events. Use the queue behavior in the workbook.')
+  if(ctx.workspace==='breakdown'){
+    if((data||ui)&&opening)return offer('R110 N38','Use one common scale for both periods, even if the earlier period is larger. Link matched dates to the contributing rows. Leave gaps where evidence is incomplete.')
+    return need(workStep(ctx.workspace,role,opening?0:1))
+  }
   if(ctx.workspace==='cohort'&&(data||ui)&&opening)
     return offer('R110 N38','Connect the time cursor to the matching rows. Use actual counts and a fixed denominator per series. Preserve missing samples as gaps.')
   if(ctx.workspace==='proofing'&&images&&['photo','work'].includes(source)&&

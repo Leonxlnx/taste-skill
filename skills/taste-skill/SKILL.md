@@ -27,7 +27,7 @@ Online, study a peer’s hardest interaction and another field’s ending. Treat
 Lead with evidence. Hide the name. Which visible detail would be false for a competitor?
 
 - **Software.** Show the real screen at reading size. Trace a value from input to result. Allow checking or correcting AI output. Keep working controls. Skip prop machines, mascots, waves, glowing trails and imaginary devices.
-- **Dashboard or tool.** Start inside the [working view](references/workspaces.md). Let the decision shape the layout. Choose a list, time axis, canvas, conversation, editable grid or editor by the actual task. Fit one working type family. Keep controls near the data, reconcile scope and results, and test recovery. Treat workbook rows as states or panes. Skip the campaign opening, section count and footer.
+- **Dashboard or tool.** Start inside the [working view](references/workspaces.md). Let the decision shape the layout. Choose a list, aligned comparison, time axis, canvas, conversation, editable grid or editor by the actual task. Fit one working type family. Keep controls near the data, reconcile scope and results, and test recovery. Treat workbook rows as states or panes. Skip the campaign opening, section count and footer.
 - **Portfolio.** Open on the work. Show a decision and its consequence at full scale. Credit collaborators. Give projects detail pages.
 - **Product or place.** Show scale, material or a real view. Keep the deciding difference beside the choice and preserve terms through checkout or inquiry. For print sizes use a [fixed wall](assets/mat/README.md).
 

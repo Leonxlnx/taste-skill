@@ -8,6 +8,7 @@ import { register,review,pinTargets } from '../skills/taste-skill/assets/workboo
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 const distinctions=[
+  ["Build a dashboard for our bookshops to see how sales changed by location in the last four weeks.",'breakdown','proof',/matched rows/],
   ["Build an inventory spreadsheet for our tile showrooms so we can count boxes at each location.",'worksheet','proof',/unmeasured/],
   ["Bau uns eine Wochenplanung für die Fotostudios, damit wir Räume und Technik ohne Doppelbuchung verteilen können.",'capacity','booking',/blocking resource/],
   ["Build a support inbox for our furniture studio so we can triage damaged deliveries and draft replies.",'inbox','proof',/case and recipient/],
@@ -40,6 +41,7 @@ assert.deepEqual(pinTargets([{x:.3,y:.1}],80,40),[{x:24,y:4,members:[0]}])
 assert.throws(()=>pinTargets([{x:1.04,y:0}],10,14))
 assert.throws(()=>pinTargets([],20,14,0))
 const cases=[
+  ["Build a dashboard for our bookshops to see how sales changed by location in the last four weeks.",'breakdown'],
   ["Build an inventory spreadsheet for our tile showrooms so we can count boxes at each location.",'worksheet'],
   ["Bau mir eine Inventurtabelle für die drei Filialen, damit wir Stückzahlen direkt eintragen können.",'worksheet'],
   ["Edit on hand quantities for each warehouse in a grid",'worksheet'],
