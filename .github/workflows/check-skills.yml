@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Footer outline wordmark label includes its visible text
+        run: node tests/parts-footer-outline-name-label.mjs
