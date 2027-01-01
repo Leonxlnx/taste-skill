@@ -33,7 +33,9 @@
 .dw__side span { height: 30px; border-radius: var(--r-sm); padding: 0 var(--s-2); display: flex; align-items: center; color: var(--muted); }
 .dw__side span.on { background: color-mix(in oklab, var(--ink) 7%, transparent); color: var(--ink); }
 .dw__main { padding: var(--s-5); display: grid; gap: 0; align-content: start; }
-.dw__main .dw__title { font-size: var(--t-body); margin-bottom: var(--s-3); }
+.dw__main .dw__title { font-size: var(--t-body); font-weight: 500; line-height: 1.3; margin-bottom: var(--s-3); }
+/* word-highlight's audit log title was an h3 (18px, or 20px from 1024 up; line-height 1.2) */
+#audit-log .dw__title { font-size: var(--t-h3); line-height: 1.2; }
 .dw__row { display: grid; grid-template-columns: 1fr auto; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); align-items: center; }
 .dw__row b { font-weight: 500; display: block; } .dw__row span { color: var(--muted); }
 /* a status pill in the ink at 8%: a tint of a blue accent on sand reads lavender, so never the accent here */

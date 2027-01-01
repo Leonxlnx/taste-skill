@@ -25,7 +25,9 @@ for (const file of demoFiles) {
 assert.equal(titles, 12, 'nine demos carry twelve .dw__title window titles');
 
 const css = fs.readFileSync(path.join(MOMENTS, '_demo', 'demo.css'), 'utf8');
-assert.match(css, /\.dw__main \.dw__title \{ font-size: var\(--t-body\); margin-bottom: var\(--s-3\); \}/, 'the shared window title rule moved to .dw__title');
+// the plain <p> carries the typography the old h4/h3 got from system.css: weight 500, leading 1.3 (h4) or 1.2 (h3)
+assert.match(css, /\.dw__main \.dw__title \{ font-size: var\(--t-body\); font-weight: 500; line-height: 1\.3; margin-bottom: var\(--s-3\); \}/, 'the shared window title rule moved to .dw__title with the old h4 weight and leading');
+assert.match(css, /#audit-log \.dw__title \{ font-size: var\(--t-h3\); line-height: 1\.2; \}/, 'word-highlight\'s audit log title keeps the old h3 size and leading');
 assert.doesNotMatch(css, /\.dw__main h4/, 'no rule left on the mock h4');
 
 // the fixed outline starts h1 then h2, never skipping
