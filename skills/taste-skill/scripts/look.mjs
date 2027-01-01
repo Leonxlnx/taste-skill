@@ -1,32 +1,32 @@
 #!/usr/bin/env node
 /*
   node <skill>/scripts/look.mjs index.html [--kind site] [--full] [--name first]
-  Trusted builds only. Node 22+, Chrome/Edge/Chromium. Loopback URLs only.
-  Serves the file folder or --root dist on 127.0.0.1. Page scripts can use the network.
+  Trusted builds. Node 22+, Chrome/Edge/Chromium. Loopback URLs only.
+  Serves parent or --root dist on 127.0.0.1. Page scripts can use the network.
   .taste-skill/look[/name]/ overview.jpg, story.jpg, report.json (--json).
   1440,390,1024,768,320 (reduced motion, larger type). --quick for two.
   --at 320 or 820x1180 (280–1920 wide, 320–1440 tall). Touch below 600.
   --edges breakpoints. --full adds --strip, page.jpg, structure, contrast and phone demo scale.
   Compare with --against report.json. --wait 800 ms/view (0–5000).
-  --slow on busy machines allows 60s per load, 600s total (normally 12s, 120s).
-  --assets folder writes sources.jpg, fonts.json, films.json. Max 24 files, 4 MP4/WebM,
+  --slow 60s/load, 600s total (default 12s, 120s).
+  --assets folder → sources.jpg, fonts.json, films.json. ≤24 files, ≤4 MP4/WebM,
   12 MiB each, 48 total. --cover 1:15,10,75,90 (image:left,top,right,bottom %) for cover.jpg and cover.json.
 
-  Trusted offline HTML files only, no live actions or private data. Avoid submissions, downloads and links beyond #anchors.
+  Trusted offline HTML only, no live actions or private data. Avoid submits, downloads and links beyond #anchors.
   --motion 0:1600 (max three screens) or --motion task (one flow, no reopen).
   --task steps.json at 1440 and 390 or --at. Max three fresh flows.
-  --deny-copy with --task simulates a blocked clipboard. Test recovery.
-  ["storage","blocked"] simulates denied localStorage. "full" blocks writes.
-  Put first to affect startup. ["storage","restore"] allows a retry.
-  --at 320 checks large type at the end except with motion capture.
-  --also detail.html checks large type at 320px on up to five relative paths.
+  --deny-copy with --task blocks clipboard writes.
+  ["storage","blocked"] denies localStorage. "full" blocks writes.
+  Put first for startup. ["storage","restore"] to retry.
+  --at 320 ends with large type unless using --motion.
+  --also detail.html for large type at 320px (≤5 relative paths).
   Separate storage. No automatic clicks.
   [["tap","#edit"],["see","dialog[open]","Shipping"],["key","Escape"],["see","#edit:focus"]]
   Up to 24 steps, 8 checks. End with see. Visible CSS targets or radio labels.
   --full checks colors after see unless --motion task.
   ["scroll","#total"] into view. ["reopen"] once resets sessionStorage only.
   ["tap","#map",20,70] or ["drag","#map",80,50,20,50] in whole % from top left.
-  ["type","sample"] into focused text or search, ["type","245.5"] into numbers.
+  ["type","sample"] for focused text/search or ["type","245.5"] for numbers.
   Tab, Shift+Tab, Enter, Escape, Space, Home, End or arrows (ArrowRight etc.).
   Drag sliders on touch. Tab to focus. Check task-N.jpg and motion.jpg.
   Exit 1 for breakage or a failed step, 2 if incomplete, otherwise 0.

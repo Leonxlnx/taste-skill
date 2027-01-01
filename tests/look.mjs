@@ -1151,8 +1151,29 @@ try {
         const expression = '(' + inspectPage.toString() + ')({width:390})';
         const reply = await call('Runtime.evaluate', { expression, returnByValue: true });
         assert(!reply.exceptionDetails, reply.exceptionDetails?.exception?.description);
-        return reply.result.value.findings.filter(f => ['covered','off-edge','touch','tracking','keyboard'].includes(f.code)).map(f => [f.code, f.where]);
+        return reply.result.value.findings.filter(f => ['covered','off-edge','touch','tracking','keyboard','image-target'].includes(f.code)).map(f => [f.code, f.where]);
       };
+      // A loadable image and a labeled control alone do not prove that the
+      // image can receive a click. Check the same case with restored height.
+      const floated = (button = '', picture = '') =>
+        '<button aria-label="Inspect" id="hit" style="height:0;overflow:visible;' + button + '">' +
+        '<svg aria-hidden="true" style="position:absolute;left:2px;top:3px;width:90px;height:76px;pointer-events:none;' +
+        picture + '"><rect width="100%" height="100%"/></svg></button>';
+      assert.deepEqual(await targets(floated()), [['image-target', '#hit']]);
+      assert.deepEqual(await targets(floated('width:0;height:100px')), [['image-target', '#hit']]);
+      assert.deepEqual(await targets(floated('height:90px')), []);
+      assert.deepEqual(await targets(floated('height:auto;aspect-ratio:1')), []);
+      assert.deepEqual(await targets(floated('margin-left:-46px')), [['image-target', '#hit']]);
+      assert.deepEqual(await targets(floated('', 'pointer-events:auto')), []);
+      assert.deepEqual(await targets(floated(), '<style>#hit:after{content:"";position:absolute;left:0;top:0;width:90px;height:80px}</style>'), []);
+      assert.deepEqual(await targets(floated(), '<div id="art" role="dialog" aria-modal="true"></div>'), []);
+      for (const rule of ['display:none','overflow:hidden','opacity:0','visibility:hidden','margin-left:520px'])
+        assert.deepEqual(await targets(floated(rule)), []);
+      for (const rule of ['display:none','opacity:0','visibility:hidden','left:510px','width:17px'])
+        assert.deepEqual(await targets(floated('',rule)), []);
+      for (const attr of ['inert','aria-hidden="true"','aria-disabled="true"','disabled'])
+        assert.deepEqual(await targets(floated().replace('<button','<button '+attr)), []);
+      console.log('ok - distinguish a painted button image from an actual clickable box');
       const target = '<button id="hit"><span>Menu</span></button>';
       assert.deepEqual(await targets(target), []);
       assert.deepEqual(await targets(target, '<div id="art"></div>'), [['covered', '#hit']]);

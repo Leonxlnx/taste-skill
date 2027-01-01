@@ -175,6 +175,37 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
       if (el.contains(top) || top.closest('label')?.control === el) return true;
       if (!top.contains(el) && !top.closest('dialog[open],[aria-modal="true"],[popover]')) return false;
     };
+    // An absolutely positioned photo can leave its button at zero height.
+    // Probe the visible part of the picture before discarding empty boxes.
+    // Links may still have usable children, and a pseudo-element can extend
+    // a control's hit area. Never change pointer-events to check a hit.
+    for (const el of items.slice(0, 800)) {
+      if (visible(el) || !el.matches('button,a[href],[role="button"],[role="link"],[role="tab"]') ||
+          el.closest('[inert],[aria-hidden=true],:disabled,[aria-disabled=true]') ||
+          css(el).display === 'contents' || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      for (const art of list('img,canvas,svg,video,[role="img"]', el).slice(0, 6)) {
+        const s = css(art);
+        if (s.pointerEvents !== 'none' || !art.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        let { left, top, right, bottom } = rect(art);
+        left = Math.max(0, left); top = Math.max(0, top);
+        right = Math.min(innerWidth, right); bottom = Math.min(height, bottom);
+        // Ignore images outside an overflow clip, including inactive slides.
+        for (let at = art.parentElement; at && at !== document.body; at = at.parentElement) {
+          const style = css(at), box = rect(at);
+          if (style.clipPath !== 'none' || style.clip !== 'auto') { right = left; break; }
+          if (style.overflowX !== 'visible') { left = Math.max(left, box.left); right = Math.min(right, box.right); }
+          if (style.overflowY !== 'visible') { top = Math.max(top, box.top); bottom = Math.min(bottom, box.bottom); }
+        }
+        if (right - left < 28 || bottom - top < 28) continue;
+        const x = (left + right) / 2, y = (top + bottom) / 2;
+        const dx = (right - left) / 4, dy = (bottom - top) / 4;
+        if ([[x,y],[x-dx,y],[x+dx,y],[x,y-dy],[x,y+dy]].some(([u,v]) => hit(el,u,v))) continue;
+        const front = document.elementFromPoint(x, y);
+        if (!front || front.closest('dialog[open],[aria-modal="true"],[popover]')) continue;
+        review('image-target', el, 'The picture is visible but its control has no size. Size the control and try the picture.');
+        break;
+      }
+    }
     // A flexed field can have full height but no room for even a
     // character. Test before filtering for visible button-sized boxes.
     for (const el of items.slice(0, 800)) {
