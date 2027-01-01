@@ -212,11 +212,11 @@ function propose(ctx) {
   if(is('visit'))return need('Keep dates, directions and access information directly readable. Use a map only with verified positions.')
 
   if(images&&picture&&is('compare','story','feature','proof','process','demo')&&alignedPair(part.goal))
-    return offer('R272 R214','Keep one crop fixed. Expose both states with labelled choices on touch and keyboard. Only use a local comparison window if the same landmark stays aligned at both widths.')
+    return offer('R272 R214','Keep one crop fixed. Expose both states with labelled choices on touch and keyboard. For a slight camera shift on one plane, see assets/layers/paired.md. Use a comparison window only when landmarks agree at both widths.')
   // Inspectable commercial and editorial objects. An item count is evidence,
   // not a request for the tool to repeat an image to fill a shape.
   if(art&&says(/\b(?:before and after|retouch\w*|grading|proof types?|colour proof|restor\w*|vorher nachher|vorher und nachher|bearbeitete fassung|farbkorrektur\w*|andruck\w*|retusche|restaurier\w*)\b/)&&images&&is('compare','story','feature','proof','process','demo'))
-    return offer('R214 R272','Register both views at one scale, then let one restrained boundary reveal the actual change. Keep either state directly accessible.')
+    return offer('R214 R272','Register both views at one scale, then let one restrained boundary reveal the actual change. For two photos of one plane see assets/layers/paired.md. Keep either state directly accessible.')
   const layer=/\b(?:layers?|stacked|combination\w*|mix and match|zusammenstell\w*|kombination\w*|\w*schichten?|\w*schicht|schicht\w*|paaren|beiden sorten|zwei \w*sorten)\b/
   if(is('configurator')&&images&&(says(layer)||carry&&hit(shared,layer)))
     return offer('V001','Use aligned images per independent choice. Keep the rest of the object fixed. Carry every choice into the same saved result.')

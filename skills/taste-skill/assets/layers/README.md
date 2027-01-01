@@ -1,5 +1,7 @@
 # Pass behind a subject
 
+For two shots of the same plane, [fit both views to a fixed frame](paired.md).
+
 Use a sharp photo with a clear foreground. A bird can hide the edge of a moving tide chart, for example. Keep the actual reading and controls in front. You need Node 22+, Chrome or Edge, and a trusted still you can use. The editor works offline.
 
 ```sh

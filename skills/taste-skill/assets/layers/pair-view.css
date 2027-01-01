@@ -1,0 +1,33 @@
+/* The host sets type, colours and figure ratios. Without JS or a usable fit,
+   the figures remain independent and both captions stay visible. */
+[data-pair-stage] > figure { margin: 0 }
+[data-pair-stage] > figure > img { display: block; width: 100%; height: auto }
+[data-pair-choices][hidden] { display: none }
+[data-ts-aligned] > [data-pair-stage] {
+  position: relative; overflow: hidden; aspect-ratio: var(--pair-ratio, 16 / 9);
+}
+[data-ts-aligned] > [data-pair-stage] > figure {
+  position: absolute; inset: 0; overflow: hidden;
+}
+[data-ts-aligned] > [data-pair-stage] figcaption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+[data-ts-aligned] > [data-pair-stage] > figure > img {
+  position: absolute; inset: 0 auto auto 0; max-width: none; max-height: none;
+}
+[data-ts-aligned] > [data-pair-stage] > figure + figure { clip-path: inset(0) }
+[data-ts-aligned="0"] > [data-pair-stage] > figure + figure { clip-path: inset(0 100% 0 0) }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ts-aligned] > [data-pair-stage] > figure + figure {
+    transition: clip-path var(--pair-time, 450ms) cubic-bezier(.22,.7,.25,1);
+  }
+}
+[data-ts-aligned] > [data-pair-choices]:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: .375em 1.25em; margin-top: .5em;
+}
+[data-ts-aligned] > [data-pair-choices] button {
+  min-height: 44px; padding: 0; border: 0; font: inherit; color: inherit;
+  background: transparent; text-underline-offset: .3em; cursor: pointer;
+}
+[data-ts-aligned] > [data-pair-choices] button[aria-pressed="true"] { text-decoration: underline }
+[data-ts-aligned] > [data-pair-choices] button:focus-visible { outline: 2px solid; outline-offset: 3px }
