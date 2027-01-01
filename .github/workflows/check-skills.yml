@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Craft index moves regions have unique names
+        run: node tests/craft-index-moves-landmarks.mjs
