@@ -276,7 +276,10 @@
       fig.dataset.cxObject = object;
       if (render === 'studio') fig.dataset.cxRender = 'studio'; else delete fig.dataset.cxRender;
       // the stage keeps its aria-label from the component markup: it is role="img", so an unlabelled stage (before the
-      // section comes near and init() writes the chosen object's name) fails axe role-img-alt
+      // section comes near and init() writes the chosen object's name) fails axe role-img-alt; and the name follows
+      // the chosen object from the start (?object=chair, a palette swap that only re-runs markup on an offscreen card)
+      const label = e.mod?.OBJECTS?.[object]?.label;
+      if (label) stage.querySelector('.cx-obj__stage')?.setAttribute('aria-label', label);
     }
     return stage;
   }

@@ -18,6 +18,10 @@ assert.doesNotMatch(index, /removeAttribute\('aria-label'\)/, 'components/index.
 const branch = index.slice(index.indexOf("if (e.id === 'fx-dither-object')"), index.indexOf('function start(e)'));
 assert.match(branch, /fig\.dataset\.cxObject = object;/, 'the dither card still picks the chosen object');
 assert.match(branch, /dataset\.cxRender/, 'the dither card still picks the render mode');
+// the stage's name follows the chosen object at markup time, not only once init() runs near the viewport
+assert.match(branch, /const label = e\.mod\?\.OBJECTS\?\.\[object\]\?\.label;/, 'markup reads the chosen object\'s label from the component');
+assert.match(branch, /stage\.querySelector\('\.cx-obj__stage'\)\?\.setAttribute\('aria-label', label\);/, 'markup writes the chosen object\'s name onto the stage');
+assert.match(js, /export \{ OBJECTS \};/, 'the component exports OBJECTS so the gallery can read its labels');
 
 // effects/gallery.html and its template keep the stage label too, and still pick the chosen object first
 for (const [name, rel] of [['effects gallery', '../skills/taste-skill/assets/effects/gallery.html'], ['gallery template', '../skills/taste-skill/scripts/fx-gallery.template.html']]) {
