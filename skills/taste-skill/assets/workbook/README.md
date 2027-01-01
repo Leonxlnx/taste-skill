@@ -65,6 +65,19 @@ The opening is automatic. Keep `feature` for one capability. Someone trying a pr
 
 You can also use `process`, `proof`, `gallery`, `people`, `workspace`, `visit`, `pricing`, `action`, `faq` and `end`. Set the material and number of usable views when the section has its own evidence. For text alone use `"type", 0`. For a structural sketch use `workbook.mjs --library`.
 
+## Give visitors the right action
+
+Write the thing a person can finish in a single row. The workbook lists matching behavior in `plan.txt` and copies its files alongside the plan. Follow the local README. Keep the project's typography, materials and data.
+
+| Decision in the brief | What to keep through the interaction |
+|---|---|
+| `["event","Pick a screening and save it to my calendar","data",5]` | Check the event ID, date, venue time zone and duration in the [calendar file](calendar/README.md). |
+| `["gallery","Open a project from the index and return to it","work",8]` | Restore [the selected entry](folio/README.md), focus and scroll position. |
+| `["configurator","Choose fabric and size to check availability","photo",6]` | Use the same [variant](stock/README.md) for the preview, stock check, price and bag. |
+| `["visit","Check the transfer from a ferry to the connecting train","data",4]` | Verify [both legs](timetable/README.md) and the minimum connection against the actual timetable. |
+
+A gallery of already packed gift boxes can stay a gallery. Use [the box builder](spread/README.md) when visitors pick what goes in it. A seating chart requires the actual room. Check availability and save changes through the product's own service before showing a confirmation. `still` keeps calendar downloads available without a transition.
+
 ## Use color from the work
 
 With an existing brand, use `"brand":true` and the real design tokens. Only supply `colors.paper`, `colors.ink` and `colors.accent` for an established palette. For new work, supply one subject with `--image`, repeating the flag for up to eight views, or supply one `swatch` value such as the hex color of an ink used in a print. Choose a color you can point to on the work. The draw varies how much of the page carries it. It can become the writing, the working controls or the surface itself. Keep that role through the last action.

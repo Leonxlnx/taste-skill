@@ -58,7 +58,7 @@ const options = [
   ['spread','Put individual products into a gift box with a quantity limit and undo.',
     /box|assortment|sampler|geschenk|schachtel|paket/,
     /fill|pick|put|choose|custom|build|pack|zusammenstell|auswähl|füllen/,
-    /products?|items?|gift|flavou?rs?|bars\b|packets?|sorten|produkte|geschenk|tafeln/],
+    /products?|items?|flavou?rs?|bars\b|packets?|sorten|produkte|tafeln|pralinen|pieces|truffles/],
   ['difference','Review exact position and size changes between two layout revisions.',
     /compare|inspect|review|mark|accept|check|spot|prüf|vergleich|änderung/,
     /layout|visual regression|visual diff|breakpoint|seitenentw|entwürf/,
@@ -96,7 +96,7 @@ const options = [
     /\b(?:pric(?:e|ing)|plans?|bill(?:s|ing|ed|able)?|estimate|costs?|spend|spending|budget)\b|preis|kosten|rechnung|tarif/,
     /\b(?:usage|(?<!pull )(?<!merge )requests|paid seats|monthly|per (?:user|seat)|plan seats|api calls?|subscription)\b|nutzung|anfragen|monatlich|pro (?:mitglied|nutzer|platz)|lizenz|verbrauch/],
   ['seating','Choose actual seats in a venue and see the total as the party changes.',
-    /select|pick|book|choose|reserve|auswähl|buch|aussuch|reservier/,
+    /select|pick|book|choose|reserve|wähl|buch|aussuch|reservier/,
     /seat map|seating|seats?|sitzplatz|sitzplätze|sitzplan|plätze/,
     /stage|theat|auditorium|venue|show|performance|concert|seat map|seating plan|concert hall|bühne|saal|vorstellung|konzert|sitzplan/],
   ['timetable','Change departure and check a connection, wait and arrival together.',
@@ -175,11 +175,11 @@ const options = [
   ['calendar','Offer an importable calendar file for the exact event, using the venue time zone.',
     /\b(?:screenings?|shows|(?:selected|chosen|film|this|the|next|a|each) show|concerts?|events?|performances?|appointments?|lessons?|visits?|bookings?|classes|tours?|slots?|date of the performance|veranstaltung\w*|konzert\w*|vorstellung\w*|vorfuhrung\w*|vorführung\w*|termin\w*|besuch\w*)\b/,
     /\b(?:calendars?|icalendar|ics|kalender\w*)\b/,
-    /\b(?:add|export\w*|download\w*|save|import\w*|put|speichern|eintragen|hinzufügen|herunterladen|laden)\b|(?:^|\s)übernehmen\b/],
+    /\b(?:add|export\w*|download\w*|save|import\w*|put|speichern|eintragen|hinzufügen|herunterladen|laden)\b|(?:^|\s)übernehmen\b|\bim (?:eigenen |persönlichen )?kalender (?:behalten|vormerken)\b|\bkeep\b.{0,65}\bin (?:my|your|the) calendar\b/],
   ['programme','Open the details of an event while keeping the lineup in place.',
     /\b(?:view|details?|see|inspect|choose|pick|find|explore|browse|expand|reveal|open|check|select|auswähl\w*|ansehen|planen|aufzieh\w*)\b|öffne/,
     /\b(?:line ?up|programmes?|screenings?|films?|concerts?|artists?|gigs?|shows?|festivals?)\b|aufführung\w*|spielplan|programm|konzerte?\b/,
-    /\b(?:line ?up|timetable|running order|showtimes?|set times?|slots?|schedule|headliner|details? (?:of|for|on) (?:a |an |each |the )?(?:concert|screening|show|gig|event)|(?:concert|screening|show|event|gig) details?|(?:from|in|on|through) (?:our |a |the )?programme|(?:browse|explore|expand|open) (?:our |a |the )?programme)\b|spielplan|zeitplan|programm (?:öffnen|ansehen|durchsuchen)|(?:aus dem|im) programm|konzertdetails/],
+    /\b(?:line ?up|timetable|running order|showtimes?|set times?|slots?|schedule|headliner|details? (?:of|for|on) (?:a |an |each |the )?(?:concert|screening|show|gig|event)|(?:concert|screening|show|event|gig) details?|(?:from|in|on|through) (?:our |a |the )?programme|(?:browse|explore|expand|open) (?:our |a |the )?(?:festival )?programme)\b|spielplan|zeitplan|programm (?:öffnen|ansehen|durchsuchen)|(?:aus dem|im) programm|konzertdetails/],
   ['route','Move between chapters and retain each reading position.',
     /index|contents|jump|move|select (?:a |the )?(?:chapter|article|story)|open|navigate|browse|öffne|wähle|inhalt|wechsel|spring|weiterles/,
     /chapters?|essays?|stories|articles?|interviews?|kapitel|geschichten|artikel/],
@@ -213,13 +213,64 @@ function related(name,groups,text) {
     return !/\b(?:image|photo|photograph|artwork|font|music|asset|video|sound|illustration) sources?\b|\bsources? (?:details? )?(?:for|of) [\p{L} ]{0,32}\b(?:images?|photographs?|photos?|prints?|illustrations?)\b/u.test(part)
   })
 }
+// Public pages supply their own content. A photograph of the activity,
+// a list of specifications or a static list of dates is not a request
+// for a configurator. Require a matching decision and a place to use it.
+const publicActions={
+  calendar:   ['place','site'],
+  programme:  ['place','site'],
+  procession: ['place','site'],
+  seating:    ['place','site'],
+  timetable:  ['place','site'],
+  reserve:    ['place','site'],
+  atlas:      ['place','site'],
+  stock:      ['product'],
+  spread:     ['product','place'],
+  folio:      ['portfolio'],
+  route:      ['site','portfolio']
+}
+const publicOptions=options.filter(([name])=>Object.hasOwn(publicActions,name))
+  .sort(([a],[b])=>Number(b==='calendar')-Number(a==='calendar'))
+
+function visitor(name,kind,{role,source,views},text) {
+  if(!publicActions[name].includes(kind))return false
+  const interactive=source==='ui'||source==='data'
+  const event=interactive||['booking','event','action'].includes(role)
+  if(name==='calendar')return event&&!/\b(?:poster|flyer|brochure|posterbild|plakat|broschüre)\b/.test(text)
+  if(name==='programme')return event&&!/\b(?:poster|doors?|credits?|reviews?|flyer|booklet|plakat|einlass)\b/.test(text)&&
+    /\b(?:open|expand|pick|choose|select|inspect|reveal|details?|auswählen|wählen|öffnen|aufklappen)\b|öffne|konzertdetails/.test(text)
+  if(name==='procession')return event&&/\b(?:save|add|select|choose|build|plan|pick|keep|bookmark)\b|vormerk|zusammenstell|hinzufüg|auswähl|speicher/.test(text)
+  if(name==='seating')return event
+  if(name==='timetable')return (event||role==='visit')&&
+    /\b(?:connection|change trains|transfer|connecting|anschluss\w*|umsteig\w*)\b/.test(text)&&
+    /choose|select|check|compare|change|catch|pick|verpass|prüf|vergleich|erreich|wähl|änd(?:ere|ern)/.test(text)
+  if(name==='reserve')return (interactive||role==='booking')&&
+    /\b(?:nights|stay|check out|date range|(?:a|one|each|per|first|\d+) night)\b|nächt|übernacht|abreis|zeitraum|(?:eine|pro) nacht/.test(text)&&
+    /choos(?:e|ing)|select|book|pick|reserve|check (?:the )?(?:price|availab)|calculate|wähl|buch|reservier|anfrag|berechn|prüf/.test(text)
+  if(name==='atlas')return (interactive||role==='demo')&&/star map|sky chart|constellations? (?:in|on) the (?:night )?sky|stern(?:en)?karte|sternbild/.test(text)&&
+    /locate|zoom|explor|find|verort|erkund|entdeck/.test(text)
+  if(name==='spread')return (interactive||role==='configurator')&&
+    /box|assortment|sampler|schachtel|paket/.test(text)&&
+    /fill|pick|put|choose|build|pack|zusammenstell|auswähl|füllen/.test(text)
+  if(name==='stock')return (interactive||role==='configurator')&&
+    /sizes?\b|größ|gröss/.test(text)&&/price|availability|available|stock|bag|cart|preis|bestand|verfüg|warenkorb/.test(text)&&
+    /pick|select|choose|check|change|switch|compare|wähl|änder|prüf|wechsel|vergleich/.test(text)
+  if(name==='folio')return ['hero','gallery','collection','casework','workspace'].includes(role)&&
+    (interactive||views>1)&&/project|case stud|projekt|arbeit/.test(text)&&
+    /\b(?:expand|open|return to|back to|close)\s+(?:(?:the|each|a|an|any|selected|individual|one|that|same)\s+){0,3}(?:projects?|case stud|portfolio|index|entry|details?)|öffne|aufklappen|zurück|schließ/.test(text)
+  if(name==='route')return (interactive||['story','collection','resource'].includes(role))&&
+    /position|return to|resume|where i left|back to|fortsetzen|zurück|weiterles|lesestelle/.test(text)
+  return false
+}
+
 export function recommend(brief,allow=()=>true) {
   // These are direct controls with no running animation. A still working
   // surface still needs to filter, report or accept its real input.
   const desk=workspaceFor(brief)
   if(desk)return [{name:desk.name,summary:byName.get(desk.name),index:desk.index}]
   const still=brief.motion==='still'
-  if(still&&brief.kind!=='place')return []
+  const page=!!brief.kind&&!['dashboard','software'].includes(brief.kind)
+  if(still&&!page)return []
   const chosen=new Set(),results=[]
   const limit=brief.motion==='showcase'?3:brief.motion==='calm'?1:2
   for(const [index,spec]of brief.parts.entries()){
@@ -228,16 +279,24 @@ export function recommend(brief,allow=()=>true) {
     // Split unrelated actions before matching.
     // Avoid prescribing a module on a negative instruction.
     if(/\b(?:never|without(?! (?:losing|moving|resetting|leaving)\b)|avoid|skip|omit|do not|don['’]?t|not|no|none|nicht|kein\w*|ohne(?! [^,.!?]{0,64}zu (?:verlieren|löschen|verlassen|ändern)\b))\b/.test(text))continue
-    const match=options.find(([name,,...groups])=>name!=='disclose'&&(!still||name==='calendar')&&
-      !chosen.has(name)&&allow(name,index)&&
-      related(name,groups,text))
+    if(!page&&brief.kind&&!['ui','data'].includes(spec.source))continue
+    const match=(page?publicOptions:options).find(([name,,...groups])=>
+      name!=='disclose'&&(!still||name==='calendar')&&!chosen.has(name)&&allow(name,index)&&
+      (page?text.split(/[.!?;]\s+/).some(t=>visitor(name,brief.kind,spec,t)&&related(name,groups,t))
+        :related(name,groups,text)))
     if(!match)continue
     const [name,summary]=match
     results.push({name,summary,index})
     chosen.add(name)
-    if(results.length>=limit)break
+    if(!page&&results.length>=limit)break
   }
-  return results
+  // With a small suggestion budget, keep an explicit calendar handoff
+  // even when an earlier section also lets the visitor open show details.
+  if(page&&results.length>limit&&/\b(?:calendar|icalendar|ics|kalender\w*)\b/i.test(brief.action||'')){
+    const save=results.findIndex(t=>t.name==='calendar')
+    if(save>=limit)results[limit-1]=results[save]
+  }
+  return results.slice(0,limit)
 }
 
 export function attach(folder,slug) {
