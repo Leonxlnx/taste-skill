@@ -1,0 +1,58 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Shoreline guide",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 1.09,
+  "opened": false,
+  "heroImage": "media/scenes/island.webp",
+  "paper": "#11322e",
+  "ink": "#fbfaee",
+  "colors": [
+    "#e4ff62",
+    "#e7eff2"
+  ],
+  "items": [
+    {
+      "name": "Garden",
+      "src": "media/scenes/seaarch.webp",
+      "x": 0.19,
+      "y": 0.387
+    },
+    {
+      "name": "East cove",
+      "src": "media/scenes/surface.webp",
+      "x": 0.416,
+      "y": 0.197
+    },
+    {
+      "name": "Reef",
+      "src": "media/scenes/shoal.webp",
+      "x": 0.64,
+      "y": 0.757
+    },
+    {
+      "name": "The channel",
+      "src": "media/scenes/cat.webp",
+      "x": 0.817,
+      "y": 0.443
+    },
+    {
+      "name": "Blue trail",
+      "src": "media/scenes/petal.webp",
+      "x": 0.352,
+      "y": 0.59
+    }
+  ],
+  "cloud": 0.58,
+  "elevation": 1.55,
+  "photo": 0.262,
+  "radius": 0.011,
+  "seed": 42,
+  "speed": 0.06,
+  "labels": true,
+  "skyOnly": false,
+  "clearSky": false,
+  "travel": 0.131
+}

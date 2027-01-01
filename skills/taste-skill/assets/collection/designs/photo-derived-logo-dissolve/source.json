@@ -1,0 +1,13 @@
+{
+  "name": "Photo-derived logo dissolve",
+  "section": "Photo-derived logo dissolve",
+  "source": "Sony",
+  "reviewId": "R067",
+  "url": "https://www.sony.com/en/SonyInfo/design/stories/motionlogo/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sony.com/en/SonyInfo/design/stories/motionlogo/",
+  "observed": "2026-12-29",
+  "adaptation": "An evening skate photograph softens into a color field before an editable wordmark comes into focus. The image and blur layers share a single crop so the light stays anchored as details disappear.",
+  "interaction": "Scrub horizontally or use the arrow keys to control the dissolve. Move vertically to steer a light wash. Choose a centered wordmark, an uploaded symbol or a lockup.",
+  "kind": "Effect"
+}

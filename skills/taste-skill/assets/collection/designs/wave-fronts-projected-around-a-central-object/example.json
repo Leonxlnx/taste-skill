@@ -1,0 +1,82 @@
+{
+  "image": "media/scenes/shoal.webp",
+  "pointerX": 0.508,
+  "pointerY": 0.614,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Steer sound from six speakers",
+  "frame": {
+    "src": "media/frames/pixel-9-pro-fold.webp",
+    "aspect": 1.07921,
+    "x": 0.03517,
+    "y": 0.0297,
+    "width": 0.93272,
+    "height": 0.93564,
+    "radius": 0.06271
+  },
+  "paper": "#060d1a",
+  "colors": [
+    "#4fc7f6",
+    "#b6adff",
+    "#bdeff5"
+  ],
+  "focusX": 0.512,
+  "focusY": 0.474,
+  "scale": 0.564,
+  "shade": 0.58,
+  "glare": 0.085,
+  "emitters": [
+    {
+      "x": 0.08,
+      "y": 0.12,
+      "direction": -147,
+      "pitch": 0.39,
+      "color": 0
+    },
+    {
+      "x": 0.92,
+      "y": 0.109,
+      "direction": -33,
+      "pitch": 0.41,
+      "color": 1
+    },
+    {
+      "x": 0.972,
+      "y": 0.531,
+      "direction": 4,
+      "pitch": 0.243,
+      "color": 2
+    },
+    {
+      "x": 0.944,
+      "y": 0.905,
+      "direction": 39,
+      "pitch": 0.473,
+      "color": 0
+    },
+    {
+      "x": 0.071,
+      "y": 0.894,
+      "direction": 139,
+      "pitch": 0.384,
+      "color": 1
+    },
+    {
+      "x": 0.016,
+      "y": 0.516,
+      "direction": 188,
+      "pitch": 0.35,
+      "color": 2
+    }
+  ],
+  "count": 15,
+  "reach": 0.754,
+  "width": 0.561,
+  "spread": 0.416,
+  "weight": 1.291,
+  "aim": 0.67,
+  "seed": 309,
+  "grain": 0.086,
+  "speed": 0.429
+}

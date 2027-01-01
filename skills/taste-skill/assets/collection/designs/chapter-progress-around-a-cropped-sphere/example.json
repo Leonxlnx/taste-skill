@@ -1,0 +1,48 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#070e12",
+  "ink": "#eefafc",
+  "colors": [
+    "#3fbafc",
+    "#55849b",
+    "#60777f"
+  ],
+  "chapters": [
+    {
+      "label": "Search",
+      "title": "Network coverage",
+      "weight": 1
+    },
+    {
+      "label": "Connect",
+      "title": "First contact",
+      "weight": 1.2
+    },
+    {
+      "label": "Route",
+      "title": "Choose a relay",
+      "weight": 1.18
+    },
+    {
+      "label": "Deliver",
+      "title": "Signal received",
+      "weight": 1
+    },
+    {
+      "label": "Measure",
+      "title": "Path quality",
+      "weight": 1
+    }
+  ],
+  "index": 3,
+  "tilt": 22,
+  "meridians": 22,
+  "parallels": 11,
+  "motion": 0.18,
+  "stroke": 0.92,
+  "orbit": 1.12,
+  "speed": 0.43,
+  "size": 0.714,
+  "seed": 226
+}

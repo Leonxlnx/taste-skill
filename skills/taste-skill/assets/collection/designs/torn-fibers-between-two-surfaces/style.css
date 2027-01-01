@@ -1,0 +1,4 @@
+.view-torn-fibers-between-two-surfaces{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-torn-fibers-between-two-surfaces>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-torn-fibers-between-two-surfaces:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

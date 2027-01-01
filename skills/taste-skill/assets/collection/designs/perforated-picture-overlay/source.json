@@ -1,0 +1,13 @@
+{
+  "name": "Perforated picture overlay",
+  "section": "Perforated picture overlay",
+  "source": "Anthropic",
+  "reviewId": "R077",
+  "url": "https://www.anthropic.com/research",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/research",
+  "observed": "2026-12-29",
+  "adaptation": "A mountain print and its dotted mat are pierced together. Each opening shows another piece of a continuous museum textile beneath them.",
+  "interaction": "Move the aperture field with the pointer or arrow keys. The front photograph and backing pattern can be replaced independently. Adjust the border, punched diameter, density and print tint.",
+  "kind": "Effect"
+}

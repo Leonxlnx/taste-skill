@@ -1,0 +1,85 @@
+{
+  "label": "Below the surface",
+  "value": 6,
+  "interactive": true,
+  "showTitle": true,
+  "font": "Archivo",
+  "captionFont": "Inter Tight",
+  "weight": 560,
+  "startAngle": -112,
+  "radius": 0.39,
+  "dotScale": 1,
+  "lineWidth": 1.2,
+  "innerGap": 0.36,
+  "ink": "#fffbf1",
+  "highlight": "#ffae68",
+  "shade": "#040f22",
+  "opacity": 0.3,
+  "duration": 510,
+  "items": [
+    {
+      "title": "Open water",
+      "src": "media/scenes/surface.webp",
+      "focusX": 46,
+      "focusY": 54,
+      "zoom": 1
+    },
+    {
+      "title": "White water",
+      "src": "media/transit/surf.webp",
+      "focusX": 46,
+      "focusY": 44,
+      "zoom": 1
+    },
+    {
+      "title": "Kelp forest",
+      "src": "media/scroll/kelpforest.webp",
+      "focusX": 48,
+      "focusY": 54,
+      "zoom": 1
+    },
+    {
+      "title": "Shoal",
+      "src": "media/scenes/shoal.webp",
+      "focusX": 62,
+      "focusY": 47,
+      "zoom": 1
+    },
+    {
+      "title": "Bloom",
+      "src": "media/cuts/swarm.webp",
+      "focusX": 50,
+      "focusY": 50,
+      "zoom": 1
+    },
+    {
+      "title": "Drifter",
+      "src": "media/scroll/drifter.webp",
+      "focusX": 66,
+      "focusY": 48,
+      "zoom": 1.28
+    },
+    {
+      "title": "Tendrils",
+      "src": "media/cuts/tentacles.webp",
+      "focusX": 50,
+      "focusY": 50,
+      "zoom": 1
+    },
+    {
+      "title": "Pulse",
+      "src": "media/cuts/comb.webp",
+      "focusX": 53,
+      "focusY": 47,
+      "zoom": 1
+    },
+    {
+      "title": "After dark",
+      "src": "media/cuts/deep.webp",
+      "focusX": 42,
+      "focusY": 57,
+      "zoom": 1
+    }
+  ],
+  "centerShade": 0.74
+}

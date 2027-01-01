@@ -1,0 +1,19 @@
+{
+  "name": "Scalloped display channel",
+  "section": "Scalloped display channel",
+  "source": "Microsoft",
+  "reviewId": "R060",
+  "url": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "sourceLabel": "Official site",
+  "reference": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "observed": "2026-12-29",
+  "adaptation": "A seed, sprout, flower and bee sit in a single expanding enamel trough. The two edges have matching scallops and rolled lips. The objects cast shadows on the inside, and a pearl follows the opening.",
+  "interaction": "Change the number and order of objects, their angle and position, and the widening profile of the track. Move the pointer to roll the pearl past the objects.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      21
+    ]
+  }
+}

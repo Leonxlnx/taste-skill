@@ -1,0 +1,110 @@
+{
+  "scrollable": true,
+  "naturalWidth": false,
+  "fieldHeight": 0,
+  "lines": [
+    {
+      "text": "THE",
+      "italic": false
+    },
+    {
+      "text": "LANGUAGE",
+      "italic": true
+    },
+    {
+      "text": "OF THE",
+      "italic": false
+    },
+    {
+      "text": "LOOM",
+      "italic": false
+    }
+  ],
+  "font": "Instrument Serif, Georgia, serif",
+  "weight": 400,
+  "tracking": -0.023,
+  "leading": 0.877,
+  "margin": 0.055,
+  "ink": "#161820",
+  "paper": "#faf6ee",
+  "grain": 0.042,
+  "photoSize": 0.355,
+  "spread": 1,
+  "opacity": 0.98,
+  "progress": 0,
+  "travel": 1.16,
+  "duration": 1080,
+  "action": "Move the photographs aside",
+  "photos": [
+    {
+      "image": "media/scroll/wool.webp",
+      "alt": "Hands weaving bright thread into a blue textile",
+      "ratio": 1.52,
+      "scale": 1,
+      "focusX": 0.54,
+      "focusY": 0.53,
+      "offsetX": 0.012,
+      "offsetY": -0.003
+    },
+    {
+      "image": "media/scenes/maker.webp",
+      "alt": "A weaver working behind the warp",
+      "ratio": 1.31,
+      "scale": 1,
+      "focusX": 0.4,
+      "focusY": 0.42,
+      "offsetX": -0.025,
+      "offsetY": 0.02
+    },
+    {
+      "image": "media/scroll/indigo.webp",
+      "alt": "Lengths of indigo fabric hung to dry",
+      "ratio": 1.18,
+      "scale": 0.91,
+      "focusX": 0.53,
+      "focusY": 0.56,
+      "offsetX": 0.028,
+      "offsetY": 0.03
+    },
+    {
+      "image": "media/scenes/weave.webp",
+      "alt": "Spools and tools in the weaving workshop",
+      "ratio": 1.5,
+      "scale": 1.04,
+      "focusX": 0.47,
+      "focusY": 0.5,
+      "offsetX": 0.01,
+      "offsetY": 0.015
+    },
+    {
+      "image": "media/scenes/colors.webp",
+      "alt": "Rows of bobbins sorted by color",
+      "ratio": 1.46,
+      "scale": 1.24,
+      "focusX": 0.5,
+      "focusY": 0.45,
+      "offsetX": -0.019,
+      "offsetY": -0.002
+    },
+    {
+      "image": "media/scenes/warp.webp",
+      "alt": "Light falling on the loom",
+      "ratio": 1.28,
+      "scale": 1.23,
+      "focusX": 0.5,
+      "focusY": 0.46,
+      "offsetX": 0.015,
+      "offsetY": 0.032
+    },
+    {
+      "image": "media/scenes/light.webp",
+      "alt": "Sunlight caught in a woven surface",
+      "ratio": 1.39,
+      "scale": 0.91,
+      "focusX": 0.5,
+      "focusY": 0.53,
+      "offsetX": -0.014,
+      "offsetY": -0.035
+    }
+  ]
+}

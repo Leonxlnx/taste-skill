@@ -1,0 +1,381 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f9f8f2",
+  "ink": "#152922",
+  "colors": [
+    "#d8eeee",
+    "#73c3b0",
+    "#2f967e",
+    "#185848",
+    "#102e29"
+  ],
+  "noData": "#e6e5df",
+  "regions": [
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "x": 0,
+      "y": 0,
+      "value": ""
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "x": 11,
+      "y": 0,
+      "value": "38"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "x": 6,
+      "y": 1,
+      "value": "22"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "x": 9,
+      "y": 1,
+      "value": "22"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "x": 10,
+      "y": 1,
+      "value": "49"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "x": 0,
+      "y": 2,
+      "value": "41"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "x": 1,
+      "y": 2,
+      "value": "33"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "x": 2,
+      "y": 2,
+      "value": "47"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "x": 3,
+      "y": 2,
+      "value": "0"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "x": 4,
+      "y": 2,
+      "value": "49"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "x": 5,
+      "y": 2,
+      "value": "31"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "x": 6,
+      "y": 2,
+      "value": "44"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "x": 8,
+      "y": 2,
+      "value": "48"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "x": 9,
+      "y": 2,
+      "value": "93"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "x": 10,
+      "y": 2,
+      "value": "62"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "x": 0,
+      "y": 3,
+      "value": "22"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "x": 1,
+      "y": 3,
+      "value": "77"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "x": 2,
+      "y": 3,
+      "value": "67"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "x": 3,
+      "y": 3,
+      "value": ""
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "x": 4,
+      "y": 3,
+      "value": "94"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "x": 5,
+      "y": 3,
+      "value": "37"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "x": 6,
+      "y": 3,
+      "value": "64"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "x": 7,
+      "y": 3,
+      "value": "35"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "x": 8,
+      "y": 3,
+      "value": "12"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "x": 9,
+      "y": 3,
+      "value": "49"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "x": 0,
+      "y": 4,
+      "value": "37"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "x": 1,
+      "y": 4,
+      "value": "64"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "x": 2,
+      "y": 4,
+      "value": "7"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "x": 3,
+      "y": 4,
+      "value": "36"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "x": 4,
+      "y": 4,
+      "value": "32"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "x": 5,
+      "y": 4,
+      "value": "19"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "x": 6,
+      "y": 4,
+      "value": "74"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "x": 7,
+      "y": 4,
+      "value": "42"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "x": 8,
+      "y": 4,
+      "value": "81"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "x": 9,
+      "y": 4,
+      "value": "81"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "x": 1,
+      "y": 5,
+      "value": "67"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "x": 2,
+      "y": 5,
+      "value": "48"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "x": 3,
+      "y": 5,
+      "value": "99"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "x": 4,
+      "y": 5,
+      "value": "54"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "x": 5,
+      "y": 5,
+      "value": "68"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "x": 6,
+      "y": 5,
+      "value": "61"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "x": 7,
+      "y": 5,
+      "value": "15"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "x": 8,
+      "y": 5,
+      "value": "52"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "x": 3,
+      "y": 6,
+      "value": "40"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "x": 4,
+      "y": 6,
+      "value": "3"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "x": 5,
+      "y": 6,
+      "value": "58"
+    },
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "x": 6,
+      "y": 6,
+      "value": "35"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "x": 7,
+      "y": 6,
+      "value": "58"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "x": 0,
+      "y": 7,
+      "value": "61"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "x": 3,
+      "y": 7,
+      "value": "66"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "x": 7,
+      "y": 7,
+      "value": "58"
+    }
+  ],
+  "unit": " sites",
+  "missing": "No count",
+  "low": 0,
+  "high": 100,
+  "gutter": 0.069,
+  "radius": 0.073,
+  "focus": 25,
+  "legend": true
+}

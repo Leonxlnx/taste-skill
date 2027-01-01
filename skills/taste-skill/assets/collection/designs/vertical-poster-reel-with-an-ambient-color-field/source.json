@@ -1,0 +1,20 @@
+{
+  "name": "Vertical poster reel with an ambient color field",
+  "section": "Vertical poster reel with an ambient color field",
+  "source": "We Go Again",
+  "reviewId": "R210",
+  "url": "https://we-go-again.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/we-go-again",
+  "observed": "2026-12-29",
+  "adaptation": "A rotating display of travel prints lights a small cinema. Each print has its own blurred light pass with a dark edge. The copies at the top and bottom have the same crispness as the active poster.",
+  "interaction": "Change cover ratio, spacing, light transfer, color intensity, grain and type. Bring adjacent posters into focus with touch, clicks or the keyboard.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 27, 2024",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

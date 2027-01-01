@@ -1,0 +1,13 @@
+{
+  "name": "Perforated pin relief",
+  "section": "Perforated pin relief",
+  "source": "Figma",
+  "reviewId": "R070",
+  "url": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "observed": "2026-12-29",
+  "adaptation": "A reusable pin board samples a real signed distance field from the chosen monogram. Pin lengths taper at its edge, and each cast shadow shares the same light source.",
+  "interaction": "Choose a single glyph or a transparent drawing. Sweep across the relief to push in the pins and reveal their empty sockets. Tune spacing, bevel size, extension and the housing profile.",
+  "kind": "Artwork"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Architecture diagram with inspection points",
+  "section": "Architecture diagram with inspection points",
+  "source": "Neon",
+  "reviewId": "R056",
+  "url": "https://neon.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://neon.com/",
+  "observed": "2026-12-29",
+  "adaptation": "The diagram opens up a photography workflow from the camera to its backups. Selecting a port reveals a pixel glyph and two facts. The note stays next to the node without covering the selected stage.",
+  "interaction": "Edit any hierarchy of groups and nodes. Move each anchor with the fractional port value. Point, tap or step through the ports with arrow keys.",
+  "kind": "Data",
+  "lists": {
+    "clusters": [
+      1,
+      5
+    ]
+  }
+}

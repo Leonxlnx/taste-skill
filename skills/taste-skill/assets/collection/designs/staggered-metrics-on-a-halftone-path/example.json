@@ -1,0 +1,37 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#151613",
+  "ink": "#fffdf3",
+  "colors": [
+    "#0d1517",
+    "#fffdf4"
+  ],
+  "src": "media/valley/hills.webp",
+  "stats": [
+    {
+      "value": "12",
+      "label": "routes mapped",
+      "shift": -0.119
+    },
+    {
+      "value": "580",
+      "label": "kilometres walked",
+      "shift": 0.117
+    },
+    {
+      "value": "38%",
+      "label": "above 2,000 m",
+      "shift": -0.074
+    }
+  ],
+  "veil": 0.34,
+  "spacing": 4,
+  "halftone": 0.285,
+  "weight": 550,
+  "shade": 0.48,
+  "offset": 0.12,
+  "monochrome": true,
+  "focalX": 0.5,
+  "focalY": 0.52
+}

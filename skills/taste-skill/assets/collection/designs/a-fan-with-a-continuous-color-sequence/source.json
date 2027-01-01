@@ -1,0 +1,19 @@
+{
+  "name": "A fan with a continuous color sequence",
+  "section": "A fan with a continuous color sequence",
+  "source": "Stripe Issuing",
+  "reviewId": "R322",
+  "url": "https://stripe.com/de/issuing",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de/issuing",
+  "observed": "2026-12-29",
+  "adaptation": "A fan of rounded plant specimens around a clear opening. Colors interpolate along the arc, even when cards are inserted or removed. Each leaf holds a different imprint and serial.",
+  "interaction": "Choose card proportions, count, corner radius, span, center lift, illustration and palette stops. Adjust the reflected gloss and paper grain.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

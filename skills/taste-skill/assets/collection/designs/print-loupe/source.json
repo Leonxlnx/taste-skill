@@ -1,0 +1,13 @@
+{
+  "name": "Print loupe",
+  "section": "Compare a reproduction with its source",
+  "source": "Figma",
+  "reviewId": "R214",
+  "url": "https://www.figma.com/blog/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/d89d3841-aea4-4bc6-a310-075eb53e19db?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Move one lens over the artwork and compare the same detail on both sides of the divider. Use a matching proof image or simulate four-color printing with dots anchored to the source.",
+  "interaction": "Drag the lens to inspect a point. Slide the divider to compare views. Tap inside the lens or press Space to cycle views. Arrow keys move the lens. Shift and an arrow move the divider. Plus and minus change magnification. For a single image, leave proofImage empty and set dots to zero. This removes the proof divider. Tap the lens or press Space to toggle magnification.",
+  "kind": "Artwork"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Pictogram expansion",
+  "section": "Pictogram expansion",
+  "source": "Microsoft",
+  "reviewId": "R061",
+  "url": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "sourceLabel": "Official site",
+  "reference": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "observed": "2026-12-29",
+  "adaptation": "Twelve botanical shapes pair their single-ink contour with a modeled counterpart. The chosen icon moves to an optical center on a shared ray, and the relief arrives on two stacked, matte porcelain tiles.",
+  "interaction": "Select an icon or use the arrow keys to expand it. Supply separate mask and relief artwork per entry, change the layout density and spacing, and balance the contrast of inactive marks.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      30
+    ]
+  }
+}

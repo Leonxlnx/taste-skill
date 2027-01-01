@@ -1,0 +1,14 @@
+{
+  "name": "A wipe of overlapping rounded strokes",
+  "section": "A wipe of overlapping rounded strokes",
+  "source": "Sowieso Wero",
+  "reviewId": "R409",
+  "url": "https://sowieso.wero-wallet.eu/nl-en/merchant",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/sowieso-wero",
+  "observed": "2026-12-29",
+  "adaptation": "A few overlapping swaths of paint cover a street scene. An image swap happens while the frame is completely occluded. The cutout can be your logo.",
+  "interaction": "Play forward or scrub to either edge. Set paint width, angle, overlap and the stagger between strokes. Drop an alpha mark into the advancing edge.",
+  "kind": "Effect",
+  "award": "Site of the Day · May 29, 2026"
+}

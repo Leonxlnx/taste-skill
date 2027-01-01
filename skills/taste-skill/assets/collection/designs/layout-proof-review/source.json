@@ -1,0 +1,11 @@
+{
+  "name": "Photo review hero",
+  "section": "Product hero",
+  "adaptation": "A photo-book proofing service pairs an oversized headline with a stack of architectural prints. The foreground sheet carries an editor’s note, a crop of the photograph and colors sampled from that crop. Distant sheets recede behind the copy.",
+  "interaction": "Bring a different proof forward or open the featured print. Compare the crop with the original photograph and flag or approve it. Decisions appear on the corresponding sheets when you return to the overview.",
+  "url": "https://github.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/e13b3db1-e2f8-454a-ad67-dc3516dbcd45?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "L15",
+  "brand": "GitHub"
+}

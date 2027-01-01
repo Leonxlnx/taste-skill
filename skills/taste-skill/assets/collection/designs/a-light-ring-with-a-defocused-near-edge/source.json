@@ -1,0 +1,13 @@
+{
+  "name": "A light ring with a defocused near edge",
+  "section": "A light ring with a defocused near edge",
+  "source": "Google DeepMind",
+  "reviewId": "R308",
+  "url": "https://deepmind.google/models/gemini/",
+  "sourceLabel": "Official site",
+  "reference": "https://deepmind.google/models/gemini/",
+  "observed": "2026-12-29",
+  "adaptation": "One continuous loop of pale rose light becomes a diffuse pool at its nearest edge. The far arc stays crisp. The highlight is cut away inside the central protected area.",
+  "interaction": "Rotate the focus plane, move the aperture and adjust how the bright line spreads into a wash. The guard keeps the central message in shadow.",
+  "kind": "Background"
+}

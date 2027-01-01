@@ -1,0 +1,20 @@
+{
+  "name": "Frosted art gallery",
+  "section": "Exhibitions and portfolios",
+  "source": "terradactyl",
+  "reviewId": "R187",
+  "url": "https://terradactyl.xyz/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/terradactyl",
+  "observed": "2026-12-29",
+  "adaptation": "A hand of frosted panels introduces each work through a detail and a short note. Bring a neighbor forward or open the uncropped image. A single readable panel leads at phone widths.",
+  "interaction": "Select an adjacent panel, swipe, or use the arrow keys to browse. Open the image to see the whole work. The arrows still work in this view. Escape returns to the notes.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 25, 2024",
+  "lists": {
+    "items": [
+      2,
+      12
+    ]
+  }
+}

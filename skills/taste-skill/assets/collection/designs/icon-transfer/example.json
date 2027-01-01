@@ -1,0 +1,28 @@
+{
+  "from": {
+    "name": "JavaScript",
+    "src": "media/devicon/javascript.png",
+    "tile": "#dbdfe3"
+  },
+  "to": {
+    "name": "TypeScript",
+    "src": "media/devicon/typescript.png",
+    "tile": "#fcfcfc"
+  },
+  "paper": "#ebeff3",
+  "key": "#ced4db",
+  "ink": "#778491",
+  "opacity": 0.67,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "legends": [
+    "esc",
+    "shift",
+    "control",
+    "option",
+    "command"
+  ],
+  "pulse": "#3079bd",
+  "speed": 0.75,
+  "scale": 1,
+  "reverse": false
+}

@@ -1,0 +1,48 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#050506",
+  "caseColor": "#222327",
+  "metal": "#afb2ba",
+  "label": "Sweep light over a dial, a camera lens and a rocker switch",
+  "colors": [
+    "#a457ff",
+    "#2f99fc",
+    "#12ffba"
+  ],
+  "grain": 0.23,
+  "seed": 375,
+  "bloom": 0.85,
+  "radius": 0.207,
+  "size": 0.605,
+  "margin": 0.086,
+  "spacing": 0.146,
+  "columns": 3,
+  "blades": 9,
+  "items": [
+    {
+      "name": "Level",
+      "shape": 0,
+      "src": "media/dial/knob.webp",
+      "scale": 1,
+      "light": 0
+    },
+    {
+      "name": "Aperture",
+      "shape": 1,
+      "src": "",
+      "scale": 1,
+      "light": 1
+    },
+    {
+      "name": "Switch",
+      "shape": 2,
+      "src": "",
+      "scale": 1,
+      "light": 2
+    }
+  ]
+}

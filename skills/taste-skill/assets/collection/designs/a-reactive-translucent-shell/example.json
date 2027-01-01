@@ -1,0 +1,31 @@
+{
+  "image": "media/cuts/tentacles.webp",
+  "zoom": 1.04,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.72,
+  "pointerY": 0.648,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.159,
+  "scale": 0.977,
+  "strength": 1,
+  "speed": 0.42,
+  "label": "Move the contact patch around a translucent membrane",
+  "paper": "#070712",
+  "colors": [
+    "#2636d0",
+    "#72e9ff",
+    "#dda4ff",
+    "#f4f4ff"
+  ],
+  "count": 12,
+  "radius": 0.409,
+  "cells": 26,
+  "core": 0.827,
+  "refraction": 0.35,
+  "light": 1.31,
+  "beam": 0.254
+}

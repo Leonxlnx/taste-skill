@@ -1,0 +1,23 @@
+{
+  "paper": "#07090e",
+  "colors": [
+    "#10243c",
+    "#547f9c",
+    "#afc6db",
+    "#fffef4",
+    "#efab7d"
+  ],
+  "pitch": 0.122,
+  "angle": 38,
+  "joint": 0.067,
+  "stagger": 0.26,
+  "focus": 0.49,
+  "lightY": 0.47,
+  "blur": 0.74,
+  "amber": 0.21,
+  "grain": 0.14,
+  "speed": 0.31,
+  "seed": 44,
+  "scale": 1,
+  "strength": 1
+}

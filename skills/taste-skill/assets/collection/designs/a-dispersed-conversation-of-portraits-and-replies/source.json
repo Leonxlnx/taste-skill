@@ -1,0 +1,19 @@
+{
+  "name": "A dispersed conversation of portraits and replies",
+  "section": "A dispersed conversation of portraits and replies",
+  "source": "WhatsApp",
+  "reviewId": "R423",
+  "url": "https://www.whatsapp.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.whatsapp.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A group chat arches over a meeting line. Little replies point toward the center and switch sides where the text would otherwise hit the edge. Portrait-only beats keep the arc open.",
+  "interaction": "Scrub through the conversation. Set the curve and the text clearance, edit portrait crops and write or remove replies one by one.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

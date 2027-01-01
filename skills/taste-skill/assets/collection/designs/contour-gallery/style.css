@@ -1,0 +1,33 @@
+.view-contour-gallery{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-contour-gallery>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-contour-gallery{user-select:none;-webkit-user-select:none}
+.view-contour-gallery > canvas{cursor:grab}
+.view-contour-gallery > canvas:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-contour-gallery [hidden]{display:none!important}
+.view-contour-gallery .controls{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-inline:clamp(14px,3cqw,38px);box-sizing:border-box}
+.view-contour-gallery .caption,.view-contour-gallery .marks,.view-contour-gallery .actions{display:flex;align-items:center}
+.view-contour-gallery .caption{gap:clamp(10px,1.8cqw,25px);min-width:0;flex:1}
+.view-contour-gallery .name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(18px,2.1cqw,29px);font-weight:500;line-height:1.24;letter-spacing:-.032em}
+.view-contour-gallery .number{max-width:min(38%,24ch);overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,1.12cqw,14px);white-space:nowrap;font-weight:500;opacity:.72;font-variant-numeric:tabular-nums}
+.view-contour-gallery .controls button{position:relative;display:grid;place-items:center;appearance:none;touch-action:manipulation;color:inherit;background:transparent;padding:0;border:0;cursor:pointer;margin:0;min-width:44px;height:44px}
+.view-contour-gallery .actions button[aria-disabled=true]{opacity:.24;cursor:default}
+.view-contour-gallery .actions button::before{content:'';position:absolute;top:50%;left:50%;width:23px;border-top:1.7px solid currentColor;transform:translate(-50%,-50%)}
+.view-contour-gallery .actions button::after{content:'';position:absolute;left:calc(50% + 1px);width:10px;height:10px;border:solid currentColor;border-width:1.7px 1.7px 0 0;transform:rotate(45deg)}
+.view-contour-gallery .actions button.previous{transform:rotate(180deg)}
+.view-contour-gallery .controls button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:4px}
+.view-contour-gallery .controls button:hover:not([aria-disabled=true]){opacity:.68}
+@container(max-width:530px){.view-contour-gallery .controls{gap:5px;padding-inline:14px 6px}}
+.view-contour-gallery .marks{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(6px,1cqw,14px)}
+.view-contour-gallery .caption:has(+.marks:not([hidden])){max-width:calc((100% - var(--rail-width))*.5 - 24px)}
+.view-contour-gallery .marks button{width:53px;opacity:.44}
+.view-contour-gallery .marks button canvas{width:51px;height:auto;display:block}
+.view-contour-gallery .marks button[aria-current]{opacity:1}
+.view-contour-gallery .marks button[aria-current]::after{content:'';position:absolute;inset:auto 21px -2px;height:2px;background:currentColor}
+.view-contour-gallery .controls .mark:hover{opacity:1}
+.view-contour-gallery .controls.stacked{padding-top:48px}
+.view-contour-gallery .controls.stacked .caption{max-width:none}
+.view-contour-gallery .controls.stacked .marks{gap:3px;top:3px}
+.view-contour-gallery .controls.stacked .marks button{box-sizing:border-box;width:44px}
+.view-contour-gallery .controls.stacked .marks button canvas{width:39px}
+.view-contour-gallery .controls.stacked .marks button[aria-current]::after{inset:auto 16px -1px}
+

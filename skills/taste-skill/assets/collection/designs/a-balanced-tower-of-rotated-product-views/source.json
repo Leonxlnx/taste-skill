@@ -1,0 +1,19 @@
+{
+  "name": "A balanced tower of rotated product views",
+  "section": "A balanced tower of rotated product views",
+  "source": "Allbirds",
+  "reviewId": "R430",
+  "url": "https://www.allbirds.com/pages/materials",
+  "sourceLabel": "Official site",
+  "reference": "https://www.allbirds.com/pages/materials",
+  "observed": "2026-12-29",
+  "adaptation": "Three views of one compact camera form a freestanding stack. A contact solver reads the transparent cutouts and adjusts each angle to find support on the camera below.",
+  "interaction": "Move horizontally or use the arrow keys to spread the stack vertically for inspection. Return to the left edge or press Escape to settle the cameras.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      9
+    ]
+  }
+}

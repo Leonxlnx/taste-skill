@@ -1,0 +1,20 @@
+{
+  "name": "Paired photographic seams moving in opposite directions",
+  "section": "Paired photographic seams moving in opposite directions",
+  "source": "Springs",
+  "reviewId": "R411",
+  "url": "https://springs.estate/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/springs",
+  "observed": "2026-12-29",
+  "adaptation": "A paired botanical study combines flower and mushroom details. The second photograph belongs to each record, so both diagonals travel together when the viewer drags.",
+  "interaction": "Drag, tap either corner or use the arrow keys to advance paired photographs. Set the center divider, resting proportions, horizontal and vertical focal points and the lag behind each cut.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Mar 8, 2026",
+  "lists": {
+    "items": [
+      1,
+      25
+    ]
+  }
+}

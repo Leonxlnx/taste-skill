@@ -1,0 +1,75 @@
+{
+  "offer": "Schnittblumen und Sträuße für den Wochenmarkt auf dem Domplatz in Münster. Verkaufsbeispiele, keine Reservierung.",
+  "reader": "Jemand aus Münster sucht einen Strauß für die eigene Vase oder zum Verschenken und plant den Marktbesuch.",
+  "action": "Blumen aussuchen",
+  "proof": "Auf dem Domplatz ist mittwochs und samstags von 7 bis 14.30 Uhr Markt. Der 2. Januar 2027 entfällt. Der persönliche Marktzettel enthält Auswahl, Beispielbetrag, gewünschten Markttermin und Ziel.",
+  "title": "Blumen vom Domplatz",
+  "media": "photo",
+  "views": 2,
+  "motion": "calm",
+  "voice": "printed",
+  "carry": [
+    "Der gewählte Strauß und sein Beispielpreis auf dem persönlichen Marktzettel",
+    0,
+    1,
+    3,
+    4,
+    9
+  ],
+  "sections": [
+    [
+      "collection",
+      "Welche Sträuße gibt es beispielhaft und wie unterscheiden sich Einheit und Preis?",
+      "photo",
+      3
+    ],
+    [
+      "gallery",
+      "Welche Schnittblumen sind im gewählten Monat im Handel üblich und wie unterscheidet sich das vom Freiland?",
+      "photo",
+      4
+    ],
+    [
+      "configurator",
+      "Wie viel kosten mehrere gleiche Bunde? Ein oder mehrere Bunde für diese Vase auswählen und den Gesamtpreis sehen.",
+      "ui",
+      1
+    ],
+    [
+      "service",
+      "Ist der Strauß ein Geschenk? Eigene Bänder oder Papier und Gruß als Wunsch auf dem Zettel ergänzen.",
+      "photo",
+      1
+    ],
+    [
+      "proof",
+      "Woran erkenne ich frische Tulpen? Blütenfarbe an der geschlossenen Knospe und feste grüne Blätter prüfen.",
+      "photo",
+      1
+    ],
+    [
+      "resource",
+      "Wie bereite ich die Vase vor und pflege ich meine Blumen?",
+      "photo",
+      2
+    ],
+    [
+      "event",
+      "Welcher der nächsten Märkte passt? Bekannte Ausfälle überspringen, einen Termin wählen und festhalten.",
+      "data",
+      4
+    ],
+    [
+      "visit",
+      "Wie komme ich per Bus oder zu Fuß an den Domplatz? Der echte Marktplan führt zu den Ständen.",
+      "type",
+      0
+    ],
+    [
+      "end",
+      "Welche Blumen und welcher Markttermin stehen auf dem persönlichen Marktzettel zum Mitnehmen?",
+      "ui",
+      1
+    ]
+  ]
+}

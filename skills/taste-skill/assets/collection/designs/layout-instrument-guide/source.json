@@ -1,0 +1,11 @@
+{
+  "name": "Instrument guide",
+  "section": "Product introduction with a divided rail and a central signal diagram",
+  "adaptation": "A field guide uses the segmented navigation to choose an instrument. Each one has its own image and connections. Selecting a node reveals its purpose in the open side column.",
+  "interaction": "A very shallow divided navigation spans the width. A wide title region leads to a three-column field where a dark square visual occupies the middle half and the introduction sits low on the left.",
+  "url": "https://mistral.ai/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/6c4be0ca-2175-4005-8cd7-a31bb99effc9?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "L02",
+  "brand": "Mistral AI"
+}

@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "name": "R",
+      "src": "",
+      "color": "#e93512",
+      "ink": "#fef1d9",
+      "phase": 0.11,
+      "angle": -11
+    },
+    {
+      "name": "A",
+      "src": "",
+      "color": "#ffd42d",
+      "ink": "#191614",
+      "phase": 1,
+      "angle": 7
+    },
+    {
+      "name": "L",
+      "src": "",
+      "color": "#163bca",
+      "ink": "#fff6e2",
+      "phase": 0.41,
+      "angle": 11
+    },
+    {
+      "name": "L",
+      "src": "",
+      "color": "#e93512",
+      "ink": "#fff6df",
+      "phase": 0.13,
+      "angle": -10
+    },
+    {
+      "name": "Y",
+      "src": "",
+      "color": "#ffd42d",
+      "ink": "#191614",
+      "phase": 0.96,
+      "angle": 12
+    }
+  ],
+  "font": "\"Archivo\", Arial, sans-serif",
+  "weight": 900,
+  "paper": "#f1efdf",
+  "transparent": false,
+  "arc": 0.74,
+  "inset": 0.052,
+  "spacing": 0.05,
+  "printSize": 0.74,
+  "curve": 0.95,
+  "light": 1.07,
+  "grain": 0.31,
+  "shine": 0.7,
+  "shadow": 0.92,
+  "tempo": 0,
+  "damping": 0.59,
+  "spin": 0.63,
+  "interactive": true,
+  "label": "RALLY",
+  "action": "Toss",
+  "wrapBelow": 0,
+  "splitAfter": 0
+}

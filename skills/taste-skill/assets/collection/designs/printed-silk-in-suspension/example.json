@@ -1,0 +1,30 @@
+{
+  "image": "media/museum/m39737.webp",
+  "pointerX": 0.5,
+  "pointerY": 0.482,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#decdb4",
+  "colors": [
+    "#173c3d",
+    "#ebb863",
+    "#d55b38",
+    "#f5e1b4"
+  ],
+  "ink": "#172126",
+  "angle": 36,
+  "speed": 0.387,
+  "scale": 0.928,
+  "label": "Lift and incline the patterned cloth",
+  "hem": 0.074,
+  "folds": 2.272,
+  "swell": 0.792,
+  "light": 1.063,
+  "weave": 0.127,
+  "grain": 0.142,
+  "seed": 385,
+  "repeat": 1,
+  "elevation": 0.824,
+  "centerImage": ""
+}

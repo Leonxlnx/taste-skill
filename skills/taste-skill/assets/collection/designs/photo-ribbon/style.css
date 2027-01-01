@@ -1,0 +1,25 @@
+.photo-ribbon { position:relative; isolation:isolate; container-type:size; width:100%; height:100%; overflow:hidden; background:var(--paper); }
+.photo-ribbon, .photo-ribbon * { box-sizing:border-box }
+.photo-ribbon .viewport { position:absolute; inset:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-behavior:auto; cursor:grab; overscroll-behavior-x:contain; -webkit-tap-highlight-color:transparent }
+.photo-ribbon .viewport::-webkit-scrollbar { display:none }
+.photo-ribbon .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.photo-ribbon .viewport.dragging { cursor:grabbing; user-select:none }
+.photo-ribbon .viewport img { -webkit-user-drag:none; user-select:none }
+.photo-ribbon .viewport { --width:32.7cqw; color:var(--paper) }
+.photo-ribbon .track { display:flex; height:100%; position:relative; width:max-content; gap:var(--gap); align-items:stretch; min-width:100%; justify-content:center }
+.photo-ribbon .frame { flex:none; overflow:hidden; width:calc(var(--ratio) * var(--width)) }
+.photo-ribbon .picture { display:block; width:100%; height:100%; object-fit:cover }
+@container (aspect-ratio < 5/2) {
+  .photo-ribbon .viewport { --width:35cqw }
+}
+@container (aspect-ratio < 6/5) {
+  .photo-ribbon .viewport { --width:62cqw }
+}
+@container (aspect-ratio < 2/3) {
+  .photo-ribbon .viewport { --width:74cqw }
+}
+.photo-ribbon .track.fitted { width:100%; min-width:0; justify-content:stretch; gap:min(var(--gap),calc(50cqw / var(--slots,1))) }
+.photo-ribbon .track.fitted > .frame { width:auto; min-width:0; flex:var(--share,1) 1 0; transition:flex-grow var(--time) cubic-bezier(.36,0,.24,1) }
+@media(prefers-reduced-motion: reduce){
+  .photo-ribbon .track.fitted > .frame { transition:none }
+}

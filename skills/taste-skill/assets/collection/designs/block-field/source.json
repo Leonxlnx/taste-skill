@@ -1,0 +1,15 @@
+{
+  "name": "Block grid",
+  "source": "Mistral AI",
+  "url": "https://mistral.ai/",
+  "section": "Solutions · square lattice behind the headline",
+  "observed": "2026-12-28",
+  "interaction": "Translucent groups of square cells sit on a fine grid with a clear area for copy.",
+  "adaptation": "Choose a set of block shapes, a palette and the amount of clear space. Optional stepped movement lets each cluster settle independently.",
+  "kind": "background",
+  "reviewId": "M01",
+  "mobbin": "https://mobbin.com/sites/sections/05c73716-5296-4585-960a-3a33eb9218f7?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/05c73716-5296-4585-960a-3a33eb9218f7?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

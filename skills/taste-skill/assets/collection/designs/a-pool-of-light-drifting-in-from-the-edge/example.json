@@ -1,0 +1,25 @@
+{
+  "paper": "#060d30",
+  "colors": [
+    "#12378c",
+    "#477fd3",
+    "#6fe5e0"
+  ],
+  "pointerX": 0.906,
+  "pointerY": 0.623,
+  "angle": 14,
+  "reach": 0.68,
+  "stretch": 1.49,
+  "lobe": 0.32,
+  "clearX": 0.264,
+  "clearY": 0.49,
+  "clearWidth": 0.233,
+  "clearHeight": 0.25,
+  "grain": 0.26,
+  "scale": 1,
+  "seed": 21,
+  "speed": 0.42,
+  "follow": true,
+  "lag": 0.18,
+  "strength": 1
+}

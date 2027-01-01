@@ -1,0 +1,19 @@
+{
+  "name": "Team roles threaded to surrounding portraits",
+  "section": "Team roles threaded to surrounding portraits",
+  "source": "Microsoft AI",
+  "reviewId": "R216",
+  "url": "https://microsoft.ai/careers/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/59550074-9135-4a3c-b4b8-b95d49275590?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Nine works from a museum collection form an irregular ring. Their makers’ names share a compact central index. Each portrait has a separate crop and a connection to its name.",
+  "interaction": "Point to a name or portrait to follow the same thread. Change each crop, move a name to another position in the index, and tune the ellipse, rotation and stem weight.",
+  "kind": "Data",
+  "lists": {
+    "members": [
+      1,
+      15
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0b090a",
+  "ink": "#f3ede9",
+  "colors": [
+    "#e8ad62",
+    "#a67f63"
+  ],
+  "title": "Camera detail",
+  "weight": 529,
+  "items": [
+    {
+      "src": "media/spots/camera-rig-0.webp",
+      "name": "Self-timer",
+      "detail": "DELAY LEVER",
+      "x": 0.294,
+      "y": 0.628
+    },
+    {
+      "src": "media/spots/camera-rig-1.webp",
+      "name": "Optics",
+      "detail": "FRONT ELEMENT",
+      "x": 0.597,
+      "y": 0.652
+    },
+    {
+      "src": "media/spots/camera-rig-2.webp",
+      "name": "Viewfinder",
+      "detail": "RANGE WINDOW",
+      "x": 0.762,
+      "y": 0.31
+    },
+    {
+      "src": "media/spots/camera-rig-3.webp",
+      "name": "Exposure",
+      "detail": "SHUTTER DIAL",
+      "x": 0.388,
+      "y": 0.24
+    }
+  ],
+  "selected": 1,
+  "width": 0.627,
+  "scale": 0.951,
+  "y": 0.488,
+  "light": 1.08,
+  "duration": 0.387,
+  "aspect": 1.38889,
+  "grain": 0.077,
+  "seed": 87
+}

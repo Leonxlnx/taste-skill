@@ -1,0 +1,43 @@
+{
+  "image": "media/outdoor/outdoor-17.webp",
+  "zoom": 1.55,
+  "focusX": 0.337,
+  "focusY": 0.174,
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.281,
+  "follow": true,
+  "returnHome": true,
+  "label": "Offset paper portrait",
+  "paper": "#fac989",
+  "colors": [
+    "#b8f82a",
+    "#da3f19",
+    "#7353eb",
+    "#fff6e8"
+  ],
+  "tilt": -6,
+  "offset": 0.038,
+  "tear": 0.008,
+  "paint": 0.084,
+  "grain": 0.51,
+  "speed": 0.191,
+  "seed": 317,
+  "sections": [
+    {
+      "left": 0.212,
+      "right": 0.544,
+      "slant": -0.137,
+      "y": 0.065,
+      "tint": true
+    },
+    {
+      "left": 0.56,
+      "right": 0.799,
+      "slant": 0.279,
+      "y": -0.09,
+      "tint": false
+    }
+  ],
+  "brush": true
+}

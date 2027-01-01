@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "name": "Seedling",
+      "src": "media/fluent-garden/seedling.png",
+      "x": 0.342,
+      "y": 0.292,
+      "width": 0.41,
+      "height": 0.287,
+      "tail": -1,
+      "rise": 0.012,
+      "pattern": true
+    },
+    {
+      "name": "Honeybee",
+      "src": "media/fluent-garden/honeybee.png",
+      "x": 0.624,
+      "y": 0.242,
+      "width": 0.335,
+      "height": 0.305,
+      "tail": 1,
+      "rise": 0.025,
+      "pattern": false
+    },
+    {
+      "name": "Strawberry",
+      "src": "media/fluent-garden/strawberry.png",
+      "x": 0.289,
+      "y": 0.611,
+      "width": 0.37,
+      "height": 0.237,
+      "tail": -1,
+      "rise": 0.074,
+      "pattern": false
+    },
+    {
+      "name": "Herb",
+      "src": "media/fluent-garden/herb.png",
+      "x": 0.692,
+      "y": 0.631,
+      "width": 0.325,
+      "height": 0.281,
+      "tail": 1,
+      "rise": 0.009,
+      "pattern": true
+    }
+  ],
+  "paper": "#bddc9c",
+  "ink": "#1a2526",
+  "colors": [
+    "#ebe8fa",
+    "#f6c336",
+    "#ee7037",
+    "#f8f6e8"
+  ],
+  "spacing": 0.036,
+  "first": 3,
+  "stroke": 1.55,
+  "seed": 83,
+  "grain": 0.187,
+  "slant": 0.73,
+  "tail": 0.089,
+  "mark": 0.681,
+  "scale": 1.008
+}

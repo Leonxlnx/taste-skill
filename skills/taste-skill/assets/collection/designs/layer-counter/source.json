@@ -1,0 +1,30 @@
+{
+  "name": "Layer counter",
+  "source": "Gelato La Boca",
+  "reference": "https://www.awwwards.com/sites/gelato-la-boca",
+  "url": "https://gelatolaboca.com/flavors/",
+  "section": "Gelato",
+  "award": "Site of the Day · Nov 2, 2024",
+  "references": [
+    "https://www.awwwards.com/sites/cumulus",
+    "https://view-source-cumulus.myshopify.com/",
+    "https://laduree.com/en/pages/macarons-boxes-to-compose",
+    "https://laduree.com/en/products/macarons-box-to-compose",
+    "https://levainbakery.com/products/build-your-own-pack"
+  ],
+  "interaction": "Choose one option for each part. Select a part by name to change it. The example advances to the next part after a selection.",
+  "adaptation": "Food photos change a real layer of the customer’s order, which stays visible as another flavour is selected. Two independent plates support any combination including a double portion. The choice lives in the URL.",
+  "reviewId": "V001",
+  "sourceLabel": "Awwwards",
+  "kind": "Product",
+  "lists": {
+    "items": [
+      2,
+      12
+    ],
+    "parts": [
+      1,
+      6
+    ]
+  }
+}

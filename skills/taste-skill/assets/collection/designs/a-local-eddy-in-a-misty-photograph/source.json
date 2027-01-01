@@ -1,0 +1,14 @@
+{
+  "name": "A local eddy in a misty photograph",
+  "section": "A local eddy in a misty photograph",
+  "source": "IZANAMI",
+  "reviewId": "R189",
+  "url": "https://izanami-official.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/izanami",
+  "observed": "2026-12-29",
+  "adaptation": "A small disturbance curls into the treetops. Only a disk around the gesture is resampled, so the surrounding photograph and sky stay still. The selected photograph is credited with the export.",
+  "interaction": "Move across the image to disturb the foreground. Adjust the depth falloff, strength and lens size or provide a grayscale depth map.",
+  "kind": "Background",
+  "award": "Site of the Day · Jul 18, 2026"
+}

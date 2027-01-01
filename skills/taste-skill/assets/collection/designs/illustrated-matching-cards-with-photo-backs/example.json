@@ -1,0 +1,101 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#28475a",
+  "ink": "#282419",
+  "colors": [
+    "#ede1c5",
+    "#cb4724",
+    "#a58555"
+  ],
+  "items": [
+    {
+      "name": "January",
+      "src": "media/calendar/month-01.webp",
+      "backImage": "media/valley/frost.webp",
+      "caption": "Snow line"
+    },
+    {
+      "name": "February",
+      "src": "media/calendar/month-02.webp",
+      "backImage": "media/valley/hut.webp",
+      "caption": "The cabin"
+    },
+    {
+      "name": "March",
+      "src": "media/calendar/month-03.webp",
+      "backImage": "media/valley/hills.webp",
+      "caption": "Thaw"
+    },
+    {
+      "name": "April",
+      "src": "media/calendar/month-04.webp",
+      "backImage": "media/scenes/cereus.webp",
+      "caption": "In bloom"
+    },
+    {
+      "name": "May",
+      "src": "media/calendar/month-05.webp",
+      "backImage": "media/valley/field.webp",
+      "caption": "Upper field"
+    },
+    {
+      "name": "June",
+      "src": "media/calendar/month-06.webp",
+      "backImage": "media/scenes/mist.webp",
+      "caption": "Daybreak"
+    },
+    {
+      "name": "July",
+      "src": "media/calendar/month-07.webp",
+      "backImage": "media/valley/house.webp",
+      "caption": "At the shore"
+    },
+    {
+      "name": "August",
+      "src": "media/calendar/month-08.webp",
+      "backImage": "media/valley/village.webp",
+      "caption": "The valley"
+    },
+    {
+      "name": "September",
+      "src": "media/calendar/month-09.webp",
+      "backImage": "media/valley/trees.webp",
+      "caption": "Blue peaks"
+    },
+    {
+      "name": "October",
+      "src": "media/calendar/month-10.webp",
+      "backImage": "media/valley/larches.webp",
+      "caption": "Larch grove"
+    },
+    {
+      "name": "November",
+      "src": "media/calendar/month-11.webp",
+      "backImage": "media/valley/boardwalk.webp",
+      "caption": "The walk"
+    },
+    {
+      "name": "December",
+      "src": "media/calendar/month-12.webp",
+      "backImage": "media/valley/frost.webp",
+      "caption": "First light"
+    }
+  ],
+  "columns": 6,
+  "phoneColumns": 3,
+  "tilt": 6,
+  "margin": 0.059,
+  "gutter": 0.138,
+  "zoom": 0.83,
+  "duration": 0.65,
+  "seed": 87,
+  "grain": 0.48,
+  "fontWeight": 620,
+  "cardLabel": "Card index",
+  "frontZoom": 1,
+  "showCodes": false,
+  "orbit": false,
+  "rotation": 0,
+  "orbitScale": 1
+}

@@ -1,0 +1,86 @@
+{
+  "label": "Mountain slides",
+  "pointerX": 0.57,
+  "fit": "cover",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#c2c7ca",
+  "ink": "#282823",
+  "colors": [
+    "#f7f5eb",
+    "#d5421b",
+    "#262523"
+  ],
+  "scale": 0.75,
+  "spacing": 1,
+  "clearance": 0.13,
+  "angle": 45,
+  "tilt": 9,
+  "amplitude": 0.19,
+  "falloff": 1.55,
+  "thickness": 0.008,
+  "lag": 0.115,
+  "grain": 0.19,
+  "seed": 53,
+  "items": [
+    {
+      "src": "media/valley/boardwalk.webp",
+      "name": "The crossing",
+      "credit": "Kimson Doan",
+      "alt": "Wooden boardwalk across a dry plain toward snowy mountains",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/field.webp",
+      "name": "Rock field",
+      "credit": "Cosmic Timetraveler",
+      "alt": "Green slopes and boulders below snow-streaked mountains",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/hills.webp",
+      "name": "Cloud line",
+      "credit": "Thomas Jarrand",
+      "alt": "Green alpine slopes with cloud on the peaks",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/larches.webp",
+      "name": "Golden larches",
+      "credit": "Tommy Rau",
+      "alt": "Golden larches on a mountainside under a blue sky",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/house.webp",
+      "name": "Lakeside barn",
+      "credit": "Cem Sagisman",
+      "alt": "Weathered red barn on a lakeshore below snowy peaks",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/frost.webp",
+      "name": "First frost",
+      "credit": "Gérôme Bruneau",
+      "alt": "Frosted pine forest on rolling hills under a blue sky",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/hut.webp",
+      "name": "Forest edge",
+      "credit": "Paul Gilmore",
+      "alt": "Wooden hut and a fence below a dark fir forest in winter",
+      "stamp": ""
+    },
+    {
+      "src": "media/valley/trees.webp",
+      "name": "Blue ridges",
+      "credit": "Roman Schurte",
+      "alt": "Alpine meadow with fir trees and a long valley of blue ridges",
+      "stamp": ""
+    }
+  ],
+  "unavailable": "Image unavailable",
+  "serialPrefix": "",
+  "stationary": 0
+}

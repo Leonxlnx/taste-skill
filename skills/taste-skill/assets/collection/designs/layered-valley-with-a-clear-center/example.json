@@ -1,0 +1,25 @@
+{
+  "paper": "#0c1a34",
+  "colors": [
+    "#1d3764",
+    "#7b96b7",
+    "#ffc995",
+    "#6d7f9c",
+    "#182e4a",
+    "#071628"
+  ],
+  "opening": 0.48,
+  "clearWidth": 0.294,
+  "horizon": 0.754,
+  "peaks": 0.345,
+  "roughness": 0.88,
+  "trees": 117,
+  "bridge": true,
+  "span": 0.46,
+  "piers": 6,
+  "grain": 0.25,
+  "seed": 905,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.39
+}

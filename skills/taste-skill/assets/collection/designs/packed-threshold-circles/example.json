@@ -1,0 +1,33 @@
+{
+  "font": "\"Unbounded\",Arial,sans-serif",
+  "paper": "#ffe6d4",
+  "ink": "#fff1d2",
+  "colors": [
+    "#cc370c",
+    "#e96013",
+    "#cb3b22",
+    "#fe6127",
+    "#b53619"
+  ],
+  "levels": [
+    "10+",
+    "25+",
+    "40+",
+    "60+",
+    "80+",
+    "100+",
+    "150+",
+    "200+",
+    "250+",
+    "400+",
+    "500+",
+    "1k+"
+  ],
+  "unit": "prints",
+  "seed": 175,
+  "composition": 1.04,
+  "gap": 0.019,
+  "minSize": 0.44,
+  "grain": 0.72,
+  "weathering": 0.59
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Luminous particles along solid edges",
+  "section": "Luminous particles along solid edges",
+  "source": "Modal",
+  "reviewId": "R235",
+  "url": "https://modal.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://modal.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A family of acoustic structures appears in amber light on blue black. The grains lie on a common staggered lattice, with bright seams resolved from the visible faces of each mesh.",
+  "interaction": "Drag or use the arrow keys to orbit the set. Adjust the grain, turn a single shape into a standalone emblem, or paste the vertices and faces of a small OBJ model into any mesh field.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

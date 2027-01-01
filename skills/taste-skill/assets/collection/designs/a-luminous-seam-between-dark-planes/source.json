@@ -1,0 +1,13 @@
+{
+  "name": "A luminous seam between dark planes",
+  "section": "A luminous seam between dark planes",
+  "source": "PlayStation",
+  "reviewId": "R419",
+  "url": "https://www.playstation.com/en-us/ps5/ps5-pro/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.playstation.com/en-us/ps5/ps5-pro/",
+  "observed": "2026-12-29",
+  "adaptation": "Two raking planes of colored light face each other across a dark center. Each plane has its own point of origin, edge and falloff. The opposing pair can collapse to one seam.",
+  "interaction": "Vary the seam angle, light direction, surface bias and fading distance. Place the bands by editing their individual heights.",
+  "kind": "Background"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "An illuminated patch moving over a route map",
+  "section": "An illuminated patch moving over a route map",
+  "source": "Hubtown",
+  "reviewId": "R256",
+  "url": "https://hubtown.co.in/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/hubtown",
+  "observed": "2026-12-29",
+  "adaptation": "A lit region passes between user waypoints across an embedded San Francisco basemap. Its central falloff is continuous while square fragments of road fade in and out along the perimeter.",
+  "interaction": "Move the light in two dimensions. Rename or move the stops, set the radius and fringe scale, or replace the road and water geometry with local GeoJSON.",
+  "kind": "Effect",
+  "award": "Site of the Day · Jun 10, 2026",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

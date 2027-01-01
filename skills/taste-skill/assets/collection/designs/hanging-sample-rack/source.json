@@ -1,0 +1,19 @@
+{
+  "name": "Hanging sample rack",
+  "section": "Hanging sample rack",
+  "source": "Cash App",
+  "reviewId": "R301",
+  "url": "https://cash.app/card",
+  "sourceLabel": "Official site",
+  "reference": "https://cash.app/card",
+  "observed": "2026-12-29",
+  "adaptation": "A bent metal rail displays photographs of thread, dye and looms. Small metal bulldog clips pivot independently and each material shows a printed registration number near the edge.",
+  "interaction": "Change hook length, rail arc, depth gap, image set and amount of swing. Switch the serial labels off for finished artwork.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

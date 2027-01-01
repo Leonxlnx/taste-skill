@@ -1,0 +1,20 @@
+{
+  "name": "A bunch of swinging key tags",
+  "section": "A bunch of swinging key tags",
+  "source": "Wildy Riftian Portfolio",
+  "reviewId": "R229",
+  "url": "https://www.wildyriftian.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/wildy-riftian-portfolio",
+  "observed": "2026-12-29",
+  "adaptation": "A rendered steel clip carries print-ready tags. Each tag swings around a separate point on the small ring. A weighted pendulum gives longer pieces a slower return, and dragging a piece brings it to the front.",
+  "interaction": "Grab a tag or use the arrow keys to select and swing it. Change the lettering, photographs, material colors, shape and length of each tag. The included clip can be remade in Blender.",
+  "kind": "Effect",
+  "award": "Site of the Day · Sep 12, 2025",
+  "lists": {
+    "items": [
+      1,
+      11
+    ]
+  }
+}

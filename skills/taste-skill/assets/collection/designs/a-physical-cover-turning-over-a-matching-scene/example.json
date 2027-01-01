@@ -1,0 +1,52 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Studies on paper",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.32,
+  "duration": 1.2,
+  "paper": "#27272b",
+  "ink": "#fffdf7",
+  "colors": [
+    "#142f37",
+    "#603021",
+    "#323639"
+  ],
+  "items": [
+    {
+      "name": "Cypress",
+      "src": "media/museum/m436535.webp",
+      "backImage": "media/museum/m436528.webp",
+      "caption": "The garden",
+      "author": "Vincent van Gogh"
+    },
+    {
+      "name": "Landscape",
+      "src": "media/museum/m10497.webp",
+      "backImage": "media/museum/m436965.webp",
+      "caption": "At the edge of the storm",
+      "author": "A field study"
+    },
+    {
+      "name": "Venice",
+      "src": "media/museum/m437853.webp",
+      "backImage": "media/museum/m436947.webp",
+      "caption": "In the canals",
+      "author": "Studies in light"
+    }
+  ],
+  "aspect": 0.71,
+  "depth": 0.103,
+  "size": 0.632,
+  "angle": 26,
+  "pitch": -7,
+  "roll": 12,
+  "spin": 0.3,
+  "speed": 0.28,
+  "grain": 0.25,
+  "seed": 123,
+  "trim": 0.018,
+  "shade": 0.34,
+  "showType": true
+}

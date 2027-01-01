@@ -1,0 +1,70 @@
+{
+  "font": "Inter Tight",
+  "label": "Visual studies",
+  "paper": "#ffffff",
+  "panel": "#fafaf8",
+  "backing": "#e8e9e4",
+  "ink": "#1a1c19",
+  "muted": "#535750",
+  "edge": "#e0e1dc",
+  "radius": 19,
+  "gap": 20,
+  "inset": 9,
+  "columns": 3,
+  "items": [
+    {
+      "title": "Prism studies",
+      "summary": "Light passing through a cut gem, stacked bars and a sphere.",
+      "category": "Artwork",
+      "tag": "Glass",
+      "alt": "Three glass forms with spectral reflections",
+      "src": "media/examples/prism-assemblies.webp",
+      "href": ""
+    },
+    {
+      "title": "Orbital telemetry",
+      "summary": "Six instrument feeds meet at a pixelated planet.",
+      "category": "Diagram",
+      "tag": "Signals",
+      "alt": "An amber planet and its six instrument feeds",
+      "src": "media/examples/pixel-routes.webp",
+      "href": ""
+    },
+    {
+      "title": "Over the reef",
+      "summary": "A boat at the surface and a turtle below, held in the same frame.",
+      "category": "Photography",
+      "tag": "Ocean",
+      "alt": "A sea turtle, a shoal and a boat on blue water",
+      "src": "media/examples/layered-media.webp",
+      "href": ""
+    },
+    {
+      "title": "Tools in the open",
+      "summary": "A constellation of frontend tools leaves room for a title.",
+      "category": "Collection",
+      "tag": "Logos",
+      "alt": "Framework logos on a pale green grid",
+      "src": "media/examples/floating-marks.webp",
+      "href": ""
+    },
+    {
+      "title": "Inside Blender",
+      "summary": "Five branches connect the different parts of a 3D production.",
+      "category": "Map",
+      "tag": "3D",
+      "alt": "A branching map of Blender workflows",
+      "src": "media/examples/topic-tree.webp",
+      "href": ""
+    },
+    {
+      "title": "Botanical print",
+      "summary": "A two-color repeat drawn from leaves and flower heads.",
+      "category": "Pattern",
+      "tag": "Botany",
+      "alt": "Silver leaves and flowers on ivory",
+      "src": "media/examples/pattern-mat.webp",
+      "href": ""
+    }
+  ]
+}

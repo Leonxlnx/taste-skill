@@ -1,0 +1,32 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.19,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#090a0d",
+  "colors": [
+    "#eff7f3",
+    "#88afaa"
+  ],
+  "label": "Turn a bitmap sculpture of a crested kingfisher",
+  "speed": 0.68,
+  "angle": 5,
+  "lightAngle": -42,
+  "tilt": 9,
+  "pitch": 7.45,
+  "aspect": 1.015,
+  "style": "Type",
+  "alphabet": ".:;=+otWM",
+  "threshold": 0.058,
+  "gain": 1.31,
+  "contrast": 0.97,
+  "rim": 0.54,
+  "zoom": 0.99,
+  "turn": 360,
+  "frames": [
+    {
+      "src": ""
+    }
+  ]
+}

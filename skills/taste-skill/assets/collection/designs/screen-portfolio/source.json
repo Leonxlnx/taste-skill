@@ -1,0 +1,19 @@
+{
+  "name": "Screen portfolio",
+  "section": "Layered screen gallery",
+  "source": "Apple Intelligence",
+  "reviewId": "R370",
+  "url": "https://www.apple.com/apple-intelligence/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/apple-intelligence/",
+  "observed": "2026-12-29",
+  "adaptation": "Five woodblock prints form a wallpaper portfolio. The selected print fills a handset while the surrounding screens frame the birds and flowers in their exposed areas. The gallery removes outer screens as room narrows.",
+  "interaction": "Select a side screen or use the arrows, swipe or title menu. Tap the featured screen for the complete original. Tap again or press Escape to return. You can also focus the featured image and press Enter.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      22
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "brand": "Poster Club",
+  "font": "Roboto Flex",
+  "displayFont": "Bricolage Grotesque",
+  "paper": "#fffefb",
+  "ink": "#141414",
+  "muted": "#63625f",
+  "feature": "#151515",
+  "featureInk": "#fffef9",
+  "initial": 0,
+  "zoom": 2.1,
+  "tilt": -4,
+  "labels": {
+    "exercises": "Drawing exercises",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset timer",
+    "again": "Start again",
+    "done": "Time’s up",
+    "timer": "Time left",
+    "view": "View poster",
+    "back": "Back to exercises",
+    "enlarge": "Zoom in",
+    "reduce": "Zoom out",
+    "pan": "Drag or use the arrow keys to inspect the print."
+  },
+  "border": {
+    "paper": "#bfc5ff",
+    "ink": "#111218",
+    "colors": [
+      "#ff543c",
+      "#ffdb42",
+      "#3845ea",
+      "#fff9e9"
+    ],
+    "stroke": 4.15,
+    "scale": 1,
+    "seed": 0,
+    "speed": 0.9,
+    "clearWidth": 0.606,
+    "clearHeight": 0.417,
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "turnPortrait": false,
+    "motifs": [
+      {
+        "kind": "pencil",
+        "edge": "top",
+        "at": 0.081,
+        "inset": 52,
+        "size": 366,
+        "angle": 43,
+        "color": 1,
+        "src": ""
+      },
+      {
+        "kind": "swatches",
+        "edge": "top",
+        "at": 0.827,
+        "inset": 38,
+        "size": 280,
+        "angle": 15,
+        "color": 0,
+        "src": ""
+      },
+      {
+        "kind": "scissors",
+        "edge": "right",
+        "at": 0.536,
+        "inset": 89,
+        "size": 290,
+        "angle": 6,
+        "color": 0,
+        "src": ""
+      },
+      {
+        "kind": "tape",
+        "edge": "bottom",
+        "at": 0.555,
+        "inset": 48,
+        "size": 266,
+        "angle": -12,
+        "color": 1,
+        "src": ""
+      },
+      {
+        "kind": "ruler",
+        "edge": "bottom",
+        "at": 0.201,
+        "inset": 19,
+        "size": 382,
+        "angle": -47,
+        "color": 0,
+        "src": ""
+      },
+      {
+        "kind": "clip",
+        "edge": "top",
+        "at": 0.485,
+        "inset": 24,
+        "size": 245,
+        "angle": 43,
+        "color": 2,
+        "src": ""
+      },
+      {
+        "kind": "binder",
+        "edge": "left",
+        "at": 0.569,
+        "inset": 34,
+        "size": 238,
+        "angle": 155,
+        "color": 2,
+        "src": ""
+      },
+      {
+        "kind": "protractor",
+        "edge": "bottom",
+        "at": 0.928,
+        "inset": 0,
+        "size": 365,
+        "angle": -24,
+        "color": 2,
+        "src": ""
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "title": "Silhouette",
+      "prompt": "Draw a figure in motion using one solid shape. Add three small marks to bring it to life.",
+      "seconds": 300,
+      "start": "Start 5 min",
+      "heading": "Winter in New York",
+      "intro": "Two skiers share the same stride. See how Jack Rivolta uses a few slivers of white to tell them apart.",
+      "image": "media/prints/winter.webp",
+      "alt": "Two skiers in blue and red crossing a snowy slope.",
+      "work": "They Like Winter in New York State",
+      "byline": "Jack Rivolta, Federal Art Project",
+      "steps": [
+        "Follow the blue from shoulder to ankle. Find the gap between the skier’s legs.",
+        "Draw the other skier from memory. Leave the hands and face until the shape feels balanced.",
+        "Add three marks in another colour. Try a lock of hair, a stripe on a glove or a fleck of snow."
+      ]
+    },
+    {
+      "title": "Composition",
+      "prompt": "Draw the same object twice. Tilt one copy and let the other run off the edge of the page.",
+      "seconds": 480,
+      "start": "Start 8 min",
+      "heading": "Above the city",
+      "intro": "Two aircraft cut across a red sky. Harry Herzog brings the second one closer by cropping a wing.",
+      "image": "media/prints/airport.webp",
+      "alt": "A cream aeroplane and a seaplane above the water against a red sky.",
+      "work": "New York City Municipal Airports",
+      "byline": "Harry Herzog, Works Progress Administration",
+      "paper": "#ffbf9d",
+      "colors": [
+        "#e84034",
+        "#4a9297",
+        "#245aa4",
+        "#fff9e9"
+      ],
+      "steps": [
+        "Draw a tilted rectangle. Stretch a wing from corner to corner, keeping both tips in view.",
+        "Repeat it below at twice the size. Extend one wing past the edge of the page.",
+        "Cover the base with a strip of water. Does the larger plane now feel closer?"
+      ]
+    },
+    {
+      "title": "Contrast",
+      "prompt": "Draw a night scene. Save the brightest colour for a single point of light.",
+      "seconds": 600,
+      "start": "Start 10 min",
+      "heading": "Light on the lake",
+      "intro": "One streak of yellow pulls your eye from John Buczak’s fountain to the very top of the Chicago sky.",
+      "image": "media/prints/fountain.webp",
+      "alt": "A glowing yellow jet of water rises into a blue Chicago night above a black skyline.",
+      "work": "Buckingham Fountain",
+      "byline": "John Buczak, Federal Art Project",
+      "paper": "#ffdc50",
+      "colors": [
+        "#ff613d",
+        "#768ffd",
+        "#2f44d4",
+        "#fffdf1"
+      ],
+      "steps": [
+        "Fill the sky with blue. Make a stepped skyline out of a dark block of colour.",
+        "Pull a narrow line of yellow up from the centre. Leave a small gap at the top.",
+        "Add white arcs near the base. Squint at the page to see where the light catches your eye first."
+      ]
+    }
+  ]
+}

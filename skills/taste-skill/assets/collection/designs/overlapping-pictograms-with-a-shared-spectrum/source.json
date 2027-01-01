@@ -1,0 +1,19 @@
+{
+  "name": "Overlapping pictograms with a shared spectrum",
+  "section": "Overlapping pictograms with a shared spectrum",
+  "source": "Google I/O",
+  "reviewId": "R297",
+  "url": "https://io.google/2026/",
+  "sourceLabel": "Official site",
+  "reference": "https://io.google/2026/",
+  "observed": "2026-12-29",
+  "adaptation": "A shared spectrum travels through two clusters of botanical pictograms. Narrow overlaps mix the inks, while a single diagonal stays neutral.",
+  "interaction": "Move horizontally to shift the spectrum across every silhouette or vertically to move its hot spots. Change the split, reorder the stamps or replace them with transparent artwork.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      16
+    ]
+  }
+}

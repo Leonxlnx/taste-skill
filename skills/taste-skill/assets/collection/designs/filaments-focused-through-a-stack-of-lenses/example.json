@@ -1,0 +1,64 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Bend the light passing through the glass sections",
+  "paper": "#04080d",
+  "ink": "#d9e8ef",
+  "colors": [
+    "#89adc8",
+    "#c0cfe4",
+    "#73baa9"
+  ],
+  "beam": "#f9fcd8",
+  "lenses": [
+    {
+      "radius": 1,
+      "coating": 0.77,
+      "channel": 0
+    },
+    {
+      "radius": 0.83,
+      "coating": 0.04,
+      "channel": 1
+    },
+    {
+      "radius": 0.581,
+      "coating": 0.53,
+      "channel": 2
+    },
+    {
+      "radius": 0.62,
+      "coating": 0,
+      "channel": 2
+    },
+    {
+      "radius": 0.806,
+      "coating": 0.21,
+      "channel": 1
+    },
+    {
+      "radius": 1.04,
+      "coating": 0.97,
+      "channel": 0
+    }
+  ],
+  "aperture": 0.278,
+  "height": 0.492,
+  "waist": 0.494,
+  "tilt": 0.16,
+  "perspective": 0.091,
+  "fan": 0.91,
+  "spread": 0.936,
+  "pairs": 3,
+  "filament": 0.98,
+  "opacity": 0.57,
+  "glass": 0.62,
+  "rim": 1.088,
+  "light": 0.82,
+  "lights": 3,
+  "seed": 519,
+  "speed": 0.323
+}

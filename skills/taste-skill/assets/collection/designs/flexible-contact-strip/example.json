@@ -1,0 +1,73 @@
+{
+  "label": "Photo sequence",
+  "first": 5,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "items": [
+    {
+      "name": "Millennial Pink",
+      "src": "media/outdoor/outdoor-1.webp"
+    },
+    {
+      "name": "Hooded woman in snow",
+      "src": "media/outdoor/outdoor-19.webp"
+    },
+    {
+      "name": "Dark Makeup Look",
+      "src": "media/outdoor/outdoor-17.webp"
+    },
+    {
+      "name": "Winter Fashion",
+      "src": "media/outdoor/outdoor-9.webp"
+    },
+    {
+      "name": "The Get Down 1",
+      "src": "media/outdoor/outdoor-8.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-02-20",
+      "src": "media/outdoor/outdoor-10.webp"
+    },
+    {
+      "name": "Chevrons and Boots",
+      "src": "media/outdoor/outdoor-14.webp"
+    },
+    {
+      "name": "Fall Fashion",
+      "src": "media/outdoor/outdoor-6.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-06-01",
+      "src": "media/outdoor/outdoor-25.webp"
+    },
+    {
+      "name": "Woman in the snow",
+      "src": "media/outdoor/outdoor-18.webp"
+    },
+    {
+      "name": "Kris Atomic 2016",
+      "src": "media/outdoor/outdoor-21.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-01-23",
+      "src": "media/outdoor/outdoor-22.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-06-01",
+      "src": "media/outdoor/outdoor-29.webp"
+    }
+  ],
+  "paper": "#eeeae4",
+  "colors": [
+    "#ddddcf"
+  ],
+  "aspect": 0.839,
+  "strip": 0.493,
+  "pinch": 0.65,
+  "radius": 0.276,
+  "stretch": 0.46,
+  "gap": 0.009,
+  "speed": 0.065,
+  "focus": 0.37
+}

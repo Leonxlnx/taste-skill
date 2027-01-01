@@ -1,0 +1,4 @@
+.view-silhouette-fading-to-headlights{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-silhouette-fading-to-headlights>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-silhouette-fading-to-headlights:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

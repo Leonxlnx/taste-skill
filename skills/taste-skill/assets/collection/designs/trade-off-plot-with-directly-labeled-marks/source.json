@@ -1,0 +1,19 @@
+{
+  "name": "Trade-off plot with directly labeled marks",
+  "section": "Trade-off plot with directly labeled marks",
+  "source": "Warp",
+  "reviewId": "R342",
+  "url": "https://www.warp.dev/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.warp.dev/",
+  "observed": "2026-12-29",
+  "adaptation": "A scatterplot of fictitious workshop results keeps every measured point in place. The caption and mark search the surrounding space for a clear quadrant. A dashed frontier joins nondominated points.",
+  "interaction": "Select a mark for a pinned result. Change both units and targets, tick density, icon size and the preferred entry. Each metric is an independent number.",
+  "kind": "Data",
+  "lists": {
+    "data": [
+      1,
+      20
+    ]
+  }
+}

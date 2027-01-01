@@ -1,0 +1,20 @@
+{
+  "name": "Material swatches shaped by their own stiffness",
+  "section": "Material swatches shaped by their own stiffness",
+  "source": "PrimeAsia Leather",
+  "reviewId": "R395",
+  "url": "https://www.primeasialeather.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/primeasia-leather",
+  "observed": "2026-12-29",
+  "adaptation": "A textile viewer built from six measured color and normal maps. A shaded surface curls around a raised ridge, with less drape in the stiffer swatches and a contact shadow along the lower edge.",
+  "interaction": "Select a material and tune stiffness, weave scale, gloss, custom dye, lift, grain and camera position. Replace the paired maps with your own fabric sample.",
+  "kind": "Gallery",
+  "award": "Site of the Day · May 21, 2025",
+  "lists": {
+    "items": [
+      1,
+      9
+    ]
+  }
+}

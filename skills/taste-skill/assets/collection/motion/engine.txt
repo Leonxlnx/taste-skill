@@ -1,0 +1,2627 @@
+// All lettering is measured and drawn locally.
+const packagedFaces=[]
+function requestFaces(doc,win,s,resize){
+ if(!doc.fonts)return
+ const tasks=[]
+ for(const f of s.fitHeading?[]:packagedFaces){
+    const same=[...doc.fonts].find(face=>face.family.replace(/["']/g,'')===f.name&&face.style===f.style&&face.weight===f.weight)
+    if(!same&&win.FontFace)try{
+       const item=new win.FontFace(f.name,'url('+f.source+')',{style:f.style,weight:f.weight})
+       doc.fonts.add(item);tasks.push(item.load())
+    }catch{}
+ }
+ for(const [font,prefix] of [[s.font,(s.italic?'italic ':'')+(s.weight||500)+' '],[s.secondaryFont,'500 ']]){
+    if(!font)continue
+    try{tasks.push(doc.fonts.load(prefix+'40px '+font,s.text||'Test'))}catch{}
+ }
+ if(tasks.length)Promise.allSettled(tasks).then(resize)
+}
+const TAU=Math.PI*2
+const clamp=(t,min=0,max=1)=>Math.max(min,Math.min(max,t))
+const range=(t,start=0,end=1)=>clamp((t-start)/(end-start||1))
+const smooth=(t,start=0,end=1)=>{const a=range(t,start,end);return a*a*(3-2*a)}
+const ease=(t,a=0,b=1)=>1-(1-range(t,a,b))**3
+const mix=(a,b,t)=>a+(b-a)*t
+const fract=v=>v-Math.floor(v)
+const seed=i=>fract(Math.sin(i*37.77+3.13)*10003.72)
+const num=(v,d,min,max)=>Number.isFinite(+v)?clamp(+v,min,max):d
+const string=(v,d='')=>typeof v==='string'&&v.trim()?v.replace(/\r/g,'').trim():d
+const segments=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null
+const letters=t=>segments?Array.from(segments.segment(t),x=>x.segment):Array.from(t)
+const create=(document,w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const padded=(v,n)=>String(v).padStart(n,'0')
+function styles(s){
+ const font=string(s.font,'Arial, sans-serif'),weight=num(s.weight,500,100,1000)
+ const css=px=>(s.italic?'italic ':'')+weight+' '+px+'px '+font
+ const ink=string(s.color,'#f5f3ed'),bg=string(s.background,'#131313'),accent=string(s.accent,'#d7af5f')
+ const lead=num(s.lineHeight,0.98,.65,2.4),tracking=num(s.tracking, /Impact|Courier/.test(font)?-.014:-.038,-.18,.5)
+ return {css,ink,bg,accent,lead,tracking}
+}
+
+function compose(ctx,style,s,strings,W,H){
+ const {css,tracking,lead}=style
+ ctx.font=css(100)
+ const metrics=new Map()
+ // Keep word boundaries readable for display faces with a narrow space.
+ metrics.set(' ',Math.max(ctx.measureText(' ').width/100,.24+clamp(-tracking,0,.038)))
+ // Reserve the same cell for each numeral, including intermediate wheel values.
+ if(['wheels','liquid','ledger'].includes(s.effect)){
+   const digits=Array.from('0123456789')
+   const cell=Math.max(...digits.map(ch=>ctx.measureText(ch).width/100))+clamp(-tracking,0,.038)
+   for(const ch of digits)metrics.set(ch,cell)
+ }
+ // A replacement headline may omit the image marker. Keep its slot in the
+ // layout, without inserting a marker into the editor or accessible label.
+ const rowsFor=(text,i)=>{
+   const rows=text.split('\n')
+   // Each label travels on a single baseline in these treatments.
+   if(['arc','ribbon','opposite','insert','autograph','metricWindow'].includes(s.effect))return [rows.join(' ')]
+   if(i===0&&s.effect==='inlineLoader'){
+     const marker=string(s.replaceGlyph,'*')
+     if(!rows.some(line=>line.trim()===marker))rows.splice(Math.ceil(rows.length*.5),0,marker)
+   }
+   return rows
+ }
+ const profile=strings.map((text,i)=>rowsFor(text,i).map(line=>{
+   const runs=letters(line).map(ch=>{
+     if(!metrics.has(ch))metrics.set(ch,ctx.measureText(ch).width/100)
+     return {ch,advance:metrics.get(ch)}
+   })
+   const width=runs.reduce((a,g)=>a+g.advance+tracking,0)-tracking
+   return {line,runs,width}
+ }))
+ const largest=Math.max(.6,...profile.flat().map(r=>r.width))
+ const rows=Math.max(...profile.map(g=>g.length))
+ const ordinary=Math.min(W*.84/largest,H*.73/((rows-1)*lead+1))*num(s.size,1,.25,1.8)
+ // A product name and number can have very different lengths. Give the
+ // rotating badge its full resting width before laying out the letters.
+ const inline=s.effect==='orbitGap'&&s.inlineBadge&&s.badgeSize>0&&rows===1
+ const S=inline?Math.min(ordinary,W*.952/(largest+num(s.badgeSize,1,.35,1.4)+.11)):ordinary
+ const rowH=S*lead
+ ctx.font=css(S)
+ const scenes=profile.map(rows=>{
+   let all=[],lines=[]
+   for(const [j,row] of rows.entries()){
+     const width=row.width*S
+     const x=s.align==='left'?(W-largest*S)*.5:s.align==='right'?(W+largest*S)*.5-width:(W-width)*.5
+     const y=H*.5+(j-(rows.length-1)/2)*rowH
+     const line={x,y,j,width,chars:[],text:row.line}
+     let xx=x
+     for(const [k,g] of row.runs.entries()){
+       const width=g.advance*S
+       const item={x:xx+width/2,y,width,ch:g.ch,k,j,i:all.length}
+       line.chars.push(item);all.push(item)
+       xx+=width+tracking*S
+     }
+     lines.push(line)
+   }
+   return {lines,all,width:Math.max(...lines.map(r=>r.width)),height:lines.length*rowH}
+ })
+ return {S,rowH,scenes}
+}
+
+// Align changing figures from the units column. Extra leading digits grow
+// from the first shared cell instead of passing through its neighbors.
+function numberCell(a,b,i,f){
+ const padA=Math.max(0,b.length-a.length),padB=Math.max(0,a.length-b.length)
+ const from=a[i-padA],to=b[i-padB],left=from||a[padB],right=to||b[padA]
+ const x=mix(from?left.x:left.x-left.width*.5,to?right.x:right.x-right.width*.5,f)
+ const y=mix(left.y,right.y,f),scale=from&&to?1:from?1-f:f
+ return {from,to,x,y,scale}
+}
+
+function frame(env,t,reduced,pointer){
+ const {ctx:c,s,W,H,style,layout,cache,doc}=env
+ const {ink,bg,accent,css}=style
+ // A transparent visit is a live overlay. Punch the reverse type through
+ // the foreground shape so its counters show the material behind the canvas.
+ // Drawing a fully transparent glyph source-over would leave the shape solid.
+ const reverseText=paint=>{
+   if(bg!=='transparent')return paint(bg)
+   c.save()
+   c.globalCompositeOperation='destination-out'
+   try{return paint('#fff')}finally{c.restore()}
+ }
+ const {S,rowH,scenes}=layout
+ const which=s.effect,amp=num(s.amplitude,1,0,2.4)
+ const [first]=scenes, last=scenes.at(-1), {lines,all}=first
+ const n=all.length, count=scenes.length, sceneIndex=Math.min(count-1,Math.floor(t*count))
+ const current=scenes[sceneIndex],next=scenes[(sceneIndex+1)%count]
+ const phase=fract(t*count),x0=W*.5,y0=H*.5
+ const mistInset=lines.length<2?0:clamp(W*.94-lines[0].x-lines[0].width,0,S*.56)
+ const px=pointer?pointer.x*W:mix(-.12*W,1.12*W,smooth(t,.02,.98))
+ const py=pointer?pointer.y*H:y0+Math.sin(t*TAU)*.11*H
+ c.save()
+ c.clearRect(0,0,W,H)
+ c.fillStyle=bg;c.fillRect(0,0,W,H)
+ c.font=css(S);c.textAlign='center';c.textBaseline='alphabetic'
+ c.lineJoin='round';c.lineCap='round'
+ const clip=(x,y,w,h,draw)=>{if(w<=0||h<=0)return;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();draw();c.restore()}
+ const transform=(x,y,angle,sx,sy,draw)=>{c.save();c.translate(x,y);c.rotate(angle);c.scale(sx,sy);c.translate(-x,-y);draw();c.restore()}
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+ const glyph=(g,o={})=>{
+   const a=o.a??1
+   if(a<=.001||!g||!g.ch.trim())return
+   c.save()
+   c.globalAlpha*=clamp(a)
+   const x=(o.x??g.x)+(o.dx||0),y=(o.y??g.y)+(o.dy||0)
+   c.translate(x,y)
+   if(o.rot)c.rotate(o.rot)
+   if(o.slant)c.transform(1,0,o.slant,1,0,0)
+   c.scale(o.sx??1,o.sy??1)
+   if(o.blur>.12)c.filter='blur('+Math.min(30,o.blur)+'px)'
+   if(o.font)c.font=o.font
+   const ch=o.ch??g.ch
+   if(o.stroke){c.lineWidth=o.stroke;c.strokeStyle=o.color||ink;c.strokeText(ch,0,S*.32)}
+   else {c.fillStyle=o.color||ink;c.fillText(ch,0,S*.32)}
+   c.restore()
+ }
+ const run=(arr,o={})=>{for(const g of arr)glyph(g,typeof o==='function'?o(g):o)}
+ const block=(scene=first,o={})=>run(scene.all,o)
+ const full=(o={})=>block(first,o)
+ const seam=(scene=first)=>{for(const line of scene.lines)run(line.chars,{dx:line.j?W*.455-line.width*.5:(-W*.455+line.width*.5)})}
+ const once=(key,build)=>{if(!cache.has(key))cache.set(key,build());return cache.get(key)}
+ const dot=(x,y,r,color=ink)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ const plate=(key,color=ink,scene=first)=>once('plate/'+key,()=>{
+    const layer=create(doc,Math.ceil(W),Math.ceil(H)),g=layer.getContext('2d')
+    g.textAlign='center';g.fillStyle=color;g.font=css(S)
+    for(const a of scene.all)g.fillText(a.ch,a.x,a.y+S*.32)
+    return layer
+ })
+ const cover=(g,img,x,y,w,h)=>{
+    const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height
+    const scale=Math.max(w/iw,h/ih),sw=w/scale,sh=h/scale
+    g.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)
+ }
+ const reducedScene=()=>{
+   if(['dissolve','aperture','turnover','terminalColumns','forkTitle','cursorPress','spindle','wordWake','tiltedCredits','opposedRails','ringSigns','hingeTitle'].includes(which)){
+     const total=scenes.reduce((n,v)=>n+v.lines.length,0)+.35*(count-1)
+     const z=Math.min(1,.78*H/(rowH*total))
+     let top=y0-total*rowH*z*.5
+     for(const v of scenes){
+        const h=rowH*v.lines.length
+        c.save();c.translate(x0,top+h*z*.5);c.scale(z,z);c.translate(-x0,-y0);block(v);c.restore()
+        top+=(h+rowH*.35)*z
+     }
+     return
+   }
+   if(which==='gather')return block(last)
+   if(which==='polarity'){rect(0,0,W,H,ink);return reverseText(color=>full({color}))}
+   if(['wheels','liquid','total','digits','count','odometer','tally','decimal'].includes(which))return block(last)
+   if(which==='slant')return seam()
+   if(which==='tickets')return full({color:'#f9f8ee'})
+   if(which==='ribbon'){rect(0,y0-S*.6,W,S*1.2,accent);return full()}
+   if(which==='planes'){rect(0,y0,W,H*.5,accent);return full(g=>({dy:(g.j>=lines.length/2?1:-1)*S*.29}))}
+   if(which==='platter'){const r=Math.min(H*.455,W*.44);dot(x0,y0,r,accent);const z=Math.min(1,r*1.5/first.width);return transform(x0,y0,0,z,z,()=>full())}
+   if(which==='quote')return full(g=>({color:(g.j===1&&g.k>=4||g.j===lines.length-1)?accent:ink}))
+   if(which==='graze')return full(g=>({font:g.j===lines.length-1&&g.k>2?'400 '+S+'px Georgia, serif':css(S)}))
+   if(which==='mist')return full(g=>({dx:g.j===0?mistInset:0}))
+   if(['stairs','reading'].includes(which))return lines.forEach((line,j)=>run(line.chars,{dx:(j/Math.max(1,lines.length-1)-.5)*(W*.83-line.width)}))
+   if(which==='diagonalRegister')return lines.forEach((line,j)=>run(line.chars,{dx:(.5-j/Math.max(1,lines.length-1))*(W*.86-line.width)}))
+   if(which==='jostle')return full(g=>({rot:(seed(g.i)-.5)*.11}))
+   if(which==='stars')return full({stroke:Math.max(1.4,S*.024)})
+   if(which==='embers')return full({color:accent})
+   if(which==='glint')return full({color:accent})
+   if(which==='recede'&&count>1){for(const [i,page] of [first,last].entries())transform(x0,y0,0,.54,.54,()=>block(page,{dy:(i-.5)*H*.82}));return}
+   return full()
+ }
+ if(reduced&&!(which==='orbitGap'&&s.badgeSize>0)&&!(which==='seamRoll'&&s.externalSeam)&&!(which==='insert'&&Number.isFinite(s.centerSlot))&&!(which==='void'&&s.image?.naturalWidth&&s.image?.naturalHeight)&&!['dock','autograph','threadedTitle','logoSpacer','metricWindow','editionStamp','routeCuts','capCompression','gloss','echoDisc','inlineLoader','captionIndex','headlineAside','monument','closingRail'].includes(which)){reducedScene();c.restore();return}
+ switch(which){
+
+
+
+ case 'focus': {
+   const edge=mix(-S*.24,W+S*.75,smooth(t,-.06,.78))
+   full(g=>{
+     const v=smooth(edge,g.x-S*1.6,g.x+S*.35)
+     return {a:.08+.92*v,blur:S*.19*(1-v)*amp}
+   })
+   break
+ }
+ case 'blast': {
+   const p=smooth(t,.23,.79)*(1-smooth(t,.82,1))
+   full(g=>{
+     const k=seed(g.i),r=Math.atan2(g.y-y0,g.x-x0)+(k-.5)*.8
+     const f=range(p,k*.27,1)**1.55,far=f*Math.hypot(W,H)*(.39+.61*seed(192+g.i))*amp
+     const scale=Math.max(.15,1+(seed(10+g.i)-.39)*f*5)
+     return {dx:Math.cos(r)*far,dy:Math.sin(r)*far,rot:(k-.5)*9*f,sx:scale,sy:scale,a:1-smooth(f,.65,1)}
+   })
+   break
+ }
+ case 'glint': {
+   // Let the bevel recede into the typeset line before the handoff.
+   // Pointer-lit specimens and the free-standing angle stay dimensional.
+   const span=s.headingTo-s.headingFrom
+   const depth=layout.registered&&span?1-smooth((t-s.headingFrom)/span,.59,.98):1
+   if(depth<=0){full();break}
+   const tx=pointer?px:W*(.08+.84*(1-Math.cos(t*TAU))*.5)
+   const ty=pointer?py:H*(.5+.18*Math.cos(t*TAU))
+   for(let j=8;j>0;j--)full({dx:j*S*.006*depth,dy:j*S*.012*depth,color:s.sideInk||'#232126',a:depth})
+   full(g=>{
+     const z=c.createRadialGradient(tx-g.x,ty-g.y,0,tx-g.x,ty-g.y,S*.84)
+     z.addColorStop(0,'#fff2ca');z.addColorStop(.24,accent);z.addColorStop(.65,ink);z.addColorStop(1,s.edgeInk||'#363037')
+     return {color:z}
+   })
+   full({stroke:S*.003,color:ink,a:depth})
+   if(depth<1)full({a:1-depth})
+   break
+ }
+ case 'mist': {
+   full(g=>{
+     const f=1-smooth(t,.04+seed(g.i)*.47,.36+seed(g.i)*.47)
+     return {dx:g.j===0?mistInset:0,a:1-f*.88,blur:f*S*.128*amp}
+   })
+   break
+ }
+ case 'materials': {
+   const patterns=once('paper',()=>Array.from({length:5},(_,i)=>{
+     const paper=create(doc,112,112),p=paper.getContext('2d')
+     p.fillStyle=[ink,accent,'#627b48','#443729','#1c79ba'][i]
+     p.fillRect(0,0,112,112)
+     p.strokeStyle=[accent,'#e4b877','#a7b776','#bc996d','#96d1f6'][i]
+     for(let j=-112;j<120;j+=9){p.lineWidth=2;p.beginPath();p.moveTo(0,j);p.lineTo(112,j+112);p.stroke()}
+     for(let j=0;j<800;j++){p.fillStyle=j%3===0?bg:ink;p.globalAlpha=.16;p.fillRect(seed(j)*112,seed(18+j)*112,2,2)}
+     return c.createPattern(paper,'repeat')
+   }))
+   full(g=>{
+     const f=1-smooth(Math.abs(g.x-px),S*.18,S*.95)
+     return {color:f>.11?patterns[g.i%5]:ink,rot:(seed(g.i)-.5)*f*.28,sy:1+f*.08,sx:1+f*.03}
+   })
+   break
+ }
+ case 'slot': {
+   for(let j=0;j<Math.max(current.lines.length,next.lines.length);j++){
+     const line=current.lines[j],incoming=next.lines[j]
+     const anchor=mix(line?.y??incoming.y,incoming?.y??line.y,smooth(phase,.53,.985))
+     const fixed=line?.text===incoming?.text&&(count>1||j===0&&current.lines.length>1)
+     if(fixed||phase<=.53){if(line)run(line.chars,{y:anchor});continue}
+     if(phase>=.985){if(incoming)run(incoming.chars);continue}
+     const height=Math.max(rowH,S*1.14),h=height/6
+     for(let band=0;band<6;band++){
+       const q=smooth(phase,.53+band*.017,.905+band*.016)
+       clip(0,anchor-height*.5+band*h,W,h+.5,()=>{
+         if(line)run(line.chars,{y:anchor,dy:q*height})
+         if(incoming)run(incoming.chars,{y:anchor,dy:(q-1)*height})
+       })
+     }
+   }
+   break
+ }
+ case 'embers': {
+   const x=pointer?px:W*(.51-.36*Math.cos(t*TAU)),y=pointer?py:y0+.25*H*Math.sin(t*TAU)
+   full({stroke:Math.max(.7,S*.004),color:ink})
+   full(g=>{
+     const z=c.createRadialGradient(x-g.x,y-g.y,0,x-g.x,y-g.y,S*.95)
+     z.addColorStop(0,accent);z.addColorStop(.5,ink);z.addColorStop(1,bg)
+     return {color:z}
+   })
+   for(let i=0;i<190;i++){
+     const a=seed(i)*TAU+t*TAU*.9,d=S*(.06+.64*seed(i+2))
+     glyph({ch:first.all[i%n].ch,x:x+Math.cos(a)*d,y:y+Math.sin(a)*d+.39*S},{sx:.04,sy:.04,rot:a,color:accent,a:.29+.6*seed(i+8)})
+   }
+   break
+ }
+ case 'stairs': {
+   const width=Math.min(W,H)
+   for(let j=5;j>=0;j--){
+     const d=width*((j+fract(t*2))/6)
+     rect(x0-d/2,y0-d/2,d,d,j%2?bg:accent)
+   }
+   const offset=l=>(l.j/Math.max(1,lines.length-1)-.5)*(W*.83-l.width)
+   lines.forEach((line,j)=>{
+     const dx=offset(line)
+     const shift=fract(t+.07*j)
+     const a=1-smooth(shift,.33,.41)+smooth(shift,.52,.67)
+     run(line.chars,{dx,a,dy:(1-a)*.49*S})
+     const target=lines[j===0?2:j-2]
+     if(target&&W>H*1.1){
+       const left=line.x+dx,other=target.x+offset(target)
+       if(left+line.width+S*.1<other||other+target.width+S*.1<left)
+         run(line.chars,{dx,dy:target.y-line.y,a:.56*Math.sin(t*TAU)**4})
+     }
+   })
+   break
+ }
+ case 'jostle': {
+   full(g=>{
+     const d=Math.hypot(g.x-px,g.y-py),k=1-smooth(d,0,S*1.23)
+     return {rot:(seed(g.i)-.5)*(.13+.35*k*amp),dx:Math.sign(g.x-px)*k*S*.085,dy:-k*S*.17,sy:1+k*.095}
+   })
+   break
+ }
+ case 'wheels': {
+   const total=Math.max(n,last.all.length),blend=smooth(t,.1,.76)
+   for(let i=0;i<total;i++){
+     const {from:a,to:b,x,y,scale}=numberCell(all,last.all,i,blend)
+     if(!a||!b){glyph(a||b,{x,y,a:scale,sx:scale});continue}
+     if(!/\d/.test(a.ch)||!/\d/.test(b.ch)){
+       glyph(a,{x,y,a:a.ch===b.ch?1:1-blend})
+       if(a.ch!==b.ch)glyph(b,{x,y,a:blend})
+       continue
+     }
+     const moves=(Number(b.ch)-Number(a.ch)+10)%10+10*(1+i%3)
+     const delay=i*Math.min(1,5/Math.max(1,total-1))
+     const q=smooth(t,.07+.025*delay,.69+.051*delay)*moves
+     const scroll=Math.floor(q)
+     clip(0,y-S*.54,W,S*1.04,()=>{
+       for(let j=-1;j<3;j++)glyph(a,{x,y,ch:String((Number(a.ch)+scroll+j+10)%10),dy:(j-fract(q))*S*1.05})
+     })
+   }
+   break
+ }
+ case 'recede': {
+   const scene=t<.51?first:last
+   block(scene,g=>{
+     const a=g.x/W*.27
+     const q=t<.51?1-smooth(t,.12+a,.26+a):smooth(t,.51+a*.25,.71+a*.3)
+     return {a:.15+.85*q}
+   })
+   break
+ }
+ case 'slant': {
+   lines.forEach((line,j)=>{
+     const dx=layout.registered?0:j?W*.455-line.width*.5:(-W*.455+line.width*.5)
+     run(line.chars,g=>({dx,slant:-.19*amp*Math.pow(Math.sin(Math.PI*(t-g.i/n)),16)*(layout.registered?1-smooth(t,.69,.97):1)}))
+   })
+   break
+ }
+
+
+
+ case 'tumble': {
+   const q=smooth(t,.12,.57)*(1-smooth(t,.66,.97)),floor=H*(1-.56*q)
+   rect(0,floor,W,H-floor,accent)
+   full(g=>{
+     const h=seed(g.i),k=range(q,h*.3,1)
+     const landing=floor-S*(.45+.53*seed(g.i+101))
+     return {dx:(h-.5)*k*S*.76,dy:(landing-g.y)*k-S*Math.sin(k*Math.PI)*(.25+.35*h),rot:(h-.5)*k*5*amp}
+   })
+   break
+ }
+ case 'reading': {
+   lines.forEach((line,j)=>{
+     const dx=layout.registered?0:(j/Math.max(1,lines.length-1)-.5)*(W*.83-line.width)
+     run(line.chars,g=>({dx,color:accent,a:layout.registered&&accent===ink?.28:1}))
+     run(line.chars,g=>({dx,a:smooth(t,g.i/n*.69,g.i/n*.69+.13)}))
+   })
+   break
+ }
+ case 'stars': {
+   const points=once('stars',()=>sampleGlyphs(doc,layout,style,W,H,true,.067))
+   const landing=layout.registered?smooth(t,.62,.97):0
+   full({stroke:Math.max(.7,S*.011),a:smooth(t,.15,.46)*.84*(1-landing)})
+   if(landing)full({a:landing})
+   for(const [x,y,k] of points){
+     const f=smooth(t,k*.24,.18+k*.24)*(1-landing)
+     if(f>0)dot(x,y,S*(.009+.016*(.5+.5*Math.sin(TAU*(k*2+t*1.35))))*f,k>.83?accent:ink)
+   }
+   break
+ }
+ case 'cleft': {
+   const d=(1-Math.cos(t*TAU))*S*.147*amp
+   clip(0,0,W,y0-d,()=>full({dy:-d}))
+   clip(0,y0+d,W,H,()=>full({dy:d}))
+   break
+ }
+ case 'drop': {
+   const intact=smooth(t,.83,.998)
+   full(g=>{
+     const h=seed(g.i),k=range(t,.56*g.i/n,.56*g.i/n+.25)
+     const fall=k<.79?(k/.79)**2:1-.06*Math.sin((k-.79)/.21*Math.PI)
+     const x=W*(.14+.72*fract(g.i*.391+h*.06))
+     const y=H*.81-S*(Math.floor(g.i/7)*.65+seed(g.i+7)*.36)
+     return {x:mix(x,g.x,intact),y:mix(mix(-S,y,fall),g.y,intact),rot:(h-.5)*5*(1-intact)*(.35+.65*k),a:k===0?0:1}
+   })
+   break
+ }
+ case 'glass': {
+   const a=pointer?clamp(px/W):.5-.5*Math.cos(t*TAU),pos=pointer?px:W*fract(t+.12)
+   const z=c.createLinearGradient(pos-W*.68,0,pos+W*.68,H)
+   for(const [p,color] of [[0,bg],[.3,'#692328'],[.47,bg],[.57,accent],[.74,'#281355'],[1,bg]])z.addColorStop(p,color)
+   if(!layout.registered)rect(0,0,W,H,z)
+   full(g=>{const m=c.createLinearGradient(-S/3,-S*.35,S/2,S*.35)
+     m.addColorStop(0,ink);m.addColorStop(.31,accent);m.addColorStop(.67,'#9b6163');m.addColorStop(1,ink)
+     return {a:.69,color:m}})
+   full({a:1-a*.87})
+   break
+ }
+ case 'liquid': {
+   if(count===1){
+     for(const g of all){
+       const f=smooth(t,.12+.14*g.i/n,.66+.14*g.i/n)
+       const from={...g,ch:g.ch==='0'?'9':'0'}
+       if(!g.ch.trim())continue
+       if(f===0||f===1)glyph(f===1?g:from)
+       else paintMorph(doc,c,once,from,g.ch,f,css,S,ink)
+     }
+     break
+   }
+   const i=Math.min(count-1,Math.floor(t*count)),a=scenes[i],b=scenes[Math.min(count-1,i+1)]
+   const f=smooth(phase,.35,.93),total=Math.max(a.all.length,b.all.length)
+   for(let j=0;j<total;j++){
+     const {from,to,x,y,scale}=numberCell(a.all,b.all,j,f)
+     if(!from||!to){glyph(from||to,{x,y,a:scale,sx:scale});continue}
+     const g={...from,x,y},ch=to.ch
+     if(ch===g.ch||f===0||f===1)glyph(g,{ch:f===1?ch:g.ch})
+     else paintMorph(doc,c,once,g,ch,f,css,S,ink)
+   }
+   break
+ }
+ case 'suffix': {
+   let keep=0
+   while(keep<n&&scenes.every(v=>v.all[keep]?.ch===all[keep].ch))keep++
+   if(keep===n&&scenes.every(v=>v.all.length===n)){
+     const word=all.findLastIndex(g=>!g.ch.trim())+1
+     keep=word||Math.floor(n*.5)
+     run(all.slice(0,keep))
+     run(all.slice(keep),{a:smooth(t,.16,.53)})
+     break
+   }
+   const q=smooth(phase,.68,.95)
+   run(current.all.slice(0,keep))
+   run(current.all.slice(keep),{a:1-q})
+   run(next.all.slice(keep),{a:q})
+   break
+ }
+ case 'ending': {
+   const end=lines.at(-1),start=Math.floor(end.chars.length*.29)
+   lines.slice(0,-1).forEach(line=>run(line.chars))
+   run(end.chars.slice(0,start))
+   for(const g of end.chars.slice(start)){
+     const offset=(g.k-start)/end.chars.length*.45
+     const q=smooth(t,.08+offset,.54+offset)
+     const band=S*.24
+     for(let j=0;j<5;j++){
+       const mid=g.y+band*(j-2)
+       const h=band*(.08+.93*q)
+       clip(g.x-g.width*.59,mid-h*.5,g.width*1.2,h,()=>glyph(g))
+     }
+   }
+   break
+ }
+
+
+
+ case 'scattered': {
+   full(g=>{
+     const at=g.i===Math.floor(n/2)?0:seed(g.i*5+4)*.49
+     return {a:smooth(t,at,at+.1)}
+   })
+   break
+ }
+ case 'graze': {
+   const mx=pointer?px:W*.5-W*.34*Math.cos(TAU*t)
+   const my=pointer?py:H*.5+H*.16*Math.sin(TAU*t)
+   transform(mx,my,Math.sin(t*TAU)*.15,1,1,()=>{
+     if(s.image?.naturalWidth)return cover(c,s.image,mx-S*.64,my-S*.55,1.28*S,S*1.1)
+     const z=c.createLinearGradient(mx-S,my-S,mx+S,my+S)
+     z.addColorStop(0,accent);z.addColorStop(.52,bg);z.addColorStop(1,'#51534e')
+     rect(mx-S*.64,my-S*.55,1.28*S,S*1.1,z)
+   })
+   full(g=>{
+     const q=1-smooth(Math.hypot(g.x-mx,g.y-my),S*.18,S*1.24)
+     return {font:(g.j===lines.length-1&&g.k>2?Math.round(380+q*480)+' '+S+'px Georgia, serif':Math.round(800-q*500)+' '+S+'px '+s.font)}
+   })
+   break
+ }
+ case 'quote': {
+   const p=.2+H*.42*(1-ease(t,0,.68))
+   for(const line of lines){
+     const f=ease(t,line.j*.047,.53+line.j*.047)
+     clip(0,line.y+p-rowH*.5,W,rowH,()=>{
+       run(line.chars,g=>({dy:p+(1-f)*S,color:(line.j===1&&g.k>=4||line.j===lines.length-1)?accent:ink}))
+     })
+   }
+   break
+ }
+ case 'ledger': {
+   for(const line of lines){
+     const before=.04+line.j*Math.min(.117,.35/Math.max(1,lines.length-1))
+     const f=1-ease(t,before,before+.52)
+     const dy=f*S*.65
+     clip(0,line.y-rowH*.48+dy,W,rowH,()=>{
+       for(const g of line.chars){
+         if(!/\d/.test(g.ch)){glyph(g,{dy});continue}
+         const delay=g.k*Math.min(.023,.12/Math.max(1,line.chars.length-1))
+         const q=(1-smooth(t,before,before+.46+delay))*(4+g.i%3),shift=Math.ceil(q)-q
+         for(let j=-1;j<2;j++)glyph(g,{ch:String((Number(g.ch)-Math.ceil(q)+j+10)%10),dy:dy+(j-shift)*rowH})
+       }
+     })
+   }
+   break
+ }
+
+
+
+ case 'orbitGap': {
+   if(s.badgeSize>0){
+     // Line up the mark with a single space. End face-on. The placement
+     // survives a resize and reduced motion without chopping the mark in two.
+     const y=y0,v=reduced?1:smooth(t,0,.91)
+     const zoom=num(s.badgeSize,1,.35,1.4)
+     const R=S*.5*zoom
+     const spin=smooth(v,.05,.97)
+     const scale=Math.max(.08,Math.abs(Math.cos(spin*Math.PI*2)))
+     const cx=R*scale
+     const pivot=s.inlineBadge&&lines.length===1 ? (lines[0].chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]?.x??x0) : x0
+     c.save();c.translate(pivot,y);c.rotate((v-1)*.47)
+     if(s.image?.naturalWidth){
+       c.drawImage(s.image,-cx,-R,2*cx,2*R)
+     }else{
+       c.fillStyle=accent;c.beginPath();c.ellipse(0,0,cx,R,0,0,TAU);c.fill()
+     }
+     c.restore()
+     for(const line of lines){
+       const gap=line.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]
+       const middle=gap?.x??x0
+       const room=(cx+.055*S)*Math.sqrt(Math.max(0,1-Math.pow((line.y-y)/(R+.46*S),2)))
+       run(line.chars,g=>({dx:(g.x<middle?-room:room)+(pivot-middle)}))
+     }
+     break
+   }
+   const radius=S*(.26+.52*Math.abs(Math.cos(t*TAU)))
+   const yc=pointer?py:H*(.5+.34*Math.cos(t*TAU))
+   c.save();c.fillStyle=accent;c.beginPath();c.ellipse(x0,yc,radius,.86*S,0,0,TAU)
+   if(s.image?.naturalWidth){c.clip();c.drawImage(s.image,x0-radius,yc-.86*S,radius*2,1.72*S)}else c.fill()
+   c.restore()
+   for(const line of lines){
+     const boundary=line.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]
+     const q=Math.max(0,1-((line.y-yc)/(S*1.41))**2)
+     const delta=Math.sqrt(q)*(radius+.19*S)
+     run(line.chars,g=>({dx:(g.x<(boundary?.x||x0)?-delta:delta)-(boundary?boundary.x-x0:0)*q}))
+   }
+   break
+ }
+ case 'arc': {
+   const radius=Math.max(W*.4,first.width*.62)
+   const arc=(scene,offset,fade)=>{
+     run(scene.all,g=>{
+       const a=(g.x-x0)/radius+offset
+       return {x:x0+Math.sin(a)*radius,y:H*.27+radius*(1-Math.cos(a)),rot:a,a:fade*(1-smooth(Math.abs(a),.94,1.56))}
+     })
+   }
+   const q=smooth(phase,.56,.98)
+   arc(current,-q*1.78,1-q*.6);arc(next,(1-q)*1.78,.4+q*.6)
+   break
+ }
+ case 'void': {
+   // A photograph may be wider than its visible outline. Measure the alpha
+   // of the actual subject once per resize, with a rectangular fallback.
+   if(s.image?.naturalWidth&&s.image?.naturalHeight){
+     const picture=s.image
+     const scale=Math.min(H*.88/picture.naturalHeight,W*.40/picture.naturalWidth)*num(s.subjectScale,1,.3,1.08)
+     const w=picture.naturalWidth*scale,h=picture.naturalHeight*scale
+     const x=x0-w/2,top=y0-h/2,dim=112
+     let outline=cache.get('subject')
+     if(!outline){
+       const sample=create(doc,dim,dim)
+       const image=sample.getContext('2d',{willReadFrequently:true})
+       image.drawImage(picture,0,0,dim,dim)
+       try{
+         const bytes=image.getImageData(0,0,dim,dim).data
+         outline=Array.from({length:dim},(_,j)=>{
+           let lo=dim,hi=-1
+           for(let k=0;k<dim;k++)if(bytes[4*(dim*j+k)+3]>10){lo=Math.min(k,lo);hi=Math.max(k,hi)}
+           return [Math.max(0,.5-lo/dim)*w,Math.max(0,(hi+1)/dim-.5)*w]
+         })
+       }catch{outline=Array.from({length:dim},()=>[w*.5,w*.5])}
+       cache.set('subject',outline)
+     }
+     const gap=num(s.gutter,.021,.005,.14)*W
+     // The longest half determines the font scale for every line of a table.
+     // Reserve the widest point of the real cutout so the text never changes width.
+     let fixed=1
+     if(s.uniformType){
+       const leftGap=Math.max(...outline.map(v=>v[0])),rightGap=Math.max(...outline.map(v=>v[1]))
+       for(const line of lines){
+         const mid=line.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]?.x??x0
+         fixed=Math.max(.08,Math.min(fixed,(W*.475-gap-leftGap)/Math.max(mid-line.x,1),(W*.475-gap-rightGap)/Math.max(line.width-mid+line.x,1)))
+       }
+     }
+     const flow=reduced?0:(.5-t)*Math.min(H*.47,H-first.height*.6)*amp
+     for(const line of lines){
+       const mid=line.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]?.x??x0
+       const y=line.y+flow
+       let a=0,b=0
+       const y1=Math.max(0,Math.floor((y-S*.60-top)*dim/h)),y2=Math.min(dim-1,Math.ceil((y+S*.60-top)*dim/h))
+       for(let j=y1;j<=y2;j++){a=Math.max(a,outline[j][0]);b=Math.max(b,outline[j][1])}
+       const left=mid-line.x,right=line.width-left
+       const fit=s.uniformType?fixed:Math.max(.08,Math.min(1,(W*.475-gap-a)/Math.max(left,1),(W*.475-gap-b)/Math.max(right,1)))
+       run(line.chars,g=>({y,x:x0+(g.x-mid)*fit+(g.x<mid?-a-gap:b+gap),sx:fit,sy:s.uniformType?fit:1}))
+     }
+     if(!s.outlineOnly)c.drawImage(picture,x,top,w,h)
+     break
+   }
+   const edge=y=>Math.max(0,1-((y-y0)/(.33*H))**2)**.64*(.075*W+.023*W*Math.cos(y/H*20))
+   c.beginPath()
+   for(let y=0;y<=H;y+=2)c.lineTo(x0-edge(y),y)
+   for(let y=H;y>=0;y-=2)c.lineTo(x0+edge(y),y)
+   c.fillStyle=accent;c.fill()
+   lines.forEach((line,j)=>{
+     const y=mix(H+first.height*.96,-first.height*.95,t)+j*rowH-first.height*.5
+     const middle=line.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]?.x??x0
+     const gap=edge(y)+S*.24
+     run(line.chars,g=>({y,x:x0+(g.x-middle)*.78+(g.x<middle?-gap:gap),sx:.78}))
+   })
+   break
+ }
+ case 'tickets': {
+   const w=first.width+S*.55,colors=['#f7f6f5',accent,'#ef4e2c','#aca1e8']
+   for(const line of lines){
+     const direction=line.j%2===0?-1:1,travel=t*w*colors.length*direction
+     for(let k=-8;k<=8;k++){
+       const x=x0+k*w+travel
+       if(x<-w||x>W+w)continue
+       const color=colors[(k+12+line.j*2)%colors.length]
+       transform(x,line.y,0,.98,1,()=>{
+         rect(x-w*.5,line.y-rowH*.473,w,rowH*.946,color)
+         run(line.chars,{dx:x-x0,slant:-.125*direction})
+       })
+     }
+   }
+   break
+ }
+ case 'ribbon': {
+   const radius=W*1.18
+   const cy=radius+H*(.51+.19*Math.cos(t*TAU))
+   c.beginPath();c.strokeStyle=accent;c.lineWidth=S*1.02;c.arc(x0,cy,radius,-Math.PI*.82,-Math.PI*.18);c.stroke()
+   const gap=first.width+S*.3
+   for(let j=-2;j<=2;j++){
+     run(all,g=>{
+       const a=(g.x-x0+(j-t)*gap)/radius
+       return {x:x0+Math.sin(a)*radius,y:cy-radius*Math.cos(a),rot:a,a:Math.abs(a)<.76?1:0}
+     })
+   }
+   break
+ }
+ case 'broadside': {
+   for(const line of lines){
+     const q=1-smooth(t,.06+line.j*.058,.46+line.j*.068)
+     const dy=q*(S+.43*S*line.j)
+     const j=line.j
+     if(layout.registered){
+       transform(line.x,line.y+dy,-.092*q,1,1,()=>run(line.chars,{dy}))
+       continue
+     }
+     const match=line.text.split(' ')
+     const small=match.flatMap((w,i)=>Array(w.length+(i<match.length-1?1:0)).fill(w.length<=3))
+     const adv=line.chars.map((g,k)=>g.width*(small[k]?.7:1))
+     const width=adv.reduce((a,b)=>a+b,0)
+     let x=x0-width*.5+(j%2?1:-1)*.025*W
+     transform(x0,line.y+dy,-.092*q,1,1,()=>{
+       for(const g of line.chars){
+         const z=small[g.k]?.68:1
+         glyph(g,{x:x+adv[g.k]/2,dy:dy+(1-z)*S*.32,sx:z,sy:z})
+         x+=adv[g.k]
+       }
+     })
+   }
+   break
+ }
+ case 'planes': {
+   rect(0,y0,W,H*.5,accent)
+   for(const line of lines){
+     const bottom=line.j>=lines.length/2,offset=bottom?.33:.08
+     const q=ease(t,offset+line.j*.06,.48+offset+line.j*.044)
+     const y=line.y+(bottom?1:-1)*S*.29
+     clip(0,y-rowH*.47,W,rowH,()=>run(line.chars,{y,dy:(1-q)*rowH}))
+   }
+   break
+ }
+
+
+
+ case 'aperture': {
+   const readable=Math.min(H*.56,Math.max(...scenes.map(scene=>scene.height))*.5+S*.14)
+   const h=Math.max(mix(H*.035,H*.56,smooth(t,0,.91)),readable*smooth(t,.14/count,.72/count))
+   rect(0,0,W,y0-h,accent);rect(0,y0+h,W,y0-h,accent)
+   const aperture=Math.min(h,current.height*.5+S*.14)
+   clip(0,y0-aperture,W,aperture*2,()=>{
+     block(current,g=>{const delay=(1-g.i/current.all.length)*.22
+       return {dy:(1-ease(phase,.04+delay,.48+delay))*(current.height+S*.18)}})
+     if(sceneIndex>0&&phase<.2){
+       const previous=scenes[sceneIndex-1]
+       block(previous,{dy:-(previous.height+S*.14)*ease(phase,0,.2)})
+     }
+   })
+   break
+ }
+ case 'lens': {
+   if(s.externalLens){
+     // The product in the foreground supplies its own projection.
+     // A single, complete word travels through its silhouette.
+     const reach=Math.max(W*.18,(W+first.width)*.495)
+     const q=smooth(t,.035,.965)
+     full({dx:mix(-reach,reach,q)})
+     break
+   }
+   const spacing=first.width+S*.44
+   for(let j=-2;j<4;j++)full({dx:spacing*(j-t)})
+   const r=Math.min(S*1.12,H*.42),x=Math.max(.052,Math.abs(Math.cos(TAU*t)))
+   c.save();c.translate(x0,y0);c.rotate(-.16*Math.sin(TAU*t));c.scale(x,1)
+   const glass=c.createRadialGradient(-r*.36,-r*.55,0,0,0,r)
+   glass.addColorStop(0,accent);glass.addColorStop(.24,'#1c102c');glass.addColorStop(.8,'#0f0527');glass.addColorStop(1,accent)
+   c.globalAlpha=.78;dot(0,0,r,glass)
+   c.globalAlpha=.96;c.lineWidth=.095*r;c.strokeStyle=accent
+   c.beginPath();c.moveTo(-r*.69,r*.69);c.lineTo(r*.69,-r*.69);c.stroke()
+   c.restore()
+   break
+ }
+ case 'opposite':
+ case 'insert': {
+   const mid=all.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]
+   const boundary=mid?.x??x0,cut=mid?.i??Math.floor(n/2)
+   const left=all.filter(g=>g.i<cut),right=all.filter(g=>g.i>=cut)
+   if(which==='insert'&&Number.isFinite(s.centerSlot)&&left.length&&right.length){
+     // A real DOM object can occupy the word space. Measure the two runs
+     // separately so asymmetric names still pivot about a centred model.
+     const screens=s.stackMedia?doc.defaultView.matchMedia(s.stackMedia).matches:W<num(s.stackBelow,0,0,4096)
+     const gap=W*(screens?.014:num(s.centerSlot,.3,0,.82))
+     const split=mid?right.slice(1):right
+     if(!split.length){full();break}
+     const endL=left.at(-1),startR=split[0]
+     const a=endL.x+endL.width*.5,b=startR.x-startR.width*.5
+     const edge=Math.max(a-left[0].x+left[0].width*.5,split.at(-1).x+split.at(-1).width*.5-b)
+     const scale=Math.min(1,(W*.493-gap*.5)/Math.max(1,edge))
+     const space=mix(W*.98,gap,reduced?1:ease(t,0,.89))*.5
+     const slip=g=>({x:x0+(g.i<cut?-space+(g.x-a)*scale:space+(g.x-b)*scale),sx:scale,sy:scale})
+     run(left,slip);run(split,slip)
+     break
+   }
+   if(which==='opposite'){
+     const x=ease(t,.23,.55),y=smooth(t,.43,.79)
+     run(left,{dx:(W*.05-lines[0].x)*x,dy:-(H*.41-S*.5)*y,a:ease(t,.02,.22)})
+     run(right,{dx:(W*.95-lines[0].x-lines[0].width)*x,dy:(H*.41-S*.5)*y,a:ease(t,.08,.28)})
+   }else{
+     const q=1-ease(t,0,.78),w=mix(.63*S,W*.92,q),h=w*.64
+     const x=boundary-w*.5,y=y0-h*.5
+     if(s.image?.naturalWidth)cover(c,s.image,x,y,w,h)
+     else{
+       const z=c.createLinearGradient(x,y,x+w,y+h)
+       z.addColorStop(0,accent);z.addColorStop(.29,'#cacaca');z.addColorStop(.53,'#242424');z.addColorStop(1,'#bdbdbd')
+       rect(x,y,w,h,z)
+     }
+     run(left,{dx:-w*.5});run(right,{dx:w*.5})
+   }
+   break
+ }
+ case 'platter': {
+   const r=Math.min(H*.455,W*.44)
+   dot(x0,y0,r,accent)
+   for(let i=0;i<5;i++){
+     c.beginPath();c.arc(x0,y0,r*(.82+i*.03),0,TAU);c.strokeStyle='#373737';c.lineWidth=.7;c.stroke()
+   }
+   const z=Math.min(1,r*1.5/first.width)
+   transform(x0,y0,t*TAU,z,z,()=>full({dy:-r*.27/z}))
+   dot(x0,y0,r*.045,bg)
+   break
+ }
+ case 'initials': {
+   for(const line of lines)clip(0,line.y-.53*S,W,1.11*S,()=>{
+     run(line.chars,g=>{
+       const first=g.k===0||all[g.i-1]?.ch===' '
+       const start=first?.7:.15+.25*g.i/n
+       const q=smooth(t,start,start+.24)
+       return {dy:-q*S*1.15}
+     })
+   })
+   break
+ }
+ case 'bitmap': {
+   const size=Math.max(2,Math.round(S*num(s.cellScale,.049,.008,.12))),w=Math.ceil(W/size),h=Math.ceil(H/size)
+   const exterior=num(s.fieldOpacity,1,0,1),tinted=exterior<1
+   const mask=once('stencil',()=>{
+     const a=create(doc,w,h),z=a.getContext('2d',{willReadFrequently:true})
+     z.scale(w/W,h/H);z.font=css(S);z.textAlign='center'
+     for(const g of all)z.fillText(g.ch,g.x,g.y+S*.32)
+     return z.getImageData(0,0,w,h).data
+   })
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const field=Math.sin(x*.29+t*TAU)+Math.cos(y*.28-t*TAU)+.66*Math.sin((x+y)*.46+t*TAU*2)
+     const printed=mask[(y*w+x)*4+3]>100
+     if(!tinted){
+       // Full stencil. The two sides of the glyph have opposite polarity.
+       if((field>1)!==printed)rect(x*size,y*size,size+.5,size+.5,ink)
+     }else{
+       // A translucent or absent field retains the headline silhouette.
+       // Align the cells with the source mask to avoid a shift on smaller hosts.
+       if(!printed&&(!exterior||field<=1))continue
+       const x1=Math.round(x*W/w),y1=Math.round(y*H/h)
+       c.globalAlpha=printed?(field>1?1-exterior:1):exterior
+       rect(x1,y1,Math.round((x+1)*W/w)-x1+.1,Math.round((y+1)*H/h)-y1+.1,printed&&field>1?accent:ink)
+     }
+   }
+   break
+ }
+
+
+
+ case 'dissolve': {
+    const blend=(v,p,side)=>{
+      block(v,g=>{
+        const delay=g.i/Math.max(1,v.all.length-1)
+        const f=side?1-smooth(p,.70+delay*.08,.96+delay*.04):smooth(p,-.03+delay*.09,.24+delay*.09)
+        return {a:f,blur:Math.min(W*.024,S*.22)*(1-f)*amp,dx:(side?-1:1)*S*.09*(1-f)}
+      })
+    }
+    const prev=scenes[(sceneIndex+count-1)%count]
+    if(phase<.26)blend(prev,.75+phase,true)
+    blend(current,phase,false)
+    break
+ }
+ case 'register': {
+    const color=s.shadowColor||'#467ed2'
+    const split=pointer?clamp(px/W):.5-.5*Math.cos(t*TAU),tilt=pointer?(py/H-.5)*.24:Math.sin(t*TAU)*.105
+    const stripe=Math.max(1,Math.floor(H/390))
+    transform(x0,y0,0,layout.registered?1-.08*split:.92,1+split*.10,()=>{
+      for(const [i,tint] of [[-1,accent],[1,color],[0,ink]]){
+        const l=plate(i,tint)
+        for(let y=0;y<H;y+=stripe){
+          const a=(y-y0)/S
+          const d=S*(tilt*a+split*Math.sin(a*4+t*TAU)*.024)
+          const channel=i*split*S*(.072+.035*Math.cos(5*a))
+          c.drawImage(l,0,y,W,stripe,(d+channel)*amp,y,W,stripe+.45)
+        }
+      }
+    })
+    break
+ }
+ case 'polarity': {
+    const edge=layout.registered?H*1.05*smooth(t,.38,.55)*(1-smooth(t,.58,.833)):mix(0,H*1.05,smooth(t,.46,.86)),rise=H*.54
+    const word=(color)=>{
+      clip(0,y0-rowH*lines.length*.52,W,rowH*lines.length*1.04,()=>{
+        full(g=>{
+          const delay=(.65*g.i/Math.max(1,n-1)+.35*seed(g.i))*.24
+          return {dy:-(1-ease(t,delay,.26+delay))*rowH*lines.length,color}
+        })
+      })
+    }
+    word(ink)
+    if(layout.registered&&edge<.35)break
+    rect(0,rise-edge*.5,W,Math.max(1,edge),ink)
+    clip(0,rise-edge*.5,W,edge,()=>reverseText(word))
+    break
+ }
+ case 'pool': {
+    if(env.heading){
+       const {layer,size,ratio}=env.heading
+       const w=layer.width,h=layer.height
+       const pos=pointer?px*w/W:mix(-.35*w,1.35*w,smooth(t,.01,.97))
+       const unit=size/ratio
+       c.save()
+       c.setTransform(1,0,0,1,0,0)
+       // Keep both sides of the ripple pixel aligned, with no overlapping stripes.
+       const radius=Math.max(15,unit*.73)
+       const a=clamp(Math.floor(pos-radius*3.1),0,w),b=clamp(Math.ceil(pos+radius*3.1),0,w)
+       if(a>0)c.drawImage(layer,0,0,a,h,0,0,a,h)
+       for(let x=a;x<b;x++){
+         const d=(x-pos)/radius,f=Math.exp(-d*d*.86)*amp
+         const bend=Math.sin(d*7+t*TAU*1.5)*unit*.128*f
+         const scale=1+Math.sin(d*4.3-t*TAU)*.24*f
+         c.drawImage(layer,x,0,1,h,x,h*.5*(1-scale)+bend,1,h*scale)
+       }
+       if(b<w)c.drawImage(layer,b,0,w-b,h,b,0,w-b,h)
+       c.restore()
+       break
+    }
+    const field=plate('ink')
+    const stripe=Math.max(1,Math.floor(W/570)),pos=pointer?px:mix(-.35*W,1.35*W,smooth(t,.01,.97))
+    for(let x=0;x<W;x+=stripe){
+       const d=(x-pos)/Math.max(15,S*.73)
+       const f=Math.exp(-d*d*.86)*amp
+       const bend=Math.sin(d*7+t*TAU*1.5)*S*.128*f
+       const scale=1+Math.sin(d*4.3-t*TAU)*.24*f
+       c.drawImage(field,x,0,stripe,H,x,y0*(1-scale)+bend,stripe+.4,H*scale)
+    }
+    break
+ }
+ case 'press': {
+    const words=once('parts',()=>{
+      const out=[]
+      for(const l of lines){
+        let run=[]
+        for(const g of l.chars){if(g.ch.trim())run.push(g);else if(run.length){out.push(run);run=[]}}
+        if(run.length)out.push(run)
+      }
+      return out
+    })
+    for(const [j,word] of words.entries()){
+      const at=.54*j/Math.max(1,words.length-1),p=range(t,at,at+.30)
+      const bounce=1+(1.54*(p-1)**3+.54*(p-1)**2)
+      const anchor=word[0],x=anchor.x-anchor.width*.5,y=anchor.y+.32*S,dy=(1-bounce)*S*.15
+      c.save();c.translate(x,y+dy);c.transform(1,.044*(1-p)*amp,-.13*(1-p)*amp,Math.max(.001,bounce),0,0)
+      c.translate(-x,-y);run(word,{a:smooth(p,0,.16)});c.restore()
+    }
+    break
+ }
+ case 'dock': {
+    const a=reduced?1:ease(t,.08,.37),b=reduced?1:smooth(t,.48,.84)
+    if(layout.registered&&count===1){
+       const edge=W*(1-ease(t,.30,.71)),gap=H*.49*(1-a)
+       clip(0,gap,W,Math.max(0,H-gap*2),()=>{
+         full();clip(0,0,edge,H,()=>{rect(0,0,W,H,ink);reverseText(color=>full({color}))})
+       })
+       break
+    }
+    const gap=S*.26,span=Math.max(first.width,last.width)
+    const rowsH=first.height+(count>1?last.height:0)
+    const width=mix(W*.65,Math.min(W*.96,span+gap*1.65),b)
+    const height=mix(mix(2,Math.min(H*.87,W*.68),a),Math.min(H*.9,rowsH+gap),b)
+    const x=(W-width)/2,y=(H-height)/2
+    rect(x,y,width,height,ink)
+    clip(x,y,width,height,()=>{
+      const z=clamp(Math.min((width-2*gap)/span,(height-2*gap)/rowsH),.04,1)
+      const pin=(v,dir)=>{
+        const u=x0+dir*(width*.5-gap-v.width*z*.5)
+        const vY=y0+dir*(height*.5-gap-v.height*z*.5)
+        c.save();c.translate(u,vY);c.scale(z,z);c.translate(-x0,-y0)
+        reverseText(color=>block(v,{color,a:reduced?1:smooth(t,dir===-1?.13:.2,dir===-1?.29:.37)}))
+        c.restore()
+      }
+      pin(first,count>1?-1:0)
+      if(count>1)pin(last,1)
+    })
+    break
+ }
+ case 'gather': {
+    for(const l of lines){
+      const offset=lines.length===1?0:l.j/(lines.length-1)-.5
+      const top=y0+offset*(H*.84-S),dy=top-l.y
+      run(l.chars,g=>{
+        const p=range(t,.22+g.i/n*.2,.45+g.i/n*.2)
+        return {dx:(1-smooth(t,0,.28))*offset*W*.16,dy:dy-p*p*S*.8,rot:Math.sin(p*Math.PI)*amp*.38,a:1-smooth(p,.25,1)}
+      })
+    }
+    const maskH=last.height+S*.32
+    clip(0,y0-maskH*.5,W,maskH,()=>block(last,g=>{
+      const a=ease(t,.46+.11*g.i/last.all.length,.8+.11*g.i/last.all.length)
+      return {dy:Math.max(S,last.height)*(1-a),a}
+    }))
+    break
+ }
+ case 'interference': {
+    const field=plate('ink')
+    const band=pointer?py:H*(1.15-1.3*t)
+    const stripe=Math.max(1,Math.floor(H/500))
+    for(let y=0;y<H;y+=stripe){
+      const d=(y-band)/(S*.39)
+      const fall=Math.exp(-d*d),shift=S*amp*fall*(Math.sin(y*.35+t*19)*.093+Math.sin(y*.84)*.052+(seed(y*7+Math.floor(t*44))-.5)*.15)
+      if(fall>.03){
+        c.globalAlpha=fall*(.04+seed(y)*.13);rect(0,y,W,stripe,accent)
+        c.globalAlpha=.4*fall;c.drawImage(field,0,y,W,stripe,shift*1.5+S*.04,y,W,stripe+.35);c.globalAlpha=1
+      }
+      c.drawImage(field,0,y,W,stripe,shift,y,W,stripe+.35)
+    }
+    break
+ }
+ case 'rebus': {
+    const left=Math.min(...lines.map(l=>l.x)),pitch=first.width+S*.32,mark=string(s.replaceGlyph,'O')
+    const cycles=Math.ceil(W/Math.max(pitch,1))+1
+    for(let i=-1;i<cycles;i++){
+      const dx=(i-t)*pitch-left
+      for(const g of all){
+        const u=g.x+dx
+        if(u<-S||u>W+S)continue
+        if(g.ch!==mark){glyph(g,{dx});continue}
+        const d=Math.min(S*.77,g.width*1.02),swell=1+Math.cos(2*t*TAU+g.k)*.047*amp
+        transform(u,g.y,.18*amp*Math.sin(t*TAU),swell,swell,()=>{
+          if(s.image?.naturalWidth){
+             const z=d/Math.max(s.image.naturalWidth,s.image.naturalHeight),w=s.image.naturalWidth*z,h=s.image.naturalHeight*z
+             c.drawImage(s.image,u-w/2,g.y-h/2,w,h)
+          }else{
+             dot(u,g.y,d*.48,accent)
+             c.save();c.translate(u,g.y);c.rotate(-.43+t*TAU)
+             c.strokeStyle=bg;c.lineWidth=Math.max(1,d*.025);c.beginPath()
+             c.ellipse(0,0,d*.28,d*.48,0,0,TAU);c.moveTo(-d*.48,0);c.lineTo(d*.48,0)
+             c.moveTo(0,-d*.48);c.lineTo(0,d*.48);c.stroke();c.restore()
+          }
+        })
+      }
+    }
+    break
+ }
+ case 'autograph': {
+   const text=lines[0].text.trim(),space=text.indexOf(' '),a=space>0?text.slice(0,space):text,b=space>0?text.slice(space+1):''
+   const letter='italic 400 '+S*1.13+'px '+string(s.secondaryFont,'Georgia, serif')
+   const left=c.measureText(a).width
+   c.save();c.font=letter;const right=c.measureText(b).width;c.restore()
+   const gap=b?S*.14:0,w=left+right+gap,x=(W-w)*.5,p=reduced?1:ease(t,.04,.32)
+   const z=Math.min(1,.82*W/w)
+   transform(x0,y0,0,z,z,()=>{
+     c.save();c.textAlign='left';c.fillStyle=ink
+     c.translate(x,y0+S*.28);c.scale(1,mix(.08,1,p));c.fillText(a,0,0);c.restore()
+     const reveal=x+left+gap+(right+S*.4)*(reduced?1:smooth(t,.21,.76))
+     c.save();c.beginPath();c.moveTo(x+left,y0-S);c.lineTo(reveal,y0-S);c.lineTo(reveal-S*.25,y0+S);c.lineTo(x+left,y0+S);c.closePath();c.clip()
+     c.textAlign='left';c.font=letter;c.fillStyle=ink;c.fillText(b,x+left+gap,y0+S*.28);c.restore()
+   })
+   break
+ }
+ case 'filaments': {
+   // Match the secondary light to the brand when a second ink is supplied.
+   const glowInk=string(s.shadowColor,'#3975cc')
+   const glint=string(s.shadowColor,'#4888d4')
+   const points=once('fibers',()=>sampleGlyphs(doc,layout,style,W,H,true,.017).map(([x,y,a],j)=>{
+     const b=seed(j+21),h=11*a+Math.cos(y/S*6+x/S*3)
+     return {x,y,b,phase:h,angle:b*TAU,brush:(b<.32?0:b<.39?1:2)*6+Math.min(5,Math.floor(a*6))}
+   }))
+   const glow=once('fiberGlow',()=>{
+     const z=create(doc,Math.ceil(W),Math.ceil(H)),g=z.getContext('2d')
+     for(const [color,blur,dx,a] of [[accent,.14,.026,.81],[glowInk,.085,-.055,.74],[ink,.028,0,.83]]){
+        g.filter='blur('+Math.max(1,S*blur)+'px)';g.globalAlpha=a;g.drawImage(plate('halo-'+color,color),S*dx,0)
+     }
+     return z
+   })
+   c.drawImage(glow,0,0)
+   c.save()
+   c.globalAlpha=.6;full()
+   c.globalAlpha=1;c.lineCap='round'
+   const scale=clamp(S*.006,1,3)
+   c.globalCompositeOperation='lighter'
+   // Preserve the contour, phase and curve of every strand. Group similar
+   // pens into paths so we do not blend a full canvas for every spark.
+   const {bins,ends}=once('fiberPaths',()=>({
+     bins:Array.from({length:6*3*9},()=>[]),ends:Array.from({length:9},()=>[])
+   }))
+   for(const group of bins)group.length=0
+   for(const group of ends)group.length=0
+   for(let j=0;j<points.length;j++){
+     const {x,y,b,phase,angle,brush}=points[j],dx=x-px,dy=y-py
+     const light=.5+.5*Math.sin(phase+TAU*t*2)
+     const dir=angle+Math.sin(x*.025+t*TAU)*.53
+     const len=S*(.025+.154*light**2+Math.exp(-(dx*dx+dy*dy)/(S*S*.18))*.085)*amp
+     const u=x+len*Math.cos(dir),v=y+len*Math.sin(dir),band=Math.round(light*8)
+     bins[brush*9+band].push(x,y,u,v)
+     if(band)ends[band].push(u,v,scale*(.32+b*.47))
+   }
+   for(let j=0;j<bins.length;j++){
+     const line=bins[j]
+     if(!line.length)continue
+     const w=Math.floor(j/9)
+     c.lineWidth=scale*(.4+((w%6)+.5)/6);c.strokeStyle=w<6?accent:w<12?glint:ink
+     c.globalAlpha=.2+.6*(j%9)/8
+     c.beginPath()
+     for(let k=0;k<line.length;k+=4){
+       const x=line[k],y=line[k+1],u=line[k+2],v=line[k+3]
+       c.moveTo(x,y);c.quadraticCurveTo(x+(u-x)*.43+S*.017,(v+y)*.5,u,v)
+     }
+     c.stroke()
+   }
+   c.fillStyle=ink
+   for(let j=1;j<ends.length;j++){
+     const e=ends[j]
+     if(!e.length)continue
+     c.globalAlpha=.48*j/8
+     c.beginPath()
+     for(let k=0;k<e.length;k+=3){c.moveTo(e[k]+e[k+2],e[k+1]);c.arc(e[k],e[k+1],e[k+2],0,TAU)}
+     c.fill()
+   }
+   c.restore()
+   break
+ }
+ case 'rasterCloud': {
+   const points=once('scan',()=>sampleGlyphs(doc,layout,style,W,H,false,.031))
+   const bands=Math.round(num(s.bands,3,1,8)),finish=layout.registered?1:1+1.6*smooth(t,.79,1)
+   const n=Math.max(1,points.length)
+   transform(x0,y0,0,finish,finish,()=>{
+    for(const [j,[x,y,a]] of points.entries()){
+      const initial=(j/n)*bands,k=Math.floor(initial),d=2*fract(initial)-1,b=seed(j+127)
+      const X=x0+(b-.5)*W*.72*(1-Math.abs(d))
+      const Y=H*.12+H*.76*(k+.5+d*.47)/bands
+      const p=smooth(t,.12+a*.14,.545+a*.17)
+      const mid=Math.sin(p*Math.PI)*amp
+      const u=mix(X,x,p)+(a-.5)*W*mid,v=mix(Y,y,p)+(b-.5)*H*mid
+      const size=Math.max(1,S*.029)
+      c.globalAlpha=(.52+.48*b)*(layout.registered?1-smooth(t,.69,.836):1)
+      rect(u-size*.42,v-size*.31,size*.87,size*.60,p>.49?ink:accent)
+    }
+   })
+   if(layout.registered)full({a:smooth(t,.63,.835)})
+   break
+ }
+ case 'scoreboard': {
+   const cols=Math.floor(num(s.columns,88,24,168)),step=W/cols
+   const rows=Math.max(1,Math.round((rowH*lines.length+S*.14)/step))
+   const still=s.stopCentered===true
+   // One cell grid, one complete label. Pad short names with unused lamps.
+   const pitch=still?Math.max(W,first.width+S*.32):first.width+S*.63
+   const gap=(1-W/pitch)*.5
+   const drift=still?(1-gap)*(1-ease(t,0,.91)):0
+   const mask=once('display',()=>{
+     const w=Math.ceil(pitch/step*4),h=rows*4
+     const light=create(doc,w,h),g=light.getContext('2d',{willReadFrequently:true})
+     g.scale(w/pitch,4/step);g.translate((pitch-W)/2,rows*step/2-y0);g.drawImage(plate('text'),0,0)
+     return {w,data:g.getImageData(0,0,w,h).data}
+   })
+   for(let j=0;j<rows;j++){
+     const y=y0+(j+.5-rows*.5)*step
+     for(let i=0;i<cols;i++){
+       const u=(i+.5)*step/pitch
+       const x=Math.floor((still?u+gap-drift:fract(t+u))*mask.w)
+       const q=x<0||x>=mask.w?0:mask.data[((4*j+2)*mask.w+x)*4+3]/255
+       c.globalAlpha=(.10+.9*q)*(layout.registered?1-smooth(t,.91,.995):1)
+       dot((i+.5)*step,y,step*.365,ink)
+     }
+   }
+   if(layout.registered){c.globalAlpha=1;full({a:smooth(t,.922,.995)})}
+   break
+ }
+ case 'turnover': {
+    const z=smooth(phase,.32,.94),theta=z*Math.PI*.5
+    const w=Math.max(24,Math.round(W*.80)),h=Math.max(24,Math.round(H*.67)),f=Math.max(w,h)*2.8
+    for(const [k,face,right] of [[sceneIndex,current,false],[(sceneIndex+1)%count,next,true]]){
+      const angle=right?Math.PI*.5-theta:-theta
+      if(Math.abs(angle)>1.495)continue
+      const texture=once('face'+k,()=>{
+        const b=create(doc,w,h),u=b.getContext('2d')
+        u.fillStyle=k%2?bg:accent;u.fillRect(0,0,w,h)
+        if(s.image?.naturalWidth){
+          cover(u,s.image,0,0,w,h)
+          u.fillStyle=k%2?bg:accent;u.globalAlpha=.35;u.fillRect(0,0,w,h);u.globalAlpha=1
+          const shade=u.createLinearGradient(0,h*.25,0,h);shade.addColorStop(0,'#0000');shade.addColorStop(1,'#000a')
+          u.fillStyle=shade;u.fillRect(0,0,w,h)
+        }
+        const weight=Math.min(.9*w/face.width,h*.55/Math.max(S,face.height),1)
+        u.translate(.049*w,h-S*.47*weight);u.scale(weight,weight)
+        u.font=css(S);u.fillStyle=ink;u.textAlign='center'
+        for(const line of face.lines)for(const g of line.chars)u.fillText(g.ch,g.x-line.x,g.y-face.lines.at(-1).y)
+        return b
+      })
+      const project=y=>{
+        const v=y-h/2
+        const scale=f/(f+h/2+v*Math.sin(angle)-h*.5*Math.cos(angle))
+        return {y:y0+(v*Math.cos(angle)+h*.5*Math.sin(angle))*scale,w:w*scale}
+      }
+      const step=Math.max(1,Math.ceil(h/300))
+      const shadow=1-Math.cos(angle)
+      for(let y=0;y<h;y+=step){
+        const a=project(y),b=project(Math.min(y+step,h)),height=b.y-a.y
+        if(height<=0)continue
+        c.drawImage(texture,0,y,w,Math.min(step,h-y),x0-a.w/2,a.y,a.w,height+.6)
+        c.globalAlpha=shadow*.5;rect(x0-a.w/2,a.y,a.w,height+.5,'#111');c.globalAlpha=1
+      }
+    }
+    break
+ }
+
+
+ case 'terminalColumns': {
+   const widest=Math.max(1,...scenes.map(v=>v.width)),tallest=Math.max(...scenes.map(v=>v.height))
+   const gapX=W*Math.min(.045,.28/count),gapY=H*Math.min(.045,.28/count)
+   const col=(W*.9-(count-1)*gapX)/count,row=(H*.91-(count-1)*gapY)/count
+   const across=Math.min(1,col/widest,H*.6/tallest),down=Math.min(1,W*.84/widest,row/tallest)
+   const vertical=W/H<1.12||across*S<13&&down>across*1.1
+   const z=vertical?down:across
+   for(const [k,v] of scenes.entries()){
+      const x=vertical?(W-widest*z)*.5:W*.05+k*(col+gapX)
+      const y=vertical?H*.045+k*(row+gapY):(k%2?H*.14:H*.24)
+      const stagger=k/Math.max(1,count-1)
+      const p=range(t,.14*stagger,.51+.22*stagger)
+      const head=Math.ceil(p*v.all.length)
+      c.save();c.translate(x,y);c.scale(z,z);c.translate(0,-y0+v.height*.5)
+      run(v.all.slice(0,head),g=>({dx:-v.lines[g.j].x}))
+      const here=v.all[head]
+      if(here)rect(here.x-v.lines[here.j].x-here.width*.47,here.y-S*.4,here.width,S*.77,accent)
+      c.restore()
+   }
+   break
+ }
+ case 'grooves': {
+   const x=pointer?px:x0+Math.cos(t*TAU)*W*.03,y=pointer?py:y0
+   const span=Math.hypot(W,H),space=span/num(s.rings,55,12,128)*.51
+   const rings=(g,bold)=>{
+     for(let i=0;i<Math.ceil(span/space);i++){
+       const r=(i+t)*space
+       const pulse=Math.pow(.5+.5*Math.cos((i*.048-t*2)*TAU),4)
+       g.globalAlpha=bold?.70+.30*pulse:.32+.32*pulse
+       g.strokeStyle=bold?ink:accent
+       g.lineWidth=Math.max(.65,space*(bold?.53+.22*pulse:.13))
+       g.beginPath();g.arc(x,y,r,0,TAU);g.stroke()
+     }
+     g.globalAlpha=1
+   }
+   rings(c,false)
+   const z=once('groove-layer',()=>create(doc,Math.ceil(W),Math.ceil(H))),g=z.getContext('2d')
+   g.clearRect(0,0,W,H);rings(g,true)
+   g.globalCompositeOperation='destination-in';g.drawImage(plate('mask'),0,0);g.globalCompositeOperation='source-over'
+   c.globalAlpha=.05+.95*smooth(t,.06,.36)*(1-smooth(t,.86,1))
+   c.drawImage(z,0,0);c.globalAlpha=1
+   break
+ }
+ case 'forkTitle': {
+   const open=smooth(t,.12,.43),spring=ease(t,.32,.72),tail=smooth(t,.46,.74)
+   const total=first.width+last.width+S*.83
+   const z=Math.min(.91*W/total,.82*H/Math.max(2*first.height,last.height),1)
+   c.translate(x0,y0);c.scale(z,z);c.translate(-x0,-y0)
+   const start=-total*.5+first.width*.5
+   block(first,g=>({a:smooth(t,g.i/n*.08,.14+g.i/n*.08),dx:start*spring,dy:-open*first.height*.5}))
+   block(first,{a:smooth(t,.13,.22),dx:(start+S*.48)*spring,dy:open*first.height*.5})
+   block(last,g=>({dx:total*.5-last.width*.5,dy:(1-tail)*S*.15,a:smooth(t,.47+g.i/last.all.length*.23,.57+g.i/last.all.length*.23),color:accent}))
+   break
+ }
+ case 'seamRoll': {
+   if(s.externalSeam){
+     // Drive the crop on a separate photograph while the type surface stays transparent.
+     // The second ink is clipped on the same baseline as the first, without a solid plate.
+     const yAxis=s.stackMedia?doc.defaultView.matchMedia(s.stackMedia).matches:W<num(s.stackBelow,0,0,4096)
+     const amount=reduced?1:smooth(t,.06,.925)
+     const at=pointer&&!reduced?(yAxis?py/H:px/W):mix(num(s.seamStart,.965,0,1),num(s.seamEnd,.51,0,1),amount)
+     const sx=yAxis?0:at*W,sy=yAxis?at*H:0
+     clip(0,0,yAxis?W:sx,yAxis?sy:H,()=>full())
+     clip(sx,sy,W-sx,H-sy,()=>full({color:accent}))
+     s.onSeam?.(at,yAxis?'y':'x')
+     break
+   }
+   const x=pointer?px:W*(.54+.05*Math.sin(t*TAU)-.55*smooth(t,.38,.86))
+   const rise=H*.055*Math.sin(t*TAU),dx=W*.04*Math.cos(t*TAU)
+   full({dy:rise,dx})
+   clip(x,0,W-x,H,()=>{
+      if(s.image?.naturalWidth){
+        cover(c,s.image,-W*.04*t,0,W*1.04,H)
+        c.globalAlpha=.18;rect(x,0,W-x,H,'#08090c');c.globalAlpha=1
+      }else rect(x,0,W-x,H,ink)
+      full({dy:rise,dx,color:accent})
+   })
+   break
+ }
+ case 'door': {
+   const gap=all.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]
+   const mid=gap?.x??x0,cut=gap?.i??Math.floor(n/2)
+   const seal=layout.registered?1-ease(t,.53,.82):1
+   if(seal<.004){full();break}
+   const height=S*.885,width=S*.61*seal,x=mid-width/2,y=y0-height*.5
+   const q=pointer?clamp(px/W):smooth(t,.08,.42)*(1-smooth(t,.63,.94))
+   const ang=q*1.49,w=width*Math.cos(ang),skew=height*.1*Math.sin(ang)
+   const z=mix(1,Math.min(1,W*.9/(first.width+width)),seal)
+   transform(x0,y0,0,z,z,()=>{
+     full(g=>({dx:(g.i<cut?-1:1)*width*.51}))
+     if(s.image?.naturalWidth)cover(c,s.image,x,y,width,height)
+     else rect(x,y,width,height,accent)
+     c.save()
+     const shade=c.createLinearGradient(x,y,x+width,y)
+     shade.addColorStop(0,'#0009');shade.addColorStop(1,'#0001')
+     rect(x,y,width,height,shade)
+     c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y-skew);c.lineTo(x+w,y+height+skew);c.lineTo(x,y+height);c.closePath()
+     c.fillStyle=ink;c.fill();c.globalAlpha=q*.47;c.fillStyle=accent;c.fill();c.restore()
+     if(w>width*.22)dot(x+.8*w,y0,Math.min(w*.09,S*.021),bg)
+   })
+   break
+ }
+ case 'opposedRails': {
+   const rows=Math.floor(num(s.rows,3,2,9))
+   const z=Math.min(W*.38/Math.max(first.width,last.width),H*.8/rows/Math.max(first.height,last.height),1)
+   const pitch=H/rows
+   for(const [k,v] of [first,last].entries()){
+     const shift=k===0?-t:t+.25
+     for(let j=-2;j<rows+2;j++){
+       const x=W*(.25+k*.50),y=(j+shift+.5)*pitch
+       if(y< -pitch||y>H+pitch)continue
+       c.save();c.translate(x,y);c.scale(z,z);c.translate(-x0,-y0)
+       block(v,{color:k===1?accent:ink});c.restore()
+     }
+   }
+   break
+ }
+ case 'masthead': {
+   const k=smooth(t,.44,.89)
+   const scale=mix(1,.43,k),h=mix(y0,H*.082+S*.22,k)
+   c.save();c.translate(x0,h);c.scale(scale,scale);c.translate(-x0,-y0)
+   full(g=>{
+      const a=ease(t,.32*g.i/n,.32*g.i/n+.15)
+      return {a,dy:(1-a)*S*.28,dx:(g.x-x0)*.087*(1-smooth(t,.15,.61))}
+   })
+   c.restore()
+   break
+ }
+ case 'ringSigns': {
+   const labels=count<3?[...scenes,...scenes,...scenes].slice(0,4):scenes
+   const cycle=t*labels.length
+   const spin=pointer?px/W:(Math.floor(cycle)+smooth(fract(cycle),.21,1))/labels.length
+   const w=Math.min(W*.44,H*.75),h=Math.min(w*.59,H*.54)
+   const radius=Math.min(.29*W,w*1.05),f=W*1.19
+   const frames=labels.map((v,j)=>({j,v,a:TAU*(j/labels.length-spin)})).sort((u,v)=>Math.cos(u.a)-Math.cos(v.a))
+   for(const {v,a,j} of frames){
+     const layer=once('sign'+j,()=>{
+       const b=create(doc,Math.round(w*2),Math.round(h*2)),g=b.getContext('2d')
+       g.scale(2,2);g.fillStyle=accent;g.fillRect(0,0,w,h)
+       const size=Math.min(.84*w/v.width,.72*h/Math.max(S,v.height))
+       g.fillStyle=ink;g.textAlign='center';g.font=css(S*size)
+       for(const ch of v.all)g.fillText(ch.ch,w*.5+(ch.x-x0)*size,h*.5+(ch.y-y0+.32*S)*size)
+       return b
+     })
+     const ca=Math.cos(a),sa=Math.sin(a)
+     const point=u=>{
+       const x=(u-.5)*w,scale=f/(f-radius*ca+x*sa)
+       return [x0+(radius*sa+x*ca)*scale,h*scale]
+     }
+     c.globalAlpha=.32+.68*(.5+.5*ca)
+     const upsideDown=ca<0
+     if(upsideDown){c.save();c.translate(0,H);c.scale(1,-1)}
+     const strips=Math.max(16,Math.floor(w*.5))
+     for(let i=0;i<strips;i++){
+       const u=i/strips,[x,hh]=point(u),[x2]=point((i+1)/strips)
+       if(Math.abs(x2-x)<.045)continue
+       const height=hh*Math.max(.09,Math.abs(ca))
+       c.drawImage(layer,(x2<x?1-u-1/strips:u)*layer.width,0,layer.width/strips,layer.height,Math.min(x,x2),y0-height*.5,Math.abs(x2-x)+.42,height)
+     }
+     if(upsideDown)c.restore()
+   }
+   break
+ }
+ case 'aftertrack': {
+   const pitch=Math.min(H*.425,first.height+S*.34),scale=Math.min(1,pitch/first.height*.85)
+   const repeats=Math.min(55,Math.ceil(H/pitch)+1)
+   for(let j=-1;j<repeats;j++){
+     const y=(j+1-t)*pitch
+     const alpha=clamp(1.1-Math.abs(y-y0)*1.95/H)
+     c.save();c.translate(x0,y);c.scale(scale,scale);c.translate(-x0,-y0)
+     block(first,{a:alpha*.50});c.restore()
+   }
+   const size=Math.min(H*.88,W*.74)*num(s.subjectScale,1,.25,1.3)
+   if(s.image?.naturalWidth){
+      c.save();c.globalCompositeOperation='multiply'
+      const iw=s.image.naturalWidth,ih=s.image.naturalHeight
+      const w=size,h=size*ih/iw
+      c.filter=s.userPhoto||!s.defaultSilhouette?'none':'contrast(1.55)';c.drawImage(s.image,x0-w*.5,y0-h*.5,w,h);c.restore()
+   }
+   break
+ }
+ case 'corners': {
+   const chars=all.filter(g=>g.ch.trim())
+   if(layout.registered){
+     // Keep every character in reading order. Its own advance and ink box
+     // bound the four corner positions, including marks above the capitals.
+     const inkBoxes=once('cornerBoxes',()=>chars.map(g=>{
+       const bounds=c.measureText(g.ch)
+       const up=bounds.actualBoundingBoxAscent||S*.72
+       const down=bounds.actualBoundingBoxDescent||0
+       return {cy:(up-down)*.5-S*.32,ry:(up+down)*.5}
+     }))
+     const count=chars.length
+     for(let k=0;k<count;k++){
+       const g=chars[k],{cy,ry}=inkBoxes[k]
+       const wait=k/Math.max(1,count-1)
+       const p=range(t,.16+wait*.19,.625+wait*.19)
+       const shrink=.26*clamp(amp)*(1-smooth(p,.12,1))
+       const size=1-shrink
+       const dx=2*smooth(p,.02,.5)-1
+       const dy=(k%2?1:-1)*(1-2*smooth(p,.45,.93))
+       glyph(g,{dx:dx*g.width*shrink*.41,dy:(dy*.82*ry-cy)*shrink,sx:size,sy:size})
+     }
+     break
+   }
+   const count=chars.length,size=Math.min(Math.min(W,H)*.22,1.8*W/Math.max(count,4))
+   const side=size*.54
+   const corners=[[side,side],[W-side,side],[W-side,H-side],[side,H-side]]
+   const p=t*4,travel=Math.floor(p)+smooth(fract(p),.52,.98)
+   for(const [k,g] of chars.entries()){
+      const u=(k*4/count+travel)%4,j=Math.floor(u)
+      const a=corners[j],b=corners[(j+1)%4]
+      const x=mix(a[0],b[0],fract(u)),y=mix(a[1],b[1],fract(u))+(size-S)*.32
+      glyph(g,{x,y,font:css(size)})
+   }
+   break
+ }
+ case 'spine': {
+    const spacing=1-smooth(t,.12,.48),dy=-H*1.1*smooth(t,.72,1)
+    for(const l of lines){
+      const center=l.chars.filter(g=>g.ch===' ').sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0))[0]?.x??x0
+      const offset=clamp(x0-center,-W*.1,W*.1)
+      const delta=Math.max(0,Math.min(W*.084,(W-l.width)*.46-Math.abs(offset)))
+      run(l.chars,g=>({dx:(offset+(g.x<center?-1:1)*delta)*spacing,dy}))
+    }
+    break
+ }
+ case 'flatten': {
+   full(g=>{
+     const x=g.k/Math.max(1,lines[g.j].chars.length-1)
+     const from=.5*(g.j+x*.7)/lines.length
+     const a=ease(t,from,from+.36)
+     const space=(W*.87-lines[g.j].width)*(layout.registered?1-a:1)
+     return {dy:(1-a)*S*(.78+.21*x),dx:space*(g.j/Math.max(1,lines.length-1)-.5),sy:Math.max(.02,a),a:smooth(a,0,.24),rot:(1-a)*.31,slant:(1-a)*-.37}
+   })
+   break
+ }
+ case 'hingeTitle': {
+   const e=smooth(t,.28,.7),pivot=smooth(t,.22,.52),visible=ease(t,.09,.3)
+   const small=Math.min(.37,W*.71/(first.width+last.width)),large=Math.min(1,H*.35/S)
+   const size=mix(small,large,e)
+   const half=H*.21
+   const print=color=>{
+     for(const [k,v] of [first,last].entries()){
+       const dir=k===0?-1:1
+       const x=mix(x0+dir*(v.width*small*.5+W*.067),x0+dir*(W*.44-v.width*large*.5),e)
+       const y=y0+dir*e*half
+       c.save();c.translate(x,y);c.scale(size,size);c.translate(-x0,-y0);block(v,{color,a:visible});c.restore()
+     }
+   }
+   print(ink)
+   const r=.55*Math.hypot(W,H)*smooth(t,.34,.67)
+   clip(x0-r,y0-r,2*r,2*r,()=>{rect(0,0,W,H,ink);reverseText(print)})
+   c.save();c.translate(x0,y0);c.rotate(Math.PI*1.5*pivot);c.fillStyle=pivot>.8?accent:ink
+   const mark=mix(Math.min(.112*W,.17*H),Math.min(.055*W,.11*H),pivot)
+   c.font=css(mark);c.fillText(string(s.separator,'+'),0,.31*mark);c.restore()
+   break
+ }
+
+
+ case 'pixelBreak': {
+    const cols=Math.floor(num(s.columns,44,18,168)),step=W/cols
+    const rows=Math.max(1,Math.ceil(H/step)),x=pointer?px:x0,y=pointer?py:y0+.22*S
+    const cells=once('cells',()=>{
+      const z=create(doc,cols,rows),g=z.getContext('2d',{willReadFrequently:true})
+      g.drawImage(plate('base'),0,0,cols,rows)
+      const image=g.getImageData(0,0,cols,rows).data
+      return Array.from({length:cols*rows},(_,i)=>({i,u:(i%cols+.5)*step,v:(Math.floor(i/cols)+.5)*H/rows})).filter(p=>image[p.i*4+3]>90)
+    })
+    for(const {i,u,v} of cells){
+      const f=seed(i),r=Math.hypot(u-x,v-y)/S
+      const time=range(t,.43+.34*r+.09*f,.97+.25*r),intensity=1-smooth(r,.12,.94)
+      const d=time*time*(H-y0+S)*2.1*intensity*amp
+      const dx=(f-.5)*S*.86*intensity*time*amp,sz=step*.935*(1-.41*time*intensity)
+      c.globalAlpha=.13+.87*smooth(t,.10+.09*f,.27+.09*f)
+      rect(u+dx-sz*.5,v+d-sz*.5,sz,sz,ink)
+    }
+    break
+ }
+ case 'photoMask': {
+    const mat=once('type-photo',()=>create(doc,Math.ceil(W),Math.ceil(H))),g=mat.getContext('2d')
+    const p=smooth(t,.06,.94)
+    g.clearRect(0,0,W,H)
+    if(s.image?.naturalWidth)cover(g,s.image,(p-1)*W*.19,-H*.09,W*1.19,H*1.19)
+    else {g.fillStyle=accent;g.fillRect(0,0,W,H)}
+    g.fillStyle=ink;g.globalAlpha=p*.62;g.fillRect(0,0,W,H);g.globalAlpha=1
+    g.globalCompositeOperation='destination-in';g.drawImage(plate('letters'),0,0);g.globalCompositeOperation='source-over'
+    for(const ch of all){
+      const f=.28*seed(ch.i+1)+.26*ch.i/n,opacity=smooth(t,f,f+.38)
+      const w=Math.min(W,Math.max(1,ch.width+S*.04)),h=Math.min(H,rowH)
+      const x=ch.x-w*.5,y=ch.y-h*.5
+      c.globalAlpha=opacity
+      c.drawImage(mat,x,y,w,h,x,y,w,h)
+    }
+    c.globalAlpha=.38*smooth(t,.68,.94);full()
+    break
+ }
+ case 'printHead': {
+    const panels=Math.round(num(s.panels,12,4,36))
+    for(const l of lines){
+      const at=l.j/lines.length*.49
+      const p=range(t,.08+at,.92+at/3)
+      const progress=p*p*(3-2*p),cursor=l.x+l.width*progress
+      for(let j=0;j<panels;j++){
+        const span=l.width/panels
+        const rise=1-smooth(progress,(j-.8)/panels,(j+1)/panels)
+        if(rise>0&&p>0)rect(l.x+span*j,l.y-.48*S,span*.7,S*.115*rise,accent)
+      }
+      clip(l.x-S*.11,l.y-S*.6,l.width*progress+S*.11,S*1.25,()=>run(l.chars))
+      c.globalAlpha=(1-smooth(t,.87,1))*(.8+.20*Math.sin(t*TAU*7))
+      rect(cursor+S*.024,l.y-S*.41,S*.025,S*.76,accent);c.globalAlpha=1
+    }
+    break
+ }
+ case 'scanHighlight': {
+   for(const l of lines){
+     const x=l.x-S*.05,y=l.y-.41*S,w=l.width+.1*S,h=S*.84
+     const phase=l.j/lines.length*.44
+     const start=smooth(t,.35+phase,.61+phase),end=smooth(t,.01+phase,.19+phase)
+     const left=x+w*start,width=Math.max(0,(end-start)*w)
+     run(l.chars,{a:.42+.58*start})
+     clip(left,y,width,h,()=>{rect(left,y,width,h,accent);run(l.chars)})
+   }
+   break
+ }
+ case 'rollSelect': {
+    const u=t*lines.length,clock=pointer?clamp(py/H)*lines.length-.5:Math.floor(u)+smooth(fract(u),.66,.99)
+    for(const l of lines){
+      const raw=l.j-clock,dist=raw-Math.round(raw/lines.length)*lines.length
+      const d=1-smooth(Math.abs(dist),.03,1)
+      run(l.chars,g=>{
+        const x=(g.x-x0)/W,wave=Math.sin(d*Math.PI)*amp
+        return {dy:rowH*wave*(.31*x-.12+x*x*2.1),sy:Math.max(.18,1-.70*wave),rot:wave*x*.22,color:d>.48?ink:accent,a:.44+d*.56}
+      })
+    }
+    break
+ }
+ case 'diagonalRegister': {
+    for(const l of lines){
+      const d=l.j/Math.max(1,lines.length-1)
+      const target=(.5-d)*(W*.86-l.width)
+      const p=ease(t,d*.35,.43+d*.35)
+      const delta=-W*.57*(1-p)
+      for(let i=3;i>=1;i--)run(l.chars,{a:(1-p)*(.45-i*.092)*p,dx:target+delta*(1+i*.36)})
+      run(l.chars,{dx:target+delta,a:smooth(p,0,.42)})
+    }
+    break
+ }
+ case 'slideLens': {
+   const pitch=first.width+S*.48
+   const w=Math.min(H*.52,W*.248),h=w*1.16
+   const x=x0-w/2,y=y0-h/2,travel=(1-Math.cos(t*TAU))*.5
+   const repeats=Math.min(34,Math.ceil(W/pitch)+1)
+   for(let j=-1;j<repeats;j++)full({dx:(j-t)*pitch-lines[0].x})
+   clip(x,y,w,h,()=>{
+     if(s.image?.naturalWidth)cover(c,s.image,x-w*.09*travel,y-h*.067,w*1.09,h*1.14)
+     else rect(x,y,w,h,accent)
+   })
+   break
+ }
+
+
+ case 'metricWindow': {
+    const z=Math.min(.70,W*.65/(S*.65+layout.scenes.reduce((m,r)=>Math.max(m,r.width),0)),H*.23/S)
+    const w=Math.min(W*.84,z*(Math.max(...scenes.map(sc=>sc.width))+S*.96)),h=z*S*1.59
+    const radius=num(s.roundness,.24,0,.5)*Math.min(w,h)
+    c.save();c.beginPath();c.roundRect(x0-w/2,y0-h/2,w,h,radius);c.fillStyle=accent;c.fill();c.clip()
+    const offset=reduced?0:smooth(phase,.42,1)
+    for(let d=-1;d<=2;d++){
+       if(reduced&&d!==0)continue
+       const v=reduced?last:scenes[(sceneIndex+d+count)%count]
+       transform(x0,y0,0,z,z,()=>block(v,{dy:(d-offset)*1.03*S}))
+    }
+    const shade=c.createLinearGradient(0,y0-h/2,0,y0+h/2)
+    const hue=once('fadeInk',()=>{
+       const g=create(doc,1,1).getContext('2d');g.fillStyle=accent;g.fillRect(0,0,1,1)
+       return [...g.getImageData(0,0,1,1).data].slice(0,3).join(',')
+    })
+    for(const [u,a] of [[0,1],[.08,.72],[.29,0],[.71,0],[.92,.72],[1,1]])shade.addColorStop(u,'rgba('+hue+','+a+')')
+    rect(x0-w/2,y0-h/2,w,h,shade);c.restore()
+    break
+ }
+ case 'threadedTitle': {
+    if(s.image){cover(c,s.image,0,0,W,H);c.save();c.globalAlpha=.46;rect(0,0,W,H,bg);c.restore()}
+    const v=reduced?first:current,q=reduced?.7:phase,
+      a=v.lines[0],b=v.lines.slice(1),z=Math.min(.75,.59*W/v.width,.69*H/v.height),
+      ay=H*.25,by=H*.75-(b.length-1)*rowH*z*.5,ax=.073*W,bx=.927*W
+    const draw=(ln,x,y,alpha)=>{
+       transform(x,y,0,z,z,()=>run(ln.chars,{dx:x-ln.x-ln.width*.5,dy:y-ln.y,a:alpha}))
+    }
+    c.save();c.globalAlpha=1-smooth(q,.82,1)
+    const x1=ax+z*a.width*.53,x2=bx-z*(b[0]?.width||0)*.53
+    draw(a,ax+z*a.width*.5,ay,smooth(q,0,.24))
+    if(b.length){
+       const y1=ay+S*z*.54,y2=by-S*z*.57,l=Math.max(0,y2-y1)
+       const length=Math.abs(x2-x1)+l*1.5
+       c.save();c.beginPath();c.moveTo(x1,y1)
+       c.bezierCurveTo(x1,y1+l*clamp(.65*amp),x2,y2-l*clamp(.42*amp),x2,y2)
+       c.setLineDash([length*smooth(q,.12,.65),length*2]);c.strokeStyle=accent;c.lineWidth=Math.max(.85,num(s.lineWidth,.002,.0005,.024)*W);c.lineCap='round';c.stroke();c.restore()
+       b.forEach((ln,j)=>draw(ln,bx-ln.width*z*.5,by+j*rowH*z,smooth(q,.33,.62)))
+    }
+    c.restore()
+    break
+ }
+
+ case 'tiltedCredits': {
+    const z=Math.min(.82,H*.278/Math.max(...scenes.map(scene=>scene.height)))
+    const q=range(phase,.16,.98),swing=.066*amp*(4*q*(1-q)),pitch=H*.37
+    transform(x0,y0,swing,1,1,()=>{
+      for(let d=-1;d<=2;d++){
+         const sc=scenes[(sceneIndex+d+count)%count],y=(d-smooth(q))*pitch
+         rect(-.16*W,y0+y+pitch*.5,1.32*W,Math.max(1,H*.003),accent)
+         transform(x0,y0,0,z,z,()=>block(sc,{a:1-.88*smooth(Math.abs(y),pitch*.38,H*.51),dy:y/z}))
+      }
+    })
+    break
+ }
+ case 'tuckedLine': {
+    const p=smooth(t,.72,1)
+    for(const l of lines){
+       const delay=l.j/Math.max(1,lines.length-1)*.19
+       const set=l.chars.map(g=>{
+          const u=g.k/Math.max(1,l.chars.length-1),k=1-ease(t,delay+u*.175,delay+u*.175+.31)
+          const b=clamp(amp*k,0,1.05),width=(g.width+S*style.tracking)*(1-.37*b)
+          return {g,width,b,k,u}
+       })
+       let edge=l.x+(l.width-(set.reduce((a,v)=>a+v.width,0)-S*style.tracking))*.5
+       for(const {g,width,b,k,u} of set){
+          const x=mix(edge+g.width*.5*(1-.37*b),g.x,layout.registered?smooth(t,.46,.64):0);edge+=width
+          glyph(g,{x,dy:S*(.47*b*(1-u*u)-p*.18),rot:-.37*b*u,sx:1-.37*b,sy:1-.92*b,slant:-b*.6,a:(1-k*k)*(1-p)})
+       }
+    }
+    break
+ }
+ case 'logoSpacer': {
+    if(layout.registered&&lines.length===1){
+       const gap=all.find(g=>!g.ch.trim())
+       const stamp=layout.badge
+       const cx=stamp?.x??gap?.x??x0,cy=stamp?.y??first.all[0]?.y??y0
+       const pulse=smooth(t,.06,.24)*(1-smooth(t,.42,.865))
+       const size=stamp?.d??S*.86*pulse
+       const room=stamp?S*.12*pulse:size*.44
+       full(g=>({dx:(g.x<cx?-1:1)*room}))
+       if(size>.5){
+         const turn=smooth(t,.08,.865)
+         transform(cx,cy,0,Math.max(.035,Math.abs(Math.cos(TAU*turn))),1,()=>{
+           dot(cx,cy,size*.5,accent)
+           if(s.image){c.save();c.clip();cover(c,s.image,cx-size*.5,cy-size*.5,size,size);c.restore()}
+         })
+       }
+       break
+    }
+    const a=lines[0],b=lines[1],tall=W<H*1.04||lines.length>2
+    const z=tall?Math.min(.97,H*.65/(S+first.height)):Math.min(1,W*.84/(a.width+(b?.width||0)+S*1.94))
+    const q=reduced?0:pointer?pointer.x:.5-.5*Math.cos(t*TAU)
+    const gap=Math.min(W*.25,Math.max(0,(W*.96-(a.width+(b?.width||0)+S*1.48)*z)*.5))*q*clamp(amp)
+    const d=S*z*.94,cy=tall?y0+S*z*(1-lines.length*.5):y0
+    const cx=tall?x0:(W+(a.width-(b?.width||0))*z)*.5
+    lines.forEach(l=>{
+        const tx=tall?x0:(l.j?cx+z*(.74*S+l.width/2):cx-z*(.74*S+l.width/2)-gap)
+        const ty=tall?cy+(l.j?l.j:-1)*rowH*z:y0
+        transform(tx,ty,0,z,z,()=>run(l.chars,{dx:tx-l.x-l.width*.5,dy:ty-l.y}))
+    })
+    transform(cx,cy,0,Math.max(.085,Math.abs(Math.cos(q*TAU))),1,()=>{
+       dot(cx,cy,d*.51,accent)
+       if(s.image){c.save();c.clip();cover(c,s.image,cx-d*.5,cy-d*.5,d,d);c.restore()}
+    })
+    break
+ }
+
+
+ case 'spindle': {
+    const progress=smooth(t,.06,.93),wave=smooth(t,.045,.29)*(1-smooth(t,.69,.945))
+    const dia=Math.min(H*.3,W*.2)*num(s.subjectScale,.8,.25,1.3)*(1+wave*.3)
+    const gap=dia*.5+W*.025,step=H*.28
+    const z=Math.min(.57,(W*.468-gap)/Math.max(...scenes.map(scene=>scene.width)),step*.97/Math.max(...scenes.map(scene=>scene.height)))
+    const wide=Math.min(.875,step*1.57/Math.max(...scenes.map(scene=>scene.height)))
+    const k=progress*count
+    for(let i=0;i<count;i++){
+       const v=scenes[i],j=i-k,d=j-count*Math.round(j/count)
+       const h=y0+d*step*(2.5-wave*1.5)
+       const scale=mix(wide,z,wave),ax=x0+(i%2===0?-1:1)*(gap+scale*v.width/2)*wave
+       c.save();c.globalAlpha=(1-smooth(Math.abs(h-y0),H*.27,H*.47))*mix(.69,1,wave)
+       c.translate(ax,h);c.scale(scale,scale);c.translate(-x0,-y0);block(v);c.restore()
+    }
+    const a=dia*(.75+wave*.25)
+    if(s.image){
+       c.save();c.globalCompositeOperation='multiply';c.filter=s.userPhoto||!s.defaultSilhouette?'none':'contrast(1.55)'
+       transform(x0,y0,(1-Math.cos(t*TAU))*.11,1,1,()=>cover(c,s.image,x0-a/2,y0-a/2,a,a))
+       c.restore()
+    }else dot(x0,y0,dia*.36,accent)
+    break
+ }
+ case 'editionStamp': {
+    if(env.heading){
+       // A score or chapter can keep the type in register. Consecutive
+       // impressions use different bands of a single, full-sized mask.
+       const {layer}=env.heading,w=layer.width,h=layer.height
+       const passes=Math.round(num(s.rows,2,2,7))
+       const reply=string(s.shadowColor,accent)
+       c.save()
+       c.setTransform(1,0,0,1,0,0)
+       c.drawImage(layer,0,0)
+       c.globalCompositeOperation='source-atop'
+       const lead=Math.min(.18,.42/(passes-1)),span=1-lead*(passes-1)
+       for(let row=0;row<passes;row++){
+          const p=range(t,row*lead,row*lead+span)
+          if(p<=0||p>=1)continue
+          const a=Math.round(row*h/passes),b=Math.round((row+1)*h/passes)
+          const x=w*mix(-.36,1.36,smooth(p)),press=c.createLinearGradient(x-w*.35,0,x+w*.35,0)
+          press.addColorStop(0,ink)
+          press.addColorStop(.24,row%2?reply:accent)
+          press.addColorStop(.69,row%2?reply:accent)
+          press.addColorStop(.94,ink)
+          press.addColorStop(1,ink)
+          c.fillStyle=press
+          c.fillRect(0,a,w,b-a)
+       }
+       c.restore()
+       break
+    }
+    const thick=Math.min(W*.25,H*.37)*num(s.subjectScale,.95,.25,1.3)
+    const p=reduced?0:smooth(t,.24,.5)*(1-smooth(t,.82,1)),v=smooth(p,.22,.52)
+    c.save();c.globalAlpha=v;rect(0,0,W,H,accent);c.restore()
+    if(s.image)transform(x0,y0,.121*(1-p),1,1,()=>{
+       const h=H*.875/3
+       c.save();c.globalAlpha=1-.55*p
+       for(let j=0;j<3;j++){
+          const y=y0+h*(j-1.5)
+          const b=[.14,0,.29][j]
+          clip(x0-thick/2,y+2,thick,h-4,()=>cover(c,s.image,x0-thick*(.5+b),y-h*b,thick*(1+b*2),h*(1+b*2)))
+       }
+       c.restore()
+    })
+    const bands=Math.round(num(s.rows,5,3,14)),pitch=H/bands
+    const start=Math.min(.6,H*.29/first.height),end=Math.min(pitch*1.15/first.height,1.3)
+    const z=mix(start,end,p),w=(first.width+S*.14)*z
+    const numRows=Math.ceil(bands*.5),cols=Math.min(8,Math.ceil(W/(2*w))+1)
+    for(let r=-numRows;r<=numRows;r++)for(let d=-cols;d<=cols;d++){
+       const center=r===0&&d===0
+       if(!center&&p===0)continue
+       const x=x0+(d+Math.abs(r%2)*.28)*w+(r%2?1:-1)*.14*w*Math.sin(t*TAU)*p,y=y0+r*pitch*(2-p)
+       if(x<-w||x>W+w)continue
+       c.save();c.translate(x,y);c.scale(z,z);c.translate(-x0,-y0)
+       const impression=color=>full({color,a:center?1:smooth(p,.14,.82)})
+       if(v>.45)reverseText(impression)
+       else impression(ink)
+       c.restore()
+    }
+    break
+ }
+ case 'wordCrest': {
+    const peak=num(s.origin,.57,0,1),height=Math.min(H*.24,lines.length>1?rowH*.79:H*.24)
+    const list=once('crest',()=>lines.map(l=>{
+       const words=[]
+       let active=null
+       for(const g of l.chars){
+          if(!g.ch.trim()){active=null;continue}
+          if(!active){active=[];words.push(active)}
+          active.push(g)
+       }
+       return words
+    }))
+    list.forEach((words,r)=>{
+       for(const [i,word] of words.entries()){
+          const u=words.length>1?i/(words.length-1):.5
+          const d=Math.min(1,Math.abs(peak-u)*1.6),start=d*.23+.1*r/list.length
+          const spread=smooth(t,.08,.28)*(1-smooth(t,.38,.76))
+          const dy=height*((d-.5)*spread*amp+1.6*(1-ease(t,start,start+.24))-(layout.registered?0:smooth(t,.83,1)))
+          run(word,{dy,a:smooth(t,start,start+.14)*(layout.registered?1:1-smooth(t,.83,.98))})
+       }
+    })
+    break
+ }
+ case 'routeCuts': {
+    const data=Array.isArray(s.profile)&&s.profile.length>1?s.profile.slice(0,256):[.8,.72,.44,.55,.42,.3,.28,.13]
+    const profile=u=>{
+       const k=clamp(u)*(data.length-1),i=Math.floor(k)
+       return mix(num(data[i],.5,0,1),num(data[i+1],.5,0,1),k-i)
+    }
+    const h=Math.min(.56*H,1.67*S),w=Math.max(first.width,W*.43)
+    const y=x=>y0+(profile((x-x0)/w+.5)-.5)*h*.86
+    const pass=reduced?0:smooth(t,.21,.65)*(1-smooth(t,.71,.97))
+    const stretch=layout.registered?mix(1,h/(first.height*.77),pass):h/(first.height*.77)
+    const room=layout.registered?mix(H,h*.68,pass):h*.68
+    for(const g of all){
+       const cut=clamp(pass*1.66-(g.x-x0+w*.5)/w*.58)
+       const top=mix(y0-room,y(g.x),cut)
+       const low=mix(y0+room,y(g.x),Math.sqrt(cut))
+       clip(0,top,W,low-top,()=>glyph(g,{sy:stretch,y:y0+(g.y-y0)*stretch}))
+    }
+    c.strokeStyle=accent;c.lineWidth=Math.max(1.7,S*.024);c.beginPath()
+    for(let i=0;i<=120;i++){
+       const x=x0+(i/120-.5)*w,yy=reduced?y0+h*.67:y(x)
+       if(i===0)c.moveTo(x,yy);else c.lineTo(x,yy)
+    }
+    c.stroke()
+    break
+ }
+
+ case 'capCompression': {
+    const title=first,caption=count>1?scenes[1]:null,entry=reduced?1:smooth(t,0,.62),leave=reduced?0:smooth(t,.72,1)
+    const w=title.width,h=title.height-.26*S,cap=Math.min(W*.87/Math.max(1,w),H*1.1/h)
+    const clipH=caption?Math.min(H*.25/caption.height,W*.82/caption.width,cap*.67)*num(s.subjectScale,.9,.25,1.3):1
+    const end=H*.93-(caption?caption.height*clipH+H*.11:H*.3),top=H*.065-H*1.07*leave
+    const high=mix(H*.9,end,entry)
+    c.save();c.translate(x0,top+high/2);c.scale(cap,high/h);c.translate(-x0,-y0+S*.03);block(title);c.restore()
+    if(caption){
+       c.save();c.translate(x0,top+high+H*.055+caption.height*clipH*.5);c.scale(clipH,clipH);c.translate(-x0,-y0);block(caption);c.restore()
+    }
+    break
+ }
+ case 'wordWake': {
+    const copies=Math.round(num(s.copies,12,2,36)),pitch=Math.min(W,H)*.085
+    const trail=once('wake',()=>[])
+    if(!pointer)trail.length=0
+    if(pointer){
+       const end=trail.at(-1),v=current
+       if(!end)trail.push({x:px,y:py,v})
+       else{
+          const dist=Math.hypot(end.x-px,end.y-py)
+          for(let d=pitch;d<=dist;d+=pitch){
+             trail.push({x:mix(end.x,px,d/dist),y:mix(end.y,py,d/dist),v})
+             if(trail.length>copies)trail.shift()
+          }
+       }
+    }
+    const display=pointer?[...trail,{x:px,y:py,v:current}]:Array.from({length:copies},(_,j)=>{
+       const q=t-(copies-1-j)*.023
+       return {v:scenes[Math.floor(fract(q)*count)],x:x0+.34*W*Math.sin(q*TAU),y:y0+.33*H*Math.sin(q*TAU*2+.73)}
+    })
+    for(const [j,{x,y,v}]of display.entries()){
+       const top=j===display.length-1,life=(j+1)/display.length
+       const scale=Math.min(.39,.36*W/v.width,.136*H/v.height)*(.48+.52*life)
+       const ax=top?clamp(x,.55*v.width*scale,W-.55*v.width*scale):x
+       const ay=top?clamp(y,.59*v.height*scale,H-.59*v.height*scale):y
+       c.save();c.translate(ax,ay);c.scale(scale,scale);c.translate(-x0,-y0)
+       if(top)rect(x0-v.width/2-S*.08,y0-v.height/2,v.width+S*.16,v.height,bg)
+       block(v,{color:top?accent:ink,a:.09+.91*life});c.restore()
+    }
+    break
+ }
+ case 'gloss': {
+    const note=scenes[1],lettersFont=string(s.secondaryFont,'Caveat, cursive')
+    const entry=reduced?1:smooth(t,.04,.47),exit=reduced?0:smooth(t,.6,.98)
+    const y=H*((1-entry)*.65-.98*exit)
+    for(const [j,l]of lines.entries()){
+       const anchor=y+l.y
+       run(l.chars,g=>{
+          const u=(g.k/Math.max(1,l.chars.length-1)+j)/lines.length,k=reduced?1:ease(t,.28*u,.28*u+.25)
+          return {y:anchor+S*.36*(1-k),sy:k,a:k}
+       })
+       const gloss=note?.lines[j]?.text
+       if(!gloss)continue
+       const v=reduced?1:smooth(t,.2+.21*j/lines.length,.51+.11*j/lines.length)
+       c.save()
+       c.font='500 100px '+lettersFont
+       const z=Math.min(S*.82*num(s.subjectScale,1,.25,1.35),l.width*.89/Math.max(1,c.measureText(gloss).width)*100)
+       c.font='500 '+z+'px '+lettersFont
+       const len=c.measureText(gloss).width+z*.16,ax=l.x+l.width/2
+       c.translate(ax,anchor);c.rotate(-.08)
+       clip(-len/2,-S,len*v,S*2,()=>{c.fillStyle=accent;c.fillText(gloss,0,.26*z)})
+       c.restore()
+    }
+    break
+ }
+
+
+ case 'echoDisc': {
+    const radius=Math.min(W*.46,H*.455)
+    const q=reduced?1:pointer?pointer.x:phase
+    const a=pointer||reduced?first:current,b=pointer||reduced?last:next
+    const z=Math.min(radius*1.35/Math.max(a.width,b.width),radius*.97/Math.max(a.height,b.height))
+    const spin=smooth(q,.24,.89)
+    if(layout.registered&&count===1){
+      // A circular aperture uncovers the wordmark at its final size.
+      const bloom=ease(t,.12,.74),offset=1-smooth(t,.07,.55)
+      const radiusNow=mix(radius*.21,Math.hypot(W,H)*.52,bloom)
+      c.save()
+      c.beginPath();c.arc(x0,y0,radiusNow,0,TAU);c.clip()
+      c.save()
+      c.globalAlpha=1-smooth(t,.39,.82)
+      rect(0,0,W,H,accent)
+      c.restore()
+      const dy=S*.58*offset
+      const tilt=(g)=>dy*(.91-(g.x-x0)*amp/W)
+      const copies=Math.round(num(s.copies,4,0,8))
+      for(let j=1;j<=copies;j++){
+         const amt=j*S*.075
+         clip(0,y0-S*.25+dy-amt,W,S*.041,()=>full(g=>({dy:tilt(g)-amt,color:ink,a:(1-smooth(t,.33,.62))*(1-j/10)})))
+      }
+      full(g=>({dy:tilt(g),color:ink}))
+      c.restore()
+      break
+    }
+    dot(x0,y0,radius,accent);c.save();c.clip()
+    c.save();c.translate(x0,y0);c.scale(z,z);c.translate(-x0,-y0)
+    if(reduced){
+       reverseText(color=>block(a,{color,dy:count>1?-.53*a.height:0}))
+       if(count>1)reverseText(color=>block(b,{color,dy:.53*b.height}))
+    }else{
+       const repeat=Math.round(num(s.copies,5,1,16))
+       for(const [j,v]of [a,b].entries()){
+          v.all.forEach(g=>{
+             const p=(g.x-x0)/Math.max(v.width,1)
+             const k=smooth(spin,-.09-p*.46,1.08-p*.46)
+             const dy=(j-k)*S*1.26-S*p*.42*amp
+             const center=g.y+dy
+             const d=S*.058
+             for(let i=1;i<=repeat;i++){
+                clip(g.x-g.width*.54,center-S*.4-d*i,g.width*1.08,d*(1-i/(repeat+1)),()=>reverseText(color=>glyph(g,{dy:dy-d*(i+1),color})))
+             }
+             const visible=j?clamp(k/.33):1-clamp((k-.72)/.28)
+             reverseText(color=>glyph(g,{dy,color,a:visible}))
+          })
+       }
+    }
+    c.restore();c.restore()
+    break
+ }
+ case 'travelCounter': {
+    const limit=Math.round(num(s.limit,100,1,999999)),u=smooth(t,.01,.64),qy=H*.75-u*H*.46
+    const step=ease(t,.59,.79)
+    const val=String(Math.floor(limit*u))
+    const cap=Math.min(S,.19*H,W*.74/Math.max(1,c.measureText(String(limit)).width)*S)
+    c.save();c.font=css(cap)
+    clip(0,qy-cap*.54,W,H,()=>{
+       c.fillStyle=ink;c.fillText(val,x0,qy+cap*(.34-step*1.43))
+    });c.restore()
+    const toY=Math.max(H*.29,first.height*.55),scale=Math.min(1,H*.45/first.height)
+    clip(0,toY-first.height*.54*scale,W,first.height*1.12*scale,()=>{
+      c.save();c.translate(x0,toY);c.scale(scale,scale);c.translate(-x0,-y0)
+      full(g=>{
+         const start=.62+g.i/n*.122,v=ease(t,start,start+.16)
+         return {dy:first.height*(1-v),a:v}
+      })
+      c.restore()
+    })
+    break
+ }
+ case 'letterSlide': {
+    const a=all.filter(g=>g.ch.trim()),g=a[Math.round(num(s.position,Math.floor(a.length/2),0,a.length-1))]
+    if(!g){full();break}
+    const growth=layout.registered?0:Math.max(0,Math.min(.25*amp,.94*W/first.width-1,.9*H/first.height-1))
+    const q=smooth(t,.035,.68),u=1+smooth(t,.73,.96)*growth
+    const angle=Math.cos(q*TAU*1.65),k=clamp(Math.abs(angle)*1.25)*smooth(t,0,.07)*(1-smooth(t,.58,.72))
+    transform(x0,y0,0,u,u,()=>{
+       full(h=>({a:h===g?1-k:1}))
+       const w=Math.min(S*1.01,Math.max(S*.64,g.width*1.23))*k,h=S*1.24
+       if(w>1){
+          clip(g.x-w/2,g.y-h*.5,w,h,()=>{
+             if(s.image){
+                const z=w/(S*.98)
+                transform(g.x,g.y,0,z,1,()=>cover(c,s.image,g.x-S*.49,g.y-h*.5,S*.98,h))
+             }else rect(g.x-w*.5,g.y-h*.5,w,h,accent)
+             c.save();c.globalAlpha=.38*(1-k);rect(g.x-w*.5,g.y-h*.5,w,h,ink);c.restore()
+          })
+       }
+    })
+    break
+ }
+ case 'turningStrip': {
+    const p=smooth(t,.08,.28)*(1-smooth(t,.82,1))
+    full(g=>({a:smooth(t,0,g.i/n*.14+.013)*(1-smooth(t,.86,1))}))
+    const z=Math.min(W*.25,H*.43)*num(s.subjectScale,1,.25,1.3),b=1.54*z
+    const x=x0+Math.sin(t*TAU)*W*.08*amp,y=y0+(H+b)*.56*(1-p)*(t<.5?-1:1)
+    const turn=Math.sin(t*TAU*1.5)*.24*amp
+    c.save();c.translate(x,y);c.rotate(turn);c.beginPath();c.rect(-z/2,-b/2,z,b);c.clip()
+    if(s.image){
+       const k=1+Math.sin(t*Math.PI)*.21
+       cover(c,s.image,-z*.5*k,-b*.5*k,z*k,b*k)
+    }else rect(-z/2,-b/2,z,b,accent)
+    c.rotate(-turn);c.translate(-x,-y)
+    c.save();c.globalAlpha=.22;rect(0,0,W,H,bg);c.restore()
+    full(g=>g.j%2?{a:.96}:{a:.76,stroke:Math.max(1,S*.014)})
+    c.restore()
+    break
+ }
+ case 'initialField': {
+    const rate=Math.round(num(s.cycles,3,1,9))
+    let lead='',number=0
+    for(const g of all){
+       if(!g.ch.trim()){lead='';continue}
+       if(!g.k||lead===''){lead=g.ch;number++}
+       const u=(g.i/Math.max(1,n-1)),p=smooth(t,.23+u*.36,.44+u*.36)
+       const a=.5+.5*Math.cos(t*TAU*rate-u*Math.PI*5+number)
+       const width=c.measureText(lead).width
+       const cut=1-p
+       glyph(g,{ch:lead,a:cut*(.24+a*.76),color:a<.38?accent:ink,sx:Math.min(1,g.width/Math.max(width,1))})
+       glyph(g,{a:p,dy:S*(1-p)*.08})
+    }
+    break
+ }
+ case 'closingRail': {
+    const a=lines[0],tail=lines.slice(1),space=S*.26
+    const reserved=tail.reduce((size,l)=>size+space+l.width,a.width)
+    const z=layout.registered&&tail.length===0?mix(.80,1,ease(t,.17,.72)):Math.min(W*.79/reserved,H*.25/S,.84),gap=reduced?0:(W*.92-reserved*z)*(1-smooth(t,.14,.72))
+    if(!reduced){
+       const satellites=scenes.slice(1,13),pairs=Math.ceil(satellites.length/2)
+       if(H>120)satellites.forEach((v,j)=>{
+          const lane=j%2===0?-1:1,step=W*.92/pairs,k=Math.floor(j*.5)
+          const zoom=Math.min(step*.77/v.width,H*.062/v.height,z*.47)
+          const angle=TAU*t+j*2.39
+          const x=W*.04+step*(k+.5)+Math.cos(angle)*step*.10*clamp(amp)
+          const y=y0+lane*H*(.331+.083*Math.sin(angle)*clamp(amp))
+          c.save();c.translate(x,y);c.scale(zoom,zoom);c.translate(-x0,-y0)
+          if(j%3!==2){rect(x0-v.width*.5-S*.17,y0-v.height*.55,v.width+S*.34,v.height*1.1,j%3?ink:accent)}
+          block(v,{color:j%3===1?bg:ink});c.restore()
+       })
+    }
+    const start=x0-(reserved*z+gap)*.5
+    const main=(l,cx)=>{if(!l)return;c.save();c.translate(cx,y0);c.scale(z,z);c.translate(-l.x-l.width/2,-l.y);run(l.chars);c.restore()}
+    if(!tail.length){
+       const cut=a.chars.filter(g=>!g.ch.trim()).sort((u,v)=>Math.abs(u.x-x0)-Math.abs(v.x-x0))[0]?.k??Math.floor(a.chars.length/2)
+       const pivot=a.chars[cut],mid=pivot?x0+(pivot.x-pivot.width*.5-x0)*z:x0
+       transform(x0,y0,0,z,z,()=>run(a.chars,g=>({dx:(g.k<cut?-1:1)*gap*.5/z})))
+       rect(mid-gap*.5,y0,gap,Math.max(1,S*z*.017),ink)
+       break
+    }
+    main(a,start+a.width*z*.5)
+    rect(start+(a.width+space*.5)*z,y0,gap,Math.max(1,S*z*.017),ink)
+    let x=start+gap+a.width*z
+    for(const l of tail){
+      main(l,x+(space+l.width*.5)*z)
+      x+=(space+l.width)*z
+    }
+    break
+ }
+
+
+ case 'nameLanes': {
+    const laps=Array.isArray(s.laps)&&s.laps.length?s.laps:[1,-1,2],z=Math.min(1.82,H*.76/first.height)
+    for(const l of lines){
+       const length=Math.max(l.width+S*.65,S),k=Math.round(num(laps[l.j%laps.length],1,-8,8))
+       const delta=fract(k*t+l.j*.314)*length
+       transform(x0,y0,0,z,z,()=>{
+          const x=x0-W*.5/z
+          for(let j=0;j<Math.min(300,Math.ceil(W/(z*length))+2);j++){
+             run(l.chars,{dx:x-l.x-delta+j*length})
+          }
+       })
+    }
+    break
+ }
+ case 'captionIndex': {
+    const gap=num(s.gutter,.07,.015,.25)*W
+    const values=scenes.map(sc=>sc.lines[0]),captions=scenes.map(sc=>sc.lines.slice(1))
+    const colA=Math.max(1,...values.map(l=>l.width)),colB=Math.max(1,...captions.flat().map(l=>l.width))
+    const rows=captions.map(v=>Math.max(1,v.length)),height=rows.reduce((n,x)=>n+x,0)*rowH*1.12
+    const z=Math.min((W*.84-gap)/(colA+colB),H*.8/height,1)
+    const x=x0-(gap+(colB-colA)*z)*.5
+    let pos=y0-height*.5*z
+    for(const [i,l]of values.entries()){
+       const h=z*rowH*rows[i]*1.12,mid=pos+h*.5
+       const clock=pointer?pointer.y*count:t*count
+       const dist=Math.abs(i+.5-clock)
+       const f=reduced?1:count<2?smooth(t,.06,.5):1-smooth(dist,.32,.71)
+       const stamp=(ln,x1,y1,a)=>{
+         c.save();c.translate(x1,y1);c.scale(z,z);c.translate(-ln.x,-ln.y)
+         run(ln.chars,a);c.restore()
+       }
+       stamp(l,x-l.width*z,mid,{color:accent})
+       // Measured events can keep every label on screen. Only the emphasis
+       // moves, even if a visitor stops in the middle of the transition.
+       const idle=num(s.idleOpacity,0,0,1)
+       if(idle>0){
+          stamp(l,x-l.width*z,mid,{a:f})
+          for(const [j,ln] of captions[i].entries()){
+             const d=(j+.5-rows[i]/2)*rowH*z
+             stamp(ln,x+gap,mid+d,{a:idle+(1-idle)*f})
+          }
+       }else if(f>0){
+          stamp(l,x-l.width*z,mid,{a:f})
+          clip(x+gap,pos,W,h,()=>captions[i].forEach((ln,j)=>{
+              const d=(j+.5-rows[i]/2)*rowH*z
+              stamp(ln,x+gap,mid+d+h*(1-f)*Math.sign(i+.5-clock),{a:f})
+          }))
+       }
+       pos+=h
+    }
+    break
+ }
+ case 'cursorPress': {
+    const target=pointer?clamp(px/W):t,ix=Math.min(count-1,Math.floor(target*count))
+    const v=scenes[ix],prev=scenes[(ix+count-1)%count],front=fract(target*count)
+    const width=W*num(s.falloff,.19,.05,.6)
+    const render=(sc,old)=>{
+       const z=Math.min(.91*W/Math.max(sc.width,1),H*.62/sc.height)
+       transform(x0,y0,0,z,z,()=>{
+          block(sc,g=>{
+             const dx=((g.x-x0)*z+x0-target*W)/width
+             const h=1+.3*amp*Math.exp(-dx*dx)
+             const start=pointer?0:Math.min(.115,Math.abs(dx)*.037)
+             const k=count===1||pointer?(old?0:1):old?(1-smooth(front,start,start+.11)):smooth(front,start+.11,start+.262)
+             const stretch=h*k
+             return {a:smooth(k,.04,.48),dy:S*.32*(1-stretch),sy:stretch}
+          })
+       })
+    }
+    if(count>1&&front<.45)render(prev,true)
+    render(v,false)
+    break
+ }
+ case 'headlineAside': {
+    const b=count>1?scenes[1]:null,start=reduced?1:smooth(t,.23,.64)
+    const lastLine=lines.at(-1),small=W<H*.97
+    const scale=Math.min(1,.84*W/first.width,H*.63/first.height)
+    const smallZ=b?Math.min(scale*num(s.subjectScale,1,.25,1.3)*.45,W*(small?.74:.33)/b.width,H*.23/b.height):0
+    const end=small?scale*.95:Math.min(.8*scale,(W*.81-(b?.width||0)*smallZ)/Math.max(1,lastLine.width))
+    const z=mix(scale,end,start),left=W*.073
+    const center=y0-(small?start*H*.105:0)
+    lines.forEach(l=>{
+       c.save();c.translate(left,center+(l.y-y0)*z);c.scale(z,z);c.translate(-l.x,-l.y);run(l.chars);c.restore()
+    })
+    if(b){
+       const show=smooth(start,.5,1),x=left+(small?0:lastLine.width*z+W*.025)
+       const top=small?center+first.height*z*.5+S*z*.24:center+(lastLine.y-y0+.31*S)*z-b.height*smallZ*.81
+       b.lines.forEach((l,i)=>{
+          const y=top+(i+.5+(1-show)*.82)*rowH*smallZ
+          c.save();c.translate(x,y);c.scale(smallZ,smallZ);c.translate(-l.x,-l.y)
+          run(l.chars,{color:accent,a:show});c.restore()
+       })
+    }
+    break
+ }
+ case 'updraft': {
+    const pivot=W*num(s.origin,.5,0,1)
+    full(g=>{
+       const u=(g.x-pivot)/W,delay=Math.abs(u)*.32+.045*seed(g.i)
+       const launch=range(t,.24+delay,.62+delay)**1.72,land=ease(t,.632+delay*.51,.92+delay*.33)
+       if(launch>.65)return {dy:(.63*H+S)*(1-land),a:land}
+       return {dx:u*W*.55*launch*amp,dy:-(H+S)*launch,rot:u*launch*3.1*amp,a:1-smooth(launch,.54,.65)}
+    })
+    break
+ }
+ case 'followingPrint': {
+    const travel=pointer?pointer.y:.5-.5*Math.cos(t*TAU),p=travel*(lines.length-1)
+    const select=Math.round(p),z=Math.min(.93,H*.82/first.height,W*.64/first.width)
+    const start=W*.08
+    const top=y0-first.height*.5*z
+    const end=l=>start+z*l.width+W*.034*(l.j%3)*clamp(amp)
+    lines.forEach(l=>{
+       const d=Math.abs(l.j-p),highlight=lines.length===1?smooth(travel,.04,.68):1-smooth(d,.03,.87)
+       c.save();c.translate(end(l)-z*l.width,top+(l.j+.5)*rowH*z)
+       c.scale(z,z);c.translate(-l.x,-l.y)
+       run(l.chars,{color:accent});run(l.chars,{a:highlight});c.restore()
+    })
+    if(s.image){
+       const lo=Math.floor(p),hi=Math.min(lines.length-1,lo+1)
+       const visible=mix(end(lines[lo]),end(lines[hi]),smooth(fract(p)))
+       const w=Math.min(W*.25*num(s.subjectScale,.87,.25,1.3),Math.max(W*.072,W*.96-visible),H*.45)
+       const h=w*.72,x=Math.min(W*.965-w,visible+W*.016),y=top+(p+.5)*rowH*z-h*.5+(lines.length===1?(travel-.5)*h*.56:0)
+       const b=.12+.19*seed(select)
+       clip(x,y,w,h,()=>cover(c,s.image,x-w*b,y-h*(.42-b),w*1.44,h*1.52))
+    }
+    break
+ }
+
+ case 'inlineLoader': {
+    const marker=string(s.replaceGlyph,'*'),line=lines.find(l=>l.text.trim()===marker)
+    if(!line){full();break}
+    const q=reduced?1:smooth(t,.31,.67),number=Math.round(num(s.limit,100,1,999999)*smooth(t,0,.39))
+    const y=mix(y0,line.y,q),h=S*mix(.48,.91,q),w=Math.min(W*.54,h*1.22*num(s.subjectScale,1,.25,1.3))
+    const z=mix(.41,1,q),originalWidth=c.measureText(String(number)).width
+    const numberScale=Math.min(.36,W*.64/Math.max(1,originalWidth)),numWidth=originalWidth*numberScale
+    const radius=mix(numWidth,w,q)*.5+Math.min(S*.16,W*.047)
+    for(const l of lines){
+       if(l===line)continue
+       const v=smooth(q,.09,.83)
+       run(l.chars,{dy:(line.y-l.y)*(1-v),a:v,sy:v})
+    }
+    const base=line.chars.find(g=>g.ch.trim())
+    const bracket=Math.max(1,c.measureText('(').width,c.measureText(')').width)
+    const bracketX=Math.min(z,(W*.47-radius)*2/bracket)
+    for(const dir of [-1,1])glyph(base,{ch:dir===-1?'(':')',x:x0+dir*radius,y,sx:bracketX,sy:z})
+    c.save();c.globalAlpha=1-q;c.font=css(S*numberScale);c.fillStyle=ink;c.fillText(String(number),x0,y+.305*S*numberScale);c.restore()
+    if(s.image&&q>0){
+       c.save();c.globalAlpha=q;cover(c,s.image,x0-w*.5,y-h*.5,w,h);c.restore()
+    }else if(q>0)glyph(base,{x:x0,y,a:q,color:accent,ch:marker})
+    break
+ }
+ case 'monument': {
+    const open=reduced?0:smooth(t,.22,.69)*(1-smooth(t,.78,1)),a=num(s.aperture,.77,.26,.9)
+    const left=all.find(g=>g.x>=x0&&g.ch.trim())||all.at(-1),right=all.findLast(g=>g.x<x0&&g.ch.trim())||all[0]
+    if(!left||!right)break
+    const w=reduced?.83*W:W*a*open,high=reduced?.36*H:H*.8
+    if(s.image&&w>.1){
+       const y=reduced?.544*H:y0-high*.5
+       clip(x0-w*.5,y,w,high,()=>cover(c,s.image,x0-W*.45,y,.9*W,high))
+    }
+    if(reduced){
+       const z=Math.min(1,H*.33/first.height)
+       c.save();c.translate(x0,H*.286);c.scale(z,z);c.translate(-x0,-y0);full();c.restore()
+       break
+    }
+    const pitch=S*.05,segments=Math.round(num(s.copies,3,0,9))
+    const move=g=>{
+       const sign=g.x<x0?-1:1
+       return {dx:sign*W*a*.5*open,dy:layout.registered?0:S*.12*(1-open)}
+    }
+    const cap=y0-S*.39+move(right).dy
+    for(let i=0;i<segments;i++){
+       const dist=(i+1)*pitch
+       clip(0,cap-dist,W,pitch*.45,()=>full(g=>({...move(g),dy:move(g).dy-dist*.95-S*.18,a:1-open})))
+    }
+    full(move)
+    break
+ }
+ case 'footnoteWake': {
+    if(count===1){
+       full(g=>{
+          const wave=(1-smooth(Math.abs(g.x-px),0,W*.29))*amp
+          return {dy:-wave*S*.23,rot:(g.x-px)/W*wave*1.1}
+       })
+       break
+    }
+    const obstacles=[]
+    for(const l of lines){
+        const scale=Math.min(.57,W*.36/Math.max(1,l.width),H*.21/S)
+        const x=W*mix(.235,.765,l.j/Math.max(1,lines.length-1))
+        const y=H*(.49+Math.sin(l.j*2.35+2.35)*.193)
+        c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-l.x-l.width*.5,-l.y);run(l.chars);c.restore()
+        obstacles.push([x,y,l.width*scale*.59,S*scale*.64])
+    }
+    for(const [j,v]of scenes.slice(1,11).entries()){
+       const origin=W*(.12+.76*((j*3.1+2.1)%8)/8),base=H*(j%2?.79:.17)
+       const z=Math.min(.208*num(s.subjectScale,1,.25,1.3),W*.24/v.width,H*.088/v.height)
+       const angle=TAU*(j*.225+.017),d=Math.hypot((px-origin)/W,(py-base)/H),weight=1-smooth(d,.025,.66)
+       for(const g of v.all){
+          const u=(g.x-x0)/Math.max(1,v.width)
+          const swing=weight*amp*.465
+          const x=origin+(g.x-x0)*z+Math.sin(angle+u*3)*W*swing*.36,y=base+(g.y-y0)*z+Math.cos(angle+u*3)*H*swing
+          let opacity=.78
+          for(const [ax,ay,w,h]of obstacles){
+             opacity*=smooth(Math.max(Math.abs(x-ax)/w,Math.abs(y-ay)/h),.98,1.43)
+          }
+          glyph(g,{x,y,a:opacity,sx:z,sy:z,color:accent,rot:-2.1*swing*Math.sin(angle+u*3)})
+       }
+    }
+    break
+ }
+
+
+ default: full()
+ }
+ c.restore()
+}
+
+/**
+ * Draw an independent typographic replay in a sized element.
+ * Returns a cleanup function with play(), pause() and scrub(0..1) methods.
+ */
+// Sample the page's actual letter positions once per layout. A range includes
+// the browser's kerning, word spaces, line wrapping and text alignment. This
+// path is opt-in. Non-text markup and custom multi-scene artwork keep their
+// intrinsic composition.
+function headingLayout(root,layout,ctx,W,H,strings){
+ const parent=root.parentElement
+ if(!parent)return null
+ const chip=Array.from(parent.children).find(n=>n!==root&&n.getAttribute('aria-hidden')==='true'&&!n.textContent)
+ const nodes=Array.from(parent.childNodes).filter(n=>n!==root&&n!==chip&&n.nodeType!==8&&n.nodeName!=='WBR'&&n.nodeName!=='BR')
+ if(nodes.some(n=>n.nodeType!==3))return null
+ const raw=nodes.map(n=>n.data).join(''),text=raw.trim()
+ if(!text||text.length>280)return null
+ const offset=raw.indexOf(text)
+ // A hard break in an artboard can be a soft break in the responsive heading.
+ const compact=t=>t.replace(/\s/gu,'')
+ const doc=root.ownerDocument,style=doc.defaultView.getComputedStyle(parent)
+ const transform=ch=>style.textTransform==='uppercase'?ch.toUpperCase():style.textTransform==='lowercase'?ch.toLowerCase():ch
+ const match=strings.findIndex(str=>compact(transform(str))===compact(transform(text)))
+ if(match<0)return null
+ if(style.direction!=='ltr'||!style.writingMode.startsWith('horizontal'))return null
+ const size=parseFloat(style.fontSize)
+ const frame=ctx.canvas.getBoundingClientRect()
+ if(!frame.width||!frame.height||!size)return null
+ const sx=W/frame.width,sy=H/frame.height
+ const S=size*H/root.clientHeight
+ const step=(parseFloat(style.lineHeight)||size*1.12)*H/root.clientHeight
+ const bounds=doc.createRange(),marks=[]
+ let cursor=offset,index=0,top,j=0,k=0
+ const lettersInRun=letters(text)
+ for(const ch of lettersInRun){
+   while(index<nodes.length&&cursor>=nodes[index].length)cursor-=nodes[index++].length
+   const node=nodes[index]
+   if(!node||cursor+ch.length>node.length)return null
+   bounds.setStart(node,cursor);bounds.setEnd(node,cursor+ch.length)
+   const box=bounds.getBoundingClientRect()
+   if(!box.width&&ch.trim())return null
+   if(ch.trim()&&top!=null&&box.top>top+size*.43){j++;k=0}
+   if(ch.trim())top=box.top
+   const c=transform(ch)
+   marks.push({ch:c,j,k:k++,i:marks.length,left:(box.left-frame.left)*sx})
+   cursor+=ch.length
+ }
+ const pin=doc.createElement('span')
+ pin.setAttribute('aria-hidden','true')
+ pin.style.cssText='display:inline-block;vertical-align:baseline;line-height:0;width:0;height:0;margin:0;padding:0;border:0;visibility:hidden;pointer-events:none'
+ parent.appendChild(pin)
+ const baseline=(pin.getBoundingClientRect().top-frame.top)*sy
+ const pinWrapped=top!=null&&baseline>(top-frame.top)*sy+S*1.55
+ pin.remove()
+ if(pinWrapped||!marks.length)return null
+ const widths=new Map()
+ ctx.save()
+ ctx.font=style.fontStyle+' '+style.fontWeight+' '+S+'px '+style.fontFamily
+ for(const m of marks){
+  if(!widths.has(m.ch))widths.set(m.ch,ctx.measureText(m.ch).width)
+  m.width=widths.get(m.ch)
+  m.x=m.left+m.width*.5
+  m.y=baseline-(j-m.j)*step-S*.32
+ }
+ ctx.restore()
+ const scene=(cells)=>{
+   const lines=[]
+   for(const g of cells){
+     const line=lines[g.j]??={x:g.x-g.width*.5,y:g.y,width:0,chars:[],text:'',j:g.j}
+     line.chars.push(g);line.text+=g.ch
+     line.width=Math.max(line.width,g.x+g.width*.5-line.x)
+   }
+   return {all:cells,lines,width:Math.max(...lines.map(n=>n.width)),height:step*lines.length}
+ }
+ const scenes=layout.scenes.map(({all},i)=>{
+   if(i===match)return scene(marks)
+   if(all.length===marks.length&&/^[-+0-9 .,:%]+$/.test(strings[i]))return scene(marks.map((m,k)=>({...m,ch:all[k].ch})))
+   return null
+ })
+ if(!scenes.every(Boolean))return null
+ const box=chip?.getBoundingClientRect()
+ const badge=box?.width?{x:(box.left-frame.left+box.width*.5)*sx,y:(box.top-frame.top+box.height*.5)*sy,d:box.width*sx}:null
+ return {scenes,S,rowH:step,registered:true,badge}
+}
+
+// An optional wave follows the live, selectable heading. Read geometry only
+// on resize, before drawing. The string is shaped as a run (kerning, ligatures
+// and actual CSS tracking), then sliced at the canvas' output resolution.
+function headingPlate(root,canvas,text,ink){
+ const parent=root.parentElement,doc=root.ownerDocument
+ const node=parent?.firstChild
+ if(!node||node.nodeType!==3||node.data.trim()!==text||text.length>280)return null
+ const win=doc.defaultView,style=win.getComputedStyle(parent)
+ const size=parseFloat(style.fontSize)
+ const surface=root.getBoundingClientRect()
+ if(!surface.width||!surface.height||!size)return null
+ const layer=create(doc,canvas.width,canvas.height),g=layer.getContext('2d')
+ const metric=doc.createRange(),marks=[]
+ const find=(begin,end)=>{metric.setStart(node,begin);metric.setEnd(node,end);return metric.getBoundingClientRect()}
+ const left=node.data.indexOf(text)
+ metric.setStart(node,left);metric.setEnd(node,left+text.length)
+ if(metric.getClientRects().length===1)marks.push({text,box:metric.getBoundingClientRect()})
+ else{
+   let start=0,prev,cursor=0
+   for(const ch of letters(text)){
+     const rect=find(left+cursor,left+cursor+ch.length)
+     if(ch.trim()&&prev&&Math.abs(rect.top-prev.top)>size*.42){
+       const run=text.slice(start,cursor).trimEnd()
+       if(run)marks.push({text:run,box:find(left+start,left+start+run.length)})
+       start=cursor
+     }
+     if(ch.trim())prev=rect
+     cursor+=ch.length
+   }
+   if(cursor>start)marks.push({text:text.slice(start),box:find(left+start,left+cursor)})
+ }
+ if(!marks.length)return null
+ // An empty inline block rests on the same baseline as the native last line.
+ const pin=doc.createElement('span')
+ pin.setAttribute('aria-hidden','true')
+ pin.style.cssText='display:inline-block;vertical-align:baseline;width:0;height:0;margin:0;padding:0;border:0;visibility:hidden;pointer-events:none'
+ parent.appendChild(pin)
+ const bottom=pin.getBoundingClientRect().top
+ pin.remove()
+ const baseline=bottom-marks.at(-1).box.top
+ g.scale(layer.width/surface.width,layer.height/surface.height)
+ g.font=style.fontStyle+' '+style.fontWeight+' '+size+'px '+style.fontFamily
+ if('letterSpacing' in g)g.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing
+ if('wordSpacing' in g)g.wordSpacing=style.wordSpacing==='normal'?'0px':style.wordSpacing
+ if('fontKerning' in g)g.fontKerning=style.fontKerning
+ g.direction=style.direction
+ g.fillStyle=ink
+ g.textAlign='left'
+ for(const {text:run,box} of marks){
+   if(!box.width)continue
+   const label=style.textTransform==='uppercase'?run.toUpperCase():style.textTransform==='lowercase'?run.toLowerCase():run
+   const advance=g.measureText(label).width
+   g.save()
+   g.translate(box.left-surface.left,box.top-surface.top+baseline)
+   if(advance>0&&Math.abs(advance-box.width)>1.5)g.scale(box.width/advance,1)
+   g.fillText(label,0,0)
+   g.restore()
+ }
+ return {layer,size,ratio:surface.width/layer.width}
+}
+
+export function mount(root,settings={}){
+ const doc=root.ownerDocument,win=doc.defaultView
+ const canvas=create(doc,1,1)
+ const ctx=canvas.getContext('2d')
+ const s={...settings}
+ const texts=[string(s.text,'Motion'),...(Array.isArray(s.variations)?s.variations.filter(v=>typeof v==='string'&&v.trim()):[])]
+ const style=styles(s)
+ // Keep the site's CSS tracking out of CanvasTextMetrics. Chromium folds
+ // inherited spacing into measureText even when ctx.letterSpacing reads 0px.
+ // The compositor above already applies the tracking in the chosen profile.
+ Object.assign(canvas.style,{display:'block',width:'100%',height:'100%',maxWidth:'100%',background:style.bg,letterSpacing:'0px',wordSpacing:'0px'})
+ canvas.textContent=s.matchHeading||s.fitHeading?'':texts.join(' · ')
+ canvas.setAttribute('role','img')
+ canvas.setAttribute('aria-label',Array.from(new Set(texts)).join('. '))
+ root.appendChild(canvas)
+ const media=win.matchMedia('(prefers-reduced-motion: reduce)')
+ const duration=num(s.duration,3600,300,120000)
+ let elapsed=0,stamp=null,raf=0,visible=true,active=s.autoplay!==false,disposed=false,pointer=null,env=null,lastDraw=-Infinity
+ const reduce=()=>media.matches||s.reducedMotion===true
+ function paint(){if(!env)return;const phase=clamp(elapsed/duration);frame(env,phase,reduce(),pointer);s.onProgress?.(phase)}
+ function stop(){if(raf)win.cancelAnimationFrame(raf);raf=0;stamp=null;lastDraw=-Infinity}
+ function tick(now){
+   raf=0
+   if(disposed||!active||!visible||reduce()||doc.hidden||!env)return
+   if(stamp!==null)elapsed+=Math.min(100,now-stamp)
+   stamp=now
+   if(elapsed>=duration){if(s.loop===false){elapsed=duration;active=false;paint();return}elapsed%=duration}
+   if(now-lastDraw>=1000/45){paint();lastDraw=now}
+   raf=win.requestAnimationFrame(tick)
+ }
+ function update(){stop();paint();if(visible&&active&&!reduce()&&!doc.hidden&&env)raf=win.requestAnimationFrame(tick)}
+ function resize(){
+   if(disposed)return
+   const w=root.clientWidth,h=root.clientHeight
+   if(w<1||h<1){env=null;stop();return}
+   const dpr=Math.min(win.devicePixelRatio||1,2,2400/Math.max(w,h))
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+   const scale=Math.min(1,1200/w,900/h),W=w*scale,H=h*scale
+   ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+   env={ctx,s,W,H,style,doc,layout:compose(ctx,style,s,texts,W,H),cache:new Map()}
+   if(s.fitHeading&&!s.matchHeading)env.layout=headingLayout(root,env.layout,ctx,W,H,texts)||env.layout
+   if(s.matchHeading===true&&(s.effect==='pool'||s.effect==='editionStamp'))env.heading=headingPlate(root,canvas,texts[0],style.ink)
+   update()
+ }
+ if(!s.image&&typeof s.imageSource==='string'&&/^(?:data:image\/(?:png|webp|jpeg|avif);base64,|\/media\/[\w-]+\/[\w-]+\.webp$)/.test(s.imageSource)){
+   const image=new win.Image()
+   image.onload=()=>{if(!disposed){s.image=image;resize()}}
+   image.src=s.imageSource
+ }
+ const onPointer=e=>{
+   if(reduce())return
+   const r=canvas.getBoundingClientRect()
+   pointer={x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height)}
+   if(!active)paint()
+ }
+ const leave=()=>{pointer=null;if(!active)paint()}
+ // A title mounted in its final box has already painted synchronously.
+ // Do not discard its glyph and color caches on the first observation.
+ const observed=s.fitHeading?[root.clientWidth,root.clientHeight]:null
+ let initial=Boolean(observed)
+ const ro=win.ResizeObserver?new win.ResizeObserver(()=>{
+   if(initial){
+     initial=false
+     if(root.clientWidth===observed[0]&&root.clientHeight===observed[1])return
+   }
+   resize()
+ }):null
+ const io=win.IntersectionObserver?new win.IntersectionObserver(([entry])=>{
+   if(disposed||visible===entry.isIntersecting)return
+   visible=entry.isIntersecting;update()
+ }):null
+ ro?.observe(root);io?.observe(canvas)
+ if(!ro)win.addEventListener('resize',resize)
+ canvas.addEventListener('pointermove',onPointer)
+ canvas.addEventListener('pointerleave',leave)
+ media.addEventListener('change',update)
+ doc.addEventListener('visibilitychange',update)
+ resize()
+ requestFaces(doc,win,s,resize)
+ function dispose(){
+   disposed=true;stop();env=null
+   ro?.disconnect();io?.disconnect()
+   win.removeEventListener('resize',resize)
+   canvas.removeEventListener('pointermove',onPointer)
+   canvas.removeEventListener('pointerleave',leave)
+   media.removeEventListener('change',update)
+   doc.removeEventListener('visibilitychange',update)
+   canvas.remove()
+ }
+ dispose.scrub=progress=>{if(!disposed){active=false;elapsed=num(progress,0,0,1)*duration;update()}}
+ dispose.pause=()=>{active=false;stop()}
+ dispose.play=()=>{if(!disposed){active=true;if(elapsed>=duration)elapsed=0;update()}}
+ dispose.resize=resize
+ dispose.fitsTitle=()=>!!env?.layout.registered
+ return dispose
+}
+
+// Optional binding for a plain text heading. Keep the semantic copy in place
+// and let the host supply progress from media time or an actual transition.
+export function bindHeading(heading,options={}){
+ const doc=heading.ownerDocument,win=doc.defaultView
+ const text=heading.firstChild
+ if(!text||heading.childNodes.length!==1||text.nodeType!==3||!text.data.trim())
+   throw new Error('Use a heading containing one plain text node')
+ const reduced=win.matchMedia('(prefers-reduced-motion: reduce)')
+ const forced=win.matchMedia('(forced-colors: active)')
+ const style=win.getComputedStyle(heading)
+ const snapshot={color:heading.style.color,position:heading.style.position}
+ const surface=doc.createElement('span')
+ surface.setAttribute('aria-hidden','true')
+ Object.assign(surface.style,{position:'absolute',inset:'-.14em -.09em',opacity:'0',pointerEvents:'none',userSelect:'none',display:'none'})
+ if(style.position==='static')heading.style.position='relative'
+ heading.appendChild(surface)
+ let controller=null,disposed=false,cued=0,painted=false,lastInk=''
+ const restore=()=>{
+   if(!painted)return
+   surface.style.opacity='0'
+   surface.style.display='none'
+   heading.style.color=snapshot.color
+   painted=false
+ }
+ function paint(){
+   if(disposed)return
+   if(cued<=0||cued>=1||options.amplitude===0||reduced.matches||forced.matches||!heading.isConnected){
+     restore()
+     return
+   }
+   if(!painted){
+     const ink=style.color
+     if(!controller||lastInk!==ink){
+       controller?.()
+       lastInk=ink
+       surface.style.display='block'
+       controller=mount(surface,{
+         effect:'pool',matchHeading:true,text:text.data.trim(),font:style.fontFamily,
+         color:ink,background:'transparent',weight:parseFloat(style.fontWeight),
+         amplitude:num(options.amplitude,.39,0,1.2),autoplay:false,loop:false
+       })
+     }else{
+       surface.style.display='block'
+       controller.resize()
+     }
+     painted=true
+   }
+   controller.scrub(.07+.86*cued)
+   const alpha=smooth(cued,0,.088)*(1-smooth(cued,.9,1))
+   surface.style.opacity=String(alpha)
+   heading.style.color=alpha>=.999?'transparent':'color-mix(in srgb,'+lastInk+' '+(100*(1-alpha))+'%,transparent)'
+ }
+ const changed=()=>{
+   if(disposed)return
+   restore()
+   controller?.()
+   controller=null
+   paint()
+ }
+ const observer=new win.MutationObserver(changed)
+ observer.observe(text,{characterData:true})
+ reduced.addEventListener('change',paint)
+ forced.addEventListener('change',paint)
+ const dispose=()=>{
+   if(disposed)return
+   disposed=true
+   observer.disconnect()
+   reduced.removeEventListener('change',paint)
+   forced.removeEventListener('change',paint)
+   restore()
+   controller?.()
+   surface.remove()
+   heading.style.position=snapshot.position
+ }
+ dispose.scrub=value=>{cued=num(value,0,0,1);paint()}
+ dispose.resize=changed
+ return dispose
+}
+// End optional heading binding.
+
+
+
+
+// Keep a signed distance map for each character of a changing number.
+function distanceField(doc,ch,css,width,height){
+ const canvas=create(doc,width,height)
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ ctx.font=css(height*.82);ctx.textAlign='center'
+ ctx.fillText(ch,width/2,height*.77)
+ const data=ctx.getImageData(0,0,width,height).data
+ const n=width*height
+ function pass(inside){
+   const d=new Float32Array(n)
+   for(let i=0;i<n;i++)d[i]=(data[i*4+3]>100)===inside?0:1000
+   for(let sign=1;sign>=-1;sign-=2){
+     const from=sign>0?0:n-1,end=sign>0?n:-1
+     for(let i=from;i!==end;i+=sign){
+       const x=i%width,edge=sign>0?x===0:x===width-1,j=i-width*sign
+       if(!edge)d[i]=Math.min(d[i],d[i-sign]+1)
+       if(j>=0&&j<n){
+         d[i]=Math.min(d[i],d[j]+1)
+         if(x>0)d[i]=Math.min(d[i],d[j-1]+1.414)
+         if(x<width-1)d[i]=Math.min(d[i],d[j+1]+1.414)
+       }
+     }
+   }
+   return d
+ }
+ const a=pass(true),b=pass(false)
+ return a.map((v,i)=>v-b[i])
+}
+function paintMorph(doc,c,once,g,ch,amount,css,S,ink){
+ const width=124,height=144
+ const a=once('field-'+g.ch,()=>distanceField(doc,g.ch,css,width,height))
+ const b=once('field-'+ch,()=>distanceField(doc,ch,css,width,height))
+ const {canvas,layer,data}=once('morph',()=>{
+   const canvas=create(doc,width,height)
+   const layer=canvas.getContext('2d')
+   const data=layer.createImageData(width,height)
+   return {canvas,layer,data}
+ })
+ for(let i=0;i<a.length;i++){
+   const d=mix(a[i],b[i],amount)-Math.sin(amount*Math.PI)*2.8
+   data.data[i*4+3]=255*clamp(.5-d*.75)
+ }
+ layer.putImageData(data,0,0)
+ layer.globalCompositeOperation='source-in';layer.fillStyle=ink
+ layer.fillRect(0,0,width,height)
+ layer.globalCompositeOperation='source-over'
+ const h=S/.82,w=h*width/height
+ c.drawImage(canvas,g.x-w/2,g.y-h/2,w,h)
+}
+
+function sampleGlyphs(doc,layout,style,W,H,outline=false,spacing=.06){
+ const {S,scenes}=layout
+ const w=Math.min(1100,Math.ceil(W)),h=Math.min(850,Math.ceil(H))
+ const canvas=create(doc,w,h)
+ const layer=canvas.getContext('2d',{willReadFrequently:true})
+ layer.setTransform(w/W,0,0,h/H,0,0)
+ layer.font=style.css(S);layer.textAlign='center'
+ layer.lineWidth=Math.max(S*.028,2)
+ for(const g of scenes[0].all)layer[outline?'strokeText':'fillText'](g.ch,g.x,g.y+.32*S)
+ const data=layer.getImageData(0,0,w,h).data
+ const step=Math.max(2,Math.round(S*spacing*w/W))
+ const points=[]
+ for(let y=1;y<h;y+=step)for(let x=1;x<w;x+=step){
+   if(data[(y*w+x)*4+3]>85)points.push([x*W/w,y*H/h,seed(y*w+x)])
+ }
+ return points
+}
+

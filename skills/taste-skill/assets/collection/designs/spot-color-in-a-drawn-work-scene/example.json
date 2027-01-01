@@ -1,0 +1,26 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.18,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fcf8ef",
+  "ink": "#282422",
+  "colors": [
+    "#efc1a0",
+    "#8c462e",
+    "#ff892e",
+    "#c5835a",
+    "#372a32"
+  ],
+  "label": "Two dressmakers examining a pattern in a sewing studio",
+  "speed": 0.53,
+  "stroke": 0.97,
+  "roomInk": 0.84,
+  "focus": 0.5,
+  "movement": 0.78,
+  "backdropImage": "",
+  "figureImage": "",
+  "patchImage": "",
+  "showRoom": true
+}

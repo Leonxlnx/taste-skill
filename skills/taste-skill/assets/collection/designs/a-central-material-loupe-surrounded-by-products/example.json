@@ -1,0 +1,119 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Ceramics loupe",
+  "first": 7,
+  "wrap": true,
+  "swipe": 0.28,
+  "duration": 0.64,
+  "paper": "#b8bfb0",
+  "ink": "#20271e",
+  "colors": [
+    "#eef1d9"
+  ],
+  "items": [
+    {
+      "src": "media/ceramics/met-452297.webp",
+      "name": "Blue blossom",
+      "profile": "452297",
+      "x": 0.515,
+      "y": 0.5054,
+      "radius": 0.419,
+      "angle": -11,
+      "focusX": 0.322,
+      "focusY": 0.255,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-446649.webp",
+      "name": "Aster",
+      "profile": "446649",
+      "x": 0.51,
+      "y": 0.4921,
+      "radius": 0.419,
+      "angle": 4,
+      "focusX": 0.753,
+      "focusY": 0.412,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-451065.webp",
+      "name": "Wild tulip",
+      "profile": "451065",
+      "x": 0.485,
+      "y": 0.4975,
+      "radius": 0.445,
+      "angle": 0,
+      "focusX": 0.576,
+      "focusY": 0.608,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-446657.webp",
+      "name": "Two cypresses",
+      "profile": "446657",
+      "x": 0.505,
+      "y": 0.4897,
+      "radius": 0.445,
+      "angle": 19,
+      "focusX": 0.375,
+      "focusY": 0.737,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-444886.webp",
+      "name": "Marigold",
+      "profile": "444886",
+      "x": 0.505,
+      "y": 0.4794,
+      "radius": 0.415,
+      "angle": -6,
+      "focusX": 0.592,
+      "focusY": 0.214,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-452208.webp",
+      "name": "Rosette",
+      "profile": "452208",
+      "x": 0.505,
+      "y": 0.4844,
+      "radius": 0.424,
+      "angle": 9,
+      "focusX": 0.603,
+      "focusY": 0.61,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-444878.webp",
+      "name": "Carnation",
+      "profile": "444878",
+      "x": 0.515,
+      "y": 0.5053,
+      "radius": 0.425,
+      "angle": 15,
+      "focusX": 0.32,
+      "focusY": 0.483,
+      "detail": ""
+    },
+    {
+      "src": "media/ceramics/met-446538.webp",
+      "name": "Ivy",
+      "profile": "446538",
+      "x": 0.515,
+      "y": 0.5126,
+      "radius": 0.435,
+      "angle": -26,
+      "focusX": 0.5,
+      "focusY": 0.474,
+      "detail": ""
+    }
+  ],
+  "size": 0.498,
+  "diameter": 0.273,
+  "shadow": 1.13,
+  "zoom": 3.47,
+  "orbit": 0.949,
+  "backlight": 0.149,
+  "hover": true,
+  "fontWeight": 550
+}

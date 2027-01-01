@@ -1,0 +1,28 @@
+{
+  "paper": "#0c0b10",
+  "colors": [
+    "#f89548",
+    "#e8445a",
+    "#6d64ff"
+  ],
+  "seams": [
+    {
+      "height": 0.17,
+      "reach": 0.52,
+      "hotEnd": 0.86
+    },
+    {
+      "height": 0.9,
+      "reach": -0.49,
+      "hotEnd": 0.19
+    }
+  ],
+  "angle": -7,
+  "sharpness": 0.88,
+  "spread": 0.64,
+  "scale": 1,
+  "strength": 0.94,
+  "speed": 0.27,
+  "grain": 0.23,
+  "seed": 91
+}

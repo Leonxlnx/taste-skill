@@ -1,0 +1,45 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Overlapping exposures",
+  "first": 2,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#13394d",
+  "ink": "#f8f6ef",
+  "colors": [
+    "#ffd69b"
+  ],
+  "heroImage": "media/scroll/movement.webp",
+  "items": [
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "x": 0.281,
+      "y": 0.627,
+      "width": 0.295
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "x": 0.494,
+      "y": 0.494,
+      "width": 0.289
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "x": 0.712,
+      "y": 0.384,
+      "width": 0.294
+    }
+  ],
+  "aspect": 0.87,
+  "blur": 6.4,
+  "tint": 0.22,
+  "haze": 0.08,
+  "stroke": 1.6,
+  "reveal": 0.89,
+  "marks": true,
+  "hover": true
+}

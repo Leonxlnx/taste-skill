@@ -1,0 +1,40 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#101d1c",
+  "ink": "#f4f6ed",
+  "colors": [
+    "#b5ccc8",
+    "#c1f178"
+  ],
+  "source": "Local disk",
+  "destination": "Backup",
+  "unit": "GB",
+  "items": [
+    {
+      "name": "Footage",
+      "size": 48
+    },
+    {
+      "name": "Audio",
+      "size": 24
+    },
+    {
+      "name": "Edits",
+      "size": 36
+    },
+    {
+      "name": "Stills",
+      "size": 16
+    },
+    {
+      "name": "Exports",
+      "size": 36
+    }
+  ],
+  "progress": 55,
+  "duration": 12,
+  "blocks": 24,
+  "stroke": 1.2,
+  "gap": 0.16
+}

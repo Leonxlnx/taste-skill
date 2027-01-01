@@ -1,0 +1,20 @@
+{
+  "name": "A pointer carrying a miniature image mosaic",
+  "section": "A pointer carrying a miniature image mosaic",
+  "source": "Telescope",
+  "reviewId": "R282",
+  "url": "https://telescope.fyi/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/telescope",
+  "observed": "2026-12-29",
+  "adaptation": "A contact sheet from a sports club gathers at the pointer. The sizes of the outer prints respond to travel speed while a larger center image stays in place.",
+  "interaction": "Move the mosaic with the pointer or arrow keys. Replace the photo list, center text or color inserts, set the grid radius and adjust the scale falloff.",
+  "kind": "Effect",
+  "award": "Site of the Day · Jul 15, 2025",
+  "lists": {
+    "items": [
+      1,
+      120
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Tilted portrait behind a hinged headline",
+  "section": "Tilted portrait behind a hinged headline",
+  "source": "MetaMask",
+  "reviewId": "R152",
+  "url": "https://metamask.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/metamask",
+  "observed": "2026-12-29",
+  "adaptation": "The image and the word sit on different projected planes with independent pivots. A clipped second print changes ink only at the actual intersection, even as the caption and photo tip in opposite directions.",
+  "interaction": "Move in two dimensions to tip the paper. Edit the headline, ink pair, type weight, image crop, hinge depth and angle.",
+  "kind": "Effect",
+  "award": "Site of the Day · Aug 13, 2025"
+}

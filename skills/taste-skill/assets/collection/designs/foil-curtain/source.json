@@ -1,0 +1,13 @@
+{
+  "name": "Foil curtain",
+  "section": "Parting reflective strands to reveal media",
+  "source": "Spotify",
+  "reviewId": "R034",
+  "url": "https://newsroom.spotify.com/2026-04-23/spotify-20-data-listening-trends/",
+  "sourceLabel": "Official site",
+  "reference": "https://newsroom.spotify.com/2026-04-23/spotify-20-data-listening-trends/",
+  "observed": "2026-12-29",
+  "adaptation": "Two banks of foil strands part around a photograph or live content. The opening, gathering point and crop can move independently. Each strip twists in the same reflected light.",
+  "interaction": "Drag horizontally to part the foil. Tap or use Space to switch between covered and open. Use the arrow keys to adjust, Home to cover, End to uncover and Escape to reset.",
+  "kind": "Background"
+}

@@ -1,0 +1,13 @@
+.topic-tree{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;font-family:"Inter Tight",sans-serif;font-kerning:normal}
+.topic-tree *{box-sizing:border-box}
+.topic-tree canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.topic-tree .topic{appearance:none;width:max-content;display:flex;align-items:center;justify-content:center;position:absolute;top:50%;left:50%;border:0;background:transparent;transform:translate(-50%,-50%);padding:4px 5px;text-align:center;line-height:1.04;font-family:inherit;color:inherit;transition:opacity .25s,color .25s;word-break:normal;overflow-wrap:anywhere}
+.topic-tree .title{font-weight:620;letter-spacing:-.05em;gap:.22em;flex-wrap:nowrap;white-space:nowrap;line-height:1.12}
+.topic-tree .title img{width:1.13em;height:1.13em;object-fit:contain}
+.topic-tree .branch{font-weight:590;letter-spacing:-.025em}
+.topic-tree .leaf{font-weight:420;color:var(--muted);letter-spacing:-.006em}
+.topic-tree button{cursor:pointer;touch-action:manipulation}
+.topic-tree button.selected{color:var(--highlight)}
+.topic-tree button:focus-visible{outline:2px solid var(--highlight);outline-offset:2px;border-radius:4px}
+.topic-tree button:after{content:'';position:absolute;inset:50% auto auto 50%;min-width:100%;min-height:32px;transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){.topic-tree .topic{transition:none}}

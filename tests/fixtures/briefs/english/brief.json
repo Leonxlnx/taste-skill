@@ -1,0 +1,71 @@
+{
+  "offer": "Three live shows under the dome of the Samuel Oschin Planetarium at Griffith Observatory in Los Angeles.",
+  "reader": "Visitors to Los Angeles deciding which show to see, when to buy tickets and where to go before the lights dim.",
+  "proof": "Use the real programme to connect the story in each show to ticket sales, the line on the West Terrace and its starting time.",
+  "action": "Showtimes",
+  "title": "Samuel Oschin Planetarium",
+  "media": "photo",
+  "views": 1,
+  "motion": "showcase",
+  "sections": [
+    [
+      "gallery",
+      "See what each of the three live shows is about. Pick one and carry the choice down to the regular schedule.",
+      "photo",
+      3
+    ],
+    [
+      "visit",
+      "Check which performances of this show run on weekdays or at weekends and how long each lasts.",
+      "photo",
+      4
+    ],
+    [
+      "resource",
+      "Keep a plan of when ticket sales start, when to join the West Terrace line, and when this show starts. Share the chosen show and time.",
+      "photo",
+      1
+    ],
+    [
+      "pricing",
+      "Check the price for a particular visitor and which show is open to children under five.",
+      "photo",
+      4
+    ],
+    [
+      "story",
+      "Follow the Zeiss instrument from the centre of the room to the stars it casts across the dome.",
+      "photo",
+      2
+    ],
+    [
+      "compare",
+      "See how the four worlds in the search for life compare in size using NASA images and physical measurements.",
+      "photo",
+      4
+    ],
+    [
+      "service",
+      "Locate the public entrance and shuttle route. Open the observatory’s access information before travelling.",
+      "photo",
+      3
+    ],
+    [
+      "end",
+      "Return to a selected show, the box office schedule, complete venue information or a credited source for a photograph.",
+      "photo",
+      2
+    ]
+  ],
+  "carry": [
+    "The dome that frames each world at Griffith Observatory",
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+  ]
+}

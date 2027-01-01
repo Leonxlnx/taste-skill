@@ -1,0 +1,9 @@
+.signal-horizon{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden}
+.signal-horizon .field,.signal-horizon canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.signal-horizon img[hidden]{display:none}
+.signal-horizon .beacon{appearance:none;display:grid;place-items:center;position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);padding:0;margin:0;border:0;border-radius:50%;background:transparent;transition:opacity .2s}
+.signal-horizon .beacon::before{content:"";position:absolute;display:block;width:var(--size);height:calc(var(--size)*.6);transform:rotate(var(--tilt));border-radius:50%;background:var(--pin);box-shadow:0 0 0 1.4px var(--signal),0 0 0 2.8px #16234282,0 0 14px 2px var(--pin)}
+.signal-horizon button.beacon{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.signal-horizon .beacon.lit::before{box-shadow:0 0 0 2px var(--signal),0 0 0 5px #12274191,0 0 18px 4px var(--pin)}
+.signal-horizon button.beacon:focus-visible{outline:2px solid var(--pin);outline-offset:0}
+@media (prefers-reduced-motion:reduce){.signal-horizon .beacon{transition:none}}

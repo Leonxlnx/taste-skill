@@ -1,0 +1,32 @@
+{
+  "image": "media/museum/m503045.webp",
+  "zoom": 1.021,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.53,
+  "pointerY": 0.478,
+  "lag": 0.062,
+  "follow": true,
+  "returnHome": true,
+  "label": "Paint a second view",
+  "paper": "#172d35",
+  "colors": [
+    "#081828",
+    "#0e3946",
+    "#99beba",
+    "#f5e5c4",
+    "#ac4817"
+  ],
+  "studyImage": "",
+  "radius": 0.138,
+  "feather": 0.241,
+  "texture": 0.513,
+  "reach": 0.64,
+  "colorMix": 0.865,
+  "rotate": -39,
+  "life": 2.182,
+  "guide": true,
+  "speed": 0.95,
+  "seed": 421,
+  "grain": 0.323
+}

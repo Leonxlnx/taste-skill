@@ -1,0 +1,23 @@
+{
+  "name": "One continuous illustration across two devices",
+  "section": "One continuous illustration across two devices",
+  "source": "Firefox",
+  "reviewId": "R425",
+  "url": "https://www.firefox.com/en-US/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.firefox.com/en-US/",
+  "observed": "2026-12-29",
+  "adaptation": "A sunset over a teal bay continues behind a desktop window and a phone. A young whale peeks over the first frame and its flukes curl around the second.",
+  "interaction": "Move horizontally or use the arrow keys to slide the phone across the bay. The shoreline, sun reflections and foreground waves stay aligned through the overlap.",
+  "kind": "Artwork",
+  "lists": {
+    "frames": [
+      1,
+      1
+    ],
+    "details": [
+      1,
+      2
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Enamel badge lineup",
+  "section": "Feature collaborators, studios or partners",
+  "source": "Endel",
+  "reviewId": "R353",
+  "url": "https://endel.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://endel.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A row of overlapping enamel badges presents the people or studios behind a project. A rounded lip catches the light on each badge. The selected piece rises, casts a wider shadow and reveals its credit.",
+  "interaction": "Select a badge by tapping, clicking or using the arrow keys. Home and End reach the first and last credits. Listen for badgechange on the parent to update a related view.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      8
+    ]
+  }
+}

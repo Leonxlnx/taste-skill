@@ -1,0 +1,33 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "image": "media/form/shadow.webp",
+  "pointerX": 0.524,
+  "pointerY": 0.482,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 147,
+  "grain": 0.182,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.331,
+  "label": "Move the liquid opening across the fold",
+  "paper": "#f4da61",
+  "ink": "#2b170f",
+  "colors": [
+    "#c3d5ab",
+    "#1d3228",
+    "#ffedcb"
+  ],
+  "secondImage": "media/valley/hills.webp",
+  "leftTitle": "Coastal",
+  "rightTitle": "Highland",
+  "issue": "Field notes",
+  "weight": 709,
+  "spacing": -0.065,
+  "split": 0.51,
+  "radius": 0.273,
+  "ripple": 0.661,
+  "feather": 0.119
+}

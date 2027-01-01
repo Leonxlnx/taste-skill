@@ -1,0 +1,19 @@
+{
+  "name": "A frosted silhouette holding small objects",
+  "section": "A frosted silhouette holding small objects",
+  "source": "Apple iCloud",
+  "reviewId": "R275",
+  "url": "https://www.apple.com/icloud/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/icloud/",
+  "observed": "2026-12-29",
+  "adaptation": "A scalloped glass case holds six objects from a space photography kit. The thick interior spreads their colors, while the exposed ends stay crisp.",
+  "interaction": "Move the objects behind the glass with a pointer or the arrow keys. Replace the silhouette, set each object’s depth and control the frost, refraction and reflected light.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

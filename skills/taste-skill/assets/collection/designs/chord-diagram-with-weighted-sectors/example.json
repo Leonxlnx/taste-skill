@@ -1,0 +1,102 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f6f1",
+  "ink": "#28251d",
+  "colors": [
+    "#3161ac",
+    "#59a1b0",
+    "#519874",
+    "#dcaa56",
+    "#d96a44",
+    "#8d6196"
+  ],
+  "stops": [
+    "West",
+    "Pier",
+    "Park",
+    "Union",
+    "East",
+    "Harbor"
+  ],
+  "flows": [
+    {
+      "from": 0,
+      "to": 1,
+      "amount": 39
+    },
+    {
+      "from": 0,
+      "to": 2,
+      "amount": 24
+    },
+    {
+      "from": 0,
+      "to": 3,
+      "amount": 18
+    },
+    {
+      "from": 0,
+      "to": 4,
+      "amount": 4
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "amount": 12
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "amount": 14
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "amount": 17
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "amount": 13
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "amount": 21
+    },
+    {
+      "from": 4,
+      "to": 2,
+      "amount": 10
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "amount": 8
+    },
+    {
+      "from": 5,
+      "to": 4,
+      "amount": 22
+    },
+    {
+      "from": 5,
+      "to": 1,
+      "amount": 6
+    },
+    {
+      "from": 4,
+      "to": 0,
+      "amount": 9
+    }
+  ],
+  "units": "rides",
+  "emphasis": 0,
+  "gap": 2.55,
+  "depth": 0.078,
+  "bend": 0.89,
+  "opacity": 0.478,
+  "direction": true,
+  "angle": -90
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Partner shortlist",
+  "section": "Selectable integrations",
+  "source": "Stripe",
+  "reviewId": "R213",
+  "url": "https://stripe.com/partners",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/cdd1fafa-3ded-46c5-844b-61fa26d75443?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A collection of tools rests on a sloping edge. Choose a mark and it trades places with the large one, revealing its purpose and an action. A check stays with each tool added to the selection.",
+  "interaction": "Select a mark or use the arrow keys to bring it forward. Press the featured mark or its action to add or remove that tool. The example keeps your choices while it is mounted.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      2,
+      30
+    ]
+  }
+}

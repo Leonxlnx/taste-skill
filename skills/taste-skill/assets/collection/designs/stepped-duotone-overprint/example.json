@@ -1,0 +1,31 @@
+{
+  "image": "media/studio/atelier.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.32,
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 885,
+  "grain": 0.473,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.27,
+  "label": "Duotone print registration",
+  "paper": "#f6f1dc",
+  "colors": [
+    "#ff5a12",
+    "#2652c0",
+    "#a0d4f1",
+    "#091741"
+  ],
+  "steps": 5,
+  "stepWidth": 0.099,
+  "stepHeight": 0.163,
+  "exposure": 1.04,
+  "bleach": 0.107,
+  "overlap": 0.57,
+  "creep": 0.059
+}

@@ -1,0 +1,145 @@
+{
+  "image": "media/cuts/hand.webp",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Climbing in four colors",
+  "paper": "#17161b",
+  "colors": [
+    "#ff6a2c",
+    "#f75693",
+    "#13b58d",
+    "#f4e334",
+    "#fff8e6",
+    "#17131c",
+    "#eeb2ca",
+    "#37328e"
+  ],
+  "profile": "climber",
+  "gearImage": "media/clasp/climbing-clip.webp",
+  "finish": "Climbing",
+  "showGrid": true,
+  "showAccents": true,
+  "showRope": true,
+  "gridAngle": -31,
+  "gridSpacing": 56,
+  "perspective": 0.32,
+  "gridWeight": 2.1,
+  "gridColor": "#f6f2eb",
+  "gridOpacity": 0.72,
+  "scale": 0.978,
+  "positionX": 0.482,
+  "positionY": 0.515,
+  "gearX": 0.175,
+  "gearY": 0.226,
+  "gearSize": 363,
+  "gearAngle": 32,
+  "ropeX": 0.547,
+  "ropeY": 0.437,
+  "outline": 6.4,
+  "texture": 0.67,
+  "drift": 0.95,
+  "accents": [
+    {
+      "shape": "Hold",
+      "x": 0.598,
+      "y": 0.135,
+      "size": 144,
+      "tilt": -11,
+      "ink": 3,
+      "pattern": "Bolt"
+    },
+    {
+      "shape": "Hold",
+      "x": 0.149,
+      "y": 0.442,
+      "size": 131,
+      "tilt": 12,
+      "ink": 1,
+      "pattern": "Bolt"
+    },
+    {
+      "shape": "Hold",
+      "x": 0.174,
+      "y": 0.871,
+      "size": 154,
+      "tilt": 18,
+      "ink": 3,
+      "pattern": "Bolt"
+    },
+    {
+      "shape": "Hold",
+      "x": 0.825,
+      "y": 0.913,
+      "size": 161,
+      "tilt": 9,
+      "ink": 2,
+      "pattern": "Bolt"
+    },
+    {
+      "shape": "Circle",
+      "x": 0.85,
+      "y": 0.405,
+      "size": 136,
+      "tilt": 35,
+      "ink": 0,
+      "pattern": "Dash"
+    },
+    {
+      "shape": "Lightning",
+      "x": 0.861,
+      "y": 0.177,
+      "size": 209,
+      "tilt": -40,
+      "ink": 1,
+      "pattern": "Plain"
+    },
+    {
+      "shape": "Pair",
+      "x": 0.744,
+      "y": 0.291,
+      "size": 109,
+      "tilt": -50,
+      "ink": 0,
+      "pattern": "Plain"
+    },
+    {
+      "shape": "Circle",
+      "x": 0.126,
+      "y": 0.62,
+      "size": 161,
+      "tilt": 28,
+      "ink": 2,
+      "pattern": "Dash"
+    },
+    {
+      "shape": "Pair",
+      "x": 0.494,
+      "y": 0.868,
+      "size": 206,
+      "tilt": -37,
+      "ink": 1,
+      "pattern": "Plain"
+    },
+    {
+      "shape": "Lightning",
+      "x": 0.48,
+      "y": 0.76,
+      "size": 134,
+      "tilt": 41,
+      "ink": 3,
+      "pattern": "Plain"
+    },
+    {
+      "shape": "Burst",
+      "x": 0.851,
+      "y": 0.554,
+      "size": 94,
+      "tilt": 5,
+      "ink": 4,
+      "pattern": "Plain"
+    }
+  ]
+}

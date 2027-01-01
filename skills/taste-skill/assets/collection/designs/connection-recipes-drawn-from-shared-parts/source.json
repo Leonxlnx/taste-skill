@@ -1,0 +1,19 @@
+{
+  "name": "Connection recipes drawn from shared parts",
+  "section": "Connection recipes drawn from shared parts",
+  "source": "Teenage Engineering CM-15",
+  "reviewId": "R351",
+  "url": "https://teenage.engineering/products/cm-15",
+  "sourceLabel": "Official site",
+  "reference": "https://teenage.engineering/products/cm-15",
+  "observed": "2026-12-29",
+  "adaptation": "A catalogue of four recording chains reuses the same six instrument drawings. Connections share lanes above the devices for monitoring splits. The current signal is picked out in copper.",
+  "interaction": "Select a row, choose a connection or import a replacement device cutout. Edit the ports, shift the labels and use comma-separated source and destination pairs to wire the equipment.",
+  "kind": "Data",
+  "lists": {
+    "configurations": [
+      1,
+      6
+    ]
+  }
+}

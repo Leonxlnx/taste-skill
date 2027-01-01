@@ -1,0 +1,43 @@
+.contact-atlas {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:100%; user-select:none;
+  -webkit-tap-highlight-color:transparent; touch-action:none;
+}
+.contact-atlas .ca-field,
+.contact-atlas .ca-viewer,
+.contact-atlas .ca-shade { position:absolute; inset:0 }
+.contact-atlas .ca-field { cursor:grab; overflow:clip; opacity:.83; transition:opacity .45s }
+.contact-atlas .ca-viewer,
+.contact-atlas .ca-thumb {
+  appearance:none; padding:0; margin:0; border:0; background:none; border-radius:0;
+  touch-action:none; color:inherit; display:block; overflow:hidden;
+}
+.contact-atlas .ca-thumb {
+  position:absolute; top:0; left:0; width:var(--ca-w); height:var(--ca-h); cursor:zoom-in;
+}
+.contact-atlas .ca-thumb:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.contact-atlas .ca-pic,
+.contact-atlas .ca-large { display:block; max-width:none; width:100%; height:100%; pointer-events:none; object-fit:cover }
+.contact-atlas .ca-pic { transition:transform .32s cubic-bezier(.2,.8,.2,1) }
+.contact-atlas .ca-heading {
+  position:absolute; top:50%; left:50%; width:max-content; transform:translate(-50%,-50%);
+  line-height:1; white-space:nowrap; pointer-events:none;
+  transition:filter .48s cubic-bezier(.3,0,.2,1), opacity .55s, transform .55s;
+}
+.contact-atlas .ca-heading::before {
+  content:""; position:absolute; z-index:-1; inset:.025em -.2em .015em -.18em;
+  opacity:var(--ca-clear); background:var(--ca-paper); box-shadow:0 0 .24em .12em var(--ca-paper);
+  filter:blur(.08em);
+}
+.contact-atlas.ca-browse .ca-heading { opacity:0; filter:blur(.12em); transform:translate(-50%,-50%) scale(1.055) }
+.contact-atlas.ca-browse .ca-field { opacity:1 }
+.contact-atlas.ca-grab .ca-field,.contact-atlas.ca-grab .ca-thumb { cursor:grabbing }
+.contact-atlas .ca-viewer { cursor:zoom-out; width:100%; height:100% }
+.contact-atlas .ca-viewer[hidden] { display:none }
+.contact-atlas .ca-viewer:focus-visible { outline:2px solid #fff; outline-offset:-4px }
+.contact-atlas .ca-large { position:absolute; left:0; top:0 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .contact-atlas:not(.ca-grab) .ca-thumb:hover .ca-pic { transform:scale(1.055) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .contact-atlas .ca-field,.contact-atlas .ca-heading,.contact-atlas .ca-pic { transition:none }
+}

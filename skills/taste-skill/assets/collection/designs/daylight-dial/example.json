@@ -1,0 +1,50 @@
+{
+  "paper": "#fce3a9",
+  "colors": [
+    "#112142",
+    "#79648b",
+    "#fb946a",
+    "#90b7ca",
+    "#ced8da",
+    "#e67356"
+  ],
+  "hour": 17.65,
+  "zone": "studio",
+  "useLocalTime": false,
+  "angle": 0,
+  "horizon": 0.76,
+  "radius": 0.36,
+  "arc": 41,
+  "labels": [
+    {
+      "hour": 0,
+      "text": "Night"
+    },
+    {
+      "hour": 6.25,
+      "text": "First light"
+    },
+    {
+      "hour": 12,
+      "text": "High sun"
+    },
+    {
+      "hour": 17.6,
+      "text": "Golden hour"
+    },
+    {
+      "hour": 20,
+      "text": "Blue hour"
+    }
+  ],
+  "font": "Arial, sans-serif",
+  "caption": true,
+  "interactive": true,
+  "seed": 273,
+  "grain": 0.25,
+  "speed": 0,
+  "scale": 1,
+  "strength": 1,
+  "minuteStep": 0,
+  "timeLabel": "Time of day"
+}

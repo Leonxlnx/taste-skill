@@ -1,0 +1,24 @@
+{
+  "name": "Site readings",
+  "section": "Compare readings across a site and over time",
+  "source": "Hut 8",
+  "reviewId": "R149",
+  "url": "https://www.hut8.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/hut-8",
+  "observed": "2026-12-29",
+  "adaptation": "Each pin shows a reading at its actual position. Pick a site to inspect its history. Choose a time to update every pin and the surface. The garden example uses illustrative air temperatures.",
+  "interaction": "Select a site using touch, click or arrow keys. Slide across the history to compare times. Use the arrow keys, Home and End inside either group. Drag vertically on the relief to change the viewing angle.",
+  "kind": "Data",
+  "award": "Site of the Day · Oct 28, 2025",
+  "lists": {
+    "items": [
+      0,
+      35
+    ],
+    "times": [
+      0,
+      48
+    ]
+  }
+}

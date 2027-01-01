@@ -1,0 +1,21 @@
+{
+  "paper": "#1b273d",
+  "colors": [
+    "#283250",
+    "#bb978b",
+    "#ffce90",
+    "#142a2a",
+    "#729a91",
+    "#e9eed8"
+  ],
+  "progress": 0.21,
+  "angle": -21,
+  "stars": 268,
+  "veil": 0.51,
+  "gradient": 0.83,
+  "grain": 0.214,
+  "seed": 950,
+  "speed": 0.238,
+  "scale": 1,
+  "strength": 1
+}

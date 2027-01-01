@@ -1,0 +1,22 @@
+{
+  "paper": "#010204",
+  "colors": [
+    "#08244c",
+    "#2088dd",
+    "#9aeaff",
+    "#f8fbff"
+  ],
+  "count": 8,
+  "tilt": 0.274,
+  "angle": 22.5,
+  "openingX": 0.242,
+  "openingY": 0.238,
+  "reach": 0.263,
+  "bevel": 0.092,
+  "reflection": 0.42,
+  "grain": 0.044,
+  "scale": 1,
+  "seed": 454,
+  "speed": 0.36,
+  "strength": 1
+}

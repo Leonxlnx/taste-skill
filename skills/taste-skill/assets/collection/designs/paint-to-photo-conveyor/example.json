@@ -1,0 +1,81 @@
+{
+  "paper": "#f5f3e8",
+  "colors": [
+    "#509756",
+    "#203d2b",
+    "#dfba19"
+  ],
+  "items": [
+    {
+      "name": "Green alpine slopes with cloud on the peaks",
+      "src": "media/valley/hills.webp",
+      "width": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Golden larches on a mountainside under a blue sky",
+      "src": "media/valley/larches.webp",
+      "width": 1.64,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Weathered red barn on a lakeshore below snowy peaks",
+      "src": "media/valley/house.webp",
+      "width": 1.18,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Wooden boardwalk across a dry plain toward snowy mountains",
+      "src": "media/valley/boardwalk.webp",
+      "width": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Alpine meadow with fir trees and a long valley of blue ridges",
+      "src": "media/valley/trees.webp",
+      "width": 1.28,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Frosted pine forest on rolling hills under a blue sky",
+      "src": "media/valley/frost.webp",
+      "width": 1.6,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Wooden hut and a fence below a dark fir forest in winter",
+      "src": "media/valley/hut.webp",
+      "width": 1.42,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Alpine valley with a village on wooded slopes below snowy peaks",
+      "src": "media/valley/village.webp",
+      "width": 1.05,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Green slopes and boulders below snow-streaked mountains",
+      "src": "media/valley/field.webp",
+      "width": 1.25,
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "textureImage": "",
+  "lead": 1.56,
+  "track": 0.695,
+  "offset": 0.334,
+  "direction": "Left",
+  "speed": 0.3,
+  "seed": 593,
+  "roughness": 0.83
+}

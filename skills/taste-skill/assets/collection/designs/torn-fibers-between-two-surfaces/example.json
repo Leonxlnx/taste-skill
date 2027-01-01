@@ -1,0 +1,31 @@
+{
+  "image": "media/brand/kajikazawa.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.523,
+  "pointerY": 0.513,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "backImage": "media/scenes/shoal.webp",
+  "rearX": 0.5,
+  "rearY": 0.5,
+  "rearZoom": 1,
+  "label": "Pull the print to expose the water",
+  "paper": "#f6f1dc",
+  "colors": [
+    "#c5b88d",
+    "#fffceb"
+  ],
+  "grain": 0.164,
+  "seed": 24,
+  "depth": 0.158,
+  "angle": -11,
+  "width": 0.021,
+  "threads": 538,
+  "roughness": 0.597,
+  "octaves": 10,
+  "broad": 6,
+  "speed": 0
+}

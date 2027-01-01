@@ -1,0 +1,20 @@
+{
+  "name": "Portrait charts",
+  "section": "Audience insights",
+  "source": "Autopilot",
+  "reviewId": "R396",
+  "url": "https://launch.joinautopilot.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/autopilot",
+  "observed": "2026-12-29",
+  "adaptation": "A single orbit of glass charts surrounds a portrait. Each panel represents a separate history, with the displayed amount taken directly from its selected sample. The example uses simulated daily audience counts.",
+  "interaction": "Select a side chart or swipe to bring it forward. Move across the front trace to inspect a day and tap to hold it. Left and Right change the chart. Up and Down step through its readings. Home and End reach the first and last samples.",
+  "kind": "Effect",
+  "award": "Site of the Day · Dec 21, 2026",
+  "lists": {
+    "items": [
+      3,
+      8
+    ]
+  }
+}

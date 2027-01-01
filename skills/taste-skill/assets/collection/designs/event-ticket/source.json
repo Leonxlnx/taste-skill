@@ -1,0 +1,19 @@
+{
+  "name": "Event ticket",
+  "section": "Admission pass and programme",
+  "source": "Stripe Sessions",
+  "reviewId": "R211",
+  "url": "https://sessions.stripe.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/789a0e28-22b5-4443-889b-ebf751cd478d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A wide ticket pairs a printed photograph with a perforated seat stub. The reverse carries the running order. Narrow layouts move the stub below the event details.",
+  "interaction": "Select the pass or press Enter or Space to turn it over. Right Arrow shows the programme. Left Arrow or Escape returns to the ticket.",
+  "kind": "Artwork",
+  "lists": {
+    "programme": [
+      1,
+      6
+    ]
+  }
+}

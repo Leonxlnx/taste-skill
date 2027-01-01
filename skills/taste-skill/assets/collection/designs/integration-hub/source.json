@@ -1,0 +1,19 @@
+{
+  "name": "Integration hub",
+  "section": "Brand connections",
+  "source": "Spline",
+  "reviewId": "R069",
+  "url": "https://spline.design/3d-design",
+  "sourceLabel": "Official site",
+  "reference": "https://spline.design/3d-design",
+  "observed": "2026-12-29",
+  "adaptation": "A raised glass hub links a product mark to a set of named partners. The selected route lights the cable, its socket and the hub in the partner’s color. Every other mark and connection stays visible.",
+  "interaction": "Choose a partner with a click, tap or arrow key. Change the central mark and partner artwork, set the order and tune the viewing angle, spacing and light.",
+  "kind": "Data",
+  "lists": {
+    "ports": [
+      1,
+      8
+    ]
+  }
+}

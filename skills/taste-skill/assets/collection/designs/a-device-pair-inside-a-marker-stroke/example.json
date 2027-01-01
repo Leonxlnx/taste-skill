@@ -1,0 +1,65 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move a broad red marker behind an architectural collection",
+  "paper": "#f4f1eb",
+  "colors": [
+    "#ed5738",
+    "#b2261d",
+    "#681d1d",
+    "#ffcb86"
+  ],
+  "image": "media/form/structure.webp",
+  "frames": [
+    {
+      "src": "media/frames/pixel-fold.webp",
+      "aspect": 1.05704,
+      "x": 0.0371,
+      "y": 0.04813,
+      "width": 0.91906,
+      "height": 0.89127,
+      "radius": 0.04456
+    },
+    {
+      "src": "media/frames/pixel-9-pro.webp",
+      "aspect": 0.48,
+      "x": 0.05667,
+      "y": 0.0336,
+      "width": 0.88333,
+      "height": 0.9328,
+      "radius": 0.0464
+    }
+  ],
+  "screens": [
+    {
+      "image": "media/form/flight.webp",
+      "frame": 0,
+      "center": 0.287,
+      "foot": 0.737,
+      "height": 0.457,
+      "tilt": -2
+    },
+    {
+      "image": "media/form/facade.webp",
+      "frame": 1,
+      "center": 0.795,
+      "foot": 0.74,
+      "height": 0.362,
+      "tilt": 3
+    }
+  ],
+  "passes": 7,
+  "angle": 19,
+  "pressure": 1.04,
+  "texture": 0.59,
+  "opacity": 0.83,
+  "deviceWidth": 0.628,
+  "baseline": 0.727,
+  "mask": true,
+  "lift": 0.072,
+  "grain": 0.029,
+  "seed": 34
+}

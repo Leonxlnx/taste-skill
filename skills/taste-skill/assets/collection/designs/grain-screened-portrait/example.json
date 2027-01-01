@@ -1,0 +1,26 @@
+{
+  "image": "media/outdoor/outdoor-8.webp",
+  "zoom": 2.081,
+  "focusX": 0.671,
+  "focusY": 0.272,
+  "pointerX": 0.498,
+  "pointerY": 0.482,
+  "lag": 0.075,
+  "follow": true,
+  "returnHome": true,
+  "label": "Halftone ink test",
+  "paper": "#17eaae",
+  "colors": [
+    "#19181a",
+    "#fcf8de"
+  ],
+  "width": 0.83,
+  "height": 0.885,
+  "seed": 449,
+  "frequency": 490,
+  "clump": 0.216,
+  "pressure": 0.975,
+  "exposure": 0.448,
+  "angle": -3,
+  "grain": 0.323
+}

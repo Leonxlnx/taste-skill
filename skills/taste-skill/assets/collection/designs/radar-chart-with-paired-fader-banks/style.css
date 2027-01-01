@@ -1,0 +1,4 @@
+.view-radar-chart-with-paired-fader-banks{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-radar-chart-with-paired-fader-banks>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-radar-chart-with-paired-fader-banks .axis-fader{position:absolute;margin:0;writing-mode:vertical-lr;direction:rtl;opacity:.001;cursor:ns-resize;touch-action:none;padding:0}
+.view-radar-chart-with-paired-fader-banks .axis-fader:focus-visible{opacity:.09}

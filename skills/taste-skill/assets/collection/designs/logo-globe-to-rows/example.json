@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "category": "Interface design",
+      "scale": 1
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "category": "Containers",
+      "scale": 1.09
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "category": "Web framework",
+      "scale": 1
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "category": "Version control",
+      "scale": 1
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "category": "Programming language",
+      "scale": 1
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "category": "3D creation",
+      "scale": 1
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "category": "Programming language",
+      "scale": 1
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "category": "Web framework",
+      "scale": 1
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "category": "Build tools",
+      "scale": 1
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png",
+      "category": "Programming language",
+      "scale": 1
+    },
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png",
+      "category": "Programming language",
+      "scale": 0.93
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "category": "Code editor",
+      "scale": 1
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png",
+      "category": "Programming language",
+      "scale": 1
+    },
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "category": "App development",
+      "scale": 1
+    },
+    {
+      "name": "Node.js",
+      "src": "media/devicon/nodejs.png",
+      "category": "JavaScript runtime",
+      "scale": 1
+    }
+  ],
+  "label": "Development and design tools",
+  "first": 9,
+  "view": "globe",
+  "rowLabel": "View all",
+  "globeLabel": "Globe",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#f2f6f7",
+  "ink": "#152025",
+  "sphere": "#c2dfe9",
+  "accent": "#035b88",
+  "size": 0.935,
+  "depth": 0.79,
+  "dots": 0.63,
+  "duration": 0.72,
+  "turn": 0.89
+}

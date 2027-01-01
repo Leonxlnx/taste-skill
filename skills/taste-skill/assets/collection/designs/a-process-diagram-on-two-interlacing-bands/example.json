@@ -1,0 +1,39 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#f9f8f6",
+  "ink": "#201d23",
+  "colors": [
+    "#fa8762",
+    "#fc6794",
+    "#9750e1",
+    "#5241e1",
+    "#179af9",
+    "#52c6ac"
+  ],
+  "stages": [
+    {
+      "name": "Design",
+      "src": "media/devicon/figma.png",
+      "offset": 0.458,
+      "band": 0
+    },
+    {
+      "name": "Build",
+      "src": "media/devicon/react.png",
+      "offset": 0.674,
+      "band": 0
+    },
+    {
+      "name": "Release",
+      "src": "media/devicon/docker.png",
+      "offset": 0.531,
+      "band": 1
+    }
+  ],
+  "band": 0.143,
+  "lift": 0.307,
+  "shadow": 0.321,
+  "badge": 0.119,
+  "highlight": 2,
+  "speed": 0.164
+}

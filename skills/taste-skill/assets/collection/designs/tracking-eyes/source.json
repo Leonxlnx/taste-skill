@@ -1,0 +1,20 @@
+{
+  "name": "Tracking eyes",
+  "section": "Give an image or wordmark a responsive gaze",
+  "source": "Daylight",
+  "reviewId": "R246",
+  "url": "https://daylightcomputer.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/daylight",
+  "observed": "2026-12-29",
+  "adaptation": "A pair of speaker grilles becomes a face. Each eye follows the visitor independently, with a lid that slides over the pupil and meets the lower curve on the blink.",
+  "interaction": "Move the pointer or use the arrow keys to direct the gaze. Tap an eye to wink or press Space to blink. Switch to a wordmark to place eyes in round letters.",
+  "kind": "Effect",
+  "award": "Site of the Day · Jun 18, 2024",
+  "lists": {
+    "eyes": [
+      1,
+      12
+    ]
+  }
+}

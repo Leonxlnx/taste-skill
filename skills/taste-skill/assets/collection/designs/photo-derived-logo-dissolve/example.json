@@ -1,0 +1,31 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/cuts/sunset.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.934,
+  "pointerY": 0.469,
+  "lag": 0.24,
+  "follow": true,
+  "returnHome": true,
+  "label": "From image to identity",
+  "paper": "#f9eee2",
+  "ink": "#282136",
+  "colors": [
+    "#e5915f",
+    "#c171bd",
+    "#fff6e2"
+  ],
+  "fit": "Wordmark",
+  "brand": "Evening",
+  "mark": "",
+  "weight": 681,
+  "tracking": -0.05,
+  "scale": 0.84,
+  "spread": 9,
+  "vivid": 1.57,
+  "opacity": 0.899,
+  "veil": 0.34,
+  "speed": 0.19
+}

@@ -1,0 +1,4 @@
+.view-waterline-reveal{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-waterline-reveal>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-waterline-reveal button{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:transparent;appearance:none;cursor:ew-resize;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.view-waterline-reveal button:focus-visible{outline:2px solid currentColor;outline-offset:-5px;box-shadow:inset 0 0 0 3px #fff}

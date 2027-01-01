@@ -1,0 +1,20 @@
+{
+  "name": "Aerial hotspots with moving cloud cover",
+  "section": "Aerial hotspots with moving cloud cover",
+  "source": "Explore Primland",
+  "reviewId": "R285",
+  "url": "https://explore.ownprimland.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/explore-primland",
+  "observed": "2026-12-29",
+  "adaptation": "A coastal location explorer with a moving cloud layer. The camera briefly shifts the map to frame the selected white marker and its associated photograph together.",
+  "interaction": "Change the map, markers, zoom, cloud density, drift rate and the photographs. Arrow keys move the focus without a mouse.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Feb 4, 2026",
+  "lists": {
+    "items": [
+      1,
+      32
+    ]
+  }
+}

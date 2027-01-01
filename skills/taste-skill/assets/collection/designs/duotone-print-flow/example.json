@@ -1,0 +1,64 @@
+{
+  "inputs": [
+    {
+      "name": "Facade",
+      "src": "media/form/facade.webp",
+      "x": 0.5,
+      "y": 0.88
+    },
+    {
+      "name": "Poppy",
+      "src": "media/transit/poppy.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Camera",
+      "src": "media/analog/analog-21.webp",
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "items": [
+    {
+      "name": "Cobalt",
+      "ink": "#1425bd",
+      "stock": "#e2effd",
+      "contrast": 1.16,
+      "exposure": 0.045
+    },
+    {
+      "name": "Ember",
+      "ink": "#261036",
+      "stock": "#ff7549",
+      "contrast": 1.36,
+      "exposure": 0.11
+    },
+    {
+      "name": "Fern",
+      "ink": "#003f31",
+      "stock": "#d8eb87",
+      "contrast": 1.16,
+      "exposure": 0.04
+    }
+  ],
+  "input": 0,
+  "selected": 1,
+  "aspect": 1.27,
+  "sourceLabel": "Source image",
+  "label": "Duotone proof",
+  "errorLabel": "Image unavailable",
+  "paper": "#f4f3ef",
+  "colors": [
+    "#191917",
+    "#fffefa",
+    "#98978f"
+  ],
+  "font": "Inter Tight, sans-serif",
+  "speed": 0.56,
+  "tilt": 31,
+  "depth": 1,
+  "grain": 0.075,
+  "seed": 83,
+  "resultLabel": "Finished print"
+}

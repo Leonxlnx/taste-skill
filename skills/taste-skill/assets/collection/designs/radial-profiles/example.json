@@ -1,0 +1,103 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#101617",
+  "ink": "#f2f7f5",
+  "colors": [
+    "#69e7ee",
+    "#ff9c6a",
+    "#cfabff"
+  ],
+  "labels": [
+    "00:00",
+    "04:00",
+    "08:00",
+    "12:00",
+    "16:00",
+    "20:00"
+  ],
+  "items": [
+    {
+      "name": "Harbor",
+      "shape": "circle",
+      "marker": "diamond",
+      "image": "",
+      "values": [
+        21,
+        13,
+        52,
+        33,
+        45,
+        38
+      ],
+      "reference": [
+        12,
+        15,
+        38,
+        34,
+        54,
+        24
+      ]
+    },
+    {
+      "name": "Market",
+      "shape": "polygon",
+      "marker": "hexagon",
+      "image": "",
+      "values": [
+        12,
+        34,
+        39,
+        54,
+        30,
+        17
+      ],
+      "reference": [
+        19,
+        22,
+        44,
+        31,
+        37,
+        22
+      ]
+    },
+    {
+      "name": "Station",
+      "shape": "polygon",
+      "marker": "square",
+      "image": "",
+      "values": [
+        24,
+        18,
+        57,
+        21,
+        55,
+        43
+      ],
+      "reference": [
+        13,
+        11,
+        45,
+        29,
+        39,
+        26
+      ]
+    }
+  ],
+  "unit": "rides/h",
+  "seriesLabel": "Tuesday",
+  "referenceLabel": "Monday",
+  "label": "Compare hourly readings",
+  "chooseLabel": "Choose an hour",
+  "empty": "No measurements",
+  "missing": "No reading",
+  "ceiling": 60,
+  "first": 3,
+  "columns": 3,
+  "precision": 1,
+  "stroke": 2.55,
+  "contrast": 0.77,
+  "point": 0.055,
+  "scale": 0.98,
+  "division": 0.24
+}

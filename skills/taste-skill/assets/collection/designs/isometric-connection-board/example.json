@@ -1,0 +1,85 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f4f3ef",
+  "ink": "#282834",
+  "hub": {
+    "name": "React",
+    "src": "media/devicon/react.png"
+  },
+  "items": [
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "x": -2.81,
+      "y": 0.69,
+      "elbow": 0,
+      "reverse": false,
+      "bend": 0.38
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "x": -1.28,
+      "y": -2.36,
+      "elbow": 1,
+      "reverse": true,
+      "bend": 0.38
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "x": 0.86,
+      "y": -2.69,
+      "elbow": 0,
+      "reverse": false,
+      "bend": 0.38
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "x": 2.83,
+      "y": -0.69,
+      "elbow": 1,
+      "reverse": true,
+      "bend": 0.38
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "x": 1.28,
+      "y": 2.36,
+      "elbow": 1,
+      "reverse": false,
+      "bend": 0.38
+    },
+    {
+      "name": "JavaScript",
+      "src": "media/devicon/javascript.png",
+      "x": -0.86,
+      "y": 2.69,
+      "elbow": 0,
+      "reverse": true,
+      "bend": 0.38
+    }
+  ],
+  "colors": [
+    "#794deb",
+    "#085acb",
+    "#1ca5d8",
+    "#f9b520",
+    "#ee5337",
+    "#f7ca35"
+  ],
+  "first": 4,
+  "hubColor": "#192a31",
+  "hubSize": 1.55,
+  "altitude": 0.307,
+  "slope": 0.583,
+  "scale": 1,
+  "stroke": 1.5,
+  "markScale": 0.664,
+  "grid": true,
+  "speed": 0.365,
+  "caption": false
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Cascading windows with an exposed title on each layer",
+  "section": "Cascading windows with an exposed title on each layer",
+  "source": "Neon",
+  "reviewId": "R340",
+  "url": "https://neon.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://neon.com/",
+  "observed": "2026-12-29",
+  "adaptation": "An archive of close studies of mushrooms appears as cascading, thin-edged image documents. Faded earlier plates leave their names exposed like index tabs.",
+  "interaction": "Choose the stack depth, offset, title bar height, monochrome strength, paper grain and the files themselves.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      18
+    ]
+  }
+}

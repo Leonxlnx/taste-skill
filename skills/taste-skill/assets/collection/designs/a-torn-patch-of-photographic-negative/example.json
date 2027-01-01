@@ -1,0 +1,27 @@
+{
+  "image": "media/outdoor/outdoor-19.webp",
+  "zoom": 1.52,
+  "focusX": 0.556,
+  "focusY": 0.393,
+  "pointerX": 0.557,
+  "pointerY": 0.477,
+  "lag": 0.094,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the torn negative over the photograph",
+  "paper": "#eee8de",
+  "colors": [
+    "#17334c",
+    "#ffbe74"
+  ],
+  "torn": 0.182,
+  "width": 0.279,
+  "height": 0.299,
+  "bands": 19,
+  "shift": 0.12,
+  "lean": -22,
+  "desaturate": 0.822,
+  "opacity": 0.997,
+  "grain": 0.205,
+  "seed": 153
+}

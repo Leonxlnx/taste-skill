@@ -1,0 +1,101 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Training sessions",
+  "first": 5,
+  "wrap": true,
+  "swipe": 0.19,
+  "duration": 0.85,
+  "paper": "#f7f6f1",
+  "ink": "#f3f4ea",
+  "colors": [
+    "#596441"
+  ],
+  "items": [
+    {
+      "name": "Track",
+      "src": "media/cuts/lane.webp",
+      "focusX": 0.55,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Court",
+      "src": "media/cuts/city.webp",
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Basketball",
+      "src": "media/cuts/bench.webp",
+      "focusX": 0.68,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Skate",
+      "src": "media/cuts/sunset.webp",
+      "focusX": 0.67,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Climbing",
+      "src": "media/cuts/face.webp",
+      "focusX": 0.614,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Training",
+      "src": "media/cuts/hand.webp",
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Tennis",
+      "src": "media/cuts/track.webp",
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Street",
+      "src": "media/cuts/shadows.webp",
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Air",
+      "src": "media/cuts/jump.webp",
+      "focusX": 0.4,
+      "focusY": 0.5,
+      "portrait": ""
+    },
+    {
+      "name": "Wall",
+      "src": "media/cuts/rope.webp",
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "portrait": ""
+    }
+  ],
+  "frame": {
+    "src": "media/frames/iphone-15-pro.webp",
+    "aspect": 0.48824,
+    "x": 0.05422,
+    "y": 0.02353,
+    "width": 0.88855,
+    "height": 0.94265,
+    "radius": 0.05
+  },
+  "height": 0.794,
+  "aperture": 0.48,
+  "gutter": 0.069,
+  "radius": 0.095,
+  "title": true,
+  "glare": 0.061,
+  "shade": 0.52
+}

@@ -1,0 +1,146 @@
+{
+  "label": "Architectural studies",
+  "background": "#f3f3f0",
+  "count": 10,
+  "ratio": 0.708,
+  "size": 0.238,
+  "spacing": 0.48,
+  "arc": 185,
+  "tilt": -19,
+  "fade": 0.32,
+  "seconds": 0.19,
+  "covers": [
+    {
+      "image": "media/form/wall.webp",
+      "alt": "Jacket on a sunlit wall",
+      "title": "Rooms",
+      "layout": "upper",
+      "paper": "#f1eee8",
+      "ink": "#181717",
+      "font": "Inter Tight, sans-serif",
+      "weight": 540,
+      "fontSize": 25
+    },
+    {
+      "image": "media/form/seat.webp",
+      "alt": "Black armchair in window light",
+      "title": "",
+      "layout": "photo",
+      "paper": "#ebebe9",
+      "ink": "#262629",
+      "font": "Inter Tight, sans-serif",
+      "weight": 500,
+      "fontSize": 22
+    },
+    {
+      "image": "media/form/ray.webp",
+      "alt": "Red light cutting through darkness",
+      "title": "Light",
+      "layout": "lower",
+      "paper": "#180b11",
+      "ink": "#fff8ed",
+      "font": "Newsreader, Georgia, serif",
+      "weight": 410,
+      "fontSize": 28
+    },
+    {
+      "image": "media/form/coat.webp",
+      "alt": "A dark coat beside a door",
+      "title": "Out",
+      "layout": "upper",
+      "paper": "#e7e7e2",
+      "ink": "#25221b",
+      "font": "Inter Tight, sans-serif",
+      "weight": 560,
+      "fontSize": 39
+    },
+    {
+      "image": "media/form/diagonal.webp",
+      "alt": "Sunlight crossed by a handrail",
+      "title": "D",
+      "layout": "letter",
+      "paper": "#e9e9df",
+      "ink": "#144b9d",
+      "font": "Anton, sans-serif",
+      "weight": 400,
+      "fontSize": 163
+    },
+    {
+      "image": "media/form/facade.webp",
+      "alt": "Figure in a concrete courtyard",
+      "title": "Outer\nWalls",
+      "layout": "margin",
+      "paper": "#edebdf",
+      "ink": "#111110",
+      "font": "Inter Tight, sans-serif",
+      "weight": 680,
+      "fontSize": 23
+    },
+    {
+      "image": "media/form/sky.webp",
+      "alt": "Concrete balconies against clear sky",
+      "title": "",
+      "layout": "photo",
+      "paper": "#c3d0e0",
+      "ink": "#f1f0eb",
+      "font": "Inter Tight, sans-serif",
+      "weight": 600,
+      "fontSize": 22
+    },
+    {
+      "image": "media/form/structure.webp",
+      "alt": "Open concrete frame",
+      "title": "Open\nStructure",
+      "layout": "band",
+      "paper": "#173d75",
+      "ink": "#f6f1dc",
+      "font": "Archivo, sans-serif",
+      "weight": 670,
+      "fontSize": 16.3
+    },
+    {
+      "image": "media/form/flight-two.webp",
+      "alt": "A stairway against a blue sky",
+      "title": "Air",
+      "layout": "upper",
+      "paper": "#edf1fa",
+      "ink": "#f7f5e9",
+      "font": "Newsreader, Georgia, serif",
+      "weight": 410,
+      "fontSize": 35
+    },
+    {
+      "image": "media/form/flight.webp",
+      "alt": "Red steel stairs in afternoon sun",
+      "title": "",
+      "layout": "photo",
+      "paper": "#84210f",
+      "ink": "#ffffff",
+      "font": "Inter Tight, sans-serif",
+      "weight": 500,
+      "fontSize": 18
+    },
+    {
+      "image": "media/form/shadow.webp",
+      "alt": "Shadow falling across a concrete atrium",
+      "title": "Shade",
+      "layout": "lower",
+      "paper": "#623626",
+      "ink": "#ecdac9",
+      "font": "Newsreader, Georgia, serif",
+      "weight": 410,
+      "fontSize": 28
+    },
+    {
+      "image": "media/form/passage.webp",
+      "alt": "An illuminated corridor of red doors",
+      "title": "Transit",
+      "layout": "margin",
+      "paper": "#f6e8cd",
+      "ink": "#bc3227",
+      "font": "Inter Tight, sans-serif",
+      "weight": 610,
+      "fontSize": 22
+    }
+  ]
+}

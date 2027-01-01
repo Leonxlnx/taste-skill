@@ -1,0 +1,160 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Advance the inclined glass orbits",
+  "paper": "#d7dfd1",
+  "ink": "#344459",
+  "light": "#fff9e8",
+  "shadow": "#1b1c46",
+  "foil": "#fff2bd",
+  "colors": [
+    "#ff5932",
+    "#41449a",
+    "#ef9d37",
+    "#159b93",
+    "#984b95",
+    "#72abaa"
+  ],
+  "angle": -17,
+  "tilt": 15.8,
+  "scale": 0.98,
+  "ringWidth": 0.017,
+  "weight": 1.04,
+  "polish": 0.92,
+  "transmission": 0.59,
+  "grain": 0.205,
+  "speed": 0.278,
+  "fit": true,
+  "clearance": 0.003,
+  "seed": 5731,
+  "specks": 124,
+  "belt": 0.58,
+  "tracks": [
+    {
+      "radius": 0.275,
+      "weight": 0.82,
+      "band": 0
+    },
+    {
+      "radius": 0.373,
+      "weight": 1,
+      "band": 0.0048
+    },
+    {
+      "radius": 0.442,
+      "weight": 0.74,
+      "band": 0
+    },
+    {
+      "radius": 0.576,
+      "weight": 0.92,
+      "band": 0
+    },
+    {
+      "radius": 0.655,
+      "weight": 0.67,
+      "band": 0
+    }
+  ],
+  "items": [
+    {
+      "name": "Persimmon",
+      "track": -1,
+      "phase": 0,
+      "rate": 0,
+      "lift": 0,
+      "radius": 0.099,
+      "channel": 0,
+      "material": "Ember",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Cobalt",
+      "track": 0,
+      "phase": 144,
+      "rate": 0.73,
+      "lift": -0.005,
+      "radius": 0.054,
+      "channel": 1,
+      "material": "Glass",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Ochre",
+      "track": 1,
+      "phase": 58,
+      "rate": 0.509,
+      "lift": -0.083,
+      "radius": 0.049,
+      "channel": 2,
+      "material": "Band",
+      "collar": 1.61,
+      "image": ""
+    },
+    {
+      "name": "Lagoon",
+      "track": 1,
+      "phase": 306,
+      "rate": 0.52,
+      "lift": 0.019,
+      "radius": 0.03,
+      "channel": 3,
+      "material": "Glass",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Mauve",
+      "track": 2,
+      "phase": 217,
+      "rate": 0.314,
+      "lift": 0.059,
+      "radius": 0.023,
+      "channel": 4,
+      "material": "Opal",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Sea glass",
+      "track": 2,
+      "phase": 177,
+      "rate": 0.36,
+      "lift": -0.02,
+      "radius": 0.014,
+      "channel": 3,
+      "material": "Glass",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Flax",
+      "track": 0,
+      "phase": 237,
+      "rate": 0.87,
+      "lift": 0.024,
+      "radius": 0.0125,
+      "channel": 2,
+      "material": "Glass",
+      "collar": 0,
+      "image": ""
+    },
+    {
+      "name": "Periwinkle",
+      "track": 2,
+      "phase": 96,
+      "rate": 0.251,
+      "lift": -0.025,
+      "radius": 0.018,
+      "channel": 1,
+      "material": "Band",
+      "collar": 0,
+      "image": ""
+    }
+  ]
+}

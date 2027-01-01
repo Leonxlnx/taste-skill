@@ -1,0 +1,19 @@
+{
+  "name": "Ranked logos with tied positions and inline measures",
+  "section": "Ranked logos with tied positions and inline measures",
+  "source": "Monzo",
+  "reviewId": "R307",
+  "url": "https://monzo.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://monzo.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A ranking of sample ballots under one denominator. Compact marks, proportional bars and aligned scores share a strict grid. Exact ties are identified before rounding.",
+  "interaction": "Change the logos and counts, toggle brand names, set the length of the list and choose a tie policy. Tap a row or use arrow keys to give the selected bar an outline.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      140
+    ]
+  }
+}

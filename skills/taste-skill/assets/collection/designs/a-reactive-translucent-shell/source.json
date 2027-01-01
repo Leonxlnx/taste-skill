@@ -1,0 +1,14 @@
+{
+  "name": "A reactive translucent shell",
+  "section": "A reactive translucent shell",
+  "source": "Cerebrium",
+  "reviewId": "R147",
+  "url": "https://cerebrium.ai/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/cerebrium",
+  "observed": "2026-12-29",
+  "adaptation": "A photograph of drifting tentacles is suspended within a curved membrane. A finger or a nearby particle raises a small patch of iridescent hexagons on its surface. The rest of the sphere stays clear.",
+  "interaction": "Change the image, its refraction, shell diameter, mesh density, particle count and contact radius. Move the pointer or use the arrow keys to light different cells.",
+  "kind": "Effect",
+  "award": "Site of the Day · Sep 10, 2026"
+}

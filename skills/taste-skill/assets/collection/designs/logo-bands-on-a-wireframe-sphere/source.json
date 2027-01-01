@@ -1,0 +1,19 @@
+{
+  "name": "Logo bands on a wireframe sphere",
+  "section": "Logo bands on a wireframe sphere",
+  "source": "Neon",
+  "reviewId": "R007",
+  "url": "https://neon.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://neon.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A rolling globe carries type knocked out of halftone belts. The mesh rotates independently, and each row accepts a name or an alpha logo.",
+  "interaction": "Replace the names with your own brands or upload transparent marks. Each belt has a phase, spacing and direction. Scrub longitude, change wire count and choose the dot pitch and crop.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      9
+    ]
+  }
+}

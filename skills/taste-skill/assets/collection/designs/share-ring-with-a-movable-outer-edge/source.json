@@ -1,0 +1,20 @@
+{
+  "name": "Share ring with a movable outer edge",
+  "section": "Share ring with a movable outer edge",
+  "source": "Walrus",
+  "reviewId": "R174",
+  "url": "https://walrus-new.webflow.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/walrus",
+  "observed": "2026-12-29",
+  "adaptation": "The selected part of a landscape survey grows out from a fixed aperture. Leaders sit on two independent rails with automatic collision correction. A second reading gives the underlying area.",
+  "interaction": "Edit values, names, precision, unit and shape. Hover, tap a segment or label, or use the keyboard to compare shares.",
+  "kind": "Data",
+  "award": "Site of the Day · Sep 18, 2025",
+  "lists": {
+    "places": [
+      1,
+      18
+    ]
+  }
+}

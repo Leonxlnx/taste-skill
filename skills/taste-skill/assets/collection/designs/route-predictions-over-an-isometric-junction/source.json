@@ -1,0 +1,19 @@
+{
+  "name": "Route predictions over an isometric junction",
+  "section": "Route predictions over an isometric junction",
+  "source": "Waymo",
+  "reviewId": "R310",
+  "url": "https://waymo.com/waymo-driver/",
+  "sourceLabel": "Official site",
+  "reference": "https://waymo.com/waymo-driver/",
+  "observed": "2026-12-29",
+  "adaptation": "A projected street intersection with multiple candidate paths. A cloud of synthetic scan samples and a daylight planning model share the same coordinates.",
+  "interaction": "Select a turn by tapping the route or using the keyboard. Switch rendering mode. Set lane widths, camera, corners, vehicles, path colors and scan density.",
+  "kind": "Data",
+  "lists": {
+    "paths": [
+      1,
+      9
+    ]
+  }
+}

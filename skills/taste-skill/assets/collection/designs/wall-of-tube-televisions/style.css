@@ -1,0 +1,4 @@
+.view-wall-of-tube-televisions{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-wall-of-tube-televisions>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-wall-of-tube-televisions:focus-visible{outline:1px solid #141414;outline-offset:-4px}
+.view-wall-of-tube-televisions:focus-visible::after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #141414;outline:2px solid #fcfcfa}

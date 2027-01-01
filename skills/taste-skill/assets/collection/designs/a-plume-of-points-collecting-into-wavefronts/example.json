@@ -1,0 +1,26 @@
+{
+  "paper": "#11121d",
+  "colors": [
+    "#5e6574",
+    "#9e9aba",
+    "#f8d7a8",
+    "#ffffff"
+  ],
+  "arcs": 4,
+  "count": 20300,
+  "curvature": 0.68,
+  "spacing": 0.124,
+  "focusX": 0.69,
+  "focusY": 0.489,
+  "spread": 0.032,
+  "openSide": "left",
+  "size": 1.38,
+  "fade": 0.91,
+  "angle": -11,
+  "phase": 0.24,
+  "seed": 148,
+  "grain": 0.074,
+  "speed": 0.61,
+  "scale": 1.08,
+  "strength": 1.14
+}

@@ -1,0 +1,38 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#16131c",
+  "ink": "#f7f5eb",
+  "colors": [
+    "#ff6a3d",
+    "#dedcff",
+    "#a2c3ff",
+    "#ce9bea"
+  ],
+  "flare": "#fff2a1",
+  "glow": "#ff793f",
+  "items": [
+    {
+      "name": "Production",
+      "value": 684
+    },
+    {
+      "name": "Research",
+      "value": 180
+    },
+    {
+      "name": "Publishing",
+      "value": 82
+    },
+    {
+      "name": "Other",
+      "value": 54
+    }
+  ],
+  "active": 1,
+  "thickness": 0.31,
+  "separation": 4.7,
+  "halo": 0.62,
+  "radius": 0.4,
+  "start": -91,
+  "angle": -46
+}

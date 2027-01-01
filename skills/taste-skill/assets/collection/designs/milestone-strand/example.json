@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "name": "Light",
+      "value": "8 min",
+      "detail": "Find soft, even light beside a window.",
+      "size": 1,
+      "src": ""
+    },
+    {
+      "name": "Focus",
+      "value": "12 min",
+      "detail": "Keep a moving subject sharp as it crosses the frame.",
+      "size": 1,
+      "src": ""
+    },
+    {
+      "name": "Framing",
+      "value": "18 min",
+      "detail": "Use the edges of the frame to guide the eye.",
+      "size": 1,
+      "src": ""
+    },
+    {
+      "name": "Color",
+      "value": "10 min",
+      "detail": "Balance warm and cool tones in the same scene.",
+      "size": 1,
+      "src": ""
+    },
+    {
+      "name": "Editing",
+      "value": "15 min",
+      "detail": "Choose three photographs that tell a story together.",
+      "size": 1,
+      "src": ""
+    }
+  ],
+  "first": 3,
+  "completed": 2,
+  "step": "Lesson",
+  "of": "of",
+  "complete": "Completed",
+  "label": "Photography lessons",
+  "previous": "Previous lesson",
+  "next": "Next lesson",
+  "empty": "No lessons",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f6f1",
+  "ink": "#142533",
+  "accent": "#aa3319",
+  "colors": [
+    "#124864",
+    "#ca3217",
+    "#d3e2e4"
+  ],
+  "light": "#fffef9",
+  "shade": "#162638",
+  "link": "#b7ccce",
+  "wire": "#bd863b",
+  "finish": "pearl",
+  "upcoming": "glass",
+  "gloss": 0.91,
+  "grain": 0.077,
+  "seed": 55,
+  "tilt": 0,
+  "tension": 0.38,
+  "load": 0.54,
+  "spring": 0.52,
+  "pitch": 0.208,
+  "width": 0.173,
+  "roundness": 0.27,
+  "beadSize": 1,
+  "names": true,
+  "values": false,
+  "checks": true,
+  "marks": true,
+  "arrows": false,
+  "drag": true,
+  "showCaption": false,
+  "transparent": false
+}

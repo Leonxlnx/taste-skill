@@ -1,0 +1,19 @@
+{
+  "name": "Foreshortened tile field",
+  "section": "Foreshortened tile field",
+  "source": "Mural",
+  "reviewId": "R119",
+  "url": "https://www.mural.co/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/89bbe2e6-e776-402c-a68e-7458258ce98b?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A movable plane of creative tools. The selected application lifts off its cast shadow while the other badges stay pressed into the plane.",
+  "interaction": "Point, tap or press arrow keys to select a tool. Set each tile coordinate, color, optical size and logo. Change camera angle, plane tilt, corner radius and key height.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      64
+    ]
+  }
+}

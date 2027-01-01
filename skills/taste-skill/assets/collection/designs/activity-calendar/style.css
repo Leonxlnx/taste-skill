@@ -1,0 +1,30 @@
+.view-activity-calendar{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-activity-calendar>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-activity-calendar{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.view-activity-calendar > canvas{touch-action:pan-y}
+.view-activity-calendar > canvas:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-activity-calendar .summary{position:absolute;display:flex;align-items:center;gap:clamp(8px,2.4cqw,26px);font-variant-numeric:tabular-nums}
+.view-activity-calendar .totals{display:flex;flex:1;align-items:baseline;gap:10px;overflow:hidden;min-width:0;white-space:nowrap;letter-spacing:-.02em}
+.view-activity-calendar .totals b{font-size:clamp(23px,min(3.9cqw,10cqh),42px);font-weight:550;letter-spacing:-.045em;line-height:1.12}
+.view-activity-calendar .totals span{font-size:clamp(16px,2cqw,24px);font-weight:450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-activity-calendar .focus{display:flex;align-items:baseline;justify-content:end;white-space:nowrap;gap:12px;min-width:0}
+.view-activity-calendar .focus span{font-size:clamp(13px,1.45cqw,16px);opacity:.83;overflow:hidden;text-overflow:ellipsis}
+.view-activity-calendar .focus strong::before{content:"·";margin-right:11px;opacity:.7}
+.view-activity-calendar .focus strong{font-size:clamp(17px,2.3cqw,26px);font-weight:550;letter-spacing:-.025em}
+.view-activity-calendar .days{display:flex;align-items:center;gap:5px}
+.view-activity-calendar .days button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;box-sizing:border-box;cursor:pointer;background:transparent;color:inherit;border:none;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent);padding:0;margin:0;touch-action:manipulation}
+.view-activity-calendar .days button:after{content:"";width:8px;height:8px;transform:translateX(1px) rotate(-135deg);border:solid currentColor;border-width:2px 2px 0 0}
+.view-activity-calendar .days button:last-child:after{transform:translateX(-1px) rotate(45deg)}
+.view-activity-calendar .days button[aria-disabled=true]{opacity:.37;cursor:default}
+.view-activity-calendar .days button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (hover:hover){.view-activity-calendar .days button[aria-disabled=false]:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+.view-activity-calendar .text-only{position:absolute;padding:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (width < 660px){
+ .view-activity-calendar .summary{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:1fr 1fr;gap:0 8px}
+ .view-activity-calendar .totals{gap:7px;align-self:end}
+ .view-activity-calendar .focus{grid-row:2;align-self:start;justify-content:start;gap:9px}
+ .view-activity-calendar .focus span{font-size:12px}
+ .view-activity-calendar .focus strong::before{margin-right:8px}
+ .view-activity-calendar .focus strong{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+ .view-activity-calendar .days{grid-column:2;grid-row:1 / span 2}
+}

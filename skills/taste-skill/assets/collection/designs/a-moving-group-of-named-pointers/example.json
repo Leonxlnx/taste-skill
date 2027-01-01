@@ -1,0 +1,145 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/cuts/jump.webp",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Guide a pointer through an illustrative photo review",
+  "paper": "#faf9f5",
+  "colors": [
+    "#245aff",
+    "#f8c934",
+    "#d73368",
+    "#0b825f",
+    "#793ddd",
+    "#f57128"
+  ],
+  "people": [
+    {
+      "name": "Art director",
+      "x": 0.23,
+      "y": 0.49,
+      "endX": 0.39,
+      "endY": 0.39,
+      "swatch": 0,
+      "delay": 0
+    },
+    {
+      "name": "Editor",
+      "x": 0.55,
+      "y": 0.14,
+      "endX": 0.64,
+      "endY": 0.19,
+      "swatch": 1,
+      "delay": 0.49
+    },
+    {
+      "name": "Colorist",
+      "x": 0.67,
+      "y": 0.62,
+      "endX": 0.7,
+      "endY": 0.51,
+      "swatch": 2,
+      "delay": 0.98
+    },
+    {
+      "name": "Retoucher",
+      "x": 0.315,
+      "y": 0.73,
+      "endX": 0.38,
+      "endY": 0.77,
+      "swatch": 3,
+      "delay": 1.47
+    },
+    {
+      "name": "Producer",
+      "x": 0.07,
+      "y": 0.67,
+      "endX": 0.15,
+      "endY": 0.57,
+      "swatch": 4,
+      "delay": 1.96
+    },
+    {
+      "name": "Photographer",
+      "x": 0.72,
+      "y": 0.29,
+      "endX": 0.66,
+      "endY": 0.34,
+      "swatch": 5,
+      "delay": 2.45
+    },
+    {
+      "name": "Stylist",
+      "x": 0.33,
+      "y": 0.16,
+      "endX": 0.29,
+      "endY": 0.24,
+      "swatch": 2,
+      "delay": 2.94
+    },
+    {
+      "name": "Writer",
+      "x": 0.54,
+      "y": 0.82,
+      "endX": 0.59,
+      "endY": 0.79,
+      "swatch": 4,
+      "delay": 3.4299999999999997
+    },
+    {
+      "name": "Designer",
+      "x": 0.075,
+      "y": 0.29,
+      "endX": 0.14,
+      "endY": 0.21,
+      "swatch": 5,
+      "delay": 3.92
+    },
+    {
+      "name": "Skater",
+      "x": 0.846,
+      "y": 0.77,
+      "endX": 0.784,
+      "endY": 0.85,
+      "swatch": 0,
+      "delay": 4.41
+    },
+    {
+      "name": "Researcher",
+      "x": 0.84,
+      "y": 0.49,
+      "endX": 0.86,
+      "endY": 0.42,
+      "swatch": 3,
+      "delay": 4.9
+    },
+    {
+      "name": "Guest",
+      "x": 0.16,
+      "y": 0.85,
+      "endX": 0.19,
+      "endY": 0.77,
+      "swatch": 1,
+      "delay": 5.39
+    }
+  ],
+  "speed": 0.78,
+  "travel": 1,
+  "compact": 7,
+  "pointSize": 23,
+  "tagSize": 23,
+  "radius": 2,
+  "proof": true,
+  "registration": true,
+  "proofWidth": 0.335,
+  "aspect": 1.39,
+  "focusX": 0.46,
+  "focusY": 0.52,
+  "margin": 0.043,
+  "guide": "#305cfa",
+  "shape": "arrow",
+  "dots": 0.14
+}

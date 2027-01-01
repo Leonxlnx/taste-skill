@@ -1,0 +1,29 @@
+{
+  "pointerX": 0.476,
+  "pointerY": 0.26,
+  "lag": 0.24,
+  "follow": true,
+  "returnHome": true,
+  "label": "Fiber optic fan",
+  "paper": "#040e1b",
+  "colors": [
+    "#0329a2",
+    "#0f91f6",
+    "#73ddd2",
+    "#ffffff"
+  ],
+  "rays": 1095,
+  "length": 0.941,
+  "angle": 163,
+  "core": 0.074,
+  "halo": 1,
+  "energy": 1.09,
+  "stretch": 1.4,
+  "width": 1.04,
+  "twinkle": 0.268,
+  "bend": 0.14,
+  "seed": 84317,
+  "grain": 0.318,
+  "speed": 0.65,
+  "pigment": false
+}

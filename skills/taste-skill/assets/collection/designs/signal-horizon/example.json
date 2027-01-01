@@ -1,0 +1,47 @@
+{
+  "label": "A relay above an icy horizon",
+  "texture": "media/transit/freeze.webp",
+  "space": "#080b1b",
+  "deep": "#212456",
+  "dawn": "#39c7bc",
+  "ice": "#657bd4",
+  "rim": "#d7faff",
+  "signal": "#ffb378",
+  "pulse": "#ffefc6",
+  "wing": "#285ac2",
+  "trim": "#e99b53",
+  "grain": 0.4,
+  "relief": 0.86,
+  "seed": 73,
+  "stars": 1,
+  "brightness": 1,
+  "lineWeight": 1,
+  "trail": 0.115,
+  "span": 0.58,
+  "height": 0.81,
+  "curve": 0.56,
+  "craftScale": 1,
+  "craftX": 0.806,
+  "craftY": 0.47,
+  "bank": -7,
+  "src": "",
+  "speed": 1,
+  "interactive": true,
+  "stations": [
+    {
+      "name": "Western ridge",
+      "position": 0.16,
+      "inset": 0.14
+    },
+    {
+      "name": "Central ice shelf",
+      "position": 0.51,
+      "inset": 0.19
+    },
+    {
+      "name": "Eastern pass",
+      "position": 0.805,
+      "inset": 0.135
+    }
+  ]
+}

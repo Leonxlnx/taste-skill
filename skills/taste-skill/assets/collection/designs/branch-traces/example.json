@@ -1,0 +1,51 @@
+{
+  "label": "Sound post-production",
+  "showBranches": true,
+  "showPlot": true,
+  "interactive": true,
+  "selected": 0,
+  "branchWidth": 0.555,
+  "background": "#0c1016",
+  "track": "#192029",
+  "outline": "#3b4855",
+  "text": "#e0e6ef",
+  "muted": "#a1abbb",
+  "cutoff": "#ff8070",
+  "font": "Inter Tight",
+  "captionFont": "IBM Plex Mono",
+  "size": 1,
+  "stroke": 1.55,
+  "duration": 460,
+  "deadline": 50,
+  "tail": 7,
+  "unit": "scenes",
+  "interval": "Day",
+  "intake": [
+    "Edit",
+    "Lock"
+  ],
+  "lanes": [
+    {
+      "title": "Sound effects",
+      "color": "#6ae2bc",
+      "offset": 0.03,
+      "markers": [16, 33],
+      "counts": [1, 3, 1, 1, 4, 2, 4, 2, 1, 2, 3, 1, 0, 2, 3, 5, 4, 3, 5, 2, 1, 1, 2, 2, 2, 3, 5, 2, 3, 0, 2, 1, 2, 4, 3, 5, 3, 3, 1, 1, 1, 3, 2, 1, 4, 2]
+    },
+    {
+      "title": "Dialogue edit",
+      "color": "#b3a5ff",
+      "offset": 0.31,
+      "markers": [12, 29, 41],
+      "counts": [2, 2, 4, 3, 7, 5, 4, 4, 3, 2, 3, 4, 6, 6, 6, 4, 4, 2, 3, 2, 1, 5, 5, 6, 5, 7, 4, 2, 3, 2, 2, 4, 3, 4, 1, 1, 2, 1, 2, 2, 0, 1, 0, 1, 0, 0]
+    },
+    {
+      "title": "Music cues",
+      "color": "#f8bf79",
+      "offset": 0.78,
+      "markers": [21, 36],
+      "counts": [0, 1, 1, 2, 3, 3, 4, 3, 3, 2, 1, 1, 1, 0, 1, 4, 4, 4, 3, 1, 1, 0, 1, 1, 1, 1, 3, 3, 4, 4, 2, 1, 1, 1, 1, 1, 2, 2, 3, 4, 4, 3, 2, 1, 1, 2]
+    }
+  ],
+  "unitSingular": "scene"
+}

@@ -1,0 +1,29 @@
+{
+  "image": "media/valley/boardwalk.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Perforated trail print",
+  "backImage": "media/museum/m39737.webp",
+  "paper": "#ebe3b7",
+  "colors": [
+    "#8f3c1f",
+    "#244b33"
+  ],
+  "columns": 15,
+  "margin": 1,
+  "diameter": 0.789,
+  "threshold": 0.259,
+  "drift": 0.139,
+  "bleed": 0.187,
+  "wash": 0.238,
+  "rail": true,
+  "speed": 0.257,
+  "grain": 0.31,
+  "seed": 127
+}

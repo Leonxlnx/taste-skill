@@ -1,0 +1,19 @@
+{
+  "name": "Offset display samples on a shared baseline",
+  "section": "Offset display samples on a shared baseline",
+  "source": "Analogue",
+  "reviewId": "R243",
+  "url": "https://www.analogue.co/pocket",
+  "sourceLabel": "Official site",
+  "reference": "https://www.analogue.co/pocket",
+  "observed": "2026-12-29",
+  "adaptation": "Six different display treatments of a building facade are printed on inclined samples. Light and dark colors replace highlights and shadows independently, with a second layer of scan lines.",
+  "interaction": "Change any filter's ink, highlights, amount and input photo. Set angle, visible strip, scan strength and expansion.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      18
+    ]
+  }
+}

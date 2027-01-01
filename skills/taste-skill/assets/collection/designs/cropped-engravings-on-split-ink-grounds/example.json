@@ -1,0 +1,60 @@
+{
+  "font": "Georgia, serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Shift three engraved natural history plates",
+  "paper": "#f8f6f0",
+  "grain": 0.11,
+  "seed": 233,
+  "gap": 0.038,
+  "radius": 0.015,
+  "movement": 0.065,
+  "weight": 1,
+  "items": [
+    {
+      "plate": "scallop",
+      "src": "",
+      "x": 0.51,
+      "y": 0.49,
+      "size": 1.43,
+      "turn": 25,
+      "seam": 0.72,
+      "left": "#dfdfd1",
+      "right": "#a3c4c6",
+      "ink": "#152c35",
+      "grid": "lines",
+      "negative": false
+    },
+    {
+      "plate": "dial",
+      "src": "",
+      "x": 0.51,
+      "y": 0.83,
+      "size": 1.65,
+      "turn": -8,
+      "seam": 0.51,
+      "left": "#f9edda",
+      "right": "#fab783",
+      "ink": "#231b21",
+      "grid": "dots",
+      "negative": false
+    },
+    {
+      "plate": "radiolarian",
+      "src": "",
+      "x": 0.69,
+      "y": 0.45,
+      "size": 0.99,
+      "turn": 9,
+      "seam": 0.22,
+      "left": "#b8b958",
+      "right": "#222636",
+      "ink": "#fff4d8",
+      "grid": "none",
+      "negative": true
+    }
+  ]
+}

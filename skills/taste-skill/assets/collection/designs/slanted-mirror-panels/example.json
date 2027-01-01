@@ -1,0 +1,61 @@
+{
+  "image": "media/turntable/camera-view-01.webp",
+  "pointerX": 0.52,
+  "pointerY": 0.541,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Mirrored lens panels",
+  "items": [
+    {
+      "name": "Camera 01 · View 30°",
+      "src": "media/turntable/camera-view-03.webp"
+    },
+    {
+      "name": "Camera 01 · View 150°",
+      "src": "media/turntable/camera-view-15.webp"
+    },
+    {
+      "name": "Camera 01 · View 330°",
+      "src": "media/turntable/camera-view-33.webp"
+    },
+    {
+      "name": "Camera 01 · View 40°",
+      "src": "media/turntable/camera-view-04.webp"
+    },
+    {
+      "name": "Camera 01 · View 250°",
+      "src": "media/turntable/camera-view-25.webp"
+    },
+    {
+      "name": "Camera 01 · View 170°",
+      "src": "media/turntable/camera-view-17.webp"
+    },
+    {
+      "name": "Camera 01 · View 290°",
+      "src": "media/turntable/camera-view-29.webp"
+    }
+  ],
+  "paper": "#261b13",
+  "colors": [
+    "#ffdcbc",
+    "#b56c47",
+    "#572114",
+    "#a94e31",
+    "#fdf4d5"
+  ],
+  "panels": 8,
+  "angle": -16,
+  "contrast": 0.663,
+  "floor": 0.711,
+  "rearSize": 1.04,
+  "reflection": 0.676,
+  "size": 0.728,
+  "breakup": 0.39,
+  "depth": 0.18,
+  "tilt": 0.14,
+  "tint": 0.145,
+  "seed": 2315,
+  "grain": 0.25,
+  "speed": 0.28
+}

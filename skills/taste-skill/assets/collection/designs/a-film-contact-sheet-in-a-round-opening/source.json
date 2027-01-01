@@ -1,0 +1,19 @@
+{
+  "name": "A film contact sheet in a round opening",
+  "section": "A film contact sheet in a round opening",
+  "source": "Waymo",
+  "reviewId": "R312",
+  "url": "https://waymo.com/safety/",
+  "sourceLabel": "Official site",
+  "reference": "https://waymo.com/safety/",
+  "observed": "2026-12-29",
+  "adaptation": "A circular contact sheet of street fashion retains one shared mask while the selected print opens. An enlargement cue crosses both white gutters at their intersection.",
+  "interaction": "Size the opening and adjust the intersection, gutter, crop centers and button size. Activate any quadrant with pointer or keyboard.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      4
+    ]
+  }
+}

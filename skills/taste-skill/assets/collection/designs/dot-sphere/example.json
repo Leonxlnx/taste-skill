@@ -1,0 +1,23 @@
+{
+  "alt": "An orbit of illuminated glass beads",
+  "background": "#b7bde4",
+  "haze": "#f6cddd",
+  "shadow": "#4810b2",
+  "mid": "#b347f6",
+  "light": "#ffa0c3",
+  "core": "#fff5f1",
+  "spark": "#fffdfa",
+  "count": 11500,
+  "seed": 42,
+  "scale": 0.82,
+  "dotSize": 1,
+  "roughness": 0.82,
+  "openness": 0.72,
+  "pitch": -0.19,
+  "yaw": 0.14,
+  "roll": 0.13,
+  "speed": 0.52,
+  "turbulence": 0.75,
+  "glow": 0.87,
+  "interactive": true
+}

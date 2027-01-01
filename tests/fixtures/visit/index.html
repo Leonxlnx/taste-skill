@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local inspection fixture</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;color:#171510;background:#fffcf6;font:18px/1.5 system-ui}
+section{min-height:84svh;padding:3rem 6vw}
+section+section{background:#e5e1d8}
+</style>
+<main>
+<section><h1>Concert programme</h1><a href="#dates" data-primary>Find a date</a></section>
+<section id="dates"><h2>Dates</h2><p>Thursday, 19.30</p></section>
+</main>
+<script>
+if(location.search==='?missing'){
+  const image=new Image()
+  image.src='missing.webp?personal=sensitive'
+  image.alt=''
+  document.querySelector('main').append(image)
+  setTimeout(()=>{throw new TypeError('fixture-value')},40)
+}
+</script>
+</html>

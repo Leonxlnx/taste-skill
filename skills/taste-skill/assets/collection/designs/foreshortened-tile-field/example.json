@@ -1,0 +1,142 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#a3dbce",
+  "ink": "#0a211d",
+  "colors": [
+    "#f9f8ef",
+    "#202330",
+    "#e7e867",
+    "#d7e7e3"
+  ],
+  "items": [
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "col": 1,
+      "row": 0,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png",
+      "col": 2,
+      "row": 0,
+      "tile": 2,
+      "inset": 0.16
+    },
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png",
+      "col": 3,
+      "row": 0,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "col": 0,
+      "row": 1,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "col": 1,
+      "row": 1,
+      "tile": 1,
+      "inset": 0.16
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "col": 2,
+      "row": 1,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "col": 3,
+      "row": 1,
+      "tile": 1,
+      "inset": 0.18
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "col": 4,
+      "row": 1,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Astro",
+      "src": "media/devicon/astro.png",
+      "col": 0,
+      "row": 2,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "col": 1,
+      "row": 2,
+      "tile": 1,
+      "inset": 0.16
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "col": 2,
+      "row": 2,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "col": 3,
+      "row": 2,
+      "tile": 2,
+      "inset": 0.16
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "col": 4,
+      "row": 2,
+      "tile": 1,
+      "inset": 0.16
+    },
+    {
+      "name": "Godot",
+      "src": "media/devicon/godot.png",
+      "col": 1,
+      "row": 3,
+      "tile": 0,
+      "inset": 0.16
+    },
+    {
+      "name": "Nuxt",
+      "src": "media/devicon/nuxtjs.png",
+      "col": 2,
+      "row": 3,
+      "tile": 1,
+      "inset": 0.16
+    }
+  ],
+  "first": 7,
+  "angle": -37,
+  "tilt": 0.574,
+  "scale": 0.993,
+  "lift": 0.197,
+  "radius": 0.191,
+  "gap": 0.137,
+  "shadow": 0.23
+}

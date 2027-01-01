@@ -1,0 +1,30 @@
+[
+  {
+    "file": "coast-mask.png",
+    "title": "Land coverage mask with lakes removed, equirectangular, 1:50m",
+    "creator": "Natural Earth contributors",
+    "license": "Public domain",
+    "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "source": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+    "width": 3072,
+    "height": 1536,
+    "underlying": [
+      {
+        "file": "ne_50m_lakes",
+        "title": "Lakes and reservoirs",
+        "creator": "Natural Earth contributors",
+        "license": "Public domain",
+        "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+        "source": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-lakes-reservoirs/"
+      },
+      {
+        "file": "ne_50m_populated_places_simple",
+        "title": "Sample city positions",
+        "creator": "Natural Earth contributors",
+        "license": "Public domain",
+        "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+        "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/"
+      }
+    ]
+  }
+]

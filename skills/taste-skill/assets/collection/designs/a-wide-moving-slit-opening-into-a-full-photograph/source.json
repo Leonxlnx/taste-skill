@@ -1,0 +1,20 @@
+{
+  "name": "A wide moving slit opening into a full photograph",
+  "section": "A wide moving slit opening into a full photograph",
+  "source": "Ford M-Sport Raptor T1+",
+  "reviewId": "R225",
+  "url": "https://www.msport-raptor.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/ford-m-sport-raptor-t1",
+  "observed": "2026-12-29",
+  "adaptation": "A thin crop of track curves toward a second athletics picture. The opening expands around a chosen horizon. A separate path is registered to stage coordinates and stays visible above and below the window.",
+  "interaction": "Scrub to expand the slit, move vertically to place the horizon, edit the path knots or remove the route. Choose independent crops for the two pictures.",
+  "kind": "Effect",
+  "award": "Site of the Day · Feb 22, 2025",
+  "lists": {
+    "route": [
+      2,
+      60
+    ]
+  }
+}

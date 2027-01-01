@@ -1,0 +1,116 @@
+{
+  "label": "Studies of built space",
+  "paper": "#f3f1e9",
+  "font": "Inter Tight",
+  "lettering": "#fbf8ee",
+  "captionScale": 1,
+  "columns": 4.7,
+  "compactColumns": 3.1,
+  "aspect": 0.711,
+  "gutter": 0.082,
+  "corner": 3.6,
+  "angle": -24,
+  "tilt": 48,
+  "perspective": 2.55,
+  "stagger": 0.18,
+  "edgeBlur": 2.2,
+  "start": 0,
+  "settle": 475,
+  "images": [
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Sunlight across red steel stairs",
+      "x": 50,
+      "y": 50,
+      "caption": "Red\nlanding",
+      "placement": "bottom",
+      "weight": 820
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "Concrete balconies against clear sky",
+      "x": 48,
+      "y": 50,
+      "caption": "",
+      "placement": "top"
+    },
+    {
+      "src": "media/form/coat.webp",
+      "alt": "A dark coat hanging in a white hallway",
+      "x": 48,
+      "y": 50,
+      "caption": "Still\nroom",
+      "placement": "top",
+      "ink": "#241e1b",
+      "weight": 760
+    },
+    {
+      "src": "media/form/structure.webp",
+      "alt": "Open bays of a concrete structure",
+      "x": 56,
+      "y": 50,
+      "caption": "",
+      "placement": "bottom"
+    },
+    {
+      "src": "media/form/passage.webp",
+      "alt": "A corridor with bright red doors",
+      "x": 50,
+      "y": 55,
+      "caption": "Between",
+      "placement": "bottom",
+      "weight": 560
+    },
+    {
+      "src": "media/form/flight-two.webp",
+      "alt": "A stairway beside concrete walls against blue sky",
+      "x": 48,
+      "y": 55,
+      "caption": "Above",
+      "placement": "top",
+      "weight": 510
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "A warm beam of sunlight through an atrium",
+      "x": 44,
+      "y": 50,
+      "caption": "",
+      "placement": "top"
+    },
+    {
+      "src": "media/form/diagonal.webp",
+      "alt": "A sharp triangle of light crossing a handrail",
+      "x": 48,
+      "y": 50,
+      "caption": "Hard\nlight",
+      "placement": "bottom",
+      "weight": 850
+    },
+    {
+      "src": "media/form/wall.webp",
+      "alt": "A pale jacket in angled window light",
+      "x": 57,
+      "y": 45,
+      "caption": "",
+      "placement": "top"
+    },
+    {
+      "src": "media/form/facade.webp",
+      "alt": "A solitary figure surrounded by tall concrete columns",
+      "x": 60,
+      "y": 50,
+      "caption": "Scale",
+      "placement": "top",
+      "weight": 710
+    },
+    {
+      "src": "media/form/seat.webp",
+      "alt": "A black armchair in high window light",
+      "x": 47,
+      "y": 50,
+      "caption": "",
+      "placement": "bottom"
+    }
+  ]
+}

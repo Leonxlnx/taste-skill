@@ -1,0 +1,100 @@
+{
+  "paper": "#f9d44e",
+  "ink": "#181514",
+  "colors": [
+    "#fa673b",
+    "#688fff",
+    "#fffdf2"
+  ],
+  "stroke": 3.85,
+  "scale": 1,
+  "seed": 0,
+  "speed": 0,
+  "clearWidth": 0.54,
+  "clearHeight": 0.34,
+  "centerX": 0.5,
+  "centerY": 0.5,
+  "turnPortrait": true,
+  "motifs": [
+    {
+      "kind": "pencil",
+      "edge": "top",
+      "at": 0.087,
+      "inset": 34,
+      "size": 325,
+      "angle": 43,
+      "color": 0,
+      "src": ""
+    },
+    {
+      "kind": "clip",
+      "edge": "top",
+      "at": 0.425,
+      "inset": 14,
+      "size": 221,
+      "angle": 25,
+      "color": 2,
+      "src": ""
+    },
+    {
+      "kind": "swatches",
+      "edge": "top",
+      "at": 0.837,
+      "inset": 31,
+      "size": 261,
+      "angle": 17,
+      "color": 1,
+      "src": ""
+    },
+    {
+      "kind": "scissors",
+      "edge": "right",
+      "at": 0.532,
+      "inset": 64,
+      "size": 304,
+      "angle": -12,
+      "color": 0,
+      "src": ""
+    },
+    {
+      "kind": "protractor",
+      "edge": "bottom",
+      "at": 0.899,
+      "inset": 2,
+      "size": 328,
+      "angle": -13,
+      "color": 2,
+      "src": ""
+    },
+    {
+      "kind": "tape",
+      "edge": "bottom",
+      "at": 0.552,
+      "inset": 23,
+      "size": 260,
+      "angle": -22,
+      "color": 0,
+      "src": ""
+    },
+    {
+      "kind": "ruler",
+      "edge": "bottom",
+      "at": 0.227,
+      "inset": -4,
+      "size": 365,
+      "angle": -49,
+      "color": 1,
+      "src": ""
+    },
+    {
+      "kind": "binder",
+      "edge": "left",
+      "at": 0.621,
+      "inset": 21,
+      "size": 277,
+      "angle": 158,
+      "color": 1,
+      "src": ""
+    }
+  ]
+}

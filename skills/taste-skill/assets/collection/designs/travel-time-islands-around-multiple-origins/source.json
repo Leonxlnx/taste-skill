@@ -1,0 +1,19 @@
+{
+  "name": "Travel-time islands around multiple origins",
+  "section": "Travel-time islands around multiple origins",
+  "source": "Mapbox",
+  "reviewId": "R379",
+  "url": "https://www.mapbox.com/navigation",
+  "sourceLabel": "Official site",
+  "reference": "https://www.mapbox.com/navigation",
+  "observed": "2026-12-29",
+  "adaptation": "Four Boston origins use one distance budget. Color shows the neighborhoods reached along connected roads, with a lightly feathered edge. Optional supplied polygons replace calculated estimates for actual accessibility data.",
+  "interaction": "Select a letter or use arrows. Edit the origins, minutes, travel rate, names and map appearance. To show measured regions, supply normalized polygon rings per point.",
+  "kind": "Data",
+  "lists": {
+    "locations": [
+      1,
+      8
+    ]
+  }
+}

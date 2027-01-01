@@ -1,0 +1,13 @@
+{
+  "name": "Glazed cellular mosaic",
+  "section": "Glazed cellular mosaic",
+  "source": "Anthropic",
+  "reviewId": "R014",
+  "url": "https://www.anthropic.com/research",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/research",
+  "observed": "2026-12-29",
+  "adaptation": "A tessellation of hand-rounded shapes shares a warped grout network. Cobalt pigment pools among bottle-green cells. A shallow wash catches two patches of light across the joints.",
+  "interaction": "Change cell size, lead line width, porosity, relaxation and glaze density. Regenerate the cuts with a seed and optionally let the light move over the fixed tiles.",
+  "kind": "Background"
+}

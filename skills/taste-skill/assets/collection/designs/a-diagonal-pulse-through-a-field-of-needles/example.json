@@ -1,0 +1,25 @@
+{
+  "paper": "#f0f3f6",
+  "colors": [
+    "#30445b",
+    "#234bdf",
+    "#248d93"
+  ],
+  "pitch": 18,
+  "rowsPerStep": 1.12,
+  "length": 0.79,
+  "weight": 1.6,
+  "angle": -27,
+  "bend": 76,
+  "spread": 0.201,
+  "phase": 0.46,
+  "clearWidth": 0.27,
+  "clearHeight": 0.135,
+  "centerX": 0.46,
+  "centerY": 0.52,
+  "follow": true,
+  "roundCaps": true,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.57
+}

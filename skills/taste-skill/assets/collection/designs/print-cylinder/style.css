@@ -1,0 +1,18 @@
+.print-cylinder {
+  width:100%; height:100%; position:relative; isolation:isolate; overflow:hidden;
+  touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;
+}
+.print-cylinder[tabindex="0"] { cursor:grab }
+.print-cylinder.is-held { cursor:grabbing }
+.print-cylinder:focus-visible { outline:2px solid #6d77ba; outline-offset:-4px }
+.print-cylinder .surface { position:absolute; inset:0; width:100%; height:100% }
+.print-cylinder .paper-band {
+  position:absolute; width:0; height:0; transform-style:preserve-3d; perspective-origin:0 0;
+}
+.print-cylinder .poster {
+  position:absolute; width:var(--pw); height:var(--ph);
+  left:calc(-0.5 * var(--pw)); top:calc(-0.5 * var(--ph)); background:#171419;
+}
+.print-cylinder .ink { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none }
+.print-cylinder .description { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; pointer-events:none; }

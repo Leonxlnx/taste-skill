@@ -1,0 +1,13 @@
+{
+  "name": "Liquid light inside a dark emblem",
+  "section": "Liquid light inside a dark emblem",
+  "source": "Apple WWDC",
+  "reviewId": "R298",
+  "url": "https://developer.apple.com/wwdc26/",
+  "sourceLabel": "Official site",
+  "reference": "https://developer.apple.com/wwdc26/",
+  "observed": "2026-12-29",
+  "adaptation": "A dark double-storey letter contains a sloping pool of silver light. A small amber reflection travels around the shoulder while blue highlights roll over the rim.",
+  "interaction": "Edit the letter or use a cutout. Tilt the liquid, slide its level, and vary ripple height, wavelength, edge thickness and the strength of the reflected glow.",
+  "kind": "Effect"
+}

@@ -1,0 +1,163 @@
+{
+  "name": "Understory",
+  "label": "Understory, a photographic study of wild fungi",
+  "indexLabel": "Photo index",
+  "closeLabel": "Close",
+  "studiesLabel": "Choose a study",
+  "unit": "photographs",
+  "previousLabel": "Previous photograph",
+  "nextLabel": "Next photograph",
+  "creditLabel": "Photograph by",
+  "font": "Inter Tight, sans-serif",
+  "textFont": "Newsreader, Georgia, serif",
+  "titleWeight": 510,
+  "gallery": "#11160f",
+  "imageDuration": 740,
+  "start": 0,
+  "compactRadius": 0.353,
+  "dial": {
+    "font": "Inter Tight, sans-serif",
+    "captionFont": "Inter Tight, sans-serif",
+    "weight": 555,
+    "startAngle": -90,
+    "radius": 0.277,
+    "dotScale": 0.94,
+    "lineWidth": 1.28,
+    "innerGap": 0.35,
+    "ink": "#fffdf3",
+    "highlight": "#f0f957",
+    "shade": "#07120d",
+    "opacity": 0.19,
+    "centerShade": 0.56,
+    "duration": 565,
+    "showTitle": true
+  },
+  "studies": [
+    {
+      "title": "A flash of red",
+      "tab": "Caps",
+      "description": "In {count} of the {total} photographs, white flecks break up the scarlet surface of a cap.",
+      "photos": [
+        {
+          "title": "Out of the moss",
+          "src": "media/scenes/smallcap.webp",
+          "alt": "A small round cap with white spots standing in dark green moss",
+          "credit": "Egor Vikhrev",
+          "focusX": 2,
+          "focusY": 54,
+          "zoom": 1.49,
+          "compact": {
+            "focusX": 48,
+            "focusY": 32,
+            "zoom": 1.24
+          }
+        },
+        {
+          "title": "Three buttons",
+          "src": "media/scenes/cap.webp",
+          "alt": "Three young red mushrooms covered in pale scales on the forest floor",
+          "credit": "Robert Mertl",
+          "focusX": 56,
+          "focusY": 48,
+          "zoom": 1
+        },
+        {
+          "title": "A broad brim",
+          "src": "media/scenes/agaric.webp",
+          "alt": "A wide red mushroom cap on a white stem among copper leaves",
+          "credit": "claudiu ilinca",
+          "focusX": 62,
+          "focusY": 46,
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "title": "Beneath the cap",
+      "tab": "Gills",
+      "description": "{count} of the {total} photographs trace the gills as they fan out from the stem.",
+      "photos": [
+        {
+          "title": "Golden fan",
+          "src": "media/scenes/fan.webp",
+          "alt": "A golden stem surrounded by pale mushroom gills",
+          "credit": "Skyler Ewing",
+          "focusX": 52,
+          "focusY": 91,
+          "zoom": 1,
+          "compact": {
+            "focusX": 51,
+            "focusY": 50,
+            "zoom": 1
+          }
+        },
+        {
+          "title": "Scalloped edge",
+          "src": "media/scenes/brown.webp",
+          "alt": "The peach underside of a mushroom against a black background",
+          "credit": "Timothy Dykes",
+          "focusX": 53,
+          "focusY": 49,
+          "zoom": 1
+        },
+        {
+          "title": "In profile",
+          "src": "media/scenes/stipe.webp",
+          "alt": "A brown mushroom seen from the side with a pale stem and dark gills",
+          "credit": "Vadym Alyekseyenko",
+          "focusX": 46,
+          "focusY": 42,
+          "zoom": 1
+        },
+        {
+          "title": "Fold upon fold",
+          "src": "media/scenes/gills.webp",
+          "alt": "Undulating grey and brown gills seen in extreme close-up",
+          "credit": "Kelly Hardwick",
+          "focusX": 54,
+          "focusY": 50,
+          "zoom": 1
+        },
+        {
+          "title": "Turning over",
+          "src": "media/scenes/under.webp",
+          "alt": "The weathered underside of a mushroom on fallen leaves",
+          "credit": "Haberdoedas",
+          "focusX": 51,
+          "focusY": 49,
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "title": "Sharing a foothold",
+      "tab": "Clusters",
+      "description": "In {count} of the {total} photographs, golden clusters follow a root or a mossy log.",
+      "photos": [
+        {
+          "title": "Along the log",
+          "src": "media/scenes/cluster.webp",
+          "alt": "A chain of orange mushrooms following a mossy log into the distance",
+          "credit": "Madalozzo",
+          "focusX": 52,
+          "focusY": 61,
+          "zoom": 1,
+          "compact": {
+            "focusX": 74,
+            "focusY": 45,
+            "zoom": 1
+          }
+        },
+        {
+          "title": "A knot of stems",
+          "src": "media/scenes/golden.webp",
+          "alt": "Golden mushrooms growing together at the foot of a tree",
+          "credit": "Gerardo Martin Fernandez Vallejo",
+          "focusX": 45,
+          "focusY": 56,
+          "zoom": 1
+        }
+      ]
+    }
+  ]
+}

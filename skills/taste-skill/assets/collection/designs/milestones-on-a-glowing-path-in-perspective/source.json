@@ -1,0 +1,20 @@
+{
+  "name": "Milestones on a glowing path in perspective",
+  "section": "Milestones on a glowing path in perspective",
+  "source": "Superpower",
+  "reviewId": "R173",
+  "url": "https://superpower.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/superpower",
+  "observed": "2026-12-29",
+  "adaptation": "A luminous timeline that follows a real time scale over a foreshortened curve. A tan halo marks the selected project phase.",
+  "interaction": "Select a checkpoint or use the keyboard to travel along the path. Set elapsed time, perspective, bend count, tick spacing and highlight radius.",
+  "kind": "Data",
+  "award": "Site of the Day · Aug 13, 2024",
+  "lists": {
+    "milestones": [
+      1,
+      20
+    ]
+  }
+}

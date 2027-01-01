@@ -1,0 +1,61 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Ancient glass in pairs",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.43,
+  "duration": 0.64,
+  "paper": "#0d0e17",
+  "ink": "#f3ebdc",
+  "colors": [
+    "#89a5bb",
+    "#d5804d",
+    "#8aa19d"
+  ],
+  "items": [
+    {
+      "name": "Midnight",
+      "src": "media/ceramics/met-249998.webp",
+      "profile": "249998",
+      "companion": {
+        "name": "Long neck",
+        "src": "media/ceramics/met-245473.webp",
+        "profile": "245473"
+      },
+      "ratio": 0.59,
+      "offset": 0.34
+    },
+    {
+      "name": "Saffron",
+      "src": "media/ceramics/met-253003.webp",
+      "profile": "253003",
+      "companion": {
+        "name": "Cobalt",
+        "src": "media/ceramics/met-239764.webp",
+        "profile": "239764"
+      },
+      "ratio": 0.66,
+      "offset": 0.4
+    },
+    {
+      "name": "Flint",
+      "src": "media/ceramics/met-250006.webp",
+      "profile": "250006",
+      "companion": {
+        "name": "Feather",
+        "src": "media/ceramics/met-245767.webp",
+        "profile": "245767"
+      },
+      "ratio": 0.72,
+      "offset": 0.34
+    }
+  ],
+  "horizon": 0.565,
+  "mirror": 0.52,
+  "size": 0.56,
+  "light": 0.96,
+  "depth": 0.79,
+  "grain": 0.25,
+  "seed": 233
+}

@@ -1,0 +1,58 @@
+.taste-parts {
+  --parts-ink: #461916;
+  --parts-paper: #fff1d2;
+  container-type: inline-size;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  display: grid;
+  align-content: safe center;
+  font-family: var(--parts-font, inherit);
+  background: var(--parts-paper);
+  color: var(--parts-ink);
+}
+.taste-parts * { box-sizing: border-box }
+.taste-parts [data-visual] {
+  position: relative;
+  aspect-ratio: 1130 / 654;
+  width: min(94%, 70vh, 550px);
+  margin: 3cqi auto 1cqi;
+  filter: drop-shadow(0 1.6cqi 2cqi #6634151a);
+}
+.taste-parts [data-layer], .taste-parts img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.taste-parts [data-failed] img { visibility: hidden }
+.taste-parts [data-visual] + div {
+  padding: clamp(14px, 4cqi, 42px);
+  padding-top: 0;
+  width: min(100%, 585px);
+  justify-self: center;
+}
+.taste-parts button {
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.taste-parts button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.taste-parts .part-names, .taste-parts .part-choices { display: grid; gap: .55em }
+.taste-parts .part-names { grid-template-columns: repeat(auto-fit,minmax(min(103px,100%),1fr)); margin-bottom: 16px }
+.taste-parts [data-target] { border-bottom: 2px solid transparent; font-size: clamp(20px,5.3cqi,29px); line-height: 1.09 }
+.taste-parts [data-target][aria-pressed=true] { border-color: currentColor }
+.taste-parts small { display: block; font-size: 13px; margin-bottom: 6px }
+.taste-parts .part-choices { grid-template-columns: repeat(auto-fit,minmax(min(124px,100%),1fr)); padding-bottom: 4px }
+.taste-parts [data-sample] { border-radius: 999px; border: 1px solid currentColor }
+.taste-parts [data-sample][aria-pressed=true] { color: var(--parts-paper); background: var(--parts-ink); outline-color: var(--parts-ink) }
+.taste-parts .part-notice { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+@media (hover:hover) { .taste-parts button:hover { text-decoration: underline; text-underline-offset: .15em } }

@@ -1,0 +1,10 @@
+.view-logo-globe-to-rows{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-logo-globe-to-rows>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-logo-globe-to-rows button{position:absolute;background:transparent;appearance:none;margin:0;padding:0;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.view-logo-globe-to-rows .area{position:absolute;inset:0 0 auto;overflow:hidden;touch-action:pan-y pinch-zoom;scrollbar-width:thin}
+.view-logo-globe-to-rows .marks{position:relative;cursor:grab}
+.view-logo-globe-to-rows .marks button{touch-action:pan-y pinch-zoom}
+.view-logo-globe-to-rows .marks.dragging,.view-logo-globe-to-rows .marks.dragging button{cursor:grabbing}
+.view-logo-globe-to-rows button:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:8px}
+.view-logo-globe-to-rows .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.view-logo-globe-to-rows > button:focus-visible{outline-offset:3px;border-radius:60px}

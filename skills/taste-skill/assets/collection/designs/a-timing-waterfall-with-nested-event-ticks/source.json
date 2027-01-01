@@ -1,0 +1,19 @@
+{
+  "name": "A timing waterfall with nested event ticks",
+  "section": "A timing waterfall with nested event ticks",
+  "source": "Vercel Observability",
+  "reviewId": "R339",
+  "url": "https://vercel.com/products/observability",
+  "sourceLabel": "Official site",
+  "reference": "https://vercel.com/products/observability",
+  "observed": "2026-12-29",
+  "adaptation": "One request is decomposed into overlapping time spans with internal event ticks. Disjoint sibling operations can share a lane. The selected span is traced to its parent.",
+  "interaction": "Select a bar for its duration, parent, start and relative offset. Edit spans, marks, parent references, grouping and the unit of time.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      60
+    ]
+  }
+}

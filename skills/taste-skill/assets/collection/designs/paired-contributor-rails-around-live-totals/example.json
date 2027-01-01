@@ -1,0 +1,289 @@
+{
+  "font": "\"Archivo\",Arial,sans-serif",
+  "paper": "#f8f6f0",
+  "ink": "#141411",
+  "colors": [
+    "#e55d2e",
+    "#0f6f79",
+    "#47533a",
+    "#711b1a"
+  ],
+  "metrics": [
+    {
+      "name": "Negatives",
+      "value": "7,926"
+    },
+    {
+      "name": "Contributors",
+      "value": "128"
+    },
+    {
+      "name": "Collections",
+      "value": "40"
+    },
+    {
+      "name": "Exhibitions",
+      "value": "16"
+    }
+  ],
+  "members": [
+    {
+      "name": "Prevent forest fire",
+      "src": "media/prints/fire.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Silhouettes of dancers on a",
+      "src": "media/scroll/blue.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Protect birds",
+      "src": "media/prints/birds.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Red doors along an empty",
+      "src": "media/form/passage.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A beautiful white night-blooming cereus",
+      "src": "media/scenes/cereus.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "New York City municipal airports",
+      "src": "media/prints/airport.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Moon jellyfish glowing in blue",
+      "src": "media/cuts/moon.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Plains farms need trees",
+      "src": "media/prints/plains.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Dancers in dimly lit stage",
+      "src": "media/scroll/spot.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A reflective silver bottle and",
+      "src": "media/showrooms/pic-glass.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Halved orange on white background",
+      "src": "media/scroll/round.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Jacket on a sunlit wall",
+      "src": "media/form/wall.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Dancers in motion blur on",
+      "src": "media/scroll/movement.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Buckingham Fountain",
+      "src": "media/prints/fountain.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Ballerina in white tutu illuminated",
+      "src": "media/scroll/white.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Skateboarder jumping at concrete skatepark",
+      "src": "media/cuts/sunset.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Pile of colorful spools of",
+      "src": "media/scenes/spools.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A figure in a courtyard",
+      "src": "media/form/facade.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Silhouette of a bird of",
+      "src": "media/scroll/silhouette.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Two black camera lenses on",
+      "src": "media/company/lens-pair.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Friends laughing around a campfire",
+      "src": "media/community/embers.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Concrete terraces against a blue",
+      "src": "media/form/sky.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Spare our trees",
+      "src": "media/prints/trees.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Bioluminescent comb jellies glowing in",
+      "src": "media/cuts/comb.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A hot air balloon flies",
+      "src": "media/scroll/solo.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "a group of people walking",
+      "src": "media/community/sunset.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Dark coat beside a door",
+      "src": "media/form/coat.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A white magnolia flower blooming",
+      "src": "media/scenes/magnolia.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Protect your parks",
+      "src": "media/prints/parks.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Child in red tutu on",
+      "src": "media/scroll/red.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Pueblos of the Southwest",
+      "src": "media/prints/pueblos.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A translucent jellyfish with long",
+      "src": "media/scroll/drifter.webp",
+      "group": 2,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Sliced lemons arranged on a",
+      "src": "media/scroll/yellow.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Two ballet dancers perform on",
+      "src": "media/scroll/ballet.webp",
+      "group": 4,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A thin red light in",
+      "src": "media/form/ray.webp",
+      "group": 1,
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "They like winter in New",
+      "src": "media/prints/winter.webp",
+      "group": 3,
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "tileGap": 0.086,
+  "cornerRadius": 0.018,
+  "railSpacing": 0.14,
+  "density": 19,
+  "columns": 4,
+  "emphasis": 0.805
+}

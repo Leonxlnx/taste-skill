@@ -1,0 +1,23 @@
+{
+  "image": "media/scenes/brown.webp",
+  "label": "Gills under a mushroom cap",
+  "polarity": "Auto",
+  "fit": "Auto",
+  "copySpace": "Auto",
+  "reserve": 0.24,
+  "feather": 0.27,
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "rotation": 0,
+  "paper": "#190f10",
+  "tint": "#a24021",
+  "ink": "#ffdd93",
+  "exposure": -0.085,
+  "contrast": 0.97,
+  "relief": 1.16,
+  "angle": 112,
+  "grain": 0.31,
+  "seed": 3047,
+  "interactive": true
+}

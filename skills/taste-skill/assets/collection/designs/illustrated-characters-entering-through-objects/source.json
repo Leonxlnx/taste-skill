@@ -1,0 +1,19 @@
+{
+  "name": "Illustrated characters entering through objects",
+  "section": "Illustrated characters entering through objects",
+  "source": "Sentry",
+  "reviewId": "R388",
+  "url": "https://sentry.io/welcome/",
+  "sourceLabel": "Official site",
+  "reference": "https://sentry.io/welcome/",
+  "observed": "2026-12-29",
+  "adaptation": "A photographer dives through a yellow camera lens and appears in an instant print, holding a smaller print aloft. Turning bands recede into both openings while separate rims crop moving legs and sleeves at their actual points of contact.",
+  "interaction": "Move horizontally or press arrow keys to pass through the lens. Change the cast and inks, show either side alone or reorder the two scenes. The small photograph accepts your own image.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      2
+    ]
+  }
+}

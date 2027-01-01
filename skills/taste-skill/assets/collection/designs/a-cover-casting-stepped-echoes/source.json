@@ -1,0 +1,19 @@
+{
+  "name": "A cover casting stepped echoes",
+  "section": "A cover casting stepped echoes",
+  "source": "Apple Music",
+  "reviewId": "R274",
+  "url": "https://www.apple.com/apple-music/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/apple-music/",
+  "observed": "2026-12-29",
+  "adaptation": "A changing selection of dance photographs hangs above a deep set of softly reflecting square frames. A cropped copy of the active image appears on every step.",
+  "interaction": "Change the inset, number of copies, crop, spacing, depth, contact shadow and rate of expansion.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

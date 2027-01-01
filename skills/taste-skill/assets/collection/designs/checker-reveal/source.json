@@ -1,0 +1,20 @@
+{
+  "name": "Checker reveal",
+  "section": "Photo comparison",
+  "source": "Cyphr",
+  "reviewId": "R159",
+  "url": "https://www.cyphr.studio/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/cyphr",
+  "observed": "2026-12-29",
+  "adaptation": "A narrow band of image tiles moves between a photograph and its limited-color print. The two versions share a crop, so the subject stays still as the edge passes.",
+  "interaction": "Drag, tap or press the arrow keys to move the checker edge. Home and End isolate either version. Escape restores the initial split.",
+  "kind": "Effect",
+  "award": "Site of the Day · Aug 19, 2025",
+  "lists": {
+    "colors": [
+      2,
+      8
+    ]
+  }
+}

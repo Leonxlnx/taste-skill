@@ -1,0 +1,48 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0f0d0f",
+  "ink": "#f6f1e9",
+  "colors": [
+    "#ff5628",
+    "#ffc08c",
+    "#fff0d3"
+  ],
+  "milestones": [
+    {
+      "day": 0,
+      "name": "Research",
+      "date": "06 MAY"
+    },
+    {
+      "day": 11,
+      "name": "Pilot",
+      "date": "17 MAY"
+    },
+    {
+      "day": 24,
+      "name": "First run",
+      "date": "30 MAY"
+    },
+    {
+      "day": 43,
+      "name": "Delivery",
+      "date": "18 JUN"
+    },
+    {
+      "day": 59,
+      "name": "Field notes",
+      "date": "04 JUL"
+    }
+  ],
+  "first": 3,
+  "depth": 0.47,
+  "bends": 1.41,
+  "amplitude": 0.405,
+  "phase": 0.22,
+  "width": 1.43,
+  "light": 0.265,
+  "ticks": 96,
+  "grain": 0.25,
+  "seed": 210
+}

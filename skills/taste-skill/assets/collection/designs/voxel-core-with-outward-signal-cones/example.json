@@ -1,0 +1,49 @@
+{
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#0d111d",
+  "colors": [
+    "#66f8ec",
+    "#2a8dec",
+    "#4638c4",
+    "#d8fcff"
+  ],
+  "label": "Rotate the pixel telescope and its connected development tools",
+  "speed": 0.42,
+  "seed": 1124,
+  "tiles": 38,
+  "depth": 5,
+  "scale": 1,
+  "tilt": 13,
+  "azimuth": -19,
+  "ports": [
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png"
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png"
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png"
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png"
+    }
+  ],
+  "branches": 9,
+  "spread": 0.178,
+  "beams": 0.9,
+  "portSize": 0.132,
+  "solid": 0.934,
+  "threshold": 0.42,
+  "mask": "Alpha",
+  "faceLight": 0.53
+}

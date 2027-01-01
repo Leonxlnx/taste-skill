@@ -1,0 +1,151 @@
+{
+  "label": "Studies of the sea",
+  "ground": "#0b0c0d",
+  "ink": "#ffffff",
+  "font": "Inter Tight",
+  "detailFont": "IBM Plex Mono",
+  "titleScale": 1,
+  "titleWeight": 645,
+  "detailWeight": 400,
+  "activate": false,
+  "columns": 2.9,
+  "compactColumns": 1.47,
+  "aspect": 0.916,
+  "gap": 1.5,
+  "rounding": 3.75,
+  "bendX": 17,
+  "bendY": 13,
+  "perspective": 1.13,
+  "edgeLight": 0.47,
+  "rowStep": 5,
+  "start": 0,
+  "settle": 510,
+  "images": [
+    {
+      "src": "media/scenes/shoal.webp",
+      "alt": "Sea turtle among a school of fish",
+      "x": 51,
+      "y": 49,
+      "title": "The crossing",
+      "category": "Underwater",
+      "subject": "Sea turtle"
+    },
+    {
+      "src": "media/transit/cliff.webp",
+      "alt": "Waves breaking against a dark rocky headland",
+      "x": 41,
+      "y": 50,
+      "title": "Headland",
+      "category": "Coast",
+      "subject": "Sea cliffs"
+    },
+    {
+      "src": "media/scenes/cat.webp",
+      "alt": "A catamaran with white sails in turquoise water",
+      "x": 36,
+      "y": 52,
+      "title": "Under sail",
+      "category": "Open water",
+      "subject": "Catamaran"
+    },
+    {
+      "src": "media/scroll/sea.webp",
+      "alt": "Red rocks in shallow water under blue skies",
+      "x": 52,
+      "y": 48,
+      "title": "Low tide",
+      "category": "Coast",
+      "subject": "Rock pools"
+    },
+    {
+      "src": "media/scenes/seaarch.webp",
+      "alt": "Ocean framed by a stone arch",
+      "x": 50,
+      "y": 50,
+      "title": "Threshold",
+      "category": "Architecture",
+      "subject": "Stone arch"
+    },
+    {
+      "src": "media/transit/surf.webp",
+      "alt": "Foam from a breaking wave against dark blue water",
+      "x": 53,
+      "y": 50,
+      "title": "White water",
+      "category": "Coast",
+      "subject": "Surf"
+    },
+    {
+      "src": "media/scroll/kelpforest.webp",
+      "alt": "Golden light reaching into a kelp forest",
+      "x": 50,
+      "y": 52,
+      "title": "Sun shafts",
+      "category": "Underwater",
+      "subject": "Kelp forest"
+    },
+    {
+      "src": "media/scenes/island.webp",
+      "alt": "An island road between green trees and turquoise water",
+      "x": 48,
+      "y": 50,
+      "title": "Island road",
+      "category": "Aerial",
+      "subject": "Coastline"
+    },
+    {
+      "src": "media/scenes/sparkle.webp",
+      "alt": "An arch overlooking the sparkling sea",
+      "x": 47,
+      "y": 50,
+      "title": "Outlook",
+      "category": "Architecture",
+      "subject": "Archway"
+    },
+    {
+      "src": "media/cuts/pair.webp",
+      "alt": "Two orange jellyfish brightly lit against the dark",
+      "x": 49,
+      "y": 50,
+      "title": "A pair",
+      "category": "Aquatic life",
+      "subject": "Jellyfish"
+    },
+    {
+      "src": "media/community/boat.webp",
+      "alt": "Fishing boat silhouetted against the open water",
+      "x": 48,
+      "y": 56,
+      "title": "Offshore",
+      "category": "Open water",
+      "subject": "Fishing boat"
+    },
+    {
+      "src": "media/transit/ocean.webp",
+      "alt": "One wave breaking across the deep blue ocean",
+      "x": 53,
+      "y": 52,
+      "title": "Crest",
+      "category": "Open water",
+      "subject": "Waves"
+    },
+    {
+      "src": "media/scroll/drifter.webp",
+      "alt": "A luminous jellyfish with a trail of tentacles",
+      "x": 56,
+      "y": 50,
+      "title": "Suspended",
+      "category": "Aquatic life",
+      "subject": "Jellyfish"
+    },
+    {
+      "src": "media/scenes/surface.webp",
+      "alt": "A small white boat leaving a wake in turquoise water",
+      "x": 49,
+      "y": 53,
+      "title": "Wake",
+      "category": "Aerial",
+      "subject": "Small craft"
+    }
+  ]
+}

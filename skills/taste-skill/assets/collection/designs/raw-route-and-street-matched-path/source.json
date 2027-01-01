@@ -1,0 +1,19 @@
+{
+  "name": "Raw route and street-matched path",
+  "section": "Raw route and street-matched path",
+  "source": "Mapbox",
+  "reviewId": "R380",
+  "url": "https://www.mapbox.com/navigation",
+  "sourceLabel": "Official site",
+  "reference": "https://www.mapbox.com/navigation",
+  "observed": "2026-12-29",
+  "adaptation": "A comparison of isolated fixes and a route over Washington streets. High-contrast dashes show the straight jumps. A timed cursor travels along both versions at once.",
+  "interaction": "Scrub horizontally with the pointer or arrow keys. Change the raw fixes, times, allowable gaps and line styles, compute a network path locally, or supply an independent matched track.",
+  "kind": "Data",
+  "lists": {
+    "fixes": [
+      2,
+      42
+    ]
+  }
+}

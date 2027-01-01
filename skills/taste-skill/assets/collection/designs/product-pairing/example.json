@@ -1,0 +1,74 @@
+{
+  "left": [
+    {
+      "name": "M / 06 Mixer",
+      "src": "media/racks/console-0.webp",
+      "alt": "A charcoal six-channel mixer with a red knob and a level meter.",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.99,
+      "angle": -5,
+      "exposure": 1
+    },
+    {
+      "name": "M / 06 Silver",
+      "src": "media/racks/console-8.webp",
+      "alt": "A silver six-channel mixer with dark knobs and a coral dial.",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.99,
+      "angle": -9,
+      "exposure": 1
+    }
+  ],
+  "right": [
+    {
+      "name": "D / 08 Sampler",
+      "src": "media/racks/console-9.webp",
+      "alt": "An ivory sampler with a bank of square drum pads and two orange controls.",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.93,
+      "angle": 12,
+      "exposure": 1
+    },
+    {
+      "name": "Cassette player",
+      "src": "media/receiver/boombox.webp",
+      "alt": "A portable stereo cassette player with the aerial raised.",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.98,
+      "angle": -5,
+      "exposure": 1
+    }
+  ],
+  "initialLeft": 0,
+  "initialRight": 0,
+  "leftLabel": "First product",
+  "rightLabel": "Second product",
+  "showNames": true,
+  "label": "Position the studio light",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "weight": 530,
+  "paper": "#08090C",
+  "ink": "#FDF9F4",
+  "leftLight": "#597EFF",
+  "rightLight": "#FF5629",
+  "keyLight": "#FFF8F1",
+  "match": 0.37,
+  "intensity": 1,
+  "rim": 0.78,
+  "gloss": 0.61,
+  "reflection": 0.44,
+  "shadow": 0.85,
+  "spread": 0.94,
+  "size": 0.91,
+  "clearance": 0.07,
+  "follow": true,
+  "returnHome": true,
+  "pointerX": 0.39,
+  "pointerY": 0.2,
+  "lag": 0.115,
+  "duration": 0.52
+}

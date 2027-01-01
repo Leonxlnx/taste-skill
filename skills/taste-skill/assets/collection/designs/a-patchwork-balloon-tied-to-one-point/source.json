@@ -1,0 +1,20 @@
+{
+  "name": "A patchwork balloon tied to one point",
+  "section": "A patchwork balloon tied to one point",
+  "source": "Nod Coding Bootcamp",
+  "reviewId": "R248",
+  "url": "https://nodcoding.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/nod-coding-bootcamp",
+  "observed": "2026-12-29",
+  "adaptation": "A tethered textile kite made of nine overlapping panels. Borrowed scraps of check, fan pleats, dots and unprinted cloth form the envelope. A single printed wave crosses its seams.",
+  "interaction": "Move left and right or use the arrow keys to push air into the kite. Point higher to tension the tether. The kite eases back to its anchor when released.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Oct 15, 2024",
+  "lists": {
+    "panels": [
+      1,
+      28
+    ]
+  }
+}

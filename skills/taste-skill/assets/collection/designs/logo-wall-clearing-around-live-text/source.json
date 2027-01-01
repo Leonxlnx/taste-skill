@@ -1,0 +1,13 @@
+{
+  "name": "Logo wall clearing around live text",
+  "section": "Logo wall clearing around live text",
+  "source": "Dovetail",
+  "reviewId": "R289",
+  "url": "https://dovetail.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/f02b5953-0f99-453e-89fb-6998f17a8f33?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A grid of developer marks yields to a two-line statement. The missing region follows the actual text on each line. Outer columns retain stronger contrast than marks near the copy.",
+  "interaction": "Replace the marks and names, write a message or bind the foreground paragraph to live data. The fade remeasures the line breaks whenever fonts, copy or available width change.",
+  "kind": "Background"
+}

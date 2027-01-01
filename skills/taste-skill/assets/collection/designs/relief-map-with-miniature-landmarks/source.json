@@ -1,0 +1,21 @@
+{
+  "name": "Relief map with miniature landmarks",
+  "section": "Relief map with miniature landmarks",
+  "source": "Sobha Privy Collection",
+  "reviewId": "R041",
+  "url": "https://sobha-privy-collection.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/sobha-privy-collection",
+  "observed": "2026-12-29",
+  "adaptation": "A movable bayfront model with brass selection pins, cast shadows and architectural silhouettes drawn over an embedded street survey.",
+  "interaction": "Select a tower with a click, tap or arrow key. Change the viewing angle, foreshortening, label size or camera travel and supply a silhouette for each site.",
+  "kind": "Data",
+  "award": "Site of the Day · Sep 23, 2026",
+  "lists": {
+    "landmarks": [
+      1,
+      15
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/3d-webgl-map-sobha-privy-collection"
+}

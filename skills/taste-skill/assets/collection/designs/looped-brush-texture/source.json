@@ -1,0 +1,13 @@
+{
+  "name": "Looped brush texture",
+  "section": "Looped brush texture",
+  "source": "Intercom",
+  "reviewId": "R124",
+  "url": "https://www.intercom.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/6b27bdd8-4272-46b8-a61c-1cf2d63180f4?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "One continuous brush stroke turns back over itself in a double bend. Individual bristles darken around each tight corner. Pressure and the order of the overlaps stay independent of the pigment ramp.",
+  "interaction": "Edit the coordinates, add knots, reverse the crossing order and adjust pressure or bristle drift.",
+  "kind": "Background"
+}

@@ -1,0 +1,110 @@
+{
+  "label": "From fibre to fabric",
+  "title": "FROM FIBRE",
+  "joiner": "to",
+  "subtitle": "FABRIC",
+  "font": "Inter Tight",
+  "accentFont": "Newsreader",
+  "ink": "#fff9ee",
+  "paper": "#090708",
+  "titleScale": 1,
+  "perTurn": 12,
+  "compactPerTurn": 8,
+  "width": 82,
+  "depth": 0.31,
+  "aspect": 0.755,
+  "fill": 0.67,
+  "rise": 0.248,
+  "focusY": 66,
+  "reverseLight": 0.37,
+  "rounding": 3.6,
+  "start": 0,
+  "settle": 510,
+  "snapToFront": false,
+  "images": [
+    {
+      "src": "media/scenes/loom.webp",
+      "alt": "A weaver in red working pink threads on a backstrap loom",
+      "x": 59,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/warp.webp",
+      "alt": "An amber light above the fine vertical threads of a loom",
+      "x": 40,
+      "y": 44
+    },
+    {
+      "src": "media/scroll/textiles.webp",
+      "alt": "A stack of folded batik fabrics",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/spools.webp",
+      "alt": "Thread reels piled on a workbench",
+      "x": 53,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/sewing.webp",
+      "alt": "A sewing machine below a shelf of thread",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/equipment/tailor.webp",
+      "alt": "A tape measure and gold-handled scissors",
+      "x": 29,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/sheer.webp",
+      "alt": "Layered satin and fine gauze",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/colors.webp",
+      "alt": "Thread cones sorted by colour",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/maker.webp",
+      "alt": "A weaver adjusting yellow warp threads",
+      "x": 43,
+      "y": 43
+    },
+    {
+      "src": "media/scenes/weave.webp",
+      "alt": "Yarn stored in the aisle of a weaving workshop",
+      "x": 24,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/light.webp",
+      "alt": "Light caught in the weave of a translucent cloth",
+      "x": 61,
+      "y": 53
+    },
+    {
+      "src": "media/scroll/wool.webp",
+      "alt": "Hands weaving a narrow striped band",
+      "x": 52,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/studio.webp",
+      "alt": "Bright yarn on wooden shelves",
+      "x": 46,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/indigo.webp",
+      "alt": "Long pieces of dyed indigo drying in the open air",
+      "x": 43,
+      "y": 50
+    }
+  ]
+}

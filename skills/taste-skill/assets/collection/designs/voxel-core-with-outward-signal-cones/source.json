@@ -1,0 +1,19 @@
+{
+  "name": "Voxel core with outward signal cones",
+  "section": "Voxel core with outward signal cones",
+  "source": "Dovetail",
+  "reviewId": "R317",
+  "url": "https://dovetail.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://dovetail.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A pixelated ringed planet receives batches from four tools. Editable emitter banks aim at the actual edges of a three-dimensional emblem, so the geometry also works with a different mark.",
+  "interaction": "Change the mark, raster resolution, thickness, number of icons and beam strands. A pointer or the arrow keys tilts the object. Each attachment seeks a new point on its outline.",
+  "kind": "Artwork",
+  "lists": {
+    "ports": [
+      1,
+      12
+    ]
+  }
+}

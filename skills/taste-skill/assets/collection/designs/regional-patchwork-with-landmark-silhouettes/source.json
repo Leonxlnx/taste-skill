@@ -1,0 +1,24 @@
+{
+  "name": "Regional patchwork with landmark silhouettes",
+  "section": "Regional patchwork with landmark silhouettes",
+  "source": "Maxima Therapy",
+  "reviewId": "R151",
+  "url": "https://maximatherapy.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/maxima-therapy",
+  "observed": "2026-12-29",
+  "adaptation": "A flat-color map of Sicily pairs invented touring areas with a salt windmill, a columned temple, Mount Etna and a citrus tree. The coastline comes from Natural Earth. The boundaries are illustrative.",
+  "interaction": "Hover or tap a district, or step through the towns with the arrow keys. Replace the town centers, silhouette artwork and colors. Adjacent patches recalculate as the list changes.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Apr 7, 2026",
+  "lists": {
+    "towns": [
+      1,
+      36
+    ],
+    "marks": [
+      1,
+      24
+    ]
+  }
+}

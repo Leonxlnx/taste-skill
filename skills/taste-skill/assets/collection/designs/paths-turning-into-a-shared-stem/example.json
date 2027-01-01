@@ -1,0 +1,25 @@
+{
+  "pointerX": 0.57,
+  "pointerY": 0.36,
+  "lag": 0.24,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the cable bend",
+  "paper": "#081718",
+  "colors": [
+    "#406666",
+    "#8bffd9",
+    "#c2ee57",
+    "#ffffff"
+  ],
+  "lines": 7,
+  "gap": 0.058,
+  "fork": 0.081,
+  "curvature": 0.68,
+  "weight": 1.04,
+  "bead": 2.33,
+  "tail": 0.112,
+  "speed": 0.462,
+  "reverse": false,
+  "glow": 0.63
+}

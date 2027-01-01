@@ -1,0 +1,19 @@
+{
+  "name": "Product lineup",
+  "section": "Compare products",
+  "source": "Apple iMac",
+  "reviewId": "R277",
+  "url": "https://www.apple.com/imac/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/imac/",
+  "observed": "2026-12-29",
+  "adaptation": "One dish faces forward while four others turn away at increasing angles. The arrangement uses the projected width of each object. Compare brings two choices forward and keeps both at the same height.",
+  "interaction": "Select a product or choose its name from the list. Use Compare to hold one item and select another. Arrow keys or a horizontal swipe change the second item. Select a product to keep it or use Escape to return.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      17
+    ]
+  }
+}

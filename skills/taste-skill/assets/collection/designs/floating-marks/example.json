@@ -1,0 +1,65 @@
+{
+  "marks": [
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "x": 9,
+      "y": 23
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "x": 20,
+      "y": 60
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "x": 1,
+      "y": 86
+    },
+    {
+      "name": "SolidJS",
+      "src": "media/devicon/solidjs.png",
+      "x": 41,
+      "y": 81
+    },
+    {
+      "name": "Angular",
+      "src": "media/devicon/angular.png",
+      "x": 68,
+      "y": 87
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "x": 84,
+      "y": 55
+    },
+    {
+      "name": "Astro",
+      "src": "media/devicon/astro.png",
+      "x": 92,
+      "y": 16
+    },
+    {
+      "name": "Nuxt",
+      "src": "media/devicon/nuxtjs.png",
+      "x": 98,
+      "y": 93
+    }
+  ],
+  "background": "#eff4f1",
+  "tile": "#ffffff",
+  "grid": "#c5d6cd",
+  "shadow": "#143c2d",
+  "gridOpacity": 0.54,
+  "shadowOpacity": 0.19,
+  "tileSize": 1,
+  "markSize": 0.45,
+  "gridSize": 1,
+  "tilt": 0.6,
+  "speed": 0.42,
+  "rounding": 1,
+  "description": "Frontend tools"
+}

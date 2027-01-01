@@ -1,0 +1,20 @@
+{
+  "name": "Split texture swatches opening into a product",
+  "section": "Split texture swatches opening into a product",
+  "source": "Cumulus",
+  "reviewId": "R168",
+  "url": "https://view-source-cumulus.myshopify.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/cumulus",
+  "observed": "2026-12-29",
+  "adaptation": "Each glaze pairs a section of landscape with a tinted close-up. Opening a sample reveals the matching museum piece with a full-width cut-paper seam through the other swatches.",
+  "interaction": "Tap an image to select its finish. Tap the active band or press Enter to spread all swatches. Use the arrow keys to move. Each finish accepts its own texture, foreground ink and transparent product.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Jul 25, 2024",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

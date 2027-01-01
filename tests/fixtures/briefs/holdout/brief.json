@@ -1,0 +1,64 @@
+{
+  "offer": "Die Gärtnerei Rispe in Düsseldorf-Hamm zieht Tomaten. Im Mai gibt es Jungpflanzen, im Sommer die Früchte. Verkaufsorte sind die Wochenmärkte in Hamm und Flingern.",
+  "reader": "Leute in Düsseldorf, die für ihren Balkon eine Tomatenpflanze oder für die Küche reife Tomaten kaufen möchten.",
+  "proof": "Eine Tomate verbindet das Gewächshaus, die Sorten am Markt und das passende Rezept. Ort und Uhrzeit der beiden Wochenmärkte sind direkt erreichbar.",
+  "action": "Marktzeiten",
+  "title": "Tomaten vom Rhein",
+  "media": "photo",
+  "views": 1,
+  "motion": "showcase",
+  "sections": [
+    [
+      "story",
+      "Das Gewächshaus in Hamm sehen und erfahren, welche Tomaten dort als Jungpflanzen abgegeben werden und welche bis zur Ernte bleiben.",
+      "photo",
+      3
+    ],
+    [
+      "process",
+      "Saat im März, Jungpflanzen im Mai und Ernte von Juli bis September im Tomatenjahr unterscheiden.",
+      "photo",
+      3
+    ],
+    [
+      "service",
+      "Eine Jungpflanze für den Balkon finden. Den Preis pro Topf und einen sonnigen, geschützten Standort erkennen.",
+      "photo",
+      2
+    ],
+    [
+      "collection",
+      "Vier Angebote vom Stand anhand der Früchte, des Geschmacks, der Verkaufseinheit und des Preises vergleichen.",
+      "photo",
+      4
+    ],
+    [
+      "resource",
+      "Die gewählte Tomate in einem einfachen Rezept für zwei wiederfinden, das Rezept lesen, weitergeben oder drucken.",
+      "photo",
+      4
+    ],
+    [
+      "visit",
+      "Den Wochenmarkt für Freitag oder Samstag mit Adresse, Uhrzeiten und einem direkten Weg zur Karte finden.",
+      "photo",
+      2
+    ],
+    [
+      "end",
+      "Die Marktzeiten, den Saisonkalender, die Rezepte und den städtischen Marktkalender wiederfinden.",
+      "photo",
+      1
+    ]
+  ],
+  "carry": [
+    "Die Tomate aus der Gärtnerei in Hamm",
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ]
+}

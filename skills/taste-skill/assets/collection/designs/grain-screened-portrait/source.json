@@ -1,0 +1,13 @@
+{
+  "name": "Grain-screened portrait",
+  "section": "Grain-screened portrait",
+  "source": "Figma",
+  "reviewId": "R072",
+  "url": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "observed": "2026-12-29",
+  "adaptation": "A seeded two-ink portrait uses measured black and white points from the source image. Coarse and fine thresholds give skin a powdery texture while holding connected shadows.",
+  "interaction": "Move across the print to change exposure and move up to increase pressure. Use the controls to set grain size, clumping, inks, border and paper rotation.",
+  "kind": "Effect"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Color grading window over a subdued full frame",
+  "section": "Color grading window over a subdued full frame",
+  "source": "DJI",
+  "reviewId": "R272",
+  "url": "https://www.dji.com/de/osmo-pocket-3",
+  "sourceLabel": "Official site",
+  "reference": "https://www.dji.com/de/osmo-pocket-3",
+  "observed": "2026-12-29",
+  "adaptation": "A colorist’s proof over a cool valley. The left print emphasizes shadows while the other concentrates warmth in direct sunlight, with a matching scene in the surround.",
+  "interaction": "Move across the frame to compare the two looks. Set exposure, white balance and chroma per look, then set the window size and surround exposure.",
+  "kind": "Effect"
+}

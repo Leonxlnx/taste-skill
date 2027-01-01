@@ -1,0 +1,49 @@
+{
+  "language": "en",
+  "translationLanguage": "fr",
+  "lines": [
+    {
+      "text": "Two shores",
+      "translation": "Deux rives",
+      "offset": -0.085
+    },
+    {
+      "text": "joined",
+      "translation": "unies",
+      "offset": 0.11
+    },
+    {
+      "text": "by the sea",
+      "translation": "par la mer",
+      "offset": -0.015
+    }
+  ],
+  "original": {
+    "font": "Inter Tight, Arial, sans-serif",
+    "weight": 430,
+    "italic": false,
+    "tracking": -0.046
+  },
+  "translated": {
+    "font": "Newsreader, Georgia, serif",
+    "weight": 450,
+    "italic": true,
+    "tracking": -0.036
+  },
+  "size": 0.84,
+  "leading": 1,
+  "translationScale": 0.96,
+  "ink": "#fbfbf6",
+  "background": "#08091b",
+  "deep": "#342bb4",
+  "light": "#9affec",
+  "wash": "#009e91",
+  "diameter": 0.346,
+  "startX": 0.61,
+  "startY": 0.5,
+  "refraction": 0.125,
+  "dispersion": 0.017,
+  "grain": 0.075,
+  "speed": 0.62,
+  "transition": 600
+}

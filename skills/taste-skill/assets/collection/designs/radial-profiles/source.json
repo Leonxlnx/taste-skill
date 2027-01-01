@@ -1,0 +1,23 @@
+{
+  "name": "Radial profiles",
+  "section": "Comparing repeating measurements",
+  "source": "Modal",
+  "reviewId": "R237",
+  "url": "https://modal.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://modal.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Compare two daily profiles at the same hour across several locations. Filled marks show the current series and open circles show the reference. All panels use one radial scale from zero.",
+  "interaction": "Choose a time below the charts or point to a spoke. Use the arrow keys to step through the cycle, Home and End to reach its limits, and Page Up or Page Down to reveal more panels.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      0,
+      12
+    ],
+    "labels": [
+      0,
+      36
+    ]
+  }
+}

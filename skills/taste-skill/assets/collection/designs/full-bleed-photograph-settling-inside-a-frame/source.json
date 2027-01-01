@@ -1,0 +1,13 @@
+{
+  "name": "Full-bleed photograph settling inside a frame",
+  "section": "Full-bleed photograph settling inside a frame",
+  "source": "Apple Studio Display XDR",
+  "reviewId": "R368",
+  "url": "https://www.apple.com/studio-display-xdr/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/studio-display-xdr/",
+  "observed": "2026-12-29",
+  "adaptation": "A campaign image becomes the screen of an unfolded handset. A single continuous crop aligns the subject at every intermediate size, and the bezel enters from outside the stage.",
+  "interaction": "Drag or use the arrow keys to pull back from the full-size image. Shift the final device, the photographic focal point and the amount of reflected light.",
+  "kind": "Effect"
+}

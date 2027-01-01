@@ -1,0 +1,154 @@
+{
+  "alt": "Open source toolchain",
+  "background": "#080809",
+  "material": "#202126",
+  "center": {
+    "label": "Rust",
+    "src": "media/devicon/rust.png",
+    "face": "#ef4a16",
+    "preserveColor": false,
+    "scale": 1
+  },
+  "columns": 10,
+  "rows": 4,
+  "stagger": 0.19,
+  "fill": 0.705,
+  "centerSize": 1.55,
+  "radius": 0.255,
+  "light": 1.14,
+  "falloff": 0.85,
+  "duration": 460,
+  "interactive": true,
+  "items": [
+    {
+      "label": "React",
+      "src": "media/devicon/react.png",
+      "from": "#6eece6",
+      "to": "#8094fc",
+      "scale": 1.08,
+      "preserveColor": false
+    },
+    {
+      "label": "Astro",
+      "src": "media/devicon/astro.png",
+      "from": "#f8fbff",
+      "to": "#b07bff",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Tailwind CSS",
+      "src": "media/devicon/tailwindcss.png",
+      "from": "#ff9274",
+      "to": "#f338b0",
+      "scale": 1.11,
+      "preserveColor": false
+    },
+    {
+      "label": "Git",
+      "src": "media/devicon/git.png",
+      "from": "#fed874",
+      "to": "#ff5e76",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Nuxt",
+      "src": "media/devicon/nuxtjs.png",
+      "from": "#beff72",
+      "to": "#23d5ba",
+      "scale": 1.08,
+      "preserveColor": false
+    },
+    {
+      "label": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "from": "#feac4e",
+      "to": "#ff4876",
+      "scale": 1.07,
+      "preserveColor": true
+    },
+    {
+      "label": "Visual Studio Code",
+      "src": "media/devicon/vscode.png",
+      "from": "#71e2dd",
+      "to": "#8288e6",
+      "scale": 0.94,
+      "preserveColor": false
+    },
+    {
+      "label": "Angular",
+      "src": "media/devicon/angular.png",
+      "from": "#c7bfff",
+      "to": "#8e8bc9",
+      "scale": 0.94,
+      "preserveColor": false
+    },
+    {
+      "label": "Python",
+      "src": "media/devicon/python.png",
+      "from": "#bdfa68",
+      "to": "#35dbbb",
+      "scale": 0.96,
+      "preserveColor": false
+    },
+    {
+      "label": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "from": "#f6a8f4",
+      "to": "#a17cf5",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Docker",
+      "src": "media/devicon/docker.png",
+      "from": "#71fad0",
+      "to": "#748fe7",
+      "scale": 1.08,
+      "preserveColor": false
+    },
+    {
+      "label": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "from": "#ac9be7",
+      "to": "#a1b7dd",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Blender",
+      "src": "media/devicon/blender.png",
+      "from": "#ffcd85",
+      "to": "#fe7fae",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Gatsby",
+      "src": "media/devicon/gatsby.png",
+      "from": "#d0b1ff",
+      "to": "#8d76ed",
+      "scale": 0.94,
+      "preserveColor": false
+    },
+    {
+      "label": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "from": "#ffca68",
+      "to": "#fa4ea3",
+      "scale": 1,
+      "preserveColor": false
+    },
+    {
+      "label": "Kotlin",
+      "src": "media/devicon/kotlin.png",
+      "from": "#cdff75",
+      "to": "#36af8b",
+      "scale": 0.86,
+      "preserveColor": false
+    }
+  ],
+  "repeat": true,
+  "resetLabel": "Reset to"
+}

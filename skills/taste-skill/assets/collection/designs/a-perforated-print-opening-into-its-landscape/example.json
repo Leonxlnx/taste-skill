@@ -1,0 +1,89 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "image": "media/valley/house.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.12,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Open the stamp to see the landscape",
+  "paper": "#a5c4d2",
+  "ink": "#621d12",
+  "colors": [
+    "#fffae5",
+    "#f9f1d4",
+    "#ec522a"
+  ],
+  "place": "North Fjord",
+  "number": "65",
+  "edition": "COASTAL POST",
+  "perforations": 15,
+  "scale": 1,
+  "angle": -5,
+  "speed": 0.329,
+  "seed": 13,
+  "grain": 0.312,
+  "left": 0.5,
+  "top": 0.493,
+  "route": [
+    {
+      "x": -0.05,
+      "y": 0.551
+    },
+    {
+      "x": 0.135,
+      "y": 0.338
+    },
+    {
+      "x": 0.25,
+      "y": 0.586
+    },
+    {
+      "x": 0.169,
+      "y": 0.706
+    },
+    {
+      "x": 0.113,
+      "y": 0.612
+    },
+    {
+      "x": 0.203,
+      "y": 0.538
+    },
+    {
+      "x": 0.363,
+      "y": 0.549
+    },
+    {
+      "x": 0.506,
+      "y": 0.66
+    },
+    {
+      "x": 0.763,
+      "y": 0.44
+    },
+    {
+      "x": 0.855,
+      "y": 0.128
+    },
+    {
+      "x": 0.759,
+      "y": 0.188
+    },
+    {
+      "x": 0.81,
+      "y": 0.364
+    },
+    {
+      "x": 1.046,
+      "y": 0.317
+    }
+  ],
+  "stampRatio": 0.81,
+  "weight": 637,
+  "copyWeight": 500
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the door</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;color:#171510;background:#fffcf6;font:18px/1.5 system-ui}
+section{min-height:84svh;padding:3rem 6vw}
+section+section{background:#e5e1d8}
+footer{padding:1rem}
+#close a,#close button{padding:5px;display:inline-flex;align-items:center;min-height:32px}
+#close{background:#121314;color:white;padding:2rem}
+#close a{color:inherit}
+#close svg{width:24px;height:24px}
+.mask{overflow:clip;max-width:52px}
+.mask a{min-width:110px}
+.cover{position:relative;width:fit-content}
+.cover>i{position:absolute;inset:0;background:#eee}
+</style>
+<main id="first">
+<section><h1>Concert programme</h1><a href="#dates">Find a date</a></section>
+<section id="dates"><h2>Dates</h2><p>Thursday, 19.30</p>
+  <article>Review<footer><a href="">A local byline</a></footer></article>
+</section>
+</main>
+<template id="complete">
+  <footer id="close">
+    <address>Lower West Hall</address>
+    <nav>
+      <a href="#dates">See dates</a>
+      <a href="#show/evening">Programme</a>
+      <a href="mailto:hidden@test.invalid">Get in touch</a>
+      <a href="https://github.com/private-album" aria-label="View repository"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="white"/></svg></a>
+      <a href="#top">Back</a>
+      <button><svg viewBox="0 0 24 24"><title>Save the programme</title><path d="M3 12H21M12 3V21" stroke="white"/></svg></button>
+      <button hidden style="display:none"></button>
+      <button disabled></button>
+      <a href="#retired" style="visibility:hidden">Unavailable</a>
+    </nav>
+  </footer>
+</template>
+<template id="broken">
+  <div id="close" role="contentinfo">
+    <nav>
+      <a href="">Start</a>
+      <a href="#private-anchor">Gone</a>
+      <a href="https://www.instagram.com/" aria-label="Photos"><svg viewBox="0 0 24 24"></svg></a>
+      <button><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    </nav>
+    <div class="mask"><a href="#dates">Dates</a></div>
+    <div class="cover"><a href="#first">Return</a><i></i></div>
+  </div>
+</template>
+<template id="strip">
+  <footer><a href="#top">Up</a> <a href="#top">Up</a> <a href="#top">Up</a></footer>
+</template>
+<script>
+const endingName = new URLSearchParams(location.search).get('end')
+const template=document.getElementById(endingName)
+if(template instanceof HTMLTemplateElement)document.body.append(template.content.cloneNode(true))
+</script>
+</html>

@@ -1,0 +1,35 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.12,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fff4df",
+  "ink": "#251b33",
+  "colors": [
+    "#fffef9",
+    "#ffbf27",
+    "#5557e4",
+    "#fa593b",
+    "#78ebc5",
+    "#f19767"
+  ],
+  "speed": 0.63,
+  "label": "A photographer disappears into a camera and emerges from a print",
+  "stroke": 1,
+  "movement": 0.81,
+  "reveal": 0.89,
+  "space": 0.03,
+  "markImage": "",
+  "scene": "Pair",
+  "items": [
+    {
+      "part": "Camera",
+      "src": ""
+    },
+    {
+      "part": "Print",
+      "src": ""
+    }
+  ]
+}

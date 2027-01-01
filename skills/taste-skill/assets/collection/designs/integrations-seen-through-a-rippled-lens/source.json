@@ -1,0 +1,19 @@
+{
+  "name": "Integrations seen through a rippled lens",
+  "section": "Integrations seen through a rippled lens",
+  "source": "Linear",
+  "reviewId": "R314",
+  "url": "https://linear.app/signals",
+  "sourceLabel": "Official site",
+  "reference": "https://linear.app/signals",
+  "observed": "2026-12-29",
+  "adaptation": "A cast-glass porthole magnifies a matrix of development tools. Its crimped perimeter bends the outer marks with a separate optical surface, leaving the central icon sharp.",
+  "interaction": "Move the highlight across the lens. Add your own list of transparent marks and choose a center mark. Set the grid density, ripple count, bend and contrast.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      130
+    ]
+  }
+}

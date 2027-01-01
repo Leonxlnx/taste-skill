@@ -1,0 +1,27 @@
+{
+  "paper": "#060511",
+  "colors": [
+    "#741330",
+    "#ff3e1a",
+    "#ffbd58",
+    "#e5efff",
+    "#2484f4"
+  ],
+  "count": 12,
+  "radius": 0.281,
+  "depth": 0.42,
+  "aspect": 1.27,
+  "focus": 0.49,
+  "falloff": 0.61,
+  "split": 0.014,
+  "interrupt": 0.38,
+  "centerX": 0.49,
+  "centerY": 0.5,
+  "angle": -12,
+  "phase": 0.16,
+  "grain": 0.088,
+  "scale": 1,
+  "speed": 0.63,
+  "seed": 224,
+  "strength": 1
+}

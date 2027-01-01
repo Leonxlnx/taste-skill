@@ -1,0 +1,20 @@
+{
+  "paper": "#07090b",
+  "colors": [
+    "#4c4a49",
+    "#969a9e",
+    "#faf1ca"
+  ],
+  "pitch": 0.581,
+  "angle": 42,
+  "warp": 0.119,
+  "density": 0.77,
+  "grainSize": 1.55,
+  "roughness": 0.85,
+  "light": 0.17,
+  "grain": 0.12,
+  "speed": 0.28,
+  "seed": 342,
+  "scale": 1.32,
+  "strength": 1
+}

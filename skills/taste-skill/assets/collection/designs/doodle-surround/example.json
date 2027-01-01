@@ -1,0 +1,76 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fffefb",
+  "ink": "#131628",
+  "colors": [
+    "#344afa",
+    "#9af3d4",
+    "#ff6838",
+    "#ffe066"
+  ],
+  "label": "Tilt a roller skate surrounded by a cassette, cherries, radio and skate-night doodles",
+  "speed": 0.68,
+  "centerImage": "",
+  "paintImage": "",
+  "angle": -12,
+  "movement": 0.8,
+  "stroke": 1,
+  "paintScale": 1,
+  "iconScale": 1,
+  "flourishes": true,
+  "cords": true,
+  "items": [
+    {
+      "motif": "Cassette",
+      "x": 163,
+      "y": 126,
+      "size": 1.04,
+      "tilt": -19,
+      "src": ""
+    },
+    {
+      "motif": "Cherries",
+      "x": 539,
+      "y": 89,
+      "size": 0.84,
+      "tilt": 8,
+      "src": ""
+    },
+    {
+      "motif": "Planet",
+      "x": 643,
+      "y": 249,
+      "size": 0.98,
+      "tilt": -17,
+      "src": ""
+    },
+    {
+      "motif": "Radio",
+      "x": 592,
+      "y": 495,
+      "size": 1.04,
+      "tilt": 14,
+      "src": ""
+    },
+    {
+      "motif": "Bolt",
+      "x": 297,
+      "y": 541,
+      "size": 0.93,
+      "tilt": 17,
+      "src": ""
+    },
+    {
+      "motif": "Shades",
+      "x": 109,
+      "y": 395,
+      "size": 1,
+      "tilt": 19,
+      "src": ""
+    }
+  ]
+}

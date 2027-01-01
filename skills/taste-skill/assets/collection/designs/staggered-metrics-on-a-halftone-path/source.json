@@ -1,0 +1,19 @@
+{
+  "name": "Staggered metrics on a halftone path",
+  "section": "Staggered metrics on a halftone path",
+  "source": "Sanity",
+  "reviewId": "R360",
+  "url": "https://www.sanity.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sanity.io/",
+  "observed": "2026-12-29",
+  "adaptation": "Trail metrics break across a photograph in alternating steps. A single halftone screen runs through all the rows in page coordinates. Each row links a measured value to its caption.",
+  "interaction": "Set a focal point, replace the photograph and edit up to six measures, offsets and labels. Choose a full-color or monochrome background and tune the dots independently of the darkening layer.",
+  "kind": "Data",
+  "lists": {
+    "stats": [
+      1,
+      6
+    ]
+  }
+}

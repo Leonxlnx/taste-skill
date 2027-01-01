@@ -1,0 +1,68 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 4,
+  "wrap": false,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#e1e3d9",
+  "ink": "#f9f7f1",
+  "colors": [
+    "#fdc443"
+  ],
+  "items": [
+    {
+      "name": "Baseline",
+      "src": "media/product/product-3.webp",
+      "x": 0.39,
+      "y": 0.53
+    },
+    {
+      "name": "Break",
+      "src": "media/product/product-35.webp",
+      "x": 0.5,
+      "y": 0.53
+    },
+    {
+      "name": "On foot",
+      "src": "media/product/product-5.webp",
+      "x": 0.5,
+      "y": 0.53
+    },
+    {
+      "name": "Hang time",
+      "src": "media/product/product-15.webp",
+      "x": 0.5,
+      "y": 0.53
+    },
+    {
+      "name": "Master court",
+      "src": "media/product/product-18.webp",
+      "x": 0.56,
+      "y": 0.53
+    },
+    {
+      "name": "Evening",
+      "src": "media/product/product-22.webp",
+      "x": 0.48,
+      "y": 0.53
+    },
+    {
+      "name": "Centre",
+      "src": "media/product/product-29.webp",
+      "x": 0.5,
+      "y": 0.53
+    },
+    {
+      "name": "Studio",
+      "src": "media/product/product-10.webp",
+      "x": 0.5,
+      "y": 0.53
+    }
+  ],
+  "closed": 0.31,
+  "gap": 2,
+  "contrast": 0.23,
+  "titleSize": 1
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Photo mosaic",
+  "section": "Interactive photo titles",
+  "source": "Apple iCloud",
+  "reviewId": "R276",
+  "url": "https://www.apple.com/icloud/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/icloud/",
+  "observed": "2026-12-29",
+  "adaptation": "A grid of soft color samples gives way to sharp pieces of one photograph. Activating the mosaic brings the whole picture into focus and closes the seams. The title stays in place.",
+  "interaction": "Tap the image or press Enter or Space to resolve the mosaic into the photograph. Activate again to restore the tiles. Escape returns to the mosaic.",
+  "kind": "Background"
+}

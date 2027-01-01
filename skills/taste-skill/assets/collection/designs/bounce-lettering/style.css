@@ -1,0 +1,7 @@
+.view-bounce-lettering{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-bounce-lettering>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-bounce-lettering{user-select:none;isolation:isolate}
+.view-bounce-lettering .bounce{background:none;font:inherit;position:absolute;box-sizing:border-box;margin:0;padding:0;top:0;left:0;appearance:none;border:0;border-radius:100%;touch-action:none;cursor:grab;color:inherit;transform-origin:center}
+.view-bounce-lettering .bounce:active{cursor:grabbing}
+.view-bounce-lettering .bounce:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 5px #151514}
+

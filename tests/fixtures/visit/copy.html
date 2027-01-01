@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreibprobe</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;color:#171510;background:#fffcf6;font:18px/1.5 system-ui}
+section{min-height:84svh;padding:3rem 6vw}
+label{display:block}
+section+section{background:#e5e1d8}
+</style>
+<main id="first">
+<section><h1>Dein Strauß</h1>
+<p>Welche Blüten magst du, zum Beispiel im Frühling?</p>
+<p>Der Betrag ist eine Schätzung. Vor Ort gelten die Preise am Stand.</p>
+<pre>Lorem ipsum</pre>
+<dialog>Die Demo verwendet unbestätigte Daten.</dialog>
+<div contenteditable="true">Fiktive Firma</div>
+<aside aria-hidden="true">Sample website</aside>
+<p style="display:none">Die Demo nutzt Daten.</p>
+<p>Sample prices</p>
+<textarea>Fiktives Bild</textarea>
+<label>Lautstärke <input type="range"></label>
+</section>
+<section><h2>Dein Marktbesuch</h2><p>Am Brunnen</p></section>
+</main>
+<footer><a href="#first">Nach oben</a></footer>
+<template id="draft">
+  <p>Hier <b>Bild</b> einfügen</p>
+  <div>Sample store</div>
+  <footer>Die Demo verwendet sensible Angaben.</footer>
+  <label for="x">Deckkraft</label><input id="x" type="range">
+</template>
+<script>
+if(location.search==='?draft')document.querySelector('main').append(document.getElementById('draft').content.cloneNode(true))
+</script>
+</html>

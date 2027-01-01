@@ -1,0 +1,4 @@
+.view-an-exploded-architectural-stack-with-side-notes{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-an-exploded-architectural-stack-with-side-notes>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-an-exploded-architectural-stack-with-side-notes:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

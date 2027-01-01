@@ -1,0 +1,97 @@
+{
+  "label": "Vector operations",
+  "background": "#ffffff",
+  "panel": "#c7e9e9",
+  "ink": "#161e2d",
+  "paper": "#fffcf4",
+  "stroke": 1,
+  "handleSize": 1,
+  "gutter": 0.135,
+  "columns": 3,
+  "interactive": true,
+  "duration": 460,
+  "items": [
+    {
+      "title": "Bend a stroke",
+      "shape": "ribbon",
+      "fill": "#fe7355",
+      "thickness": 0.205,
+      "start": [
+        {
+          "x": 0.135,
+          "y": 0.69
+        },
+        {
+          "x": 0.7,
+          "y": 0.76
+        },
+        {
+          "x": 0.3,
+          "y": 0.24
+        },
+        {
+          "x": 0.865,
+          "y": 0.31
+        }
+      ],
+      "end": [
+        {
+          "x": 0.125,
+          "y": 0.55
+        },
+        {
+          "x": 0.4,
+          "y": 0.02
+        },
+        {
+          "x": 0.58,
+          "y": 0.98
+        },
+        {
+          "x": 0.875,
+          "y": 0.45
+        }
+      ],
+      "cursor": {
+        "color": "#6357e9",
+        "scale": 1,
+        "angle": 43
+      }
+    },
+    {
+      "title": "Repeat around a center",
+      "shape": "repeat",
+      "fill": "#6457e8",
+      "hub": "#ffcf43",
+      "image": "",
+      "lobes": 7,
+      "radius": 0.354,
+      "depth": 0.42,
+      "rotation": -71,
+      "rotationChange": 28,
+      "secondDepth": 0.22,
+      "cursor": {
+        "color": "#fffcf4",
+        "scale": 1.04,
+        "angle": 46
+      }
+    },
+    {
+      "title": "Intersect two shapes",
+      "shape": "overlap",
+      "fill": "#ffcc3e",
+      "second": "#ff7758",
+      "intersection": "#fffcf4",
+      "radius": 0.266,
+      "side": 0.46,
+      "rounding": 0.32,
+      "offset": 0.205,
+      "secondOffset": 0.088,
+      "cursor": {
+        "color": "#6558e9",
+        "scale": 0.95,
+        "angle": 136
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "A radial current of directional symbols",
+  "section": "A radial current of directional symbols",
+  "source": "Apple Wallet",
+  "reviewId": "R374",
+  "url": "https://www.apple.com/wallet/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/wallet/",
+  "observed": "2026-12-29",
+  "adaptation": "A fan of small printed compass dials changes from warm orange to iris blue. Its strongest band curves to one side of the frame. The symbols rotate independently of the circular cutouts.",
+  "interaction": "Choose a mark or use your own glyph, change the sweep, density, pivot and radial taper, and rotate the printed directions without moving the band.",
+  "kind": "Background"
+}

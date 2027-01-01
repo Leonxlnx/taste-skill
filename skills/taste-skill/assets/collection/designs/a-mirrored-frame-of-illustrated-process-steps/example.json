@@ -1,0 +1,47 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Turn the silk reels and open the moth wings",
+  "paper": "#062e29",
+  "colors": [
+    "#e1c68e",
+    "#fcf3c8",
+    "#6ba392"
+  ],
+  "speed": 0.29,
+  "stroke": 1.28,
+  "scale": 0.958,
+  "glow": 0.17,
+  "grain": 0.25,
+  "seed": 921,
+  "center": "moth",
+  "centerImage": "",
+  "emblemScale": 0.97,
+  "stages": [
+    {
+      "scene": "shoot",
+      "rotation": -6
+    },
+    {
+      "scene": "cocoon",
+      "rotation": 4
+    },
+    {
+      "scene": "wheel",
+      "rotation": 0
+    },
+    {
+      "scene": "loom",
+      "rotation": 0
+    }
+  ],
+  "spokes": 12,
+  "rays": 24,
+  "rail": 5,
+  "inset": 96,
+  "focusX": 0.5,
+  "focusY": 0.5
+}

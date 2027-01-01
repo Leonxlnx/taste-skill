@@ -1,0 +1,19 @@
+{
+  "name": "Round trips on unequal signal paths",
+  "section": "Round trips on unequal signal paths",
+  "source": "Starlink",
+  "reviewId": "R233",
+  "url": "https://starlink.com/de/technology",
+  "sourceLabel": "Official site",
+  "reference": "https://starlink.com/de/technology",
+  "observed": "2026-12-29",
+  "adaptation": "A shared simulation clock drives pulses on a pair of curved distance guides. The demonstration uses fictional relay times and gives each route its own line so simultaneous returns stay visible.",
+  "interaction": "Scrub, pause, replay or jump to the beginning. Supply up to three route names, travel durations and independent distances. Tune the sight lines, pulse shape and glow trail.",
+  "kind": "Data",
+  "lists": {
+    "routes": [
+      1,
+      3
+    ]
+  }
+}

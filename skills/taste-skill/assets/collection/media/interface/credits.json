@@ -1,0 +1,12 @@
+[
+  {
+    "file": "river-measure.webp",
+    "title": "Traverse Atlas · Charles River measurement view",
+    "creator": "Taste Skill · Traverse Atlas with US Census Bureau TIGERweb data",
+    "source": "https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_restmapservice.html",
+    "license": "MIT sample interface with credited map data",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "width": 3420,
+    "height": 2031
+  }
+]

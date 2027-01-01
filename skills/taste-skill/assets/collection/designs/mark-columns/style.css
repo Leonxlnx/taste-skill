@@ -1,0 +1,58 @@
+.mark-columns {
+  position:relative;
+  display:block;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  height:100%;
+  min-width:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+button.mark-columns {appearance:none;touch-action:pan-y pinch-zoom;cursor:grab}
+button.mark-columns:active {cursor:grabbing}
+button.mark-columns:focus-visible {outline:none}
+button.mark-columns:focus-visible::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:3px;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 3px #162134,0 0 0 2px #fff;
+}
+.mark-columns .mc-lane {
+  display:flex;
+  flex-direction:column;
+  position:absolute;
+  width:var(--mc-tile);
+  top:0;
+  gap:var(--mc-gap);
+  pointer-events:none;
+  will-change:transform;
+}
+.mark-columns .mc-tile {
+  display:grid;
+  place-items:center;
+  width:var(--mc-tile);
+  height:var(--mc-tile);
+  border-radius:var(--mc-radius);
+  box-shadow:0 calc(var(--mc-tile) * 0.13) calc(var(--mc-tile) * 0.19) calc(var(--mc-tile) * -0.07) var(--mc-shadow);
+}
+.mark-columns .mc-art {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.28em;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+  line-height:1;
+  max-width:90%;
+}
+.mark-columns .mc-stack {flex-direction:column;gap:.31em}
+.mark-columns img {display:block;max-width:none;flex:none;object-fit:contain}
+.mark-columns img[hidden] {display:none}

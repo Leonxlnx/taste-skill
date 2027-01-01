@@ -1,0 +1,4 @@
+.view-printed-silk-in-suspension{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-printed-silk-in-suspension>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-printed-silk-in-suspension:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

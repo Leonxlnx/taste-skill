@@ -1,0 +1,14 @@
+{
+  "name": "Staggered strip boundary",
+  "section": "Staggered strip boundary",
+  "source": "Maria Vasilyeva Portfolio",
+  "reviewId": "R130",
+  "url": "https://www.mariavasilyeva.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/maria-vasilyeva-portfolio",
+  "observed": "2026-12-29",
+  "adaptation": "Two architectural photographs meet along a stepped cut. A fine trail of exposed paper follows the leading edge. A solid mode allows the same transition to connect colored surfaces.",
+  "interaction": "Scrub the join horizontally. Change the number of steps, delay spread, softness between neighbors, paper gap, seed and reveal direction. Switch on Cutout to reveal registered transparent images with the page visible behind them. The host emits wipe:ready after both plates are decoded and drawn.",
+  "kind": "Effect",
+  "award": "Site of the Day · Oct 9, 2026"
+}

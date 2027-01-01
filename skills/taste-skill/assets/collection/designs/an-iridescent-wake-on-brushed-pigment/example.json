@@ -1,0 +1,24 @@
+{
+  "duration": 1.55,
+  "brush": 0.184,
+  "follow": true,
+  "drift": true,
+  "paper": "#65569e",
+  "colors": [
+    "#402ca4",
+    "#7067ed",
+    "#998aff",
+    "#907bd2",
+    "#ffcaec",
+    "#69f7cf"
+  ],
+  "angle": -46,
+  "bristle": 0.54,
+  "pressure": 0.57,
+  "gleam": 0.83,
+  "grain": 0.25,
+  "seed": 7343,
+  "scale": 1.04,
+  "speed": 0.83,
+  "strength": 1
+}

@@ -1,0 +1,62 @@
+{
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Macro studies",
+  "first": 5,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#111219",
+  "ink": "#eeedf0",
+  "colors": [
+    "#20212a",
+    "#aaec55"
+  ],
+  "items": [
+    {
+      "name": "moss.tif",
+      "src": "media/scenes/smallcap.webp"
+    },
+    {
+      "name": "spores.tif",
+      "src": "media/scenes/agaric.webp"
+    },
+    {
+      "name": "birch.tif",
+      "src": "media/scenes/golden.webp"
+    },
+    {
+      "name": "cap.tif",
+      "src": "media/scenes/under.webp"
+    },
+    {
+      "name": "gills.tif",
+      "src": "media/scenes/brown.webp"
+    },
+    {
+      "name": "amber.tif",
+      "src": "media/scenes/cluster.webp"
+    },
+    {
+      "name": "stem.tif",
+      "src": "media/scenes/stipe.webp"
+    },
+    {
+      "name": "under.tif",
+      "src": "media/scenes/fan.webp"
+    },
+    {
+      "name": "white.tif",
+      "src": "media/scenes/gills.webp"
+    }
+  ],
+  "depth": 6,
+  "offset": 0.069,
+  "aspect": 1.32,
+  "height": 0.497,
+  "title": 0.05,
+  "stroke": 1,
+  "mono": 0.92,
+  "shadow": 0.68,
+  "grain": 0.21,
+  "seed": 811
+}

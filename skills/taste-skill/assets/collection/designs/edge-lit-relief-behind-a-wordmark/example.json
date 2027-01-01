@@ -1,0 +1,84 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the reflected light across the embossed tools",
+  "paper": "#09080a",
+  "colors": [
+    "#140f12",
+    "#a8512e",
+    "#ffd9ab",
+    "#fffcf6"
+  ],
+  "items": [
+    {
+      "name": "Git",
+      "front": "media/devicon/git.png",
+      "back": "media/devicon/git.png",
+      "zoom": 1.42,
+      "anchorX": 0.58,
+      "anchorY": 0.47
+    },
+    {
+      "name": "Vue",
+      "front": "media/devicon/vuejs.png",
+      "back": "media/devicon/vuejs.png",
+      "zoom": 1.54,
+      "anchorX": 0.48,
+      "anchorY": 0.42
+    },
+    {
+      "name": "Python",
+      "front": "media/devicon/python.png",
+      "back": "media/devicon/python.png",
+      "zoom": 1.44,
+      "anchorX": 0.57,
+      "anchorY": 0.53
+    },
+    {
+      "name": "Flutter",
+      "front": "media/devicon/flutter.png",
+      "back": "media/devicon/flutter.png",
+      "zoom": 1.53,
+      "anchorX": 0.39,
+      "anchorY": 0.56
+    },
+    {
+      "name": "Blender",
+      "front": "media/devicon/blender.png",
+      "back": "media/devicon/blender.png",
+      "zoom": 1.48,
+      "anchorX": 0.46,
+      "anchorY": 0.51
+    },
+    {
+      "name": "Nuxt",
+      "front": "media/devicon/nuxtjs.png",
+      "back": "media/devicon/nuxtjs.png",
+      "zoom": 1.6,
+      "anchorX": 0.56,
+      "anchorY": 0.52
+    }
+  ],
+  "columns": 3,
+  "phoneColumns": 2,
+  "gap": 0.066,
+  "corner": 0.131,
+  "bevel": 0.008,
+  "lightAngle": -42,
+  "glint": 0.86,
+  "depth": 0.158,
+  "edgeShadow": 0.34,
+  "contrast": 0.68,
+  "typeWeight": 617,
+  "tracking": -0.036,
+  "signature": 0.094,
+  "logoRatio": 1.36,
+  "markGap": 0.42,
+  "grain": 0.037,
+  "seed": 281,
+  "speed": 0
+}

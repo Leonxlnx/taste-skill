@@ -1,0 +1,15 @@
+{
+  "name": "Number with offset label",
+  "source": "Mistral AI",
+  "url": "https://mistral.ai/",
+  "section": "About · team metric",
+  "observed": "2026-12-28",
+  "interaction": "A large number, stepped label and small illustration share a grid.",
+  "adaptation": "The sample uses a 36-exposure camera roll. Adjust the count, affixes, label offset, image, type weight and grid. The count-up runs once on entry.",
+  "kind": "data",
+  "reviewId": "M17",
+  "mobbin": "https://mobbin.com/sites/sections/04bf63dc-f93a-46fb-823f-caf06478e284?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/04bf63dc-f93a-46fb-823f-caf06478e284?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

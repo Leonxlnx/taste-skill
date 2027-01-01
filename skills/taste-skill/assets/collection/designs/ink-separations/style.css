@@ -1,0 +1,39 @@
+.view-ink-separations{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-ink-separations>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-ink-separations{color:var(--ink);background:var(--paper);font:500 var(--label)/1.12 var(--face);letter-spacing:-.02em}
+.view-ink-separations *{box-sizing:border-box}
+.view-ink-separations .bank,.view-ink-separations .proof,.view-ink-separations .feedback{position:absolute;margin:0;padding:0}
+.view-ink-separations .bank{display:flex;align-items:stretch;overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.view-ink-separations .bank::-webkit-scrollbar{display:none}
+.view-ink-separations .bank button{appearance:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;flex:none;gap:var(--gap);font:inherit;letter-spacing:inherit;background:transparent;color:inherit;border:0;border-radius:4px;padding:2px;box-shadow:none;margin:0;cursor:pointer;scroll-snap-align:start;touch-action:manipulation;min-width:0}
+.view-ink-separations .bank[data-wide] button{margin-inline:0;width:100%}
+.view-ink-separations .bank[data-wide]{flex-direction:column;overflow:hidden auto;scroll-snap-type:y proximity;overscroll-behavior-y:contain}
+.view-ink-separations .bank button:focus-visible{outline:none}
+.view-ink-separations .bank button:focus-visible .caption{outline:2px solid currentColor;outline-offset:1px;border-radius:2px}
+.view-ink-separations .bank button:first-child{margin-inline-start:auto}
+.view-ink-separations .bank button:last-child{margin-inline-end:auto}
+.view-ink-separations .bank img,.view-ink-separations .bank canvas{display:block;object-fit:contain;flex:none;pointer-events:none;user-select:none;transition:opacity .15s,transform .15s}
+.view-ink-separations .bank img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.09))}
+.view-ink-separations .bank button[aria-pressed=false] canvas{opacity:.42}
+.view-ink-separations .bank button[aria-pressed=false] .caption{text-decoration:line-through}
+.view-ink-separations .bank button[aria-checked=true] .caption{color:var(--accent);font-weight:680}
+.view-ink-separations .bank button[aria-checked=true] .caption::before{content:"";width:.47em;aspect-ratio:1;border-radius:50%;background:currentColor;flex:none}
+.view-ink-separations .caption{max-width:100%;display:flex;gap:.32em;align-items:center;min-height:1.16em}
+.view-ink-separations .caption .name{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view-ink-separations .check{box-sizing:border-box;flex:none;position:relative;width:.89em;height:.89em;border:1.4px solid currentColor;border-radius:.2em}
+.view-ink-separations [aria-pressed=true] .check{background:var(--ink)}
+.view-ink-separations [aria-pressed=true] .check::after{content:"";display:block;width:31%;height:56%;transform:rotate(43deg);border:solid var(--paper);border-width:0 1.7px 1.7px 0;position:absolute;left:25%;top:6%}
+.view-ink-separations .proof{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:var(--gap);text-align:center;pointer-events:none}
+.view-ink-separations .proof canvas{display:block;min-height:0;object-fit:contain}
+.view-ink-separations .proof .caption{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.17;font-size:1.17em;font-weight:625;letter-spacing:-.03em}
+.view-ink-separations .feedback{font-size:max(13px,.92em);line-height:1.2;background:var(--paper);color:var(--accent);text-align:center;transform:translate(-50%,-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.2em .26em;pointer-events:none}
+.view-ink-separations .bank button:disabled{cursor:default}
+.view-ink-separations .empty{color:var(--ink);display:grid;place-items:center}
+.view-ink-separations .empty[hidden]{display:none}
+.view-ink-separations .bank button:disabled .check{opacity:.5}
+.view-ink-separations .bank button:disabled .name{text-decoration:none}
+.view-ink-separations .missing{width:100%;text-align:center;max-height:2.4em;font-size:1em;font-weight:480}
+.view-ink-separations .missing[hidden]{display:none}
+.view-ink-separations .bank :is(img,canvas)[hidden],.view-ink-separations .proof canvas[hidden]{display:none}
+@media (hover:hover){.view-ink-separations .bank button:hover :is(img,canvas){transform:translateY(-2px) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.view-ink-separations .bank :is(img,canvas){transition:none!important;transform:none!important}}

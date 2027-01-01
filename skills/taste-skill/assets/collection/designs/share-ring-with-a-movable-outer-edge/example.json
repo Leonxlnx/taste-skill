@@ -1,0 +1,43 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f3f5ef",
+  "ink": "#182a26",
+  "colors": [
+    "#214034",
+    "#eb7130",
+    "#94ad3d",
+    "#398b90",
+    "#c3d5ad"
+  ],
+  "unit": "ha",
+  "category": "Land use",
+  "angle": -76,
+  "reach": 0.197,
+  "hole": 0.465,
+  "spacing": 1.55,
+  "active": 2,
+  "places": [
+    {
+      "name": "Woodland",
+      "measure": 315
+    },
+    {
+      "name": "Meadow",
+      "measure": 167
+    },
+    {
+      "name": "Crops",
+      "measure": 138
+    },
+    {
+      "name": "Water",
+      "measure": 60
+    },
+    {
+      "name": "Paths",
+      "measure": 40
+    }
+  ],
+  "precision": 1
+}

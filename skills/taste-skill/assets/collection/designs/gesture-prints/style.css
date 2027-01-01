@@ -1,0 +1,25 @@
+.gesture-prints { width:100%; height:100%; position:relative; isolation:isolate; overflow:hidden; user-select:none; touch-action:none; cursor:crosshair; -webkit-tap-highlight-color:transparent }
+.gesture-prints:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.gesture-prints .gp-sheets { position:absolute; inset:0; pointer-events:none }
+.gesture-prints .gp-sheet {
+  position:absolute; top:0; left:0; width:var(--gp-w); height:var(--gp-h);
+  container-type:inline-size; transition:opacity .15s,filter .15s;
+}
+.gesture-prints .gp-art { position:absolute; display:block; inset:0; overflow:hidden; text-align:left }
+.gesture-prints .gp-pic { position:absolute; display:block; width:100%; height:100%; max-width:none; object-fit:cover; inset:0 }
+.gesture-prints .gp-title {
+  position:absolute; display:block; line-height:.86; white-space:pre-line;
+  letter-spacing:-.07em; left:4%; right:3%; overflow-wrap:anywhere;
+}
+.gesture-prints .gp-upper .gp-title { top:5% }
+.gesture-prints .gp-lower .gp-title { bottom:3% }
+.gesture-prints .gp-margin .gp-pic { width:92%; height:60%; top:3%; left:4% }
+.gesture-prints .gp-margin .gp-title { top:64% }
+.gesture-prints .gp-band .gp-pic { top:32%; height:68% }
+.gesture-prints .gp-band .gp-title { top:5% }
+.gesture-prints .gp-letter .gp-title { left:0; top:49%; transform:translateY(-50%); right:8%; text-align:center }
+.gesture-prints .gp-letter .gp-pic { inset:auto 5% 6% auto; width:46%; height:48%; z-index:1 }
+.gesture-prints .gp-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media (prefers-reduced-motion:reduce) {
+  .gesture-prints .gp-sheet { transition:none }
+}

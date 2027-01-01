@@ -1,0 +1,120 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.135,
+  "follow": true,
+  "returnHome": false,
+  "label": "Advance the weather emblems",
+  "paper": "#102244",
+  "colors": [
+    "#ffd752"
+  ],
+  "transparent": false,
+  "symbol": "Collection",
+  "items": [
+    {
+      "name": "Wind",
+      "form": "Wind",
+      "cuts": 11,
+      "rotation": -11,
+      "phase": 0.06,
+      "channel": 0,
+      "path": ""
+    },
+    {
+      "name": "Rain",
+      "form": "Rain",
+      "cuts": 11,
+      "rotation": -19,
+      "phase": 0.13,
+      "channel": 0,
+      "path": ""
+    },
+    {
+      "name": "Ice",
+      "form": "Ice",
+      "cuts": 4,
+      "rotation": 12,
+      "phase": 0.28,
+      "channel": 0,
+      "path": ""
+    },
+    {
+      "name": "Sunlight",
+      "form": "Sun",
+      "cuts": 34,
+      "rotation": -57,
+      "phase": 0.08,
+      "channel": 0,
+      "path": ""
+    }
+  ],
+  "cells": [
+    {
+      "x": -0.74,
+      "y": -0.45,
+      "link": -1
+    },
+    {
+      "x": -0.21,
+      "y": -0.67,
+      "link": 2
+    },
+    {
+      "x": 0.33,
+      "y": -0.74,
+      "link": 3
+    },
+    {
+      "x": 0.75,
+      "y": -0.39,
+      "link": -1
+    },
+    {
+      "x": -0.71,
+      "y": 0.16,
+      "link": 1
+    },
+    {
+      "x": -0.15,
+      "y": -0.08,
+      "link": -1
+    },
+    {
+      "x": 0.28,
+      "y": -0.16,
+      "link": 7
+    },
+    {
+      "x": 0.69,
+      "y": 0.12,
+      "link": -1
+    },
+    {
+      "x": -0.48,
+      "y": 0.65,
+      "link": 9
+    },
+    {
+      "x": 0.014,
+      "y": 0.48,
+      "link": 7
+    },
+    {
+      "x": 0.43,
+      "y": 0.75,
+      "link": -1
+    }
+  ],
+  "columns": 2,
+  "phoneColumns": 2,
+  "diameter": 0.908,
+  "gap": 0.196,
+  "rim": 0.084,
+  "bridge": 0.417,
+  "cellRadius": 0.173,
+  "fanCore": 0.302,
+  "period": 8.7,
+  "phase": 0,
+  "speed": 0.83
+}

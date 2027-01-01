@@ -1,0 +1,63 @@
+{
+  "headline": "Notes from the slow route",
+  "label": "Travel journal",
+  "previous": "Previous story",
+  "next": "Next story",
+  "font": "Inter Tight",
+  "paper": "#101d1d",
+  "ink": "#fafaf0",
+  "line": "#2c3936",
+  "accent": "#f2ca78",
+  "photoWidth": 36,
+  "measure": 1,
+  "start": 0,
+  "icons": {
+    "label": "Three stops on the journey",
+    "items": [
+      {
+        "name": "Morning sun",
+        "src": "media/fluent/sunrise-over-mountains.png"
+      },
+      {
+        "name": "Local train",
+        "src": "media/fluent/locomotive.png"
+      },
+      {
+        "name": "Boat",
+        "src": "media/fluent/passenger-ship.png"
+      }
+    ],
+    "size": 56,
+    "gap": 13,
+    "pixels": 30,
+    "align": "center",
+    "lift": 5,
+    "stagger": 0.07
+  },
+  "entries": [
+    {
+      "title": "The river mouth",
+      "text": "By the time I reached the water, the first lines were already out. A man at the end of the pier made space for me on his bench. We sat there until the sun cleared the end of his fishing rod.",
+      "image": "media/community/fishing.webp",
+      "alt": "An angler silhouetted against orange light on the water",
+      "focusX": 46,
+      "focusY": 51
+    },
+    {
+      "title": "The local train",
+      "text": "I missed the express by two minutes. From the far platform I watched the last car disappear, then spent an hour photographing the yellow windows of the trains that stayed.",
+      "image": "media/scroll/tracks.webp",
+      "alt": "Sunlight along the windows of a train at a station",
+      "focusX": 66,
+      "focusY": 45
+    },
+    {
+      "title": "Open water",
+      "text": "The little boat cut its engine above the shoal. We could see the shadow of the hull on the sand below us. For a moment I had the dizzy feeling we were hanging in the air.",
+      "image": "media/scenes/surface.webp",
+      "alt": "A white boat on a wide patch of clear turquoise water",
+      "focusX": 52,
+      "focusY": 50
+    }
+  ]
+}

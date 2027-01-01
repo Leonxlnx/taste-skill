@@ -1,0 +1,22 @@
+{
+  "image": "media/scenes/dawn.webp",
+  "depth": {
+    "src": ""
+  },
+  "alt": "Sunlit treetops breaking through morning fog",
+  "paper": "#bfada0",
+  "focusX": 0.54,
+  "focusY": 0.48,
+  "pivotX": 0.594,
+  "pivotY": 0.598,
+  "radius": 0.202,
+  "decay": 1.75,
+  "twist": 2.13,
+  "haze": 0.052,
+  "protectSky": 0.31,
+  "overscan": 1.068,
+  "grain": 0.19,
+  "seed": 42,
+  "drift": true,
+  "speed": 0.61
+}

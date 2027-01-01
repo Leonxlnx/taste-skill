@@ -1,0 +1,65 @@
+{
+  "pointerX": 0.754,
+  "pointerY": 0.493,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#0b0e12",
+  "colors": [
+    "#abb5ba",
+    "#e3edf8",
+    "#555a62"
+  ],
+  "label": "Pull back from a single mixer to the full batch",
+  "items": [
+    {
+      "name": "M / 06 · mixer · angle 1",
+      "src": "media/racks/console-0.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 2",
+      "src": "media/racks/console-1.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 3",
+      "src": "media/racks/console-2.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 4",
+      "src": "media/racks/console-3.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 5",
+      "src": "media/racks/console-4.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 6",
+      "src": "media/racks/console-5.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 7",
+      "src": "media/racks/console-6.webp"
+    },
+    {
+      "name": "M / 06 · mixer · angle 8",
+      "src": "media/racks/console-7.webp"
+    }
+  ],
+  "lanes": 5,
+  "rows": 6,
+  "step": 1.027,
+  "aisle": 1.34,
+  "distance": 3.88,
+  "lift": 0.669,
+  "angle": 0.61,
+  "contact": 0.266,
+  "falloff": 0.495,
+  "light": 0.783,
+  "speed": 0.201,
+  "grain": 0.119,
+  "seed": 614,
+  "inventory": 0,
+  "featured": 0,
+  "nearScale": 0,
+  "cutout": false
+}

@@ -1,0 +1,214 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "An index of subjects",
+  "first": 16,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#fff5ed",
+  "ink": "#211e23",
+  "colors": [
+    "#aa6954",
+    "#fff4ec"
+  ],
+  "items": [
+    {
+      "name": "Sail",
+      "src": "media/scenes/surface.webp"
+    },
+    {
+      "name": "Lagoon",
+      "src": "media/scenes/cat.webp"
+    },
+    {
+      "name": "Turtle",
+      "src": "media/scenes/shoal.webp"
+    },
+    {
+      "name": "Clouds",
+      "src": "media/scenes/white.webp"
+    },
+    {
+      "name": "Island",
+      "src": "media/scenes/island.webp"
+    },
+    {
+      "name": "Hills",
+      "src": "media/scenes/mist.webp"
+    },
+    {
+      "name": "Window",
+      "src": "media/scenes/seaarch.webp"
+    },
+    {
+      "name": "Mirage",
+      "src": "media/scenes/sparkle.webp"
+    },
+    {
+      "name": "Courtyard",
+      "src": "media/scenes/gateway.webp"
+    },
+    {
+      "name": "Thread",
+      "src": "media/scenes/colors.webp"
+    },
+    {
+      "name": "Dyes",
+      "src": "media/scenes/weave.webp"
+    },
+    {
+      "name": "Workshop",
+      "src": "media/scenes/sewing.webp"
+    },
+    {
+      "name": "Yarn",
+      "src": "media/scenes/studio.webp"
+    },
+    {
+      "name": "Loom",
+      "src": "media/scenes/loom.webp"
+    },
+    {
+      "name": "Shuttle",
+      "src": "media/scenes/warp.webp"
+    },
+    {
+      "name": "Weaving",
+      "src": "media/scenes/maker.webp"
+    },
+    {
+      "name": "Bobbin",
+      "src": "media/scenes/spools.webp"
+    },
+    {
+      "name": "Net",
+      "src": "media/scenes/light.webp"
+    },
+    {
+      "name": "Satin",
+      "src": "media/scenes/sheer.webp"
+    },
+    {
+      "name": "Chairs",
+      "src": "media/scenes/chairs.webp"
+    },
+    {
+      "name": "Pleats",
+      "src": "media/scenes/gills.webp"
+    },
+    {
+      "name": "Flutes",
+      "src": "media/scenes/brown.webp"
+    },
+    {
+      "name": "Spores",
+      "src": "media/scenes/cap.webp"
+    },
+    {
+      "name": "Clearing",
+      "src": "media/scenes/smallcap.webp"
+    },
+    {
+      "name": "Moss",
+      "src": "media/scenes/golden.webp"
+    },
+    {
+      "name": "Cap",
+      "src": "media/scenes/agaric.webp"
+    },
+    {
+      "name": "Gills",
+      "src": "media/scenes/stipe.webp"
+    },
+    {
+      "name": "Fungus",
+      "src": "media/scenes/cluster.webp"
+    },
+    {
+      "name": "Folds",
+      "src": "media/scenes/fan.webp"
+    },
+    {
+      "name": "Layers",
+      "src": "media/scenes/under.webp"
+    },
+    {
+      "name": "Mist",
+      "src": "media/scenes/fog.webp"
+    },
+    {
+      "name": "Drift",
+      "src": "media/scenes/dawn.webp"
+    },
+    {
+      "name": "Peaks",
+      "src": "media/scenes/cloud.webp"
+    },
+    {
+      "name": "Propeller",
+      "src": "media/scenes/airfield.webp"
+    },
+    {
+      "name": "Sparks",
+      "src": "media/scenes/torch.webp"
+    },
+    {
+      "name": "Weld",
+      "src": "media/scenes/hotshop.webp"
+    },
+    {
+      "name": "Glass",
+      "src": "media/scenes/crafter.webp"
+    },
+    {
+      "name": "Foundry",
+      "src": "media/scenes/smelt.webp"
+    },
+    {
+      "name": "Furnace",
+      "src": "media/scenes/bubble.webp"
+    },
+    {
+      "name": "Prism",
+      "src": "media/scenes/glasses.webp"
+    },
+    {
+      "name": "Bloom",
+      "src": "media/scenes/cereus.webp"
+    },
+    {
+      "name": "Petal",
+      "src": "media/scenes/magnolia.webp"
+    },
+    {
+      "name": "Seeds",
+      "src": "media/scenes/dahlia.webp"
+    },
+    {
+      "name": "Vine",
+      "src": "media/scenes/petal.webp"
+    }
+  ],
+  "inner": 0.57,
+  "print": 0.262,
+  "size": 0.97,
+  "typeScale": 1.13,
+  "faceSize": 0.105,
+  "angle": -63,
+  "turn": false,
+  "hover": true,
+  "weight": 580,
+  "labelWeight": 440,
+  "activeWeight": 760,
+  "showCenterLabel": true,
+  "layout": "Index",
+  "arc": 244,
+  "dialColor": "#272827",
+  "rim": 0.9,
+  "reflection": 0.78,
+  "divisions": 10,
+  "warning": 0.16,
+  "sweep": true,
+  "printAspect": 1
+}

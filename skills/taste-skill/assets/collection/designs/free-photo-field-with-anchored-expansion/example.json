@@ -1,0 +1,88 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "items": [
+    {
+      "name": "Departures",
+      "src": "media/community/walk.webp",
+      "x": 0.19,
+      "y": 0.304,
+      "width": 0.206,
+      "aspect": 1.32
+    },
+    {
+      "name": "Golden hour",
+      "src": "media/community/fishing.webp",
+      "x": 0.47,
+      "y": 0.095,
+      "width": 0.16,
+      "aspect": 1.81
+    },
+    {
+      "name": "Night watch",
+      "src": "media/community/embers.webp",
+      "x": 0.86,
+      "y": 0.331,
+      "width": 0.235,
+      "aspect": 1.47
+    },
+    {
+      "name": "Shallows",
+      "src": "media/community/bank.webp",
+      "x": 0.32,
+      "y": 0.73,
+      "width": 0.243,
+      "aspect": 1.57
+    },
+    {
+      "name": "Low light",
+      "src": "media/community/sunset.webp",
+      "x": 0.686,
+      "y": 0.573,
+      "width": 0.178,
+      "aspect": 1.32
+    },
+    {
+      "name": "River bend",
+      "src": "media/community/canoe.webp",
+      "x": 0.108,
+      "y": 0.689,
+      "width": 0.14,
+      "aspect": 1.22
+    },
+    {
+      "name": "On the road",
+      "src": "media/community/neighbors.webp",
+      "x": 0.83,
+      "y": 0.906,
+      "width": 0.181,
+      "aspect": 1.82
+    },
+    {
+      "name": "The nets",
+      "src": "media/community/boat.webp",
+      "x": 0.494,
+      "y": 0.522,
+      "width": 0.126,
+      "aspect": 0.77
+    },
+    {
+      "name": "Trail",
+      "src": "media/community/climb.webp",
+      "x": 0.085,
+      "y": 0.129,
+      "width": 0.118,
+      "aspect": 1.5
+    }
+  ],
+  "paper": "#f8f6f0",
+  "ink": "#28261d",
+  "colors": [
+    "#b3392c"
+  ],
+  "duration": 0.595,
+  "gap": 0.066,
+  "fade": 0.78,
+  "anchor": 0.81,
+  "captions": true
+}

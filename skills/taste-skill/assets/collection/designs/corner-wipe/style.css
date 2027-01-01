@@ -1,0 +1,26 @@
+.corner-wipe {
+  isolation:isolate;
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+  outline-offset:-4px;
+  background:transparent;
+  -webkit-tap-highlight-color:transparent;
+}
+button.corner-wipe {
+  appearance:none;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  cursor:pointer;
+}
+button.corner-wipe:focus-visible {outline:3px solid #fff; box-shadow:inset 0 0 0 7px #182330}
+button.corner-wipe:active {cursor:grabbing}
+.corner-wipe > * {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.corner-wipe img {object-fit:cover;max-width:none;user-select:none}
+.corner-wipe:focus-visible::after {content:"";position:absolute;z-index:1000;inset:3px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #111;pointer-events:none}

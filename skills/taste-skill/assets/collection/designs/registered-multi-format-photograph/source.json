@@ -1,0 +1,19 @@
+{
+  "name": "Registered multi-format photograph",
+  "section": "Registered multi-format photograph",
+  "source": "Sanity",
+  "reviewId": "R100",
+  "url": "https://www.sanity.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sanity.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A coastal archway appears in several partly overlapping exposure windows. The photo keeps its spatial registration as the windows move independently across the paper.",
+  "interaction": "Use the pointer or arrows to spread the crops. Change the rectangle list, inset repeat, paper grid, registration lines and image focus.",
+  "kind": "Effect",
+  "lists": {
+    "windows": [
+      1,
+      29
+    ]
+  }
+}

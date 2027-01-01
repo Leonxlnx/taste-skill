@@ -1,0 +1,50 @@
+{
+  "pointerX": 1,
+  "pointerY": 0.5,
+  "lag": 0.11,
+  "follow": true,
+  "returnHome": true,
+  "label": "Trace the country house elevation",
+  "paper": "#f5f4eb",
+  "colors": [
+    "#172e38",
+    "#617c81",
+    "#ba4f35"
+  ],
+  "first": 1,
+  "scale": 1,
+  "pressure": 1.04,
+  "wash": 0.96,
+  "hatching": 0.42,
+  "showTrees": true,
+  "treeScale": 0.94,
+  "guideCount": 9,
+  "extension": 0.82,
+  "construction": 0.62,
+  "grain": 0.25,
+  "seed": 624,
+  "drawings": [
+    {
+      "name": "Entrance elevation",
+      "src": "media/plans/met-390324.webp",
+      "left": 0.15,
+      "top": 0.32,
+      "right": 0.848,
+      "bottom": 0.866,
+      "ground": 0.805,
+      "wallLeft": 0.255,
+      "wallRight": 0.788
+    },
+    {
+      "name": "Side elevation",
+      "src": "media/plans/met-390326.webp",
+      "left": 0.173,
+      "top": 0.3,
+      "right": 0.869,
+      "bottom": 0.843,
+      "ground": 0.778,
+      "wallLeft": 0.253,
+      "wallRight": 0.77
+    }
+  ]
+}

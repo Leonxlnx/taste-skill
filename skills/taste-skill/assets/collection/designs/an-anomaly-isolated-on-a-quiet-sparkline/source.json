@@ -1,0 +1,19 @@
+{
+  "name": "An anomaly isolated on a quiet sparkline",
+  "section": "An anomaly isolated on a quiet sparkline",
+  "source": "Vercel Observability",
+  "reviewId": "R338",
+  "url": "https://vercel.com/products/observability",
+  "sourceLabel": "Official site",
+  "reference": "https://vercel.com/products/observability",
+  "observed": "2026-12-29",
+  "adaptation": "A thin trace isolates just the part of the signal between two times. The area closes against a fixed reference reading. The highlighted change is calculated from the actual samples.",
+  "interaction": "Select a marked interval to view its largest deviation. Supply named intervals or switch to a threshold to find every continuous excursion and its crossing times.",
+  "kind": "Data",
+  "lists": {
+    "events": [
+      1,
+      40
+    ]
+  }
+}

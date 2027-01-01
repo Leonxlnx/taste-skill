@@ -1,0 +1,23 @@
+{
+  "name": "Waveform with measured phase intervals",
+  "section": "Waveform with measured phase intervals",
+  "source": "Endel",
+  "reviewId": "R352",
+  "url": "https://endel.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://endel.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A sliding phase marker measures several time spans at once. Each channel has an independently adjustable frequency, phase and amplitude over the same timeline.",
+  "interaction": "Enter event positions as fractions, choose a primary wave and scrub or use the keyboard to reposition the selected guide. Adjacent labels update in time units.",
+  "kind": "Data",
+  "lists": {
+    "waves": [
+      1,
+      10
+    ],
+    "events": [
+      2,
+      16
+    ]
+  }
+}

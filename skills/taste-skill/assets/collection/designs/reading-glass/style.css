@@ -1,0 +1,8 @@
+.view-reading-glass{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-reading-glass>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-reading-glass{user-select:none;-webkit-user-select:none}
+.view-reading-glass:focus-visible::after{content:"";position:absolute;inset:4px;outline:2px solid white;box-shadow:inset 0 0 0 2px #121826;pointer-events:none}
+.view-reading-glass .grip{position:absolute;touch-action:pinch-zoom;cursor:grab}
+.view-reading-glass.moving,.view-reading-glass.moving .grip{cursor:grabbing}
+.view-reading-glass .message{position:absolute;inset:0;display:grid;place-items:center;padding:1em;font:500 15px/1.3 Arial,sans-serif;text-align:center;pointer-events:none}
+.view-reading-glass .message:empty{display:none}

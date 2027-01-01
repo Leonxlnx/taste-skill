@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "name": "Honeybee",
+      "src": "media/fluent-garden/honeybee.png",
+      "productImage": "media/blossoms/honeybee.png"
+    },
+    {
+      "name": "Lady beetle",
+      "src": "media/fluent-garden/lady-beetle.png",
+      "productImage": "media/blossoms/lady-beetle.png"
+    },
+    {
+      "name": "Herb",
+      "src": "media/fluent-garden/herb.png",
+      "productImage": "media/blossoms/herb.png"
+    },
+    {
+      "name": "Seedling",
+      "src": "media/fluent-garden/seedling.png",
+      "productImage": "media/blossoms/seedling.png"
+    },
+    {
+      "name": "Butterfly",
+      "src": "media/fluent-garden/butterfly.png",
+      "productImage": "media/blossoms/butterfly.png"
+    },
+    {
+      "name": "Tulip",
+      "src": "media/fluent-garden/tulip.png",
+      "productImage": "media/blossoms/tulip.png"
+    },
+    {
+      "name": "Droplet",
+      "src": "media/fluent-garden/droplet.png",
+      "productImage": "media/blossoms/droplet.png"
+    },
+    {
+      "name": "Mushroom",
+      "src": "media/fluent-garden/mushroom.png",
+      "productImage": "media/blossoms/mushroom.png"
+    },
+    {
+      "name": "Sunflower",
+      "src": "media/fluent-garden/sunflower.png",
+      "productImage": "media/blossoms/sunflower.png"
+    },
+    {
+      "name": "Blossom",
+      "src": "media/fluent-garden/blossom.png",
+      "productImage": "media/blossoms/blossom.png"
+    },
+    {
+      "name": "Strawberry",
+      "src": "media/fluent-garden/strawberry.png",
+      "productImage": "media/blossoms/strawberry.png"
+    },
+    {
+      "name": "Cherry blossom",
+      "src": "media/fluent-garden/cherry-blossom.png",
+      "productImage": "media/blossoms/cherry-blossom.png"
+    }
+  ],
+  "paper": "#f4f4f0",
+  "ink": "#182d26",
+  "colors": [
+    "#ffffff",
+    "#edeae2",
+    "#a19582"
+  ],
+  "first": 5,
+  "columns": 4,
+  "side": 0.67,
+  "scale": 1,
+  "depth": 2,
+  "contrast": 0.131,
+  "projection": 0.218,
+  "lag": 0.33
+}

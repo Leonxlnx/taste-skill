@@ -1,0 +1,7 @@
+.media-dissolve { position:relative; isolation:isolate; container-type:size; width:100%; height:100%; overflow:hidden; background:var(--paper); }
+.media-dissolve, .media-dissolve * { box-sizing:border-box }
+.media-dissolve .surface { position:absolute; inset:0; mask-size:100% 100%; mask-repeat:no-repeat; animation:media-dissolve-enter var(--duration,0ms) cubic-bezier(.22,.75,.22,1) both }
+.media-dissolve .surface > :only-child { display:block; width:100%; height:100%; margin:0 }
+.media-dissolve .picture { object-fit:cover }
+@keyframes media-dissolve-enter { from { mask-size:120% 120% } to { mask-size:100% 100% } }
+@media (prefers-reduced-motion:reduce) { .media-dissolve .surface { animation:none } }

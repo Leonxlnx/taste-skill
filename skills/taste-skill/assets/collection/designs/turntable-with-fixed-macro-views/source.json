@@ -1,0 +1,23 @@
+{
+  "name": "Turntable with fixed macro views",
+  "section": "Turntable with fixed macro views",
+  "source": "Fujifilm Instax",
+  "reviewId": "R359",
+  "url": "https://www.instax.com/mini99/en/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.instax.com/mini99/en/",
+  "observed": "2026-12-29",
+  "adaptation": "A 36-frame turntable of a vintage rangefinder, rendered with a fixed lens and lighting. Four independently cropped macro studies provide shortcuts to the physical viewpoint for each part.",
+  "interaction": "Replace the ordered frame sequence and adjust camera controls. For a product teardown, choose Solo, Fill stage, Cutout and a small set of neighboring frames. Turn off Wrap and Controls, then drive image:seek from the page.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      96
+    ],
+    "details": [
+      1,
+      4
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "paper": "#090b13",
+  "colors": [
+    "#650f23",
+    "#f51730",
+    "#ff765c",
+    "#526cc9",
+    "#fff0d9"
+  ],
+  "width": 0.136,
+  "count": 8,
+  "angle": -39,
+  "offset": 0.24,
+  "reach": 0.447,
+  "centerX": 0.51,
+  "centerY": 0.48,
+  "attenuation": 0.63,
+  "groove": 0.013,
+  "clearWidth": 0,
+  "clearHeight": 0.25,
+  "grain": 0.32,
+  "scale": 1,
+  "seed": 181,
+  "speed": 0.38,
+  "strength": 1
+}

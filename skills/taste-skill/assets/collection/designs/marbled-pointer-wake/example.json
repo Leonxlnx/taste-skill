@@ -1,0 +1,23 @@
+{
+  "paper": "#100f33",
+  "colors": [
+    "#201f73",
+    "#7b5ca6",
+    "#df9ccb",
+    "#f6e5fa"
+  ],
+  "radius": 0.136,
+  "curl": 1.04,
+  "cooling": 3.26,
+  "rim": 0.44,
+  "viscosity": 0.895,
+  "dye": 0.83,
+  "drift": true,
+  "follow": true,
+  "quality": 306,
+  "seed": 15542,
+  "grain": 0.25,
+  "speed": 0.83,
+  "scale": 1,
+  "strength": 1
+}

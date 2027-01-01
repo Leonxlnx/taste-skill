@@ -1,0 +1,22 @@
+{
+  "paper": "#102541",
+  "colors": [
+    "#486c94",
+    "#a1c9e8",
+    "#294063"
+  ],
+  "pitch": 0.348,
+  "elongation": 1.96,
+  "angle": 0,
+  "loft": 1.25,
+  "opening": 0.468,
+  "thread": 1.18,
+  "stitchSpacing": 0.042,
+  "roughness": 0.29,
+  "light": 0.54,
+  "scale": 1.06,
+  "grain": 0.25,
+  "speed": 0,
+  "seed": 53,
+  "strength": 1
+}

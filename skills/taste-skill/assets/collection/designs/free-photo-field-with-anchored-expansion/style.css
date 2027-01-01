@@ -1,0 +1,5 @@
+.view-free-photo-field-with-anchored-expansion{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-free-photo-field-with-anchored-expansion>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-free-photo-field-with-anchored-expansion button{position:absolute;background:transparent;appearance:none;border:0;cursor:zoom-in;padding:0}
+.view-free-photo-field-with-anchored-expansion button[aria-expanded=true]{cursor:zoom-out}
+.view-free-photo-field-with-anchored-expansion button:focus-visible{outline:2px solid #fcfcfa;outline-offset:-3px;box-shadow:inset 0 0 0 4px #141414}

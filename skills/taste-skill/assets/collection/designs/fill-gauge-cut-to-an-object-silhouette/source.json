@@ -1,0 +1,14 @@
+{
+  "name": "Fill gauge cut to an object silhouette",
+  "section": "Fill gauge cut to an object silhouette",
+  "source": "Breaking",
+  "reviewId": "R219",
+  "url": "https://www.breaking.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/breaking",
+  "observed": "2026-12-29",
+  "adaptation": "A material gauge uses the actual alpha of the selected object. The first example measures a carafe. The dissolving edge orders pixels by a perturbed position until the requested fraction has been assigned.",
+  "interaction": "Upload a transparent silhouette or use the drawn bottle. Choose area or linear fill, adjust the fraction, grain size, scatter band or direction.",
+  "kind": "Data",
+  "award": "Site of the Day · Aug 14, 2024"
+}

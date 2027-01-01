@@ -1,0 +1,34 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#faf4e9",
+  "colors": [
+    "#e66c34",
+    "#d2cf42",
+    "#7ab7b9",
+    "#e194b1"
+  ],
+  "ink": "#191f1e",
+  "values": [
+    {
+      "name": "Wood",
+      "amount": 42
+    },
+    {
+      "name": "Fiber",
+      "amount": 36
+    },
+    {
+      "name": "Glass",
+      "amount": 17
+    },
+    {
+      "name": "Metal",
+      "amount": 5
+    }
+  ],
+  "unit": "%",
+  "precision": 0,
+  "radius": 0.649,
+  "blend": "Multiply",
+  "entry": 0.96
+}

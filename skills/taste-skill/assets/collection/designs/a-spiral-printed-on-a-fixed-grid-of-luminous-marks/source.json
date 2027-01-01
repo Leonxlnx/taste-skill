@@ -1,0 +1,13 @@
+{
+  "name": "A spiral printed on a fixed grid of luminous marks",
+  "section": "A spiral printed on a fixed grid of luminous marks",
+  "source": "Vercel",
+  "reviewId": "R437",
+  "url": "https://vercel.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/f86ed3b0-3d49-4d41-8693-b4305e4a66a8?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A wide indigo spiral resolves into copper-colored crosses, square halftones and tiny illuminated points. Each point stays locked to the grid as the light moves.",
+  "interaction": "Change the arm count, pitch, opening and ink sequence. Drag across the canvas to turn the field or set its phase precisely for a still.",
+  "kind": "Background"
+}

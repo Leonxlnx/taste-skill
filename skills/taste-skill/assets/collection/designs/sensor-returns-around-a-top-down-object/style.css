@@ -1,0 +1,3 @@
+.view-sensor-returns-around-a-top-down-object{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-sensor-returns-around-a-top-down-object>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+

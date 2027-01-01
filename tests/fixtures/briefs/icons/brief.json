@@ -1,0 +1,69 @@
+{
+  "offer": "Eine deutschsprachige Icon-Bibliothek mit einer Auswahl aus Phosphor für Karten, Apps und Leitsysteme.",
+  "reader": "Designer und Entwickler, die schnell ein zusammenpassendes Symbol oder eine Reihe von Icons suchen und einbauen wollen.",
+  "proof": "Ein Symbol im Katalog finden, auf einem Wegweiser lesen und genau diesen Pfad als SVG verwenden.",
+  "action": "Icons entdecken",
+  "title": "Umstieg",
+  "media": "work",
+  "views": 1,
+  "motion": "showcase",
+  "sections": [
+    [
+      "collection",
+      "144 Symbole in acht Gruppen durchsuchen. Auskunft und Info finden dasselbe Zeichen.",
+      "work",
+      18
+    ],
+    [
+      "compare",
+      "Das gewählte Zeichen als Linie und als Fläche einsetzen, etwa für zwei Zustände einer Navigation.",
+      "work",
+      2
+    ],
+    [
+      "usecase",
+      "Am Wegweiser prüfen, wie sich das Zeichen neben seinem Namen lesen lässt.",
+      "work",
+      1
+    ],
+    [
+      "resource",
+      "Zusammengestellte Pakete für einen Stadtplan, einen Bahnhof und ein Festival laden.",
+      "work",
+      3
+    ],
+    [
+      "workspace",
+      "Die persönliche Auswahl an einem Ort sehen, weitergeben und als ZIP mit Lizenz speichern.",
+      "work",
+      8
+    ],
+    [
+      "integration",
+      "Den Quelltext für die zuletzt gewählte Fassung übernehmen. Das Icon erbt die Textfarbe.",
+      "ui",
+      1
+    ],
+    [
+      "trust",
+      "Phosphor als Quelle öffnen und die MIT-Lizenz einsehen.",
+      "type",
+      0
+    ],
+    [
+      "end",
+      "Die ganze Sammlung mit beiden Varianten laden oder direkt in eine der Gruppen zurückspringen.",
+      "work",
+      8
+    ]
+  ],
+  "carry": [
+    "Das gewählte Symbol",
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ]
+}

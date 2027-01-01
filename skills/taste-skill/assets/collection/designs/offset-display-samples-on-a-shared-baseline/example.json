@@ -1,0 +1,68 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Display tests",
+  "first": 3,
+  "wrap": false,
+  "swipe": 0.12,
+  "duration": 0.64,
+  "paper": "#f4f3f0",
+  "ink": "#282721",
+  "colors": [
+    "#191815"
+  ],
+  "items": [
+    {
+      "name": "Amber",
+      "src": "media/form/facade.webp",
+      "dark": "#400e03",
+      "bright": "#ffc25e",
+      "mix": 0.94
+    },
+    {
+      "name": "Ice",
+      "src": "media/form/facade.webp",
+      "dark": "#152042",
+      "bright": "#b6e4ff",
+      "mix": 0.97
+    },
+    {
+      "name": "Phosphor",
+      "src": "media/form/facade.webp",
+      "dark": "#162813",
+      "bright": "#c6ff7c",
+      "mix": 0.94
+    },
+    {
+      "name": "Copper",
+      "src": "media/form/facade.webp",
+      "dark": "#431b21",
+      "bright": "#ffa874",
+      "mix": 0.88
+    },
+    {
+      "name": "Frost",
+      "src": "media/form/facade.webp",
+      "dark": "#2c2d22",
+      "bright": "#e8f4e3",
+      "mix": 1
+    },
+    {
+      "name": "Direct",
+      "src": "media/form/facade.webp",
+      "dark": "#16161b",
+      "bright": "#e8efeb",
+      "mix": 0.04
+    }
+  ],
+  "step": 0.146,
+  "angle": -24,
+  "height": 0.416,
+  "space": 0.881,
+  "gridOpacity": 0.177,
+  "gap": 0.038,
+  "hover": false,
+  "photographic": false,
+  "labelWeight": 590,
+  "normalWeight": 416,
+  "fitSeries": false
+}

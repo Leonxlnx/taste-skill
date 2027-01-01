@@ -1,0 +1,101 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fcfaf4",
+  "ink": "#182929",
+  "colors": [
+    "#267aa2",
+    "#b02c14"
+  ],
+  "caption": "Reserve",
+  "overflow": "Shortfall",
+  "loadLabel": "Draw",
+  "hatch": "FREE",
+  "hatchAngle": -38,
+  "pitch": 1,
+  "stroke": 2.4,
+  "sample": 10,
+  "unit": " kW",
+  "data": [
+    {
+      "label": "6:00",
+      "draw": 28,
+      "capacity": 93
+    },
+    {
+      "label": "7:00",
+      "draw": 34,
+      "capacity": 93
+    },
+    {
+      "label": "8:00",
+      "draw": 52,
+      "capacity": 93
+    },
+    {
+      "label": "9:00",
+      "draw": 68,
+      "capacity": 93
+    },
+    {
+      "label": "10:00",
+      "draw": 31,
+      "capacity": 93
+    },
+    {
+      "label": "11:00",
+      "draw": 32,
+      "capacity": 93
+    },
+    {
+      "label": "12:00",
+      "draw": 58,
+      "capacity": 93
+    },
+    {
+      "label": "13:00",
+      "draw": 66,
+      "capacity": 96
+    },
+    {
+      "label": "14:00",
+      "draw": 34,
+      "capacity": 96
+    },
+    {
+      "label": "15:00",
+      "draw": 19,
+      "capacity": 96
+    },
+    {
+      "label": "16:00",
+      "draw": 32,
+      "capacity": 96
+    },
+    {
+      "label": "17:00",
+      "draw": 65,
+      "capacity": 96
+    },
+    {
+      "label": "18:00",
+      "draw": 84,
+      "capacity": 96
+    },
+    {
+      "label": "19:00",
+      "draw": 66,
+      "capacity": 91
+    },
+    {
+      "label": "20:00",
+      "draw": 58,
+      "capacity": 91
+    },
+    {
+      "label": "21:00",
+      "draw": 37,
+      "capacity": 91
+    }
+  ]
+}

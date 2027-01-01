@@ -1,0 +1,20 @@
+{
+  "name": "Symbols in a variable dot field",
+  "section": "Symbols in a variable dot field",
+  "source": "Fourmula AI",
+  "reviewId": "R129",
+  "url": "https://fourmula.ai/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/fourmula-ai",
+  "observed": "2026-12-29",
+  "adaptation": "An unbroken dot grid changes area to resolve a sequence of brand marks. The reveal travels out from the center with a small deterministic delay per point.",
+  "interaction": "Move across to select a mark and move vertically to vary the delay. Control the dot pitch, background density, foreground ink and roster of files or letters.",
+  "kind": "Effect",
+  "award": "Site of the Day · May 2, 2026",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

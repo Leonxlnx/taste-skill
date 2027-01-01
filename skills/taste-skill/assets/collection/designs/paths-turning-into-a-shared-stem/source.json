@@ -1,0 +1,14 @@
+{
+  "name": "Paths turning into a shared stem",
+  "section": "Paths turning into a shared stem",
+  "source": "Hyperbolic",
+  "reviewId": "R135",
+  "url": "https://hyperbolic.studiofreight.dev/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/hyperbolic-site",
+  "observed": "2026-12-29",
+  "adaptation": "Parallel routes share two bend centers and fan into a movable, asymmetric trunk. The leaves travel at a consistent distance per second, including around the turns.",
+  "interaction": "Move in either direction to redirect both banks. Set the cable count on each side, clearance, center split, lead length and signal direction independently.",
+  "kind": "Effect",
+  "award": "Site of the Day · May 14, 2025"
+}

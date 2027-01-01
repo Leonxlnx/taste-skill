@@ -1,0 +1,58 @@
+.view-process-handoffs{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-process-handoffs>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-process-handoffs{user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-process-handoffs > canvas{pointer-events:none}
+.view-process-handoffs figure{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;line-height:1.16}
+.view-process-handoffs figure *{box-sizing:border-box}
+.view-process-handoffs ol{display:grid;position:relative;grid-template-columns:repeat(var(--count),minmax(0,1fr));flex:1;min-height:0;padding:0;margin:0;list-style:none}
+.view-process-handoffs li{position:relative;min-width:0}
+.view-process-handoffs button{appearance:none;display:block;margin:0;padding:0;color:inherit;background:transparent;font:inherit;border:0;border-radius:0;text-align:left;cursor:pointer}
+.view-process-handoffs .stage{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--pad);touch-action:pan-y pinch-zoom}
+.view-process-handoffs .stamp{display:block;position:absolute;top:clamp(16px,5cqh,48px);left:var(--pad);right:var(--pad);font:500 var(--small)/1.2 var(--mono);letter-spacing:-.02em;color:var(--muted)}
+.view-process-handoffs .caption{position:absolute;left:var(--pad);right:var(--pad);display:flex;flex-direction:column;gap:clamp(6px,2.4cqh,18px)}
+.view-process-handoffs .stage strong{display:block;letter-spacing:-.042em;font-weight:var(--weight);font-size:var(--title);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-process-handoffs .description{display:block;line-height:1.32;font-size:var(--body);font-weight:430;letter-spacing:-.008em;text-wrap:pretty;overflow-wrap:anywhere;max-width:23em}
+.view-process-handoffs .stage[aria-pressed=true] :is(.stamp,strong){color:var(--active)}
+@media(hover:hover){
+ .view-process-handoffs .stage[aria-pressed=false]:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.1em}
+}
+.view-process-handoffs .stage:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.view-process-handoffs .info{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);gap:clamp(10px,2.4cqw,35px);background:var(--accent);color:var(--on);min-height:54px}
+.view-process-handoffs .pair{display:flex;align-items:center;min-width:0;gap:clamp(6px,2.4cqw,42px);flex:1}
+.view-process-handoffs .piece{display:flex;min-width:0;align-items:center;gap:clamp(5px,1.4cqw,21px)}
+.view-process-handoffs .piece img{display:block;width:clamp(32px,9cqh,58px);height:clamp(32px,9cqh,58px);object-fit:contain;flex:none}
+.view-process-handoffs .piece img[hidden]{display:none}
+.view-process-handoffs .output{display:grid;gap:4px;min-width:0}
+.view-process-handoffs .output small{font-family:var(--mono);font-size:var(--small);line-height:1.1;opacity:.85}
+.view-process-handoffs .output span{display:block;font-size:clamp(18px,min(2.5cqw,7cqh),38px);font-weight:500;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.view-process-handoffs .bridge,.view-process-handoffs .turn{position:relative;display:block;height:2px;width:clamp(22px,6cqw,95px);background:currentColor;flex:none}
+.view-process-handoffs .bridge:after,.view-process-handoffs .turn:after{content:"";position:absolute;right:0;top:50%;width:10px;height:10px;transform:translateY(-50%) rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0}
+.view-process-handoffs .controls{display:flex;align-items:center;gap:clamp(3px,.64cqw,11px);font-family:var(--mono);font-size:var(--small)}
+.view-process-handoffs .controls button{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.view-process-handoffs .controls button[aria-disabled=true]{cursor:default;opacity:.42}
+.view-process-handoffs .controls button[aria-disabled=false]:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.view-process-handoffs .turn{width:21px}
+.view-process-handoffs .turn:after{width:8px;height:8px}
+.view-process-handoffs .controls button:first-child .turn{transform:rotate(180deg)}
+.view-process-handoffs .controls button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.view-process-handoffs .readout{display:none}
+.view-process-handoffs .small .readout{display:flex;align-items:center;padding:0 var(--pad);gap:4px;justify-content:space-between}
+.view-process-handoffs .compactCopy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;max-height:100%}
+.view-process-handoffs .compactCopy b{font:500 var(--small)/1.2 var(--mono);color:var(--active);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}
+.view-process-handoffs .compactCopy span{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:var(--body);line-height:1.22;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:pretty}
+.view-process-handoffs .small :is(.description,.stamp){display:none}
+.view-process-handoffs .small .caption{text-align:center}
+.view-process-handoffs .small.compactDates .stamp{display:block;left:2px;right:2px;text-align:center;top:clamp(10px,4cqh,20px)}
+.view-process-handoffs .small.compactDates .compactCopy b,.view-process-handoffs .compactCopy b:empty{display:none}
+.view-process-handoffs .small .controls{gap:0}
+.view-process-handoffs .small .info{padding-inline:clamp(10px,4cqw,26px)}
+.view-process-handoffs .small .piece{flex:1}
+.view-process-handoffs .small .pair{justify-content:space-between;gap:clamp(6px,3cqw,18px)}
+.view-process-handoffs .small .piece:last-child{justify-content:flex-end;text-align:right}
+.view-process-handoffs .small .output span{font-size:clamp(16px,min(4.6cqw,6cqh),25px)}
+.view-process-handoffs .small .bridge{width:clamp(19px,6cqw,42px)}
+.view-process-handoffs .small .bridge:after{width:7px;height:7px}
+.view-process-handoffs .small .controls .counter{display:none}
+.view-process-handoffs .controls[hidden],.view-process-handoffs .hiddenNames .caption{display:none}
+.view-process-handoffs .hidden{position:absolute;white-space:nowrap;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;left:0;top:0}
+.view-process-handoffs .empty{display:flex;align-items:center;justify-content:center;font-size:18px}

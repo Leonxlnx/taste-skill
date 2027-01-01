@@ -1,0 +1,22 @@
+{
+  "paper": "#291345",
+  "colors": [
+    "#b5aaff",
+    "#ed43ba",
+    "#6327b6",
+    "#4a054e"
+  ],
+  "planes": 16,
+  "angle": 24,
+  "step": -5.2,
+  "opening": 0.155,
+  "pivotX": 0.53,
+  "pivotY": 0.49,
+  "aspect": 1.28,
+  "transmission": 0.49,
+  "grain": 0.26,
+  "seed": 707,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.47
+}

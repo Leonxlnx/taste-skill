@@ -1,0 +1,4 @@
+.view-perforated-pin-relief{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-perforated-pin-relief>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-perforated-pin-relief:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

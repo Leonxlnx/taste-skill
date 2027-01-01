@@ -1,0 +1,26 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#193939",
+  "colors": [
+    "#173832",
+    "#f6efdb",
+    "#d83b28",
+    "#bdd7d3",
+    "#eea558"
+  ],
+  "image": "media/fluent-reef/lobster.png",
+  "name": "Le Homard",
+  "subtitle": "MARCHÉ AUX POISSONS",
+  "location": "Brest, Finistère",
+  "edition": "22.08",
+  "volume": "No. 06",
+  "contact": "Quai de la Douane",
+  "rotation": -13,
+  "zoom": 1.027,
+  "mask": "Alpha",
+  "density": 6,
+  "margin": 0.029,
+  "inkDrop": 0.12,
+  "first": 2
+}

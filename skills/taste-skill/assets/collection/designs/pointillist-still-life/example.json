@@ -1,0 +1,51 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0d0d13",
+  "ink": "#fff5cc",
+  "colors": [
+    "#6dbfb3",
+    "#add880",
+    "#ffaa53"
+  ],
+  "layers": [
+    {
+      "src": "media/retail/vase-19892.webp",
+      "profile": "19892",
+      "name": "Water",
+      "weight": 28,
+      "x": 0.843,
+      "y": 0.754,
+      "height": 0.719,
+      "lift": 1.011
+    },
+    {
+      "src": "media/retail/vase-19979.webp",
+      "profile": "19979",
+      "name": "Herbs",
+      "weight": 13,
+      "x": 0.146,
+      "y": 0.75,
+      "height": 0.379,
+      "lift": 1.268
+    },
+    {
+      "name": "Orchard",
+      "src": "media/cuts/lemon.webp",
+      "profile": "bowl",
+      "weight": 62,
+      "x": 0.506,
+      "y": 0.941,
+      "height": 0.879,
+      "lift": 1.038
+    }
+  ],
+  "unit": "shares",
+  "dotsPerUnit": 679,
+  "radius": 1.242,
+  "shadow": 0.28,
+  "saturation": 1.418,
+  "focus": -1,
+  "seed": 594,
+  "position": true
+}

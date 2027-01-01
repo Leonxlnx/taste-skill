@@ -1,0 +1,30 @@
+{
+  "image": "media/turntable/camera-view-32.webp",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the light across an enamel camera on curved terraces",
+  "paper": "#273956",
+  "colors": [
+    "#a6b0bd",
+    "#ffe996",
+    "#f18539",
+    "#a12e23",
+    "#fed5ad",
+    "#8de5cc",
+    "#30aea5",
+    "#187080",
+    "#10344d"
+  ],
+  "terraces": 6,
+  "ledge": 0.571,
+  "run": 0.115,
+  "inset": 0.024,
+  "subjectWidth": 0.427,
+  "discSize": 0.69,
+  "light": 0.21,
+  "grain": 0.084,
+  "seed": 1367
+}

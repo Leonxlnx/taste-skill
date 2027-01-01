@@ -1,0 +1,19 @@
+{
+  "name": "Directly labeled learning curves",
+  "section": "Directly labeled learning curves",
+  "source": "Stripe Climate",
+  "reviewId": "R321",
+  "url": "https://stripe.com/de/climate",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de/climate",
+  "observed": "2026-12-29",
+  "adaptation": "Production times are compared along the batch number. The time series begin at independent offsets, and every measured point is preserved through a monotone curve.",
+  "interaction": "Supply up to six labeled sequences. Use each anchor to attach a direct label to a measured point. Choose the outcome to emphasize, the tick density and the shape of the connections.",
+  "kind": "Data",
+  "lists": {
+    "series": [
+      1,
+      6
+    ]
+  }
+}

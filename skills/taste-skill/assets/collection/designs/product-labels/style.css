@@ -1,0 +1,50 @@
+.view-product-labels{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-product-labels>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-product-labels{touch-action:pan-y pinch-zoom}
+.view-product-labels *{box-sizing:border-box}
+.view-product-labels [hidden]{display:none!important}
+.view-product-labels button,.view-product-labels a{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;cursor:pointer;appearance:none;-webkit-tap-highlight-color:transparent}
+.view-product-labels :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view-product-labels .message{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.view-product-labels .plate{position:absolute;border-radius:var(--round);box-shadow:0 6px 21px -2px var(--dim),0 1px 3px var(--fine),inset 0 1px 1px var(--rim),inset 1px 0 1px var(--rim),inset 0 -1px 1px var(--dim);background-color:var(--glass);-webkit-backdrop-filter:blur(var(--mist)) saturate(140%);backdrop-filter:blur(var(--mist)) saturate(140%);isolation:isolate;transform-origin:top left}
+.view-product-labels .label{display:flex;flex-direction:column;justify-content:center;align-items:stretch;line-height:1.13;text-align:left;letter-spacing:-.02em;padding:.35em 2em .35em .79em;gap:.22em;transform:translateY(var(--rise,0));background-image:linear-gradient(112deg,transparent calc(var(--glare,50%) - 27%),#fff3 var(--glare,50%),transparent calc(var(--glare,50%) + 29%))}
+.view-product-labels .label:hover,.view-product-labels .label:focus-visible{background-color:var(--pane)}
+.view-product-labels .name,.view-product-labels .amount{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-product-labels .name{font-weight:var(--weight);letter-spacing:-.028em}
+.view-product-labels .amount{font:max(.77em,12px)/1.1 var(--text);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.view-product-labels .plus{position:absolute;width:.75em;height:.75em;right:.7em;top:50%;transform:translateY(-50%)}
+.view-product-labels .plus:before,.view-product-labels .plus:after{content:'';position:absolute;inset:calc(50% - .77px) 0;background:currentColor;border-radius:2px}
+.view-product-labels .plus:after{transform:rotate(90deg)}
+.view-product-labels .sheet{display:flex;flex-direction:column;padding:1.32em 1.24em .55em;background-color:var(--pane)}
+.view-product-labels .copy{min-height:0;overflow:auto;flex:1;padding:2px 6px 2px 1px;overscroll-behavior:contain;overflow-wrap:anywhere;scrollbar-width:thin}
+.view-product-labels .copy p,.view-product-labels .copy h3{margin:0;color:inherit}
+.view-product-labels .title{font-family:inherit;line-height:1.04;font-size:1.89em;padding-right:.8em;letter-spacing:-.043em;font-weight:var(--weight)}
+.view-product-labels .value{padding-top:.46em;font-size:1.15em;line-height:1;letter-spacing:-.03em}
+.view-product-labels .detail{padding-top:1.45em;font:.88em/1.42 var(--text);letter-spacing:-.014em;white-space:pre-line}
+.view-product-labels .credit{padding-top:1.05em;font:.7em/1.4 var(--text)}
+.view-product-labels .destination{font-weight:var(--weight);letter-spacing:-.014em;text-decoration:underline;text-underline-offset:.2em;display:inline-block;font-size:.92em;padding:.9em .2em .7em}
+.view-product-labels .destination:after{content:'↗';margin-left:.32em;display:inline-block;font-family:Arial,sans-serif}
+.view-product-labels .exit{position:absolute;right:.16em;top:.23em;width:44px;height:44px;transform:rotate(45deg);border-radius:50%}
+.view-product-labels .exit .plus{left:50%;width:max(.86em,14px);height:max(.86em,14px);transform:translate(-50%,-50%)}
+.view-product-labels .directions{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1}
+.view-product-labels .directions button{position:relative;width:44px;height:44px;border-radius:50%}
+.view-product-labels .directions button:hover,.view-product-labels .exit:hover{background-color:var(--fine)}
+.view-product-labels .directions button:before{content:'';width:9px;height:9px;border-width:2px 2px 0 0;border-style:solid;border-color:currentColor;display:block;margin:auto;transform:rotate(45deg)}
+.view-product-labels .directions .previous:before{transform:rotate(-135deg)}
+.view-product-labels .pages{position:absolute;left:50%;bottom:4px;transform:translateX(-50%)}
+.view-product-labels .footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--dim);margin-top:.56em;gap:6px}
+.view-product-labels .moves{justify-content:space-between;gap:1px;flex-shrink:0;margin-inline-start:auto}
+.view-product-labels .destination{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+.view-product-labels .count{font:500 14px/1 var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+@container(max-height:420px) or (max-width:510px){
+ .view-product-labels .sheet{padding:.87em 1em .2em}
+ .view-product-labels .title{font-size:1.51em;padding-right:1.15em}
+ .view-product-labels .value{font-size:1em}
+ .view-product-labels .detail{padding-top:.85em;font-size:.95em}
+ .view-product-labels .credit{font-size:max(12px,.83em)}
+ .view-product-labels .destination{font-size:1em}
+ .view-product-labels .footer{margin-top:.32em}
+ .view-product-labels .moves{margin-right:-10px}
+ .view-product-labels .destination{font-size:.92em}
+ .view-product-labels .count{font-size:13px}
+}

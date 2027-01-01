@@ -1,0 +1,99 @@
+{
+  "items": [
+    {
+      "name": "Pond",
+      "x": 0.073,
+      "y": 0.756,
+      "values": [
+        14,
+        16,
+        19,
+        21,
+        19
+      ]
+    },
+    {
+      "name": "Grove",
+      "x": 0.248,
+      "y": 0.139,
+      "values": [
+        12,
+        15,
+        20,
+        23,
+        19
+      ]
+    },
+    {
+      "name": "Plaza",
+      "x": 0.431,
+      "y": 0.935,
+      "values": [
+        17,
+        21,
+        27,
+        31,
+        26
+      ]
+    },
+    {
+      "name": "Meadow",
+      "x": 0.65,
+      "y": 0.212,
+      "values": [
+        13,
+        17,
+        23,
+        27,
+        21
+      ]
+    },
+    {
+      "name": "Terrace",
+      "x": 0.905,
+      "y": 0.84,
+      "values": [
+        16,
+        21,
+        26,
+        29,
+        25
+      ]
+    }
+  ],
+  "times": [
+    "06:00",
+    "09:00",
+    "12:00",
+    "15:00",
+    "18:00"
+  ],
+  "unit": "°C",
+  "label": "Garden temperatures · Sample",
+  "history": "Time",
+  "locations": "Sites",
+  "empty": "No sites",
+  "missing": "—",
+  "first": 3,
+  "time": 4,
+  "image": "",
+  "elevationImage": "",
+  "low": 0,
+  "high": 500,
+  "precision": 1,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f7f2",
+  "ink": "#14272e",
+  "colors": [
+    "#b83419",
+    "#536973"
+  ],
+  "relief": 0.58,
+  "tilt": 0.45,
+  "lines": 121,
+  "stem": 0.137,
+  "contrast": 0.97,
+  "power": 2.2,
+  "drag": true
+}

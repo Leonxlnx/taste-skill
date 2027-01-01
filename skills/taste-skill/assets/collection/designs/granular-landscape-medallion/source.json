@@ -1,0 +1,13 @@
+{
+  "name": "Granular landscape medallion",
+  "section": "Granular landscape medallion",
+  "source": "Samsung",
+  "reviewId": "R027",
+  "url": "https://design.samsung.com/global/contents/micro-led-screen-identity/",
+  "sourceLabel": "Official site",
+  "reference": "https://design.samsung.com/global/contents/micro-led-screen-identity/",
+  "observed": "2026-12-29",
+  "adaptation": "The circle encloses a landscape made from a folded height field. Warped strata define the boundary between two pigments, and the relief is lit from the side with a grain layer in the valleys.",
+  "interaction": "Use the pointer to move the light source. Adjust the pitch of the strata, curl, seam, relief and highlight grain, or regenerate the terrain from another seed.",
+  "kind": "Artwork"
+}

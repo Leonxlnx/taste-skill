@@ -1,0 +1,36 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#f3f4ed",
+  "colors": [
+    "#173828",
+    "#ff5231",
+    "#026aa1",
+    "#9470c6"
+  ],
+  "track": "#dddfd7",
+  "events": [
+    {
+      "name": "Valley run",
+      "distance": 114
+    },
+    {
+      "name": "Switchbacks",
+      "distance": 93
+    },
+    {
+      "name": "The pass",
+      "distance": 48
+    },
+    {
+      "name": "City route",
+      "distance": 26
+    }
+  ],
+  "ceiling": 120,
+  "unit": "km",
+  "gap": 1,
+  "stroke": 0.53,
+  "marker": 1.04,
+  "runIn": 1.55,
+  "replay": true
+}

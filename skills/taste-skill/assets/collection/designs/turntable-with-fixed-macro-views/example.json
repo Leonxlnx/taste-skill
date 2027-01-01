@@ -1,0 +1,207 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Camera rotation",
+  "first": 34,
+  "wrap": true,
+  "swipe": 0.035,
+  "duration": 0.96,
+  "paper": "#181a1d",
+  "ink": "#f1f0e9",
+  "colors": [
+    "#2c3036",
+    "#b89964"
+  ],
+  "items": [
+    {
+      "name": "0°",
+      "src": "media/turntable/camera-view-00.webp"
+    },
+    {
+      "name": "10°",
+      "src": "media/turntable/camera-view-01.webp"
+    },
+    {
+      "name": "20°",
+      "src": "media/turntable/camera-view-02.webp"
+    },
+    {
+      "name": "30°",
+      "src": "media/turntable/camera-view-03.webp"
+    },
+    {
+      "name": "40°",
+      "src": "media/turntable/camera-view-04.webp"
+    },
+    {
+      "name": "50°",
+      "src": "media/turntable/camera-view-05.webp"
+    },
+    {
+      "name": "60°",
+      "src": "media/turntable/camera-view-06.webp"
+    },
+    {
+      "name": "70°",
+      "src": "media/turntable/camera-view-07.webp"
+    },
+    {
+      "name": "80°",
+      "src": "media/turntable/camera-view-08.webp"
+    },
+    {
+      "name": "90°",
+      "src": "media/turntable/camera-view-09.webp"
+    },
+    {
+      "name": "100°",
+      "src": "media/turntable/camera-view-10.webp"
+    },
+    {
+      "name": "110°",
+      "src": "media/turntable/camera-view-11.webp"
+    },
+    {
+      "name": "120°",
+      "src": "media/turntable/camera-view-12.webp"
+    },
+    {
+      "name": "130°",
+      "src": "media/turntable/camera-view-13.webp"
+    },
+    {
+      "name": "140°",
+      "src": "media/turntable/camera-view-14.webp"
+    },
+    {
+      "name": "150°",
+      "src": "media/turntable/camera-view-15.webp"
+    },
+    {
+      "name": "160°",
+      "src": "media/turntable/camera-view-16.webp"
+    },
+    {
+      "name": "170°",
+      "src": "media/turntable/camera-view-17.webp"
+    },
+    {
+      "name": "180°",
+      "src": "media/turntable/camera-view-18.webp"
+    },
+    {
+      "name": "190°",
+      "src": "media/turntable/camera-view-19.webp"
+    },
+    {
+      "name": "200°",
+      "src": "media/turntable/camera-view-20.webp"
+    },
+    {
+      "name": "210°",
+      "src": "media/turntable/camera-view-21.webp"
+    },
+    {
+      "name": "220°",
+      "src": "media/turntable/camera-view-22.webp"
+    },
+    {
+      "name": "230°",
+      "src": "media/turntable/camera-view-23.webp"
+    },
+    {
+      "name": "240°",
+      "src": "media/turntable/camera-view-24.webp"
+    },
+    {
+      "name": "250°",
+      "src": "media/turntable/camera-view-25.webp"
+    },
+    {
+      "name": "260°",
+      "src": "media/turntable/camera-view-26.webp"
+    },
+    {
+      "name": "270°",
+      "src": "media/turntable/camera-view-27.webp"
+    },
+    {
+      "name": "280°",
+      "src": "media/turntable/camera-view-28.webp"
+    },
+    {
+      "name": "290°",
+      "src": "media/turntable/camera-view-29.webp"
+    },
+    {
+      "name": "300°",
+      "src": "media/turntable/camera-view-30.webp"
+    },
+    {
+      "name": "310°",
+      "src": "media/turntable/camera-view-31.webp"
+    },
+    {
+      "name": "320°",
+      "src": "media/turntable/camera-view-32.webp"
+    },
+    {
+      "name": "330°",
+      "src": "media/turntable/camera-view-33.webp"
+    },
+    {
+      "name": "340°",
+      "src": "media/turntable/camera-view-34.webp"
+    },
+    {
+      "name": "350°",
+      "src": "media/turntable/camera-view-35.webp"
+    }
+  ],
+  "details": [
+    {
+      "name": "Viewfinder",
+      "src": "media/turntable/camera-detail-00.webp",
+      "frame": 1,
+      "x": 0.762,
+      "y": 0.309,
+      "width": 0.297
+    },
+    {
+      "name": "Lens",
+      "src": "media/turntable/camera-detail-04.webp",
+      "frame": 5,
+      "x": 0.63,
+      "y": 0.513,
+      "width": 0.41
+    },
+    {
+      "name": "Grip",
+      "src": "media/turntable/camera-detail-09.webp",
+      "frame": 10,
+      "x": 0.492,
+      "y": 0.433,
+      "width": 0.243
+    },
+    {
+      "name": "Film dial",
+      "src": "media/turntable/camera-detail-18.webp",
+      "frame": 19,
+      "x": 0.498,
+      "y": 0.612,
+      "width": 0.319
+    }
+  ],
+  "size": 0.572,
+  "side": 0.193,
+  "depth": 0.91,
+  "auto": true,
+  "speed": 0,
+  "showLabels": true,
+  "radius": 0.042,
+  "controls": true,
+  "solo": false,
+  "cutout": false,
+  "neighbors": 0,
+  "fillStage": false
+}

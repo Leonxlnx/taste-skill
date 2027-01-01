@@ -1,0 +1,58 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Shift the raised enamel waves and blossom behind the screens",
+  "paper": "#f4f4f2",
+  "colors": [
+    "#ffffff",
+    "#2dabcf",
+    "#f76f61",
+    "#23385f"
+  ],
+  "items": [
+    {
+      "image": "media/brand/kajikazawa.webp",
+      "path": "M14 81 C27 86 43 82 48 69 C54 54 62 47 76 48 C93 49 95 73 79 74 C69 75 66 64 74 61 M6 68 C19 71 29 66 34 54 C42 35 54 30 67 30 C83 30 97 40 101 55 M6 50 C13 52 19 46 23 38 C38 12 70 4 94 18 M16 27 C23 16 28 11 39 5",
+      "stroke": 9.6,
+      "device": 0,
+      "tilt": 0,
+      "size": 0.705,
+      "focusX": 0.55,
+      "focusY": 0.52
+    },
+    {
+      "image": "media/retail/mallows.webp",
+      "path": "M66.9 48.5 C80.9 47.6 95.5 43.6 93.3 65.5 C81.1 83.9 72.4 71.5 62.1 61.9 Q59.1 60.7 59.8 63.9 C67.5 75.6 78.3 86.2 58.2 95.3 C36.2 93.9 42.6 80.1 45.7 66.5 Q45.3 63.2 42.9 65.4 C36.6 78 32.8 92.7 14.9 79.8 C5.1 60 20.2 58.7 33.6 54.5 Q36.2 52.5 33.1 51.5 C19.1 52.4 4.5 56.4 6.7 34.5 C18.9 16.1 27.6 28.5 37.9 38.1 Q40.9 39.3 40.2 36.1 C32.5 24.4 21.7 13.8 41.8 4.7 C63.8 6.1 57.4 19.9 54.3 33.5 Q54.7 36.8 57.1 34.6 C63.4 22 67.2 7.3 85.1 20.2 C94.9 40 79.8 41.3 66.4 45.5 Q63.8 47.5 66.9 48.5 Z M43 50 A7 7 0 1 1 57 50 A7 7 0 1 1 43 50 Z",
+      "stroke": 0,
+      "device": 1,
+      "tilt": -8,
+      "size": 0.516,
+      "focusX": 0.61,
+      "focusY": 0.45
+    }
+  ],
+  "frames": [
+    {
+      "src": "media/frames/pixel-9-pro-fold.webp",
+      "aspect": 1.07921,
+      "x": 0.03517,
+      "y": 0.0297,
+      "width": 0.93272,
+      "height": 0.93564,
+      "radius": 0.06271
+    }
+  ],
+  "relief": 0.014,
+  "bevel": 0.018,
+  "emboss": 0.905,
+  "gloss": 0.82,
+  "drift": 0.078,
+  "angle": -46,
+  "gap": 0.033,
+  "shade": 0.159,
+  "rounding": 0.067,
+  "symbolOnly": false
+}

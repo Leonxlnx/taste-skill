@@ -1,0 +1,20 @@
+{
+  "name": "Image hotspots",
+  "section": "Product detail or annotated photograph",
+  "source": "Alethia",
+  "reviewId": "R143",
+  "url": "https://www.alethia.earth/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/alethia",
+  "observed": "2026-12-29",
+  "adaptation": "A detail lens follows points on a single image. A separate close-up, a label and the full object stay in view together. The same coordinates work on a catalog cutout or a rectangular photograph.",
+  "interaction": "Choose a point with the pointer, tap or arrow keys. The magnified area moves across the original image, keeping the feature in context. On phones the close-up moves below the image.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Aug 5, 2026",
+  "lists": {
+    "notes": [
+      1,
+      12
+    ]
+  }
+}

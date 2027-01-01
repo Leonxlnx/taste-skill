@@ -1,0 +1,96 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fff8ec",
+  "ink": "#40281e",
+  "colors": [
+    "#ed772f",
+    "#eb6760",
+    "#f5bf33",
+    "#8eb25b",
+    "#986183",
+    "#995135"
+  ],
+  "sets": [
+    {
+      "name": "East Market",
+      "parts": [
+        {
+          "name": "Orange",
+          "value": 12
+        },
+        {
+          "name": "Peach",
+          "value": 20
+        },
+        {
+          "name": "Lemon",
+          "value": 16
+        },
+        {
+          "name": "Lime",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "name": "Riverside",
+      "parts": [
+        {
+          "name": "Orange",
+          "value": 49
+        },
+        {
+          "name": "Peach",
+          "value": 15
+        },
+        {
+          "name": "Lemon",
+          "value": 19
+        },
+        {
+          "name": "Lime",
+          "value": 13
+        }
+      ]
+    },
+    {
+      "name": "Old Town",
+      "parts": [
+        {
+          "name": "Orange",
+          "value": 32
+        },
+        {
+          "name": "Peach",
+          "value": 26
+        },
+        {
+          "name": "Lemon",
+          "value": 6
+        },
+        {
+          "name": "Lime",
+          "value": 12
+        }
+      ]
+    }
+  ],
+  "unit": "crates",
+  "singular": "crate",
+  "allLabel": "All",
+  "totalLabel": "All fruit",
+  "chartLabel": "Market contributions",
+  "choiceLabel": "Compare a fruit",
+  "unavailable": "No data",
+  "ofLabel": "of",
+  "markLabel": "per dot",
+  "aggregateLabel": "Other",
+  "first": 2,
+  "markValue": 1,
+  "showMarks": true,
+  "precision": 2,
+  "transition": 0.32,
+  "lift": 0.098,
+  "gap": 0.105
+}

@@ -1,0 +1,23 @@
+{
+  "name": "A series of miniature shortcut diagrams",
+  "section": "A series of miniature shortcut diagrams",
+  "source": "Wooting",
+  "reviewId": "R414",
+  "url": "https://wooting.io/wooting-80he",
+  "sourceLabel": "Official site",
+  "reference": "https://wooting.io/wooting-80he",
+  "observed": "2026-12-29",
+  "adaptation": "Three oblique keyboard drawings explain reverse, pause and forward shuttle controls. Sloped key skirts, inked contours and raised transport symbols distinguish the operations without external captions.",
+  "interaction": "Point to a diagram or select it with the arrow keys to depress its highlighted key. Change each command, keyboard row, legend, symbol and cap profile.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      9
+    ],
+    "rows": [
+      1,
+      12
+    ]
+  }
+}

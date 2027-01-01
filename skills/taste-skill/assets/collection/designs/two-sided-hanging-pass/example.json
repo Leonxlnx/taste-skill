@@ -1,0 +1,32 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#323735",
+  "ink": "#161c1a",
+  "colors": [
+    "#d8ff75",
+    "#eae9de",
+    "#1b211f"
+  ],
+  "portrait": "media/outdoor/outdoor-8.webp",
+  "sleeve": "media/clasp/climbing-clip.webp",
+  "frontImage": "",
+  "backImage": "",
+  "brand": "PLATE",
+  "name": "Ari Lane",
+  "number": "№ 0167",
+  "group": "IMAGE LIBRARY",
+  "message": "All floors",
+  "location": "Reading room, 2F",
+  "note": "RETURN TO DESK AFTER USE",
+  "scale": 1,
+  "aspect": 0.731,
+  "lip": 0.035,
+  "angle": 5,
+  "swing": 3.37,
+  "speed": 0.92,
+  "reverse": false,
+  "friction": 1.034,
+  "grain": 0.119,
+  "seed": 237
+}

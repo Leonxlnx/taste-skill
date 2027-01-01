@@ -1,0 +1,36 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0e171c",
+  "ink": "#f7f6f1",
+  "colors": [
+    "#efa276",
+    "#98bed0",
+    "#a4cc79",
+    "#aaa8d8"
+  ],
+  "contributions": [
+    {
+      "name": "Wind",
+      "value": 516
+    },
+    {
+      "name": "Hydro",
+      "value": 145
+    },
+    {
+      "name": "Solar",
+      "value": 385
+    }
+  ],
+  "unit": " MW",
+  "precision": 0,
+  "fins": 82,
+  "bend": 37,
+  "reach": 0.213,
+  "focal": 0.64,
+  "split": 1,
+  "width": 0.25,
+  "fade": 0.77,
+  "summary": "Combined"
+}

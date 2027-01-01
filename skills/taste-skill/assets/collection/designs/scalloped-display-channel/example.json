@@ -1,0 +1,55 @@
+{
+  "pointerX": 0.073,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#f4f3ef",
+  "ink": "#5a473e",
+  "colors": [
+    "#ffce87",
+    "#feaa6a",
+    "#fcf8f2"
+  ],
+  "label": "Inspect the growth sequence",
+  "items": [
+    {
+      "name": "Droplet",
+      "src": "media/blossoms/droplet.png",
+      "angle": -17,
+      "position": 0.253,
+      "size": 1
+    },
+    {
+      "name": "Seedling",
+      "src": "media/blossoms/seedling.png",
+      "angle": 16,
+      "position": 0.402,
+      "size": 0.834
+    },
+    {
+      "name": "Sunflower",
+      "src": "media/blossoms/sunflower.png",
+      "angle": -14,
+      "position": 0.562,
+      "size": 0.871
+    },
+    {
+      "name": "Honeybee",
+      "src": "media/blossoms/honeybee.png",
+      "angle": 9,
+      "position": 0.793,
+      "size": 0.714
+    }
+  ],
+  "scale": 0.963,
+  "depth": 0.078,
+  "rate": 8.274,
+  "entrance": 0.077,
+  "exit": 0.469,
+  "profile": 1.147,
+  "wave": 0.0237,
+  "speed": 0.428,
+  "seed": 14,
+  "grain": 0.247
+}

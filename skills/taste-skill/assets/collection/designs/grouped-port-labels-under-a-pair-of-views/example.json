@@ -1,0 +1,87 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#edeee9",
+  "ink": "#232521",
+  "colors": [
+    "#585e56",
+    "#aeb1a6",
+    "#ec5d26",
+    "#e1e3dc"
+  ],
+  "weight": 1.04,
+  "edge": 0.32,
+  "grain": 0.119,
+  "seed": 3939,
+  "focus": 1,
+  "views": [
+    {
+      "name": "Rear",
+      "width": 1,
+      "src": "",
+      "ports": [
+        {
+          "x": 0.099,
+          "group": "DC",
+          "shape": "slot"
+        },
+        {
+          "x": 0.285,
+          "group": "In 1–4",
+          "shape": "jack"
+        },
+        {
+          "x": 0.399,
+          "group": "In 1–4",
+          "shape": "jack"
+        },
+        {
+          "x": 0.513,
+          "group": "In 1–4",
+          "shape": "jack"
+        },
+        {
+          "x": 0.627,
+          "group": "In 1–4",
+          "shape": "jack"
+        },
+        {
+          "x": 0.838,
+          "group": "Record",
+          "shape": "switch"
+        }
+      ]
+    },
+    {
+      "name": "Front",
+      "width": 1,
+      "src": "",
+      "ports": [
+        {
+          "x": 0.168,
+          "group": "Power",
+          "shape": "switch"
+        },
+        {
+          "x": 0.376,
+          "group": "Aux",
+          "shape": "jack"
+        },
+        {
+          "x": 0.487,
+          "group": "Aux",
+          "shape": "jack"
+        },
+        {
+          "x": 0.674,
+          "group": "Mix",
+          "shape": "jack"
+        },
+        {
+          "x": 0.868,
+          "group": "Gain",
+          "shape": "dial"
+        }
+      ]
+    }
+  ]
+}

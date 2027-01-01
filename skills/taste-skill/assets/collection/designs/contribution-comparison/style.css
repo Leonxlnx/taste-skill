@@ -1,0 +1,49 @@
+.view-contribution-comparison{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-contribution-comparison>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-contribution-comparison{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-contribution-comparison > canvas{pointer-events:none}
+.view-contribution-comparison .choices{position:absolute;display:flex;align-items:stretch;gap:clamp(7px,2.1cqw,25px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.view-contribution-comparison .choices::-webkit-scrollbar{display:none}
+.view-contribution-comparison .choices button{box-sizing:border-box;display:flex;gap:8px;align-items:center;justify-content:center;min-width:44px;max-width:92%;padding:0 6px;margin:0;flex:none;color:inherit;font:inherit;font-size:clamp(14px,1.85cqw,20px);letter-spacing:-.012em;font-weight:490;border:none;border-radius:0;background:transparent;cursor:pointer}
+.view-contribution-comparison .choices button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view-contribution-comparison .choices i{display:block;flex:none;width:.76em;height:.76em;border-radius:50%}
+.view-contribution-comparison .choices button[aria-checked=true]{box-shadow:inset 0 -2.5px currentColor;font-weight:600}
+.view-contribution-comparison .choices button:focus-visible,.view-contribution-comparison .stage:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media (hover:hover){.view-contribution-comparison .choices button:hover{box-shadow:inset 0 -2.5px currentColor}}
+.view-contribution-comparison .header{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.view-contribution-comparison .summary{display:flex;align-items:baseline;gap:clamp(7px,1.65cqw,23px);min-width:0;white-space:nowrap}
+.view-contribution-comparison .summary b{font-size:clamp(23px,min(4.5cqw,9cqh),48px);font-weight:550;letter-spacing:-.05em;line-height:1.22}
+.view-contribution-comparison .summary span{font-size:clamp(15px,2cqw,22px);font-weight:450;letter-spacing:-.017em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.view-contribution-comparison .key{flex:none;display:flex;align-items:center;gap:7px;max-width:42%;font-size:clamp(12px,1.45cqw,15px);line-height:1.23;opacity:.8}
+.view-contribution-comparison .key span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view-contribution-comparison .key::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}
+.view-contribution-comparison .key[hidden]{display:none}
+.view-contribution-comparison .stage{position:absolute;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.view-contribution-comparison .tray{position:relative}
+.view-contribution-comparison .set{position:absolute;box-sizing:border-box}
+.view-contribution-comparison .set canvas{position:absolute;display:block;touch-action:pan-x pan-y pinch-zoom}
+.view-contribution-comparison .words{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,1.15cqh,8px);line-height:1.15}
+.view-contribution-comparison .words *{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view-contribution-comparison .words strong{font-size:clamp(16px,min(3.2cqw,6.6cqh),34px);line-height:1.22;font-weight:550;letter-spacing:-.037em}
+.view-contribution-comparison .words span{font-size:clamp(14px,min(2.15cqw,4.7cqh),22px);letter-spacing:-.015em;font-weight:500}
+.view-contribution-comparison .words small{font-size:clamp(12px,min(1.48cqw,3.8cqh),16px);opacity:.84}
+.view-contribution-comparison .tray:before{content:"";position:absolute;top:var(--base);left:0;right:0;border-bottom:1px solid color-mix(in srgb,currentColor 39%,transparent)}
+.view-contribution-comparison .stage.vertical .tray:before{display:none}
+.view-contribution-comparison .stage.vertical .set{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.view-contribution-comparison .stage.vertical .words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto;align-content:center;align-items:center;gap:4px 8px}
+.view-contribution-comparison .stage.vertical .words strong{text-align:right;font-size:clamp(18px,5.2cqw,25px)}
+.view-contribution-comparison .stage.vertical .words span{grid-row:span 2;font-size:clamp(15px,4.2cqw,19px);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.view-contribution-comparison .stage.vertical .words small{text-align:right;font-size:clamp(12px,3.3cqw,14px)}
+.view-contribution-comparison .a11y{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;padding:0;margin:0;white-space:nowrap}
+@container (width < 560px){
+ .view-contribution-comparison .choices{gap:clamp(3px,1.6cqw,9px);justify-content:safe space-between}
+ .view-contribution-comparison .choices button{font-size:14px;gap:5px;padding:0 2px}
+ .view-contribution-comparison .summary{gap:3px;flex-direction:column;align-items:start}
+ .view-contribution-comparison .summary span{font-size:13px;max-width:100%}
+ .view-contribution-comparison .key{font-size:12px}
+ .view-contribution-comparison .header{gap:5px}
+}
+@container (width < 360px){
+ .view-contribution-comparison .choices{gap:3px}
+ .view-contribution-comparison .choices button{gap:3px;padding:0 1px}
+}

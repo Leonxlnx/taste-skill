@@ -1,0 +1,15 @@
+{
+  "name": "Stepped color bands",
+  "source": "Mistral AI",
+  "url": "https://mistral.ai/",
+  "section": "Mistral footer · six horizontal bands",
+  "observed": "2026-12-28",
+  "interaction": "A small set of horizontal bands progresses from pale to dense color.",
+  "adaptation": "Set all stops directly or sample additional steps from them. The background can be still or shift by whole color steps.",
+  "kind": "background",
+  "reviewId": "M09",
+  "mobbin": "https://mobbin.com/sites/sections/4969acfc-92cb-4028-aa8e-daff8c5fe7e6?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/4969acfc-92cb-4028-aa8e-daff8c5fe7e6?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Screenshot spotlight",
+  "section": "Explain a product feature in context",
+  "source": "Deel",
+  "reviewId": "R267",
+  "url": "https://www.deel.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/54b86afb-8267-4325-b51d-763d6a3ea17e?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A product screenshot stays in view while one selected region lifts from its exact position and enlarges. The foreground and the matching outline use the same normalized crop.",
+  "interaction": "Select a feature by name or choose its visible region in the overview. Use the arrow keys, Home and End to move between details. Swipe across the illustration on a touch screen.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      8
+    ]
+  }
+}

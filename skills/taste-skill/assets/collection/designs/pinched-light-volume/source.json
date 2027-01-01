@@ -1,0 +1,13 @@
+{
+  "name": "Pinched light volume",
+  "section": "Pinched light volume",
+  "source": "Cohere",
+  "reviewId": "R006",
+  "url": "https://cohere.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://cohere.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "A concentrated cone of point light meets an open wire volume. A line of light bends into the far frame and branches in both directions. The three inks distinguish the guides, the halo and the hot center.",
+  "interaction": "Select a live corner and vary the projection center, recess, edge length and dispersion. Remove the frame guides to keep just the glow.",
+  "kind": "Background"
+}

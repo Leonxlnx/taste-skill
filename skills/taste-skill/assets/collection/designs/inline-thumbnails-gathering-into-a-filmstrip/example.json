@@ -1,0 +1,46 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.073,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Gather the words’ pictures into a strip",
+  "paper": "#f4f4ef",
+  "ink": "#171510",
+  "colors": [
+    "#171510"
+  ],
+  "speed": 0.341,
+  "weight": 612,
+  "spacing": -0.05,
+  "items": [
+    {
+      "src": "media/analog/analog-12.webp",
+      "before": "Light",
+      "after": "passing"
+    },
+    {
+      "src": "media/analog/analog-21.webp",
+      "before": "through",
+      "after": "a lens"
+    },
+    {
+      "src": "media/analog/analog-25.webp",
+      "before": "finds",
+      "after": "a home"
+    },
+    {
+      "src": "media/analog/analog-9.webp",
+      "before": "on a",
+      "after": "wall."
+    }
+  ],
+  "stagger": 0.339,
+  "curve": 0.105,
+  "corner": 0.079,
+  "spacingRatio": 1.04,
+  "railGap": 0.043,
+  "railWidth": 0.91,
+  "railHeight": 0.257
+}

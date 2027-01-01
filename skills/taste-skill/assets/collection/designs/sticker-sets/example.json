@@ -1,0 +1,310 @@
+{
+  "alt": "Pollination in three sticker sets",
+  "background": "#dac5ec",
+  "ink": "#141016",
+  "line": 0.49,
+  "spacing": 0.16,
+  "margin": 0.035,
+  "texture": 0.09,
+  "patternSize": 1,
+  "phoneSize": 1,
+  "step": 15,
+  "interactive": true,
+  "groups": [
+    {
+      "title": "Garden specimens",
+      "items": [
+        {
+          "label": "honeybee",
+          "src": "media/fluent-garden/honeybee.png",
+          "x": 1,
+          "y": 21,
+          "size": 21,
+          "angle": -5,
+          "paper": "#0ba962",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.16,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "sun",
+          "src": "media/fluent-garden/sun.png",
+          "x": 28,
+          "y": 1,
+          "size": 18,
+          "angle": 0,
+          "paper": "#4645ef",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.13,
+          "pattern": "check",
+          "preserveColor": false
+        },
+        {
+          "label": "cherry blossom",
+          "src": "media/fluent-garden/cherry-blossom.png",
+          "x": 43,
+          "y": 2,
+          "size": 26,
+          "angle": 4,
+          "paper": "#ff7027",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.11,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "mushroom",
+          "src": "media/fluent-garden/mushroom.png",
+          "x": 79,
+          "y": 12,
+          "size": 18,
+          "angle": 0,
+          "paper": "#fc76c4",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.16,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "butterfly",
+          "src": "media/fluent-garden/butterfly.png",
+          "x": 27,
+          "y": 31,
+          "size": 24,
+          "angle": 0,
+          "paper": "#a172f8",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.1,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "droplet",
+          "src": "media/fluent-garden/droplet.png",
+          "x": 52,
+          "y": 32,
+          "size": 14,
+          "angle": 0,
+          "paper": "#b1eeee",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.16,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "herb",
+          "src": "media/fluent-garden/herb.png",
+          "x": 69,
+          "y": 36,
+          "size": 22,
+          "angle": -8,
+          "paper": "#0ba962",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.13,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "lady beetle",
+          "src": "media/fluent-garden/lady-beetle.png",
+          "x": 1,
+          "y": 57,
+          "size": 35,
+          "angle": 2,
+          "paper": "#d8d1ff",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.1,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "blossom",
+          "src": "media/fluent-garden/blossom.png",
+          "x": 38,
+          "y": 61,
+          "size": 23,
+          "angle": -4,
+          "paper": "#f8f45e",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.09,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "sunflower",
+          "src": "media/fluent-garden/sunflower.png",
+          "x": 62,
+          "y": 62,
+          "size": 34,
+          "angle": 0,
+          "paper": "#ffe1a0",
+          "ink": "#141016",
+          "kind": "stamp",
+          "padding": 0.11,
+          "pattern": "none",
+          "preserveColor": false
+        }
+      ]
+    },
+    {
+      "title": "Growing sequence",
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "items": [
+        {
+          "label": "droplet",
+          "src": "media/fluent-garden/droplet.png",
+          "x": 6,
+          "y": 1,
+          "size": 34,
+          "angle": 0,
+          "paper": "#fffdf2",
+          "ink": "#4645ef",
+          "kind": "frame",
+          "padding": 0.2,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "seedling",
+          "src": "media/fluent-garden/seedling.png",
+          "x": 60,
+          "y": 14,
+          "size": 36,
+          "angle": 0,
+          "paper": "#fffdf2",
+          "ink": "#0ba962",
+          "kind": "frame",
+          "padding": 0.16,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "tulip",
+          "src": "media/fluent-garden/tulip.png",
+          "x": 49,
+          "y": 61,
+          "size": 37,
+          "angle": 0,
+          "paper": "#f8f45e",
+          "ink": "#141016",
+          "kind": "block",
+          "padding": 0.13,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "strawberry",
+          "src": "media/fluent-garden/strawberry.png",
+          "x": 2,
+          "y": 48,
+          "size": 31,
+          "angle": 0,
+          "paper": "#fffdf2",
+          "ink": "#ed4d3e",
+          "kind": "frame",
+          "padding": 0.13,
+          "pattern": "none",
+          "preserveColor": false
+        }
+      ]
+    },
+    {
+      "title": "Pollinators in print",
+      "items": [
+        {
+          "label": "sun",
+          "src": "media/fluent-garden/sun.png",
+          "x": 33,
+          "y": 4,
+          "size": 61,
+          "angle": 0,
+          "paper": "#0ba962",
+          "ink": "#141016",
+          "kind": "block",
+          "padding": 0.15,
+          "pattern": "stripe",
+          "preserveColor": false
+        },
+        {
+          "label": "cherry blossom",
+          "src": "media/fluent-garden/cherry-blossom.png",
+          "x": 1,
+          "y": 11,
+          "size": 57,
+          "angle": -10,
+          "paper": "#fffdf2",
+          "ink": "#d8d1ff",
+          "kind": "cutout",
+          "padding": 0,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "blossom",
+          "src": "media/fluent-garden/blossom.png",
+          "x": 27,
+          "y": 31,
+          "size": 67,
+          "angle": 8,
+          "paper": "#fffdf2",
+          "ink": "#ff826d",
+          "kind": "cutout",
+          "padding": 0.02,
+          "pattern": "none",
+          "preserveColor": false
+        },
+        {
+          "label": "honeybee",
+          "src": "media/fluent-garden/honeybee.png",
+          "x": 5,
+          "y": 59,
+          "size": 38,
+          "angle": 0,
+          "paper": "#141016",
+          "ink": "#f8f45e",
+          "kind": "block",
+          "padding": 0.12,
+          "pattern": "dots",
+          "preserveColor": false
+        },
+        {
+          "label": "butterfly",
+          "src": "media/fluent-garden/butterfly.png",
+          "x": 64,
+          "y": 46,
+          "size": 34,
+          "angle": -7,
+          "paper": "#f8f45e",
+          "ink": "#141016",
+          "kind": "block",
+          "padding": 0.14,
+          "pattern": "none",
+          "preserveColor": false
+        }
+      ]
+    }
+  ]
+}

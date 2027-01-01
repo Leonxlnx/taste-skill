@@ -1,0 +1,20 @@
+{
+  "name": "Flexible rules following a table row",
+  "section": "Flexible rules following a table row",
+  "source": "AUGE Experience",
+  "reviewId": "R283",
+  "url": "https://auge-xp.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/auge-experience",
+  "observed": "2026-12-29",
+  "adaptation": "A film program with flexible rules. Dates, titles, formats and times stay readable as the highlighted strip travels between real table rows.",
+  "interaction": "Focus or hover a screening. Replace the entries, then adjust the ink spread, bend, resting row, text size and timing. A long program scrolls independently.",
+  "kind": "Effect",
+  "award": "Site of the Day · Nov 12, 2026",
+  "lists": {
+    "rows": [
+      1,
+      40
+    ]
+  }
+}

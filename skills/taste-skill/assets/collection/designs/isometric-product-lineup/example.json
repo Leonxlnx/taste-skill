@@ -1,0 +1,112 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "items": [
+    {
+      "src": "media/retail/vase-19839.webp",
+      "profile": "19839",
+      "name": "Study 01",
+      "col": 0,
+      "row": 0,
+      "size": 1.08
+    },
+    {
+      "src": "media/retail/vase-9336.webp",
+      "profile": "9336",
+      "name": "Study 02",
+      "col": 1,
+      "row": 0,
+      "size": 1.44
+    },
+    {
+      "src": "media/retail/vase-19979.webp",
+      "profile": "19979",
+      "name": "Study 03",
+      "col": 2,
+      "row": 0,
+      "size": 1.04
+    },
+    {
+      "src": "media/retail/vase-19892.webp",
+      "profile": "19892",
+      "name": "Study 04",
+      "col": 3.12,
+      "row": 0.14,
+      "size": 1.365
+    },
+    {
+      "src": "media/retail/vase-9336.webp",
+      "profile": "9336",
+      "name": "Study 05",
+      "col": 0,
+      "row": 1,
+      "size": 1.26
+    },
+    {
+      "src": "media/retail/vase-9335.webp",
+      "profile": "9335",
+      "name": "Study 06",
+      "col": 1,
+      "row": 1,
+      "size": 0.81
+    },
+    {
+      "src": "media/retail/vase-19892.webp",
+      "profile": "19892",
+      "name": "Study 07",
+      "col": 1.85,
+      "row": 1.21,
+      "size": 0.98
+    },
+    {
+      "src": "media/retail/vase-9336.webp",
+      "profile": "9336",
+      "name": "Study 08",
+      "col": 3,
+      "row": 1,
+      "size": 1.09
+    },
+    {
+      "src": "media/retail/vase-19892.webp",
+      "profile": "19892",
+      "name": "Study 09",
+      "col": 0,
+      "row": 2,
+      "size": 1.03
+    },
+    {
+      "src": "media/retail/vase-19839.webp",
+      "profile": "19839",
+      "name": "Study 10",
+      "col": 1,
+      "row": 2,
+      "size": 1.09
+    },
+    {
+      "src": "media/retail/vase-19979.webp",
+      "profile": "19979",
+      "name": "Study 11",
+      "col": 2,
+      "row": 2,
+      "size": 0.82
+    }
+  ],
+  "paper": "#ebebe3",
+  "ink": "#34351f",
+  "colors": [
+    "#ffc527",
+    "#ad9771"
+  ],
+  "level": 0.495,
+  "angle": 29,
+  "spacing": 1.09,
+  "size": 0.931,
+  "shadows": 0.22,
+  "lift": 0.185,
+  "plinth": 0.065
+}

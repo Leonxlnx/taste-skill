@@ -1,0 +1,13 @@
+{
+  "name": "Numerals built with interchangeable pictograms",
+  "section": "Numerals built with interchangeable pictograms",
+  "source": "Apple Environment",
+  "reviewId": "R371",
+  "url": "https://www.apple.com/environment/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/environment/",
+  "observed": "2026-12-29",
+  "adaptation": "A calendar for a garden trades two round forms for a sun and stacked cut-paper blooms. The typography uses the measured contours of the current font so each supplied symbol stays on the cap line.",
+  "interaction": "Change the date to a name or short event title. Assign artwork to any character position, repeat a mark to suggest an eight, tint silhouettes or retain the image colors. Point to a slot to read the underlying figure.",
+  "kind": "Artwork"
+}

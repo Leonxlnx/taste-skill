@@ -1,0 +1,85 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Architecture files",
+  "first": 9,
+  "wrap": true,
+  "swipe": 0.13,
+  "duration": 0.64,
+  "paper": "#0b1014",
+  "ink": "#f3ede3",
+  "colors": [
+    "#3855bd",
+    "#bf5128",
+    "#314f43",
+    "#d4eaa7",
+    "#b12727",
+    "#b8acf2"
+  ],
+  "items": [
+    {
+      "name": "Windows",
+      "src": "media/form/coat.webp",
+      "caption": "North light"
+    },
+    {
+      "name": "Courtyard",
+      "src": "media/form/shadow.webp",
+      "caption": "Brick and timber"
+    },
+    {
+      "name": "Linen",
+      "src": "media/form/wall.webp",
+      "caption": "A single coat"
+    },
+    {
+      "name": "Tower",
+      "src": "media/form/flight-two.webp",
+      "caption": "The long face"
+    },
+    {
+      "name": "Mirrors",
+      "src": "media/form/facade.webp",
+      "caption": "A repeating motif"
+    },
+    {
+      "name": "Lounge",
+      "src": "media/form/seat.webp",
+      "caption": "Afternoon light"
+    },
+    {
+      "name": "Stairs",
+      "src": "media/form/flight.webp",
+      "caption": "Steel and glass"
+    },
+    {
+      "name": "Beams",
+      "src": "media/form/structure.webp",
+      "caption": "Brutalist joints"
+    },
+    {
+      "name": "Volumes",
+      "src": "media/form/sky.webp",
+      "caption": "Cantilever"
+    },
+    {
+      "name": "Corridor",
+      "src": "media/form/passage.webp",
+      "caption": "Light cells"
+    },
+    {
+      "name": "Shadows",
+      "src": "media/form/diagonal.webp",
+      "caption": "Geometry in shade"
+    }
+  ],
+  "tabSize": 0.03,
+  "rowHeight": 0.105,
+  "edge": 0.014,
+  "shoulder": 0.63,
+  "darkInk": "#101820",
+  "preview": 0.511,
+  "tilt": -4,
+  "fileLabel": "FILE",
+  "weight": 530
+}

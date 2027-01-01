@@ -1,0 +1,102 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Iznik dishes",
+  "first": 5,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "opened": false,
+  "paper": "#e9e9df",
+  "ink": "#201d19",
+  "colors": [
+    "#d4d8c8"
+  ],
+  "items": [
+    {
+      "src": "media/ceramics/met-452297.webp",
+      "name": "Blue blossom",
+      "x": 0.515,
+      "y": 0.5054,
+      "radius": 0.419,
+      "size": 1.2
+    },
+    {
+      "src": "media/ceramics/met-446649.webp",
+      "name": "Aster",
+      "x": 0.51,
+      "y": 0.4921,
+      "radius": 0.419,
+      "size": 0.88
+    },
+    {
+      "src": "media/ceramics/met-451065.webp",
+      "name": "Wild tulip",
+      "x": 0.485,
+      "y": 0.4975,
+      "radius": 0.445,
+      "size": 1.05
+    },
+    {
+      "src": "media/ceramics/met-446657.webp",
+      "name": "Two cypresses",
+      "x": 0.505,
+      "y": 0.4897,
+      "radius": 0.445,
+      "size": 0.74
+    },
+    {
+      "src": "media/ceramics/met-444886.webp",
+      "name": "Marigold",
+      "x": 0.505,
+      "y": 0.4794,
+      "radius": 0.415,
+      "size": 1.3
+    },
+    {
+      "src": "media/ceramics/met-452208.webp",
+      "name": "Rosette",
+      "x": 0.505,
+      "y": 0.4844,
+      "radius": 0.424,
+      "size": 0.8
+    },
+    {
+      "src": "media/ceramics/met-444878.webp",
+      "name": "Carnation",
+      "x": 0.515,
+      "y": 0.5053,
+      "radius": 0.425,
+      "size": 0.93
+    },
+    {
+      "src": "media/ceramics/met-446538.webp",
+      "name": "Ivy",
+      "x": 0.515,
+      "y": 0.5126,
+      "radius": 0.435,
+      "size": 1.09
+    },
+    {
+      "src": "media/ceramics/met-446648.webp",
+      "name": "Ottoman blue",
+      "x": 0.5,
+      "y": 0.4607,
+      "radius": 0.39,
+      "size": 0.92
+    }
+  ],
+  "size": 1.04,
+  "scatter": 0.5,
+  "shadow": 0.86,
+  "detail": 0.72,
+  "pane": 0.55,
+  "rotation": 13,
+  "seed": 41,
+  "fontWeight": 520,
+  "clearWidth": 0,
+  "clearHeight": 0,
+  "openText": "Detail open",
+  "overviewText": "Overview",
+  "gather": false
+}

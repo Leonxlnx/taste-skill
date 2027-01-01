@@ -1,0 +1,473 @@
+{
+  "items": [
+    {
+      "name": "METEO",
+      "unit": "08",
+      "mode": 0,
+      "reading": 8,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "TEMP",
+      "unit": "C",
+      "mode": 1,
+      "reading": 21,
+      "min": -10,
+      "max": 40,
+      "missing": false
+    },
+    {
+      "name": "WIND",
+      "unit": "KM/H",
+      "mode": 2,
+      "reading": 27,
+      "min": 0,
+      "max": 85,
+      "missing": false
+    },
+    {
+      "name": "HUMID",
+      "unit": "%",
+      "mode": 3,
+      "reading": 82,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "RAIN",
+      "unit": "MM",
+      "mode": 4,
+      "reading": 7,
+      "min": 0,
+      "max": 20,
+      "missing": false
+    },
+    {
+      "name": "DAWN",
+      "unit": "AM",
+      "mode": 5,
+      "reading": 5.45,
+      "min": 0,
+      "max": 24,
+      "missing": false
+    },
+    {
+      "name": "RADAR",
+      "unit": "KM",
+      "mode": 6,
+      "reading": 25,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "LIGHT",
+      "unit": "UV",
+      "mode": 7,
+      "reading": 7,
+      "min": 0,
+      "max": 11,
+      "missing": false
+    },
+    {
+      "name": "BARO",
+      "unit": "HPA",
+      "mode": 8,
+      "reading": 1016,
+      "min": 940,
+      "max": 1060,
+      "missing": false
+    },
+    {
+      "name": "ALERT",
+      "unit": "",
+      "mode": 9,
+      "reading": 4,
+      "min": 0,
+      "max": 5,
+      "missing": false
+    },
+    {
+      "name": "TIDE",
+      "unit": "CM",
+      "mode": 10,
+      "reading": 57,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "GUST",
+      "unit": "M/S",
+      "mode": 11,
+      "reading": 18,
+      "min": 0,
+      "max": 45,
+      "missing": false
+    },
+    {
+      "name": "MOON",
+      "unit": "%",
+      "mode": 12,
+      "reading": 64,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "SUNSET",
+      "unit": "PM",
+      "mode": 5,
+      "reading": 18.05,
+      "min": 0,
+      "max": 24,
+      "missing": false
+    },
+    {
+      "name": "DEW",
+      "unit": "C",
+      "mode": 13,
+      "reading": 17,
+      "min": -20,
+      "max": 40,
+      "missing": false
+    },
+    {
+      "name": "CLOUD",
+      "unit": "%",
+      "mode": 14,
+      "reading": 52,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "FIELD",
+      "unit": "V/M",
+      "mode": 15,
+      "reading": 43,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "AQI",
+      "unit": "PPM",
+      "mode": 16,
+      "reading": 41,
+      "min": 0,
+      "max": 150,
+      "missing": false
+    },
+    {
+      "name": "STORM",
+      "unit": "KM",
+      "mode": 17,
+      "reading": 12,
+      "min": 0,
+      "max": 60,
+      "missing": false
+    },
+    {
+      "name": "PEAK",
+      "unit": "M",
+      "mode": 18,
+      "reading": 862,
+      "min": 0,
+      "max": 1550,
+      "missing": false
+    },
+    {
+      "name": "FLOW",
+      "unit": "L/S",
+      "mode": 19,
+      "reading": 19,
+      "min": 0,
+      "max": 25,
+      "missing": false
+    },
+    {
+      "name": "SEA",
+      "unit": "C",
+      "mode": 10,
+      "reading": 21,
+      "min": 0,
+      "max": 35,
+      "missing": false
+    },
+    {
+      "name": "RANGE",
+      "unit": "KM",
+      "mode": 20,
+      "reading": 8,
+      "min": 0,
+      "max": 20,
+      "missing": false
+    },
+    {
+      "name": "SOLAR",
+      "unit": "W",
+      "mode": 21,
+      "reading": 467,
+      "min": 0,
+      "max": 800,
+      "missing": false
+    },
+    {
+      "name": "DUST",
+      "unit": "PPM",
+      "mode": 22,
+      "reading": 28,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "FLASH",
+      "unit": "HZ",
+      "mode": 23,
+      "reading": 72,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "MAG",
+      "unit": "N",
+      "mode": 24,
+      "reading": 328,
+      "min": 0,
+      "max": 360,
+      "missing": false
+    },
+    {
+      "name": "DEPTH",
+      "unit": "M",
+      "mode": 25,
+      "reading": 44,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "DRIFT",
+      "unit": "M/S",
+      "mode": 26,
+      "reading": 18,
+      "min": 0,
+      "max": 40,
+      "missing": false
+    },
+    {
+      "name": "SNOW",
+      "unit": "CM",
+      "mode": 27,
+      "reading": 55,
+      "min": 0,
+      "max": 90,
+      "missing": false
+    },
+    {
+      "name": "LEVEL",
+      "unit": "DB",
+      "mode": 28,
+      "reading": 42,
+      "min": 0,
+      "max": 105,
+      "missing": false
+    },
+    {
+      "name": "PULSE",
+      "unit": "HZ",
+      "mode": 29,
+      "reading": 28,
+      "min": 0,
+      "max": 54,
+      "missing": false
+    },
+    {
+      "name": "LIGHT",
+      "unit": "LX",
+      "mode": 30,
+      "reading": 46,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "HEAT",
+      "unit": "C",
+      "mode": 13,
+      "reading": 32,
+      "min": 0,
+      "max": 50,
+      "missing": false
+    },
+    {
+      "name": "LINK",
+      "unit": "DB",
+      "mode": 31,
+      "reading": 75,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "CHARGE",
+      "unit": "%",
+      "mode": 32,
+      "reading": 67,
+      "min": 0,
+      "max": 100,
+      "missing": false
+    },
+    {
+      "name": "HOURS",
+      "unit": "H",
+      "mode": 33,
+      "reading": 12,
+      "min": 0,
+      "max": 24,
+      "missing": false
+    },
+    {
+      "name": "SENSOR",
+      "unit": "CH",
+      "mode": 34,
+      "reading": 7,
+      "min": 0,
+      "max": 8,
+      "missing": false
+    },
+    {
+      "name": "DATA",
+      "unit": "MB",
+      "mode": 35,
+      "reading": 26,
+      "min": 0,
+      "max": 32,
+      "missing": false
+    },
+    {
+      "name": "CLOCK",
+      "unit": "UTC",
+      "mode": 36,
+      "reading": 10.25,
+      "min": 0,
+      "max": 24,
+      "missing": false
+    }
+  ],
+  "paper": "#e4e6e5",
+  "colors": [
+    "#17181b",
+    "#fafbf9"
+  ],
+  "columns": 10,
+  "spacing": 0.145,
+  "radius": 0.061,
+  "selected": 0,
+  "speed": 0.28,
+  "seed": 572,
+  "history": [
+    {
+      "value": 0.36
+    },
+    {
+      "value": 0.5
+    },
+    {
+      "value": 0.12
+    },
+    {
+      "value": 0.19
+    },
+    {
+      "value": 0.81
+    },
+    {
+      "value": 0.94
+    },
+    {
+      "value": 0.24
+    },
+    {
+      "value": 0.31
+    },
+    {
+      "value": 0.52
+    },
+    {
+      "value": 0.62
+    },
+    {
+      "value": 0.77
+    },
+    {
+      "value": 0.71
+    },
+    {
+      "value": 0.93
+    },
+    {
+      "value": 0.84
+    },
+    {
+      "value": 0.56
+    },
+    {
+      "value": 0.52
+    },
+    {
+      "value": 0.44
+    },
+    {
+      "value": 0.28
+    },
+    {
+      "value": 0.36
+    },
+    {
+      "value": 0.19
+    },
+    {
+      "value": 0.22
+    },
+    {
+      "value": 0.33
+    },
+    {
+      "value": 0.15
+    },
+    {
+      "value": 0.41
+    },
+    {
+      "value": 0.62
+    },
+    {
+      "value": 0.76
+    },
+    {
+      "value": 0.58
+    },
+    {
+      "value": 0.5
+    },
+    {
+      "value": 0.23
+    },
+    {
+      "value": 0.47
+    },
+    {
+      "value": 0.72
+    },
+    {
+      "value": 0.84
+    }
+  ]
+}

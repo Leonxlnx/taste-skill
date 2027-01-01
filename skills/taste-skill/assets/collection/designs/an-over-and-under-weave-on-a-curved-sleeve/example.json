@@ -1,0 +1,25 @@
+{
+  "paper": "#b9b7b4",
+  "colors": [
+    "#391d11",
+    "#9c421c",
+    "#fa9940",
+    "#f8dda0",
+    "#321a15"
+  ],
+  "angle": 31,
+  "radius": 0.288,
+  "widen": 0.11,
+  "curve": 0.213,
+  "height": 0.503,
+  "carriers": 14,
+  "lay": 1.04,
+  "strand": 0.86,
+  "focusX": 0.569,
+  "softness": 0.84,
+  "grain": 0.21,
+  "scale": 1,
+  "seed": 173,
+  "speed": 0.26,
+  "strength": 1
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Transparent cylindrical bands of type",
+  "section": "Transparent cylindrical bands of type",
+  "source": "Noomo Labs",
+  "reviewId": "R281",
+  "url": "https://labs.noomoagency.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/noomo-labs",
+  "observed": "2026-12-29",
+  "adaptation": "Two transparent strips revolve around a fixed camera. Their reverses recede behind the body. Projected lens edges, translucent ink, rim highlights and a slight refraction bring the advancing faces into focus.",
+  "interaction": "Move horizontally or use the arrow keys to turn the bands. Move vertically to change the view. Space toggles playback. Edit the wording, repeat count, direction, phase, stock and photograph.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Jun 19, 2024",
+  "lists": {
+    "bands": [
+      1,
+      5
+    ]
+  }
+}

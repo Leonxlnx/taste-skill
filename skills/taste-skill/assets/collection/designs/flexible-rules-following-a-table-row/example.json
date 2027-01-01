@@ -1,0 +1,64 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "title": "Screening schedule",
+  "paper": "#f8885d",
+  "ink": "#260c12",
+  "colors": [
+    "#260c12",
+    "#fff8e6"
+  ],
+  "weight": 602,
+  "body": 1,
+  "lag": 0.119,
+  "selected": 2,
+  "rows": [
+    {
+      "date": "12.04",
+      "name": "Low Water",
+      "format": "16 mm",
+      "time": "14:30"
+    },
+    {
+      "date": "13.04",
+      "name": "Lateral Light",
+      "format": "HD",
+      "time": "17:00"
+    },
+    {
+      "date": "14.04",
+      "name": "Night Gardens",
+      "format": "35 mm",
+      "time": "18:45"
+    },
+    {
+      "date": "16.04",
+      "name": "Rehearsal",
+      "format": "DV",
+      "time": "16:00"
+    },
+    {
+      "date": "17.04",
+      "name": "False Spring",
+      "format": "35 mm",
+      "time": "18:15"
+    },
+    {
+      "date": "19.04",
+      "name": "By the River",
+      "format": "16 mm",
+      "time": "19:00"
+    },
+    {
+      "date": "21.04",
+      "name": "Red Pines",
+      "format": "4K",
+      "time": "21:00"
+    }
+  ],
+  "swing": 0.172,
+  "band": 0.28,
+  "spread": 1.55,
+  "hairline": 0.975,
+  "inset": 0.056
+}

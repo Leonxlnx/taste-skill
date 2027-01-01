@@ -1,0 +1,136 @@
+{
+  "mode": "paired",
+  "samples": [
+    {
+      "left": 0.5,
+      "right": 0.24
+    },
+    {
+      "left": 0.85,
+      "right": 0.32
+    },
+    {
+      "left": 0.56,
+      "right": 0.74
+    },
+    {
+      "left": 0.45,
+      "right": 0.95
+    },
+    {
+      "left": 0.81,
+      "right": 0.32
+    },
+    {
+      "left": 0.21,
+      "right": 0.47
+    },
+    {
+      "left": 0.13,
+      "right": 0.14
+    },
+    {
+      "left": 0.2,
+      "right": 0.24
+    },
+    {
+      "left": 0.16,
+      "right": 0.85
+    },
+    {
+      "left": 0.6,
+      "right": 0.59
+    },
+    {
+      "left": 0.48,
+      "right": 0.88
+    },
+    {
+      "left": 0.86,
+      "right": 0.68
+    },
+    {
+      "left": 0.74,
+      "right": 0.61
+    },
+    {
+      "left": 0.66,
+      "right": 0.47
+    },
+    {
+      "left": 0.29,
+      "right": 0.21
+    },
+    {
+      "left": 0.24,
+      "right": 0.11
+    },
+    {
+      "left": 0.63,
+      "right": 0.41
+    },
+    {
+      "left": 0.59,
+      "right": 0.78
+    },
+    {
+      "left": 0.83,
+      "right": 0.56
+    },
+    {
+      "left": 0.69,
+      "right": 0.2
+    },
+    {
+      "left": 0.4,
+      "right": 0.15
+    },
+    {
+      "left": 0.93,
+      "right": 0.48
+    },
+    {
+      "left": 0.54,
+      "right": 0.9
+    },
+    {
+      "left": 0.16,
+      "right": 0.7
+    }
+  ],
+  "source": "sequence",
+  "duration": 5.4,
+  "position": 0.388,
+  "playing": true,
+  "gain": 1,
+  "response": 0.112,
+  "trail": 0.94,
+  "depth": 0.71,
+  "rings": 26,
+  "inner": 0.108,
+  "outer": 0.904,
+  "distribution": 1.1,
+  "angle": -10,
+  "aspect": 0.925,
+  "convergence": 1,
+  "stroke": 1.18,
+  "opacity": 0.91,
+  "contactX": 0.5,
+  "contactY": 0.5,
+  "soften": 0.72,
+  "sweep": 0.48,
+  "shapeImage": "",
+  "mask": "alpha",
+  "threshold": 0.47,
+  "paper": "#faf8f2",
+  "colors": [
+    "#171a20",
+    "#ec4224"
+  ],
+  "label": "Signal contours",
+  "interactive": true,
+  "showGuide": false,
+  "font": "\"IBM Plex Mono\", monospace",
+  "leftLabel": "L",
+  "rightLabel": "R"
+}

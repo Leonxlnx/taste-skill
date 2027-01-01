@@ -1,0 +1,71 @@
+{
+  "label": "Railway stills",
+  "overviewLabel": "All stills",
+  "previousLabel": "Previous page",
+  "nextLabel": "Next page",
+  "unavailable": "Image unavailable",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "first": 3,
+  "opened": true,
+  "wrap": true,
+  "showCredit": true,
+  "fit": "original",
+  "paper": "#121212",
+  "ink": "#f7f6f2",
+  "accent": "#ff5938",
+  "gutter": 16,
+  "margin": 26,
+  "duration": 0.52,
+  "swipe": 0.14,
+  "items": [
+    {
+      "src": "media/cuts/bench.webp",
+      "name": "Window seat",
+      "credit": "note thanun",
+      "alt": "Empty red bench beneath a train window",
+      "focusX": 0.5,
+      "focusY": 0.62
+    },
+    {
+      "src": "media/scroll/tracks.webp",
+      "name": "Westbound",
+      "credit": "Fumiaki Hayashi",
+      "alt": "Sunlight on a railway platform at sunset",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/scroll/express.webp",
+      "name": "Night express",
+      "credit": "Michael Shtern",
+      "alt": "A yellow train in a blur of violet and amber lights",
+      "focusX": 0.45,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/cuts/city.webp",
+      "name": "Between stops",
+      "credit": "Carrie Borden",
+      "alt": "An orange subway car waits at a station",
+      "focusX": 0.54,
+      "focusY": 0.47
+    },
+    {
+      "src": "media/scroll/speed.webp",
+      "name": "After hours",
+      "credit": "Joshua Rawson-Harris",
+      "alt": "A speeding train passes an empty platform at night",
+      "focusX": 0.45,
+      "focusY": 0.53
+    },
+    {
+      "src": "media/scroll/station.webp",
+      "name": "Last departure",
+      "credit": "Adrian Orłów",
+      "alt": "A silver carriage passes through a dark station",
+      "focusX": 0.62,
+      "focusY": 0.48
+    }
+  ]
+}

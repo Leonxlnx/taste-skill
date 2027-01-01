@@ -1,0 +1,30 @@
+{
+  "image": "media/outdoor/outdoor-19.webp",
+  "zoom": 1.75,
+  "focusX": 0.594,
+  "focusY": 0.481,
+  "pointerX": 0.507,
+  "pointerY": 0.464,
+  "lag": 0.084,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.187,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.24,
+  "label": "Clear strip across a refracted portrait",
+  "paper": "#100f16",
+  "colors": [
+    "#081525",
+    "#d0f0f7",
+    "#ffffff"
+  ],
+  "slats": 32,
+  "opening": 0.161,
+  "bow": 0.113,
+  "refraction": 0.85,
+  "shine": 0.72,
+  "tint": 0.8,
+  "sway": 0.061
+}

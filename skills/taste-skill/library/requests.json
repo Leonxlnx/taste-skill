@@ -1,0 +1,663 @@
+[
+  {
+    "id": "icon-library",
+    "kinds": [
+      "site"
+    ],
+    "match": [
+      "icon library",
+      "icon bibliothek",
+      "iconbibliothek",
+      "icon set",
+      "iconset",
+      "symbolbibliothek",
+      "iconsammlung",
+      "icon collection",
+      "bibliothek fur icons",
+      "piktogramme",
+      "icons zum download"
+    ],
+    "goal": "Find one symbol by meaning, check it at actual size, then use the same path in a file.",
+    "evidence": "An openly licensed vector family, the names people search for and its licence.",
+    "candidates": [
+      "R196",
+      "N28",
+      "M13",
+      "L05",
+      "T052"
+    ],
+    "check": "Try a synonym, inspect a glyph, change category, recover the selection, export and reopen it."
+  },
+  {
+    "id": "prepared-food",
+    "kinds": [
+      "place"
+    ],
+    "jobs": [
+      "menu"
+    ],
+    "goal": "See what is available and what it costs before making the trip.",
+    "evidence": "A credited close-up of one specialty, the actual offer, prices, hours and a verified location.",
+    "candidates": [
+      "V001",
+      "R047",
+      "M19",
+      "L03",
+      "T030"
+    ],
+    "check": "Take the same item from the menu to the final choice. Check how a closed day reads."
+  },
+  {
+    "id": "trip",
+    "kinds": [
+      "place"
+    ],
+    "jobs": [
+      "route"
+    ],
+    "goal": "Decide whether a trip fits, including the return.",
+    "evidence": "Route, two endpoints, valid dated times and recognisable landmarks.",
+    "candidates": [
+      "R109",
+      "R225",
+      "R211",
+      "L13",
+      "T074"
+    ],
+    "check": "Change the outward trip, follow the return and compare the resulting calendar entry or directions."
+  },
+  {
+    "id": "opening",
+    "kinds": [
+      "place"
+    ],
+    "jobs": [
+      "time",
+      "stay",
+      "threshold",
+      "venue"
+    ],
+    "goal": "Recognise the entrance and decide when to visit.",
+    "evidence": "Street and interior views, verified opening times, access and contact details.",
+    "candidates": [
+      "M19",
+      "R146",
+      "R286",
+      "L03",
+      "T033"
+    ],
+    "check": "Use the phone crop to identify the entrance. Verify the directions at the last action."
+  },
+  {
+    "id": "programme",
+    "kinds": [
+      "place",
+      "site"
+    ],
+    "jobs": [
+      "calendar",
+      "live-date"
+    ],
+    "goal": "Choose a date and see the exact event and venue it gives access to.",
+    "evidence": "A short programme with actual times and production stills cleared for use.",
+    "candidates": [
+      "N25",
+      "R140",
+      "R211",
+      "L07",
+      "T061"
+    ],
+    "check": "Change performances and follow one event into its venue information or saved programme."
+  },
+  {
+    "id": "service",
+    "kinds": [
+      "place",
+      "site"
+    ],
+    "jobs": [
+      "service",
+      "repair",
+      "process-led"
+    ],
+    "goal": "Judge the work before asking for a specific service.",
+    "evidence": "A documented job, one close-up of the result, and the actual terms of a request.",
+    "candidates": [
+      "R225",
+      "N30",
+      "R206",
+      "L13",
+      "T013"
+    ],
+    "check": "Compare the original and the result. Check that the selected service reaches the enquiry."
+  },
+  {
+    "id": "archive",
+    "kinds": [
+      "site",
+      "portfolio"
+    ],
+    "jobs": [
+      "collection-index",
+      "archive"
+    ],
+    "goal": "Locate one item in a large collection and return without losing your place.",
+    "evidence": "Captioned records with stable keys, useful filters, rights, and an item view.",
+    "candidates": [
+      "R245",
+      "N55",
+      "R369",
+      "L05",
+      "T072"
+    ],
+    "check": "Check a partial match, no results and a return from one item to the same position."
+  },
+  {
+    "id": "reading",
+    "kinds": [
+      "site",
+      "portfolio"
+    ],
+    "jobs": [
+      "reading",
+      "sequence",
+      "publication"
+    ],
+    "goal": "Read an excerpt, find its place in a publication, then continue.",
+    "evidence": "A licensed spread, the exact text, one source note and a real continuation.",
+    "candidates": [
+      "R033",
+      "R361",
+      "N42",
+      "L08",
+      "T027"
+    ],
+    "check": "Read a paragraph without motion and get to its source at phone width."
+  },
+  {
+    "id": "audio",
+    "kinds": [
+      "site",
+      "portfolio"
+    ],
+    "jobs": [
+      "audio",
+      "listening"
+    ],
+    "goal": "Hear a specific recording and find its credits or download.",
+    "evidence": "One rights-cleared track, its cover and accurate cue points.",
+    "candidates": [
+      "N35",
+      "R393",
+      "R010",
+      "L02",
+      "T043"
+    ],
+    "check": "From the middle of a piece, change track and confirm the clock, cover and credits together."
+  },
+  {
+    "id": "research",
+    "kinds": [
+      "site"
+    ],
+    "jobs": [
+      "research",
+      "cause"
+    ],
+    "goal": "Understand one result with a denominator and trace its source.",
+    "evidence": "A dated primary dataset, units, limitations and the reasoning behind one comparison.",
+    "candidates": [
+      "N31",
+      "R110",
+      "N38",
+      "L04",
+      "T025"
+    ],
+    "check": "Follow one figure from its source to the caption and test narrow labels."
+  },
+  {
+    "id": "learning",
+    "kinds": [
+      "site",
+      "place"
+    ],
+    "jobs": [
+      "learning",
+      "membership"
+    ],
+    "goal": "Try the subject and see how to continue at the right level.",
+    "evidence": "A real excerpt, a demonstration and the requirements for joining.",
+    "candidates": [
+      "R369",
+      "N30",
+      "M17",
+      "L04",
+      "T020"
+    ],
+    "check": "Follow a first example into its course or session. Confirm the timing and level match."
+  },
+  {
+    "id": "architecture",
+    "kinds": [
+      "portfolio"
+    ],
+    "jobs": [
+      "built",
+      "wayfinding"
+    ],
+    "goal": "See a design decision at the scale of a person in the space.",
+    "evidence": "Credited context photos, a plan and one detail from the same project.",
+    "candidates": [
+      "N23",
+      "R263",
+      "M19",
+      "L13",
+      "T088"
+    ],
+    "check": "Follow a location from overview to detail. Return to the same project in the index."
+  },
+  {
+    "id": "photography",
+    "kinds": [
+      "portfolio"
+    ],
+    "jobs": [
+      "contact-sheet"
+    ],
+    "goal": "Choose a series and see the sequence at print scale.",
+    "evidence": "A coherent credited series, ordered frames and the intended crop for each.",
+    "candidates": [
+      "N27",
+      "N69",
+      "R369",
+      "L15",
+      "T027"
+    ],
+    "check": "Choose a frame on mobile. Check its caption and return to it after opening the large view."
+  },
+  {
+    "id": "work",
+    "kinds": [
+      "portfolio"
+    ],
+    "jobs": [
+      "*"
+    ],
+    "goal": "Choose a project and inspect the decision that changed it.",
+    "evidence": "Cleared work, process material, collaborators and a full-size result.",
+    "candidates": [
+      "N39",
+      "R245",
+      "R225",
+      "L05",
+      "T060"
+    ],
+    "check": "Open a project by keyboard, reach its credits and return to the same item."
+  },
+  {
+    "id": "edition",
+    "kinds": [
+      "product"
+    ],
+    "jobs": [
+      "publication",
+      "collection"
+    ],
+    "goal": "Understand how the editions differ before choosing one.",
+    "evidence": "Two genuine editions, details at one scale, and what each order includes.",
+    "candidates": [
+      "R033",
+      "R214",
+      "N39",
+      "L16",
+      "T031"
+    ],
+    "check": "Match the detail, edition and price in the final action."
+  },
+  {
+    "id": "variant",
+    "kinds": [
+      "product"
+    ],
+    "jobs": [
+      "finish",
+      "pair",
+      "fit",
+      "wear"
+    ],
+    "goal": "Compare the same detail on two actual options.",
+    "evidence": "Registered views, dimensions and the real price or compatibility difference.",
+    "candidates": [
+      "R075",
+      "V001",
+      "R117",
+      "L11",
+      "T057"
+    ],
+    "check": "Switch options quickly and confirm image, name, compatibility and amount stay together."
+  },
+  {
+    "id": "construction",
+    "kinds": [
+      "product"
+    ],
+    "jobs": [
+      "opening",
+      "cut"
+    ],
+    "goal": "Understand how one part fits or moves without losing sight of the whole object.",
+    "evidence": "One registered sequence, a detail at scale and correct measurements.",
+    "candidates": [
+      "R122",
+      "R096",
+      "R143",
+      "L11",
+      "T082"
+    ],
+    "check": "Reverse the movement, inspect the joint and verify the reduced-motion equivalent."
+  },
+  {
+    "id": "object",
+    "kinds": [
+      "product"
+    ],
+    "jobs": [
+      "*"
+    ],
+    "goal": "Judge the product in use before choosing.",
+    "evidence": "An honest scale view, a working detail and price or terms.",
+    "candidates": [
+      "R114",
+      "R143",
+      "M17",
+      "L11",
+      "T079"
+    ],
+    "check": "Check that the chosen product reaches the last action without a change of name or price."
+  },
+  {
+    "id": "input",
+    "kinds": [
+      "software"
+    ],
+    "jobs": [
+      "command",
+      "search"
+    ],
+    "goal": "Use a real query or shortcut to reach an item.",
+    "evidence": "A sentence to look up, a command that works and the actual result.",
+    "candidates": [
+      "N46",
+      "R369",
+      "M13",
+      "L06",
+      "T001"
+    ],
+    "check": "Repeat via keyboard and touch, check an empty result and return to the source."
+  },
+  {
+    "id": "routing",
+    "kinds": [
+      "software"
+    ],
+    "jobs": [
+      "handoff",
+      "trigger"
+    ],
+    "goal": "Follow one change from the original record to its recipient.",
+    "evidence": "A small non-sensitive example with the same fields on either side.",
+    "candidates": [
+      "N30",
+      "M04",
+      "M08",
+      "L04",
+      "T024"
+    ],
+    "check": "Change one source value and follow it into the resulting record."
+  },
+  {
+    "id": "software",
+    "kinds": [
+      "software"
+    ],
+    "jobs": [
+      "*"
+    ],
+    "goal": "Check a meaningful input, see the result and correct it.",
+    "evidence": "Real interface states, one useful outcome and a representative error.",
+    "candidates": [
+      "N68",
+      "N30",
+      "R369",
+      "L04",
+      "T020"
+    ],
+    "check": "Edit one value and follow it through the output and the next step."
+  },
+  {
+    "id": "evidence",
+    "kinds": [
+      "dashboard"
+    ],
+    "jobs": [
+      "investigate",
+      "live"
+    ],
+    "goal": "See what changed and find the row behind the change.",
+    "evidence": "A dated data slice with comparable periods, unit labels and a meaningful anomaly.",
+    "candidates": [
+      "R110",
+      "N38"
+    ],
+    "check": "Check a filter, empty state, one source record and the matching aggregate."
+  },
+  {
+    "id": "sample-photo",
+    "kinds": [
+      "dashboard",
+      "software"
+    ],
+    "goal": "Sample a colour from a real image and take the value away.",
+    "evidence": "A credited starter photo, visible sample locations, the actual pixels and the copied value. Never send a personal image to a server by default.",
+    "candidates": [
+      "R020"
+    ],
+    "check": "Move the point by touch and keyboard, verify the colour at its image coordinates after resizing and read back a saved result."
+  },
+  {
+    "id": "file-tool",
+    "kinds": [
+      "dashboard",
+      "software"
+    ],
+    "goal": "Open a file, check the change and retrieve the real result.",
+    "evidence": "A usable local sample, input dimensions or size, the processed output and what happens to private files.",
+    "candidates": [],
+    "check": "Test a second input, an unsupported file and a failed operation. Reopen the output in a separate reader."
+  },
+  {
+    "id": "calculator",
+    "kinds": [
+      "dashboard",
+      "software"
+    ],
+    "goal": "Enter a quantity, verify the unit and use the calculated result.",
+    "evidence": "The actual formula, unit conversions, rounding rule and an independently solved example. Keep the main input beside the result.",
+    "candidates": [],
+    "check": "Verify a boundary, empty input, decimal separator and a different unit. Changing a value must update every dependent result."
+  },
+  {
+    "id": "inside",
+    "kinds": [
+      "dashboard"
+    ],
+    "jobs": [
+      "*"
+    ],
+    "goal": "Complete the main task without leaving the working view.",
+    "evidence": "The working objects, their states and the real permission boundaries.",
+    "candidates": [],
+    "check": "Test a reversible edit, an empty state and the resulting totals."
+  },
+  {
+    "id": "seasonal",
+    "kinds": [
+      "place"
+    ],
+    "goal": "Find what is in season, when it can be bought and where to go.",
+    "evidence": "One actual crop or plant, its growing and selling periods, units, prices and a verified point of sale. Keep a greenhouse separate from a public entrance.",
+    "candidates": [
+      "N39",
+      "R170",
+      "N31",
+      "N32",
+      "L13",
+      "T065"
+    ],
+    "check": "Follow the same variety from the crop photo to its unit, season and stockist. Check a month outside the selling period."
+  },
+  {
+    "id": "storefront",
+    "kinds": [
+      "place"
+    ],
+    "goal": "Decide whether a trip to the store is worthwhile.",
+    "evidence": "One recognizable item and one location. Use actual titles, materials, indicative prices and a verified opening schedule. Distinguish the window display from confirmed stock.",
+    "candidates": [
+      "N39",
+      "R214",
+      "M19",
+      "R165",
+      "L16",
+      "T031"
+    ],
+    "check": "Find the exact item, its price or the way to ask about it, and the entrance without guessing what is for sale."
+  },
+  {
+    "id": "listening-shop",
+    "kinds": [
+      "place"
+    ],
+    "goal": "Identify a particular release and find out whether there is a copy in the shop.",
+    "evidence": "Label, format, edition, condition, cover art cleared for use and availability at the stated address. A player needs actual licensed audio.",
+    "candidates": [
+      "R091",
+      "N39",
+      "R010",
+      "M19",
+      "L05",
+      "T043"
+    ],
+    "check": "Follow one release into its edition, condition and shop details. Keep every item usable without sound."
+  },
+  {
+    "id": "rental",
+    "kinds": [
+      "place"
+    ],
+    "goal": "Understand what can be hired, for how long and what is included.",
+    "evidence": "A named item at known scale, unit of time, rate, deposit terms, collection and return. Confirm availability only through a real service.",
+    "candidates": [
+      "R234",
+      "M19",
+      "R143",
+      "L11",
+      "T031"
+    ],
+    "check": "Check how an extra day changes cost and return terms. A simple rate table may answer the question by itself."
+  },
+  {
+    "id": "professional",
+    "kinds": [
+      "site"
+    ],
+    "goal": "Find out which work the practice accepts and what to send for an estimate.",
+    "evidence": "A cleared example from the practice, scope, deliverable and one working contact route. For translation use an approved source and its matching translation.",
+    "candidates": [
+      "N29",
+      "N30",
+      "M19",
+      "L03",
+      "T024"
+    ],
+    "check": "Read both sides of one example on a phone. Keep personal details and client files out of the public proof."
+  },
+  {
+    "id": "showreel",
+    "kinds": [
+      "portfolio"
+    ],
+    "goal": "Choose a film from a still and identify what the studio made.",
+    "evidence": "A licensed frame sequence or clip with titles, dates, roles and credits. Lead with a real still if playback is unavailable.",
+    "candidates": [
+      "R175",
+      "R252",
+      "N69",
+      "L15",
+      "T068"
+    ],
+    "check": "Start and pause a selected work, reach the credits and come back to the same selection. The film needs a usable poster."
+  },
+  {
+    "id": "range",
+    "kinds": [
+      "product"
+    ],
+    "goal": "See how the object is made, what fits and which size or model to choose.",
+    "evidence": "One real product, a detail of its construction, an everyday size reference and the measured dimensions of each model.",
+    "candidates": [
+      "R234",
+      "R143",
+      "R122",
+      "L11",
+      "T079"
+    ],
+    "check": "Check that a person can compare two models at the same scale. The model name and exact dimensions travel together."
+  },
+  {
+    "id": "collection",
+    "kinds": [
+      "product"
+    ],
+    "goal": "Pick one item and check its variants, price and availability.",
+    "evidence": "A group with accurate names, images at consistent scale, variant attributes, quantities and real purchase or stockist links.",
+    "candidates": [
+      "R075",
+      "N23",
+      "N39",
+      "L05",
+      "T057"
+    ],
+    "check": "Compare two items. Verify the chosen photo, amount and destination after a variant change and browser back."
+  },
+  {
+    "id": "planning",
+    "kinds": [
+      "software"
+    ],
+    "goal": "See how a team agrees on a time and what changes when it moves.",
+    "evidence": "A realistic recurring event, the time zone, a conflict, an updated invitation and a useful working view on mobile.",
+    "candidates": [
+      "N30",
+      "R085",
+      "R057",
+      "L12",
+      "T020"
+    ],
+    "check": "Trace a changed event from one person to the rest of the team. Keep the date, owner, conflict and final state visible."
+  },
+  {
+    "id": "open",
+    "kinds": [
+      "site",
+      "place"
+    ],
+    "jobs": [
+      "*"
+    ],
+    "goal": "Identify the most important thing visitors can decide from this page.",
+    "evidence": "Use existing work, credited materials or a short working example. Establish the offer before choosing a visual.",
+    "candidates": [],
+    "check": "Hide the logo. Check that a visitor can name the offer and reach its actual destination."
+  }
+]

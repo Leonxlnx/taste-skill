@@ -1,0 +1,19 @@
+{
+  "name": "A physical cover turning over a matching scene",
+  "section": "A physical cover turning over a matching scene",
+  "source": "Stripe Press",
+  "reviewId": "R291",
+  "url": "https://stripe.press/",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.press/",
+  "observed": "2026-12-29",
+  "adaptation": "A series of miniature exhibition catalogues photographed against the same works that fill their covers. The page block, cloth spine and printed boards have different dimensions, lighting and textures.",
+  "interaction": "Adjust thickness, trim, aspect ratio, camera pitch and roll. Change the jacket artwork, type, color and background wash.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

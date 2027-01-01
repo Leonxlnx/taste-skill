@@ -1,0 +1,125 @@
+{
+  "label": "Recording studio",
+  "paper": "#fffaf0",
+  "ink": "#161b27",
+  "accent": "#f45639",
+  "angle": -94,
+  "aspect": 1.13,
+  "spread": 1,
+  "margin": 0.074,
+  "stroke": 1,
+  "roughness": 1,
+  "halftone": 1,
+  "interactive": true,
+  "duration": 360,
+  "center": {
+    "title": "Cassette tape",
+    "icon": "tape",
+    "image": "",
+    "fill": "paper",
+    "scale": 1.24,
+    "tilt": -8,
+    "contact": 0.43
+  },
+  "items": [
+    {
+      "title": "Microphone",
+      "icon": "mic",
+      "image": "",
+      "fill": "dots",
+      "reach": 1.05,
+      "scale": 1,
+      "tilt": -13,
+      "shift": 0,
+      "contact": 0.37
+    },
+    {
+      "title": "Record",
+      "icon": "record",
+      "image": "",
+      "fill": "ink",
+      "reach": 1.07,
+      "scale": 1.02,
+      "tilt": 11,
+      "shift": 0.095,
+      "contact": 0.37
+    },
+    {
+      "title": "Electric signal",
+      "icon": "bolt",
+      "image": "",
+      "fill": "accent",
+      "reach": 0.91,
+      "scale": 0.94,
+      "tilt": 14,
+      "shift": -0.02,
+      "contact": 0.37
+    },
+    {
+      "title": "Piano keys",
+      "icon": "keys",
+      "image": "",
+      "fill": "paper",
+      "reach": 1.1,
+      "scale": 1.01,
+      "tilt": 20,
+      "shift": 0.04,
+      "contact": 0.37
+    },
+    {
+      "title": "Loudspeaker",
+      "icon": "speaker",
+      "image": "",
+      "fill": "dots",
+      "reach": 1,
+      "scale": 0.97,
+      "tilt": 8,
+      "shift": 0.05,
+      "contact": 0.37
+    },
+    {
+      "title": "Note",
+      "icon": "note",
+      "image": "",
+      "fill": "accent",
+      "reach": 1.09,
+      "scale": 1,
+      "tilt": -13,
+      "shift": -0.08,
+      "contact": 0.37
+    },
+    {
+      "title": "Waveform",
+      "icon": "wave",
+      "image": "",
+      "fill": "ink",
+      "reach": 1.08,
+      "scale": 1.1,
+      "tilt": -8,
+      "shift": -0.1,
+      "contact": 0.37
+    },
+    {
+      "title": "Headphones",
+      "icon": "phones",
+      "image": "",
+      "fill": "dots",
+      "reach": 1.07,
+      "scale": 1.08,
+      "tilt": -21,
+      "shift": 0.04,
+      "contact": 0.37
+    },
+    {
+      "title": "Guitar pick",
+      "icon": "pick",
+      "image": "",
+      "fill": "accent",
+      "reach": 0.91,
+      "scale": 0.89,
+      "tilt": -31,
+      "shift": 0.02,
+      "contact": 0.37
+    }
+  ]
+}

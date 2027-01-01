@@ -1,0 +1,26 @@
+{
+  "paper": "#100e21",
+  "colors": [
+    "#6851aa",
+    "#dd6551",
+    "#fbac68",
+    "#fff3d4"
+  ],
+  "arms": 3,
+  "pitch": 2.08,
+  "opening": 0.139,
+  "spacing": 6.4,
+  "centerX": 0.55,
+  "centerY": 0.49,
+  "falloff": 0.88,
+  "phase": 0.42,
+  "disturbance": 0.47,
+  "sparkle": 0.28,
+  "crosses": true,
+  "interactive": true,
+  "seed": 728,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.44,
+  "grain": 0.21
+}

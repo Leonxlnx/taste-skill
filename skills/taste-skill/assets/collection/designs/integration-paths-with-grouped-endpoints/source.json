@@ -1,0 +1,19 @@
+{
+  "name": "Integration paths with grouped endpoints",
+  "section": "Integration paths with grouped endpoints",
+  "source": "Stripe",
+  "reviewId": "R115",
+  "url": "https://stripe.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "A single build tool connects to swappable groups of framework badges. Each leg runs through its own operation name and ends at a measured icon grid. The dotted background falls away near the boundary.",
+  "interaction": "Replace the hub, rearrange the four anchor directions or edit the list of endpoints. Adjust label chips, grid density and the pulse speed.",
+  "kind": "Data",
+  "lists": {
+    "operations": [
+      1,
+      16
+    ]
+  }
+}

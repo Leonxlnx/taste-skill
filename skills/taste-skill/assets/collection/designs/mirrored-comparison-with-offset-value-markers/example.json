@@ -1,0 +1,38 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "image": "media/scroll/delta.webp",
+  "paper": "#101a15",
+  "ink": "#fffdf4",
+  "colors": [
+    "#f5f573",
+    "#d9f9cb"
+  ],
+  "first": "Estuary",
+  "second": "Wetlands",
+  "unit": "%",
+  "ceiling": 100,
+  "entries": [
+    {
+      "name": "Wintering",
+      "first": 35,
+      "second": 74
+    },
+    {
+      "name": "Nesting",
+      "first": 68,
+      "second": 42
+    },
+    {
+      "name": "Feeding",
+      "first": 27,
+      "second": 86
+    }
+  ],
+  "tint": 0.5,
+  "weight": 1.55,
+  "dash": 5,
+  "grain": 0.25,
+  "gutter": 0.138,
+  "precision": 0
+}

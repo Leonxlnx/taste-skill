@@ -1,0 +1,62 @@
+{
+  "left": [
+    "Poster",
+    "archive"
+  ],
+  "right": [
+    "In living",
+    "color"
+  ],
+  "font": "Inter Tight, Arial, sans-serif",
+  "weight": 560,
+  "tracking": -0.056,
+  "leading": 0.888,
+  "margin": 0.045,
+  "gap": 0.28,
+  "titleHeight": 0.704,
+  "background": "#f5f4f2",
+  "ink": "#0e0e0e",
+  "negative": "#ffffff",
+  "posterScale": 1.64,
+  "scatter": 0.34,
+  "rotation": 26,
+  "trail": 0.85,
+  "seconds": 10.4,
+  "phase": 0,
+  "autoplay": true,
+  "action": "Animate the posters",
+  "photos": [
+    {
+      "image": "media/prints/fire.webp",
+      "alt": "Forest fire prevention poster"
+    },
+    {
+      "image": "media/prints/fountain.webp",
+      "alt": "Buckingham Fountain"
+    },
+    {
+      "image": "media/prints/airport.webp",
+      "alt": "New York City municipal airports"
+    },
+    {
+      "image": "media/prints/winter.webp",
+      "alt": "Winter in New York State"
+    },
+    {
+      "image": "media/prints/planetarium.webp",
+      "alt": "Adler Planetarium"
+    },
+    {
+      "image": "media/prints/birds.webp",
+      "alt": "Protect birds"
+    },
+    {
+      "image": "media/prints/trees.webp",
+      "alt": "Spare our trees"
+    },
+    {
+      "image": "media/prints/parks.webp",
+      "alt": "Protect your parks"
+    }
+  ]
+}

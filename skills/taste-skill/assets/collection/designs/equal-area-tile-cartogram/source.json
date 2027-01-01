@@ -1,0 +1,19 @@
+{
+  "name": "Equal-area tile cartogram",
+  "section": "Equal-area tile cartogram",
+  "source": "Flourish",
+  "reviewId": "R384",
+  "url": "https://flourish.studio/",
+  "sourceLabel": "Official site",
+  "reference": "https://flourish.studio/",
+  "observed": "2026-12-29",
+  "adaptation": "A manually arranged equal-area U.S. grid, including a separate district cell. Position gives a rough geography. Color is the only encoding of magnitude. Unknowns show a diagonal score.",
+  "interaction": "Select a state or traverse the grid by keyboard. Supply new row and column coordinates, labels, values, units and color bounds. The legend and readout share the same scale.",
+  "kind": "Data",
+  "lists": {
+    "regions": [
+      1,
+      155
+    ]
+  }
+}

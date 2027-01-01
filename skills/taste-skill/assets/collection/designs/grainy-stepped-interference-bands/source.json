@@ -1,0 +1,13 @@
+{
+  "name": "Grainy stepped interference bands",
+  "section": "Grainy stepped interference bands",
+  "source": "Webflow",
+  "reviewId": "R101",
+  "url": "https://webflow.com/webflowconf",
+  "sourceLabel": "Official site",
+  "reference": "https://webflow.com/webflowconf",
+  "observed": "2026-12-29",
+  "adaptation": "Two offset prints of concentric waves intersect. One is read in strips. Fine stipple binds three colored corners and lets irregular bands of warm stock show through.",
+  "interaction": "Move the two centers outside or through the frame. Mix smooth and stepped edges, then set the density of ink across the shadows.",
+  "kind": "Background"
+}

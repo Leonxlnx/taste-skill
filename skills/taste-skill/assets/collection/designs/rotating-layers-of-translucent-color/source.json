@@ -1,0 +1,14 @@
+{
+  "name": "Rotating layers of translucent color",
+  "section": "Rotating layers of translucent color",
+  "source": "Digital Design Days X",
+  "reviewId": "R134",
+  "url": "https://palermo.ddd.live/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/digital-design-days-x",
+  "observed": "2026-12-29",
+  "adaptation": "A stack of thin translucent rectangular vanes wraps around an open center. Overlaps reach a deeper violet while the opposite corner carries a broad wash of pink.",
+  "interaction": "Move the aperture and vary the number, aspect ratio and relative rotation of the plates. Reverse the direction by changing the sign of the step.",
+  "kind": "Background",
+  "award": "Site of the Day · Jun 26, 2025"
+}

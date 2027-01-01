@@ -1,0 +1,46 @@
+{
+  "label": "Dance photographs",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.39,
+  "duration": 0.64,
+  "paper": "#17161b",
+  "ink": "#040410",
+  "colors": [
+    "#89aec7",
+    "#ba7944",
+    "#752119",
+    "#23283b",
+    "#384765"
+  ],
+  "items": [
+    {
+      "name": "Blue hour",
+      "src": "media/scroll/ballet.webp"
+    },
+    {
+      "name": "Studio",
+      "src": "media/scroll/spot.webp"
+    },
+    {
+      "name": "Solo",
+      "src": "media/scroll/red.webp"
+    },
+    {
+      "name": "The duet",
+      "src": "media/scroll/white.webp"
+    },
+    {
+      "name": "Nocturne",
+      "src": "media/scroll/arm.webp"
+    }
+  ],
+  "copies": 8,
+  "size": 0.447,
+  "step": 0.132,
+  "shade": 0.79,
+  "shadow": 0.67,
+  "repeat": 0.52,
+  "lift": 0.065,
+  "speed": 0.37
+}

@@ -1,0 +1,66 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#15161a",
+  "ink": "#f7f7f1",
+  "colors": [
+    "#ffd596",
+    "#a4b7c4",
+    "#9aa8b6"
+  ],
+  "sites": [
+    {
+      "name": "Low ridge",
+      "x": 0.18,
+      "y": 0.27,
+      "heading": 61,
+      "fov": 72,
+      "src": "media/valley/hut.webp"
+    },
+    {
+      "name": "Valley turn",
+      "x": 0.47,
+      "y": 0.56,
+      "heading": 318,
+      "fov": 65,
+      "src": "media/valley/village.webp"
+    },
+    {
+      "name": "Crossing",
+      "x": 0.73,
+      "y": 0.21,
+      "heading": 131,
+      "fov": 54,
+      "src": "media/valley/field.webp"
+    },
+    {
+      "name": "Cloud bank",
+      "x": 0.82,
+      "y": 0.77,
+      "heading": 251,
+      "fov": 79,
+      "src": "media/valley/hills.webp"
+    },
+    {
+      "name": "South face",
+      "x": 0.22,
+      "y": 0.81,
+      "heading": 4,
+      "fov": 50,
+      "src": "media/valley/larches.webp"
+    }
+  ],
+  "first": 2,
+  "elevation": "",
+  "seed": 247,
+  "frequency": 5.7,
+  "shading": 0.83,
+  "preview": 0.228,
+  "reach": 0.24,
+  "backgroundPhoto": "",
+  "framing": "contain",
+  "markerLabel": "Viewpoint",
+  "detailOnly": false,
+  "clickOnly": false,
+  "weight": 620
+}

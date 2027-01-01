@@ -1,0 +1,80 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "title": "Select a print process",
+  "image": "media/outdoor/outdoor-9.webp",
+  "dialImage": "media/dial/knob.webp",
+  "paper": "#282322",
+  "ink": "#070707",
+  "colors": [
+    "#070707",
+    "#f97538",
+    "#ece3cd"
+  ],
+  "items": [
+    {
+      "name": "Silver",
+      "angle": -123,
+      "color": "#a9b0a7",
+      "saturation": 0,
+      "contrast": 1.14,
+      "amount": 0.167,
+      "src": ""
+    },
+    {
+      "name": "Sunset",
+      "angle": -74,
+      "color": "#ff6c11",
+      "saturation": 1.332,
+      "contrast": 1.17,
+      "amount": 0.303,
+      "src": ""
+    },
+    {
+      "name": "Daylight",
+      "angle": 0,
+      "color": "#f1e7be",
+      "saturation": 1,
+      "contrast": 1,
+      "amount": 0.047,
+      "src": ""
+    },
+    {
+      "name": "Lagoon",
+      "angle": 54,
+      "color": "#3588a8",
+      "saturation": 0.746,
+      "contrast": 1.062,
+      "amount": 0.492,
+      "src": ""
+    },
+    {
+      "name": "Nitrate",
+      "angle": 98,
+      "color": "#8a4c25",
+      "saturation": 0.1,
+      "contrast": 1.645,
+      "amount": 0.382,
+      "src": ""
+    },
+    {
+      "name": "Bloom",
+      "angle": 136,
+      "color": "#fe76c2",
+      "saturation": 0.753,
+      "contrast": 0.967,
+      "amount": 0.251,
+      "src": ""
+    }
+  ],
+  "selected": 1,
+  "lag": 0.077,
+  "weight": 592,
+  "diameter": 0.673,
+  "print": 0.763,
+  "ticks": 72,
+  "focusX": 0.45,
+  "focusY": 0.37,
+  "grain": 0.187,
+  "seed": 81
+}

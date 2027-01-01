@@ -1,0 +1,44 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#15191d",
+  "colors": [
+    "#80face",
+    "#c3fff4",
+    "#558bff"
+  ],
+  "ink": "#edf3f5",
+  "axis": [
+    {
+      "name": "Bass",
+      "level": 76
+    },
+    {
+      "name": "Drive",
+      "level": 46
+    },
+    {
+      "name": "Focus",
+      "level": 91
+    },
+    {
+      "name": "Space",
+      "level": 33
+    },
+    {
+      "name": "Air",
+      "level": 84
+    },
+    {
+      "name": "Echo",
+      "level": 42
+    }
+  ],
+  "step": 1,
+  "budget": 0,
+  "layers": 5,
+  "light": 0.48,
+  "fill": 0.17,
+  "unit": "%",
+  "labels": true
+}

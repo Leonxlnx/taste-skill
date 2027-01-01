@@ -1,0 +1,19 @@
+{
+  "name": "Workflow with revisions",
+  "section": "Reviewing a process and its return path",
+  "source": "Mistral AI",
+  "reviewId": "R217",
+  "url": "https://mistral.ai/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/4413413f-69c5-4eae-8466-9c985a607d2a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Follow one image from a source scan to a printed edition. Each stage reveals its output. The revision path connects inspection back to the ink plates.",
+  "interaction": "Select a stage to inspect its handoff. Use the arrow keys to move through the sequence or choose the named return path to revisit an earlier stage.",
+  "kind": "Data",
+  "lists": {
+    "stages": [
+      0,
+      12
+    ]
+  }
+}

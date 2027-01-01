@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Studies · Taste</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="board.css">
+  <script type="application/json" id="data">__STUDIES__</script>
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><strong>Taste</strong><span>Studies</span></div>
+    <div class="summary">
+      <span class="count" id="position"></span>
+      <button id="save" disabled><span class="save-count">0</span> <span>Save list</span> <svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg></button>
+    </div>
+  </header>
+  <div class="desk">
+    <nav id="index" aria-label="Studies">
+      <ol id="rows"></ol>
+      <select aria-label="Select study" id="choice"></select><svg aria-hidden="true"
+  class="lucide lucide-chevrons-up-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 15 5 5 5-5" />
+  <path d="m7 9 5-5 5 5" />
+</svg>
+    </nav>
+    <main>
+      <div class="title">
+        <h1 id="name"></h1>
+        <div class="controls">
+          <button type="button" aria-pressed="false" id="keep"><svg aria-hidden="true"
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg> <span>Keep</span></button>
+          <div class="steps">
+            <button type="button" id="prev" title="Previous study" aria-label="Previous study"><svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg></button>
+            <button type="button" id="next" title="Next study" aria-label="Next study"><svg aria-hidden="true"
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="surround"></div>
+      <div class="bar">
+        <div class="screens" role="group" aria-label="Preview width">
+          <button type="button" data-size="fit" aria-pressed="true">Fit</button>
+          <button type="button" data-size="wide" title="1280 × 800" aria-pressed="false"><svg aria-hidden="true"
+  class="lucide lucide-monitor"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" />
+</svg> 1280</button>
+          <button type="button" data-size="phone" title="390 × 844" aria-pressed="false"><svg aria-hidden="true"
+  class="lucide lucide-smartphone"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg> 390</button>
+        </div>
+        <div class="more">
+          <button id="refresh" title="Replay" aria-label="Replay"><svg aria-hidden="true"
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg></button>
+          <a id="open" target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab" title="Open preview"><span>Full size</span><svg aria-hidden="true"
+  class="lucide lucide-maximize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</svg></a>
+        </div>
+      </div>
+      <div id="fit" hidden><span id="role"></span><p id="reason"></p></div>
+      <article>
+        <section>
+          <h2><a id="source" target="_blank" rel="noopener noreferrer"><span></span><svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></h2>
+          <p id="observed"></p>
+          <div class="links"><a id="evidence" target="_blank" rel="noopener noreferrer"></a><a id="motion" target="_blank" rel="noopener noreferrer">Motion reference</a></div>
+        </section>
+        <section>
+          <h2>Adaptation</h2>
+          <p id="change"></p>
+          <div class="links">
+            <a id="guide" target="_blank" rel="noopener noreferrer">Guide</a>
+            <a id="react" target="_blank" rel="noopener noreferrer">React</a>
+            <a id="html" target="_blank" rel="noopener noreferrer">HTML</a>
+            <a id="options" target="_blank" rel="noopener noreferrer">Options</a>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript>Enable JavaScript to compare studies or open a preview.html file in the parts directory.</noscript>
+</body>
+</html>

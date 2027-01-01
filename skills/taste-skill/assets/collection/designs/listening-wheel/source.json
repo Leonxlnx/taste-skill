@@ -1,0 +1,19 @@
+{
+  "name": "Listening wheel",
+  "section": "One play control facing a curved track list",
+  "source": "Link",
+  "reviewId": "R325",
+  "url": "https://link.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://link.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "An arc of album covers keeps the chosen track level with a single circular player. Change the recordings, artwork, track details and spacing independently.",
+  "interaction": "Select a recording or swipe along the list. Play, pause, skip, scrub or save the current recording. Use Up, Down, Home and End inside the list. Nothing plays on entry.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      36
+    ]
+  }
+}

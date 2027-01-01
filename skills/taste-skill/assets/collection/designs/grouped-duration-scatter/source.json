@@ -1,0 +1,23 @@
+{
+  "name": "Grouped duration scatter",
+  "section": "Grouped duration scatter",
+  "source": "Linear",
+  "reviewId": "R121",
+  "url": "https://linear.app/insights",
+  "sourceLabel": "Official site",
+  "reference": "https://linear.app/insights",
+  "observed": "2026-12-29",
+  "adaptation": "The time spent on workshop processes is packed into months. Each point keeps its exact height. The duration card changes sides if the selected job is too near the top.",
+  "interaction": "Give each month a list of hours, task names and group indices. Hover a dot, touch it or use the keyboard to read its job and elapsed time.",
+  "kind": "Data",
+  "lists": {
+    "periods": [
+      1,
+      18
+    ],
+    "categories": [
+      1,
+      16
+    ]
+  }
+}

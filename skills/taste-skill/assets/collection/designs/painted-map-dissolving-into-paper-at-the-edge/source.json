@@ -1,0 +1,27 @@
+{
+  "name": "Painted map dissolving into paper at the edge",
+  "section": "Painted map dissolving into paper at the edge",
+  "source": "Felt",
+  "reviewId": "R381",
+  "url": "https://felt.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://felt.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A roadside botanical survey winds between hand-painted vineyards, orchards and farmhouses. Split brush tips, scattered canopies and pale washes dissolve the invented landscape into the paper.",
+  "interaction": "Hover or tap a field mark, or step along the walk with the arrow keys to identify a plant. Select a key entry to jump among sightings with that symbol.",
+  "kind": "Artwork",
+  "lists": {
+    "categories": [
+      1,
+      7
+    ],
+    "stops": [
+      1,
+      36
+    ],
+    "route": [
+      2,
+      60
+    ]
+  }
+}

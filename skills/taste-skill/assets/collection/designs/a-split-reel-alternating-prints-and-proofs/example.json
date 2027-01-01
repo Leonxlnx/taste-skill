@@ -1,0 +1,59 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Island proofs",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.49,
+  "duration": 1.15,
+  "paper": "#f4f3ef",
+  "ink": "#21231c",
+  "colors": [
+    "#b8bdba",
+    "#c8c0b4",
+    "#b1bbc4"
+  ],
+  "items": [
+    {
+      "name": "Reef",
+      "src": "media/scenes/island.webp",
+      "proof": "media/scenes/white.webp",
+      "credit": "Aerial"
+    },
+    {
+      "name": "Free dive",
+      "src": "media/scenes/shoal.webp",
+      "proof": "media/scenes/cat.webp",
+      "credit": "Water line"
+    },
+    {
+      "name": "Lookout",
+      "src": "media/scenes/seaarch.webp",
+      "proof": "media/scenes/sparkle.webp",
+      "credit": "Shadow"
+    },
+    {
+      "name": "Terrace",
+      "src": "media/scenes/gateway.webp",
+      "proof": "media/scenes/seaarch.webp",
+      "credit": "Limestone"
+    },
+    {
+      "name": "High tide",
+      "src": "media/scenes/white.webp",
+      "proof": "media/scenes/mist.webp",
+      "credit": "Cloud cover"
+    },
+    {
+      "name": "Buoy",
+      "src": "media/scenes/surface.webp",
+      "proof": "media/scenes/cat.webp",
+      "credit": "Anchor"
+    }
+  ],
+  "field": 0.66,
+  "small": 0.354,
+  "seam": 0.004,
+  "monochrome": 1,
+  "registration": true
+}

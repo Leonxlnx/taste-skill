@@ -1,0 +1,44 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#fff8eb",
+  "colors": [
+    "#226343",
+    "#ff5123"
+  ],
+  "track": "#efe2c5",
+  "ink": "#282817",
+  "cohortA": "Picked green",
+  "cohortB": "Tree-ripened",
+  "series": [
+    {
+      "name": "Navel",
+      "src": "media/cuts/half.webp",
+      "a": 27,
+      "b": 56
+    },
+    {
+      "name": "Moro",
+      "src": "media/cuts/blood.webp",
+      "a": 52,
+      "b": 27
+    },
+    {
+      "name": "Valencia",
+      "src": "media/cuts/orange.webp",
+      "a": 16,
+      "b": 73
+    },
+    {
+      "name": "Meyer",
+      "src": "media/cuts/lemons.webp",
+      "a": 46,
+      "b": 25
+    }
+  ],
+  "columns": 4,
+  "thickness": 0.23,
+  "pitch": 0.062,
+  "photoSize": 0.52,
+  "pattern": "Dots",
+  "showCaptions": true
+}

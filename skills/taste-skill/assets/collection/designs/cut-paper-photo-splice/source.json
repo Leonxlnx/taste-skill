@@ -1,0 +1,19 @@
+{
+  "name": "Cut-paper photo splice",
+  "section": "Cut-paper photo splice",
+  "source": "Procreate",
+  "reviewId": "R073",
+  "url": "https://procreate.com/procreate",
+  "sourceLabel": "Official site",
+  "reference": "https://procreate.com/procreate",
+  "observed": "2026-12-29",
+  "adaptation": "A single photograph supplies a monochrome base and two repositionable clippings. Dry ink passes cross the ground and the edge of the final fragment.",
+  "interaction": "Slide across the work to shift the clippings. Adjust each cut’s two endpoints, slant, vertical displacement and color treatment. Edit the ragged edge, ink, frame rotation and paper.",
+  "kind": "Effect",
+  "lists": {
+    "sections": [
+      1,
+      9
+    ]
+  }
+}

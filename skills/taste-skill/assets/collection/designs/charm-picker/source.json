@@ -1,0 +1,19 @@
+{
+  "name": "Charm picker",
+  "section": "Build a set",
+  "source": "Mailchimp",
+  "reviewId": "R436",
+  "url": "https://mailchimp.com/developer/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/6bf3d6f6-7a6d-4855-ad33-26bd2da03cb0?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A clasp leads a linked row of cutouts. Pick a piece to hook it onto the chain. The links move together when you drag and each pendant settles under its own weight.",
+  "interaction": "Select pieces to change the set and total. Drag sideways or navigate with the arrow keys. Press Enter or Space to toggle and Shift with Left or Right to reorder.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      24
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move a photographer’s accessories around the portrait",
+  "paper": "#fff8eb",
+  "sky": "#dbf1ff",
+  "mount": "#b4b1ac",
+  "colors": [
+    "#a3eb19",
+    "#7950d2"
+  ],
+  "model": {
+    "name": "Midday",
+    "src": "media/outdoor/outdoor-22.webp",
+    "profile": "22",
+    "eyeX": 0.65,
+    "eyeY": 0.16
+  },
+  "items": [
+    {
+      "src": "media/objects/retro.webp",
+      "profile": "3",
+      "name": "Rangefinder",
+      "size": 0.258,
+      "tilt": -6,
+      "lead": 0
+    },
+    {
+      "src": "media/objects/retro.webp",
+      "profile": "glasses",
+      "name": "Spectacles",
+      "size": 0.255,
+      "tilt": 97,
+      "lead": 4
+    },
+    {
+      "src": "media/clasp/climbing-clip.webp",
+      "profile": "",
+      "name": "Key ring",
+      "size": 0.216,
+      "tilt": 21,
+      "lead": -2
+    },
+    {
+      "src": "media/analog/analog-19.webp",
+      "profile": "film",
+      "name": "Film cartridge",
+      "size": 0.169,
+      "tilt": 4,
+      "lead": 0
+    },
+    {
+      "src": "media/objects/retro.webp",
+      "profile": "watch",
+      "name": "Watch",
+      "size": 0.346,
+      "tilt": -12,
+      "lead": 0
+    }
+  ],
+  "botanicals": [
+    {
+      "name": "Herb",
+      "src": "media/fluent-garden/herb.png",
+      "x": -0.263,
+      "y": 0.126,
+      "angle": -35,
+      "size": 0.442
+    },
+    {
+      "name": "Blossom",
+      "src": "media/fluent-garden/blossom.png",
+      "x": 0.191,
+      "y": -0.227,
+      "angle": 18,
+      "size": 0.29
+    }
+  ],
+  "speed": 0.72,
+  "scale": 1.033,
+  "phase": 56,
+  "radiusX": 0.336,
+  "radiusY": 0.362,
+  "incline": -8,
+  "portrait": 0.249,
+  "portraitAspect": 0.754,
+  "zoom": 0.85,
+  "monochrome": 0.966,
+  "depth": 0.17,
+  "pixels": 28,
+  "botanicalTint": 0.89,
+  "atlas": false,
+  "atlasX": 0,
+  "atlasY": 0,
+  "columns": 2,
+  "rows": 2,
+  "botanicalPrint": true,
+  "transparent": false
+}

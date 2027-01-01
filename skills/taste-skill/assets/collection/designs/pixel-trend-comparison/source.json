@@ -1,0 +1,23 @@
+{
+  "name": "Pixel trend comparison",
+  "section": "Comparing the same day across weeks",
+  "source": "GitLab",
+  "reviewId": "R355",
+  "url": "https://about.gitlab.com/de-de/",
+  "sourceLabel": "Official site",
+  "reference": "https://about.gitlab.com/de-de/",
+  "observed": "2026-12-29",
+  "adaptation": "A single stepped line carries daily output across four weeks. Each column prints the value for the same selected weekday. A square on the line marks the reading behind each number.",
+  "interaction": "Select a weekday or drag across the line to compare the matching readings. Use the arrow keys to move one position at a time. Home and End reach the first and last readings.",
+  "kind": "Background",
+  "lists": {
+    "items": [
+      0,
+      4
+    ],
+    "labels": [
+      0,
+      36
+    ]
+  }
+}

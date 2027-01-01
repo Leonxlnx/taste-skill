@@ -1,0 +1,16 @@
+{
+  "name": "Nested corner wipe",
+  "source": "Chande Bootcamp 2026",
+  "url": "https://chandebootcamp.com/",
+  "section": "Community gallery · photograph in the center column",
+  "observed": "2026-12-28",
+  "interaction": "As the visitor scrolls, nested rectangles advance from the lower left of the photograph. The outer bands narrow as the next image catches up.",
+  "adaptation": "An independent image transition crops full-size architectural photographs. Drag, tap or step through the sequence, or supply progress from a host animation.",
+  "kind": "transition",
+  "reviewId": "N57",
+  "awardUrl": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+  "references": [],
+  "reference": "https://www.awwwards.com/sites/chande-bootcamp-2026",
+  "sourceLabel": "Awwwards",
+  "award": "Site of the Day · Nov 30, 2026"
+}

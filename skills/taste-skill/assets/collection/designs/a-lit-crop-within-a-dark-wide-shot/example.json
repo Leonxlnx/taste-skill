@@ -1,0 +1,58 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 4,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#1c1716",
+  "colors": [
+    "#ffd9a1"
+  ],
+  "ink": "#ffeace",
+  "items": [
+    {
+      "name": "Opal",
+      "src": "media/showrooms/pic-lamp.webp",
+      "x": 0.54,
+      "y": 0.465
+    },
+    {
+      "name": "Day room",
+      "src": "media/equipment/desk.webp",
+      "x": 0.48,
+      "y": 0.465
+    },
+    {
+      "name": "August",
+      "src": "media/showrooms/pic-yellow.webp",
+      "x": 0.33,
+      "y": 0.465
+    },
+    {
+      "name": "Ochre",
+      "src": "media/scenes/chairs.webp",
+      "x": 0.54,
+      "y": 0.465
+    },
+    {
+      "name": "Parlor",
+      "src": "media/retail/living.webp",
+      "x": 0.27,
+      "y": 0.465
+    },
+    {
+      "name": "Draft",
+      "src": "media/equipment/screen.webp",
+      "x": 0.39,
+      "y": 0.465
+    }
+  ],
+  "size": 0.474,
+  "aspect": 0.959,
+  "darkness": 0.702,
+  "follow": 0.76,
+  "captionSize": 0.159,
+  "shadow": 0.23
+}

@@ -1,0 +1,156 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Turn a threaded acrylic guide",
+  "paper": "#f4f3f0",
+  "light": "#fffefa",
+  "shadow": "#25344d",
+  "colors": [
+    "#2e9684",
+    "#6c59ad",
+    "#e69d4b",
+    "#53b8c5"
+  ],
+  "glass": "#c4d6e5",
+  "metal": "#889bad",
+  "accent": "#e3ae63",
+  "shape": "Rounded",
+  "width": 1.55,
+  "depth": 1.284,
+  "corner": 0.238,
+  "thickness": 0.108,
+  "bevel": 0.018,
+  "aperture": 0.121,
+  "outline": [
+    {
+      "x": 0,
+      "y": 0.34
+    },
+    {
+      "x": 0.149,
+      "y": 0.018
+    },
+    {
+      "x": 0.835,
+      "y": 0.011
+    },
+    {
+      "x": 1,
+      "y": 0.307
+    },
+    {
+      "x": 1,
+      "y": 0.689
+    },
+    {
+      "x": 0.825,
+      "y": 0.965
+    },
+    {
+      "x": 0.158,
+      "y": 1
+    },
+    {
+      "x": 0,
+      "y": 0.687
+    }
+  ],
+  "sockets": [
+    {
+      "x": 0.199,
+      "y": 0.243,
+      "bore": 1.02,
+      "thread": true,
+      "channel": 0,
+      "upper": 2,
+      "lower": 1,
+      "lean": 0.058,
+      "phase": 53,
+      "profile": "Bead",
+      "image": ""
+    },
+    {
+      "x": 0.493,
+      "y": 0.225,
+      "bore": 0.952,
+      "thread": false,
+      "channel": 2,
+      "upper": 1,
+      "lower": 1,
+      "lean": 0.1,
+      "phase": 0,
+      "profile": "Disc",
+      "image": ""
+    },
+    {
+      "x": 0.792,
+      "y": 0.252,
+      "bore": 1.036,
+      "thread": false,
+      "channel": 1,
+      "upper": 2,
+      "lower": 2,
+      "lean": -0.12,
+      "phase": 174,
+      "profile": "Spool",
+      "image": ""
+    },
+    {
+      "x": 0.218,
+      "y": 0.741,
+      "bore": 1.045,
+      "thread": true,
+      "channel": 2,
+      "upper": 2,
+      "lower": 1,
+      "lean": 0.083,
+      "phase": 237,
+      "profile": "Bead",
+      "image": ""
+    },
+    {
+      "x": 0.496,
+      "y": 0.751,
+      "bore": 1.014,
+      "thread": false,
+      "channel": 2,
+      "upper": 2,
+      "lower": 2,
+      "lean": -0.04,
+      "phase": 206,
+      "profile": "Disc",
+      "image": ""
+    },
+    {
+      "x": 0.79,
+      "y": 0.715,
+      "bore": 0.962,
+      "thread": true,
+      "channel": 1,
+      "upper": 2,
+      "lower": 2,
+      "lean": 0.011,
+      "phase": 172,
+      "profile": "Spool",
+      "image": ""
+    }
+  ],
+  "angle": -32,
+  "elevation": 42,
+  "roll": 23,
+  "scale": 0.951,
+  "frost": 0.639,
+  "blur": 0.023,
+  "polish": 0.926,
+  "grain": 0.205,
+  "strand": 0.0245,
+  "weight": 0.089,
+  "length": 0.733,
+  "joints": 9,
+  "sway": 0.081,
+  "speed": 0.305,
+  "seed": 4218
+}

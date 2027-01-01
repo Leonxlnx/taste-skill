@@ -1,0 +1,119 @@
+{
+  "title": "In\nMotion",
+  "category": "Dance weekend",
+  "city": "Lyon, France",
+  "dates": "18–20 June 2027",
+  "introduction": "Three evenings of dance in the courtyard, studio and main hall.",
+  "daysLabel": "Festival dates",
+  "programLabel": "Performances",
+  "nextLabel": "Up next",
+  "expandLabel": "See full photograph",
+  "frameLabel": "Return to framed photograph",
+  "font": "Inter Tight",
+  "displayFont": "Anton",
+  "tracking": -0.025,
+  "titleScale": 1,
+  "ink": "#171419",
+  "paper": "#fff5e3",
+  "accent": "#ff673f",
+  "muted": "#c6bccb",
+  "tab": "#302934",
+  "activePanel": "#34283a",
+  "panel": "#211e25",
+  "startDay": 0,
+  "startShow": 0,
+  "wipe": {
+    "colors": [
+      "#ff673f",
+      "#fff5e3",
+      "#642c4c",
+      "#ff6c43",
+      "#f3acbb"
+    ],
+    "corner": "bottom left",
+    "duration": 880,
+    "stagger": 0.12,
+    "curve": 3,
+    "progress": 0.59
+  },
+  "days": [
+    {
+      "name": "Friday",
+      "date": "18 Jun",
+      "shows": [
+        {
+          "title": "Half Light",
+          "time": "18:30",
+          "room": "Main hall",
+          "note": "A ballroom waltz comes apart. As the couples let go, each dancer carries the turn across the stage.",
+          "src": "media/scroll/movement.webp",
+          "alt": "A dancer in blue passing through a blur of pink dresses",
+          "focusX": 86,
+          "focusY": 46
+        },
+        {
+          "title": "Reach",
+          "time": "20:30",
+          "room": "Studio",
+          "note": "A solo in a single beam of light. A gesture starts at the fingertips and travels through the whole body.",
+          "src": "media/scroll/arm.webp",
+          "alt": "A dancer reaching upward against a dark background",
+          "focusX": 66,
+          "focusY": 38
+        }
+      ]
+    },
+    {
+      "name": "Saturday",
+      "date": "19 Jun",
+      "shows": [
+        {
+          "title": "Outside In",
+          "time": "17:00",
+          "room": "Courtyard",
+          "note": "Three dancers thread a path through the courtyard. Watch from the steps or follow them under the arches.",
+          "src": "media/scroll/trio.webp",
+          "alt": "Three dancers kicking in unison in a sunlit courtyard",
+          "focusX": 82,
+          "focusY": 40
+        },
+        {
+          "title": "Blue Rooms",
+          "time": "20:30",
+          "room": "Main hall",
+          "note": "Dancers move behind tall panels of blue light. Their shadows meet across the gaps.",
+          "src": "media/scroll/blue.webp",
+          "alt": "Dancers silhouetted behind panels of blue light",
+          "focusX": 48,
+          "focusY": 53
+        }
+      ]
+    },
+    {
+      "name": "Sunday",
+      "date": "20 Jun",
+      "shows": [
+        {
+          "title": "Groundwork",
+          "time": "16:30",
+          "room": "Studio",
+          "note": "A duet begins on the floor. The dancers take turns carrying each other’s weight until both are standing.",
+          "src": "media/scroll/spot.webp",
+          "alt": "Dancers leaning into the floor in a pool of warm light",
+          "focusX": 64,
+          "focusY": 62
+        },
+        {
+          "title": "Close Hold",
+          "time": "19:00",
+          "room": "Main hall",
+          "note": "Two ballet dancers take the same short phrase in opposite directions, then meet for the final lift.",
+          "src": "media/scroll/ballet.webp",
+          "alt": "A ballet duet in white and pale blue stage light",
+          "focusX": 43,
+          "focusY": 40
+        }
+      ]
+    }
+  ]
+}

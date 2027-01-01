@@ -1,0 +1,20 @@
+{
+  "name": "Growth sequence anchored at one stem",
+  "section": "Growth sequence anchored at one stem",
+  "source": "Farm Minerals",
+  "reviewId": "R178",
+  "url": "https://www.farmminerals.com/promo",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/farm-minerals",
+  "observed": "2026-12-29",
+  "adaptation": "A young citrus shoot grows to a fruit-bearing branch. The leaves unfold, the blossoms open and then each twig flexes as its fruit gains weight. All 53 frames come from the supplied three-dimensional model and share one root position.",
+  "interaction": "Scrub the timeline, choose the resting frame or pick a loop. Set the anchor, palette, falloff, shadow, speed and end hold. Supply your own ordered exposures or change the plant geometry in the Blender script at models/grove.py in the export.",
+  "kind": "Effect",
+  "award": "Site of the Day · Feb 19, 2026",
+  "lists": {
+    "items": [
+      1,
+      180
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "An exploded architectural stack with side notes",
+  "section": "An exploded architectural stack with side notes",
+  "source": "Mercury",
+  "reviewId": "R263",
+  "url": "https://mercury.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/3a483a4e-ab5c-494e-9db9-c6d41660be22?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "An exploded parcel network rises through four translucent glass floors. Freight doors and a truck sit below a moving scanner. A rotating graticule carries routes to a delivery screen and a stamped receipt.",
+  "interaction": "Select a glass plate or its label with the pointer. The arrow keys step between levels. The active platform lifts and lights its front rim.",
+  "kind": "Artwork",
+  "lists": {
+    "levels": [
+      1,
+      5
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "label": "Citrus studies",
+  "paper": "#f4f3ef",
+  "roundFocus": false,
+  "outerCount": 16,
+  "innerCount": 7,
+  "diameter": 90,
+  "hole": 0.19,
+  "gap": 0.036,
+  "aspect": 0.708,
+  "outerAngle": 7,
+  "innerAngle": 16,
+  "outerStart": 0,
+  "innerStart": 4,
+  "innerScale": 0.97,
+  "edgeBlur": 2.5,
+  "settle": 510,
+  "images": [
+    {
+      "src": "media/scroll/blood.webp",
+      "alt": "Overlapping slices of red and orange citrus",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/green.webp",
+      "alt": "A luminous slice of lime on white",
+      "x": 76,
+      "y": 50
+    },
+    {
+      "src": "media/cuts/orange.webp",
+      "alt": "An orange cut across the middle on a dark table",
+      "x": 55,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/yellow.webp",
+      "alt": "A pinwheel of lemon wedges on yellow",
+      "x": 51,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/round.webp",
+      "alt": "Half an orange against a pale ground",
+      "x": 68,
+      "y": 50
+    },
+    {
+      "src": "media/cuts/blood.webp",
+      "alt": "A blood orange among fruit with mottled peel",
+      "x": 47,
+      "y": 50
+    },
+    {
+      "src": "media/cuts/lemons.webp",
+      "alt": "Whole and sliced lemons on a wooden board",
+      "x": 59,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/blush.webp",
+      "alt": "Half a grapefruit on coral and yellow",
+      "x": 52,
+      "y": 50
+    },
+    {
+      "src": "media/cuts/half.webp",
+      "alt": "A cross section of an orange on a white surface",
+      "x": 59,
+      "y": 50
+    }
+  ]
+}

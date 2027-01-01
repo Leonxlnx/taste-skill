@@ -1,0 +1,13 @@
+{
+  "name": "Extruded lettering built from fine contours",
+  "section": "Extruded lettering built from fine contours",
+  "source": "Stripe Dot Dev",
+  "reviewId": "R212",
+  "url": "https://stripe.dev/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/c5340f88-6ade-4e0d-8f58-39bce602cee0?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "An open sans serif word casts a bank of fine blue outlines. The projected copies share one vanishing point, with more air between the contours near the foot of the print.",
+  "interaction": "Move horizontally to lean the contours, or vertically to lower and raise the back plane. The word, stock, outline weight, depth and convergence are editable.",
+  "kind": "Artwork"
+}

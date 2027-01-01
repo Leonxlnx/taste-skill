@@ -1,0 +1,15 @@
+{
+  "name": "Branching topic map",
+  "source": "Claude",
+  "url": "https://claude.com/",
+  "section": "Capabilities · radial map of topics",
+  "observed": "2026-12-28",
+  "interaction": "Fine branches divide an open space into groups of related terms around one central name.",
+  "adaptation": "A map of Blender workflows uses a lighter hierarchy, individually focusable branches and adjustable focus color. Hover, tap or tab through a path.",
+  "kind": "data",
+  "reviewId": "A01",
+  "mobbin": "https://mobbin.com/sites/sections/c6697f91-aa65-4fc9-bc5c-baaed33e974d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/c6697f91-aa65-4fc9-bc5c-baaed33e974d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

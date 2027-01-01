@@ -1,0 +1,13 @@
+{
+  "name": "A fine point mesh folding over the page",
+  "section": "A fine point mesh folding over the page",
+  "source": "Vercel Fluid",
+  "reviewId": "R337",
+  "url": "https://vercel.com/fluid",
+  "sourceLabel": "Official site",
+  "reference": "https://vercel.com/fluid",
+  "observed": "2026-12-29",
+  "adaptation": "Fine graphite points lift into a rolling sheet on warm white. At shallow angles the points overlap to describe each break in the wave. The same field can read as a faint watermark or a dense mesh.",
+  "interaction": "Change grid resolution along each axis and move a protected rectangle across the folds. Tune crest height, camera tilt and spacing.",
+  "kind": "Background"
+}

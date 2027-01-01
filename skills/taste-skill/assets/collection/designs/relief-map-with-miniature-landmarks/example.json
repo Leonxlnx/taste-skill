@@ -1,0 +1,48 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#2b3030",
+  "colors": [
+    "#15181a",
+    "#3e4945",
+    "#aeb7af",
+    "#f9f4e3",
+    "#e5b562"
+  ],
+  "landmarks": [
+    {
+      "name": "Transamerica Pyramid",
+      "x": 0.493,
+      "y": 0.371,
+      "height": 0.247,
+      "shape": "pyramid",
+      "src": ""
+    },
+    {
+      "name": "Ferry Building",
+      "x": 0.771,
+      "y": 0.361,
+      "height": 0.131,
+      "shape": "clock",
+      "src": ""
+    },
+    {
+      "name": "Salesforce Tower",
+      "x": 0.669,
+      "y": 0.63,
+      "height": 0.248,
+      "shape": "round",
+      "src": ""
+    }
+  ],
+  "first": 1,
+  "bearing": -28,
+  "zoom": 1.9,
+  "relief": 1,
+  "depth": 0.51,
+  "drift": 0.38,
+  "labelSize": 14,
+  "seed": 95,
+  "grain": 0.25,
+  "geoJSON": ""
+}

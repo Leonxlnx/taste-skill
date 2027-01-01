@@ -1,0 +1,14 @@
+{
+  "name": "Pixel trail headline",
+  "section": "Interactive headlines",
+  "source": "Nicola Romei™",
+  "reviewId": "R156",
+  "url": "https://www.nicolaromei.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/nicola-romeitm",
+  "observed": "2026-12-29",
+  "adaptation": "Two paths of square pixels weave around a headline and an optional mark. The grid and the routes adapt to the measured lettering as it wraps.",
+  "interaction": "Move a pointer along either path to bend it. Tap or press Space to pause and resume. With motion reduced or speed set to zero, each activation advances one step.",
+  "kind": "Background",
+  "award": "Site of the Day · Feb 8, 2026"
+}

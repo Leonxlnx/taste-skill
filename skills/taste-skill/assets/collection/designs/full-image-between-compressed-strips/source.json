@@ -1,0 +1,20 @@
+{
+  "name": "Full image between compressed strips",
+  "section": "Full image between compressed strips",
+  "source": "Accordion",
+  "reviewId": "R164",
+  "url": "https://www.accordion.net.au/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/accordion",
+  "observed": "2026-12-29",
+  "adaptation": "A footwear photo index that transfers the open width from one picture to the next without ever changing the scale of the inner photographs.",
+  "interaction": "Select a panel or use arrow keys to pass the wider opening between neighboring slits. Edit each crop, title, the total width at the sides, separation and text scale.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Aug 29, 2024",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

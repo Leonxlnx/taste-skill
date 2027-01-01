@@ -1,0 +1,67 @@
+{
+  "image": "",
+  "text": "&",
+  "mode": "auto",
+  "font": "\"Archivo\", Arial, sans-serif",
+  "weight": 900,
+  "tracking": -0.02,
+  "threshold": 0.5,
+  "media": "",
+  "items": [
+    {
+      "name": "Cherry blossom",
+      "src": "media/blossoms/cherry-blossom.png",
+      "frequency": 3
+    },
+    {
+      "name": "Blossom",
+      "src": "media/blossoms/blossom.png",
+      "frequency": 2
+    },
+    {
+      "name": "Leaves",
+      "src": "media/blossoms/herb.png",
+      "frequency": 2
+    },
+    {
+      "name": "Sunflower",
+      "src": "media/blossoms/sunflower.png",
+      "frequency": 1.75
+    },
+    {
+      "name": "Tulip",
+      "src": "media/blossoms/tulip.png",
+      "frequency": 1.1
+    }
+  ],
+  "fit": 0.811,
+  "centerX": 0.5,
+  "centerY": 0.49,
+  "rotation": -5,
+  "scale": 1,
+  "count": 105,
+  "gap": 0.004,
+  "scatter": 145,
+  "seed": 401,
+  "paper": "#f6eddb",
+  "colors": [
+    "#234237",
+    "#16372d",
+    "#1c2419",
+    "#fff6d8"
+  ],
+  "originalColor": true,
+  "depth": 0.016,
+  "shadow": 0.79,
+  "angle": -128,
+  "strength": 1,
+  "grain": 0.155,
+  "speed": 0,
+  "progress": 0,
+  "duration": 1.2,
+  "interactive": true,
+  "label": "",
+  "errorLabel": "Choose a mark and at least one cutout",
+  "bevel": 0.013,
+  "minimum": 0.032
+}

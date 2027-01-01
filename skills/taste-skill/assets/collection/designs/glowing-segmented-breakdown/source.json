@@ -1,0 +1,19 @@
+{
+  "name": "Glowing segmented breakdown",
+  "section": "Glowing segmented breakdown",
+  "source": "Spotify",
+  "reviewId": "R022",
+  "url": "https://newsroom.spotify.com/media-kit/2026-wrapped-media-kit/",
+  "sourceLabel": "Official site",
+  "reference": "https://newsroom.spotify.com/media-kit/2026-wrapped-media-kit/",
+  "observed": "2026-12-29",
+  "adaptation": "The ring uses clean rounded bevels, a warm rim and a two-line readout. A responsive key doubles as a category picker. Very small values retain their own sweep.",
+  "interaction": "Edit names and counts, ring width, separation and light. Hover or tap any sector or legend entry. Arrow keys move through the series.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      20
+    ]
+  }
+}

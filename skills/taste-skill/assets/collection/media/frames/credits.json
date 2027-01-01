@@ -1,0 +1,134 @@
+[
+  {
+    "title": "pixel 9 pro mockup",
+    "file": "pixel-9-pro.webp",
+    "license": "MIT",
+    "creator": "Sina Karimi",
+    "source": "https://github.com/SinaKarimi7/open-device-frame/blob/main/public/devices/google/pixel-9-pro.webp",
+    "licenseUrl": "https://github.com/SinaKarimi7/open-device-frame/blob/main/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2026 Sina Karimi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "sha": "563ee17010affda3452d9363fa84b3acbfc65a1a",
+    "geometry": [
+      300,
+      625,
+      [
+        5,
+        22,
+        277,
+        297
+      ],
+      [
+        9,
+        26,
+        599,
+        616
+      ],
+      [
+        9,
+        26,
+        34,
+        56,
+        599,
+        616
+      ]
+    ]
+  },
+  {
+    "title": "pixel 9 pro fold mockup",
+    "file": "pixel-9-pro-fold.webp",
+    "license": "MIT",
+    "creator": "Sina Karimi",
+    "source": "https://github.com/SinaKarimi7/open-device-frame/blob/main/public/devices/google/pixel-9-pro-fold.webp",
+    "licenseUrl": "https://github.com/SinaKarimi7/open-device-frame/blob/main/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2026 Sina Karimi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "sha": "13d8b5210f7fcddc2640f7b87d67e1a165df800a",
+    "geometry": [
+      654,
+      606,
+      [
+        9,
+        28,
+        628,
+        649
+      ],
+      [
+        4,
+        23,
+        580,
+        599
+      ],
+      [
+        6,
+        23,
+        580,
+        597
+      ]
+    ]
+  },
+  {
+    "title": "iphone 15 pro mockup",
+    "file": "iphone-15-pro.webp",
+    "license": "MIT",
+    "creator": "Sina Karimi",
+    "source": "https://github.com/SinaKarimi7/open-device-frame/blob/main/public/devices/apple/iphone-15-pro.webp",
+    "licenseUrl": "https://github.com/SinaKarimi7/open-device-frame/blob/main/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2026 Sina Karimi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "sha": "ae938116d1cdcafd3a9d0e885edf0eb1ec25cbec",
+    "geometry": [
+      332,
+      680,
+      [
+        7,
+        23,
+        308,
+        325
+      ],
+      [
+        5,
+        21,
+        652,
+        668
+      ],
+      [
+        5,
+        21,
+        28,
+        56,
+        652,
+        668
+      ]
+    ]
+  },
+  {
+    "title": "pixel fold mockup",
+    "file": "pixel-fold.webp",
+    "license": "MIT",
+    "creator": "Sina Karimi",
+    "source": "https://github.com/SinaKarimi7/open-device-frame/blob/main/public/devices/google/pixel-fold.webp",
+    "licenseUrl": "https://github.com/SinaKarimi7/open-device-frame/blob/main/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2026 Sina Karimi\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "sha": "a09748a39bdb5edc3a574609db388a6227ec923f",
+    "geometry": [
+      593,
+      561,
+      [
+        3,
+        27,
+        562,
+        588
+      ],
+      [
+        6,
+        32,
+        522,
+        548
+      ],
+      [
+        9,
+        32,
+        522,
+        545
+      ]
+    ]
+  }
+]

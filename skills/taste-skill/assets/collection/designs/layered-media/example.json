@@ -1,0 +1,24 @@
+{
+  "background": {
+    "src": "media/transit/surf.webp",
+    "alt": "White foam over a deep blue sea",
+    "x": 55,
+    "y": 41
+  },
+  "primary": {
+    "src": "media/scenes/shoal.webp",
+    "alt": "A sea turtle swimming through a shoal",
+    "x": 57,
+    "y": 49
+  },
+  "inset": {
+    "src": "media/scenes/surface.webp",
+    "alt": "An overhead view of a white boat near the reef",
+    "x": 51,
+    "y": 48
+  },
+  "paper": "#165860",
+  "edgeColor": "rgba(255,255,255,0.65)",
+  "radius": 1.04,
+  "duration": 620
+}

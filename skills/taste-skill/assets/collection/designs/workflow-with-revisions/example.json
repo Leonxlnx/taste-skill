@@ -1,0 +1,72 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#171919",
+  "ink": "#f7f2e7",
+  "colors": [
+    "#ffaf70",
+    "#9bd7d1"
+  ],
+  "input": {
+    "src": "media/retail/mallows.webp",
+    "name": "Original scan",
+    "view": "image",
+    "label": "Source"
+  },
+  "output": {
+    "src": "",
+    "name": "Print edition",
+    "view": "stack",
+    "label": "Result"
+  },
+  "stages": [
+    {
+      "name": "Crop",
+      "detail": "Square artwork",
+      "explanation": "Leave space around the kingfisher’s beak.",
+      "src": "",
+      "view": "crop"
+    },
+    {
+      "name": "Separate",
+      "detail": "Two ink plates",
+      "explanation": "Give the blue and red inks separate plates.",
+      "src": "",
+      "view": "plates"
+    },
+    {
+      "name": "Proof",
+      "detail": "Test print",
+      "explanation": "Layer the two inks on a sheet to check the fit.",
+      "src": "",
+      "view": "proof"
+    },
+    {
+      "name": "Inspect",
+      "detail": "Approved detail",
+      "explanation": "Check the feather edges before the print run.",
+      "src": "",
+      "view": "loupe"
+    }
+  ],
+  "first": 2,
+  "revision": {
+    "from": 4,
+    "to": 2,
+    "name": "Adjust inks",
+    "explanation": "If edges blur, reduce the ink overlap and proof again.",
+    "short": "Revise"
+  },
+  "label": "Print workflow",
+  "empty": "No steps",
+  "light": "#fff4d9",
+  "dark": "#14385b",
+  "warm": "#ed513b",
+  "cropX": 0.7,
+  "cropY": 0.5,
+  "zoom": 1.75,
+  "gutter": 0.076,
+  "radius": 14,
+  "stroke": 1.55,
+  "duration": 620
+}

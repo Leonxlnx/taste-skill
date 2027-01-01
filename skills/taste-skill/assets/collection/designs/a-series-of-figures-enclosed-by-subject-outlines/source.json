@@ -1,0 +1,19 @@
+{
+  "name": "A series of figures enclosed by subject outlines",
+  "section": "A series of figures enclosed by subject outlines",
+  "source": "Apple Environment",
+  "reviewId": "R372",
+  "url": "https://www.apple.com/environment/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/environment/",
+  "observed": "2026-12-29",
+  "adaptation": "Three legs of a trail are expressed as distances inside matching outline symbols. The label is measured at its actual position within each shape before the numerals are sized.",
+  "interaction": "Replace reference photos and outline paths, change units and measurements, and edit outline thickness, background tint and spacing. Narrow windows turn the triptych into horizontal panels.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      6
+    ]
+  }
+}

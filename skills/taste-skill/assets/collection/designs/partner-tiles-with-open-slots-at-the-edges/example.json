@@ -1,0 +1,115 @@
+{
+  "label": "Inspect a partner mark",
+  "hubName": "Aperture",
+  "paper": "#fffefb",
+  "colors": [
+    "#19181a",
+    "#fffdf8",
+    "#c2ee63"
+  ],
+  "hubImage": "",
+  "hubScale": 0.36,
+  "blades": 8,
+  "spread": 0.65,
+  "speed": 0.28,
+  "gap": 0.05,
+  "radius": 0.085,
+  "inset": 0.02,
+  "selected": 0,
+  "leftMask": [
+    "101",
+    "111",
+    "110"
+  ],
+  "rightMask": [
+    "111",
+    "101",
+    "011"
+  ],
+  "partners": [
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "surface": "#382943",
+      "size": 0.5
+    },
+    {
+      "name": "Visual Studio Code",
+      "src": "media/devicon/vscode.png",
+      "surface": "#d5edff",
+      "size": 0.53
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "surface": "#15304a",
+      "size": 0.56
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png",
+      "surface": "#ffd7e8",
+      "size": 0.59
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "surface": "#fff0b5",
+      "size": 0.5
+    },
+    {
+      "name": "Astro",
+      "src": "media/devicon/astro.png",
+      "surface": "#dedbff",
+      "size": 0.5
+    },
+    {
+      "name": "Tailwind CSS",
+      "src": "media/devicon/tailwindcss.png",
+      "surface": "#027899",
+      "size": 0.56
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "surface": "#ff3e00",
+      "size": 0.63
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png",
+      "surface": "#ffc136",
+      "size": 0.53
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "surface": "#211648",
+      "size": 0.52
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "surface": "#e1efd5",
+      "size": 0.51
+    },
+    {
+      "name": "Webpack",
+      "src": "media/devicon/webpack.png",
+      "surface": "#215783",
+      "size": 0.59
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "surface": "#eee6dc",
+      "size": 0.59
+    },
+    {
+      "name": "Nuxt",
+      "src": "media/devicon/nuxtjs.png",
+      "surface": "#a8f4dc",
+      "size": 0.6
+    }
+  ]
+}

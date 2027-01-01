@@ -1,0 +1,19 @@
+{
+  "name": "Cropped engravings on split ink grounds",
+  "section": "Cropped engravings on split ink grounds",
+  "source": "Anthropic",
+  "reviewId": "R367",
+  "url": "https://www.anthropic.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Three natural history plates share a fine print texture. A fluted shell crosses blue graph paper, a graduated dial straddles the warm seam and a negative microscopic skeleton glows against ink.",
+  "interaction": "Move the pointer or use the arrow keys to shift the registration of the three illustrations. Change the split, framing, ink and stock on individual plates.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      9
+    ]
+  }
+}

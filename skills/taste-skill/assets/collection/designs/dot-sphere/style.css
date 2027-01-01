@@ -1,0 +1,12 @@
+.dot-sphere {
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+}
+.dot-sphere .ds-aura,
+.dot-sphere canvas {display:block;position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.dot-sphere[tabindex] {cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dot-sphere[tabindex]:active {cursor:grabbing}
+.dot-sphere[tabindex]:focus-visible {outline:2px solid var(--ds-ink);outline-offset:-3px}

@@ -1,0 +1,29 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.064,
+  "follow": true,
+  "returnHome": true,
+  "label": "Paint once for fine check, again for a large woven pattern",
+  "paper": "#dbcbae",
+  "ink": "#d42a0d",
+  "colors": [
+    "#122031",
+    "#fff6cd",
+    "#2759ad",
+    "#c9dfef"
+  ],
+  "title": "Double weave",
+  "weight": 667,
+  "spacing": -0.05,
+  "brush": 0.157,
+  "detail": 57,
+  "repeat": 11,
+  "warp": 0.451,
+  "stroke": 0.027,
+  "size": 0.137,
+  "seed": 312,
+  "grain": 0.314,
+  "demo": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Partner tiles with open slots at the edges",
+  "section": "Partner tiles with open slots at the edges",
+  "source": "Tailscale",
+  "reviewId": "R287",
+  "url": "https://tailscale.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/9148a93e-5978-4704-91fb-1bff83199b56?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "An eight-blade aperture anchors two shelves of developer tools. Empty slots alternate at the outer edge. The shelves turn upright on narrow screens and wrap their outer ends around a square container.",
+  "interaction": "Point at a tile or step through the partners with the arrow keys to project its mark in the center. Choose the center or press Home to return to the aperture.",
+  "kind": "Artwork",
+  "lists": {
+    "partners": [
+      1,
+      30
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Stepped duotone overprint",
+  "section": "Stepped duotone overprint",
+  "source": "Webflow",
+  "reviewId": "R103",
+  "url": "https://webflow.com/webflowconf",
+  "sourceLabel": "Official site",
+  "reference": "https://webflow.com/webflowconf",
+  "observed": "2026-12-29",
+  "adaptation": "An editorial workspace is registered to two spot plates. A third, deeper ink develops where the sequence of stepped overprints crosses the subjects.",
+  "interaction": "Slide the boundary across the photograph and adjust the staircase vertically. Set the number of impressions, offset, overprint, ink and stock.",
+  "kind": "Effect"
+}

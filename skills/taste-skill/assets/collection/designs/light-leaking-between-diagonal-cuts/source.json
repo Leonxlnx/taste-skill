@@ -1,0 +1,13 @@
+{
+  "name": "Light leaking between diagonal cuts",
+  "section": "Light leaking between diagonal cuts",
+  "source": "Raycast",
+  "reviewId": "R318",
+  "url": "https://www.raycast.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.raycast.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Offset diagonal slices scatter an intense red light across a black surface. Fine cobalt lines appear along the cold edges. A separate soft mask can protect central copy.",
+  "interaction": "Set the origin and rotation of the cut pattern. Move the reflection across a chosen number of strips, and vary their size and reach.",
+  "kind": "Background"
+}

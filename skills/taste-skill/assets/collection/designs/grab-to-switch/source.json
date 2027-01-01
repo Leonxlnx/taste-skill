@@ -1,0 +1,13 @@
+{
+  "name": "Grab to switch",
+  "section": "Product selections",
+  "source": "Intercom",
+  "reviewId": "R117",
+  "url": "https://www.intercom.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/a97cca39-d727-424a-947b-bb0012b743be?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "An illustrated hand takes hold of the product. Dragging it moves a slanted seam between photographs of different finishes. A tap cycles through the same options.",
+  "interaction": "Drag, tap or press the arrow keys to select a finish. Let the page respond to finishchange with a matching name, price or detail.",
+  "kind": "Artwork"
+}

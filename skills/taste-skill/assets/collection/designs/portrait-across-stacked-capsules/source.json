@@ -1,0 +1,13 @@
+{
+  "name": "Portrait across stacked capsules",
+  "section": "Portrait across stacked capsules",
+  "source": "Intercom",
+  "reviewId": "R123",
+  "url": "https://www.intercom.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/f8366c4d-499a-493f-a830-c0905ef3833f?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Two interlocking strips act as one portrait mask. The coat is cropped to the rounded base and the hood projects beyond the upper edge. The palette and caption follow a winter editorial.",
+  "interaction": "Tap, move across the portrait or use the arrow keys to shift the two layers in opposite directions. Replace the subject, align the crop, change the bands’ proportions and place the caption on either shoulder.",
+  "kind": "Gallery"
+}

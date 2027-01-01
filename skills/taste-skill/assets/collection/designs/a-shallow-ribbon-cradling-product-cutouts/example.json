@@ -1,0 +1,44 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Roll a satin band beneath two glass vessels",
+  "paper": "#fcf9f4",
+  "colors": [
+    "#ebe2d7",
+    "#b08a5e",
+    "#f6e5c4",
+    "#fffdf3",
+    "#6b4c30"
+  ],
+  "items": [
+    {
+      "src": "media/ceramics/met-239764.webp",
+      "profile": "239764",
+      "height": 0.81,
+      "contact": 0.993,
+      "foot": 0.65
+    },
+    {
+      "src": "media/ceramics/met-249998.webp",
+      "profile": "249998",
+      "height": 1,
+      "contact": 0.993,
+      "foot": 0.23
+    }
+  ],
+  "baseline": 0.734,
+  "height": 0.539,
+  "gap": 0.038,
+  "band": 0.176,
+  "leftLift": 0.442,
+  "rightLift": 0.327,
+  "roll": 0.6,
+  "threads": 62,
+  "sheen": 0.78,
+  "shadow": 0.68,
+  "grain": 0.018,
+  "seed": 9810
+}

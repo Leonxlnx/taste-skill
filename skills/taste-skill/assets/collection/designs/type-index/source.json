@@ -1,0 +1,20 @@
+{
+  "name": "Type index",
+  "section": "A wheel of names with a bowed edge",
+  "source": "Ctrl",
+  "reviewId": "R245",
+  "url": "https://ctrl.xyz/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/ctrl",
+  "observed": "2026-12-29",
+  "adaptation": "A movable arrow opens a space inside a vertical list. Ruler marks follow the selected name. A gentle curve carries the other names away from it.",
+  "interaction": "Point to a name to preview it. Tap it or press Enter to choose. Drag through longer lists, use the arrow keys or type the first letters of a name.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Aug 27, 2024",
+  "lists": {
+    "items": [
+      1,
+      72
+    ]
+  }
+}

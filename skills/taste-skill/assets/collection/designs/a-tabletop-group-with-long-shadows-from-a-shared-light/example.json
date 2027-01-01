@@ -1,0 +1,58 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the overhead lamp around a collection of sound equipment",
+  "paper": "#241d21",
+  "colors": [
+    "#ffd4a5",
+    "#aa7f69",
+    "#0f0b13",
+    "#c0dffe"
+  ],
+  "items": [
+    {
+      "src": "media/racks/console-3.webp",
+      "size": 0.323,
+      "tilt": -1,
+      "elevation": 1.08
+    },
+    {
+      "src": "media/racks/console-9.webp",
+      "size": 0.205,
+      "tilt": -28,
+      "elevation": 0.91
+    },
+    {
+      "src": "media/dial/knob.webp",
+      "size": 0.161,
+      "tilt": -10,
+      "elevation": 0.64
+    },
+    {
+      "src": "media/dial/knob.webp",
+      "size": 0.161,
+      "tilt": 16,
+      "elevation": 0.68
+    },
+    {
+      "src": "media/racks/console-9.webp",
+      "size": 0.205,
+      "tilt": 38,
+      "elevation": 0.85
+    }
+  ],
+  "span": 191,
+  "radius": 0.309,
+  "clearance": 0.305,
+  "distance": 0.418,
+  "softness": 0.71,
+  "contrast": 0.94,
+  "lightX": 0.466,
+  "lightY": -0.098,
+  "cords": 2,
+  "seed": 4563,
+  "grain": 0.038
+}

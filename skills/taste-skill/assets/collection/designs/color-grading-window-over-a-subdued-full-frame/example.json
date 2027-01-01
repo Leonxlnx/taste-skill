@@ -1,0 +1,29 @@
+{
+  "image": "media/valley/hills.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.538,
+  "pointerY": 0.528,
+  "lag": 0.064,
+  "follow": true,
+  "returnHome": false,
+  "label": "Compare a cool morning and a summer print",
+  "paper": "#080f0a",
+  "ink": "#ffffff",
+  "colors": [
+    "#479bc3",
+    "#ffbd61"
+  ],
+  "leftSaturation": 0.531,
+  "rightSaturation": 1.266,
+  "leftExposure": -0.092,
+  "rightExposure": 0.09,
+  "cast": 0.366,
+  "outside": 0.258,
+  "aperture": 0.762,
+  "inset": 0.118,
+  "radius": 0.024,
+  "divider": 1.46,
+  "speed": 0
+}

@@ -1,0 +1,25 @@
+{
+  "paper": "#10161a",
+  "colors": [
+    "#f67355",
+    "#ff9773",
+    "#f3dfae",
+    "#b893ef",
+    "#666ce8"
+  ],
+  "centerX": 0.48,
+  "centerY": 1.17,
+  "bands": 14,
+  "angle": -8,
+  "sweep": 173,
+  "peak": 0.57,
+  "turn": 54,
+  "shape": "arrow",
+  "symbol": "N",
+  "font": "Inter Tight, sans-serif",
+  "density": 1.05,
+  "seed": 27,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.46
+}

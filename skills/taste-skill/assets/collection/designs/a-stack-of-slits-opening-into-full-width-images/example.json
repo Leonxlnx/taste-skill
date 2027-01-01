@@ -1,0 +1,52 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 3,
+  "wrap": false,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#1a1613",
+  "colors": [
+    "#ffda82"
+  ],
+  "ink": "#faf8f1",
+  "items": [
+    {
+      "name": "Twilight",
+      "src": "media/epochs/star4.webp",
+      "x": 0.5,
+      "y": 0.6
+    },
+    {
+      "name": "Escarpment",
+      "src": "media/epochs/layers5.webp",
+      "x": 0.5,
+      "y": 0.45
+    },
+    {
+      "name": "Hot spring",
+      "src": "media/epochs/mats0.webp",
+      "x": 0.5,
+      "y": 0.52
+    },
+    {
+      "name": "Fissure",
+      "src": "media/epochs/lava3.webp",
+      "x": 0.5,
+      "y": 0.52
+    },
+    {
+      "name": "Glacier",
+      "src": "media/epochs/glacier0.webp",
+      "x": 0.5,
+      "y": 0.41
+    }
+  ],
+  "strip": 0.084,
+  "gutter": 4,
+  "spread": 0.371,
+  "caption": true,
+  "parallax": 0.49,
+  "controls": true
+}

@@ -1,0 +1,53 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f4f4ef",
+  "ink": "#151b1a",
+  "colors": [
+    "#1245bd",
+    "#a4bbfd",
+    "#dde2e8"
+  ],
+  "items": [
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "amount": 9
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "amount": 17
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "amount": 15
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "amount": 12
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "amount": 17
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "amount": 21
+    }
+  ],
+  "measure": "Sample ballots",
+  "denominator": 24,
+  "unit": "%",
+  "precision": 1,
+  "policy": "Competition",
+  "maxRows": 8,
+  "showName": true,
+  "height": 0.468,
+  "curve": 0.07,
+  "focus": 3
+}

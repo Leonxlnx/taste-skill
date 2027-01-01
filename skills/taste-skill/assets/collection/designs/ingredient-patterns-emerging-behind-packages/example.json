@@ -1,0 +1,62 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fff4df",
+  "ink": "#251b12",
+  "image": "media/preserves/jar.webp",
+  "profile": "M143 141 L857 141 L860 205 C877 245 931 250 931 361 L931 877 Q931 907 886 912 Q500 934 116 912 Q69 907 69 877 L69 359 C69 251 123 241 140 205Z",
+  "brand": "Sundays",
+  "amount": "210 g",
+  "title": "Choose a preserve",
+  "items": [
+    {
+      "name": "Blood orange",
+      "src": "media/cuts/blood.webp",
+      "x": 0.404,
+      "y": 0.492,
+      "radius": 0.3,
+      "color": "#b62412",
+      "jam": "#6d0f0b",
+      "label": "#f5c5b9",
+      "productImage": ""
+    },
+    {
+      "name": "Orange",
+      "src": "media/cuts/half.webp",
+      "x": 0.695,
+      "y": 0.51,
+      "radius": 0.437,
+      "color": "#e67106",
+      "jam": "#b13d01",
+      "label": "#ffdd98",
+      "productImage": ""
+    },
+    {
+      "name": "Lemon",
+      "src": "media/cuts/lemons.webp",
+      "x": 0.599,
+      "y": 0.51,
+      "radius": 0.193,
+      "color": "#e2b108",
+      "jam": "#cc8107",
+      "label": "#ffe9a7",
+      "productImage": ""
+    }
+  ],
+  "selected": 1,
+  "tilt": 9,
+  "spread": 0.975,
+  "tiles": 12,
+  "gap": 0.014,
+  "lag": 0.24,
+  "seed": 311,
+  "grain": 0.159,
+  "size": 0.746,
+  "shine": 0.836,
+  "weight": 752,
+  "followHover": true,
+  "floating": false,
+  "fill": 0.358,
+  "controls": true,
+  "equalSlots": false
+}

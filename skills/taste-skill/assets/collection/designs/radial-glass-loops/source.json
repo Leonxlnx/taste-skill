@@ -1,0 +1,13 @@
+{
+  "name": "Radial glass loops",
+  "section": "Radial glass loops",
+  "source": "Framer",
+  "reviewId": "R102",
+  "url": "https://www.framer.com/2025",
+  "sourceLabel": "Official site",
+  "reference": "https://www.framer.com/2025",
+  "observed": "2026-12-29",
+  "adaptation": "Tipped glass loops frame an empty ellipse. The inner edge is nearly white and the far side catches a moving blue pin light. Each loop has a slightly different lighting phase.",
+  "interaction": "Set how many loops to hang around your content. Change the aperture in each axis, loop tilt and bevel. Use the reflection control to soften the moving back rim.",
+  "kind": "Background"
+}

@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "description": "Model a scene, set the lighting and render product views.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "description": "Lay out screens and share a prototype for review.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Godot",
+      "src": "media/devicon/godot.png",
+      "description": "Build an interactive scene from your models and textures.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "description": "Edit project files and test changes in a local workspace.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "description": "Track revisions and compare changes across versions.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "description": "Automate repetitive tasks across a folder of assets.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Inkscape",
+      "src": "media/devicon/inkscape.png",
+      "description": "Draw icons and prepare vector artwork for the web.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "description": "Preview a web project and prepare the production build.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "description": "Turn the design into reusable interface components.",
+      "scale": 1,
+      "included": false,
+      "action": ""
+    }
+  ],
+  "first": 1,
+  "label": "Choose tools for a project",
+  "addLabel": "Add to stack",
+  "removeLabel": "Remove from stack",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#fffdf8",
+  "ink": "#152025",
+  "tile": "#ffffff",
+  "accent": "#244bcc",
+  "actionInk": "#ffffff",
+  "showBand": true,
+  "angle": -7,
+  "rows": 2,
+  "depth": 0.76,
+  "shadow": 0.26,
+  "duration": 0.72,
+  "selectedLabel": "In stack"
+}

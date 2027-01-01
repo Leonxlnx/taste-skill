@@ -1,0 +1,20 @@
+.logo-ribbon { position:relative; isolation:isolate; container-type:size; width:100%; height:100%; overflow:hidden; background:var(--paper); color:var(--ink); }
+.logo-ribbon, .logo-ribbon * { box-sizing:border-box }
+.logo-ribbon .viewport { position:absolute; inset:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-behavior:auto; cursor:grab; overscroll-behavior-x:contain; -webkit-tap-highlight-color:transparent }
+.logo-ribbon .viewport::-webkit-scrollbar { display:none }
+.logo-ribbon .viewport:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.logo-ribbon .viewport.dragging { cursor:grabbing; user-select:none }
+.logo-ribbon .viewport img { -webkit-user-drag:none; user-select:none }
+.logo-ribbon .viewport { --cell:max(17.96cqw,min(25.3cqw,133px)); margin-block:auto; height:min(100cqh,max(var(--cell),52cqh)); user-select:none }
+.logo-ribbon .track { display:flex; position:relative; width:max-content; min-width:100%; justify-content:center; height:100% }
+.logo-ribbon .cell { container-type:inline-size; width:var(--cell); flex:none; height:100%; display:grid; align-items:center; justify-items:center; grid-template-columns:100%; overflow:hidden }
+.logo-ribbon .cell + .cell { border-left:1px solid var(--stroke) }
+.logo-ribbon .word { display:block; white-space:pre-line; line-height:.89; text-align:center; font-family:"Archivo",Arial,sans-serif; text-wrap:balance; overflow-wrap:anywhere; max-width:90% }
+.logo-ribbon .word[hidden] { display:none }
+.logo-ribbon .logo { display:block; object-fit:contain; height:45%; max-height:40cqw }
+@container (aspect-ratio < 4/1) {
+  .logo-ribbon .viewport { border-block:1px solid var(--stroke) }
+}
+@container (aspect-ratio < 2/3) {
+  .logo-ribbon .viewport { --cell:35cqw; height:min(100cqh,77cqw) }
+}

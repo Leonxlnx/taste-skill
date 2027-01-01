@@ -1,0 +1,32 @@
+{
+  "image": "media/scenes/shoal.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.463,
+  "pointerY": 0.398,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.25,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.731,
+  "label": "Reflection pool",
+  "paper": "#10191e",
+  "colors": [
+    "#092633",
+    "#ebffed",
+    "#07111b",
+    "#ace6ef"
+  ],
+  "surface": 0.669,
+  "aspect": 1.571,
+  "size": 0.487,
+  "crest": 0.113,
+  "waves": 1,
+  "ripple": 0.82,
+  "reflection": 0.754,
+  "caustics": 0.44
+}

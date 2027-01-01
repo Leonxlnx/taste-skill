@@ -1,0 +1,19 @@
+{
+  "name": "Objects spilling into a shaped boundary",
+  "section": "Objects spilling into a shaped boundary",
+  "source": "Duolingo",
+  "reviewId": "R421",
+  "url": "https://www.duolingo.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.duolingo.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A blue shelf drops around a tall device. A row of small sea creatures settles against its shoulders, colliding with other pieces and the edges of the phone.",
+  "interaction": "Click or press the space bar to release the pieces. Set the screen crop, phone size, shape of the dip, number and size of objects and their bounce.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      55
+    ]
+  }
+}

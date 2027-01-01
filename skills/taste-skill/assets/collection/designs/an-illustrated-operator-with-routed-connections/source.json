@@ -1,0 +1,19 @@
+{
+  "name": "An illustrated operator with routed connections",
+  "section": "An illustrated operator with routed connections",
+  "source": "Fly.io",
+  "reviewId": "R346",
+  "url": "https://fly.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://fly.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A headphone-wearing octopus runs a miniature broadcast studio. Five tapered arms leave its mantle and land on the record, tape deck, keyboard, microphone and monitor controls. The instruments share a pen line, mint lacquer and violet shadows.",
+  "interaction": "Use the pointer or arrow keys to lean the operator. Every grip stays attached to its own instrument. Rearrange devices or replace them with transparent drawings, then set the port and elbow for each connection.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      8
+    ]
+  }
+}

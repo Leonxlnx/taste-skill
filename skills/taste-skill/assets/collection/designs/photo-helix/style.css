@@ -1,0 +1,31 @@
+.photo-helix {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:100%;
+  touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;
+}
+.photo-helix[tabindex="0"] { cursor:grab }
+.photo-helix.is-held { cursor:grabbing }
+.photo-helix:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.photo-helix .coil {
+  position:absolute; inset:0; transform-style:preserve-3d; perspective-origin:center;
+}
+.photo-helix .print {
+  position:absolute; top:50%; left:50%; width:var(--pw); height:var(--ph);
+  margin:calc(var(--ph) * -0.5) 0 0 calc(var(--pw) * -0.5);
+  overflow:hidden; border-radius:var(--corner); background:#060507; backface-visibility:visible;
+}
+.photo-helix .frame {
+  display:block; width:100%; height:100%; object-fit:cover; pointer-events:none;
+  -webkit-user-drag:none;
+}
+.photo-helix .lockup {
+  position:absolute; z-index:1; top:50%; left:50%; transform:translate(-50%, -50%);
+  pointer-events:none; width:max-content; max-width:90%; text-align:center; font-weight:var(--helix-title-weight,825);
+  letter-spacing:-0.046em; word-spacing:0.045em; line-height:0.96; text-shadow:0 1px 0.35em rgb(0 0 0 / 0.76);
+  overflow-wrap:anywhere;
+}
+.photo-helix .first, .photo-helix .second { display:block }
+.photo-helix .accent {
+  font-weight:var(--helix-accent-weight,520); font-style:italic; font-size:1.13em; letter-spacing:-0.064em; line-height:0.72;
+}
+.photo-helix .description { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; pointer-events:none; }

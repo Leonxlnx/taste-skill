@@ -1,0 +1,3 @@
+.view-a-shower-of-decals-that-piles-up{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-a-shower-of-decals-that-piles-up>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-a-shower-of-decals-that-piles-up{cursor:grab;touch-action:pan-y pinch-zoom}.view-a-shower-of-decals-that-piles-up:active{cursor:grabbing}.view-a-shower-of-decals-that-piles-up:focus-visible{outline:2px solid currentColor;outline-offset:-3px}

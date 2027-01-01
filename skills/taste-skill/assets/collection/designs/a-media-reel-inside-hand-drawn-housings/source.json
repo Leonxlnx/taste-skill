@@ -1,0 +1,19 @@
+{
+  "name": "A media reel inside hand-drawn housings",
+  "section": "A media reel inside hand-drawn housings",
+  "source": "Sentry",
+  "reviewId": "R387",
+  "url": "https://sentry.io/welcome/",
+  "sourceLabel": "Official site",
+  "reference": "https://sentry.io/welcome/",
+  "observed": "2026-12-29",
+  "adaptation": "An illustrated chain of underwater monitors. The enclosure, dials, braided cables and antennas move with each screen. Each station uses an independent photographic feed.",
+  "interaction": "Choose images, names, dial counts, antenna, ink, case colors and cord. Change how tightly the cameras face each other and the irregularity of the case edges.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

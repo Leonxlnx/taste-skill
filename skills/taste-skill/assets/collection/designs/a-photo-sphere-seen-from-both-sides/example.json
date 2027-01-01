@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "name": "A thin red light in darkness",
+      "src": "media/form/ray.webp"
+    },
+    {
+      "name": "Hooded woman in snow",
+      "src": "media/outdoor/outdoor-19.webp"
+    },
+    {
+      "name": "Adler Planetarium",
+      "src": "media/prints/planetarium.webp"
+    },
+    {
+      "name": "Two orange jellyfish floating in dark water",
+      "src": "media/cuts/pair.webp"
+    },
+    {
+      "name": "Red stairs in a concrete atrium",
+      "src": "media/form/shadow.webp"
+    },
+    {
+      "name": "Frosted pine forest on rolling hills under a blue sky",
+      "src": "media/valley/frost.webp"
+    },
+    {
+      "name": "Fire-red steel stairs",
+      "src": "media/form/flight.webp"
+    },
+    {
+      "name": "New York City municipal airports",
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "name": "Person jumping on skateboard in silhouette",
+      "src": "media/cuts/jump.webp"
+    },
+    {
+      "name": "Red doors along an empty passage",
+      "src": "media/form/passage.webp"
+    },
+    {
+      "name": "Concrete terraces against a blue sky",
+      "src": "media/form/sky.webp"
+    },
+    {
+      "name": "Three people dancing in black outfits",
+      "src": "media/scroll/trio.webp"
+    },
+    {
+      "name": "A translucent jellyfish with long tentacles swims in dark water",
+      "src": "media/scroll/drifter.webp"
+    },
+    {
+      "name": "Winter Fashion",
+      "src": "media/outdoor/outdoor-9.webp"
+    },
+    {
+      "name": "Wheat Field with Cypresses (1889)",
+      "src": "media/museum/m436535.webp"
+    },
+    {
+      "name": "Dark coat beside a door",
+      "src": "media/form/coat.webp"
+    },
+    {
+      "name": "Sneakers on black cubes",
+      "src": "media/product/product-3.webp"
+    },
+    {
+      "name": "Red light arc",
+      "src": "media/form/arc.webp"
+    },
+    {
+      "name": "Stairs to the sky",
+      "src": "media/form/flight-two.webp"
+    },
+    {
+      "name": "A figure in a courtyard of concrete columns",
+      "src": "media/form/facade.webp"
+    },
+    {
+      "name": "The Vans",
+      "src": "media/product/product-35.webp"
+    }
+  ],
+  "paper": "#08090c",
+  "colors": [
+    "#eff5ee"
+  ],
+  "speed": 0.074,
+  "scale": 1,
+  "angle": 12,
+  "rows": 10,
+  "aspect": 1.415,
+  "gap": 0.26,
+  "inside": false,
+  "duration": 1.42,
+  "tilt": 9,
+  "port": 0.183
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Rotating figure in a coarse bitmap",
+  "section": "Rotating figure in a coarse bitmap",
+  "source": "twks",
+  "reviewId": "R155",
+  "url": "https://twks.ch/en",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/twks-1",
+  "observed": "2026-12-29",
+  "adaptation": "A modeled kingfisher turns on a double-tier plinth. The camera, rim light and type grid stay fixed while the bill, talons, engraved wings and stepped edge rotate through them. Each cell samples four depth-tested points.",
+  "interaction": "Move horizontally or use the arrow keys to rotate the cast. Tip the camera vertically. Adjust the light, change the mark alphabet, or replace the sculpture with aligned transparent turntable frames.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Oct 7, 2026",
+  "lists": {
+    "frames": [
+      1,
+      120
+    ]
+  }
+}

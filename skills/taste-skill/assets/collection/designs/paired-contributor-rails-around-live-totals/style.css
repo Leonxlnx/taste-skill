@@ -1,0 +1,4 @@
+.view-paired-contributor-rails-around-live-totals{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-paired-contributor-rails-around-live-totals>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-paired-contributor-rails-around-live-totals button{position:absolute;background:transparent;cursor:pointer;margin:0;padding:0;border:0}
+.view-paired-contributor-rails-around-live-totals button:focus-visible{outline:2px solid currentColor;outline-offset:3px}

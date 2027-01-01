@@ -1,0 +1,19 @@
+{
+  "name": "Photo passage",
+  "section": "Interactive gallery",
+  "source": "Apple AirPods Max",
+  "reviewId": "R377",
+  "url": "https://www.apple.com/airpods-max/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/airpods-max/",
+  "observed": "2026-12-29",
+  "adaptation": "An opening in each photograph frames the next view. The camera moves through a courtyard, a stone passage and a painted arch to reach open water. Each crop is measured in its source image so it tracks the architecture as the viewport changes.",
+  "interaction": "Select a view, swipe sideways or use the arrow keys. Click inside the opening to move forward or outside to step back. Home and End go to either end of the sequence.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      7
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+.view-a-portrait-pieced-together-from-related-works{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-a-portrait-pieced-together-from-related-works>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-a-portrait-pieced-together-from-related-works{cursor:pointer;touch-action:manipulation;outline-offset:-3px}

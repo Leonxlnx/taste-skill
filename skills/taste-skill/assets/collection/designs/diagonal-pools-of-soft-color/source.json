@@ -1,0 +1,14 @@
+{
+  "name": "Diagonal pools of soft color",
+  "section": "Diagonal pools of soft color",
+  "source": "Microsoft AI",
+  "reviewId": "R131",
+  "url": "https://microsoft.ai/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/microsoft-ai",
+  "observed": "2026-12-29",
+  "adaptation": "Soft strokes travel diagonally across a muted field, crossfading through a three-ink cycle. A wider pool joins them under your preferred copy area.",
+  "interaction": "Change the lane spacing, tilt and focus region. Cycle colors independently of the shape seed. Use a fractional palette index to blend neighboring stages.",
+  "kind": "Background",
+  "award": "Site of the Day · Nov 30, 2025"
+}

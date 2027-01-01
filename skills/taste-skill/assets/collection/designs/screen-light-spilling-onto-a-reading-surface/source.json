@@ -1,0 +1,19 @@
+{
+  "name": "Screen light spilling onto a reading surface",
+  "section": "Screen light spilling onto a reading surface",
+  "source": "Analogue",
+  "reviewId": "R417",
+  "url": "https://www.analogue.co/3d",
+  "sourceLabel": "Official site",
+  "reference": "https://www.analogue.co/3d",
+  "observed": "2026-12-29",
+  "adaptation": "A strip of projected color diffuses onto the paper under a monitor. The center stays bright enough for a title, with the original screen colors along the margins.",
+  "interaction": "Replace the screen content and change how color is sampled. Move the pointer to shift and widen the spill. Type separate title lines and a caption.",
+  "kind": "Effect",
+  "lists": {
+    "content": [
+      1,
+      5
+    ]
+  }
+}

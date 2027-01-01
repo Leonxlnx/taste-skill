@@ -1,0 +1,15 @@
+{
+  "name": "Fading project mosaic",
+  "source": "Framer",
+  "url": "https://www.framer.com/",
+  "section": "Offset site previews behind the closing call to action",
+  "observed": "2026-12-28",
+  "interaction": "Offset rows of project previews remain more visible along the upper edge and disappear into the dark blue wash below.",
+  "adaptation": "Original editorial layouts form the backdrop. A small optional horizontal pointer response moves alternate rows in opposite directions, leaving the wash fixed.",
+  "kind": "gallery",
+  "reviewId": "N44",
+  "mobbin": "https://mobbin.com/sites/sections/691de7f3-f65f-4443-a9fd-50ae6ca3d342?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/691de7f3-f65f-4443-a9fd-50ae6ca3d342?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

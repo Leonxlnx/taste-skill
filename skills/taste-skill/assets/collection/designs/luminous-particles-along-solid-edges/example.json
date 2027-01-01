@@ -1,0 +1,67 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Orbit the acoustic structures",
+  "paper": "#060d1b",
+  "colors": [
+    "#532217",
+    "#ff542b",
+    "#ffac30",
+    "#fff586"
+  ],
+  "items": [
+    {
+      "form": "Frame",
+      "parts": 1,
+      "wall": 0.14,
+      "depth": 1,
+      "height": 1,
+      "mesh": ""
+    },
+    {
+      "form": "Louvers",
+      "parts": 4,
+      "wall": 0.114,
+      "depth": 1,
+      "height": 0.95,
+      "mesh": ""
+    },
+    {
+      "form": "Wells",
+      "parts": 3,
+      "wall": 0.075,
+      "depth": 0.11,
+      "height": 1,
+      "mesh": ""
+    },
+    {
+      "form": "Steps",
+      "parts": 4,
+      "wall": 0.17,
+      "depth": 1,
+      "height": 1,
+      "mesh": ""
+    }
+  ],
+  "columns": 4,
+  "phoneColumns": 2,
+  "angle": 36,
+  "elevation": 29,
+  "orbit": 39,
+  "scale": 0.82,
+  "gap": 0.038,
+  "resolution": 50,
+  "crease": 38,
+  "edge": 1.04,
+  "fill": 0.77,
+  "density": 0.9,
+  "particle": 0.89,
+  "spread": 0.048,
+  "bloom": 0.61,
+  "pulse": 0.32,
+  "seed": 824,
+  "speed": 0.24
+}

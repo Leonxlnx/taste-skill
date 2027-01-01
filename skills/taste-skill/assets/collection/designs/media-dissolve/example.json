@@ -1,0 +1,12 @@
+{
+  "image": {
+    "src": "media/scroll/flock.webp",
+    "alt": "Birds lifting from grasses in low amber light",
+    "x": 52,
+    "y": 47
+  },
+  "edge": "bottom",
+  "depth": 37,
+  "paper": "#f7ecdb",
+  "duration": 680
+}

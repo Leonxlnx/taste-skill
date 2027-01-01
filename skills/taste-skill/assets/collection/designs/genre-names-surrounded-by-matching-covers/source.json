@@ -1,0 +1,20 @@
+{
+  "name": "Genre names surrounded by matching covers",
+  "section": "Genre names surrounded by matching covers",
+  "source": "Aardvark Book Club",
+  "reviewId": "R230",
+  "url": "https://aardvarkbookclub.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/aardvark-book-club",
+  "observed": "2026-12-29",
+  "adaptation": "Four photographic subjects flank a tight publication index. Each topic has an independent active display face and a pair of responses on opposite corners.",
+  "interaction": "Pair categories with art and fonts. Adjust the placement of the books and the shift between the resting and selected lettering.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Aug 30, 2026",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

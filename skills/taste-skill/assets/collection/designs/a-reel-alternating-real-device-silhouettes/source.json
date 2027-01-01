@@ -1,0 +1,19 @@
+{
+  "name": "A reel alternating real device silhouettes",
+  "section": "A reel alternating real device silhouettes",
+  "source": "ProtoPie",
+  "reviewId": "R336",
+  "url": "https://www.protopie.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.protopie.io/",
+  "observed": "2026-12-29",
+  "adaptation": "Architecture photographs appear on a row of foldable and conventional phones. A measured aperture controls each shot. The screens have the same optical height despite their different proportions.",
+  "interaction": "Replace the screen media and measurements together or separately. Adjust reflection strength, light falloff, spacing and the center device.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      16
+    ]
+  }
+}

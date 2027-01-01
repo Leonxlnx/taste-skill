@@ -1,0 +1,41 @@
+{
+  "font": "\"Archivo\",sans-serif",
+  "paper": "#201a1a",
+  "colors": [
+    "#fb8b4e",
+    "#8fcbed",
+    "#f6a4ed",
+    "#eff18f"
+  ],
+  "ink": "#faf5e8",
+  "fields": [
+    {
+      "name": "Daisies",
+      "value": 53,
+      "src": "media/fluent-garden/blossom.png"
+    },
+    {
+      "name": "Tulips",
+      "value": 74,
+      "src": "media/fluent-garden/tulip.png"
+    },
+    {
+      "name": "Fruit",
+      "value": 63,
+      "src": "media/fluent-garden/strawberry.png"
+    },
+    {
+      "name": "Leaves",
+      "value": 38,
+      "src": "media/fluent-garden/herb.png"
+    }
+  ],
+  "perToken": 5,
+  "columns": 3,
+  "gravity": 5.74,
+  "bounce": 0.39,
+  "tilt": 22,
+  "seed": 120,
+  "scale": 1.19,
+  "recolor": true
+}

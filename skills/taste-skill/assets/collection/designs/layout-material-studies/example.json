@@ -1,0 +1,85 @@
+{
+  "heading": "Material studies",
+  "lead": "One coating, three forms. See what changes under a different light.",
+  "warmLabel": "Try warm light",
+  "coolLabel": "Return to daylight",
+  "warm": false,
+  "background": "#f4f4f2",
+  "surface": "#ffffff",
+  "ink": "#161618",
+  "secondary": "#57575c",
+  "line": "#d9d9db",
+  "font": "Inter Tight",
+  "rounding": 14,
+  "gap": 16,
+  "daylight": {
+    "material": "#f5f7fb",
+    "colors": [
+      "#1732ec",
+      "#63cde8",
+      "#f4bd63",
+      "#fc3a42",
+      "#ae28f5",
+      "#44cdb0"
+    ],
+    "gloss": 0.91,
+    "dispersion": 1.04,
+    "hueShift": 0
+  },
+  "amber": {
+    "material": "#faecd8",
+    "colors": [
+      "#e73022",
+      "#ffab36",
+      "#f6dd91",
+      "#dd4a47",
+      "#9c2667",
+      "#763731"
+    ],
+    "gloss": 0.85,
+    "dispersion": 0.72,
+    "hueShift": 3
+  },
+  "studies": [
+    {
+      "title": "Cut prism",
+      "copy": "Angular faces split a single reflection into sharply defined planes of color.",
+      "shape": {
+        "piece": "crystal",
+        "tilt": -6,
+        "scale": 1.05,
+        "facets": 5,
+        "satellites": 2,
+        "separation": 1.02,
+        "grain": 0.19,
+        "seed": 240
+      }
+    },
+    {
+      "title": "Stepped array",
+      "copy": "Repeated cuts catch the light at different depths along a row of glass rods.",
+      "shape": {
+        "piece": "bars",
+        "scale": 1.13,
+        "elevation": 29,
+        "pattern": "..7/.84/956",
+        "separation": 0.94,
+        "relief": 1.33,
+        "grain": 0.21,
+        "seed": 95
+      }
+    },
+    {
+      "title": "Round lens",
+      "copy": "A curved face softens the transition between the cool center and the rim.",
+      "shape": {
+        "piece": "orb",
+        "scale": 1.12,
+        "rings": 3,
+        "orbitAngle": -34,
+        "grain": 0.16,
+        "seed": 343
+      }
+    }
+  ]
+}

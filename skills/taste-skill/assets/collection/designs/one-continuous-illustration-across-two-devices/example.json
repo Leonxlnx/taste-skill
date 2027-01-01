@@ -1,0 +1,57 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Slide the phone across a sunset scene shared by two displays",
+  "paper": "#f7f6f1",
+  "colors": [
+    "#ffd4ae",
+    "#fff0bc",
+    "#ff7157",
+    "#78969b",
+    "#257d82",
+    "#0c4d63",
+    "#0a354d",
+    "#72d3ca",
+    "#fffef9",
+    "#497ba9",
+    "#133453"
+  ],
+  "image": "media/scenes/cloud.webp",
+  "frames": [
+    {
+      "src": "media/frames/pixel-9-pro.webp",
+      "aspect": 0.48,
+      "x": 0.05667,
+      "y": 0.0336,
+      "width": 0.88333,
+      "height": 0.9328,
+      "radius": 0.0464
+    }
+  ],
+  "details": [
+    {
+      "src": "media/fluent-reef/dolphin.png"
+    },
+    {
+      "src": "media/fluent-reef/tropical-fish.png"
+    }
+  ],
+  "landscape": "Bay",
+  "edges": "Whale",
+  "overlap": 0.39,
+  "travel": 0.39,
+  "phoneHeight": 0.478,
+  "screenRadius": 0.023,
+  "horizon": 0.513,
+  "sun": 0.108,
+  "sunX": 0.62,
+  "waves": 4,
+  "mascot": 1,
+  "reflection": 0.82,
+  "tint": 0.035,
+  "grain": 0.013,
+  "seed": 1736
+}

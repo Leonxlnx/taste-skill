@@ -1,0 +1,15 @@
+{
+  "name": "Floating logo tiles",
+  "source": "Mistral AI",
+  "url": "https://mistral.ai/",
+  "section": "Partners · marks around the central heading",
+  "observed": "2026-12-28",
+  "interaction": "Offset white tiles cast long, soft shadows and leave an opening in the middle.",
+  "adaptation": "A set of frontend tools frames an empty center. Position the tiles, choose marks, and tune the grid, shadows and optional depth response.",
+  "kind": "gallery",
+  "reviewId": "M08",
+  "mobbin": "https://mobbin.com/sites/sections/caa47017-4016-4b1d-8a1b-1e560ac59c12?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/caa47017-4016-4b1d-8a1b-1e560ac59c12?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

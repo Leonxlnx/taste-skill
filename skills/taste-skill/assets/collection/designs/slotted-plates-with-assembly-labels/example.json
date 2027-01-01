@@ -1,0 +1,50 @@
+{
+  "font": "\"IBM Plex Mono\", monospace",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#faf9f7",
+  "ink": "#282526",
+  "colors": [
+    "#2838bb",
+    "#ed7542",
+    "#9bd7d1",
+    "#556eff",
+    "#983b12"
+  ],
+  "label": "Slide the slotted color filters apart",
+  "scale": 1,
+  "expansion": 0.58,
+  "heading": -17,
+  "turn": 27,
+  "thickness": 0.088,
+  "opacity": 0.558,
+  "speed": 0.19,
+  "leaderLength": 0.78,
+  "labels": true,
+  "parts": [
+    {
+      "label": "Emitter",
+      "size": 0.857,
+      "shape": "Disk",
+      "ink": 0,
+      "cross": true
+    },
+    {
+      "label": "Diffuser",
+      "size": 1.04,
+      "shape": "Disk",
+      "ink": 2,
+      "cross": false
+    },
+    {
+      "label": "Receiver",
+      "size": 0.901,
+      "shape": "Plate",
+      "ink": 1,
+      "cross": true
+    }
+  ]
+}

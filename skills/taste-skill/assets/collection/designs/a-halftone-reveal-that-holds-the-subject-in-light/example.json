@@ -1,0 +1,33 @@
+{
+  "image": "media/outdoor/outdoor-17.webp",
+  "zoom": 1.021,
+  "focusX": 0.46,
+  "focusY": 0.227,
+  "pointerX": 0.491,
+  "pointerY": 0.288,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.155,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.28,
+  "paper": "#0d0e18",
+  "colors": [
+    "#f9d895",
+    "#c6552d",
+    "#220f1e"
+  ],
+  "label": "Restore the photograph from the printed dots",
+  "maskImage": "",
+  "outline": "M26 405L28 359L47 289L36 239C32 214 10 174 51 165L60 149L67 127C29 47 81 30 110 38Q133 26 153 61Q194 114 168 139L175 161L187 174L174 171L181 178L174 179L168 193L181 191L194 219L191 239L197 307L216 405Z",
+  "viewWidth": 270,
+  "viewHeight": 405,
+  "spacing": 6.37,
+  "angle": 26,
+  "screen": 0.241,
+  "density": 1.36,
+  "shift": 0.272,
+  "edge": 0.071
+}

@@ -1,0 +1,228 @@
+[
+  {
+    "file": "pixel-routes.webp",
+    "title": "Pixel connections · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT code and credited sample media",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/6c4be0ca-2175-4005-8cd7-a31bb99effc9?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": [
+      {
+        "file": "fluent/ringed-planet.png",
+        "title": "Ringed planet",
+        "creator": "Microsoft Corporation",
+        "source": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Ringed%20planet/3D/ringed_planet_3d.png",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE",
+        "notice": "MIT License\n\n    Copyright (c) Microsoft Corporation.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE"
+      },
+      {
+        "file": "pixelart/sun.png",
+        "title": "sun",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/sun.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      },
+      {
+        "file": "pixelart/cloud.png",
+        "title": "cloud",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/cloud.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      },
+      {
+        "file": "pixelart/gps.png",
+        "title": "gps",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/gps.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      },
+      {
+        "file": "pixelart/image.png",
+        "title": "image",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/image.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      },
+      {
+        "file": "pixelart/analytics.png",
+        "title": "analytics",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/analytics.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      },
+      {
+        "file": "pixelart/terminal.png",
+        "title": "terminal",
+        "creator": "Gerrit Halfmann",
+        "source": "https://raw.githubusercontent.com/halfmage/pixelarticons/master/svg/terminal.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "notice": "MIT License\n\nCopyright (c) 2019 Gerrit Halfmann\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+      }
+    ]
+  },
+  {
+    "file": "floating-marks.webp",
+    "title": "Floating logo tiles · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT code and credited sample media",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/caa47017-4016-4b1d-8a1b-1e560ac59c12?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": [
+      {
+        "file": "devicon/vitejs.png",
+        "title": "vitejs",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/vuejs.png",
+        "title": "vuejs",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/svelte.png",
+        "title": "svelte",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/svelte/svelte-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/solidjs.png",
+        "title": "solidjs",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/solidjs/solidjs-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/angular.png",
+        "title": "angular",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/react.png",
+        "title": "react",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/astro.png",
+        "title": "astro",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/astro/astro-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      },
+      {
+        "file": "devicon/nuxtjs.png",
+        "title": "nuxtjs",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nuxtjs/nuxtjs-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      }
+    ]
+  },
+  {
+    "file": "prism-assemblies.webp",
+    "title": "Prismatic object series · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/423ba329-5a1b-429c-ac10-f1259c1175dd?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": []
+  },
+  {
+    "file": "layered-media.webp",
+    "title": "Layered media · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT code and credited sample media",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/d5d45b77-5ade-432e-8093-994917105c34?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": [
+      {
+        "file": "transit/surf.webp",
+        "title": "Turquoise ocean waves crashing with white foam",
+        "creator": "Polina Kuzovkova",
+        "source": "https://unsplash.com/photos/turquoise-ocean-waves-crashing-with-white-foam-czqdB_i4aSA",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license"
+      },
+      {
+        "file": "scenes/shoal.webp",
+        "title": "Sea turtle swimming through school of fish",
+        "creator": "Oleksandr Sushko",
+        "source": "https://unsplash.com/photos/a-turtle-swimming-among-a-school-of-fish-8HNzaxCmufw",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license"
+      },
+      {
+        "file": "scenes/surface.webp",
+        "title": "A white boat sails alone on turquoise water",
+        "creator": "Hameen Reynolds",
+        "source": "https://unsplash.com/photos/a-white-boat-sails-alone-on-turquoise-water-RKHVLoCkm6c",
+        "license": "Unsplash License",
+        "licenseUrl": "https://unsplash.com/license"
+      }
+    ]
+  },
+  {
+    "file": "pattern-mat.webp",
+    "title": "Patterned media mat · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/bf56c498-7523-420b-a056-934a928c1d46?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": []
+  },
+  {
+    "file": "topic-tree.webp",
+    "title": "Branching topic map · rendered component preview",
+    "creator": "Taste Skill · local component render",
+    "license": "MIT code and credited sample media",
+    "licenseUrl": "https://opensource.org/license/mit",
+    "source": "https://mobbin.com/sites/sections/c6697f91-aa65-4fc9-bc5c-baaed33e974d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+    "underlying": [
+      {
+        "file": "devicon/blender.png",
+        "title": "blender",
+        "creator": "Devicon contributors",
+        "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/blender/blender-original.svg",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/devicons/devicon/blob/master/LICENSE",
+        "notice": "The MIT License (MIT)\n\nCopyright (c) 2015 konpa\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      }
+    ]
+  }
+]

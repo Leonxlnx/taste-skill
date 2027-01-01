@@ -1,0 +1,20 @@
+{
+  "name": "A mark pulled apart as a construction drawing",
+  "section": "A mark pulled apart as a construction drawing",
+  "source": "TELETECH",
+  "reviewId": "R221",
+  "url": "https://teletech.events/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/teletech",
+  "observed": "2026-12-29",
+  "adaptation": "A typed letter or supplied mark breaks at your chosen registration heights, exposing the same outlines in a displaced construction drawing. Both faces and the bridging wires share the original contours, including counters.",
+  "interaction": "Scrub the separation of the slices. Set each cut height, wire spacing, oblique projection, thickness, legend colors and rule visibility.",
+  "kind": "Effect",
+  "award": "Site of the Day · Nov 15, 2024",
+  "lists": {
+    "slices": [
+      1,
+      7
+    ]
+  }
+}

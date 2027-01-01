@@ -1,0 +1,27 @@
+{
+  "paper": "#100f0f",
+  "colors": [
+    "#7e5741",
+    "#febb69",
+    "#ffefbf",
+    "#fffef4"
+  ],
+  "angle": -19,
+  "strands": 86,
+  "width": 0.48,
+  "current": 0.84,
+  "eddyX": 0.3,
+  "eddyY": 0.41,
+  "pointerX": 0.69,
+  "pointerY": 0.51,
+  "radius": 0.35,
+  "rotation": 4.7,
+  "flare": 0.64,
+  "grain": 0.25,
+  "speed": 0.67,
+  "seed": 109,
+  "scale": 1,
+  "follow": true,
+  "lag": 0.18,
+  "strength": 1
+}

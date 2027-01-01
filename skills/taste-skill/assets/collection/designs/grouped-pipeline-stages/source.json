@@ -1,0 +1,19 @@
+{
+  "name": "Grouped pipeline stages",
+  "section": "Grouped pipeline stages",
+  "source": "Cloudflare Workers",
+  "reviewId": "R019",
+  "url": "https://workers.cloudflare.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/68e60c5c-d710-4b37-9901-384e2d76262a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A photo pipeline uses a tiled inspection group, an individual checkpoint, and a final row of services. The graph reflows downward on phones and keeps every endpoint attached to a real tile.",
+  "interaction": "Edit stage labels, add or remove icon slots, choose grid or row, and adjust both dashed routes and square indicators. Each stage can branch to several targets.",
+  "kind": "Data",
+  "lists": {
+    "groups": [
+      1,
+      9
+    ]
+  }
+}

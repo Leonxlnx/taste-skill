@@ -1,0 +1,41 @@
+{
+  "image": "media/desk/table.webp",
+  "pointerX": 0.762,
+  "pointerY": 0.695,
+  "lag": 0.083,
+  "follow": true,
+  "returnHome": true,
+  "label": "Reveal the architectural elevation",
+  "paper": "#586f80",
+  "ink": "#152b4c",
+  "sleeve": "media/plans/met-363209.webp",
+  "maskImage": "",
+  "corners": [
+    {
+      "x": 0.279882,
+      "y": 0.267072
+    },
+    {
+      "x": 0.760548,
+      "y": 0.338613
+    },
+    {
+      "x": 0.750971,
+      "y": 0.796311
+    },
+    {
+      "x": 0.204254,
+      "y": 0.703386
+    }
+  ],
+  "zoom": 1.291,
+  "printScale": 1.064,
+  "tonal": true,
+  "cutoff": 0.784,
+  "contrast": 2.467,
+  "feather": 0.217,
+  "density": 0.923,
+  "speed": 0.346,
+  "grain": 0.119,
+  "seed": 35
+}

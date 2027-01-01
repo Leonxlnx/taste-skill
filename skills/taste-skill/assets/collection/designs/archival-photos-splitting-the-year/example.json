@@ -1,0 +1,57 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "items": [
+    {
+      "name": "1874",
+      "src": "media/museum/m436947.webp",
+      "backImage": "media/museum/m436965.webp",
+      "x": 0.64,
+      "y": 0.255
+    },
+    {
+      "name": "1887",
+      "src": "media/museum/m436532.webp",
+      "backImage": "media/museum/m436524.webp",
+      "x": 0.64,
+      "y": 0.255
+    },
+    {
+      "name": "1888",
+      "src": "media/museum/m459123.webp",
+      "backImage": "media/museum/m436533.webp",
+      "x": 0.64,
+      "y": 0.255
+    },
+    {
+      "name": "1889",
+      "src": "media/museum/m436535.webp",
+      "backImage": "media/museum/m435882.webp",
+      "x": 0.64,
+      "y": 0.255
+    },
+    {
+      "name": "1890",
+      "src": "media/museum/m436528.webp",
+      "backImage": "media/museum/m435882.webp",
+      "x": 0.64,
+      "y": 0.255
+    }
+  ],
+  "paper": "#efeada",
+  "ink": "#28251f",
+  "colors": [
+    "#9e6037"
+  ],
+  "front": 0.292,
+  "back": 0.365,
+  "size": 0.199,
+  "weight": 427,
+  "desaturate": 0.24,
+  "depth": 0.245
+}

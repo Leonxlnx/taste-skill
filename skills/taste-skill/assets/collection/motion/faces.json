@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Bebas Neue",
+    "weight": "400",
+    "style": "normal",
+    "file": "bebas-neue-latin-400-normal.woff2",
+    "notice": "bebas-neue-OFL.txt"
+  },
+  {
+    "name": "Space Grotesk",
+    "weight": "300 700",
+    "style": "normal",
+    "file": "space-grotesk-latin-wght-normal.woff2",
+    "notice": "space-grotesk-OFL.txt"
+  },
+  {
+    "name": "Archivo",
+    "weight": "100 900",
+    "style": "normal",
+    "file": "archivo-latin-wght-normal.woff2",
+    "notice": "archivo-OFL.txt"
+  },
+  {
+    "name": "Inter Tight",
+    "weight": "100 900",
+    "style": "normal",
+    "file": "inter-tight-latin-wght-normal.woff2",
+    "notice": "inter-tight-OFL.txt"
+  },
+  {
+    "name": "Newsreader",
+    "weight": "200 800",
+    "style": "normal",
+    "file": "newsreader-latin-wght-normal.woff2",
+    "notice": "newsreader-OFL.txt"
+  },
+  {
+    "name": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "file": "ibm-plex-mono-latin-400-normal.woff2",
+    "notice": "ibm-plex-mono-OFL.txt"
+  },
+  {
+    "name": "Unbounded",
+    "weight": "200 900",
+    "style": "normal",
+    "file": "unbounded-latin-wght-normal.woff2",
+    "notice": "unbounded-OFL.txt"
+  },
+  {
+    "name": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "file": "bricolage-grotesque-latin-wght-normal.woff2",
+    "notice": "bricolage-grotesque-OFL.txt"
+  },
+  {
+    "name": "Space Mono",
+    "weight": "400",
+    "style": "normal",
+    "file": "space-mono-latin-400-normal.woff2",
+    "notice": "space-mono-OFL.txt"
+  },
+  {
+    "name": "Caveat",
+    "weight": "500",
+    "style": "normal",
+    "file": "caveat-latin-500-normal.woff2",
+    "notice": "caveat-OFL.txt"
+  }
+]

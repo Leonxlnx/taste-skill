@@ -1,0 +1,66 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fafafa",
+  "ink": "#282731",
+  "colors": [
+    "#4037ef",
+    "#ffffff",
+    "#9992fc"
+  ],
+  "data": [
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "x": 24,
+      "y": 71
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "x": 39,
+      "y": 89
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "x": 78,
+      "y": 59
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "x": 71,
+      "y": 81
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "x": 58,
+      "y": 86
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "x": 45,
+      "y": 65
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "x": 12,
+      "y": 52
+    }
+  ],
+  "nx": 5,
+  "ny": 6,
+  "icon": 0.037,
+  "favored": 5,
+  "xLabel": "Study time",
+  "xUnit": "h",
+  "yLabel": "Workshop score",
+  "yUnit": "%",
+  "frontier": true,
+  "preferHigherX": false,
+  "preferHigherY": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Racetrack comparison",
+  "section": "Racetrack comparison",
+  "source": "Google",
+  "reviewId": "R016",
+  "url": "https://blog.google/company-news/outreach-and-initiatives/google-news-initiative/using-data-gif-maker-compare-data-and-tell-stories/",
+  "sourceLabel": "Official site",
+  "reference": "https://blog.google/company-news/outreach-and-initiatives/google-news-initiative/using-data-gif-maker-compare-data-and-tell-stories/",
+  "observed": "2026-12-29",
+  "adaptation": "A running log takes the two bends onto a pale track. The category labels flip into two columns on small screens. Every marker travels the same path length at full distance.",
+  "interaction": "Set your own comparison scale and series. Tap to replay the run-in. The readouts and the lane tips derive from the same clock.",
+  "kind": "Data",
+  "lists": {
+    "events": [
+      1,
+      8
+    ]
+  }
+}

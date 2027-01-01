@@ -1,0 +1,5 @@
+.view-a-paired-sound-comparison-on-one-waveform{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-a-paired-sound-comparison-on-one-waveform>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-a-paired-sound-comparison-on-one-waveform button{position:absolute;background:transparent;cursor:pointer;margin:0;padding:0;border:0}
+.view-a-paired-sound-comparison-on-one-waveform button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view-a-paired-sound-comparison-on-one-waveform button{font:inherit;color:inherit}

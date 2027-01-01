@@ -1,5 +1,7 @@
 [English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
+**[V3 체험 · 독립 프로젝트 5개](V3.md)** · [v3-dev](skills/taste-skill/SKILL.md)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/taste-skill-wordmark-dark.png" />

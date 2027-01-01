@@ -1,0 +1,77 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Field library",
+  "first": 11,
+  "wrap": true,
+  "swipe": 0.13,
+  "duration": 0.85,
+  "items": [
+    {
+      "name": "Wildfires",
+      "src": "media/prints/fire.webp"
+    },
+    {
+      "name": "Woodlands",
+      "src": "media/prints/wildlife.webp"
+    },
+    {
+      "name": "Pueblos",
+      "src": "media/prints/pueblos.webp"
+    },
+    {
+      "name": "Starfall",
+      "src": "media/prints/planetarium.webp"
+    },
+    {
+      "name": "Birds",
+      "src": "media/prints/birds.webp"
+    },
+    {
+      "name": "Skiing",
+      "src": "media/prints/winter.webp"
+    },
+    {
+      "name": "Airports",
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "name": "Plains",
+      "src": "media/prints/plains.webp"
+    },
+    {
+      "name": "Trees",
+      "src": "media/prints/trees.webp"
+    },
+    {
+      "name": "Wildflowers",
+      "src": "media/prints/grow.webp"
+    },
+    {
+      "name": "Parks",
+      "src": "media/prints/parks.webp"
+    }
+  ],
+  "paper": "#242423",
+  "ink": "#251b15",
+  "colors": [
+    "#ebe2cd",
+    "#e5b553",
+    "#e38850",
+    "#d1dcd8",
+    "#5391af"
+  ],
+  "pages": "#fff9da",
+  "size": 0.488,
+  "aspect": 0.74,
+  "thickness": 0.197,
+  "gap": 0.038,
+  "curve": 0.105,
+  "twist": 17,
+  "pitch": -21,
+  "angle": 37,
+  "spines": true,
+  "swipeDirection": "forward",
+  "speed": 0.21,
+  "focus": 0.874
+}

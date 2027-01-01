@@ -1,0 +1,13 @@
+{
+  "name": "An expanding spiral typeset one glyph at a time",
+  "section": "An expanding spiral typeset one glyph at a time",
+  "source": "Polar",
+  "reviewId": "R271",
+  "url": "https://polar.sh/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/12bee7df-16c6-46ee-a53f-d19b475a62fd?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A short word radiates from a dark central opening in repeated strands. Each whole word follows an arc, and its individual letters describe spirals from one ring to the next.",
+  "interaction": "Move horizontally to rotate the setting and vertically to tighten the spiral. Space pauses or resumes the slow rotation. Replace the word, change the type, and tune the number of rings and repetitions.",
+  "kind": "Artwork"
+}

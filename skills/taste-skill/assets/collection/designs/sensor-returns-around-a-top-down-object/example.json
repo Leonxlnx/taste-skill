@@ -1,0 +1,43 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#101a28",
+  "ink": "#e9f1fb",
+  "colors": [
+    "#54abff",
+    "#43f4eb",
+    "#e9f3ff"
+  ],
+  "image": "",
+  "objectSize": 0.198,
+  "shiftX": 0,
+  "shiftY": 0,
+  "rotation": -18,
+  "source": "Simulated",
+  "returns": "",
+  "range": 120,
+  "sensors": [
+    {
+      "name": "Near",
+      "start": -174,
+      "end": 128,
+      "radius": 66,
+      "intensity": 0.74
+    },
+    {
+      "name": "Far",
+      "start": -127,
+      "end": 189,
+      "radius": 104,
+      "intensity": 0.85
+    }
+  ],
+  "speed": 0.16,
+  "trail": 0.44,
+  "density": 1.15,
+  "dot": 1,
+  "seed": 461,
+  "showScale": true,
+  "unit": "m",
+  "caption": "Simulated"
+}

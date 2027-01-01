@@ -1,0 +1,20 @@
+{
+  "name": "Free photo field with anchored expansion",
+  "section": "Free photo field with anchored expansion",
+  "source": "Bitter creek",
+  "reviewId": "R166",
+  "url": "https://www.bittercreek.studio/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/bitter-creek",
+  "observed": "2026-12-29",
+  "adaptation": "A sparse field of documentary stills. Each picture expands from its own position and returns to the same anchor. Its neighbors stay in place as spatial landmarks.",
+  "interaction": "Select a photograph, then tap it again or press Escape to return. Every position, width, crop and caption is independent. Arrow keys move between pictures.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 11, 2025",
+  "lists": {
+    "items": [
+      1,
+      55
+    ]
+  }
+}

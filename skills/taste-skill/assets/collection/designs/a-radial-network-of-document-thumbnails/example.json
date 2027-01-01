@@ -1,0 +1,180 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#faf9f6",
+  "ink": "#292828",
+  "colors": [
+    "#787571",
+    "#dc4526"
+  ],
+  "cover": {
+    "name": "Wheat Field with Cypresses (1889)",
+    "src": "media/museum/m436535.webp"
+  },
+  "groups": [
+    {
+      "name": "Van Gogh",
+      "works": [
+        {
+          "name": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler) (1887)",
+          "src": "media/museum/m436532.webp"
+        },
+        {
+          "name": "Shoes (1888)",
+          "src": "media/museum/m436533.webp"
+        },
+        {
+          "name": "Madame Roulin and Her Baby (1888)",
+          "src": "media/museum/m459123.webp"
+        },
+        {
+          "name": "Sunflowers (1887)",
+          "src": "media/museum/m436524.webp"
+        },
+        {
+          "name": "Irises (1890)",
+          "src": "media/museum/m436528.webp"
+        }
+      ]
+    },
+    {
+      "name": "Portraits",
+      "works": [
+        {
+          "name": "Self-Portrait with Two Pupils, Marie Gabrielle Capet (1761–1818) and Marie Marguerite Carraux de Rosemond (1765–1788) (1785)",
+          "src": "media/museum/m436840.webp"
+        },
+        {
+          "name": "Self-Portrait (1660)",
+          "src": "media/museum/m437397.webp"
+        },
+        {
+          "name": "The American School (1765)",
+          "src": "media/museum/m11797.webp"
+        },
+        {
+          "name": "Portrait of a Woman (ca. 1520)",
+          "src": "media/museum/m436986.webp"
+        },
+        {
+          "name": "Young Woman with a Lute (ca. 1662–63)",
+          "src": "media/museum/m437880.webp"
+        },
+        {
+          "name": "Joséphine-Éléonore-Marie-Pauline de Galard de Brassac de Béarn (1825–1860), Princesse de Broglie (1851–53)",
+          "src": "media/museum/m459106.webp"
+        },
+        {
+          "name": "Lady Lemon (1747–1823) (mid- to late 1780s)",
+          "src": "media/museum/m459127.webp"
+        }
+      ]
+    },
+    {
+      "name": "Landscape",
+      "works": [
+        {
+          "name": "Boating (1874)",
+          "src": "media/museum/m436947.webp"
+        },
+        {
+          "name": "The Monet Family in Their Garden at Argenteuil (1874)",
+          "src": "media/museum/m436965.webp"
+        },
+        {
+          "name": "Venice, from the Porch of Madonna della Salute (ca. 1835)",
+          "src": "media/museum/m437853.webp"
+        },
+        {
+          "name": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow (1836)",
+          "src": "media/museum/m10497.webp"
+        },
+        {
+          "name": "The Harvesters (1565)",
+          "src": "media/museum/m435809.webp"
+        }
+      ]
+    },
+    {
+      "name": "Ornament",
+      "works": [
+        {
+          "name": "Jewelry Elements (late 14th–16th century)",
+          "src": "media/museum/m453312.webp"
+        },
+        {
+          "name": "Tughra (Insignia) of Sultan Süleiman the Magnificent (r. 1520–66) (ca. 1555–60)",
+          "src": "media/museum/m449533.webp"
+        },
+        {
+          "name": "Textile with Animals, Birds, and Flowers (late 12th–14th century)",
+          "src": "media/museum/m39737.webp"
+        },
+        {
+          "name": "Quail and Millet (late 17th century)",
+          "src": "media/museum/m45734.webp"
+        },
+        {
+          "name": "Frolicking Kittens under a Banana Tree (15th century)",
+          "src": "media/museum/m45667.webp"
+        },
+        {
+          "name": "High-Ranking Samurai Girl with Four Attendants, from the series A Brocade of Eastern Manners (Fūzoku Azuma no nishiki) (ca. 1784)",
+          "src": "media/museum/m45246.webp"
+        }
+      ]
+    },
+    {
+      "name": "Objects",
+      "works": [
+        {
+          "name": "Face of Senwosret III (ca. 1878–1840 B.C.)",
+          "src": "media/museum/m544184.webp"
+        },
+        {
+          "name": "Sabine Houdon (1787–1836) (1788)",
+          "src": "media/museum/m200668.webp"
+        },
+        {
+          "name": "\"Gould\" Violin (1693)",
+          "src": "media/museum/m503045.webp"
+        },
+        {
+          "name": "Side chair (1760–90)",
+          "src": "media/museum/m1539.webp"
+        }
+      ]
+    },
+    {
+      "name": "Interiors",
+      "works": [
+        {
+          "name": "Still Life with Apples and a Pot of Primroses (ca. 1890)",
+          "src": "media/museum/m435882.webp"
+        },
+        {
+          "name": "The Annunciation (1480–89)",
+          "src": "media/museum/m459055.webp"
+        },
+        {
+          "name": "Virgin and Child with Saint Anne Presenting Anna van Nieuwenhove (1479–82)",
+          "src": "media/museum/m459056.webp"
+        },
+        {
+          "name": "Girl Building a House of Cards (mid-18th century)",
+          "src": "media/museum/m436821.webp"
+        }
+      ]
+    }
+  ],
+  "focus": 0,
+  "ratio": 1.324,
+  "hub": 0.442,
+  "second": 0.546,
+  "size": 0.283,
+  "fan": 0.693,
+  "alpha": 0.434,
+  "angle": 0,
+  "corner": 0.039,
+  "showName": true
+}

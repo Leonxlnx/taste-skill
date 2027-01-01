@@ -1,0 +1,23 @@
+{
+  "name": "A scatterplot regrouping into bubble clusters",
+  "section": "A scatterplot regrouping into bubble clusters",
+  "source": "Flourish",
+  "reviewId": "R383",
+  "url": "https://flourish.studio/",
+  "sourceLabel": "Official site",
+  "reference": "https://flourish.studio/",
+  "observed": "2026-12-29",
+  "adaptation": "A produce study changes between measured positions and packed groups. Each fruit keeps its color and the same area in both views. The larger bubbles carry direct labels.",
+  "interaction": "Select Groups or Scatter or press the arrow keys to transition. Change the group names, quantities and measurements, then adjust the grouping grid, spacing and transition duration.",
+  "kind": "Data",
+  "lists": {
+    "groups": [
+      1,
+      9
+    ],
+    "items": [
+      1,
+      140
+    ]
+  }
+}

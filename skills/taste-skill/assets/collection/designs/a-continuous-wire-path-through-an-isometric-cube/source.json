@@ -1,0 +1,27 @@
+{
+  "name": "A continuous wire path through an isometric cube",
+  "section": "A continuous wire path through an isometric cube",
+  "source": "1Password",
+  "reviewId": "R435",
+  "url": "https://1password.com/developers",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/98769065-437c-4aec-a6f9-ba422a7f6b59?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A photographic print lab folds into a plum wire cube. A strand traces the film, printer, splitting prism and camera in sequence before sweeping around an aperture.",
+  "interaction": "Tilt the drawing to inspect a crossing. Edit level heights, route points and inline symbols. Reverse the light along the same path or replace individual symbols with transparent images.",
+  "kind": "Artwork",
+  "lists": {
+    "levels": [
+      1,
+      12
+    ],
+    "route": [
+      2,
+      80
+    ],
+    "stations": [
+      0,
+      16
+    ]
+  }
+}

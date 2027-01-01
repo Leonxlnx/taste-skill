@@ -1,0 +1,8 @@
+.view-duotone-print-flow{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-duotone-print-flow>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-duotone-print-flow button{position:absolute;box-sizing:border-box;display:block;margin:0;padding:0;appearance:none;border:0;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;outline:0;border-radius:4px}
+.view-duotone-print-flow button:disabled{cursor:default}
+.view-duotone-print-flow button[hidden]{display:none}
+.view-duotone-print-flow button:focus-visible{outline:2px solid var(--focus,currentColor);outline-offset:3px}
+.view-duotone-print-flow .assist{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+

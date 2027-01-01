@@ -1,0 +1,5 @@
+.view-tracking-eyes{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-tracking-eyes>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-tracking-eyes .gaze{display:block;position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0;appearance:none;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.view-tracking-eyes .gaze:focus-visible{outline:2px solid currentColor;outline-offset:-5px;box-shadow:inset 0 0 0 4px white}
+.view-tracking-eyes .answer{position:absolute;display:block;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

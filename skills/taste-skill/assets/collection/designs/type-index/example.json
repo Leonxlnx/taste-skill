@@ -1,0 +1,68 @@
+{
+  "label": "Exhibition index",
+  "instructions": "Use the arrow keys to select a name. Type its first letters to jump. Press Enter to open.",
+  "first": 3,
+  "align": "left",
+  "wrap": false,
+  "hover": true,
+  "visible": 7,
+  "swipe": 1,
+  "duration": 0.48,
+  "arrow": true,
+  "ruler": true,
+  "ticks": 9,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "faceWeight": 480,
+  "activeWeight": 535,
+  "tracking": -0.034,
+  "scale": 0.98,
+  "paper": "#f7f7f6",
+  "transparent": false,
+  "ink": "#1a1b1c",
+  "arrowColor": "#1a1b1c",
+  "ruleColor": "#777779",
+  "near": 0.65,
+  "far": 0.48,
+  "margin": 0.049,
+  "bow": 0.16,
+  "size": 0.42,
+  "auto": false,
+  "interval": 3.5,
+  "items": [
+    {
+      "name": "Objects",
+      "key": "objects",
+      "src": ""
+    },
+    {
+      "name": "Posters",
+      "key": "posters",
+      "src": ""
+    },
+    {
+      "name": "Exhibitions",
+      "key": "exhibitions",
+      "src": ""
+    },
+    {
+      "name": "Letters",
+      "key": "letters",
+      "src": ""
+    },
+    {
+      "name": "Films",
+      "key": "films",
+      "src": ""
+    },
+    {
+      "name": "Editions",
+      "key": "editions",
+      "src": ""
+    },
+    {
+      "name": "Stories",
+      "key": "stories",
+      "src": ""
+    }
+  ]
+}

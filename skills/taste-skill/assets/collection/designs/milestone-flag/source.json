@@ -1,0 +1,19 @@
+{
+  "name": "Milestone flag",
+  "section": "Growth milestones",
+  "source": "Intercom",
+  "reviewId": "R125",
+  "url": "https://www.intercom.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/cd43b6c3-1461-44cc-afa5-5205ff751a33?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A single stepped silhouette maps each milestone to a shared baseline. Selecting a step plants a fabric pennant at its measured height. The flag shows the change since the first reading, a value, a label or your own artwork.",
+  "interaction": "Select a period by tapping or clicking its step. Use the arrow keys to compare nearby milestones, or Home and End to jump across the chart.",
+  "kind": "Data",
+  "lists": {
+    "levels": [
+      2,
+      8
+    ]
+  }
+}

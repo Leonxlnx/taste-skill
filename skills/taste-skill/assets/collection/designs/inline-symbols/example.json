@@ -1,0 +1,24 @@
+{
+  "label": "Field trips",
+  "items": [
+    {
+      "name": "Luggage",
+      "src": "media/fluent/luggage.png"
+    },
+    {
+      "name": "Sunrise",
+      "src": "media/fluent/sunrise-over-mountains.png"
+    },
+    {
+      "name": "Photography",
+      "src": "media/fluent/camera-with-flash.png"
+    }
+  ],
+  "size": 62,
+  "gap": 12,
+  "pixels": 24,
+  "align": "center",
+  "background": "#fbf8f2",
+  "lift": 5,
+  "stagger": 0.07
+}

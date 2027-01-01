@@ -1,0 +1,23 @@
+{
+  "name": "Linked pools of active units",
+  "section": "Linked pools of active units",
+  "source": "Modal",
+  "reviewId": "R236",
+  "url": "https://modal.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://modal.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A cluster diagram groups work by queue. The movable light follows the selected outgoing connections. Each pool uses its own symbol and capacity. The light is a route indicator and leaves the reported counts unchanged.",
+  "interaction": "Set marker geometry, labels, capacities, counts, grid width and directed links. Hover a group to focus it, or use the arrow keys.",
+  "kind": "Data",
+  "lists": {
+    "groups": [
+      1,
+      6
+    ],
+    "links": [
+      1,
+      24
+    ]
+  }
+}

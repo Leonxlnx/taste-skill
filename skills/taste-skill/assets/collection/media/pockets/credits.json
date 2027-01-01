@@ -1,0 +1,102 @@
+[
+  {
+    "width": 540,
+    "height": 540,
+    "size": 10210,
+    "file": "folder-well.webp",
+    "title": "Porcelain folder well",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22",
+    "modelSource": {
+      "file": "pockets.py",
+      "body": "# R005: porcelain sleeves with a registration pass for each rim.\nimport sys, bpy\nfrom math import sin,cos,pi,exp,sqrt\nfrom mathutils import Vector\nfrom pathlib import Path\nbase=Path(__file__).resolve().parent/'rendered'\nbase.mkdir(exist_ok=True,parents=True)\nargs=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [\"540\",\"22\"]\nres=int(args[0]);samples=int(args[1]);count=1\nstages=[int(i) for i in args[3:]] or list(range(count))\nbpy.ops.wm.read_factory_settings(use_empty=True)\nsc=bpy.context.scene\nsc.render.engine='CYCLES'\nsc.cycles.samples=samples\nsc.cycles.max_bounces=8\nsc.cycles.transparent_max_bounces=5\nsc.cycles.use_denoising=True\nsc.cycles.adaptive_threshold=.036\nsc.render.film_transparent=True\nsc.render.resolution_y=res\nsc.render.resolution_x=res\nsc.render.resolution_percentage=100\nsc.render.image_settings.file_format='PNG'\nsc.render.image_settings.color_mode='RGBA'\nsc.render.image_settings.color_depth='8'\nsc.render.image_settings.compression=28\nsc.view_settings.view_transform='AgX'\nsc.view_settings.look='AgX - Medium High Contrast'\nsc.view_settings.exposure=-1.52\nsc.world=bpy.data.worlds.new(\"Sky\")\nsc.world.use_nodes=True\nenv=sc.world.node_tree.nodes.get('Background')\nenv.inputs['Color'].default_value=(.85,.89,1,1)\nenv.inputs['Strength'].default_value=.115\ndef aim(obj,target=(0,0,.07)):\n    obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()\ndef source(name,xyz,strength,size,high,color):\n    light=bpy.data.lights.new(name,'AREA')\n    light.energy=strength;light.color=color\n    light.shape='RECTANGLE';light.size=size;light.size_y=high\n    obj=bpy.data.objects.new(name,light);sc.collection.objects.link(obj)\n    obj.location=xyz;aim(obj)\nsource('Softbox',(-1.32,-1.34,2.7),117,.75,1.52,(1,.903,.773))\nsource('Column',(1.43,-1.11,.58),33,.42,2,(.92,.963,1))\nsource('Slit light',(.44,.84,2),101,1.49,.39,(1,.99,.774))\nsource('Broad light',(-2.,.87,1.36),184,1.32,2.66,(.776,.819,.976))\ncam=bpy.data.cameras.new('Dial view')\neye=bpy.data.objects.new('Tripod',cam);sc.collection.objects.link(eye)\nsc.camera=eye;cam.type='ORTHO';cam.ortho_scale=2.03\neye.location=(.69, -1.26, 6);aim(eye,(0,0,0))\n\ndef alloy(name,base,finish,metal,grain=0):\n    m=bpy.data.materials.new(name);m.use_nodes=True\n    p=m.node_tree.nodes.get('Principled BSDF')\n    p.inputs['Roughness'].default_value=finish\n    p.inputs['Metallic'].default_value=metal\n    p.inputs['Base Color'].default_value=(*base,1)\n    if grain:\n        nodes=m.node_tree.nodes;links=m.node_tree.links\n        tex=nodes.new(\"ShaderNodeTexNoise\")\n        tex.inputs['Scale'].default_value=grain\n        b=nodes.new('ShaderNodeBump')\n        b.inputs['Distance'].default_value=.000445\n        b.inputs['Strength'].default_value=.41\n        links.new(tex.outputs['Fac'],b.inputs['Height'])\n        links.new(b.outputs['Normal'],p.inputs['Normal'])\n    return m\n\ndef solid(x,y,z,verts,faces,m,r=0,a=0):\n    mesh=bpy.data.meshes.new(m.name);mesh.from_pydata(verts,[],faces);mesh.update()\n    mesh.materials.append(m)\n    obj=bpy.data.objects.new(m.name,mesh);sc.collection.objects.link(obj)\n    obj.location=(x,y,z);obj.rotation_euler[2]=a\n    if r>0:\n        mod=obj.modifiers.new('Edges','BEVEL');mod.segments=8;mod.width=r;mod.harden_normals=True\n    return obj\ndef block(x,y,z,w,h,d,m,r=0,a=0):\n    vertices=[(i*w/2,j*h/2,k*d/2) for k in (-1,1) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]\n    return solid(x,y,z,vertices,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],m,r,a)\ndef cyl(x,y,z,r,h,m,b=.002,n=48):\n    vertices=[(r*cos(t*2*pi/n),r*sin(t*2*pi/n),k*h/2) for k in (-1,1) for t in range(n)]\n    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,n*2))]\n    for j in range(n):\n        k=(j+1)%n;faces.append((j,k,k+n,j+n))\n    return solid(x,y,z,vertices,faces,m,b)\n\nglaze=alloy('Porcelain',(.78,.801,.827),.239,.041,311)\nshade=alloy('Inside',(.51,.539,.613),.284,.049)\nchrome=alloy('Polished rim',(.52,.56,.63),.21,.98)\nclay=alloy('Slip',(.8,.805,.859),.412,.089)\ndef extrude(vertices,z,d,mat,r):\n    n=len(vertices)\n    coords=[(x,y,z+k*d*.5) for k in (-1,1) for x,y in vertices]\n    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,n*2))]\n    for j in range(n):\n        k=(j+1)%n;faces.append((j,k,k+n,j+n))\n    return solid(0,0,0,coords,faces,mat,r)\ndef build(i):\n    if i==0:\n        extrude([(-.803,-.63),(.803,-.63),(.803,.317),(.08,.317),(-.079,.516),(-.802,.516)],-.09,.142,clay,.069)\n    if i==1:\n        extrude([(-.802,-.63),(.802,-.63),(.802,.161),(0,.674),(-.802,.161)],-.092,.147,clay,.071)\n    if i==2:\n        block(0,-.139,-.086,1.598,1.023,.161,clay,.078)\n        for x in (-.68,.68):\n            for j in range(3):cyl(x,-.29+.179*j,-.005,.046,.026,chrome)\n    if i==3:\n        for x in (-.665,.665):\n            block(x,-.112,-.068,.173,1.105,.236,glaze,.082,.071 if x<0 else -.071)\n        block(0,-.43,-.092,1.423,.342,.245,shade,.062)\n    block(0,-.563,.072,1.451,.145,.384,glaze,.065)\n    base=set(sc.objects)\n    if i==0:\n        extrude([(-.805,-.638),(.805,-.638),(.805,.091),(.25,.091),(.139,-.034),(-.8,-.034)],.23,.162,glaze,.079)\n        block(-.466,-.212,.327,.321,.046,.044,clay,.02)\n    if i==1:\n        extrude([(-.805,-.636),(.805,-.636),(.805,.128),(0,-.288),(-.805,.128)],.188,.141,glaze,.067)\n        extrude([(-.8,-.622),(.8,-.622),(0,-.169)],.281,.118,glaze,.054)\n    if i==2:\n        extrude([(-.797,-.647),(-.375,-.647),(-.353,-.817),(-.139,-.647),(.797,-.647),(.797,-.106),(-.797,-.106)],.191,.185,glaze,.087)\n        for j in range(-1,2):cyl(.167*j,-.392,.285,.056,.031,chrome,.014)\n    if i==3:\n        block(0,-.504,.158,1.555,.376,.276,glaze,.129)\n        for x in (-.686,.686):\n            block(x,-.166,.152,.172,.832,.266,glaze,.084,.162 if x<0 else -.162)\n        block(0,-.469,.304,.463,.128,.052,chrome,.024)\n        block(0,-.469,.329,.401,.064,.016,clay,.005)\n    return [n for n in sc.objects if n not in base]\nfor i in [int(v) for v in args[2:]] or range(4):\n    rim=build(i)\n    for k in range(2):\n        for obj in sc.objects:\n            if obj.type=='MESH':obj.visible_camera=(obj in rim)==bool(k)\n        sc.render.filepath=str(base/f'type-{i}-{k}-{res}.png')\n        bpy.ops.render.render(write_still=True)\n    for obj in list(sc.objects):\n        if obj.type=='MESH':bpy.data.objects.remove(obj,do_unlink=True)\nprint('DONE',res)"
+    }
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 6880,
+    "file": "folder-rim.webp",
+    "title": "Porcelain folder rim",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 10736,
+    "file": "envelope-well.webp",
+    "title": "Porcelain envelope well",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 8166,
+    "file": "envelope-rim.webp",
+    "title": "Porcelain envelope rim",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 10880,
+    "file": "bubble-well.webp",
+    "title": "Porcelain bubble well",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 7542,
+    "file": "bubble-rim.webp",
+    "title": "Porcelain bubble rim",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 12006,
+    "file": "tray-well.webp",
+    "title": "Porcelain tray well",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  },
+  {
+    "width": 540,
+    "height": 540,
+    "size": 10718,
+    "file": "tray-rim.webp",
+    "title": "Porcelain tray rim",
+    "creator": "Studio model",
+    "source": "models/pockets.py",
+    "license": "MIT",
+    "licenseUrl": "LICENSE.txt",
+    "notice": "Rendered with models/pockets.py. Regenerate with blender --background --factory-startup --disable-autoexec --python models/pockets.py -- 540 22"
+  }
+]

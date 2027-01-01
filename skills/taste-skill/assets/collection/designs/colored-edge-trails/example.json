@@ -1,0 +1,27 @@
+{
+  "image": "media/fluent/satellite.png",
+  "pointerX": 0.619,
+  "pointerY": 0.411,
+  "lag": 0.211,
+  "follow": true,
+  "returnHome": true,
+  "label": "Echo the edge of a product",
+  "colors": [
+    "#785aff",
+    "#63c7ff",
+    "#63ffc7",
+    "#ffa7ed"
+  ],
+  "paper": "#030407",
+  "length": 0.683,
+  "angle": -11,
+  "size": 0.523,
+  "emission": 0.91,
+  "turn": 5,
+  "light": 0.765,
+  "fade": 2.2,
+  "shift": 0.41,
+  "seed": 194,
+  "grain": 0.187,
+  "speed": 0.264
+}

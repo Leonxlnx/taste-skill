@@ -1,0 +1,130 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#151516",
+  "ink": "#1a1718",
+  "colors": [
+    "#ffd044",
+    "#ff7052",
+    "#c5b6fb",
+    "#81dfc7",
+    "#e8f4e3",
+    "#e5a165"
+  ],
+  "upper": [
+    {
+      "src": "media/scroll/craft.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.418
+    },
+    {
+      "src": "",
+      "label": "Glass pieces",
+      "value": "4,320",
+      "color": 0,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/team.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.168
+    },
+    {
+      "src": "",
+      "label": "Artists",
+      "value": "82",
+      "color": 2,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/stem.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.168
+    },
+    {
+      "src": "",
+      "label": "Locations",
+      "value": "36",
+      "color": 3,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/crowd.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.418
+    },
+    {
+      "src": "",
+      "label": "Exhibits",
+      "value": "103",
+      "color": 1,
+      "ratio": 1.428
+    }
+  ],
+  "lower": [
+    {
+      "src": "",
+      "label": "New works",
+      "value": "127",
+      "color": 1,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/hot.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.168
+    },
+    {
+      "src": "",
+      "label": "Open days",
+      "value": "240",
+      "color": 4,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/blob.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.418
+    },
+    {
+      "src": "",
+      "label": "Kilns",
+      "value": "18",
+      "color": 0,
+      "ratio": 1.428
+    },
+    {
+      "src": "media/scroll/bottles.webp",
+      "label": "",
+      "value": "",
+      "color": 0,
+      "ratio": 1.168
+    },
+    {
+      "src": "",
+      "label": "Visitors",
+      "value": "28k",
+      "color": 2,
+      "ratio": 1.428
+    }
+  ],
+  "speed": 0.456,
+  "phase": 0.107,
+  "gutter": 0.022,
+  "weight": 570,
+  "radius": 0.018,
+  "reverse": false,
+  "playing": true
+}

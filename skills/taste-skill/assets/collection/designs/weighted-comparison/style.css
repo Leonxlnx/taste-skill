@@ -1,0 +1,19 @@
+.view-weighted-comparison{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-weighted-comparison>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-weighted-comparison{user-select:none;-webkit-tap-highlight-color:transparent;text-align:center;line-height:1.1}
+.view-weighted-comparison *{box-sizing:border-box}
+.view-weighted-comparison .summary{position:absolute;left:5%;top:0;width:90%;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none}
+.view-weighted-comparison .reading{display:flex;justify-content:center;align-items:baseline;gap:.32em;max-width:100%;font-size:var(--heading);font-weight:var(--heavy);line-height:1.08;letter-spacing:-.043em}
+.view-weighted-comparison .reading>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-weighted-comparison .reading>span:last-child{white-space:nowrap;color:var(--accent)}
+.view-weighted-comparison .reading>span:first-child.wrap{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.view-weighted-comparison .note{font-weight:430;font-size:var(--normal);line-height:1.25;letter-spacing:-.01em;max-width:100%;overflow:auto;scrollbar-width:thin;pointer-events:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.view-weighted-comparison .note:not(:empty){margin-top:.36em}
+.view-weighted-comparison .load{position:absolute;appearance:none;border:0;padding:0 1px;margin:0;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:stretch;justify-content:flex-end;flex-direction:column;font-family:inherit;line-height:1.11;text-align:center;touch-action:pan-y pinch-zoom;outline:none}
+.view-weighted-comparison .load>span{display:block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.view-weighted-comparison .amount{font-weight:var(--heavy);letter-spacing:-.04em}
+.view-weighted-comparison .item{font:500 var(--small)/1.24 var(--caption);letter-spacing:.01em;margin-top:.3em}
+.view-weighted-comparison .load[aria-pressed=true] .amount{color:var(--accent)}
+.view-weighted-comparison .load:focus-visible{outline:2px solid currentColor;outline-offset:-1px;border-radius:8px}
+.view-weighted-comparison .note:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media (hover:hover){.view-weighted-comparison .load:hover .amount{color:var(--accent)}}

@@ -1,0 +1,18 @@
+.view-size-comparison{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-size-comparison>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-size-comparison{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;user-select:none}
+.view-size-comparison > canvas{pointer-events:none}
+.view-size-comparison figure{position:absolute;inset:0;margin:0;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--quiet) transparent;overflow:auto hidden}
+.view-size-comparison .row{position:relative;display:flex;align-items:stretch;min-height:100%}
+.view-size-comparison button{position:absolute;top:0;bottom:0;display:block;cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;border-radius:0;padding:0;box-sizing:border-box;text-align:center}
+.view-size-comparison button:disabled{cursor:default;color:var(--quiet)}
+.view-size-comparison button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.view-size-comparison .object{position:absolute;display:block;top:var(--axis);left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.view-size-comparison .copy{display:grid;position:absolute;bottom:var(--pad);left:2px;right:2px;gap:var(--space);line-height:1.2;white-space:nowrap;justify-items:center}
+.view-size-comparison .name{display:block;font-weight:470;font-size:var(--name);letter-spacing:-.02em;color:var(--quiet)}
+.view-size-comparison .size{display:block;font-weight:510;font-size:var(--value);line-height:1.14;letter-spacing:-.04em}
+.view-size-comparison .diff{font:500 var(--small)/1.28 var(--mono);letter-spacing:-.025em;color:var(--quiet)}
+.view-size-comparison button[aria-checked=true] :is(.name,.size,.diff){color:var(--accent)}
+@media(hover:hover){.view-size-comparison button:not(:disabled):hover .name{text-decoration:underline;text-underline-offset:.2em}}
+.view-size-comparison .status{position:absolute;width:1px;height:1px;left:0;top:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.view-size-comparison .empty{display:flex;justify-content:center;align-items:center;font-size:18px}

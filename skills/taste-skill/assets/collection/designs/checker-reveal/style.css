@@ -1,0 +1,5 @@
+.view-checker-reveal{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-checker-reveal>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-checker-reveal{user-select:none;outline:none}
+.view-checker-reveal:not([data-touch]):focus-visible::after{content:"";position:absolute;inset:3px;outline:2px solid white;box-shadow:inset 0 0 0 2px #161616;pointer-events:none}
+

@@ -1,0 +1,19 @@
+{
+  "name": "Illustrated launches over a curved horizon",
+  "section": "Illustrated launches over a curved horizon",
+  "source": "Fly.io",
+  "reviewId": "R345",
+  "url": "https://fly.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://fly.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A mouse crew tends a flying glasshouse and a poppy parachute. A rabbit tests a terracotta jet while a chick pilots a seed rocket. Their curved departures start on a moon dotted with cold frames and greenhouses.",
+  "interaction": "Move horizontally or use the arrow keys to advance the launches. Move up and down to shift the view. Escape restores the original formation. Reduced motion keeps the fleet in place between inputs.",
+  "kind": "Artwork",
+  "lists": {
+    "flights": [
+      1,
+      24
+    ]
+  }
+}

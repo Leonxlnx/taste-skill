@@ -1,0 +1,39 @@
+{
+  "font": "Inter Tight",
+  "caption": "Display resolutions",
+  "xLabel": "Width in pixels",
+  "yLabel": "Height in pixels",
+  "paper": "#f9faf9",
+  "ink": "#152620",
+  "axis": "#53615a",
+  "label": "#175845",
+  "labelText": "#ffffff",
+  "rounding": 16,
+  "scale": 1,
+  "items": [
+    {
+      "name": "HD",
+      "tag": "720p",
+      "x": 1280,
+      "y": 720,
+      "detail": "",
+      "fill": "#ffffff"
+    },
+    {
+      "name": "Full HD",
+      "tag": "1080p",
+      "x": 1920,
+      "y": 1080,
+      "detail": "",
+      "fill": "#e5eee9"
+    },
+    {
+      "name": "Quad HD",
+      "tag": "1440p",
+      "x": 2560,
+      "y": 1440,
+      "detail": "",
+      "fill": "#cedeD6"
+    }
+  ]
+}

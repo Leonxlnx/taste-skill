@@ -1,0 +1,21 @@
+.view-product-pairing{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-product-pairing>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-product-pairing{touch-action:pan-y pinch-zoom}
+.view-product-pairing *{box-sizing:border-box}
+.view-product-pairing [hidden]{display:none!important}
+.view-product-pairing .light{position:absolute;inset:0}
+.view-product-pairing .light:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.view-product-pairing .picker{position:absolute;display:flex;align-items:center;justify-content:center;transform:translateX(-50%);white-space:nowrap;gap:clamp(4px,1vw,20px);height:44px;line-height:1.16}
+.view-product-pairing .picker.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.view-product-pairing .caption{overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em;font-weight:var(--weight)}
+.view-product-pairing .caption.silent{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.view-product-pairing button{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;appearance:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.view-product-pairing button:before{content:'';display:block;height:10px;width:10px;border-width:2px 2px 0 0;border-style:solid;border-color:currentColor;transform:rotate(45deg)}
+.view-product-pairing .previous:before{transform:rotate(-135deg)}
+.view-product-pairing button:hover{background:#ffffff1a}
+.view-product-pairing button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.view-product-pairing .picker.compact{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));align-content:center;transform:translate(-50%,-50%);height:auto;justify-items:center;gap:6px 0}
+.view-product-pairing .compact .caption{order:-1;grid-column:span 2;display:-webkit-box;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+.view-product-pairing .compact.missing{display:block}
+.view-product-pairing .compact button{width:44px}
+.view-product-pairing .compact.quiet{height:1px}

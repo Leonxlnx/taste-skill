@@ -1,0 +1,90 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Material library",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.415,
+  "duration": 0.52,
+  "paper": "#edeee9",
+  "ink": "#2b2626",
+  "colors": [
+    "#40342b"
+  ],
+  "items": [
+    {
+      "name": "Gingham",
+      "src": "media/textiles/fabric-pattern-07.webp",
+      "textureImage": "media/textiles/fabric-pattern-07-normal.webp",
+      "height": 0.456,
+      "gloss": 0.17,
+      "stiffness": 0.412,
+      "tone": "#dd7356",
+      "strength": 0.15,
+      "repeat": 1.94
+    },
+    {
+      "name": "Windowpane",
+      "src": "media/textiles/fabric-pattern-05.webp",
+      "textureImage": "media/textiles/fabric-pattern-05-normal.webp",
+      "height": 0.321,
+      "gloss": 0.23,
+      "stiffness": 0.231,
+      "tone": "#477587",
+      "strength": 0.62,
+      "repeat": 1.53
+    },
+    {
+      "name": "Herringbone",
+      "src": "media/textiles/poly-wool-herringbone.webp",
+      "textureImage": "media/textiles/poly-wool-herringbone-normal.webp",
+      "height": 0.577,
+      "gloss": 0.11,
+      "stiffness": 0.806,
+      "tone": "#132794",
+      "strength": 0.927,
+      "repeat": 1.344
+    },
+    {
+      "name": "Bouclé",
+      "src": "media/textiles/wool-boucle.webp",
+      "textureImage": "media/textiles/wool-boucle-normal.webp",
+      "height": 0.478,
+      "gloss": 0.08,
+      "stiffness": 0.49,
+      "tone": "#996133",
+      "strength": 0.72,
+      "repeat": 0.793
+    },
+    {
+      "name": "Linen",
+      "src": "media/textiles/rough-linen.webp",
+      "textureImage": "media/textiles/rough-linen-normal.webp",
+      "height": 0.264,
+      "gloss": 0.23,
+      "stiffness": 0.08,
+      "tone": "#859a97",
+      "strength": 0,
+      "repeat": 0.57
+    },
+    {
+      "name": "Leather",
+      "src": "media/textiles/leather-red-02.webp",
+      "textureImage": "media/textiles/leather-red-02-normal.webp",
+      "height": 0.51,
+      "gloss": 0.63,
+      "stiffness": 0.885,
+      "tone": "#dc8a74",
+      "strength": 0.2,
+      "repeat": 0.956
+    }
+  ],
+  "view": 31,
+  "angle": -15,
+  "grain": 0.72,
+  "scale": 0.912,
+  "lift": 1,
+  "shadow": 0.39,
+  "size": 0.978,
+  "showType": true
+}

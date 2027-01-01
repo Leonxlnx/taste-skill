@@ -1,0 +1,77 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#eee9dc",
+  "ink": "#28241a",
+  "colors": [
+    "#faf2df"
+  ],
+  "items": [
+    {
+      "name": "Celadon",
+      "src": "media/epochs/glacier0.webp",
+      "textureImage": "media/cuts/tentacles.webp",
+      "color": "#badbde",
+      "piece": {
+        "src": "media/retail/vase-19892.webp",
+        "profile": "19892"
+      }
+    },
+    {
+      "name": "Fern",
+      "src": "media/valley/hills.webp",
+      "textureImage": "media/valley/hut.webp",
+      "color": "#71812f",
+      "piece": {
+        "src": "media/retail/vase-19839.webp",
+        "profile": "19839"
+      }
+    },
+    {
+      "name": "Honey",
+      "src": "media/valley/larches.webp",
+      "textureImage": "media/cuts/orange.webp",
+      "color": "#f6af18",
+      "piece": {
+        "src": "media/retail/vase-9335.webp",
+        "profile": "9335"
+      }
+    },
+    {
+      "name": "Pine",
+      "src": "media/scenes/dawn.webp",
+      "textureImage": "media/scenes/mist.webp",
+      "color": "#385546",
+      "piece": {
+        "src": "media/retail/vase-9336.webp",
+        "profile": "9336"
+      }
+    },
+    {
+      "name": "Juniper",
+      "src": "media/showrooms/pic-perfume.webp",
+      "textureImage": "media/form/structure.webp",
+      "color": "#385d48",
+      "piece": {
+        "src": "media/retail/vase-19979.webp",
+        "profile": "19979"
+      }
+    }
+  ],
+  "opened": true,
+  "split": 0.55,
+  "edge": 0.054,
+  "rail": 0.239,
+  "seed": 512,
+  "grain": 0.25,
+  "fontWeight": 550,
+  "indexMarks": true,
+  "inkByItem": false,
+  "shadow": 0.27,
+  "textureOpacity": 0.68
+}

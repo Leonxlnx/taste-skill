@@ -1,0 +1,20 @@
+{
+  "name": "Process handoffs",
+  "section": "Following a project from brief to result",
+  "source": "Neutomni",
+  "reviewId": "R180",
+  "url": "https://neutomni.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/neutomni",
+  "observed": "2026-12-29",
+  "adaptation": "A continuous line unwinds across a design sprint. Each numbered stop identifies one stage. The selected stop shows what enters that stage and what moves forward.",
+  "interaction": "Select a stage or move along the drawing to follow the process. Use the arrow keys to visit adjacent steps. Home and End reach the first and last stops.",
+  "kind": "Effect",
+  "award": "Site of the Day · Oct 13, 2026",
+  "lists": {
+    "items": [
+      0,
+      9
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Broken landscape blocks",
+  "section": "Broken landscape blocks",
+  "source": "Anthropic",
+  "reviewId": "R079",
+  "url": "https://www.anthropic.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Two landscape prints share the same grid. Merge adjacent cells by repeating a character. A moving selection swaps small windows without shifting either photograph.",
+  "interaction": "Replace both works, edit the column widths, assign A and B to the two images and 1 through 4 to solid samples, then scrub the selected cell. Each piece stays registered to the overall scene.",
+  "kind": "Artwork",
+  "lists": {
+    "maps": [
+      1,
+      24
+    ],
+    "weights": [
+      1,
+      23
+    ]
+  }
+}

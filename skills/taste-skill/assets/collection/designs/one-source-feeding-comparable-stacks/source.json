@@ -1,0 +1,19 @@
+{
+  "name": "One source feeding comparable stacks",
+  "section": "One source feeding comparable stacks",
+  "source": "Tailscale",
+  "reviewId": "R300",
+  "url": "https://tailscale.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/d29e2561-e989-4443-ba9d-a6a8840c766b?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "One shared release fans into three technology stacks. Matching slots reveal absent stages without collapsing the hardware. A pulse shows how the chosen branch reaches the trunk.",
+  "interaction": "Edit root text, branch names and the icons or names in each stage. Add and remove whole branches. Hover or use the keyboard to trace a single route.",
+  "kind": "Data",
+  "lists": {
+    "groups": [
+      1,
+      6
+    ]
+  }
+}

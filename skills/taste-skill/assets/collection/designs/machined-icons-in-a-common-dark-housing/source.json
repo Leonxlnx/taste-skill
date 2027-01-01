@@ -1,0 +1,19 @@
+{
+  "name": "Machined icons in a common dark housing",
+  "section": "Machined icons in a common dark housing",
+  "source": "Resend",
+  "reviewId": "R344",
+  "url": "https://resend.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://resend.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Three physical assemblies sit in identical dark milled sockets. A knurled dial, camera iris and sprung rocker catch the same overhead strip light. Each has a separate reflected lamp under its lower edge.",
+  "interaction": "Move horizontally or use the arrow keys to turn the dial and close the aperture. Move vertically to shift the strip light and depress the rocker. Reorder or remove housings, change the finish and lamp colors, or insert your own cutout.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      9
+    ]
+  }
+}

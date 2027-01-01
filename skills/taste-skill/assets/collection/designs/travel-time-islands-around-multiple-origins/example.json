@@ -1,0 +1,46 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#171f26",
+  "ink": "#f6f7ee",
+  "colors": [
+    "#ff745c",
+    "#deb0ff",
+    "#73d8a6",
+    "#55b8ff"
+  ],
+  "locations": [
+    {
+      "name": "A",
+      "x": 0.171,
+      "y": 0.717
+    },
+    {
+      "name": "B",
+      "x": 0.448,
+      "y": 0.44
+    },
+    {
+      "name": "C",
+      "x": 0.651,
+      "y": 0.72
+    },
+    {
+      "name": "D",
+      "x": 0.845,
+      "y": 0.352
+    }
+  ],
+  "duration": 6,
+  "metersPerMinute": 73,
+  "mode": "Walking",
+  "focus": 3,
+  "reach": 0.47,
+  "blur": 4,
+  "streets": "#3b4650",
+  "water": "#091617",
+  "streetWeight": 1.877,
+  "polygons": "",
+  "note": "Illustrative reach",
+  "geoJSON": ""
+}

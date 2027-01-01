@@ -1,0 +1,20 @@
+{
+  "name": "Suspended wire",
+  "section": "Animated brand backgrounds",
+  "source": "SOLK",
+  "reviewId": "R186",
+  "url": "https://solk.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/solk",
+  "observed": "2026-12-29",
+  "adaptation": "A bent metal filament passes through pockets of drifting dust. A moving viewpoint separates the near and far turns. Dense tufts frame a clear area for page content.",
+  "interaction": "Drag the wire or use the arrow keys to change the view. Tap to pause or continue travel. Space does the same from the keyboard. Escape restores the original view.",
+  "kind": "Background",
+  "award": "Site of the Day · Jun 13, 2025",
+  "lists": {
+    "points": [
+      2,
+      64
+    ]
+  }
+}

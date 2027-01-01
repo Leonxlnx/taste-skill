@@ -1,0 +1,22 @@
+{
+  "mode": "Type",
+  "text": "Drift",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "weight": 820,
+  "tracking": 0.001,
+  "image": "media/turntable/camera-view-03.webp",
+  "label": "A black camera with brass trim",
+  "scale": 0.985,
+  "centerX": 0.5,
+  "burial": 0.09,
+  "lift": 0.185,
+  "raised": false,
+  "paper": "#090a0d",
+  "solid": "#21232a",
+  "powder": "#f9f8f2",
+  "amplitude": 1,
+  "grainSize": 1,
+  "spray": 0.78,
+  "seed": 224,
+  "interactive": true
+}

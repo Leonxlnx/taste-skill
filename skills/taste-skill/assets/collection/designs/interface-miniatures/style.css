@@ -1,0 +1,78 @@
+.interface-miniatures {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  overflow:auto;
+  scrollbar-width:thin;
+  scroll-snap-type:x proximity;
+  -webkit-tap-highlight-color:transparent;
+}
+.interface-miniatures *,
+.interface-miniatures *::before {box-sizing:border-box}
+.interface-miniatures .im-panel {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  padding:0;
+  appearance:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  background:var(--im-panel);
+  border:1px solid color-mix(in srgb, var(--im-line) 11%, transparent);
+  border-radius:var(--im-radius);
+  scroll-snap-align:start;
+}
+.interface-miniatures .im-panel::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 24% -28%,color-mix(in srgb, var(--im-line) 7%, transparent), transparent 85%);
+}
+.interface-miniatures button.im-panel {cursor:pointer; touch-action:manipulation}
+.interface-miniatures button.im-panel:focus-visible {outline:2px solid var(--im-accent);outline-offset:-3px}
+.interface-miniatures .im-scene {
+  display:block;
+  position:relative;
+  width:100%;
+  min-height:0;
+  flex:1 1 0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.interface-miniatures .im-art {position:absolute;inset:0;width:100%;height:100%;display:block}
+.interface-miniatures .im-copy {
+  display:grid;
+  grid-template-columns:1.04em minmax(0,1fr);
+  width:100%;
+  padding:0 var(--im-pad) var(--im-pad);
+  column-gap:0.62em;
+  row-gap:0.42em;
+  align-items:start;
+  font-size:var(--im-title);
+  line-height:1.18;
+  font-weight:575;
+  letter-spacing:-.012em;
+  overflow-wrap:anywhere;
+}
+.interface-miniatures .im-icon {display:block;width:1.04em;height:1.04em;margin-top:.06em;object-fit:contain}
+.interface-miniatures .im-summary {
+  grid-column:2;
+  min-height:2.9em;
+  font-size:var(--im-body);
+  font-weight:420;
+  color:var(--im-muted);
+  letter-spacing:0;
+  line-height:1.45;
+}
+.interface-miniatures.im-narrow .im-summary {grid-column:1 / -1;min-height:4.35em}

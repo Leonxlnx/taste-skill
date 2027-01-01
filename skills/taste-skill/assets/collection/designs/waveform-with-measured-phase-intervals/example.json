@@ -1,0 +1,43 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#14191c",
+  "ink": "#f3f5ea",
+  "colors": [
+    "#fffaae",
+    "#e2f4ff",
+    "#84bdf2"
+  ],
+  "waves": [
+    {
+      "cycles": 1.75,
+      "phase": 43,
+      "amplitude": 0.77
+    },
+    {
+      "cycles": 3.4,
+      "phase": -60,
+      "amplitude": 0.96
+    },
+    {
+      "cycles": 0.725,
+      "phase": 125,
+      "amplitude": 0.78
+    }
+  ],
+  "events": [
+    0.133,
+    0.37,
+    0.548,
+    0.838
+  ],
+  "primary": 2,
+  "active": 3,
+  "unit": "ms",
+  "length": 1120,
+  "grid": 21,
+  "samples": 650,
+  "stroke": 2,
+  "fixedEvents": false,
+  "axisLabel": ""
+}

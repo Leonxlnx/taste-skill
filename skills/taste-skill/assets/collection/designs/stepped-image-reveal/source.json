@@ -1,0 +1,13 @@
+{
+  "name": "Stepped image reveal",
+  "section": "Media transitions",
+  "source": "Tailscale",
+  "reviewId": "R299",
+  "url": "https://tailscale.com/compare",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/5503fbda-5d9a-4a8e-a2b1-085f0f3d00d8?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A staircase of horizontal bands cuts an adjustable edge into a photograph. Their spacing follows the frame. Position the boundary anywhere from a clean opening to a full image, or use the transparent version over live content.",
+  "interaction": "Drag horizontally or use the arrow, Home and End keys to change the reveal. A tap opens or closes the image. Choose a fixed composition for still graphics, or let the parent drive progress.",
+  "kind": "Effect"
+}

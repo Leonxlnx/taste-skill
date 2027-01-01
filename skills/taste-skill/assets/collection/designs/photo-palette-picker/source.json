@@ -1,0 +1,19 @@
+{
+  "name": "Photo palette picker",
+  "section": "Interactive color sampling",
+  "source": "Sony",
+  "reviewId": "R020",
+  "url": "https://www.sony.com/en/SonyInfo/design/stories/motionlogo/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sony.com/en/SonyInfo/design/stories/motionlogo/",
+  "observed": "2026-12-29",
+  "adaptation": "Choose a color from a photo and see its position, hex value and estimated coverage. The starting palette uses real pixels near perceptual color centers in the visible frame.",
+  "interaction": "Choose a swatch to locate its sample. Hold it to preview the photo in just those colors. Drag the ring or tap the photo to replace a sample. Copy one hex value from the photo or the whole palette below.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      36
+    ]
+  }
+}

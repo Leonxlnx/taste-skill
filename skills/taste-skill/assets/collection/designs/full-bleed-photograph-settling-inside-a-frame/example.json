@@ -1,0 +1,34 @@
+{
+  "image": "media/outdoor/outdoor-1.webp",
+  "pointerX": 0.703,
+  "pointerY": 0.521,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Pull an edge-to-edge picture into the display",
+  "frame": {
+    "src": "media/frames/pixel-9-pro-fold.webp",
+    "aspect": 1.07921,
+    "x": 0.03517,
+    "y": 0.0297,
+    "width": 0.93272,
+    "height": 0.93564,
+    "radius": 0.06271
+  },
+  "paper": "#ede9df",
+  "ink": "#080808",
+  "colors": [
+    "#a6978d",
+    "#d5cbba"
+  ],
+  "scale": 0.821,
+  "shade": 0.356,
+  "focusX": 0.577,
+  "focusY": 0.411,
+  "reflection": 0.1,
+  "placeX": 0.506,
+  "placeY": 0.466,
+  "speed": 0.174,
+  "seed": 741,
+  "grain": 0.073
+}

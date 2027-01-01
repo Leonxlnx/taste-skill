@@ -1,0 +1,19 @@
+{
+  "name": "Isometric connection board",
+  "section": "Isometric connection board",
+  "source": "Slack",
+  "reviewId": "R002",
+  "url": "https://slack.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/c6e53672-69ed-4abd-8931-d6853245692f?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "The shared hub becomes a development toolchain. Each app has a real route in the same grid as its projected mark. Two channels have distinct incoming and outgoing traffic.",
+  "interaction": "Choose an endpoint to lift its tile and light the circuit. Replace the hub and change the number, position, order, elbow, color and direction of the connected tiles.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      19
+    ]
+  }
+}

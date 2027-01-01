@@ -1,0 +1,87 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.21,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fffefb",
+  "ink": "#282338",
+  "colors": [
+    "#fffef9",
+    "#c9a7ee",
+    "#99e1cd",
+    "#9681cd",
+    "#ffcf69",
+    "#ff7968"
+  ],
+  "speed": 0.63,
+  "label": "Move a little octopus between five broadcasting instruments",
+  "figureImage": "",
+  "headphones": true,
+  "floorCables": true,
+  "mirror": false,
+  "stroke": 0.91,
+  "armWidth": 1,
+  "bend": 1,
+  "wash": 0.64,
+  "grain": 0.31,
+  "seed": 251,
+  "motion": 0.86,
+  "items": [
+    {
+      "device": "Tape",
+      "x": 200,
+      "y": 299,
+      "size": 1,
+      "portX": 45,
+      "portY": 89,
+      "bendX": 389,
+      "bendY": 454,
+      "src": ""
+    },
+    {
+      "device": "Vinyl",
+      "x": 264,
+      "y": 565,
+      "size": 1,
+      "portX": -67,
+      "portY": 7,
+      "bendX": 225,
+      "bendY": 395,
+      "src": ""
+    },
+    {
+      "device": "Keys",
+      "x": 598,
+      "y": 598,
+      "size": 1,
+      "portX": 1,
+      "portY": 43,
+      "bendX": 683,
+      "bendY": 501,
+      "src": ""
+    },
+    {
+      "device": "Monitor",
+      "x": 931,
+      "y": 510,
+      "size": 1,
+      "portX": 25,
+      "portY": -31,
+      "bendX": 967,
+      "bendY": 411,
+      "src": ""
+    },
+    {
+      "device": "Microphone",
+      "x": 978,
+      "y": 235,
+      "size": 0.92,
+      "portX": -7,
+      "portY": 32,
+      "bendX": 854,
+      "bendY": 343,
+      "src": ""
+    }
+  ]
+}

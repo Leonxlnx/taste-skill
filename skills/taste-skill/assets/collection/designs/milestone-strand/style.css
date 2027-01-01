@@ -1,0 +1,34 @@
+.view-milestone-strand{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-milestone-strand>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-milestone-strand{user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-milestone-strand > canvas{pointer-events:none}
+.view-milestone-strand figure{position:absolute;inset:0;margin:0;text-align:center;line-height:1.2}
+.view-milestone-strand button{appearance:none;display:block;margin:0;background:none;color:inherit;font:inherit;border:0;border-radius:0;padding:0;cursor:pointer;box-sizing:border-box}
+.view-milestone-strand figcaption{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--space);width:var(--measure)}
+.view-milestone-strand .browse{display:flex;position:relative;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:calc(100cqw - 16px)}
+.view-milestone-strand .browse span{font:500 var(--small)/1.32 var(--mono);letter-spacing:-.03em;color:var(--accent);overflow-wrap:anywhere}
+.view-milestone-strand .browse button{display:flex;width:44px;height:44px;margin-block:-5px;align-items:center;justify-content:center;flex:none}
+.view-milestone-strand .browse button[aria-disabled=true]{opacity:.36;cursor:default}
+.view-milestone-strand .arrow{display:block;width:19px;height:2px;background:currentColor;position:relative}
+.view-milestone-strand .arrow:after{content:"";position:absolute;right:0;top:50%;width:7px;height:7px;transform:translateY(-50%) rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0}
+.view-milestone-strand .browse button:first-child .arrow{transform:rotate(180deg)}
+.view-milestone-strand .browse button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.view-milestone-strand figcaption strong{display:block;font-size:var(--title);line-height:1.2;letter-spacing:-.055em;font-weight:555;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.view-milestone-strand .detail{display:block;font-size:var(--body);line-height:1.29;letter-spacing:-.014em;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;overflow:auto;overscroll-behavior:contain}
+.view-milestone-strand .strand{position:absolute;inset:0;pointer-events:none}
+.view-milestone-strand .node{position:absolute;pointer-events:auto;cursor:pointer}
+.view-milestone-strand .point{display:block;position:absolute;box-sizing:border-box;border-radius:100%}
+.view-milestone-strand .node:focus-visible{outline:none}
+.view-milestone-strand .node:focus-visible .point{outline:2px solid currentColor;outline-offset:3px}
+.view-milestone-strand .tag{position:absolute;display:flex;flex-direction:column;align-items:center;gap:var(--tagSpace);white-space:nowrap;line-height:1.23}
+.view-milestone-strand .name{display:block;font-size:var(--name);font-weight:550;letter-spacing:-.028em}
+.view-milestone-strand .value{display:block;font:450 var(--small)/1.26 var(--mono);letter-spacing:-.03em}
+.view-milestone-strand .node[aria-checked=true] .tag{color:var(--accent)}
+@media(hover:hover){
+ .view-milestone-strand .node:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+ .view-milestone-strand .browse button[aria-disabled=false]:hover{color:var(--accent)}
+}
+.view-milestone-strand [hidden],.view-milestone-strand figcaption[hidden],.view-milestone-strand figcaption strong[hidden],.view-milestone-strand .detail[hidden],.view-milestone-strand .browse button[hidden],.view-milestone-strand .node[hidden],.view-milestone-strand figcaption strong:empty,.view-milestone-strand .detail:empty,.view-milestone-strand .tag span:empty{display:none}
+.view-milestone-strand .selectedLabel{position:absolute;left:12px;right:12px;color:var(--accent);font-size:var(--name);font-weight:550;letter-spacing:-.025em;line-height:1.26;overflow-wrap:anywhere;text-wrap:balance;max-height:2.55em;overflow:auto}
+.view-milestone-strand .status{position:absolute;width:1px;height:1px;left:0;top:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.view-milestone-strand .empty{display:flex;align-items:center;justify-content:center;font-size:18px}

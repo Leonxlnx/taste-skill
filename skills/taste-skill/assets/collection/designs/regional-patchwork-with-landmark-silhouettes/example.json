@@ -1,0 +1,162 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Explore illustrated touring areas in Sicily",
+  "paper": "#0868b9",
+  "colors": [
+    "#ffc447",
+    "#ff9254",
+    "#ffd873",
+    "#ffa532",
+    "#f67f49"
+  ],
+  "ink": "#6d1942",
+  "selected": "#fff1a7",
+  "leaves": "#007f5a",
+  "seaFoam": "#7bdeea",
+  "cream": "#fff9e7",
+  "first": 8,
+  "scale": 1,
+  "aspect": 1.574,
+  "centerX": 0.487,
+  "centerY": 0.522,
+  "outline": 0.9,
+  "irregularity": 0.76,
+  "labelSize": 1,
+  "landmarkScale": 1,
+  "sky": true,
+  "speed": 0.24,
+  "seed": 643,
+  "coastJSON": "",
+  "towns": [
+    {
+      "name": "Trapani",
+      "x": 0.064,
+      "y": 0.19
+    },
+    {
+      "name": "Marsala",
+      "x": 0.052,
+      "y": 0.343
+    },
+    {
+      "name": "Alcamo",
+      "x": 0.17,
+      "y": 0.23
+    },
+    {
+      "name": "Palermo",
+      "x": 0.292,
+      "y": 0.12
+    },
+    {
+      "name": "Corleone",
+      "x": 0.264,
+      "y": 0.374
+    },
+    {
+      "name": "Agrigento",
+      "x": 0.36,
+      "y": 0.562
+    },
+    {
+      "name": "Cefalù",
+      "x": 0.46,
+      "y": 0.221
+    },
+    {
+      "name": "Enna",
+      "x": 0.584,
+      "y": 0.443
+    },
+    {
+      "name": "Caltanissetta",
+      "x": 0.454,
+      "y": 0.471
+    },
+    {
+      "name": "Gela",
+      "x": 0.564,
+      "y": 0.727
+    },
+    {
+      "name": "Patti",
+      "x": 0.7,
+      "y": 0.156
+    },
+    {
+      "name": "Messina",
+      "x": 0.933,
+      "y": 0.085
+    },
+    {
+      "name": "Catania",
+      "x": 0.798,
+      "y": 0.489
+    },
+    {
+      "name": "Siracusa",
+      "x": 0.853,
+      "y": 0.747
+    },
+    {
+      "name": "Ragusa",
+      "x": 0.708,
+      "y": 0.84
+    },
+    {
+      "name": "Adrano",
+      "x": 0.748,
+      "y": 0.358
+    }
+  ],
+  "marks": [
+    {
+      "name": "Salt pans",
+      "kind": "windmill",
+      "x": 0.085,
+      "y": 0.193,
+      "size": 0.151,
+      "src": ""
+    },
+    {
+      "name": "Ancient temple",
+      "kind": "temple",
+      "x": 0.345,
+      "y": 0.628,
+      "size": 0.157,
+      "src": ""
+    },
+    {
+      "name": "Mount Etna",
+      "kind": "volcano",
+      "x": 0.82,
+      "y": 0.292,
+      "size": 0.191,
+      "src": ""
+    },
+    {
+      "name": "Citrus groves",
+      "kind": "orange",
+      "x": 0.718,
+      "y": 0.81,
+      "size": 0.149,
+      "src": ""
+    },
+    {
+      "name": "Lateen sail",
+      "kind": "boat",
+      "x": 1.004,
+      "y": 0.693,
+      "size": 0.136,
+      "src": ""
+    },
+    {
+      "name": "Bluefin tuna",
+      "kind": "tuna",
+      "x": 0.113,
+      "y": 0.774,
+      "size": 0.144,
+      "src": ""
+    }
+  ]
+}

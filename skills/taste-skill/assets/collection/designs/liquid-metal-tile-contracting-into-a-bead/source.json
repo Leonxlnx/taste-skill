@@ -1,0 +1,14 @@
+{
+  "name": "Liquid metal tile contracting into a bead",
+  "section": "Liquid metal tile contracting into a bead",
+  "source": "Adam Perlis",
+  "reviewId": "R160",
+  "url": "https://adamperlis.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/adam-perlis",
+  "observed": "2026-12-29",
+  "adaptation": "A rounded silver tablet contracts into a single drop. The silhouette, depth and normals all come from the same analytic superellipsoid. Long photographic reflections bend with that surface as the exponent changes.",
+  "interaction": "Scrub horizontally to change the shape. Move vertically to change the lighting. Choose the surface polish, two fringe colors, aspect ratio, flatness, warp and final size.",
+  "kind": "Effect",
+  "award": "Site of the Day · Dec 27, 2026"
+}

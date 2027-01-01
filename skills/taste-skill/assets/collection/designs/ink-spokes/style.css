@@ -1,0 +1,9 @@
+.ink-spokes{width:100%;height:100%;position:relative;overflow:hidden;isolation:isolate;line-height:1;color:var(--is-ink)}
+.ink-spokes *{box-sizing:border-box}
+.ink-spokes .is-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ink-spokes .is-mark{position:absolute;transform:translate(-50%,-50%) rotate(var(--is-tilt));padding:0;margin:0;background:none;color:inherit;appearance:none;border:0;border-radius:20%;display:block}
+.ink-spokes button.is-mark{cursor:pointer;touch-action:manipulation;outline-offset:3px;-webkit-tap-highlight-color:transparent}
+.ink-spokes button.is-mark:focus-visible{outline:2px solid currentColor}
+.ink-spokes .is-mark canvas,.ink-spokes .is-mark img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;display:block;pointer-events:none}
+.ink-spokes .is-mark img[hidden],.ink-spokes .is-mark canvas[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.ink-spokes .is-mark{transition:transform var(--is-duration) cubic-bezier(.15,.83,.25,1.16)}.ink-spokes .is-mark.is-selected{transform:translate(-50%,-50%) rotate(var(--is-tilt)) scale(1.055)}}

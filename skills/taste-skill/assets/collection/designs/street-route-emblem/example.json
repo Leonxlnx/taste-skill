@@ -1,0 +1,258 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 1,
+  "pointerY": 0.5,
+  "lag": 0.064,
+  "follow": true,
+  "returnHome": true,
+  "label": "Illustrative heart course through Washington, DC",
+  "paper": "#e5e8e6",
+  "colors": [
+    "#e3274b",
+    "#139d65",
+    "#fbfcf9",
+    "#bfc9c8",
+    "#abdbe7",
+    "#bfdcb3",
+    "#697c78"
+  ],
+  "geoJSON": "",
+  "centerX": 0.566,
+  "centerY": 0.464,
+  "zoom": 1,
+  "footprint": 1,
+  "angle": 0,
+  "weight": 1,
+  "roadWidth": 1,
+  "fidelity": 2.1,
+  "simplify": 0.007,
+  "close": true,
+  "streetLabels": true,
+  "labelScale": 1,
+  "showParks": true,
+  "outline": [
+    {
+      "x": 0.568,
+      "y": 0.788
+    },
+    {
+      "x": 0.424,
+      "y": 0.617
+    },
+    {
+      "x": 0.335,
+      "y": 0.505
+    },
+    {
+      "x": 0.265,
+      "y": 0.38
+    },
+    {
+      "x": 0.266,
+      "y": 0.295
+    },
+    {
+      "x": 0.318,
+      "y": 0.208
+    },
+    {
+      "x": 0.353,
+      "y": 0.16
+    },
+    {
+      "x": 0.456,
+      "y": 0.161
+    },
+    {
+      "x": 0.487,
+      "y": 0.207
+    },
+    {
+      "x": 0.528,
+      "y": 0.256
+    },
+    {
+      "x": 0.568,
+      "y": 0.35
+    },
+    {
+      "x": 0.62,
+      "y": 0.259
+    },
+    {
+      "x": 0.664,
+      "y": 0.208
+    },
+    {
+      "x": 0.694,
+      "y": 0.166
+    },
+    {
+      "x": 0.775,
+      "y": 0.169
+    },
+    {
+      "x": 0.816,
+      "y": 0.214
+    },
+    {
+      "x": 0.856,
+      "y": 0.25
+    },
+    {
+      "x": 0.876,
+      "y": 0.31
+    },
+    {
+      "x": 0.876,
+      "y": 0.37
+    },
+    {
+      "x": 0.817,
+      "y": 0.455
+    },
+    {
+      "x": 0.763,
+      "y": 0.55
+    },
+    {
+      "x": 0.646,
+      "y": 0.697
+    }
+  ],
+  "names": [
+    {
+      "name": "DUPONT CIRCLE",
+      "x": 0.399,
+      "y": 0.404,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "LOGAN CIRCLE",
+      "x": 0.675,
+      "y": 0.408,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "SHAW",
+      "x": 0.887,
+      "y": 0.294,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "DOWNTOWN",
+      "x": 0.677,
+      "y": 0.827,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "WEST END",
+      "x": 0.261,
+      "y": 0.616,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "FOGGY BOTTOM",
+      "x": 0.278,
+      "y": 0.828,
+      "angle": 0,
+      "area": true
+    },
+    {
+      "name": "16th St NW",
+      "x": 0.529,
+      "y": 0.412,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "U St NW",
+      "x": 0.725,
+      "y": 0.207,
+      "angle": 0,
+      "area": false
+    },
+    {
+      "name": "P St NW",
+      "x": 0.257,
+      "y": 0.461,
+      "angle": 0,
+      "area": false
+    },
+    {
+      "name": "M St NW",
+      "x": 0.548,
+      "y": 0.598,
+      "angle": 0,
+      "area": false
+    },
+    {
+      "name": "K St NW",
+      "x": 0.737,
+      "y": 0.707,
+      "angle": 0,
+      "area": false
+    },
+    {
+      "name": "21st St NW",
+      "x": 0.331,
+      "y": 0.58,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "10th St NW",
+      "x": 0.736,
+      "y": 0.314,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "18th St NW",
+      "x": 0.427,
+      "y": 0.742,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "7th St NW",
+      "x": 0.815,
+      "y": 0.638,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "13th St NW",
+      "x": 0.664,
+      "y": 0.263,
+      "angle": -90,
+      "area": false
+    },
+    {
+      "name": "Massachusetts Ave NW",
+      "x": 0.777,
+      "y": 0.694,
+      "angle": 25,
+      "area": false
+    },
+    {
+      "name": "Rhode Island Ave NW",
+      "x": 0.605,
+      "y": 0.496,
+      "angle": -24,
+      "area": false
+    },
+    {
+      "name": "New Hampshire Ave NW",
+      "x": 0.476,
+      "y": 0.308,
+      "angle": -49,
+      "area": false
+    }
+  ]
+}

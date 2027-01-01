@@ -1,0 +1,94 @@
+{
+  "pointerX": 0.457,
+  "pointerY": 0.484,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#f4f3ef",
+  "ink": "#ecece8",
+  "label": "Roll four marbles around a pinwheel of ceramic channels",
+  "colors": [
+    "#8751d7",
+    "#278dd4",
+    "#f1602e",
+    "#0bb5a0"
+  ],
+  "items": [
+    {
+      "angle": 0,
+      "phase": 0.087,
+      "direction": 1
+    },
+    {
+      "angle": 90,
+      "phase": 0.342,
+      "direction": -1
+    },
+    {
+      "angle": 180,
+      "phase": 0.463,
+      "direction": 1
+    },
+    {
+      "angle": 270,
+      "phase": 0.723,
+      "direction": -1
+    }
+  ],
+  "path": [
+    {
+      "x": 0.392,
+      "y": 0.119
+    },
+    {
+      "x": 0.598,
+      "y": 0.118
+    },
+    {
+      "x": 0.736,
+      "y": 0.119
+    },
+    {
+      "x": 0.816,
+      "y": 0.153
+    },
+    {
+      "x": 0.865,
+      "y": 0.223
+    },
+    {
+      "x": 0.869,
+      "y": 0.309
+    },
+    {
+      "x": 0.825,
+      "y": 0.378
+    },
+    {
+      "x": 0.749,
+      "y": 0.399
+    },
+    {
+      "x": 0.682,
+      "y": 0.379
+    },
+    {
+      "x": 0.65,
+      "y": 0.334
+    },
+    {
+      "x": 0.637,
+      "y": 0.285
+    }
+  ],
+  "lane": 0.147,
+  "ball": 0.756,
+  "speed": 0.219,
+  "depth": 0.657,
+  "pigment": 0.612,
+  "trail": 0.448,
+  "angle": -11,
+  "scale": 0.906,
+  "grain": 0.142,
+  "seed": 882
+}

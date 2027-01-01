@@ -1,0 +1,40 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffcf5",
+  "ink": "#28251f",
+  "colors": [
+    "#e25225",
+    "#334339",
+    "#958e7f",
+    "#998765"
+  ],
+  "unit": "minutes",
+  "phase": "batch",
+  "start": 1,
+  "series": [
+    {
+      "name": "Manual",
+      "start": 0,
+      "samples": "178 153 126 116 111 101 96 87 80 75 71 67 62 57 56 50 46 43 41",
+      "anchor": 3
+    },
+    {
+      "name": "Assisted",
+      "start": 3,
+      "samples": "141 118 90 76 64 58 55 51 46 44 41 39 35 33 32 30",
+      "anchor": 5
+    },
+    {
+      "name": "Automatic",
+      "start": 8,
+      "samples": "131 102 77 63 48 39 33 29 24 22 17",
+      "anchor": 4
+    }
+  ],
+  "width": 2.18,
+  "smooth": true,
+  "grid": 5,
+  "highlight": 3,
+  "focus": 11
+}

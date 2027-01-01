@@ -1,0 +1,30 @@
+.bilingual-glass {
+  width:100%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.bilingual-glass .bg-glass {
+  appearance:none;
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  box-sizing:border-box;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  color:inherit;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  cursor:crosshair;
+  -webkit-tap-highlight-color:transparent;
+}
+.bilingual-glass .bg-glass[aria-pressed=true] { cursor:zoom-out }
+.bilingual-glass .bg-glass:focus-visible { outline:2px solid currentColor;outline-offset:-6px }
+.bilingual-glass .bg-glass canvas { position:absolute;inset:0;width:100%;height:100%;pointer-events:none }
+.bilingual-glass .bg-copy { position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap }

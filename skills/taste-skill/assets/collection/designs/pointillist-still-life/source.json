@@ -1,0 +1,19 @@
+{
+  "name": "Pointillist still life",
+  "section": "Pointillist still life",
+  "source": "Mercury",
+  "reviewId": "R112",
+  "url": "https://mercury.com/blog/insights-financial-data-art",
+  "sourceLabel": "Official site",
+  "reference": "https://mercury.com/blog/insights-financial-data-art",
+  "observed": "2026-12-29",
+  "adaptation": "A point print of pears and two vessels uses sample weights as mark budgets. Every layer samples the lighting in its own photograph. Fixed seeds preserve the field as the reader moves over each object.",
+  "interaction": "Change the photographed objects, counts, anchors and heights, then set the points per unit, shadow threshold, color saturation and mark size. Focus with pointer or arrow keys to see the units.",
+  "kind": "Data",
+  "lists": {
+    "layers": [
+      1,
+      8
+    ]
+  }
+}

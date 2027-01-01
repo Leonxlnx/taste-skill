@@ -1,0 +1,29 @@
+{
+  "pointerX": 0.36,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#f4f4f8",
+  "label": "Turn a pleated loop of enamel pins",
+  "colors": [
+    "#eff0f0",
+    "#2f58ce",
+    "#69718c",
+    "#ffffff"
+  ],
+  "scale": 0.99,
+  "columns": 53,
+  "rows": 4,
+  "twist": 2,
+  "span": 0.425,
+  "tilt": 22,
+  "azimuth": -24,
+  "pinLength": 0.313,
+  "gap": 0.114,
+  "softness": 0.48,
+  "highlight": 0.118,
+  "scallop": 0.069,
+  "lobes": 3,
+  "speed": 0.23
+}

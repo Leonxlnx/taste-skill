@@ -1,0 +1,241 @@
+{
+  "label": "Portrait and paintings by Vincent van Gogh",
+  "paper": "#fffefb",
+  "transparent": false,
+  "master": "self",
+  "layout": "Studio",
+  "scale": 0.965,
+  "portraitWidth": 608,
+  "eyesX": 385,
+  "eyesY": 238,
+  "angle": 0,
+  "colors": [
+    "#122630",
+    "#f1e7cc",
+    "#184367",
+    "#8b442b",
+    "#edbd46"
+  ],
+  "ink": 0.821,
+  "screen": 3.85,
+  "stipple": 0.57,
+  "originalScale": 0.944,
+  "items": [
+    {
+      "key": "self",
+      "src": "media/museum/m436532.webp",
+      "title": "Self-Portrait with a Straw Hat",
+      "year": "1887",
+      "artist": "Vincent van Gogh",
+      "credit": "The Metropolitan Museum of Art, 67.187.70a, CC0",
+      "kind": "Portrait",
+      "leftEyeX": 0.345,
+      "leftEyeY": 0.395,
+      "rightEyeX": 0.526,
+      "rightEyeY": 0.404,
+      "x": 120,
+      "y": -65,
+      "width": 608
+    },
+    {
+      "key": "field",
+      "src": "media/museum/m436535.webp",
+      "title": "Wheat Field with Cypresses",
+      "year": "1889",
+      "artist": "Vincent van Gogh",
+      "credit": "The Metropolitan Museum of Art, 1993.132, CC0",
+      "kind": "Painting",
+      "leftEyeX": 0.345,
+      "leftEyeY": 0.395,
+      "rightEyeX": 0.526,
+      "rightEyeY": 0.404,
+      "x": -3,
+      "y": -36,
+      "width": 850
+    },
+    {
+      "key": "iris",
+      "src": "media/museum/m436528.webp",
+      "title": "Irises",
+      "year": "1890",
+      "artist": "Vincent van Gogh",
+      "credit": "The Metropolitan Museum of Art, 58.187, CC0",
+      "kind": "Painting",
+      "leftEyeX": 0.345,
+      "leftEyeY": 0.395,
+      "rightEyeX": 0.526,
+      "rightEyeY": 0.404,
+      "x": -35,
+      "y": 27,
+      "width": 704
+    },
+    {
+      "key": "sunflower",
+      "src": "media/museum/m436524.webp",
+      "title": "Sunflowers",
+      "year": "1887",
+      "artist": "Vincent van Gogh",
+      "credit": "The Metropolitan Museum of Art, 49.41, CC0",
+      "kind": "Painting",
+      "leftEyeX": 0.345,
+      "leftEyeY": 0.395,
+      "rightEyeX": 0.526,
+      "rightEyeY": 0.404,
+      "x": 3,
+      "y": 229,
+      "width": 478
+    }
+  ],
+  "regions": [
+    {
+      "work": "field",
+      "x": 105,
+      "y": 45,
+      "width": 577,
+      "height": 385,
+      "finish": "Natural",
+      "shiftX": -32,
+      "shiftY": 14
+    },
+    {
+      "work": "field",
+      "x": 552,
+      "y": 10,
+      "width": 143,
+      "height": 146,
+      "finish": "Natural",
+      "shiftX": -33,
+      "shiftY": 37
+    },
+    {
+      "work": "field",
+      "x": 552,
+      "y": 46,
+      "width": 233,
+      "height": 301,
+      "finish": "Natural",
+      "shiftX": -1,
+      "shiftY": 18
+    },
+    {
+      "work": "field",
+      "x": 434,
+      "y": 315,
+      "width": 226,
+      "height": 183,
+      "finish": "Natural",
+      "shiftX": 49,
+      "shiftY": -15
+    },
+    {
+      "work": "iris",
+      "x": 55,
+      "y": 103,
+      "width": 214,
+      "height": 349,
+      "finish": "Natural",
+      "shiftX": -14,
+      "shiftY": 32
+    },
+    {
+      "work": "iris",
+      "x": 10,
+      "y": 191,
+      "width": 187,
+      "height": 190,
+      "finish": "Natural",
+      "shiftX": 8,
+      "shiftY": 44
+    },
+    {
+      "work": "sunflower",
+      "x": 55,
+      "y": 335,
+      "width": 227,
+      "height": 163,
+      "finish": "Natural",
+      "shiftX": 36,
+      "shiftY": -24
+    },
+    {
+      "work": "self",
+      "x": 229,
+      "y": 45,
+      "width": 360,
+      "height": 453,
+      "finish": "Natural",
+      "shiftX": 0,
+      "shiftY": 0
+    },
+    {
+      "work": "self",
+      "x": 151,
+      "y": 105,
+      "width": 182,
+      "height": 117,
+      "finish": "Natural",
+      "shiftX": -16,
+      "shiftY": 15
+    },
+    {
+      "work": "self",
+      "x": 494,
+      "y": 45,
+      "width": 143,
+      "height": 156,
+      "finish": "Natural",
+      "shiftX": 18,
+      "shiftY": 0
+    },
+    {
+      "work": "self",
+      "x": 348,
+      "y": 10,
+      "width": 204,
+      "height": 120,
+      "finish": "Ochre",
+      "shiftX": 36,
+      "shiftY": 11
+    },
+    {
+      "work": "self",
+      "x": 229,
+      "y": 294,
+      "width": 110,
+      "height": 204,
+      "finish": "Proof",
+      "shiftX": 0,
+      "shiftY": -32
+    },
+    {
+      "work": "self",
+      "x": 297,
+      "y": 372,
+      "width": 118,
+      "height": 126,
+      "finish": "Proof",
+      "shiftX": 34,
+      "shiftY": -31
+    },
+    {
+      "work": "self",
+      "x": 512,
+      "y": 242,
+      "width": 112,
+      "height": 96,
+      "finish": "Indigo",
+      "shiftX": 15,
+      "shiftY": -95
+    },
+    {
+      "work": "self",
+      "x": 498,
+      "y": 379,
+      "width": 134,
+      "height": 119,
+      "finish": "Natural",
+      "shiftX": 23,
+      "shiftY": -16
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "piece": "series",
+  "background": "#ffffff",
+  "material": "#fafafa",
+  "colors": [
+    "#ff4d6f",
+    "#ffc449",
+    "#5ad949",
+    "#00cddb",
+    "#604dff",
+    "#ef3fcb"
+  ],
+  "scale": 1,
+  "spacing": 1,
+  "tilt": 0,
+  "dispersion": 1,
+  "grain": 0.175,
+  "seed": 263,
+  "speed": 0,
+  "pattern": "93/75",
+  "elevation": 35.264,
+  "relief": 1,
+  "facets": 4,
+  "satellites": 3,
+  "rings": 2,
+  "orbitAngle": 46,
+  "separation": 1,
+  "gloss": 0.9,
+  "hueShift": 0
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Luminous portrait emblems with foreground details",
+  "section": "Luminous portrait emblems with foreground details",
+  "source": "Spotify for Artists",
+  "reviewId": "R363",
+  "url": "https://artists.spotify.com/home",
+  "sourceLabel": "Official site",
+  "reference": "https://artists.spotify.com/home",
+  "observed": "2026-12-29",
+  "adaptation": "Three fashion portraits sit in a pool of colored light with a botanical contour behind each subject. A small emblem and a real photographic swatch complete the composition.",
+  "interaction": "Move horizontally across the image, tap a position or use the arrow keys to select a portrait. Each portrait carries its own light, motif, print and framing.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      15
+    ]
+  }
+}

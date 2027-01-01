@@ -1,0 +1,67 @@
+{
+  "label": "Glass workshop",
+  "images": [
+    {
+      "src": "media/scroll/bottles.webp",
+      "alt": "Single flowers in clear glass vases",
+      "ratio": 0.81,
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/crowd.webp",
+      "alt": "A room filled with handmade glass vessels",
+      "ratio": 1.22,
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/blob.webp",
+      "alt": "A glassblower shapes a bright gather of glass",
+      "ratio": 0.84,
+      "x": 52,
+      "y": 14
+    },
+    {
+      "src": "media/scenes/torch.webp",
+      "alt": "Hands moving glass through a blue and orange flame",
+      "ratio": 1.04,
+      "x": 47,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/stem.webp",
+      "alt": "A glassworker at the mouth of a furnace",
+      "ratio": 0.97,
+      "x": 35,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/team.webp",
+      "alt": "A small hot shop team working together",
+      "ratio": 1.2,
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scroll/craft.webp",
+      "alt": "A glassworker taking a piece from the furnace",
+      "ratio": 0.78,
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/scenes/glasses.webp",
+      "alt": "Yellow, green and blue drinking glasses",
+      "ratio": 1,
+      "x": 50,
+      "y": 50
+    }
+  ],
+  "start": 3,
+  "align": 36.85,
+  "gap": 1.04,
+  "paper": "#f3ece0",
+  "duration": 470,
+  "portraitAlign": 50
+}

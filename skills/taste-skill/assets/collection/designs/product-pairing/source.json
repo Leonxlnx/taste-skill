@@ -1,0 +1,13 @@
+{
+  "name": "Product pairing",
+  "section": "Compare products under a shared light",
+  "source": "Discord Nitro",
+  "reviewId": "R426",
+  "url": "https://discord.com/nitro",
+  "sourceLabel": "Official site",
+  "reference": "https://discord.com/nitro",
+  "observed": "2026-12-29",
+  "adaptation": "Two photographs share a studio floor. Color from each image blends into its own light and reflects along its lower edge. Switch either object while keeping the other in view.",
+  "interaction": "Move the light with the pointer or arrow keys. Tap an object or use its arrows to change that side of the pairing. Home restores the starting light.",
+  "kind": "Artwork"
+}

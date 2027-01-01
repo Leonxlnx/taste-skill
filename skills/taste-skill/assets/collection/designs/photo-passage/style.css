@@ -1,0 +1,19 @@
+.view-photo-passage{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-photo-passage>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-photo-passage{user-select:none;-webkit-user-select:none}
+.view-photo-passage .passages{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));position:absolute;inset:auto 0 0;padding:clamp(36px,8cqh,84px) clamp(12px,4cqw,65px) clamp(10px,4cqh,42px);gap:clamp(6px,1.35cqw,18px);background:linear-gradient(to top,rgba(8,9,10,.74),rgba(8,9,10,.54) 54%,transparent);pointer-events:none}
+.view-photo-passage .passages[hidden]{display:none}
+.view-photo-passage .passages button{appearance:none;display:flex;align-items:center;text-align:start;gap:.8em;border:none;border-top:1px solid rgba(255,255,255,.48);background:none;color:#fff;padding:.46em 0 0;min-width:0;height:clamp(44px,6.6cqh,60px);font-family:inherit;font-weight:500;font-size:clamp(13px,1.42cqw,19px);letter-spacing:-.02em;pointer-events:auto;cursor:pointer;text-shadow:0 1px 5px #0007}
+.view-photo-passage .passages button[aria-current],.view-photo-passage .passages button:hover{border-color:white;box-shadow:inset 0 2px 0 white}
+.view-photo-passage .passages button:focus-visible{outline:2px solid white;outline-offset:3px}
+.view-photo-passage .passages .caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.view-photo-passage .passages .number{font-size:clamp(11px,.95cqw,14px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+.view-photo-passage .passages[data-density=names] .number,.view-photo-passage .passages[data-density=numbers] .caption{display:none}
+.view-photo-passage .passages[data-density=numbers]{gap:3px;padding-inline:6px}
+.view-photo-passage .passages[data-density=numbers] .number{font-size:13px}
+.view-photo-passage .passages[data-density=numbers] button{justify-content:center}
+@container(max-width:546px){
+ .view-photo-passage .passages{padding-bottom:4px;padding-top:32px}
+ .view-photo-passage .passages button{padding-top:1px}
+}
+

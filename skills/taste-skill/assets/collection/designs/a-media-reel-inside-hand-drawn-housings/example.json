@@ -1,0 +1,63 @@
+{
+  "captionFont": "\"IBM Plex Mono\",monospace",
+  "label": "Aquarium monitors",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.34,
+  "duration": 0.64,
+  "paper": "#e3ecf2",
+  "ink": "#101d3c",
+  "colors": [
+    "#b8a7ff",
+    "#f2a576",
+    "#e6cd48",
+    "#7bcbb6",
+    "#f88eb2"
+  ],
+  "items": [
+    {
+      "name": "Colony",
+      "src": "media/cuts/swarm.webp",
+      "knobs": 2,
+      "aerial": true
+    },
+    {
+      "name": "Lines",
+      "src": "media/cuts/tentacles.webp",
+      "knobs": 3,
+      "aerial": false
+    },
+    {
+      "name": "Drift",
+      "src": "media/cuts/pair.webp",
+      "knobs": 1,
+      "aerial": true
+    },
+    {
+      "name": "Night light",
+      "src": "media/cuts/moon.webp",
+      "knobs": 2,
+      "aerial": false
+    },
+    {
+      "name": "Pulse",
+      "src": "media/cuts/comb.webp",
+      "knobs": 1,
+      "aerial": true
+    },
+    {
+      "name": "Bloom",
+      "src": "media/cuts/deep.webp",
+      "knobs": 3,
+      "aerial": false
+    }
+  ],
+  "gutter": 0.14,
+  "size": 0.397,
+  "aspect": 1.55,
+  "jitter": 0.94,
+  "angle": 9,
+  "stroke": 0.0045,
+  "cord": true,
+  "seed": 47
+}

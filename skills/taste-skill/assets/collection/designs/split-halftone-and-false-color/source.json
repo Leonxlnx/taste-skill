@@ -1,0 +1,15 @@
+{
+  "name": "Split halftone and false color",
+  "section": "Split halftone and false color",
+  "source": "Ai in Design Report 2026",
+  "reviewId": "R025",
+  "url": "https://stateofaidesign.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/ai-in-design-report-2026",
+  "observed": "2026-12-29",
+  "adaptation": "A movable boundary changes a dahlia from an engraved two-ink screen to a five-color gradient map. The two sides stay registered through the exposure change.",
+  "interaction": "Move across the print to compare the screens. Move vertically to change the ink coverage. Edit the ramp, print pitch, exposure curve and amount of native color.",
+  "kind": "Effect",
+  "award": "Site of the Day · Aug 26, 2026",
+  "recording": "https://www.awwwards.com/inspiration/chapters-header-animation-ai-in-design-report-2026-1"
+}

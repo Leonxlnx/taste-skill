@@ -1,0 +1,19 @@
+{
+  "name": "Contribution comparison",
+  "section": "Comparing a category across groups",
+  "source": "Mercury Treasury",
+  "reviewId": "R330",
+  "url": "https://mercury.com/treasury",
+  "sourceLabel": "Official site",
+  "reference": "https://mercury.com/treasury",
+  "observed": "2026-12-29",
+  "adaptation": "Each circle’s area represents a group total. A named slice carries the same color across groups. Select a contributor to align its slices at twelve o’clock and see its share of each group and the combined total.",
+  "interaction": "Choose a name or tap a slice. Use the arrow keys to compare other contributors. Home returns to the complete breakdown. The counts and percentages stay visible when a slice is too small to tap.",
+  "kind": "Data",
+  "lists": {
+    "sets": [
+      0,
+      12
+    ]
+  }
+}

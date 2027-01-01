@@ -1,0 +1,19 @@
+{
+  "name": "Sensor returns around a top-down object",
+  "section": "Sensor returns around a top-down object",
+  "source": "Waymo",
+  "reviewId": "R311",
+  "url": "https://waymo.com/waymo-driver/",
+  "sourceLabel": "Official site",
+  "reference": "https://waymo.com/waymo-driver/",
+  "observed": "2026-12-29",
+  "adaptation": "Two intermittent polar scans surround a top-down vehicle model. A revolving band of denser returns leaves an adjustable afterglow, with an explicit sample-data label.",
+  "interaction": "Use a transparent image of a vehicle or instrument. Move its origin, adjust the scan channels or load measured polar returns to replace the simulated points.",
+  "kind": "Data",
+  "lists": {
+    "sensors": [
+      1,
+      8
+    ]
+  }
+}

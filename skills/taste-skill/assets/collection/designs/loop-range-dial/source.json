@@ -1,0 +1,19 @@
+{
+  "name": "Loop range dial",
+  "section": "Audio and timeline selection",
+  "source": "Linear",
+  "reviewId": "R266",
+  "url": "https://linear.app/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/d503d4d3-2098-4d36-a2bd-f274666d2942?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A waveform wraps around a time dial. Two handles bound a luminous slice of the signal. The center shows its duration and both endpoints.",
+  "interaction": "Drag a handle to trim the selection. Drag the lit waveform or the center readout to shift both endpoints. Use Tab to select a handle and the arrow keys to step through tenths of a second.",
+  "kind": "Effect",
+  "lists": {
+    "points": [
+      2,
+      512
+    ]
+  }
+}

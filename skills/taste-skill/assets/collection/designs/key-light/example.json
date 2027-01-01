@@ -1,0 +1,490 @@
+{
+  "alt": "Video editing shortcuts",
+  "background": "#060a0c",
+  "caseColor": "#111a1e",
+  "keyColor": "#232e32",
+  "legendColor": "#d0dbe1",
+  "lamp": "#b4ffe1",
+  "accent": "#f0fff9",
+  "font": "Inter Tight",
+  "fontWeight": 475,
+  "keySize": 1,
+  "spacing": 0.089,
+  "radius": 0.085,
+  "depth": 0.065,
+  "glow": 1,
+  "fade": 0.82,
+  "zoom": 1,
+  "phoneKeys": 9.2,
+  "icon": "media/pixelart/camera.png",
+  "initial": 3,
+  "duration": 390,
+  "interactive": true,
+  "shortcuts": [
+    {
+      "label": "Set in point",
+      "keys": [
+        "I"
+      ],
+      "legend": "I"
+    },
+    {
+      "label": "Set out point",
+      "keys": [
+        "O"
+      ],
+      "legend": "O"
+    },
+    {
+      "label": "Mark clip",
+      "keys": [
+        "X"
+      ],
+      "legend": "X"
+    },
+    {
+      "label": "Split clip",
+      "keys": [
+        "Shift",
+        "D"
+      ],
+      "legend": "⇧ D"
+    },
+    {
+      "label": "Add marker",
+      "keys": [
+        "M"
+      ],
+      "legend": "M"
+    },
+    {
+      "label": "Toggle playback",
+      "keys": [
+        "Space"
+      ],
+      "legend": "Space"
+    },
+    {
+      "label": "Clear marks",
+      "keys": [
+        "Shift",
+        "X"
+      ],
+      "legend": "⇧ X"
+    }
+  ],
+  "rows": [
+    [
+      {
+        "key": "Escape",
+        "label": "Esc",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "1",
+        "label": "!\n1",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "2",
+        "label": "@\n2",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "3",
+        "label": "#\n3",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "4",
+        "label": "$\n4",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "5",
+        "label": "%\n5",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "6",
+        "label": "^\n6",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "7",
+        "label": "&\n7",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "8",
+        "label": "*\n8",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "9",
+        "label": "(\n9",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "0",
+        "label": ")\n0",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "-",
+        "label": "_\n-",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "=",
+        "label": "+\n=",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "Backspace",
+        "label": "Backspace",
+        "units": 2,
+        "align": "left"
+      },
+      {
+        "key": "Icon",
+        "label": "",
+        "units": 1,
+        "align": "center"
+      }
+    ],
+    [
+      {
+        "key": "Tab",
+        "label": "Tab",
+        "units": 1.6,
+        "align": "left"
+      },
+      {
+        "key": "Q",
+        "label": "Q",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "W",
+        "label": "W",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "E",
+        "label": "E",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "R",
+        "label": "R",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "T",
+        "label": "T",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "Y",
+        "label": "Y",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "U",
+        "label": "U",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "I",
+        "label": "I",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "O",
+        "label": "O",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "P",
+        "label": "P",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "[",
+        "label": "{\n[",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "]",
+        "label": "}\n]",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "\\",
+        "label": "|\n\\",
+        "units": 1.4,
+        "align": "left"
+      },
+      {
+        "key": "PageUp",
+        "label": "PgUp",
+        "units": 1,
+        "align": "center"
+      }
+    ],
+    [
+      {
+        "key": "CapsLock",
+        "label": "Caps",
+        "units": 1.8,
+        "align": "left"
+      },
+      {
+        "key": "A",
+        "label": "A",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "S",
+        "label": "S",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "D",
+        "label": "D",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "F",
+        "label": "F",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "G",
+        "label": "G",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "H",
+        "label": "H",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "J",
+        "label": "J",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "K",
+        "label": "K",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "L",
+        "label": "L",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": ";",
+        "label": ":\n;",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "'",
+        "label": "\"\n'",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "Enter",
+        "label": "Return",
+        "units": 2.2,
+        "align": "left"
+      },
+      {
+        "key": "PageDown",
+        "label": "PgDn",
+        "units": 1,
+        "align": "center"
+      }
+    ],
+    [
+      {
+        "key": "Shift",
+        "label": "Shift",
+        "units": 2.25,
+        "align": "left"
+      },
+      {
+        "key": "Z",
+        "label": "Z",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "X",
+        "label": "X",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "C",
+        "label": "C",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "V",
+        "label": "V",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "B",
+        "label": "B",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "N",
+        "label": "N",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "M",
+        "label": "M",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": ",",
+        "label": "<\n,",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": ".",
+        "label": ">\n.",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "/",
+        "label": "?\n/",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "ShiftRight",
+        "label": "Shift",
+        "units": 1.75,
+        "align": "left"
+      },
+      {
+        "key": "ArrowUp",
+        "label": "▲",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "Fn",
+        "label": "Fn",
+        "units": 1,
+        "align": "center"
+      }
+    ],
+    [
+      {
+        "key": "Control",
+        "label": "⌃",
+        "units": 1.2,
+        "align": "center"
+      },
+      {
+        "key": "Alt",
+        "label": "⌥",
+        "units": 1.2,
+        "align": "center"
+      },
+      {
+        "key": "Meta",
+        "label": "⌘",
+        "units": 1.2,
+        "align": "center"
+      },
+      {
+        "key": "Space",
+        "label": "",
+        "units": 7.65,
+        "align": "center"
+      },
+      {
+        "key": "MetaRight",
+        "label": "⌘",
+        "units": 1.35,
+        "align": "center"
+      },
+      {
+        "key": "Gap",
+        "label": "",
+        "units": 0.4,
+        "align": "center"
+      },
+      {
+        "key": "ArrowLeft",
+        "label": "◀",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "ArrowDown",
+        "label": "▼",
+        "units": 1,
+        "align": "center"
+      },
+      {
+        "key": "ArrowRight",
+        "label": "▶",
+        "units": 1,
+        "align": "center"
+      }
+    ]
+  ]
+}

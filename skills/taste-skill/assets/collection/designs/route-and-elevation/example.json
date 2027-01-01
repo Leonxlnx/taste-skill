@@ -1,0 +1,96 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffefb",
+  "ink": "#15293c",
+  "colors": [
+    "#dc4316",
+    "#19354d",
+    "#ebece6",
+    "#ffffff",
+    "#a2d4e4"
+  ],
+  "route": [
+    {
+      "x": 0.144,
+      "y": 0.505
+    },
+    {
+      "x": 0.31,
+      "y": 0.345
+    },
+    {
+      "x": 0.482,
+      "y": 0.418
+    },
+    {
+      "x": 0.631,
+      "y": 0.35
+    },
+    {
+      "x": 0.727,
+      "y": 0.522
+    },
+    {
+      "x": 0.768,
+      "y": 0.689
+    },
+    {
+      "x": 0.652,
+      "y": 0.624
+    },
+    {
+      "x": 0.411,
+      "y": 0.546
+    },
+    {
+      "x": 0.217,
+      "y": 0.676
+    }
+  ],
+  "profile": "12 13 14 16 24 22 15 11 11 13 22 24 31 25 21 17 26 27 35 33 32 21 18 15 13 12 16 13 11 14 18 22 23 25 23 19 18 16 14 11 9 10 14 13 11",
+  "elevationUnit": "m",
+  "distanceUnit": "km",
+  "distanceFactor": 0.001,
+  "finish": "Finish",
+  "stops": [
+    {
+      "at": 0,
+      "name": "Trailhead"
+    },
+    {
+      "at": 0.313,
+      "name": "First climb"
+    },
+    {
+      "at": 0.539,
+      "name": "Water stop"
+    },
+    {
+      "at": 0.737,
+      "name": "Lookout"
+    },
+    {
+      "at": 0.861,
+      "name": "Last turn"
+    }
+  ],
+  "focus": 3,
+  "line": 4.7,
+  "zoom": 1,
+  "snap": true,
+  "split": 0.635,
+  "geoJSON": "",
+  "distanceLabel": "Distance",
+  "heightLabel": "Elevation",
+  "checkpointLabel": "Checkpoint",
+  "previous": "Previous checkpoint",
+  "next": "Next checkpoint",
+  "mapLabel": "Route checkpoints",
+  "missingLabel": "No elevation data",
+  "stationaryLabel": "No route distance",
+  "profileOnly": false,
+  "profileDistance": 5,
+  "columnProfile": false,
+  "showReadout": true
+}

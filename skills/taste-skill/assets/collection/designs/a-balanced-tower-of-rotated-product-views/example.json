@@ -1,0 +1,43 @@
+{
+  "pointerX": 0,
+  "pointerY": 0.5,
+  "lag": 0.19,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#e8e1d5",
+  "floor": "#d7cec0",
+  "light": "#fff8eb",
+  "shade": "#30241b",
+  "label": "Spread the camera stack for inspection",
+  "spread": 0.24,
+  "shadow": 0.89,
+  "fit": 0.89,
+  "correction": 23,
+  "seat": 0.008,
+  "grain": 0.036,
+  "seed": 414,
+  "items": [
+    {
+      "name": "Camera 01 · View 180°",
+      "src": "media/turntable/camera-view-18.webp",
+      "angle": 0,
+      "offset": 0,
+      "width": 1
+    },
+    {
+      "name": "Camera 01 · View 320°",
+      "src": "media/turntable/camera-view-32.webp",
+      "angle": -8,
+      "offset": 0.026,
+      "width": 1
+    },
+    {
+      "name": "Camera 01 · View 30°",
+      "src": "media/turntable/camera-view-03.webp",
+      "angle": 12,
+      "offset": -0.031,
+      "width": 1
+    }
+  ],
+  "cutout": false
+}

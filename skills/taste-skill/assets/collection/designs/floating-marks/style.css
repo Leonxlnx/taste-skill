@@ -1,0 +1,4 @@
+.floating-marks{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden}
+.floating-marks .lattice{position:absolute;inset:0;pointer-events:none;background-position:center;background-size:var(--step) var(--step);background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to bottom,var(--rule) 1px,transparent 1px);mask-image:linear-gradient(to bottom,#000 22%,#000b 62%,transparent 93%)}
+.floating-marks .plate{position:absolute;display:grid;place-items:center;pointer-events:none;transform-origin:center;box-sizing:border-box}
+.floating-marks img{display:block;object-fit:contain;pointer-events:none;user-select:none;max-width:none}

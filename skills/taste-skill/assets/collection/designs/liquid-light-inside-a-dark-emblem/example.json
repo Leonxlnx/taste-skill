@@ -1,0 +1,33 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.838,
+  "pointerY": 0.494,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.088,
+  "scale": 0.886,
+  "strength": 1,
+  "speed": 0.295,
+  "text": "a",
+  "mode": "Text",
+  "mask": "Alpha",
+  "threshold": 0.46,
+  "weight": 832,
+  "label": "Move the light inside a letter",
+  "paper": "#08090c",
+  "colors": [
+    "#b9d1ff",
+    "#5b66bd",
+    "#fff4d2",
+    "#fa7641",
+    "#2c1832"
+  ],
+  "rim": 0.01,
+  "height": 0.145,
+  "slope": 0.23,
+  "frequency": 1.946,
+  "halo": 0.757
+}

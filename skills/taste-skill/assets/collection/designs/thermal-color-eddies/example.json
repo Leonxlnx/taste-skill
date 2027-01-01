@@ -1,0 +1,22 @@
+{
+  "paper": "#152717",
+  "colors": [
+    "#798036",
+    "#f16249",
+    "#ed88ad",
+    "#e6d9fc",
+    "#8cf7ec",
+    "#6ac1fe"
+  ],
+  "centerX": 0.54,
+  "centerY": 0.49,
+  "angle": -24,
+  "stretch": 1.55,
+  "curl": 0.96,
+  "band": 0.145,
+  "grain": 0.72,
+  "scale": 1.09,
+  "speed": 0.44,
+  "seed": 267,
+  "strength": 1
+}

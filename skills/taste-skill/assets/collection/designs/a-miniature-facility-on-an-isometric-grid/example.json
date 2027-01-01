@@ -1,0 +1,50 @@
+{
+  "font": "\"IBM Plex Mono\", monospace",
+  "paper": "#fff8eb",
+  "colors": [
+    "#344756",
+    "#f7f1e7",
+    "#bcbdaf",
+    "#fe9b2b",
+    "#91a3ad",
+    "#51544e"
+  ],
+  "ink": "#242d34",
+  "name": "Print workshop",
+  "units": [
+    {
+      "name": "Cyan",
+      "paint": "#419fae",
+      "plates": 5
+    },
+    {
+      "name": "Vermilion",
+      "paint": "#de5636",
+      "plates": 2
+    },
+    {
+      "name": "Yellow",
+      "paint": "#f3b945",
+      "plates": 3
+    },
+    {
+      "name": "Black",
+      "paint": "#40484a",
+      "plates": 4
+    }
+  ],
+  "grid": true,
+  "gantry": true,
+  "rails": true,
+  "lettering": true,
+  "station": 2,
+  "speed": 0.26,
+  "angle": 34,
+  "elevation": 31,
+  "scale": 0.98,
+  "stroke": 0.0165,
+  "grain": 0.119,
+  "seed": 691,
+  "extraLift": 0.46,
+  "space": 0.15
+}

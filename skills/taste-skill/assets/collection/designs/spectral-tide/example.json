@@ -1,0 +1,22 @@
+{
+  "background": "#fbfbfa",
+  "colors": [
+    "#ffaf45",
+    "#d859c4",
+    "#08b7c8",
+    "#422b90"
+  ],
+  "scale": 1,
+  "strength": 1,
+  "centerX": 0.5,
+  "centerY": 0.49,
+  "opening": 0.68,
+  "rings": 3,
+  "dispersion": 1,
+  "roughness": 1,
+  "bursts": 34,
+  "seed": 817,
+  "speed": 0.7,
+  "interactive": true,
+  "pixelStep": 1
+}

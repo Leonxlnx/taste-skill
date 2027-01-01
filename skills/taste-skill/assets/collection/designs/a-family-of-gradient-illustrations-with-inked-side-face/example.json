@@ -1,0 +1,53 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fff1ad",
+  "sun": "#ffd3be",
+  "ink": "#17162a",
+  "light": "#fff8eb",
+  "colors": [
+    "#836bfc",
+    "#fc82be",
+    "#ffb772",
+    "#fa7843",
+    "#ffe773",
+    "#fbb9f7",
+    "#55abef",
+    "#56eac5",
+    "#d0f998"
+  ],
+  "label": "Play three illustrated audio devices",
+  "speed": 0.52,
+  "depth": 22,
+  "outline": 1.04,
+  "angle": 29,
+  "tilt": 0.72,
+  "gap": 0.064,
+  "fit": 0.96,
+  "items": [
+    {
+      "model": "cassette",
+      "a": 0,
+      "b": 1,
+      "c": 2,
+      "src": ""
+    },
+    {
+      "model": "deck",
+      "a": 3,
+      "b": 5,
+      "c": 4,
+      "src": ""
+    },
+    {
+      "model": "keys",
+      "a": 6,
+      "b": 7,
+      "c": 8,
+      "src": ""
+    }
+  ]
+}

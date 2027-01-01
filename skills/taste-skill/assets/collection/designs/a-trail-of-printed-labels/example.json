@@ -1,0 +1,71 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Lay down an archive print",
+  "paper": "#353329",
+  "ink": "#f7f0dc",
+  "items": [
+    {
+      "name": "The national parks preserve wild life",
+      "src": "media/prints/wildlife.webp",
+      "size": 1.02
+    },
+    {
+      "name": "Mission Bells, c. 1915",
+      "src": "media/crates/mission.webp",
+      "size": 1.35
+    },
+    {
+      "name": "Buckingham Fountain",
+      "src": "media/prints/fountain.webp",
+      "size": 0.93
+    },
+    {
+      "name": "Know your birds",
+      "src": "media/prints/hawks.webp",
+      "size": 0.84
+    },
+    {
+      "name": "Pueblos of the Southwest",
+      "src": "media/prints/pueblos.webp",
+      "size": 0.93
+    },
+    {
+      "name": "Home of Ramona, 1900",
+      "src": "media/crates/ramona.webp",
+      "size": 1.19
+    },
+    {
+      "name": "Protect your parks",
+      "src": "media/prints/parks.webp",
+      "size": 0.8
+    },
+    {
+      "name": "New York City municipal airports",
+      "src": "media/prints/airport.webp",
+      "size": 0.97
+    },
+    {
+      "name": "Protect birds",
+      "src": "media/prints/birds.webp",
+      "size": 1.12
+    }
+  ],
+  "title": "West Coast",
+  "weight": 750,
+  "spacing": -0.066,
+  "size": 0.164,
+  "scatter": 14,
+  "slant": 9,
+  "spread": 0.82,
+  "life": 2.6,
+  "capacity": 10,
+  "seed": 170,
+  "grain": 0.121,
+  "speed": 0.555,
+  "guide": true
+}

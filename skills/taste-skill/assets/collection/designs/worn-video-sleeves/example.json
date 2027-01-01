@@ -1,0 +1,91 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 5,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#181a1b",
+  "ink": "#eee7d9",
+  "colors": [
+    "#e45235",
+    "#f5c862",
+    "#8bb7e9",
+    "#d1d2b5"
+  ],
+  "items": [
+    {
+      "name": "North",
+      "src": "media/scroll/sea.webp",
+      "year": "1991",
+      "sleeve": "",
+      "imprint": "Nº 31"
+    },
+    {
+      "name": "Keeping Time",
+      "src": "media/scroll/spot.webp",
+      "year": "1994",
+      "sleeve": "",
+      "imprint": "Nº 32"
+    },
+    {
+      "name": "In Transit",
+      "src": "media/scroll/express.webp",
+      "year": "1997",
+      "sleeve": "",
+      "imprint": "Nº 33"
+    },
+    {
+      "name": "Dawn",
+      "src": "media/scroll/mist.webp",
+      "year": "2000",
+      "sleeve": "",
+      "imprint": "Nº 34"
+    },
+    {
+      "name": "Solo",
+      "src": "media/scroll/red.webp",
+      "year": "2003",
+      "sleeve": "",
+      "imprint": "Nº 35"
+    },
+    {
+      "name": "The Mirror",
+      "src": "media/scroll/white.webp",
+      "year": "2006",
+      "sleeve": "",
+      "imprint": "Nº 36"
+    },
+    {
+      "name": "Last Light",
+      "src": "media/scroll/aerial.webp",
+      "year": "2009",
+      "sleeve": "",
+      "imprint": "Nº 37"
+    },
+    {
+      "name": "Kelp",
+      "src": "media/scroll/kelpforest.webp",
+      "year": "2012",
+      "sleeve": "",
+      "imprint": "Nº 38"
+    },
+    {
+      "name": "Altitude",
+      "src": "media/scroll/haze.webp",
+      "year": "2015",
+      "sleeve": "",
+      "imprint": "Nº 39"
+    }
+  ],
+  "arc": 15,
+  "spacing": 1.04,
+  "ratio": 0.628,
+  "scale": 1,
+  "depth": 0.51,
+  "edgeWear": 0.79,
+  "seed": 179,
+  "grain": 0.25,
+  "spotlight": 1.35
+}

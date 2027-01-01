@@ -1,0 +1,23 @@
+{
+  "name": "Route index",
+  "section": "Browse an image collection by theme",
+  "source": "Apple Wallet",
+  "reviewId": "R375",
+  "url": "https://www.apple.com/wallet/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/wallet/",
+  "observed": "2026-12-29",
+  "adaptation": "Colored routes lead to a single selected image. Each stop in this collection opens a public domain poster. The lines gather behind the work and separate again on either side.",
+  "interaction": "Choose a stop, swipe the artwork or use the arrow keys to visit the next work. Open the index to see every route in order, including full titles.",
+  "kind": "Background",
+  "lists": {
+    "routes": [
+      1,
+      4
+    ],
+    "items": [
+      1,
+      36
+    ]
+  }
+}

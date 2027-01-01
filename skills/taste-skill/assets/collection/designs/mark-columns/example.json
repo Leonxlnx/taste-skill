@@ -1,0 +1,119 @@
+{
+  "label": "Development tools and languages",
+  "pauseLabel": "Pause movement",
+  "playLabel": "Resume movement",
+  "stepLabel": "Advance one tile",
+  "font": "Inter Tight, sans-serif",
+  "weight": 690,
+  "paper": "#f1f3f8",
+  "shadow": "#283347",
+  "shadowOpacity": 0.14,
+  "columns": 2,
+  "fitColumns": true,
+  "gap": 0.125,
+  "inset": 0.102,
+  "crop": 0.168,
+  "radius": 0.114,
+  "stagger": 0.5,
+  "markScale": 1,
+  "speed": 0.082,
+  "interactive": true,
+  "marks": [
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png",
+      "paper": "#fff",
+      "layout": "row",
+      "scale": 1,
+      "ink": "#202027"
+    },
+    {
+      "name": "Ruby",
+      "src": "media/devicon/ruby.png",
+      "paper": "#ffcbc3",
+      "layout": "row",
+      "scale": 0.98,
+      "ink": "#32141b"
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "paper": "#ffffff",
+      "layout": "stack",
+      "scale": 0.97,
+      "ink": "#234463"
+    },
+    {
+      "name": "C++",
+      "src": "media/devicon/cplusplus.png",
+      "paper": "#111928",
+      "layout": "image",
+      "scale": 0.97,
+      "ink": "#fafafa"
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png",
+      "paper": "#fff",
+      "layout": "row",
+      "scale": 1.04,
+      "ink": "#111112"
+    },
+    {
+      "name": "JavaScript",
+      "src": "media/devicon/javascript.png",
+      "paper": "#ffffff",
+      "layout": "image",
+      "scale": 0.96,
+      "ink": "#1b1b1b"
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png",
+      "paper": "#ffffff",
+      "layout": "row",
+      "scale": 0.97,
+      "ink": "#211934"
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "paper": "#e6f4ff",
+      "layout": "image",
+      "scale": 0.95,
+      "ink": "#18191d"
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "paper": "#fff",
+      "layout": "row",
+      "scale": 1.06,
+      "ink": "#272421"
+    },
+    {
+      "name": "Go",
+      "src": "media/devicon/go.png",
+      "paper": "#c3f1ef",
+      "layout": "row",
+      "scale": 1.05,
+      "ink": "#0e454d"
+    },
+    {
+      "name": "Node.js",
+      "src": "media/devicon/nodejs.png",
+      "paper": "#fff",
+      "layout": "row",
+      "scale": 0.93,
+      "ink": "#19392b"
+    },
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "paper": "#132942",
+      "layout": "stack",
+      "scale": 1,
+      "ink": "#f8faff"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.541,
+  "pointerY": 0.537,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "text": "S",
+  "mode": "Text",
+  "mask": "Alpha",
+  "weight": 870,
+  "threshold": 0.42,
+  "paper": "#151720",
+  "ink": "#ded1aa",
+  "colors": [
+    "#7c735b",
+    "#f4e3b1"
+  ],
+  "label": "Rock the engraved mark in the light",
+  "lines": 121,
+  "position": 0.617,
+  "baseline": 0.51,
+  "tilt": -6,
+  "relief": 0.042,
+  "softness": 0.076,
+  "scale": 0.964,
+  "fade": 0.234,
+  "light": 1.04,
+  "speed": 0.27,
+  "grain": 0.146,
+  "seed": 634
+}

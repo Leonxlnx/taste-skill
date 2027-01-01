@@ -1,0 +1,51 @@
+.view-workflow-with-revisions{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-workflow-with-revisions>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-workflow-with-revisions{user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-workflow-with-revisions > canvas{pointer-events:none}
+.view-workflow-with-revisions figure{position:absolute;inset:0;margin:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.view-workflow-with-revisions figure *{box-sizing:border-box}
+.view-workflow-with-revisions .route{position:relative;margin:0;width:100%;isolation:isolate}
+.view-workflow-with-revisions .route svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:-1}
+.view-workflow-with-revisions button{appearance:none;display:block;padding:0;border:0;border-radius:0;color:inherit;background:transparent;font:inherit;line-height:1.1;cursor:pointer;text-align:inherit}
+.view-workflow-with-revisions button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view-workflow-with-revisions ol{display:contents;list-style:none;padding:0;margin:0}
+.view-workflow-with-revisions li{position:absolute;display:block}
+.view-workflow-with-revisions .step{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;justify-content:start}
+.view-workflow-with-revisions .art{position:relative;display:block;flex:none;pointer-events:none}
+.view-workflow-with-revisions .art canvas{display:block;width:100%;height:100%}
+.view-workflow-with-revisions .text{min-width:0;display:flex;flex-direction:column;align-items:inherit;gap:var(--space);max-width:100%}
+.view-workflow-with-revisions .line{display:flex;font-size:var(--size);gap:.45em;align-items:baseline;line-height:1.15;justify-content:center;max-width:100%}
+.view-workflow-with-revisions .line small{color:var(--quiet);font-family:var(--mono);font-size:max(12px,.62em);letter-spacing:-.02em}
+.view-workflow-with-revisions strong{letter-spacing:-.025em;font-weight:550;min-width:0}
+.view-workflow-with-revisions .nodeTitle{font-size:var(--size)}
+.view-workflow-with-revisions .value{font-size:var(--sub);color:var(--soft);line-height:1.2}
+.view-workflow-with-revisions .explain{font-size:var(--note);line-height:1.27;margin-top:3px;text-wrap:balance;max-width:27em}
+.view-workflow-with-revisions .step[aria-pressed=false] .explain{display:none}
+.view-workflow-with-revisions :is(.step[aria-pressed=true],.step:hover) :is(.line,.line small){color:var(--accent)}
+.view-workflow-with-revisions .step[aria-pressed=true] .value{color:inherit}
+.view-workflow-with-revisions .step[aria-pressed=true] strong{text-decoration:underline;text-decoration-thickness:1.4px;text-underline-offset:3px}
+.view-workflow-with-revisions .port{position:absolute;display:flex;align-items:center;gap:clamp(7px,1.3cqw,20px)}
+.view-workflow-with-revisions .port .text{align-items:flex-start;line-height:1.1;gap:4px}
+.view-workflow-with-revisions .port small{font-family:var(--mono);font-size:max(12px,var(--note));color:var(--soft)}
+.view-workflow-with-revisions .port strong{font-size:var(--size)}
+.view-workflow-with-revisions .revision{position:absolute;display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:500;line-height:1.1;font-size:var(--sub);gap:.5em;color:var(--rev);background:var(--bg);padding:0 12px;white-space:nowrap;letter-spacing:-.005em}
+.view-workflow-with-revisions .revision:hover,.view-workflow-with-revisions .revision[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.view-workflow-with-revisions .revision[hidden]{display:none}
+.view-workflow-with-revisions .visually{position:absolute;height:1px;width:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.view-workflow-with-revisions .down .step{flex-direction:row;align-items:center;text-align:left;gap:clamp(10px,4cqw,24px)}
+.view-workflow-with-revisions .down .text{align-items:flex-start}
+.view-workflow-with-revisions .down .line{justify-content:flex-start}
+.view-workflow-with-revisions .down .revision{writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 0;min-width:44px}
+.view-workflow-with-revisions .tight .port .text{flex-direction:row;align-items:baseline;gap:7px}
+.view-workflow-with-revisions .tight .port strong{font-size:clamp(15px,2.45cqw,18px)}
+.view-workflow-with-revisions .port small,.view-workflow-with-revisions .port strong,.view-workflow-with-revisions .nodeTitle,.view-workflow-with-revisions .value{display:block;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+.view-workflow-with-revisions .empty{display:flex;justify-content:center;align-items:center;font-size:19px}
+.view-workflow-with-revisions .step .art canvas{transition:transform 180ms ease-out}
+.view-workflow-with-revisions .step:hover .art canvas{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.view-workflow-with-revisions .step .art canvas{transition:none!important;transform:none!important}}
+.view-workflow-with-revisions .text :is(.nodeTitle,.value){white-space:normal;overflow-wrap:anywhere;line-height:1.16}
+.view-workflow-with-revisions .route.down{margin-inline:auto}
+.view-workflow-with-revisions .route .text{flex-shrink:0}
+.view-workflow-with-revisions .route.down .step .text{flex-shrink:1}
+.view-workflow-with-revisions .route .port .text{flex-shrink:1}
+.view-workflow-with-revisions .explain{overflow-wrap:anywhere}

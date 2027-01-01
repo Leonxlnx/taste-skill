@@ -1,0 +1,51 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#12151a",
+  "ink": "#e9eef5",
+  "colors": [
+    "#ff8662",
+    "#65d7ad",
+    "#a390ff"
+  ],
+  "groups": [
+    {
+      "name": "Intake",
+      "maximum": 15,
+      "count": 11,
+      "shape": "Diamond"
+    },
+    {
+      "name": "Review",
+      "maximum": 24,
+      "count": 8,
+      "shape": "Hexagon"
+    },
+    {
+      "name": "Delivery",
+      "maximum": 36,
+      "count": 23,
+      "shape": "Square"
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": 2
+    },
+    {
+      "from": 2,
+      "to": 3
+    },
+    {
+      "from": 3,
+      "to": 1
+    }
+  ],
+  "columns": 8,
+  "marker": 0.716,
+  "padding": 0.091,
+  "cornerRadius": 9,
+  "stroke": 1.2,
+  "speed": 0.36
+}

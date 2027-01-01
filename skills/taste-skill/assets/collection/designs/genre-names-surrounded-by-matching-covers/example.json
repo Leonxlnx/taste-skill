@@ -1,0 +1,154 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Issues by topic",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.52,
+  "items": [
+    {
+      "name": "Water",
+      "font": "\"Bricolage Grotesque\"",
+      "covers": [
+        {
+          "name": "White catamaran sailing on bright turquoise water",
+          "src": "media/scenes/cat.webp"
+        },
+        {
+          "name": "A white boat sails alone on turquoise water",
+          "src": "media/scenes/surface.webp"
+        },
+        {
+          "name": "Sea turtle swimming through school of fish",
+          "src": "media/scenes/shoal.webp"
+        },
+        {
+          "name": "Coastal road through forest by sea",
+          "src": "media/scenes/island.webp"
+        }
+      ]
+    },
+    {
+      "name": "Flight",
+      "font": "\"Bebas Neue\"",
+      "covers": [
+        {
+          "name": "New York City municipal airports",
+          "src": "media/prints/airport.webp"
+        },
+        {
+          "name": "Know your birds",
+          "src": "media/prints/hawks.webp"
+        },
+        {
+          "name": "Protect birds",
+          "src": "media/prints/birds.webp"
+        },
+        {
+          "name": "Adler Planetarium",
+          "src": "media/prints/planetarium.webp"
+        }
+      ]
+    },
+    {
+      "name": "Movement",
+      "font": "\"Unbounded\"",
+      "covers": [
+        {
+          "name": "The Get Down 1",
+          "src": "media/outdoor/outdoor-8.webp"
+        },
+        {
+          "name": "Person doing skateboard trick",
+          "src": "media/outdoor/outdoor-35.webp"
+        },
+        {
+          "name": "Brooke Cagle 2017-06-01",
+          "src": "media/outdoor/outdoor-25.webp"
+        },
+        {
+          "name": "Millennial Pink",
+          "src": "media/outdoor/outdoor-1.webp"
+        }
+      ]
+    },
+    {
+      "name": "Colour",
+      "font": "\"Barlow Condensed\"",
+      "covers": [
+        {
+          "name": "A lime cut in half on a white background",
+          "src": "media/scroll/green.webp"
+        },
+        {
+          "name": "A grapefruit cut in half on a yellow and orange background",
+          "src": "media/scroll/blush.webp"
+        },
+        {
+          "name": "Halved orange on white background",
+          "src": "media/scroll/round.webp"
+        },
+        {
+          "name": "Sliced lemons arranged on a yellow background",
+          "src": "media/scroll/yellow.webp"
+        }
+      ]
+    },
+    {
+      "name": "Work",
+      "font": "\"Archivo\"",
+      "covers": [
+        {
+          "name": "People working with molten glass",
+          "src": "media/scenes/smelt.webp"
+        },
+        {
+          "name": "A man weaving colorful threads on a traditional wooden loom",
+          "src": "media/scenes/maker.webp"
+        },
+        {
+          "name": "Sewing workshop with colorful thread spools",
+          "src": "media/scenes/sewing.webp"
+        },
+        {
+          "name": "Three colored glass goblets on white",
+          "src": "media/scenes/glasses.webp"
+        }
+      ]
+    },
+    {
+      "name": "Place",
+      "font": "\"Handjet\"",
+      "covers": [
+        {
+          "name": "A figure in a courtyard of concrete columns",
+          "src": "media/form/facade.webp"
+        },
+        {
+          "name": "Fire-red steel stairs",
+          "src": "media/form/flight.webp"
+        },
+        {
+          "name": "Concrete terraces against a blue sky",
+          "src": "media/form/sky.webp"
+        },
+        {
+          "name": "Dark coat beside a door",
+          "src": "media/form/coat.webp"
+        }
+      ]
+    }
+  ],
+  "paper": "#ef6033",
+  "ink": "#211817",
+  "colors": [
+    "#fff1c8"
+  ],
+  "weight": 730,
+  "size": 0.116,
+  "cover": 0.197,
+  "rotation": 13,
+  "spread": 0.329,
+  "hover": true
+}

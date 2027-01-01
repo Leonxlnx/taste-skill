@@ -1,0 +1,15 @@
+{
+  "name": "Branches and progress traces",
+  "source": "Linear",
+  "url": "https://linear.app/",
+  "section": "Project planning · milestone dependencies and forecasts",
+  "observed": "2026-12-28",
+  "interaction": "One timeline divides into linked milestone tracks. The adjacent plot layers bars, cumulative traces, date markers and a hatched cutoff region.",
+  "adaptation": "Choose a sound department to connect its milestones with daily scene counts and a running total. Each view also works alone. Selection and scrubbing extend the still reference.",
+  "kind": "data",
+  "reviewId": "N38",
+  "mobbin": "https://mobbin.com/sites/sections/310c96f7-e776-47d5-bcbf-4871dcda726a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/310c96f7-e776-47d5-bcbf-4871dcda726a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

@@ -1,0 +1,60 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Camera bodies",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.85,
+  "paper": "#17161b",
+  "ink": "#16141c",
+  "colors": [
+    "#ffd451",
+    "#95b59d",
+    "#8cadfa",
+    "#ed765a",
+    "#ebe6da"
+  ],
+  "items": [
+    {
+      "name": "AE–1",
+      "src": "media/analog/analog-19.webp",
+      "profile": "6",
+      "tilt": -11,
+      "overhang": 1.19
+    },
+    {
+      "name": "Super 8",
+      "src": "media/analog/analog-12.webp",
+      "profile": "12",
+      "tilt": 6,
+      "overhang": 1.31
+    },
+    {
+      "name": "FED–3",
+      "src": "media/objects/retro.webp",
+      "profile": "3",
+      "tilt": -14,
+      "overhang": 1.17
+    },
+    {
+      "name": "FE",
+      "src": "media/analog/analog-24.webp",
+      "profile": "8",
+      "tilt": 9,
+      "overhang": 1.14
+    },
+    {
+      "name": "EM",
+      "src": "media/analog/analog-25.webp",
+      "profile": "9",
+      "tilt": 16,
+      "overhang": 1.15
+    }
+  ],
+  "size": 0.206,
+  "height": 1.236,
+  "bend": 0.073,
+  "spring": 0.12,
+  "gutter": 0.32,
+  "shadow": 0.49
+}

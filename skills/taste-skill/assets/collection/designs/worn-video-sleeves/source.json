@@ -1,0 +1,21 @@
+{
+  "name": "Worn video sleeves",
+  "section": "Worn video sleeves",
+  "source": "Arc's Portfolio",
+  "reviewId": "R091",
+  "url": "https://www.arcmarumo.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/arcs-portfolio",
+  "observed": "2026-12-29",
+  "adaptation": "Nine imaginary film editions use a common jacket grid. The front covers include separately lit spines, worn corners and long, hairline scratches.",
+  "interaction": "Select a tape or drag the shelf to turn its cover forward. Set arc depth, spotlight, spacing, wear and cover ratio. An optional sleeve file overrides each jacket.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Nov 29, 2026",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/vhs-tape-slider-arcs-portfolio"
+}

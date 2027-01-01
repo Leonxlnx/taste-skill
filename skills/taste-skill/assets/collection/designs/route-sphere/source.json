@@ -1,0 +1,15 @@
+{
+  "name": "Globe with flight paths",
+  "source": "GitHub",
+  "url": "https://github.com/",
+  "section": "Illuminated routes above the globe",
+  "observed": "2026-12-28",
+  "interaction": "Fine arcs leave points on a dotted globe, rise above the bright rim and disappear behind its shaded face.",
+  "adaptation": "A tilted Atlantic view uses a turquoise dawn and amber great-circle routes. The moving lights, drag rotation and pause control are additions.",
+  "kind": "data",
+  "reviewId": "N34",
+  "references": [],
+  "mobbin": "https://mobbin.com/sites/sections/c28b4e25-f037-4f5e-8a7c-29ba3e40b5c5?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reference": "https://mobbin.com/sites/sections/c28b4e25-f037-4f5e-8a7c-29ba3e40b5c5?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

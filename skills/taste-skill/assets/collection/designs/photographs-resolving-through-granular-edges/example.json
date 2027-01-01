@@ -1,0 +1,31 @@
+{
+  "image": "media/form/diagonal.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.49,
+  "pointerY": 0.47,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 737,
+  "grain": 0.077,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.329,
+  "backImage": "media/form/shadow.webp",
+  "rearX": 0.5,
+  "rearY": 0.5,
+  "rearZoom": 1,
+  "label": "Move through the grain into the second photograph",
+  "paper": "#faf5ed",
+  "colors": [
+    "#301c13",
+    "#ffdfaf",
+    "#fcf7e6"
+  ],
+  "particles": 0.84,
+  "coarse": 1.55,
+  "scatter": 0.38,
+  "edge": 0.097
+}

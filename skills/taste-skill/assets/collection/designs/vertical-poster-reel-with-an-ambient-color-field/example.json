@@ -1,0 +1,60 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Travel posters",
+  "first": 4,
+  "wrap": true,
+  "swipe": 0.467,
+  "duration": 0.85,
+  "paper": "#0b090f",
+  "ink": "#f7f6f1",
+  "colors": [
+    "#070707"
+  ],
+  "items": [
+    {
+      "name": "Fire watch",
+      "src": "media/prints/fire.webp"
+    },
+    {
+      "name": "Star chart",
+      "src": "media/prints/planetarium.webp"
+    },
+    {
+      "name": "Ski school",
+      "src": "media/prints/winter.webp"
+    },
+    {
+      "name": "Fountain",
+      "src": "media/prints/fountain.webp"
+    },
+    {
+      "name": "Air mail",
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "name": "Bluebird",
+      "src": "media/prints/birds.webp"
+    },
+    {
+      "name": "Field notes",
+      "src": "media/prints/hawks.webp"
+    },
+    {
+      "name": "Windbreak",
+      "src": "media/prints/plains.webp"
+    },
+    {
+      "name": "Spare our trees",
+      "src": "media/prints/trees.webp"
+    }
+  ],
+  "height": 0.685,
+  "separation": 0.052,
+  "aspect": 0.66,
+  "light": 0.54,
+  "vivid": 1.55,
+  "caption": true,
+  "grain": 0.25,
+  "seed": 412
+}

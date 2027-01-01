@@ -1,0 +1,23 @@
+{
+  "name": "Marble maze silhouette",
+  "section": "Marble maze silhouette",
+  "source": "Microsoft",
+  "reviewId": "R001",
+  "url": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "sourceLabel": "Official site",
+  "reference": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "observed": "2026-12-29",
+  "adaptation": "A machined pinwheel replaces the brain-shaped maze. An arc-length lookup keeps each bead and its color at the same speed as the path turns sharply.",
+  "interaction": "Change every shared path point, then give individual channels a rotation, direction and start phase. Adjust stroke width and ball size together, or scrub the motion.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      14
+    ],
+    "path": [
+      2,
+      64
+    ]
+  }
+}

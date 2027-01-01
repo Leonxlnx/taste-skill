@@ -1,0 +1,13 @@
+{
+  "name": "Hidden-line viewer",
+  "section": "Inspect a 3D model in linework",
+  "source": "Raycast",
+  "reviewId": "R122",
+  "url": "https://www.raycast.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.raycast.com/",
+  "observed": "2026-12-29",
+  "adaptation": "An orthographic drawing of a screw-lock clip and split ring uses a depth buffer to hide the distant edges. Select a part to pick it out in color. The model comes from the included Studio clip design.",
+  "interaction": "Drag to orbit, tap a part or choose it by name. Arrow keys rotate the model and Home restores the starting view. Toggle the dashed rear edges to check what the surface hides.",
+  "kind": "Artwork"
+}

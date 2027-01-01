@@ -1,0 +1,21 @@
+{
+  "name": "Refracted image edges",
+  "section": "Refracted image edges",
+  "source": "Adam Perlis",
+  "reviewId": "R087",
+  "url": "https://adamperlis.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/adam-perlis",
+  "observed": "2026-12-29",
+  "adaptation": "A strip of glazed plates travels through two independently refracting edge zones. The center is an exact image sample and the colored fringes stay at the perimeter.",
+  "interaction": "Sweep across to move the strip. Vertical motion shifts the optical center. Tune edge width, separation, bend, spacing, start item and speed. Each record has an editable crop.",
+  "kind": "Effect",
+  "award": "Site of the Day · Dec 27, 2026",
+  "lists": {
+    "items": [
+      1,
+      15
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/liquid-glass-app-carousel-adam-perlis"
+}

@@ -1,0 +1,105 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "items": [
+    {
+      "src": "media/fluent-reef/dolphin.png",
+      "name": "Dolphin",
+      "shape": "diagonal",
+      "size": 1.27
+    },
+    {
+      "src": "media/fluent-reef/tropical-fish.png",
+      "name": "Tropical fish",
+      "shape": "wide",
+      "size": 1.04
+    },
+    {
+      "src": "media/fluent-reef/crab.png",
+      "name": "Crab",
+      "shape": "round",
+      "size": 0.93
+    },
+    {
+      "src": "media/fluent-reef/seal.png",
+      "name": "Seal",
+      "shape": "wide",
+      "size": 1.07
+    },
+    {
+      "src": "media/fluent-reef/blowfish.png",
+      "name": "Blowfish",
+      "shape": "round",
+      "size": 0.82
+    },
+    {
+      "src": "media/fluent-reef/lobster.png",
+      "name": "Lobster",
+      "shape": "tall",
+      "size": 1.1
+    },
+    {
+      "src": "media/fluent-reef/squid.png",
+      "name": "Squid",
+      "shape": "round",
+      "size": 1.17
+    },
+    {
+      "src": "media/fluent-reef/fish.png",
+      "name": "Fish",
+      "shape": "wide",
+      "size": 1.03
+    },
+    {
+      "src": "media/fluent-reef/shark.png",
+      "name": "Shark",
+      "shape": "wide",
+      "size": 1.26
+    },
+    {
+      "src": "media/fluent-reef/turtle.png",
+      "name": "Turtle",
+      "shape": "wide",
+      "size": 0.93
+    },
+    {
+      "src": "media/fluent-reef/octopus.png",
+      "name": "Octopus",
+      "shape": "round",
+      "size": 1
+    },
+    {
+      "src": "media/fluent-reef/shrimp.png",
+      "name": "Shrimp",
+      "shape": "round",
+      "size": 1.19
+    },
+    {
+      "src": "media/fluent-reef/spiral-shell.png",
+      "name": "Spiral shell",
+      "shape": "tall",
+      "size": 0.88
+    },
+    {
+      "src": "media/fluent-reef/jellyfish.png",
+      "name": "Jellyfish",
+      "shape": "tall",
+      "size": 1
+    }
+  ],
+  "paper": "#e9f2f8",
+  "ink": "#152632",
+  "title": "404",
+  "label": "Replay the falling sea creatures",
+  "weight": 720,
+  "spacing": -0.05,
+  "scale": 1,
+  "seed": 47,
+  "amount": 23,
+  "gravity": 2.79,
+  "friction": 0.59,
+  "bounce": 0.32,
+  "interval": 0.139,
+  "rate": 1,
+  "firstFrame": 1.324,
+  "outline": 0.025
+}

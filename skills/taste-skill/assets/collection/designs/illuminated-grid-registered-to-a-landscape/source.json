@@ -1,0 +1,20 @@
+{
+  "name": "Illuminated grid registered to a landscape",
+  "section": "Illuminated grid registered to a landscape",
+  "source": "EDOLUS",
+  "reviewId": "R177",
+  "url": "https://edolus.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/edolus",
+  "observed": "2026-12-29",
+  "adaptation": "A lunar photograph with editable ground registration replaces the desert. A viewfinder restores the original lunar surface inside the inspection field, while moving signals follow a shared perspective grid.",
+  "interaction": "Drag the focus frame or move it with the arrow keys. Fit four control points to another landscape and tune the number of grid paths, beams, falloff and crop.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Oct 4, 2026",
+  "lists": {
+    "anchors": [
+      4,
+      4
+    ]
+  }
+}

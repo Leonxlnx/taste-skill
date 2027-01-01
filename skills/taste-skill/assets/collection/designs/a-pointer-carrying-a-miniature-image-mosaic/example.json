@@ -1,0 +1,79 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.564,
+  "pointerY": 0.512,
+  "lag": 0.102,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the contact sheet across the title",
+  "paper": "#f4f3ec",
+  "ink": "#192723",
+  "colors": [
+    "#df4026",
+    "#aabaad"
+  ],
+  "title": "Club practice",
+  "weight": 575,
+  "seed": 614,
+  "items": [
+    {
+      "name": "A red running track curves under a clear blue sky",
+      "src": "media/cuts/lane.webp"
+    },
+    {
+      "name": "An empty running track curves toward the stadium",
+      "src": "media/cuts/track.webp"
+    },
+    {
+      "name": "Skateboarding at skatepark in Perth",
+      "src": "media/cuts/shadows.webp"
+    },
+    {
+      "name": "An orange subway train waits at a station platform",
+      "src": "media/cuts/city.webp"
+    },
+    {
+      "name": "Skateboarder jumping at concrete skatepark",
+      "src": "media/cuts/sunset.webp"
+    },
+    {
+      "name": "Climbing rope and carabiners attached to rock face of rock",
+      "src": "media/cuts/rope.webp"
+    },
+    {
+      "name": "A bench sitting in front of a window in a train",
+      "src": "media/cuts/bench.webp"
+    },
+    {
+      "name": "Person jumping on skateboard in silhouette",
+      "src": "media/cuts/jump.webp"
+    },
+    {
+      "name": "Woman rock climbing steep cliff face",
+      "src": "media/cuts/face.webp"
+    },
+    {
+      "name": "Person climbing textured rock wall",
+      "src": "media/cuts/hand.webp"
+    },
+    {
+      "name": "Jellyfish swimming in dark blue water",
+      "src": "media/cuts/deep.webp"
+    },
+    {
+      "name": "Person doing skateboard trick",
+      "src": "media/outdoor/outdoor-35.webp"
+    },
+    {
+      "name": "Female models on the catwalk",
+      "src": "media/outdoor/outdoor-32.webp"
+    }
+  ],
+  "radius": 3,
+  "cell": 0.131,
+  "spacing": 0.045,
+  "falloff": 0.633,
+  "exposure": 0.39,
+  "rotate": 0,
+  "paint": 0.093
+}

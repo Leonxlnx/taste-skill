@@ -1,0 +1,6 @@
+.view-stepped-image-reveal{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-stepped-image-reveal>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-stepped-image-reveal{user-select:none;isolation:isolate}
+.view-stepped-image-reveal[role=slider]{cursor:ew-resize;touch-action:pan-y;outline:none}
+.view-stepped-image-reveal[role=slider]:focus-visible::after{content:"";position:absolute;inset:5px;border:2px solid #fff;box-shadow:0 0 0 2px #121212,0 0 0 2px #121212 inset;pointer-events:none}
+

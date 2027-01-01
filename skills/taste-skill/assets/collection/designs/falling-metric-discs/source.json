@@ -1,0 +1,20 @@
+{
+  "name": "Falling metric discs",
+  "section": "Falling metric discs",
+  "source": "Aventura Dental Arts",
+  "reviewId": "R128",
+  "url": "https://aventuradentalarts.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/aventura-dental-arts",
+  "observed": "2026-12-29",
+  "adaptation": "A shallow collecting bowl receives a mixture of hand-sized counters. Actual collisions and the slope of the boundary carry the discs toward the middle. Drag a counter to disturb the pile.",
+  "interaction": "Change the numbers, notes and disc sizes, adjust gravity or replay the drop with Enter. On small discs, point, tap or press Left and Right for the full reading. Reduced motion skips the fall.",
+  "kind": "Data",
+  "award": "Site of the Day · Mar 19, 2026",
+  "lists": {
+    "metrics": [
+      1,
+      20
+    ]
+  }
+}

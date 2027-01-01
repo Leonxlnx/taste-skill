@@ -1,0 +1,19 @@
+{
+  "name": "Metallic range glyphs",
+  "section": "Metallic range glyphs",
+  "source": "Robinhood Gold",
+  "reviewId": "R306",
+  "url": "https://robinhood.com/us/en/gold/",
+  "sourceLabel": "Official site",
+  "reference": "https://robinhood.com/us/en/gold/",
+  "observed": "2026-12-29",
+  "adaptation": "A shared temperature range replaces market data. A hard reflection and a slender dark edge describe a rolled body in cool steel. The chosen day takes a copper finish.",
+  "interaction": "Set the outer and inner readings independently for each day, plus units and material. Move over a day, tap it or step through the records with arrow keys.",
+  "kind": "Data",
+  "lists": {
+    "samples": [
+      1,
+      32
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Nested comparison chart",
+  "source": "Claude",
+  "url": "https://claude.com/",
+  "section": "Models · cost and capability chart",
+  "observed": "2026-12-28",
+  "interaction": "Rectangles share a bottom-left corner. Each successive tier is taller and wider, with its label in the exposed area.",
+  "adaptation": "The sample compares pixel dimensions. Heights and widths follow the data. A narrow container moves labels onto the upper edges to keep the figures legible.",
+  "kind": "data",
+  "reviewId": "A03",
+  "mobbin": "https://mobbin.com/sites/sections/9a9ef5bc-ad77-4e19-851d-1a84f4c3cb64?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/9a9ef5bc-ad77-4e19-851d-1a84f4c3cb64?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

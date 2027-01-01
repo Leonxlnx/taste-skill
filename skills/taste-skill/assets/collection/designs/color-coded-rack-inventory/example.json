@@ -1,0 +1,65 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#ffd149",
+  "colors": [
+    "#ff572b",
+    "#197caf",
+    "#93a3a8"
+  ],
+  "ink": "#313735",
+  "enclosure": "#fffcf2",
+  "states": [
+    {
+      "code": "a",
+      "label": "Compute"
+    },
+    {
+      "code": "b",
+      "label": "Storage"
+    },
+    {
+      "code": "c",
+      "label": "Standby"
+    }
+  ],
+  "racks": [
+    {
+      "name": "R1",
+      "slots": "bbbbaabba"
+    },
+    {
+      "name": "R2",
+      "slots": "abbbaaabb"
+    },
+    {
+      "name": "R3",
+      "slots": "aaabbbbac"
+    },
+    {
+      "name": "R4",
+      "slots": "aabbaabcb"
+    },
+    {
+      "name": "R5",
+      "slots": "babbaaaaa"
+    },
+    {
+      "name": "R6",
+      "slots": "abccbabaa"
+    },
+    {
+      "name": "R7",
+      "slots": "bbbabaaba"
+    },
+    {
+      "name": "R8",
+      "slots": "aabaaabbb"
+    }
+  ],
+  "first": 3,
+  "gap": 0.26,
+  "margin": 0.16,
+  "grid": 0.9,
+  "seed": 647
+}

@@ -1,0 +1,4 @@
+.view-milestone-flag{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-milestone-flag>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-milestone-flag:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-milestone-flag{touch-action:pan-y;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}

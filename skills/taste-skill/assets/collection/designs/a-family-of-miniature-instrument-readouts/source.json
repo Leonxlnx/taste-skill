@@ -1,0 +1,23 @@
+{
+  "name": "A family of miniature instrument readouts",
+  "section": "A family of miniature instrument readouts",
+  "source": "Teenage Engineering TX-6",
+  "reviewId": "R350",
+  "url": "https://teenage.engineering/products/tx-6",
+  "sourceLabel": "Official site",
+  "reference": "https://teenage.engineering/products/tx-6",
+  "observed": "2026-12-29",
+  "adaptation": "Forty miniature weather and survey displays share a two-ink, 30 by 40 pixel grid. The display language includes compass bearings, an aperture dial, split gauges, a tide profile, height maps and illuminated instrument legends.",
+  "interaction": "Point to a face or step through the collection with the arrow keys. Click or press Enter to inspect that display at a larger pixel scale. Use Escape to close. Reorder faces or adjust individual readings, limits and units.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      40
+    ],
+    "history": [
+      1,
+      256
+    ]
+  }
+}

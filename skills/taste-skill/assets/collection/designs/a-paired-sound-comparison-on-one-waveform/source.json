@@ -1,0 +1,14 @@
+{
+  "name": "A paired sound comparison on one waveform",
+  "section": "A paired sound comparison on one waveform",
+  "source": "Quiet Cubes",
+  "reviewId": "R405",
+  "url": "https://quietcubes.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/quiet-cubes",
+  "observed": "2026-12-29",
+  "adaptation": "Two sample arrays share a centered envelope and a calibrated horizontal scale. A dim outline keeps the previous condition in view. The readout reports a relative signal ratio instead of an unsupported decibel claim.",
+  "interaction": "Switch conditions, select peak or RMS, paste measurements or change the shared time interval. The ratio is first over second, calculated before visual tapering. In Takes mode, a row selects its recording on the common time axis. Cue lines are specified in the same units as the recording lengths.",
+  "kind": "Data",
+  "award": "Site of the Day · Dec 6, 2025"
+}

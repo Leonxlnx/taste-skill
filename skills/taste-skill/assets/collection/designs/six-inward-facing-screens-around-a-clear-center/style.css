@@ -1,0 +1,4 @@
+.view-six-inward-facing-screens-around-a-clear-center{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-six-inward-facing-screens-around-a-clear-center>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-six-inward-facing-screens-around-a-clear-center:focus-visible{outline:1px solid #141414;outline-offset:-4px}
+.view-six-inward-facing-screens-around-a-clear-center:focus-visible::after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #141414;outline:2px solid #fcfcfa}

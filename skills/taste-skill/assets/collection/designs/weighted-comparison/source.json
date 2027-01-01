@@ -1,0 +1,19 @@
+{
+  "name": "Weighted comparison",
+  "section": "Category shares",
+  "source": "Notion",
+  "reviewId": "R262",
+  "url": "https://www.notion.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/eec3382d-7cd8-4ed4-859e-667ac316a987?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A hanging balance compares two to six parts of a total. Each picture’s area follows its quantity. Every arm hangs from the center of mass of the items below it.",
+  "interaction": "Select an item for its contribution and note. Tap it again or press Escape to return to the total. The arrow keys move between items. Pull a weight with a mouse to set its arm moving.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      2,
+      6
+    ]
+  }
+}

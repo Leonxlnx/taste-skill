@@ -1,0 +1,20 @@
+{
+  "name": "Chapter dial",
+  "section": "Media navigation",
+  "source": "MyHealthPrac",
+  "reviewId": "R393",
+  "url": "https://www.myhealthprac.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/myhealthprac",
+  "observed": "2026-12-29",
+  "adaptation": "A fixed needle marks the current chapter. Stills, titles and start times travel together along a curved scale.",
+  "interaction": "Select a still or drag the dial. Arrow keys step through chapters. Enter cues the current chapter again.",
+  "kind": "Data",
+  "award": "Site of the Day · Jul 11, 2025",
+  "lists": {
+    "chapters": [
+      1,
+      36
+    ]
+  }
+}

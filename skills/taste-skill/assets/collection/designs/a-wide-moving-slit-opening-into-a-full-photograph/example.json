@@ -1,0 +1,59 @@
+{
+  "image": "media/cuts/lane.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.374,
+  "pointerY": 0.588,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "backImage": "media/cuts/track.webp",
+  "rearX": 0.5,
+  "rearY": 0.5,
+  "rearZoom": 1,
+  "label": "Open the field photograph beyond the finish line",
+  "paper": "#17161d",
+  "colors": [
+    "#fff4c8",
+    "#f87022"
+  ],
+  "slit": 0.084,
+  "drift": 0.116,
+  "speed": 0.345,
+  "seed": 718,
+  "lineWidth": 1.18,
+  "noise": 0.013,
+  "route": [
+    {
+      "x": 0.679,
+      "y": -0.025
+    },
+    {
+      "x": 0.615,
+      "y": 0.147
+    },
+    {
+      "x": 0.642,
+      "y": 0.352
+    },
+    {
+      "x": 0.527,
+      "y": 0.621
+    },
+    {
+      "x": 0.476,
+      "y": 0.692
+    },
+    {
+      "x": 0.534,
+      "y": 0.771
+    },
+    {
+      "x": 0.409,
+      "y": 1.04
+    }
+  ],
+  "trace": true,
+  "rotatePortrait": false
+}

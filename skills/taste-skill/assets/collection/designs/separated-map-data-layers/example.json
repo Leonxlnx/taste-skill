@@ -1,0 +1,73 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#151d25",
+  "ink": "#f6f7fa",
+  "colors": [
+    "#415b6a",
+    "#5edfba",
+    "#d0ff7b",
+    "#819baf"
+  ],
+  "layers": [
+    "Streets",
+    "Coverage",
+    "Sensors"
+  ],
+  "sensors": [
+    {
+      "x": 0.16,
+      "y": 0.22,
+      "count": 6
+    },
+    {
+      "x": 0.336,
+      "y": 0.227,
+      "count": 26
+    },
+    {
+      "x": 0.53,
+      "y": 0.237,
+      "count": 46
+    },
+    {
+      "x": 0.63,
+      "y": 0.405,
+      "count": 12
+    },
+    {
+      "x": 0.45,
+      "y": 0.659,
+      "count": 25
+    },
+    {
+      "x": 0.286,
+      "y": 0.762,
+      "count": 40
+    },
+    {
+      "x": 0.157,
+      "y": 0.634,
+      "count": 15
+    },
+    {
+      "x": 0.715,
+      "y": 0.725,
+      "count": 31
+    },
+    {
+      "x": 0.744,
+      "y": 0.552,
+      "count": 21
+    }
+  ],
+  "focus": 2,
+  "turn": 40,
+  "angle": 29,
+  "offset": 0.185,
+  "softness": 0.143,
+  "grid": 29,
+  "grain": 0.159,
+  "seed": 374,
+  "geoJSON": ""
+}

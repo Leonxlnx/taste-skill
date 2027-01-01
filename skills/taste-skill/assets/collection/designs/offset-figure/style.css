@@ -1,0 +1,8 @@
+.offset-figure{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;background-position:center}
+.offset-figure .figure-line{display:flex;align-items:center;width:max-content;white-space:nowrap;line-height:1;font-size:100px;position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+.offset-figure .digits{letter-spacing:-.061em;text-align:right;font-size:1em;line-height:1.08;display:block}
+.offset-figure .flag-wrap{margin-left:.24em;display:flex;align-items:center;position:relative}
+.offset-figure .flag-text{font:500 .145em/1.16 "Inter Tight",sans-serif;letter-spacing:-.01em;white-space:pre;padding:.73em 1.12em .75em;display:inline-block}
+.offset-figure .flag-wrap:before{content:"";position:absolute;right:100%;bottom:100%;height:var(--step);width:var(--step);background:inherit}
+.offset-figure .art-frame{opacity:0;height:.8em;width:auto;display:block;object-fit:contain;image-rendering:pixelated;margin-left:.038em}
+.offset-figure .art-original{display:none}

@@ -1,0 +1,36 @@
+{
+  "font": "\"Inter Tight\",sans-serif",
+  "captionFont": "\"IBM Plex Mono\",monospace",
+  "paper": "#fff4da",
+  "ink": "#322017",
+  "colors": [
+    "#72260d",
+    "#e3590a",
+    "#236950"
+  ],
+  "readings": [
+    {
+      "name": "Shoreline restored",
+      "value": "3,612",
+      "unit": "m"
+    },
+    {
+      "name": "Native trees",
+      "value": "817",
+      "unit": "planted"
+    },
+    {
+      "name": "New wetland",
+      "value": "74.2",
+      "unit": "ha"
+    }
+  ],
+  "particles": 9400,
+  "spread": 0.087,
+  "weight": 1.12,
+  "radius": 0.327,
+  "undulation": 0.13,
+  "cycle": 4.5,
+  "seed": 312,
+  "speed": 0.71
+}

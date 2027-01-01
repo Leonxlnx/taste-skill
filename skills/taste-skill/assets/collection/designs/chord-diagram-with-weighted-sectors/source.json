@@ -1,0 +1,23 @@
+{
+  "name": "Chord diagram with weighted sectors",
+  "section": "Chord diagram with weighted sectors",
+  "source": "Flourish",
+  "reviewId": "R382",
+  "url": "https://flourish.studio/",
+  "sourceLabel": "Official site",
+  "reference": "https://flourish.studio/",
+  "observed": "2026-12-29",
+  "adaptation": "A directed chord chart maps trips between six stops. Each end of a route takes a slot in its own sector. A pointed end indicates arrival, and a short readout reports the selected total.",
+  "interaction": "Point to a sector to bring linked trips forward. Use the arrow keys to visit a stop and Home to show the network. Change the flow data, colors, direction indicators, gaps, arc depth and curvature.",
+  "kind": "Data",
+  "lists": {
+    "stops": [
+      1,
+      14
+    ],
+    "flows": [
+      1,
+      250
+    ]
+  }
+}

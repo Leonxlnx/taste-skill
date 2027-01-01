@@ -1,0 +1,19 @@
+{
+  "name": "A zoomable sunburst with a persistent parent",
+  "section": "A zoomable sunburst with a persistent parent",
+  "source": "Observable",
+  "reviewId": "R385",
+  "url": "https://observablehq.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://observablehq.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A household inventory uses a sunburst to show department, category and object. All sizes are derived from leaf counts. Select a department to fan it around the full circle. The center always leads back up.",
+  "interaction": "Select a ring with a mouse or touch. Arrow keys move among siblings, Enter moves in, and Backspace moves out. Change the tree, visible levels, gap width, colors and easing duration.",
+  "kind": "Data",
+  "lists": {
+    "rows": [
+      1,
+      480
+    ]
+  }
+}

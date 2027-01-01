@@ -1,0 +1,11 @@
+.view-an-overlapping-deck-of-illustrated-categories{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-an-overlapping-deck-of-illustrated-categories>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-an-overlapping-deck-of-illustrated-categories:focus-visible{outline:1px solid #141414;outline-offset:-4px}
+.view-an-overlapping-deck-of-illustrated-categories:focus-visible::after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #141414;outline:2px solid #fcfcfa}
+
+.view-an-overlapping-deck-of-illustrated-categories>.lineup-part{position:absolute;display:block;margin:0;padding:0;cursor:pointer;border:none;background:none;appearance:none;color:inherit;touch-action:manipulation}
+.view-an-overlapping-deck-of-illustrated-categories>.lineup-part>span{position:absolute;display:block;left:50%;border-radius:1em;padding:.28em .68em;font-weight:600;line-height:1.04;white-space:nowrap;letter-spacing:-.02em}
+.view-an-overlapping-deck-of-illustrated-categories>.lineup-part>[hidden]{display:none}
+.view-an-overlapping-deck-of-illustrated-categories>.lineup-part:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-an-overlapping-deck-of-illustrated-categories>.lineup-part:focus-visible>span{outline:3px solid currentColor;outline-offset:3px}
+

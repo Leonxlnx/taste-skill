@@ -1,0 +1,103 @@
+{
+  "font": "\"Space Grotesk\",sans-serif",
+  "paper": "#fafaf6",
+  "ink": "#18201e",
+  "colors": [
+    "#fa4c28",
+    "#64746c"
+  ],
+  "points": [
+    {
+      "year": "1986",
+      "name": "Studio opens"
+    },
+    {
+      "year": "1989",
+      "name": "First edition"
+    },
+    {
+      "year": "1994",
+      "name": "English edition"
+    },
+    {
+      "year": "1999",
+      "name": "Audio archive"
+    },
+    {
+      "year": "2001",
+      "name": "Design library"
+    },
+    {
+      "year": "2004",
+      "name": "Dial collection"
+    },
+    {
+      "year": "2005",
+      "name": "Print lab"
+    },
+    {
+      "year": "2006",
+      "name": "Yearbook"
+    },
+    {
+      "year": "2009",
+      "name": "The workshop"
+    },
+    {
+      "year": "2010",
+      "name": "First residency"
+    },
+    {
+      "year": "2011",
+      "name": "Photography prize"
+    },
+    {
+      "year": "2014",
+      "name": "Summer school"
+    },
+    {
+      "year": "2017",
+      "name": "City museum"
+    },
+    {
+      "year": "2019",
+      "name": "Field notes"
+    },
+    {
+      "year": "2020",
+      "name": "Public archive"
+    },
+    {
+      "year": "2022",
+      "name": "Project rooms"
+    },
+    {
+      "year": "2023",
+      "name": "A new building"
+    },
+    {
+      "year": "2024",
+      "name": "Book fair"
+    },
+    {
+      "year": "2025",
+      "name": "Textile lab"
+    },
+    {
+      "year": "2026",
+      "name": "Forty years"
+    }
+  ],
+  "turns": 4.03,
+  "tilt": 0.474,
+  "offset": 0.226,
+  "stroke": 1.05,
+  "active": 11,
+  "direction": "Inward",
+  "angle": 28,
+  "zoom": 1.11,
+  "weight": 525,
+  "pointLabel": "Studio chronology",
+  "clickOnly": false,
+  "showFoot": true
+}

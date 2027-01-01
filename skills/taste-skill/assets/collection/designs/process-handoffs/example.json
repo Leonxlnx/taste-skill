@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "name": "Explore",
+      "period": "Monday",
+      "description": "Ask new customers where they get stuck.",
+      "outcome": "Interview notes",
+      "image": "",
+      "trace": "Tangle",
+      "peak": 0.98
+    },
+    {
+      "name": "Sketch",
+      "period": "Tuesday",
+      "description": "Draw a shorter route through the first setup.",
+      "outcome": "Flow sketch",
+      "image": "",
+      "trace": "Coil",
+      "peak": 0.92
+    },
+    {
+      "name": "Build",
+      "period": "Wed–Thu",
+      "description": "Turn the sketch into a working prototype.",
+      "outcome": "Prototype",
+      "image": "",
+      "trace": "Orbit",
+      "peak": 0.83
+    },
+    {
+      "name": "Test",
+      "period": "Friday",
+      "description": "Watch people try it and record what needs work.",
+      "outcome": "Revision list",
+      "image": "",
+      "trace": "Wave",
+      "peak": 0.66
+    }
+  ],
+  "label": "Design sprint",
+  "input": "Project brief",
+  "inputImage": "",
+  "from": "Input",
+  "to": "Output",
+  "previous": "Previous stage",
+  "next": "Next stage",
+  "empty": "No stages",
+  "first": 2,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f6ee",
+  "ink": "#152042",
+  "colors": [
+    "#2144cf",
+    "#7786a6",
+    "#c44224",
+    "#ffffff"
+  ],
+  "duration": 600,
+  "follow": true,
+  "steps": true,
+  "stroke": 4.7,
+  "gap": 0.014,
+  "folds": 4,
+  "amplitude": 1,
+  "weight": 540
+}

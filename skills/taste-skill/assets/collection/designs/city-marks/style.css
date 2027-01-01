@@ -1,0 +1,16 @@
+.city-marks{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden}
+.city-marks .field,.city-marks canvas{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
+.city-marks button.field{appearance:none;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-tap-highlight-color:transparent}
+.city-marks button.field:active{cursor:grabbing}
+.city-marks button.field:focus-visible{outline:2px solid var(--focus);outline-offset:-5px}
+.city-marks canvas{pointer-events:none}
+.city-marks img[hidden]{display:none}
+.city-marks .mark{appearance:none;display:block;position:absolute;top:0;left:0;box-sizing:border-box;overflow:hidden;padding:0;margin:0;border:0;border-radius:6px;box-shadow:0 2px 6px #24234708,0 1px 2px #24234709,0 0 0 .7px #2423470b;background:var(--tile);color:var(--ink);font:inherit;text-align:center;user-select:none;transition:opacity .18s,box-shadow .18s}
+.city-marks button.mark{cursor:pointer;touch-action:manipulation}
+.city-marks button.mark:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.city-marks .mark.highlight{box-shadow:0 5px 16px #22214f21,0 0 0 1.3px var(--focus)}
+.city-marks .mark span{display:inline-block;position:absolute;left:50%;top:50%;white-space:pre;width:max-content;font-family:"Inter Tight",sans-serif;font-size:60px;line-height:.91;pointer-events:none}
+.city-marks .mark img{display:none;position:absolute;inset:18% 11%;width:78%;height:64%;object-fit:contain;pointer-events:none}
+.city-marks .mark.has-image img{display:block}
+.city-marks .mark.has-image span{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.city-marks .mark{transition:none}}

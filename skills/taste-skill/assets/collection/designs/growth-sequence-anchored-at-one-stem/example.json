@@ -1,0 +1,240 @@
+{
+  "pointerX": 0.916,
+  "pointerY": 0.499,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move from the first leaves to ripe citrus",
+  "paper": "#283a21",
+  "colors": [
+    "#687549",
+    "#c1cc73"
+  ],
+  "items": [
+    {
+      "name": "Citrus branch, exposure 00",
+      "src": "media/grove/citrus-00.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 01",
+      "src": "media/grove/citrus-01.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 02",
+      "src": "media/grove/citrus-02.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 03",
+      "src": "media/grove/citrus-03.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 04",
+      "src": "media/grove/citrus-04.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 05",
+      "src": "media/grove/citrus-05.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 06",
+      "src": "media/grove/citrus-06.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 07",
+      "src": "media/grove/citrus-07.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 08",
+      "src": "media/grove/citrus-08.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 09",
+      "src": "media/grove/citrus-09.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 10",
+      "src": "media/grove/citrus-10.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 11",
+      "src": "media/grove/citrus-11.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 12",
+      "src": "media/grove/citrus-12.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 13",
+      "src": "media/grove/citrus-13.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 14",
+      "src": "media/grove/citrus-14.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 15",
+      "src": "media/grove/citrus-15.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 16",
+      "src": "media/grove/citrus-16.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 17",
+      "src": "media/grove/citrus-17.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 18",
+      "src": "media/grove/citrus-18.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 19",
+      "src": "media/grove/citrus-19.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 20",
+      "src": "media/grove/citrus-20.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 21",
+      "src": "media/grove/citrus-21.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 22",
+      "src": "media/grove/citrus-22.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 23",
+      "src": "media/grove/citrus-23.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 24",
+      "src": "media/grove/citrus-24.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 25",
+      "src": "media/grove/citrus-25.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 26",
+      "src": "media/grove/citrus-26.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 27",
+      "src": "media/grove/citrus-27.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 28",
+      "src": "media/grove/citrus-28.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 29",
+      "src": "media/grove/citrus-29.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 30",
+      "src": "media/grove/citrus-30.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 31",
+      "src": "media/grove/citrus-31.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 32",
+      "src": "media/grove/citrus-32.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 33",
+      "src": "media/grove/citrus-33.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 34",
+      "src": "media/grove/citrus-34.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 35",
+      "src": "media/grove/citrus-35.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 36",
+      "src": "media/grove/citrus-36.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 37",
+      "src": "media/grove/citrus-37.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 38",
+      "src": "media/grove/citrus-38.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 39",
+      "src": "media/grove/citrus-39.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 40",
+      "src": "media/grove/citrus-40.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 41",
+      "src": "media/grove/citrus-41.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 42",
+      "src": "media/grove/citrus-42.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 43",
+      "src": "media/grove/citrus-43.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 44",
+      "src": "media/grove/citrus-44.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 45",
+      "src": "media/grove/citrus-45.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 46",
+      "src": "media/grove/citrus-46.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 47",
+      "src": "media/grove/citrus-47.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 48",
+      "src": "media/grove/citrus-48.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 49",
+      "src": "media/grove/citrus-49.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 50",
+      "src": "media/grove/citrus-50.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 51",
+      "src": "media/grove/citrus-51.webp"
+    },
+    {
+      "name": "Citrus branch, exposure 52",
+      "src": "media/grove/citrus-52.webp"
+    }
+  ],
+  "speed": 0.331,
+  "dwell": 0.211,
+  "position": 0.496,
+  "root": 0.999,
+  "height": 1.034,
+  "cast": 0.419,
+  "light": 0.624,
+  "grain": 0.119,
+  "seed": 843,
+  "mode": "Ripen",
+  "reverse": false,
+  "cutout": false,
+  "ahead": 1
+}

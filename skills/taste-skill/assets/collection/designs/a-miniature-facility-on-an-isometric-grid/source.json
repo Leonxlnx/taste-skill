@@ -1,0 +1,19 @@
+{
+  "name": "A miniature facility on an isometric grid",
+  "section": "A miniature facility on an isometric grid",
+  "source": "Illoca",
+  "reviewId": "R265",
+  "url": "https://illoca.unseen.co/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/a67bb39c-e43c-4fac-abbf-7032b9bcde3c?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A printing workshop replaces the reference plant. Successive print heads, a shared transport bed, paper feed, a maintenance rail and a moving overhead carriage all use one spatial scale.",
+  "interaction": "Select a press with the pointer or arrow keys to lift its cover and see the cylinders. Edit the number and order of inks, the spacing between units, assembly height, grid, outlines, tilt and travel rate.",
+  "kind": "Artwork",
+  "lists": {
+    "units": [
+      1,
+      6
+    ]
+  }
+}

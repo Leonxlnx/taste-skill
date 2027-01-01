@@ -1,0 +1,42 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fafafa",
+  "ink": "#282a2d",
+  "colors": [
+    "#dcdddd",
+    "#3659e8",
+    "#f58551",
+    "#98a99c"
+  ],
+  "jobCount": 324,
+  "batchName": "Batch",
+  "idPrefix": "J",
+  "states": [
+    {
+      "name": "Queued",
+      "jobs": "",
+      "marker": "none"
+    },
+    {
+      "name": "Running",
+      "jobs": "26 79 80 121 166 171 224 238 319 311",
+      "marker": "pulse"
+    },
+    {
+      "name": "Paused",
+      "jobs": "68 77 179 315",
+      "marker": "pause"
+    },
+    {
+      "name": "Complete",
+      "jobs": "59 103 104 105 205 245 246 247 292",
+      "marker": "dot"
+    }
+  ],
+  "gap": 0.476,
+  "corners": 0.083,
+  "focus": 79,
+  "showNumbers": false,
+  "speed": 0.644
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Tapered cover stack",
+  "section": "Tapered cover stack",
+  "source": "Spotify",
+  "reviewId": "R033",
+  "url": "https://newsroom.spotify.com/2026-04-23/spotify-20-most-streamed-music-podcasts-audiobooks/",
+  "sourceLabel": "Official site",
+  "reference": "https://newsroom.spotify.com/2026-04-23/spotify-20-most-streamed-music-podcasts-audiobooks/",
+  "observed": "2026-12-29",
+  "adaptation": "A stepped run of illustrated conservation posters set over repeating type. The stairs taper in width and height independently.",
+  "interaction": "Select a print to bring it to the front, or drag across the spines. Change the taper, poster ratio, distance between layers, shadow and background lettering.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

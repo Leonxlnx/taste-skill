@@ -1,0 +1,19 @@
+{
+  "name": "A media wall with nested demonstrations",
+  "section": "A media wall with nested demonstrations",
+  "source": "Google Maps Platform",
+  "reviewId": "R313",
+  "url": "https://mapsplatform.google.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://mapsplatform.google.com/",
+  "observed": "2026-12-29",
+  "adaptation": "An editorial wall of materials and processes. Each small foreground photograph is paired with an environment, with room for an adjustable close-up and a subject name when opened.",
+  "interaction": "Choose independent scene and inset images, redistribute column heights and resize the inset, corners and expansion.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      24
+    ]
+  }
+}

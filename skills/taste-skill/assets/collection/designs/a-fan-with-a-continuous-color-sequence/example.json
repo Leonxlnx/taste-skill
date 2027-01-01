@@ -1,0 +1,84 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Color sequence",
+  "first": 7,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#fff8eb",
+  "ink": "#212530",
+  "colors": [
+    "#264e7b",
+    "#4a8199",
+    "#80c1ab",
+    "#efd87f",
+    "#ffa668",
+    "#dd746d",
+    "#754c81"
+  ],
+  "items": [
+    {
+      "name": "Mallow",
+      "src": "media/fluent-garden/sunflower.png"
+    },
+    {
+      "name": "Seedling",
+      "src": "media/fluent-garden/seedling.png"
+    },
+    {
+      "name": "Blossom",
+      "src": "media/fluent-garden/cherry-blossom.png"
+    },
+    {
+      "name": "Bee",
+      "src": "media/fluent-garden/honeybee.png"
+    },
+    {
+      "name": "Water",
+      "src": "media/fluent-garden/droplet.png"
+    },
+    {
+      "name": "Cap",
+      "src": "media/fluent-garden/mushroom.png"
+    },
+    {
+      "name": "Butterfly",
+      "src": "media/fluent-garden/butterfly.png"
+    },
+    {
+      "name": "Tulip",
+      "src": "media/fluent-garden/tulip.png"
+    },
+    {
+      "name": "Cosmos",
+      "src": "media/fluent-garden/blossom.png"
+    },
+    {
+      "name": "Ring",
+      "src": "media/fluent-garden/sun.png"
+    },
+    {
+      "name": "Ladybird",
+      "src": "media/fluent-garden/lady-beetle.png"
+    },
+    {
+      "name": "Branch",
+      "src": "media/fluent-garden/herb.png"
+    },
+    {
+      "name": "Fruit",
+      "src": "media/fluent-garden/strawberry.png"
+    }
+  ],
+  "height": 0.62,
+  "width": 0.693,
+  "arc": 117,
+  "lift": 0.098,
+  "inset": 0.811,
+  "radius": 0.075,
+  "gloss": 0.3,
+  "icons": 0.262,
+  "labelSize": 0.099,
+  "grain": 0.11,
+  "seed": 8
+}

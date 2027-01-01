@@ -1,0 +1,120 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Steer the patchwork kite",
+  "paper": "#fff8eb",
+  "colors": [
+    "#172529",
+    "#ff521f",
+    "#f3acbb",
+    "#fbcf4e",
+    "#4269ef",
+    "#5dc9a1",
+    "#fffdf1"
+  ],
+  "panels": [
+    {
+      "x": 62,
+      "y": -65,
+      "size": 124,
+      "turn": 45,
+      "fill": 5,
+      "pattern": "solid",
+      "ink": 6
+    },
+    {
+      "x": -35,
+      "y": -75,
+      "size": 132,
+      "turn": 45,
+      "fill": 1,
+      "pattern": "stripe",
+      "ink": 3
+    },
+    {
+      "x": -114,
+      "y": -22,
+      "size": 124,
+      "turn": 45,
+      "fill": 3,
+      "pattern": "solid",
+      "ink": 6
+    },
+    {
+      "x": 121,
+      "y": -5,
+      "size": 121,
+      "turn": 45,
+      "fill": 2,
+      "pattern": "dots",
+      "ink": 1
+    },
+    {
+      "x": -17,
+      "y": -10,
+      "size": 132,
+      "turn": 45,
+      "fill": 0,
+      "pattern": "solid",
+      "ink": 0
+    },
+    {
+      "x": -120,
+      "y": 37,
+      "size": 117,
+      "turn": 45,
+      "fill": 2,
+      "pattern": "solid",
+      "ink": 1
+    },
+    {
+      "x": 93,
+      "y": 43,
+      "size": 128,
+      "turn": 45,
+      "fill": 3,
+      "pattern": "fan",
+      "ink": 1
+    },
+    {
+      "x": 13,
+      "y": 72,
+      "size": 130,
+      "turn": 45,
+      "fill": 4,
+      "pattern": "solid",
+      "ink": 3
+    },
+    {
+      "x": -60,
+      "y": 67,
+      "size": 119,
+      "turn": 45,
+      "fill": 5,
+      "pattern": "check",
+      "ink": 0
+    }
+  ],
+  "speed": 0.6,
+  "wind": 8,
+  "lean": -1.6,
+  "stiffness": 10,
+  "damping": 4.7,
+  "cord": 133,
+  "anchor": 0.52,
+  "tieX": 13,
+  "tieY": 143,
+  "thread": 1.55,
+  "roundness": 0.217,
+  "scale": 0.935,
+  "grain": 0.19,
+  "seed": 218,
+  "markImage": "",
+  "markWidth": 174,
+  "markY": 9,
+  "waves": 3,
+  "orbits": 4
+}

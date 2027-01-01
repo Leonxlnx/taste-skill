@@ -1,0 +1,23 @@
+{
+  "name": "A portrait pieced together from related works",
+  "section": "A portrait pieced together from related works",
+  "source": "Tate",
+  "reviewId": "R429",
+  "url": "https://www.tate.org.uk/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.tate.org.uk/",
+  "observed": "2026-12-29",
+  "adaptation": "One self-portrait sits among three other paintings by Vincent van Gogh. A blue print of the same portrait meets the original along the cheek and jaw. Two pupil landmarks hold both impressions in register while the surrounding paintings extend in steps.",
+  "interaction": "Select a fragment to see its complete, unaltered source painting. Select again or press Escape to return. Arrow keys move between the original works.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      16
+    ],
+    "regions": [
+      1,
+      48
+    ]
+  }
+}

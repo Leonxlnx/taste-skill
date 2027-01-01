@@ -1,0 +1,23 @@
+{
+  "name": "Ink separations",
+  "section": "Print proof workflow",
+  "source": "Cloudflare",
+  "reviewId": "R058",
+  "url": "https://agents.cloudflare.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/c70381eb-7c40-49e2-8500-3aa1385d9efb?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A selected illustration becomes a halftone proof and a set of ink plates. Each plate comes from the source pixels. The return path shows where changes to the inks affect the proof.",
+  "interaction": "Select a source with a tap, click or arrow key. Toggle an ink to see its contribution to the proof. A short pulse follows the return path when the mix changes.",
+  "kind": "Data",
+  "lists": {
+    "inputs": [
+      1,
+      7
+    ],
+    "outputs": [
+      1,
+      7
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+.sticker-sets {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  scrollbar-width:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.sticker-sets.ss-narrow {overflow-x:auto;scroll-snap-type:x proximity}
+.sticker-sets .ss-row {
+  position:relative;
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  width:max-content;
+  height:100%;
+  gap:var(--ss-gutter);
+  padding-inline:var(--ss-margin);
+}
+.sticker-sets .ss-board {
+  width:var(--ss-side);
+  height:var(--ss-side);
+  position:relative;
+  isolation:isolate;
+  flex:none;
+  scroll-snap-align:center;
+}
+.sticker-sets .ss-piece {
+  appearance:none;
+  position:absolute;
+  display:block;
+  line-height:1;
+  background:var(--ss-tint);
+  border:none;
+  box-sizing:border-box;
+  color:var(--ss-ink);
+  padding:0;
+  margin:0;
+  border-radius:0;
+  isolation:isolate;
+  transition:transform .19s cubic-bezier(.2,.8,.25,1);
+}
+.sticker-sets button.ss-piece {cursor:grab;touch-action:none}
+.sticker-sets button.ss-piece:active {cursor:grabbing}
+.sticker-sets button.ss-piece:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.sticker-sets .ss-piece > * {pointer-events:none}
+.sticker-sets .ss-piece::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  mix-blend-mode:overlay;
+  opacity:var(--ss-texture,0);
+  background-image:var(--ss-paper,none);
+}
+.sticker-sets .ss-piece.ss-block {
+  border-radius:calc(var(--ss-side)*.024);
+  border:var(--ss-line) solid var(--ss-ink);
+}
+.sticker-sets .ss-piece.ss-frame {
+  background:transparent;
+  border:var(--ss-line) solid var(--ss-ink);
+}
+.sticker-sets .ss-pin {
+  position:absolute;
+  width:calc(var(--ss-side) * .034);
+  height:calc(var(--ss-side) * .034);
+  border:var(--ss-line) solid var(--ss-ink);
+  background:var(--ss-tint);
+  transform:translate(-50%,-50%);
+}
+.sticker-sets .ss-pin-0 {left:0;top:0}
+.sticker-sets .ss-pin-1 {left:100%;top:0}
+.sticker-sets .ss-pin-2 {left:100%;top:100%}
+.sticker-sets .ss-pin-3 {left:0;top:100%}
+.sticker-sets .ss-plate {position:absolute;inset:var(--ss-inset)}
+.sticker-sets .ss-art,.sticker-sets .ss-image {
+  display:block;
+  width:100%;
+  height:100%;
+  mask-position:center;
+  mask-repeat:no-repeat;
+  mask-size:contain;
+  object-fit:contain;
+}
+.sticker-sets .ss-cutout {background:transparent}
+.sticker-sets .ss-cutout::after,.sticker-sets .ss-frame::after {display:none}
+.sticker-sets .ss-cutout .ss-plate {
+  --p:calc(var(--ss-line)*.77);
+  --m:calc(-1 * var(--p));
+  filter:drop-shadow(var(--p) 0 0 var(--ss-ink)) drop-shadow(var(--m) 0 0 var(--ss-ink))
+    drop-shadow(0 var(--p) 0 var(--ss-ink)) drop-shadow(0 var(--m) 0 var(--ss-ink));
+}
+.sticker-sets .ss-check {
+  background:conic-gradient(var(--ss-tint) 25%,#fffdf2 0 50%,var(--ss-tint) 0 75%,#fffdf2 0);
+  background-size:calc(2*var(--ss-pattern)) calc(2*var(--ss-pattern));
+}
+.sticker-sets .ss-stripe {
+  background-image:repeating-linear-gradient(135deg,#fff5 0 calc(.27*var(--ss-pattern)),transparent calc(.27*var(--ss-pattern)) var(--ss-pattern));
+}
+.sticker-sets .ss-dots {
+  background-image:radial-gradient(circle,#fff6 18%,transparent 23%);
+  background-size:var(--ss-pattern) var(--ss-pattern);
+}
+.sticker-sets .ss-path {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:31;
+}
+@media (prefers-reduced-motion:reduce) {.sticker-sets .ss-piece {transition:none}}

@@ -1,0 +1,13 @@
+{
+  "name": "A beam spreading onto a curved floor",
+  "section": "A beam spreading onto a curved floor",
+  "source": "Mercury",
+  "reviewId": "R328",
+  "url": "https://mercury.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://mercury.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A single suspended white point feeds a silver beam that relaxes into a broad ground plane. Fine filaments split apart at the contact patch. A handful of bright points travel along them.",
+  "interaction": "Set the emitter’s position and height. Adjust the curved receiver and the number of threads, circular halos and traveling pulses.",
+  "kind": "Background"
+}

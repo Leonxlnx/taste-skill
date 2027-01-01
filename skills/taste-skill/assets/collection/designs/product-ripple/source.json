@@ -1,0 +1,13 @@
+{
+  "name": "Product ripple",
+  "section": "Radiate relief from a product cutout",
+  "source": "Apple AirTag",
+  "reviewId": "R376",
+  "url": "https://www.apple.com/airtag/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/airtag/",
+  "observed": "2026-12-29",
+  "adaptation": "A relief wave travels outward from a product’s visible edges. Transparent padding disappears. A cast shadow and a narrow contact rim keep the cutout seated on the surface as the wave passes.",
+  "interaction": "Tap the product or press Space to send a pulse across the surface. Drag horizontally or use the arrow keys to inspect a point in the cycle. Home returns to the first crest.",
+  "kind": "Background"
+}

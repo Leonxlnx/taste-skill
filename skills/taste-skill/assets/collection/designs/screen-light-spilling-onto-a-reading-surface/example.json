@@ -1,0 +1,39 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "image": "media/scenes/maker.webp",
+  "pointerX": 0.423,
+  "pointerY": 0.535,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Adjust the light falling from the screen",
+  "paper": "#0d0e13",
+  "ink": "#161013",
+  "colors": [
+    "#fff5de",
+    "#28201b"
+  ],
+  "weight": 618,
+  "speed": 0.117,
+  "seed": 528,
+  "grain": 0.186,
+  "spread": 0.553,
+  "glow": 0.94,
+  "height": 0.167,
+  "width": 0.366,
+  "depth": 0.823,
+  "content": [
+    {
+      "text": "Color at"
+    },
+    {
+      "text": "the margins"
+    }
+  ],
+  "caption": "STUDIO NOTES      /      06",
+  "lineHeight": 0.946,
+  "scale": 1.04,
+  "sampling": 7,
+  "tint": 1.45
+}

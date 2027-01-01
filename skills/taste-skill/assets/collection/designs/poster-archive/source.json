@@ -1,0 +1,20 @@
+{
+  "name": "Poster archive",
+  "section": "Perspective gallery",
+  "source": "Malvah.Studio",
+  "reviewId": "R319",
+  "url": "https://www.malvah.co/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/malvah-studio",
+  "observed": "2026-12-29",
+  "adaptation": "Two receding planes hold the archive around a front-facing print. Selecting a poster lifts it out of its row into a full view with its title and credit.",
+  "interaction": "Select a print or swipe to move through the collection. Open the index for a list in source order. Choose the center print to zoom, then drag or use Shift and the arrow keys to pan.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Mar 22, 2024",
+  "lists": {
+    "items": [
+      1,
+      80
+    ]
+  }
+}

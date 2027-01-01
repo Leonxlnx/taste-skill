@@ -1,0 +1,19 @@
+{
+  "name": "Historical series splitting into forecasts",
+  "section": "Historical series splitting into forecasts",
+  "source": "Stripe Climate",
+  "reviewId": "R320",
+  "url": "https://stripe.com/de/climate",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de/climate",
+  "observed": "2026-12-29",
+  "adaptation": "A microgrid’s recorded draw branches into competing outlooks. The portion of the selected outlook below the threshold is shaded at the curve itself. Changing views keeps a shared scale.",
+  "interaction": "Select a forecast by its name. Enter historical and forecast readings on a common time interval, change the baseline, and control the bold curve and comparison area.",
+  "kind": "Data",
+  "lists": {
+    "scenarios": [
+      1,
+      6
+    ]
+  }
+}

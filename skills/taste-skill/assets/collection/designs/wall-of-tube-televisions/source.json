@@ -1,0 +1,20 @@
+{
+  "name": "Wall of tube televisions",
+  "section": "Wall of tube televisions",
+  "source": "basement studio",
+  "reviewId": "R029",
+  "url": "https://basement.studio/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/basement-studio-3",
+  "observed": "2026-12-29",
+  "adaptation": "A functioning stack of seven CRT monitors. Each channel has its own phosphor tint, bezel, placement and scan timing. Lighting follows the selected channel.",
+  "interaction": "Select a television to bring up its picture. Adjust each set’s center, case width and rotation. Change the picture curvature, scan contrast, saturation, grain and spacing.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Apr 25, 2025",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

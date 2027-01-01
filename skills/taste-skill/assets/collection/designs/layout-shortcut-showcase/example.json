@@ -1,0 +1,1145 @@
+{
+  "brand": "Keybloom",
+  "logo": "media/fluent-garden/cherry-blossom.png",
+  "navigation": "Shortcut collections",
+  "keyboardLabel": "Try the keyboard",
+  "symbolsLabel": "Back to icons",
+  "eyebrow": "Keyboard shortcuts",
+  "font": "Inter Tight",
+  "headingWeight": 555,
+  "headingScale": 1,
+  "tracking": -0.029,
+  "paper": "#08080a",
+  "ink": "#f6f5f7",
+  "muted": "#b3b3bd",
+  "rule": "#232329",
+  "brandLight": "#ffb48c",
+  "brandShade": "#fe5487",
+  "start": 0,
+  "matrix": {
+    "alt": "Preview a shortcut",
+    "material": "#1e1e23",
+    "columns": 10,
+    "rows": 4,
+    "stagger": 0.33,
+    "fill": 0.703,
+    "centerSize": 1.62,
+    "radius": 0.258,
+    "light": 1.28,
+    "falloff": 0.804,
+    "duration": 436
+  },
+  "keyboard": {
+    "alt": "Try a shortcut with the keyboard",
+    "caseColor": "#15151a",
+    "keyColor": "#24242b",
+    "legendColor": "#c6c6d3",
+    "lamp": "#ffa8ba",
+    "accent": "#fff9f9",
+    "font": "Inter Tight",
+    "fontWeight": 485,
+    "keySize": 1.1,
+    "spacing": 0.082,
+    "radius": 0.095,
+    "depth": 0.065,
+    "glow": 1.15,
+    "fade": 0.65,
+    "zoom": 1,
+    "phoneKeys": 7.8,
+    "duration": 320,
+    "rows": [
+      [
+        {
+          "key": "Escape",
+          "label": "Esc",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "1",
+          "label": "!\n1",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "2",
+          "label": "@\n2",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "3",
+          "label": "#\n3",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "4",
+          "label": "$\n4",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "5",
+          "label": "%\n5",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "6",
+          "label": "^\n6",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "7",
+          "label": "&\n7",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "8",
+          "label": "*\n8",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "9",
+          "label": "(\n9",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "0",
+          "label": ")\n0",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "-",
+          "label": "_\n-",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "=",
+          "label": "+\n=",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "Backspace",
+          "label": "Backspace",
+          "units": 2,
+          "align": "left"
+        },
+        {
+          "key": "Icon",
+          "label": "",
+          "units": 1,
+          "align": "center"
+        }
+      ],
+      [
+        {
+          "key": "Tab",
+          "label": "Tab",
+          "units": 1.6,
+          "align": "left"
+        },
+        {
+          "key": "Q",
+          "label": "Q",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "W",
+          "label": "W",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "E",
+          "label": "E",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "R",
+          "label": "R",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "T",
+          "label": "T",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "Y",
+          "label": "Y",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "U",
+          "label": "U",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "I",
+          "label": "I",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "O",
+          "label": "O",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "P",
+          "label": "P",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "[",
+          "label": "{\n[",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "]",
+          "label": "}\n]",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "\\",
+          "label": "|\n\\",
+          "units": 1.4,
+          "align": "left"
+        },
+        {
+          "key": "PageUp",
+          "label": "PgUp",
+          "units": 1,
+          "align": "center"
+        }
+      ],
+      [
+        {
+          "key": "CapsLock",
+          "label": "Caps",
+          "units": 1.8,
+          "align": "left"
+        },
+        {
+          "key": "A",
+          "label": "A",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "S",
+          "label": "S",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "D",
+          "label": "D",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "F",
+          "label": "F",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "G",
+          "label": "G",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "H",
+          "label": "H",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "J",
+          "label": "J",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "K",
+          "label": "K",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "L",
+          "label": "L",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": ";",
+          "label": ":\n;",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "'",
+          "label": "\"\n'",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "Enter",
+          "label": "Return",
+          "units": 2.2,
+          "align": "left"
+        },
+        {
+          "key": "PageDown",
+          "label": "PgDn",
+          "units": 1,
+          "align": "center"
+        }
+      ],
+      [
+        {
+          "key": "Shift",
+          "label": "Shift",
+          "units": 2.25,
+          "align": "left"
+        },
+        {
+          "key": "Z",
+          "label": "Z",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "X",
+          "label": "X",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "C",
+          "label": "C",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "V",
+          "label": "V",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "B",
+          "label": "B",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "N",
+          "label": "N",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "M",
+          "label": "M",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": ",",
+          "label": "<\n,",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": ".",
+          "label": ">\n.",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "/",
+          "label": "?\n/",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "ShiftRight",
+          "label": "Shift",
+          "units": 1.75,
+          "align": "left"
+        },
+        {
+          "key": "ArrowUp",
+          "label": "▲",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "Fn",
+          "label": "Fn",
+          "units": 1,
+          "align": "center"
+        }
+      ],
+      [
+        {
+          "key": "Control",
+          "label": "⌃",
+          "units": 1.2,
+          "align": "center"
+        },
+        {
+          "key": "Alt",
+          "label": "⌥",
+          "units": 1.2,
+          "align": "center"
+        },
+        {
+          "key": "Meta",
+          "label": "⌘",
+          "units": 1.2,
+          "align": "center"
+        },
+        {
+          "key": "Space",
+          "label": "",
+          "units": 7.65,
+          "align": "center"
+        },
+        {
+          "key": "MetaRight",
+          "label": "⌘",
+          "units": 1.35,
+          "align": "center"
+        },
+        {
+          "key": "Gap",
+          "label": "",
+          "units": 0.4,
+          "align": "center"
+        },
+        {
+          "key": "ArrowLeft",
+          "label": "◀",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "ArrowDown",
+          "label": "▼",
+          "units": 1,
+          "align": "center"
+        },
+        {
+          "key": "ArrowRight",
+          "label": "▶",
+          "units": 1,
+          "align": "center"
+        }
+      ]
+    ]
+  },
+  "collections": [
+    {
+      "label": "Daily routines",
+      "actions": [
+        {
+          "label": "Morning routine",
+          "src": "media/fluent-garden/cherry-blossom.png",
+          "preserveColor": false,
+          "from": "#ffacb4",
+          "to": "#ff4088",
+          "scale": 1,
+          "face": "#d53468",
+          "shortcut": {
+            "keys": [
+              "M"
+            ],
+            "legend": "M"
+          },
+          "title": "Your daily rituals,\none keystroke away.",
+          "description": "Set the lights, play your morning mix and open today’s agenda before your first sip of coffee."
+        },
+        {
+          "label": "Quiet hours",
+          "src": "media/fluent-garden/honeybee.png",
+          "preserveColor": false,
+          "from": "#f2fe86",
+          "to": "#43eba9",
+          "scale": 1.02,
+          "face": "#16836e",
+          "shortcut": {
+            "keys": [
+              "Q"
+            ],
+            "legend": "Q"
+          },
+          "title": "Keep the buzz down.",
+          "description": "Pause work alerts until your next meeting. Leave calls from your favorite people on."
+        },
+        {
+          "label": "Lunch break",
+          "src": "media/fluent-garden/strawberry.png",
+          "preserveColor": false,
+          "from": "#ffacb4",
+          "to": "#ff4088",
+          "scale": 1.02,
+          "face": "#d53468",
+          "shortcut": {
+            "keys": [
+              "L"
+            ],
+            "legend": "L"
+          },
+          "title": "Step away for lunch.",
+          "description": "Lock your screen, put a lunch block on your calendar and set your status to away."
+        },
+        {
+          "label": "Focus mode",
+          "src": "media/fluent-garden/butterfly.png",
+          "preserveColor": false,
+          "from": "#80fbdc",
+          "to": "#76abff",
+          "scale": 1.04,
+          "face": "#446de0",
+          "shortcut": {
+            "keys": [
+              "F"
+            ],
+            "legend": "F"
+          },
+          "title": "Settle in for deep work.",
+          "description": "Start a 45-minute timer, quiet the group chat and bring your current document to the front."
+        },
+        {
+          "label": "Reading time",
+          "src": "media/fluent-garden/tulip.png",
+          "preserveColor": false,
+          "from": "#ffe68a",
+          "to": "#ff72a1",
+          "scale": 1.08,
+          "face": "#d54356",
+          "shortcut": {
+            "keys": [
+              "R"
+            ],
+            "legend": "R"
+          },
+          "title": "Pick up where you left off.",
+          "description": "Open your book to the last page you read and turn on the lamp by your favorite chair."
+        },
+        {
+          "label": "Daylight",
+          "src": "media/fluent-garden/sun.png",
+          "preserveColor": false,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "D"
+            ],
+            "legend": "D"
+          },
+          "title": "Let the daylight in.",
+          "description": "Raise the blinds, switch your displays to light mode and turn off the desk lamp."
+        },
+        {
+          "label": "Wind down",
+          "src": "media/fluent-garden/herb.png",
+          "preserveColor": false,
+          "from": "#aafae9",
+          "to": "#43dd96",
+          "scale": 1.02,
+          "face": "#138460",
+          "shortcut": {
+            "keys": [
+              "W"
+            ],
+            "legend": "W"
+          },
+          "title": "Leave work at work.",
+          "description": "Close your workspaces, pause team notifications and bring up your evening playlist."
+        },
+        {
+          "label": "Journal",
+          "src": "media/fluent-garden/blossom.png",
+          "preserveColor": false,
+          "from": "#e1c4ff",
+          "to": "#ac83ff",
+          "scale": 1.02,
+          "face": "#7653d6",
+          "shortcut": {
+            "keys": [
+              "J"
+            ],
+            "legend": "J"
+          },
+          "title": "Put the day on paper.",
+          "description": "Open a dated page in your journal with the day’s photos and the places you visited."
+        },
+        {
+          "label": "Bedtime",
+          "src": "media/fluent-garden/mushroom.png",
+          "preserveColor": false,
+          "from": "#ff9b72",
+          "to": "#fb5fa7",
+          "scale": 1.01,
+          "face": "#ce3c73",
+          "shortcut": {
+            "keys": [
+              "B"
+            ],
+            "legend": "B"
+          },
+          "title": "Call it a night.",
+          "description": "Dim your bedroom lights, silence notifications until morning and check tomorrow’s alarm."
+        },
+        {
+          "label": "Water break",
+          "src": "media/fluent-garden/droplet.png",
+          "preserveColor": false,
+          "from": "#84ecff",
+          "to": "#749efe",
+          "scale": 1.03,
+          "face": "#356ac6",
+          "shortcut": {
+            "keys": [
+              "H"
+            ],
+            "legend": "H"
+          },
+          "title": "Make time for water.",
+          "description": "Log a glass of water and set your next reminder for a gap in your calendar."
+        },
+        {
+          "label": "Walk",
+          "src": "media/fluent-garden/lady-beetle.png",
+          "preserveColor": false,
+          "from": "#ff878d",
+          "to": "#ff4d7e",
+          "scale": 1,
+          "face": "#df285b",
+          "shortcut": {
+            "keys": [
+              "A"
+            ],
+            "legend": "A"
+          },
+          "title": "Take the long way home.",
+          "description": "Start your walking playlist, send directions to your watch and silence your inbox for half an hour."
+        },
+        {
+          "label": "Stretch",
+          "src": "media/fluent-garden/sunflower.png",
+          "preserveColor": false,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1.11,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "S"
+            ],
+            "legend": "S"
+          },
+          "title": "Give your shoulders a break.",
+          "description": "Pause the music and open a five-minute stretch routine on the biggest screen in the room."
+        },
+        {
+          "label": "Plant care",
+          "src": "media/fluent-garden/seedling.png",
+          "preserveColor": false,
+          "from": "#f2fe86",
+          "to": "#43eba9",
+          "scale": 1.02,
+          "face": "#16836e",
+          "shortcut": {
+            "keys": [
+              "P"
+            ],
+            "legend": "P"
+          },
+          "title": "Keep track of new growth.",
+          "description": "Bring up today’s watering list and open the camera to add a progress photo to your plant diary."
+        }
+      ]
+    },
+    {
+      "label": "Capture",
+      "actions": [
+        {
+          "label": "Quick capture",
+          "src": "media/pixelart/camera.png",
+          "preserveColor": false,
+          "from": "#80fbdc",
+          "to": "#76abff",
+          "scale": 0.96,
+          "face": "#446de0",
+          "shortcut": {
+            "keys": [
+              "C"
+            ],
+            "legend": "C"
+          },
+          "title": "Capture and share\nin one keystroke.",
+          "description": "Capture the active window, give the image a useful name and copy a link for your team."
+        },
+        {
+          "label": "Cloud backup",
+          "src": "media/pixelart/cloud.png",
+          "preserveColor": false,
+          "from": "#84ecff",
+          "to": "#749efe",
+          "scale": 1.01,
+          "face": "#356ac6",
+          "shortcut": {
+            "keys": [
+              "B"
+            ],
+            "legend": "B"
+          },
+          "title": "Keep a second copy.",
+          "description": "Back up this week’s captures and put a link to the new folder on your clipboard."
+        },
+        {
+          "label": "Private capture",
+          "src": "media/pixelart/shield.png",
+          "preserveColor": false,
+          "from": "#aafae9",
+          "to": "#43dd96",
+          "scale": 0.99,
+          "face": "#138460",
+          "shortcut": {
+            "keys": [
+              "P"
+            ],
+            "legend": "P"
+          },
+          "title": "Keep the details private.",
+          "description": "Hide desktop icons and notification banners before taking a screenshot of your workspace."
+        },
+        {
+          "label": "Flash capture",
+          "src": "media/pixelart/zap.png",
+          "preserveColor": false,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1.04,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "F"
+            ],
+            "legend": "F"
+          },
+          "title": "Catch a fleeting detail.",
+          "description": "Start a three-second countdown so you can open a menu before the screen is captured."
+        },
+        {
+          "label": "Photo library",
+          "src": "media/pixelart/image.png",
+          "preserveColor": false,
+          "from": "#ffacb4",
+          "to": "#ff4088",
+          "scale": 1,
+          "face": "#d53468",
+          "shortcut": {
+            "keys": [
+              "L"
+            ],
+            "legend": "L"
+          },
+          "title": "Go straight to the library.",
+          "description": "Open the latest imports, sort by capture time and select the newest photograph."
+        },
+        {
+          "label": "Photo map",
+          "src": "media/pixelart/map.png",
+          "preserveColor": false,
+          "from": "#f2fe86",
+          "to": "#43eba9",
+          "scale": 1.02,
+          "face": "#16836e",
+          "shortcut": {
+            "keys": [
+              "M"
+            ],
+            "legend": "M"
+          },
+          "title": "See the trip take shape.",
+          "description": "Open a map of this album and place each photograph with location data at the spot you took it."
+        },
+        {
+          "label": "Embed image",
+          "src": "media/pixelart/code.png",
+          "preserveColor": false,
+          "from": "#e1c4ff",
+          "to": "#ac83ff",
+          "scale": 1.04,
+          "face": "#7653d6",
+          "shortcut": {
+            "keys": [
+              "E"
+            ],
+            "legend": "E"
+          },
+          "title": "Get the image into your post.",
+          "description": "Resize the selected shot for the web and copy its image tag with the dimensions filled in."
+        },
+        {
+          "label": "Search captures",
+          "src": "media/pixelart/search.png",
+          "preserveColor": false,
+          "from": "#ffe68a",
+          "to": "#ff72a1",
+          "scale": 1.05,
+          "face": "#d54356",
+          "shortcut": {
+            "keys": [
+              "S"
+            ],
+            "legend": "S"
+          },
+          "title": "Find the shot you remember.",
+          "description": "Search recent screenshots for the text on your clipboard and open the closest matches."
+        },
+        {
+          "label": "Histogram",
+          "src": "media/pixelart/analytics.png",
+          "preserveColor": false,
+          "from": "#84ecff",
+          "to": "#749efe",
+          "scale": 1,
+          "face": "#356ac6",
+          "shortcut": {
+            "keys": [
+              "H"
+            ],
+            "legend": "H"
+          },
+          "title": "Check the exposure.",
+          "description": "Open a histogram of the current selection and flag the brightest highlights for a second look."
+        },
+        {
+          "label": "Crop selection",
+          "src": "media/pixelart/gps.png",
+          "preserveColor": false,
+          "from": "#ff878d",
+          "to": "#ff4d7e",
+          "scale": 1.02,
+          "face": "#df285b",
+          "shortcut": {
+            "keys": [
+              "R"
+            ],
+            "legend": "R"
+          },
+          "title": "Keep just the part you need.",
+          "description": "Copy the selected region at full resolution and leave the original in your camera roll."
+        },
+        {
+          "label": "Batch rename",
+          "src": "media/pixelart/terminal.png",
+          "preserveColor": false,
+          "from": "#80fbdc",
+          "to": "#76abff",
+          "scale": 1.03,
+          "face": "#446de0",
+          "shortcut": {
+            "keys": [
+              "N"
+            ],
+            "legend": "N"
+          },
+          "title": "A tidy sequence of names.",
+          "description": "Give each image a project prefix, its capture date and a number in shooting order."
+        },
+        {
+          "label": "Light proof",
+          "src": "media/pixelart/sun.png",
+          "preserveColor": false,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "D"
+            ],
+            "legend": "D"
+          },
+          "title": "Check the light version.",
+          "description": "Preview the selected image on a bright canvas beside your daytime color references."
+        },
+        {
+          "label": "Dark proof",
+          "src": "media/pixelart/moon.png",
+          "preserveColor": false,
+          "from": "#e1c4ff",
+          "to": "#ac83ff",
+          "scale": 1.07,
+          "face": "#7653d6",
+          "shortcut": {
+            "keys": [
+              "K"
+            ],
+            "legend": "K"
+          },
+          "title": "See it after dark.",
+          "description": "Preview your latest export on a dark canvas and lower the display to your evening brightness."
+        }
+      ]
+    },
+    {
+      "label": "Travel",
+      "actions": [
+        {
+          "label": "Trip overview",
+          "src": "media/fluent/ringed-planet.png",
+          "preserveColor": true,
+          "from": "#e1c4ff",
+          "to": "#ac83ff",
+          "scale": 1.2,
+          "face": "#7653d6",
+          "shortcut": {
+            "keys": [
+              "T"
+            ],
+            "legend": "T"
+          },
+          "title": "Your whole trip,\nclose at hand.",
+          "description": "Bring up your boarding pass, find the next train and share an arrival time with the people waiting for you."
+        },
+        {
+          "label": "Packing list",
+          "src": "media/fluent/luggage.png",
+          "preserveColor": true,
+          "from": "#ffe68a",
+          "to": "#ff72a1",
+          "scale": 1.17,
+          "face": "#d54356",
+          "shortcut": {
+            "keys": [
+              "P"
+            ],
+            "legend": "P"
+          },
+          "title": "Pack for the forecast.",
+          "description": "Open the packing list for your destination beside its weather forecast for the week."
+        },
+        {
+          "label": "Next train",
+          "src": "media/fluent/high-speed-train.png",
+          "preserveColor": true,
+          "from": "#80fbdc",
+          "to": "#76abff",
+          "scale": 1.18,
+          "face": "#446de0",
+          "shortcut": {
+            "keys": [
+              "N"
+            ],
+            "legend": "N"
+          },
+          "title": "Make your connection.",
+          "description": "Check the next departures from your station and bring your rail pass to the front."
+        },
+        {
+          "label": "Day plan",
+          "src": "media/fluent/sunrise-over-mountains.png",
+          "preserveColor": true,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1.05,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "D"
+            ],
+            "legend": "D"
+          },
+          "title": "Get the day in order.",
+          "description": "Bring up your walking route with the day’s bookings and stops marked along the way."
+        },
+        {
+          "label": "Travel album",
+          "src": "media/fluent/camera-with-flash.png",
+          "preserveColor": true,
+          "from": "#ffacb4",
+          "to": "#ff4088",
+          "scale": 1.21,
+          "face": "#d53468",
+          "shortcut": {
+            "keys": [
+              "A"
+            ],
+            "legend": "A"
+          },
+          "title": "Put your trip in pictures.",
+          "description": "Gather today’s photos in the trip album and send a private link to your travel companions."
+        },
+        {
+          "label": "Ferry times",
+          "src": "media/fluent/passenger-ship.png",
+          "preserveColor": true,
+          "from": "#84ecff",
+          "to": "#749efe",
+          "scale": 1.12,
+          "face": "#356ac6",
+          "shortcut": {
+            "keys": [
+              "F"
+            ],
+            "legend": "F"
+          },
+          "title": "Plan the crossing.",
+          "description": "Pull up the ferry schedule and start walking directions to the right pier."
+        },
+        {
+          "label": "Rail tickets",
+          "src": "media/fluent/locomotive.png",
+          "preserveColor": true,
+          "from": "#aafae9",
+          "to": "#43dd96",
+          "scale": 1.12,
+          "face": "#138460",
+          "shortcut": {
+            "keys": [
+              "R"
+            ],
+            "legend": "R"
+          },
+          "title": "Your ticket, ready to scan.",
+          "description": "Bring the next train ticket to the front and raise the screen brightness for the scanner."
+        },
+        {
+          "label": "Night sky",
+          "src": "media/fluent/telescope.png",
+          "preserveColor": true,
+          "from": "#e1c4ff",
+          "to": "#ac83ff",
+          "scale": 1.17,
+          "face": "#7653d6",
+          "shortcut": {
+            "keys": [
+              "S"
+            ],
+            "legend": "S"
+          },
+          "title": "See what’s overhead.",
+          "description": "Show the sky above your location, dim the display and mark the next visible planet."
+        },
+        {
+          "label": "Drive home",
+          "src": "media/fluent/racing-car.png",
+          "preserveColor": true,
+          "from": "#ff9b72",
+          "to": "#fb5fa7",
+          "scale": 1.27,
+          "face": "#ce3c73",
+          "shortcut": {
+            "keys": [
+              "H"
+            ],
+            "legend": "H"
+          },
+          "title": "Take the quick route home.",
+          "description": "Bring up the drive home and share your expected arrival with your household."
+        },
+        {
+          "label": "Departure",
+          "src": "media/fluent/rocket.png",
+          "preserveColor": true,
+          "from": "#ff878d",
+          "to": "#ff4d7e",
+          "scale": 1.16,
+          "face": "#df285b",
+          "shortcut": {
+            "keys": [
+              "B"
+            ],
+            "legend": "B"
+          },
+          "title": "Get ready to board.",
+          "description": "Bring up your boarding pass and check the departure board for a gate change."
+        },
+        {
+          "label": "Baggage",
+          "src": "media/fluent/delivery-truck.png",
+          "preserveColor": true,
+          "from": "#fff79d",
+          "to": "#ff9652",
+          "scale": 1.16,
+          "face": "#d2651f",
+          "shortcut": {
+            "keys": [
+              "L"
+            ],
+            "legend": "L"
+          },
+          "title": "Know where to collect your bag.",
+          "description": "Look up the baggage hall for your flight and open the claim ticket you saved at check-in."
+        },
+        {
+          "label": "Offline maps",
+          "src": "media/fluent/satellite.png",
+          "preserveColor": true,
+          "from": "#80fbdc",
+          "to": "#76abff",
+          "scale": 1.19,
+          "face": "#446de0",
+          "shortcut": {
+            "keys": [
+              "M"
+            ],
+            "legend": "M"
+          },
+          "title": "Ready for patchy reception.",
+          "description": "Save the map around your next stop and make your hotel address available offline."
+        },
+        {
+          "label": "Waterfront walk",
+          "src": "media/fluent/whale.png",
+          "preserveColor": true,
+          "from": "#84ecff",
+          "to": "#749efe",
+          "scale": 1.24,
+          "face": "#356ac6",
+          "shortcut": {
+            "keys": [
+              "W"
+            ],
+            "legend": "W"
+          },
+          "title": "Find the waterfront.",
+          "description": "Open the coastal trail map and set a reminder for the last bus back to town."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.871,
+  "pointerY": 0.47,
+  "lag": 0.182,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move through the group conversation",
+  "title": "Meet you outside",
+  "paper": "#f8f2e7",
+  "ink": "#28251d",
+  "colors": [
+    "#ffd673",
+    "#fefefa",
+    "#cedfb8"
+  ],
+  "weight": 584,
+  "angle": 12,
+  "showTitle": true,
+  "speed": 0,
+  "depth": 0.418,
+  "level": 0.197,
+  "diameter": 0.127,
+  "spread": 0.87,
+  "copyY": 0.817,
+  "bend": 0.146,
+  "warp": 0.245,
+  "items": [
+    {
+      "src": "media/outdoor/outdoor-8.webp",
+      "message": "Five minutes",
+      "x": 0.639,
+      "y": 0.247,
+      "zoom": 3.8,
+      "size": 1,
+      "tint": 0
+    },
+    {
+      "src": "media/outdoor/outdoor-19.webp",
+      "message": "",
+      "x": 0.5,
+      "y": 0.436,
+      "zoom": 1.34,
+      "size": 0.83,
+      "tint": 1
+    },
+    {
+      "src": "media/outdoor/outdoor-9.webp",
+      "message": "Here!",
+      "x": 0.542,
+      "y": 0.419,
+      "zoom": 2.1,
+      "size": 1.03,
+      "tint": 1
+    },
+    {
+      "src": "media/outdoor/outdoor-17.webp",
+      "message": "",
+      "x": 0.356,
+      "y": 0.244,
+      "zoom": 2.6,
+      "size": 0.87,
+      "tint": 2
+    },
+    {
+      "src": "media/outdoor/outdoor-22.webp",
+      "message": "South entrance?",
+      "x": 0.64,
+      "y": 0.36,
+      "zoom": 3.47,
+      "size": 1.06,
+      "tint": 2
+    },
+    {
+      "src": "media/outdoor/outdoor-8.webp",
+      "message": "",
+      "x": 0.603,
+      "y": 0.164,
+      "zoom": 2,
+      "size": 0.81,
+      "tint": 0
+    },
+    {
+      "src": "media/outdoor/outdoor-19.webp",
+      "message": "On my way",
+      "x": 0.465,
+      "y": 0.326,
+      "zoom": 1.55,
+      "size": 1.1,
+      "tint": 1
+    }
+  ]
+}

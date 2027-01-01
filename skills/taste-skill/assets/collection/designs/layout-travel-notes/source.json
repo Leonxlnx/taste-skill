@@ -1,0 +1,11 @@
+{
+  "name": "Journal with facing photographs",
+  "section": "Customer quote with an illustrated title and a divided portrait spread",
+  "adaptation": "This version pairs short travel notes with portrait photographs. The header uses three icons related to the itinerary. The issue stays still until a visitor chooses a note.",
+  "interaction": "A small group of icons sits above a centered heading. A hairline joins a large reading panel to a full-height photograph. The controls and the source of the text occupy opposite corners.",
+  "url": "https://mistral.ai/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/c373edd9-583e-4db2-bb8a-e8231cd0bb62?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "L03",
+  "brand": "Mistral AI"
+}

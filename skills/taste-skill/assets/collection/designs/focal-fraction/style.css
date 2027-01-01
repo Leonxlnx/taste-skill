@@ -1,0 +1,29 @@
+.focal-fraction{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;line-height:1;letter-spacing:normal;color:var(--ff-ink);background:var(--ff-shade);font-family:"Inter Tight",sans-serif}
+.focal-fraction *{box-sizing:border-box}
+.focal-fraction .ff-photo,.focal-fraction .ff-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.focal-fraction .ff-photo{object-fit:cover;opacity:0;transition:opacity var(--ff-time) ease}
+.focal-fraction .ff-photo.ff-visible{opacity:1}
+.focal-fraction .ff-veil{background-color:var(--ff-shade)}
+.focal-fraction .ff-shield{position:absolute;inset:0;pointer-events:none;background-color:var(--ff-shade);mask-image:radial-gradient(circle var(--ff-shield) at center,black 7%,#000b 31%,#0003 68%,transparent)}
+.focal-fraction .ff-spoke{position:absolute;top:50%;left:50%;pointer-events:none;height:var(--ff-line);transform-origin:left center}
+.focal-fraction .ff-spoke::before{content:"";position:absolute;inset:0;background-color:currentColor;box-shadow:0 0 2px #0003;opacity:0;transform-origin:left center;transform:scaleX(0);transition:transform calc(var(--ff-time)*.74) cubic-bezier(.36,0,.24,1) var(--ff-delay),opacity calc(var(--ff-time)*.52) ease var(--ff-delay)}
+.focal-fraction .ff-spoke.ff-on::before{opacity:.94;transform:scaleX(1)}
+.focal-fraction .ff-spoke.ff-active{color:var(--ff-highlight)}
+.focal-fraction .ff-mark{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;margin:0;border:0;background:none;color:inherit;appearance:none;border-radius:50%;width:var(--ff-hit);height:var(--ff-hit)}
+.focal-fraction button.ff-mark{cursor:pointer;touch-action:manipulation;outline-offset:1px;-webkit-tap-highlight-color:transparent}
+.focal-fraction button.ff-mark:focus-visible{outline:2px solid currentColor}
+.focal-fraction .ff-mark::before,.focal-fraction .ff-mark::after{content:"";grid-column:1;grid-row:1;width:var(--ff-size);height:var(--ff-size);box-sizing:border-box;border-radius:50%}
+.focal-fraction .ff-mark::before{border:var(--ff-line) solid currentColor;box-shadow:0 0 3px #0003}
+.focal-fraction .ff-mark::after{transform:scale(0);background-color:currentColor;transition:transform calc(var(--ff-time)*.5) cubic-bezier(.15,.55,.3,1) var(--ff-delay),background-color calc(var(--ff-time)*.48) ease}
+.focal-fraction .ff-mark.ff-on::after{transform:scale(1)}
+.focal-fraction .ff-mark.ff-active::after{background-color:var(--ff-highlight)}
+.focal-fraction .ff-mark.ff-active::before{transform:scale(1.43);border-color:var(--ff-highlight)}
+.focal-fraction .ff-mark.ff-on:not(.ff-active)::before{border-color:transparent}
+.focal-fraction button.ff-mark:is(:hover,:focus-visible):not(.ff-active)::before{border-color:currentColor;transform:scale(1.3)}
+.focal-fraction .ff-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;pointer-events:none;text-shadow:0 1px 5px #0002}
+.focal-fraction .ff-count{display:flex;align-items:center;letter-spacing:-.06em;line-height:.96;font-variant-numeric:tabular-nums}
+.focal-fraction .ff-now{color:var(--ff-highlight)}
+.focal-fraction .ff-separator{height:.82em;transform:rotate(22deg);width:max(1px,.028em);flex:none;margin:.06em .2em 0 .23em;background-color:currentColor}
+.focal-fraction .ff-total{font-size:.52em;font-weight:450;letter-spacing:-.03em;align-self:flex-end;margin-bottom:.09em}
+.focal-fraction .ff-title{margin-top:.45em;font-weight:500;line-height:1.13;text-align:center;overflow-wrap:anywhere;letter-spacing:-.012em}
+@media (prefers-reduced-motion:reduce){.focal-fraction .ff-photo,.focal-fraction .ff-spoke::before,.focal-fraction .ff-mark::after{transition:none}}

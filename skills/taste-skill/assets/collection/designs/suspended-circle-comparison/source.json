@@ -1,0 +1,19 @@
+{
+  "name": "Suspended circle comparison",
+  "section": "Suspended circle comparison",
+  "source": "Google",
+  "reviewId": "R065",
+  "url": "https://blog.google/company-news/outreach-and-initiatives/google-news-initiative/using-data-gif-maker-compare-data-and-tell-stories/",
+  "sourceLabel": "Official site",
+  "reference": "https://blog.google/company-news/outreach-and-initiatives/google-news-initiative/using-data-gif-maker-compare-data-and-tell-stories/",
+  "observed": "2026-12-29",
+  "adaptation": "Suspended circles share a centerline. Colored overlaps identify neighboring proportions. Fine leader lines connect the chart to a shared baseline of values.",
+  "interaction": "Supply arbitrary positive measures, labels, units and inks. Adjust overlap or the entry duration. Tap the plot to replay.",
+  "kind": "Data",
+  "lists": {
+    "values": [
+      1,
+      16
+    ]
+  }
+}

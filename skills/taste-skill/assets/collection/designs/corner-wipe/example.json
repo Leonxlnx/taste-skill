@@ -1,0 +1,43 @@
+{
+  "images": [
+    {
+      "src": "media/form/flight-two.webp",
+      "alt": "Open concrete stair under a blue sky",
+      "focusX": 44,
+      "focusY": 65
+    },
+    {
+      "src": "media/form/flight.webp",
+      "alt": "Fire-red steps and guardrails in a sunlit stairwell",
+      "focusX": 48,
+      "focusY": 59
+    },
+    {
+      "src": "media/form/shadow.webp",
+      "alt": "A red staircase crosses a concrete atrium",
+      "focusX": 44,
+      "focusY": 54
+    },
+    {
+      "src": "media/form/sky.webp",
+      "alt": "A stack of concrete terraces against the sky",
+      "focusX": 57,
+      "focusY": 48
+    }
+  ],
+  "colors": [
+    "#ed472a",
+    "#fff1d8",
+    "#8eafc8",
+    "#e74a2b",
+    "#102d41"
+  ],
+  "corner": "bottom left",
+  "duration": 1250,
+  "stagger": 0.12,
+  "curve": 3,
+  "initialIndex": 0,
+  "progress": 0.575,
+  "interactive": true,
+  "nextLabel": "Reveal next architectural photograph"
+}

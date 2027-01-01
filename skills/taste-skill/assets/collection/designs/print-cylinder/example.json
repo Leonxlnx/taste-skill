@@ -1,0 +1,91 @@
+{
+  "label": "Public works poster archive",
+  "paper": "#f4f3ef",
+  "start": 0,
+  "depth": 0.385,
+  "tilt": 13,
+  "roll": -8,
+  "offset": -5,
+  "span": 92,
+  "aspect": 0.745,
+  "fit": "original",
+  "fill": 0.71,
+  "reverseLight": 0.9,
+  "readableBack": true,
+  "edgeSoftness": 1.55,
+  "settle": 510,
+  "images": [
+    {
+      "src": "media/prints/winter.webp",
+      "alt": "Two skiers on a snowy slope in a New York State winter poster",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/fire.webp",
+      "alt": "Prevent forest fire, in red and black",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/wildlife.webp",
+      "alt": "A deer below a stand of tall trees",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/trees.webp",
+      "alt": "A navy blue branch above the words Spare Our Trees",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/airport.webp",
+      "alt": "Aircraft over a pink sky, New York City municipal airports",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/fountain.webp",
+      "alt": "An illuminated Buckingham Fountain against dark blue",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/hawks.webp",
+      "alt": "Know Your Birds, with a hawk perched on a branch",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/pueblos.webp",
+      "alt": "Earthen towers in a Southwest national monuments print",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/grow.webp",
+      "alt": "Let Them Grow, two white flowers against indigo",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/birds.webp",
+      "alt": "Protect Birds, with a black and green bird carrying an insect",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/plains.webp",
+      "alt": "Rows of fields beside a country road, Plains Farms Need Trees",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "src": "media/prints/planetarium.webp",
+      "alt": "Constellations above the Adler Planetarium in Chicago",
+      "x": 50,
+      "y": 50
+    }
+  ]
+}

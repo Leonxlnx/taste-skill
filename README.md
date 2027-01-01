@@ -17,6 +17,25 @@
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-24292f?style=flat" alt="Changelog" /></a>
 </p>
 
+## V3 development branch
+
+**[Try five independent briefs with your coding agent](V3.md)** · [Skill instructions](skills/taste-skill/SKILL.md) · [Component library](skills/taste-skill/assets/collection/README.md)
+
+From an empty workspace, use Git and Node 22+ to get the full V3 kit and prepare five separate project folders.
+
+```sh
+git clone --depth 1 --single-branch --branch v3-dev https://github.com/Leonxlnx/taste-skill.git taste-v3
+node taste-v3/tools/start-five.mjs
+```
+
+The checkout is a single local installation for all five sites. Each new session follows its own `TASK.md`. The branch contains 501 components, 100 text effects and 16 layout studies. For a different project point your agent at `taste-v3/skills/taste-skill/SKILL.md` and give it your brief.
+
+---
+
+## Stable release
+
+The installation commands below describe the [stable release](https://github.com/Leonxlnx/taste-skill/tree/main). Use the branch command above to test V3.
+
 **Taste Skill 2.6** helps your coding agent design and build websites, portfolios and dashboards. Give it a brief and your assets. It picks a layout, writes the copy and checks the result in a browser.
 
 ```sh
@@ -92,11 +111,6 @@ Choose `design-taste-frontend` for design. It includes the writing guide. Choose
   <tr>
     <td align="center" width="104"><a href="https://www.sent.dm"><img src="assets/sponsors/sentdm.png" alt="Sent.dm" width="52" height="52" /></a></td>
     <td><sub><a href="https://www.sent.dm"><strong>Sent.dm</strong></a> · messaging APIs for SMS, WhatsApp, and RCS</sub></td>
-  </tr>
-  <!-- sponsor: BrandPush.co (GitHub: vfrago) · started 2026-11-24 · paid through ~2026-12-24 (first paid month) · do not auto-extend -->
-  <tr>
-    <td align="center" width="104"><a href="https://www.brandpush.co/?utm_source=tasteskill&utm_medium=sponsor"><img src="assets/sponsors/brandpush-icon.svg" alt="BrandPush.co" width="52" height="52" /></a></td>
-    <td><sub><a href="https://www.brandpush.co/?utm_source=tasteskill&utm_medium=sponsor"><strong>BrandPush.co</strong></a> · Launching what you built? Get it published on news sites ChatGPT and Google cite.</sub></td>
   </tr>
 </table>
 

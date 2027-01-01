@@ -1,0 +1,33 @@
+.view-product-lineup{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-product-lineup>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-product-lineup{user-select:none;-webkit-user-select:none}
+.view-product-lineup [hidden]{display:none!important}
+.view-product-lineup .lineup{position:absolute;inset:0 0 auto;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab}
+.view-product-lineup button{appearance:none;display:block;padding:0;margin:0;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.view-product-lineup .piece{position:absolute;box-sizing:border-box;transform-origin:50% 50%;border-radius:var(--radius);isolation:isolate;text-align:left;touch-action:pan-y pinch-zoom}
+.view-product-lineup .piece::before{content:'';position:absolute;left:50%;top:50%;width:max(45px,100%);height:max(45px,100%);transform:translate(-50%,-50%)}
+.view-product-lineup .piece:disabled{opacity:1;cursor:default}
+.view-product-lineup .piece .picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
+.view-product-lineup .piece img{position:absolute;max-width:none;display:block;user-select:none;pointer-events:none}
+.view-product-lineup .piece:not(.cutout) .picture{box-shadow:var(--edge) .2px 0 #b8b2a5,0 0 0 .58px rgba(37,34,27,.18)}
+.view-product-lineup .piece.round .picture{box-shadow:var(--edge) 0 0 #bdb7a9,0 0 0 .8px rgba(57,48,30,.32)}
+.view-product-lineup .piece:not(.cutout) .picture::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:rgba(40,28,12,var(--shade))}
+.view-product-lineup .piece.round .picture::after{box-shadow:inset 1px 1px 1px rgba(255,255,255,.62),inset -1px -1px 1.5px rgba(37,27,17,.6)}
+.view-product-lineup .dragging,.view-product-lineup .dragging .piece{cursor:grabbing}
+.view-product-lineup .caption{position:absolute;inset:auto 0 0;padding-inline:clamp(16px,4cqw,68px);display:flex;align-items:center;gap:clamp(14px,2.1cqw,27px);box-sizing:border-box}
+.view-product-lineup .picker{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;height:100%;flex:1}
+.view-product-lineup .title,.view-product-lineup .detail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.26}
+.view-product-lineup .value{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;white-space:normal;overflow:hidden}
+.view-product-lineup .title{display:flex;align-items:center;max-width:100%;font-size:clamp(17px,2.1cqw,27px);font-weight:550;letter-spacing:-.03em}
+.view-product-lineup .secondary .title{justify-content:flex-end}
+.view-product-lineup .picker:not(.only) .title::after{content:'';display:inline-block;flex:none;width:.32em;height:.32em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.09em) rotate(45deg);margin:0 .15em 0 .57em;opacity:.72}
+.view-product-lineup .detail{font-family:var(--small);font-size:clamp(12px,1.3cqw,16px);font-weight:440;opacity:.8;margin-top:3px}
+.view-product-lineup .picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.view-product-lineup .secondary{text-align:right;order:3}
+.view-product-lineup .caption:not(.double) .primary{flex:0 1 auto;margin-right:auto}
+.view-product-lineup .caption button{max-width:34%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15px,1.55cqw,20px);font-weight:520;letter-spacing:-.02em;min-height:44px;min-width:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.view-product-lineup .caption button:hover{opacity:.64}
+.view-product-lineup .caption button:focus-visible,.view-product-lineup .picker:has(select:focus-visible),.view-product-lineup .piece:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view-product-lineup .spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(max-width:520px){.view-product-lineup .caption{gap:12px;padding-inline:14px}.view-product-lineup .detail{margin-top:1px}.view-product-lineup .double .title{font-size:15px}}
+

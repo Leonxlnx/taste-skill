@@ -1,0 +1,75 @@
+{
+  "messages": [
+    {
+      "author": "Mina",
+      "time": "09:07",
+      "side": "left",
+      "body": "I found a roll in Dad’s camera. Is it too old to develop?",
+      "src": "media/analog/analog-21.webp",
+      "alt": "A silver camera resting on blue jeans.",
+      "focusX": 0.5,
+      "focusY": 0.49
+    },
+    {
+      "author": "Leo at the lab",
+      "time": "09:12",
+      "side": "right",
+      "body": "Let’s try. Is there a picture you’re hoping to find?",
+      "src": "",
+      "alt": "",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "author": "Mina",
+      "time": "09:15",
+      "side": "left",
+      "body": "His fishing boat. We don’t have a single photo of it.",
+      "src": "",
+      "alt": "",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "author": "Leo at the lab",
+      "time": "16:41",
+      "side": "right",
+      "body": "I just scanned the last frame. Is this the one?",
+      "src": "media/community/boat.webp",
+      "alt": "A small fishing boat with a net spread over calm water.",
+      "focusX": 0.42,
+      "focusY": 0.52
+    },
+    {
+      "author": "Mina",
+      "time": "16:44",
+      "side": "left",
+      "body": "That’s him on deck. Could we get two prints? One for my sister, too.",
+      "src": "",
+      "alt": "",
+      "focusX": 0.5,
+      "focusY": 0.5
+    }
+  ],
+  "label": "Illustrative conversation between a customer and a film lab",
+  "previousLabel": "Previous",
+  "nextLabel": "Next reply",
+  "replayLabel": "Replay",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "typeSize": 31,
+  "weight": 570,
+  "paper": "#e4e6e2",
+  "ink": "#152125",
+  "leftPaper": "#fffdf4",
+  "leftInk": "#152125",
+  "rightPaper": "#ffcb4b",
+  "rightInk": "#152125",
+  "photoBorder": "#fffdf4",
+  "tilt": -3,
+  "depth": 0.8,
+  "shadow": 0.23,
+  "grain": 0.16,
+  "seed": 2241,
+  "duration": 0.56
+}

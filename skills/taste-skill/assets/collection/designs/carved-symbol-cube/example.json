@@ -1,0 +1,32 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 260,
+  "grain": 0.072,
+  "scale": 0.949,
+  "strength": 1,
+  "speed": 0,
+  "text": "R",
+  "mode": "Text",
+  "mask": "Alpha",
+  "threshold": 0.46,
+  "weight": 796,
+  "label": "Turn a recessed mark",
+  "paper": "#ecefea",
+  "colors": [
+    "#e94d21",
+    "#5a1309",
+    "#ffce97",
+    "#87908b"
+  ],
+  "cut": 0.178,
+  "angle": 42,
+  "elevation": 19.2,
+  "bore": 0.319,
+  "rounding": 0.019
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Duotone print flow",
+  "section": "Show how a source becomes a finished print",
+  "source": "Cloudflare Developer Platform",
+  "reviewId": "R343",
+  "url": "https://www.cloudflare.com/developer-platform/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.cloudflare.com/developer-platform/",
+  "observed": "2026-12-29",
+  "adaptation": "Choose a photograph and follow it through a fan of real duotone treatments. Each proof has its own inks. One illuminated route carries the selected treatment onto a projected stack of prints.",
+  "interaction": "Tap an original or a treatment to change the print. Tab between the two groups, then use the arrow keys, Home or End. The component emits a duotonechange event when either selection changes.",
+  "kind": "Artwork",
+  "lists": {
+    "inputs": [
+      1,
+      5
+    ],
+    "items": [
+      1,
+      7
+    ]
+  }
+}

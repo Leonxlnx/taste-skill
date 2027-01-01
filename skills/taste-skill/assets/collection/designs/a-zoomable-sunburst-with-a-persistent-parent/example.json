@@ -1,0 +1,260 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffefb",
+  "ink": "#282422",
+  "colors": [
+    "#75aeab",
+    "#f4be55",
+    "#ee9274",
+    "#c396c5",
+    "#a0a9d8",
+    "#92c47a"
+  ],
+  "rows": [
+    {
+      "name": "Living",
+      "parent": 0,
+      "count": 0
+    },
+    {
+      "name": "Furniture",
+      "parent": 1,
+      "count": 0
+    },
+    {
+      "name": "Tables",
+      "parent": 2,
+      "count": 15
+    },
+    {
+      "name": "Chairs",
+      "parent": 2,
+      "count": 32
+    },
+    {
+      "name": "Sofas",
+      "parent": 2,
+      "count": 12
+    },
+    {
+      "name": "Lighting",
+      "parent": 1,
+      "count": 0
+    },
+    {
+      "name": "Lamps",
+      "parent": 6,
+      "count": 24
+    },
+    {
+      "name": "Shades",
+      "parent": 6,
+      "count": 9
+    },
+    {
+      "name": "Rugs",
+      "parent": 1,
+      "count": 0
+    },
+    {
+      "name": "Wool",
+      "parent": 9,
+      "count": 12
+    },
+    {
+      "name": "Cotton",
+      "parent": 9,
+      "count": 13
+    },
+    {
+      "name": "Linen",
+      "parent": 9,
+      "count": 5
+    },
+    {
+      "name": "Kitchen",
+      "parent": 0,
+      "count": 0
+    },
+    {
+      "name": "Glass",
+      "parent": 13,
+      "count": 0
+    },
+    {
+      "name": "Cups",
+      "parent": 14,
+      "count": 28
+    },
+    {
+      "name": "Jugs",
+      "parent": 14,
+      "count": 10
+    },
+    {
+      "name": "Tools",
+      "parent": 13,
+      "count": 0
+    },
+    {
+      "name": "Knives",
+      "parent": 17,
+      "count": 16
+    },
+    {
+      "name": "Boards",
+      "parent": 17,
+      "count": 20
+    },
+    {
+      "name": "Tins",
+      "parent": 17,
+      "count": 5
+    },
+    {
+      "name": "Pottery",
+      "parent": 13,
+      "count": 0
+    },
+    {
+      "name": "Cups",
+      "parent": 21,
+      "count": 12
+    },
+    {
+      "name": "Bowls",
+      "parent": 21,
+      "count": 10
+    },
+    {
+      "name": "Office",
+      "parent": 0,
+      "count": 0
+    },
+    {
+      "name": "Office",
+      "parent": 24,
+      "count": 0
+    },
+    {
+      "name": "Tables",
+      "parent": 25,
+      "count": 22
+    },
+    {
+      "name": "Drawers",
+      "parent": 25,
+      "count": 8
+    },
+    {
+      "name": "Paper",
+      "parent": 24,
+      "count": 0
+    },
+    {
+      "name": "Sketch",
+      "parent": 28,
+      "count": 13
+    },
+    {
+      "name": "Writing",
+      "parent": 28,
+      "count": 19
+    },
+    {
+      "name": "Storage",
+      "parent": 24,
+      "count": 0
+    },
+    {
+      "name": "Trays",
+      "parent": 31,
+      "count": 28
+    },
+    {
+      "name": "Shelves",
+      "parent": 31,
+      "count": 21
+    },
+    {
+      "name": "Outdoor",
+      "parent": 0,
+      "count": 0
+    },
+    {
+      "name": "Planters",
+      "parent": 34,
+      "count": 0
+    },
+    {
+      "name": "Clay",
+      "parent": 35,
+      "count": 18
+    },
+    {
+      "name": "Stone",
+      "parent": 35,
+      "count": 9
+    },
+    {
+      "name": "Textiles",
+      "parent": 34,
+      "count": 0
+    },
+    {
+      "name": "Linen",
+      "parent": 38,
+      "count": 7
+    },
+    {
+      "name": "Canvas",
+      "parent": 38,
+      "count": 11
+    },
+    {
+      "name": "Decor",
+      "parent": 0,
+      "count": 0
+    },
+    {
+      "name": "Wall art",
+      "parent": 41,
+      "count": 0
+    },
+    {
+      "name": "Paint",
+      "parent": 42,
+      "count": 23
+    },
+    {
+      "name": "Print",
+      "parent": 42,
+      "count": 20
+    },
+    {
+      "name": "Objects",
+      "parent": 41,
+      "count": 0
+    },
+    {
+      "name": "Wood",
+      "parent": 45,
+      "count": 12
+    },
+    {
+      "name": "Stone",
+      "parent": 45,
+      "count": 17
+    }
+  ],
+  "rootName": "Collection",
+  "unit": "items",
+  "gap": 2.1,
+  "hole": 0.253,
+  "levels": 3,
+  "angle": -90,
+  "duration": 0.639,
+  "lighten": 0.213,
+  "showCount": true
+}

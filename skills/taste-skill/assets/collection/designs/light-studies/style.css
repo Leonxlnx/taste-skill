@@ -1,0 +1,65 @@
+.light-studies {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+}
+.light-studies .ls-panel {
+  display:block;
+  appearance:none;
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  border:none;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:var(--ls-bend);
+  background:linear-gradient(143deg,#0009 2%,transparent 53%,#0004),var(--ls-surface);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ls-rim) 49%,transparent);
+}
+.light-studies button.ls-panel {cursor:pointer;touch-action:manipulation}
+.light-studies .ls-panel::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  background-image:var(--ls-noise,none);
+  opacity:var(--ls-grain,0);
+  mix-blend-mode:overlay;
+}
+.light-studies .ls-pool {
+  position:absolute;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  transition:filter var(--ls-timing) ease-out,opacity var(--ls-timing) ease-out;
+}
+.light-studies .ls-pool::before {
+  content:"";
+  display:block;
+  position:absolute;
+  inset:-25%;
+  border-radius:50%;
+  background:radial-gradient(closest-side,var(--ls-light),transparent);
+  opacity:calc(.18 * var(--ls-glow));
+  transition:opacity var(--ls-timing) ease-out;
+}
+.light-studies .ls-mark {position:relative;display:block;width:100%;height:100%}
+.light-studies.ls-chosen .ls-panel[aria-pressed=false] .ls-pool {opacity:.46}
+.light-studies .ls-panel[aria-pressed=true] .ls-pool,
+.light-studies .ls-panel:focus-visible .ls-pool {filter:brightness(1.26) saturate(1.19)}
+.light-studies .ls-panel[aria-pressed=true] .ls-pool::before {opacity:calc(.4 * var(--ls-glow))}
+.light-studies .ls-panel:focus-visible {outline:2px solid var(--ls-hot);outline-offset:-3px}
+@media (hover:hover) {
+  .light-studies button.ls-panel:hover .ls-pool {filter:brightness(1.23);opacity:1}
+  .light-studies button.ls-panel:hover .ls-pool::before {opacity:calc(.32 * var(--ls-glow))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .light-studies .ls-pool,.light-studies .ls-pool::before {transition:none}
+}

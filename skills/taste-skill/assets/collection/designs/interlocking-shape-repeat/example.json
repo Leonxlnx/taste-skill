@@ -1,0 +1,24 @@
+{
+  "paper": "#130e29",
+  "colors": [
+    "#ff8059",
+    "#ffbdcc",
+    "#f3c35a",
+    "#a7e1b4",
+    "#11927d",
+    "#2821b8"
+  ],
+  "size": 177,
+  "rows": 2,
+  "offset": 0.49,
+  "turn": 2,
+  "underprint": 0.46,
+  "gutter": 0.058,
+  "mode": "assorted",
+  "alignY": 0.5,
+  "scale": 1,
+  "strength": 1,
+  "grain": 0.25,
+  "speed": 0,
+  "seed": 925
+}

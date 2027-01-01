@@ -1,0 +1,68 @@
+{
+  "offer": "Eine kleine Eisdiele in Berlin. Karo verkauft am Boxhagener Platz Eis in der Waffel, im Glas und als Schnitte.",
+  "reader": "Leute, die im Kiez ein Eis essen möchten und vor dem Besuch Sorten, Preise und Öffnungszeiten wissen wollen.",
+  "proof": "Eine Eisschnitte öffnet sich. Genau die zwei gewählten Sorten liegen zwischen den karierten Waffeln und bleiben beim Teilen der Auswahl erhalten.",
+  "action": "Sorten ansehen",
+  "title": "Karo Eis am Boxi",
+  "media": "model",
+  "views": 1,
+  "motion": "showcase",
+  "sections": [
+    [
+      "feature",
+      "Beim Öffnen der Schnitte sieht man die beiden Eisschichten zwischen den Butterwaffeln. Eine Schnitte kostet 4,50 €.",
+      "model",
+      3
+    ],
+    [
+      "configurator",
+      "Zwei der sechs Eissorten direkt aus der Theke wählen. Das Bild und die Beschriftung der Schnitte ändern sich.",
+      "photo",
+      6
+    ],
+    [
+      "process",
+      "Ganze Himbeeren, pürierte Früchte und die Spuren der Eiskelle im Himbeersorbet aus der Theke wiedererkennen.",
+      "photo",
+      3
+    ],
+    [
+      "pricing",
+      "Eine, zwei oder drei Kugeln in der Waffel. Preise je Portion und die Alternative im Becher.",
+      "photo",
+      3
+    ],
+    [
+      "collection",
+      "Den Himbeerbecher und den Knusperbecher mit ihren Zutaten und Preisen nebeneinander sehen.",
+      "photo",
+      2
+    ],
+    [
+      "service",
+      "Vier verpackte Schnitten passen in eine Box. Die eigene Kombination mitnehmen und den Boxpreis ablesen.",
+      "model",
+      1
+    ],
+    [
+      "visit",
+      "Die Ecke am Boxhagener Platz im Viertel finden. Die Wochenzeiten und den Weg zum Platz aufrufen.",
+      "photo",
+      2
+    ],
+    [
+      "end",
+      "Die eigene Schnitte zum Vorzeigen im Laden wiederfinden oder den Link mit der Kombination und dem Standort teilen.",
+      "model",
+      1
+    ]
+  ],
+  "carry": [
+    "Die Eisschichten der Karo-Schnitte",
+    0,
+    1,
+    2,
+    6,
+    8
+  ]
+}

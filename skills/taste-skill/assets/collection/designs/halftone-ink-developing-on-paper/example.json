@@ -1,0 +1,28 @@
+{
+  "image": "media/museum/m10497.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.438,
+  "pointerY": 0.47,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 893,
+  "grain": 0.392,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.332,
+  "label": "Develop the print",
+  "paper": "#faedd1",
+  "colors": [
+    "#161e21",
+    "#724541",
+    "#de9d63"
+  ],
+  "pitch": 142,
+  "contrast": 1.218,
+  "level": 0.514,
+  "cloud": 0.372,
+  "dye": 0.65
+}

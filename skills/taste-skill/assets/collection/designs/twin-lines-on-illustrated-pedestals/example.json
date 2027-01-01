@@ -1,0 +1,46 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#faf6ed",
+  "ink": "#28251d",
+  "colors": [
+    "#a24618",
+    "#006d68"
+  ],
+  "spring": "April",
+  "summer": "July",
+  "unit": "%",
+  "ceiling": 50,
+  "pedestal": 0.612,
+  "artScale": 0.76,
+  "stride": 0.305,
+  "items": [
+    {
+      "name": "Blossom",
+      "src": "media/fluent-garden/blossom.png",
+      "a": 42,
+      "b": 9,
+      "image": "media/fluent-garden/honeybee.png"
+    },
+    {
+      "name": "Fruit",
+      "src": "media/fluent-garden/strawberry.png",
+      "a": 24,
+      "b": 17,
+      "image": "media/fluent-garden/seedling.png"
+    },
+    {
+      "name": "Seed",
+      "src": "media/fluent-garden/sunflower.png",
+      "a": 18,
+      "b": 34,
+      "image": "media/fluent-garden/butterfly.png"
+    },
+    {
+      "name": "Leaf",
+      "src": "media/fluent-garden/herb.png",
+      "a": 16,
+      "b": 40,
+      "image": "media/fluent-garden/lady-beetle.png"
+    }
+  ]
+}

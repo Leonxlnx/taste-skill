@@ -1,0 +1,39 @@
+.portfolio-wash {
+  width:100%; height:100%; overflow:hidden; position:relative; isolation:isolate; pointer-events:none; user-select:none;
+}
+.portfolio-wash .pm-field, .portfolio-wash .pm-wash { position:absolute; inset:0 }
+.portfolio-wash .pm-wash {
+  background:linear-gradient(to bottom,
+    color-mix(in srgb,var(--pm-floor) var(--pm-top),transparent) var(--pm-start),
+    color-mix(in srgb,var(--pm-tint) var(--pm-bottom),transparent) var(--pm-end));
+}
+.portfolio-wash .pm-row {
+  position:absolute; display:flex; gap:var(--pm-gap); flex-flow:row nowrap;
+  width:max-content; transition:transform .68s cubic-bezier(.15,.66,.23,1);
+}
+.portfolio-wash .pm-project {
+  position:relative; width:var(--pm-w); height:var(--pm-h); border-radius:var(--pm-radius);
+  container-type:inline-size; overflow:hidden; flex:none; text-align:left; isolation:isolate;
+}
+.portfolio-wash .pm-photo { display:block; position:absolute; width:100%; height:100%; max-width:none; object-fit:cover; inset:0 }
+.portfolio-wash .pm-head {
+  position:absolute; left:5%; right:5%; top:6%; display:flex; justify-content:space-between;
+  align-items:baseline; gap:3cqw; font-size:2cqw; letter-spacing:-.02em; line-height:1.1;
+}
+.portfolio-wash .pm-category { font-weight:690; font-size:2.6cqw }
+.portfolio-wash .pm-detail { text-align:right; font-weight:490 }
+.portfolio-wash .pm-title {
+  position:absolute; white-space:pre-line; overflow-wrap:anywhere; text-wrap:balance;
+  letter-spacing:-.06em; line-height:.97;
+}
+.portfolio-wash .pm-split .pm-photo { inset:0 0 0 auto; width:48% }
+.portfolio-wash .pm-split .pm-title { left:5%; width:44%; top:50%; transform:translateY(-42%) }
+.portfolio-wash .pm-split .pm-head { flex-direction:column; gap:45cqw; right:52% }
+.portfolio-wash .pm-bleed .pm-title { bottom:7%; left:5%; right:5% }
+.portfolio-wash .pm-inset .pm-photo { width:68%; height:51%; top:43%; left:16% }
+.portfolio-wash .pm-inset .pm-title { text-align:center; left:2%; right:2%; top:18% }
+.portfolio-wash .pm-horizon .pm-photo { top:40%; height:60%; object-position:center 55% }
+.portfolio-wash .pm-horizon .pm-title { text-align:center; left:5%; right:5%; top:20% }
+@media (prefers-reduced-motion:reduce) {
+  .portfolio-wash .pm-row { transition:none }
+}

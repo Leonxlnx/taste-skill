@@ -1,0 +1,27 @@
+{
+  "name": "Connected point cloud",
+  "section": "Exploring three measurements and related records",
+  "source": "Supabase",
+  "reviewId": "R053",
+  "url": "https://supabase.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://supabase.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Explore a track collection by tempo, warmth and energy. The wireframe, data points and relationship lines rotate together. The selected track exposes its measurements and highlights the tracks linked to it.",
+  "interaction": "Drag the plot to rotate it. Tap a dot or its label, choose a record from the list or follow a connection. With the plot focused, use the arrows to change records, Shift and the arrows to rotate, and Escape to restore the view.",
+  "kind": "Artwork",
+  "lists": {
+    "axes": [
+      3,
+      3
+    ],
+    "items": [
+      0,
+      130
+    ],
+    "links": [
+      0,
+      420
+    ]
+  }
+}

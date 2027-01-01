@@ -1,0 +1,79 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#15161a",
+  "ink": "#ece6d8",
+  "label": "Swing a luggage tag",
+  "image": "media/clasp/climbing-clip.webp",
+  "items": [
+    {
+      "name": "Treks",
+      "note": "TRAIL 06",
+      "color": "#f67e47",
+      "ink": "#241813",
+      "src": "",
+      "length": 0.329,
+      "breadth": 0.135,
+      "face": "Point",
+      "hole": 0.096
+    },
+    {
+      "name": "North",
+      "note": "LATE START",
+      "color": "#e4e6d9",
+      "ink": "#0b1919",
+      "src": "media/valley/boardwalk.webp",
+      "length": 0.419,
+      "breadth": 0.122,
+      "face": "Pass",
+      "hole": 0.09
+    },
+    {
+      "name": "Ridge",
+      "note": "FIELD CLUB",
+      "color": "#cddd97",
+      "ink": "#182311",
+      "src": "",
+      "length": 0.458,
+      "breadth": 0.152,
+      "face": "Rounded",
+      "hole": 0.089
+    },
+    {
+      "name": "003",
+      "note": "CABIN KEY",
+      "color": "#6f79bf",
+      "ink": "#f3f5ff",
+      "src": "",
+      "length": 0.386,
+      "breadth": 0.127,
+      "face": "Pass",
+      "hole": 0.091
+    },
+    {
+      "name": "Alps",
+      "note": "ALPINE CLUB",
+      "color": "#fffacb",
+      "ink": "#101818",
+      "src": "media/valley/hills.webp",
+      "length": 0.292,
+      "breadth": 0.213,
+      "face": "Medal",
+      "hole": 0.156
+    }
+  ],
+  "spread": 54,
+  "scale": 0.98,
+  "ringSize": 0.332,
+  "kick": 22,
+  "friction": 1.757,
+  "gravity": 24,
+  "running": true,
+  "weight": 703,
+  "seed": 75,
+  "grain": 0.25,
+  "interactive": true,
+  "transparent": false,
+  "inscribed": false,
+  "hookY": 0
+}

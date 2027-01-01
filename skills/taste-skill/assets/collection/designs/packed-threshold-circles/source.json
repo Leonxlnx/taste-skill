@@ -1,0 +1,19 @@
+{
+  "name": "Packed threshold circles",
+  "section": "Packed threshold circles",
+  "source": "Spotify",
+  "reviewId": "R036",
+  "url": "https://loudandclear.byspotify.com/payouts/",
+  "sourceLabel": "Official site",
+  "reference": "https://loudandclear.byspotify.com/payouts/",
+  "observed": "2026-12-29",
+  "adaptation": "Screen-printed spot colors mark a numbered run of editions. Tier order controls disk rank. A packing pass keeps type clear after resizing or reordering.",
+  "interaction": "Add or remove tiers. Adjust the grain, seed, spacing, size ratio and aspect bias to fit a particular slot.",
+  "kind": "Data",
+  "lists": {
+    "levels": [
+      1,
+      35
+    ]
+  }
+}

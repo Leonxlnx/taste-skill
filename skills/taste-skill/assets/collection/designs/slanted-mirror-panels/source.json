@@ -1,0 +1,19 @@
+{
+  "name": "Slanted mirror panels",
+  "section": "Slanted mirror panels",
+  "source": "Porsche",
+  "reviewId": "R013",
+  "url": "https://www.porsche.com/stories/design/porsche-art-ten-digital-artists-to-watch/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.porsche.com/stories/design/porsche-art-ten-digital-artists-to-watch/",
+  "observed": "2026-12-29",
+  "adaptation": "A studio still of a rangefinder gathers front and rear views in copper mirrors. The top plane and camera reflect at one shared floor line.",
+  "interaction": "Steer the slanted panels horizontally. Vertical movement changes the secondary view. Customize every image, the mirror angles, breakpoints, floor, reflections and light.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

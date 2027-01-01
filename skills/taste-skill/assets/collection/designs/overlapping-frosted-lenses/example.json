@@ -1,0 +1,21 @@
+{
+  "paper": "#282834",
+  "colors": [
+    "#64797a",
+    "#bacfc7",
+    "#f8f0db"
+  ],
+  "count": 3,
+  "focus": 2,
+  "angle": -4,
+  "radius": 0.406,
+  "spacing": 0.94,
+  "strip": 0.309,
+  "softness": 0.99,
+  "refraction": 0.48,
+  "grain": 0.24,
+  "seed": 222,
+  "speed": 0.44,
+  "scale": 1,
+  "strength": 1
+}

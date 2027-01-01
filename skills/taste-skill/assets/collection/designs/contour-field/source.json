@@ -1,0 +1,15 @@
+{
+  "name": "Contour field",
+  "source": "Claude",
+  "url": "https://claude.com/",
+  "section": "Use case tabs, contour background",
+  "observed": "2026-12-28",
+  "interaction": "Low-contrast contours meander behind a sheet of content, varying in width along each curve.",
+  "adaptation": "The original curves are replaced by seamless hand-weighted lines from a periodic field with an optional slow morph.",
+  "kind": "background",
+  "mobbin": "https://mobbin.com/sites/sections/23be18aa-c7f2-4b79-b1b2-80339c15c960?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "A05",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/23be18aa-c7f2-4b79-b1b2-80339c15c960?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

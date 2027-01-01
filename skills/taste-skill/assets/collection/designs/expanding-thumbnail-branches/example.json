@@ -1,0 +1,185 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 4,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "items": [
+    {
+      "name": "In passage",
+      "src": "media/form/flight.webp",
+      "frames": [
+        {
+          "name": "Red stairs in a concrete atrium",
+          "src": "media/form/shadow.webp"
+        },
+        {
+          "name": "Red doors along an empty passage",
+          "src": "media/form/passage.webp"
+        },
+        {
+          "name": "Concrete terraces against a blue sky",
+          "src": "media/form/sky.webp"
+        }
+      ]
+    },
+    {
+      "name": "Air time",
+      "src": "media/cuts/shadows.webp",
+      "frames": [
+        {
+          "name": "A red running track curves under a clear blue sky",
+          "src": "media/cuts/lane.webp"
+        },
+        {
+          "name": "Person jumping on skateboard in silhouette",
+          "src": "media/cuts/jump.webp"
+        },
+        {
+          "name": "Skateboarder jumping at concrete skatepark",
+          "src": "media/cuts/sunset.webp"
+        }
+      ]
+    },
+    {
+      "name": "High country",
+      "src": "media/valley/hills.webp",
+      "frames": [
+        {
+          "name": "Alpine valley with a village on wooded slopes below snowy peaks",
+          "src": "media/valley/village.webp"
+        },
+        {
+          "name": "Green slopes and boulders below snow-streaked mountains",
+          "src": "media/valley/field.webp"
+        },
+        {
+          "name": "Wooden hut and a fence below a dark fir forest in winter",
+          "src": "media/valley/hut.webp"
+        }
+      ]
+    },
+    {
+      "name": "Concrete",
+      "src": "media/form/facade.webp",
+      "frames": [
+        {
+          "name": "Stairs to the sky",
+          "src": "media/form/flight-two.webp"
+        },
+        {
+          "name": "Open concrete frame",
+          "src": "media/form/structure.webp"
+        },
+        {
+          "name": "Light crossed by a handrail",
+          "src": "media/form/diagonal.webp"
+        }
+      ]
+    },
+    {
+      "name": "Pelagic",
+      "src": "media/cuts/pair.webp",
+      "frames": [
+        {
+          "name": "Many glowing jellyfish swimming in vibrant blue water",
+          "src": "media/cuts/swarm.webp"
+        },
+        {
+          "name": "Jellyfish swimming in dark blue water",
+          "src": "media/cuts/deep.webp"
+        },
+        {
+          "name": "Moon jellyfish glowing in blue light",
+          "src": "media/cuts/moon.webp"
+        }
+      ]
+    },
+    {
+      "name": "Interiors",
+      "src": "media/form/seat.webp",
+      "frames": [
+        {
+          "name": "Dark coat beside a door",
+          "src": "media/form/coat.webp"
+        },
+        {
+          "name": "Jacket on a sunlit wall",
+          "src": "media/form/wall.webp"
+        },
+        {
+          "name": "Red light arc",
+          "src": "media/form/arc.webp"
+        }
+      ]
+    },
+    {
+      "name": "Tree line",
+      "src": "media/valley/house.webp",
+      "frames": [
+        {
+          "name": "Frosted pine forest on rolling hills under a blue sky",
+          "src": "media/valley/frost.webp"
+        },
+        {
+          "name": "Golden larches on a mountainside under a blue sky",
+          "src": "media/valley/larches.webp"
+        },
+        {
+          "name": "Wooden boardwalk across a dry plain toward snowy mountains",
+          "src": "media/valley/boardwalk.webp"
+        }
+      ]
+    },
+    {
+      "name": "Choreography",
+      "src": "media/scroll/ballet.webp",
+      "frames": [
+        {
+          "name": "Three people dancing in black outfits",
+          "src": "media/scroll/trio.webp"
+        },
+        {
+          "name": "Dancers in dimly lit stage performance",
+          "src": "media/scroll/spot.webp"
+        },
+        {
+          "name": "Child in red tutu on stage",
+          "src": "media/scroll/red.webp"
+        }
+      ]
+    },
+    {
+      "name": "Still life",
+      "src": "media/cuts/orange.webp",
+      "frames": [
+        {
+          "name": "Whole and halved lemons on wood",
+          "src": "media/cuts/lemons.webp"
+        },
+        {
+          "name": "Blood oranges displayed in a close-up view",
+          "src": "media/cuts/blood.webp"
+        },
+        {
+          "name": "Yellow pears in rustic metal urn",
+          "src": "media/cuts/lemon.webp"
+        }
+      ]
+    }
+  ],
+  "paper": "#f7f6f1",
+  "ink": "#20211d",
+  "colors": [
+    "#3442e7",
+    "#babfc6"
+  ],
+  "span": 0.35,
+  "depth": 0.91,
+  "gutter": 0.068,
+  "leader": true,
+  "pageNumbers": true,
+  "showTitle": true
+}

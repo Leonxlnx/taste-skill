@@ -1,0 +1,28 @@
+{
+  "name": "Staggered word built from raised keys",
+  "section": "Staggered word built from raised keys",
+  "source": "Sui Overflow 2025",
+  "reviewId": "R250",
+  "url": "https://overflow.sui.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/sui-overflow-2025",
+  "observed": "2026-12-29",
+  "adaptation": "A staggered wordmark on drafting paper uses rounded switch caps with contrasting side inks. The top, legend and printed pointer meet along a single press axis while each base stays anchored.",
+  "interaction": "Move across the caps, tap one or use the arrow keys to select it. Press Space to depress the selected key and Escape to resume the sequence. Edit the word by row, set the order and adjust each key’s angle, ink or artwork.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Apr 15, 2025",
+  "lists": {
+    "rows": [
+      1,
+      7
+    ],
+    "keys": [
+      1,
+      64
+    ],
+    "sequence": [
+      1,
+      96
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Composition shown as a row of bent fins",
+  "section": "Composition shown as a row of bent fins",
+  "source": "Robinhood Gold",
+  "reviewId": "R305",
+  "url": "https://robinhood.com/us/en/gold/",
+  "sourceLabel": "Official site",
+  "reference": "https://robinhood.com/us/en/gold/",
+  "observed": "2026-12-29",
+  "adaptation": "Tapered metallic strokes carry a breakdown of generation capacity. Each bend turns gradually toward the moving focus. A precise clipping pass preserves the boundary between two sources.",
+  "interaction": "Scrub across the fins or a name below to change focus. Adjust the totals, number of slats, angle, reflectivity and extent of the bend.",
+  "kind": "Data",
+  "lists": {
+    "contributions": [
+      1,
+      12
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "levels": [
+    {
+      "name": "April",
+      "value": 1840,
+      "recorded": true
+    },
+    {
+      "name": "May",
+      "value": 3180,
+      "recorded": true
+    },
+    {
+      "name": "June",
+      "value": 4520,
+      "recorded": true
+    },
+    {
+      "name": "July",
+      "value": 6440,
+      "recorded": true
+    }
+  ],
+  "metric": "Subscribers",
+  "prefix": "",
+  "unit": "",
+  "precision": 0,
+  "locale": "en-US",
+  "flag": 4,
+  "measure": "Change",
+  "banner": "Launch",
+  "image": "",
+  "font": "\"Bricolage Grotesque\", Arial, sans-serif",
+  "captionFont": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#fcf8ee",
+  "ink": "#182226",
+  "colors": [
+    "#ff5b32",
+    "#20201b"
+  ],
+  "flagWidth": 0.34,
+  "inkWidth": 3.5,
+  "loop": 0.85,
+  "speed": 0.7,
+  "since": "since",
+  "changePrecision": 0
+}

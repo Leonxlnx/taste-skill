@@ -1,0 +1,96 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0c1530",
+  "ink": "#ffffff",
+  "colors": [
+    "#484cf8",
+    "#496dea",
+    "#3165e5",
+    "#3155db"
+  ],
+  "hub": {
+    "name": "Vite",
+    "src": "media/devicon/vitejs.png"
+  },
+  "operations": [
+    {
+      "action": "Build",
+      "slot": "Left",
+      "apps": [
+        {
+          "name": "React",
+          "src": "media/devicon/react.png"
+        },
+        {
+          "name": "Astro",
+          "src": "media/devicon/astro.png"
+        },
+        {
+          "name": "Vue",
+          "src": "media/devicon/vuejs.png"
+        },
+        {
+          "name": "Svelte",
+          "src": "media/devicon/svelte.png"
+        },
+        {
+          "name": "Solid",
+          "src": "media/devicon/solidjs.png"
+        },
+        {
+          "name": "Nuxt",
+          "src": "media/devicon/nuxtjs.png"
+        }
+      ]
+    },
+    {
+      "action": "Sync",
+      "slot": "Top",
+      "apps": [
+        {
+          "name": "Git",
+          "src": "media/devicon/git.png"
+        },
+        {
+          "name": "Docker",
+          "src": "media/devicon/docker.png"
+        },
+        {
+          "name": "VS Code",
+          "src": "media/devicon/vscode.png"
+        }
+      ]
+    },
+    {
+      "action": "Type check",
+      "slot": "Right",
+      "apps": [
+        {
+          "name": "TypeScript",
+          "src": "media/devicon/typescript.png"
+        },
+        {
+          "name": "JavaScript",
+          "src": "media/devicon/javascript.png"
+        }
+      ]
+    },
+    {
+      "action": "Serve",
+      "slot": "Bottom",
+      "apps": [
+        {
+          "name": "Node",
+          "src": "media/devicon/nodejs.png"
+        }
+      ]
+    }
+  ],
+  "radius": 9,
+  "stroke": 1.55,
+  "spacing": 13,
+  "speed": 0.7,
+  "pulseSize": 3.26,
+  "dots": true
+}

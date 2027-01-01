@@ -1,0 +1,137 @@
+{
+  "paper": "#f9f8f6",
+  "ink": "#152026",
+  "caption": "Built with tools\nyou already know.",
+  "font": "Inter Tight, Arial, sans-serif",
+  "fontSize": 0.112,
+  "weight": 575,
+  "tracking": -0.041,
+  "x": 0.5,
+  "y": 0.492,
+  "wrap": 0.63,
+  "columns": 6,
+  "rows": 5,
+  "stamp": 0.41,
+  "clearance": 0.072,
+  "fade": 0.61,
+  "opacity": 0.66,
+  "tint": "#364349",
+  "monochrome": true,
+  "names": true,
+  "marks": [
+    {
+      "name": "React",
+      "src": "media/devicon/react.png"
+    },
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png"
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png"
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png"
+    },
+    {
+      "name": "Astro",
+      "src": "media/devicon/astro.png"
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png"
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png"
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png"
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png"
+    },
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png"
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png"
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png"
+    },
+    {
+      "name": "Node",
+      "src": "media/devicon/nodejs.png"
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png"
+    },
+    {
+      "name": "Go",
+      "src": "media/devicon/go.png"
+    },
+    {
+      "name": "Vite",
+      "src": "media/devicon/vitejs.png"
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png"
+    },
+    {
+      "name": "Inkscape",
+      "src": "media/devicon/inkscape.png"
+    },
+    {
+      "name": "Nuxt",
+      "src": "media/devicon/nuxtjs.png"
+    },
+    {
+      "name": "Godot",
+      "src": "media/devicon/godot.png"
+    },
+    {
+      "name": "Angular",
+      "src": "media/devicon/angular.png"
+    },
+    {
+      "name": "Solid",
+      "src": "media/devicon/solidjs.png"
+    },
+    {
+      "name": "Ruby",
+      "src": "media/devicon/ruby.png"
+    },
+    {
+      "name": "Gatsby",
+      "src": "media/devicon/gatsby.png"
+    },
+    {
+      "name": "Tailwind",
+      "src": "media/devicon/tailwindcss.png"
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png"
+    },
+    {
+      "name": "JavaScript",
+      "src": "media/devicon/javascript.png"
+    },
+    {
+      "name": "C++",
+      "src": "media/devicon/cplusplus.png"
+    }
+  ],
+  "seed": 314,
+  "speed": 0
+}

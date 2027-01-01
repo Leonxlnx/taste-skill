@@ -1,0 +1,107 @@
+{
+  "font": "\"Space Grotesk\", Arial, sans-serif",
+  "label": "Choose a raised letter",
+  "rows": [
+    {
+      "text": "PLAY",
+      "shift": 0.14,
+      "rise": 0.213
+    },
+    {
+      "text": "TIME",
+      "shift": -0.195,
+      "rise": -0.053
+    }
+  ],
+  "paper": "#fffaf3",
+  "ink": "#11121e",
+  "grid": "#96bbcd",
+  "colors": [
+    "#ff622a",
+    "#b89aff",
+    "#ffdf36",
+    "#67e3a8",
+    "#669cff",
+    "#ffaccf"
+  ],
+  "keys": [
+    {
+      "angle": 13,
+      "lift": 0.01,
+      "channel": 0,
+      "image": ""
+    },
+    {
+      "angle": 19,
+      "lift": 0.185,
+      "channel": 5,
+      "image": ""
+    },
+    {
+      "angle": 10,
+      "lift": 0.051,
+      "channel": 1,
+      "image": ""
+    },
+    {
+      "angle": 19,
+      "lift": -0.376,
+      "channel": 3,
+      "image": ""
+    },
+    {
+      "angle": 17,
+      "lift": 0.025,
+      "channel": 4,
+      "image": ""
+    },
+    {
+      "angle": 11,
+      "lift": 0.104,
+      "channel": 2,
+      "image": ""
+    },
+    {
+      "angle": 19,
+      "lift": -0.059,
+      "channel": 0,
+      "image": ""
+    },
+    {
+      "angle": 13,
+      "lift": 0.21,
+      "channel": 5,
+      "image": ""
+    }
+  ],
+  "sequence": [
+    7,
+    3,
+    4,
+    8,
+    6,
+    5,
+    1,
+    2
+  ],
+  "start": 7,
+  "weight": 580,
+  "letterSize": 0.445,
+  "pitch": 1.31,
+  "rowPitch": 1.73,
+  "shear": 13,
+  "foreshorten": 0.933,
+  "depth": 0.303,
+  "cast": 0.255,
+  "cornerRadius": 0.172,
+  "stroke": 0.0165,
+  "margin": 0.032,
+  "gridPitch": 0.421,
+  "gridOpacity": 0.615,
+  "pointerImage": "",
+  "pointerInk": "#fffdf2",
+  "pointerScale": 1.06,
+  "press": 0.72,
+  "interval": 1.21,
+  "speed": 0.83
+}

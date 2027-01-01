@@ -1,0 +1,8 @@
+.view-photo-mosaic{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-photo-mosaic>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-photo-mosaic .words{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.view-photo-mosaic .reveal{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;margin:0;background:transparent;appearance:none;cursor:zoom-in;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.view-photo-mosaic .reveal[aria-pressed=true]{cursor:zoom-out}
+.view-photo-mosaic .reveal:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #10121a}
+.view-photo-mosaic .message{position:absolute;inset:0;display:grid;place-items:center;padding:1em;font:500 15px/1.3 Arial,sans-serif;text-align:center;pointer-events:none}
+.view-photo-mosaic .message:empty{display:none}

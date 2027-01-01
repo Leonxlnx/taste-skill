@@ -1,0 +1,16 @@
+{
+  "paper": "#f4f3fc",
+  "colors": [
+    "#b8aceb",
+    "#b0c1fc",
+    "#b9ceee"
+  ],
+  "opacity": 0.44,
+  "seed": 55,
+  "density": 11,
+  "scale": 1,
+  "clearWidth": 0.57,
+  "clearHeight": 0.46,
+  "pairs": 0.29,
+  "speed": 0
+}

@@ -1,0 +1,49 @@
+{
+  "center": {
+    "name": "Git",
+    "src": "media/devicon/git.png"
+  },
+  "items": [
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png"
+    },
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png"
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png"
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png"
+    },
+    {
+      "name": "C++",
+      "src": "media/devicon/cplusplus.png"
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png"
+    },
+    {
+      "name": "Go",
+      "src": "media/devicon/go.png"
+    },
+    {
+      "name": "Ruby",
+      "src": "media/devicon/ruby.png"
+    }
+  ],
+  "background": "#edf0f2",
+  "opacity": 0.28,
+  "desaturate": 1,
+  "diameter": 0.71,
+  "iconSize": 0.105,
+  "centerSize": 0.234,
+  "speed": 1.3,
+  "phase": 0,
+  "interactive": true
+}

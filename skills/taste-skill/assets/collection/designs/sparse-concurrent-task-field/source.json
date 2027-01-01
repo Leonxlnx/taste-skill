@@ -1,0 +1,19 @@
+{
+  "name": "Sparse concurrent task field",
+  "section": "Sparse concurrent task field",
+  "source": "Warp",
+  "reviewId": "R356",
+  "url": "https://www.warp.dev/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.warp.dev/",
+  "observed": "2026-12-29",
+  "adaptation": "A batch of numbered jobs fits into a single, sparse field. States use fixed positions so the same job keeps its place across updates. Four counts and a detail readout come directly from the assigned slots.",
+  "interaction": "Leave the first state as the default. Assign jobs to other states with lists of one-based job numbers, and edit the name, mark, swatch, spacing and item count. Point at any square or use the keyboard to read its ID.",
+  "kind": "Data",
+  "lists": {
+    "states": [
+      1,
+      6
+    ]
+  }
+}

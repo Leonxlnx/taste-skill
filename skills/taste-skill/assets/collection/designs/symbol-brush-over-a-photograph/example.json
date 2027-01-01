@@ -1,0 +1,56 @@
+{
+  "font": "Arial, sans-serif",
+  "image": "media/outdoor/outdoor-1.webp",
+  "zoom": 1.31,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.56,
+  "pointerY": 0.57,
+  "lag": 0.05,
+  "follow": true,
+  "returnHome": true,
+  "label": "Symbol trail",
+  "paper": "#f0c7ca",
+  "ink": "#ffffff",
+  "colors": [
+    "#172d21",
+    "#fcd458",
+    "#0b2d26"
+  ],
+  "symbols": [
+    {
+      "glyph": "✳",
+      "src": ""
+    },
+    {
+      "glyph": "✹",
+      "src": ""
+    },
+    {
+      "glyph": "➝",
+      "src": ""
+    },
+    {
+      "glyph": "◯",
+      "src": ""
+    },
+    {
+      "glyph": "✦",
+      "src": ""
+    },
+    {
+      "glyph": "×",
+      "src": ""
+    }
+  ],
+  "pitch": 21,
+  "radius": 2.34,
+  "scatter": 0.431,
+  "coverage": 0.58,
+  "inkWeight": 556,
+  "guide": true,
+  "speed": 0.641,
+  "seed": 917,
+  "grain": 0.24,
+  "life": 1.36
+}

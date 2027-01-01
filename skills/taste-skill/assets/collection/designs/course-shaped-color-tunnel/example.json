@@ -1,0 +1,63 @@
+{
+  "image": "media/fluent/racing-car.png",
+  "pointerX": 0.455,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Follow the colored course",
+  "paper": "#fde59e",
+  "colors": [
+    "#282520",
+    "#eb4d23",
+    "#43a992",
+    "#173976",
+    "#f4bd3c",
+    "#e7e7d8"
+  ],
+  "path": [
+    {
+      "x": -0.17,
+      "y": 0.617
+    },
+    {
+      "x": 0.036,
+      "y": 0.515
+    },
+    {
+      "x": 0.148,
+      "y": 0.376
+    },
+    {
+      "x": 0.274,
+      "y": 0.367
+    },
+    {
+      "x": 0.426,
+      "y": 0.217
+    },
+    {
+      "x": 0.624,
+      "y": 0.234
+    },
+    {
+      "x": 0.829,
+      "y": 0.582
+    },
+    {
+      "x": 1.113,
+      "y": 0.509
+    }
+  ],
+  "steps": 12,
+  "anchorX": 0.639,
+  "anchorY": 1.156,
+  "zoom": 1.272,
+  "band": 6,
+  "runner": 0.16,
+  "mirror": true,
+  "speed": 0.119,
+  "scale": 1,
+  "grain": 0.279,
+  "seed": 187
+}

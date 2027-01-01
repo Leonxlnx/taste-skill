@@ -1,0 +1,3 @@
+.view-portrait-stage-with-an-illustrated-middle-layer{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-portrait-stage-with-an-illustrated-middle-layer>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-portrait-stage-with-an-illustrated-middle-layer{cursor:pointer;touch-action:pan-y pinch-zoom}.view-portrait-stage-with-an-illustrated-middle-layer:focus-visible{outline:2px solid currentColor;outline-offset:-3px}

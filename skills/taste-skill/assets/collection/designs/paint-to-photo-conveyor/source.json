@@ -1,0 +1,19 @@
+{
+  "name": "Paint-to-photo conveyor",
+  "section": "Paint-to-photo conveyor",
+  "source": "Wise",
+  "reviewId": "R116",
+  "url": "https://wise.design/",
+  "sourceLabel": "Official site",
+  "reference": "https://wise.design/",
+  "observed": "2026-12-29",
+  "adaptation": "An evergreen brush swath and a contact strip of alpine photographs form one continuous rolling belt. Adjacent capsule widths determine the exact travel period.",
+  "interaction": "Drag the belt to scrub. Tap, Space or Enter pauses and resumes it. Change the painted lead-in, aspect and internal crop of every frame, speed and direction.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      55
+    ]
+  }
+}

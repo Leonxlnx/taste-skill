@@ -1,0 +1,15 @@
+{
+  "name": "Chromatic haze",
+  "source": "Cursor",
+  "url": "https://cursor.com/",
+  "section": "Early feature demos, multicolor backdrop",
+  "observed": "2026-12-28",
+  "interaction": "The reference frames a product image with a still, softly textured field that darkens toward the top edge.",
+  "adaptation": "The isolated background uses a new eight-color mesh with fine grain, adjustable diffusion and optional drifting color centers.",
+  "kind": "background",
+  "mobbin": "https://mobbin.com/sites/sections/23a0ec9e-1caa-4064-bd38-596e34a72da5?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "C04",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/23a0ec9e-1caa-4064-bd38-596e34a72da5?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

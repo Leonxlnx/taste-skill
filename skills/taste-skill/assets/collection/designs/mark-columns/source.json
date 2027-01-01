@@ -1,0 +1,15 @@
+{
+  "name": "Interlocking logo columns",
+  "source": "Stripe",
+  "url": "https://stripe.com/",
+  "section": "Global payments · marks in the corner of the payment methods panel",
+  "observed": "2026-12-28",
+  "interaction": "Two tracks place square logo tiles half a pitch apart. The frame cuts through the last column and the upper and lower tiles.",
+  "adaptation": "Development tools replace the payment brands. Adjacent columns drift in opposite directions, an inferred motion that can be paused or scrubbed.",
+  "kind": "gallery",
+  "reviewId": "N66",
+  "mobbin": "https://mobbin.com/sites/sections/037a5e7b-69b8-436c-85e7-139b95a366e4?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/037a5e7b-69b8-436c-85e7-139b95a366e4?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

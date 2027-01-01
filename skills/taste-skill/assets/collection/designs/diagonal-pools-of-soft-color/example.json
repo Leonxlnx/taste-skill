@@ -1,0 +1,23 @@
+{
+  "paper": "#b9b5c3",
+  "colors": [
+    "#eff9df",
+    "#f0b3c2",
+    "#edcb88"
+  ],
+  "angle": -42,
+  "lanes": 19,
+  "coverage": 0.74,
+  "softness": 0.72,
+  "reach": 0.24,
+  "clearWidth": 0.29,
+  "clearHeight": 0.25,
+  "centerX": 0.51,
+  "centerY": 0.49,
+  "paletteIndex": 0,
+  "grain": 0.24,
+  "seed": 9231,
+  "speed": 0.42,
+  "scale": 1,
+  "strength": 1
+}

@@ -1,0 +1,178 @@
+.key-light {
+  position:relative;
+  width:100%;
+  height:100%;
+  isolation:isolate;
+  overflow:hidden;
+  color:var(--kl-ink);
+  background:linear-gradient(to bottom,var(--kl-background),color-mix(in srgb,var(--kl-background),var(--kl-cap) 14%));
+  font-style:normal;
+  line-height:1;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
+}
+.key-light .kl-bed,
+.key-light .kl-strip {
+  position:absolute;
+  left:0;
+  width:100%;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent);
+}
+.key-light .kl-bed {
+  mask-image:linear-gradient(180deg,rgba(0,0,0,calc(1 - var(--kl-fade))),#000 65%);
+}
+.key-light .kl-plate {
+  position:absolute;
+  left:50%;
+  top:50%;
+  background:var(--kl-case);
+  box-shadow:inset 0 0 0 1px #ffffff10, inset 0 -2px 6px #0005, 0 2px 3px #0004;
+  border-radius:calc(var(--kl-unit)*.26);
+  transition:transform var(--kl-duration) cubic-bezier(.22,.74,.15,1);
+}
+.key-light .kl-key {
+  position:absolute;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--kl-radius);
+  background:linear-gradient(170deg,transparent 28%,#fff1 109%),var(--kl-cap);
+  color:var(--kl-ink);
+  font-size:var(--kl-legend);
+  font-weight:inherit;
+  box-shadow:inset 0 1px 1.5px #ffffff20, inset 0 0 0 1px #ffffff0a,
+    inset 0 calc(-1 * var(--kl-depth)) 2px #0002, 0 1px 2px #0006;
+  transition:transform var(--kl-release) cubic-bezier(.16,.76,.22,1),color var(--kl-release),box-shadow var(--kl-release);
+}
+.key-light .kl-key::before,
+.key-light .kl-key::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  transition:opacity var(--kl-release);
+}
+.key-light .kl-key::before {
+  background:var(--kl-lamp);
+  opacity:calc(.12 * var(--kl-reflection));
+}
+.key-light .kl-key::after {
+  background:linear-gradient(157deg, color-mix(in srgb,var(--kl-lamp) 36%,transparent),color-mix(in srgb,var(--kl-lamp) 9%,transparent));
+  box-shadow:inset 0 1px 1px #fff5, inset 0 0 calc(var(--kl-unit) * .17) color-mix(in srgb,var(--kl-lamp) 17%,transparent),
+    0 0 calc(var(--kl-unit)*.41) color-mix(in srgb,var(--kl-lamp) 13%,transparent);
+  opacity:0;
+}
+.key-light .kl-key.kl-on {
+  color:var(--kl-accent);
+  transform:translateY(calc(var(--kl-depth) * .4));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kl-lamp) 36%,transparent), 0 2px 2px #0005;
+}
+.key-light .kl-key.kl-linked {cursor:pointer}
+.key-light .kl-key.kl-on,.key-light .kl-key.kl-on::after {transition-duration:var(--kl-press)}
+.key-light .kl-key.kl-held {
+  transform:translateY(calc(var(--kl-depth) * .94));
+  transition-duration:var(--kl-press);
+  color:var(--kl-accent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kl-lamp) 54%,transparent), inset 0 2px 3px #0002;
+}
+.key-light .kl-key.kl-held::after {opacity:1;transition-duration:var(--kl-press)}
+.key-light .kl-key.kl-on::after {opacity:min(1,calc(.75 + .25 * var(--kl-glow)))}
+.key-light .kl-legend {
+  position:relative;
+  white-space:pre;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:94%;
+  text-align:center;
+  line-height:1.28;
+  padding-bottom:var(--kl-depth);
+  z-index:1;
+}
+.key-light .kl-pair {font-size:.92em;line-height:1.31}
+.key-light .kl-left {justify-content:flex-start;padding-left:calc(.24 * var(--kl-unit))}
+.key-light .kl-right {justify-content:flex-end;padding-right:calc(.24 * var(--kl-unit))}
+.key-light .kl-glyph {width:52%;height:52%;object-fit:contain;opacity:.82}
+.key-light .kl-glyph:not(.kl-color) {filter:brightness(0) invert(1)}
+.key-light .kl-on .kl-legend {text-shadow:0 0 .45em var(--kl-lamp)}
+.key-light .kl-command {
+  appearance:none;
+  position:absolute;
+  display:flex;
+  left:50%;
+  top:50%;
+  max-width:82%;
+  height:min(78%,2.29em);
+  padding:0 1.02em 0 .37em;
+  gap:.58em;
+  align-items:center;
+  box-sizing:border-box;
+  background:color-mix(in srgb,var(--kl-cap) 70%,transparent);
+  color:inherit;
+  border:1px solid #ffffff0b;
+  border-radius:100em;
+  margin:0;
+  font:inherit;
+  font-size:var(--kl-title);
+  transition:background-color var(--kl-release),border-color var(--kl-release),color var(--kl-release);
+  white-space:nowrap;
+}
+.key-light button.kl-command {cursor:pointer}
+.key-light .kl-command.kl-selected {
+  background:color-mix(in srgb,var(--kl-cap),var(--kl-lamp) 6%);
+  border-color:#ffffff20;
+  color:var(--kl-accent);
+}
+.key-light .kl-tag {
+  display:block;
+  line-height:1.78;
+  font:inherit;
+  font-size:.92em;
+  border-radius:999em;
+  background:#ffffff07;
+  padding:.36em .55em;
+  min-width:1em;
+  text-align:center;
+}
+.key-light .kl-selected .kl-tag {background:color-mix(in srgb,var(--kl-lamp) 10%,transparent)}
+.key-light .kl-label {overflow:hidden;text-overflow:ellipsis;padding-block:.12em}
+.key-light .kl-command:focus-visible {outline:2px solid var(--kl-lamp);outline-offset:2px}
+/* The legend and its surface must exchange contrast in the same frame. */
+.key-light.kl-inline .kl-key {transition-property:transform,box-shadow}
+.key-light.kl-inline .kl-key.kl-on {
+  background:var(--kl-lamp);
+  color:var(--kl-lit-ink);
+}
+.key-light.kl-inline .kl-on .kl-legend {text-shadow:none}
+.key-light.kl-inline .kl-command {
+  transition:none;
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  width:100%;
+  max-width:none;
+  height:100%;
+  padding:0;
+  color:inherit;
+  background:none;
+  border:0;
+  border-radius:inherit;
+  font:inherit;
+}
+.key-light.kl-inline .kl-command:focus-visible {outline:3px solid currentColor;outline-offset:-3px}
+@media (hover:hover) {
+  .key-light.kl-inline .kl-key:has(button:hover) {box-shadow:inset 0 0 0 2px var(--kl-accent)}
+}
+.key-light.kl-inline .kl-command .kl-glyph {width:52%;height:52%}
+@media (hover:hover) {
+  .key-light button.kl-command:hover {border-color:#ffffff30;opacity:1!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  .key-light .kl-plate,.key-light .kl-key,.key-light .kl-key::before,.key-light .kl-key::after,.key-light .kl-command {transition:none}
+  .key-light .kl-key.kl-on,.key-light .kl-key.kl-held {transform:none}
+  .key-light .kl-legend {text-shadow:none}
+}

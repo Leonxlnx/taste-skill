@@ -1,0 +1,14 @@
+{
+  "name": "Photo light well",
+  "section": "Photographic display",
+  "source": "Waabi",
+  "reviewId": "R261",
+  "url": "https://waabi.ai/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/waabi",
+  "observed": "2026-12-29",
+  "adaptation": "An inset photograph lights the four planes around it. Each plane takes its color from the nearest strip of the actual crop. Reflections spread and soften with distance while the picture stays sharp.",
+  "interaction": "Drag sideways or use the arrow keys to shift the viewpoint. Home and End reach either side. Escape restores the original position.",
+  "kind": "Background",
+  "award": "Site of the Day · Mar 7, 2026"
+}

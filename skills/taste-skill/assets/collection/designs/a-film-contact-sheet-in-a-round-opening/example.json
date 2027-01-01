@@ -1,0 +1,47 @@
+{
+  "label": "Fashion negatives",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "opened": false,
+  "paper": "#181b21",
+  "ink": "#eff0ec",
+  "colors": [
+    "#eb5728"
+  ],
+  "items": [
+    {
+      "name": "Fabric",
+      "src": "media/outdoor/outdoor-1.webp",
+      "x": 0.66,
+      "y": 0.57
+    },
+    {
+      "name": "Portrait",
+      "src": "media/outdoor/outdoor-22.webp",
+      "x": 0.35,
+      "y": 0.48
+    },
+    {
+      "name": "Skate",
+      "src": "media/outdoor/outdoor-35.webp",
+      "x": 0.47,
+      "y": 0.48
+    },
+    {
+      "name": "Winter",
+      "src": "media/outdoor/outdoor-9.webp",
+      "x": 0.45,
+      "y": 0.55
+    }
+  ],
+  "diameter": 0.901,
+  "seam": 0.63,
+  "split": 0.426,
+  "gap": 0.038,
+  "cue": 0.067,
+  "openLabel": "Detail open",
+  "overviewLabel": "Overview",
+  "missingLabel": "Image unavailable"
+}

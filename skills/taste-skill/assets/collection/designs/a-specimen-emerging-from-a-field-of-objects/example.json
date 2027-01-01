@@ -1,0 +1,81 @@
+{
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "items": [
+    {
+      "name": "Squid",
+      "src": "media/fluent-reef/squid.png"
+    },
+    {
+      "name": "Spiral shell",
+      "src": "media/fluent-reef/spiral-shell.png"
+    },
+    {
+      "name": "Lobster",
+      "src": "media/fluent-reef/lobster.png"
+    },
+    {
+      "name": "Octopus",
+      "src": "media/fluent-reef/octopus.png"
+    },
+    {
+      "name": "Shark",
+      "src": "media/fluent-reef/shark.png"
+    },
+    {
+      "name": "Jellyfish",
+      "src": "media/fluent-reef/jellyfish.png"
+    },
+    {
+      "name": "Turtle",
+      "src": "media/fluent-reef/turtle.png"
+    },
+    {
+      "name": "Crab",
+      "src": "media/fluent-reef/crab.png"
+    },
+    {
+      "name": "Tropical fish",
+      "src": "media/fluent-reef/tropical-fish.png"
+    },
+    {
+      "name": "Coral",
+      "src": "media/fluent-reef/coral.png"
+    },
+    {
+      "name": "Fish",
+      "src": "media/fluent-reef/fish.png"
+    },
+    {
+      "name": "Blowfish",
+      "src": "media/fluent-reef/blowfish.png"
+    },
+    {
+      "name": "Seal",
+      "src": "media/fluent-reef/seal.png"
+    },
+    {
+      "name": "Shrimp",
+      "src": "media/fluent-reef/shrimp.png"
+    },
+    {
+      "name": "Dolphin",
+      "src": "media/fluent-reef/dolphin.png"
+    }
+  ],
+  "paper": "#04050c",
+  "colors": [
+    "#171544",
+    "#133362"
+  ],
+  "scale": 0.89,
+  "seed": 884,
+  "depth": 0.81,
+  "arc": 0.29,
+  "swirl": 0.2,
+  "speed": 0.073,
+  "glow": 0.4
+}

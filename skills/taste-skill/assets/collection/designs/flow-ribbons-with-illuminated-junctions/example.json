@@ -1,0 +1,126 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0f3f53",
+  "ink": "#f1fcf5",
+  "colors": [
+    "#80fbda",
+    "#a7dafa",
+    "#c4f6b3",
+    "#4169f1"
+  ],
+  "nodes": [
+    "Estuary",
+    "Inlet",
+    "Basin",
+    "Turbine",
+    "Reservoir",
+    "Spillway",
+    "Orchard",
+    "Meadow",
+    "Canal",
+    "Delta",
+    "Marsh"
+  ],
+  "stages": [
+    {
+      "size": 2
+    },
+    {
+      "size": 3
+    },
+    {
+      "size": 2
+    },
+    {
+      "size": 4
+    }
+  ],
+  "links": [
+    {
+      "from": 0,
+      "to": 2,
+      "amount": 43
+    },
+    {
+      "from": 0,
+      "to": 3,
+      "amount": 7
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "amount": 6
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "amount": 10
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "amount": 36
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "amount": 39
+    },
+    {
+      "from": 2,
+      "to": 6,
+      "amount": 10
+    },
+    {
+      "from": 3,
+      "to": 5,
+      "amount": 5
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "amount": 12
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "amount": 36
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "amount": 30
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "amount": 14
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "amount": 9
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "amount": 38
+    },
+    {
+      "from": 6,
+      "to": 10,
+      "amount": 11
+    }
+  ],
+  "unit": "L/s",
+  "active": 4,
+  "gap": 0.077,
+  "bend": 0.504,
+  "nodeWidth": 0.018,
+  "texture": 0.17,
+  "guide": true,
+  "speed": 0.186,
+  "seed": 53,
+  "grain": 0.185
+}

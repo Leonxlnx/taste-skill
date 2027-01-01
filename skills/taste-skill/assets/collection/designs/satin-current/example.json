@@ -1,0 +1,21 @@
+{
+  "background": "#fffefd",
+  "colors": [
+    "#d4cfff",
+    "#9476ff",
+    "#1346ee",
+    "#acffd4",
+    "#12cbb7"
+  ],
+  "scale": 1,
+  "strength": 1,
+  "centerX": 0.5,
+  "bend": 1,
+  "fold": 1,
+  "fibers": 235,
+  "grain": 0.27,
+  "mirror": false,
+  "seed": 49,
+  "speed": 0.5,
+  "interactive": true
+}

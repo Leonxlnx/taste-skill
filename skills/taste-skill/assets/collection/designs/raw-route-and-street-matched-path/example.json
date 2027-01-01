@@ -1,0 +1,61 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#16222f",
+  "ink": "#f7fbef",
+  "colors": [
+    "#57ed9c",
+    "#6896ff",
+    "#334455",
+    "#304b62",
+    "#40576c"
+  ],
+  "duration": 34,
+  "units": "min",
+  "label": "Sample route",
+  "position": 0.72,
+  "maxGap": 16,
+  "autoMatch": true,
+  "weight": 4,
+  "streetWeight": 1.55,
+  "fixes": [
+    {
+      "x": 0.265,
+      "y": 0.658,
+      "time": 0
+    },
+    {
+      "x": 0.354,
+      "y": 0.432,
+      "time": 5
+    },
+    {
+      "x": 0.55,
+      "y": 0.305,
+      "time": 15
+    },
+    {
+      "x": 0.738,
+      "y": 0.406,
+      "time": 20
+    },
+    {
+      "x": 0.727,
+      "y": 0.68,
+      "time": 26
+    },
+    {
+      "x": 0.545,
+      "y": 0.825,
+      "time": 31
+    },
+    {
+      "x": 0.525,
+      "y": 0.665,
+      "time": 34
+    }
+  ],
+  "matched": "",
+  "dash": 5,
+  "geoJSON": ""
+}

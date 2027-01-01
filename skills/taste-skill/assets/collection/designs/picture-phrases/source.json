@@ -1,0 +1,15 @@
+{
+  "name": "Picture phrases",
+  "source": "Figma",
+  "url": "https://www.figma.com/",
+  "section": "Product links above the footer",
+  "observed": "2026-12-28",
+  "interaction": "Colored text patches and square illustrations share the same height and flow across two lines in the captured section.",
+  "adaptation": "Four citrus names wrap with individual mosaics cut from fruit photographs. Activating a phrase reveals the original crop inside its tile.",
+  "kind": "type",
+  "reviewId": "N42",
+  "references": [],
+  "mobbin": "https://mobbin.com/sites/sections/550d1486-8b08-4b63-9610-db24b90b2530?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reference": "https://mobbin.com/sites/sections/550d1486-8b08-4b63-9610-db24b90b2530?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

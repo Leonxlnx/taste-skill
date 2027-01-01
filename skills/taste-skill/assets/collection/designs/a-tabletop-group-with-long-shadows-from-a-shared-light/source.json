@@ -1,0 +1,19 @@
+{
+  "name": "A tabletop group with long shadows from a shared light",
+  "section": "A tabletop group with long shadows from a shared light",
+  "source": "Analogue",
+  "reviewId": "R418",
+  "url": "https://www.analogue.co/3d",
+  "sourceLabel": "Official site",
+  "reference": "https://www.analogue.co/3d",
+  "observed": "2026-12-29",
+  "adaptation": "A mixing desk, two sample pads and a pair of machined dials surround a pool of open tabletop. Each cast shadow expands from the same low light above the desk.",
+  "interaction": "Move the light across the table with the pointer or arrow keys. Watch the long shadows move in different directions while the contact shadows stay put.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      7
+    ]
+  }
+}

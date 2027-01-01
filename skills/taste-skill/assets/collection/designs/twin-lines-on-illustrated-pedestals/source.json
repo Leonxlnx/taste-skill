@@ -1,0 +1,19 @@
+{
+  "name": "Twin lines on illustrated pedestals",
+  "section": "Twin lines on illustrated pedestals",
+  "source": "Anthropic",
+  "reviewId": "R082",
+  "url": "https://www.anthropic.com/institute/your-thoughts-on-ai/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/institute/your-thoughts-on-ai/",
+  "observed": "2026-12-29",
+  "adaptation": "Pedestals become little botanical studies under a two-season survey. Each category gets two replaceable cutouts. The ink lines use one shared domain.",
+  "interaction": "Change labels, symbols, amounts and colors. Shift the second layer relative to the first. The endpoint labels move apart as the values converge.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      10
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Three-way intersection with an outer process",
+  "section": "Three-way intersection with an outer process",
+  "source": "Fireworks AI",
+  "reviewId": "R239",
+  "url": "https://fireworks.ai/",
+  "sourceLabel": "Official site",
+  "reference": "https://fireworks.ai/",
+  "observed": "2026-12-29",
+  "adaptation": "A site-planning diagram uses equal circles for three concerns. The surrounding cycle points to related combinations without encoding quantity through size.",
+  "interaction": "Select a stage on the outer circle to light the relevant concerns. Supply exactly three labels plus an outcome, up to ten steps and their membership lists. Set the rotation of the diagram independently of the outer track.",
+  "kind": "Data",
+  "lists": {
+    "sets": [
+      3,
+      3
+    ],
+    "stages": [
+      1,
+      10
+    ]
+  }
+}

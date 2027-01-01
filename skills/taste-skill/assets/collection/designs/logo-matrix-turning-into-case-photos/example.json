@@ -1,0 +1,159 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#edeee9",
+  "ink": "#101417",
+  "colors": [
+    "#465051"
+  ],
+  "items": [
+    {
+      "name": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "image": "media/form/flight.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Rust",
+      "src": "media/devicon/rust.png",
+      "image": "media/form/sky.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Swift",
+      "src": "media/devicon/swift.png",
+      "image": "media/scenes/shoal.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "image": "media/outdoor/outdoor-9.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "JavaScript",
+      "src": "media/devicon/javascript.png",
+      "image": "media/prints/planetarium.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "image": "media/scenes/dahlia.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "image": "media/product/product-3.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Node",
+      "src": "media/devicon/nodejs.png",
+      "image": "media/scenes/petal.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "TypeScript",
+      "src": "media/devicon/typescript.png",
+      "image": "media/analog/analog-12.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Docker",
+      "src": "media/devicon/docker.png",
+      "image": "media/cuts/swarm.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "image": "media/form/facade.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Kotlin",
+      "src": "media/devicon/kotlin.png",
+      "image": "media/outdoor/outdoor-21.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Ruby",
+      "src": "media/devicon/ruby.png",
+      "image": "media/form/ray.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "image": "media/scenes/cloud.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "image": "media/valley/village.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Astro",
+      "src": "media/devicon/astro.png",
+      "image": "media/cuts/face.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Go",
+      "src": "media/devicon/go.png",
+      "image": "media/epochs/mats0.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Tailwind",
+      "src": "media/devicon/tailwindcss.png",
+      "image": "media/valley/frost.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Python",
+      "src": "media/devicon/python.png",
+      "image": "media/analog/analog-24.webp",
+      "link": "",
+      "inset": 0.318
+    },
+    {
+      "name": "Inkscape",
+      "src": "media/devicon/inkscape.png",
+      "image": "media/outdoor/outdoor-18.webp",
+      "link": "",
+      "inset": 0.318
+    }
+  ],
+  "columns": 5,
+  "phoneColumns": 4,
+  "dwell": 0.38,
+  "fade": 0.47,
+  "trail": 2,
+  "first": 12,
+  "emboss": true,
+  "rules": 0.23
+}

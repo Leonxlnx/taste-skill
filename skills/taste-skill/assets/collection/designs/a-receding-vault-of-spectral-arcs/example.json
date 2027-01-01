@@ -1,0 +1,26 @@
+{
+  "paper": "#130d28",
+  "colors": [
+    "#261f77",
+    "#557bec",
+    "#6ad6b8",
+    "#fff38a",
+    "#e4975b",
+    "#daebf9"
+  ],
+  "arches": 8,
+  "drift": 0.79,
+  "aspect": 1.55,
+  "centerX": 0.51,
+  "centerY": 0.836,
+  "thickness": 0.31,
+  "power": 2.31,
+  "scatter": 0.61,
+  "phase": 0.24,
+  "angle": 0,
+  "seed": 615,
+  "grain": 0.21,
+  "scale": 1.15,
+  "speed": 0.43,
+  "strength": 1
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Wired desk illustration",
+  "section": "Wired desk illustration",
+  "source": "Spotify",
+  "reviewId": "R037",
+  "url": "https://loudandclear.byspotify.com/takeaways/",
+  "sourceLabel": "Official site",
+  "reference": "https://loudandclear.byspotify.com/takeaways/",
+  "observed": "2026-12-29",
+  "adaptation": "The mixer, pad sampler and knob share a dry edge treatment with transparent color. Their cables are joined to physical port positions, so moving a module keeps the drawing connected.",
+  "interaction": "Select an instrument to see signal travel through its connections. Rearrange devices, change the route knots, plug and destination, and adjust both ink pressure and wash.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      14
+    ],
+    "wires": [
+      1,
+      22
+    ]
+  }
+}

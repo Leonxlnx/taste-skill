@@ -1,0 +1,286 @@
+{
+  "label": "Transoceanic routes around the Earth",
+  "landMask": "media/cartography/coast-mask.png",
+  "space": "#040a14",
+  "night": "#050923",
+  "shallows": "#096486",
+  "rim": "#3ff1e3",
+  "land": "#b9fff0",
+  "line": "#ffad6e",
+  "beam": "#fff3ce",
+  "backlight": "#7b8ade",
+  "density": 156,
+  "dotScale": 1,
+  "lineWeight": 1,
+  "stars": 1,
+  "lightAngle": -49,
+  "longitude": -5,
+  "latitude": 24,
+  "roll": -14,
+  "centerX": 0.5,
+  "centerY": 0.512,
+  "scale": 1,
+  "rotation": 1.65,
+  "speed": 1,
+  "interactive": true,
+  "places": [
+    {
+      "id": "Vancouver",
+      "longitude": -123.124,
+      "latitude": 49.275
+    },
+    {
+      "id": "Helsinki",
+      "longitude": 24.932,
+      "latitude": 60.178
+    },
+    {
+      "id": "Anchorage",
+      "longitude": -149.9,
+      "latitude": 61.22
+    },
+    {
+      "id": "Tokyo",
+      "longitude": 139.749,
+      "latitude": 35.687
+    },
+    {
+      "id": "San Francisco",
+      "longitude": -122.417,
+      "latitude": 37.769
+    },
+    {
+      "id": "London",
+      "longitude": -0.119,
+      "latitude": 51.502
+    },
+    {
+      "id": "Reykjavík",
+      "longitude": -21.95,
+      "latitude": 64.15
+    },
+    {
+      "id": "Beijing",
+      "longitude": 116.386,
+      "latitude": 39.931
+    },
+    {
+      "id": "Cairo",
+      "longitude": 31.248,
+      "latitude": 30.052
+    },
+    {
+      "id": "Seoul",
+      "longitude": 126.998,
+      "latitude": 37.568
+    },
+    {
+      "id": "Mumbai",
+      "longitude": 72.855,
+      "latitude": 19.019
+    },
+    {
+      "id": "Perth",
+      "longitude": 115.838,
+      "latitude": -31.953
+    },
+    {
+      "id": "Nairobi",
+      "longitude": 36.815,
+      "latitude": -1.281
+    },
+    {
+      "id": "Jakarta",
+      "longitude": 106.827,
+      "latitude": -6.172
+    },
+    {
+      "id": "São Paulo",
+      "longitude": -46.627,
+      "latitude": -23.557
+    },
+    {
+      "id": "Singapore",
+      "longitude": 103.854,
+      "latitude": 1.295
+    },
+    {
+      "id": "Havana",
+      "longitude": -82.366,
+      "latitude": 23.134
+    },
+    {
+      "id": "New York",
+      "longitude": -73.982,
+      "latitude": 40.752
+    },
+    {
+      "id": "Mexico City",
+      "longitude": -99.133,
+      "latitude": 19.444
+    },
+    {
+      "id": "Lima",
+      "longitude": -77.052,
+      "latitude": -12.046
+    },
+    {
+      "id": "Accra",
+      "longitude": -0.219,
+      "latitude": 5.552
+    },
+    {
+      "id": "Lisbon",
+      "longitude": -9.147,
+      "latitude": 38.725
+    },
+    {
+      "id": "Sydney",
+      "longitude": 151.183,
+      "latitude": -33.918
+    },
+    {
+      "id": "Honolulu",
+      "longitude": -157.86,
+      "latitude": 21.309
+    },
+    {
+      "id": "Auckland",
+      "longitude": 174.763,
+      "latitude": -36.848
+    },
+    {
+      "id": "Manila",
+      "longitude": 120.98,
+      "latitude": 14.606
+    }
+  ],
+  "routes": [
+    {
+      "from": "Vancouver",
+      "to": "Helsinki",
+      "lift": 0.24,
+      "bright": false
+    },
+    {
+      "from": "Anchorage",
+      "to": "Tokyo",
+      "lift": 0.21,
+      "bright": false
+    },
+    {
+      "from": "San Francisco",
+      "to": "London",
+      "lift": 0.32,
+      "bright": true
+    },
+    {
+      "from": "Reykjavík",
+      "to": "Tokyo",
+      "lift": 0.307,
+      "bright": false
+    },
+    {
+      "from": "London",
+      "to": "Beijing",
+      "lift": 0.28,
+      "bright": false
+    },
+    {
+      "from": "Cairo",
+      "to": "Seoul",
+      "lift": 0.23,
+      "bright": false
+    },
+    {
+      "from": "Mumbai",
+      "to": "Perth",
+      "lift": 0.29,
+      "bright": false
+    },
+    {
+      "from": "Nairobi",
+      "to": "Jakarta",
+      "lift": 0.183,
+      "bright": false
+    },
+    {
+      "from": "São Paulo",
+      "to": "Singapore",
+      "lift": 0.23,
+      "bright": true
+    },
+    {
+      "from": "Havana",
+      "to": "Anchorage",
+      "lift": 0.255,
+      "bright": false
+    },
+    {
+      "from": "New York",
+      "to": "Vancouver",
+      "lift": 0.14,
+      "bright": false
+    },
+    {
+      "from": "Mexico City",
+      "to": "Lima",
+      "lift": 0.195,
+      "bright": false
+    },
+    {
+      "from": "Accra",
+      "to": "Cairo",
+      "lift": 0.12,
+      "bright": false
+    },
+    {
+      "from": "São Paulo",
+      "to": "Lisbon",
+      "lift": 0.185,
+      "bright": false
+    },
+    {
+      "from": "Sydney",
+      "to": "Tokyo",
+      "lift": 0.19,
+      "bright": false
+    },
+    {
+      "from": "Honolulu",
+      "to": "Auckland",
+      "lift": 0.21,
+      "bright": false
+    },
+    {
+      "from": "Honolulu",
+      "to": "San Francisco",
+      "lift": 0.16,
+      "bright": false
+    },
+    {
+      "from": "Singapore",
+      "to": "Tokyo",
+      "lift": 0.18,
+      "bright": false
+    },
+    {
+      "from": "Jakarta",
+      "to": "Sydney",
+      "lift": 0.12,
+      "bright": true
+    },
+    {
+      "from": "Auckland",
+      "to": "Lima",
+      "lift": 0.22,
+      "bright": false
+    },
+    {
+      "from": "Manila",
+      "to": "Honolulu",
+      "lift": 0.31,
+      "bright": false
+    }
+  ]
+}

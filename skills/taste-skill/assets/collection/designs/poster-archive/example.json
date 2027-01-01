@@ -1,0 +1,150 @@
+{
+  "label": "Public poster archive",
+  "indexLabel": "Index",
+  "returnLabel": "Gallery",
+  "previousLabel": "Previous print",
+  "nextLabel": "Next print",
+  "enlargeLabel": "Zoom into print",
+  "shrinkLabel": "Close detail",
+  "unavailable": "Image unavailable",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#ece9df",
+  "ink": "#171818",
+  "accent": "#b0321d",
+  "items": [
+    {
+      "name": "Trees",
+      "title": "Spare our trees",
+      "credit": "Stanley Thomas Clough",
+      "alt": "A black leaf above a seed on a white field",
+      "src": "media/prints/trees.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Fountain",
+      "title": "Buckingham Fountain",
+      "credit": "John Buczak",
+      "alt": "A fountain glows gold against a deep blue sky",
+      "src": "media/prints/fountain.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Wildlife",
+      "title": "The national parks preserve wild life",
+      "credit": "Frank S. Nicholson",
+      "alt": "A deer in a stand of dark tree trunks",
+      "src": "media/prints/wildlife.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Forest fire",
+      "title": "Prevent forest fire",
+      "credit": "Work Projects Administration",
+      "alt": "Black pine trees stand against a forest fire",
+      "src": "media/prints/fire.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Birds",
+      "title": "Protect birds",
+      "credit": "Work Projects Administration",
+      "alt": "Two blue birds catch insects in flight",
+      "src": "media/prints/birds.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Airports",
+      "title": "New York City municipal airports",
+      "credit": "Harry Herzog",
+      "alt": "A seaplane and two aircraft on a red field",
+      "src": "media/prints/airport.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Winter",
+      "title": "They like winter in New York State",
+      "credit": "Jack Rivolta",
+      "alt": "Two blue-clad skiers in a snowy landscape",
+      "src": "media/prints/winter.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Pueblos",
+      "title": "Pueblos of the Southwest",
+      "credit": "Dorothy Waugh",
+      "alt": "A geometric view of adobe buildings in ochre and burgundy",
+      "src": "media/prints/pueblos.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Planetarium",
+      "title": "Adler Planetarium",
+      "credit": "Work Projects Administration Federal Art Project",
+      "alt": "Yellow stars on a dark blue sky",
+      "src": "media/prints/planetarium.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Parks",
+      "title": "Protect your parks",
+      "credit": "Work Projects Administration Poster Collection",
+      "alt": "A single green tree on a yellow field",
+      "src": "media/prints/parks.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Flowers",
+      "title": "Let them grow",
+      "credit": "Work Projects Administration Poster Collection",
+      "alt": "Two tall flowering stems on purple",
+      "src": "media/prints/grow.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Plains",
+      "title": "Plains farms need trees",
+      "credit": "Work Projects Administration Poster Collection",
+      "alt": "A farm beside strips of green fields",
+      "src": "media/prints/plains.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    },
+    {
+      "name": "Hawks",
+      "title": "Know your birds",
+      "credit": "Work Projects Administration",
+      "alt": "A hawk perched on a branch",
+      "src": "media/prints/hawks.webp",
+      "focusX": 0.5,
+      "focusY": 0.5
+    }
+  ],
+  "first": 7,
+  "wrap": true,
+  "showCredit": true,
+  "serials": true,
+  "fit": "original",
+  "columns": 2,
+  "rows": 3,
+  "angle": 36,
+  "pitch": 2,
+  "depth": 0.34,
+  "scale": 0.98,
+  "fade": 0.16,
+  "weight": 540,
+  "swipe": 0.13,
+  "duration": 0.57,
+  "zoom": 1.65
+}

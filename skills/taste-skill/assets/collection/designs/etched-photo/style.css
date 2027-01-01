@@ -1,0 +1,6 @@
+.view-etched-photo{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-etched-photo>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-etched-photo .light{position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.view-etched-photo .light:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #10121a}
+.view-etched-photo .message{position:absolute;inset:0;display:grid;place-items:center;padding:1em;font:500 15px/1.3 Arial,sans-serif;text-align:center;pointer-events:none}
+.view-etched-photo .message:empty{display:none}

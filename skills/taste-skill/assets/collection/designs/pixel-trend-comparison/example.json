@@ -1,0 +1,85 @@
+{
+  "title": "Solar output · Sample",
+  "unit": "kWh",
+  "labels": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "items": [
+    {
+      "name": "May 4–10",
+      "values": [
+        11,
+        13,
+        16,
+        18,
+        14,
+        15,
+        12
+      ]
+    },
+    {
+      "name": "May 11–17",
+      "values": [
+        15,
+        22,
+        24,
+        27,
+        26,
+        18,
+        17
+      ]
+    },
+    {
+      "name": "May 18–24",
+      "values": [
+        19,
+        16,
+        18,
+        21,
+        24,
+        26,
+        23
+      ]
+    },
+    {
+      "name": "May 25–31",
+      "values": [
+        26,
+        31,
+        34,
+        32,
+        28,
+        30,
+        36
+      ]
+    }
+  ],
+  "first": 4,
+  "precision": 1,
+  "ceiling": 0,
+  "cell": 12,
+  "divisions": 4,
+  "lines": 0.19,
+  "stroke": 3.3,
+  "strength": 0.89,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#18171e",
+  "ink": "#fcf8f2",
+  "colors": [
+    "#484455",
+    "#ff9762",
+    "#ffdda3"
+  ],
+  "choose": "Choose a weekday",
+  "empty": "No readings",
+  "missing": "No reading",
+  "previous": "Previous",
+  "next": "Next"
+}

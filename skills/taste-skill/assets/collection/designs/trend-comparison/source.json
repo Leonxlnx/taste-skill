@@ -1,0 +1,19 @@
+{
+  "name": "Trend comparison",
+  "section": "Performance benchmarks",
+  "source": "COROS",
+  "reviewId": "R110",
+  "url": "https://coros.com/stories/more-than-splits/how-grayson-murphy-mastered-the-trails-to-win-a-world-title",
+  "sourceLabel": "Official site",
+  "reference": "https://coros.com/stories/more-than-splits/how-grayson-murphy-mastered-the-trails-to-win-a-world-title",
+  "observed": "2026-12-29",
+  "adaptation": "Compare up to four readings against a shaded volume series. A shared cursor links the full history to the selected interval. The example pairs page views with mobile and desktop load times.",
+  "interaction": "Move across the plot to read a sample. Drag the overview or resize its ends to inspect a different interval. Switch between the sample labels and cumulative volume without losing your place.",
+  "kind": "Data",
+  "lists": {
+    "series": [
+      1,
+      4
+    ]
+  }
+}

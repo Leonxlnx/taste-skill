@@ -1,0 +1,121 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Plants along an illustrated country walk",
+  "paper": "#f8f6ee",
+  "colors": [
+    "#efce83",
+    "#d3c36f",
+    "#ba713c",
+    "#94a34c",
+    "#49705e",
+    "#243c2b",
+    "#92baca",
+    "#9e4830"
+  ],
+  "outline": "#4f4235",
+  "typeColor": "#302b23",
+  "roadColor": "#fffcf4",
+  "painting": "",
+  "mask": "",
+  "aspect": 1.266,
+  "scale": 1,
+  "centerX": 0.5,
+  "centerY": 0.49,
+  "irregularity": 0.88,
+  "edge": 0.96,
+  "wash": 0.89,
+  "branches": 1,
+  "grain": 0.17,
+  "seed": 702,
+  "legend": "Top left",
+  "keySize": 1,
+  "markerSize": 1,
+  "first": 4,
+  "drawRoad": true,
+  "roadWidth": 1,
+  "route": [
+    {
+      "x": 0.034,
+      "y": 0.108
+    },
+    {
+      "x": 0.168,
+      "y": 0.19
+    },
+    {
+      "x": 0.32,
+      "y": 0.312
+    },
+    {
+      "x": 0.436,
+      "y": 0.39
+    },
+    {
+      "x": 0.57,
+      "y": 0.456
+    },
+    {
+      "x": 0.72,
+      "y": 0.588
+    },
+    {
+      "x": 0.82,
+      "y": 0.666
+    },
+    {
+      "x": 0.999,
+      "y": 0.788
+    }
+  ],
+  "categories": [
+    {
+      "key": "flower",
+      "name": "In flower",
+      "color": "#bc3f2a",
+      "src": ""
+    },
+    {
+      "key": "fruit",
+      "name": "In fruit",
+      "color": "#356840",
+      "src": ""
+    }
+  ],
+  "stops": [
+    {
+      "name": "Wood sorrel",
+      "distance": 0.176,
+      "key": "flower"
+    },
+    {
+      "name": "Wild strawberry",
+      "distance": 0.259,
+      "key": "fruit"
+    },
+    {
+      "name": "Dog rose",
+      "distance": 0.348,
+      "key": "flower"
+    },
+    {
+      "name": "Blackberry",
+      "distance": 0.456,
+      "key": "fruit"
+    },
+    {
+      "name": "Hawthorn",
+      "distance": 0.558,
+      "key": "fruit"
+    },
+    {
+      "name": "Chicory",
+      "distance": 0.687,
+      "key": "flower"
+    },
+    {
+      "name": "Red clover",
+      "distance": 0.785,
+      "key": "flower"
+    }
+  ]
+}

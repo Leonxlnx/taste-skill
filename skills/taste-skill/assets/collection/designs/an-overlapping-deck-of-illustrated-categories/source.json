@@ -1,0 +1,19 @@
+{
+  "name": "An overlapping deck of illustrated categories",
+  "section": "An overlapping deck of illustrated categories",
+  "source": "Google Arts & Culture",
+  "reviewId": "R427",
+  "url": "https://artsandculture.google.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://artsandculture.google.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Seven sea animals are lit against colors sampled by eye from their illustrations. The cover’s size, shoulder and label all respond to the same selection, keeping the side topics readable.",
+  "interaction": "Drag through the deck, click a subject or use the arrow keys. Replace transparent illustrations and customize the backdrop, number of visible cards, overlap and lighting.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      25
+    ]
+  }
+}

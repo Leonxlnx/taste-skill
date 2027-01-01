@@ -1,0 +1,54 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Scrub baggage labels through the tube",
+  "paper": "#f4f4f0",
+  "ink": "#092c36",
+  "colors": [
+    "#2fa773",
+    "#ccfa97",
+    "#fff9ec",
+    "#7db5af",
+    "#ffffff"
+  ],
+  "items": [
+    {
+      "name": "Rail",
+      "src": "media/fluent/locomotive.png",
+      "code": "B01",
+      "customImage": ""
+    },
+    {
+      "name": "Marine",
+      "src": "media/fluent/passenger-ship.png",
+      "code": "S12",
+      "customImage": ""
+    },
+    {
+      "name": "Road",
+      "src": "media/fluent/delivery-truck.png",
+      "code": "G25",
+      "customImage": ""
+    },
+    {
+      "name": "Air",
+      "src": "media/fluent/luggage.png",
+      "code": "A44",
+      "customImage": ""
+    }
+  ],
+  "speed": 0.101,
+  "height": 0.746,
+  "girth": 0.122,
+  "socket": 0.112,
+  "glass": 0.773,
+  "stretch": 0.238,
+  "scale": 0.862,
+  "grain": 0.042,
+  "seed": 379
+}

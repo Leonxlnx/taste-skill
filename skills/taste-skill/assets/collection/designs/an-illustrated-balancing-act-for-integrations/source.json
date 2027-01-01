@@ -1,0 +1,19 @@
+{
+  "name": "An illustrated balancing act for integrations",
+  "section": "An illustrated balancing act for integrations",
+  "source": "IFTTT",
+  "reviewId": "R434",
+  "url": "https://ifttt.com/developers",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/9ceec526-f219-4c6f-81fa-cfae52c0a09a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Three circus artists share a single balance board. Their palms, a lifted shoe and a rolling fulcrum support up to six partner marks. Each badge is registered to its own contact point.",
+  "interaction": "Tilt the acrobats together using the pointer or arrow keys. Swap or reorder the partners, adjust each mark’s optical size and change the costumes, board and balance range.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      6
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Symbol brush over a photograph",
+  "section": "Symbol brush over a photograph",
+  "source": "Fiddle.Digital Design Agency",
+  "reviewId": "R090",
+  "url": "https://fiddle.digital/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/fiddle-digital-design-agency",
+  "observed": "2026-12-29",
+  "adaptation": "A short run of printed squares follows the pointer across a fabric photograph. Each tile has a stable symbol and a discrete drying time. Use individual image files or typographic marks.",
+  "interaction": "Draw over the image or use the arrow keys to leave a trail. Edit the cell size, symbols, density, drying time, auto-drawn path and palette.",
+  "kind": "Effect",
+  "award": "Site of the Day · Mar 3, 2025",
+  "lists": {
+    "symbols": [
+      1,
+      32
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/canvas-grid-fiddle-digital-design-agency"
+}

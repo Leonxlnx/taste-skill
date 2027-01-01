@@ -1,0 +1,6 @@
+.view-powder-relief{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-powder-relief>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-powder-relief .lift{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;margin:0;background:transparent;appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.view-powder-relief .lift:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #10121a}
+.view-powder-relief .message{position:absolute;inset:0;display:grid;place-items:center;padding:1em;font:500 15px/1.3 Arial,sans-serif;text-align:center;pointer-events:none}
+.view-powder-relief .message:empty{display:none}

@@ -1,0 +1,11 @@
+.view-integration-hub{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-integration-hub>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-integration-hub{font:500 var(--label)/1.16 var(--face);background:var(--paper);color:var(--ink);letter-spacing:-.02em}
+.view-integration-hub *{box-sizing:border-box}
+.view-integration-hub .sockets{position:absolute;inset:0;pointer-events:none}
+.view-integration-hub .sockets button,.view-integration-hub .hub-name{position:absolute;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;margin:0;padding:0;white-space:nowrap;line-height:1.16;text-align:center;letter-spacing:inherit;background:none;border:0;color:inherit;text-shadow:0 1px 5px var(--paper);border-radius:8px}
+.view-integration-hub .sockets button{pointer-events:auto;font:inherit;appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.view-integration-hub .sockets button span,.view-integration-hub .hub-name span{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding-bottom:2px}
+.view-integration-hub .sockets button[aria-checked=true]{font-weight:655;color:var(--accent)}
+.view-integration-hub .sockets button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.view-integration-hub .hub-name{pointer-events:none;font-size:1.12em;font-weight:595;letter-spacing:-.035em}

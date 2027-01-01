@@ -1,0 +1,70 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Explore the stages of parcel delivery",
+  "paper": "#172039",
+  "colors": [
+    "#effbff",
+    "#9baaff",
+    "#f8ce75",
+    "#121933",
+    "#80bbe5",
+    "#80bcce"
+  ],
+  "levels": [
+    {
+      "caption": "STAGE 01",
+      "title": "Freight intake",
+      "side": "left",
+      "scene": "depot",
+      "radius": 221,
+      "tint": 1,
+      "src": "",
+      "imageSize": 1
+    },
+    {
+      "caption": "STAGE 02",
+      "title": "Parcel sorting",
+      "side": "right",
+      "scene": "conveyor",
+      "radius": 206,
+      "tint": 4,
+      "src": "",
+      "imageSize": 1
+    },
+    {
+      "caption": "STAGE 03",
+      "title": "Regional routing",
+      "side": "left",
+      "scene": "routing",
+      "radius": 193,
+      "tint": 5,
+      "src": "",
+      "imageSize": 1
+    },
+    {
+      "caption": "STAGE 04",
+      "title": "Proof of delivery",
+      "side": "right",
+      "scene": "record",
+      "radius": 177,
+      "tint": 1,
+      "src": "",
+      "imageSize": 1
+    }
+  ],
+  "angle": 45,
+  "elevation": 24,
+  "spacing": 6,
+  "thickness": 7,
+  "glass": 0.48,
+  "scale": 0.977,
+  "lift": 12,
+  "stroke": 1.04,
+  "illumination": 0.36,
+  "speed": 0.65,
+  "grain": 0.155,
+  "seed": 634,
+  "selected": 1,
+  "typeSize": 27
+}

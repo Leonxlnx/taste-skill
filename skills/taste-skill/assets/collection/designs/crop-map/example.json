@@ -1,0 +1,48 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f7f5ee",
+  "ink": "#241e13",
+  "colors": [
+    "#b0350d",
+    "#897d69"
+  ],
+  "source": "media/scroll/flock.webp",
+  "alt": "Birds over reeds in golden light",
+  "title": "Evening flight",
+  "outputs": [
+    {
+      "group": "Website",
+      "name": "Cover",
+      "width": 1600,
+      "height": 800,
+      "position": 63
+    },
+    {
+      "group": "Website",
+      "name": "Preview",
+      "width": 800,
+      "height": 800,
+      "position": 38
+    },
+    {
+      "group": "Social",
+      "name": "Feed",
+      "width": 800,
+      "height": 1000,
+      "position": 48
+    },
+    {
+      "group": "Social",
+      "name": "Story",
+      "width": 540,
+      "height": 960,
+      "position": 64
+    }
+  ],
+  "selected": 2,
+  "stroke": 1.55,
+  "reach": 0.46,
+  "transition": 0.34,
+  "layout": "automatic"
+}

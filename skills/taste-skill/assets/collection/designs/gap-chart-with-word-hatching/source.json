@@ -1,0 +1,19 @@
+{
+  "name": "Gap chart with word hatching",
+  "section": "Gap chart with word hatching",
+  "source": "Cloudflare",
+  "reviewId": "R054",
+  "url": "https://agents.cloudflare.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/028d64ed-9808-4094-b586-31511026ca78?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A line of type fills the unused space in a floating power budget. A single interactive caliper reads the positive or negative margin with its time. Crossing the ceiling changes the hatch color and direction.",
+  "interaction": "Replace time samples, demand and capacity independently. Move over the plot, touch it or use the arrow keys. Change the hatch label, pitch and angle.",
+  "kind": "Data",
+  "lists": {
+    "data": [
+      2,
+      160
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Photo conversation",
+  "section": "Illustrated message sequence",
+  "source": "WhatsApp",
+  "reviewId": "R424",
+  "url": "https://www.whatsapp.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.whatsapp.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A film lab and a customer look for a photograph on an old roll. A question and its reply sit across opposite edges of a print. The next reply carries the conversation forward and can reveal a new image.",
+  "interaction": "Select Next reply, swipe sideways or use the arrow keys to follow the exchange. Use Previous to revisit the earlier message. The last step offers a replay.",
+  "kind": "Artwork",
+  "lists": {
+    "messages": [
+      2,
+      12
+    ]
+  }
+}

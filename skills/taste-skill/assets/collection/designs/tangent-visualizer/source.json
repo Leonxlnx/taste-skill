@@ -1,0 +1,19 @@
+{
+  "name": "Tangent visualizer",
+  "section": "Live audio or data graphic",
+  "source": "ElevenLabs",
+  "reviewId": "R354",
+  "url": "https://elevenlabs.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://elevenlabs.io/",
+  "observed": "2026-12-29",
+  "adaptation": "Two families of fine contours meet at a shared point. Each channel controls the reach and spacing of its own lines. Use a supplied silhouette to replace the ellipse.",
+  "interaction": "Select the drawing to hold or resume the signal. Drag horizontally or use the arrow keys to inspect the sample sequence. Send normalized levels through the mount element for live input.",
+  "kind": "Artwork",
+  "lists": {
+    "samples": [
+      2,
+      128
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "font": "\"IBM Plex Mono\", monospace",
+  "image": "media/outdoor/outdoor-9.webp",
+  "zoom": 1.415,
+  "focusX": 0.491,
+  "focusY": 0.5,
+  "pointerX": 0.432,
+  "pointerY": 0.44,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Sampling depth",
+  "paper": "#ede9df",
+  "ink": "#28211d",
+  "colors": [
+    "#fd552f",
+    "#7c78e3",
+    "#181315"
+  ],
+  "rows": 24,
+  "bleed": 0.102,
+  "step": 4,
+  "tint": 0.109,
+  "drift": 0.028,
+  "labels": true,
+  "spill": 0.65,
+  "seed": 79,
+  "speed": 0.42
+}

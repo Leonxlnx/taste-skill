@@ -1,0 +1,73 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the color field across the garden marks",
+  "paper": "#040407",
+  "colors": [
+    "#5757ff",
+    "#20c1fa",
+    "#25df81",
+    "#ffd748",
+    "#ff6758",
+    "#e648f7"
+  ],
+  "separator": "#fffef7",
+  "items": [
+    {
+      "src": "media/fluent-garden/honeybee.png",
+      "width": 1.08,
+      "lift": -0.018,
+      "phase": 0.012,
+      "opacity": 0.97
+    },
+    {
+      "src": "media/fluent-garden/cherry-blossom.png",
+      "width": 1.02,
+      "lift": 0.024,
+      "phase": 0.088,
+      "opacity": 0.96
+    },
+    {
+      "src": "media/fluent-garden/droplet.png",
+      "width": 0.77,
+      "lift": -0.018,
+      "phase": -0.015,
+      "opacity": 0.98
+    },
+    {
+      "src": "media/fluent-garden/seedling.png",
+      "width": 1.03,
+      "lift": -0.01,
+      "phase": 0.018,
+      "opacity": 1
+    },
+    {
+      "src": "media/fluent-garden/butterfly.png",
+      "width": 0.99,
+      "lift": 0.012,
+      "phase": 0.061,
+      "opacity": 0.9
+    },
+    {
+      "src": "media/fluent-garden/tulip.png",
+      "width": 0.76,
+      "lift": -0.006,
+      "phase": 0.115,
+      "opacity": 1
+    }
+  ],
+  "split": 3,
+  "overlap": 0.329,
+  "slashWidth": 0.074,
+  "slashTilt": 12,
+  "breathing": 0.041,
+  "axis": -12,
+  "weight": 0.008,
+  "contrast": 1.04,
+  "speed": 0.28,
+  "scale": 0.99,
+  "blend": "Light"
+}

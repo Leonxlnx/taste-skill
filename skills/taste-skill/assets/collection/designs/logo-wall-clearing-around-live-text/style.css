@@ -1,0 +1,4 @@
+.view-logo-wall-clearing-around-live-text{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-logo-wall-clearing-around-live-text>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-logo-wall-clearing-around-live-text .statement{position:absolute;margin:0;padding:0;transform:translate(-50%,-50%);white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere;line-height:1.04;text-align:center;pointer-events:none}
+.view-logo-wall-clearing-around-live-text .description{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}

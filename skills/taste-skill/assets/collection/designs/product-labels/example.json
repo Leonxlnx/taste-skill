@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "name": "Alabastron",
+      "value": "10.6 cm",
+      "src": "media/ceramics/met-245767.webp",
+      "alt": "Glass alabastron (perfume bottle), 5th century BCE",
+      "detail": "A glass perfume bottle with a narrow neck and a long, striped body. 5th century BCE.",
+      "credit": "The Metropolitan Museum of Art",
+      "link": "https://www.metmuseum.org/art/collection/search/245767",
+      "size": 0.83,
+      "anchor": 0.75,
+      "shift": 0
+    },
+    {
+      "name": "Amphoriskos",
+      "value": "8.9 cm",
+      "src": "media/ceramics/met-249998.webp",
+      "alt": "Glass amphoriskos (perfume bottle), late 6th–5th century BCE",
+      "detail": "A glass perfume bottle with two small handles and a pointed foot. Late 6th–5th century BCE.",
+      "credit": "The Metropolitan Museum of Art",
+      "link": "https://www.metmuseum.org/art/collection/search/249998",
+      "size": 0.98,
+      "anchor": 0.77,
+      "shift": 0
+    },
+    {
+      "name": "Striped flask",
+      "value": "6.7 cm",
+      "src": "media/ceramics/met-253003.webp",
+      "alt": "Glass amphoriskos (perfume bottle), 5th century BCE",
+      "detail": "A two-handled glass amphoriskos with bands of red, blue and yellow. 5th century BCE.",
+      "credit": "The Metropolitan Museum of Art",
+      "link": "https://www.metmuseum.org/art/collection/search/253003",
+      "size": 0.86,
+      "anchor": 0.78,
+      "shift": 0
+    }
+  ],
+  "label": "Explore the glass collection",
+  "linkLabel": "View at The Met",
+  "paper": "#EFEDE6",
+  "ink": "#211F1B",
+  "tint": "#FCFBF5",
+  "shade": "#322C20",
+  "opacity": 0.68,
+  "blur": 13,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"Inter\", Arial, sans-serif",
+  "weight": 565,
+  "depth": 0.22,
+  "spacing": 1,
+  "size": 0.97,
+  "shadow": 0.86,
+  "angle": 12,
+  "corner": 12,
+  "columns": 3,
+  "first": 0,
+  "duration": 0.48,
+  "follow": true,
+  "lag": 0.13
+}

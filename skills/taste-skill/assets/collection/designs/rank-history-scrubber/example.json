@@ -1,0 +1,43 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffefa",
+  "ink": "#20221f",
+  "colors": [
+    "#194dd1",
+    "#f64a23",
+    "#187455",
+    "#8e6db3",
+    "#988c3c"
+  ],
+  "teams": [
+    {
+      "name": "Tokyo",
+      "scores": "4,7,9,10,12,15,16,17,18,20,22,25"
+    },
+    {
+      "name": "Valencia",
+      "scores": "7,8,11,13,14,14,14,15,17,18,25,28"
+    },
+    {
+      "name": "Accra",
+      "scores": "6,6,6,6,16,17,17,18,19,21,21,25"
+    },
+    {
+      "name": "Oslo",
+      "scores": "3,5,8,9,10,11,12,13,16,20,21,22"
+    },
+    {
+      "name": "Dubai",
+      "scores": "5,9,10,12,13,16,20,21,23,23,23,24"
+    }
+  ],
+  "dates": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+  "order": "Highest",
+  "period": 0.7,
+  "window": 12,
+  "start": 12,
+  "view": "Replay",
+  "stroke": 1,
+  "bend": 0.36
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Twin eyepiece photo viewer",
+  "section": "Twin eyepiece photo viewer",
+  "source": "Miu Miu",
+  "reviewId": "R043",
+  "url": "https://immersivebags.miumiu.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/miu-miu-a-house-that-we-shaped",
+  "observed": "2026-12-29",
+  "adaptation": "A dark green stereo slide viewer with a partially exposed circular reel. Two apertures advance in sync, with a small adjustable horizontal offset.",
+  "interaction": "Press either window to move forward or back, swipe or use the keyboard. Change lens spacing, crop, case material, parallax and slide labels.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Aug 25, 2026",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/viewmaster-interaction-miu-miu-a-house-that-we-shaped"
+}

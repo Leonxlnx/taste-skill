@@ -1,0 +1,59 @@
+{
+  "image": "media/scroll/silhouette.webp",
+  "mode": "auto",
+  "text": "Echo",
+  "font": "\"Archivo\", Arial, sans-serif",
+  "weight": 900,
+  "tracking": -0.05,
+  "inks": [
+    {
+      "name": "Cyan",
+      "color": "#16b9df",
+      "x": -0.234,
+      "y": 0.016,
+      "angle": -20,
+      "density": 1,
+      "src": ""
+    },
+    {
+      "name": "Rose",
+      "color": "#ff3368",
+      "x": 0.018,
+      "y": -0.069,
+      "angle": -11,
+      "density": 1,
+      "src": ""
+    },
+    {
+      "name": "Sunflower",
+      "color": "#ffbc0a",
+      "x": 0.246,
+      "y": 0.007,
+      "angle": 2,
+      "density": 1,
+      "src": ""
+    }
+  ],
+  "spread": 0.84,
+  "scale": 1.023,
+  "centerX": 0.5,
+  "centerY": 0.5,
+  "rotation": 0,
+  "threshold": 0.49,
+  "contrast": 1.04,
+  "trim": true,
+  "paper": "#f7eedc",
+  "paperImage": "",
+  "paperOpacity": 0.38,
+  "grain": 0.314,
+  "seed": 982,
+  "grid": "#191720",
+  "gridOpacity": 0.58,
+  "pitch": 0.034,
+  "stroke": 0.91,
+  "interactive": true,
+  "duration": 0.53,
+  "label": "Bird in flight",
+  "errorLabel": "Choose an image or a word",
+  "adaptive": true
+}

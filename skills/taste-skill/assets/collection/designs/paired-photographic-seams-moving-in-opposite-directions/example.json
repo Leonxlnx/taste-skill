@@ -1,0 +1,87 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Opposite ends",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.43,
+  "duration": 0.95,
+  "items": [
+    {
+      "name": "Magnolia",
+      "src": "media/scenes/magnolia.webp",
+      "backImage": "media/scenes/fan.webp",
+      "x": 0.41,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    },
+    {
+      "name": "Dahlia",
+      "src": "media/scenes/dahlia.webp",
+      "backImage": "media/scenes/brown.webp",
+      "x": 0.51,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    },
+    {
+      "name": "Gills",
+      "src": "media/scenes/brown.webp",
+      "backImage": "media/scenes/magnolia.webp",
+      "x": 0.47,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    },
+    {
+      "name": "Caps",
+      "src": "media/scenes/cap.webp",
+      "backImage": "media/scenes/gills.webp",
+      "x": 0.21,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    },
+    {
+      "name": "Cereus",
+      "src": "media/scenes/cereus.webp",
+      "backImage": "media/scenes/petal.webp",
+      "x": 0.56,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    },
+    {
+      "name": "Spokes",
+      "src": "media/scenes/fan.webp",
+      "backImage": "media/scenes/petal.webp",
+      "x": 0.52,
+      "y": 0.53,
+      "backX": 0.48,
+      "backY": 0.5
+    }
+  ],
+  "paper": "#0a0909",
+  "ink": "#f7f5ea",
+  "colors": [
+    "#391915",
+    "#481504"
+  ],
+  "divider": 0.476,
+  "aperture": 0.777,
+  "gutter": 1,
+  "zoom": 1.04,
+  "parallax": 0.35,
+  "showType": true,
+  "speed": 0.28,
+  "sway": 0.038,
+  "wash": 0.06,
+  "fullBleed": false,
+  "turnPortrait": false,
+  "stitch": false,
+  "fastener": false,
+  "zipOpen": 0.53,
+  "teethScale": 1,
+  "tapeColor": "#2337A9",
+  "pullColor": "#FCBD41"
+}

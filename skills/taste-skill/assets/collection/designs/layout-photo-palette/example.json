@@ -1,0 +1,184 @@
+{
+  "brand": "Pollen",
+  "heading": "A palette in\nevery photo.",
+  "intro": "Pull five colors from a photo. Copy individual shades or save the whole palette.",
+  "upload": "Choose a photo",
+  "shuffle": "Surprise me",
+  "library": "Library",
+  "saved": "Saved palettes",
+  "about": "How it works",
+  "instructions": [
+    "Choose a photo from your device, drop one on the home page or try the library.",
+    "Similar pixels are grouped into five colors. Your photo stays on this device.",
+    "Select any color to copy its hex code. Save the whole palette to revisit it during this session."
+  ],
+  "labels": {
+    "primaryNav": "Photo library",
+    "menu": "Open menu",
+    "featured": "Featured palettes",
+    "openPalette": "Open palette",
+    "pause": "Pause animation",
+    "play": "Play animation",
+    "close": "Close",
+    "back": "Back",
+    "previous": "Previous palette",
+    "next": "Next palette",
+    "save": "Save palette",
+    "remove": "Remove from saved",
+    "saved": "Saved",
+    "noSaved": "No saved palettes yet",
+    "noSavedHint": "Open a photo and select Save palette to keep it here for this session.",
+    "browse": "Browse library",
+    "localPhoto": "Your photo",
+    "working": "Finding colors…",
+    "drop": "Drop a photo to find its colors",
+    "sizeError": "Choose an image up to {size} MB.",
+    "formatError": "Choose a JPEG, PNG, WebP or AVIF photo.",
+    "copyColor": "Copy color",
+    "copyCss": "Copy CSS",
+    "copied": "Copied",
+    "manualCopy": "Copy this selection",
+    "tints": "Extra shades fill out this limited palette."
+  },
+  "font": "Inter Tight",
+  "ink": "#111520",
+  "muted": "#454c5e",
+  "rule": "#dfe1e6",
+  "action": "#161924",
+  "actionText": "#ffffff",
+  "focus": "#164adc",
+  "headingWeight": 525,
+  "headingScale": 1,
+  "maxFileMB": 20,
+  "featuredCount": 5,
+  "ribbon": {
+    "background": "#ffffff",
+    "colors": [
+      "#dceaff",
+      "#9994fc",
+      "#244cff",
+      "#adffe2",
+      "#0ac9cc"
+    ],
+    "centerX": 0.605,
+    "bend": 1.04,
+    "fold": 1.03,
+    "scale": 1,
+    "fibers": 330,
+    "grain": 0.31,
+    "strength": 1.01,
+    "speed": 0.52,
+    "seed": 431,
+    "mirror": false
+  },
+  "photos": [
+    {
+      "name": "Dahlia",
+      "image": "media/transit/pink.webp",
+      "alt": "Soft pink petals of a dahlia",
+      "colors": [
+        "#8f3e61",
+        "#cd6ca8",
+        "#f4a1db",
+        "#ffcbdf",
+        "#fbe9c1"
+      ]
+    },
+    {
+      "name": "Open water",
+      "image": "media/scenes/shoal.webp",
+      "alt": "A turtle swimming through blue water",
+      "colors": [
+        "#062740",
+        "#064777",
+        "#045aad",
+        "#267de1",
+        "#77c5e8"
+      ]
+    },
+    {
+      "name": "Sandstone",
+      "image": "media/transit/dune.webp",
+      "alt": "A sloping orange sand dune",
+      "colors": [
+        "#7e4124",
+        "#b75a26",
+        "#e47a36",
+        "#ff9f4d",
+        "#ffc081"
+      ]
+    },
+    {
+      "name": "Highlands",
+      "image": "media/valley/hills.webp",
+      "alt": "Green slopes and clouds along a rocky ridge",
+      "colors": [
+        "#29371c",
+        "#566126",
+        "#839247",
+        "#aec3b6",
+        "#d9e3eb"
+      ]
+    },
+    {
+      "name": "Wild poppies",
+      "image": "media/transit/field.webp",
+      "alt": "Red poppies in a field at sunset",
+      "colors": [
+        "#4c6235",
+        "#e33921",
+        "#ff7b5f",
+        "#ffbd91",
+        "#f0e2d0"
+      ]
+    },
+    {
+      "name": "Lagoon",
+      "image": "media/scenes/surface.webp",
+      "alt": "A white boat on turquoise water",
+      "colors": [
+        "#007a89",
+        "#139da9",
+        "#6ab7c8",
+        "#a0bdcc",
+        "#e7f2ef"
+      ]
+    },
+    {
+      "name": "Morning mist",
+      "image": "media/scenes/mist.webp",
+      "alt": "Distant hills fading into mist",
+      "colors": [
+        "#142031",
+        "#384d6c",
+        "#627e9d",
+        "#8eabc0",
+        "#c1c3bd"
+      ]
+    },
+    {
+      "name": "Courtyard",
+      "image": "media/scenes/gateway.webp",
+      "alt": "Sunlight on an arched doorway and potted trees",
+      "colors": [
+        "#3a3b17",
+        "#8d8743",
+        "#d0aa6f",
+        "#e8d1a2",
+        "#fff4d8"
+      ]
+    },
+    {
+      "name": "Alpine air",
+      "image": "media/valley/trees.webp",
+      "alt": "Tall fir trees against layers of blue mountain peaks",
+      "colors": [
+        "#34391f",
+        "#384d7d",
+        "#6179b7",
+        "#ddbc54",
+        "#dee7f9"
+      ]
+    }
+  ]
+}

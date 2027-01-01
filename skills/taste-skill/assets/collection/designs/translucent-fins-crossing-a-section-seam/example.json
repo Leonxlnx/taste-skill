@@ -1,0 +1,28 @@
+{
+  "pointerX": 0.552,
+  "pointerY": 0.51,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.093,
+  "scale": 1.04,
+  "strength": 1,
+  "speed": 0.308,
+  "label": "Turn the tinted glass across a section seam",
+  "paper": "#f8eedb",
+  "colors": [
+    "#302a90",
+    "#42d1f6",
+    "#28ae6d",
+    "#fffdd9"
+  ],
+  "count": 4,
+  "angle": -34,
+  "spread": 0.211,
+  "tilt": 0.571,
+  "tint": 0.846,
+  "thickness": 0.015,
+  "radius": 0.386,
+  "refraction": 0.052
+}

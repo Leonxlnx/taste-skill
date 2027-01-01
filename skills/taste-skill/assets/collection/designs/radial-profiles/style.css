@@ -1,0 +1,36 @@
+.view-radial-profiles{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-radial-profiles>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-radial-profiles{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-radial-profiles > canvas{pointer-events:none}
+.view-radial-profiles .profiles{position:absolute;left:0;top:0;width:100%;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+.view-radial-profiles .profile{position:relative;flex:none;box-sizing:border-box;scroll-snap-align:start}
+.view-radial-profiles .profile canvas{position:absolute;top:0;left:0;height:100%;width:100%;display:block;cursor:crosshair;touch-action:pan-y pinch-zoom}
+.view-radial-profiles .profiles.scroll canvas{touch-action:pan-x pan-y pinch-zoom}
+.view-radial-profiles .profile .name,.view-radial-profiles .profile .pair{display:flex;align-items:center;gap:7px;position:absolute;line-height:1.2;white-space:nowrap;pointer-events:none}
+.view-radial-profiles .profile .name{font-weight:500;letter-spacing:-.02em}
+.view-radial-profiles .profile .name img{width:1.1em;height:1.1em;object-fit:contain;flex:none}
+.view-radial-profiles .profile .name span,.view-radial-profiles .profile .pair b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.view-radial-profiles .pair{font-weight:500}
+.view-radial-profiles .reading{display:flex;align-items:center;gap:.28em;min-width:0}
+.view-radial-profiles .reading b{font-weight:550;letter-spacing:-.021em}
+.view-radial-profiles .reading.prior{color:inherit;font-size:.81em;opacity:.92}
+.view-radial-profiles .reading:before,.view-radial-profiles .legend i{content:"";display:inline-block;width:.46em;height:.46em;flex:none;box-sizing:border-box;background:currentColor;border-radius:50%}
+.view-radial-profiles .reading.prior:before,.view-radial-profiles .legend .prior i{background:transparent;border:1.5px solid currentColor;width:.53em;height:.53em}
+.view-radial-profiles .profile .pair .reading[hidden],.view-radial-profiles .legend [hidden]{display:none}
+.view-radial-profiles .legend{position:absolute;left:2.5%;bottom:0;width:95%;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4cqw,56px);box-sizing:border-box;border-top:1px solid color-mix(in srgb,currentColor 23%,transparent)}
+.view-radial-profiles .legend>div{display:flex;align-items:center;min-width:0;gap:7px;font-size:clamp(13px,1.55cqw,17px)}
+.view-radial-profiles .legend>div[hidden]{display:none}
+.view-radial-profiles .legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.view-radial-profiles .legend .units{font-size:clamp(12px,1.41cqw,16px);opacity:.86}
+.view-radial-profiles .legend .choose{position:relative;flex:none}
+.view-radial-profiles .choose:after{content:"";position:absolute;right:5px;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.view-radial-profiles select{background:transparent;color:inherit;appearance:none;border:0;border-radius:0;font:inherit;font-size:clamp(14px,1.72cqw,18px);font-weight:550;letter-spacing:-.025em;cursor:pointer;line-height:1.2;max-width:23cqw;min-height:44px;padding:0 24px 0 3px;text-overflow:ellipsis}
+.view-radial-profiles select option{color:CanvasText;background:Canvas;font-size:16px}
+.view-radial-profiles select:focus-visible,.view-radial-profiles .profiles:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-radial-profiles .hidden{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;margin:0;clip-path:inset(50%);white-space:nowrap}
+@container (width < 490px){
+ .view-radial-profiles .legend{gap:clamp(6px,2.4cqw,12px);width:97%;left:1.5%}
+ .view-radial-profiles .legend>div{gap:4px}
+ .view-radial-profiles .legend select{padding-right:17px}
+ .view-radial-profiles .pair{gap:8px}
+}

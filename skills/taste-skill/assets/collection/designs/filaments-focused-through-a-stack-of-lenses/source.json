@@ -1,0 +1,20 @@
+{
+  "name": "Filaments focused through a stack of lenses",
+  "section": "Filaments focused through a stack of lenses",
+  "source": "AVATR VISION XPECTRA",
+  "reviewId": "R232",
+  "url": "https://vision.avatr.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/avatr-vision-xpectra",
+  "observed": "2026-12-29",
+  "adaptation": "Smoked glass cross sections compress paired fans of light. Different coatings alternate down the optical axis. The near and far filaments pass on opposite sides of the lit faces.",
+  "interaction": "Slide sideways to bend the optical axis or move vertically to shift its waist. Adjust section profiles, lens spacing, aperture, filament count, pulse speed and coating colors.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Nov 12, 2025",
+  "lists": {
+    "lenses": [
+      1,
+      11
+    ]
+  }
+}

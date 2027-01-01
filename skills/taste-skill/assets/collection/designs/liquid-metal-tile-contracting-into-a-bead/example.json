@@ -1,0 +1,27 @@
+{
+  "pointerX": 0.197,
+  "pointerY": 0.47,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 351,
+  "grain": 0.159,
+  "scale": 0.985,
+  "strength": 1,
+  "speed": 0.442,
+  "label": "Turn the silver tablet into a bead",
+  "paper": "#e8e7e6",
+  "colors": [
+    "#191928",
+    "#fffaf0",
+    "#e27729",
+    "#3153d5"
+  ],
+  "polish": 0.792,
+  "width": 1.034,
+  "squareness": 8.4,
+  "bead": 0.189,
+  "chromatic": 0.751,
+  "warp": 0.14,
+  "angle": -6
+}

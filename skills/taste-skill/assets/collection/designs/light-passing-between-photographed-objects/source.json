@@ -1,0 +1,20 @@
+{
+  "name": "Light passing between photographed objects",
+  "section": "Light passing between photographed objects",
+  "source": "Forge Automotive",
+  "reviewId": "R188",
+  "url": "https://forgeautomotive.co.uk/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/forge-automotive",
+  "observed": "2026-12-29",
+  "adaptation": "Three independent studio passes illuminate the cameras from different positions. The product, glass and reflection move through the same exposure curve. A narrower viewport tracks the active light across the whole setup.",
+  "interaction": "Scrub through the light positions with the pointer or arrow keys. Supply a sequence of exposures, adjust the pace, amount of crop tracking, warmth, falloff, zoom and exposure.",
+  "kind": "Effect",
+  "award": "Site of the Day · Oct 25, 2026",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

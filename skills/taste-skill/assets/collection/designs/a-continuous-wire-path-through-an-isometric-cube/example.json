@@ -1,0 +1,263 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Turn a continuous photographic print route",
+  "paper": "#211932",
+  "light": "#fffada",
+  "colors": [
+    "#89e0d0",
+    "#ffab7b",
+    "#bfa9ff",
+    "#fff3dc"
+  ],
+  "levels": [
+    {
+      "height": -0.5
+    },
+    {
+      "height": -0.245
+    },
+    {
+      "height": 0.012
+    },
+    {
+      "height": 0.268
+    },
+    {
+      "height": 0.5
+    }
+  ],
+  "route": [
+    {
+      "x": -0.5,
+      "y": 0.292,
+      "level": 0,
+      "channel": 2,
+      "opacity": 0.29
+    },
+    {
+      "x": -0.5,
+      "y": -0.5,
+      "level": 0,
+      "channel": 2,
+      "opacity": 0.29
+    },
+    {
+      "x": 0.5,
+      "y": -0.5,
+      "level": 0,
+      "channel": 0,
+      "opacity": 0.94
+    },
+    {
+      "x": 0.5,
+      "y": 0.5,
+      "level": 0,
+      "channel": 0,
+      "opacity": 0.94
+    },
+    {
+      "x": -0.5,
+      "y": 0.5,
+      "level": 0,
+      "channel": 0,
+      "opacity": 0.94
+    },
+    {
+      "x": -0.5,
+      "y": 0.5,
+      "level": 1,
+      "channel": 1,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": 0.5,
+      "level": 1,
+      "channel": 1,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": -0.5,
+      "level": 1,
+      "channel": 1,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": -0.5,
+      "level": 2,
+      "channel": 2,
+      "opacity": 0.33
+    },
+    {
+      "x": -0.5,
+      "y": -0.5,
+      "level": 2,
+      "channel": 2,
+      "opacity": 0.33
+    },
+    {
+      "x": -0.5,
+      "y": 0.5,
+      "level": 2,
+      "channel": 0,
+      "opacity": 0.72
+    },
+    {
+      "x": 0.5,
+      "y": 0.5,
+      "level": 2,
+      "channel": 0,
+      "opacity": 0.72
+    },
+    {
+      "x": 0.5,
+      "y": 0.5,
+      "level": 3,
+      "channel": 0,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": -0.5,
+      "level": 3,
+      "channel": 0,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": -0.5,
+      "level": 4,
+      "channel": 2,
+      "opacity": 0.91
+    },
+    {
+      "x": -0.5,
+      "y": -0.5,
+      "level": 4,
+      "channel": 2,
+      "opacity": 0.91
+    },
+    {
+      "x": -0.5,
+      "y": 0.5,
+      "level": 4,
+      "channel": 2,
+      "opacity": 0.91
+    },
+    {
+      "x": -0.5,
+      "y": 0.5,
+      "level": 3,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": 0.218,
+      "y": 0.5,
+      "level": 3,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": 0.218,
+      "y": 0.5,
+      "level": 4,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": 0.5,
+      "level": 4,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": 0.5,
+      "y": -0.229,
+      "level": 4,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": -0.229,
+      "y": -0.229,
+      "level": 4,
+      "channel": 3,
+      "opacity": 1
+    },
+    {
+      "x": -0.229,
+      "y": 0.321,
+      "level": 4,
+      "channel": 3,
+      "opacity": 1
+    }
+  ],
+  "stations": [
+    {
+      "name": "Negative",
+      "shape": "film",
+      "segment": 5,
+      "position": 0.495,
+      "size": 0.348,
+      "face": "wall",
+      "channel": 1,
+      "image": ""
+    },
+    {
+      "name": "Print",
+      "shape": "printer",
+      "segment": 6,
+      "position": 0.5,
+      "size": 0.315,
+      "face": "wall",
+      "channel": 1,
+      "image": ""
+    },
+    {
+      "name": "Prism",
+      "shape": "prism",
+      "segment": 12,
+      "position": 0.53,
+      "size": 0.421,
+      "face": "wall",
+      "channel": 0,
+      "image": ""
+    },
+    {
+      "name": "Camera",
+      "shape": "camera",
+      "segment": 17,
+      "position": 0.505,
+      "size": 0.331,
+      "face": "wall",
+      "channel": 3,
+      "image": ""
+    }
+  ],
+  "aperture": 0.208,
+  "opening": 0.413,
+  "blades": 7,
+  "lensX": 0.088,
+  "lensY": 0.088,
+  "lensImage": "",
+  "stroke": 0.0087,
+  "elbow": 0.044,
+  "gap": 0.014,
+  "arrow": 0.148,
+  "angle": 44,
+  "elevation": 29,
+  "turn": 25,
+  "scale": 0.951,
+  "pulse": 0.0175,
+  "direction": "Forward",
+  "phase": 0.849,
+  "speed": 0.604
+}

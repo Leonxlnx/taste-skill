@@ -1,0 +1,33 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.477,
+  "pointerY": 0.445,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.11,
+  "scale": 1.04,
+  "strength": 0.94,
+  "speed": 0.36,
+  "text": "Q",
+  "mode": "Image",
+  "mask": "Alpha",
+  "threshold": 0.46,
+  "weight": 660,
+  "label": "Move the highlight across the opal contour",
+  "paper": "#8c80bb",
+  "colors": [
+    "#412d8a",
+    "#f7a4ec",
+    "#ff882b",
+    "#2ffbe5",
+    "#fffde4"
+  ],
+  "width": 0.00255,
+  "spread": 0.096,
+  "split": 0.014,
+  "flare": 0.83,
+  "angle": 6
+}

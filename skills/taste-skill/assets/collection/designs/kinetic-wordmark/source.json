@@ -1,0 +1,19 @@
+{
+  "name": "Kinetic wordmark",
+  "section": "Identity motion",
+  "source": "Google Labs",
+  "reviewId": "R309",
+  "url": "https://labs.google/",
+  "sourceLabel": "Official site",
+  "reference": "https://labs.google/",
+  "observed": "2026-12-29",
+  "adaptation": "Stack letters against a straight edge. The next line follows the painted outlines below it. A moving impulse lifts the letters and carries the supported marks with them.",
+  "interaction": "Type a word on each line. Use the token to place a brand mark. Click, tap or press Enter to send a wave through the lettering. Press Space to pause or resume the loop.",
+  "kind": "Background",
+  "lists": {
+    "colors": [
+      1,
+      12
+    ]
+  }
+}

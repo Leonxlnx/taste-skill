@@ -1,0 +1,19 @@
+{
+  "name": "Annotated signal traces",
+  "section": "Annotated signal traces",
+  "source": "Vercel",
+  "reviewId": "R052",
+  "url": "https://vercel.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/bee45d3f-2707-4946-9e34-a7e88ad3be44?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Three synchronized traces give each event a compact name and live reading. The crop fades out horizontally, leaving the center open for sharp peaks.",
+  "interaction": "Choose an annotated event for every series. Moving the pointer aligns all readings. Tap to hold the cursor. Press Escape to return to the original pins.",
+  "kind": "Data",
+  "lists": {
+    "series": [
+      1,
+      6
+    ]
+  }
+}

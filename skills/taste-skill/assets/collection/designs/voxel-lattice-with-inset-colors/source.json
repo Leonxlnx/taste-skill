@@ -1,0 +1,19 @@
+{
+  "name": "Voxel lattice with inset colors",
+  "section": "Voxel lattice with inset colors",
+  "source": "Spline",
+  "reviewId": "R023",
+  "url": "https://viewer.spline.design/",
+  "sourceLabel": "Official site",
+  "reference": "https://viewer.spline.design/",
+  "observed": "2026-12-29",
+  "adaptation": "The exposed center is cut from an editable character matrix. The same projection and lighting are used for the shell, through-running cores and displaced blocks.",
+  "interaction": "Use # for material and dots for air in the mask. Adjust depth, core reach, erosion and distance between layers. Inspect the lattice by dragging across it.",
+  "kind": "Artwork",
+  "lists": {
+    "mask": [
+      1,
+      15
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f9f7ef",
+  "ink": "#15293b",
+  "colors": [
+    "#174882",
+    "#c54b1a"
+  ],
+  "image": "media/promenade/person-biking.png",
+  "imageStyle": "shaded",
+  "openLabel": "Members",
+  "shutLabel": "Day passes",
+  "opened": 78,
+  "closed": 22,
+  "period": "Morning",
+  "comparisons": [
+    {
+      "name": "Midday",
+      "opened": 49,
+      "closed": 71
+    },
+    {
+      "name": "Evening",
+      "opened": 91,
+      "closed": 45
+    }
+  ],
+  "unit": "rides",
+  "symbolLabel": "per symbol",
+  "empty": "No rides recorded",
+  "periodLabel": "Time of day",
+  "first": 1,
+  "symbolCount": 50,
+  "gap": 0.125,
+  "hatch": true,
+  "precision": 1,
+  "entry": 0.52
+}

@@ -1,0 +1,32 @@
+{
+  "image": "media/textiles/leather-red-02.webp",
+  "zoom": 1.86,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.714,
+  "pointerY": 0.463,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 487,
+  "grain": 0.11,
+  "scale": 1.145,
+  "strength": 1,
+  "speed": 0.204,
+  "paper": "#5e3421",
+  "colors": [
+    "#332c28",
+    "#fff4d4",
+    "#eead64",
+    "#abc7f7"
+  ],
+  "label": "Reposition the window light on the metal band",
+  "radius": 0.146,
+  "depth": 0.083,
+  "band": 0.026,
+  "polish": 0.831,
+  "inclination": 0.612,
+  "scatter": 0.677,
+  "shine": 1.36,
+  "shift": 0.433
+}

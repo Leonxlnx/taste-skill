@@ -1,0 +1,74 @@
+{
+  "label": "From the garden to the fields",
+  "first": 2,
+  "wrap": true,
+  "items": [
+    {
+      "name": "Irises",
+      "sub": "Vincent van Gogh",
+      "text": "Blue flower heads tip over the rim of a white vase.",
+      "src": "media/museum/m436528.webp",
+      "alt": "Irises, 1890, by Vincent van Gogh",
+      "focusX": 0.5,
+      "focusY": 0.45
+    },
+    {
+      "name": "Primroses",
+      "sub": "Paul Cézanne",
+      "text": "A pot of flowers sits among apples and folds of white cloth.",
+      "src": "media/museum/m435882.webp",
+      "alt": "Still Life with Apples and a Pot of Primroses, about 1890, by Paul Cézanne",
+      "focusX": 0.55,
+      "focusY": 0.184
+    },
+    {
+      "name": "Sunflowers",
+      "sub": "Vincent van Gogh",
+      "text": "Two cut flower heads rest against a field of deep blue.",
+      "src": "media/museum/m436524.webp",
+      "alt": "Sunflowers, 1887, by Vincent van Gogh",
+      "focusX": 0.56,
+      "focusY": 0.55
+    },
+    {
+      "name": "Wheat field",
+      "sub": "Vincent van Gogh",
+      "text": "The clouds echo the curves of two cypresses at the edge of a field.",
+      "src": "media/museum/m436535.webp",
+      "alt": "Wheat Field with Cypresses, 1889, by Vincent van Gogh",
+      "focusX": 0.58,
+      "focusY": 0.52
+    },
+    {
+      "name": "Harvesters",
+      "sub": "Pieter Bruegel the Elder",
+      "text": "At the foot of a tree, a small group stops for a meal in the shade.",
+      "src": "media/museum/m435809.webp",
+      "alt": "The Harvesters, 1565, by Pieter Bruegel the Elder",
+      "focusX": 0.67,
+      "focusY": 0.823
+    }
+  ],
+  "openLabel": "View painting",
+  "backLabel": "Back to notes",
+  "previousLabel": "Previous work",
+  "nextLabel": "Next work",
+  "fit": "Cover",
+  "word": "",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#e6eceb",
+  "ink": "#18211f",
+  "tint": "#f9f8ed",
+  "wash": 0.38,
+  "opacity": 0.61,
+  "blur": 17,
+  "weight": 580,
+  "scale": 1,
+  "spread": 1,
+  "turn": 8,
+  "corner": 0.061,
+  "swipe": 0.19,
+  "duration": 0.85,
+  "magnification": 1.075
+}

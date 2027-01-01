@@ -1,0 +1,53 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photography room",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.275,
+  "duration": 0.63,
+  "opened": false,
+  "items": [
+    {
+      "name": "Corridor",
+      "src": "media/form/passage.webp"
+    },
+    {
+      "name": "Domino",
+      "src": "media/form/facade.webp"
+    },
+    {
+      "name": "Threshold",
+      "src": "media/form/coat.webp"
+    },
+    {
+      "name": "Landing",
+      "src": "media/form/flight.webp"
+    },
+    {
+      "name": "Brut",
+      "src": "media/form/sky.webp"
+    },
+    {
+      "name": "Recess",
+      "src": "media/form/diagonal.webp"
+    }
+  ],
+  "paper": "#131211",
+  "ink": "#f6f7f4",
+  "colors": [
+    "#efa453",
+    "#d4e5e3"
+  ],
+  "size": 1,
+  "shear": 0.56,
+  "perspective": 0.23,
+  "orbit": 1,
+  "aspect": 1.53,
+  "expandedWidth": 0.69,
+  "contrast": 0.876,
+  "showType": true,
+  "title": "Between floors",
+  "subtitle": "ARCHITECTURE",
+  "keyline": 0.6
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Variable share caps on daily bars",
+  "section": "Variable share caps on daily bars",
+  "source": "Stripe Capital",
+  "reviewId": "R327",
+  "url": "https://stripe.com/de/capital",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de/capital",
+  "observed": "2026-12-29",
+  "adaptation": "A daily material-intake chart uses striped caps for three recovery assumptions. Known zero remains on its day. An unrecorded amount uses an open baseline circle.",
+  "interaction": "Choose an assumption to recalculate every cap. When periods become crowded, point at a bar, tap it or press Page Up and Page Down to inspect its portion and total. Arrow keys still change the rate.",
+  "kind": "Data",
+  "lists": {
+    "periods": [
+      1,
+      24
+    ],
+    "rates": [
+      1,
+      7
+    ]
+  }
+}

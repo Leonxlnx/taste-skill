@@ -1,0 +1,59 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Scrub partner latitudes",
+  "paper": "#100f17",
+  "ink": "#756f84",
+  "colors": [
+    "#ebe9ef",
+    "#e2f697",
+    "#efedde",
+    "#e8dee3"
+  ],
+  "items": [
+    {
+      "name": "nucleus",
+      "src": "",
+      "phase": 0.136,
+      "rate": -0.11,
+      "tracking": -0.058
+    },
+    {
+      "name": "STILL",
+      "src": "",
+      "phase": -0.134,
+      "rate": 0.47,
+      "tracking": -0.043
+    },
+    {
+      "name": "Kinetic",
+      "src": "",
+      "phase": 0.064,
+      "rate": -0.17,
+      "tracking": -0.055
+    },
+    {
+      "name": "Altimeter",
+      "src": "",
+      "phase": -0.09,
+      "rate": 0.085,
+      "tracking": -0.057
+    }
+  ],
+  "angle": 8,
+  "speed": 0.249,
+  "scale": 1.17,
+  "beltSize": 0.84,
+  "latitudes": 24,
+  "longitude": 31,
+  "wire": 0.76,
+  "pitch": 194,
+  "weight": 657,
+  "diameter": 0.826,
+  "top": 0.559,
+  "span": 1.56
+}

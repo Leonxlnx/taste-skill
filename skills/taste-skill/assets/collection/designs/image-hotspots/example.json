@@ -1,0 +1,52 @@
+{
+  "image": "media/receiver/boombox.webp",
+  "label": "Explore the controls of a portable cassette stereo",
+  "notes": [
+    {
+      "name": "Tuning dial",
+      "detail": "Use the scale to find a radio frequency.",
+      "x": 0.633,
+      "y": 0.438,
+      "zoom": 1.75
+    },
+    {
+      "name": "Tape deck",
+      "detail": "The window shows how much tape is left.",
+      "x": 0.546,
+      "y": 0.623,
+      "zoom": 2.08
+    },
+    {
+      "name": "Transport keys",
+      "detail": "Press a key to play or wind the tape.",
+      "x": 0.494,
+      "y": 0.765,
+      "zoom": 1.92
+    },
+    {
+      "name": "Speaker grille",
+      "detail": "The metal cover protects the speaker cone.",
+      "x": 0.142,
+      "y": 0.488,
+      "zoom": 1.66
+    }
+  ],
+  "first": 1,
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#e4ebf3",
+  "ink": "#10151b",
+  "accent": "#ff491e",
+  "dotColor": "#ffffff",
+  "lensColor": "#ced7e1",
+  "scale": 1,
+  "shadow": 0.18,
+  "markerSize": 1,
+  "lineWidth": 1.35,
+  "lensScale": 1,
+  "lensCorner": 0.5,
+  "labelSize": 1,
+  "duration": 340,
+  "flip": false,
+  "showLine": true
+}

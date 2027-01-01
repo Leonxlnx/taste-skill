@@ -1,0 +1,21 @@
+{
+  "background": "#080a22",
+  "colors": [
+    "#6d9fc6",
+    "#eeffd7",
+    "#3141bd",
+    "#58ebee"
+  ],
+  "scale": 1,
+  "strength": 1,
+  "angle": 12,
+  "elevation": 27,
+  "depth": 1.09,
+  "columns": 5,
+  "curves": 0.28,
+  "bevel": 1,
+  "grain": 0.21,
+  "seed": 41,
+  "speed": 0.42,
+  "interactive": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Product availability",
+  "section": "Inventory and reservations",
+  "source": "Apple Fitness+",
+  "reviewId": "R378",
+  "url": "https://www.apple.com/apple-fitness-plus/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/apple-fitness-plus/",
+  "observed": "2026-12-29",
+  "adaptation": "Two angles of a product frame its total stock and reserved quantity. The progress marker reads from the same counts as the type. Change the view to see how many are still available.",
+  "interaction": "Tap the figures or press Enter or Space to switch between the counted amount and the remainder. Replace the two cutouts and change the labels to match your inventory.",
+  "kind": "Data"
+}

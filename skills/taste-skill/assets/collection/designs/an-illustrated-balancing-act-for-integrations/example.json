@@ -1,0 +1,65 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#f8eaca",
+  "label": "Balance the partners",
+  "ink": "#232037",
+  "cream": "#fff9e7",
+  "colors": [
+    "#e95034",
+    "#145d60",
+    "#606bc0",
+    "#efae36",
+    "#ef96a4"
+  ],
+  "baseSkin": "#a84e35",
+  "leftSkin": "#f9a36c",
+  "rightSkin": "#ca6b43",
+  "shadow": "#e6cfa7",
+  "speed": 0.53,
+  "angle": -2.7,
+  "balance": 6,
+  "fit": 0.925,
+  "stroke": 1.55,
+  "items": [
+    {
+      "name": "Blender",
+      "src": "media/devicon/blender.png",
+      "bg": "#fffaf0",
+      "size": 0.63
+    },
+    {
+      "name": "Figma",
+      "src": "media/devicon/figma.png",
+      "bg": "#232037",
+      "size": 0.59
+    },
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "bg": "#252545",
+      "size": 0.7
+    },
+    {
+      "name": "Visual Studio Code",
+      "src": "media/devicon/vscode.png",
+      "bg": "#f9f9e3",
+      "size": 0.57
+    },
+    {
+      "name": "Git",
+      "src": "media/devicon/git.png",
+      "bg": "#fffdf4",
+      "size": 0.55
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "bg": "#e9f4dc",
+      "size": 0.6
+    }
+  ]
+}

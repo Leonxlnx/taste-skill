@@ -1,0 +1,155 @@
+{
+  "mode": "records",
+  "title": "Trail day",
+  "note": "Sample roster",
+  "unit": "entries",
+  "first": 12,
+  "items": [
+    {
+      "name": "Walking",
+      "value": 9,
+      "src": "media/promenade/person-walking.png",
+      "records": [
+        {
+          "name": "Faye Holt",
+          "detail": "5 km  ·  09:00 start",
+          "image": ""
+        },
+        {
+          "name": "Iris King",
+          "detail": "5 km  ·  09:00 start",
+          "image": "media/promenade/man-walking.png"
+        },
+        {
+          "name": "Nico Gray",
+          "detail": "5 km  ·  09:00 start",
+          "image": "media/promenade/person-with-white-cane.png"
+        },
+        {
+          "name": "Emi Reed",
+          "detail": "5 km  ·  09:15 start",
+          "image": "media/promenade/woman-walking-facing-right.png"
+        },
+        {
+          "name": "Leo Beck",
+          "detail": "5 km  ·  09:15 start",
+          "image": "media/promenade/woman-with-white-cane-facing-right.png"
+        },
+        {
+          "name": "Alba Finch",
+          "detail": "5 km  ·  09:15 start",
+          "image": ""
+        },
+        {
+          "name": "Noah Yu",
+          "detail": "5 km  ·  09:30 start",
+          "image": "media/promenade/man-walking.png"
+        },
+        {
+          "name": "Rose Hahn",
+          "detail": "5 km  ·  09:30 start",
+          "image": "media/promenade/person-with-white-cane.png"
+        },
+        {
+          "name": "Jay Park",
+          "detail": "5 km  ·  09:30 start",
+          "image": "media/promenade/woman-walking-facing-right.png"
+        }
+      ]
+    },
+    {
+      "name": "Running",
+      "value": 7,
+      "src": "media/promenade/person-running.png",
+      "records": [
+        {
+          "name": "Mina Rao",
+          "detail": "10 km  ·  08:00 start",
+          "image": ""
+        },
+        {
+          "name": "Theo Wong",
+          "detail": "10 km  ·  08:00 start",
+          "image": "media/promenade/woman-running.png"
+        },
+        {
+          "name": "Ari Flores",
+          "detail": "10 km  ·  08:00 start",
+          "image": ""
+        },
+        {
+          "name": "Luca Price",
+          "detail": "10 km  ·  08:15 start",
+          "image": "media/promenade/woman-running.png"
+        },
+        {
+          "name": "Mara Liu",
+          "detail": "10 km  ·  08:15 start",
+          "image": ""
+        },
+        {
+          "name": "Asha Sen",
+          "detail": "10 km  ·  08:15 start",
+          "image": "media/promenade/woman-running.png"
+        },
+        {
+          "name": "Lila Shaw",
+          "detail": "10 km  ·  08:30 start",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "name": "Cycling",
+      "value": 5,
+      "src": "media/promenade/person-biking.png",
+      "records": [
+        {
+          "name": "Enzo Moore",
+          "detail": "25 km  ·  07:00 start",
+          "image": ""
+        },
+        {
+          "name": "June Bell",
+          "detail": "25 km  ·  07:00 start",
+          "image": ""
+        },
+        {
+          "name": "Alex Day",
+          "detail": "25 km  ·  07:00 start",
+          "image": ""
+        },
+        {
+          "name": "Kit Nguyen",
+          "detail": "25 km  ·  07:15 start",
+          "image": ""
+        },
+        {
+          "name": "Jo Rivers",
+          "detail": "25 km  ·  07:15 start",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f4e9",
+  "ink": "#1a2522",
+  "colors": [
+    "#b33615",
+    "#d85323"
+  ],
+  "columns": 14,
+  "density": 61,
+  "grain": 0.21,
+  "scale": 1,
+  "seed": 173,
+  "shadow": 0.45,
+  "size": 0.75,
+  "empty": "No entries",
+  "picker": "Choose an entry",
+  "previous": "Previous",
+  "next": "Next",
+  "singular": "entry"
+}

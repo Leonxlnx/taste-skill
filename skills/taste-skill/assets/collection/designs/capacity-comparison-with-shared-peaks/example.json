@@ -1,0 +1,22 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0e1617",
+  "ink": "#c8d7d2",
+  "colors": [
+    "#ff8760",
+    "#87d9cc"
+  ],
+  "samples": "14,20,19,16,24,16,18,33,54,30,18,26,21,24,35,47,63,92,58,43,35,26,25,26,18,17,26,31,37,48,50,45,38,21,23,27,34,32,33,24,18,15,12,16,21,19,13",
+  "ceiling": 63,
+  "bucket": 4,
+  "quantum": 12,
+  "unit": "cores",
+  "leftLabel": "Fixed",
+  "rightLabel": "Adaptive",
+  "period": 10,
+  "unitCost": 0.043,
+  "view": "Capacity",
+  "currency": "€",
+  "patternPitch": 5
+}

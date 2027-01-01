@@ -1,0 +1,55 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 2,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#edebe6",
+  "ink": "#241813",
+  "colors": [
+    "#a17455"
+  ],
+  "items": [
+    {
+      "name": "Young Woman with a Lute",
+      "src": "media/museum/m437880.webp"
+    },
+    {
+      "name": "The Harvesters",
+      "src": "media/museum/m435809.webp"
+    },
+    {
+      "name": "House of Cards",
+      "src": "media/museum/m436821.webp"
+    },
+    {
+      "name": "The American School",
+      "src": "media/museum/m11797.webp"
+    },
+    {
+      "name": "Garden",
+      "src": "media/museum/m436965.webp"
+    },
+    {
+      "name": "Boating",
+      "src": "media/museum/m436947.webp"
+    },
+    {
+      "name": "Still Life",
+      "src": "media/museum/m435882.webp"
+    },
+    {
+      "name": "Venice",
+      "src": "media/museum/m437853.webp"
+    }
+  ],
+  "width": 0.53,
+  "angle": 57,
+  "inset": 0.075,
+  "open": false,
+  "scale": 0.98,
+  "gap": 0.024,
+  "caption": true
+}

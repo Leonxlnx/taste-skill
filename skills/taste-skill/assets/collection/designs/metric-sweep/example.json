@@ -1,0 +1,49 @@
+{
+  "label": "Weekend design sprint",
+  "items": [
+    {
+      "value": "4",
+      "suffix": "",
+      "label": "People on each team",
+      "detail": "Three makers and one mentor"
+    },
+    {
+      "value": "8",
+      "suffix": "",
+      "label": "Teams working in parallel",
+      "detail": "One team per project brief"
+    },
+    {
+      "value": "32",
+      "suffix": "",
+      "label": "Participants in the studio",
+      "detail": "24 makers and 8 mentors"
+    },
+    {
+      "value": "48",
+      "suffix": "h",
+      "label": "From brief to final demo",
+      "detail": "Friday noon to Sunday noon"
+    }
+  ],
+  "background": "#f8f6ee",
+  "text": "#16271f",
+  "accent": "#ae351c",
+  "curve": "#fa6744",
+  "font": "Anton",
+  "captionFont": "Inter Tight",
+  "weight": 400,
+  "captionWeight": 620,
+  "widthScale": 0.93,
+  "typeScale": 1,
+  "labelScale": 1,
+  "columns": 4,
+  "inset": 0.048,
+  "entry": 0.15,
+  "bend": 1,
+  "stroke": 2.4,
+  "echoes": 3,
+  "spread": 0.15,
+  "duration": 500,
+  "interactive": true
+}

@@ -1,0 +1,47 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#f7f5eb",
+  "ink": "#1c201d",
+  "colors": [
+    "#242820",
+    "#817e73",
+    "#bc3c15"
+  ],
+  "proofLabel": "Print proof",
+  "returnLabel": "Reproof",
+  "inputs": [
+    {
+      "name": "Strawberry",
+      "src": "media/blossoms/strawberry.png"
+    },
+    {
+      "name": "Butterfly",
+      "src": "media/blossoms/butterfly.png"
+    },
+    {
+      "name": "Honeybee",
+      "src": "media/blossoms/honeybee.png"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Teal",
+      "color": "#008999"
+    },
+    {
+      "name": "Rose",
+      "color": "#ef2965"
+    },
+    {
+      "name": "Gold",
+      "color": "#eea000"
+    }
+  ],
+  "first": 2,
+  "resolution": 42,
+  "registration": 0.16,
+  "curve": 0.56,
+  "returnSpan": 0.6,
+  "stroke": 1.55,
+  "duration": 1.15
+}

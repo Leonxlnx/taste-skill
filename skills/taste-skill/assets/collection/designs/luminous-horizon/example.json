@@ -1,0 +1,20 @@
+{
+  "background": "#4125c2",
+  "colors": [
+    "#dc4ec0",
+    "#fff3b7",
+    "#ffe4f2"
+  ],
+  "edge": "bottom",
+  "position": 0.5,
+  "scale": 1,
+  "strength": 1,
+  "spread": 1,
+  "rise": 1,
+  "columns": 246,
+  "texture": 0.54,
+  "grain": 0.19,
+  "seed": 231,
+  "speed": 0,
+  "interactive": true
+}

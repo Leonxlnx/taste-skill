@@ -1,0 +1,51 @@
+{
+  "src": "media/interface/river-measure.webp",
+  "alt": "City map with a five-point route along the Charles River and a measurement panel.",
+  "items": [
+    {
+      "name": "Route total",
+      "note": "Distance mode shows a total of 2,405.2 meters along the route.",
+      "x": 0.0052632,
+      "y": 0.0059084,
+      "width": 0.3087719,
+      "height": 0.2791728
+    },
+    {
+      "name": "Waypoints",
+      "note": "The highlighted row identifies Longfellow Bridge as point C, 1,174 meters from the start.",
+      "x": 0.0087719,
+      "y": 0.3825702,
+      "width": 0.3017544,
+      "height": 0.2186115
+    },
+    {
+      "name": "First leg",
+      "note": "The segment from point A to point B measures 474.4 meters.",
+      "x": 0.3666667,
+      "y": 0.1063516,
+      "width": 0.2763158,
+      "height": 0.2791728
+    }
+  ],
+  "selected": 0,
+  "label": "Inspect screen details",
+  "errorLabel": "Screenshot unavailable",
+  "font": "Inter Tight, Arial, sans-serif",
+  "captionFont": "IBM Plex Mono, monospace",
+  "paper": "#e6ebf0",
+  "colors": [
+    "#08152d",
+    "#526174",
+    "#74f9ee",
+    "#14273f"
+  ],
+  "tilt": -4,
+  "zoom": 1,
+  "stroke": 1.55,
+  "roundness": 13,
+  "lift": 1,
+  "shade": 0.23,
+  "duration": 0.58,
+  "connectors": true,
+  "intro": true
+}

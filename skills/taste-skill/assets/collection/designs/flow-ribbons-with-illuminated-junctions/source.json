@@ -1,0 +1,27 @@
+{
+  "name": "Flow ribbons with illuminated junctions",
+  "section": "Flow ribbons with illuminated junctions",
+  "source": "Cohere Labs",
+  "reviewId": "R366",
+  "url": "https://cohere.com/research",
+  "sourceLabel": "Official site",
+  "reference": "https://cohere.com/research",
+  "observed": "2026-12-29",
+  "adaptation": "A water budget moves through branching channels. Each ribbon is sized by flow, and the light at each gate follows the selected path. Topographic lines use a separate cached layer.",
+  "interaction": "Select a link or step with the arrow keys to inspect its flow. Supply stage sizes, node labels and links, then change the bend, gap, grain and illumination. A tall surface reverses the drawing axes.",
+  "kind": "Data",
+  "lists": {
+    "nodes": [
+      1,
+      48
+    ],
+    "stages": [
+      2,
+      8
+    ],
+    "links": [
+      1,
+      44
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Rolling contour of fine sample bars",
+  "section": "Rolling contour of fine sample bars",
+  "source": "Sunday",
+  "reviewId": "R182",
+  "url": "https://www.sunday.ai/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/sunday",
+  "observed": "2026-12-29",
+  "adaptation": "The most recent tide observations travel under a fixed needle. One bar changes color while slightly tinted neighboring columns follow the same vertical scale.",
+  "interaction": "Set the sampling interval and viewing window. Tap to pause the display, drag the chart to scrub, or step with the arrow keys.",
+  "kind": "Data",
+  "award": "Site of the Day · Dec 31, 2025"
+}

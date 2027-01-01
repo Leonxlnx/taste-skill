@@ -424,7 +424,7 @@
     },
     {
       "id": "menu",
-      "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche", "bäckerei", "speisekarten", "menü", "brote"],
+      "cues": ["menu", "ingredients", "seasonal", "dishes", "kitchen", "bakery", "specials", "produce", "makers", "bread", "lunch", "speisekarte", "küche", "bäckerei", "speisekarten", "menü", "brote", "eisdiele", "eisdielen", "eiscafe", "eiscafé", "eismanufaktur", "gelateria", "gelato shop", "ice cream shop", "ice cream parlor", "ice cream parlour", "ice cream truck", "scoop shop", "patisserie", "konditorei", "crêperie", "pizzeria", "noodle shop", "sandwich shop", "sandwichladen", "ramen shop", "taqueria", "imbiss"],
       "join": "Price the actual order.",
       "idea": "Show a specialty up close. Price a real pairing.",
       "test": "Can a newcomer order and plan a visit?"
@@ -528,7 +528,7 @@
     },
     {
       "id": "live-date",
-      "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable", "kongress", "veranstaltungen", "festivals", "konzerte", "vorträge"],
+      "cues": ["event", "conference", "festival", "speakers", "talks", "summit", "schedule", "programme", "programm", "konferenz", "veranstaltung", "calendar", "concert", "ticket", "tickets", "timetable", "kongress", "veranstaltungen", "festivals", "konzerte", "vorträge", "musikfestival", "filmfestival", "tanzfestival", "musikfest"],
       "join": "Keep date and place together.",
       "idea": "Lead with the event. Group date and place below it.",
       "test": "Check clashes, access, time zones and ticket terms on phones."
@@ -542,7 +542,7 @@
     },
     {
       "id": "collection-index",
-      "cues": ["search", "directory", "listings", "jobs", "marketplace", "catalog", "browse", "library", "resources", "index", "verzeichnis", "stellen"],
+      "cues": ["search", "directory", "listings", "jobs", "marketplace", "catalog", "browse", "library", "resources", "index", "verzeichnis", "stellen", "bibliothek", "iconbibliothek", "symbolbibliothek", "icon set", "iconset", "iconsammlung", "katalog", "ressourcen", "einträge"],
       "join": "Show the difference at both sizes.",
       "idea": "Lead with one entry. Compare neighbors. Keep search close.",
       "test": "Test partial matches, no results and return to position."

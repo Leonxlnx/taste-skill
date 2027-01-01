@@ -1,0 +1,139 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#faf9f4",
+  "ink": "#182d34",
+  "colors": [
+    "#ffd590",
+    "#d0e7eb",
+    "#e9e9df",
+    "#197c87"
+  ],
+  "stroke": 1.55,
+  "roundness": 0.17,
+  "gap": 0.33,
+  "entryTint": true,
+  "speed": 0.24,
+  "flows": [
+    {
+      "name": "Pin a site",
+      "from": 0,
+      "backTo": 0,
+      "steps": [
+        {
+          "note": "Location",
+          "items": [
+            {
+              "src": "media/pixelart/gps.png"
+            }
+          ]
+        },
+        {
+          "note": "Street map",
+          "items": [
+            {
+              "src": "media/pixelart/map.png"
+            }
+          ]
+        },
+        {
+          "note": "Set a pin",
+          "items": [
+            {
+              "src": "media/pixelart/gps.png"
+            }
+          ]
+        },
+        {
+          "note": "Sync",
+          "items": [
+            {
+              "src": "media/pixelart/cloud.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Save a view",
+      "from": 0,
+      "backTo": 0,
+      "steps": [
+        {
+          "note": "Camera",
+          "items": [
+            {
+              "src": "media/pixelart/camera.png"
+            }
+          ]
+        },
+        {
+          "note": "Exposure",
+          "items": [
+            {
+              "src": "media/pixelart/moon.png"
+            },
+            {
+              "src": "media/pixelart/sun.png"
+            }
+          ]
+        },
+        {
+          "note": "Keep a frame",
+          "items": [
+            {
+              "src": "media/pixelart/image.png"
+            }
+          ]
+        },
+        {
+          "note": "Sync",
+          "items": [
+            {
+              "src": "media/pixelart/cloud.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Check a trail",
+      "from": 3,
+      "backTo": 2,
+      "steps": [
+        {
+          "note": "Search",
+          "items": [
+            {
+              "src": "media/pixelart/search.png"
+            }
+          ]
+        },
+        {
+          "note": "Pick a site",
+          "items": [
+            {
+              "src": "media/pixelart/map.png"
+            }
+          ]
+        },
+        {
+          "note": "Field notes",
+          "items": [
+            {
+              "src": "media/pixelart/terminal.png"
+            }
+          ]
+        },
+        {
+          "note": "Check in",
+          "items": [
+            {
+              "src": "media/pixelart/shield.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

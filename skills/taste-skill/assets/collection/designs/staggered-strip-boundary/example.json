@@ -1,0 +1,32 @@
+{
+  "image": "media/form/sky.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.56,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "backImage": "media/form/diagonal.webp",
+  "rearX": 0.5,
+  "rearY": 0.5,
+  "rearZoom": 1,
+  "label": "Stepped curtain",
+  "paper": "#f0ede7",
+  "colors": [
+    "#e9c948",
+    "#faf8ea",
+    "#1c241f"
+  ],
+  "count": 18,
+  "stagger": 0.283,
+  "edge": 0.073,
+  "phase": 0.48,
+  "showMedia": true,
+  "reverse": false,
+  "grain": 0.153,
+  "speed": 0.39,
+  "seed": 288,
+  "cutout": false
+}

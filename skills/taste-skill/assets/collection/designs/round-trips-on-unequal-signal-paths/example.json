@@ -1,0 +1,35 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0c151c",
+  "ink": "#f0f8ff",
+  "colors": [
+    "#80d3ff",
+    "#fac686",
+    "#607480"
+  ],
+  "routes": [
+    {
+      "name": "Relay A",
+      "duration": 28,
+      "span": 0.292
+    },
+    {
+      "name": "Relay B",
+      "duration": 185,
+      "span": 0.81
+    }
+  ],
+  "unit": "ms",
+  "timeLabel": "Elapsed",
+  "result": "trips",
+  "note": "Simulated distance",
+  "maximum": 415,
+  "start": 106,
+  "runtime": 14,
+  "autoplay": true,
+  "trail": 0.17,
+  "rings": 26,
+  "curvature": 1.04,
+  "pulse": "dot"
+}

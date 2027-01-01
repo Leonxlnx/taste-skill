@@ -1,0 +1,31 @@
+{
+  "image": "media/outdoor/outdoor-17.webp",
+  "pointerX": 0.422,
+  "pointerY": 0.435,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 891,
+  "grain": 0.442,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.347,
+  "label": "Break the portrait into pigment",
+  "profile": "17",
+  "paper": "#e8e8d8",
+  "colors": [
+    "#0d191f",
+    "#4b3476",
+    "#df351c",
+    "#ff8454"
+  ],
+  "size": 1.04,
+  "position": 0.487,
+  "height": 1.132,
+  "length": 0.282,
+  "spread": 0.183,
+  "strandWidth": 352,
+  "breaks": 0.37,
+  "exposure": 0.967,
+  "wind": 0.078
+}

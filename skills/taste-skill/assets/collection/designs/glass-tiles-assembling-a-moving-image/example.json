@@ -1,0 +1,31 @@
+{
+  "image": "media/cuts/pair.webp",
+  "zoom": 1.27,
+  "focusX": 0.124,
+  "focusY": 0.324,
+  "pointerX": 0.94,
+  "pointerY": 0.421,
+  "lag": 0.124,
+  "follow": true,
+  "returnHome": true,
+  "label": "Glass mosaic of jellyfish",
+  "paper": "#060809",
+  "colors": [
+    "#cbf0ff",
+    "#fae6cd",
+    "#24313b"
+  ],
+  "columns": 13,
+  "rows": 8,
+  "curve": 0.21,
+  "tip": 0.17,
+  "fill": 0.956,
+  "scale": 0.82,
+  "distance": 0.315,
+  "scatter": 0.82,
+  "spin": 19,
+  "seed": 332,
+  "speed": 0.32,
+  "shine": 0.662,
+  "grain": 0.07
+}

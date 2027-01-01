@@ -1,0 +1,20 @@
+{
+  "name": "Emissive dot scoreboard",
+  "section": "Emissive dot scoreboard",
+  "source": "Shopify Live Globe 2025",
+  "reviewId": "R153",
+  "url": "https://bfcm.shop/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/shopify-live-globe-2025",
+  "observed": "2026-12-29",
+  "adaptation": "The arena readout shifts one line at a time through a warm two-tone lamp matrix. Each luminous bead has its own dark surround, core and bloom. The blank frame is a physical border.",
+  "interaction": "Add readings and an optional monochrome symbol per frame. Set the density, illumination, text weight and change interval, or tap to advance manually.",
+  "kind": "Data",
+  "award": "Site of the Day · Jan 19, 2026",
+  "lists": {
+    "frames": [
+      1,
+      20
+    ]
+  }
+}

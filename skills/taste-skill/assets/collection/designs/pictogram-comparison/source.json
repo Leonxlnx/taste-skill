@@ -1,0 +1,19 @@
+{
+  "name": "Pictogram comparison",
+  "section": "Survey results and category shares",
+  "source": "Anthropic",
+  "reviewId": "R083",
+  "url": "https://www.anthropic.com/institute/your-thoughts-on-ai/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/institute/your-thoughts-on-ai/",
+  "observed": "2026-12-29",
+  "adaptation": "Two counts divide a single field of matching symbols. The readouts show exact counts and complementary percentages. A partial symbol divides by the visible area of the image, including holes and transparent edges.",
+  "interaction": "Choose a period with a tap, click or arrow key. Compare the same two categories across periods, replace the image, adjust the number of symbols or supply a single pair of counts.",
+  "kind": "Data",
+  "lists": {
+    "comparisons": [
+      0,
+      7
+    ]
+  }
+}

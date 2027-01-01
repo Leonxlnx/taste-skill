@@ -1,0 +1,20 @@
+{
+  "name": "Composition chart with a subdivided base",
+  "section": "Composition chart with a subdivided base",
+  "source": "Sonder",
+  "reviewId": "R172",
+  "url": "https://www.sonder-mr.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/sonder",
+  "observed": "2026-12-29",
+  "adaptation": "The print run is typeset edge to edge, with the three categories sharing the full width below it. A ruled scale emerges at the foot of the print. Small parts move into the clear space below the total.",
+  "interaction": "Enter raw quantities and an optional unassigned amount. Change precision, type, colors, split point, subdivisions and reveal timing.",
+  "kind": "Data",
+  "award": "Site of the Day · Oct 26, 2024",
+  "lists": {
+    "parts": [
+      1,
+      12
+    ]
+  }
+}

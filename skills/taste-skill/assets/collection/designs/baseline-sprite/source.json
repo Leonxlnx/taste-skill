@@ -1,0 +1,15 @@
+{
+  "name": "Sprite on a baseline",
+  "source": "Mistral AI",
+  "url": "https://mistral.ai/",
+  "section": "Footer · sprite on a color boundary",
+  "observed": "2026-12-28",
+  "interaction": "A tiny illustration rests on a sharp boundary between two horizontal colors.",
+  "adaptation": "A locomotive replaces the source character. Put any PNG or horizontal sprite sheet on the line, adjust the pixel detail, then set the direction and travel speed.",
+  "kind": "effect",
+  "reviewId": "M10",
+  "mobbin": "https://mobbin.com/sites/sections/4969acfc-92cb-4028-aa8e-daff8c5fe7e6?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/4969acfc-92cb-4028-aa8e-daff8c5fe7e6?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

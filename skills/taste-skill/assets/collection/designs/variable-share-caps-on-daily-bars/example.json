@@ -1,0 +1,68 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffefb",
+  "ink": "#193226",
+  "colors": [
+    "#185649",
+    "#ee904d",
+    "#c2eead"
+  ],
+  "periods": [
+    {
+      "name": "13 Aug",
+      "total": 570,
+      "known": true
+    },
+    {
+      "name": "14 Aug",
+      "total": 850,
+      "known": true
+    },
+    {
+      "name": "15 Aug",
+      "total": 770,
+      "known": true
+    },
+    {
+      "name": "16 Aug",
+      "total": 0,
+      "known": true
+    },
+    {
+      "name": "17 Aug",
+      "total": 532,
+      "known": true
+    },
+    {
+      "name": "18 Aug",
+      "total": 621,
+      "known": true
+    },
+    {
+      "name": "19 Aug",
+      "total": 851,
+      "known": true
+    }
+  ],
+  "rates": [
+    {
+      "name": "Return",
+      "percent": 8
+    },
+    {
+      "name": "Repair",
+      "percent": 23
+    },
+    {
+      "name": "Reuse",
+      "percent": 46
+    }
+  ],
+  "active": 2,
+  "angle": 34,
+  "capPitch": 6,
+  "barWidth": 0.46,
+  "unit": " kg",
+  "precision": 0
+}

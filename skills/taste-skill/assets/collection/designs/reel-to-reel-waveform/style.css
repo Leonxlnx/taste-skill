@@ -1,0 +1,6 @@
+.view-reel-to-reel-waveform{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-reel-to-reel-waveform>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-reel-to-reel-waveform button,.view-reel-to-reel-waveform input{position:absolute;margin:0;padding:0;border:0;cursor:pointer;background:transparent;appearance:none;color:transparent}
+.view-reel-to-reel-waveform input{opacity:.001}
+.view-reel-to-reel-waveform input:focus-visible{opacity:.24}
+.view-reel-to-reel-waveform button:focus-visible{outline:2px solid currentColor;color:inherit}

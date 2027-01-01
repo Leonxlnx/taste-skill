@@ -1,0 +1,13 @@
+{
+  "name": "Rippled mirror floor",
+  "section": "Rippled mirror floor",
+  "source": "Samsung",
+  "reviewId": "R063",
+  "url": "https://design.samsung.com/global/contents/tv-on-screen/",
+  "sourceLabel": "Official site",
+  "reference": "https://design.samsung.com/global/contents/tv-on-screen/",
+  "observed": "2026-12-29",
+  "adaptation": "A photograph of a diver stands on its own reflection. A pair of independently moving noise fields bends the surface below a sharp waterline. The image remains undisturbed above the seam.",
+  "interaction": "Move across the image to steer the backlight and disturbance. Set the waterline, panel aspect, exposed width, reflectivity, ripple density and caustic brightness.",
+  "kind": "Effect"
+}

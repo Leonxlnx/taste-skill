@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "name": "Poppy",
+      "src": "media/transit/poppy.webp",
+      "alt": "An orange poppy against dark green foliage.",
+      "label": "",
+      "focalX": 0.46,
+      "focalY": 0.48,
+      "zoom": 1,
+      "threshold": 0.32,
+      "traceMode": "auto",
+      "trace": "",
+      "maskImage": ""
+    },
+    {
+      "name": "Night bloom",
+      "src": "media/scenes/cereus.webp",
+      "alt": "Long white petals surrounding a night-blooming cereus.",
+      "label": "",
+      "focalX": 0.599,
+      "focalY": 0.525,
+      "zoom": 1,
+      "threshold": 0.294,
+      "traceMode": "auto",
+      "trace": "",
+      "maskImage": ""
+    },
+    {
+      "name": "Magnolia",
+      "src": "media/scenes/magnolia.webp",
+      "alt": "An ivory magnolia surrounded by glossy leaves.",
+      "label": "",
+      "focalX": 0.48,
+      "focalY": 0.55,
+      "zoom": 1.8,
+      "threshold": 0.365,
+      "traceMode": "auto",
+      "trace": "",
+      "maskImage": ""
+    },
+    {
+      "name": "Petal study",
+      "src": "media/scenes/petal.webp",
+      "alt": "A white trumpet-shaped flower on a black ground.",
+      "label": "",
+      "focalX": 0.5,
+      "focalY": 0.51,
+      "zoom": 1,
+      "threshold": 0.42,
+      "traceMode": "auto",
+      "trace": "",
+      "maskImage": ""
+    }
+  ],
+  "label": "Flower studies",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.52,
+  "duration": 0.52,
+  "traceDuration": 0.98,
+  "paper": "#11150f",
+  "ink": "#f7f5eb",
+  "accent": "#eaff99",
+  "view": 0.69,
+  "stroke": 2.1,
+  "gutter": 5,
+  "preview": 0.69,
+  "safeArea": 0.042,
+  "mono": false
+}

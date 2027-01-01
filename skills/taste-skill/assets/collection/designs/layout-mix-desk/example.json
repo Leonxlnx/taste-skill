@@ -1,0 +1,64 @@
+{
+  "heading": "Inside the mix desk",
+  "intro": "Try each control to see how it changes a recording.",
+  "font": "Inter Tight",
+  "ink": "#16171a",
+  "muted": "#565b5e",
+  "paper": "#f4f4f3",
+  "surface": "#ffffff",
+  "rim": "#e6e6e5",
+  "gap": 19,
+  "inset": 9,
+  "radius": 14,
+  "featured": 1,
+  "drawings": {
+    "line": "#3e494e",
+    "accent": "#3e38db",
+    "secondary": "#c35536",
+    "scale": 1.04,
+    "density": 0.9,
+    "duration": 465
+  },
+  "features": [
+    {
+      "kind": "trim",
+      "title": "Find the take",
+      "description": "Trim a longer recording down to a single phrase.",
+      "amount": 0.72,
+      "icon": "trim",
+      "src": ""
+    },
+    {
+      "kind": "mixer",
+      "title": "Balance the tracks",
+      "description": "Bring one track forward without raising the level of the whole mix.",
+      "amount": 0.87,
+      "icon": "mixer",
+      "src": ""
+    },
+    {
+      "kind": "equalizer",
+      "title": "Shape the tone",
+      "description": "Lift the high end to bring out quiet details.",
+      "amount": 0.84,
+      "icon": "equalizer",
+      "src": ""
+    },
+    {
+      "kind": "timing",
+      "title": "Tighten the timing",
+      "description": "Pull a late hit closer to the beat.",
+      "amount": 0.92,
+      "icon": "timing",
+      "src": ""
+    },
+    {
+      "kind": "pan",
+      "title": "Place a sound",
+      "description": "Move a part across the stereo field.",
+      "amount": 0.88,
+      "icon": "pan",
+      "src": ""
+    }
+  ]
+}

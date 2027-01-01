@@ -1,0 +1,13 @@
+{
+  "name": "A metric held inside a product opening",
+  "section": "A metric held inside a product opening",
+  "source": "Ultrahuman",
+  "reviewId": "R432",
+  "url": "https://www.ultrahuman.com/de/ring/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.ultrahuman.com/de/ring/",
+  "observed": "2026-12-29",
+  "adaptation": "A rotating metal band frames an HTML reading. A rounded 3D cross-section catches studio reflections. The measured free width accounts for both the bore and the depth of the band. The type moves below the product when the opening closes.",
+  "interaction": "Change the reflective finish, wall, bevel depth, light colors, pose, speed and type. For your own object, supply a straight-on cutout and register a safe inner rectangle with the four hole controls.",
+  "kind": "Data"
+}

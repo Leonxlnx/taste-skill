@@ -1,0 +1,19 @@
+{
+  "name": "Edge-lit relief behind a wordmark",
+  "section": "Edge-lit relief behind a wordmark",
+  "source": "Linear",
+  "reviewId": "R288",
+  "url": "https://linear.app/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/d642f3cc-d0d1-4544-a1ad-28933c971840?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Six open source tools sit over impressions of their own marks in warm black metal. A broad copper reflection catches only the raised edges and recedes under the lettering.",
+  "interaction": "Sweep the light across the group with a pointer or the arrow keys. Supply a different rear emblem and a front signature for each impression, or leave the name blank for a single lockup.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      24
+    ]
+  }
+}

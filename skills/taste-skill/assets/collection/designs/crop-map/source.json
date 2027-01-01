@@ -1,0 +1,19 @@
+{
+  "name": "Crop map",
+  "section": "Image delivery",
+  "source": "Sanity",
+  "reviewId": "R028",
+  "url": "https://www.sanity.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sanity.io/",
+  "observed": "2026-12-29",
+  "adaptation": "One photograph feeds a tree of publishing formats. Every endpoint shows a real crop at the requested aspect ratio. The selected path leads back to the matching frame on the source.",
+  "interaction": "Select a destination to inspect its crop. Drag the frame or use the arrow keys to adjust its position. Each format remembers its own crop for the session.",
+  "kind": "Data",
+  "lists": {
+    "outputs": [
+      1,
+      16
+    ]
+  }
+}

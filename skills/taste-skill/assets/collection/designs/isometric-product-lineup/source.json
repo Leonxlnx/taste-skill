@@ -1,0 +1,19 @@
+{
+  "name": "Isometric product lineup",
+  "section": "Isometric product lineup",
+  "source": "Sonos",
+  "reviewId": "R030",
+  "url": "https://www.sonos.com/en-us/shop/era-300",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sonos.com/en-us/shop/era-300",
+  "observed": "2026-12-29",
+  "adaptation": "A ceramic glaze lineup on a shared axonometric plane. Each photographed piece sits on a low disk and lifts into view from its footprint.",
+  "interaction": "Select a piece to lift it, or drag horizontally to browse. Position and scale the individual cutouts. Set row spacing, plane angle, rise, plinth height and shadows.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

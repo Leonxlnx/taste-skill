@@ -1,0 +1,21 @@
+{
+  "name": "Masked portrait reveal",
+  "section": "Masked portrait reveal",
+  "source": "TRIONN",
+  "reviewId": "R088",
+  "url": "https://trionn.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/trionn-2",
+  "observed": "2026-12-29",
+  "adaptation": "Photographs hang from fine radial threads. A chosen contact print moves forward and the coarse mosaic over it resolves to reveal the portrait.",
+  "interaction": "Click a portrait, drag through the collection or use the keyboard. Supply a second photograph for the concealed state, control mosaic density and change the spacing between side clusters.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Jul 27, 2026",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/draggable-team-drag-a-member-to-identify-trionn-1"
+}

@@ -1,0 +1,24 @@
+.view-signal-comparison{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-signal-comparison>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-signal-comparison{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-signal-comparison > canvas{pointer-events:none}
+.view-signal-comparison .reading,.view-signal-comparison .stamp,.view-signal-comparison .delta{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,1cqh,8px);min-width:0;pointer-events:none;line-height:1.17}
+.view-signal-comparison .reading span,.view-signal-comparison .reading b,.view-signal-comparison .stamp span,.view-signal-comparison .delta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-signal-comparison .reading span{font-size:clamp(13px,min(2cqw,4.8cqh),21px);letter-spacing:-.012em}
+.view-signal-comparison .reading b{font-size:clamp(18px,min(3.2cqw,7.8cqh),37px);font-weight:550;letter-spacing:-.03em}
+.view-signal-comparison .stamp,.view-signal-comparison .delta{align-items:center;text-align:center;white-space:nowrap;font-size:clamp(13px,min(1.7cqw,4.8cqh),18px);font-weight:450}
+.view-signal-comparison .delta{font-size:clamp(12px,min(1.4cqw,3.8cqh),15px);opacity:.84}
+.view-signal-comparison .stamp span,.view-signal-comparison .delta span{max-width:100%}
+.view-signal-comparison .timeline{position:absolute;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.view-signal-comparison .play{position:absolute;cursor:pointer;background:transparent;color:inherit;padding:0;margin:0;border:none;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 44%,transparent);display:grid;place-items:center}
+.view-signal-comparison .play:after{content:"";display:block;width:26%;height:31%;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%);transform:translateX(10%)}
+.view-signal-comparison .play[aria-pressed=true]:after{clip-path:polygon(0 0,36% 0,36% 100%,0 100%,0 0,64% 0,100% 0,100% 100%,64% 100%,64% 0);transform:none}
+.view-signal-comparison .play:disabled{opacity:.42;cursor:default}
+.view-signal-comparison .timeline:focus-visible,.view-signal-comparison .play:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (hover:hover){.view-signal-comparison .play:enabled:hover{background:color-mix(in srgb,currentColor 11%,transparent)}}
+.view-signal-comparison .spoken{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;padding:0;margin:0}
+@container (height < 260px){
+ .view-signal-comparison .reading b{font-size:17px}
+ .view-signal-comparison .reading span{font-size:13px}
+ .view-signal-comparison .stamp{font-size:12px}
+}

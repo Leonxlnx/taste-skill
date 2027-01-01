@@ -1,0 +1,4 @@
+.view-painted-map-dissolving-into-paper-at-the-edge{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-painted-map-dissolving-into-paper-at-the-edge>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-painted-map-dissolving-into-paper-at-the-edge:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

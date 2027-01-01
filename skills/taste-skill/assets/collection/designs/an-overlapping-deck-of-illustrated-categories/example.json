@@ -1,0 +1,69 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "The reef by night",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.28,
+  "duration": 0.8,
+  "items": [
+    {
+      "name": "Seals",
+      "src": "media/fluent-reef/seal.png"
+    },
+    {
+      "name": "Turtles",
+      "src": "media/fluent-reef/turtle.png"
+    },
+    {
+      "name": "Jellies",
+      "src": "media/fluent-reef/jellyfish.png"
+    },
+    {
+      "name": "Dolphins",
+      "src": "media/fluent-reef/dolphin.png"
+    },
+    {
+      "name": "Reef fish",
+      "src": "media/fluent-reef/tropical-fish.png"
+    },
+    {
+      "name": "Shrimps",
+      "src": "media/fluent-reef/shrimp.png"
+    },
+    {
+      "name": "Crabs",
+      "src": "media/fluent-reef/crab.png"
+    }
+  ],
+  "paper": "#d4e5e4",
+  "ink": "#f6f7f9",
+  "colors": [
+    "#467c83",
+    "#5bad91",
+    "#6b69b0",
+    "#268bbf",
+    "#4260b7",
+    "#c68576",
+    "#a44961"
+  ],
+  "showType": true,
+  "count": 5,
+  "aspect": 0.738,
+  "size": 0.743,
+  "shoulder": 0.63,
+  "radius": 0.117,
+  "artSize": 1.04,
+  "vivid": 1.5,
+  "haze": 0.62,
+  "shadow": 0.37,
+  "drift": 0.022,
+  "speed": 0.43,
+  "lineup": false,
+  "transparent": false,
+  "narrowColumns": 2,
+  "lean": 0.104,
+  "lift": 0.098,
+  "intro": true,
+  "rowPitch": 0.73,
+  "weight": 600
+}

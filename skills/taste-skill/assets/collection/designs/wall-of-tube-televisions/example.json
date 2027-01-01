@@ -1,0 +1,81 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#0c0b0b",
+  "ink": "#eae6d9",
+  "colors": [
+    "#b9d1c6",
+    "#b1b8c2",
+    "#f4e2ca"
+  ],
+  "items": [
+    {
+      "name": "After dark",
+      "src": "media/scroll/walk.webp",
+      "x": 0.199,
+      "y": 0.377,
+      "width": 0.229,
+      "turn": -3
+    },
+    {
+      "name": "Movement",
+      "src": "media/scroll/white.webp",
+      "x": 0.443,
+      "y": 0.246,
+      "width": 0.286,
+      "turn": 1
+    },
+    {
+      "name": "Floodplain",
+      "src": "media/scroll/delta.webp",
+      "x": 0.754,
+      "y": 0.321,
+      "width": 0.331,
+      "turn": 1
+    },
+    {
+      "name": "Turning",
+      "src": "media/scroll/red.webp",
+      "x": 0.132,
+      "y": 0.691,
+      "width": 0.257,
+      "turn": -1.7
+    },
+    {
+      "name": "Tide",
+      "src": "media/scroll/sea.webp",
+      "x": 0.434,
+      "y": 0.628,
+      "width": 0.337,
+      "turn": -0.5
+    },
+    {
+      "name": "Rehearsal",
+      "src": "media/scroll/trio.webp",
+      "x": 0.777,
+      "y": 0.689,
+      "width": 0.378,
+      "turn": 2
+    },
+    {
+      "name": "Moon",
+      "src": "media/scroll/disc.webp",
+      "x": 0.609,
+      "y": 0.845,
+      "width": 0.222,
+      "turn": -3
+    }
+  ],
+  "grayscale": 0.78,
+  "scanline": 0.32,
+  "screenCurve": 0.074,
+  "speed": 0.21,
+  "grain": 0.22,
+  "seed": 481,
+  "scale": 0.94
+}

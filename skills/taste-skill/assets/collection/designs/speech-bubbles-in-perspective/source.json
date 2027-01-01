@@ -1,0 +1,19 @@
+{
+  "name": "Speech bubbles in perspective",
+  "section": "Speech bubbles in perspective",
+  "source": "GitHub",
+  "reviewId": "R055",
+  "url": "https://github.blog/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/6bb65f32-e469-4736-b425-368ecbc32eaf?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "The conversation is played by a pollinator, a seed, a leaf and a berry. Each speech plane has its own anchor, tail direction, texture and elevation. The technical grid continues onto the side walls.",
+  "interaction": "Select a voice to bring its symbol forward. Change the marks and the arrangement with per-item coordinates, size and elevation. Use Tail to choose a left (−1) or right (1) reply.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      18
+    ]
+  }
+}

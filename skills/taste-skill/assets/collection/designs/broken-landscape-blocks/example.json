@@ -1,0 +1,47 @@
+{
+  "image": "media/museum/m10497.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "backImage": "media/museum/m436535.webp",
+  "rearX": 0.5,
+  "rearY": 0.5,
+  "rearZoom": 1,
+  "label": "Reveal an alternate section of the landscape",
+  "paper": "#efebdf",
+  "colors": [
+    "#d3dac3",
+    "#8298e8",
+    "#ddb684",
+    "#a7bcaa"
+  ],
+  "maps": [
+    "AAAAA14",
+    "AA1AA44",
+    "A11AAA4",
+    "1BBB22A",
+    "BBB22AA",
+    "BBBBBAA",
+    "BB33BBB",
+    "223BBB1"
+  ],
+  "weights": [
+    0.87,
+    1.12,
+    0.62,
+    1.173,
+    0.769,
+    1.182,
+    1.324
+  ],
+  "scale": 1.007,
+  "edge": 0.038,
+  "reveal": 0.204,
+  "seed": 931,
+  "grain": 0.168
+}

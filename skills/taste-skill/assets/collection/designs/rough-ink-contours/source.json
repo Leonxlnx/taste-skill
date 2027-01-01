@@ -1,0 +1,13 @@
+{
+  "name": "Rough ink contours",
+  "section": "Rough ink contours",
+  "source": "Figma",
+  "reviewId": "R071",
+  "url": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/de-de/blog/the-visual-identity-behind-config-2026/",
+  "observed": "2026-12-29",
+  "adaptation": "A type specimen is traced in broken berry ink. A loosely registered second impression lands along short portions of the outline and flecks accumulate at the curves.",
+  "interaction": "Run the cursor across the mark to add pressure. Adjust the shape, weight, second impression, gaps and speckle. Use the same seed to keep a printed texture stable.",
+  "kind": "Effect"
+}

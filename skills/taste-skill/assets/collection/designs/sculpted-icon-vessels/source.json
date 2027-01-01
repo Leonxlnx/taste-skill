@@ -1,0 +1,23 @@
+{
+  "name": "Sculpted icon vessels",
+  "section": "Sculpted icon vessels",
+  "source": "Microsoft",
+  "reviewId": "R005",
+  "url": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "sourceLabel": "Official site",
+  "reference": "https://microsoft.design/articles/embracing-vibrant-universality-in-fluent-illustrations/",
+  "observed": "2026-12-29",
+  "adaptation": "The insert and glazed vessel are separate assets. Four new porcelain models use the same camera and light rig. Each has a transparent front plate so an uploaded object can settle inside the opening.",
+  "interaction": "Select an insert to pull it up. Change the model per item with Form (0 folder, 1 envelope, 2 speech bubble, 3 tray), swap its contents and rotate or resize it. Adjust the whole set with the column and light controls.",
+  "kind": "Artwork",
+  "lists": {
+    "vessels": [
+      1,
+      12
+    ],
+    "items": [
+      1,
+      20
+    ]
+  }
+}

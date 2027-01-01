@@ -1,0 +1,7 @@
+.route-sphere{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden}
+.route-sphere .field,.route-sphere canvas{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
+.route-sphere button.field{appearance:none;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-tap-highlight-color:transparent}
+.route-sphere button.field:active{cursor:grabbing}
+.route-sphere button.field:focus-visible{outline:2px solid var(--focus);outline-offset:-5px}
+.route-sphere canvas{pointer-events:none}
+.route-sphere img[hidden]{display:none}

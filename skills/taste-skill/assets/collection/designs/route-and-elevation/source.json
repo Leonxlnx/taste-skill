@@ -1,0 +1,23 @@
+{
+  "name": "Route and elevation",
+  "section": "Route planning and event itineraries",
+  "source": "Strava",
+  "reviewId": "R109",
+  "url": "https://stories.strava.com/ea/articles/new-share-detailed-interactive-route-embeds-directly-on-your-site",
+  "sourceLabel": "Official site",
+  "reference": "https://stories.strava.com/ea/articles/new-share-detailed-interactive-route-embeds-directly-on-your-site",
+  "observed": "2026-12-29",
+  "adaptation": "Select a checkpoint on the map or the elevation profile. Its number, route distance and height update together. The complete route fits at the default zoom, including the first stop and finish.",
+  "interaction": "Tap a map marker, drag across the elevation profile or use the previous and next buttons. Arrow keys move one stop at a time. Home and End go to the first stop and the finish.",
+  "kind": "Data",
+  "lists": {
+    "route": [
+      2,
+      120
+    ],
+    "stops": [
+      1,
+      63
+    ]
+  }
+}

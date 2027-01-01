@@ -1,0 +1,23 @@
+{
+  "paper": "#fbfbf9",
+  "colors": [
+    "#495265",
+    "#151d2b"
+  ],
+  "rows": 136,
+  "columns": 216,
+  "pitch": 0.439,
+  "crest": 0.128,
+  "tilt": 0.48,
+  "angle": -8,
+  "radius": 0.73,
+  "fade": 0.35,
+  "clearX": 0.318,
+  "clearY": 0.58,
+  "clearWidth": 0.51,
+  "clearHeight": 0.25,
+  "seed": 54,
+  "scale": 1,
+  "speed": 0.42,
+  "strength": 1.32
+}

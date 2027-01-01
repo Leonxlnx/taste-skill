@@ -1,0 +1,26 @@
+{
+  "paper": "#07090c",
+  "colors": [
+    "#776454",
+    "#376ec5",
+    "#d89c71",
+    "#e5eff6",
+    "#fffdfa"
+  ],
+  "count": 27,
+  "centerX": 0.54,
+  "plane": 0.586,
+  "opening": 0.29,
+  "reach": 0.21,
+  "aspect": 1.26,
+  "bend": 0.39,
+  "reflection": 0.52,
+  "flare": 0.83,
+  "grain": 0.11,
+  "seed": 135,
+  "scale": 1,
+  "speed": 0.59,
+  "image": "",
+  "imageScale": 1,
+  "strength": 1
+}

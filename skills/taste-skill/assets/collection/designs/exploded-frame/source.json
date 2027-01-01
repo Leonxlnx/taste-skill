@@ -1,0 +1,27 @@
+{
+  "name": "Exploded frame",
+  "source": "Prägen Hätlen",
+  "reference": "https://www.awwwards.com/sites/pragen-hatlen",
+  "url": "https://www.pragenhatlen.com/",
+  "section": "Watch Exploded View",
+  "award": "Site of the Day · Nov 27, 2026",
+  "references": [
+    "https://www.awwwards.com/inspiration/watch-exploded-view-pragen-hatlen"
+  ],
+  "recording": "https://www.awwwards.com/inspiration/watch-exploded-view-pragen-hatlen",
+  "interaction": "Activate the object to close it. Activate it again to see the layers. A parent page may instead drive the same sequence through scrolling or a controlled position.",
+  "adaptation": "A wafer and two flavours of ice cream separate along a single axis. Fifty-five independently rendered views make the sequence reversible. Labels can identify the ingredients at the open end.",
+  "reviewId": "V002",
+  "sourceLabel": "Awwwards",
+  "kind": "Product",
+  "lists": {
+    "frames": [
+      2,
+      240
+    ],
+    "labels": [
+      0,
+      8
+    ]
+  }
+}

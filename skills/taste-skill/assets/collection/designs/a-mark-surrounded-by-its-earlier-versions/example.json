@@ -1,0 +1,59 @@
+{
+  "captionFont": "\"Caveat\", cursive",
+  "label": "Planet icon studies",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#f9f8f1",
+  "ink": "#161822",
+  "colors": [
+    "#9c5030",
+    "#ffda7f"
+  ],
+  "heroImage": "media/fluent/ringed-planet.png",
+  "items": [
+    {
+      "name": "Line",
+      "src": "media/studies/ringed-planet-high-contrast.png",
+      "x": 0.175,
+      "y": 0.249,
+      "size": 0.214,
+      "angle": -14,
+      "note": "One ink"
+    },
+    {
+      "name": "Flat",
+      "src": "media/studies/ringed-planet-flat.png",
+      "x": 0.232,
+      "y": 0.728,
+      "size": 0.173,
+      "angle": 14,
+      "note": "Three colors"
+    },
+    {
+      "name": "Tint",
+      "src": "media/studies/ringed-planet-color.png",
+      "x": 0.81,
+      "y": 0.274,
+      "size": 0.227,
+      "angle": 14,
+      "note": "Add light"
+    },
+    {
+      "name": "Small",
+      "src": "media/studies/ringed-planet-high-contrast.png",
+      "x": 0.831,
+      "y": 0.696,
+      "size": 0.143,
+      "angle": -12,
+      "note": "Test at 24 px"
+    }
+  ],
+  "size": 0.39,
+  "arrows": 0.85,
+  "weight": 580,
+  "width": 0.005,
+  "arc": 0.128,
+  "ruling": 0.09
+}

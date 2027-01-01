@@ -1,0 +1,19 @@
+{
+  "name": "A selected thumbnail extending into a device",
+  "section": "A selected thumbnail extending into a device",
+  "source": "Apple Fitness+",
+  "reviewId": "R369",
+  "url": "https://www.apple.com/apple-fitness-plus/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/apple-fitness-plus/",
+  "observed": "2026-12-29",
+  "adaptation": "A strip of training locations. Each cropped view rises out of the strip inside the same physical phone, revealing a full-height subject and an activity name.",
+  "interaction": "Change the screen, corner size, crop and caption. Use the arrow keys or a horizontal drag to pass the device from one shot to the next.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      34
+    ]
+  }
+}

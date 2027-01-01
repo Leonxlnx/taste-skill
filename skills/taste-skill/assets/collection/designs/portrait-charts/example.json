@@ -1,0 +1,59 @@
+{
+  "image": "media/company/portrait-face.webp",
+  "maskImage": "",
+  "fit": "Photo",
+  "focusX": 0.482,
+  "focusY": 0.336,
+  "faceLevel": 0.312,
+  "zoom": 1,
+  "items": [
+    {
+      "name": "Listeners",
+      "unit": "",
+      "samples": "11204,13404,14332,13206,15822,17221,15325,16920,17210,18982,16845,15772,14275,16554,18357,16732,19453,21885,22784,20174,20965,19646,18582,21477,23710,22420,24256,26840"
+    },
+    {
+      "name": "Saves",
+      "unit": "",
+      "samples": "940,1190,1630,1341,1226,1431,1193,1494,1774,1863,1947,1894,2072,1851,1449,1662,1886,1955,2234,2342,2178,2188,2068,2537,2367,2694,2610,2836"
+    },
+    {
+      "name": "Plays",
+      "unit": "",
+      "samples": "41217,43456,48739,49824,56722,51341,52456,60724,63591,63273,58408,61772,53108,52157,58394,62189,60319,64283,71452,75478,71862,70526,71475,78435,73815,81047,78557,83921"
+    },
+    {
+      "name": "Shares",
+      "unit": "",
+      "samples": "720,698,530,830,912,1093,1236,1408,1132,914,959,1107,1091,868,950,1055,973,1104,1369,1462,1765,1904,1622,1485,1627,1524,1664,1582"
+    }
+  ],
+  "labels": "Apr 1,Apr 2,Apr 3,Apr 4,Apr 5,Apr 6,Apr 7,Apr 8,Apr 9,Apr 10,Apr 11,Apr 12,Apr 13,Apr 14,Apr 15,Apr 16,Apr 17,Apr 18,Apr 19,Apr 20,Apr 21,Apr 22,Apr 23,Apr 24,Apr 25,Apr 26,Apr 27,Apr 28",
+  "initial": 0,
+  "locale": "en-US",
+  "precision": 0,
+  "label": "Audience trends",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#090b13",
+  "ink": "#f8f9ff",
+  "colors": [
+    "#80edcc",
+    "#f5be84",
+    "#aca5ff",
+    "#90caff"
+  ],
+  "panel": "#141a28",
+  "opacity": 0.46,
+  "opaque": false,
+  "radius": 0.324,
+  "level": 0.759,
+  "tilt": 0.089,
+  "depth": 0.3,
+  "size": 1,
+  "weight": 580,
+  "duration": 0.58,
+  "follow": true,
+  "grain": 0.093,
+  "seed": 42
+}

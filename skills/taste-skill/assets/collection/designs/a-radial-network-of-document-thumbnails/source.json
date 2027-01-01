@@ -1,0 +1,19 @@
+{
+  "name": "A radial network of document thumbnails",
+  "section": "A radial network of document thumbnails",
+  "source": "Observable",
+  "reviewId": "R386",
+  "url": "https://observablehq.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://observablehq.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A catalogue tree gives each group a representative and fans its remaining works into the outer band. Focus any thumbnail to study it at the center without rotating the others.",
+  "interaction": "Select a print, move with the arrow keys or use Home for the cover. Replace groups and images, designate each group’s first work and change the spacing, bundle tension and sizes.",
+  "kind": "Data",
+  "lists": {
+    "groups": [
+      1,
+      12
+    ]
+  }
+}

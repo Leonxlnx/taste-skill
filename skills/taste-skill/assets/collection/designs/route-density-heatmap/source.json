@@ -1,0 +1,27 @@
+{
+  "name": "Route density heatmap",
+  "section": "Route density heatmap",
+  "source": "Strava",
+  "reviewId": "R108",
+  "url": "https://press.strava.com/en-gb/articles/strava-expands-mapping-tools-with-night-and-weekly-heatmaps",
+  "sourceLabel": "Official site",
+  "reference": "https://press.strava.com/en-gb/articles/strava-expands-mapping-tools-with-night-and-weekly-heatmaps",
+  "observed": "2026-12-29",
+  "adaptation": "A heat field adds trip counts on coincident edges. Two blur radii distinguish broad corridors from their narrow, high-intensity cores. Both time windows use the same color key.",
+  "interaction": "Change the active time slice. Edit endpoint locations, route pairs, counts and label positions. Adjust the resolution, heat radius, palette and saturation ceiling.",
+  "kind": "Data",
+  "lists": {
+    "crossings": [
+      2,
+      180
+    ],
+    "routes": [
+      1,
+      240
+    ],
+    "labels": [
+      1,
+      14
+    ]
+  }
+}

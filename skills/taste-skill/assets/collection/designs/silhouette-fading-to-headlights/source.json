@@ -1,0 +1,19 @@
+{
+  "name": "Silhouette fading to headlights",
+  "section": "Silhouette fading to headlights",
+  "source": "Polestar",
+  "reviewId": "R107",
+  "url": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.polestar.com/us/polestar-4-models/polestar-4-coupe/",
+  "observed": "2026-12-29",
+  "adaptation": "The brightest details are isolated from a dark automotive photograph. As the body leaves the light, a pair of focus regions keeps the lamps legible. The same treatment works on instruments or an illuminated facade.",
+  "interaction": "Sweep through the reveal and adjust light intensity vertically. Replace the image, add or reposition light regions and tune the lift, cutoff, glow radius and exposure.",
+  "kind": "Effect",
+  "lists": {
+    "lights": [
+      1,
+      19
+    ]
+  }
+}

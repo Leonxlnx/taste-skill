@@ -1,0 +1,24 @@
+{
+  "pointerX": 0.58,
+  "pointerY": 0.416,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Lift squares along the pixel boundary",
+  "paper": "#282524",
+  "colors": [
+    "#90f3c3",
+    "#f7ffde"
+  ],
+  "pitch": 70,
+  "base": 0.742,
+  "roughness": 0.198,
+  "density": 0.21,
+  "height": 3,
+  "span": 0.216,
+  "accent": 0.041,
+  "seed": 23,
+  "speed": 0.584,
+  "reverse": false,
+  "transparent": false
+}

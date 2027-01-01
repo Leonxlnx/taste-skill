@@ -1,0 +1,61 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#070b14",
+  "ink": "#ebf1ff",
+  "colors": [
+    "#b5cdf4",
+    "#466086",
+    "#172036"
+  ],
+  "centerImage": "media/devicon/vitejs.png",
+  "centerName": "Vite",
+  "first": 1,
+  "ports": [
+    {
+      "name": "React",
+      "src": "media/devicon/react.png",
+      "color": "#48dfff",
+      "x": -3.2,
+      "y": 0.5,
+      "reverse": false,
+      "light": false
+    },
+    {
+      "name": "Vue",
+      "src": "media/devicon/vuejs.png",
+      "color": "#45eea8",
+      "x": 0.5,
+      "y": -3.2,
+      "reverse": true,
+      "light": false
+    },
+    {
+      "name": "Svelte",
+      "src": "media/devicon/svelte.png",
+      "color": "#ff6338",
+      "x": -0.5,
+      "y": 3.2,
+      "reverse": true,
+      "light": false
+    },
+    {
+      "name": "Angular",
+      "src": "media/devicon/angular.png",
+      "color": "#ff419d",
+      "x": 3.2,
+      "y": -0.5,
+      "reverse": false,
+      "light": false
+    }
+  ],
+  "layout": "automatic",
+  "hub": 1,
+  "signal": 1,
+  "pitch": 0.5,
+  "speed": 0.42,
+  "grid": 0.55,
+  "iconSize": 1,
+  "spread": 1,
+  "brightness": 1,
+  "centerLight": false
+}

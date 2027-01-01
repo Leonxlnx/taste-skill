@@ -1,0 +1,24 @@
+{
+  "paper": "#051e50",
+  "colors": [
+    "#ffdb68",
+    "#e76432",
+    "#fcabc2",
+    "#1267d7",
+    "#2a9b91"
+  ],
+  "image": "media/fluent-reef/fish.png",
+  "alt": "A school of striped reef fish",
+  "rows": 3,
+  "pitch": 0.52,
+  "offset": 0.49,
+  "lead": 0.16,
+  "gap": 0.05,
+  "reverse": false,
+  "leadRow": 2,
+  "size": 1.08,
+  "speed": 0.46,
+  "seed": 874,
+  "transparent": false,
+  "solidLead": false
+}

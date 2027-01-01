@@ -1,0 +1,19 @@
+{
+  "name": "A drawn timeline with nested repeats",
+  "section": "A drawn timeline with nested repeats",
+  "source": "teenage engineering",
+  "reviewId": "R242",
+  "url": "https://teenage.engineering/products/ep-133",
+  "sourceLabel": "Official site",
+  "reference": "https://teenage.engineering/products/ep-133",
+  "observed": "2026-12-29",
+  "adaptation": "A silent five-lane sequence diagram shares a frame ruler. A clip is stored once and repeated at its own interval. The playhead can cross clipped waveforms, level envelopes and markers. The score layout maps timed events to the illuminated keys below their lanes, drawing on the pitch positions in Google Chrome Music Lab and the performance cues in the Alan Menken site.",
+  "interaction": "Scrub the position, click Play or rewind. Change each interval, offset, visible span, signal samples and mode. All lanes share the step count and the playback clock. For a listening page select Piano roll. Send a timeline:seek event on the host with detail.seconds from the recording.",
+  "kind": "Data",
+  "lists": {
+    "tracks": [
+      1,
+      9
+    ]
+  }
+}

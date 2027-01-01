@@ -1,0 +1,65 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "fontWeight": 650,
+  "paper": "#f6f5f0",
+  "label": "Preview shuttle shortcuts",
+  "ink": "#24302f",
+  "colors": [
+    "#eff2ee",
+    "#bdc8c6",
+    "#929f9f",
+    "#ff6b39",
+    "#ffbd5a",
+    "#df4d22"
+  ],
+  "angle": -16,
+  "slant": 0.26,
+  "tilt": 0.82,
+  "depth": 0.3,
+  "radius": 0.085,
+  "zoom": 1,
+  "stroke": 0.84,
+  "gap": 0.05,
+  "initial": 1,
+  "speed": 0.48,
+  "items": [
+    {
+      "key": "J",
+      "name": "Shuttle backward",
+      "symbol": "reverse",
+      "src": ""
+    },
+    {
+      "key": "K",
+      "name": "Pause",
+      "symbol": "pause",
+      "src": ""
+    },
+    {
+      "key": "L",
+      "name": "Shuttle forward",
+      "symbol": "forward",
+      "src": ""
+    }
+  ],
+  "rows": [
+    {
+      "keys": "Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Print/2"
+    },
+    {
+      "keys": "~ 1 2 3 4 5 6 7 8 9 0 − = Delete/2"
+    },
+    {
+      "keys": "Tab/1.5 Q W E R T Y U I O P [ ] ‖/1.5"
+    },
+    {
+      "keys": "Caps/1.75 A S D F G H J K L ∶ “ Return/2.25"
+    },
+    {
+      "keys": "Shift/2.25 Z X C V B N M , . ? Shift/2.75"
+    },
+    {
+      "keys": "Ctrl/1.25 Alt/1.25 Cmd/1.5 Space/6.25 Cmd/1.5 Alt/1.25 Ctrl/1.25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Street route emblem",
+  "section": "Street route emblem",
+  "source": "Strava",
+  "reviewId": "R111",
+  "url": "https://stories.strava.com/articles/how-hard-is-it-to-make-strava-art",
+  "sourceLabel": "Official site",
+  "reference": "https://stories.strava.com/articles/how-hard-is-it-to-make-strava-art",
+  "observed": "2026-12-29",
+  "adaptation": "A heart follows the connected streets of central Washington, DC. The street grid and water come from the U.S. Census Bureau. This decorative course is a drawing, with no travel directions.",
+  "interaction": "Move horizontally or press the arrow keys to trace the course from its start. Edit the outline or supply a GeoJSON street network to calculate a new path.",
+  "kind": "Artwork",
+  "lists": {
+    "outline": [
+      2,
+      96
+    ],
+    "names": [
+      1,
+      72
+    ]
+  }
+}

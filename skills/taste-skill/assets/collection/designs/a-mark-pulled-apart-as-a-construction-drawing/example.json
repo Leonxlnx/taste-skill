@@ -1,0 +1,40 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.355,
+  "pointerY": 0.478,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "text": "R",
+  "mode": "Text",
+  "mask": "Alpha",
+  "weight": 766,
+  "threshold": 0.42,
+  "label": "Separate the layers of the glyph",
+  "paper": "#e6e5df",
+  "ink": "#142833",
+  "colors": [
+    "#266897",
+    "#e35f34"
+  ],
+  "spacing": 0.172,
+  "deboss": 0.176,
+  "angle": -24,
+  "tilt": 0.452,
+  "slices": [
+    {
+      "at": 0.403
+    },
+    {
+      "at": 0.522
+    }
+  ],
+  "stroke": 1.04,
+  "stride": 51,
+  "speed": 0.28,
+  "rules": true,
+  "seed": 3,
+  "grain": 0.155,
+  "scale": 0.927
+}

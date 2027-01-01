@@ -1,0 +1,53 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "pointerX": 0.417,
+  "pointerY": 0.489,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the light between waypoints",
+  "paper": "#060e1e",
+  "ink": "#e9faff",
+  "colors": [
+    "#163357",
+    "#1f76ea",
+    "#87deff",
+    "#020914"
+  ],
+  "seed": 617,
+  "scale": 1.076,
+  "angle": 0,
+  "centerX": 0.51,
+  "centerY": 0.511,
+  "streetWeight": 1.153,
+  "radius": 0.291,
+  "fringe": 0.52,
+  "pitch": 32,
+  "speed": 0.239,
+  "grain": 0.119,
+  "labels": true,
+  "items": [
+    {
+      "name": "01",
+      "x": 0.289,
+      "y": 0.617
+    },
+    {
+      "name": "02",
+      "x": 0.433,
+      "y": 0.328
+    },
+    {
+      "name": "03",
+      "x": 0.605,
+      "y": 0.557
+    },
+    {
+      "name": "04",
+      "x": 0.617,
+      "y": 0.824
+    }
+  ],
+  "geoJSON": ""
+}

@@ -1,0 +1,83 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 2,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#0d0b13",
+  "colors": [
+    "#aaa0cd",
+    "#ff8045"
+  ],
+  "items": [
+    {
+      "name": "Two orange jellyfish floating in dark water",
+      "src": "media/cuts/pair.webp"
+    },
+    {
+      "name": "Bioluminescent comb jellies glowing in dark water",
+      "src": "media/cuts/comb.webp"
+    },
+    {
+      "name": "A jellyfish with long tentacles drifts in dark water",
+      "src": "media/cuts/tentacles.webp"
+    },
+    {
+      "name": "Many glowing jellyfish swimming in vibrant blue water",
+      "src": "media/cuts/swarm.webp"
+    },
+    {
+      "name": "Moon jellyfish glowing in blue light",
+      "src": "media/cuts/moon.webp"
+    },
+    {
+      "name": "Jellyfish swimming in dark blue water",
+      "src": "media/cuts/deep.webp"
+    }
+  ],
+  "ink": "#f7f3ff",
+  "speed": 0.174,
+  "spread": 0.88,
+  "oval": 0.579,
+  "grid": 10,
+  "phase": 0.89,
+  "patches": [
+    {
+      "x": -0.39,
+      "y": -0.27,
+      "width": 0.53,
+      "height": 0.46
+    },
+    {
+      "x": 0.42,
+      "y": 0.25,
+      "width": 0.33,
+      "height": 0.31
+    },
+    {
+      "x": -0.35,
+      "y": 0.258,
+      "width": 0.49,
+      "height": 0.35
+    },
+    {
+      "x": 0.368,
+      "y": -0.19,
+      "width": 0.47,
+      "height": 0.42
+    },
+    {
+      "x": 0.005,
+      "y": -0.017,
+      "width": 0.315,
+      "height": 0.312
+    }
+  ],
+  "controls": true,
+  "albumColumns": 2,
+  "albumRows": 2,
+  "density": 1,
+  "wire": true
+}

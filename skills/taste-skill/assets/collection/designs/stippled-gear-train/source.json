@@ -1,0 +1,13 @@
+{
+  "name": "Stippled gear train",
+  "section": "Stippled gear train",
+  "source": "Kit",
+  "reviewId": "R098",
+  "url": "https://kit.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/405dbbde-53fe-4ea6-ae74-65860c3b8534?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "The two bevelled wheels use a shared tooth pitch and half-tooth offset. A ribbon travels on a second plane above them from a driving hub to an independent return pulley.",
+  "interaction": "Drag or use the keyboard to turn the drive. Choose the ratio with two tooth counts, move the return axle, set the thickness, screen angle and belt width, then recolor the two materials.",
+  "kind": "Artwork"
+}

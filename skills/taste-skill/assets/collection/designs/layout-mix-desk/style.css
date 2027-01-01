@@ -1,0 +1,30 @@
+@import '../interface-miniatures/style.css';
+.mix-overview,.mix-overview *{box-sizing:border-box}
+.mix-overview{position:relative;container:mix / inline-size;width:100%;height:100%;overflow:auto;isolation:isolate;text-align:left;background:var(--mix-paper);color:var(--mix-ink)}
+.mix-overview>div{width:min(86%,1600px);min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(34px,4cqw,76px);margin:auto;padding:clamp(38px,4.7cqw,86px) 0}
+.mix-overview h2{margin:0;font-size:clamp(36px,3.8cqw,68px);font-weight:550;letter-spacing:-.043em;line-height:1.05;text-wrap:balance}
+.mix-overview header p{font-size:clamp(17px,1.43cqw,24px);margin:.68em 0 0;color:var(--mix-muted);line-height:1.3}
+.mix-set{display:grid;grid-template-columns:repeat(var(--mix-count),minmax(0,1fr));gap:var(--mix-gap);grid-auto-rows:minmax(clamp(263px,20.2cqw,400px),auto)}
+.mix-set.mix-five{grid-template-columns:minmax(0,31fr) minmax(0,26fr) minmax(0,39fr)}
+.mix-five .mix-main{grid-column:2;grid-row:1/3}
+.mix-set>div{position:relative;padding:var(--mix-inset);border:1px solid var(--mix-rim);border-radius:var(--mix-outer)}
+.mix-host{position:absolute;inset:var(--mix-inset);overflow:hidden;border-radius:max(0px,calc(var(--mix-outer) - var(--mix-inset)*.75))}
+.mix-host .im-panel{border-color:transparent}
+.mix-host .im-panel::before{display:none}
+.mix-host .im-copy{padding-inline:clamp(15px,1.52cqw,26px);font-size:clamp(18px,1.52cqw,27px);line-height:1.14;font-weight:565;letter-spacing:-.025em;padding-bottom:clamp(19px,1.8cqw,34px)}
+.mix-host .im-summary{min-height:2.72em;font-size:clamp(15px,1.1cqw,20px);line-height:1.36;letter-spacing:-.005em}
+.mix-host .im-icon{margin-top:.03em}
+.mix-host button[aria-pressed=true]{border-color:var(--im-accent)}
+.mix-main .im-scene{margin:auto;max-height:70%}
+@container mix (max-width:980px){
+  .mix-overview>div{width:91%}
+  .mix-set,.mix-set.mix-five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mix-five .mix-main{grid-column:1/-1;grid-row:auto}
+  .mix-main .im-scene{margin:0}
+  .mix-set{grid-auto-rows:minmax(262px,auto)}
+}
+@container mix (max-width:620px){
+  .mix-set,.mix-set.mix-five{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(290px,auto);gap:min(15px,var(--mix-gap))}
+  .mix-overview>div{width:89%}
+  .mix-host .im-summary{min-height:0}
+}

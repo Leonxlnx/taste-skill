@@ -1,0 +1,91 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f6ef",
+  "ink": "#2b2926",
+  "colors": [
+    "#b5a895",
+    "#d13921"
+  ],
+  "members": [
+    {
+      "name": "Van Gogh",
+      "src": "media/museum/m436532.webp",
+      "x": 0.497,
+      "y": 0.435,
+      "zoom": 1.35,
+      "label": 6
+    },
+    {
+      "name": "Rembrandt",
+      "src": "media/museum/m437397.webp",
+      "x": 0.456,
+      "y": 0.381,
+      "zoom": 1.64,
+      "label": 1
+    },
+    {
+      "name": "Frye",
+      "src": "media/museum/m436821.webp",
+      "x": 0.519,
+      "y": 0.254,
+      "zoom": 1.903,
+      "label": 5
+    },
+    {
+      "name": "Massys",
+      "src": "media/museum/m436986.webp",
+      "x": 0.548,
+      "y": 0.412,
+      "zoom": 1.213,
+      "label": 3
+    },
+    {
+      "name": "Vermeer",
+      "src": "media/museum/m437880.webp",
+      "x": 0.328,
+      "y": 0.442,
+      "zoom": 2.38,
+      "label": 8
+    },
+    {
+      "name": "Ingres",
+      "src": "media/museum/m459106.webp",
+      "x": 0.515,
+      "y": 0.206,
+      "zoom": 2.041,
+      "label": 4
+    },
+    {
+      "name": "Romney",
+      "src": "media/museum/m459127.webp",
+      "x": 0.526,
+      "y": 0.255,
+      "zoom": 1.746,
+      "label": 7
+    },
+    {
+      "name": "Houdon",
+      "src": "media/museum/m200668.webp",
+      "x": 0.503,
+      "y": 0.401,
+      "zoom": 1.775,
+      "label": 9
+    },
+    {
+      "name": "Labille-Guiard",
+      "src": "media/museum/m436840.webp",
+      "x": 0.532,
+      "y": 0.453,
+      "zoom": 1.638,
+      "label": 2
+    }
+  ],
+  "size": 0.174,
+  "spread": 0.88,
+  "weight": 0.957,
+  "focus": 2,
+  "seed": 312,
+  "angle": -101,
+  "bend": 0.64
+}

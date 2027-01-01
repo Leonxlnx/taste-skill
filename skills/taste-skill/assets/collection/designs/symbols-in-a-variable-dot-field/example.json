@@ -1,0 +1,46 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.025,
+  "pointerY": 0.47,
+  "lag": 0.261,
+  "follow": true,
+  "returnHome": true,
+  "label": "Dotted signatures",
+  "paper": "#f3f4fb",
+  "colors": [
+    "#252743",
+    "#4559f8",
+    "#cf4c1d"
+  ],
+  "items": [
+    {
+      "name": "Wind",
+      "src": "media/devicon/tailwindcss.png",
+      "glyph": ""
+    },
+    {
+      "name": "Orbit",
+      "src": "media/devicon/react.png",
+      "glyph": ""
+    },
+    {
+      "name": "Number",
+      "src": "",
+      "glyph": "#"
+    },
+    {
+      "name": "Flight",
+      "src": "media/devicon/blender.png",
+      "glyph": ""
+    }
+  ],
+  "count": 77,
+  "scale": 1,
+  "weight": 790,
+  "minRadius": 0.088,
+  "maxRadius": 0.439,
+  "decay": 0.173,
+  "angle": 0,
+  "speed": 0.47,
+  "seed": 731
+}

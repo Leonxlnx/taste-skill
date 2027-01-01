@@ -1,0 +1,7 @@
+.view-screenshot-spotlight{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-screenshot-spotlight>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-screenshot-spotlight button{position:absolute;display:block;box-sizing:border-box;appearance:none;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;outline:0;margin:0;padding:0;border:0;border-radius:4px}
+.view-screenshot-spotlight button:focus-visible{outline:2px solid var(--ring,currentColor);outline-offset:-1px}
+.view-screenshot-spotlight button[hidden]{display:none}
+.view-screenshot-spotlight .assist{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+

@@ -1,0 +1,59 @@
+{
+  "font": "Inter Tight",
+  "title": "Blender",
+  "image": "media/devicon/blender.png",
+  "groups": [
+    {
+      "name": "Geometry",
+      "leaves": [
+        "Meshes",
+        "Modifiers",
+        "Curves",
+        "Sculpting"
+      ]
+    },
+    {
+      "name": "Materials",
+      "leaves": [
+        "Textures",
+        "Nodes",
+        "Shaders"
+      ]
+    },
+    {
+      "name": "Lighting",
+      "leaves": [
+        "World",
+        "Probes",
+        "Shadows",
+        "Lights"
+      ]
+    },
+    {
+      "name": "Animation",
+      "leaves": [
+        "Keyframes",
+        "Rigging",
+        "Drivers",
+        "Motion paths"
+      ]
+    },
+    {
+      "name": "Rendering",
+      "leaves": [
+        "Cycles",
+        "EEVEE",
+        "Compositing",
+        "Cameras"
+      ]
+    }
+  ],
+  "paper": "#f4f2eb",
+  "ink": "#201f1d",
+  "muted": "#535049",
+  "line": "#d0ccc2",
+  "accent": "#bf4f14",
+  "weight": 1,
+  "scale": 1,
+  "focusFade": 0.44
+}

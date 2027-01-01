@@ -1,0 +1,13 @@
+{
+  "name": "Reading glass",
+  "section": "Interactive image effects",
+  "source": "Mixpanel",
+  "reviewId": "R389",
+  "url": "https://mixpanel.com/home/",
+  "sourceLabel": "Official site",
+  "reference": "https://mixpanel.com/home/",
+  "observed": "2026-12-29",
+  "adaptation": "A movable reading glass magnifies lettering, a photograph or both. Light bends across its clear face and through the shallow flutes in the rim. The image stays sharp outside the glass and its narrow shadow.",
+  "interaction": "Move the lens with a pointer, touch or the arrow keys. Hold Space for an unobstructed view, then release to return the lens. Escape restores its starting point.",
+  "kind": "Background"
+}

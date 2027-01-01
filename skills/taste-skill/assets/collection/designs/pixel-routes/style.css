@@ -1,0 +1,13 @@
+.pixel-routes{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;font-family:"IBM Plex Mono",monospace;line-height:1;color:var(--ink)}
+.pixel-routes *{box-sizing:border-box}
+.pixel-routes canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pixel-routes .endpoint{appearance:none;position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border:none;outline-offset:4px;padding:0;border-radius:0;color:inherit;transition:opacity .2s,scale .25s;transform-origin:0 0}
+.pixel-routes .endpoint img{width:44%;height:44%;object-fit:contain;pointer-events:none}
+.pixel-routes .endpoint .invert{filter:brightness(0) invert(1)}
+.pixel-routes button.endpoint{cursor:pointer;touch-action:manipulation}
+.pixel-routes button.endpoint:focus-visible{outline:2px solid currentColor}
+.pixel-routes .endpoint.faint{opacity:.42}
+.pixel-routes .caption{position:absolute;text-align:center;transform:translate(-50%,0);letter-spacing:.045em;font-weight:450;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.pixel-routes .reference{display:none}
+@media (prefers-reduced-motion:no-preference){.pixel-routes button.endpoint:hover,.pixel-routes button.endpoint[aria-pressed=true]{scale:1.08}}
+@media (prefers-reduced-motion:reduce){.pixel-routes .endpoint{transition:none}}

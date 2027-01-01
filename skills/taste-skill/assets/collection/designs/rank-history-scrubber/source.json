@@ -1,0 +1,19 @@
+{
+  "name": "Rank history scrubber",
+  "section": "Rank history scrubber",
+  "source": "Google",
+  "reviewId": "R066",
+  "url": "https://trends.withgoogle.com/trends/us/holiday-trends/",
+  "sourceLabel": "Official site",
+  "reference": "https://trends.withgoogle.com/trends/us/holiday-trends/",
+  "observed": "2026-12-29",
+  "adaptation": "This annual league chart uses the actual ranking in each month and preserves every series through crossings. The last visible period anchors the labels beside the dots.",
+  "interaction": "Choose Trace for a complete chart with no controls. Use Replay for a visitor exploring results period by period. Equal readings share one rank while retaining separate paths.",
+  "kind": "Data",
+  "lists": {
+    "teams": [
+      1,
+      12
+    ]
+  }
+}

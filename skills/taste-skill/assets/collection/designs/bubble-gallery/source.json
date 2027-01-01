@@ -1,0 +1,24 @@
+{
+  "name": "Bubble gallery",
+  "section": "Photos and marks",
+  "source": "Pictoric",
+  "reviewId": "R138",
+  "url": "https://pictoric.com.ua/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/pictoric",
+  "observed": "2026-12-29",
+  "adaptation": "A field of round windows can show a continuous photograph or an album. Small prints fill the usable spaces between windows. Activating a window opens its photograph inside the same frame.",
+  "interaction": "Select a photograph, then use the arrow keys to view its neighbors. Escape or another tap restores the field. With a single picture, every window points at the same original.",
+  "kind": "Background",
+  "award": "Site of the Day · Aug 28, 2025",
+  "lists": {
+    "items": [
+      1,
+      16
+    ],
+    "marks": [
+      0,
+      24
+    ]
+  }
+}

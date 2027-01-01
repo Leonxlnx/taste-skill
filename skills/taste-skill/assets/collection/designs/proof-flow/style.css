@@ -1,0 +1,190 @@
+.proof-flow {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  height:100%;
+  color:var(--pf-ink);
+  line-height:1;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.proof-flow *,
+.proof-flow *::before,
+.proof-flow *::after {box-sizing:border-box}
+.proof-flow canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.proof-flow .pf-deck {
+  position:absolute;
+  display:block;
+  left:0;
+  top:0;
+  width:var(--pf-size);
+  height:calc(var(--pf-size) * 0.92);
+  min-width:0;
+  padding:0;
+  margin:0;
+  overflow:visible;
+  appearance:none;
+  background:none;
+  border:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  transform-origin:center;
+  container-type:inline-size;
+}
+.proof-flow button.pf-deck {cursor:pointer;touch-action:manipulation}
+.proof-flow button.pf-deck:focus-visible {outline:none}
+.proof-flow button.pf-deck:focus-visible .pf-proof {outline:0.7cqw solid var(--pf-route);outline-offset:1.75cqw}
+.proof-flow .pf-deck > * {position:absolute;pointer-events:none}
+.proof-flow .pf-sheet {
+  display:flex;
+  flex-direction:column;
+  inset:0;
+  padding:4.7cqw;
+  border-radius:3cqw;
+  background:var(--pf-paper);
+  box-shadow:inset 0 0 0 0.18cqw color-mix(in srgb,var(--pf-ink) 12%,transparent),
+    0.3cqw 0.9cqw 0 color-mix(in srgb,var(--pf-paper),var(--pf-ink) 20%),
+    3cqw 5cqw 7cqw color-mix(in srgb,var(--pf-shadow) 36%,transparent);
+}
+.proof-flow .pf-index {
+  transform:translate(calc(15cqw * var(--pf-spread)), calc(-14cqw * var(--pf-spread))) scale(0.98);
+  background:color-mix(in srgb,var(--pf-paper),var(--pf-ink) 6%);
+}
+.proof-flow .pf-book {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:2cqw;
+  margin:0 0 5cqw;
+  font-size:3.7cqw;
+  letter-spacing:-.02em;
+  font-weight:var(--pf-weight,645);
+}
+.proof-flow .pf-chapter {
+  flex:none;
+  font:var(--pf-weight,400) 2.45cqw/1 var(--pf-caption);
+  opacity:.73;
+}
+.proof-flow .pf-contacts {
+  flex:1;
+  display:grid;
+  min-height:0;
+  gap:1.75cqw;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+}
+.proof-flow img {
+  display:block;
+  min-height:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  user-select:none;
+}
+.proof-flow .pf-contacts img {max-height:100%;opacity:.82}
+.proof-flow .pf-name {
+  font-size:5.7cqw;
+  font-weight:var(--pf-weight,575);
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+.proof-flow .pf-folio,
+.proof-flow .pf-swatches {display:flex;align-items:center;justify-content:space-between;gap:3cqw}
+.proof-flow .pf-name,.proof-flow .pf-book > * {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proof-flow .pf-figure {
+  position:relative;
+  display:block;
+  flex:1;
+  min-height:0;
+  margin:3.6cqw 0;
+}
+.proof-flow .pf-figure img {position:absolute;inset:0}
+.proof-flow .pf-swatch-list {
+  flex:auto;
+  display:flex;
+  height:5.5cqw;
+  border-radius:0.5cqw;
+  overflow:hidden;
+}
+.proof-flow .pf-swatch-list > span {flex:1}
+.proof-flow .pf-status {
+  position:relative;
+  display:block;
+  width:8cqw;
+  height:8cqw;
+  border-radius:50%;
+  color:var(--pf-paper);
+  background:var(--pf-status);
+  box-shadow:0.45cqw 0.7cqw 0 color-mix(in srgb,var(--pf-status),var(--pf-ink) 29%),
+    1.5cqw 2.6cqw 3.8cqw color-mix(in srgb,var(--pf-shadow) 28%,transparent);
+}
+.proof-flow .pf-status > img {width:65%;height:65%;position:absolute;inset:17.5%;object-fit:contain}
+.proof-flow .pf-status::before,
+.proof-flow .pf-status::after {content:"";position:absolute}
+.proof-flow .pf-review::before {left:45%;top:19%;height:40%;width:10%;border-radius:1em;background:currentColor}
+.proof-flow .pf-review::after {left:44%;top:67%;height:12%;width:12%;border-radius:50%;background:currentColor}
+.proof-flow .pf-approved::before {
+  width:48%;height:25%;left:27%;top:32%;transform:rotate(-45deg);
+  border-left:0.78cqw solid currentColor;border-bottom:0.78cqw solid currentColor;
+}
+.proof-flow .pf-waiting::before {inset:20%;border-radius:50%;border:0.62cqw solid currentColor}
+.proof-flow .pf-waiting::after {
+  inset:33% 37% 45% 47%;
+  border-left:0.62cqw solid currentColor;border-bottom:0.62cqw solid currentColor;
+}
+.proof-flow .pf-note {
+  display:block;
+  top:19cqw;
+  left:calc(-21cqw * var(--pf-spread));
+  width:60cqw;
+  padding:5cqw 4.7cqw 4.8cqw 6.6cqw;
+  border-radius:2.5cqw;
+  background:var(--pf-paper);
+  color:var(--pf-ink);
+  transform:rotate(0.7deg);
+  box-shadow:0.22cqw 0.88cqw 0 color-mix(in srgb,var(--pf-paper),var(--pf-ink) 22%),
+    4cqw 5cqw 7cqw color-mix(in srgb,var(--pf-shadow) 39%,transparent);
+}
+.proof-flow .pf-note .pf-status {position:absolute;left:-5.5cqw;top:-5.4cqw;width:13.6cqw;height:13.6cqw}
+.proof-flow .pf-subject,.proof-flow .pf-feedback {
+  display:-webkit-box;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  overflow-wrap:anywhere;
+}
+.proof-flow .pf-subject {-webkit-line-clamp:2;font-weight:var(--pf-weight,645);font-size:4.5cqw;line-height:1.15;letter-spacing:-.015em}
+.proof-flow .pf-feedback {
+  margin-top:1.75cqw;
+  -webkit-line-clamp:3;
+  font-size:3.65cqw;
+  line-height:1.31;
+  opacity:.84;
+}
+.proof-flow.pf-small .pf-feedback {font-size:4.45cqw}
+.proof-flow.pf-small .pf-subject {font-size:5cqw}
+.proof-flow .pf-deck[data-current="false"] .pf-note {top:28cqw}
+.proof-flow .pf-deck[data-current="false"] .pf-status {transform:scale(1.34)}
+@media (prefers-reduced-motion:no-preference) {
+  .proof-flow .pf-note {transition:transform 300ms ease-out}
+  .proof-flow button.pf-deck:focus-visible .pf-note {transform:translate(-1cqw,-2.5cqw)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .proof-flow button.pf-deck:hover .pf-note {transform:translate(-1cqw,-2.5cqw)}
+}
+.proof-flow .pf-live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.proof-flow .pf-deck {filter:drop-shadow(0 10px 24px color-mix(in srgb,var(--pf-shadow) 23%,transparent))}
+.proof-flow .pf-proof {box-shadow:0 0 6cqw color-mix(in srgb,var(--pf-route) 20%,transparent),2cqw 3cqw 5cqw color-mix(in srgb,var(--pf-shadow) 45%,transparent)}
+.proof-flow .pf-quiet {padding:0;width:0;height:0}
+.proof-flow .pf-quiet .pf-subject,.proof-flow .pf-quiet .pf-feedback {display:none}
+.proof-flow .pf-deck[data-current="false"] .pf-quiet {left:4cqw;top:3cqw}
+.proof-flow .pf-quiet .pf-status {position:absolute;inset:auto}
+.proof-flow .pf-swatches .pf-chapter {color:inherit}
+.proof-flow.pf-small .pf-contacts {gap:1cqw}
+
+.proof-flow.pf-document .pf-sheet {padding:0; border-radius:0; overflow:hidden}
+.proof-flow.pf-document .pf-deck {height:calc(var(--pf-size) * 1.3)}
+.proof-flow.pf-document .pf-sheet > img {display:block;width:100%;height:100%;object-fit:contain}
+.proof-flow.pf-document .pf-index {transform:translate(calc(6cqw * var(--pf-spread)), calc(-8cqw * var(--pf-spread))) rotate(7deg);filter:brightness(.93)}
+

@@ -1,0 +1,20 @@
+{
+  "name": "Film still index",
+  "section": "Contact sheet and viewer",
+  "source": "Studio Alphonse",
+  "reviewId": "R204",
+  "url": "https://www.studioalphonse.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/studio-alphonse",
+  "observed": "2026-12-29",
+  "adaptation": "A contact sheet opens from the selected still. The other photographs gather into an index beside it, with horizontal titles and frame numbers. On phones the index moves below the image.",
+  "interaction": "Select a still or swipe through the viewer. Use the arrow keys to browse. Press Escape or select the open picture to return to the contact sheet.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Jul 19, 2025",
+  "lists": {
+    "items": [
+      1,
+      42
+    ]
+  }
+}

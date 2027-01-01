@@ -1,0 +1,14 @@
+{
+  "name": "Wireframe to material reveal",
+  "section": "Wireframe to material reveal",
+  "source": "basement studio",
+  "reviewId": "R096",
+  "url": "https://basement.studio/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/basement-studio-3",
+  "observed": "2026-12-29",
+  "adaptation": "A staircase changes from an architectural line study to a finished photograph through a staggered granular edge. The template can extract edges directly or use a matching CAD export.",
+  "interaction": "Scrub the reveal with the pointer or arrow keys. Tune the outline detail, block count and the spread of the transition. Add wireImage for an authored drawing.",
+  "kind": "Effect",
+  "award": "Site of the Day · Apr 25, 2025"
+}

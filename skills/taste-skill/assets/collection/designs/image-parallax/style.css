@@ -1,0 +1,24 @@
+.image-parallax { position:relative; isolation:isolate; overflow:hidden; width:100%; height:100% }
+.image-parallax .ip-lens {
+  position:absolute; inset:0; width:100%; height:100%; overflow:hidden; user-select:none;
+  appearance:none; padding:0; border:0; margin:0; background:none; display:block; cursor:zoom-in;
+  touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.image-parallax .ip-lens[aria-pressed=true] { cursor:zoom-out }
+.image-parallax .ip-lens:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.image-parallax .ip-plane {
+  position:absolute; display:block; left:0; top:0; pointer-events:none; container-type:inline-size;
+  transform-origin:center;
+}
+.image-parallax .ip-art { display:block; position:absolute; inset:0; overflow:hidden; isolation:isolate; text-align:left }
+.image-parallax .ip-image { display:block; position:absolute; max-width:none; width:100%; height:100%; object-fit:cover; inset:0 }
+.image-parallax .ip-title {
+  display:block; position:absolute; left:4%; right:2%; letter-spacing:-.061em; line-height:.92;
+  white-space:pre-line; overflow-wrap:anywhere;
+}
+.image-parallax .ip-lower .ip-title { bottom:2.5% }
+.image-parallax .ip-upper .ip-title { top:3% }
+.image-parallax .ip-screen .ip-image { top:24%; height:75%; mix-blend-mode:screen; object-fit:contain }
+.image-parallax .ip-screen .ip-title { top:1% }
+.image-parallax .ip-margin .ip-image { inset:4% 5% auto; width:90%; height:74% }
+.image-parallax .ip-margin .ip-title { bottom:5%; text-align:center }

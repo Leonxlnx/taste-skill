@@ -1,0 +1,92 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.16,
+  "follow": true,
+  "returnHome": false,
+  "text": "S",
+  "mode": "Image",
+  "mask": "Alpha",
+  "weight": 820,
+  "threshold": 0.42,
+  "label": "Advance the orbital seal",
+  "paper": "#0d1016",
+  "colors": [
+    "#fffef3",
+    "#ff9c4c"
+  ],
+  "oneInk": false,
+  "transparent": false,
+  "alphabet": [
+    {
+      "name": "Stem",
+      "path": "M-34 -50H34V50H-34Z",
+      "turn": 0
+    },
+    {
+      "name": "Express",
+      "path": "M0 -50L50 0H19V48H-19V0H-50Z",
+      "turn": 0
+    },
+    {
+      "name": "Turn",
+      "path": "M-50 13L0 -47L50 13V49L0 -9L-50 49Z",
+      "turn": 0
+    },
+    {
+      "name": "Fork",
+      "path": "M-49 -50H-20V-11H20V-50H49V15H15V50H-15V15H-49Z",
+      "turn": 0
+    },
+    {
+      "name": "Pole star",
+      "path": "M0 -50L14 -15L50 0L14 15L0 50L-14 15L-50 0L-14 -15Z",
+      "turn": 0
+    },
+    {
+      "name": "Port",
+      "path": "M-49 -49H49V49H-49Z M-24 -24H24V24H-24Z",
+      "turn": 0
+    },
+    {
+      "name": "Rail",
+      "path": "M-43 -50H-10V50H-43Z M10 -50H43V50H10Z",
+      "turn": 0
+    },
+    {
+      "name": "Rise",
+      "path": "M-47 -50H-21V17H49V46H-47Z",
+      "turn": 0
+    }
+  ],
+  "guides": [
+    {
+      "fromX": 0.193,
+      "fromY": 0.807,
+      "toX": 0.807,
+      "toY": 0.193,
+      "reach": 0.082
+    }
+  ],
+  "orientation": "Guided",
+  "direction": "Forward",
+  "border": true,
+  "frameWidth": 0.102,
+  "cornerRadius": 0.071,
+  "columns": 37,
+  "rows": 61,
+  "margin": 0.054,
+  "coverage": 0.365,
+  "size": 0.894,
+  "extent": 0.661,
+  "offsetX": 0,
+  "offsetY": 0,
+  "turn": 0,
+  "detailCutoff": 206,
+  "seed": 137,
+  "phase": 0.118,
+  "speed": 0.38,
+  "period": 9
+}

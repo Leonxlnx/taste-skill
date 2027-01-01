@@ -1,0 +1,19 @@
+{
+  "name": "App tiles as miniature stages for illustrated actions",
+  "section": "App tiles as miniature stages for illustrated actions",
+  "source": "Duolingo",
+  "reviewId": "R420",
+  "url": "https://www.duolingo.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.duolingo.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A headphone-wearing fox plays two drum pads and a rabbit dances on piano keys. Both stages and their playable surfaces share the same foreshortening. Each mallet or shoe meets the face it activates.",
+  "interaction": "Move the pointer or use the arrow keys to scrub through a bar. Adjust the beat, tile proportions, characters, stage colors and instrument markings.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      6
+    ]
+  }
+}

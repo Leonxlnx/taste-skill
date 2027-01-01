@@ -1,0 +1,30 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Steer the pointillist current",
+  "paper": "#09090c",
+  "colors": [
+    "#fff8e6",
+    "#ccadff"
+  ],
+  "centerX": 0.715,
+  "centerY": 0.386,
+  "inlet": 0.627,
+  "spread": 0.392,
+  "radius": 0.385,
+  "eye": 0.061,
+  "turns": 3.83,
+  "strands": 55,
+  "pitch": 2.48,
+  "shape": "Squares",
+  "weight": 1.31,
+  "contrast": 0.904,
+  "scatter": 0.836,
+  "roughness": 0.81,
+  "reverse": false,
+  "speed": 0.47,
+  "seed": 83531
+}

@@ -1,0 +1,47 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#efece3",
+  "ink": "#282c21",
+  "colors": [
+    "#a4b77a",
+    "#ffce44",
+    "#a5dabb",
+    "#fffdf8"
+  ],
+  "title": "Studio orders",
+  "period": "12 weeks",
+  "prefix": "",
+  "suffix": " pieces",
+  "cardWidth": 0.417,
+  "radius": 0.042,
+  "elevation": 1,
+  "items": [
+    {
+      "src": "media/retail/vase-19839.webp",
+      "profile": "19839",
+      "name": "Moss",
+      "status": "In stock",
+      "track": "21 28 45 38 55 42 46 61 48 78 54 74",
+      "x": 0.165,
+      "y": 0.361,
+      "zoom": 0.45,
+      "tilt": -12,
+      "anchorX": 0.697,
+      "anchorY": 0.42
+    },
+    {
+      "src": "media/retail/vase-9335.webp",
+      "profile": "9335",
+      "name": "Saffron",
+      "status": "Last 4",
+      "track": "14 12 23 25 36 42 30 25 22 25 39 48",
+      "x": 0.833,
+      "y": 0.626,
+      "zoom": 0.502,
+      "tilt": 13,
+      "anchorX": 0.826,
+      "anchorY": 0.644
+    }
+  ]
+}

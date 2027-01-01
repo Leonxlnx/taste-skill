@@ -1,0 +1,265 @@
+{
+  "label": "Photographic motion archive",
+  "title": "Motion archive",
+  "font": "Inter Tight, sans-serif",
+  "weight": 510,
+  "letterSpacing": -0.062,
+  "titleWidth": 0.542,
+  "clearance": 0.88,
+  "background": "#e9e9e6",
+  "ink": "#151718",
+  "columns": 9.72,
+  "phoneColumns": 4.15,
+  "ratio": 1.62,
+  "gapX": 0.163,
+  "gapY": 0.32,
+  "initialRow": 2,
+  "dim": 0.69,
+  "zoom": 0.51,
+  "phoneZoom": 0.87,
+  "seconds": 0.42,
+  "inertia": 0.17,
+  "rows": [
+    {
+      "title": "Flight",
+      "offset": 0.3,
+      "photos": [
+        {
+          "image": "media/scroll/solo.webp",
+          "alt": "A blue and yellow balloon over the trees",
+          "after": 0.02
+        },
+        {
+          "image": "media/scroll/sun.webp",
+          "alt": "A balloon rising into clouds",
+          "after": 2
+        },
+        {
+          "image": "media/scroll/fleet.webp",
+          "alt": "Hot air balloons above Cappadocia at sunrise",
+          "after": 2
+        },
+        {
+          "image": "media/scroll/floating.webp",
+          "alt": "A striped balloon in clear blue sky",
+          "after": 2.4
+        }
+      ]
+    },
+    {
+      "title": "Outdoors",
+      "offset": -0.31,
+      "photos": [
+        {
+          "image": "media/cuts/lane.webp",
+          "alt": "A red running track against a bright sky",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/track.webp",
+          "alt": "The curve of a stadium running track",
+          "after": 1.14
+        },
+        {
+          "image": "media/cuts/shadows.webp",
+          "alt": "Skateboarders at dusk",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/jump.webp",
+          "alt": "A skateboarder silhouetted against the setting sun",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/sunset.webp",
+          "alt": "A skater suspended above concrete ramps",
+          "after": 0.92
+        },
+        {
+          "image": "media/cuts/face.webp",
+          "alt": "A climber on an overhanging cliff",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/rope.webp",
+          "alt": "Carabiners and rope on a rock face",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/hand.webp",
+          "alt": "Climber ascending a pale rock wall",
+          "after": 1
+        }
+      ]
+    },
+    {
+      "title": "On stage",
+      "offset": 0.24,
+      "photos": [
+        {
+          "image": "media/scroll/trio.webp",
+          "alt": "Three dancers rehearsing against a wall",
+          "after": 0.88
+        },
+        {
+          "image": "media/scroll/arm.webp",
+          "alt": "A dancer lifting one arm into a beam of light",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/movement.webp",
+          "alt": "A company of dancers in motion",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/spot.webp",
+          "alt": "Dancers inside a pool of stage light",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/white.webp",
+          "alt": "A white costume in a shaft of light",
+          "after": 1
+        },
+        {
+          "image": "media/scroll/blue.webp",
+          "alt": "Silhouettes in blue stage light",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/ballet.webp",
+          "alt": "Two ballet dancers on a dark stage",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/red.webp",
+          "alt": "A young dancer in a red tutu",
+          "after": 0.8
+        }
+      ]
+    },
+    {
+      "title": "In transit",
+      "offset": -0.35,
+      "photos": [
+        {
+          "image": "media/cuts/bench.webp",
+          "alt": "A red train seat and the landscape beyond",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/city.webp",
+          "alt": "A train stopped at a station",
+          "after": 1.25
+        },
+        {
+          "image": "media/scroll/station.webp",
+          "alt": "A passing subway train",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/speed.webp",
+          "alt": "Light streaks beside a moving train",
+          "after": 0.95
+        },
+        {
+          "image": "media/scroll/express.webp",
+          "alt": "A yellow train moving through city lights",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/tracks.webp",
+          "alt": "Station platform at sunset",
+          "after": 1.07
+        },
+        {
+          "image": "media/company/road.webp",
+          "alt": "A silver car in motion",
+          "after": 0.94
+        }
+      ]
+    },
+    {
+      "title": "Under water",
+      "offset": 0.08,
+      "photos": [
+        {
+          "image": "media/cuts/comb.webp",
+          "alt": "Soft pink bodies of comb jellies",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/swarm.webp",
+          "alt": "Blue jellyfish swimming in a group",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/moon.webp",
+          "alt": "A pair of luminous moon jellyfish",
+          "after": 1.1
+        },
+        {
+          "image": "media/scroll/drifter.webp",
+          "alt": "A jellyfish trailing long tendrils",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/tentacles.webp",
+          "alt": "Violet tentacles in deep water",
+          "after": 1
+        },
+        {
+          "image": "media/cuts/pair.webp",
+          "alt": "Two orange jellyfish",
+          "after": 0
+        },
+        {
+          "image": "media/cuts/deep.webp",
+          "alt": "A group of pink jellyfish in deep water",
+          "after": 1.75
+        }
+      ]
+    },
+    {
+      "title": "Migration",
+      "offset": -0.53,
+      "photos": [
+        {
+          "image": "media/scroll/silhouette.webp",
+          "alt": "A bird of prey in silhouette",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/delta.webp",
+          "alt": "A large flock above a wetland",
+          "after": 0
+        },
+        {
+          "image": "media/scroll/flock.webp",
+          "alt": "Birds above the water at sunrise",
+          "after": 1.4
+        },
+        {
+          "image": "media/community/boat.webp",
+          "alt": "Fishing boat on still water",
+          "after": 0
+        },
+        {
+          "image": "media/community/fishing.webp",
+          "alt": "A fishing rod at sunset",
+          "after": 1.17
+        },
+        {
+          "image": "media/scenes/cat.webp",
+          "alt": "A catamaran in turquoise water",
+          "after": 0
+        },
+        {
+          "image": "media/scenes/surface.webp",
+          "alt": "A boat viewed from above",
+          "after": 0.93
+        }
+      ]
+    }
+  ]
+}

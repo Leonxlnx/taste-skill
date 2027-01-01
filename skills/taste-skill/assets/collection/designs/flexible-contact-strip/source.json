@@ -1,0 +1,20 @@
+{
+  "name": "Flexible contact strip",
+  "section": "Flexible contact strip",
+  "source": "Mario Roudil",
+  "reviewId": "R137",
+  "url": "https://marioroudil.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/mario-roudil",
+  "observed": "2026-12-29",
+  "adaptation": "A moving photographic contact strip. The frame boundaries share a warped mesh so a wave travels through adjacent pictures together.",
+  "interaction": "Move the pointer to bend the top and bottom seam. Drag horizontally or use the keyboard to advance slides. Set resting proportions, displacement, spacing and warp radius.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Apr 10, 2025",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

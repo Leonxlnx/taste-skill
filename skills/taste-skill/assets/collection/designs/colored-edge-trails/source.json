@@ -1,0 +1,13 @@
+{
+  "name": "Colored edge trails",
+  "section": "Colored edge trails",
+  "source": "Discord",
+  "reviewId": "R038",
+  "url": "https://discord.com/nitro",
+  "sourceLabel": "Official site",
+  "reference": "https://discord.com/nitro",
+  "observed": "2026-12-29",
+  "adaptation": "A satellite’s four illuminated edges cast different trails. Their color follows each row of the actual cutout and mixes with an editable light palette.",
+  "interaction": "Steer the satellite horizontally and control the tail angle vertically. Set the tilt, exposure, distance, glow, falloff and amount of native color.",
+  "kind": "Effect"
+}

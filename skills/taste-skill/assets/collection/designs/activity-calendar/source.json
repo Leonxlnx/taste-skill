@@ -1,0 +1,15 @@
+{
+  "name": "Activity calendar",
+  "section": "Daily counts and activity history",
+  "source": "Carter Ogunsola",
+  "reviewId": "R085",
+  "url": "https://carterogunsola.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/carter-ogunsola",
+  "observed": "2026-12-29",
+  "adaptation": "Inspect a single day, a short run of dates or a full year of activity. The same count scale follows the data from a labeled strip into a weekly heatmap. Outlined squares mark missing records.",
+  "interaction": "Hover or tap a day, drag through the grid or step through the dates with the buttons. The arrow keys follow the grid. Home and End jump to the bounds. Page Up and Page Down move four weeks.",
+  "kind": "Data",
+  "award": "Site of the Day · Nov 19, 2026",
+  "recording": "https://www.awwwards.com/inspiration/about-telemetry-carter-ogunsola"
+}

@@ -1,0 +1,20 @@
+.view-portrait-roster{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-portrait-roster>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-portrait-roster{isolation:isolate}
+.view-portrait-roster .roster{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;touch-action:pan-y pinch-zoom}
+.view-portrait-roster .member{position:relative;display:block;cursor:pointer;isolation:isolate}
+.view-portrait-roster .member+.member::after{content:'';position:absolute;top:0;left:0;right:0;border-top:1px solid var(--rule);pointer-events:none}
+.view-portrait-roster .member span{display:block;position:absolute}
+.view-portrait-roster .part{font-style:normal;text-align:start;white-space:nowrap;overflow-wrap:anywhere;user-select:text;cursor:text;text-wrap:balance;font-kerning:normal;font-variant-ligatures:common-ligatures}
+.view-portrait-roster .portrait{position:absolute;overflow:hidden;background:none;font:inherit;color:inherit;appearance:none;border:0;padding:0;margin:0;cursor:pointer;isolation:isolate}
+.view-portrait-roster .portrait.empty{background:color-mix(in srgb,currentColor 8%,transparent)}
+.view-portrait-roster .portrait:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view-portrait-roster .portrait img{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none}
+.view-portrait-roster .initial{inset:0;display:grid!important;place-items:center}
+.view-portrait-roster .member .stamp,.view-portrait-roster .member .role{font-family:var(--copy);font-weight:var(--caption-weight,500);line-height:1.45;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.view-portrait-roster .member .stamp{text-align:right}
+.view-portrait-roster [hidden]{display:none!important}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.view-portrait-roster .portrait img{transition:filter .25s ease}.view-portrait-roster .member:not(.chosen):hover .portrait img{filter:saturate(1.28) contrast(1.06)}}
+.view-portrait-roster .portrait:disabled{opacity:1;cursor:default}
+.view-portrait-roster .roster:has(.member:only-child .portrait:disabled) .member{cursor:default}
+

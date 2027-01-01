@@ -1,0 +1,13 @@
+{
+  "name": "Dappled shade on a solid color surface",
+  "section": "Dappled shade on a solid color surface",
+  "source": "Dia",
+  "reviewId": "R362",
+  "url": "https://www.diabrowser.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.diabrowser.com/",
+  "observed": "2026-12-29",
+  "adaptation": "Layered leafy shadows move over saffron paper. The nearer branches briefly sharpen at the edge, with broad blurred masses further back. A softly masked rectangle stays legible in the middle.",
+  "interaction": "Choose the sun angle, cluster density, shadow softness and wind. Move the protected rectangle to follow your copy.",
+  "kind": "Background"
+}

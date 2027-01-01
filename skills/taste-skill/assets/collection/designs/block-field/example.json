@@ -1,0 +1,27 @@
+{
+  "paper": "#eef6f5",
+  "rule": "#b8d5d5",
+  "colors": [
+    "#89dcd0",
+    "#19bda9",
+    "#107d85",
+    "#a5dccc",
+    "#b3dbeb"
+  ],
+  "clusters": 5,
+  "columns": 23,
+  "scale": 1,
+  "gridOpacity": 0.5,
+  "opacity": 0.94,
+  "quiet": 0.28,
+  "seed": 23,
+  "speed": 0.25,
+  "shapes": [
+    "010/110/010",
+    "100/100/111",
+    "011/110",
+    "111/001",
+    "01/11/01",
+    "001/111"
+  ]
+}

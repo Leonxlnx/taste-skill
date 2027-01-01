@@ -1,0 +1,19 @@
+{
+  "colors": [
+    "#eff4ff",
+    "#ccddff",
+    "#9abafe",
+    "#628df6",
+    "#3456df",
+    "#28158e"
+  ],
+  "steps": 6,
+  "reverse": false,
+  "corner": false,
+  "flipX": false,
+  "flipY": false,
+  "offset": 0,
+  "bandHeight": 1,
+  "align": 1,
+  "speed": 0
+}

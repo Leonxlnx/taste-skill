@@ -1,0 +1,64 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 4,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#f0ede4",
+  "ink": "#161514",
+  "colors": [
+    "#f5f4e3",
+    "#ed643c",
+    "#b2b9c9",
+    "#8c88c7"
+  ],
+  "items": [
+    {
+      "name": "First light",
+      "src": "media/cuts/pair.webp"
+    },
+    {
+      "name": "Tide",
+      "src": "media/cuts/tentacles.webp"
+    },
+    {
+      "name": "Spring",
+      "src": "media/cuts/jump.webp"
+    },
+    {
+      "name": "Neon",
+      "src": "media/cuts/swarm.webp"
+    },
+    {
+      "name": "Gravity",
+      "src": "media/cuts/face.webp"
+    },
+    {
+      "name": "Ascent",
+      "src": "media/cuts/hand.webp"
+    },
+    {
+      "name": "Tidal",
+      "src": "media/cuts/deep.webp"
+    },
+    {
+      "name": "Drift",
+      "src": "media/cuts/sunset.webp"
+    },
+    {
+      "name": "Coral",
+      "src": "media/cuts/comb.webp"
+    }
+  ],
+  "scale": 0.98,
+  "depth": 0.213,
+  "pitch": 24,
+  "diagonal": 0.225,
+  "gap": 0.019,
+  "hole": 0.127,
+  "speed": 0.125,
+  "finish": 0.42,
+  "labels": true
+}

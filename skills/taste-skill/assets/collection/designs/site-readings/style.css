@@ -1,0 +1,36 @@
+.view-site-readings{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-site-readings>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-site-readings{user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-site-readings > canvas{pointer-events:none}
+.view-site-readings figure{position:absolute;inset:0;margin:0}
+.view-site-readings button,.view-site-readings select{box-sizing:border-box;appearance:none;color:inherit;margin:0;background:none;border:0;border-radius:0;font:inherit;cursor:pointer;padding:0}
+.view-site-readings .plot{position:absolute;inset:0 0 var(--foot) 0}
+.view-site-readings .sites{position:absolute;inset:0;pointer-events:none}
+.view-site-readings .pin{position:absolute;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;pointer-events:auto;min-width:44px;min-height:44px;line-height:1.15;padding:2px 6px;text-align:left;white-space:nowrap;letter-spacing:-.02em;isolation:isolate;text-shadow:0 0 1px var(--paper),0 0 3px var(--paper)}
+.view-site-readings .pin:before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.45;z-index:-1}
+.view-site-readings [data-plan=true] .pin:before{opacity:.93}
+.view-site-readings .pin strong{font-size:var(--value);font-weight:560;letter-spacing:-.038em}
+.view-site-readings .pin .name{display:block;font-size:var(--name);font-weight:510}
+.view-site-readings button[aria-checked=true]{color:var(--active)}
+.view-site-readings button:focus-visible,.view-site-readings select:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(hover:hover){.view-site-readings .pin:hover .name{text-decoration:underline;text-underline-offset:.14em}}
+.view-site-readings .index{display:none}
+.view-site-readings .dense .sites{background:var(--paper);border-right:1px solid var(--fine);overflow:hidden auto;pointer-events:auto;touch-action:pan-y;scrollbar-width:thin}
+.view-site-readings .dense .pin{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;gap:1px 5px;width:100%;padding:6px;min-height:48px;align-content:center;align-items:center;border-bottom:1px solid var(--fine);overflow-wrap:anywhere;white-space:normal}
+.view-site-readings .dense .name{font-size:14px;grid-column:2;grid-row:1}
+.view-site-readings .dense .pin strong{grid-column:2;grid-row:2;font-size:17px}
+.view-site-readings .dense .index{display:block;grid-column:1;grid-row:1/3;font:500 13px/1.1 var(--mono);text-align:center}
+.view-site-readings .info{position:absolute;bottom:0;left:0;right:0;height:var(--foot);display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--fine);box-sizing:border-box;line-height:1.17}
+.view-site-readings .summary{padding-left:var(--pad);box-sizing:border-box;min-width:0;white-space:nowrap}
+.view-site-readings .summary span{display:block;font-size:var(--name);font-weight:520;overflow:hidden;text-overflow:ellipsis}
+.view-site-readings .summary strong{display:block;font-weight:510;font-size:var(--big);letter-spacing:-.04em;color:var(--active)}
+.view-site-readings .history{position:absolute;right:0;top:0;bottom:0;display:grid;grid-template-columns:repeat(var(--count),1fr);touch-action:pan-y}
+.view-site-readings .tick{display:flex;justify-content:center;align-items:flex-end;font:500 var(--stamp)/1.22 var(--mono);padding-bottom:var(--space);white-space:nowrap;min-width:44px}
+.view-site-readings .tick[aria-checked=true]{font-weight:700}
+.view-site-readings .tick:hover{text-decoration:underline;text-underline-offset:.16em}
+.view-site-readings .chooser{position:relative;padding:0 var(--pad) 0 0;max-width:48%}
+.view-site-readings .chooser select{appearance:auto;max-width:100%;min-height:44px;font:500 var(--stamp)/1.22 var(--mono)}
+.view-site-readings .legend{font:500 var(--stamp)/1.2 var(--mono);max-width:50%;padding-right:var(--pad);overflow-wrap:anywhere}
+.view-site-readings .status{position:absolute;width:1px;height:1px;left:0;top:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.view-site-readings [hidden]{display:none}
+.view-site-readings .empty{display:flex;align-items:center;justify-content:center;font-size:18px}

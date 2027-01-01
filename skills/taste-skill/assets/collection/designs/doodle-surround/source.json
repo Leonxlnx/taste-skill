@@ -1,0 +1,19 @@
+{
+  "name": "Doodle surround",
+  "section": "Doodle surround",
+  "source": "Intercom",
+  "reviewId": "R118",
+  "url": "https://www.intercom.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/9f0bbfb1-132d-421b-a482-b1b57ebb1f24?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A flat skate with punched-out laces and two turning wheels anchors six pen drawings. Hand-cut stars, paint flecks and trailing cords pull the surrounding objects into one skating scene.",
+  "interaction": "Move a pointer or press the arrow keys to tip the skate and let the peripheral drawings coast. Substitute a central mark or replace any of the six smaller drawings with your own art.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

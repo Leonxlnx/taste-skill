@@ -1,0 +1,3 @@
+.view-pointillist-still-life{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-pointillist-still-life>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-pointillist-still-life:focus-visible{outline:2px solid currentColor;outline-offset:-3px}

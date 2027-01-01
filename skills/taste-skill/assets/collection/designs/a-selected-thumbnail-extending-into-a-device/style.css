@@ -1,0 +1,5 @@
+.view-a-selected-thumbnail-extending-into-a-device{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-a-selected-thumbnail-extending-into-a-device>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-a-selected-thumbnail-extending-into-a-device:focus-visible{outline:1px solid #141414;outline-offset:-4px}
+.view-a-selected-thumbnail-extending-into-a-device:focus-visible::after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #141414;outline:2px solid #fcfcfa}
+

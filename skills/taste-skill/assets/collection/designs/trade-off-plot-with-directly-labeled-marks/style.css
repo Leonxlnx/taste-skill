@@ -1,0 +1,4 @@
+.view-trade-off-plot-with-directly-labeled-marks{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-trade-off-plot-with-directly-labeled-marks>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-trade-off-plot-with-directly-labeled-marks:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

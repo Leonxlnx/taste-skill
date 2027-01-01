@@ -1,0 +1,13 @@
+{
+  "name": "Halftone overprint",
+  "section": "Two-ink photo effects",
+  "source": "Figma",
+  "reviewId": "R074",
+  "url": "https://www.figma.com/de-de/draw/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/de-de/draw/",
+  "observed": "2026-12-29",
+  "adaptation": "An angled dot screen prints the supplied photograph. A second, finer ink layer accepts live lettering, an uploaded mark or another impression of the photo. The two inks mix wherever they overlap.",
+  "interaction": "Drag the second ink layer across the print or tap to place it. Nudge it with the arrow keys, hold Shift for larger steps and use Escape to restore the initial position.",
+  "kind": "Artwork"
+}

@@ -1,0 +1,23 @@
+{
+  "background": "#ff5449",
+  "colors": [
+    "#c10a52",
+    "#ffdfb4",
+    "#fff4ed"
+  ],
+  "scale": 1,
+  "strength": 1,
+  "centerX": 0.5,
+  "centerY": 0.5,
+  "radius": 1,
+  "opening": 0.56,
+  "columns": 18,
+  "angle": 42,
+  "amplitude": 0.066,
+  "cycles": 2.5,
+  "stroke": 1,
+  "dashLength": 0.42,
+  "seed": 157,
+  "speed": 0,
+  "interactive": true
+}

@@ -1,0 +1,76 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#ed552a",
+  "ink": "#ffdac0",
+  "colors": [
+    "#19181a"
+  ],
+  "items": [
+    {
+      "name": "Know your birds",
+      "src": "media/prints/hawks.webp"
+    },
+    {
+      "name": "Adler Planetarium",
+      "src": "media/prints/planetarium.webp"
+    },
+    {
+      "name": "New York City municipal airports",
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "name": "They like winter in New York State",
+      "src": "media/prints/winter.webp"
+    },
+    {
+      "name": "Let them grow",
+      "src": "media/prints/grow.webp"
+    },
+    {
+      "name": "Protect birds",
+      "src": "media/prints/birds.webp"
+    },
+    {
+      "name": "Protect your parks",
+      "src": "media/prints/parks.webp"
+    },
+    {
+      "name": "Spare our trees",
+      "src": "media/prints/trees.webp"
+    },
+    {
+      "name": "Plains farms need trees",
+      "src": "media/prints/plains.webp"
+    },
+    {
+      "name": "Buckingham Fountain",
+      "src": "media/prints/fountain.webp"
+    },
+    {
+      "name": "Prevent forest fire",
+      "src": "media/prints/fire.webp"
+    },
+    {
+      "name": "Pueblos of the Southwest",
+      "src": "media/prints/pueblos.webp"
+    },
+    {
+      "name": "The national parks preserve wild life",
+      "src": "media/prints/wildlife.webp"
+    }
+  ],
+  "gap": 0.263,
+  "taper": 0.769,
+  "drop": 0.128,
+  "ratio": 0.756,
+  "shadow": 0.32,
+  "backdrop": "PARKS",
+  "letterspace": -0.051,
+  "size": 0.8
+}

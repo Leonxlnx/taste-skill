@@ -1,0 +1,26 @@
+.print-wheels {
+  width:100%; height:100%; position:relative; isolation:isolate; overflow:hidden;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y pinch-zoom;
+}
+.print-wheels[tabindex="0"] { cursor:grab }
+.print-wheels.is-held { cursor:grabbing }
+.print-wheels:focus-visible { outline:2px solid #536e84; outline-offset:-4px }
+.print-wheels .dial {
+  position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+  touch-action:pinch-zoom; border-radius:50%;
+}
+.print-wheels .track { position:absolute; top:50%; left:50%; width:0; height:0; transform-origin:0 0 }
+.print-wheels .print {
+  position:absolute; left:calc(-0.5 * var(--pw)); top:calc(-0.5 * var(--ph));
+  width:var(--pw); height:var(--ph); transform-origin:center;
+}
+.print-wheels .frame { display:block; object-fit:cover; width:100%; height:100%; pointer-events:none; -webkit-user-drag:none }
+.print-wheels.is-study .print { border-radius:50%; overflow:hidden; box-shadow:0 3px 6px #00000028 }
+.print-wheels.is-study .dial { touch-action:pan-y pinch-zoom }
+.print-wheels .edge {
+  position:absolute; inset:-7%; pointer-events:none;
+  mask-image:linear-gradient(90deg, transparent 80%, #000 96%);
+  -webkit-backdrop-filter:blur(var(--blur)); backdrop-filter:blur(var(--blur));
+}
+.print-wheels .description { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; pointer-events:none; }

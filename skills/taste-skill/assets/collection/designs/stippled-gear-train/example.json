@@ -1,0 +1,28 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Advance the meshed gears",
+  "paper": "#ffd6b9",
+  "ink": "#092c46",
+  "colors": [
+    "#479dcc",
+    "#c6efff",
+    "#db5022",
+    "#ffbd5b"
+  ],
+  "teeth": 16,
+  "secondTeeth": 12,
+  "belt": 0.032,
+  "angle": 17,
+  "pitch": 0.744,
+  "thickness": 0.105,
+  "axleX": -0.271,
+  "axleY": 0.349,
+  "grain": 0.329,
+  "seed": 411,
+  "scale": 1.034,
+  "speed": 0.376
+}

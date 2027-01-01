@@ -1,0 +1,33 @@
+{
+  "image": "media/scenes/dahlia.webp",
+  "zoom": 1.034,
+  "focusX": 0.5,
+  "focusY": 0.435,
+  "pointerX": 0.383,
+  "pointerY": 0.482,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.11,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.28,
+  "label": "Dahlia in two printing processes",
+  "paper": "#101816",
+  "colors": [
+    "#effbda",
+    "#1a2a27",
+    "#62896a",
+    "#bf7398",
+    "#ff9e74",
+    "#f9ffc7"
+  ],
+  "splitSway": 0.102,
+  "dots": 96,
+  "invert": false,
+  "weight": 1.13,
+  "gamma": 0.81,
+  "natural": 0.05,
+  "drift": 0.022
+}

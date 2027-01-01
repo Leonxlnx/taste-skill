@@ -1,0 +1,19 @@
+{
+  "name": "Slotted plates with assembly labels",
+  "section": "Slotted plates with assembly labels",
+  "source": "Together AI",
+  "reviewId": "R238",
+  "url": "https://www.together.ai/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.together.ai/",
+  "observed": "2026-12-29",
+  "adaptation": "A small optical bench replaces the model’s research stages. Clear acrylic disks, rounded plates and notched counter-fins share the same cut width, with captions outside the projected body.",
+  "interaction": "Drag horizontally or press an arrow key to separate the parts. Change the parts list, fin shape, stock thickness, pigment and axis angle. The leaders move with the actual rims.",
+  "kind": "Artwork",
+  "lists": {
+    "parts": [
+      1,
+      6
+    ]
+  }
+}

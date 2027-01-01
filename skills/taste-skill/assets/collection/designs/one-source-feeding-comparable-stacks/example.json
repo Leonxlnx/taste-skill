@@ -1,0 +1,84 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#dde6ec",
+  "ink": "#193044",
+  "card": "#fafbfc",
+  "colors": [
+    "#a5e0bb",
+    "#cadeff",
+    "#fdc9a5"
+  ],
+  "root": "Release",
+  "source": "media/devicon/git.png",
+  "groups": [
+    {
+      "label": "Web",
+      "items": [
+        {
+          "name": "React",
+          "src": "media/devicon/react.png"
+        },
+        {
+          "name": "TypeScript",
+          "src": "media/devicon/typescript.png"
+        },
+        {
+          "name": "Vite",
+          "src": "media/devicon/vitejs.png"
+        },
+        {
+          "name": "Tailwind",
+          "src": "media/devicon/tailwindcss.png"
+        }
+      ]
+    },
+    {
+      "label": "Mobile",
+      "items": [
+        {
+          "name": "Flutter",
+          "src": "media/devicon/flutter.png"
+        },
+        {
+          "name": "Kotlin",
+          "src": "media/devicon/kotlin.png"
+        },
+        {
+          "name": "Swift",
+          "src": "media/devicon/swift.png"
+        },
+        {
+          "name": "—",
+          "src": ""
+        }
+      ]
+    },
+    {
+      "label": "Service",
+      "items": [
+        {
+          "name": "Node",
+          "src": "media/devicon/nodejs.png"
+        },
+        {
+          "name": "Python",
+          "src": "media/devicon/python.png"
+        },
+        {
+          "name": "Docker",
+          "src": "media/devicon/docker.png"
+        },
+        {
+          "name": "Go",
+          "src": "media/devicon/go.png"
+        }
+      ]
+    }
+  ],
+  "radius": 15,
+  "edge": 1.75,
+  "active": 1,
+  "depth": 4,
+  "showEmpty": true,
+  "speed": 0.45
+}

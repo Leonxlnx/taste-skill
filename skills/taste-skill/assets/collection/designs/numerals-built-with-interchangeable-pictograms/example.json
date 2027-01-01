@@ -1,0 +1,40 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.836,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#eef2e5",
+  "colors": [
+    "#142923"
+  ],
+  "label": "Inspect the interchangeable symbols in a garden year mark",
+  "text": "2028",
+  "speed": 0.28,
+  "weight": 493,
+  "scale": 0.93,
+  "gap": 0.045,
+  "swap": true,
+  "spin": 11,
+  "marks": [
+    {
+      "slot": 2,
+      "src": "media/fluent-garden/sun.png",
+      "size": 1.034,
+      "tint": "#142923",
+      "colorize": true,
+      "repeat": 1,
+      "angle": 0
+    },
+    {
+      "slot": 4,
+      "src": "media/fluent-garden/cherry-blossom.png",
+      "size": 1.16,
+      "tint": "#e84823",
+      "colorize": true,
+      "repeat": 2,
+      "angle": 10
+    }
+  ]
+}

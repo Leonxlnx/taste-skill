@@ -1,0 +1,134 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "label": "Process and detail",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.157,
+  "duration": 0.7,
+  "opened": false,
+  "paper": "#121411",
+  "ink": "#fffdf8",
+  "colors": [
+    "#e6cc98",
+    "#cecaba",
+    "#ced8de"
+  ],
+  "items": [
+    {
+      "name": "Cloth",
+      "src": "media/scenes/light.webp",
+      "detail": {
+        "src": "media/scenes/warp.webp",
+        "x": 0.46,
+        "y": 0.61,
+        "size": 0
+      },
+      "height": 1.19
+    },
+    {
+      "name": "Heat",
+      "src": "media/scenes/torch.webp",
+      "detail": {
+        "src": "media/scenes/glasses.webp",
+        "x": 0.63,
+        "y": 0.62,
+        "size": 0.45
+      },
+      "height": 0.739
+    },
+    {
+      "name": "Pigments",
+      "src": "media/scenes/colors.webp",
+      "detail": {
+        "src": "media/scenes/loom.webp",
+        "x": 0.39,
+        "y": 0.47,
+        "size": 0.45
+      },
+      "height": 0.871
+    },
+    {
+      "name": "Cap",
+      "src": "media/scenes/smallcap.webp",
+      "detail": {
+        "src": "media/scenes/fan.webp",
+        "x": 0.61,
+        "y": 0.56,
+        "size": 0
+      },
+      "height": 1.337
+    },
+    {
+      "name": "Blown glass",
+      "src": "media/scenes/bubble.webp",
+      "detail": {
+        "src": "media/scenes/hotshop.webp",
+        "x": 0.41,
+        "y": 0.42,
+        "size": 0.45
+      },
+      "height": 1.048
+    },
+    {
+      "name": "Studio",
+      "src": "media/scenes/sewing.webp",
+      "detail": {
+        "src": "media/scenes/weave.webp",
+        "x": 0.69,
+        "y": 0.49,
+        "size": 0.45
+      },
+      "height": 0.78
+    },
+    {
+      "name": "Forest",
+      "src": "media/scenes/cap.webp",
+      "detail": {
+        "src": "media/scenes/gills.webp",
+        "x": 0.34,
+        "y": 0.55,
+        "size": 0
+      },
+      "height": 1.132
+    },
+    {
+      "name": "Loom",
+      "src": "media/scenes/maker.webp",
+      "detail": {
+        "src": "media/scenes/spools.webp",
+        "x": 0.45,
+        "y": 0.44,
+        "size": 0.45
+      },
+      "height": 1.432
+    },
+    {
+      "name": "Glasswork",
+      "src": "media/scenes/glasses.webp",
+      "detail": {
+        "src": "media/scenes/smelt.webp",
+        "x": 0.61,
+        "y": 0.61,
+        "size": 0.45
+      },
+      "height": 0.897
+    },
+    {
+      "name": "Workshop",
+      "src": "media/scenes/crafter.webp",
+      "detail": {
+        "src": "media/scenes/torch.webp",
+        "x": 0.39,
+        "y": 0.63,
+        "size": 0
+      },
+      "height": 1.37
+    }
+  ],
+  "columns": 5,
+  "gutter": 0.011,
+  "rounding": 0.089,
+  "zoom": 0.761,
+  "cue": true,
+  "stroke": 0.015
+}

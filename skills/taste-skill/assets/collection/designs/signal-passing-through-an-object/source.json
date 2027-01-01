@@ -1,0 +1,13 @@
+{
+  "name": "Signal passing through an object",
+  "section": "Signal passing through an object",
+  "source": "Apple AirPods Pro",
+  "reviewId": "R011",
+  "url": "https://www.apple.com/airpods-pro/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/airpods-pro/",
+  "observed": "2026-12-29",
+  "adaptation": "The incoming bundle is a set of phase-shifted packets. A physical gain dial changes both the level of the outgoing waveform and its angular readout.",
+  "interaction": "Move the pointer across the dial to change the gain. Swap in a product cutout, specify the baseline and position, adjust the decay length and mute the indicator for a photograph.",
+  "kind": "Artwork"
+}

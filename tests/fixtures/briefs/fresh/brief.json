@@ -1,0 +1,17 @@
+{
+  "offer":"Interaktives Werkzeug für Farbpaletten aus eigenen Fotos",
+  "reader":"Gestaltende, die einen konkreten Farbton aus einem Foto übernehmen möchten",
+  "proof":"Jeder Farbcode gehört zu einem beweglichen Messpunkt im Bild. Beim Ziehen ändern sich Farbfläche und kopierbarer Wert gemeinsam.",
+  "action":"Foto öffnen",
+  "title":"Farben aus Fotos",
+  "media":"ui",
+  "views":2,
+  "colors":{"dark":false},
+  "motion":"calm",
+  "carry":["Vom Messpunkt zum Farbcode in der gespeicherten Palette",0,1,2,3],
+  "sections":[
+    ["workspace","Am Beispiel die Messpunkte versetzen oder ein eigenes Foto wählen","photo",4],
+    ["configurator","Anzahl der Farben und das Format der Farbwerte auswählen","ui",2],
+    ["action","Die aktuelle Palette als Bild oder CSS speichern","ui",2]
+  ]
+}

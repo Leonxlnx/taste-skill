@@ -1,0 +1,53 @@
+{
+  "title": "Night Moves",
+  "pass": "Contemporary dance",
+  "date": "12 Sep 2027",
+  "time": "7.30 pm",
+  "location": "North Hall",
+  "city": "Bristol",
+  "seatLabel": "Seat",
+  "seat": "C14",
+  "edition": "No. 0247",
+  "image": "media/scroll/arm.webp",
+  "focusX": 0.68,
+  "focusY": 0.306,
+  "tint": 0.86,
+  "emblemImage": "",
+  "showEmblem": true,
+  "petals": 12,
+  "programme": [
+    {
+      "time": "6.45 pm",
+      "event": "Doors open"
+    },
+    {
+      "time": "7.30 pm",
+      "event": "Night Moves"
+    },
+    {
+      "time": "8.20 pm",
+      "event": "Interval"
+    },
+    {
+      "time": "8.40 pm",
+      "event": "Meet the dancers"
+    }
+  ],
+  "backLabel": "Programme",
+  "frontLabel": "Ticket",
+  "reverse": false,
+  "font": "\"Archivo\", Arial, sans-serif",
+  "captionFont": "\"Inter Tight\", Arial, sans-serif",
+  "weight": 820,
+  "paper": "#dcfa63",
+  "stub": "#fffef6",
+  "ink": "#171819",
+  "surface": "#e5e5e1",
+  "perforations": 34,
+  "cornerRadius": 0.023,
+  "inset": 0.052,
+  "grain": 0.21,
+  "seed": 1343,
+  "duration": 0.52,
+  "copyWeight": 0
+}

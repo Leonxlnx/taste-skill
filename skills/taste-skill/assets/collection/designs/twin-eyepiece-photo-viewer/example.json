@@ -1,0 +1,57 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#1c6051",
+  "ink": "#eae2ca",
+  "colors": [
+    "#f5cb6b",
+    "#111b16",
+    "#426f5c"
+  ],
+  "items": [
+    {
+      "name": "Range",
+      "src": "media/valley/trees.webp"
+    },
+    {
+      "name": "Trail",
+      "src": "media/valley/boardwalk.webp"
+    },
+    {
+      "name": "Shelter",
+      "src": "media/valley/house.webp"
+    },
+    {
+      "name": "Timber",
+      "src": "media/valley/hut.webp"
+    },
+    {
+      "name": "Fell",
+      "src": "media/valley/field.webp"
+    },
+    {
+      "name": "Cloud break",
+      "src": "media/valley/hills.webp"
+    },
+    {
+      "name": "Canopy",
+      "src": "media/valley/larches.webp"
+    },
+    {
+      "name": "Hamlet",
+      "src": "media/valley/village.webp"
+    }
+  ],
+  "bevel": 0.105,
+  "corner": 0.14,
+  "parallax": 0.017,
+  "zoom": 1.04,
+  "counter": true,
+  "grain": 0.25,
+  "seed": 85
+}

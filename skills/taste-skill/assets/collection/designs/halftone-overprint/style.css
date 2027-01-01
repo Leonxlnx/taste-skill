@@ -1,0 +1,8 @@
+.view-halftone-overprint{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-halftone-overprint>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-halftone-overprint{user-select:none;-webkit-user-select:none}
+.view-halftone-overprint:focus-visible::after{content:"";position:absolute;inset:4px;outline:2px solid white;box-shadow:inset 0 0 0 2px #121826;pointer-events:none}
+.view-halftone-overprint .grip{position:absolute;touch-action:pinch-zoom;cursor:grab}
+.view-halftone-overprint.moving,.view-halftone-overprint.moving .grip{cursor:grabbing}
+.view-halftone-overprint .message{position:absolute;inset:0;display:grid;place-items:center;padding:1em;font:500 15px/1.3 Arial,sans-serif;text-align:center;pointer-events:none}
+.view-halftone-overprint .message:empty{display:none}

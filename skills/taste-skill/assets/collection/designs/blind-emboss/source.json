@@ -1,0 +1,13 @@
+{
+  "name": "Blind emboss",
+  "section": "Press a mark or lettering into a surface",
+  "source": "Mercury",
+  "reviewId": "R329",
+  "url": "https://mercury.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://mercury.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A movable light reveals a mark pressed into leather. The grain follows the bevel and smooths under pressure. Use the same light to compare a raised impression with a recessed one.",
+  "interaction": "Move the pointer or drag to rake the light across the mark. Tap or press Space to reverse the impression. Left and right rotate the light. Up and down change its elevation. Escape restores the original settings.",
+  "kind": "Artwork"
+}

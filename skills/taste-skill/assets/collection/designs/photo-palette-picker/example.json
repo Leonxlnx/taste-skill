@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "name": "Skatepark at dusk",
+      "src": "media/cuts/sunset.webp"
+    },
+    {
+      "name": "Terminal apron",
+      "src": "media/scenes/airfield.webp"
+    },
+    {
+      "name": "Window seats",
+      "src": "media/scenes/chairs.webp"
+    },
+    {
+      "name": "Sunlit stair",
+      "src": "media/form/flight.webp"
+    },
+    {
+      "name": "Reef",
+      "src": "media/scenes/island.webp"
+    }
+  ],
+  "swatches": 6,
+  "order": "Light",
+  "first": 1,
+  "photoFit": "cover",
+  "cropX": 0.5,
+  "cropY": 0.5,
+  "edge": 0.034,
+  "paper": "#f8f7f3",
+  "ink": "#201f1d",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "copyLabel": "Copy palette",
+  "fontWeight": 0
+}

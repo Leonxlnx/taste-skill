@@ -1,0 +1,23 @@
+{
+  "name": "A device paired with an oversized relief symbol",
+  "section": "A device paired with an oversized relief symbol",
+  "source": "Apple Education",
+  "reviewId": "R278",
+  "url": "https://www.apple.com/education/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/education/",
+  "observed": "2026-12-29",
+  "adaptation": "Rounded enamel crests rise behind a silver laptop and a tilted folding display. A blue wave and a translucent blossom borrow their pigments from the woodblock prints on the screens.",
+  "interaction": "Move horizontally or use the arrow keys to shift the crests behind the hardware. Move vertically to change the angle of the highlights.",
+  "kind": "Artwork",
+  "lists": {
+    "frames": [
+      1,
+      6
+    ],
+    "items": [
+      1,
+      2
+    ]
+  }
+}

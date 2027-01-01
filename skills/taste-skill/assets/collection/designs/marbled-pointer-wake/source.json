@@ -1,0 +1,15 @@
+{
+  "name": "Marbled pointer wake",
+  "section": "Marbled pointer wake",
+  "source": "The Power of Storytelling",
+  "reviewId": "R093",
+  "url": "https://storytelling.noomoagency.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/the-power-of-storytelling",
+  "observed": "2026-12-29",
+  "adaptation": "A ring of ink slides through a navy bath. The changing velocity field pulls pale streaks from its edges. A prepainted current provides a complete frame before any gesture.",
+  "interaction": "Paint with the pointer. The dye keeps circulating after each stroke. Change brush radius, cooling time, swirl strength and edge contrast. Turn drift off for a purely interactive field.",
+  "kind": "Background",
+  "award": "Site of the Day · Jun 8, 2026",
+  "recording": "https://www.awwwards.com/inspiration/mouse-interaction-shader-the-power-of-storytelling"
+}

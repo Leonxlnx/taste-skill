@@ -1,0 +1,108 @@
+{
+  "label": "Architectural studies",
+  "first": 3,
+  "wrap": true,
+  "swipe": 0.23,
+  "duration": 0.72,
+  "paper": "#d9d9d7",
+  "colors": [
+    "#151821"
+  ],
+  "items": [
+    {
+      "name": "Cube",
+      "src": "media/form/sky.webp",
+      "device": {
+        "src": "media/frames/pixel-9-pro-fold.webp",
+        "aspect": 1.07921,
+        "x": 0.03517,
+        "y": 0.0297,
+        "width": 0.93272,
+        "height": 0.93564,
+        "radius": 0.06271
+      },
+      "rotation": 0,
+      "focus": 0.5
+    },
+    {
+      "name": "Emergency",
+      "src": "media/form/flight.webp",
+      "device": {
+        "src": "media/frames/pixel-9-pro.webp",
+        "aspect": 0.48,
+        "x": 0.05667,
+        "y": 0.0336,
+        "width": 0.88333,
+        "height": 0.9328,
+        "radius": 0.0464
+      },
+      "rotation": 0,
+      "focus": 0.5
+    },
+    {
+      "name": "Tunnel",
+      "src": "media/form/passage.webp",
+      "device": {
+        "src": "media/frames/pixel-fold.webp",
+        "aspect": 1.05704,
+        "x": 0.0371,
+        "y": 0.04813,
+        "width": 0.91906,
+        "height": 0.89127,
+        "radius": 0.04456
+      },
+      "rotation": 90,
+      "focus": 0.5
+    },
+    {
+      "name": "Passage",
+      "src": "media/form/shadow.webp",
+      "device": {
+        "src": "media/frames/iphone-15-pro.webp",
+        "aspect": 0.48824,
+        "x": 0.05422,
+        "y": 0.02353,
+        "width": 0.88855,
+        "height": 0.94265,
+        "radius": 0.05
+      },
+      "rotation": 0,
+      "focus": 0.5
+    },
+    {
+      "name": "Linen",
+      "src": "media/form/wall.webp",
+      "device": {
+        "src": "media/frames/pixel-9-pro-fold.webp",
+        "aspect": 1.07921,
+        "x": 0.03517,
+        "y": 0.0297,
+        "width": 0.93272,
+        "height": 0.93564,
+        "radius": 0.06271
+      },
+      "rotation": 0,
+      "focus": 0.5
+    },
+    {
+      "name": "Chair",
+      "src": "media/form/seat.webp",
+      "device": {
+        "src": "media/frames/pixel-9-pro.webp",
+        "aspect": 0.48,
+        "x": 0.05667,
+        "y": 0.0336,
+        "width": 0.88333,
+        "height": 0.9328,
+        "radius": 0.0464
+      },
+      "rotation": 0,
+      "focus": 0.5
+    }
+  ],
+  "height": 0.642,
+  "spacing": 0.136,
+  "glare": 0.116,
+  "shadow": 0.23,
+  "muted": 0.21
+}

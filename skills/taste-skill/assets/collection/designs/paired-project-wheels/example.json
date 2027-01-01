@@ -1,0 +1,65 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 4,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#171b1c",
+  "ink": "#eff5e9",
+  "colors": [
+    "#aac7bc",
+    "#deede2",
+    "#b3c9df"
+  ],
+  "items": [
+    {
+      "name": "Sunrise",
+      "src": "media/valley/boardwalk.webp",
+      "mark": "media/fluent-garden/sun.png",
+      "year": "2025"
+    },
+    {
+      "name": "In bloom",
+      "src": "media/scenes/cereus.webp",
+      "mark": "media/fluent-garden/blossom.png",
+      "year": "2024"
+    },
+    {
+      "name": "Canopy",
+      "src": "media/valley/larches.webp",
+      "mark": "media/fluent-garden/herb.png",
+      "year": "2023"
+    },
+    {
+      "name": "Skyward",
+      "src": "media/scroll/solo.webp",
+      "mark": "media/fluent-garden/butterfly.png",
+      "year": "2022"
+    },
+    {
+      "name": "In red",
+      "src": "media/transit/poppy.webp",
+      "mark": "media/fluent-garden/tulip.png",
+      "year": "2021"
+    },
+    {
+      "name": "After rain",
+      "src": "media/scenes/cloud.webp",
+      "mark": "media/fluent-garden/droplet.png",
+      "year": "2020"
+    },
+    {
+      "name": "The forest",
+      "src": "media/scenes/golden.webp",
+      "mark": "media/fluent-garden/mushroom.png",
+      "year": "2019"
+    }
+  ],
+  "angle": 37,
+  "arc": 0.283,
+  "scale": 1,
+  "tilt": 0.68,
+  "spacing": 1.09
+}

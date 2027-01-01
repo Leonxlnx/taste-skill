@@ -1,0 +1,74 @@
+[
+  {
+    "file": "exact-fare.wav",
+    "title": "Exact Fare",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 960044,
+    "seconds": 10,
+    "sampleRate": 24000,
+    "channels": 2
+  },
+  {
+    "file": "window-seat.wav",
+    "title": "Window Seat",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 1024044,
+    "seconds": 10.666666666666666,
+    "sampleRate": 24000,
+    "channels": 2
+  },
+  {
+    "file": "underpass.wav",
+    "title": "Underpass",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 768044,
+    "seconds": 8,
+    "sampleRate": 24000,
+    "channels": 2
+  },
+  {
+    "file": "red-light.wav",
+    "title": "Red Light",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 1152044,
+    "seconds": 12,
+    "sampleRate": 24000,
+    "channels": 2
+  },
+  {
+    "file": "request-stop.wav",
+    "title": "Request Stop",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 768044,
+    "seconds": 8,
+    "sampleRate": 24000,
+    "channels": 2
+  },
+  {
+    "file": "walk-home.wav",
+    "title": "Walk Home",
+    "creator": "Tally Radio",
+    "license": "Original demo recording included with this example. See LICENSE.txt.",
+    "source": "sites/tally/score.mjs",
+    "notice": "Original music from the Tally Radio example. Composed and synthesized locally. No external samples.",
+    "bytes": 960044,
+    "seconds": 10,
+    "sampleRate": 24000,
+    "channels": 2
+  }
+]

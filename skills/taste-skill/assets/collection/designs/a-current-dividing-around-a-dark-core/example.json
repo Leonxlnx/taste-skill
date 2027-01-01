@@ -1,0 +1,22 @@
+{
+  "paper": "#090d16",
+  "colors": [
+    "#192d41",
+    "#6e8087",
+    "#d5e0dc",
+    "#fff4d9"
+  ],
+  "centerX": 0.529,
+  "centerY": 0.522,
+  "radius": 0.291,
+  "ratio": 1.034,
+  "angle": -8,
+  "sharpness": 0.71,
+  "eddies": 0.42,
+  "frequency": 26,
+  "seed": 694,
+  "scale": 1,
+  "grain": 0.25,
+  "speed": 0.46,
+  "strength": 1
+}

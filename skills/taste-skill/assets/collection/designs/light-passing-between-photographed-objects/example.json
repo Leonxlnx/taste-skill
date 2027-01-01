@@ -1,0 +1,38 @@
+{
+  "pointerX": 0.451,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.063,
+  "scale": 1.06,
+  "strength": 1,
+  "speed": 0.266,
+  "label": "Move the studio light from left to right",
+  "paper": "#070709",
+  "colors": [
+    "#ffd4a2",
+    "#abc9ff"
+  ],
+  "items": [
+    {
+      "name": "Side profile",
+      "src": "media/lights/camera-rig-0.webp"
+    },
+    {
+      "name": "Front element",
+      "src": "media/lights/camera-rig-1.webp"
+    },
+    {
+      "name": "Viewfinder",
+      "src": "media/lights/camera-rig-2.webp"
+    }
+  ],
+  "tempo": 0.89,
+  "falloff": 0.44,
+  "temperature": 0.091,
+  "brightness": 1.04,
+  "cropY": 0.509,
+  "followCrop": 0.848
+}

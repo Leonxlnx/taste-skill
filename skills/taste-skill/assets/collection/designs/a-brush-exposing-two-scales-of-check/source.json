@@ -1,0 +1,14 @@
+{
+  "name": "A brush exposing two scales of check",
+  "section": "A brush exposing two scales of check",
+  "source": "Marga Navarro",
+  "reviewId": "R247",
+  "url": "https://www.itsmarga.me/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/marga-navarro",
+  "observed": "2026-12-29",
+  "adaptation": "A second gesture over an existing run changes the scale of the fabric. The two check sizes live in continuous scene coordinates, keeping the lettering registered above them.",
+  "interaction": "Paint two crossing paths, lift the pointer or leave between strokes, and press Escape or double-click to clear both passes. Edit the word, scale ratio, ink pairs, brush width and distortion.",
+  "kind": "Effect",
+  "award": "Site of the Day · Mar 31, 2025"
+}

@@ -1,0 +1,33 @@
+{
+  "text": "SOUND\nCLUB*",
+  "font": "\"Archivo\", Arial, sans-serif",
+  "weight": 900,
+  "paper": "#2138c3",
+  "transparent": false,
+  "colors": [
+    "#e9ff48",
+    "#fff8e6",
+    "#ff81ad"
+  ],
+  "colorBy": "row",
+  "token": "*",
+  "image": "",
+  "path": "",
+  "tint": false,
+  "markSize": 0.91,
+  "angle": 11,
+  "variation": 0.085,
+  "gap": 0.024,
+  "wordSpace": 0.29,
+  "baseline": 0.96,
+  "safeTop": 0.025,
+  "inset": 0.027,
+  "scale": 1,
+  "fit": "display",
+  "seed": 214,
+  "strength": 1,
+  "speed": 0.23,
+  "lift": 0.17,
+  "interactive": true,
+  "label": ""
+}

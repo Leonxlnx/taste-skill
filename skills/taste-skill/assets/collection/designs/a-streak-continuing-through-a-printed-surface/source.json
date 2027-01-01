@@ -1,0 +1,13 @@
+{
+  "name": "A streak continuing through a printed surface",
+  "section": "A streak continuing through a printed surface",
+  "source": "Stripe",
+  "reviewId": "R323",
+  "url": "https://stripe.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "A band of color passes through a festival credential. The same light widens on the wall, cuts sharply through the printed area and passes behind the name.",
+  "interaction": "Change the print stock, tilt, colors, stripe width, light position and branding. Replace the whole credential with an alpha mask and a transparent detail layer.",
+  "kind": "Effect"
+}

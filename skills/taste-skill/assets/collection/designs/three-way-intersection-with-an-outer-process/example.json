@@ -1,0 +1,44 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#fffaf6",
+  "ink": "#372e2c",
+  "colors": [
+    "#efa276",
+    "#7cc5d5",
+    "#eadd72",
+    "#653d52"
+  ],
+  "sets": [
+    "Habitat",
+    "Climate",
+    "People"
+  ],
+  "shared": "Park",
+  "stages": [
+    {
+      "name": "Map",
+      "members": "1,2"
+    },
+    {
+      "name": "Interview",
+      "members": "3"
+    },
+    {
+      "name": "Design",
+      "members": "1,2,3"
+    },
+    {
+      "name": "Monitor",
+      "members": "1,3"
+    }
+  ],
+  "angle": -150,
+  "loopAngle": -90,
+  "focus": 3,
+  "alpha": 0.349,
+  "offset": 0.71,
+  "extent": 0.798,
+  "weight": 1.074,
+  "orbit": 0.881
+}

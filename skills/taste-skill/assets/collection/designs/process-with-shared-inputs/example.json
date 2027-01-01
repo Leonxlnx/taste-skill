@@ -1,0 +1,42 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#14191c",
+  "ink": "#f7f5ee",
+  "colors": [
+    "#efb159",
+    "#aec0c8"
+  ],
+  "stages": [
+    {
+      "name": "Sketch",
+      "src": "media/devicon/figma.png"
+    },
+    {
+      "name": "Assemble",
+      "src": "media/devicon/astro.png"
+    },
+    {
+      "name": "Test",
+      "src": "media/devicon/nodejs.png"
+    },
+    {
+      "name": "Ship",
+      "src": "media/devicon/docker.png"
+    }
+  ],
+  "input": {
+    "name": "Version history",
+    "src": "media/devicon/git.png"
+  },
+  "radius": 12,
+  "stroke": 1.44,
+  "arrowSize": 6.25,
+  "reverse": false,
+  "rounded": 11,
+  "speed": 0.245,
+  "layout": "Stages",
+  "roles": "Name|Task|Date",
+  "weight": 480,
+  "progress": 1
+}

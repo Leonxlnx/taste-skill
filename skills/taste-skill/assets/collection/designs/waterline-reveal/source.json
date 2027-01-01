@@ -1,0 +1,13 @@
+{
+  "name": "Waterline reveal",
+  "section": "Raise a product or word through a liquid surface",
+  "source": "Headspace",
+  "reviewId": "R422",
+  "url": "https://www.headspace.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.headspace.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A product, logo or short word rises between two layers of liquid. The foreground bends and reflects the submerged part of the subject. At full exposure the liquid clears the actual silhouette.",
+  "interaction": "Drag horizontally across the artwork to change the water level. Tap or press Space to lift the subject clear or lower it again. The arrow keys adjust exposure. Home and End take you to the two extremes.",
+  "kind": "Effect"
+}

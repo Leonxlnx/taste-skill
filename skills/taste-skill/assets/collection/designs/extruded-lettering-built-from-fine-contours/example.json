@@ -1,0 +1,28 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.19,
+  "follow": true,
+  "returnHome": false,
+  "label": "Change the projection of the letter contours",
+  "text": "RESONANCE",
+  "paper": "#f5f4fb",
+  "ink": "#182954",
+  "colors": [
+    "#faeeef",
+    "#e5f6ef"
+  ],
+  "weight": 480,
+  "tracking": -0.034,
+  "margin": 0.022,
+  "capHeight": 0.322,
+  "progress": 1,
+  "depth": 1.04,
+  "copies": 76,
+  "stroke": 0.81,
+  "convergence": 0.008,
+  "falloff": 0.61,
+  "crop": 0.082,
+  "vanish": 0.47
+}

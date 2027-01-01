@@ -1,0 +1,54 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Explore the halftone portrait group",
+  "paper": "#fdfcf9",
+  "ink": "#f13f22",
+  "grid": 9,
+  "density": 1,
+  "scale": 0.988,
+  "pitch": 3.72,
+  "screen": 14,
+  "softness": 1.04,
+  "spread": 1,
+  "seed": 185,
+  "grain": 0.17,
+  "items": [
+    {
+      "src": "media/outdoor/outdoor-28.webp",
+      "name": "Street light",
+      "profile": "28",
+      "eyeX": 0.66,
+      "eyeY": 0.073,
+      "size": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "light": 1.04
+    },
+    {
+      "name": "Unspoken",
+      "src": "media/outdoor/outdoor-17.webp",
+      "profile": "17",
+      "eyeX": 0.425,
+      "eyeY": 0.336,
+      "size": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "light": 1.31
+    },
+    {
+      "name": "After Dark",
+      "src": "media/outdoor/outdoor-8.webp",
+      "profile": "8",
+      "eyeX": 0.34,
+      "eyeY": 0.25,
+      "size": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "light": 1.15
+    }
+  ]
+}

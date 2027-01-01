@@ -1,0 +1,38 @@
+.print-spread {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:100%;
+  user-select:none; touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.print-spread .ps-print {
+  appearance:none; position:absolute; inset:0 auto auto 0; margin:0; border:0;
+  display:block; padding:0; background:none; color:inherit; font:inherit; text-align:center;
+  container-type:inline-size; touch-action:none; cursor:grab; transform-origin:center;
+  filter:drop-shadow(0 1px 1.5px rgb(39 21 5 / var(--shadow))) drop-shadow(4px 8px 11px rgb(39 21 5 / calc(var(--shadow)*.6)));
+  transition:transform var(--travel) cubic-bezier(.2,.8,.2,1),filter .24s;
+}
+.print-spread .ps-paper {
+  display:flex; flex-direction:column; box-sizing:border-box; width:100%; height:100%;
+  overflow:hidden; background:var(--paper); pointer-events:none;
+}
+.print-spread .ps-print:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.print-spread .ps-print.ps-held { cursor:grabbing; transition:none }
+.print-spread .ps-print:is(.ps-held, [aria-pressed=true]) {
+  filter:drop-shadow(1px 2px 3px rgb(39 21 5 / var(--shadow))) drop-shadow(7px 15px 19px rgb(39 21 5 / var(--shadow)));
+}
+.print-spread .ps-print[aria-pressed=true] { cursor:zoom-out }
+.print-spread .ps-image { display:block; width:100%; height:100%; min-height:0; object-fit:cover; flex:1 1 0% }
+.print-spread .ps-photo { padding:4cqw 4cqw 3cqw }
+.print-spread .ps-note { font-size:12cqw; line-height:1; padding-top:2cqw; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.print-spread .ps-stamp {
+  padding:5cqw;
+  mask:linear-gradient(black 0 0) center / 94% 94% no-repeat,
+    radial-gradient(circle at top,transparent .92cqw,black 1.1cqw) top / 4.2cqw 5cqw round no-repeat,
+    radial-gradient(circle at bottom,transparent .92cqw,black 1.1cqw) bottom / 4.2cqw 5cqw round no-repeat,
+    radial-gradient(circle at left,transparent .92cqw,black 1.1cqw) left / 5cqw 4.2cqw no-repeat round,
+    radial-gradient(circle at right,transparent .92cqw,black 1.1cqw) right / 5cqw 4.2cqw no-repeat round;
+}
+.print-spread[data-interactive=false],.print-spread[data-interactive=false] .ps-print {
+  touch-action:auto; cursor:inherit; pointer-events:none
+}
+@media (prefers-reduced-motion:reduce) {
+  .print-spread .ps-print { transition:none }
+}

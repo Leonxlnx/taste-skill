@@ -1,0 +1,334 @@
+{
+  "heading": "Ways of Looking",
+  "searchLabel": "Find a painting",
+  "searchHint": "Painting, artist or topic",
+  "noResults": "Try a different title, artist or topic.",
+  "shuffleLabel": "Surprise me",
+  "resetLabel": "Overview",
+  "expandLabel": "Enlarge painting",
+  "closeLabel": "Close",
+  "font": "Inter Tight",
+  "headingFont": "Newsreader",
+  "header": "#faf9f5",
+  "rule": "#cdcabe",
+  "thumbnailSize": 1.15,
+  "diagram": {
+    "title": "Painting",
+    "font": "Inter Tight",
+    "paper": "#f6f4ee",
+    "ink": "#24251d",
+    "muted": "#41433a",
+    "line": "#bdbdb0",
+    "accent": "#9e4326",
+    "weight": 1,
+    "scale": 1.08,
+    "focusFade": 0.78
+  },
+  "featured": [
+    "fan",
+    "waves",
+    "satin"
+  ],
+  "topics": [
+    {
+      "name": "Colour",
+      "cover": "irises",
+      "studies": [
+        {
+          "id": "irises",
+          "name": "Hue",
+          "prompt": "Pick out the blues",
+          "teaser": "How many shades of blue can you find in a single bunch of irises?",
+          "image": "media/museum/m436528.webp",
+          "alt": "Blue irises spilling out of a pale vase on a green table.",
+          "crop": [
+            62,
+            49,
+            1.65
+          ],
+          "work": "Irises",
+          "artist": "Vincent van Gogh",
+          "date": "1890",
+          "note": "The blue petals come close to purple in the shadows. Follow the stems down to the table and blue gives way to green, with a little of both in the glassy vase.",
+          "related": "waves"
+        },
+        {
+          "id": "fan",
+          "name": "Accent",
+          "prompt": "Follow a flash of red",
+          "teaser": "A skirt, a flower bed and a rooster. See how one warm colour pulls a garden together.",
+          "image": "media/museum/m436965.webp",
+          "alt": "A family resting on grass beside chickens and a man tending flower beds.",
+          "crop": [
+            57,
+            48,
+            1.75
+          ],
+          "work": "The Monet Family in Their Garden at Argenteuil",
+          "artist": "Édouard Manet",
+          "date": "1874",
+          "note": "Start with the patch of red on the white skirt. Look up to the flowers under the trees, then down to the rooster on the left. Those three touches of red carry your eye across the lawn.",
+          "related": "yellow"
+        },
+        {
+          "id": "yellow",
+          "name": "Contrast",
+          "prompt": "Fill the room with yellow",
+          "teaser": "Against a wall of gold, even the shadows on a white sleeve turn green.",
+          "image": "media/museum/m459123.webp",
+          "alt": "A woman supporting a baby dressed in white against a yellow background.",
+          "crop": [
+            39,
+            38,
+            1.7
+          ],
+          "work": "Madame Roulin and Her Baby",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "note": "Look at the patch of white beside the baby's cheek. Green strokes separate the bonnet from the yellow wall. Find the same green again at the edge of each sleeve.",
+          "related": "irises"
+        }
+      ]
+    },
+    {
+      "name": "Light",
+      "cover": "shadow",
+      "studies": [
+        {
+          "id": "window",
+          "name": "Daylight",
+          "prompt": "Find the window",
+          "teaser": "A bright sleeve tells you which way the light travels across a quiet room.",
+          "image": "media/museum/m437880.webp",
+          "alt": "A musician holding a lute near a tall window in a dim room.",
+          "crop": [
+            38,
+            48,
+            2.4
+          ],
+          "work": "Young Woman with a Lute",
+          "artist": "Johannes Vermeer",
+          "date": "c. 1662–63",
+          "note": "The window is barely visible at the left edge. Light picks out the woman's forehead and sleeve, then fades across the body of the lute. Her gaze takes you back to its source.",
+          "related": "shadow"
+        },
+        {
+          "id": "shadow",
+          "name": "Shade",
+          "prompt": "Let a face emerge",
+          "teaser": "Trace the edge of a dark coat as it slips into the brown behind it.",
+          "image": "media/museum/m437397.webp",
+          "alt": "A man in a dark cap and brown coat with light falling on one side of his face.",
+          "crop": [
+            49,
+            34,
+            1.9
+          ],
+          "work": "Self-Portrait",
+          "artist": "Rembrandt van Rijn",
+          "date": "1660",
+          "note": "The hat meets the background in a crisp dark line. Lower down, the shoulder almost disappears. Compare these edges with the small, bright strokes over the brow.",
+          "related": "straw"
+        },
+        {
+          "id": "glow",
+          "name": "Glow",
+          "prompt": "Look into the glare",
+          "teaser": "The brightest part of this Venetian canal leaves almost no room for an outline.",
+          "image": "media/museum/m437853.webp",
+          "alt": "Boats and their reflections on a bright canal in Venice.",
+          "crop": [
+            45,
+            70,
+            1.5
+          ],
+          "work": "Venice, from the Porch of Madonna della Salute",
+          "artist": "J. M. W. Turner",
+          "date": "c. 1835",
+          "note": "Start at the distant buildings where sky and stone share the same pale gold. Come forward along the water. Each dark reflection makes the light beside it look brighter.",
+          "related": "window"
+        }
+      ]
+    },
+    {
+      "name": "Space",
+      "cover": "boat",
+      "studies": [
+        {
+          "id": "river",
+          "name": "Layers",
+          "prompt": "See past the storm",
+          "teaser": "A river winds between a wooded slope and hills that almost dissolve into the sky.",
+          "image": "media/museum/m10497.webp",
+          "alt": "Storm clouds over a dark hillside and a sunlit bend in a river.",
+          "crop": [
+            67,
+            69,
+            1.9
+          ],
+          "work": "The Oxbow",
+          "artist": "Thomas Cole",
+          "date": "1836",
+          "note": "Follow the broken trunk at the left down to the sunlit river. Behind the bend lies another strip of land. Each layer grows paler and less distinct toward the horizon.",
+          "related": "glow"
+        },
+        {
+          "id": "harvest",
+          "name": "Scale",
+          "prompt": "Count the harvesters",
+          "teaser": "Workers become dots as your eye crosses a wide field of wheat.",
+          "image": "media/museum/m435809.webp",
+          "alt": "Workers cutting wheat and resting under a tree in a rolling landscape.",
+          "crop": [
+            66,
+            79,
+            1.7
+          ],
+          "work": "The Harvesters",
+          "artist": "Pieter Bruegel the Elder",
+          "date": "1565",
+          "note": "Start with the resting figure stretched out under the tree. Compare his size with the cutters on the left and the tiny figures beyond them. The people give the field its depth.",
+          "related": "river"
+        },
+        {
+          "id": "boat",
+          "name": "Crop",
+          "prompt": "Climb into the boat",
+          "teaser": "Cut off the horizon and the water seems to rise right up behind the passengers.",
+          "image": "media/museum/m436947.webp",
+          "alt": "Two passengers in a wooden boat surrounded by brilliant blue water.",
+          "crop": [
+            54,
+            35,
+            1.55
+          ],
+          "work": "Boating",
+          "artist": "Édouard Manet",
+          "date": "1874",
+          "note": "The frame cuts through the sail and the woman's skirt. With the shore outside the picture, you see water all the way to the top. Where would you be sitting?",
+          "related": "hands"
+        }
+      ]
+    },
+    {
+      "name": "Motion",
+      "cover": "waves",
+      "studies": [
+        {
+          "id": "waves",
+          "name": "Rhythm",
+          "prompt": "Watch the wind",
+          "teaser": "Follow a curve from the wheat to the hills and up into a rolling sky.",
+          "image": "media/museum/m436535.webp",
+          "alt": "A golden field with tall cypresses, blue hills and curling banks of cloud.",
+          "crop": [
+            76,
+            36,
+            1.65
+          ],
+          "work": "Wheat Field with Cypresses",
+          "artist": "Vincent van Gogh",
+          "date": "1889",
+          "note": "Trace the small arcs of gold in the foreground. They grow into long blue ridges and broad curls of cloud. Only the tall, dark trees run straight across this rhythm.",
+          "related": "harvest"
+        },
+        {
+          "id": "hands",
+          "name": "Gesture",
+          "prompt": "Read the hands",
+          "teaser": "A brush, a drawing board and an outstretched hand make a path across the studio.",
+          "image": "media/museum/m11797.webp",
+          "alt": "Artists holding a drawing board and brushes in a studio with a large easel.",
+          "crop": [
+            40,
+            45,
+            1.6
+          ],
+          "work": "The American School",
+          "artist": "Matthew Pratt",
+          "date": "1765",
+          "note": "The standing figure leans in from the left. Follow his arm to the seated man's hand, then up the slant of the drawing board. The gestures tie three figures together.",
+          "related": "pause"
+        },
+        {
+          "id": "pause",
+          "name": "Pause",
+          "prompt": "Hold a moment still",
+          "teaser": "One card hangs in the air as the builder turns to look at you.",
+          "image": "media/museum/m436821.webp",
+          "alt": "A girl in a white dress looking up from a house of playing cards.",
+          "crop": [
+            53,
+            38,
+            1.6
+          ],
+          "work": "Girl Building a House of Cards",
+          "artist": "Thomas Frye",
+          "date": "mid-18th century",
+          "note": "One hand holds a card at an angle. The other rests beside the fragile structure. Her eyes meet yours while the next move waits. Imagine where the card will land.",
+          "related": "fan"
+        }
+      ]
+    },
+    {
+      "name": "Texture",
+      "cover": "straw",
+      "studies": [
+        {
+          "id": "leather",
+          "name": "Leather",
+          "prompt": "Look for signs of wear",
+          "teaser": "A few rough marks pick out scuffed toes and creases in an old pair of shoes.",
+          "image": "media/museum/m436533.webp",
+          "alt": "A pair of worn brown shoes with loose laces on a tiled floor.",
+          "crop": [
+            47,
+            52,
+            1.5
+          ],
+          "work": "Shoes",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "note": "Look at the pale, broken patches on each toe. They give the leather a scraped surface. Compare the long, clean lines of the laces as they cross these rough marks.",
+          "related": "satin"
+        },
+        {
+          "id": "satin",
+          "name": "Satin",
+          "prompt": "Catch the shimmer",
+          "teaser": "What makes a handful of pale blue streaks read as folds of satin?",
+          "image": "media/museum/m459106.webp",
+          "alt": "A woman in a blue satin evening dress resting her arms on a gold chair.",
+          "crop": [
+            29,
+            69,
+            2.05
+          ],
+          "work": "Princesse de Broglie",
+          "artist": "Jean Auguste Dominique Ingres",
+          "date": "1851–53",
+          "note": "On the left of the skirt, each narrow flash of blue sits beside a deep fold. Move up to the sleeve. The highlights break into tiny spots where satin meets lace.",
+          "related": "boat"
+        },
+        {
+          "id": "straw",
+          "name": "Straw",
+          "prompt": "Follow the weave",
+          "teaser": "Short strokes of yellow turn the corner of a hat and gather around the brim.",
+          "image": "media/museum/m436532.webp",
+          "alt": "A bearded man in a bright yellow straw hat and striped jacket.",
+          "crop": [
+            50,
+            29,
+            1.4
+          ],
+          "work": "Self-Portrait with a Straw Hat",
+          "artist": "Vincent van Gogh",
+          "date": "1887",
+          "note": "The strokes curve around the crown of the hat. On the jacket they fall in long upright stripes. Two directions of the brush suggest two very different materials.",
+          "related": "leather"
+        }
+      ]
+    }
+  ]
+}

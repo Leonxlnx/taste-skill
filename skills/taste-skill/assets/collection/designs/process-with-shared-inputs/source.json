@@ -1,0 +1,19 @@
+{
+  "name": "Process with shared inputs",
+  "section": "Process with shared inputs",
+  "source": "Linear",
+  "reviewId": "R126",
+  "url": "https://linear.app/",
+  "sourceLabel": "Official site",
+  "reference": "https://linear.app/",
+  "observed": "2026-12-29",
+  "adaptation": "A shared source line feeds four stages through measured tap points under each mark. The flow turns vertically on phones, with the input label above its branch rail.",
+  "interaction": "Add, remove or reorder the stages. Set the shared source and direction, change the routing, glyphs, connector corners and line weight.",
+  "kind": "Data",
+  "lists": {
+    "stages": [
+      1,
+      9
+    ]
+  }
+}

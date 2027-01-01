@@ -1,0 +1,385 @@
+{
+  "product": "Leica M3",
+  "font": "Archivo",
+  "paper": "#101010",
+  "ink": "#f4f3ee",
+  "muted": "#c6c5c0",
+  "accent": "#dfb67c",
+  "rule": "#4a4946",
+  "headingScale": 1,
+  "headingWeight": 630,
+  "tracking": -0.034,
+  "uppercase": true,
+  "sectionLabel": "Camera specifications",
+  "viewLabel": "Camera views",
+  "previousLabel": "Previous view",
+  "nextLabel": "Next view",
+  "inspectLabel": "View detail",
+  "returnLabel": "Full view",
+  "start": 0,
+  "turntable": {
+    "font": "\"Archivo\", sans-serif",
+    "captionFont": "\"IBM Plex Mono\", monospace",
+    "label": "Rotate the rangefinder",
+    "wrap": true,
+    "swipe": 0.045,
+    "duration": 0.64,
+    "colors": [
+      "#3a3935",
+      "#e1bd81"
+    ],
+    "items": [
+      {
+        "name": "0°",
+        "src": "media/turntable/camera-view-00.webp"
+      },
+      {
+        "name": "10°",
+        "src": "media/turntable/camera-view-01.webp"
+      },
+      {
+        "name": "20°",
+        "src": "media/turntable/camera-view-02.webp"
+      },
+      {
+        "name": "30°",
+        "src": "media/turntable/camera-view-03.webp"
+      },
+      {
+        "name": "40°",
+        "src": "media/turntable/camera-view-04.webp"
+      },
+      {
+        "name": "50°",
+        "src": "media/turntable/camera-view-05.webp",
+        "offsetX": -0.009
+      },
+      {
+        "name": "60°",
+        "src": "media/turntable/camera-view-06.webp",
+        "offsetX": -0.033
+      },
+      {
+        "name": "70°",
+        "src": "media/turntable/camera-view-07.webp",
+        "offsetX": -0.071
+      },
+      {
+        "name": "80°",
+        "src": "media/turntable/camera-view-08.webp",
+        "offsetX": -0.101
+      },
+      {
+        "name": "90°",
+        "src": "media/turntable/camera-view-09.webp",
+        "offsetX": -0.11
+      },
+      {
+        "name": "100°",
+        "src": "media/turntable/camera-view-10.webp",
+        "offsetX": -0.101
+      },
+      {
+        "name": "110°",
+        "src": "media/turntable/camera-view-11.webp",
+        "offsetX": -0.071
+      },
+      {
+        "name": "120°",
+        "src": "media/turntable/camera-view-12.webp",
+        "offsetX": -0.033
+      },
+      {
+        "name": "130°",
+        "src": "media/turntable/camera-view-13.webp",
+        "offsetX": -0.009
+      },
+      {
+        "name": "140°",
+        "src": "media/turntable/camera-view-14.webp"
+      },
+      {
+        "name": "150°",
+        "src": "media/turntable/camera-view-15.webp"
+      },
+      {
+        "name": "160°",
+        "src": "media/turntable/camera-view-16.webp"
+      },
+      {
+        "name": "170°",
+        "src": "media/turntable/camera-view-17.webp"
+      },
+      {
+        "name": "180°",
+        "src": "media/turntable/camera-view-18.webp"
+      },
+      {
+        "name": "190°",
+        "src": "media/turntable/camera-view-19.webp"
+      },
+      {
+        "name": "200°",
+        "src": "media/turntable/camera-view-20.webp"
+      },
+      {
+        "name": "210°",
+        "src": "media/turntable/camera-view-21.webp"
+      },
+      {
+        "name": "220°",
+        "src": "media/turntable/camera-view-22.webp"
+      },
+      {
+        "name": "230°",
+        "src": "media/turntable/camera-view-23.webp",
+        "offsetX": 0.009
+      },
+      {
+        "name": "240°",
+        "src": "media/turntable/camera-view-24.webp",
+        "offsetX": 0.033
+      },
+      {
+        "name": "250°",
+        "src": "media/turntable/camera-view-25.webp",
+        "offsetX": 0.071
+      },
+      {
+        "name": "260°",
+        "src": "media/turntable/camera-view-26.webp",
+        "offsetX": 0.101
+      },
+      {
+        "name": "270°",
+        "src": "media/turntable/camera-view-27.webp",
+        "offsetX": 0.11
+      },
+      {
+        "name": "280°",
+        "src": "media/turntable/camera-view-28.webp",
+        "offsetX": 0.101
+      },
+      {
+        "name": "290°",
+        "src": "media/turntable/camera-view-29.webp",
+        "offsetX": 0.071
+      },
+      {
+        "name": "300°",
+        "src": "media/turntable/camera-view-30.webp",
+        "offsetX": 0.033
+      },
+      {
+        "name": "310°",
+        "src": "media/turntable/camera-view-31.webp",
+        "offsetX": 0.009
+      },
+      {
+        "name": "320°",
+        "src": "media/turntable/camera-view-32.webp"
+      },
+      {
+        "name": "330°",
+        "src": "media/turntable/camera-view-33.webp"
+      },
+      {
+        "name": "340°",
+        "src": "media/turntable/camera-view-34.webp"
+      },
+      {
+        "name": "350°",
+        "src": "media/turntable/camera-view-35.webp"
+      }
+    ],
+    "size": 0.7,
+    "depth": 0.53
+  },
+  "views": [
+    {
+      "title": "Overview",
+      "frame": 34,
+      "rows": [
+        {
+          "name": "Type",
+          "value": "Rangefinder"
+        },
+        {
+          "name": "Film format",
+          "value": "35 mm"
+        },
+        {
+          "name": "Lens mount",
+          "value": "Leica M"
+        },
+        {
+          "name": "Lens",
+          "value": "Summilux-M 50 mm"
+        },
+        {
+          "name": "Maximum aperture",
+          "value": "ƒ/1.4"
+        },
+        {
+          "name": "Body finish",
+          "value": "Black paint"
+        }
+      ],
+      "detail": {
+        "name": "Lens barrel and finder",
+        "x": 0.525,
+        "y": 0.48,
+        "width": 0.458,
+        "src": "media/turntable/camera-view-33.webp"
+      }
+    },
+    {
+      "title": "Optics",
+      "frame": 1,
+      "rows": [
+        {
+          "name": "Lens",
+          "value": "Summilux-M"
+        },
+        {
+          "name": "Focal length",
+          "value": "50 mm"
+        },
+        {
+          "name": "Maximum aperture",
+          "value": "ƒ/1.4"
+        },
+        {
+          "name": "Minimum aperture",
+          "value": "ƒ/16"
+        },
+        {
+          "name": "Filter size",
+          "value": "E46"
+        },
+        {
+          "name": "Lens number",
+          "value": "4004490"
+        }
+      ],
+      "detail": {
+        "name": "Front element and engraved lens ring",
+        "x": 0.56,
+        "y": 0.703,
+        "width": 0.39,
+        "src": "media/turntable/camera-detail-00.webp"
+      }
+    },
+    {
+      "title": "Controls",
+      "frame": 10,
+      "rows": [
+        {
+          "name": "Film advance",
+          "value": "Thumb lever"
+        },
+        {
+          "name": "Shutter release",
+          "value": "Threaded"
+        },
+        {
+          "name": "Speed control",
+          "value": "Knurled dial"
+        },
+        {
+          "name": "Fastest setting",
+          "value": "1/1000 s"
+        },
+        {
+          "name": "Lens index",
+          "value": "Red dot"
+        },
+        {
+          "name": "Grip",
+          "value": "Textured wrap"
+        }
+      ],
+      "detail": {
+        "name": "Shutter release and winding lever",
+        "x": 0.504,
+        "y": 0.294,
+        "width": 0.334,
+        "src": "media/turntable/camera-detail-09.webp"
+      }
+    },
+    {
+      "title": "Film back",
+      "frame": 19,
+      "rows": [
+        {
+          "name": "Eyepiece",
+          "value": "Upper left"
+        },
+        {
+          "name": "Flash sockets",
+          "value": "2"
+        },
+        {
+          "name": "Reminder dial",
+          "value": "DIN / ASA"
+        },
+        {
+          "name": "ASA scale",
+          "value": "4 – 1300"
+        },
+        {
+          "name": "Body number",
+          "value": "785000"
+        },
+        {
+          "name": "Origin",
+          "value": "Wetzlar, Germany"
+        }
+      ],
+      "detail": {
+        "name": "Film reminder dial",
+        "x": 0.498,
+        "y": 0.605,
+        "width": 0.238,
+        "src": "media/turntable/camera-detail-18.webp"
+      }
+    },
+    {
+      "title": "Focusing",
+      "frame": 28,
+      "rows": [
+        {
+          "name": "Focus",
+          "value": "Manual"
+        },
+        {
+          "name": "Focusing ring",
+          "value": "Ribbed"
+        },
+        {
+          "name": "Near mark",
+          "value": "0.7 m"
+        },
+        {
+          "name": "Metric scale",
+          "value": "White"
+        },
+        {
+          "name": "Imperial scale",
+          "value": "Amber"
+        },
+        {
+          "name": "Aperture control",
+          "value": "Front ring"
+        }
+      ],
+      "detail": {
+        "name": "Distance scales and focus ring",
+        "x": 0.305,
+        "y": 0.523,
+        "width": 0.352,
+        "src": "media/turntable/camera-view-27.webp"
+      }
+    }
+  ]
+}

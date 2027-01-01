@@ -1,0 +1,6 @@
+.view-contour-reveal{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-contour-reveal>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-contour-reveal{pointer-events:none}
+.view-contour-reveal > button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;appearance:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;pointer-events:auto}
+.view-contour-reveal > button:focus-visible{outline:2px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 5px #17202d}
+.view-contour-reveal > button[hidden]{display:none}

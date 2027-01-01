@@ -1,0 +1,55 @@
+{
+  "image": "media/preserves/bottle.webp",
+  "pointerX": 0.814,
+  "pointerY": 0.499,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Citrus cordial",
+  "paper": "#efe6d5",
+  "colors": [
+    "#7c1d01",
+    "#d4550d",
+    "#f0b22c"
+  ],
+  "items": [
+    {
+      "name": "Blood orange",
+      "src": "media/cuts/blood.webp",
+      "x": 0.404,
+      "y": 0.492,
+      "radius": 0.3
+    },
+    {
+      "name": "Orange",
+      "src": "media/cuts/half.webp",
+      "x": 0.695,
+      "y": 0.51,
+      "radius": 0.437
+    },
+    {
+      "name": "Lemon",
+      "src": "media/cuts/lemons.webp",
+      "x": 0.599,
+      "y": 0.51,
+      "radius": 0.193
+    }
+  ],
+  "profile": "M362 106 L638 106 L643 201 Q644 224 689 259 C748 295 766 335 766 387 L766 903 Q766 948 733 948 Q500 956 266 948 Q234 947 234 905 L234 387 C234 324 258 285 311 259 Q356 224 357 201Z",
+  "size": 0.918,
+  "slices": 24,
+  "across": 3,
+  "fruitSize": 0.435,
+  "steps": 9,
+  "dwell": 0.47,
+  "syrup": 0.73,
+  "shine": 0.82,
+  "cast": 0.73,
+  "seed": 330,
+  "grain": 0.187,
+  "speed": 0.634,
+  "registered": false,
+  "fillStart": 0.02,
+  "fillEnd": 0.98,
+  "portrait": 0.4
+}

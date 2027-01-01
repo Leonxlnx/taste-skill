@@ -1,0 +1,16 @@
+{
+  "name": "Illustrated bento",
+  "source": "Claude",
+  "url": "https://claude.com/",
+  "section": "Use cases · six previews pinned as one unit",
+  "observed": "2026-12-28",
+  "interaction": "Six coordinated visuals sit in cropped windows above individual summaries.",
+  "adaptation": "The six windows contain renders of working examples from this collection. Open a frame to inspect its complete image, or supply a destination for each tile.",
+  "kind": "gallery",
+  "reviewId": "A30",
+  "mobbin": "https://mobbin.com/sites/sections/9b6e13d2-5ede-4fef-89e8-3752ded72b6d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "originalReviewId": "U03c6fdfa09a0",
+  "reference": "https://mobbin.com/sites/sections/9b6e13d2-5ede-4fef-89e8-3752ded72b6d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

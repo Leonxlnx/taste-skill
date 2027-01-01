@@ -1,0 +1,30 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#332321",
+  "ink": "#332321",
+  "colors": [
+    "#fcdfb4",
+    "#ce4833",
+    "#5a3736",
+    "#f59378",
+    "#fffaf2"
+  ],
+  "image": "media/outdoor/outdoor-19.webp",
+  "name": "A winter portrait",
+  "caption": "Winter studies",
+  "detail": "December issue",
+  "centerX": 0.412,
+  "centerY": 0.482,
+  "scale": 0.963,
+  "spacing": 0,
+  "band": 0.637,
+  "offset": 0.128,
+  "lean": 27,
+  "captionX": 0.753,
+  "captionY": 0.759,
+  "parallax": 0.069,
+  "outline": "M108 306 Q108 294 114 269 L122 232 Q129 220 145 210 Q146 181 161 164 C167 144 157 136 170 117 Q183 87 198 65 Q203 52 230 41 Q263 31 293 43 Q320 43 329 76 Q345 98 356 139 L365 166 Q378 203 374 225 Q386 249 394 306 Z",
+  "maskWidth": 460,
+  "maskHeight": 306
+}

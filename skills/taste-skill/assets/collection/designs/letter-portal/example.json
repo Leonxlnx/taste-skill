@@ -1,0 +1,20 @@
+{
+  "letter": "S",
+  "image": "media/scroll/flock.webp",
+  "alt": "A flock rises above reeds in the last gold light of the day.",
+  "font": "Archivo, Arial, sans-serif",
+  "weight": 665,
+  "italic": false,
+  "background": "#181618",
+  "fallback": "#ed8f34",
+  "size": 0.865,
+  "widthRatio": 0.94,
+  "focusX": 0.32,
+  "focusY": 0.43,
+  "closeUp": 1.26,
+  "travel": 1.4,
+  "duration": 970,
+  "progress": 0,
+  "scrollable": true,
+  "wholeWord": false
+}

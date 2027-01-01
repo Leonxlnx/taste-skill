@@ -1,0 +1,20 @@
+{
+  "name": "Hinged picture rail with receding ends",
+  "section": "Hinged picture rail with receding ends",
+  "source": "Walrus",
+  "reviewId": "R208",
+  "url": "https://walrus-new.webflow.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/walrus",
+  "observed": "2026-12-29",
+  "adaptation": "A folded exhibition of archival posters keeps a planar front wall. Every print is split at the two shared hinges and its outer pieces recede into the side walls.",
+  "interaction": "Edit the room width, fold, return depth, gaps, poster ratio and ambient light. Drag across the room or select a print. For a live proof, send print:wall with the new sheet and set the viewing distance as you scroll.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 18, 2025",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

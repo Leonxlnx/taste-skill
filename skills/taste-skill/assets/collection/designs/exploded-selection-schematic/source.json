@@ -1,0 +1,19 @@
+{
+  "name": "Exploded selection schematic",
+  "section": "Exploded selection schematic",
+  "source": "Raycast",
+  "reviewId": "R120",
+  "url": "https://www.raycast.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.raycast.com/",
+  "observed": "2026-12-29",
+  "adaptation": "An exploded mixing surface floats above a dotted drafting field. The bezel has a real opening, the lower tray has recessed mounting points, and the selected waveform lifts out of its own routed slot.",
+  "interaction": "Move horizontally or use the arrow keys to spread the case apart. Move vertically to tip the assembly. Edit the tracks and select a channel to lift. The callout moves with the strip.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      8
+    ]
+  }
+}

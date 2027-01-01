@@ -1,0 +1,75 @@
+{
+  "label": "Mountain atlas",
+  "first": 1,
+  "wrap": true,
+  "swipe": 0.38,
+  "duration": 1.39,
+  "opened": false,
+  "paper": "#0a100e",
+  "colors": [
+    "#0a0c0b"
+  ],
+  "items": [
+    {
+      "name": "Boardwalk",
+      "src": "media/valley/boardwalk.webp"
+    },
+    {
+      "name": "Aspens",
+      "src": "media/valley/larches.webp"
+    },
+    {
+      "name": "Barn",
+      "src": "media/valley/house.webp"
+    },
+    {
+      "name": "Crest",
+      "src": "media/valley/hills.webp"
+    },
+    {
+      "name": "Meadow",
+      "src": "media/valley/trees.webp"
+    },
+    {
+      "name": "Village",
+      "src": "media/valley/village.webp"
+    },
+    {
+      "name": "Moraine",
+      "src": "media/valley/field.webp"
+    },
+    {
+      "name": "Ice",
+      "src": "media/valley/frost.webp"
+    },
+    {
+      "name": "Cabin",
+      "src": "media/valley/hut.webp"
+    },
+    {
+      "name": "Basin",
+      "src": "media/scenes/fog.webp"
+    },
+    {
+      "name": "Lake",
+      "src": "media/scenes/mist.webp"
+    },
+    {
+      "name": "Peaks",
+      "src": "media/scenes/cloud.webp"
+    },
+    {
+      "name": "Islands",
+      "src": "media/scenes/island.webp"
+    }
+  ],
+  "mainWidth": 0.568,
+  "mainHeight": 0.55,
+  "gutter": 0.008,
+  "parallax": 0.051,
+  "shadow": 0.37,
+  "speed": 0.186,
+  "filmstrip": false,
+  "wholeFrame": true,
+  "detail": 0.16
+}

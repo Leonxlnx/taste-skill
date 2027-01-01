@@ -1,0 +1,57 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0d100f",
+  "ink": "#f1f0eb",
+  "colors": [
+    "#ffd844",
+    "#ff8657",
+    "#9ba6a1",
+    "#1c2523"
+  ],
+  "src": "",
+  "selected": 2,
+  "panelName": "Loop console",
+  "stroke": 1.55,
+  "dot": 0.038,
+  "markers": [
+    {
+      "x": 0.189,
+      "y": 0.192,
+      "label": "Input gain",
+      "note": "Trim the input before recording. The row of lights tracks the loudest sample.",
+      "tone": 1
+    },
+    {
+      "x": 0.674,
+      "y": 0.191,
+      "label": "Loop window",
+      "note": "Move the two handles to choose the part that repeats. The highlighted portion is audible.",
+      "tone": 0
+    },
+    {
+      "x": 0.32,
+      "y": 0.593,
+      "label": "Sample bank",
+      "note": "Hold a pad to audition its sound. A second tap keeps the selection active.",
+      "tone": 0
+    },
+    {
+      "x": 0.709,
+      "y": 0.545,
+      "label": "Channel level",
+      "note": "Balance the new layer with the original while they play together.",
+      "tone": 1
+    },
+    {
+      "x": 0.859,
+      "y": 0.826,
+      "label": "Cue output",
+      "note": "Listen to the selected channel independently of the mix.",
+      "tone": 0
+    }
+  ],
+  "controls": true,
+  "legend": true,
+  "weight": 567
+}

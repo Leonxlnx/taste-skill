@@ -1,0 +1,14 @@
+{
+  "name": "Countermoving rows of photos and figures",
+  "section": "Countermoving rows of photos and figures",
+  "source": "Walrus",
+  "reviewId": "R209",
+  "url": "https://walrus-new.webflow.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/walrus",
+  "observed": "2026-12-29",
+  "adaptation": "A glass studio’s activity is split between two photographic strips. Measurements travel with their own captions. The two measured tracks wrap at independent lengths to avoid stutters.",
+  "interaction": "Select the strip or press Space to pause. Change both image and type records, add or remove items, set the color order and ratios or reverse the travel direction.",
+  "kind": "Data",
+  "award": "Site of the Day · Sep 18, 2025"
+}

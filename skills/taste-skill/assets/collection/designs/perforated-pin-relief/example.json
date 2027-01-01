@@ -1,0 +1,32 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "text": "K",
+  "mode": "Text",
+  "mask": "Alpha",
+  "weight": 862,
+  "threshold": 0.42,
+  "paper": "#e8e4de",
+  "ink": "#142c30",
+  "colors": [
+    "#006f64",
+    "#b9f08f",
+    "#f4f1cf"
+  ],
+  "shape": "Plate",
+  "label": "Press pins into the relief",
+  "angle": -11,
+  "shear": 0.427,
+  "scale": 0.966,
+  "columns": 39,
+  "tips": 0.362,
+  "amount": 0.183,
+  "seed": 272,
+  "grain": 0.119,
+  "speed": 0.387
+}

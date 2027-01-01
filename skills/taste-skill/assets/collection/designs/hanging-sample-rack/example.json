@@ -1,0 +1,65 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Textile samples",
+  "first": 7,
+  "wrap": true,
+  "swipe": 0.123,
+  "duration": 0.82,
+  "paper": "#e6dfd0",
+  "ink": "#28251f",
+  "colors": [
+    "#cec6b4",
+    "#efede3",
+    "#aba796"
+  ],
+  "items": [
+    {
+      "name": "Thread",
+      "src": "media/scenes/colors.webp"
+    },
+    {
+      "name": "Copper",
+      "src": "media/scenes/sheer.webp"
+    },
+    {
+      "name": "Net",
+      "src": "media/scenes/light.webp"
+    },
+    {
+      "name": "Swatch",
+      "src": "media/scenes/weave.webp"
+    },
+    {
+      "name": "Loom",
+      "src": "media/scenes/warp.webp"
+    },
+    {
+      "name": "Spool",
+      "src": "media/scenes/spools.webp"
+    },
+    {
+      "name": "Beam",
+      "src": "media/scenes/maker.webp"
+    },
+    {
+      "name": "Weave",
+      "src": "media/scenes/loom.webp"
+    },
+    {
+      "name": "Dye",
+      "src": "media/scenes/studio.webp"
+    }
+  ],
+  "size": 0.52,
+  "drop": 0.206,
+  "forward": 0.239,
+  "arc": 0.16,
+  "spacing": 0.094,
+  "swing": 0.61,
+  "stamp": true,
+  "rate": 0.38,
+  "speed": 0.21,
+  "grain": 0.19,
+  "seed": 904
+}

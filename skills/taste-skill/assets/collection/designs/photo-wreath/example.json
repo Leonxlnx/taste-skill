@@ -1,0 +1,150 @@
+{
+  "selectable": false,
+  "captionWeight": 470,
+  "label": "At the glass furnace",
+  "chapter": "[ Glassblowing ]",
+  "lead": "How does ",
+  "emphasis": "molten glass",
+  "ending": "\ntake shape?",
+  "font": "Newsreader, Georgia, serif",
+  "captionFont": "Inter Tight, sans-serif",
+  "fontSize": 0.065,
+  "weight": 400,
+  "background": "#faf6ee",
+  "ink": "#241e1a",
+  "grain": 0.048,
+  "diameter": 1,
+  "scale": 1,
+  "rotation": -19,
+  "travel": 150,
+  "start": 0.5,
+  "scrollLength": 1.7,
+  "items": [
+    {
+      "image": "media/scenes/torch.webp",
+      "alt": "Hands heating a glass tube",
+      "color": "#e99946",
+      "width": 0.129,
+      "ratio": 1.32,
+      "gap": 15,
+      "radius": 1
+    },
+    {
+      "image": "media/scroll/craft.webp",
+      "alt": "A glassworker at the furnace",
+      "color": "#352c24",
+      "width": 0.097,
+      "ratio": 1.28,
+      "gap": 33,
+      "radius": 1.015
+    },
+    {
+      "image": "media/scenes/glasses.webp",
+      "alt": "Goblets in blue and amber",
+      "color": "#fcf9f4",
+      "width": 0.055,
+      "ratio": 0.79,
+      "gap": 12,
+      "radius": 1.025
+    },
+    {
+      "image": "media/scenes/hotshop.webp",
+      "alt": "A worker bending over molten glass",
+      "color": "#653625",
+      "width": 0.116,
+      "ratio": 1.32,
+      "gap": 23,
+      "radius": 0.988
+    },
+    {
+      "image": "",
+      "alt": "",
+      "color": "#bd5630",
+      "width": 0.045,
+      "ratio": 1.45,
+      "gap": 32,
+      "radius": 1
+    },
+    {
+      "image": "media/scenes/smelt.webp",
+      "alt": "Two glassworkers beside the bench",
+      "color": "#423b33",
+      "width": 0.124,
+      "ratio": 1.23,
+      "gap": 13,
+      "radius": 1.015
+    },
+    {
+      "image": "media/scroll/crowd.webp",
+      "alt": "Visitors in a glassblowing studio",
+      "color": "#687986",
+      "width": 0.096,
+      "ratio": 1.34,
+      "gap": 32,
+      "radius": 1.025
+    },
+    {
+      "image": "",
+      "alt": "",
+      "color": "#41617e",
+      "width": 0.039,
+      "ratio": 0.755,
+      "gap": 21,
+      "radius": 0.98
+    },
+    {
+      "image": "media/scenes/bubble.webp",
+      "alt": "A glassblower cradling a glowing gather",
+      "color": "#e49c45",
+      "width": 0.087,
+      "ratio": 0.79,
+      "gap": 12,
+      "radius": 1.009
+    },
+    {
+      "image": "media/scenes/crafter.webp",
+      "alt": "A glassblower heating the end of a pipe",
+      "color": "#793824",
+      "width": 0.083,
+      "ratio": 1.24,
+      "gap": 13,
+      "radius": 1.04
+    },
+    {
+      "image": "",
+      "alt": "",
+      "color": "#ad9c84",
+      "width": 0.046,
+      "ratio": 1.41,
+      "gap": 77,
+      "radius": 1.02
+    },
+    {
+      "image": "",
+      "alt": "",
+      "color": "#e3a23d",
+      "width": 0.054,
+      "ratio": 1.28,
+      "gap": 28,
+      "radius": 1
+    },
+    {
+      "image": "media/scroll/bottles.webp",
+      "alt": "Blown glass vases with garden flowers",
+      "color": "#e2dac7",
+      "width": 0.122,
+      "ratio": 1.32,
+      "gap": 24,
+      "radius": 1
+    },
+    {
+      "image": "",
+      "alt": "",
+      "color": "#725d4b",
+      "width": 0.041,
+      "ratio": 1.75,
+      "gap": 25,
+      "radius": 0.996
+    }
+  ]
+}

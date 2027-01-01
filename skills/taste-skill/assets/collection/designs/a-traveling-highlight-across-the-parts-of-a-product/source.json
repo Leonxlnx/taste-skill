@@ -1,0 +1,19 @@
+{
+  "name": "A traveling highlight across the parts of a product",
+  "section": "A traveling highlight across the parts of a product",
+  "source": "DJI Mavic 4 Pro",
+  "reviewId": "R358",
+  "url": "https://www.dji.com/de/mavic-4-pro",
+  "sourceLabel": "Official site",
+  "reference": "https://www.dji.com/de/mavic-4-pro",
+  "observed": "2026-12-29",
+  "adaptation": "Four matched exposures direct the eye to a mechanical control or lens, with a linear-light mix between them. The label moves to the nearest free margin.",
+  "interaction": "Select a labeled part or move across the product. Give each detail a registered light pass, position and short caption. The export includes a script to rerender the passes.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      15
+    ]
+  }
+}

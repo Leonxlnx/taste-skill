@@ -1,0 +1,98 @@
+.lit-matrix {
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+}
+.lit-matrix .lm-key {
+  position:absolute;
+  appearance:none;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  transform:translate(-50%,-50%);
+  container-type:inline-size;
+  isolation:isolate;
+  border:none;
+  padding:0;
+  margin:0;
+  border-radius:var(--lm-radius);
+  color:#fff;
+  line-height:1;
+  transition:opacity var(--lm-speed), box-shadow var(--lm-speed);
+}
+.lit-matrix .lm-key[hidden] {display:none}
+.lit-matrix button.lm-key {cursor:pointer;touch-action:manipulation}
+.lit-matrix .lm-small {
+  --lm-boost:0;
+  --lm-incidence:calc(var(--lm-alpha) + var(--lm-boost));
+  opacity:var(--lm-incidence);
+  background:
+    linear-gradient(172deg, #0002, transparent 56%, #0001),
+    linear-gradient(130deg,color-mix(in srgb,var(--lm-a) 6%,transparent),color-mix(in srgb,var(--lm-b) 5%,transparent)),
+    var(--lm-base);
+  box-shadow:inset 0 1.15px 1.25px #ffffff42,inset 0 -1.2px 2px #0006, 0 2px 4px #0006;
+}
+.lit-matrix .lm-small::before,
+.lit-matrix .lm-small::after,
+.lit-matrix .lm-main::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:-1;
+}
+.lit-matrix .lm-small::before {
+  background:
+    radial-gradient(ellipse at 42% 42%,var(--lm-a),transparent 59%),
+    radial-gradient(ellipse at 61% 57%,var(--lm-b),transparent 58%);
+  opacity:calc(.235 * var(--lm-lamp) + .28 * var(--lm-boost));
+  transition:opacity var(--lm-speed);
+}
+.lit-matrix .lm-small::after {
+  box-shadow:inset 0 2cqw 16cqw #0004, inset 0 0 2cqw #fff1;
+  border-top:1.5cqw solid #fff1;
+  box-sizing:border-box;
+}
+.lit-matrix .lm-glyph {
+  display:block;
+  position:relative;
+  pointer-events:none;
+  filter:drop-shadow(0 1.8cqw 1.45cqw #0008);
+  transition:transform var(--lm-speed);
+}
+.lit-matrix .lm-original,
+.lit-matrix .lm-ink {display:block;width:100%;height:100%;object-fit:contain}
+.lit-matrix .lm-ink {
+  background:linear-gradient(125deg,var(--lm-a) 12%,var(--lm-b) 87%);
+  mask-size:contain;
+  mask-position:center;
+  mask-repeat:no-repeat;
+}
+.lit-matrix .lm-main {
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 68% 15%,#ffffff50,transparent 58%),
+    linear-gradient(176deg, color-mix(in srgb,var(--lm-face),white 16%),var(--lm-face) 52%,color-mix(in srgb,var(--lm-face),black 48%));
+  box-shadow:0 2px 4px #000a, 0 7px 12px #000a, 0 16px 38px #0009;
+}
+.lit-matrix .lm-main::before {
+  box-shadow:inset 0 1.1cqw 1.2cqw -.15cqw #ffffff8a, inset 0 -1.5cqw 2cqw -.55cqw #0004,
+    inset 0 0 7cqw #ffffff30;
+  background:radial-gradient(ellipse 52% 54% at 55% 40%,#fff5,transparent);
+}
+.lit-matrix .lm-main .lm-glyph {
+  filter:drop-shadow(0 .55cqw .25cqw #ffffff4d) drop-shadow(0 1.65cqw .75cqw #290b098c) drop-shadow(0 4cqw 2.45cqw #0004);
+}
+.lit-matrix .lm-main .lm-ink {
+  background:linear-gradient(154deg,#fff 25%,#fffaf5 48%,color-mix(in srgb,var(--lm-face),white 48%) 97%);
+}
+.lit-matrix .lm-key[aria-pressed=true],
+.lit-matrix .lm-key:focus-visible {opacity:1;z-index:3;outline:2px solid #fff;outline-offset:3px}
+.lit-matrix .lm-small[aria-pressed=true]:not(:focus-visible) {outline:1px solid var(--lm-a);z-index:1}
+.lit-matrix button.lm-key:active .lm-glyph {transform:translateY(3%) scale(.97)}
+@media(prefers-reduced-motion:reduce) {
+  .lit-matrix .lm-key,.lit-matrix .lm-glyph,.lit-matrix .lm-small::before {transition:none}
+}

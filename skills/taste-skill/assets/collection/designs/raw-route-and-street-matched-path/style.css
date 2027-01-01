@@ -1,0 +1,4 @@
+.view-raw-route-and-street-matched-path{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-raw-route-and-street-matched-path>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-raw-route-and-street-matched-path:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

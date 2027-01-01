@@ -1,0 +1,64 @@
+{
+  "label": "Posters in a folded room",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.29,
+  "duration": 0.64,
+  "paper": "#17161b",
+  "colors": [
+    "#0d0e15"
+  ],
+  "items": [
+    {
+      "name": "Buckingham Fountain",
+      "src": "media/prints/fountain.webp"
+    },
+    {
+      "name": "Let them grow",
+      "src": "media/prints/grow.webp"
+    },
+    {
+      "name": "They like winter in New York State",
+      "src": "media/prints/winter.webp"
+    },
+    {
+      "name": "New York City municipal airports",
+      "src": "media/prints/airport.webp"
+    },
+    {
+      "name": "Plains farms need trees",
+      "src": "media/prints/plains.webp"
+    },
+    {
+      "name": "Adler Planetarium",
+      "src": "media/prints/planetarium.webp"
+    },
+    {
+      "name": "Pueblos of the Southwest",
+      "src": "media/prints/pueblos.webp"
+    },
+    {
+      "name": "Know your birds",
+      "src": "media/prints/hawks.webp"
+    },
+    {
+      "name": "Prevent forest fire",
+      "src": "media/prints/fire.webp"
+    },
+    {
+      "name": "Spare our trees",
+      "src": "media/prints/trees.webp"
+    },
+    {
+      "name": "The national parks preserve wild life",
+      "src": "media/prints/wildlife.webp"
+    }
+  ],
+  "height": 0.665,
+  "fold": 0.312,
+  "perspective": 1.31,
+  "gutter": 0.046,
+  "shade": 0.38,
+  "aspect": 0.71,
+  "returnWidth": 0.46
+}

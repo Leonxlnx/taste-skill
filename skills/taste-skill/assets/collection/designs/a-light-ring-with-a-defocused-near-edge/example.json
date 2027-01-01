@@ -1,0 +1,23 @@
+{
+  "paper": "#200814",
+  "colors": [
+    "#490f2a",
+    "#9a326b",
+    "#f9aac9",
+    "#fff7f9"
+  ],
+  "radius": 0.387,
+  "aspect": 1.27,
+  "centerX": 0.5,
+  "centerY": 0.51,
+  "angle": 88,
+  "falloff": 2.76,
+  "near": 0.127,
+  "focus": 0.49,
+  "guard": 0.54,
+  "scale": 1,
+  "grain": 0.125,
+  "seed": 16,
+  "speed": 0.44,
+  "strength": 1
+}

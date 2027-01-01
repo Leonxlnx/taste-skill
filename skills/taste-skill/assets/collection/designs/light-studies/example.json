@@ -1,0 +1,52 @@
+{
+  "alt": "Night sky instruments",
+  "background": "#090a0d",
+  "surface": "#15171c",
+  "rim": "#424851",
+  "hot": "#fffdf8",
+  "lamp": "#397ffc",
+  "outline": "#626c84",
+  "columns": 4,
+  "phoneColumns": 2,
+  "gap": 0.058,
+  "size": 0.62,
+  "align": 0.5,
+  "weight": 0.88,
+  "spacing": 0.97,
+  "glow": 0.69,
+  "grain": 0.12,
+  "roughness": 0.16,
+  "threshold": 0.42,
+  "duration": 320,
+  "interactive": true,
+  "items": [
+    {
+      "label": "Launch",
+      "src": "media/fluent/rocket.png",
+      "mask": "alpha",
+      "scale": 1,
+      "angle": 0
+    },
+    {
+      "label": "Orbit",
+      "src": "media/fluent/ringed-planet.png",
+      "mask": "alpha",
+      "scale": 1,
+      "angle": 0
+    },
+    {
+      "label": "Reception",
+      "src": "media/fluent/satellite.png",
+      "mask": "alpha",
+      "scale": 1,
+      "angle": 0
+    },
+    {
+      "label": "Observation",
+      "src": "media/fluent/telescope.png",
+      "mask": "alpha",
+      "scale": 1,
+      "angle": 0
+    }
+  ]
+}

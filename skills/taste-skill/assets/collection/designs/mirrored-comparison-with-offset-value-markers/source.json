@@ -1,0 +1,20 @@
+{
+  "name": "Mirrored comparison with offset value markers",
+  "section": "Mirrored comparison with offset value markers",
+  "source": "Where Opportunity Takes Root",
+  "reviewId": "R184",
+  "url": "https://opportunity.waltonfamilyfoundation.org/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/where-opportunity-takes-root",
+  "observed": "2026-12-29",
+  "adaptation": "A single wetland photograph holds a habitat comparison. Both outlines are anchored to a central list of uses. The badges travel outward by the measured amount and move apart at the center for small values.",
+  "interaction": "Choose any background image, both cohort names, units and several matched values. Adjust contrast and the gutter, line or dash weight.",
+  "kind": "Data",
+  "award": "Site of the Day · Nov 28, 2026",
+  "lists": {
+    "entries": [
+      1,
+      10
+    ]
+  }
+}

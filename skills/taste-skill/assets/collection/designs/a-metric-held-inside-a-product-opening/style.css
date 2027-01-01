@@ -1,0 +1,5 @@
+.view-a-metric-held-inside-a-product-opening{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-a-metric-held-inside-a-product-opening>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-a-metric-held-inside-a-product-opening .ring-label{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);letter-spacing:-.043em;font-feature-settings:"tnum"}
+.view-a-metric-held-inside-a-product-opening .ring-unit{font-size:.52em;letter-spacing:-.01em;vertical-align:baseline}
+.view-a-metric-held-inside-a-product-opening .ring-help{font-size:.379em;letter-spacing:0;line-height:1.55;font-weight:460}

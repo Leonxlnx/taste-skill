@@ -1,0 +1,23 @@
+{
+  "paper": "#e9e9d8",
+  "colors": [
+    "#87894f",
+    "#3c896f",
+    "#d96397",
+    "#2d2726"
+  ],
+  "originX": 0.28,
+  "originY": 1.04,
+  "sideX": 1.26,
+  "sideY": 0.22,
+  "period": 0.283,
+  "steps": 63,
+  "stepMix": 0.61,
+  "contrast": 0.77,
+  "pepper": 0.66,
+  "grain": 0.72,
+  "scale": 1,
+  "seed": 767,
+  "speed": 0.22,
+  "strength": 1
+}

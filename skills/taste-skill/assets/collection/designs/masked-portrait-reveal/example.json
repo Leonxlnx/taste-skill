@@ -1,0 +1,93 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#111213",
+  "ink": "#eae6df",
+  "colors": [
+    "#a7ac9f",
+    "#bf7654"
+  ],
+  "items": [
+    {
+      "name": "Satin",
+      "src": "media/outdoor/outdoor-1.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Shore",
+      "src": "media/outdoor/outdoor-14.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Ochre",
+      "src": "media/outdoor/outdoor-17.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Winter",
+      "src": "media/outdoor/outdoor-9.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Silk",
+      "src": "media/outdoor/outdoor-22.webp",
+      "backImage": ""
+    },
+    {
+      "name": "White",
+      "src": "media/outdoor/outdoor-19.webp",
+      "backImage": "media/outdoor/outdoor-18.webp"
+    },
+    {
+      "name": "Studio",
+      "src": "media/outdoor/outdoor-8.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Autumn",
+      "src": "media/outdoor/outdoor-25.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Streets",
+      "src": "media/outdoor/outdoor-10.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Parade",
+      "src": "media/outdoor/outdoor-21.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Jump",
+      "src": "media/outdoor/outdoor-35.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Walk",
+      "src": "media/outdoor/outdoor-6.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Runway",
+      "src": "media/outdoor/outdoor-32.webp",
+      "backImage": ""
+    },
+    {
+      "name": "Town",
+      "src": "media/outdoor/outdoor-28.webp",
+      "backImage": ""
+    }
+  ],
+  "spread": 1,
+  "portrait": 0.275,
+  "portraitRatio": 0.794,
+  "thread": 0.32,
+  "pixelSize": 10,
+  "seed": 20
+}

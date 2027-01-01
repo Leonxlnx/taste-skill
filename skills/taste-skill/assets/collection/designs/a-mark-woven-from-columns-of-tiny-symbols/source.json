@@ -1,0 +1,23 @@
+{
+  "name": "A mark woven from columns of tiny symbols",
+  "section": "A mark woven from columns of tiny symbols",
+  "source": "FREITAG",
+  "reviewId": "R270",
+  "url": "https://freitag.ch/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/e4bb7848-25ac-40bd-9669-d8abf35b983c?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "An orbital seal is typeset from tiny travel marks. Solid strokes carry the long runs. Arrows, forks and stars turn at the edges of the planet and circulate around its border.",
+  "interaction": "Sweep across the seal or use the arrow keys to advance the current. Move vertically to turn the stamps. Space pauses the travel. Replace the silhouette, change the alphabet and choose a single ink for print.",
+  "kind": "Artwork",
+  "lists": {
+    "alphabet": [
+      1,
+      28
+    ],
+    "guides": [
+      1,
+      24
+    ]
+  }
+}

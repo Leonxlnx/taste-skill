@@ -1,0 +1,24 @@
+{
+  "duration": 1.55,
+  "brush": 0.129,
+  "follow": true,
+  "drift": true,
+  "paper": "#d7d4ca",
+  "colors": [
+    "#1a251e",
+    "#5c6862",
+    "#f1fbef",
+    "#41e9ad",
+    "#cffff2"
+  ],
+  "pitch": 4.7,
+  "cloudScale": 2.86,
+  "contrast": 0.94,
+  "spread": 0.65,
+  "angle": 16,
+  "grain": 0.112,
+  "seed": 3996,
+  "scale": 1,
+  "speed": 0.89,
+  "strength": 1
+}

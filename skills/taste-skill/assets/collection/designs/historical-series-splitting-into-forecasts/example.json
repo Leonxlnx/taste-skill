@@ -1,0 +1,38 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8faf8",
+  "ink": "#19312c",
+  "colors": [
+    "#067968",
+    "#e4a344",
+    "#7995cd",
+    "#d8e6e1"
+  ],
+  "history": "13,16,15,20,22,25,24,27,29,25,24",
+  "scenarios": [
+    {
+      "name": "Storage",
+      "series": "21,18,14,9,6,2,-1,-4,-7,-9,-10,-10,-11,-12"
+    },
+    {
+      "name": "Solar",
+      "series": "26,27,24,22,18,16,12,8,7,7,5,4,4,3"
+    },
+    {
+      "name": "Base load",
+      "series": "24,26,29,30,31,34,32,31,30,29,29,26,26,24"
+    }
+  ],
+  "unit": "kW",
+  "start": 0,
+  "step": 1,
+  "timeUnit": "h",
+  "note": "Projected",
+  "active": 1,
+  "compare": true,
+  "threshold": 0,
+  "thickness": 2.2,
+  "opacity": 0.56,
+  "showGrid": true
+}

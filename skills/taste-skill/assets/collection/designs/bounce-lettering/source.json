@@ -1,0 +1,19 @@
+{
+  "name": "Bounce lettering",
+  "section": "Identity motion",
+  "source": "Spline",
+  "reviewId": "R068",
+  "url": "https://spline.design/3d-design",
+  "sourceLabel": "Official site",
+  "reference": "https://spline.design/3d-design",
+  "observed": "2026-12-29",
+  "adaptation": "A row of rubber balls carries a name, a set of team marks or a short sequence of numbers. The characters wrap around each surface. Separate throw heights determine the rhythm and softness of the shadows.",
+  "interaction": "Grab and release any ball to toss it in its own lane. Tap, click or use a button from the keyboard for the same throw. The host can listen for bouncepick to change an associated detail.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      14
+    ]
+  }
+}

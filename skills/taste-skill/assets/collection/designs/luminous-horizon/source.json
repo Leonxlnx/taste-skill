@@ -1,0 +1,15 @@
+{
+  "name": "Luminous horizon",
+  "source": "Cloudflare Workers",
+  "url": "https://workers.cloudflare.com/",
+  "section": "Workers · Textured hero backdrop",
+  "observed": "2026-12-28",
+  "interaction": "The captured hero shows a warm pool of light along the bottom edge illuminating rows of tiny marks across a saturated field.",
+  "adaptation": "A violet field brightens to apricot beneath an engraved pattern. A drag moves the pool along any selected edge and slow drift is optional.",
+  "kind": "background",
+  "reviewId": "N64",
+  "mobbin": "https://mobbin.com/sites/sections/eec88895-85e9-4ed5-ba86-a0d4a23d1911?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/eec88895-85e9-4ed5-ba86-a0d4a23d1911?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

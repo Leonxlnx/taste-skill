@@ -1,0 +1,100 @@
+{
+  "label": "The print ribbon",
+  "first": 11,
+  "wrap": true,
+  "swipe": 0.248,
+  "duration": 0.96,
+  "opened": true,
+  "paper": "#111314",
+  "colors": [
+    "#e4dfd9"
+  ],
+  "items": [
+    {
+      "name": "Millennial Pink",
+      "src": "media/outdoor/outdoor-1.webp"
+    },
+    {
+      "name": "Skateboarder jumping at concrete skatepark",
+      "src": "media/cuts/sunset.webp"
+    },
+    {
+      "name": "Woman in the snow",
+      "src": "media/outdoor/outdoor-18.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-06-01",
+      "src": "media/outdoor/outdoor-29.webp"
+    },
+    {
+      "name": "Female models on the catwalk",
+      "src": "media/outdoor/outdoor-32.webp"
+    },
+    {
+      "name": "Silver vintage camera",
+      "src": "media/analog/analog-21.webp"
+    },
+    {
+      "name": "Fall Fashion",
+      "src": "media/outdoor/outdoor-6.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-06-01",
+      "src": "media/outdoor/outdoor-25.webp"
+    },
+    {
+      "name": "Person doing skateboard trick",
+      "src": "media/outdoor/outdoor-35.webp"
+    },
+    {
+      "name": "Kris Atomic 2016",
+      "src": "media/outdoor/outdoor-21.webp"
+    },
+    {
+      "name": "The Get Down 1",
+      "src": "media/outdoor/outdoor-8.webp"
+    },
+    {
+      "name": "Urban Fashion Shot",
+      "src": "media/outdoor/outdoor-28.webp"
+    },
+    {
+      "name": "Dark Makeup Look",
+      "src": "media/outdoor/outdoor-17.webp"
+    },
+    {
+      "name": "Hooded woman in snow",
+      "src": "media/outdoor/outdoor-19.webp"
+    },
+    {
+      "name": "Chevrons and Boots",
+      "src": "media/outdoor/outdoor-14.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-01-23",
+      "src": "media/outdoor/outdoor-22.webp"
+    },
+    {
+      "name": "Winter Fashion",
+      "src": "media/outdoor/outdoor-9.webp"
+    },
+    {
+      "name": "Red doors along an empty passage",
+      "src": "media/form/passage.webp"
+    },
+    {
+      "name": "Brooke Cagle 2017-02-20",
+      "src": "media/outdoor/outdoor-10.webp"
+    },
+    {
+      "name": "Woman rock climbing steep cliff face",
+      "src": "media/cuts/face.webp"
+    }
+  ],
+  "columns": 5,
+  "gutter": 0.025,
+  "arc": 1.06,
+  "shade": 0.71,
+  "width": 0.334,
+  "aspect": 0.783
+}

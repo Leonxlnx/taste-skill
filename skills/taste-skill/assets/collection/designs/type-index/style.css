@@ -1,0 +1,12 @@
+.view-type-index{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-type-index>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-type-index{user-select:none;touch-action:pan-x pinch-zoom;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.view-type-index:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-type-index .rows{position:absolute;inset:0;pointer-events:none}
+.view-type-index .row{position:absolute;display:flex;align-items:center;justify-content:flex-start;top:0;left:0;min-width:0;white-space:nowrap;line-height:1.04;will-change:transform,opacity}
+.view-type-index .name{display:block;overflow:hidden;text-overflow:ellipsis;padding-bottom:.12em;margin-bottom:-.12em;letter-spacing:inherit;white-space:nowrap}
+.view-type-index .glyph{flex-shrink:0;display:block;object-fit:contain}
+.view-type-index .glyph[hidden]{display:none}
+.view-type-index .assist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (forced-colors:active){.view-type-index .row{opacity:1!important}.view-type-index .row[aria-selected=true]{text-decoration:underline}}
+

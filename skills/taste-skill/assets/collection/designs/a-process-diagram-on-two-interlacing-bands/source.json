@@ -1,0 +1,19 @@
+{
+  "name": "A process diagram on two interlacing bands",
+  "section": "A process diagram on two interlacing bands",
+  "source": "Miro",
+  "reviewId": "R334",
+  "url": "https://miro.com/de/",
+  "sourceLabel": "Official site",
+  "reference": "https://miro.com/de/",
+  "observed": "2026-12-29",
+  "adaptation": "An interlaced pair of tapes surrounds each stage. A short cast shadow indicates which strip crosses above. Transferable collaborator marks are attached to the curves.",
+  "interaction": "Provide stages, icons, attachment positions, band order and a palette for both gradients. Set the amplitude, thickness and amount of movement, or use zero speed for a still.",
+  "kind": "Data",
+  "lists": {
+    "stages": [
+      1,
+      6
+    ]
+  }
+}

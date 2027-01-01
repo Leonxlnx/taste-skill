@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "name": "Courtyard",
+      "src": "media/scenes/gateway.webp",
+      "alt": "A stone arch between two sunlit trees in ochre planters.",
+      "anchorX": 0.47917,
+      "anchorY": 0.51845,
+      "opening": 0.29762,
+      "height": 0.48929,
+      "shape": "outline",
+      "outline": "M 0.6 100 L 0 29.93 L 1.4 27.25 Q 5.6 23.24 0 23.36 L 0.4 21.05 L 4.2 21.9 L 5.4 20.8 L 9.4 22.26 L 6.8 24.21 L 8.6 24.57 L 10.2 23.6 L 10.2 25.3 L 11.2 24.82 L 14.2 24.33 L 13.4 23.36 L 11.2 23.36 L 14 22.38 L 13.6 21.78 L 12.2 21.17 L 15.6 20.56 L 14.8 19.59 L 11.4 18.61 L 15.6 18.49 L 17.2 19.59 L 16.4 18.73 L 19.2 19.1 L 20 18.37 L 18.4 17.88 L 19.4 17.52 L 18.6 17.03 L 16.8 16.79 L 17.8 16.06 L 16.6 15.69 L 18.6 15.21 L 17.6 14.6 L 15.6 14.72 L 16.6 12.9 L 15.6 13.02 L 16.4 12.04 L 14.4 11.8 L 16.2 11.44 L 18.8 11.56 L 17.4 10.46 L 21.2 9.61 L 19.6 8.39 L 20.4 7.54 L 18.2 6.93 L 21.2 6.08 L 19.8 4.74 Q 27.8 1.7 39 0.36 L 39 0.12 Q 43.6 -0.12 51.2 0.12 L 60 0.24 Q 67 0.36 76 2.43 Q 84.8 5.6 89.8 8.76 L 91.8 10.46 L 90.8 11.31 L 92.6 11.19 L 94 14.6 L 93.6 15.09 Q 91.4 15.33 92.2 15.82 L 94.4 15.82 L 94.6 16.55 L 93.2 17.15 Q 90.8 17.15 92.4 17.76 Q 94 17.76 95 17.88 L 93.2 18.86 L 96 17.88 L 94.6 18.86 L 95.8 19.1 L 94.4 20.44 L 93.8 20.32 L 93.6 21.29 L 92.8 19.95 Q 92.2 20.68 91 21.29 L 91 19.1 L 90 19.71 Q 88.8 20.19 89.2 19.46 L 90.4 18.37 L 88.2 18.25 L 87.6 19.1 L 86.6 19.46 L 84.4 18.98 L 85 20.07 L 83.2 19.46 Q 82.8 20.19 86.2 20.68 L 85.8 21.65 L 84.2 22.02 L 87.6 22.14 Q 83.2 22.87 87 23.6 L 84.8 24.57 Q 86.4 24.94 88.6 24.09 L 87.2 25.67 L 89.2 25.55 Q 88.2 26.76 91 27.25 L 90.2 28.35 L 91.8 30.54 Q 92 31.75 93.6 31.39 L 92.6 32.85 L 94.4 33.94 L 92.6 35.52 L 95 35.16 L 94 36.74 L 97.4 36.25 Q 96.8 37.1 98.4 37.83 L 99 37.23 L 100 39.66 L 99.2 99.27 Z",
+      "cutout": false,
+      "zoom": 1
+    },
+    {
+      "name": "Passage",
+      "src": "media/scenes/seaarch.webp",
+      "alt": "The interior of a shaded stone passage looking out on a sunlit arch.",
+      "anchorX": 0.47865,
+      "anchorY": 0.54272,
+      "opening": 0.55117,
+      "height": 0.6115,
+      "shape": "outline",
+      "outline": "M 1.61 100 L -0.29 27.59 L 1.46 22.76 Q 3.8 16.7 12.43 10.63 Q 26.32 1.05 50 -0.09 Q 69.88 0 84.65 6.77 Q 97.51 15.55 100.15 25.75 L 100.29 27.59 L 98.39 100 Z",
+      "cutout": false,
+      "zoom": 1
+    },
+    {
+      "name": "Terrace",
+      "src": "media/scenes/sparkle.webp",
+      "alt": "Sunlit stucco with a painted border frames the blue sea.",
+      "anchorX": 0.49032,
+      "anchorY": 0.54892,
+      "opening": 0.35968,
+      "height": 0.58172,
+      "shape": "outline",
+      "outline": "M 8.52 100 L 5.38 46.95 L 0 46.95 L 2.02 17.74 C 2.91 8.32 24.89 -0.09 49.78 0 C 73.99 -0.09 94.62 7.86 97.76 17.56 L 100 47.78 L 93.5 47.78 L 93.95 99.26 Z",
+      "cutout": false,
+      "zoom": 1
+    },
+    {
+      "name": "Open water",
+      "src": "media/scenes/cat.webp",
+      "alt": "A single white catamaran on turquoise water.",
+      "anchorX": 0.47321,
+      "anchorY": 0.62054,
+      "opening": 0.29405,
+      "height": 0.64107,
+      "shape": "arch",
+      "outline": "",
+      "cutout": false,
+      "zoom": 1
+    }
+  ],
+  "initial": 0,
+  "duration": 820,
+  "shadow": 0.26,
+  "minOpening": 16,
+  "paper": "#1b1917",
+  "font": "\"Helvetica Neue\", Arial, sans-serif",
+  "label": "Coastal views",
+  "controls": true
+}

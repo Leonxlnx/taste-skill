@@ -1,0 +1,44 @@
+.view-pictogram-comparison{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-pictogram-comparison>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-pictogram-comparison{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-pictogram-comparison > canvas{pointer-events:none}
+.view-pictogram-comparison .tabs{position:absolute;display:flex;align-items:stretch;gap:clamp(4px,2.1cqw,28px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;box-shadow:inset 0 -1px color-mix(in srgb,currentColor 19%,transparent)}
+.view-pictogram-comparison .tabs::-webkit-scrollbar{display:none}
+.view-pictogram-comparison .tabs button{flex:none;max-width:90%;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:none;border-radius:0;padding:0 8px;background:none;color:inherit;font:inherit;font-size:clamp(15px,2.1cqw,23px);font-weight:500;cursor:pointer;letter-spacing:-.02em;opacity:.72}
+.view-pictogram-comparison .tabs button[aria-checked=true]{box-shadow:inset 0 -3px currentColor;opacity:1}
+.view-pictogram-comparison .tabs button:hover{opacity:1}
+.view-pictogram-comparison .tabs button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.view-pictogram-comparison .tally{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(12px,min(2.5cqw,3.8cqh),16px);line-height:1.28}
+.view-pictogram-comparison .tally span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-pictogram-comparison .totals{position:absolute;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4cqw;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);align-items:center}
+.view-pictogram-comparison .side{min-width:0;display:grid;gap:clamp(2px,1.3cqh,11px);justify-items:start}
+.view-pictogram-comparison .side:last-child{justify-items:end}
+.view-pictogram-comparison .amount{font-weight:550;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.view-pictogram-comparison .key{display:flex;max-width:100%;align-items:center;gap:clamp(6px,1.2cqw,14px);line-height:1.2;font-size:clamp(14px,min(3.9cqw,5.3cqh),24px);letter-spacing:-.015em}
+.view-pictogram-comparison .key b{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view-pictogram-comparison .key span{font-size:.84em;white-space:nowrap}
+.view-pictogram-comparison .key i{flex:none;display:block;width:.76em;height:.76em;background:currentColor;border-radius:50%}
+.view-pictogram-comparison .side:last-child .key i{border-radius:1px}
+.view-pictogram-comparison .no-data{position:absolute;display:grid;place-items:center;text-align:center;font-size:clamp(15px,2.7cqw,25px)}
+.view-pictogram-comparison .no-data[hidden],.view-pictogram-comparison .tabs[hidden]{display:none}
+.view-pictogram-comparison .verbal{position:absolute;padding:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (height < 330px){
+ .view-pictogram-comparison .tabs button{font-size:15px}
+ .view-pictogram-comparison .key{font-size:14px}
+ .view-pictogram-comparison .key span{font-size:12px}
+}
+.view-pictogram-comparison .side{grid-template-columns:minmax(0,1fr)}
+.view-pictogram-comparison .key{min-width:0}
+.view-pictogram-comparison .side:last-child .key i.pattern{background:repeating-linear-gradient(135deg,currentColor 0 3px,color-mix(in srgb,currentColor 40%,white) 3px 4.5px)}
+.view-pictogram-comparison .totals.stack .key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 6px}
+.view-pictogram-comparison .totals.stack .key span{grid-column:span 2;font-size:clamp(12px,2.4cqw,17px)}
+.view-pictogram-comparison .totals.stack .side:last-child .key span{text-align:right}
+.view-pictogram-comparison .totals.stack .key b{min-width:0}
+.view-pictogram-comparison .single-period{position:absolute;display:flex;align-items:end;white-space:nowrap;overflow:hidden;font-size:clamp(15px,2.3cqw,23px);font-weight:550;letter-spacing:-.02em}
+.view-pictogram-comparison .single-period[hidden]{display:none}
+.view-pictogram-comparison .single-period b{font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-pictogram-comparison .totals.wrap .key b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;line-height:1.13}
+.view-pictogram-comparison .totals.wrap .side:last-child .key b{text-align:right}
+.view-pictogram-comparison .totals.wrap .key i{align-self:start;margin-top:.18em}
+.view-pictogram-comparison .totals.wrap .key{align-self:start}
+.view-pictogram-comparison .totals.wrap .side{align-content:start}

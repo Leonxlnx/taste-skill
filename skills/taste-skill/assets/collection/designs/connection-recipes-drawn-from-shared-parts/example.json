@@ -1,0 +1,140 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f3f1ea",
+  "ink": "#24211d",
+  "colors": [
+    "#df5016",
+    "#dfded7",
+    "#4c575c"
+  ],
+  "weight": 1.55,
+  "elbow": 0.55,
+  "showNames": true,
+  "focus": 2,
+  "activeOnly": false,
+  "configurations": [
+    {
+      "name": "Field recording",
+      "wires": "1-2,2-3",
+      "devices": [
+        {
+          "shape": "mic",
+          "name": "Condenser",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "rec",
+          "name": "Recorder",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "cans",
+          "name": "Phones",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        }
+      ]
+    },
+    {
+      "name": "Post production",
+      "wires": "1-2,2-3,3-4",
+      "devices": [
+        {
+          "shape": "rec",
+          "name": "Recorder",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "keys",
+          "name": "Controller",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "laptop",
+          "name": "Editor",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "box",
+          "name": "Monitor",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        }
+      ]
+    },
+    {
+      "name": "Live room",
+      "wires": "1-2,2-3,2-4",
+      "devices": [
+        {
+          "shape": "keys",
+          "name": "Keyboard",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "deck",
+          "name": "Console",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "rec",
+          "name": "Capture",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "box",
+          "name": "Monitor",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        }
+      ]
+    },
+    {
+      "name": "Playback",
+      "wires": "1-2,2-3",
+      "devices": [
+        {
+          "shape": "laptop",
+          "name": "Library",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "deck",
+          "name": "Console",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        },
+        {
+          "shape": "cans",
+          "name": "Phones",
+          "src": "",
+          "inY": 0,
+          "outY": 0
+        }
+      ]
+    }
+  ]
+}

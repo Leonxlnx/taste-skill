@@ -1,0 +1,53 @@
+{
+  "image": "media/scenes/gateway.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.5,
+  "pointerX": 0.52,
+  "pointerY": 0.484,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Archive apertures",
+  "paper": "#f9f8f2",
+  "colors": [
+    "#747067",
+    "#bf3525"
+  ],
+  "windows": [
+    {
+      "x": 0.184,
+      "y": 0.091,
+      "width": 0.418,
+      "height": 0.68
+    },
+    {
+      "x": 0.12,
+      "y": 0.278,
+      "width": 0.761,
+      "height": 0.436
+    },
+    {
+      "x": 0.467,
+      "y": 0.215,
+      "width": 0.297,
+      "height": 0.645
+    },
+    {
+      "x": 0.282,
+      "y": 0.367,
+      "width": 0.285,
+      "height": 0.542
+    }
+  ],
+  "repeat": true,
+  "repeatWidth": 0.192,
+  "grid": 28,
+  "opacity": 0.187,
+  "registration": 0.12,
+  "line": 0.5,
+  "speed": 0.146,
+  "grain": 0.11,
+  "seed": 178,
+  "ellipse": false
+}

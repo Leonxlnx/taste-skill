@@ -1,0 +1,13 @@
+{
+  "name": "Layered valley with a clear center",
+  "section": "Layered valley with a clear center",
+  "source": "Railway",
+  "reviewId": "R241",
+  "url": "https://railway.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://railway.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A blue-hour valley leaves a broad opening above the pass. Several independent ridges and a low viaduct frame the bottom. Darker firs gather at the edges, and a few specks of sky light drift overhead.",
+  "interaction": "Line up the pass with a heading and set its clear width. Adjust the skyline roughness, forest density, bridge span and support count independently.",
+  "kind": "Background"
+}

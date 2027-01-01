@@ -1,0 +1,15 @@
+{
+  "name": "Media dissolve",
+  "source": "Claude",
+  "url": "https://claude.com/",
+  "section": "Two previews · Fading media edge",
+  "observed": "2026-12-28",
+  "interaction": "The lower edge of any media fades into the surface behind it while the upper detail stays sharp.",
+  "adaptation": "The still preview becomes an amber photograph with a transparent edge. The brief settling of the mask on mount is an optional addition.",
+  "kind": "transition",
+  "mobbin": "https://mobbin.com/sites/sections/6b3858df-ac1a-489c-b3bf-295a4e0f9fc1?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "A21",
+  "references": [],
+  "reference": "https://mobbin.com/sites/sections/6b3858df-ac1a-489c-b3bf-295a4e0f9fc1?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "sourceLabel": "Mobbin"
+}

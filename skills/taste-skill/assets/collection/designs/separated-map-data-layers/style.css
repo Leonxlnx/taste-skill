@@ -1,0 +1,4 @@
+.view-separated-map-data-layers{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-separated-map-data-layers>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-separated-map-data-layers:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+

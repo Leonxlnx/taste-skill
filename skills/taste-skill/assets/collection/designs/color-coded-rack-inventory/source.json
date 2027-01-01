@@ -1,0 +1,23 @@
+{
+  "name": "Color-coded rack inventory",
+  "section": "Color-coded rack inventory",
+  "source": "Mistral AI",
+  "reviewId": "R080",
+  "url": "https://mistral.ai/",
+  "sourceLabel": "Official site",
+  "reference": "https://mistral.ai/",
+  "observed": "2026-12-29",
+  "adaptation": "A color key filters a fleet of illustrated rack units. A staggered square surround leaves a quiet gap around the chassis.",
+  "interaction": "Assign your own state codes and rack names. Hover a legend entry or touch a slot to isolate that state and read the actual matching count.",
+  "kind": "Data",
+  "lists": {
+    "racks": [
+      1,
+      18
+    ],
+    "states": [
+      1,
+      8
+    ]
+  }
+}

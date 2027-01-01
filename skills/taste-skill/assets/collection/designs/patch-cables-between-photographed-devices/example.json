@@ -1,0 +1,67 @@
+{
+  "pointerX": 0.487,
+  "pointerY": 0.478,
+  "lag": 0.125,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the cable loop between sampler and mixer",
+  "paper": "#e8e7dd",
+  "colors": [
+    "#ae290f",
+    "#d7441a",
+    "#ff8854",
+    "#322c2c"
+  ],
+  "devices": [
+    {
+      "src": "media/racks/console-8.webp",
+      "x": 0.216,
+      "y": 0.622,
+      "width": 0.432,
+      "angle": -5,
+      "portX": 0.846,
+      "portY": 0.301
+    },
+    {
+      "src": "media/racks/console-9.webp",
+      "x": 0.792,
+      "y": 0.451,
+      "width": 0.412,
+      "angle": 5,
+      "portX": 0.777,
+      "portY": 0.301
+    }
+  ],
+  "lead": 0.115,
+  "girth": 0.015,
+  "shine": 0.817,
+  "cast": 0.24,
+  "points": [
+    {
+      "x": 0.387,
+      "y": 0.132
+    },
+    {
+      "x": 0.554,
+      "y": 0.261
+    },
+    {
+      "x": 0.571,
+      "y": 0.728
+    },
+    {
+      "x": 0.456,
+      "y": 0.792
+    },
+    {
+      "x": 0.499,
+      "y": 0.414
+    },
+    {
+      "x": 0.776,
+      "y": 0.119
+    }
+  ],
+  "grain": 0.171,
+  "seed": 92
+}

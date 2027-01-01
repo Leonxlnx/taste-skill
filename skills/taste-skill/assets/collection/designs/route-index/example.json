@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "name": "Airports",
+      "src": "media/prints/airport.webp",
+      "detail": "New York City municipal airports",
+      "line": "A"
+    },
+    {
+      "name": "Fountain",
+      "src": "media/prints/fountain.webp",
+      "detail": "Buckingham Fountain",
+      "line": "A"
+    },
+    {
+      "name": "Stars",
+      "src": "media/prints/planetarium.webp",
+      "detail": "Adler Planetarium",
+      "line": "A"
+    },
+    {
+      "name": "Skiing",
+      "src": "media/prints/winter.webp",
+      "detail": "They like winter in New York State",
+      "line": "A"
+    },
+    {
+      "name": "Deer",
+      "src": "media/prints/wildlife.webp",
+      "detail": "The national parks preserve wild life",
+      "line": "B"
+    },
+    {
+      "name": "Songbirds",
+      "src": "media/prints/birds.webp",
+      "detail": "Protect birds",
+      "line": "B"
+    },
+    {
+      "name": "Hawks",
+      "src": "media/prints/hawks.webp",
+      "detail": "Know your birds",
+      "line": "B"
+    },
+    {
+      "name": "Fire",
+      "src": "media/prints/fire.webp",
+      "detail": "Prevent forest fire",
+      "line": "B"
+    },
+    {
+      "name": "Parks",
+      "src": "media/prints/parks.webp",
+      "detail": "Protect your parks",
+      "line": "C"
+    },
+    {
+      "name": "Trees",
+      "src": "media/prints/trees.webp",
+      "detail": "Spare our trees",
+      "line": "C"
+    },
+    {
+      "name": "Farmland",
+      "src": "media/prints/plains.webp",
+      "detail": "Plains farms need trees",
+      "line": "C"
+    },
+    {
+      "name": "Flowers",
+      "src": "media/prints/grow.webp",
+      "detail": "Let them grow",
+      "line": "C"
+    }
+  ],
+  "routes": [
+    {
+      "name": "Travel",
+      "color": "#F04930"
+    },
+    {
+      "name": "Wildlife",
+      "color": "#1B60C4"
+    },
+    {
+      "name": "Plants",
+      "color": "#05835A"
+    }
+  ],
+  "label": "Public domain posters",
+  "indexLabel": "Index",
+  "closeLabel": "Map",
+  "selected": 0,
+  "paper": "#F9F6EB",
+  "ink": "#141714",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "diameter": 14,
+  "station": 0.85,
+  "scale": 1,
+  "tilt": -3,
+  "shadow": 0.46,
+  "rounding": 0.35
+}

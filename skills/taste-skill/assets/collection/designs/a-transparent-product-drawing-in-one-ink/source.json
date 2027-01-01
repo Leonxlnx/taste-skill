@@ -1,0 +1,13 @@
+{
+  "name": "A transparent product drawing in one ink",
+  "section": "A transparent product drawing in one ink",
+  "source": "Fauna Robotics",
+  "reviewId": "R433",
+  "url": "https://faunarobotics.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/557e481e-5a8b-4a0c-b5b2-32882c749f9e?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A single ink traces visible contours and faint interior lines. The built-in twin-lens camera works without assets. Supply a small Wavefront OBJ to project your own product with the same interaction and palette.",
+  "interaction": "Move horizontally or use the arrow keys to rotate the drawing. Move vertically to inspect its upper and lower surfaces. For external controls, set follow to false and dispatch image:seek on the mount container.",
+  "kind": "Artwork"
+}

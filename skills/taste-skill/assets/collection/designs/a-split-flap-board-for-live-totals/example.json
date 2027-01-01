@@ -1,0 +1,35 @@
+{
+  "font": "\"IBM Plex Mono\",monospace",
+  "paper": "#191b1d",
+  "colors": [
+    "#f5eddb",
+    "#ffbc47",
+    "#b2aea4"
+  ],
+  "rows": [
+    {
+      "name": "GATE",
+      "sequence": "A 17, A 17, A 19, A 19"
+    },
+    {
+      "name": "DISTANCE",
+      "sequence": "628 KM, 607 KM, 586 KM, 565 KM"
+    },
+    {
+      "name": "ARRIVAL",
+      "sequence": "19:40,19:40,19:45,19:43"
+    },
+    {
+      "name": "ALT (FT)",
+      "sequence": "24,580 | 23,960 | 23,240 | 22,830"
+    }
+  ],
+  "columns": 18,
+  "seam": 0.029,
+  "rounding": 0.077,
+  "interval": 3,
+  "speed": 1,
+  "stagger": 0.046,
+  "foldTime": 0.39,
+  "depth": 0.094
+}

@@ -1,0 +1,64 @@
+{
+  "font": "IBM Plex Mono",
+  "image": "media/fluent/ringed-planet.png",
+  "alt": "Ringed planet",
+  "label": "ORBITAL FEED",
+  "background": "#0f1422",
+  "panel": "#171e30",
+  "grid": "#3e4c66",
+  "line": "#9eabc8",
+  "text": "#f5f8ff",
+  "signal": "#fdb252",
+  "resolution": 25,
+  "scale": 1,
+  "endpointSize": 1,
+  "speed": 0.65,
+  "interactive": true,
+  "inputs": [
+    {
+      "title": "Daylight",
+      "src": "media/pixelart/sun.png",
+      "color": "#6353e9",
+      "preserveColor": false
+    },
+    {
+      "title": "Cloud cover",
+      "src": "media/pixelart/cloud.png",
+      "color": "#1486ed",
+      "preserveColor": false
+    },
+    {
+      "title": "Position",
+      "src": "media/pixelart/gps.png",
+      "color": "#2270d7",
+      "preserveColor": false
+    }
+  ],
+  "outputs": [
+    {
+      "title": "Images",
+      "src": "media/pixelart/image.png",
+      "color": "#307be8",
+      "preserveColor": false
+    },
+    {
+      "title": "Telemetry",
+      "src": "media/pixelart/analytics.png",
+      "color": "#7359eb",
+      "preserveColor": false
+    },
+    {
+      "title": "Commands",
+      "src": "media/pixelart/terminal.png",
+      "color": "#127bcc",
+      "preserveColor": false
+    }
+  ],
+  "bankSpacing": 1,
+  "hubPortSpread": 0.29,
+  "elbow": 0.24,
+  "stagger": 0.33,
+  "lineWeight": 1,
+  "dash": 1,
+  "fontWeight": 450
+}

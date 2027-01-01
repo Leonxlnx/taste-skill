@@ -1,0 +1,14 @@
+{
+  "name": "Jointed numerals",
+  "section": "Number displays",
+  "source": "Der Baukasten",
+  "reviewId": "R132",
+  "url": "https://www.der-baukasten.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/der-baukasten",
+  "observed": "2026-12-29",
+  "adaptation": "Colored bends and straight pieces snap together into a number, a clock or a countdown. Each change moves just the pieces of the affected digits.",
+  "interaction": "Set a number or send a counterset event from the page. Enter a countdown target with a time zone, or select Clock and enter a city’s time zone. Countdown emits timerend at zero.",
+  "kind": "Artwork",
+  "award": "Site of the Day · Sep 23, 2025"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Paired contributor rails around live totals",
+  "section": "Paired contributor rails around live totals",
+  "source": "Zed",
+  "reviewId": "R357",
+  "url": "https://zed.dev/",
+  "sourceLabel": "Official site",
+  "reference": "https://zed.dev/",
+  "observed": "2026-12-29",
+  "adaptation": "A photographic archive count floats between two contact strips. The image rails break cleanly at each metric boundary. Taking focus in a column brings just its connected records forward.",
+  "interaction": "Replace the member images or focal points and associate each with a one-based metric. Hover, tap or tab through the totals. At phone widths the middle region breaks into two rows.",
+  "kind": "Data",
+  "lists": {
+    "members": [
+      1,
+      110
+    ],
+    "metrics": [
+      1,
+      12
+    ]
+  }
+}

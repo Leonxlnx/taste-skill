@@ -1,0 +1,10 @@
+.integration-orbit{position:relative;overflow:hidden;isolation:isolate;width:100%;height:100%;display:grid;place-items:center}
+.integration-orbit .circle{position:relative;isolation:isolate}
+.integration-orbit .satellite,.integration-orbit .hub{position:absolute;appearance:none;background:transparent;display:grid;place-items:center;top:50%;left:50%;margin:0;padding:0;border:none;box-sizing:border-box;line-height:1;border-radius:20%;transform:translate(-50%,-50%)}
+.integration-orbit .hub{pointer-events:none}
+.integration-orbit img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;pointer-events:none}
+.integration-orbit .satellite img{opacity:var(--dim);filter:grayscale(var(--mono));transition:opacity .32s ease,filter .32s ease,transform .4s cubic-bezier(.15,.83,.26,1)}
+.integration-orbit button.satellite{cursor:pointer;touch-action:manipulation}
+.integration-orbit button.satellite:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.integration-orbit button.satellite:hover img,.integration-orbit button.satellite:focus-visible img,.integration-orbit .satellite[aria-pressed=true] img{opacity:1;filter:none;transform:scale(1.11)}
+@media(prefers-reduced-motion:reduce){.integration-orbit .satellite img{transition:none}}

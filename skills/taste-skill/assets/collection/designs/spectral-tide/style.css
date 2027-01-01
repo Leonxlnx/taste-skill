@@ -1,0 +1,3 @@
+canvas.spectral-tide { display:block; width:100%; height:100%; pointer-events:none; }
+canvas.spectral-tide[role="slider"] { cursor:ew-resize; pointer-events:auto; touch-action:pan-y pinch-zoom; user-select:none; }
+canvas.spectral-tide:focus-visible { outline:2px solid CanvasText; outline-offset:-4px; box-shadow:inset 0 0 0 5px Canvas; }

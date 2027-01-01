@@ -1,0 +1,38 @@
+{
+  "image": "media/brand/night-lights.webp",
+  "zoom": 1,
+  "focusX": 0.5,
+  "focusY": 0.332,
+  "pointerX": 0.471,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Fade to the brightest highlights",
+  "paper": "#030407",
+  "colors": [
+    "#ffcf70",
+    "#b1ebfa"
+  ],
+  "scale": 0.94,
+  "glow": 0.94,
+  "cutoff": 0.43,
+  "lift": 0.144,
+  "gain": 2.1,
+  "blur": 0.043,
+  "lights": [
+    {
+      "x": 0.224,
+      "y": 0.458,
+      "radius": 0.143
+    },
+    {
+      "x": 0.762,
+      "y": 0.463,
+      "radius": 0.138
+    }
+  ],
+  "speed": 0.327,
+  "grain": 0.11,
+  "seed": 362
+}

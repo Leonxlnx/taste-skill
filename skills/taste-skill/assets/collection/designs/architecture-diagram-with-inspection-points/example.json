@@ -1,0 +1,75 @@
+{
+  "font": "\"Inter Tight\",sans-serif",
+  "captionFont": "\"IBM Plex Mono\",monospace",
+  "paper": "#e6edf2",
+  "ink": "#182d45",
+  "colors": [
+    "#fc5725",
+    "#28517e",
+    "#348573"
+  ],
+  "title": "Camera system",
+  "clusters": [
+    {
+      "name": "On site",
+      "nodes": [
+        {
+          "name": "Capture",
+          "detail": "RAW + JPEG",
+          "note": "24 fps",
+          "src": "media/pixelart/camera.png",
+          "port": 0.68
+        },
+        {
+          "name": "Timecode",
+          "detail": "Sync reference",
+          "note": "Global clock",
+          "src": "media/pixelart/gps.png",
+          "port": 0.28
+        }
+      ]
+    },
+    {
+      "name": "Processing",
+      "nodes": [
+        {
+          "name": "Match",
+          "detail": "Camera profiles",
+          "note": "3 channels",
+          "src": "media/pixelart/search.png",
+          "port": 0.42
+        },
+        {
+          "name": "Render",
+          "detail": "Proxies",
+          "note": "4 workers",
+          "src": "media/pixelart/image.png",
+          "port": 0.7
+        }
+      ]
+    },
+    {
+      "name": "Delivery",
+      "nodes": [
+        {
+          "name": "Backup",
+          "detail": "RAID archive",
+          "note": "Dual copy",
+          "src": "media/pixelart/shield.png",
+          "port": 0.29
+        },
+        {
+          "name": "Preview",
+          "detail": "Private links",
+          "note": "48 hours",
+          "src": "media/pixelart/cloud.png",
+          "port": 0.6
+        }
+      ]
+    }
+  ],
+  "active": 3,
+  "hatch": 6,
+  "edge": 1.04,
+  "showGrid": true
+}

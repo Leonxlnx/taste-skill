@@ -1,0 +1,67 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#061329",
+  "ink": "#f3f8f6",
+  "colors": [
+    "#479dff",
+    "#3ce6ac",
+    "#ab9fff",
+    "#a2c2d7"
+  ],
+  "mode": "Survey",
+  "exits": "WNE",
+  "paths": [
+    {
+      "name": "West",
+      "turn": "left"
+    },
+    {
+      "name": "North",
+      "turn": "straight"
+    },
+    {
+      "name": "East",
+      "turn": "right"
+    }
+  ],
+  "vehicles": [
+    {
+      "x": 2.17,
+      "y": -4,
+      "length": 2.42,
+      "height": 1.04,
+      "facing": "y"
+    },
+    {
+      "x": -6.3,
+      "y": 0.81,
+      "length": 1.8,
+      "height": 1.23,
+      "facing": "x"
+    },
+    {
+      "x": 5.7,
+      "y": -1.6,
+      "length": 2.65,
+      "height": 1.5,
+      "facing": "x"
+    },
+    {
+      "x": 1.35,
+      "y": 5.35,
+      "length": 2.38,
+      "height": 1.08,
+      "facing": "y"
+    }
+  ],
+  "first": 2,
+  "angle": 34,
+  "pitch": 0.56,
+  "lane": 2.78,
+  "zoom": 1,
+  "speed": 0.28,
+  "seed": 573,
+  "density": 1,
+  "showSignal": true
+}

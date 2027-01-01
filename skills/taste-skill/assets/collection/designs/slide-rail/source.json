@@ -1,0 +1,20 @@
+{
+  "name": "Slide rail",
+  "section": "Photographic index",
+  "source": "DeepBook",
+  "reviewId": "R254",
+  "url": "https://deepbook-v2-wip.webflow.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/deepbook",
+  "observed": "2026-12-29",
+  "adaptation": "Numbered mounts part to reveal a single photograph. Its name and credit travel with the image as neighboring slides lift in sequence.",
+  "interaction": "Tap a visible number or photograph, drag through the stack, or use the arrow keys. Home and End reach the outer slides. Escape returns to the starting image.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Nov 3, 2026",
+  "lists": {
+    "items": [
+      1,
+      48
+    ]
+  }
+}

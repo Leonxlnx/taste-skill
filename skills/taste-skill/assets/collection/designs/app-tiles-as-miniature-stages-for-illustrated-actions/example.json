@@ -1,0 +1,52 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#fffdf8",
+  "label": "Scrub a rhythm exercise on two illustrated beat pads",
+  "colors": [
+    "#ea6429",
+    "#ffb438",
+    "#217cda",
+    "#6048c9",
+    "#ccbaff",
+    "#fe6652",
+    "#09a893",
+    "#a7eece"
+  ],
+  "ink": "#242147",
+  "cream": "#fff6dc",
+  "gold": "#ffd034",
+  "white": "#ffffff",
+  "speed": 0.79,
+  "depth": 21,
+  "radius": 36,
+  "tilt": 0.54,
+  "fit": 0.96,
+  "gap": 0.019,
+  "bounce": 1,
+  "items": [
+    {
+      "model": "drums",
+      "name": "Fox",
+      "turn": 12,
+      "fur": 0,
+      "lining": 1,
+      "shirt": 2,
+      "tile": 5,
+      "src": ""
+    },
+    {
+      "model": "piano",
+      "name": "Rabbit",
+      "turn": -13,
+      "fur": 4,
+      "lining": 5,
+      "shirt": 3,
+      "tile": 6,
+      "src": ""
+    }
+  ]
+}

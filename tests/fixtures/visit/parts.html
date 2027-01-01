@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion sources</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;color:#171510;background:#fffcf6;font:18px/1.5 system-ui}
+section{padding:1rem;height:140svh}
+.row{height:94px;display:grid;align-items:center}
+b{display:inline-block;width:64px;background:#d3dec7}
+svg{width:100%;height:72px}
+.arc{position:relative;display:block;width:220px;height:74px;font:32px/1 system-ui}
+.arc span{position:absolute;inset:0}
+.arc i{position:absolute;font-style:normal;text-align:center;width:22px}
+.surfaces{display:flex;gap:12px}
+.surfaces>*{width:84px;height:64px}
+@media (prefers-reduced-motion:no-preference) {
+ .drift{animation:drift 1800ms linear infinite alternate}
+ path{animation:draw 1400ms linear infinite alternate}
+}
+@keyframes drift{to{transform:translateX(64px)}}
+@keyframes draw{to{stroke-dashoffset:95}}
+</style>
+<main>
+<section data-chapter="Changes">
+  <h1>Moving and still</h1>
+  <div data-component="child" class="row"><b class="drift">Slide</b></div>
+  <div data-component="fixed" class="row"><b>Stop</b><i hidden class="drift">Hidden</i></div>
+  <div data-component="owner" class="row drift">Whole</div>
+  <div data-component="outline" class="row">
+    <svg viewBox="0 0 140 60" fill="none"><path pathLength="100" stroke="#151515" stroke-width="2" d="M4 50 L64 8 L132 44" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+  </div>
+  <div data-component="outside" class="row">
+    <div data-motion="inside" class="row"><b class="drift">Nested</b></div>
+  </div>
+  <div data-component="static" class="row"><b style="transform:translateX(8px)">Still</b></div>
+  <h2 class="arc"><span><i style="left:0;top:34px;transform:rotate(-46deg)">A</i><i style="left:22px;top:14px;transform:rotate(-18deg)">r</i><i style="left:46px;top:9px;transform:rotate(8deg)">c</i><i style="left:69px;top:20px;transform:rotate(30deg)">s</i></span></h2>
+  <div class="surfaces">
+    <img alt="" data-component="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='64'%3E%3Crect width='40' height='64' fill='red'/%3E%3C/svg%3E">
+    <i data-component="edge" style="border:2px solid #222;border-radius:50%"></i>
+    <div data-component="invisible" style="border:2px solid transparent"><i style="visibility:hidden">never painted</i></div>
+    <img alt="" data-component="empty" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='64'/%3E">
+  </div>
+</section>
+</main>
+</html>

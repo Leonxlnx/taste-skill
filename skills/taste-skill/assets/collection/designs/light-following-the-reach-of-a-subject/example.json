@@ -1,0 +1,59 @@
+{
+  "image": "media/cuts/sunset.webp",
+  "pointerX": 0.51,
+  "pointerY": 0.421,
+  "lag": 0.113,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#151015",
+  "label": "Guide a moving spark along the skate line",
+  "colors": [
+    "#ffd076",
+    "#ff5028",
+    "#ffffff"
+  ],
+  "width": 0.0067,
+  "bloom": 0.099,
+  "opacity": 0.94,
+  "exposure": 0.58,
+  "zoom": 1.161,
+  "focusX": 0.654,
+  "focusY": 0.526,
+  "speed": 0.28,
+  "seed": 55,
+  "grain": 0.205,
+  "points": [
+    {
+      "x": -0.12,
+      "y": 0.633
+    },
+    {
+      "x": 0.063,
+      "y": 0.414
+    },
+    {
+      "x": 0.257,
+      "y": 0.536
+    },
+    {
+      "x": 0.393,
+      "y": 0.469
+    },
+    {
+      "x": 0.552,
+      "y": 0.282
+    },
+    {
+      "x": 0.674,
+      "y": 0.31
+    },
+    {
+      "x": 0.877,
+      "y": 0.6
+    },
+    {
+      "x": 1.152,
+      "y": 0.301
+    }
+  ]
+}

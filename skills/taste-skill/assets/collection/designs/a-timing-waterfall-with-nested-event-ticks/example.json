@@ -1,0 +1,99 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f8f6",
+  "ink": "#292828",
+  "colors": [
+    "#d8dbd5",
+    "#4a746c",
+    "#ed7339",
+    "#408fbc",
+    "#9578bc"
+  ],
+  "timeUnit": "ms",
+  "items": [
+    {
+      "name": "Request",
+      "parent": 0,
+      "start": 0,
+      "end": 500,
+      "ticks": "110 221 389"
+    },
+    {
+      "name": "Network",
+      "parent": 1,
+      "start": 5,
+      "end": 131,
+      "ticks": "37 65"
+    },
+    {
+      "name": "Server",
+      "parent": 1,
+      "start": 124,
+      "end": 453,
+      "ticks": "228 387"
+    },
+    {
+      "name": "Headers",
+      "parent": 3,
+      "start": 126,
+      "end": 180,
+      "ticks": "143"
+    },
+    {
+      "name": "Lookup",
+      "parent": 3,
+      "start": 142,
+      "end": 286,
+      "ticks": "181 226 240"
+    },
+    {
+      "name": "Read",
+      "parent": 5,
+      "start": 164,
+      "end": 241,
+      "ticks": "183 216"
+    },
+    {
+      "name": "Decode",
+      "parent": 5,
+      "start": 241,
+      "end": 281,
+      "ticks": "259"
+    },
+    {
+      "name": "Render",
+      "parent": 3,
+      "start": 236,
+      "end": 423,
+      "ticks": "279 395"
+    },
+    {
+      "name": "Fonts",
+      "parent": 8,
+      "start": 290,
+      "end": 359,
+      "ticks": "329"
+    },
+    {
+      "name": "Images",
+      "parent": 8,
+      "start": 333,
+      "end": 416,
+      "ticks": "363 403"
+    },
+    {
+      "name": "Write",
+      "parent": 1,
+      "start": 459,
+      "end": 496,
+      "ticks": "472"
+    }
+  ],
+  "focus": 5,
+  "thickness": 0.527,
+  "pack": true,
+  "showLinks": true,
+  "grid": 6,
+  "roundness": 0.126
+}

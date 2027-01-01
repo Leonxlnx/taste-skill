@@ -1,0 +1,19 @@
+{
+  "name": "A sequence of transparent frames on one photograph",
+  "section": "A sequence of transparent frames on one photograph",
+  "source": "Pitch",
+  "reviewId": "R335",
+  "url": "https://pitch.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://pitch.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A moving dance photograph resolves into three linked exposures. Their image crops share a common registration, with the selected pane returning to full clarity.",
+  "interaction": "Place, resize and relabel any frame or swap the base shot and transparent marks. Hover across the panes, tap or move the selection by keyboard.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

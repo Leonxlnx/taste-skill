@@ -1,0 +1,27 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Turn and tip the rolled ribbon",
+  "paper": "#10091c",
+  "ink": "#1a0b38",
+  "colors": [
+    "#ffd4b5",
+    "#d3446e",
+    "#a671fa",
+    "#fe5729"
+  ],
+  "speed": 0.382,
+  "scale": 1,
+  "angle": 14,
+  "turns": 7.164,
+  "girth": 0.902,
+  "tilt": 0.381,
+  "taper": 1.393,
+  "flare": 0.156,
+  "glow": 0.637,
+  "seed": 77,
+  "grain": 0.119
+}

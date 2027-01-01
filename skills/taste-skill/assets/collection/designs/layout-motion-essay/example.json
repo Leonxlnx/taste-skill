@@ -1,0 +1,216 @@
+{
+  "publication": "Dance Studies",
+  "label": "When Movement Holds Still, a photo essay",
+  "readLabel": "Read essay",
+  "coverLabel": "Cover",
+  "indexLabel": "Index",
+  "closeLabel": "Close",
+  "nextLabel": "Next",
+  "creditLabel": "Photograph by",
+  "font": "Inter Tight, sans-serif",
+  "pageDuration": 670,
+  "indexDuration": 520,
+  "coverCount": 7,
+  "cover": {
+    "lines": [
+      {
+        "text": "WHEN",
+        "italic": false
+      },
+      {
+        "text": "MOVEMENT",
+        "italic": true
+      },
+      {
+        "text": "HOLDS",
+        "italic": false
+      },
+      {
+        "text": "STILL",
+        "italic": false
+      }
+    ],
+    "font": "Instrument Serif, Georgia, serif",
+    "weight": 400,
+    "tracking": -0.037,
+    "leading": 0.862,
+    "margin": 0.041,
+    "ink": "#211719",
+    "paper": "#faf6ee",
+    "grain": 0.052,
+    "photoSize": 0.352,
+    "spread": 1,
+    "opacity": 0.99,
+    "progress": 0,
+    "travel": 0.82,
+    "duration": 990,
+    "action": "Move the photographs to reveal the title"
+  },
+  "index": {
+    "label": "Photograph index",
+    "diameter": 0.93,
+    "scale": 1,
+    "rotation": 0,
+    "travel": -540,
+    "start": 0.5,
+    "scrollLength": 1.55,
+    "grain": 0.019
+  },
+  "plates": [
+    {
+      "title": "The turn",
+      "paragraph": "I can pick out the blue skirt before I find the dancer. Its hem draws an arc across the floor. Another figure, in gold, has already crossed that line.",
+      "credit": "Kazuo ota",
+      "image": "media/scroll/movement.webp",
+      "alt": "Dancers in pale costumes crossing the stage in a blur of gold and blue",
+      "fullRatio": 1.5,
+      "ratio": 1.52,
+      "scale": 1,
+      "focusX": 0.51,
+      "focusY": 0.5,
+      "offsetX": 0.025,
+      "offsetY": -0.054,
+      "index": {
+        "width": 0.156,
+        "gap": 26,
+        "radius": 0.98
+      },
+      "swatch": {
+        "color": "#bd7045",
+        "width": 0.04,
+        "ratio": 1.37,
+        "gap": 15,
+        "radius": 1.015
+      }
+    },
+    {
+      "title": "In step",
+      "paragraph": "From a distance the three dancers look like copies of one person. Then a knee bends a little more deeply. A hand opens. The pleasure of watching them together lies in those small differences.",
+      "credit": "Davide Zacchello",
+      "image": "media/scroll/trio.webp",
+      "alt": "Three dancers in black raising their arms and kicking against a white wall",
+      "fullRatio": 1.5,
+      "ratio": 1.5,
+      "scale": 0.93,
+      "focusX": 0.67,
+      "focusY": 0.46,
+      "offsetX": -0.043,
+      "offsetY": 0.05,
+      "index": {
+        "width": 0.131,
+        "gap": 46,
+        "radius": 1.02
+      },
+      "layer": 27
+    },
+    {
+      "title": "Counterweight",
+      "paragraph": "The raised hands almost make an arch. Farther down, a hand presses into a waist. That small patch of contact holds the pose together.",
+      "credit": "Ariel Salgado",
+      "image": "media/scroll/ballet.webp",
+      "alt": "Two ballet dancers on a dark stage, one supporting the other at the waist",
+      "fullRatio": 1.38,
+      "ratio": 1.23,
+      "scale": 0.84,
+      "focusX": 0.48,
+      "focusY": 0.55,
+      "offsetX": 0.089,
+      "offsetY": 0.301,
+      "index": {
+        "width": 0.132,
+        "gap": 38,
+        "radius": 0.986
+      }
+    },
+    {
+      "title": "The chorus",
+      "paragraph": "Five blue rectangles hang above a row of smaller silhouettes. My eye travels from one figure to the next, turning a single picture into a sequence.",
+      "credit": "Jimmy Liu",
+      "image": "media/scroll/blue.webp",
+      "alt": "Dancers silhouetted behind tall blue panels above a line of smaller figures",
+      "fullRatio": 1.5,
+      "ratio": 1.48,
+      "scale": 1.19,
+      "focusX": 0.5,
+      "focusY": 0.65,
+      "offsetX": -0.079,
+      "offsetY": 0.35,
+      "index": {
+        "width": 0.117,
+        "gap": 20,
+        "radius": 1.02
+      },
+      "swatch": {
+        "color": "#314792",
+        "width": 0.035,
+        "ratio": 0.92,
+        "gap": 20,
+        "radius": 0.962
+      }
+    },
+    {
+      "title": "The reach",
+      "paragraph": "Red tulle fans across her knees. Follow the line of her arm from the shoulder up past the wrist. At the fingertips, there’s still a little bend.",
+      "credit": "Ricardo Moura",
+      "image": "media/scroll/red.webp",
+      "alt": "A young dancer in a red tutu looking up toward her raised hand",
+      "fullRatio": 0.785,
+      "ratio": 0.93,
+      "scale": 0.675,
+      "focusX": 0.5,
+      "focusY": 0.46,
+      "offsetX": 0.004,
+      "offsetY": -0.5,
+      "index": {
+        "width": 0.098,
+        "gap": 39,
+        "radius": 0.99
+      }
+    },
+    {
+      "title": "Close to the floor",
+      "paragraph": "One palm spreads flat on the stage. A little farther back, the cellist holds the bow. I keep looking between the two hands, wondering which will move first.",
+      "credit": "Nicolas Ladino Silva",
+      "image": "media/scroll/spot.webp",
+      "alt": "A seated musician behind a group of dancers low on a dimly lit stage",
+      "fullRatio": 1.706,
+      "ratio": 1.55,
+      "scale": 1.3,
+      "focusX": 0.54,
+      "focusY": 0.58,
+      "offsetX": 0.014,
+      "offsetY": 0.075,
+      "index": {
+        "width": 0.126,
+        "gap": 38,
+        "radius": 1.01
+      }
+    },
+    {
+      "title": "After the light",
+      "paragraph": "The light picks out a shoulder, a wrist and two fingertips. I can trace the arm even where it disappears into black. By the time I look down, I’ve turned my own hand palm up.",
+      "credit": "Jayanth Muppaneni",
+      "image": "media/scroll/arm.webp",
+      "alt": "A dancer seen from behind with the edge of a raised arm lit against black",
+      "fullRatio": 1.5,
+      "ratio": 1.32,
+      "scale": 0.96,
+      "focusX": 0.58,
+      "focusY": 0.5,
+      "offsetX": 0.007,
+      "offsetY": -0.065,
+      "index": {
+        "width": 0.119,
+        "gap": 35,
+        "radius": 0.99
+      },
+      "swatch": {
+        "color": "#933331",
+        "width": 0.044,
+        "ratio": 1.43,
+        "gap": 48,
+        "radius": 1
+      }
+    }
+  ]
+}

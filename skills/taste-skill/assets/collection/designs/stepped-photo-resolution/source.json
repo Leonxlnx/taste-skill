@@ -1,0 +1,13 @@
+{
+  "name": "Stepped photo resolution",
+  "section": "Stepped photo resolution",
+  "source": "Sanity",
+  "reviewId": "R008",
+  "url": "https://www.sanity.io/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.sanity.io/",
+  "observed": "2026-12-29",
+  "adaptation": "A strip of contact-print annotations identifies cells from a fashion photograph. Nested squares average the original pixels directly and separate from the left edge of the frame.",
+  "interaction": "Move across the image to set how much is sampled. Vertical movement sets which edge throws off the most squares. Adjust the resolution, bleed, color bias and annotation strip.",
+  "kind": "Effect"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Brand shapes settling into columns",
+  "section": "Brand shapes settling into columns",
+  "source": "Grail",
+  "reviewId": "R179",
+  "url": "https://grail-app.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/grail",
+  "observed": "2026-12-29",
+  "adaptation": "Each garden category fills with small botanical silhouettes. One illustration represents a fixed number of plants. The nearest whole symbol is shown while the separate label preserves the exact count.",
+  "interaction": "Replace each image with your own mark. Set the number of units per icon, column count, initial angle, seed and bounce. Tap the chart to repeat the drop.",
+  "kind": "Data",
+  "award": "Site of the Day · Nov 4, 2026",
+  "lists": {
+    "fields": [
+      1,
+      10
+    ]
+  }
+}

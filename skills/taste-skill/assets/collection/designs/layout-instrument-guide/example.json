@@ -1,0 +1,184 @@
+{
+  "brand": "Northlight",
+  "navLabel": "Instrument guide",
+  "nextLabel": "Next instrument",
+  "exploreLabel": "Explore signals",
+  "hint": "Select a symbol to see what it does.",
+  "inputLabel": "Input",
+  "outputLabel": "Output",
+  "font": "Inter Tight",
+  "ink": "#101b1a",
+  "paper": "#f8f8f2",
+  "rule": "#d9ddd9",
+  "active": "#e1ede7",
+  "start": 0,
+  "diagram": {
+    "font": "IBM Plex Mono",
+    "background": "#062c2d",
+    "panel": "#113934",
+    "grid": "#29625a",
+    "line": "#accfc3",
+    "text": "#eefad8",
+    "signal": "#fce790",
+    "resolution": 43,
+    "scale": 1.13,
+    "endpointSize": 1.2,
+    "speed": 0.65,
+    "bankSpacing": 1,
+    "hubPortSpread": 0.29,
+    "elbow": 0.24,
+    "stagger": 0.33,
+    "lineWeight": 1.2,
+    "dash": 0.65
+  },
+  "instruments": [
+    {
+      "tab": "Orbit",
+      "title": "Satellite imaging",
+      "description": "From a first reading of the cloud cover to the final image, follow a satellite pass over the coast.",
+      "image": "media/fluent/satellite.png",
+      "alt": "Weather satellite with solar panels",
+      "label": "ORBITER",
+      "inputs": [
+        {
+          "title": "Cloud cover",
+          "src": "media/pixelart/cloud.png",
+          "color": "#345ec2",
+          "detail": "Check for gaps where the camera can see through to the coast.",
+          "preserveColor": false
+        },
+        {
+          "title": "Sun angle",
+          "src": "media/pixelart/sun.png",
+          "color": "#136965",
+          "detail": "The angle of the sun determines which slopes fall into shadow.",
+          "preserveColor": false
+        },
+        {
+          "title": "Position",
+          "src": "media/pixelart/gps.png",
+          "color": "#014acf",
+          "detail": "The position of the sensor locates each frame on the ground.",
+          "preserveColor": false
+        }
+      ],
+      "outputs": [
+        {
+          "title": "Scene",
+          "src": "media/pixelart/image.png",
+          "color": "#136965",
+          "detail": "Successive scan lines come together to form a view of the coastline.",
+          "preserveColor": false
+        },
+        {
+          "title": "Coverage",
+          "src": "media/pixelart/map.png",
+          "color": "#345ec2",
+          "detail": "Each image adds a footprint to the record of ground already observed.",
+          "preserveColor": false
+        }
+      ]
+    },
+    {
+      "tab": "Optics",
+      "title": "Observing after dark",
+      "description": "Set the exposure for a dim subject and watch how a telescope turns faint light into a useful picture.",
+      "image": "media/fluent/telescope.png",
+      "alt": "Telescope on a tripod",
+      "label": "TELESCOPE",
+      "inputs": [
+        {
+          "title": "Moon phase",
+          "src": "media/pixelart/moon.png",
+          "color": "#7546c7",
+          "detail": "The bright moon washes out the faintest objects in the sky.",
+          "preserveColor": false
+        },
+        {
+          "title": "Pointing",
+          "src": "media/pixelart/search.png",
+          "color": "#014acf",
+          "detail": "Coordinates tell the mount which patch of sky to track.",
+          "preserveColor": false
+        }
+      ],
+      "outputs": [
+        {
+          "title": "Exposure",
+          "src": "media/pixelart/camera.png",
+          "color": "#136965",
+          "detail": "Each exposure records the light collected while the shutter is open.",
+          "preserveColor": false
+        },
+        {
+          "title": "Alignment",
+          "src": "media/pixelart/gps.png",
+          "color": "#345ec2",
+          "detail": "The measured stars give a reference for aligning one frame with the next.",
+          "preserveColor": false
+        },
+        {
+          "title": "Composite",
+          "src": "media/pixelart/image.png",
+          "color": "#7546c7",
+          "detail": "Combining several aligned frames reduces the effect of image noise.",
+          "preserveColor": false
+        }
+      ]
+    },
+    {
+      "tab": "Fieldwork",
+      "title": "The survey camera",
+      "description": "Trace the settings and measurements that travel with a photograph from the field to the archive.",
+      "image": "media/fluent/camera-with-flash.png",
+      "alt": "Compact camera",
+      "label": "CAMERA",
+      "inputs": [
+        {
+          "title": "Daylight",
+          "src": "media/pixelart/sun.png",
+          "color": "#014acf",
+          "detail": "A daylight reading is the starting point for the exposure.",
+          "preserveColor": false
+        },
+        {
+          "title": "Location",
+          "src": "media/pixelart/map.png",
+          "color": "#136965",
+          "detail": "A marked location connects the photograph to a place on the survey route.",
+          "preserveColor": false
+        },
+        {
+          "title": "Charge",
+          "src": "media/pixelart/power.png",
+          "color": "#7546c7",
+          "detail": "Available battery power sets a limit on the length of the survey.",
+          "preserveColor": false
+        }
+      ],
+      "outputs": [
+        {
+          "title": "Preview",
+          "src": "media/pixelart/image.png",
+          "color": "#345ec2",
+          "detail": "A quick preview lets the team check framing at the site.",
+          "preserveColor": false
+        },
+        {
+          "title": "Histogram",
+          "src": "media/pixelart/analytics.png",
+          "color": "#136965",
+          "detail": "The distribution of recorded tones helps reveal lost highlight detail.",
+          "preserveColor": false
+        },
+        {
+          "title": "Backup",
+          "src": "media/pixelart/shield.png",
+          "color": "#014acf",
+          "detail": "A second copy protects the survey before any image is edited.",
+          "preserveColor": false
+        }
+      ]
+    }
+  ]
+}

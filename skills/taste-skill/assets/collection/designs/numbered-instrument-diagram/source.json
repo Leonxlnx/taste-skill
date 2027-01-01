@@ -1,0 +1,21 @@
+{
+  "name": "Numbered instrument diagram",
+  "section": "Numbered instrument diagram",
+  "source": "Telepathic Instruments",
+  "reviewId": "R051",
+  "url": "https://telepathicinstruments.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/telepathic-instruments",
+  "observed": "2026-12-29",
+  "adaptation": "A five-point guide to a tabletop sampler. A waveform window, sixteen pads and a pair of faders replace the original keyboard. A custom device view can take the place of the entire drawing.",
+  "interaction": "Select a point or step through the parts with arrows, Home and End. Edit the image, marker positions, colors, descriptions, typography and outline scale.",
+  "kind": "Data",
+  "award": "Site of the Day · Mar 28, 2025",
+  "lists": {
+    "markers": [
+      1,
+      15
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/instrument-explorer-telepathic-instruments"
+}

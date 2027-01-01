@@ -1,0 +1,33 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/turntable/camera-view-05.webp",
+  "pointerX": 0.459,
+  "pointerY": 0.499,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.093,
+  "scale": 0.816,
+  "strength": 1,
+  "speed": 0.339,
+  "label": "Move the glass lens over 35 millimeter lettering",
+  "paper": "#e5dfd4",
+  "ink": "#14262a",
+  "title": "35 MILLIMETER",
+  "weight": 863,
+  "spacing": -0.057,
+  "colors": [
+    "#c6ebff",
+    "#ffdbb0",
+    "#ffffff"
+  ],
+  "radius": 0.479,
+  "facets": 17,
+  "distortion": 0.579,
+  "rim": 0.797,
+  "tilt": -6,
+  "position": 0.497,
+  "level": 0.383,
+  "product": 0.412
+}

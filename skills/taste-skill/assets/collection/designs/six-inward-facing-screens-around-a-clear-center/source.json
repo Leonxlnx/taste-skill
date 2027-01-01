@@ -1,0 +1,20 @@
+{
+  "name": "Six inward-facing screens around a clear center",
+  "section": "Six inward-facing screens around a clear center",
+  "source": "Squarespace Foundations",
+  "reviewId": "R412",
+  "url": "https://brand.squarespace.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/squarespace-foundations",
+  "observed": "2026-12-29",
+  "adaptation": "A ring of architectural photographs behaves like a model viewing room. Its open center can hold a short project title, while selected images turn toward the visitor.",
+  "interaction": "Click a plane to bring it forward. Arrows change the selection, Enter opens the focused plane and Escape returns to the room. Control screen pitch, width, distance and foreshortening.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 1, 2026",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

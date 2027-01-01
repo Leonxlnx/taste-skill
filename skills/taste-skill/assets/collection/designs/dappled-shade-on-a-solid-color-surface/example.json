@@ -1,0 +1,22 @@
+{
+  "paper": "#f7b621",
+  "colors": [
+    "#b56017",
+    "#82520d"
+  ],
+  "branches": 10,
+  "leaves": 16,
+  "reach": 0.51,
+  "penumbra": 0.023,
+  "angle": 16,
+  "wind": 0.046,
+  "guardX": 0.482,
+  "guardY": 0.48,
+  "guardWidth": 0.31,
+  "guardHeight": 0.29,
+  "seed": 401,
+  "scale": 1,
+  "strength": 0.69,
+  "grain": 0.142,
+  "speed": 0.56
+}

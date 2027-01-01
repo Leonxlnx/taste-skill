@@ -1,0 +1,201 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#09171c",
+  "ink": "#edf4ef",
+  "colors": [
+    "#67ebc4",
+    "#ff9973"
+  ],
+  "leftLabel": "Left input",
+  "rightLabel": "Right input",
+  "unit": "mV",
+  "timeUnit": "s",
+  "samples": [
+    {
+      "time": 0,
+      "left": 19,
+      "right": 58
+    },
+    {
+      "time": 0.25,
+      "left": 27,
+      "right": 64
+    },
+    {
+      "time": 0.5,
+      "left": 43,
+      "right": 82
+    },
+    {
+      "time": 0.75,
+      "left": 34,
+      "right": 68
+    },
+    {
+      "time": 1,
+      "left": 26,
+      "right": 49
+    },
+    {
+      "time": 1.25,
+      "left": 35,
+      "right": 43
+    },
+    {
+      "time": 1.5,
+      "left": 45,
+      "right": 62
+    },
+    {
+      "time": 1.75,
+      "left": 68,
+      "right": 80
+    },
+    {
+      "time": 2,
+      "left": 77,
+      "right": 58
+    },
+    {
+      "time": 2.25,
+      "left": 69,
+      "right": 43
+    },
+    {
+      "time": 2.5,
+      "left": 86,
+      "right": 27
+    },
+    {
+      "time": 2.75,
+      "left": 51,
+      "right": 41
+    },
+    {
+      "time": 3,
+      "left": 35,
+      "right": 74
+    },
+    {
+      "time": 3.25,
+      "left": 64,
+      "right": 91
+    },
+    {
+      "time": 3.5,
+      "left": 72,
+      "right": 78
+    },
+    {
+      "time": 3.75,
+      "left": 90,
+      "right": 56
+    },
+    {
+      "time": 4,
+      "left": 81,
+      "right": 46
+    },
+    {
+      "time": 4.25,
+      "left": 60,
+      "right": 33
+    },
+    {
+      "time": 4.5,
+      "left": 50,
+      "right": 41
+    },
+    {
+      "time": 4.75,
+      "left": 39,
+      "right": 57
+    },
+    {
+      "time": 5,
+      "left": 68,
+      "right": 72
+    },
+    {
+      "time": 5.25,
+      "left": 73,
+      "right": 89
+    },
+    {
+      "time": 5.5,
+      "left": 55,
+      "right": 68
+    },
+    {
+      "time": 5.75,
+      "left": 34,
+      "right": 45
+    },
+    {
+      "time": 6,
+      "left": 57,
+      "right": 53
+    },
+    {
+      "time": 6.25,
+      "left": 42,
+      "right": 38
+    },
+    {
+      "time": 6.5,
+      "left": 38,
+      "right": 22
+    },
+    {
+      "time": 6.75,
+      "left": 27,
+      "right": 36
+    },
+    {
+      "time": 7,
+      "left": 44,
+      "right": 56
+    },
+    {
+      "time": 7.25,
+      "left": 29,
+      "right": 68
+    },
+    {
+      "time": 7.5,
+      "left": 16,
+      "right": 47
+    },
+    {
+      "time": 7.75,
+      "left": 23,
+      "right": 28
+    },
+    {
+      "time": 8,
+      "left": 11,
+      "right": 12
+    }
+  ],
+  "first": 16,
+  "ceiling": 100,
+  "history": 6,
+  "reach": 0.93,
+  "height": 0.91,
+  "stroke": 2.55,
+  "outerStroke": 1.04,
+  "opacity": 0.115,
+  "guide": true,
+  "guideInk": "#83a3a1",
+  "spacing": 5.8,
+  "stop": 8.6,
+  "duration": 8,
+  "label": "Signal timeline",
+  "playLabel": "Play measurements",
+  "pauseLabel": "Pause measurements",
+  "differenceLabel": "Difference",
+  "missing": "No reading",
+  "precision": 0,
+  "empty": "No measurements"
+}

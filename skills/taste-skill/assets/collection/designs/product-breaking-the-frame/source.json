@@ -1,0 +1,13 @@
+{
+  "name": "Product breaking the frame",
+  "section": "Product breaking the frame",
+  "source": "Shopify",
+  "reviewId": "R114",
+  "url": "https://www.shopify.com/starter",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/7540a54e-cf85-4df7-8d06-e3842729d5b2?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A running shoe breaks the lower edge of a tilted print. The window and shoe share one crop, with a second layer and separate shadow outside the frame.",
+  "interaction": "Move the print with pointer or arrows. Supply a transparent product instead of a traced shoe, change the window proportions, slant, external depth and amount of overhang.",
+  "kind": "Effect"
+}

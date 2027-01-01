@@ -1,0 +1,94 @@
+{
+  "image": "media/fluent-garden/sun.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Slide the photography tools through the frosted case",
+  "paper": "#f4f4f7",
+  "colors": [
+    "#effaff",
+    "#c7defd",
+    "#f3d9fc",
+    "#fff8dc",
+    "#dcfff2"
+  ],
+  "items": [
+    {
+      "src": "media/fluent/rocket.png",
+      "x": 0.175,
+      "y": 0.529,
+      "size": 0.167,
+      "angle": -5,
+      "depth": 0.82,
+      "tint": "#e64952",
+      "enamel": false
+    },
+    {
+      "src": "media/fluent/ringed-planet.png",
+      "x": 0.437,
+      "y": 0.339,
+      "size": 0.222,
+      "angle": 11,
+      "depth": 0.75,
+      "tint": "#feac29",
+      "enamel": false
+    },
+    {
+      "src": "media/pixelart/image.png",
+      "x": 0.614,
+      "y": 0.476,
+      "size": 0.157,
+      "angle": 7,
+      "depth": 0.55,
+      "tint": "#1b75ec",
+      "enamel": true
+    },
+    {
+      "src": "media/pixelart/camera.png",
+      "x": 0.299,
+      "y": 0.728,
+      "size": 0.159,
+      "angle": -8,
+      "depth": 0.76,
+      "tint": "#9565ea",
+      "enamel": true
+    },
+    {
+      "src": "media/fluent/satellite.png",
+      "x": 0.791,
+      "y": 0.523,
+      "size": 0.215,
+      "angle": 9,
+      "depth": 0.89,
+      "tint": "#22b77f",
+      "enamel": false
+    },
+    {
+      "src": "media/fluent/sunrise-over-mountains.png",
+      "x": 0.552,
+      "y": 0.796,
+      "size": 0.169,
+      "angle": -7,
+      "depth": 0.8,
+      "tint": "#087cee",
+      "enamel": false
+    }
+  ],
+  "mask": "Alpha",
+  "threshold": 0.43,
+  "fillHoles": true,
+  "transparent": false,
+  "scale": 1.16,
+  "frost": 0.021,
+  "lightAngle": -48,
+  "tint": 0.87,
+  "refraction": 0.023,
+  "glint": 0.73,
+  "margin": 0.154,
+  "travel": 0.183,
+  "grain": 0.054,
+  "seed": 966,
+  "speed": 0
+}

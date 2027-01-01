@@ -1,0 +1,20 @@
+{
+  "name": "Cube index",
+  "section": "Browse images or projects in three dimensions",
+  "source": "Stas Bondar '25",
+  "reviewId": "R191",
+  "url": "https://www.stabondar.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/stas-bondar-25",
+  "observed": "2026-12-29",
+  "adaptation": "Three photo grids join at a common corner. Each selection opens into a flat, uncropped view with its own title, credit, description and optional link.",
+  "interaction": "Drag the cube to change the view. Choose a tile or switch to the list to read the titles. Use the arrow keys to browse and Escape to return to the index.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Feb 14, 2025",
+  "lists": {
+    "items": [
+      1,
+      36
+    ]
+  }
+}

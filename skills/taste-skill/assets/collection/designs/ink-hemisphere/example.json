@@ -1,0 +1,123 @@
+{
+  "label": "Halftone map of the Pacific and its connections",
+  "landMask": "media/cartography/coast-mask.png",
+  "paper": "#fffefa",
+  "transparent": false,
+  "ink": "#36586c",
+  "wash": "#b8dce2",
+  "halo": "#c6e4ef",
+  "density": 215,
+  "opacity": 0.665,
+  "dotScale": 1,
+  "lineWeight": 1,
+  "centerX": 0.735,
+  "centerY": 0.78,
+  "scale": 1,
+  "longitude": 130,
+  "latitude": 11,
+  "roll": 16,
+  "sway": 3.5,
+  "cycle": 28,
+  "speed": 1,
+  "interactive": true,
+  "links": [
+    {
+      "from": {
+        "name": "Tokyo",
+        "longitude": 139.749,
+        "latitude": 35.687
+      },
+      "to": {
+        "name": "Perth",
+        "longitude": 115.838,
+        "latitude": -31.953
+      },
+      "color": "#d4754e",
+      "lift": 0.16
+    },
+    {
+      "from": {
+        "name": "Taipei",
+        "longitude": 121.568,
+        "latitude": 25.036
+      },
+      "to": {
+        "name": "Sydney",
+        "longitude": 151.183,
+        "latitude": -33.918
+      },
+      "color": "#296bb3",
+      "lift": 0.1
+    },
+    {
+      "from": {
+        "name": "Singapore",
+        "longitude": 103.854,
+        "latitude": 1.295
+      },
+      "to": {
+        "name": "Honolulu",
+        "longitude": -157.86,
+        "latitude": 21.309
+      },
+      "color": "#188b87",
+      "lift": 0.19
+    },
+    {
+      "from": {
+        "name": "Colombo",
+        "longitude": 79.858,
+        "latitude": 6.932
+      },
+      "to": {
+        "name": "Cape Town",
+        "longitude": 18.433,
+        "latitude": -33.918
+      },
+      "color": "#c78289",
+      "lift": 0.152
+    },
+    {
+      "from": {
+        "name": "Dakar",
+        "longitude": -17.475,
+        "latitude": 14.718
+      },
+      "to": {
+        "name": "São Paulo",
+        "longitude": -46.627,
+        "latitude": -23.557
+      },
+      "color": "#385d9f",
+      "lift": 0.125
+    },
+    {
+      "from": {
+        "name": "Chicago",
+        "longitude": -87.752,
+        "latitude": 41.832
+      },
+      "to": {
+        "name": "London",
+        "longitude": -0.119,
+        "latitude": 51.502
+      },
+      "color": "#a77c59",
+      "lift": 0.071
+    },
+    {
+      "from": {
+        "name": "Lima",
+        "longitude": -77.052,
+        "latitude": -12.046
+      },
+      "to": {
+        "name": "Vancouver",
+        "longitude": -123.124,
+        "latitude": 49.275
+      },
+      "color": "#279b96",
+      "lift": 0.1
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+.baseline-sprite{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;pointer-events:none;container-type:size}
+.baseline-sprite .base{position:absolute;inset:auto 0 0;box-sizing:border-box}
+.baseline-sprite .art-frame{opacity:0;display:block;position:absolute;image-rendering:pixelated;max-width:none;transform-origin:center}
+.baseline-sprite .art-original{display:none}

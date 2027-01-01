@@ -1,0 +1,19 @@
+{
+  "name": "Engraved finish selector",
+  "section": "Material samples",
+  "source": "Cohere",
+  "reviewId": "R075",
+  "url": "https://cohere.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/b740d7ac-8fe3-4ff5-bc03-a749247619ee?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "A set of satin resin samples with individual profiles, inset seams and recessed marks. The selected finish slides out of the fan and reports its name and color.",
+  "interaction": "Select a plate, swipe across the samples or press the arrow keys. Home and End reach the outer samples. Move the pointer to shift the reflection.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      2,
+      8
+    ]
+  }
+}

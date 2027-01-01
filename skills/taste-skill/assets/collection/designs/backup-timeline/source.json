@@ -1,0 +1,19 @@
+{
+  "name": "Backup timeline",
+  "section": "Transfer preview",
+  "source": "Raycast",
+  "reviewId": "R024",
+  "url": "https://www.raycast.com/pro",
+  "sourceLabel": "Official site",
+  "reference": "https://www.raycast.com/pro",
+  "observed": "2026-12-29",
+  "adaptation": "A shared scale pairs each original with its copy. A scrubber fills the destination in queue order while the source stays fixed. The two totals and row values come from the same data.",
+  "interaction": "Drag the timeline, use the arrow keys or play the transfer. With reduced motion, the play control steps to the next completed row.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Motion path",
+  "section": "Place moving images on an editable route",
+  "source": "Mailchimp",
+  "reviewId": "R099",
+  "url": "https://mailchimp.com/features/postcards/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/2f0d494d-d75e-45cb-a101-18aa90d7a28a?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Six city photographs follow an adjustable curve around a film camera. Each image keeps its shape as it crosses the scene. The foreground can hide a chosen stretch of the path.",
+  "interaction": "Drag a picture or scrub the timeline to set its position. Edit the path by moving, adding and removing points. The Route field in Studio follows your edits.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

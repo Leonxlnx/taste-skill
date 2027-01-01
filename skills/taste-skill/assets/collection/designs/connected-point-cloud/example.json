@@ -1,0 +1,205 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f7f9f4",
+  "ink": "#152b2b",
+  "colors": [
+    "#066c51",
+    "#0a9571",
+    "#64797b"
+  ],
+  "axes": [
+    {
+      "name": "Tempo",
+      "unit": "bpm",
+      "low": 70,
+      "high": 170
+    },
+    {
+      "name": "Warmth",
+      "unit": "%",
+      "low": 0,
+      "high": 100
+    },
+    {
+      "name": "Energy",
+      "unit": "%",
+      "low": 0,
+      "high": 100
+    }
+  ],
+  "items": [
+    {
+      "id": "a",
+      "name": "Dunes",
+      "x": 106,
+      "y": 78,
+      "z": 38
+    },
+    {
+      "id": "b",
+      "name": "Sundial",
+      "x": 132,
+      "y": 62,
+      "z": 74
+    },
+    {
+      "id": "c",
+      "name": "Glass",
+      "x": 78,
+      "y": 43,
+      "z": 58
+    },
+    {
+      "id": "d",
+      "name": "Coral",
+      "x": 150,
+      "y": 30,
+      "z": 48
+    },
+    {
+      "id": "e",
+      "name": "Ember",
+      "x": 88,
+      "y": 85,
+      "z": 15
+    },
+    {
+      "id": "f",
+      "name": "Polaris",
+      "x": 157,
+      "y": 71,
+      "z": 94
+    },
+    {
+      "id": "g",
+      "name": "Frost",
+      "x": 68,
+      "y": 20,
+      "z": 80
+    },
+    {
+      "id": "h",
+      "name": "Reeds",
+      "x": 121,
+      "y": 16,
+      "z": 12
+    },
+    {
+      "id": "i",
+      "name": "Beacon",
+      "x": 104,
+      "y": 55,
+      "z": 96
+    },
+    {
+      "id": "j",
+      "name": "Low Tide",
+      "x": 146,
+      "y": 55,
+      "z": 5
+    },
+    {
+      "id": "k",
+      "name": "Moss",
+      "x": 98,
+      "y": 32,
+      "z": 22
+    },
+    {
+      "id": "l",
+      "name": "Flare",
+      "x": 172,
+      "y": 25,
+      "z": 68
+    },
+    {
+      "id": "m",
+      "name": "Cinder",
+      "x": 62,
+      "y": 53,
+      "z": 29
+    },
+    {
+      "id": "n",
+      "name": "Echo",
+      "x": 132,
+      "y": 19,
+      "z": 70
+    }
+  ],
+  "links": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "l"
+    },
+    {
+      "from": "i",
+      "to": "b"
+    },
+    {
+      "from": "a",
+      "to": "e"
+    },
+    {
+      "from": "a",
+      "to": "k"
+    },
+    {
+      "from": "d",
+      "to": "l"
+    },
+    {
+      "from": "f",
+      "to": "l"
+    },
+    {
+      "from": "i",
+      "to": "g"
+    },
+    {
+      "from": "c",
+      "to": "i"
+    },
+    {
+      "from": "g",
+      "to": "m"
+    },
+    {
+      "from": "m",
+      "to": "c"
+    },
+    {
+      "from": "j",
+      "to": "h"
+    },
+    {
+      "from": "h",
+      "to": "k"
+    },
+    {
+      "from": "n",
+      "to": "d"
+    }
+  ],
+  "first": 2,
+  "angle": 39,
+  "tilt": 28,
+  "scale": 0.95,
+  "radius": 0.022,
+  "stroke": 1.28,
+  "extensions": 0.093,
+  "labels": 10,
+  "precision": 1,
+  "label": "Track cloud",
+  "chooseLabel": "Choose a track",
+  "relatedLabel": "Linked",
+  "noLinks": "None",
+  "empty": "No tracks",
+  "resetLabel": "Reset view",
+  "help": "Drag to rotate. Arrows select a track. Shift and arrows rotate. Escape restores the view."
+}

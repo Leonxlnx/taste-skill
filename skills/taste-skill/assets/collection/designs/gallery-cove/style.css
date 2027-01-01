@@ -1,0 +1,42 @@
+.gallery-cove {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:100%;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y pinch-zoom;
+}
+.gallery-cove[tabindex="0"] { cursor:grab }
+.gallery-cove.is-held { cursor:grabbing }
+.gallery-cove:focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+.gallery-cove .wall {
+  position:absolute; inset:0; transform-style:preserve-3d; perspective-origin:center;
+}
+.gallery-cove .panel {
+  position:absolute; left:50%; top:50%; width:var(--pw); height:var(--ph);
+  margin:calc(-0.5 * var(--ph)) 0 0 calc(-0.5 * var(--pw));
+  overflow:hidden; border-radius:var(--corner); container-type:inline-size;
+}
+.gallery-cove .frame { display:block; object-fit:cover; width:100%; height:100%; pointer-events:none; -webkit-user-drag:none }
+.gallery-cove .label {
+  position:absolute; inset:50% 0 0; display:flex; align-items:flex-end; justify-content:space-between;
+  gap:4%; padding:var(--inset); pointer-events:none; text-align:left;
+  background:linear-gradient(to top, rgb(2 5 10 / 0.66), rgb(2 5 10 / 0.16) 52%, transparent);
+}
+.gallery-cove .title {
+  font-size:var(--type); font-weight:var(--cove-title,645); line-height:1; letter-spacing:-0.045em;
+  overflow-wrap:anywhere; text-wrap:balance; min-width:0;
+}
+.gallery-cove .details {
+  font:var(--cove-detail,400) var(--detail)/1.07 var(--details); text-align:right; text-transform:uppercase;
+  letter-spacing:-0.012em; white-space:pre-line; overflow-wrap:anywhere; max-width:48%;
+}
+.gallery-cove .panel::after {
+  content:''; pointer-events:none; position:absolute; inset:0; background:#04070b;
+  opacity:var(--veil);
+}
+.gallery-cove .description { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; pointer-events:none; }
+@container (width < 240px) {
+  .gallery-cove .label {
+    flex-direction:column; justify-content:flex-end; align-items:flex-start;
+    inset:30% 0 0; gap:0.35em;
+  }
+  .gallery-cove .details { text-align:left; max-width:100%; line-height:1.13 }
+}

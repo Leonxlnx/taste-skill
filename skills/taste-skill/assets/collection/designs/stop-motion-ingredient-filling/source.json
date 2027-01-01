@@ -1,0 +1,21 @@
+{
+  "name": "Stop-motion ingredient filling",
+  "section": "Stop-motion ingredient filling",
+  "source": "Bucks Sauce",
+  "reviewId": "R047",
+  "url": "https://buckssauce.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/bucks-sauce",
+  "observed": "2026-12-29",
+  "adaptation": "A stop-motion sequence stacks orange and lemon slices behind a transparent bottle. The studio render stays registered as the recipe changes. The export includes editable glass and cap geometry for Blender.",
+  "interaction": "Scrub horizontally to set the fill. Slide vertically to change how tightly the slices pack. Control the lens crop per ingredient, stack count, tint, dwell time and glass shine.",
+  "kind": "Effect",
+  "award": "Site of the Day · Jul 3, 2026",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/bottle-stop-motion-animation-bucks-sauce"
+}

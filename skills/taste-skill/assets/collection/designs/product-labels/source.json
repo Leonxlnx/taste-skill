@@ -1,0 +1,19 @@
+{
+  "name": "Product labels",
+  "section": "Compare products and open the details",
+  "source": "Link",
+  "reviewId": "R326",
+  "url": "https://link.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://link.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "A group of objects shares a shallow display surface. A translucent label on each piece shows its name and a value. Open a label to inspect the full image, description and optional destination.",
+  "interaction": "Select a product or its label. Use the arrow keys to browse. Escape returns to the group.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      12
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Notes in the margins",
+  "section": "Quote reader",
+  "source": "Arc",
+  "reviewId": "R361",
+  "url": "https://arc.net/",
+  "sourceLabel": "Official site",
+  "reference": "https://arc.net/",
+  "observed": "2026-12-29",
+  "adaptation": "A short quotation occupies the center. Photographs and handwritten subjects in the margins lead to other contributors. On narrow screens the notes move above and below the reading area.",
+  "interaction": "Select a subject, swipe or use the arrow keys to read a different note. Home and End go to the ends of the collection.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      36
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "label": "Botanical proofs",
+  "collection": "Botanical studies",
+  "indexTitle": "Contact sheet",
+  "paletteLabel": "Palette",
+  "background": "#071d22",
+  "halo": "#164551",
+  "paper": "#fcfbf6",
+  "ink": "#182b2e",
+  "route": "#bfdbdd",
+  "shadow": "#02141a",
+  "font": "Inter Tight, sans-serif",
+  "captionFont": "IBM Plex Mono, monospace",
+  "review": "#d9543e",
+  "approved": "#238365",
+  "waiting": "#ad7224",
+  "initial": 0,
+  "scale": 1,
+  "depth": 1,
+  "spread": 1,
+  "tilt": -11,
+  "rotation": -147,
+  "duration": 740,
+  "speed": 0,
+  "interactive": true,
+  "nextLabel": "Show next proof",
+  "proofs": [
+    {
+      "title": "Orange poppy",
+      "src": "media/transit/poppy.webp",
+      "alt": "An orange poppy against dark green foliage",
+      "status": "review",
+      "heading": "Color proof",
+      "note": "Keep the folds in the petals visible.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#131905",
+        "#1f2d0c",
+        "#38420a",
+        "#9e1904",
+        "#d43206",
+        "#f36719",
+        "#fcae4c"
+      ]
+    },
+    {
+      "title": "White rose",
+      "src": "media/transit/white.webp",
+      "alt": "A white rose viewed from above",
+      "status": "approved",
+      "heading": "Crop approved",
+      "note": "The spiral sits just above center.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#54412e",
+        "#655442",
+        "#776c5b",
+        "#918b7d",
+        "#a8a69c",
+        "#bfbeb8",
+        "#d8d8d2"
+      ]
+    },
+    {
+      "title": "Poppy field",
+      "src": "media/transit/field.webp",
+      "alt": "Red poppies in a field at sunset",
+      "status": "approved",
+      "heading": "Crop approved",
+      "note": "Leave space above the taller stems.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#485c3e",
+        "#767d50",
+        "#b79e5e",
+        "#eab886",
+        "#f8eee7",
+        "#f6533e",
+        "#c22529"
+      ]
+    },
+    {
+      "title": "Magnolia",
+      "src": "media/scenes/magnolia.webp",
+      "alt": "A white magnolia flower in dark foliage",
+      "status": "waiting",
+      "heading": "Shadow detail",
+      "note": "Check the leaves against the dark ground.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#020201",
+        "#0e1107",
+        "#222b10",
+        "#444322",
+        "#7b6347",
+        "#b59a7e",
+        "#f0e2ce"
+      ]
+    },
+    {
+      "title": "Pink dahlia",
+      "src": "media/transit/pink.webp",
+      "alt": "A close view of pink and white petals",
+      "status": "approved",
+      "heading": "Color approved",
+      "note": "Soft pink at the tips of the petals.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#772f18",
+        "#a15152",
+        "#ba7b5d",
+        "#c5779c",
+        "#dba5ae",
+        "#e49cca",
+        "#f4c7d6"
+      ]
+    },
+    {
+      "title": "Cereus",
+      "src": "media/scenes/cereus.webp",
+      "alt": "A pale night-blooming flower",
+      "status": "waiting",
+      "heading": "Paper proof",
+      "note": "Compare the pale tones on uncoated stock.",
+      "icon": "",
+      "focusX": 50,
+      "focusY": 50,
+      "colors": [
+        "#040404",
+        "#211913",
+        "#3d3420",
+        "#53532c",
+        "#757056",
+        "#9d9aa1",
+        "#c6c7d0"
+      ]
+    }
+  ]
+}

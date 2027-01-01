@@ -1,0 +1,28 @@
+{
+  "image": "media/form/flight.webp",
+  "zoom": 1.034,
+  "focusX": 0.5,
+  "focusY": 0.536,
+  "pointerX": 0.546,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "From contours to finished material",
+  "paper": "#15161a",
+  "colors": [
+    "#e9ffd9",
+    "#77827e",
+    "#aecef0"
+  ],
+  "wireImage": "",
+  "weight": 1.12,
+  "cutoff": 62,
+  "columns": 23,
+  "fragments": 0.233,
+  "layers": 0.546,
+  "tilt": 0.24,
+  "seed": 863,
+  "grain": 0.077,
+  "speed": 0.337
+}

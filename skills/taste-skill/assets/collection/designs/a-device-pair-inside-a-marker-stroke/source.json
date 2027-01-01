@@ -1,0 +1,23 @@
+{
+  "name": "Three devices inside a marker stroke",
+  "section": "Three devices inside a marker stroke",
+  "source": "BOOX",
+  "reviewId": "R413",
+  "url": "https://shop.boox.com/products/noteair4c",
+  "sourceLabel": "Official site",
+  "reference": "https://shop.boox.com/products/noteair4c",
+  "observed": "2026-12-29",
+  "adaptation": "A broad vermilion marker sweep frames three architectural photographs. Round overlapping passes leave a stripe of denser ink and trim the shadows below the screens.",
+  "interaction": "Move horizontally or use the arrow keys to shift the marker angle. Vertical movement lifts the two handheld screens relative to the laptop.",
+  "kind": "Artwork",
+  "lists": {
+    "screens": [
+      1,
+      4
+    ],
+    "frames": [
+      1,
+      6
+    ]
+  }
+}

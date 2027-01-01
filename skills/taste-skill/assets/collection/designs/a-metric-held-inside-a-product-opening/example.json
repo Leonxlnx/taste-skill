@@ -1,0 +1,31 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f3f4f2",
+  "ink": "#1c2021",
+  "colors": [
+    "#313130",
+    "#eff8ff",
+    "#ad815c"
+  ],
+  "label": "Outer diameter",
+  "value": "38.0",
+  "unit": "mm",
+  "size": 0.098,
+  "safety": 0.716,
+  "tilt": 42,
+  "pose": -27,
+  "speed": 0.375,
+  "grain": 0.042,
+  "seed": 702,
+  "polish": 0.813,
+  "radius": 0.406,
+  "band": 0.076,
+  "depth": 0.17,
+  "customImage": "",
+  "holeX": 0.5,
+  "holeY": 0.5,
+  "holeWidth": 0.44,
+  "holeHeight": 0.24,
+  "weight": 543
+}

@@ -1,0 +1,165 @@
+{
+  "font": "Inter Tight",
+  "label": "Travel journals",
+  "quotes": [
+    {
+      "name": "Luca",
+      "detail": "Along the boardwalk",
+      "image": "media/valley/boardwalk.webp",
+      "quote": "The boards still held the warmth of the afternoon. I took my boots off for the last stretch."
+    },
+    {
+      "name": "Julia",
+      "detail": "In the valley",
+      "image": "media/scenes/mist.webp",
+      "quote": "The valley was still asleep."
+    },
+    {
+      "name": "Mira",
+      "detail": "Above the treeline",
+      "image": "media/valley/trees.webp",
+      "quote": "All the way up here, the smell of pine."
+    },
+    {
+      "name": "Felix",
+      "detail": "At the last bend",
+      "image": "media/valley/house.webp",
+      "quote": "The cabin appeared at the last bend."
+    },
+    {
+      "name": "Saskia",
+      "detail": "Under the spruce",
+      "image": "media/valley/frost.webp",
+      "quote": "Every branch wore a thin coat of ice. When the wind picked up, the whole wood started to ring."
+    },
+    {
+      "name": "Eddie",
+      "detail": "By the shore",
+      "image": "media/community/fishing.webp",
+      "quote": "We waited an hour for a bite. It took me most of that time to see the heron standing perfectly still beside us."
+    },
+    {
+      "name": "Ada",
+      "detail": "On the lake",
+      "image": "media/community/canoe.webp",
+      "quote": "We put the paddles across our knees and drifted for half a mile. Whenever I dipped a finger in the water, the trees on the surface broke apart."
+    },
+    {
+      "name": "Nico",
+      "detail": "Over the pass",
+      "image": "media/valley/larches.webp",
+      "quote": "I was looking back for the others when the sun caught that row of larches. Every tree turned gold at once. If I’d kept my eyes on the path, I would have missed the best view of the day."
+    },
+    {
+      "name": "Sofia",
+      "detail": "At the waterline",
+      "image": "media/transit/cliff.webp",
+      "quote": "From the cliff I could see straight to the bottom. The dark shapes I thought were rocks turned slowly with the tide. Then one of them swam away."
+    },
+    {
+      "name": "Lee",
+      "detail": "In the meadow",
+      "image": "media/transit/field.webp",
+      "quote": "I lay down for a minute to get out of the wind. From there, I had a whole sky full of poppies."
+    },
+    {
+      "name": "Otis",
+      "detail": "At the old pier",
+      "image": "media/community/boat.webp",
+      "quote": "The last boat was coming in. We could hear the little engine long before we could make out the hull."
+    },
+    {
+      "name": "Rae",
+      "detail": "Off the point",
+      "image": "media/transit/ocean.webp",
+      "quote": "Just one long wave folding over itself from one end of the bay to the other."
+    },
+    {
+      "name": "Dani",
+      "detail": "Back at camp",
+      "image": "media/community/embers.webp",
+      "quote": "We ran out of stories before we ran out of wood."
+    },
+    {
+      "name": "Lou",
+      "detail": "Along the ridge",
+      "image": "media/community/sunset.webp",
+      "quote": "We stayed on the ridge until the last patch of light slipped down the hill and the path back went blue."
+    },
+    {
+      "name": "Imani",
+      "detail": "Beside the river",
+      "image": "media/scroll/delta.webp",
+      "quote": "The river filled overnight. Our little island had disappeared by breakfast."
+    },
+    {
+      "name": "Elia",
+      "detail": "On the hillside",
+      "image": "media/valley/hills.webp",
+      "quote": "The trail was a thin silver thread of water this morning. It led us straight to a spring."
+    },
+    {
+      "name": "Mara",
+      "detail": "In the dunes",
+      "image": "media/transit/dune.webp",
+      "quote": "I turned around for a photograph of our tracks. The wind had already smoothed the sand over."
+    },
+    {
+      "name": "Lars",
+      "detail": "In the pines",
+      "image": "media/scenes/dawn.webp",
+      "quote": "The mist thinned enough to see the tops of the trees, each one casting a long shadow into the air."
+    },
+    {
+      "name": "Fern",
+      "detail": "On the trail",
+      "image": "media/scenes/cluster.webp",
+      "quote": "Orange caps all along a fallen log. I counted thirty before I thought to look under the bark."
+    },
+    {
+      "name": "Sol",
+      "detail": "Across the flats",
+      "image": "media/scroll/mist.webp",
+      "quote": "The reeds kept brushing the edge of the tent. In the dark, they sounded exactly like footsteps."
+    },
+    {
+      "name": "Jess",
+      "detail": "On the headland",
+      "image": "media/transit/surf.webp",
+      "quote": "The foam came right up over the rocks and ran back in a hundred separate streams."
+    },
+    {
+      "name": "Ivo",
+      "detail": "At the window",
+      "image": "media/valley/window.webp",
+      "quote": "We turned the chairs to face the window. The sky outside changed colour three times before it got dark."
+    },
+    {
+      "name": "Kit",
+      "detail": "On the way down",
+      "image": "media/scenes/fog.webp",
+      "quote": "I could still see the tips of the firs above the cloud. A minute later even those were gone."
+    },
+    {
+      "name": "Em",
+      "detail": "In the clearing",
+      "image": "media/valley/hut.webp",
+      "quote": "Someone had left a neat stack of dry logs under the eaves. We replaced them before we set off."
+    },
+    {
+      "name": "Ren",
+      "detail": "Under the branches",
+      "image": "media/scroll/branches.webp",
+      "quote": "The moon had been up for hours by the time the wind opened a gap in the clouds."
+    }
+  ],
+  "columns": 5,
+  "sideFade": 21,
+  "topFade": 34,
+  "paper": "#f1f3f5",
+  "card": "#ffffff",
+  "ink": "#19232f",
+  "stroke": "#dbe0e4",
+  "muted": "#68737d",
+  "duration": 390
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Logo globe to rows",
+  "section": "Interactive logo collection",
+  "source": "Seventeen",
+  "reviewId": "R196",
+  "url": "https://www.seventeenagency.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/seventeen",
+  "observed": "2026-12-29",
+  "adaptation": "A rotating globe of full-color logos settles into a named collection. The selected tool stays visible in a separate caption while the rows reflow to the available width.",
+  "interaction": "Drag the globe or choose a mark to bring it forward. Select View all or press the active mark for named rows. Press it again to return. Arrow keys move the selection, and Home and End reach the first and last marks.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Dec 10, 2025",
+  "lists": {
+    "items": [
+      2,
+      36
+    ]
+  }
+}

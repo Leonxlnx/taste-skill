@@ -1,0 +1,34 @@
+{
+  "font": "\"Archivo\",sans-serif",
+  "paper": "#96aaff",
+  "ink": "#0b1838",
+  "colors": [
+    "#12297a",
+    "#e8f091",
+    "#78c693",
+    "#bcc3f5"
+  ],
+  "title": "Print run",
+  "suffix": " copies",
+  "parts": [
+    {
+      "name": "Retail",
+      "amount": 8340
+    },
+    {
+      "name": "Members",
+      "amount": 4690
+    },
+    {
+      "name": "Reserve",
+      "amount": 1470
+    }
+  ],
+  "other": 0,
+  "otherLabel": "Unassigned",
+  "scaleDivisions": 92,
+  "precision": 0,
+  "split": 0.545,
+  "inset": 0.052,
+  "entry": 0.82
+}

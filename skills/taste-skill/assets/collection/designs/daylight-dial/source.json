@@ -1,0 +1,14 @@
+{
+  "name": "Daylight dial",
+  "section": "Daylight dial",
+  "source": "Inkwell",
+  "reviewId": "R127",
+  "url": "https://inkwell.tech/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/inkwell",
+  "observed": "2026-12-29",
+  "adaptation": "A thin clock marks the sun’s position across a sky wash. Time, weather colors and editorial labels can be fed by the host. A short arc follows the hand and becomes warm near dusk.",
+  "interaction": "Drag around the rim or use arrow keys to scrub the sky. Supply local time, set a phase or let a fictional day roll by. Toggle the caption and change its typeface.",
+  "kind": "Background",
+  "award": "Site of the Day · May 26, 2025"
+}

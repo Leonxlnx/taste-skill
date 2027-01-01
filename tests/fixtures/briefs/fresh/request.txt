@@ -1,0 +1,1 @@
+Mach mir eine Website für ein Tool, das Farben aus Fotos holt.

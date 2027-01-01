@@ -1,0 +1,20 @@
+{
+  "name": "Photographic markers with viewing sectors",
+  "section": "Photographic markers with viewing sectors",
+  "source": "21 Hrs On The Moon",
+  "reviewId": "R146",
+  "url": "https://www.21hrs.space/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/21-hrs-on-the-moon",
+  "observed": "2026-12-29",
+  "adaptation": "A field notebook over shaded relief. Warm directional cones indicate where each photographer faced, with a large preview unfolding from the selected position.",
+  "interaction": "Select a point by moving or tapping, or use arrow keys to explore in order. Change each azimuth, lens angle, location and photograph or load a terrain image.",
+  "kind": "Data",
+  "award": "Site of the Day · Jul 10, 2026",
+  "lists": {
+    "sites": [
+      1,
+      32
+    ]
+  }
+}

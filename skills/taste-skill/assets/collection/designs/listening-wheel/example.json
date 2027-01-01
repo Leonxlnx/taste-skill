@@ -1,0 +1,55 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#121215",
+  "ink": "#f7f5eb",
+  "accent": "#ffcf52",
+  "buttonInk": "#1b1912",
+  "first": 3,
+  "visible": 5,
+  "bow": 0.19,
+  "spacing": 1,
+  "size": 1,
+  "artwork": 1,
+  "duration": 0.36,
+  "fade": 0.49,
+  "showDownload": true,
+  "items": [
+    {
+      "name": "Exact Fare",
+      "label": "Electro",
+      "src": "media/scroll/express.webp",
+      "audio": "media/tally/exact-fare.wav"
+    },
+    {
+      "name": "Window Seat",
+      "label": "Downtempo",
+      "src": "media/scroll/tracks.webp",
+      "audio": "media/tally/window-seat.wav"
+    },
+    {
+      "name": "Underpass",
+      "label": "Dub techno",
+      "src": "media/scroll/speed.webp",
+      "audio": "media/tally/underpass.wav"
+    },
+    {
+      "name": "Red Light",
+      "label": "Ambient",
+      "src": "media/scroll/avenue.webp",
+      "audio": "media/tally/red-light.wav"
+    },
+    {
+      "name": "Request Stop",
+      "label": "Two-step",
+      "src": "media/scroll/station.webp",
+      "audio": "media/tally/request-stop.wav"
+    },
+    {
+      "name": "Walk Home",
+      "label": "Broken beat",
+      "src": "media/scroll/city.webp",
+      "audio": "media/tally/walk-home.wav"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Ink registration",
+  "section": "Overprint a mark, word or photograph",
+  "source": "Anthropic",
+  "reviewId": "R081",
+  "url": "https://www.anthropic.com/engineering",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/engineering",
+  "observed": "2026-12-29",
+  "adaptation": "Adjust the registration of several inks printed from the same artwork. Each ink can also take a separate mask. One stationary grid spans their combined shape.",
+  "interaction": "Drag across the artwork to separate the plates. Tap or press Space to align or spread them. Use the arrow keys to fine-tune the offset, the number keys to isolate inks and zero to show them all.",
+  "kind": "Artwork",
+  "lists": {
+    "inks": [
+      2,
+      5
+    ]
+  }
+}

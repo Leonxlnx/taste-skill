@@ -1,0 +1,38 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "paper": "#f4f3f7",
+  "colors": [
+    "#d4cff1",
+    "#614ccd",
+    "#ff6b4c"
+  ],
+  "ink": "#322c60",
+  "label": "Explore the projected core",
+  "mask": [
+    "...##....",
+    "..##..##.",
+    ".##..##..",
+    "##..##...",
+    "...##...#",
+    "..##...##",
+    ".##...##.",
+    ".....##..",
+    "....##..."
+  ],
+  "layers": 6,
+  "angle": 38,
+  "elevation": 29,
+  "core": 3,
+  "open": 0.58,
+  "gap": 0.146,
+  "scatter": 0.93,
+  "speed": 0.421,
+  "scale": 1.034,
+  "bevel": 0.105,
+  "grain": 0.093,
+  "seed": 876
+}

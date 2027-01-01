@@ -1,0 +1,25 @@
+{
+  "paper": "#f7f3e7",
+  "colors": [
+    "#113458",
+    "#244968",
+    "#147786"
+  ],
+  "characters": "T∆4 127 0625° 3' ⁄ 8  14  ≈ ◦ 094 N",
+  "nearMarks": "   ·  -   +  ",
+  "font": "IBM Plex Mono, monospace",
+  "size": 9.6,
+  "leading": 1.55,
+  "spacing": 0.745,
+  "channels": 2,
+  "margin": 0.072,
+  "winding": 0.164,
+  "turns": 1.22,
+  "thickness": 1.1,
+  "horizontal": false,
+  "seed": 380,
+  "scale": 1,
+  "strength": 1.27,
+  "grain": 0.18,
+  "speed": 0.27
+}

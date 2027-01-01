@@ -1,0 +1,41 @@
+.view-connected-point-cloud{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-connected-point-cloud>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-connected-point-cloud{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.view-connected-point-cloud > canvas{cursor:grab;touch-action:none}
+.view-connected-point-cloud > canvas:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-connected-point-cloud .base{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,1cqh,8px);border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.view-connected-point-cloud .row{display:grid;grid-template-columns:minmax(0,1.30fr) repeat(3,minmax(0,1fr));align-items:center;gap:clamp(7px,2.1cqw,26px)}
+.view-connected-point-cloud .metric{display:flex;min-width:0;gap:2px;flex-direction:column;align-items:start;line-height:1.19}
+.view-connected-point-cloud .metric span,.view-connected-point-cloud .metric b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view-connected-point-cloud .metric span{opacity:.79;font-size:clamp(12px,min(2.4cqw,3.8cqh),16px)}
+.view-connected-point-cloud .metric b{letter-spacing:-.02em;font-weight:550;font-size:clamp(15px,min(3.75cqw,5.5cqh),25px)}
+.view-connected-point-cloud .current{display:flex;align-items:center;position:relative;min-width:0}
+.view-connected-point-cloud .current:after{content:"";position:absolute;right:5px;width:7px;height:7px;box-sizing:border-box;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.view-connected-point-cloud select{width:100%;box-sizing:border-box;height:44px;background:transparent;color:inherit;appearance:none;cursor:pointer;line-height:1.14;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 48%,transparent);border-radius:0;font:inherit;font-weight:600;letter-spacing:-.027em;font-size:clamp(16px,min(4.4cqw,5.6cqh),26px);padding:0 20px 0 0;text-overflow:ellipsis}
+.view-connected-point-cloud select option{color:CanvasText;background:Canvas;font-size:16px}
+.view-connected-point-cloud .relations{display:flex;align-items:center;gap:clamp(9px,1.9cqw,19px);min-height:44px}
+.view-connected-point-cloud .relations>span{font-size:clamp(12px,1.9cqw,15px);opacity:.83;white-space:nowrap;max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.view-connected-point-cloud .links{display:flex;gap:clamp(10px,2.1cqw,24px);align-items:center;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+.view-connected-point-cloud .links button,.view-connected-point-cloud .reset{flex:none;min-width:44px;min-height:44px;padding:0 2px;box-sizing:border-box;border:0;letter-spacing:-.013em;background:transparent;font:inherit;font-size:clamp(14px,2.5cqw,18px);font-weight:550;color:inherit;cursor:pointer}
+.view-connected-point-cloud .links button{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view-connected-point-cloud .links button:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 4px 1px 5px}
+.view-connected-point-cloud .links span{font-size:clamp(14px,2cqw,17px)}
+.view-connected-point-cloud .links button:focus-visible,.view-connected-point-cloud select:focus-visible,.view-connected-point-cloud .reset:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.view-connected-point-cloud .reset{position:absolute;top:3px;right:2cqw;font-size:14px;max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.view-connected-point-cloud .hidden{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;margin:0;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.view-connected-point-cloud .reset:hover,.view-connected-point-cloud .links button:hover{text-decoration:underline;text-underline-offset:4px}}
+@container (width < 380px){
+ .view-connected-point-cloud .row{gap:6px;grid-template-columns:minmax(0,1.29fr) minmax(0,1.13fr) minmax(0,1.06fr) minmax(0,.84fr)}
+ .view-connected-point-cloud .links{gap:6px}
+ .view-connected-point-cloud .links button:after{margin-left:3px}
+ .view-connected-point-cloud select{font-size:15px;padding-right:15px}
+}
+.view-connected-point-cloud .base.side{border-top:none;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);padding-left:clamp(12px,2.1cqw,26px);gap:clamp(6px,3cqh,20px)}
+.view-connected-point-cloud .side .row{grid-template-columns:minmax(0,1fr);gap:clamp(6px,3.8cqh,18px)}
+.view-connected-point-cloud .side .metric{flex-direction:row;align-items:baseline;justify-content:space-between;gap:9px}
+.view-connected-point-cloud .side .metric span{font-size:clamp(13px,4.7cqh,17px)}
+.view-connected-point-cloud .side .metric b{font-size:clamp(16px,5.6cqh,22px)}
+.view-connected-point-cloud .side .relations{flex-direction:column;align-items:start;gap:0}
+.view-connected-point-cloud .side .links{min-height:44px;width:100%;gap:8px}
+.view-connected-point-cloud .side .links button{font-size:14px}
+.view-connected-point-cloud .side .current select{font-size:clamp(18px,7cqh,27px)}

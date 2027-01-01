@@ -1,0 +1,13 @@
+{
+  "name": "Carved symbol cube",
+  "section": "Carved symbol cube",
+  "source": "Google",
+  "reviewId": "R064",
+  "url": "https://design.google/library/form-google-design-paul-schlacter",
+  "sourceLabel": "Official site",
+  "reference": "https://design.google/library/form-google-design-paul-schlacter",
+  "observed": "2026-12-29",
+  "adaptation": "The impression on one face is computed from an editable letter or alpha symbol. A cylindrical recess on the other face has an independently adjustable bore. A moving orthographic camera reveals both inner walls.",
+  "interaction": "Use the pointer or arrow keys to see into the cuts. Adjust the depth, bevel, elevation, side bore and rim, then supply your own mark instead of the letter.",
+  "kind": "Artwork"
+}

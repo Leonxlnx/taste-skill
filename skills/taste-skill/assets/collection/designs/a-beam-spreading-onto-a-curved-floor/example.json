@@ -1,0 +1,22 @@
+{
+  "paper": "#242735",
+  "colors": [
+    "#738394",
+    "#9ac2d7",
+    "#fffef8"
+  ],
+  "originX": 0.5,
+  "originY": 0.188,
+  "landing": 0.746,
+  "stem": 0.82,
+  "spread": 0.326,
+  "curve": 3.26,
+  "rings": 3,
+  "filaments": 40,
+  "glints": 12,
+  "grain": 0.146,
+  "seed": 1055,
+  "speed": 0.59,
+  "scale": 1,
+  "strength": 1
+}

@@ -1,0 +1,87 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": false,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#11100e",
+  "ink": "#eeeada",
+  "colors": [
+    "#ffa647",
+    "#838984"
+  ],
+  "items": [
+    {
+      "name": "Frame 01",
+      "src": "",
+      "bias": 3
+    },
+    {
+      "name": "Frame 02",
+      "src": "",
+      "bias": 7
+    },
+    {
+      "name": "Frame 03",
+      "src": "",
+      "bias": 5
+    },
+    {
+      "name": "Frame 04",
+      "src": "",
+      "bias": 0
+    },
+    {
+      "name": "Frame 05",
+      "src": "",
+      "bias": 4
+    },
+    {
+      "name": "Frame 06",
+      "src": "",
+      "bias": -3
+    },
+    {
+      "name": "Frame 07",
+      "src": "",
+      "bias": 6
+    },
+    {
+      "name": "Frame 08",
+      "src": "",
+      "bias": 2
+    },
+    {
+      "name": "Frame 09",
+      "src": "",
+      "bias": -1
+    },
+    {
+      "name": "Frame 10",
+      "src": "",
+      "bias": 0
+    }
+  ],
+  "image": "media/fieldworks/station-3.webp",
+  "project": "Station 9a",
+  "credit": "D. Scott   /   J. Irwin",
+  "panWidth": 6.94,
+  "panHeight": 0.733,
+  "gap": 0.0017,
+  "strip": 0.108,
+  "rules": true,
+  "alignedPanels": false,
+  "expanded": false,
+  "activeWidth": 0.62,
+  "centres": "",
+  "onePanorama": false,
+  "magnification": 1.94,
+  "motionBand": false,
+  "bandTop": 0,
+  "bandBottom": 1,
+  "slope": 0,
+  "feather": 0.004,
+  "stationary": ""
+}

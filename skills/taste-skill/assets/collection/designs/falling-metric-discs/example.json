@@ -1,0 +1,56 @@
+{
+  "font": "\"Space Grotesk\",sans-serif",
+  "paper": "#151c19",
+  "colors": [
+    "#eff1d2",
+    "#81b69b",
+    "#d37b48",
+    "#414943"
+  ],
+  "ink": "#18241f",
+  "lightInk": "#fffbea",
+  "metrics": [
+    {
+      "amount": "39",
+      "note": "gardens",
+      "size": 1.04
+    },
+    {
+      "amount": "12k",
+      "note": "seedlings",
+      "size": 1.54
+    },
+    {
+      "amount": "425",
+      "note": "plots",
+      "size": 1.14
+    },
+    {
+      "amount": "18",
+      "note": "farms",
+      "size": 0.944
+    },
+    {
+      "amount": "87",
+      "note": "volunteers",
+      "size": 1
+    },
+    {
+      "amount": "9",
+      "note": "towns",
+      "size": 0.755
+    },
+    {
+      "amount": "110",
+      "note": "crops",
+      "size": 0.917
+    }
+  ],
+  "gravity": 3.72,
+  "depth": 0.19,
+  "bounce": 0.27,
+  "tilt": 9,
+  "scale": 1,
+  "seed": 81,
+  "settleOnLoad": false
+}

@@ -1,0 +1,60 @@
+{
+  "font": "\"Anton\", Impact, sans-serif",
+  "image": "media/turntable/camera-detail-04.webp",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.19,
+  "follow": true,
+  "returnHome": false,
+  "label": "Turn the photographic lettering",
+  "bands": [
+    {
+      "text": "STILL LIFE",
+      "repeats": 3,
+      "radius": 0.397,
+      "phase": -0.006,
+      "travel": 1,
+      "channel": 0
+    },
+    {
+      "text": "IN MOTION",
+      "repeats": 3,
+      "radius": 0.448,
+      "phase": 0.006,
+      "travel": -1,
+      "channel": 0
+    }
+  ],
+  "paper": "#c4cce1",
+  "halo": "#f9f8ff",
+  "glass": "#e6edff",
+  "shine": "#ffffff",
+  "rim": "#394456",
+  "colors": [
+    "#11101a"
+  ],
+  "weight": 400,
+  "tracking": -0.012,
+  "letterHeight": 0.776,
+  "gutter": 0.237,
+  "height": 0.169,
+  "gap": 0.218,
+  "tilt": -0.8,
+  "perspective": 0.495,
+  "artWidth": 0.874,
+  "artX": -0.039,
+  "artY": -0.012,
+  "angle": -5,
+  "artOpacity": 1,
+  "refraction": 0.013,
+  "frontOpacity": 0.995,
+  "backOpacity": 0.209,
+  "tint": 0.306,
+  "edgeOpacity": 0.49,
+  "highlight": 0.49,
+  "period": 21,
+  "speed": 0.517,
+  "paused": false,
+  "grain": 0.25,
+  "seed": 802
+}

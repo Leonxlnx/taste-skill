@@ -1,0 +1,69 @@
+{
+  "label": "Sound editing tools",
+  "background": "#0a0d0e",
+  "panel": "#161a1c",
+  "ink": "#f4f6f7",
+  "muted": "#adb5b7",
+  "line": "#d9e8e7",
+  "accent": "#73dfc1",
+  "secondary": "#f2ad78",
+  "font": "Inter Tight, sans-serif",
+  "columns": 3,
+  "gap": 11,
+  "radius": 16,
+  "scale": 1,
+  "density": 1,
+  "duration": 540,
+  "interactive": true,
+  "captions": true,
+  "items": [
+    {
+      "kind": "trim",
+      "title": "Trim",
+      "description": "Isolate a single sound inside a longer recording.",
+      "amount": 0.72,
+      "icon": "trim",
+      "src": ""
+    },
+    {
+      "kind": "equalizer",
+      "title": "Equalizer",
+      "description": "Lift the high end and soften the low mids.",
+      "amount": 0.84,
+      "icon": "equalizer",
+      "src": ""
+    },
+    {
+      "kind": "pan",
+      "title": "Pan",
+      "description": "Move a sound between the left and right channels.",
+      "amount": 0.88,
+      "icon": "pan",
+      "src": ""
+    },
+    {
+      "kind": "pads",
+      "title": "Sample pads",
+      "description": "Select a sound from the pad bank.",
+      "amount": 0.82,
+      "icon": "pads",
+      "src": ""
+    },
+    {
+      "kind": "timing",
+      "title": "Note timing",
+      "description": "Align loose notes with the beat grid.",
+      "amount": 0.92,
+      "icon": "timing",
+      "src": ""
+    },
+    {
+      "kind": "mixer",
+      "title": "Mixer",
+      "description": "Adjust one track and watch the levels change.",
+      "amount": 0.87,
+      "icon": "mixer",
+      "src": ""
+    }
+  ]
+}

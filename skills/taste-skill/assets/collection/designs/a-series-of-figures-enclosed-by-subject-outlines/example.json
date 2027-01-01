@@ -1,0 +1,44 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#0d1919",
+  "ink": "#fdfdf6",
+  "colors": [
+    "#b8eeaa",
+    "#ffbea3",
+    "#c1effd"
+  ],
+  "items": [
+    {
+      "src": "media/transit/ocean.webp",
+      "value": "7.4",
+      "label": "Sea · km",
+      "shape": "M50 4 C42 16 17 42 17 61 A33 33 0 1 0 83 61 C83 43 58 16 50 4Z",
+      "center": 0.61,
+      "span": 0.532
+    },
+    {
+      "src": "media/valley/hills.webp",
+      "value": "16",
+      "label": "Summit · km",
+      "shape": "M4 84 Q1 79 5 73 L36 14 Q40 7 44 14 L58 37 L66 24 Q70 17 74 25 L96 73 Q101 86 89 86 H12 Q7 86 4 84Z",
+      "center": 0.635,
+      "span": 0.53
+    },
+    {
+      "src": "media/valley/hut.webp",
+      "value": "4.1",
+      "label": "Forest · km",
+      "shape": "M48 8 Q50 4 52 8 L88 54 Q91 60 82 60 L95 76 Q99 83 91 83 H57 V94 H43 V83 H9 Q1 83 5 76 L18 60 Q9 60 12 54Z",
+      "center": 0.574,
+      "span": 0.535
+    }
+  ],
+  "veil": 0.394,
+  "weight": 0.0155,
+  "size": 0.739,
+  "gap": 0.006,
+  "caption": true,
+  "figure": 0.272,
+  "corner": 0.019
+}

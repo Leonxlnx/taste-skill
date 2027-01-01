@@ -1,0 +1,19 @@
+{
+  "name": "A split-flap board for live totals",
+  "section": "A split-flap board for live totals",
+  "source": "Railway",
+  "reviewId": "R341",
+  "url": "https://railway.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://railway.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A departure board cycles through a supplied sequence of grouped readings. Each changing cell folds through two clipped faces while stable characters and reserved slots sit still.",
+  "interaction": "Change rows, values, reserved columns, type, hinge and stagger. Click to advance to the next reading. Set speed to zero to use only manual updates.",
+  "kind": "Data",
+  "lists": {
+    "rows": [
+      1,
+      9
+    ]
+  }
+}

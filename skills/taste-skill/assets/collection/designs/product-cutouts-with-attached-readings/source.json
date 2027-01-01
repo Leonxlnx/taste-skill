@@ -1,0 +1,19 @@
+{
+  "name": "Product cutouts with attached readings",
+  "section": "Product cutouts with attached readings",
+  "source": "Shopify Editions",
+  "reviewId": "R293",
+  "url": "https://www.shopify.com/editions/winter2026",
+  "sourceLabel": "Official site",
+  "reference": "https://www.shopify.com/editions/winter2026",
+  "observed": "2026-12-29",
+  "adaptation": "A weekly series occupies a small freestanding receipt. Two pieces of pottery appear outside the chart, with a stock note attached to each one. The total and legend follow the product sequences.",
+  "interaction": "Change up to four items, set the points for each tag and place the pieces using normalized coordinates. The chart accepts quantities separated by commas or spaces. Attach your own transparent images.",
+  "kind": "Data",
+  "lists": {
+    "items": [
+      1,
+      4
+    ]
+  }
+}

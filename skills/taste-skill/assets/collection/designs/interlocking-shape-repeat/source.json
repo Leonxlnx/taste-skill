@@ -1,0 +1,13 @@
+{
+  "name": "Interlocking shape repeat",
+  "section": "Interlocking shape repeat",
+  "source": "Google",
+  "reviewId": "R062",
+  "url": "https://design.google/library/designing-span-2017",
+  "sourceLabel": "Official site",
+  "reference": "https://design.google/library/designing-span-2017",
+  "observed": "2026-12-29",
+  "adaptation": "A two-row run of poster shapes made from reflected half-units. Crescent gaps, square shoulders and triangle tips meet at the same anchors. Each pair gets a second translucent ink on a neighboring face.",
+  "interaction": "Select a motif family, set the count and placement of rows, shift every other line and rotate the overprint. The seed picks compatible pairs and colors.",
+  "kind": "Background"
+}

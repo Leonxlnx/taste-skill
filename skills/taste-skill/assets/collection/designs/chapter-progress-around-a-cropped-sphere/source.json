@@ -1,0 +1,19 @@
+{
+  "name": "Chapter progress around a cropped sphere",
+  "section": "Chapter progress around a cropped sphere",
+  "source": "Dovetail",
+  "reviewId": "R316",
+  "url": "https://dovetail.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://dovetail.com/",
+  "observed": "2026-12-29",
+  "adaptation": "A tilted graticule occupies one edge of the frame. Only the visible half of each meridian is drawn. The outer track uses weighted stops and a separate bead which travels to the next chapter.",
+  "interaction": "Choose a point, tap the corresponding part of the track, or use arrow keys to advance. Set the mesh spacing, sphere size, orbital distance, rotation and the title and relative length of every chapter.",
+  "kind": "Data",
+  "lists": {
+    "chapters": [
+      1,
+      18
+    ]
+  }
+}

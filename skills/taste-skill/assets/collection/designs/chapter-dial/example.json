@@ -1,0 +1,90 @@
+{
+  "label": "Dance chapters",
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#e6ecef",
+  "ink": "#101417",
+  "track": "#67757b",
+  "accent": "#b93719",
+  "chapters": [
+    {
+      "src": "media/scroll/blue.webp",
+      "title": "Overture",
+      "credit": "Jimmy Liu",
+      "alt": "Silhouettes on a blue stage",
+      "duration": 42,
+      "focusX": 0.51,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/scroll/spot.webp",
+      "title": "Prologue",
+      "credit": "Nicolas Ladino Silva",
+      "alt": "Dancers in warm stage light",
+      "duration": 68,
+      "focusX": 0.77,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/scroll/arm.webp",
+      "title": "Gesture",
+      "credit": "Jayanth Muppaneni",
+      "alt": "A dancer raises one arm in silhouette",
+      "duration": 47,
+      "focusX": 0.56,
+      "focusY": 0.52
+    },
+    {
+      "src": "media/scroll/movement.webp",
+      "title": "In motion",
+      "credit": "Kazuo ota",
+      "alt": "A blur of white tutus crossing the stage",
+      "duration": 82,
+      "focusX": 0.47,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/scroll/ballet.webp",
+      "title": "Duet",
+      "credit": "Ariel Salgado",
+      "alt": "Two dancers balance on a blue stage",
+      "duration": 109,
+      "focusX": 0.46,
+      "focusY": 0.5
+    },
+    {
+      "src": "media/scroll/red.webp",
+      "title": "Solo",
+      "credit": "Ricardo Moura",
+      "alt": "A seated dancer in a red tutu reaches upward",
+      "duration": 36,
+      "focusX": 0.44,
+      "focusY": 0.55
+    },
+    {
+      "src": "media/scroll/white.webp",
+      "title": "Reprise",
+      "credit": "Sou Jest",
+      "alt": "A dancer in a white tutu rests under a spotlight",
+      "duration": 67,
+      "focusX": 0.09,
+      "focusY": 0.58
+    }
+  ],
+  "current": 4,
+  "loop": true,
+  "showCredit": true,
+  "showTime": true,
+  "showNumbers": true,
+  "crest": 0.62,
+  "edges": 0.77,
+  "spread": 0.304,
+  "indicator": 0.056,
+  "stroke": 1.2,
+  "divisions": 24,
+  "scale": 1,
+  "neighborScale": 0.59,
+  "titleScale": 1,
+  "easing": 11,
+  "swipe": 0.29
+}

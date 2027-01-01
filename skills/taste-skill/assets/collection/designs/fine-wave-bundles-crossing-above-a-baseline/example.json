@@ -1,0 +1,50 @@
+{
+  "paper": "#061b21",
+  "colors": [
+    "#03998d",
+    "#ff8053",
+    "#8ebde3",
+    "#ffda9d"
+  ],
+  "bundles": [
+    {
+      "start": 0.82,
+      "first": -0.1,
+      "second": 0.9,
+      "end": 0.36,
+      "leftWidth": 0.57,
+      "rightWidth": 0.52,
+      "focus": 0.67
+    },
+    {
+      "start": 0.67,
+      "first": 0.98,
+      "second": 0.15,
+      "end": 0.22,
+      "leftWidth": 0.25,
+      "rightWidth": 0.42,
+      "focus": 0.42
+    },
+    {
+      "start": 0.17,
+      "first": 0.14,
+      "second": 0.83,
+      "end": 0.82,
+      "leftWidth": 0.06,
+      "rightWidth": 0.57,
+      "focus": 0.13
+    }
+  ],
+  "strands": 45,
+  "weight": 0.72,
+  "bloom": 0.32,
+  "baseline": 0.89,
+  "fray": 0.008,
+  "seed": 622,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.43,
+  "grain": 0.11,
+  "flatness": 0,
+  "joinY": 0.5
+}

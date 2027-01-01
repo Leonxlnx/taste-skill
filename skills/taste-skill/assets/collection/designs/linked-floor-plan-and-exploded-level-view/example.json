@@ -1,0 +1,99 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f4f0e5",
+  "ink": "#183f3b",
+  "colors": [
+    "#89b2a1",
+    "#d5d9c9",
+    "#efe2cc"
+  ],
+  "levels": [
+    {
+      "name": "Ground",
+      "rooms": [
+        {
+          "name": "Kitchen",
+          "area": "24",
+          "outline": "0,2 4,2 4,5 0,5"
+        },
+        {
+          "name": "Dining room",
+          "area": "15",
+          "outline": "0,5 4,5 4,7 0,7"
+        },
+        {
+          "name": "Living room",
+          "area": "33",
+          "outline": "4,3 9,3 9,7 4,7"
+        },
+        {
+          "name": "Entrance",
+          "area": "12",
+          "outline": "4,0 6,0 6,3 4,3"
+        },
+        {
+          "name": "Office",
+          "area": "19",
+          "outline": "6,0 9,0 9,3 6,3"
+        },
+        {
+          "name": "Terrace",
+          "area": "18",
+          "outline": "9,1 11,1 11,6 9,6"
+        }
+      ]
+    },
+    {
+      "name": "Mezzanine",
+      "rooms": [
+        {
+          "name": "Studio",
+          "area": "30",
+          "outline": "0,2 5,2 5,5 0,5"
+        },
+        {
+          "name": "Gallery",
+          "area": "17",
+          "outline": "5,2 6,2 6,0 9,0 9,4 5,4"
+        },
+        {
+          "name": "Library",
+          "area": "15",
+          "outline": "6,4 9,4 9,7 6,7"
+        },
+        {
+          "name": "Deck",
+          "area": "13",
+          "outline": "9,1 11,1 11,6 9,6"
+        }
+      ]
+    },
+    {
+      "name": "Upper",
+      "rooms": [
+        {
+          "name": "Bedroom",
+          "area": "21",
+          "outline": "4,0 9,0 9,3 4,3"
+        },
+        {
+          "name": "Bathroom",
+          "area": "12",
+          "outline": "4,3 6,3 6,6 4,6"
+        },
+        {
+          "name": "Terrace",
+          "area": "17",
+          "outline": "6,3 9,3 9,6 6,6"
+        }
+      ]
+    }
+  ],
+  "first": 3,
+  "unit": "m²",
+  "pitch": 0.39,
+  "gap": 0.94,
+  "wall": 2.5,
+  "labels": true
+}

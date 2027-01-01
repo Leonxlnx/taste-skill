@@ -1,0 +1,23 @@
+{
+  "name": "Patch cables between photographed devices",
+  "section": "Patch cables between photographed devices",
+  "source": "Teenage Engineering TX-6",
+  "reviewId": "R348",
+  "url": "https://teenage.engineering/products/tx-6",
+  "sourceLabel": "Official site",
+  "reference": "https://teenage.engineering/products/tx-6",
+  "observed": "2026-12-29",
+  "adaptation": "A copper patch lead connects two pieces of recording hardware. The sockets, collars and attachment tangents rotate with each device. A moving loop sets the slack.",
+  "interaction": "Adjust device width, rotation, socket coordinates and cable color, then drag the loose part of the cable. The included model exports a matching mixer and sample pad.",
+  "kind": "Artwork",
+  "lists": {
+    "devices": [
+      2,
+      2
+    ],
+    "points": [
+      2,
+      32
+    ]
+  }
+}

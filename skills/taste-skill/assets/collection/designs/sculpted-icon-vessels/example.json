@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "name": "Studio",
+      "src": "media/fluent/camera-with-flash.png",
+      "form": 0,
+      "insertScale": 0.61,
+      "tilt": -12
+    },
+    {
+      "name": "Space",
+      "src": "media/fluent/rocket.png",
+      "form": 1,
+      "insertScale": 0.6,
+      "tilt": 9
+    },
+    {
+      "name": "Satellite",
+      "src": "media/fluent/satellite.png",
+      "form": 3,
+      "insertScale": 0.62,
+      "tilt": 24
+    },
+    {
+      "name": "Cruise",
+      "src": "media/fluent/passenger-ship.png",
+      "form": 2,
+      "insertScale": 0.674,
+      "tilt": -3
+    },
+    {
+      "name": "Transit",
+      "src": "media/fluent/delivery-truck.png",
+      "form": 3,
+      "insertScale": 0.62,
+      "tilt": -12
+    },
+    {
+      "name": "Land",
+      "src": "media/fluent/sunrise-over-mountains.png",
+      "form": 2,
+      "insertScale": 0.573,
+      "tilt": 6
+    },
+    {
+      "name": "World",
+      "src": "media/fluent/ringed-planet.png",
+      "form": 1,
+      "insertScale": 0.614,
+      "tilt": 0
+    },
+    {
+      "name": "Departures",
+      "src": "media/fluent/luggage.png",
+      "form": 0,
+      "insertScale": 0.517,
+      "tilt": 9
+    }
+  ],
+  "paper": "#f1f0ec",
+  "ink": "#282335",
+  "columns": 4,
+  "phoneColumns": 2,
+  "scale": 1.027,
+  "angle": -29,
+  "shadow": 0.29,
+  "travel": 0.157,
+  "first": 2,
+  "speed": 0.83,
+  "vessels": [
+    {
+      "name": "File",
+      "backImage": "media/pockets/folder-well.webp",
+      "frontImage": "media/pockets/folder-rim.webp"
+    },
+    {
+      "name": "Mail",
+      "backImage": "media/pockets/envelope-well.webp",
+      "frontImage": "media/pockets/envelope-rim.webp"
+    },
+    {
+      "name": "Reply",
+      "backImage": "media/pockets/bubble-well.webp",
+      "frontImage": "media/pockets/bubble-rim.webp"
+    },
+    {
+      "name": "Desk",
+      "backImage": "media/pockets/tray-well.webp",
+      "frontImage": "media/pockets/tray-rim.webp"
+    }
+  ]
+}

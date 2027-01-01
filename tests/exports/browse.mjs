@@ -1,0 +1,163 @@
+// End-to-end behaviour of the optional local gallery. The test only opens
+// the loopback server and intercepts clipboard writes in the test document.
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { launch, setup, wait } from './harness.mjs'
+import { entries } from '../../skills/taste-skill/scripts/lib/collection.mjs'
+import { KIT,serveFolder } from '../../skills/taste-skill/scripts/lib/serve.mjs'
+
+const engine=process.argv[2]||'chromium'
+if(!['chromium','firefox','webkit'].includes(engine))throw Error('Choose a browser.')
+const server=await serveFolder(KIT,{gzip:true})
+const url=server.url(path.join(KIT,'collection','explore','index.html'))
+const base=new URL(url).origin+'/'
+const faults=[],checks=[]
+const allowed=new Set(entries.flatMap(r=>[r.url,r.source,r.recording].filter(Boolean).map(s=>new URL(s).href)))
+let browser
+try{
+ browser=await launch(engine)
+ for(const [w,h,lang] of [[320,648,'de'],[1248,800,'en']]){
+  const p=await setup(browser,w,h,w<600,faults,'ui')
+  const $=s=>p.locator(s),click=s=>$(s).first().click(),text=s=>$(s).first().textContent()
+  const type=s=>click('[data-kind="'+s+'"]'),fill=s=>$('#query').fill(s)
+  const codes=()=>p.locator('a.open').evaluateAll(items=>items.map(x=>x.dataset.code))
+  const ready=async code=>p.waitForFunction(code=>document.getElementById('code').textContent===code&&
+     document.getElementById('screen').querySelector('iframe')&&!document.getElementById('loading').textContent,code)
+  const closed=async()=>p.waitForSelector('#item',{state:'hidden'})
+  async function noScroll(label){
+    const value=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],#results,nav,.filters,aside,.detail-head,.bar,.ref-bar')]
+      .filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+1)
+      .map(e=>[e.id||e.className,e.scrollWidth,e.clientWidth]))
+    assert.deepEqual(value,[],label+' @ '+w+' '+JSON.stringify(value))
+  }
+  async function list(selector){
+    const [download]=await Promise.all([p.waitForEvent('download'),click(selector)])
+    try{
+      const data=await readFile(await download.path(),'utf8')
+      assert.match(download.suggestedFilename(),/\.md$/)
+      return data
+    }finally{await download.delete()}
+  }
+  await p.context().route('**/*',r=>{
+    const v=r.request().url()
+    if(v.startsWith(base)||v.startsWith('blob:')||v.startsWith('data:'))return r.continue()
+    faults.push('Outside the gallery')
+    return r.abort()
+  })
+  await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}}))
+  await p.goto(url+'?lang='+lang)
+  await p.waitForSelector('article')
+  await p.evaluate(()=>document.fonts.ready)
+  await noScroll('initial')
+  assert.equal(await $('html').getAttribute('lang'),lang)
+  assert.equal(await text('#total'),'0')
+  const primary=await codes()
+  assert.equal(primary.length,36)
+  await click('#more')
+  assert.equal((await codes()).length,72)
+  await click('[data-family=picks]')
+  assert.deepEqual(await codes(),entries.filter(r=>r.preferred).map(r=>r.code))
+  await click('[data-family=""]')
+  await $('#group').selectOption('gallery')
+  assert((await codes()).includes('N27'))
+  await $('#filter').selectOption('Awwwards')
+  assert((await codes()).every(code=>entries.find(r=>r.code===code).sourceLabel==='Awwwards'))
+  await noScroll('filtered')
+  await click('#reset')
+  await fill('Tastatur')
+  assert.equal((await codes())[0],'N46')
+  await click('.bookmark[data-code=N46]')
+  assert.equal(await text('#total'),'1')
+  await fill('T52')
+  assert.deepEqual(await codes(),['T052'])
+  await click('.open[data-code=T052]')
+  await ready('T052')
+  await noScroll('text study')
+  await click('#star')
+  await click('#copy')
+  assert((await p.evaluate(()=>window.copied)).endsWith('#T052'))
+  await click('#cli')
+  assert.match(await p.evaluate(()=>window.copied),/--take T052 --out .\/T052$/)
+  await click('[data-view=phone]')
+  await p.waitForFunction(()=>document.querySelector('#screen iframe')?.clientWidth===390)
+  await click('[data-view=wide]')
+  await p.waitForFunction(()=>document.querySelector('#screen iframe')?.clientWidth===1280)
+  const old=await $('#screen iframe').elementHandle()
+  await click('#replay')
+  await p.waitForFunction(node=>!node.isConnected,old)
+  await click('#exit')
+  await closed()
+  await p.reload()
+  await p.waitForSelector('article')
+  await click('#kept')
+  assert.deepEqual(await codes(),['N46','T052'])
+  const marked=await list('#save-list')
+  assert.equal((marked.match(/^## /gm)||[]).length,2)
+  assert(marked.includes('N46')&&marked.includes('T052'))
+  await click('.bookmark[data-code=T052]')
+  assert.deepEqual(await codes(),['N46'])
+  await click('#whole')
+  await type('layout')
+  assert.equal((await codes()).length,16)
+  await fill('missing_193902811x')
+  assert(await $('#none').isVisible())
+  await click('#restore')
+  await type('component')
+  await fill('icon matrix')
+  const id=(await codes())[0]
+  assert.equal(id,'N28')
+  await click('.open[data-code=N28]')
+  await ready(id)
+  await click('#next')
+  const next=await text('#code')
+  assert.notEqual(next,id)
+  await ready(next)
+  await p.keyboard.press('ArrowLeft')
+  await ready(id)
+  await p.keyboard.press('Escape')
+  await closed()
+  await click('#references')
+  await noScroll('sources')
+  const links=await $('#ref-rows a[target]').evaluateAll(nodes=>Array.from(new Set(nodes.map(n=>n.href))))
+  assert.deepEqual(new Set(links),allowed)
+  const full=await list('#ref-download')
+  const matches=[...full.matchAll(/^## (\w+) · /gm)].map(x=>x[1])
+  assert.equal(matches.length,entries.length)
+  assert.equal(new Set(matches).size,matches.length)
+  await $('#ref-query').fill('Mistral AI')
+  assert((await $('#ref-rows .source').count())>0)
+  await click('.studies a[href="#M04"]')
+  await ready('M04')
+  assert.equal(await $('#source-table[open]').count(),0)
+  await click('#exit')
+  await closed()
+  await click('#home')
+  if(w>600&&await p.evaluate(()=>matchMedia('(hover:hover) and (pointer:fine)').matches)){
+    await $('.open[data-code=N28]').hover()
+    await p.waitForSelector('.photo iframe.ready')
+    assert.equal(await $('.photo iframe').count(),1)
+    await $('nav').hover()
+    await p.waitForSelector('.photo iframe',{state:'detached'})
+  }else{
+    await $('.open[data-code=N28]').hover()
+    await wait(460)
+    assert.equal(await $('.photo iframe').count(),0)
+  }
+  await p.goto(url+'?set=T065,N28,N28,layer-counter,unknown&lang='+lang)
+  await p.waitForSelector('article')
+  assert.deepEqual(await codes(),['T065','N28','V001'])
+  await noScroll('shortlist')
+  const md=await list('#save-list')
+  assert.match(md,/--board T065,N28,V001 --out/)
+  await fill('Mistral AI')
+  assert.deepEqual(await codes(),[])
+  await click('#whole')
+  assert.equal((await codes()).length,36)
+  assert.ok(!new URL(p.url()).searchParams.has('set'))
+  checks.push({width:w,saved:2,files:matches.length,sourceLinks:links.length})
+  await p.close()
+ }
+ assert.deepEqual(faults,[])
+ console.log(engine,checks)
+}finally{await browser?.close();await server.close()}

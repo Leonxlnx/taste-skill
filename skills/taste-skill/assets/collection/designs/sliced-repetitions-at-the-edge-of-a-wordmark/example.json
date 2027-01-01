@@ -1,0 +1,29 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/studies/ringed-planet-high-contrast.png",
+  "pointerX": 0.797,
+  "pointerY": 0.51,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "text": "swoon",
+  "mode": "Text",
+  "mask": "Alpha",
+  "weight": 700,
+  "threshold": 0.42,
+  "label": "Spread the crown of the logotype",
+  "paper": "#fc592e",
+  "colors": [
+    "#231522",
+    "#231522"
+  ],
+  "scale": 1.04,
+  "speed": 0,
+  "levels": 4,
+  "start": 0.021,
+  "depth": 0.383,
+  "gap": 0.122,
+  "compress": 0.419,
+  "grain": 0.119,
+  "seed": 32
+}

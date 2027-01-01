@@ -1,0 +1,19 @@
+{
+  "name": "Halftone portraits dissolving into square cells",
+  "section": "Halftone portraits dissolving into square cells",
+  "source": "Next.js Conf",
+  "reviewId": "R295",
+  "url": "https://nextjs.org/conf",
+  "sourceLabel": "Official site",
+  "reference": "https://nextjs.org/conf",
+  "observed": "2026-12-29",
+  "adaptation": "The three portraits share a black photographic ink and an orange-red screen. The lower edges disperse into dots, while square impressions follow the nearest silhouette and occasionally cross the shoulders.",
+  "interaction": "Move a pointer or the arrow keys to fill the nearby screened squares. Change the portrait order, grid, dot pitch, ink, density and the amount of shoulder breakup.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      1,
+      5
+    ]
+  }
+}

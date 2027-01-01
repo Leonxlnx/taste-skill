@@ -1,0 +1,21 @@
+{
+  "name": "Radar chart with paired fader banks",
+  "section": "Radar chart with paired fader banks",
+  "source": "Utopia Tokyo",
+  "reviewId": "R040",
+  "url": "https://www.utopiatokyo.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/utopia-tokyo",
+  "observed": "2026-12-29",
+  "adaptation": "A dark audio console uses a shared polar response and numbered gain stages. Two banks sit beside the plot on a wide screen. Smaller frames switch to one row of controls below it.",
+  "interaction": "Drag or use the arrow keys on each fader. Set a total allocation limit, edit axis names and starting values, and change divisions or colors.",
+  "kind": "Data",
+  "award": "Site of the Day · Mar 29, 2026",
+  "lists": {
+    "axis": [
+      3,
+      10
+    ]
+  },
+  "recording": "https://www.awwwards.com/inspiration/mask-generator-utopia-tokyo"
+}

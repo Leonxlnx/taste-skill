@@ -1,0 +1,19 @@
+{
+  "name": "Tall image shutters linked to a panorama",
+  "section": "Tall image shutters linked to a panorama",
+  "source": "Google Arts & Culture",
+  "reviewId": "R428",
+  "url": "https://artsandculture.google.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://artsandculture.google.com/",
+  "observed": "2026-12-29",
+  "adaptation": "An alpine panorama uses six movable vertical apertures. The open view retains a separate focal point from the full-width rendition behind it.",
+  "interaction": "Click a shutter, use arrows or drag across the set. Adjust overall width and height, expanded share, shading, gutters and the two focal points per image.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      18
+    ]
+  }
+}

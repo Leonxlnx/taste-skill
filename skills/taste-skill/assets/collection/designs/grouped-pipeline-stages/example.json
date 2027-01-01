@@ -1,0 +1,71 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#f8f6f0",
+  "ink": "#282a2d",
+  "colors": [
+    "#247498",
+    "#aa572c",
+    "#23775b",
+    "#864797"
+  ],
+  "groups": [
+    {
+      "name": "Capture",
+      "mode": "Grid",
+      "symbols": [
+        {
+          "src": "media/pixelart/camera.png"
+        }
+      ]
+    },
+    {
+      "name": "Inspect",
+      "mode": "Grid",
+      "symbols": [
+        {
+          "src": "media/pixelart/image.png"
+        },
+        {
+          "src": "media/pixelart/search.png"
+        },
+        {
+          "src": "media/pixelart/map.png"
+        },
+        {
+          "src": "media/pixelart/gps.png"
+        }
+      ]
+    },
+    {
+      "name": "Protect",
+      "mode": "Row",
+      "symbols": [
+        {
+          "src": "media/pixelart/shield.png"
+        }
+      ]
+    },
+    {
+      "name": "Store",
+      "mode": "Row",
+      "symbols": [
+        {
+          "src": "media/pixelart/cloud.png"
+        },
+        {
+          "src": "media/pixelart/terminal.png"
+        },
+        {
+          "src": "media/pixelart/analytics.png"
+        }
+      ]
+    }
+  ],
+  "tint": 0.122,
+  "gap": 1.04,
+  "stroke": 1.3,
+  "handles": true,
+  "guide": 17,
+  "speed": 0.43
+}

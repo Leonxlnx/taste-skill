@@ -1,0 +1,23 @@
+{
+  "name": "A doodle flowchart with loops and shared forks",
+  "section": "A doodle flowchart with loops and shared forks",
+  "source": "Figma FigJam",
+  "reviewId": "R332",
+  "url": "https://www.figma.com/de-de/figjam/diagramm-erstellen/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/de-de/figjam/diagramm-erstellen/",
+  "observed": "2026-12-29",
+  "adaptation": "A color-blocked planning diagram pairs a looping pen stroke with a shared fork. Shape boundaries determine the connector lengths. Port changes follow the artwork when you move it.",
+  "interaction": "Change every node, role, position, shape, pattern, image and connection. Edit loop size, stroke variation, scale and texture independently.",
+  "kind": "Data",
+  "lists": {
+    "nodes": [
+      1,
+      18
+    ],
+    "arrows": [
+      1,
+      40
+    ]
+  }
+}

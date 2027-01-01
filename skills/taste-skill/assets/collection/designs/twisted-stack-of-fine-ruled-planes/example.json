@@ -1,0 +1,23 @@
+{
+  "paper": "#eee4d9",
+  "colors": [
+    "#2a1817",
+    "#cd4f23",
+    "#e8b28d"
+  ],
+  "turns": 0.83,
+  "count": 148,
+  "weight": 1.55,
+  "width": 0.42,
+  "perspective": 0.42,
+  "elevation": 11,
+  "angle": -11,
+  "waist": 0.54,
+  "axis": 0.49,
+  "highlight": 0.62,
+  "grain": 0.31,
+  "seed": 753,
+  "scale": 1,
+  "strength": 1,
+  "speed": 0.49
+}

@@ -1,0 +1,137 @@
+{
+  "label": "Flower studies, near and far",
+  "background": "#f5f4f1",
+  "ratio": 0.708,
+  "size": 1.16,
+  "count": 67,
+  "seed": 38,
+  "depthFade": 0.56,
+  "blur": 1.55,
+  "parallax": 0.15,
+  "dolly": 0.34,
+  "response": 0.125,
+  "layers": [
+    {
+      "count": 2,
+      "width": 0.246,
+      "radiusX": 0.123,
+      "radiusY": 0.089,
+      "centerY": 0.036,
+      "phase": 19
+    },
+    {
+      "count": 4,
+      "width": 0.166,
+      "radiusX": 0.183,
+      "radiusY": 0.191,
+      "centerY": -0.018,
+      "phase": -84
+    },
+    {
+      "count": 6,
+      "width": 0.08,
+      "radiusX": 0.265,
+      "radiusY": 0.257,
+      "centerY": 0.012,
+      "phase": 13
+    },
+    {
+      "count": 4,
+      "width": 0.048,
+      "radiusX": 0.31,
+      "radiusY": 0.328,
+      "centerY": 0.005,
+      "phase": -58
+    }
+  ],
+  "covers": [
+    {
+      "image": "media/scenes/petal.webp",
+      "alt": "A trumpet-shaped white flower opening in the dark",
+      "title": "Petal",
+      "treatment": "screen",
+      "paper": "#ce3729",
+      "ink": "#fff6e3",
+      "font": "Inter Tight, sans-serif",
+      "weight": 540,
+      "fontSize": 39
+    },
+    {
+      "image": "media/scenes/cereus.webp",
+      "alt": "White night-blooming cereus flower",
+      "title": "Night\nbloom",
+      "treatment": "lower",
+      "paper": "#12150d",
+      "ink": "#f0efe2",
+      "font": "Newsreader, Georgia, serif",
+      "weight": 420,
+      "fontSize": 25.3
+    },
+    {
+      "image": "media/transit/white.webp",
+      "alt": "White rose petals in close detail",
+      "title": "Fold",
+      "treatment": "upper",
+      "paper": "#f7f3e8",
+      "ink": "#272821",
+      "font": "Inter Tight, sans-serif",
+      "weight": 480,
+      "fontSize": 35
+    },
+    {
+      "image": "media/scenes/dahlia.webp",
+      "alt": "Black and white dahlia petals",
+      "title": "",
+      "treatment": "photo",
+      "paper": "#30302f",
+      "ink": "#fffbe8",
+      "font": "Inter Tight, sans-serif",
+      "weight": 600,
+      "fontSize": 20
+    },
+    {
+      "image": "media/transit/pink.webp",
+      "alt": "Pink dahlia in close detail",
+      "title": "Dahlia",
+      "treatment": "lower",
+      "paper": "#f0b697",
+      "ink": "#ffffff",
+      "font": "Newsreader, Georgia, serif",
+      "weight": 410,
+      "fontSize": 28
+    },
+    {
+      "image": "media/transit/poppy.webp",
+      "alt": "Vermilion poppy flower",
+      "title": "",
+      "treatment": "photo",
+      "paper": "#ff4c35",
+      "ink": "#181818",
+      "font": "Inter Tight, sans-serif",
+      "weight": 620,
+      "fontSize": 22
+    },
+    {
+      "image": "media/scenes/magnolia.webp",
+      "alt": "Magnolia blossoms at night",
+      "title": "Magnolia",
+      "treatment": "margin",
+      "paper": "#e7dbc8",
+      "ink": "#313926",
+      "font": "Inter Tight, sans-serif",
+      "weight": 510,
+      "fontSize": 22
+    },
+    {
+      "image": "media/transit/field.webp",
+      "alt": "Red poppies in a field in late light",
+      "title": "",
+      "treatment": "photo",
+      "paper": "#fff3eb",
+      "ink": "#181817",
+      "font": "Inter Tight, sans-serif",
+      "weight": 500,
+      "fontSize": 22
+    }
+  ]
+}

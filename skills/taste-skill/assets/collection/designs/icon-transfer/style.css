@@ -1,0 +1,20 @@
+.icon-transfer{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;container-type:size;font-family:"Inter Tight",sans-serif;isolation:isolate}
+.icon-transfer .scene{position:absolute;width:100cqmin;height:100cqmin;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));font-size:1cqmin;display:grid;place-items:center}
+.icon-transfer .keyboard{position:absolute;top:38%;width:106%;height:60%;left:-3%;display:flex;flex-direction:column;gap:3em;mask-image:linear-gradient(to bottom,transparent,#0006 38%,#000 85%,transparent);pointer-events:none}
+.icon-transfer .key-row{display:flex;justify-content:center;gap:2.7em;height:25em;align-items:stretch}
+.icon-transfer .key{flex:0 0 24em;background:var(--key);border-radius:1.75em;box-shadow:0 1.2em .5em #0000000a,inset 0 1px 0 #fff8;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:flex-end;color:var(--ink);padding:3em;overflow:hidden}
+.icon-transfer .key span{font-size:4em;letter-spacing:-.02em;opacity:.72}
+.icon-transfer .key-row:first-child .key:nth-child(2){flex-basis:60em}
+.icon-transfer .key-row:first-child{translate:-11em 0}
+.icon-transfer .key-row:last-child{translate:5em 0}
+.icon-transfer .transfer{position:relative;display:flex;align-items:center;gap:6.5em;margin-top:-3em}
+.icon-transfer .mark{width:18.3em;height:18.3em;display:grid;place-items:center;border-radius:4.7em;position:relative;box-shadow:inset 0 1px 0 #fffd,inset 0 -2px 2px #1723330c,0 1.2em 2em -.8em #1821321c}
+.icon-transfer .mark img{display:block;width:52%;height:52%;object-fit:contain;user-select:none;pointer-events:none}
+.icon-transfer .line{height:max(.65em,1px);width:13.6em;background:color-mix(in srgb,var(--ink) 24%,transparent);position:relative;overflow:hidden;border-radius:9em}
+.icon-transfer .line:after{content:'';position:absolute;inset:0 auto 0 0;width:58%;border-radius:inherit;background:var(--pulse)}
+@keyframes it-light-318{0%,20%{transform:translateX(-104%)}58%,100%{transform:translateX(180%)}}
+@keyframes it-receive-318{0%,40%,78%,100%{transform:none}57%{transform:translateY(-1.35em)}}
+@media (prefers-reduced-motion:no-preference){.icon-transfer[data-moving] .line:after{animation:it-light-318 var(--period) cubic-bezier(.36,.02,.56,.98) infinite}.icon-transfer[data-moving] .mark:last-child{animation:it-receive-318 var(--period) ease infinite}}
+.icon-transfer[data-reversed] .transfer{flex-direction:row-reverse}
+.icon-transfer[data-reversed] .line{transform:rotate(180deg)}
+.icon-transfer[data-offscreen] .line:after,.icon-transfer[data-offscreen] .mark:last-child{animation-play-state:paused}

@@ -1,0 +1,20 @@
+{
+  "name": "Portrait roster",
+  "section": "Expandable name index",
+  "source": "terradactyl",
+  "reviewId": "R206",
+  "url": "https://terradactyl.xyz/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/terradactyl",
+  "observed": "2026-12-29",
+  "adaptation": "An artist index opens a portrait in the space between parts of a name. The selected row expands and shows the title of the work. On phones the portrait moves to the start of the row and the name wraps beside it.",
+  "interaction": "Select a portrait or a row. Use the arrow keys, Home and End or swipe horizontally. Scroll vertically for a longer list. Select the active close-up again to view the full portrait.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Sep 25, 2024",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

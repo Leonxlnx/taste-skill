@@ -1,0 +1,23 @@
+.branch-traces{width:100%;height:100%;position:relative;overflow:auto;isolation:isolate;line-height:1.2;color:var(--bt-text);scrollbar-width:thin;letter-spacing:normal}
+.branch-traces *{box-sizing:border-box}
+.branch-traces .bt-map,.branch-traces .bt-plot{position:absolute}
+.branch-traces canvas{inset:0;position:absolute;display:block;width:100%;height:100%;pointer-events:none}
+.branch-traces .bt-in,.branch-traces .bt-lane{position:absolute;padding:0;margin:0;appearance:none;background:none;border:0;color:inherit;font:inherit;text-align:left;overflow:visible}
+.branch-traces button.bt-lane{cursor:pointer;touch-action:manipulation;outline-offset:3px}
+.branch-traces .bt-lane:focus-visible,.branch-traces .bt-plot:focus-visible{outline:2px solid currentColor}
+.branch-traces .bt-label,.branch-traces .bt-stage{position:absolute;line-height:1.17;color:var(--bt-muted);font-size:var(--bt-font);font-weight:480;letter-spacing:.002em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.branch-traces .bt-label{max-width:94%;top:0;left:.12em}
+.branch-traces .bt-stage{top:calc(100% + .55em);transform:translateX(-50%);text-align:center;font-size:calc(var(--bt-font)*.91)}
+.branch-traces .bt-lane.bt-hot .bt-label{color:var(--bt-text)}
+.branch-traces .bt-rail{position:absolute;bottom:0;left:0;right:0;height:var(--bt-high);border-radius:calc(var(--bt-high)*.15);border:1px solid var(--bt-edge);background-color:var(--bt-track)}
+.branch-traces .bt-lane .bt-rail{mask-image:linear-gradient(to right,#000 61%,#000b 77%,transparent)}
+.branch-traces .bt-in .bt-rail{top:0;height:100%;mask-image:linear-gradient(to left,#000 76%,transparent)}
+.branch-traces .bt-lane.bt-hot .bt-rail{border-color:color-mix(in srgb,var(--bt-tint) 64%,var(--bt-edge));background:linear-gradient(100deg,color-mix(in srgb,var(--bt-tint) 12%,var(--bt-track)),var(--bt-track) 77%)}
+.branch-traces .bt-knot{box-sizing:border-box;position:absolute;top:50%;width:var(--bt-knot);height:var(--bt-knot);border:1.55px solid var(--bt-muted);transform:translate(-50%,-50%) rotate(45deg);border-radius:1px;background:var(--bt-track)}
+.branch-traces .bt-hot .bt-knot{border-color:var(--bt-tint)}
+.branch-traces .bt-hot .bt-knot:last-child,.branch-traces .bt-knot.bt-inspected{background:var(--bt-tint)}
+.branch-traces .bt-in .bt-knot:last-child{border-color:var(--bt-text);background:var(--bt-text)}
+.branch-traces .bt-knot.bt-inspected{outline:1px solid var(--bt-tint);outline-offset:3px}
+.branch-traces .bt-plot[role=slider]{cursor:crosshair;outline-offset:1px;touch-action:pan-y}
+.branch-traces .bt-readout{position:absolute;z-index:1;pointer-events:none;background:var(--bt-track);color:var(--bt-text);font-size:var(--bt-note);line-height:1.48;padding:.55em .78em;white-space:pre-line;overflow-wrap:anywhere;letter-spacing:0;border-radius:4px;box-shadow:0 6px 19px #0002}
+@media (prefers-reduced-motion:no-preference){.branch-traces .bt-rail,.branch-traces .bt-knot,.branch-traces .bt-label{transition:border-color .18s ease,background-color .18s ease,color .18s ease}}

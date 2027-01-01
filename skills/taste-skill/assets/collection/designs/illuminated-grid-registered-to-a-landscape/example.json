@@ -1,0 +1,46 @@
+{
+  "image": "media/fieldworks/station-1.webp",
+  "zoom": 1,
+  "focusX": 0.302,
+  "focusY": 0.52,
+  "pointerX": 0.583,
+  "pointerY": 0.621,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Move the illuminated survey window over the lunar plain",
+  "paper": "#101311",
+  "colors": [
+    "#ebff3b",
+    "#bdffd7",
+    "#fffff8"
+  ],
+  "speed": 0.62,
+  "seed": 379,
+  "scanWidth": 0.57,
+  "scanHeight": 0.68,
+  "lines": 15,
+  "traces": 18,
+  "exposure": 0.56,
+  "dimming": 0.38,
+  "cornerLength": 18,
+  "patternWeight": 1.78,
+  "anchors": [
+    {
+      "x": 0.46,
+      "y": 0.46
+    },
+    {
+      "x": 0.898,
+      "y": 0.413
+    },
+    {
+      "x": 1.223,
+      "y": 1.03
+    },
+    {
+      "x": -0.338,
+      "y": 1.19
+    }
+  ]
+}

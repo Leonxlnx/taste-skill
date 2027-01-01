@@ -1,0 +1,9 @@
+.view-bubble-gallery{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-bubble-gallery>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-bubble-gallery{user-select:none;isolation:isolate}
+.view-bubble-gallery .portal{appearance:none;display:block;padding:0;box-sizing:border-box;position:absolute;top:0;left:0;margin:0;background:none;color:inherit;border:0;border-radius:100%;touch-action:manipulation;cursor:zoom-in}
+.view-bubble-gallery .portal[aria-expanded=true]{cursor:zoom-out}
+.view-bubble-gallery .portal[hidden]{display:none}
+.view-bubble-gallery .portal:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #121212,inset 0 0 0 4px #fff}
+.view-bubble-gallery .portal:focus:not(:focus-visible){outline:none}
+

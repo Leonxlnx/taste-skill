@@ -1,0 +1,56 @@
+{
+  "label": "Creative and development tools",
+  "marks": [
+    {
+      "label": "VS Code",
+      "src": "media/devicon/vscode.png",
+      "size": 6.6
+    },
+    {
+      "label": "Inkscape",
+      "src": "media/devicon/inkscape.png",
+      "size": 8.2
+    },
+    {
+      "label": "Blender",
+      "src": "media/devicon/blender.png",
+      "size": 9
+    },
+    {
+      "label": "Figma",
+      "src": "media/devicon/figma.png",
+      "size": 7.5
+    },
+    {
+      "label": "Godot",
+      "src": "media/devicon/godot.png",
+      "size": 8.9
+    },
+    {
+      "label": "Flutter",
+      "src": "media/devicon/flutter.png",
+      "size": 8.2
+    },
+    {
+      "label": "Astro",
+      "src": "media/devicon/astro.png",
+      "size": 8.7
+    },
+    {
+      "label": "Docker",
+      "src": "media/devicon/docker.png",
+      "size": 10.4
+    },
+    {
+      "label": "Vite",
+      "src": "media/devicon/vitejs.png",
+      "size": 7.6
+    }
+  ],
+  "start": 4,
+  "align": 58.4,
+  "paper": "#f9faf8",
+  "ink": "#111820",
+  "stroke": "#d6dbd8",
+  "duration": 355
+}

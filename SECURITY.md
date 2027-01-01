@@ -107,9 +107,11 @@ Chrome is started with `--remote-debugging-pipe`: the DevTools protocol runs ove
 
 ## Local servers
 
+The full V3 collection includes an optional read-only gallery. `node scripts/browse.mjs` serves the installed `assets` folder. `--port` can set a fixed port from 1024 through 65535 except 3000. The gallery reads packaged files from its own origin, renders one sandboxed template at a time and builds downloads inside the browser. Bookmark codes use local storage. Clicking a reference takes you to the third-party source.
+
 A page is served to that browser over http, because Chrome runs no module script from `file://`. `scripts/lib/serve.mjs` is the only server:
 
-- it listens on `127.0.0.1` only, on an OS-assigned port or in the script's documented range (skipping 3000), for the length of the run (`effects.mjs serve` and `moments.mjs serve` until you stop them);
+- it listens on `127.0.0.1` only, on an OS-assigned port or in the script's documented range (skipping 3000), for the length of the run (`effects.mjs serve`, `moments.mjs serve` and `browse.mjs` until you stop them);
 - it answers `GET` and `HEAD` only, and only requests whose `Host` is `127.0.0.1`, `localhost` or `[::1]`;
 - it serves a file only when its real path, after the URL is decoded, `..` is resolved and every symbolic link and junction is followed, is inside the served folder or the skill's own `assets` folder; it serves no hidden file or folder (`.git`, `.env`), except `.well-known` and the hidden folders on the page's own folder path, there only (a page in `sub/.env/` never opens the project's `.env`); it opens the file without following a link where the system allows (`O_NOFOLLOW`) and checks the open file is the regular file it checked;
 - the served folder is the page's folder, lifted only as far as the page's `../` links need and never above its project (the current folder, else the nearest folder holding `.taste-skill`, `.git` or `package.json`), by its real path too (a link on the way up never lifts it out), or `--root` when you give one. A page or root that a project's `.taste-skill/build.json` names counts only inside the project, so the Stop hook in a cloned project never serves the folders around it.
@@ -151,6 +153,10 @@ When a page is checked in headless Chrome (also from the Stop hook, in an armed 
 A page you build may reference other hosts; Chrome loads those too.
 
 ### Hosts that are only named
+
+`request.mjs` reads a short local public description and suggests a visitor task and reference codes. It writes nothing. `compose.mjs` reads the supplied JSON, local font files and their notices. A non-JSON run creates a new `.taste-skill/composition` folder using the local workbook. `depth.mjs`, `arrival.mjs` and `sequence.mjs` accept trusted loopback sites. They use the local task request restrictions in isolated browser contexts. `arrival.mjs` writes local screenshots and page measurements in a new directory you name. Use only a trusted build and keep any captured material private.
+
+`parts.mjs` lists sources locally. Two map templates credit `tigerweb.geo.census.gov` and a third credits `www.naturalearthdata.com` in source comments. The ceramic label example links to the catalogue on `www.metmuseum.org` when a visitor follows an object link. The skill does not contact these hosts. The portable package keeps its media, examples, font licences and guide together in a fresh directory.
 
 `button.mjs` uses `local.invalid` as a URL parser base for relative links. It never requests that address.
 

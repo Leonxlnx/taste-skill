@@ -1,0 +1,84 @@
+{
+  "mode": "Picture",
+  "image": "media/scenes/shoal.webp",
+  "label": "Sea turtle swimming over a reef",
+  "focusX": 0.55,
+  "focusY": 0.48,
+  "items": [
+    {
+      "name": "Turtle on the reef",
+      "src": "media/scenes/shoal.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Looking down from a boat",
+      "src": "media/scenes/surface.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Sail in a still bay",
+      "src": "media/scenes/cat.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "A forest at the edge of the sea",
+      "src": "media/scenes/island.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Looking through an arch",
+      "src": "media/scenes/seaarch.webp",
+      "x": 0.5,
+      "y": 0.5
+    },
+    {
+      "name": "Sea beyond the white walls",
+      "src": "media/scenes/sparkle.webp",
+      "x": 0.5,
+      "y": 0.5
+    }
+  ],
+  "marks": [
+    {
+      "src": "media/fluent-reef/shark.png",
+      "angle": 22
+    },
+    {
+      "src": "media/fluent-reef/crab.png",
+      "angle": -9
+    },
+    {
+      "src": "media/fluent-reef/jellyfish.png",
+      "angle": 16
+    },
+    {
+      "src": "media/fluent-reef/tropical-fish.png",
+      "angle": -14
+    },
+    {
+      "src": "media/fluent-reef/spiral-shell.png",
+      "angle": -32
+    }
+  ],
+  "paper": "#edf3dc",
+  "ink": "#083687",
+  "transparent": false,
+  "original": false,
+  "count": 9,
+  "prints": 8,
+  "gap": 0.014,
+  "largest": 0.39,
+  "markSize": 0.95,
+  "centerX": 0.54,
+  "centerY": 0.48,
+  "bleed": 0.09,
+  "zoom": 1,
+  "interactive": true,
+  "duration": 0.65,
+  "action": "View",
+  "close": "Close"
+}

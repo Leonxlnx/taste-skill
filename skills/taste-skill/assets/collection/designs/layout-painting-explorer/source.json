@@ -1,0 +1,11 @@
+{
+  "name": "Painting explorer",
+  "section": "Reading list and branching subject map",
+  "adaptation": "Three looking exercises lead into fifteen public-domain paintings. Each branch carries a magnified detail. A selected study opens a full image and a short observation in the reading column.",
+  "interaction": "A shallow header spans a ruled reading list and a much wider map. Focus an entry to trace its path. Select a branch to change the reading list or open a leaf to study a work and follow a related idea.",
+  "url": "https://claude.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/c6697f91-aa65-4fc9-bc5c-baaed33e974d?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "reviewId": "L09",
+  "brand": "Claude"
+}

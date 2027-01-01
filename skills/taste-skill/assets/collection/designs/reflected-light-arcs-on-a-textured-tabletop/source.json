@@ -1,0 +1,13 @@
+{
+  "name": "Reflected light arcs on a textured tabletop",
+  "section": "Reflected light arcs on a textured tabletop",
+  "source": "Oura",
+  "reviewId": "R431",
+  "url": "https://ouraring.com/de/store/rings/oura-ring-4",
+  "sourceLabel": "Official site",
+  "reference": "https://ouraring.com/de/store/rings/oura-ring-4",
+  "observed": "2026-12-29",
+  "adaptation": "A brushed metal band rests on warm, pebbled leather. A virtual window throws a soft-edged bar of sunlight, a contact shadow and pairs of caustic arcs onto the texture.",
+  "interaction": "Move the window and alter height, camera pitch, bezel section, metal polish and surface photograph. The highlights and contact shadow follow the changing projection.",
+  "kind": "Effect"
+}

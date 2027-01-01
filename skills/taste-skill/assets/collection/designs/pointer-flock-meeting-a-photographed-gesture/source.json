@@ -1,0 +1,13 @@
+{
+  "name": "Pointer flock meeting a photographed gesture",
+  "section": "Pointer flock meeting a photographed gesture",
+  "source": "Linear",
+  "reviewId": "R315",
+  "url": "https://linear.app/agents",
+  "sourceLabel": "Official site",
+  "reference": "https://linear.app/agents",
+  "observed": "2026-12-29",
+  "adaptation": "A photographic hand extends towards a school of miniature swifts. A single warm bird stops just shy of the fingertip. Different wing angles, sizes and headings open the flock out toward the far edge.",
+  "interaction": "Move horizontally or vertically to lead the birds with the hand. Arrow keys move the contact point. Swap in a cutout and set the anchor at the exact pixel where the flock should meet it.",
+  "kind": "Artwork"
+}

@@ -1,0 +1,18 @@
+{
+  "image": "media/fluent/locomotive.png",
+  "alt": "Locomotive",
+  "above": "#f4f1e7",
+  "below": "#b9d1c5",
+  "line": "#2d463b",
+  "lineWidth": 1,
+  "baseline": 0.61,
+  "position": 0.54,
+  "size": 0.185,
+  "foot": 0.884,
+  "pixels": 28,
+  "frames": 1,
+  "frameRate": 7,
+  "hopHeight": 0,
+  "flip": true,
+  "speed": 0.035
+}

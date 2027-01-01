@@ -1,0 +1,24 @@
+{
+  "paper": "#d8e0de",
+  "colors": [
+    "#69947b",
+    "#afc486",
+    "#e7d891",
+    "#d9dfc5",
+    "#eff8ef"
+  ],
+  "image": "",
+  "strands": 18,
+  "modules": 5,
+  "pitch": 0.018,
+  "bend": 0.068,
+  "link": 0.55,
+  "depth": 0.44,
+  "focus": 2,
+  "guard": 0.17,
+  "seed": 440,
+  "scale": 1,
+  "strength": 0.94,
+  "speed": 0.42,
+  "grain": 0.093
+}

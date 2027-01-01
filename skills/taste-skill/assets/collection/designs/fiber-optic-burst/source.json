@@ -1,0 +1,13 @@
+{
+  "name": "Fiber-optic burst",
+  "section": "Fiber-optic burst",
+  "source": "Stripe",
+  "reviewId": "R009",
+  "url": "https://stripe.com/de",
+  "sourceLabel": "Official site",
+  "reference": "https://stripe.com/de",
+  "observed": "2026-12-29",
+  "adaptation": "Individual luminous fibers spread from a blue-green root. The fan’s spread and endpoint brightness respond separately to the pointer, keeping the longest tips distinct at the apex.",
+  "interaction": "Steer and bend the fan with the pointer or arrows. Set the number of strands, fan angle, terminal glow, length, illumination and seed.",
+  "kind": "Effect"
+}

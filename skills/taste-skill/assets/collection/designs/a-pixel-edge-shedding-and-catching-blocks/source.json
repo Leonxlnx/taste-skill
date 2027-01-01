@@ -1,0 +1,14 @@
+{
+  "name": "A pixel edge shedding and catching blocks",
+  "section": "A pixel edge shedding and catching blocks",
+  "source": "Walrus",
+  "reviewId": "R228",
+  "url": "https://walrus-new.webflow.io/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/walrus",
+  "observed": "2026-12-29",
+  "adaptation": "An integer grid turns a solid divider into a live edge. Each square that leaves the skyline opens a matching hole in the fill. The solid base stays usable as part of the next surface.",
+  "interaction": "Drag across the surface to free and recapture blocks. Set the pitch, quiet area, release height, density and accent frequency. Reverse the edge or leave the empty areas transparent.",
+  "kind": "Effect",
+  "award": "Site of the Day · Sep 18, 2025"
+}

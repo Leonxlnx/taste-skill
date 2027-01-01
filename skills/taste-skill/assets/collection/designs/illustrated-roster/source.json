@@ -1,0 +1,19 @@
+{
+  "name": "Illustrated roster",
+  "section": "Comparing groups and finding people",
+  "source": "Anthropic",
+  "reviewId": "R078",
+  "url": "https://www.anthropic.com/research",
+  "sourceLabel": "Official site",
+  "reference": "https://www.anthropic.com/research",
+  "observed": "2026-12-29",
+  "adaptation": "A trail day roster draws one ink figure for each registration. Counts follow the records in each group. The chosen figure appears at full size with its name, distance and start time.",
+  "interaction": "Select a figure or choose a name to find its position in the group. Use left and right to move through the records and up and down to change groups.",
+  "kind": "Artwork",
+  "lists": {
+    "items": [
+      0,
+      12
+    ]
+  }
+}

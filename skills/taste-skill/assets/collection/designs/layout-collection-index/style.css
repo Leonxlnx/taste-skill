@@ -1,0 +1,30 @@
+@import '../print-cylinder/style.css';
+@import '../print-wheels/style.css';
+@import '../poster-plane/style.css';
+@import '../photo-helix/style.css';
+@import '../print-spread/style.css';
+@import '../gallery-cove/style.css';
+.folio-index{width:100%;height:100%;isolation:isolate;container:folio / inline-size;overflow:auto}
+.folio-frame{width:100%;min-height:100%;display:grid;grid-template-columns:45% 55%;position:relative;align-items:stretch}
+.folio-nav{align-self:center;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:3cqw 0 3cqw 4cqw;padding:0;gap:0;line-height:1}
+.folio-index .folio-pick{background:transparent;appearance:none;border:0;border-radius:0;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;position:relative;line-height:1.04;padding:0 0 0 .25em;margin:0;display:flex;align-items:center;min-height:44px;width:100%;cursor:pointer;opacity:var(--folio-tone)}
+.folio-frame .folio-meter{position:absolute;height:100%;width:.15em;left:0;top:0;display:flex;flex-direction:column;justify-content:space-around;align-items:start}
+.folio-meter i{display:block;width:60%;height:1px;background:currentColor;opacity:.26}
+.folio-pick[aria-pressed=true] i{width:100%;opacity:.62}
+.folio-index .folio-pick:is(:hover,:focus-visible){opacity:1}
+.folio-pointer{margin:0;width:0;opacity:0;transform:translateX(-.2em);font-size:.92em;line-height:1;pointer-events:none;flex:none;letter-spacing:0}
+.folio-pick[aria-pressed=true] .folio-pointer{opacity:1;transform:translateX(0);width:1.06em}
+.folio-name{min-width:0;overflow-wrap:anywhere}
+.folio-index .folio-pick:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.folio-index .folio-view{position:relative;min-width:0;isolation:isolate;overflow:hidden}
+.folio-index .folio-view>div{position:absolute;inset:0}
+@media (prefers-reduced-motion:no-preference){
+ .folio-index .folio-pick{transition:opacity .3s ease}
+ .folio-pointer{transition:opacity .18s ease,transform .4s ease,width .39s cubic-bezier(.22,.7,.21,1)}
+ .folio-meter i{transition:width .23s ease,opacity .23s}
+}
+@container folio (max-width:725px){
+ .folio-frame{grid-template-columns:100%;grid-template-rows:auto minmax(max(300px,69cqw),1fr)}
+ .folio-index .folio-nav{margin:7cqw 6cqw 4cqw}
+ .folio-name{letter-spacing:inherit}
+}

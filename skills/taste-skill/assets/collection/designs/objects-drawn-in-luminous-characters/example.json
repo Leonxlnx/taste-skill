@@ -1,0 +1,169 @@
+{
+  "font": "\"IBM Plex Mono\", monospace",
+  "pointerX": 0.923,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "items": [
+    {
+      "name": "0°",
+      "src": "media/turntable/camera-view-00.webp"
+    },
+    {
+      "name": "10°",
+      "src": "media/turntable/camera-view-01.webp"
+    },
+    {
+      "name": "20°",
+      "src": "media/turntable/camera-view-02.webp"
+    },
+    {
+      "name": "30°",
+      "src": "media/turntable/camera-view-03.webp"
+    },
+    {
+      "name": "40°",
+      "src": "media/turntable/camera-view-04.webp"
+    },
+    {
+      "name": "50°",
+      "src": "media/turntable/camera-view-05.webp"
+    },
+    {
+      "name": "60°",
+      "src": "media/turntable/camera-view-06.webp"
+    },
+    {
+      "name": "70°",
+      "src": "media/turntable/camera-view-07.webp"
+    },
+    {
+      "name": "80°",
+      "src": "media/turntable/camera-view-08.webp"
+    },
+    {
+      "name": "90°",
+      "src": "media/turntable/camera-view-09.webp"
+    },
+    {
+      "name": "100°",
+      "src": "media/turntable/camera-view-10.webp"
+    },
+    {
+      "name": "110°",
+      "src": "media/turntable/camera-view-11.webp"
+    },
+    {
+      "name": "120°",
+      "src": "media/turntable/camera-view-12.webp"
+    },
+    {
+      "name": "130°",
+      "src": "media/turntable/camera-view-13.webp"
+    },
+    {
+      "name": "140°",
+      "src": "media/turntable/camera-view-14.webp"
+    },
+    {
+      "name": "150°",
+      "src": "media/turntable/camera-view-15.webp"
+    },
+    {
+      "name": "160°",
+      "src": "media/turntable/camera-view-16.webp"
+    },
+    {
+      "name": "170°",
+      "src": "media/turntable/camera-view-17.webp"
+    },
+    {
+      "name": "180°",
+      "src": "media/turntable/camera-view-18.webp"
+    },
+    {
+      "name": "190°",
+      "src": "media/turntable/camera-view-19.webp"
+    },
+    {
+      "name": "200°",
+      "src": "media/turntable/camera-view-20.webp"
+    },
+    {
+      "name": "210°",
+      "src": "media/turntable/camera-view-21.webp"
+    },
+    {
+      "name": "220°",
+      "src": "media/turntable/camera-view-22.webp"
+    },
+    {
+      "name": "230°",
+      "src": "media/turntable/camera-view-23.webp"
+    },
+    {
+      "name": "240°",
+      "src": "media/turntable/camera-view-24.webp"
+    },
+    {
+      "name": "250°",
+      "src": "media/turntable/camera-view-25.webp"
+    },
+    {
+      "name": "260°",
+      "src": "media/turntable/camera-view-26.webp"
+    },
+    {
+      "name": "270°",
+      "src": "media/turntable/camera-view-27.webp"
+    },
+    {
+      "name": "280°",
+      "src": "media/turntable/camera-view-28.webp"
+    },
+    {
+      "name": "290°",
+      "src": "media/turntable/camera-view-29.webp"
+    },
+    {
+      "name": "300°",
+      "src": "media/turntable/camera-view-30.webp"
+    },
+    {
+      "name": "310°",
+      "src": "media/turntable/camera-view-31.webp"
+    },
+    {
+      "name": "320°",
+      "src": "media/turntable/camera-view-32.webp"
+    },
+    {
+      "name": "330°",
+      "src": "media/turntable/camera-view-33.webp"
+    },
+    {
+      "name": "340°",
+      "src": "media/turntable/camera-view-34.webp"
+    },
+    {
+      "name": "350°",
+      "src": "media/turntable/camera-view-35.webp"
+    }
+  ],
+  "speed": 0.076,
+  "columns": 162,
+  "glyphs": "·:i+z7u0pkN@█",
+  "gamma": 0.436,
+  "threshold": 0.007,
+  "glow": 0.304,
+  "paper": "#060d0a",
+  "colors": [
+    "#176d4f",
+    "#71f6af",
+    "#faffeb"
+  ],
+  "scale": 1.114,
+  "label": "Turn the character camera",
+  "weight": 580
+}

@@ -1,0 +1,19 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "paper": "#f8f6e8",
+  "ink": "#192775",
+  "colors": [
+    "#1b43dd",
+    "#dadfd0"
+  ],
+  "fraction": 0.636,
+  "image": "",
+  "title": "Material recovered",
+  "mode": "Area",
+  "reverse": false,
+  "direction": "Horizontal",
+  "grainSize": 1.34,
+  "diffusion": 0.105,
+  "seed": 93,
+  "precision": 1
+}

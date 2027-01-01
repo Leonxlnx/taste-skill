@@ -1,0 +1,138 @@
+{
+  "label": "Explore connections below the waterfront",
+  "paper": "#fffefa",
+  "ink": "#28283f",
+  "wash": "#8a8ad1",
+  "colors": [
+    "#ff9479",
+    "#72dcc5",
+    "#ffce65",
+    "#d597e1",
+    "#7eaef7"
+  ],
+  "first": 3,
+  "perspective": 0.275,
+  "stroke": 1.04,
+  "cable": 0.126,
+  "slack": 1.05,
+  "roughness": 0.72,
+  "scale": 1,
+  "shading": 0.83,
+  "grain": 0.205,
+  "seed": 437,
+  "speed": 0.23,
+  "sites": [
+    {
+      "name": "Boathouse",
+      "roof": "shed",
+      "width": 1.05,
+      "height": 1.34,
+      "bays": 3,
+      "levels": 1,
+      "turn": -1,
+      "src": ""
+    },
+    {
+      "name": "Exchange",
+      "roof": "flat",
+      "width": 1.16,
+      "height": 1.95,
+      "bays": 3,
+      "levels": 4,
+      "turn": 1,
+      "src": ""
+    },
+    {
+      "name": "Print works",
+      "roof": "saw",
+      "width": 1.48,
+      "height": 1.15,
+      "bays": 4,
+      "levels": 2,
+      "turn": -1,
+      "src": ""
+    },
+    {
+      "name": "Clock house",
+      "roof": "clock",
+      "width": 0.85,
+      "height": 2.33,
+      "bays": 2,
+      "levels": 1,
+      "turn": 1,
+      "src": ""
+    },
+    {
+      "name": "Merchant lofts",
+      "roof": "steps",
+      "width": 1.22,
+      "height": 1.86,
+      "bays": 3,
+      "levels": 3,
+      "turn": -1,
+      "src": ""
+    },
+    {
+      "name": "Carpentry shop",
+      "roof": "shed",
+      "width": 0.95,
+      "height": 1.38,
+      "bays": 2,
+      "levels": 2,
+      "turn": 1,
+      "src": ""
+    },
+    {
+      "name": "Signal store",
+      "roof": "flat",
+      "width": 1.12,
+      "height": 1.9,
+      "bays": 4,
+      "levels": 3,
+      "turn": -1,
+      "src": ""
+    }
+  ],
+  "links": [
+    {
+      "from": "Boathouse",
+      "to": "Print works",
+      "tone": 0
+    },
+    {
+      "from": "Print works",
+      "to": "Signal store",
+      "tone": 1
+    },
+    {
+      "from": "Exchange",
+      "to": "Merchant lofts",
+      "tone": 2
+    },
+    {
+      "from": "Clock house",
+      "to": "Carpentry shop",
+      "tone": 3
+    },
+    {
+      "from": "Merchant lofts",
+      "to": "Signal store",
+      "tone": 0
+    },
+    {
+      "from": "Print works",
+      "to": "Clock house",
+      "tone": 4
+    },
+    {
+      "from": "Boathouse",
+      "to": "Carpentry shop",
+      "tone": 3
+    },
+    {
+      "from": "Exchange",
+      "to": "Print works",
+      "tone": 1
+    }
+  ]
+}

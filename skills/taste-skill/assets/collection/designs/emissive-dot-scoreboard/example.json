@@ -1,0 +1,38 @@
+{
+  "font": "\"Archivo\",sans-serif",
+  "captionFont": "\"IBM Plex Mono\",monospace",
+  "paper": "#100f11",
+  "colors": [
+    "#fe611a",
+    "#ffd997",
+    "#fea444"
+  ],
+  "frames": [
+    {
+      "value": "18,527",
+      "label": "ATTENDANCE",
+      "note": "DAY  01",
+      "icon": ""
+    },
+    {
+      "value": "04:12:36",
+      "label": "RACE CLOCK",
+      "note": "LEG 02",
+      "icon": ""
+    },
+    {
+      "value": "FINISH",
+      "label": "CHECKPOINT",
+      "note": "KM 42",
+      "icon": ""
+    }
+  ],
+  "columns": 127,
+  "letterWeight": 810,
+  "light": 0.81,
+  "dot": 0.714,
+  "margin": 0.067,
+  "interval": 3.3,
+  "persistence": 0.47,
+  "speed": 0.7
+}

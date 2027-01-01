@@ -1,0 +1,24 @@
+{
+  "name": "Separated map data layers",
+  "section": "Separated map data layers",
+  "source": "Inversa",
+  "reviewId": "R150",
+  "url": "https://inversa.com/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/inversa",
+  "observed": "2026-12-29",
+  "adaptation": "A street model, a weighted neighborhood field and its source readings are projected as three separated planes. The upper two are rebuilt from the same sensor data.",
+  "interaction": "Select a plane or a label to emphasize that layer. Change the measured points, tilt, turn, scale of influence, layer separation, grid or colors.",
+  "kind": "Data",
+  "award": "Site of the Day · Dec 30, 2025",
+  "lists": {
+    "sensors": [
+      1,
+      80
+    ],
+    "layers": [
+      3,
+      3
+    ]
+  }
+}

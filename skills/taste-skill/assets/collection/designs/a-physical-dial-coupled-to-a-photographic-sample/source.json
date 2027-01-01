@@ -1,0 +1,19 @@
+{
+  "name": "A physical dial coupled to a photographic sample",
+  "section": "A physical dial coupled to a photographic sample",
+  "source": "Fujifilm Instax",
+  "reviewId": "R365",
+  "url": "https://www.instax.com/mini99/en/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.instax.com/mini99/en/",
+  "observed": "2026-12-29",
+  "adaptation": "A cast-aluminum control switches between six print processes. Each setting has its own detent, negative, color wash and tone curve. The body catches a fixed light while its engraved index turns.",
+  "interaction": "Grab and turn the dial. Tap a marked stop, use arrow keys or choose the first and last stops with Home and End. Edit the included metal model or supply a straight-on image of a knob.",
+  "kind": "Effect",
+  "lists": {
+    "items": [
+      1,
+      28
+    ]
+  }
+}

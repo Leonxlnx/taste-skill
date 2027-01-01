@@ -1,0 +1,82 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "paper": "#121819",
+  "colors": [
+    "#83b1bd",
+    "#e7af7f",
+    "#eef4e2"
+  ],
+  "ink": "#edf3f3",
+  "unit": "°C",
+  "samples": [
+    {
+      "label": "Day 1",
+      "low": 3,
+      "start": 5,
+      "end": 11,
+      "high": 14
+    },
+    {
+      "label": "Day 2",
+      "low": 6,
+      "start": 9,
+      "end": 16,
+      "high": 19
+    },
+    {
+      "label": "Day 3",
+      "low": 8,
+      "start": 10,
+      "end": 10,
+      "high": 12
+    },
+    {
+      "label": "Day 4",
+      "low": 7,
+      "start": 14,
+      "end": 18,
+      "high": 24
+    },
+    {
+      "label": "Day 5",
+      "low": 7,
+      "start": 14,
+      "end": 22,
+      "high": 23
+    },
+    {
+      "label": "Day 6",
+      "low": 6,
+      "start": 11,
+      "end": 18,
+      "high": 26
+    },
+    {
+      "label": "Day 7",
+      "low": 4,
+      "start": 7,
+      "end": 9,
+      "high": 16
+    },
+    {
+      "label": "Day 8",
+      "low": 3,
+      "start": 6,
+      "end": 9,
+      "high": 14
+    },
+    {
+      "label": "Day 9",
+      "low": 2,
+      "start": 5,
+      "end": 14,
+      "high": 15
+    }
+  ],
+  "active": 6,
+  "bodyWidth": 0.51,
+  "stemWidth": 0.103,
+  "reflection": 0.366,
+  "caption": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Wave fronts projected around a central object",
+  "section": "Wave fronts projected around a central object",
+  "source": "Apple Studio Display",
+  "reviewId": "R373",
+  "url": "https://www.apple.com/studio-display/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.apple.com/studio-display/",
+  "observed": "2026-12-29",
+  "adaptation": "Six separately positioned emitters project fine echo rings out of a folding screen. Each ellipse is drawn in two depth passes with the display inserted between them.",
+  "interaction": "Move the pointer to steer the cones. Edit the number and direction of sources, per-source depth, ring count, reach, color and stroke.",
+  "kind": "Effect",
+  "lists": {
+    "emitters": [
+      1,
+      16
+    ]
+  }
+}

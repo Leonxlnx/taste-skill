@@ -1,0 +1,19 @@
+{
+  "name": "A mark surrounded by its earlier versions",
+  "section": "A mark surrounded by its earlier versions",
+  "source": "Sketch",
+  "reviewId": "R264",
+  "url": "https://www.sketch.com/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/651cc2f5-ddea-469d-b7f0-01e4eaae4950?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "The same ringed planet is seen as an outline, a print, a shaded glyph and a small-scale test. The marks share a gridded working surface and handwritten annotations.",
+  "interaction": "Switch the central symbol, supporting studies and labels. Set their normalized locations, sizes, line weight, annotation face and curvature.",
+  "kind": "Gallery",
+  "lists": {
+    "items": [
+      1,
+      14
+    ]
+  }
+}

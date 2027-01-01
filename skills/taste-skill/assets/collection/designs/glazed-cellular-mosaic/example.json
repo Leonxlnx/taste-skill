@@ -1,0 +1,25 @@
+{
+  "paper": "#e6d9bb",
+  "colors": [
+    "#0b383e",
+    "#165153",
+    "#087674",
+    "#2b9795",
+    "#4f83a4",
+    "#143ca3"
+  ],
+  "pitch": 72,
+  "grout": 2.1,
+  "curve": 0.105,
+  "jitter": 0.92,
+  "relax": 0.47,
+  "pool": 3.74,
+  "translucency": 0.28,
+  "fleck": 0.83,
+  "wash": 0.42,
+  "seed": 27854,
+  "grain": 0.48,
+  "strength": 1,
+  "scale": 1,
+  "speed": 0
+}

@@ -1,0 +1,82 @@
+{
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.135,
+  "follow": true,
+  "returnHome": true,
+  "seed": 391,
+  "grain": 0.077,
+  "scale": 1.046,
+  "strength": 1,
+  "speed": 0.308,
+  "label": "Refraction at the film gate",
+  "paper": "#f4f3ed",
+  "colors": [
+    "#785933",
+    "#ffeacd"
+  ],
+  "items": [
+    {
+      "src": "media/ceramics/met-446649.webp",
+      "x": 0.51,
+      "y": 0.4921,
+      "radius": 0.419,
+      "angle": 4,
+      "name": "Aster"
+    },
+    {
+      "src": "media/ceramics/met-451065.webp",
+      "x": 0.485,
+      "y": 0.4975,
+      "radius": 0.445,
+      "angle": 0,
+      "name": "Wild tulip"
+    },
+    {
+      "src": "media/ceramics/met-446657.webp",
+      "x": 0.505,
+      "y": 0.4897,
+      "radius": 0.445,
+      "angle": 19,
+      "name": "Two cypresses"
+    },
+    {
+      "src": "media/ceramics/met-444886.webp",
+      "x": 0.505,
+      "y": 0.4794,
+      "radius": 0.415,
+      "angle": -6,
+      "name": "Marigold"
+    },
+    {
+      "src": "media/ceramics/met-452208.webp",
+      "x": 0.505,
+      "y": 0.4844,
+      "radius": 0.424,
+      "angle": 9,
+      "name": "Rosette"
+    },
+    {
+      "src": "media/ceramics/met-444878.webp",
+      "x": 0.515,
+      "y": 0.5053,
+      "radius": 0.425,
+      "angle": 15,
+      "name": "Carnation"
+    },
+    {
+      "src": "media/ceramics/met-446538.webp",
+      "x": 0.515,
+      "y": 0.5126,
+      "radius": 0.435,
+      "angle": -26,
+      "name": "Ivy"
+    }
+  ],
+  "start": 3,
+  "strip": 0.244,
+  "stretch": 0.82,
+  "split": 0.014,
+  "bow": 0.241,
+  "spacing": 1.26
+}

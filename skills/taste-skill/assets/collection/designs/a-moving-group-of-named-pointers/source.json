@@ -1,0 +1,19 @@
+{
+  "name": "A moving group of named pointers",
+  "section": "A moving group of named pointers",
+  "source": "Figma FigJam",
+  "reviewId": "R333",
+  "url": "https://www.figma.com/figjam/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.figma.com/figjam/",
+  "observed": "2026-12-29",
+  "adaptation": "An illustrative photo review with color-coded roles. Each pointer travels between two marked positions around a shared proof. The labels can flip around their tips and look for free space as other people move.",
+  "interaction": "Move the pointer or press the arrow keys to guide the first participant. The remainder continue along their scripted routes. Escape returns to the opening composition.",
+  "kind": "Artwork",
+  "lists": {
+    "people": [
+      1,
+      24
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "image": "media/devicon/tailwindcss.png",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 679,
+  "grain": 0.42,
+  "scale": 1.49,
+  "strength": 1,
+  "speed": 0.229,
+  "text": "a",
+  "mode": "Text",
+  "mask": "Alpha",
+  "threshold": 0.46,
+  "weight": 780,
+  "label": "Ink weight on an uneven outline",
+  "paper": "#f8a6be",
+  "colors": [
+    "#691f47",
+    "#ba113d",
+    "#ffe296"
+  ],
+  "width": 0.0092,
+  "roughness": 0.0065,
+  "stain": 0.79,
+  "offset": 0.019,
+  "speckle": 0.38,
+  "angle": -14
+}

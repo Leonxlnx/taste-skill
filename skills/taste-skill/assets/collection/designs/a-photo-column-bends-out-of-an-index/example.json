@@ -1,0 +1,82 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "label": "Photo sequence",
+  "first": 6,
+  "wrap": true,
+  "swipe": 0.22,
+  "duration": 0.64,
+  "paper": "#f8f6f1",
+  "ink": "#22231f",
+  "colors": [
+    "#e4522c",
+    "#919691"
+  ],
+  "items": [
+    {
+      "name": "Reading chair",
+      "src": "media/form/seat.webp",
+      "year": "2023"
+    },
+    {
+      "name": "Brutalist façade",
+      "src": "media/form/sky.webp",
+      "year": "2023"
+    },
+    {
+      "name": "Open passage",
+      "src": "media/form/shadow.webp",
+      "year": "2023"
+    },
+    {
+      "name": "Long shadows",
+      "src": "media/form/diagonal.webp",
+      "year": "2024"
+    },
+    {
+      "name": "Night hall",
+      "src": "media/form/passage.webp",
+      "year": "2024"
+    },
+    {
+      "name": "Apertures",
+      "src": "media/form/facade.webp",
+      "year": "2024"
+    },
+    {
+      "name": "Four pillars",
+      "src": "media/form/flight-two.webp",
+      "year": "2025"
+    },
+    {
+      "name": "Gallery",
+      "src": "media/form/structure.webp",
+      "year": "2025"
+    },
+    {
+      "name": "On the stairs",
+      "src": "media/form/flight.webp",
+      "year": "2025"
+    },
+    {
+      "name": "The landing",
+      "src": "media/form/coat.webp",
+      "year": "2026"
+    },
+    {
+      "name": "Overcoat",
+      "src": "media/form/wall.webp",
+      "year": "2026"
+    }
+  ],
+  "pitch": 0.115,
+  "ratio": 1.425,
+  "bend": 0.223,
+  "rise": 0.69,
+  "speed": 0.119,
+  "flyout": 0.49,
+  "labels": true,
+  "fixedIndex": false,
+  "labelWeight": 0,
+  "labelSize": 1
+}

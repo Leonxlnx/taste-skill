@@ -1,0 +1,106 @@
+{
+  "paper": "#fff8eb",
+  "ink": "#191f1b",
+  "colors": [
+    "#22211e",
+    "#c5dcf4",
+    "#ffcb8f",
+    "#fb6d56",
+    "#aad4b0",
+    "#696de2"
+  ],
+  "nodes": [
+    {
+      "name": "Seed",
+      "x": 0.83,
+      "y": 0.239,
+      "shape": "square",
+      "fill": "bloom",
+      "size": 1,
+      "src": ""
+    },
+    {
+      "name": "Plan",
+      "x": 0.506,
+      "y": 0.514,
+      "shape": "diamond",
+      "fill": "bars",
+      "size": 1.114,
+      "src": ""
+    },
+    {
+      "name": "Review",
+      "x": 0.15400000000000003,
+      "y": 0.215,
+      "shape": "square",
+      "fill": "sketch",
+      "size": 0.852,
+      "src": ""
+    },
+    {
+      "name": "Ideas",
+      "x": 0.834,
+      "y": 0.651,
+      "shape": "disc",
+      "fill": "grid",
+      "size": 0.694,
+      "src": ""
+    },
+    {
+      "name": "Test",
+      "x": 0.15500000000000003,
+      "y": 0.774,
+      "shape": "square",
+      "fill": "grid",
+      "size": 0.882,
+      "src": ""
+    },
+    {
+      "name": "Publish",
+      "x": 0.61,
+      "y": 0.861,
+      "shape": "triangle",
+      "fill": "solid",
+      "size": 0.541,
+      "src": ""
+    }
+  ],
+  "arrows": [
+    {
+      "from": 0,
+      "to": 2,
+      "route": "loop"
+    },
+    {
+      "from": 3,
+      "to": 0,
+      "route": "direct"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "route": "direct"
+    },
+    {
+      "from": 3,
+      "to": 5,
+      "route": "direct"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "route": "fork"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "route": "fork"
+    }
+  ],
+  "weight": 2.86,
+  "loop": 0.104,
+  "wobble": 0.36,
+  "seed": 260,
+  "grain": 0.24,
+  "scale": 1
+}

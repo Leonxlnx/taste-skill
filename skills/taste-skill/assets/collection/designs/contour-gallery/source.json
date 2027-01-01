@@ -1,0 +1,20 @@
+{
+  "name": "Contour gallery",
+  "section": "Photo sequence",
+  "source": "Bélanger Salach Architecture",
+  "reviewId": "R171",
+  "url": "https://60.belangersalach.ca/",
+  "sourceLabel": "Awwwards",
+  "reference": "https://www.awwwards.com/sites/belanger-salach-architecture",
+  "observed": "2026-12-29",
+  "adaptation": "An outline follows the flower in each photograph. A row of miniature contours doubles as the gallery index. Both the line and the photograph use the same crop, with space reserved around the full stroke.",
+  "interaction": "Select a drawing, use the arrows or swipe to move through the photographs. Tap the active photograph to replay its outline. Home and End reach the first and last views.",
+  "kind": "Gallery",
+  "award": "Site of the Day · Nov 29, 2024",
+  "lists": {
+    "items": [
+      1,
+      45
+    ]
+  }
+}

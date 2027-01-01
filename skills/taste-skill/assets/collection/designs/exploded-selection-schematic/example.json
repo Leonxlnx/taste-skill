@@ -1,0 +1,68 @@
+{
+  "font": "\"Inter Tight\", Arial, sans-serif",
+  "captionFont": "\"IBM Plex Mono\", monospace",
+  "pointerX": 0.5,
+  "pointerY": 0.5,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "label": "Spread the four layers of an audio mixing panel",
+  "paper": "#070d12",
+  "ink": "#b1c8cc",
+  "colors": [
+    "#092b32",
+    "#197e83",
+    "#64ffcd"
+  ],
+  "grid": true,
+  "pitch": 21,
+  "density": 0.12,
+  "tilt": 29,
+  "spread": 1,
+  "bodyWidth": 485,
+  "slotDepth": 39,
+  "selected": 2,
+  "callouts": true,
+  "caseLabel": "CHASSIS",
+  "bezelLabel": "FACEPLATE",
+  "trackLabel": "SIGNAL BUS",
+  "selectedLabel": "ACTIVE STRIP",
+  "items": [
+    {
+      "name": "IN 01",
+      "gain": 0.58,
+      "pulses": 5,
+      "seed": 10
+    },
+    {
+      "name": "IN 02",
+      "gain": 0.98,
+      "pulses": 7,
+      "seed": 129
+    },
+    {
+      "name": "IN 03",
+      "gain": 0.84,
+      "pulses": 12,
+      "seed": 106
+    },
+    {
+      "name": "IN 04",
+      "gain": 0.6,
+      "pulses": 3,
+      "seed": 56
+    },
+    {
+      "name": "IN 05",
+      "gain": 0.78,
+      "pulses": 6,
+      "seed": 194
+    },
+    {
+      "name": "IN 06",
+      "gain": 0.55,
+      "pulses": 9,
+      "seed": 46
+    }
+  ]
+}

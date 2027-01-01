@@ -1,0 +1,13 @@
+{
+  "name": "Capacity comparison with shared peaks",
+  "section": "Capacity comparison with shared peaks",
+  "source": "Neon",
+  "reviewId": "R057",
+  "url": "https://neon.com/",
+  "sourceLabel": "Official site",
+  "reference": "https://neon.com/",
+  "observed": "2026-12-29",
+  "adaptation": "The same queue of example jobs plays out against two resource policies. Hatch and dot patterns share a fixed baseline. The alternate view shows the amount paid under each policy with the difference calculated from samples.",
+  "interaction": "Select capacity or cost, change the input series, billing increment, price per unit-hour, minutes per sample and fixed limit. Tap the graphic to alternate views.",
+  "kind": "Data"
+}

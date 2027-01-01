@@ -1,0 +1,33 @@
+.view-route-and-elevation{position:relative;display:block;width:100%;height:100%;isolation:isolate;overflow:hidden;container-type:size}
+.view-route-and-elevation>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.view-route-and-elevation{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.view-route-and-elevation > canvas{touch-action:pan-y}
+.view-route-and-elevation > canvas:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-route-and-elevation .readout{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(10px,2.1cqw,26px);box-sizing:border-box;font-variant-numeric:tabular-nums;container:routebar / inline-size}
+.view-route-and-elevation .readout button{display:grid;place-items:center;flex:0 0 44px;height:44px;background:transparent;color:inherit;padding:0;margin:0;border:none;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent);cursor:pointer}
+.view-route-and-elevation .readout button::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(2px) rotate(-135deg)}
+.view-route-and-elevation .readout button:last-child::after{transform:translateX(-2px) rotate(45deg)}
+.view-route-and-elevation .readout button[aria-disabled=true]{opacity:.35;cursor:default}
+.view-route-and-elevation .readout button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (hover:hover){.view-route-and-elevation .readout button[aria-disabled=false]:hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
+.view-route-and-elevation .details{flex:auto;min-width:0;display:grid;align-items:center;grid-template-columns: minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:4px;padding:0 1.4cqw}
+.view-route-and-elevation .details *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+.view-route-and-elevation .details strong{font-size:clamp(18px,2.2cqw,26px);font-weight:600;letter-spacing:-.03em}
+.view-route-and-elevation .metric{display:flex;gap:10px;justify-content:center;align-items:baseline}
+.view-route-and-elevation .metric span{font-size:14px;opacity:.78}
+.view-route-and-elevation .metric b{font-size:clamp(17px,2cqw,24px);font-weight:550;letter-spacing:-.025em}
+.view-route-and-elevation .itinerary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0}
+@container routebar (width < 790px){
+ .view-route-and-elevation .details{grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:3px 8px;padding:0}
+ .view-route-and-elevation .details strong{grid-column:span 2;font-size:17px}
+ .view-route-and-elevation .metric{gap:5px}
+ .view-route-and-elevation .metric:first-of-type{justify-content:end}
+ .view-route-and-elevation .metric:last-of-type{justify-content:start;padding-left:9px;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+ .view-route-and-elevation .metric b{font-size:14px}
+ .view-route-and-elevation .metric span{font-size:13px}
+}
+@container routebar (width < 420px){
+ .view-route-and-elevation .metric span{display:none}
+ .view-route-and-elevation .metric:last-of-type{padding-left:12px}
+ .view-route-and-elevation .details{gap:2px 12px}
+}

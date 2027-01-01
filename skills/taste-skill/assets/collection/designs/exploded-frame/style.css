@@ -1,0 +1,105 @@
+/* Every label is positioned against the open frame, including on resize. */
+.taste-assembly{
+  container:assembly / size;
+  overflow:hidden;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:stretch;
+  color:var(--assembly-ink,inherit);
+  background:var(--assembly-paper,transparent);
+  font-family:var(--assembly-font,inherit);
+}
+.taste-assembly .ta-surface{
+  appearance:none;
+  position:relative;
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  place-items:center;
+  border:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  text-align:inherit;
+  margin:0;
+  padding:0;
+}
+.taste-assembly button.ta-surface{cursor:pointer;touch-action:manipulation}
+.taste-assembly .ta-surface:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.taste-assembly .ta-product{
+  --limit:98cqw;
+  width:min(var(--limit),calc(97cqh * var(--assembly-ratio)));
+  aspect-ratio:var(--assembly-ratio);
+  position:relative;
+  display:block;
+  pointer-events:none;
+}
+.taste-assembly [data-labels] .ta-product{--limit:61cqw}
+.taste-assembly .ta-image{
+  display:block;position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:contain;user-select:none;
+}
+.taste-assembly .ta-label{
+  --dir:1;
+  position:absolute;
+  top:var(--y);left:var(--x);
+  height:1px;
+  width:calc(50cqw - 50% - 3.5cqw + 100% - var(--x));
+  color:inherit;
+  opacity:0;
+  transform-origin:left;
+}
+.taste-assembly .ta-label[data-side="left"]{
+  width:calc(50cqw - 50% - 3.5cqw + var(--x));
+  transform:translateX(-100%);
+  transform-origin:right;
+}
+.taste-assembly .ta-label::before{
+  content:"";
+  display:block;
+  width:100%;
+  height:1px;
+  opacity:.64;
+  background:currentColor;
+}
+.taste-assembly .ta-label::after{
+  content:"";
+  display:block;
+  width:clamp(4px,.72cqw,10px);
+  aspect-ratio:1;
+  position:absolute;
+  left:0;top:50%;
+  border-radius:50%;
+  background:currentColor;
+  transform:translate(-50%,-50%);
+}
+.taste-assembly .ta-label[data-side="left"]::after{left:100%}
+.taste-assembly .ta-note{
+  position:absolute;
+  right:0;bottom:.42em;
+  font-size:clamp(12px,min(2.5cqw,3.8cqh),25px);
+  max-width:min(23cqw,100%);
+  font-weight:550;
+  line-height:1.04;
+  letter-spacing:-.028em;
+  text-align:right;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.taste-assembly .ta-label[data-side="left"] .ta-note{left:0;right:auto;text-align:left}
+.taste-assembly .ta-surface[data-open] .ta-label{opacity:1}
+@container assembly (aspect-ratio < 1 / 1) {
+  .taste-assembly [data-labels] .ta-product{--limit:74cqw}
+  .taste-assembly .ta-note{font-size:clamp(11px,3.1cqw,21px)}
+}
+@container assembly (width < 300px) or (height < 158px) {
+  .taste-assembly [data-labels] .ta-product{--limit:98cqw}
+  .taste-assembly .ta-label{display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .taste-assembly .ta-label{transition:opacity 115ms ease-out}
+  .taste-assembly .ta-surface[data-open] .ta-label{transition:opacity 250ms ease-out}
+}

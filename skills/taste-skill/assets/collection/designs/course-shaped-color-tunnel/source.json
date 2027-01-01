@@ -1,0 +1,19 @@
+{
+  "name": "Course-shaped color tunnel",
+  "section": "Course-shaped color tunnel",
+  "source": "Porsche",
+  "reviewId": "R106",
+  "url": "https://www.porsche.com/stories/culture/festival-of-colour-the-vivid-porsche-car-art-of-jake-yorath/",
+  "sourceLabel": "Official site",
+  "reference": "https://www.porsche.com/stories/culture/festival-of-colour-the-vivid-porsche-car-art-of-jake-yorath/",
+  "observed": "2026-12-29",
+  "adaptation": "A single lobe of a fictional course becomes a print. The driver follows a spline with its wheels tangent to the changing grade. The eye of the tunnel is independent of the driver position.",
+  "interaction": "Scrub the car along the ridge or replace its transparent profile. Edit the outline’s control points, change the vanishing point and set how strongly the contours spread.",
+  "kind": "Artwork",
+  "lists": {
+    "path": [
+      3,
+      34
+    ]
+  }
+}

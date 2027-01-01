@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "key": "himbeere",
+      "name": "Raspberry",
+      "views": {
+        "top": "media/karo/oben-himbeere.webp",
+        "bottom": "media/karo/unten-himbeere.webp"
+      }
+    },
+    {
+      "key": "milch",
+      "name": "Milk",
+      "views": {
+        "top": "media/karo/oben-milch.webp",
+        "bottom": "media/karo/unten-milch.webp"
+      }
+    },
+    {
+      "key": "pistazie",
+      "name": "Pistachio",
+      "views": {
+        "top": "media/karo/oben-pistazie.webp",
+        "bottom": "media/karo/unten-pistazie.webp"
+      }
+    },
+    {
+      "key": "kakao",
+      "name": "Chocolate",
+      "views": {
+        "top": "media/karo/oben-kakao.webp",
+        "bottom": "media/karo/unten-kakao.webp"
+      }
+    },
+    {
+      "key": "zitrone",
+      "name": "Lemon",
+      "views": {
+        "top": "media/karo/oben-zitrone.webp",
+        "bottom": "media/karo/unten-zitrone.webp"
+      }
+    },
+    {
+      "key": "kaffee",
+      "name": "Coffee",
+      "views": {
+        "top": "media/karo/oben-kaffee.webp",
+        "bottom": "media/karo/unten-kaffee.webp"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "key": "top",
+      "label": "Top",
+      "first": "himbeere",
+      "lift": -8
+    },
+    {
+      "key": "bottom",
+      "label": "Bottom",
+      "first": "milch",
+      "lift": 6,
+      "supports": [
+        "top"
+      ]
+    }
+  ],
+  "advance": true,
+  "font": "\"Inter Tight\", sans-serif",
+  "paper": "#fff1d2",
+  "ink": "#461916",
+  "ratio": 1.72782874617737
+}

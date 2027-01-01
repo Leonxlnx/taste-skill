@@ -1,0 +1,28 @@
+{
+  "pointerX": 0.374,
+  "pointerY": 0.249,
+  "lag": 0.14,
+  "follow": true,
+  "returnHome": true,
+  "seed": 2679,
+  "grain": 0.077,
+  "scale": 0.951,
+  "strength": 1,
+  "speed": 0.107,
+  "paper": "#0b1014",
+  "colors": [
+    "#081828",
+    "#4869ba",
+    "#d2d6d3",
+    "#ef6529",
+    "#eeb456",
+    "#fff9ec"
+  ],
+  "angle": -26,
+  "fold": 1.04,
+  "curl": 1.217,
+  "wrinkles": 39,
+  "relief": 1.321,
+  "sand": 0.179,
+  "label": "Light a granular cut through sediment"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Parallel process diagrams with aligned explanations",
+  "section": "Parallel process diagrams with aligned explanations",
+  "source": "OpenAI",
+  "reviewId": "R218",
+  "url": "https://openai.com/index/chatgpt/",
+  "sourceLabel": "Mobbin",
+  "reference": "https://mobbin.com/sites/sections/688ad284-2726-4fad-a282-8481d04806c2?utm_source=codex&utm_medium=ai-assistant&utm_source_platform=mcp",
+  "observed": "2026-12-29",
+  "adaptation": "Three fieldwork sequences use the same height for matching actions. Forks share a node track, and a return path takes the outside lane to keep the notes clear.",
+  "interaction": "Supply up to three flows, six ranks and three icons per rank. Change the density, entry color, corner shape, strokes and the speed of the moving trace.",
+  "kind": "Data",
+  "lists": {
+    "flows": [
+      1,
+      3
+    ]
+  }
+}
