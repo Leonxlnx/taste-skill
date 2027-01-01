@@ -16,7 +16,7 @@ const LIMITS = { translate: [1, 2], scale: [1, 2], rotate: [1, 1], rotate3d: [0,
 
 function badTransforms(html) {
   const bad = [];
-  for (const m of html.matchAll(/\b(?:transform|gradientTransform|patternTransform)="([^"]*)"/g)) {
+  for (const m of html.matchAll(/\b(?:transform|gradientTransform|patternTransform)\s*=\s*"([^"]*)"/gi)) {
     const val = m[1];
     for (const fn of val.matchAll(/([a-zA-Z]+)\s*\(([^)]*)\)/g)) {
       const name = fn[1];
@@ -46,7 +46,7 @@ for (const p of walk(ASSETS).filter((f) => f.endsWith('.svg'))) {
 let inline = 0;
 for (const p of walk(ASSETS).filter((f) => f.endsWith('.html'))) {
   const s = fs.readFileSync(p, 'utf8');
-  if (!/Transform=/.test(s)) continue;
+  if (!/\b(?:transform|gradientTransform|patternTransform)\s*=/i.test(s)) continue;
   for (const m of s.matchAll(/<svg\b[\s\S]*?<\/svg>/g)) {
     inline++;
     const bad = badTransforms(m[0]);
