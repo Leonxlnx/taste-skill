@@ -13,7 +13,8 @@ const file = path.join(fileURLToPath(new URL('../skills/taste-skill/assets/parts
 const s = fs.readFileSync(file, 'utf8');
 
 assert.doesNotMatch(s, /<article\b/, 'no article carries the group role');
-assert.equal((s.match(/<div class="card" role="group" aria-roledescription="quote" aria-label="[123] of 3">/g) || []).length, 3, 'three div.card slides keep the quote group role and names');
+const labels = [...s.matchAll(/<div class="card" role="group" aria-roledescription="quote" aria-label="([^"]+)">/g)].map((m) => m[1]);
+assert.deepEqual(labels, ['1 of 3', '2 of 3', '3 of 3'], 'three div.card slides keep their own quote group names, in order');
 assert.equal((s.match(/<\/figure><\/div>/g) || []).length, 3, 'each slide closes its figure and div');
 // the slide styling and the carousel script key on the class and the deck children, not the tag
 assert.match(s, /& \.card \{ display: grid;/, 'the card style still targets .card');
