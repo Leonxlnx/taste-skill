@@ -103,3 +103,5 @@ jobs:
           '
       - name: perf.mjs keeps profiles of runs still alive
         run: node tests/perf-profile-cleanup.mjs
+      - name: Slideshow carousel roles are valid
+        run: node tests/sections-slideshow-roles.mjs
