@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Prepare five separate project folders. Never install globally or launch an agent.
-import {mkdirSync, realpathSync, readFileSync, writeFileSync} from 'node:fs'
+import {lstatSync, mkdirSync, realpathSync, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, isAbsolute, relative, resolve, sep} from 'node:path'
+import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
 const jobs = [
@@ -44,6 +45,31 @@ if (!isAbsolute(child) && child !== '..' && !child.startsWith('..' + sep)) {
 const script = readFileSync(resolve(skill, 'SKILL.md'), 'utf8')
 if (!script.includes('name: design-taste-frontend')) throw Error('Missing Taste Skill entry point')
 for (const name of ['request','workbook','parts','review']) readFileSync(resolve(skill, 'scripts', name+'.mjs'))
+// Read the checkout we are actually using. A downloaded source archive may
+// sit in another project, and a worktree may have a .git file. Neither case
+// should attribute the trial to an enclosing repository or the caller's index.
+function checkpoint() {
+  let commit = null, modified = null
+  const marker = lstatSync(resolve(repo,'.git'), {throwIfNoEntry:false})
+  if (marker?.isFile() || marker?.isDirectory()) {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key)))
+    const git = (...args) => execFileSync('git', ['--no-optional-locks','-c','core.fsmonitor=false',...args], {
+      cwd:repo, env:{...env,GIT_TERMINAL_PROMPT:'0'}, shell:false, windowsHide:true,
+      encoding:'utf8', stdio:['ignore','pipe','ignore'], timeout:8000, maxBuffer:4*1024*1024
+    }).trim()
+    try {
+      const top = realpathSync(git('rev-parse','--show-toplevel'))
+      const head = git('rev-parse','--verify','HEAD^{commit}')
+      if (!relative(repo,top) && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(head)) {
+        commit = head
+        modified = !!git('status','--porcelain=v1','--untracked-files=normal','--ignore-submodules=all',
+          '--','skills/taste-skill','tools/start-five.mjs')
+      }
+    } catch { /* Leave unavailable measurements null. Never guess a branch tip. */ }
+  }
+  return JSON.stringify({format:'taste-trial/1', commit, modified, node:process.versions.node},null,2)+'\n'
+}
+const version = checkpoint()
 const folders = jobs.map(([name, request]) => {
   const dir = resolve(output, name)
   const ref = relative(dir, skill)
@@ -67,10 +93,13 @@ try {
   console.error('taste-trial already exists. It was left untouched. Start in a different workspace.')
   process.exit(1)
 }
+writeFileSync(resolve(output,'checkpoint.json'), version, {flag:'wx'})
 for (const {dir,name,request,task} of folders) {
   mkdirSync(dir)
+  writeFileSync(resolve(dir,'checkpoint.json'), version, {flag:'wx'})
   writeFileSync(resolve(dir,'request.txt'), request+'\n', {flag:'wx'})
   writeFileSync(resolve(dir,'TASK.md'), task, {flag:'wx'})
   console.log('taste-trial/' + name + '/TASK.md')
 }
+console.log('Keep checkpoint.json with your test results.')
 console.log('Prepared five folders. Open one fresh agent session per folder and ask it to follow TASK.md.')
