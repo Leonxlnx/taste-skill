@@ -49,13 +49,13 @@
 /* the case: opens over the whole list, as the product's own case view does (a real view, never a picture of one) */
 [data-big-scene="window-steps-through-states"] .ws__detail { position: absolute; inset: 0; border-radius: 10px; background: var(--ws-panel);
   padding: 16px 18px 18px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; transform: translate3d(calc(100% + 16px), 0, 0); transition: transform .38s cubic-bezier(.16,1,.3,1); }
-[data-big-scene="window-steps-through-states"] .ws__detail h4 > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+[data-big-scene="window-steps-through-states"] .ws__detail .ux__title > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
 [data-big-scene="window-steps-through-states"] .ws__back { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--ws-frame); color: var(--muted); }
 [data-big-scene="window-steps-through-states"] .ws__case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 0.46fr); gap: 16px; min-height: 0; }
 [data-big-scene="window-steps-through-states"] .ws__order { margin: 0; align-self: start; display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; padding: 14px; border-radius: 10px; background: var(--ws-frame); }
 [data-big-scene="window-steps-through-states"] .ws__order dt { color: var(--muted); }
 [data-big-scene="window-steps-through-states"] .ws__order dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-[data-big-scene="window-steps-through-states"] .ws__detail h4 { margin: 0; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+[data-big-scene="window-steps-through-states"] .ws__detail .ux__title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 [data-big-scene="window-steps-through-states"] .ws__meta { color: var(--muted); }
 [data-big-scene="window-steps-through-states"] .ws__thread { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: 10px; min-height: 0; }
 [data-big-scene="window-steps-through-states"] .ws__thread .ws__compose { grid-row: 3; align-self: end; }
