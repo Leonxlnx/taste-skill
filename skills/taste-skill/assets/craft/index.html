@@ -512,7 +512,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="pricing"] .pr-price { margin: 4px 10px 0; display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 14px; }
 [data-pair="pricing"] .pr-price b { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
 [data-pair="pricing"] .pr-plan dl { margin: 18px 10px 0; display: grid; grid-template-columns: 92px 1fr auto; gap: 11px 12px; align-items: center; font-size: 13px; }
-[data-pair="pricing"] .pr-plan dd.pr-val { display: contents; }   /* the bar/seat dots and the value are the row's second and third grid items */
+[data-pair="pricing"] .pr-plan dd.pr-val { display: grid; grid-template-columns: subgrid; grid-column: 2 / -1; align-items: center; }   /* spans the dl's bar and value columns, so the bar/seat dots and the value stay the row's second and third tracks */
 [data-pair="pricing"] .pr-plan dt { color: var(--muted); } [data-pair="pricing"] .pr-plan dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 /* the differences are drawn to one scale, not listed: 1 against 10 million, 7 against 90 days */
 [data-pair="pricing"] .pr-bar { height: 6px; border-radius: 3px; background: rgb(20 28 21 / .09); overflow: hidden; }
