@@ -935,7 +935,7 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   // In a broad row, the largest image alone can miss the relation between the pieces.
   // Merge image wrappers. Skip overlays, thumbnail strips and partial slivers at edges.
   const row = [];
-  if (width === 1440 && !ui) for (const [el] of layers) {
+  if (width >= 1024 && !ui) for (const [el] of layers) {
     const r = crop(el);
     if (r.width < .16 * width || r.width > .72 * width || r.left < -5 || r.right > width + 5 ||
         Math.min(r.bottom, height) - Math.max(r.top, 0) < .24 * height) continue;

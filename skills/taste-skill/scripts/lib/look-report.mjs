@@ -391,6 +391,38 @@ function responsiveOpening([a, b], [c, d]) {
     return 'Both place a title above a wide visual at both sizes.';
 }
 
+// The same wide photo strip can survive a new palette, new column widths,
+// or a genuinely different phone layout. Require a second independent cue:
+// a substantial headline just below it, aligned on the same baseline.
+function stripOpening(a,b,width) {
+  function strip(v) {
+    const row = v.spread, h = v.heading;
+    const valid = box => Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) &&
+      box[2] > 0 && box[3] > 0;
+    if (!Array.isArray(row) || row.length < 2 || row.length > 5 || !row.every(valid) ||
+        !valid(h) || !valid(v.media) || h[2] < 21 || h[3] < 6 || h[1] > 93 || h[1] + h[3] > 108) return;
+    if (!row.some(box => alike(box,v.media,2))) return;
+    const top = row[0][1], end = top + row[0][3];
+    if (top < -1 || top > 25 || end < 51 || h[1] < end - 1 || h[1] > end + 13) return;
+    let right = row[0][0];
+    for (const [x,y,w,height] of row) {
+      if (x < -1 || x + w > 101 || w < 15 || height < 38 || x < right - 1 || x > right + 5 ||
+          Math.abs(y - top) > 4 || Math.abs(y + height - end) > 4) return;
+      right = x+w;
+    }
+    if (right - row[0][0] < 79) return;
+    return {row,top,end,h};
+  }
+  const p = strip(a), q = strip(b);
+  if (!p || !q || p.row.length !== q.row.length || Math.abs(p.top-q.top) > 5 ||
+      Math.abs(p.end-q.end) > 8 || Math.abs(p.h[1]-q.h[1]) > 7 ||
+      Math.abs(p.h[1]+p.h[3]-q.h[1]-q.h[3]) > 7 ||
+      Math.abs(p.h[2]-q.h[2]) > 20 || Math.abs(p.h[3]-q.h[3]) > 6) return;
+  const aligned = [0,.5,1].some(anchor=>Math.abs(p.h[0]+anchor*p.h[2]-q.h[0]-anchor*q.h[2])<=4);
+  if (aligned && p.row.every(([x,,w],i)=>Math.abs(x-q.row[i][0])<=9 && Math.abs(w-q.row[i][2])<=15))
+    return 'At '+width+'px both open with '+p.row.length+' tall images above a similarly placed title. Check what each opening needs to show first.';
+}
+
 // Compare observable relationships. Never count two missing observations as evidence of similarity.
 // No promise about the quality of a design. A shared product system will quite properly match itself.
 export function compareLayouts(views, previous) {
@@ -401,8 +433,9 @@ export function compareLayouts(views, previous) {
     if (!b) continue;
     if (width === 1440) {
       desktop = [a, b];
-      reason = opening(a, b);
+      reason = opening(a, b) || reason;
     }
+    if (!reason && width >= 1024) reason = stripOpening(a,b,width);
     if (width === 390) phone = [a, b];
     // A linked photo contributes one box. Give titles on the same origin room to wrap.
     const links = Number(alike(a.action, a.media, 1)) + Number(alike(b.action, b.media, 1));

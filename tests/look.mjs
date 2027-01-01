@@ -186,6 +186,34 @@ const cropped = { heading: [4, 12, 92, 11], media: [-40, 32, 180, 23] };
 assert.match(compareLayouts(duo(broad, below), duo(dark, cropped)).reason, /wide visual/);
 assert(!compareLayouts(duo(broad, below), duo(dark, { ...cropped, media: [5, 61, 90, 22] })).inspect);
 // Same lead and flanking pieces. The titles, accent and page lengths differ.
+// Match a wide horizontal strip even when its centre column changes and the
+// phone views put text on opposite sides of the lead. Widths are percentages.
+{
+  const a = {heading:[6,81,39,13],media:[29,11,44,63],spread:[[4,11,24,63],[29,11,44,63],[74,11,22,63]]};
+  const b = {heading:[5,79,51,14],media:[35,9,32,68],spread:[[2,9,32,68],[35,9,32,68],[68,9,30,68]]};
+  const handset = {heading:[3,9,85,11],media:[0,28,100,54]};
+  const late = {heading:[5,69,87,9],media:[0,7,100,56]};
+  const one = (shape,width=1280) => ({width,height:840,shape});
+  const match = (shape,width) => compareLayouts([one(a,width)],[one(shape,width)]);
+  for (const width of [1024,1280,1440,1600]) {
+    const x = compareLayouts([one(a,width),one(handset,390)],[one(b,width),one(late,390)]);
+    assert(x.inspect);
+    assert.match(x.reason,new RegExp(width+'px both open with 3 tall images'));
+    const y = match(b,width);
+    assert.equal(x.reason,y.reason);
+    assert.equal(y.reason,compareLayouts([one(b,width)],[one(a,width)]).reason);
+  }
+  for(const delta of [
+    {spread:null},{media:null},{heading:[5,20,51,14]},{heading:[49,79,44,14]},
+    {heading:[5,79,22,4]},{heading:[NaN,73,56,13]},{spread:b.spread.slice(1)},
+    {spread:b.spread.toReversed()},{spread:[undefined,...b.spread.slice(1)]},
+    {spread:[b.spread[0],b.spread[1],[68,27,30,32]]},
+    {spread:[[2,9,42,68],b.spread[1],b.spread[2]]},
+    {spread:[[2,9,32,30],b.spread[1],b.spread[2]]}
+  ]) assert(!match({...b,...delta}).inspect,JSON.stringify(delta));
+  assert(!match(b,390).inspect);
+}
+
 const ab = { heading: [5, 12, 90, 7], media: [34, 27, 33, 66], spread: [[5, 36, 24, 49], [34, 27, 33, 66], [71, 36, 24, 49]] };
 const ba = { heading: [4, 13, 27, 11], media: [33, 13, 34, 68], spread: [[4, 26, 27, 54], [33, 13, 34, 68], [69, 26, 27, 54]] };
 const rowOfThree = duo(ab, { heading: [5, 17, 90, 9], media: [11, 36, 77, 45] });
