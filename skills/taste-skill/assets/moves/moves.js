@@ -23,7 +23,9 @@
   const d = document.documentElement;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const num = (el, k, dflt = NaN) => { const v = parseFloat(el && el.getAttribute(k)); return Number.isFinite(v) ? v : dflt; };
-  const lang = d.lang || undefined;
+  // an invalid or template lang ("[en]") must not throw RangeError from toLocaleString: fall back to the browser's language
+  let lang;
+  try { new Intl.Locale(d.lang); lang = d.lang; } catch { lang = undefined; }
   const whole = (v) => Math.round(v).toLocaleString(lang);
   // a value per beat, between two beats in proportion
   const along = (vals, x) => {
