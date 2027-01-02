@@ -10,7 +10,11 @@ const TYPE_ATTR = /\btype\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+))/i;
 const pick = (m) => (m ? (m[1] ?? m[2] ?? m[3]) : undefined);
 
 export function scriptTags(html) {
-  const live = String(html || '').replace(/<!--[\s\S]*?-->/g, '');
+  // Comments and the text content of RCDATA elements (textarea, title) are text, never tags: a literal
+  // <script src=...> example there must not start a match that swallows the real script tags after it.
+  const live = String(html || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(textarea|title)(?=[\t\n\f\r />])(?:"[^"]*"|'[^']*'|[^>"'])*>[\s\S]*?<\/\1(?=[\t\n\f\r />])[^>]*>/gi, '');
   return [...live.matchAll(SCRIPT_EL)]
     .map((m) => ({
       src: pick(SRC_ATTR.exec(m[1])),

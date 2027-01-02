@@ -35,4 +35,12 @@ assert.deepEqual(scriptTags(inline), [
   { src: 'assets/a.js', mod: true, key: 'assets/a.js' },
 ]);
 
+// 6. A literal <script src=...> example inside <textarea> or <title> is text and must not hide the real loads after it
+const rcdata = '<textarea><script src="assets/example.js"></textarea>\n<script src="assets/app.js"></script>\n<script src="assets/app.js"></script><title><script src="assets/t.js"></title><script type="module" src="assets/m.js"></script>';
+assert.deepEqual(scriptTags(rcdata), [
+  { src: 'assets/app.js', mod: false, key: 'assets/app.js' },
+  { src: 'assets/app.js', mod: false, key: 'assets/app.js' },
+  { src: 'assets/m.js', mod: true, key: 'assets/m.js' },
+]);
+
 console.log('ok - script-tags tests passed');
