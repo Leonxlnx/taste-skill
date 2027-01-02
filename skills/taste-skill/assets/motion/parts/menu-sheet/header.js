@@ -38,7 +38,10 @@ export function mobileSheet(nav) {
   // a tap on any link in the open sheet closes it (a top-level word, a menu link, an action, an
   // in-page #anchor alike), so the page it leads to is never left under the sheet
   nav.addEventListener('click', e => {
-    if (nav.classList.contains('is-open') && e.target.closest?.('a[href]')) setOpen(false);
+    const link = nav.classList.contains('is-open') && !e.defaultPrevented && e.target.closest?.('a[href]');
+    if (!link) return;
+    setOpen(false);
+    if (document.activeElement === link && !link.matches(':focus-visible')) link.blur();
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 }

@@ -95,12 +95,18 @@
     if (btn && panel) {
       btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
       btn.addEventListener('click', () => setOpen(!open));
-      panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+      root.addEventListener('click', e => {
+        const link = open && !e.defaultPrevented && e.target.closest('a[href]');
+        if (!link) return;
+        setOpen(false, false);
+        if (document.activeElement === link && !link.matches(':focus-visible')) link.blur();
+      });
       document.addEventListener('keydown', e => {
         if (!open) return;
         if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
         if (e.key !== 'Tab') return;
-        const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+        const stops = [...root.querySelectorAll('[data-menu-button], a.btn[href], button.btn:not([disabled]), [data-menu-panel] :is(a[href], button:not([disabled]), input, select)')]
+          .filter(el => el.offsetWidth && !el.inert && !el.closest('[inert]') && getComputedStyle(el).visibility !== 'hidden');
         const first = stops[0], last = stops.at(-1);
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
