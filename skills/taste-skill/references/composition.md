@@ -70,6 +70,8 @@ The arrival sheet records first paint, visibility and hit area. If other heavy r
 
 Center each substantial section below the navigation. If both neighboring panels compete with it, try continuing the paper color across a boundary or showing more of the environment around a subject. Keep small transitions and tables compact. Avoid stretching the image or padding every section to a full screen. `look.mjs --full` marks one possible `section-edges` position per sampled width for visual review.
 
+Open a shared section directly in a fresh tab, including on a phone. Try `node "$SKILL/scripts/look.mjs" 'dist/index.html#work' --strip`. A `fragment-position` note means the requested section stayed completely above or below the screen after loading. The check leaves the entry position untouched. Give media its final dimensions early. For a late mount, resolve the fragment once the destination exists and avoid overriding a reader who has started scrolling. Use a task for hash routes, dialogs and tab selections.
+
 Inspect [the final screen](endings.md) at rest. The `ending` report lists reachable actions and flags controls to check, including links behind overlays. A footer is separate from the section count.
 
 The `copy` report points to repeated sample disclaimers, unfinished text and configuration sliders in English or German. These positions are prompts to review the actual words and controls. Keep legitimate sample labels and useful tools. The report never edits text or sends the page to a service.

@@ -1460,6 +1460,25 @@ try {
     const names = ['desktop', 'phone', '1024x768', '768x1024', '320x720'];
     assert.deepEqual(restored.map(v => v.image), names.map(n => n + '.jpg'));
     images('selection', names);
+    // A client can replace the shell after the browser has already
+    // resolved the hash. Inspect the miss as it was, before strip capture.
+    write('arrival.html', '<main><h1 style="height:100svh">Spring</h1><section>Film</section></main>' +
+      '<script>onload=()=>requestAnimationFrame(()=>{' +
+      'const part=document.querySelector("section");part.id="print-2";window.scrollTo(0,0);' +
+      'if(location.search==="?go")setTimeout(()=>part.scrollIntoView(),235)' +
+      '})</script>');
+    const arrival = ['--at', '390', '--strip', '--json', '--name'];
+    const missed = await run(['arrival.html?late#print-2', ...arrival, 'missed'], 0);
+    const wrong = read('missed').views[0];
+    const offTarget = v => v.findings.filter(f => f.code === 'fragment-position');
+    assert.equal(wrong.frames[0], 0);
+    assert.deepEqual(offTarget(wrong).map(f => [f.where, f.level]), [['page', 'review']]);
+    assert(!missed.includes('print-2') && !missed.includes('?late'), 'keep the private route out of reports');
+    await run(['arrival.html?go#print-2', ...arrival, 'arrived'], 0);
+    const late = read('arrived').views[0];
+    assert(late.frames[0] >= 700 && !offTarget(late).length, 'allow a late repair and keep its final position');
+    assert(restored.every(v => !offTarget(v).length), 'native anchor is in view');
+    console.log('ok - late section arrival, preserved scroll, offscreen section, private fragment');
     write('map.html#plan.html', '<h1>Literal filename</h1>');
     await run(['map.html#plan.html', '--quick', '--name', 'literal'], 0);
     console.log('ok - fresh local routes, initial anchor offset, literal hash in filename');

@@ -41,7 +41,7 @@ import { startChrome, CPU_GL, openTab } from './lib/browser.mjs';
 import { serveFolder } from './lib/serve.mjs';
 import { ensureDir, writeFile, writeJson } from './lib/files.mjs';
 import { deadline } from './lib/deadline.mjs';
-import { inspectPage, move } from './lib/look-page.mjs';
+import { inspectLanding, inspectPage, move } from './lib/look-page.mjs';
 import { checkBalance } from './lib/look-balance.mjs';
 import { checkSpace } from './lib/look-space.mjs';
 import { checkDivisions } from './lib/look-divisions.mjs';
@@ -270,6 +270,13 @@ async function measure(browser, tab, url, size, options, pass, photos, clock, ne
     if (ready.url !== new URL(url).origin) throw Error('The local project redirected to a different origin.');
     if (ready.busy) events.findings.push({ level: 'review', code: 'busy', where: 'page', what: 'Large region still has aria-busy. Inspect loading or retry with --wait.' });
     if (ready.fontsPending) events.findings.push({ level: 'review', code: 'font', where: 'page', what: 'Fonts still loading. Compare with the final type.' });
+    if (!task && !options.motion && !ready.busy && !ready.fontsPending) {
+      const hash = new URL(url).hash;
+      const landing = hash && await run(inspectLanding, hash);
+      if (landing?.missed) events.findings.push({ level: 'review', code: 'fragment-position', where: 'page', what:
+        'The linked section is outside the viewport on first load. Check the URL in a fresh tab after the layout settles.' });
+      if (landing) return landing.offset;
+    }
     return ready.offset;
   };
   const reopen = async () => {

@@ -1046,6 +1046,45 @@ export function inspectPage({ width, kind, full = false, opening = full, offline
   };
 }
 
+// Read the destination of a direct link before taking the first still.
+// Never scroll it into view here. Doing that would conceal a broken entry.
+// A client-rendered page may add the target a frame after navigation.
+export async function inspectLanding(hash) {
+  if (!hash || hash !== location.hash || hash.length > 512) return null;
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+  // Leave router state, text fragments and named controls to task checks.
+  if (!id || /^top$/i.test(id) || /[!/?#:=&]/.test(id)) return null;
+  const position = () => {
+    if (location.hash !== hash || document.querySelector('dialog[open],[aria-modal="true"]') ||
+        (CSS.supports('selector(:popover-open)') && document.querySelector(':popover-open'))) return null;
+    const target = document.getElementById(id);
+    if (!target) return false;
+    if (!target.matches('section,article,main,footer,h1,h2,h3,h4,[role=heading],[role=region],[data-chapter]') ||
+        target.closest('[inert],[hidden],[aria-hidden=true],[role=tabpanel],[role=tab],dialog') ||
+        target.checkVisibility?.({ checkVisibilityCSS: true }) === false || getComputedStyle(target).position === 'fixed') return null;
+    const r = target.getBoundingClientRect();
+    if (r.height < 6 || r.width < 6 || r.left >= innerWidth || r.right <= 0) return null;
+    return { top: r.top, away: r.bottom <= 0 || r.top >= innerHeight };
+  };
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const start = performance.now();
+  let state = position();
+  if (state === null) return null;
+  // Defer diagnosis until the section stops moving. This also covers
+  // smooth scrolling, replacing a shell and a late adjustment by the app.
+  let stable = 0;
+  do {
+    const previous = state;
+    await pause(state && !state.away ? 36 : 90);
+    state = position();
+    if (state === null) return null;
+    if (!state && performance.now() - start > 450) return null;
+    stable = state && previous && Math.abs(state.top - previous.top) < 1 ? stable + 1 : 0;
+  } while (stable < (state && !state.away ? 2 : 5) && performance.now() - start < 1400);
+  return { missed: !!state && state.away && stable >= 5, offset: Math.max(0, Math.round(scrollY)) };
+}
+
 // Completed async images can reach the screen as blank tiles while they decode.
 export async function move({ to, track, checkInk, entry, last }) {
   const page = document.scrollingElement || document.documentElement;
