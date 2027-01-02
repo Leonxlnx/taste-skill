@@ -68,6 +68,8 @@ node "SKILL/scripts/sequence.mjs" http://127.0.0.1:3000/ --tempo
 
 The arrival sheet records first paint, visibility and hit area. If other heavy rendering is underway, repeat this pass before judging delay. Depth measures the reading path and checks headings, overflow and contrast samples. Use `--focused` for a deliberately short experience or a single tool. Screen counts indicate pacing. Empty padding cannot address missing evidence.
 
+Center each substantial section below the navigation. If both neighboring panels compete with it, try continuing the paper color across a boundary or showing more of the environment around a subject. Keep small transitions and tables compact. Avoid stretching the image or padding every section to a full screen. `look.mjs --full` marks one possible `section-edges` position per sampled width for visual review.
+
 Inspect [the final screen](endings.md) at rest. The `ending` report lists reachable actions and flags controls to check, including links behind overlays. A footer is separate from the section count.
 
 The `copy` report points to repeated sample disclaimers, unfinished text and configuration sliders in English or German. These positions are prompts to review the actual words and controls. Keep legitimate sample labels and useful tools. The report never edits text or sends the page to a service.

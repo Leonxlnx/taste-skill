@@ -54,6 +54,64 @@ export function checkDivisions(){
       }
     }
   }
+  // Center a substantial, full-width section on the usable viewport. If
+  // both of its edges change colour sharply, a reader sees three competing
+  // backgrounds at once. Omit small inserts, continuous paper and grids.
+  if(h>=480&&document.documentElement.scrollHeight>h*1.6&&!scrollY){
+    const panels='section,article,[role=region],[data-chapter],main > div';
+    let pixel;
+    const rgb=e=>{
+      for(let node=e;node;node=node.parentElement){
+        const s=getComputedStyle(node);
+        if(s.backgroundImage!=='none'||s.opacity!=='1'||s.mixBlendMode!=='normal')return;
+        if(s.backgroundColor==='rgba(0, 0, 0, 0)')continue;
+        const m=/^rgb\((\d+), (\d+), (\d+)\)$/.exec(s.backgroundColor);
+        if(m)return m.slice(1).map(Number);
+        // Color mixes, Display P3 and OKLCH may retain their original
+        // space in computed styles. Only compare fully opaque surfaces.
+        const raw=s.backgroundColor;
+        if(!/^(?:color|(?:ok)?l(?:ab|ch))\(/.test(raw)||raw.includes('/'))return;
+        const c=pixel??=new OffscreenCanvas(1,1).getContext('2d',{willReadFrequently:true});
+        if(!c)return;
+        c.clearRect(0,0,1,1);
+        c.fillStyle='transparent';
+        c.fillStyle=raw;
+        c.fillRect(0,0,1,1);
+        const [r,g,b,a]=c.getImageData(0,0,1,1).data;
+        if(a===255)return [r,g,b];
+        return;
+      }
+    };
+    const band=e=>{
+      if(!e||!e.matches(panels)||!visible(e)||e.closest('aside,li,[role=listitem],table,[role=table]'))return;
+      const r=box(e);
+      if(r.left>w*.05||r.right<w*.95||r.height<h*.22||
+        /absolute|sticky|fixed/.test(getComputedStyle(e).position))return;
+      return r;
+    };
+    const changes=(a,b)=>a&&b&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])>130;
+    let inset=0,choice;
+    for(const bar of [...document.querySelectorAll('nav,header,[role=banner]')].slice(0,12)){
+      const r=box(bar);
+      if(r.top<=2&&r.width>w*.84&&r.bottom<h*.23&&shown(bar)&&
+        /fixed|sticky/.test(getComputedStyle(bar).position))inset=Math.max(inset,r.bottom);
+    }
+    const height=h-inset;
+    for(const el of [...document.querySelectorAll(panels)].slice(0,96)){
+      const middle=band(el);
+      if(!middle||middle.height<height*.32||middle.height>height*.82||
+          !el.querySelector('h2,[role=heading]')||el.querySelector('table,[role=table],[role=grid]'))continue;
+      const a=el.previousElementSibling,b=el.nextElementSibling;
+      const above=band(a),below=band(b);
+      if(!above||!below||Math.abs(above.bottom-middle.top)>4||Math.abs(below.top-middle.bottom)>4)continue;
+      const ground=rgb(el);
+      if(!changes(ground,rgb(a))||!changes(ground,rgb(b)))continue;
+      const start=middle.top-(height-middle.height)/2-inset;
+      if(start<0||start+h>document.documentElement.scrollHeight)continue;
+      if(!choice||choice.height>middle.height)choice={start,height:middle.height};
+    }
+    if(choice)note('section-edges',choice.start,'Three contrasting sections share this screen. Check the middle one in context. Try a shared background or a closer view of its subject.');
+  }
   // Scale by the local vertical, including rotated groups and nested viewBoxes.
   // Ignore single glyphs, small marks and labels used as clipping paths.
   const small=new Set(),labels=document.querySelectorAll('svg text,svg tspan,svg textPath');

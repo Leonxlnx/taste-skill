@@ -813,6 +813,29 @@ try {
         inspect?.(reply.result.value);
         return reply.result.value.map(x=>x.code);
       };
+      // Only a substantial middle chapter with two strong colour changes.
+      // Shared paper, small transitions, inset cards and task grids stay quiet.
+      const pane = (color,height,extra='')=>'<article style="box-sizing:border-box;overflow:hidden;padding:0;height:'+height+'svh;background:'+color+';'+extra+'"><h2>Private collection</h2></article>';
+      const stacked = (color='#121212',height=64,extra='')=>'<main>'+pane('#ffefe1',100)+pane(color,height,extra)+pane('#eaebe8',100)+'</main>';
+      for(const width of [1440,390]){
+        assert.deepEqual(await divisions(stacked(),width,findings=>assert.equal(findings[0].where,'scroll 738px')),['section-edges']);
+        assert.deepEqual(await divisions(stacked('oklch(20% 0.06 225)'),width),['section-edges']);
+        assert.deepEqual(await divisions(stacked('color(display-p3 .9 .91 .9)'),width),[]);
+        assert.deepEqual(await divisions(stacked('oklch(20% 0.06 225 / .4)'),width),[]);
+        assert.deepEqual(await divisions(stacked().replaceAll('</h2>','</h2><table></table>'),width),[]);
+        assert.deepEqual(await divisions(stacked().replaceAll('</h2>','</h2><div role="grid"></div>'),width),[]);
+        assert.deepEqual(await divisions(stacked('#f5eee6'),width),[]);
+        assert.deepEqual(await divisions(stacked('#101414',97),width),[]);
+        assert.deepEqual(await divisions(stacked('#101414',15),width),[]);
+        assert.deepEqual(await divisions(stacked('#101414',66,'width:78%'),width),[]);
+        assert.deepEqual(await divisions(stacked().replace('#eaebe8','#101014'),width),[]);
+        assert.deepEqual(await divisions(stacked().replace('<main>','<main role="grid">'),width),[]);
+        assert.deepEqual(await divisions(stacked().replace('<main>','<main aria-hidden="true">'),width),[]);
+        assert.deepEqual(await divisions(stacked('linear-gradient(#121212,#eee)'),width),[]);
+        assert.deepEqual(await divisions('<header style="position:fixed;inset:0 0 auto;height:16svh"></header>'+stacked('#101414',76),width),[]);
+        assert.deepEqual(await divisions(stacked()+stacked(),width),['section-edges']);
+      }
+      console.log('ok - section edges, mobile and desktop, including modern paints, fixed bars and continuous grids');
       const oilOpening='<header style="min-height:96svh;background:#27331d;color:white"><h1>Private oil</h1></header>';
       const below='<main style="min-height:130svh">Private facts</main>';
       const listing='<main style="min-height:130svh"><h2 style="margin:0">Private films</h2></main>';
