@@ -523,6 +523,16 @@
     "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
   },
   {
+    "id": "timesheet",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Enter hours by project and day, review the whole week and hand it in.",
+    "evidence": "A dated week and project IDs with minute values, a blank, a zero and a locked entry. Include a correction and a rejected submission.",
+    "candidates": [],
+    "check": "Enter 1:30 and verify 90 minutes in the project, date and week. Undo a paste. Check that a failed handoff keeps the week editable."
+  },
+  {
     "id": "monitor",
     "kinds": [
       "dashboard"

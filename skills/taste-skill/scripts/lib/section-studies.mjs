@@ -56,7 +56,7 @@ function propose(ctx) {
   const library=is('gallery','collection','casework','resource')
   const stats=is('metrics')||data
   if(is('careers')&&!images)return need('Keep the open roles and the application path direct.')
-  if(['capacity','inbox','worksheet','pipeline'].includes(ctx.workspace))
+  if(['capacity','inbox','worksheet','pipeline','timesheet'].includes(ctx.workspace))
     return need(workStep(ctx.workspace,role,opening?0:1))
   if(is('action','visit','booking')&&says(/\b(?:calendar file|calendar export|to (?:\w+ )?calendar|ics|icalendar|kalenderdatei|(?:in|im) (?:\w+ )?kalender)\b/))
     return need('Keep the chosen event, local start, time zone and venue in the file. Offer the download or open the calendar. Do not claim a calendar accepted it without a verified response.')

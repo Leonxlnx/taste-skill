@@ -6,6 +6,9 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['timesheet','Keep project hours, dated entries and the week total together for review.',
+    /\b(?:log|record|enter|submit|correct|erfass\w*|eintrag\w*|abgeb\w*)\b/,
+    /\b(?:time ?sheets?|weekly project hours|zeiterfassung\w*|stundenzettel)\b/],
   ['monitor','Compare latency and failed requests in the same time interval and inspect the contributing routes.',
     /\b(?:monitor\w*|inspect|compare|watch|überwach\w*|vergleich\w*)\b/,
     /\b(?:api latency|endpoint latency|server error rates?|api latenz\w*|antwortzeiten der api)\b/],

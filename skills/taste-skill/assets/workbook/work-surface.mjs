@@ -3,6 +3,12 @@
 // The action tied to a workspace state outranks a similarly named shop
 // section. In a planner "booking" is a reservation of shared equipment.
 const guidance={
+  timesheet:{
+    layout:'Use one row per project or task and one dated column per workday. Let the totals align with the entries. On a narrow screen keep the project beside a selected day with its date, day total and whole week still available.',
+    entry:'Keep the week, person, project and unit visible. Show the accepted duration format. Preserve blank entries, explicit zero and locked days as distinct states.',
+    detail:'Use integer minutes for all rollups. Mark the exact cell for a bad edit and preserve a rejected paste as one correction. Keep keyboard focus near the work.',
+    action:'Compare the submitted project minutes with the day totals. Retain the draft on failure. Mark the week as submitted only when its matching receipt arrives. A local file is an export.'
+  },
   monitor:{
     layout:'Give time one axis. Compare two aligned strips above the busiest routes with a wider plot beside its contributing endpoints. Keep the selected time, units and first rows on screen. Avoid a wall of unrelated status cards.',
     entry:'State the time window, zone and observation time. For a recording use its date. Reserve live status for fresh readings from a real source.',
@@ -69,6 +75,7 @@ export function workStep(name,role,index) {
 
 export function workSurface(name){
   const instruction={
+    timesheet:'Mount the dated project table with minute totals, correctable entries and a review before handoff.',
     monitor:'Mount the time series and source rows. Preserve the active timestamp and show the actual sampling interval.',
     pipeline:'Mount a working view of open opportunities and their next activity. Preserve the active deal and current filters.',
     breakdown:'Mount a comparison tied to the contributing groups. Explain any missing or incomplete observations.',
@@ -103,6 +110,7 @@ export const workingCSS=`
 .wb-workspace .wb-subhead {font-size:1.125rem; line-height:1.32}
 .wb-workspace .wb-control {font-size:.875rem; line-height:1.38}
 @media (forced-colors:none) {
+  .wb-work .wh-root {--wh-paper:var(--wb-paper,Canvas); --wh-ink:var(--wb-ink,CanvasText); --wh-action:var(--wb-action,CanvasText); --wh-on:var(--wb-label,Canvas)}
   .wb-work .wm-root {--wm-paper:var(--wb-paper,Canvas); --wm-ink:var(--wb-ink,CanvasText); --wm-accent:var(--wb-link,CanvasText)}
   .wb-work .wl-root {--wl-paper:var(--wb-paper,Canvas); --wl-ink:var(--wb-ink,CanvasText); --wl-action:var(--wb-action,CanvasText); --wl-on:var(--wb-label,Canvas)}
   .wb-work .wd-root {--wd-paper:var(--wb-paper,Canvas); --wd-ink:var(--wb-ink,CanvasText); --wd-accent:var(--wb-link,CanvasText)}

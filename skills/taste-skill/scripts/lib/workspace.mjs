@@ -103,7 +103,30 @@ function apiReadings(text,working){
   return working||observing
 }
 
+// Route actual time entry separately from staffing plans, timers and
+// manager reports. A studio can be the employer as well as a public brand.
+function personalHours(text,working,staff=false){
+  const sheet=/\b(?:time ?sheets?|stundenzettel|stundenliste\w*|(?:stunden|arbeitszeit|zeit)nachweis\w*|wochenrapport\w*)\b/.test(text)
+  const tracker=/\b(?:(?:arbeitszeit|projektzeit|stunden|zeit)erfassung\w*|time tracking|hours? log|stundenbuch\w*|projektzeiten?|time tracker\w*)\b/.test(text)
+  const hours=/\b(?:hours?|time entr(?:y|ies)|time spent|my time|(?:projekt|arbeits|wochen)?stunden|arbeitszeit\w*|zeit(?:en)?|(?:track|log|enter|record|book) time)\b/.test(text)
+  if(!sheet&&!tracker&&!hours)return false
+  if(/\b(?:landing ?page|product site|marketing|promote|trial signups?|pricing|feature tour|bewerben|vermarkten|preis\w*|explainer|how does|case study|product tour|translate|web ?site for (?:a |an |our )?(?:time ?sheet|time track\w*))\b/.test(text))return false
+  if(!staff&&/\b(?:home ?page|web ?site|webseite)\b/.test(text))return false
+  const byJob=/\b(?:projects?|clients?|jobs?|tasks?|cost codes?|\w*projekt\w*|kunde\w*|aufgaben|tatigkeiten|auftrage|auftrag|kostenstellen?)\b/.test(text)
+  const week=/\b(?:daily|days?|weekly|week|weekdays?|monday|friday|taglich|tage?|woche\w*|montag|freitag)\b/.test(text)
+  const submit=/\b(?:submit(?:ting)?|turn in|send for approval|abschick\w*|einreich\w*|abgeb\w*|abgabe)\b/.test(text)
+  const entry=submit||/\b(?:book time|log(?:ging)?|track(?:ing)?|record(?:ing)?|enter(?:ing)?|fill(?:ing)?|add|edit|correct|paste|eintrag\w*|protokollier\w*|erfass\w*|buchen|einbuch\w*|nachtrag\w*|andern|korrigier\w*)\b/.test(text)
+  if(!submit&&/\b(?:approve|reject|approval queue|freigeben|freigabe|genehmig\w*|report\w*|analytic\w*|statistik\w*|analyse\w*|auswertung\w*|trends?|utilization|auslastung|clock (?:in|out)|stempel\w*|stopwatch|stoppuhr|timer|shift plan\w*|dienstplan\w*|schichtplan\w*|forecast\w*|schedule\w*|verplan\w*)\b/.test(text))return false
+  if(sheet)return !/\b(?:pending|missing|who|overdue|ausstehend\w*|wer|fehlend\w*)\b/.test(text)||entry
+  if(tracker)return week||byJob||working||/\b(?:my|mein\w*|team|studio|agency|agentur|build|make|bau\w*|erstell\w*)\b/.test(text)
+  if(/\b(?:opening hours|hours of operation|business hours|office hours|store hours|offnungszeiten|lieferzeiten|response times?|service hours|arrival times?|wartezeiten|abfahrten|until|deadline|liefertermin\w*|freie\w* zeiten|lunch time|lead time|wait time|year over year|processing time|response time|time zones?|time to (?:first|close|resolution)|time left)\b/.test(text))return false
+  if(/\btime entr(?:y|ies)\b/.test(text)&&(working||week||byJob))return true
+  const record=week&&/\b(?:employee|work|billable|arbeitsstunden|wochenstunden|(?:weekly|daily|my) hours)\b/.test(text)
+  return entry&&(byJob||submit&&week||record&&!/\bhours of\b/.test(text))
+}
+
 function deskPattern(text,working){
+  if(personalHours(text,working))return 'timesheet'
   if(countingTask(text,working))return 'worksheet'
   if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
   if (working && correspondence.test(text) && composer.test(text) && !batch.test(text)) return 'inbox'
@@ -123,6 +146,10 @@ function deskPattern(text,working){
 const pageCapture=/\b(?:screenshots?|web ?sites?|web ?pages?|bildschirmfotos?|webseit\w*|\w*oberflach\w*|seitenentwurfe?|seitenansicht\w*)\b/
 const pinpoint=/\b(?:annotat\w*|pins?|pinned|mark up|mark (?:an? |the )?(?:area|spot|section)s?|draw (?:a )?(?:box|rectangle)|stellen? markieren|bereiche? markieren|markierungen? (?:setzen|hinzufugen)|anheften|annotier\w*)\b/
 export function workspaceTask(text,known=false){
+  // A page on which staff actually file time is a task. Keep a public
+  // description of the same software on the site path.
+  const staff=/\b(?:where|let) (?:our |internal )?(?:staff|employees|freelancers) (?:can )?(?:submit|log|enter)\b/.test(text)
+  if(staff&&!/\b(?:portfolio|article|blog|tutorial|pricing page|case study)\b/.test(text)&&personalHours(text,true,true))return 'timesheet'
   if(!known&&wrapper.test(text))return
   if(pageCapture.test(text)&&pinpoint.test(text)&&approval.test(text)&&
      !/\b(?:code review|source code|tourist\w*|map|karte|feedback from customers|kundenbewertungen)\b/.test(text))return 'proofing'
@@ -146,6 +173,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  timesheet:{
+    focus:'reconcile',
+    subject:'Hours entered by project and work date',
+    instructions:'Put the person and dated week over a single project grid. Keep the active date, project, day total and week total visible while editing. Use integer minutes and name the input format. Separate a draft, a local export and a confirmed submission.',
+    test:'Enter 1:30, paste two dates and correct one mistake. Reconcile project and day totals to the same minute. Try an invalid and a locked date. Keep the draft after a rejected handoff and require a matching receipt before showing success.'
+  },
   monitor:{
     focus:'live',
     subject:'Service latency and failures in the same interval',

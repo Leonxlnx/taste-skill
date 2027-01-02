@@ -8,6 +8,7 @@ import { register,review,pinTargets } from '../skills/taste-skill/assets/workboo
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 const distinctions=[
+  ["Bau mir eine richtig gute Zeiterfassung fürs Designstudio. Ich möchte meine Woche pro Projekt eintragen und am Freitag den Stundenzettel abgeben.",'timesheet','proof',/integer minutes/],
   ["Build a dashboard for our engineering team to monitor API latency and errors.",'monitor','proof',/time interval/],
   ["Build a CRM dashboard for our design studio to manage sales opportunities.",'pipeline','proof',/selected opportunity/],
   ["Build a dashboard for our bookshops to see how sales changed by location in the last four weeks.",'breakdown','proof',/matched rows/],
@@ -43,6 +44,8 @@ assert.deepEqual(pinTargets([{x:.3,y:.1}],80,40),[{x:24,y:4,members:[0]}])
 assert.throws(()=>pinTargets([{x:1.04,y:0}],10,14))
 assert.throws(()=>pinTargets([],20,14,0))
 const cases=[
+  ["Bau mir eine richtig gute Zeiterfassung fürs Designstudio. Ich möchte meine Woche pro Projekt eintragen und am Freitag den Stundenzettel abgeben.",'timesheet'],
+  ["I want to log weekly project hours and submit my timesheet.",'timesheet'],
   ["Build a CRM for a studio to manage its sales opportunities.","pipeline"],
   ["Wir brauchen eine Vertriebspipeline mit Angebotsphasen.","pipeline"],
   ["Build a dashboard for our bookshops to see how sales changed by location in the last four weeks.",'breakdown'],
@@ -105,7 +108,7 @@ for(const [offer,name] of cases){
   const brief={offer,title:'Desk',reader:'Operations team',proof:offer,action:'Inspect',media:name==='proofing'?'work':'data',views:2,motion:'calm',sections:[['workspace','Inspect the matching item','ui',1]]}
   const picked=studiesFor('dashboard',brief)
   assert.equal(picked.workspace.name,name,offer)
-  if(['queue','inbox','capacity','worksheet','pipeline'].includes(name))assert(!picked.board.length)
+  if(['queue','inbox','capacity','worksheet','pipeline','timesheet'].includes(name))assert(!picked.board.length)
   if(name==='cohort')assert(picked.board.includes('R110'))
   assert.equal(recommend(readBrief('dashboard',brief))[0]?.name,name)
   if(name!=='queue')assert.equal(fromRequest(offer,{kind:'portfolio'}).kind,'portfolio')

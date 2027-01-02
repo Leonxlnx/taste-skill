@@ -12,6 +12,7 @@ Use the product’s own design system, field names, access rules, dates and unit
 | Follow up on a proposal | Stages for moving work or a due list for calls | Client, project, owner, fee and next step | Move one project, then check both stage counts and the other projects for this client. |
 | Investigate a change | One aligned comparison and its source records | Unit, population, dates, selection | Recalculate a point from the records. Try an incomplete period. |
 | Review or approve work | A source-sized preview with a narrow thread | Exact version, who, evidence and decision | Resize, switch versions, return from a note. |
+| Log project hours | A dated week with the work in rows | Calendar date, duration format and day total | Paste across a locked day, then try a rejected submission |
 | Count or adjust stock | Editable quantities by item and location | Unit, accepted value and pending edits | Paste after sorting and hiding a field. Check a locked lot, then undo once. |
 | Find a shared opening | Dated columns or a common time axis | All occupied resources and proposed interval | Change one time and check the same event on every row. |
 | Answer a case | One readable conversation with a draft | Actual recipient, evidence and status | Return from a different thread with the same sender name. |
@@ -46,6 +47,7 @@ Look for the behavior in the new workbook folder. The same choice appears in the
 
 - [Pipeline](../assets/workbook/pipeline/README.md) connects stage moves and a due list. Use an account lookup or a sales breakdown for different questions.
 - [Queue](../assets/workbook/queue/README.md) handles sorting, searching, scope, page selection, eligibility and a reversible batch. Keep a custom detail layer keyed by the same ID.
+- [Timesheet](../assets/workbook/timesheet/README.md) reconciles projects, work dates and the whole week in minutes. Enter durations here. Use capacity for planned work and a separate review queue for managers.
 - [Service monitor](../assets/workbook/monitor/README.md) connects latency, errors and source rows at the same timestamp. Use it when investigating a spike in a service.
 - [Breakdown](../assets/workbook/breakdown/README.md) pairs readings by date and group. Compare additive changes and inspect gaps at the source.
 - [Cohort](../assets/workbook/cohort/README.md) gives a time cursor, grouped counts and their underlying values. Choose a comparable origin and fixed eligible population per group. Use an ordinary table for exact lookup.
