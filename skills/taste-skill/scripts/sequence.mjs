@@ -232,7 +232,7 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
  const sample=bitmap.getContext('2d',{willReadFrequently:true})
  const noPixels=new WeakSet()
  function painted(node){
-   if(noPixels.has(node)||node.width<2||node.height<2)return null
+   if(noPixels.has(node)||(node.videoWidth||node.width)<2||(node.videoHeight||node.height)<2)return null
    try{
      sample.clearRect(0,0,52,24)
      sample.drawImage(node,0,0,52,24)
@@ -340,6 +340,19 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
      if(difference(paintedFrames.get(canvas),ink))delta=true
      paintedFrames.set(canvas,ink)
    }
+   // A changing clock, autoplay attribute or playing event is not a
+   // rendered frame. Read a small sample only for visible, decoded videos.
+   // Never seek or start a player. Keep only the count in the report.
+   let videoDelta=false
+   const movies=node.matches('video')?[node]:all('video',node).slice(0,2)
+   for(const video of movies){
+     if(video.closest(watch)!==node||video.readyState<2||!video.videoWidth||!display(video))continue
+     const frame=painted(video)
+     if(!frame)continue
+     any=any||frame.drawn
+     if(difference(paintedFrames.get(video),frame))videoDelta=true
+     paintedFrames.set(video,frame)
+   }
    const owner=changedStyle(node),content=contentChange(node)
    const code=node.dataset.component||node.dataset.motion
    if(!code)return
@@ -352,9 +365,10 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
    rec.samples++
    rec.coverage=Math.max(rec.coverage,+(area/(width*height)*100).toFixed(2))
    rec.last=t
-   if(delta||owner||content){
+   if(delta||videoDelta||owner||content){
      rec.changed++
      if(host)host.changes++
+     if(videoDelta)rec.videoChanges=(rec.videoChanges||0)+1
      if(delta)rec.bitmapChanges=(rec.bitmapChanges||0)+1
      if(owner)rec.hostChanges=(rec.hostChanges||0)+1
      if(content)rec.childChanges=(rec.childChanges||0)+1
@@ -414,6 +428,11 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
  record(0)
  const pause=ms=>new Promise(r=>setTimeout(r,ms))
  if(reduced){
+   // The first jump can move the entire opening above the viewport.
+   // Observe it twice, just as we do on the continuous pass.
+   await pause(120)
+   record(round(performance.now()-begin))
+   steps++
    const n=Math.ceil(gap()/(height*.53))
    for(let j=1;j<=Math.min(120,n+1);j++){
      scrollTo({top:Math.min(gap(),height*.53*j),behavior:'instant'})

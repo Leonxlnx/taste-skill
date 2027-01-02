@@ -47,7 +47,7 @@ export function globe(canvas,paths,options={}) {
  const coords=paths.slice(0,count).map((d,i)=>({...spherePoint(i,count),i,d:new win.Path2D(d)}))
  const stop=new AbortController(),on=(n,k,cb,extra={})=>n.addEventListener(k,cb,{signal:stop.signal,...extra})
  if(!Number.isInteger(count)||count<1||count>paths.length||!(units>0)||duration<0||!Number.isFinite(speed))throw RangeError('Check the icon count, units and timing.')
- let rotation=rotate([0,0,0,1],.86,.51,options.angle??.73),visible=false,raf=0,active=!motion.matches,hover=false
+ let rotation=rotate([0,0,0,1],.86,.51,options.angle??.73),visible=false,raf=0,active=true,hover=false,probe=false
  let width=0,h=0,R=0,down=null,mx=-1,my=-1,hot=-1,last=0,turn=speed,vy=0,morph=+!!options.grid,rows=+!!options.grid
  const columns=clamp(Math.round(options.columns||Math.ceil(sqrt(count))),1,count)
  let slots=options.nearest&&rows?assignSlots(coords,columns,rotation):null
@@ -66,8 +66,13 @@ export function globe(canvas,paths,options={}) {
   const view=project()
   ctx.setTransform(canvas.width/width,0,0,canvas.height/h,0,0)
   ctx.clearRect(0,0,width,h)
+  // A stationary pointer in a gap must not capture the next passing mark.
+  // Keep the current mark only as long as it is still under the pointer.
   hot=-1
-  if(mx>=0 && typeof options.cue==="function")for(const p of view)if(p.z>.12&&hypot(mx-p.X,my-p.Y)<p.size*(p.z*.17+.39))hot=p.i
+  if(mx>=0 && (probe||highlight>=0) && (options.cue||options.onHighlight)){
+   for(const p of view)if((probe||p.i===highlight)&&p.z>.12&&hypot(mx-p.X,my-p.Y)<p.size*(p.z*.17+.39))hot=p.i
+  }
+  probe=false
   for(const p of view){
    const {i,x,y,z,X,Y,q,size}=p
    ctx.save()
@@ -86,24 +91,26 @@ export function globe(canvas,paths,options={}) {
    highlight=hot
    options.onHighlight?.(hot)
   }
-  canvas.style.cursor=down?'grabbing':hot>=0?'pointer':'grab'
+  canvas.style.cursor=down?'grabbing':hot>=0&&options.cue?'pointer':'grab'
  }
  function request(){if(!raf&&visible&&!doc.hidden&&width&&h)raf=win.requestAnimationFrame(update)}
+ const orbit=()=>active&&!down&&!motion.matches&&!rows&&morph===0
  function update(now){
   raf=0
   const dt=last?min(.06,(now-last)/1000):0
   last=now
   if(motion.matches||!duration)morph=rows
-  const move=active&&!down&&!motion.matches&&!rows&&morph===0
-  if(move){
-   turn=lerp(turn,hover?0:speed,1-Math.exp(-dt*5.7))
+  if(orbit()){
+   turn=lerp(turn,hover&&hot>=0?0:speed,1-Math.exp(-dt*5.7))
    vy*=Math.exp(-dt*5.7)
    rotation=rotate(rotation,0,1,turn*dt)
    rotation=rotate(rotation,1,0,vy*dt)
   }
   if(morph!==rows)morph+=clamp(rows-morph,-dt/duration,dt/duration)
   draw()
-  if((move&&(Math.abs(turn)+Math.abs(vy)>.0005||(!hover&&speed)))||morph!==rows)request()
+  // The return to the sphere can settle during this tick. Decide whether
+  // to continue from its new pose or the last row frame will stop the spin.
+  if((orbit()&&(Math.abs(turn)+Math.abs(vy)>.0005||((!hover||hot<0)&&speed)))||morph!==rows)request()
   else last=0
  }
  const resize=new win.ResizeObserver(()=>{
@@ -116,7 +123,14 @@ export function globe(canvas,paths,options={}) {
  resize.observe(canvas)
  const io=new win.IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0;request()})
  io.observe(canvas)
- const point=e=>{const b=canvas.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top}
+ const point=e=>{
+  const b=canvas.getBoundingClientRect()
+  mx=(e.clientX-b.left)*width/(b.width||1)
+  my=(e.clientY-b.top)*h/(b.height||1)
+  probe=true
+ }
+ // Scrolling can put a canvas under an idle mouse. Wait for a movement
+ // within the canvas or a deliberate press before inspecting a symbol.
  on(canvas,'pointerdown',e=>{
   if(e.button!==0||!e.isPrimary)return
   point(e)
@@ -126,16 +140,17 @@ export function globe(canvas,paths,options={}) {
  })
  on(canvas,'pointermove',e=>{
   if(!e.isPrimary)return
+  hover=e.pointerType==='mouse'
   point(e)
   if(down)down.dist=max(down.dist,hypot(mx-down.x,my-down.y))
   if(down&&!morph&&R>0){
    const dx=mx-down.x,dy=my-down.y,len=hypot(dx,dy)
    rotation=rotate(down.r,-dy/(len||1),dx/(len||1),len/R)
-   turn=clamp(e.movementX*.14,-1.34,1.34);vy=clamp(-e.movementY*.14,-1.34,1.34)
+   turn=clamp((e.movementX||0)*.14,-1.34,1.34);vy=clamp(-(e.movementY||0)*.14,-1.34,1.34)
   }
   request()
  })
- on(canvas,'pointerenter',e=>{hover=e.pointerType==='mouse';point(e);request()})
+ on(canvas,'pointerenter',e=>{hover=e.pointerType==='mouse'})
  on(canvas,'pointerleave',()=>{hover=false;mx=my=-1;request()})
  on(canvas,'pointerup',e=>{
   if(down?.id!==e.pointerId)return
@@ -148,8 +163,12 @@ export function globe(canvas,paths,options={}) {
  })
  on(canvas,'pointercancel',()=>{down=null;hover=false;mx=my=-1;request()})
  on(canvas,'lostpointercapture',()=>{down=null;request()})
- on(doc,'visibilitychange',()=>{last=0;request()})
- on(motion,'change',()=>{active=!motion.matches;request()})
+ on(doc,'visibilitychange',()=>{
+  if(doc.hidden){hover=false;mx=my=-1;probe=false}
+  last=0
+  request()
+ })
+ on(motion,'change',()=>{last=0;request()})
  return {
   pause(v){active=!v;request()},
   grid(v){

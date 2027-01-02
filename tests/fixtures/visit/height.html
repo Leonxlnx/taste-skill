@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short viewport playback test</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;font:18px/1.35 system-ui}
+section{min-height:180svh}
+h1{font-size:24px;margin:0;padding:16px}
+div{display:flex;gap:12px}
+video{width:26vw;height:20vw}
+#target{display:grid;place-items:center;width:60px;height:60px;background:#224376;color:white;margin:24px}
+@media(min-height:640px) and (prefers-reduced-motion:no-preference){
+  #target{animation:move 1300ms alternate linear infinite}
+}
+@keyframes move{to{transform:translateX(60px)}}
+</style>
+<main>
+<section data-chapter="Playback">
+<h1>Motion in the film</h1>
+<div>
+  <video data-component="film" autoplay playsinline muted></video>
+  <video data-component="still" autoplay playsinline muted></video>
+  <span data-component="outer"><video data-component="child" autoplay playsinline muted></video></span>
+</div>
+<span id="target" data-motion="marker">Play</span>
+</section>
+</main>
+<script>
+for(const video of document.querySelectorAll('video')){
+  const c=document.createElement('canvas'),g=c.getContext('2d')
+  c.width=156;c.height=120
+  const moving=video.dataset.component!=='still'&&matchMedia('(prefers-reduced-motion:no-preference)').matches
+  // Both streams advance, only one of the two pictures changes.
+  function draw(t){
+    g.fillStyle='#15326a'
+    g.fillRect(0,0,c.width,c.height)
+    g.fillStyle='#e2f1e3'
+    g.fillRect(moving? t/9%120:42,18,36,82)
+    requestAnimationFrame(draw)
+  }
+  video.srcObject=c.captureStream(24)
+  draw(0)
+}
+</script>
+</html>

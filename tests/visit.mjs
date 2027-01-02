@@ -69,6 +69,21 @@ if(!process.argv.includes('--no-browser')){
     assert.equal(curved.lines,1)
     console.log('PASS photo, outline, transparent and unpainted surfaces and measured type on an arc')
     console.log('PASS child transforms and strokes are visible, static elements and nested owners are not credited for unrelated motion')
+    const screen=local.url(path.join(dir,'height.html'))
+    const {sites:[pair]}=await inspectVisits([screen],{sizes:[[660,844],[660,568]],modes:[false,true],software:true,strict:false,wait:280,pace:1220})
+    for(const view of pair.views){
+      const part=k=>view.result.find(x=>x.code===k)
+      assert.ok(part('film')?.confirmed&&part('still')?.confirmed,JSON.stringify(view.result))
+      assert.equal(part('still').changed,0,'A moving player clock is not a changing picture')
+      assert.equal(part('outer').changed,0,'Only credit the closest owner')
+      if(view.reduced){
+        assert.deepEqual(view.moving,[])
+      }else{
+        assert.ok(part('child').videoChanges>=2&&part('film').videoChanges>=2,'Changing video pixels')
+        assert.equal(view.moving.includes('marker'),view.height>=640,JSON.stringify(part('marker')))
+      }
+    }
+    console.log('PASS visible video pixels, frozen footage, nested markers and a short window without the subject motion')
     const source=local.url(path.join(dir,'index.html'))
     const urls=[source+'?missing',source]
     const results=(bad,good,kind,name)=>{

@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,readFileSync,readdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {expectedCodes,compareStudies,summarize,review} from '../skills/taste-skill/scripts/review.mjs'
+import {expectedCodes,compareStudies,summarize,review,compareHeights} from '../skills/taste-skill/scripts/review.mjs'
 import {pageFor} from '../skills/taste-skill/scripts/lib/review-page.mjs'
 import {serveFolder} from '../skills/taste-skill/scripts/lib/serve.mjs'
 
@@ -33,6 +33,34 @@ const visits=[motion,{...motion,reduced:true,result:[]}]
 const codes=expectedCodes({kept})
 const comp=compareStudies(codes,visits)
 assert.deepEqual(comp.map(x=>[x.code,x.counts[0].state,x.check]),[['M19','change',false],['T031','check',true],['R214','visible',false]])
+const tall={...motion,result:[
+  ...motion.result,
+  {code:'still',confirmed:true,changed:5,chapter:'Hero'},
+  {code:'second',confirmed:true,changed:6,chapter:'First'},
+  {code:'renamed',confirmed:true,changed:8,chapter:'Before'},
+  {code:'paired',confirmed:true,changed:4,chapter:'Top'},
+  {code:'paired',confirmed:true,changed:4,chapter:'Later'}
+]}
+const short={...motion,height:588,result:[
+  {code:'still',confirmed:true,changed:0,chapter:'Hero'},
+  {code:'second',confirmed:false,changed:6,chapter:'First'},
+  {code:'renamed',confirmed:true,changed:7,chapter:'After'},
+  {code:'paired',confirmed:true,changed:1,chapter:'Top'},
+  {code:'paired',confirmed:true,changed:6,chapter:'Later'}
+]}
+const pair=[tall,short,{...motion,width:390,height:568,result:[]},{...short,height:510,reduced:true,result:[]}]
+assert.deepEqual(compareHeights(visits),[])
+assert.deepEqual(compareHeights(pair).map(x=>[x.code,x.state,x.chapter]),[
+ ['M19','not seen',xss],['still','still','Hero'],['second','unconfirmed','First'],['paired','one change','Top']
+])
+const missingTop={...short,result:short.result.filter(x=>x.chapter!=='Top')}
+assert.ok(compareHeights([tall,missingTop]).some(x=>x.code==='paired'&&x.chapter==='Top'&&x.state==='not seen'))
+const sizes=summarize({url:xss,arrival:[],depth:[],visits:pair,codes})
+assert.equal(sizes.findings.filter(x=>x.section==='Short window').length,4)
+assert.ok(sizes.findings.every(x=>x.section!=='Short window'||x.level==='note'))
+const rendered=pageFor({...sizes,arrival:[],depth:[],visits:pair})
+assert.match(rendered,/1440 × 588/)
+assert.doesNotMatch(rendered,/<script|<img\b|<iframe|onerror=alert\(\)>/i)
 const compact=summarize({url:xss,arrival:[],depth:[],visits,codes})
 assert.equal(compact.problems,1)
 assert.equal(compact.notes,1)

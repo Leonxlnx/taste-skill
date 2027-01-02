@@ -63,4 +63,4 @@ view.pause(true)
 view.destroy()
 ```
 
-Pass trusted inline path strings with the same square viewBox, one per icon. The CSS size of the canvas is independent of its pixel buffer. Set touch-action to pan-y and expose the same choices as labelled HTML controls. Respect reduced motion and connect a pause or grid control for sustained rotation. In Umstieg a tap on a glyph brings its original path into the catalog.
+Pass trusted inline path strings with the same square viewBox, one per icon. The CSS size of the canvas is independent of its pixel buffer. Set touch-action to pan-y and expose the same choices as labelled HTML controls. Respect reduced motion and connect a pause or grid control for sustained rotation. The sphere slows while a pointer inspects a glyph. Use `onHighlight(index)` to hold a matching caption until the index returns to `-1`. The transparent corners and gaps stay active. An explicit `pause(true)` survives a change in motion preference. In Umstieg a tap on a glyph brings its original path into the catalog.

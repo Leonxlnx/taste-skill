@@ -40,6 +40,7 @@ details+details{border-top:0;margin-top:0}
 summary{cursor:pointer;padding:1rem 0;font-weight:600}
 details ul{margin:0}
 .match{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));font-size:.91rem;gap:.45rem}
+@media(min-width:851px){.match.paired>span:first-child{grid-row:span 2}}
 .match strong,.match small{font-size:.82rem}
 .match small{line-height:1.35}
 .match .observed strong{color:#005947}
@@ -68,11 +69,11 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid;max-width:75ch;colo
 `
 function studyRow(s){
  const label={visible:'Visible',absent:'Not seen',change:'Change',check:'Inspect'}
- return '<div class="match"><span>'+esc(s.code)+' '+esc(s.name)+'<small>'+esc([s.expected?'Kept':'',s.site].filter(Boolean).join(' · '))+'</small></span>'+
- s.counts.map(v=>'<span class="'+(v.visible?'observed':s.expected&&!v.reduced?'warn':'quiet')+'"><strong>'+esc(v.width)+' · '+(v.reduced?'reduced':'motion')+'</strong><br>'+esc(label[v.state])+'<small>'+esc(v.chapters.join(', '))+'</small></span>').join('')+'</div>'
+ return '<div class="match'+(s.counts.length===8?' paired':'')+'"><span>'+esc(s.code)+' '+esc(s.name)+'<small>'+esc([s.expected?'Kept':'',s.site].filter(Boolean).join(' · '))+'</small></span>'+
+ s.counts.map(v=>'<span class="'+(v.visible?'observed':s.expected&&!v.reduced?'warn':'quiet')+'"><strong>'+esc(v.width)+' × '+esc(v.height)+' · '+(v.reduced?'reduced':'motion')+'</strong><br>'+esc(label[v.state])+'<small>'+esc(v.chapters.join(', '))+'</small></span>').join('')+'</div>'
 }
 function scrollView(v){
- return '<details><summary>'+esc(v.width)+'px · '+(v.reduced?'Reduced motion':'Motion')+' · '+v.sections.length+' sections</summary><ul>'+v.sections.map(s=>
+ return '<details><summary>'+esc(v.width)+' × '+esc(v.height)+' · '+(v.reduced?'Reduced motion':'Motion')+' · '+v.sections.length+' sections</summary><ul>'+v.sections.map(s=>
  '<li><span>'+esc(s.number)+'&ensp;'+esc(s.name)+'</span><span>'+(tags([...s.parts,...s.texts])||'No visible marker')+
  '<small>'+esc(s.headings.map(h=>h.title+' ('+h.lines+(h.lines===1?' line':' lines')+')').join(' · '))+'</small></span></li>'
  ).join('')+'</ul></details>'

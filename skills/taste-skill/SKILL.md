@@ -61,7 +61,7 @@ Fit the real work into `layout.html` and `page.css`. Keep `OFL.txt`. A letter is
 
 **Plan the use of the collection across the visit.** On a full site, bring several compatible studies into the working code. Look at the opening, every different middle task and the last useful outcome. A title treatment, a way to inspect the product and a saved result can all share the same subject. If only one study fits a long site, check the material and search the missing jobs before building. Keep utility pages direct. Record which source each adapted component used and what a visitor can see or change. Verify those moments in the browser.
 
-For a fixed identity run the [composition and visit checks](references/composition.md). Proof the real words in the actual typeface. Run `review.mjs` on the working local page for the opening, depth and motion. Pass `--kept taste-studies.md` if available. Inspect the private report, exercise the main action and verify the result. Review [the final screen](references/endings.md) at the bottom of the real page, including any persistent controls. Keep the visitor’s choice, grouped links and a distinctive brand gesture legible together.
+For a fixed identity run the [composition and visit checks](references/composition.md). Proof the real words in the actual typeface. Run `review.mjs` on the working local page for the opening, depth and motion. For motion-led pages add `--compact` to compare short and tall windows. Pass `--kept taste-studies.md` if available. Inspect the private report, exercise the main action and verify the result. Review [the final screen](references/endings.md) at the bottom of the real page, including any persistent controls. Keep the visitor’s choice, grouped links and a distinctive brand gesture legible together.
 
 **Check the real interaction.** For a reference-led build, inspect the live section on desktop and phone. Record its URL, trigger, resting state, intermediate frame and destination. Use the project's own words and assets. Check the working layout beside the reference. Give each accent a visible purpose. Avoid colored rails on cards and calendar entries. See the [workbook](assets/workbook/README.md) for bindings and replay. Keep the plan private.
 
@@ -78,7 +78,7 @@ Preserve surroundings on small edits. For new work compare two distinct structur
 
 **Detail.** Test the longest real names and values. Keep menus near 16px. Use one type family unless a second has a distinct job. Avoid novelty serifs and colored last words. Check spacing after edits. Keep icons consistent. For public pages give the footer strong brand presence and grouped links. Use official marks only for real relationships and verified profiles. Carry the visitor’s choice into something to keep or do.
 
-**Motion.** Anchor the scene. Move what explains a reveal, choice or consequence. Keep nearby text still. Cut repeated entrances. Match focus and hover. Inspect entry, midpoint, exit and a halfway reversal. Preserve the result with reduced motion.
+**Motion.** Show the offer changing in a way particular to this brand. Carry the visible result into the next decision. Anchor nearby text. Cut repeated entrances. Give hover a touch and focus path. Inspect entry, midpoint, exit and a halfway reversal in the actual preview. Reframe in short windows. Keep the outcome visible if reduced motion switches on midway.
 
 ## Build and verify
 

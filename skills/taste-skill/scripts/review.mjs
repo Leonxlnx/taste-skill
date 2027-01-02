@@ -2,9 +2,10 @@
 /*
   Follow a working page from a cold start to the last screen.
     node <skill>/scripts/review.mjs http://127.0.0.1:3000/ --out NEW_FOLDER
-      [--kept taste-studies.md | --expect N28,T031] [--focused] [--advisory]
+      [--kept taste-studies.md | --expect N28,T031] [--focused] [--advisory] [--compact]
       [--selectors chapters.json] [--title h1] [--action "[data-primary]"]
       [--subject "#hero-photo"] [--ink] [--json] [--outcomes results.json]
+  --compact repeats both visits at the same widths with less vertical space.
   --outcomes checks observations from your own local action tests. See references/outcomes.md.
   Node 22+ and local Chrome, Edge or Chromium. Trusted loopback builds only.
   Writes private local images, index.html and report.json in a fresh directory.
@@ -48,7 +49,7 @@ export function compareStudies(codes,views){
    const counts=views.map(v=>{
      const sample=v.result.filter(t=>t.code===code),seen=sample.filter(t=>t.confirmed)
      const changed=seen.some(t=>t.changed>=2)
-     return {width:v.width,reduced:v.reduced,found:sample.length,visible:seen.length,
+     return {width:v.width,height:v.height,reduced:v.reduced,found:sample.length,visible:seen.length,
        state:changed?'change':seen.length?'visible':sample.length?'check':'absent',
        chapters:[...new Set(seen.map(t=>t.chapter))]}
    })
@@ -56,6 +57,31 @@ export function compareStudies(codes,views){
    return {...(catalog.get(code)||{code,name:'Page marker'}),expected,counts,
      check:expected&&(!normal.length||normal.some(v=>!v.visible))}
  })
+}
+// Compare identical widths in separate normal-motion visits. A changed
+// chapter, a held frame or a missing tag merits inspection, never a quota.
+export function compareHeights(visits){
+ const normal=visits.filter(v=>!v.reduced&&v.height>0)
+ const notes=[]
+ for(const small of normal){
+  const tall=normal.filter(v=>v.width===small.width&&v.height>small.height)
+    .sort((a,b)=>b.height-a.height)[0]
+  if(!tall)continue
+  for(const a of tall.result){
+   if(!a.confirmed||a.changed<2)continue
+   const other=small.result.filter(b=>b.code===a.code&&b.kind===a.kind)
+   const local=other.filter(b=>b.chapter===a.chapter)
+   // Only a unique part may follow a renamed chapter. A second instance
+   // of the same study further down cannot stand in for the one lost.
+   const unique=other.length===1&&tall.result.filter(b=>b.code===a.code&&b.kind===a.kind).length===1
+   const peers=local.length?local:unique?other:[]
+   if(peers.some(b=>b.confirmed&&b.changed>=2))continue
+   const state=!peers.length?'not seen':!peers.some(b=>b.confirmed)?'unconfirmed':
+     peers.some(b=>b.confirmed&&b.changed)?'one change':'still'
+   notes.push({width:small.width,from:tall.height,to:small.height,code:a.code,chapter:a.chapter,state})
+  }
+ }
+ return notes
 }
 export function summarize({url,codes,arrival,depth,visits,outcomes}){
  const issues=new Map(),add=(section,view,list,level)=>{
@@ -75,22 +101,29 @@ export function summarize({url,codes,arrival,depth,visits,outcomes}){
    add('Page',v.width+'px',v.notes,'note')
  }
  for(const v of visits){
-   const key=v.width+'px '+(v.reduced?'reduced':'motion')
+   const key=v.width+' × '+v.height+' '+(v.reduced?'reduced':'motion')
    add('Scroll',key,v.problems,'problem')
    add('Scroll',key,v.notes,'note')
  }
  const studies=compareStudies(codes,visits)
  for(const x of studies.filter(p=>p.check)){
    const missing=x.counts.filter(v=>!v.reduced&&!v.visible)
-   for(const v of missing)add('Kept studies',v.width+'px',[
+   for(const v of missing)add('Kept studies',v.width+' × '+v.height,[
      x.code+' '+x.name+' was not confirmed while scrolling. Check any required interaction, replacement or changed plan.'
+   ],'note')
+ }
+ const heights=compareHeights(visits)
+ for(const h of heights){
+   const label=h.code+(h.chapter?' in '+h.chapter:'')
+   add('Short window',h.width+' × '+h.to,[
+     label+' changed at '+h.width+' × '+h.from+' but was '+h.state+' here. Check the height breakpoint, media readiness and any intentional alternative.'
    ],'note')
  }
  if(outcomes)for(const issue of outcomes.findings)
    add('Visitor result','Case '+issue.index,[issue.text],'problem')
  const findings=[...issues.values()]
  return {url,problems:findings.filter(f=>f.level==='problem').length,
-   notes:findings.filter(f=>f.level==='note').length,findings,studies,
+   notes:findings.filter(f=>f.level==='note').length,findings,studies,heights,
    ...(outcomes&&{outcomes:{ranks:outcomes.ranks,effects:outcomes.effects,failed:outcomes.failed}})}
 }
 const slug=(name,w)=>name+'-'+w+'.jpg'
@@ -113,9 +146,11 @@ export async function review(url,options={}){
     write(slug('end',view.width),image)
     view.lastImage=slug('end',view.width)
  }})
- step('Comparing normal and reduced motion on desktop and phone')
+ step('Comparing normal and reduced motion on desktop and phone'+(options.compact?', including shorter windows':''))
+ const sizes=[[1440,900],[390,844]]
+ if(options.compact)sizes.push([1440,588],[390,568])
  const {sites:[{views:visits}]}=await inspectVisits([safe],{
-   selectors,focused,strict:!(advisory||focused),sizes:[[1440,900],[390,844]]
+   selectors,focused,strict:!(advisory||focused),sizes
  })
  // A preview URL may carry a draft choice in its query or fragment.
  const {origin,pathname}=new URL(safe)
@@ -127,7 +162,7 @@ export async function review(url,options={}){
 }
 async function run(){
  const strings=['out','kept','expect','selectors','title','action','subject','outcomes']
- const flags=['focused','advisory','ink','json']
+ const flags=['focused','advisory','ink','json','compact']
  const {positionals,values:v}=parseArgs({allowPositionals:true,options:Object.fromEntries(
    [...strings,...flags].map(k=>[k,{type:strings.includes(k)?'string':'boolean'}]))})
  if(positionals.length!==1)throw Error('node review.mjs http://127.0.0.1:3000/ --out NEW_FOLDER')

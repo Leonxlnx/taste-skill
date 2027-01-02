@@ -47,6 +47,12 @@ Use one command for the first paint, text and heading checks, content depth, las
 node "SKILL/scripts/review.mjs" http://127.0.0.1:3000/ --out .taste-skill/visit-1 --ink
 ~~~
 
+For a moving product, portfolio or story add `--compact`. It repeats the live and reduced-motion scroll at 1440 × 588 and 390 × 568. Compare each width with its taller visit. The **Short window** notes flag a marked effect that changed in the tall view and showed less evidence in the short one. Verify it by eye. A different crop, a single delayed entrance or a still alternate shot may be correct. Local video counts as changing only when visible decoded pixels differ. The check never presses play.
+
+- Trace the signature action with the project’s own material. Examples include a stack separating into real layers, a selected glyph resolving to its row or the next photograph entering a moving strip. Let a later section show the result. Keep the primary action and reading order stable.
+- Test the actual embed with its toolbar in place. If a sticky composition no longer fits, reframe the subject, condense its caption or run a shorter unpinned version. Preserve full section boundaries. Avoid a height rule that silently disables the whole sequence.
+- Rest the pointer in a transparent corner, inspect a real mark and move away. Try touch without hover. Keep the first tap available to open the result. Switch reduced motion on halfway through, check for invisible links, leftover transforms or missing captions, then switch it off. Respect data-saving choices.
+
 If you kept a list in the study board, add `--kept path/to/taste-studies.md`. Otherwise pass the few IDs you deliberately used, for example `--expect M19,R214,T031`. Both are optional. A mismatch is a reason to check a condition, an interaction or an intentional substitution. Never add filler to make two lists equal.
 
 1. Mark the real offer, primary action and reading order as described below. The collection's generated HTML previews and React components already mark the element they paint. For custom mounts put `data-component="M19"` or `data-motion="T031"` on the visible host itself. Replace those sample IDs. Avoid tagging an empty wrapper.
