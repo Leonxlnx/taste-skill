@@ -72,9 +72,21 @@ Use **stencil.mjs** to preview a vector symbol on a matrix of real display cells
 
 ```js
 import { sign } from './designs/emissive-dot-scoreboard/stencil.mjs'
-const display = sign(canvas, firstPath, { units: 24, cols: 72, entry: true })
+const display = sign(canvas, firstPath, { units: 24, cols: 72, entry: true, entryDuration: 1050, duration: 540 })
 display.show(nextPath)
 display.destroy()
 ```
 
 Supply trusted path data, the viewBox side in units, an explicit CSS size for the canvas and a text alternative. Adjust cols to keep the narrowest stroke at least one full lamp across at the intended viewing distance. The default palette suits a dark display.
+
+For a display below the fold, enable `entry` and give the lamps time to warm up.
+The first path is visible at low power until 60% of the screen (or of its
+visible capacity for a large surface) is in view in the foreground. An update
+before that point changes the preview. The entrance uses the latest path
+once. Set `entryDuration` in milliseconds to tune the warm-up independently
+of `duration` for direct changes. It defaults to `duration`.
+
+Keep the destination label in real text. Change the label immediately, then
+call `show` for the symbol. Fast changes continue from the current lamp
+strengths. A reduced-motion preference shows the final symbol immediately.
+Call `destroy` when you remove the display.
