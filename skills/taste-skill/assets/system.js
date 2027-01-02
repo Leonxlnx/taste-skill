@@ -415,16 +415,34 @@ function navTwins() {
   if (!nav || !('IntersectionObserver' in window)) return;
   const words = el => (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const acts = [...nav.querySelectorAll('a.btn, button.btn')].filter(a => !a.closest('[data-menu-panel], dialog, details:not([open])') && !a.matches('[data-menu-button], [aria-expanded]'));
+  const panel = nav.querySelector('[data-menu-panel]');
+  const covers = el => {
+    if (nav.classList.contains('is-open')) return true;
+    if (!nav.hasAttribute('data-menu-open') || !panel) return false;
+    if (getComputedStyle(panel).position === 'fixed' && panel.offsetWidth >= innerWidth - 2 && panel.offsetHeight >= innerHeight - (nav.offsetHeight || 72) - 2) return true;
+    const p = panel.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return p.width > 0 && p.height > 0 && p.left <= r.left + 1 && p.right >= r.right - 1 && p.top <= r.top + 1 && p.bottom >= r.bottom - 1;
+  };
+  const updates = [];
   for (const act of acts) {
     const w = words(act);
-    const twins = [...document.querySelectorAll('main a[href], main button')].filter(el => !el.closest('[data-ui], [aria-hidden="true"], template') && ((act.tagName === 'A' && el.tagName === 'A' && el.href === act.href && act.getAttribute('href') !== '#') || (w && words(el) === w)));
+    const same = el => (act.tagName === 'A' && el.tagName === 'A' && el.href === act.href && act.getAttribute('href') !== '#') || (w && words(el) === w);
+    const twins = [...document.querySelectorAll('main a[href], main button')].filter(el => !el.closest('[data-ui], [aria-hidden="true"], template') && same(el));
     if (!twins.length) continue;
+    const panelTwin = () => !!panel && nav.hasAttribute('data-menu-open') && (act.hasAttribute('data-open-booking') || [...panel.querySelectorAll('a[href], button')].some(el => el.offsetWidth && same(el)));
     const seen = new Set();
-    const update = () => { const on = seen.size > 0 && !act.contains(document.activeElement); act.toggleAttribute('data-twin-on', on); act.inert = on; };
+    const update = () => {
+      const visible = [...seen].some(t => !covers(t)) || panelTwin();
+      const on = seen.size > 0 && visible && !act.contains(document.activeElement);
+      act.toggleAttribute('data-twin-on', on);
+      act.inert = on;
+    };
     const io = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); } update(); }, { rootMargin: `-${Math.round(nav.offsetHeight || 72)}px 0px 0px 0px` });
     twins.forEach(t => io.observe(t));
     act.addEventListener('focusout', () => setTimeout(update));
+    updates.push(update);
   }
+  if (updates.length) new MutationObserver(() => updates.forEach(u => u())).observe(nav, { attributeFilter: ['class', 'data-menu-open'] });
 }
 
 /* ------------------------------------------------------------------ visuals */
