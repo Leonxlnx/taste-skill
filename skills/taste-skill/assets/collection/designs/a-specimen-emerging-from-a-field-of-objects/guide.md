@@ -28,9 +28,30 @@ Prepare isolated objects at a shared camera angle and assign a bounding circle t
 
 ## Brand and content controls
 
-Accept image or model per item, label, orbit spread, depth range, edge cropping, transition duration, resting seed and selection callback. Preserve natural aspect ratios.
+Supply `items` with a descriptive `name` and an image `src`. Use `scale` for the whole field and `depth` for variation among the smaller objects. Set `speed` to zero for a field that rests between gestures. Adjust `swirl` for drift, `arc` for the curved approach and `duration` for a full selection in seconds. A partial gesture takes less time to settle. Use `paper` as the base and `colors` as the sequence of light tints. Set `glow` to zero for a flat print background.
 
-Use a replaceable list of images with alt text and focal points. Make the active item reachable by touch and keyboard. Preserve its identity when the container resizes.
+Keep the index, caption and price tied to the same selection. In this example `root` is the element passed to `mount`, `items` is your image list and `caption` is an existing text element. The initial `first` is one-based. The events use zero-based array indices.
+
+```js
+function showSpecimens(root, items, caption, first = 1) {
+  const close = mount(root, {items, first, speed: 0})
+  const label = i => { caption.textContent = items[i].name }
+  const changed = e => label(e.detail.index)
+  label(first - 1)
+  root.addEventListener('specimen:change', changed)
+  return {
+    select(index) {
+      root.dispatchEvent(new CustomEvent('specimen:select', {detail: {index}}))
+    },
+    destroy() {
+      root.removeEventListener('specimen:change', changed)
+      close()
+    }
+  }
+}
+```
+
+Connect a labeled button for each variety to `select(index)`. A direct choice emits one change, even when skipping over several items. A horizontal drag follows the finger and changes the label at the midpoint. Leave vertical scrolling to the page. A quick reversal should return along a continuous path from the current picture. With reduced motion enabled, selection updates immediately.
 
 ## Example adaptation
 
@@ -54,6 +75,6 @@ Use these recipes with your own material. The export includes one working exampl
 
 Inspect four varieties from above and move one new flower into the center.
 
-Use transparent cutouts shot at the same distance. Keep all four petals in frame and the identifying details away from the edge.
+Use transparent cutouts shot at the same distance. Keep each flower head in frame and the identifying details away from the edge.
 
-Change the source order, names and first number together. The associated price can read the accessible slider value. Swiping, choosing a side flower and using the arrow keys produce the same selection.
+Change the source order, names and first number together. Update the price from the selected index. Swiping, choosing a side flower and using the arrow keys produce the same selection.

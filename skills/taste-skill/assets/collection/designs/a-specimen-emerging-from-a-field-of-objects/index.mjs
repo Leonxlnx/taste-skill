@@ -299,9 +299,11 @@ export function mount(root, options = {}) {
     }
     const items=values('items',45).map((s,i)=>({...s,art:load(s),i}))
     const N=items.length
-    let now=clamp(round(o.first)-1,0,N-1),target=now,position=now,previous=now,down=null,dragged=false,progress=1
-    const within=(i,n=N)=>mod(i+n/2,n)-n/2
-    const offset=(i,v=position)=>o.wrap?within(i-v):i-v
+    const tints=items.map((_,i)=>rgb(c(i)))
+    let now=clamp(round(o.first)-1,0,N-1),down=null
+    const index=i=>o.wrap?mod(i,N):clamp(i,0,N-1)
+    const single=i=>items.map((_,k)=>Number(k===i))
+    let focus=single(now),pulse=0,flight=null
     let hitAreas=[]
     function hit(i,x,y,W,H,rotation=0){
       if(!(W>0&&H>0))return
@@ -316,25 +318,47 @@ export function mount(root, options = {}) {
       host.setAttribute('aria-valuenow',String(now+1))
       host.setAttribute('aria-valuetext',(now+1)+' / '+N+' · '+String(items[now].name||''))
     }
-    function seek(k,exact=false){
-     const step=round(k)
-     const old=now
-     now=o.wrap?mod(step,N):clamp(step,0,N-1)
-     if(now!==old){previous=old;progress=reduced?1:0;announce()}
-     target=o.wrap?(exact?step:position+within(now-position)):now
-     if(reduced)position=target
-     request()
+    function choose(i){
+      if(now===i)return
+      now=i
+      announce()
+      root.dispatchEvent(new win.CustomEvent('specimen:change',{detail:{index:now}}))
     }
-    function move(delta){seek(round(target)+delta,true)}
+    function rest(){
+      focus=single(now)
+      pulse=0
+      flight=null
+    }
+    function seek(i){
+      choose(index(i))
+      // Keep the entire last painting as the start of the next arc. The
+      // previous destination may not have reached the centre or even moved.
+      const distance=1-focus[now]
+      if(reduced||distance<.0001)rest()
+      else flight={from:focus,pulse,distance,elapsed:0,duration:o.duration*sqrt(distance)}
+      request()
+    }
     function advance(dt){
-     const ease=reduced?1:1-exp(-8*dt/o.duration)
-     if(!down||!dragged)position=lerp(position,target,ease)
-     progress=reduced?1:clamp(progress+dt/o.duration)
-     if((!down&&abs(position-target)>.00025)||progress<1)animate()
-     else if(!down){position=now;target=now}
-     hitAreas=[]
-     return smooth(0,1,progress)
+      if(reduced){
+        if(flight||pulse||focus[now]!==1)rest()
+      }else if(flight){
+        flight.elapsed+=dt
+        const part=clamp(flight.elapsed/flight.duration)
+        const p=smooth(0,1,part)
+        pulse=min(1,flight.pulse*(1-p)+sin(PI*p)*flight.distance)
+        focus=flight.from.map((v,i)=>lerp(v,i===now?1:0,p))
+        if(part<1)animate()
+        else rest()
+      }
+      hitAreas=[]
     }
+    // A neighbouring button can pick any item in one action. No synthetic
+    // key events and no announcements for items between here and there.
+    on(root,'specimen:select',e=>{
+      const i=e.detail?.index
+      if(!Number.isInteger(i)||i<0||i>=N||i===now)return
+      seek(i)
+    })
     host.tabIndex=0
     host.style.cursor='pointer'
     host.style.touchAction='pan-y'
@@ -345,54 +369,80 @@ export function mount(root, options = {}) {
     on(host,'keydown',e=>{
      if(e.ctrlKey||e.altKey||e.metaKey)return
      if(e.key==='End'||e.key==='Home')seek(e.key==='Home'?0:N-1)
-     else if(e.key==='ArrowRight'||e.key==='ArrowUp'||e.key===' ')move(1)
-     else if(e.key==='ArrowLeft'||e.key==='ArrowDown')move(-1)
+     else if(e.key==='ArrowRight'||e.key==='ArrowUp'||e.key===' ')seek(now+1)
+     else if(e.key==='ArrowLeft'||e.key==='ArrowDown')seek(now-1)
      else return
      e.preventDefault()
     })
     on(host,'pointerdown',e=>{
-     if(e.button!==0||down)return
+     if(e.button!==0||down||e.isPrimary===false)return
      const [x,y]=point(e)
-     down={p:e.pointerId,x,y,pos:position}
-     dragged=false
+     down={p:e.pointerId,x,y,start:now,dragged:false}
      host.setPointerCapture(e.pointerId)
     })
     on(host,'pointermove',e=>{
      if(!down||down.p!==e.pointerId)return
      const [x,y]=point(e),dx=x-down.x
-     if(!dragged&&abs(dx)<6)return
-     dragged=true;host.style.cursor='grabbing'
-     const v=down.pos-dx/max(54,w*o.swipe)
-     position=o.wrap?v:clamp(v,0,N-1)
-     seek(round(position),true)
-     if(!reduced)position=o.wrap?v:clamp(v,0,N-1)
+     if(!down.dragged){
+       if(abs(dx)<6||abs(y-down.y)>abs(dx))return
+       down.dragged=true
+       down.from=focus
+       down.pulse=pulse
+       host.style.cursor='grabbing'
+     }
+     flight=null
+     // Follow the finger before it reaches the next centre. Keep the two
+     // adjacent weights continuous through a wrap or a change of direction.
+     const raw=down.start-dx/max(54,w*o.swipe)
+     const position=o.wrap?raw:clamp(raw,0,N-1)
+     const distance=abs(position-down.start)
+     choose(index(round(position)))
+     if(reduced||N===1)rest()
+     else{
+       const step=position<down.start?-1:1,whole=Math.floor(distance)
+       const fraction=distance-whole,a=index(down.start+step*whole),b=index(down.start+step*(whole+1))
+       const from=whole?single(a):down.from
+       focus=from.map((v,i)=>lerp(v,i===b?1:0,fraction))
+       pulse=min(1,(whole?0:down.pulse*(1-fraction))+sin(PI*fraction))
+     }
      request()
     })
     on(host,'pointerup',e=>{
      if(!down||down.p!==e.pointerId)return
-     const [x,y]=point(e)
+     const [x,y]=point(e),drag=down
      down=null;host.style.cursor='pointer'
-     if(dragged)seek(round(position),true)
-     else{
+     if(drag.dragged)seek(now)
+     else if(abs(y-drag.y)<9){
        const i=under(x,y)
        if(i>=0&&i!==now)seek(i)
-       else if(!o.wrap&&now===N-1&&x>=w*.5)move(-1)
-       else if(!o.wrap&&now===0&&x<w*.5)move(1)
-       else move(x<w*.5?-1:1)
+       else if(!o.wrap&&now===N-1&&x>=w*.5)seek(now-1)
+       else if(!o.wrap&&now===0&&x<w*.5)seek(now+1)
+       else seek(now+(x<w*.5?-1:1))
      }
     })
-    on(host,'lostpointercapture',e=>{if(down&&down.p===e.pointerId){down=null;host.style.cursor='pointer';seek(round(position),true)}})
+    const cancel=e=>{
+      if(!down||down.p!==e.pointerId)return
+      down=null
+      host.style.cursor='pointer'
+      seek(now)
+    }
+    on(host,'pointercancel',cancel)
+    on(host,'lostpointercapture',cancel)
     const rng=random(o.seed)
     const layout=items.map((s,i)=>({a:tau*i/N+.039*rng(),r:.71+rng()*.31,z:(i%3)*.33+.36*rng(),spin:rng()*1.7-.85}))
     return(w,h,t,dt)=>{
-     const p=advance(dt),X=w*.5,Y=h*.5,S=min(w,h)
+     advance(dt)
+     const X=w*.5,Y=h*.5,S=min(w,h)
      rect(0,0,w,h,paper)
-     const bg=stops(ctx.createRadialGradient(X,Y,0,X,Y,S*.69),[rgba(c(now),o.glow),rgba(c(now),0)])
-     rect(0,0,w,h,bg)
+     if(o.glow){
+        const tint=hex([0,1,2].map(k=>focus.reduce((sum,u,i)=>sum+tints[i][k]*u,0)))
+        const bg=stops(ctx.createRadialGradient(X,Y,0,X,Y,S*.69),[rgba(tint,o.glow),rgba(tint,0)])
+        rect(0,0,w,h,bg)
+     }
      const motions=items.map((s,i)=>{
-        const g=layout[i],u=now===i?p:i===previous?1-p:0
-        const a=g.a+o.swirl*sin(t+g.z*4)+.44*sin(p*PI)*g.r
-        const factor=g.r+sin(p*PI)*.21
+        const g=layout[i],u=focus[i]
+        const a=g.a+o.swirl*sin(t+g.z*4)+.44*pulse*g.r
+        const factor=g.r+pulse*.21
         const ax=X*factor*cos(a),ay=Y*factor*sin(a)
         const x=X+ax*(1-u)+o.arc*ay*sin(PI*u)
         const y=Y+ay*(1-u)-o.arc*ax*sin(PI*u)
