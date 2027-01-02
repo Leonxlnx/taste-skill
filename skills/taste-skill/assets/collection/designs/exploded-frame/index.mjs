@@ -79,6 +79,10 @@ export function mount(root,options={}) {
     try{
       const image=await frame(index)
       if(!image||signal.aborted)return
+      // A late frame is useful while catching up in the same direction.
+      // Never cross the new target or flash an intermediate pose in quiet mode.
+      if(index!==requested&&(quiet.matches||
+        (active&&(index-painted)*(requested-index)<=0)))return
       if(active)active.replaceWith(image)
       else subject.prepend(image)
       active=image
@@ -117,7 +121,7 @@ export function mount(root,options={}) {
   function playTo(progress){
     if(!Number.isFinite(progress)||signal.aborted)return
     cancel()
-    const from=current,to=clamp(progress),delta=to-from
+    const from=active?painted/last:current,to=clamp(progress),delta=to-from
     const travel=duration*Math.abs(delta)
     goal=to
     if(!travel||quiet.matches)return show(to)

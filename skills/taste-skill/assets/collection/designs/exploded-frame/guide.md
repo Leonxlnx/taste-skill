@@ -33,7 +33,7 @@ assembly.playTo(1)
 assembly()
 ```
 
-A parent can dispatch a `CustomEvent('product:seek', { detail: progress })` on the mounting element. This API never takes control of the wheel. The callback `onFrame(index, count)` reports displayed frames, including intermediate states. Frame indexes start at zero. Keep important facts available in ordinary page text.
+A parent can dispatch a `CustomEvent('product:seek', { detail: progress })` on the mounting element. This API never takes control of the wheel. The callback `onFrame(index, count)` reports displayed frames, including intermediate states. When the connection is slow, a reversal starts at the last displayed position. A late picture that would overshoot a new target is kept in the cache and skipped on screen. Frame indexes start at zero. Keep important facts available in ordinary page text.
 
 ## Verify the result
 
