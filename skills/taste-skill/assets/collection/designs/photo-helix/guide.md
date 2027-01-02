@@ -32,6 +32,12 @@ Set the scene on a nearly black ground sampled from the darkest shadow in the ph
 
 For a short supplied headline, fix a two-line lockup at the projection centre outside the scene. The sample uses a tight bold sans and a single lowercase italic connector. Start at 1.8% of the component width, then test the lightest photograph underneath the type. Give the type a subtle short shadow or lower the image exposure. Omit all three strings if the host page already supplies the headline.
 
+## Let an archive open in place
+
+For a standalone archive set `entrance: 1150` and `snapToFront: true`. The first image turns into place as its neighbours separate along the vertical axis. Start on the photograph named by the caption. The pose changes by less than half a slot so the same print stays closest. Check that the photo credit, link and count agree in the first, middle and final frames. Keep the surrounding heading and controls still.
+
+A framed title, a single pair of images, reduced motion and zero settle time keep the reel at rest. Leave entrance at zero if a scroll transition already carries the section, when restoring a saved view or in a detail dialog. A drag, keyboard action or focus takes priority. A tab in the background holds the current pose. The turn runs once per mount.
+
 ## Input and alternate sizes
 
 Map one horizontal stride to the projected centre distance `R sin a / (1 − k cos a)`. On a desktop, subtract `dy(1 − k) / s` from `q` so an upward pull reveals later frames. On a touch screen keep native vertical scrolling and pinch zoom. Let `q` follow about 60% of the horizontal step instead, gradually exposing later revolutions. Use capture, a short movement threshold and a velocity tail capped around two slots. A tap or arrow step moves both coordinates to the selected index. Choose the closest equivalent revolution by adding a whole multiple of `N` to the starting angle. Keep duplicate images out of the accessibility tree and announce the selection when it settles. Reduced motion retains direct manipulation and skips the coast and settling animation.

@@ -77,7 +77,7 @@ export function mount(root, options = {}) {
   let radius = 0, stride = 1, angle, step = 1, offset, half, turn = 12
   let elevation = position, front = position
   const pool = []
-  let last = -1, pointer = null
+  let last = -1, pointer = null, approach = 0, cancelIntro = null
   function announce() {
     if (!count) return
     const i = mod(front, count)
@@ -186,10 +186,10 @@ export function mount(root, options = {}) {
         entry.img.src = item.src
       }
       const d = i - position
-      const a = d * angle
+      const a = (d - 0.405 * approach) * angle
       const z = Math.cos(a)
       const exposure = reverseLight + (1 - reverseLight) * ((z + 1) / 2) ** 2.45
-      const sine = Math.sin(a), x = radius * sine, y = offset + (i - elevation) * step
+      const sine = Math.sin(a), x = radius * sine, y = offset + (i - elevation - 0.405 * approach) * step * (1 - 0.31 * approach)
       const score = (1 - z) * 2 + Math.abs(y - offset) / (radius + 1)
       if (score < nearest) {
         front = i
@@ -217,7 +217,69 @@ export function mount(root, options = {}) {
     win.cancelAnimationFrame(frame)
     frame = 0
   }
+  // A turn is smaller than half a slot. The same picture stays in front
+  // and its credit remains correct while the intervals open up behind it.
+  function begin() {
+    const ms = num(options.entrance, 0, 0, 2600)
+    if (!ms || framed || !settle || motion.matches || count < 3 || !win.IntersectionObserver) return
+    const ready = new win.AbortController()
+    const signal = ready.signal
+    let visible = false, previous, time = 0, handle = 0
+    const finish = () => {
+      if (signal.aborted) return
+      ready.abort()
+      observer.disconnect()
+      win.cancelAnimationFrame(handle)
+      approach = 0
+      paint()
+      cancelIntro = null
+    }
+    const tick = now => {
+      handle = 0
+      if (signal.aborted || doc.hidden || !visible) return
+      if (previous !== undefined) time += clamp(now - previous, 0, 70)
+      previous = now
+      if (time >= ms) return finish()
+      const t = time / ms
+      approach = 1 - t * t * (3 - 2 * t)
+      paint()
+      handle = win.requestAnimationFrame(tick)
+    }
+    const check = () => {
+      if (signal.aborted) return
+      if (!visible || doc.hidden) {
+        win.cancelAnimationFrame(handle)
+        handle = 0
+        previous = undefined
+        return
+      }
+      const lead = pool.find(p => Number(p.tile.dataset.slot) === goal)?.img
+      if (!lead?.complete || handle) return
+      if (!lead.naturalWidth) return finish()
+      handle = win.requestAnimationFrame(tick)
+    }
+    const observer = new win.IntersectionObserver(rows => {
+      const row = rows[rows.length - 1]
+      const rect = row.boundingClientRect, root = row.rootBounds
+      const share = root && rect.height && rect.width
+        ? Math.min(1, root.height / rect.height) * Math.min(1, root.width / rect.width) : 1
+      visible = row.isIntersecting && row.intersectionRatio >= (time ? 0.01 : 0.42) * share
+      check()
+    }, { threshold: [0, 0.01, 0.08, 0.14, 0.21, 0.28, 0.35, 0.42] })
+    cancelIntro = finish
+    // Also cover a parent that was display:none during mount. Descendant
+    // loads can belong to a different pool after the first real measurement.
+    shell.addEventListener('load', check, { capture: true, signal })
+    shell.addEventListener('error', check, { capture: true, signal })
+    shell.addEventListener('focusin', finish, { signal })
+    doc.addEventListener('visibilitychange', check, { signal })
+    motion.addEventListener('change', finish, { signal })
+    approach = 1
+    paint()
+    observer.observe(shell)
+  }
   function go(next, level = next, velocity = frame ? speed : 0) {
+    cancelIntro?.()
     stop()
     goal = next
     targetLevel = level
@@ -289,6 +351,7 @@ export function mount(root, options = {}) {
   })
   listen(shell, 'pointerdown', event => {
     if (pointer || !event.isPrimary || event.button !== 0 || !selectable) return
+    cancelIntro?.()
     stop()
     pointer = {
       id: event.pointerId, x: event.clientX, y: event.clientY, anchor: position, level: elevation,
@@ -340,8 +403,10 @@ export function mount(root, options = {}) {
   observer.observe(shell)
   if (framed) observer.observe(text)
   layout()
+  begin()
   announce()
   return () => {
+    cancelIntro?.()
     events.abort()
     observer.disconnect()
     stop()

@@ -45,6 +45,8 @@ export interface Options {
   start?: number
   /** Settle time for a single step in milliseconds. Use zero for direct changes. */
   settle?: number
+  /** First-view turn in ms, up to 2600. Use on reels without a framed title. Defaults to zero. */
+  entrance?: number
   /** Restore vertical alignment after a swipe for captioned galleries. */
   snapToFront?: boolean
   /** Runs once on mount and whenever another front print settles. */
