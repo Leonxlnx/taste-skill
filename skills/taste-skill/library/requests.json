@@ -357,6 +357,21 @@
     "check": "Reverse the movement, inspect the joint and verify the reduced-motion equivalent."
   },
   {
+    "id": "control-layout",
+    "kinds": [
+      "product"
+    ],
+    "goal": "Check the reach and function of the actual controls before choosing the hardware.",
+    "evidence": "One registered view of the hardware, its footprint and a verified map of key or button positions with their functions.",
+    "candidates": [
+      "R143",
+      "N46",
+      "R234",
+      "L11"
+    ],
+    "check": "Choose a control on the pictured device and again by name. Check the same function and location on touch, with reduced motion and at narrow widths. Leave system shortcuts alone."
+  },
+  {
     "id": "object",
     "kinds": [
       "product"

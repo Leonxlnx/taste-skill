@@ -21,6 +21,25 @@ const contexts=[
 // The terms live beside the task notes so new examples need no code changes.
 const subjects=JSON.parse(readFileSync(new URL('../../library/subjects.json',import.meta.url),'utf8'))
 const byRoute=new Map(routes.map(row=>[row.id,row]))
+// An accessory can follow an actual device. Read "an app for this
+// keyboard" differently from "this keyboard with an app". Keep the
+// complete request for the final direction and all public copy.
+const controls=subjects.find(s=>s.route==='control-layout')
+function controlOffer(clean){
+  if(!/\b(?:keyboards?|keypads?|macropad|\w*tastatur\w*|mouse|maus|remote|fernbedienung)\b/.test(clean))return
+  const line=' '+clean+' '
+  let first=Infinity,end=0
+  for(const term of controls.terms){
+    const i=line.indexOf(' '+term+' ')
+    if(i<0||i>first)continue
+    first=i
+    end=i+term.length
+  }
+  if(!end)return
+  const scope=clean.slice(0,end)+clean.slice(end).split(/\b(?:with|plus|and|including|include|link|featuring|mit|inklusive|inkl|und|verlink\w*)\b/,1)[0]
+  if(/\b(?:reviews?|lessons?|shortcuts?|tutorials?|repair(?:s|ing)?|magazine|blog|midi|piano|firmware|drivers?|anleitung(?:en)?|tastenkurzel|tastenkombination\w*|reparatur\w*|unterricht|klavier|treiber)\b/.test(scope))return
+  return scope.trim()
+}
 function subjectFor(clean, kind){
   const list=clean.split(' ')
   const line=' '+clean+' '
@@ -42,7 +61,7 @@ function subjectFor(clean, kind){
       }
     }
     const rank=Math.max(weight,joined)
-    if(rank>score){best=row;score=rank}
+    if(rank>score&&(row!==controls||controlOffer(clean))){best=row;score=rank}
   }
   return best
 }
@@ -64,6 +83,13 @@ function reason(sentence,kind) {
   const catalog=/\b(?:online (?:shop|store|checkout|verkaufen)|webshop|onlineshop|e ?commerce|shopping cart|warenkorb|checkout|versandhandel)\b|\bonline (?:\w+ ){1,4}verkaufen\b/.test(clean)
   if(/\b(?:portfolio|portfolios|showreel|arbeitsproben|werkauswahl|fotomappe)\b/.test(clean))
     return {kind:'portfolio',topic:subjectFor(clean,'portfolio')}
+  const device=controlOffer(clean)
+  if(device&&!patterns.software.test(device)){
+    if(/\b(?:webapp|mobilapp|remapper|typing test|keyboard tester|layout tool)\b/.test(device))return {kind:'software',topic:subjectFor(clean,'software')}
+    const shop=/\b(?:keyboard|keypad|mouse|macropad|tastatur|maus) (?:store|shop)\b/.test(device)
+    if(shop||catalog)return {kind:'product',topic:subjects.find(s=>s.route==='collection')}
+    if(device!==clean)return {kind:'product',topic:controls}
+  }
   if(patterns.software.test(clean) || /\b(?:webapp|mobilapp|mobile app|saas|softwarelosung|calendaring app|softwareprodukt|hosting|webhosting|browser plugin|notiztool|webtool|web tool|ki tool|einfaches tool|planungstool|developer platform)\b/.test(clean))
     return {kind:'software',topic:subjectFor(clean,'software')}
   if(catalog)return {kind:'product',topic:subjects.find(s=>s.route==='collection')}

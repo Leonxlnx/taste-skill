@@ -27,6 +27,23 @@ for(const row of subjects) {
 }
 
 const examples=[
+  ["Build a website for our new compact mechanical keyboard.","product","control-layout"],
+  ["Wir bringen eine mechanische Tastatur auf den Markt. Erstell uns die Seite.","product","control-layout"],
+  ["A product page for a split keyboard with a low profile.","product","control-layout"],
+  ["Make a landing page for a programmable keypad.","product","control-layout"],
+  ["Produktseite für unsere vertikale Maus.","product","control-layout"],
+  ["An online store for mechanical keyboards.","product","collection"],
+  ["A landing page for a split keyboard with a companion app.","product","control-layout"],
+  ["A site for our new 65% keyboard.","product","control-layout"],
+  ["Eine neue Seite für unsere kabellose Tastatur mit App.","product","control-layout"],
+  ["A mechanical keyboard store.","product","collection"],
+  ["A landing page for a split keyboard with a link to our app.","product","control-layout"],
+  ["A site for a compact keyboard. Include reviews and a driver download.","product","control-layout"],
+  ["Landingseite für unsere kompakte Tastatur. Verlinke die App für das Mapping.","product","control-layout"],
+  ["A typing coach app with a virtual mechanical keyboard.","software","input"],
+  ["An online store for a mechanical keyboard and a companion app.","product","collection"],
+  ["MIDI keyboard lessons for beginners.","place","learning"],
+  ["Keyboard shortcuts for people using a mechanical keyboard.","software","input"],
   ["Mach uns eine neue Homepage, wir reparieren E-Bikes in Graz.","place","service"],
   ["Website for a small watch repair shop in Norwich.","place","service"],
   ["Ich möchte eine schlichte Website für den Laden mit Vintage-Möbeln, alles vor Ort.","place","storefront"],
@@ -189,6 +206,19 @@ for (const kind of Object.keys(directions)) {
   assert.equal(plan.kindSource,'given')
   assert.ok(!JSON.stringify(plan).includes('PrivateName472'))
 }
+for(const request of [
+  'Our app for mechanical keyboard layouts.',
+  'Make a macro pad remapper for our team.',
+  'A blog with mechanical keyboard reviews.',
+  'Portfolio of a mechanical keyboard photographer.',
+  'Landing page for keyboard shortcuts in our IDE.',
+  'MIDI keyboard lessons for beginners.',
+  'Tastenkombinationen für unsere App.',
+  'An internal order dashboard for mechanical keyboards.',
+  'We sell a book, not a mechanical keyboard.'
+])assert.notEqual(fromRequest(request).context,'control-layout',request)
+assert.equal(fromRequest('A compact keyboard.',{kind:'product'}).context,'control-layout')
+assert.equal(fromRequest('A compact keyboard.',{kind:'software'}).kind,'software')
 // Reviewed tasks, including counterexamples to overly broad suggestions.
 // The first pass accepted generic software for scheduling performances.
 // Keep the more useful scheduling route and protect the product scope.

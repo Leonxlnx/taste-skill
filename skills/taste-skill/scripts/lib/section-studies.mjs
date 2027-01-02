@@ -156,6 +156,12 @@ function propose(ctx) {
       return offer('R325','Pair each recording with its own artwork. Advance the index from the player, with a named play control.','T055')
     return offer('N35 R010','Derive the trace from the recording. Keep the same playhead when the view changes. Never start sound on page load.','T043')
   }
+  // A physical key field needs an attached result, not a row of unrelated
+  // shortcut badges. Do not select hardware from "press" or "key" alone.
+  if(kind==='product'&&(art||ui)&&n>=1&&
+     says(/\b(?:keyboard|keypad|macropad|keycaps?|arrow keys?|physical keys?|mouse buttons?|tastatur\w*|pfeiltasten?|tastenkappe\w*|maustasten?)\b/)&&
+     says(/\b(?:try|tap|press|locate|find|position\w*|placement|layout|reach|function\w*|where|try out|druc\w*|orten|lage|erreich\w*|belegung|funktion\w*|antippen|testen|ausprobieren)\b/))
+    return offer(ui?'N46 R143':'R143 N46','Register the active control to the real layout. Keep the matching key and its function legible together. Provide a named touch target and preserve browser shortcuts.',null,'L11')
   if(ui&&says(/\b(?:shortcuts?|hotkeys?|keyboard|key combination|keystrokes?|press|type a|typing|tasten\w*|tastatur\w*|eingeben|eintippen)\b/))
     return offer('N46','Show a real key sequence beside its actual result. Leave a visible gap at narrow widths. Trigger the same action from touch.',null,'L06')
   if((ui||source==='work')&&says(/\b(?:export\w*|transfer\w*|convert\w*|drag and drop|copy to|paste|handoff|ubergabe|ubertrag\w*|ubern\w*|einfu\w*|umwande\w*|verschieb\w*)\b/)&&says(/\b(?:between|from|into|to|file|app\w*|tools?|code|clipboard|asset\w*|icons?|aus|zwischen|quelltext|datei\w*|format\w*|werkzeug\w*|ziel)\b/))
