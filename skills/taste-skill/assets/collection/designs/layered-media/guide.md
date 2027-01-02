@@ -19,6 +19,12 @@ Set background, primary and inset assets separately. Each accepts a src, alt and
 
 Show a landscape interior with a cropped joinery detail near an unoccupied corner. Use a restrained wood-tone background and a slightly translucent edge where the two photographs meet. Move the inset below the main focal line on mobile.
 
+## First view
+
+The two pictures share a lower edge. Keep that edge fixed while the detail moves out from the main photograph. Use `duration` for the main movement in milliseconds. The smaller plate starts 13 percent later. Both subjects remain visible throughout.
+
+The entrance waits for the images and the first visible visit. Place the example below a full screen of text to check it. Scroll past it, then return. The second visit should show the settled composition. A zero duration or reduced motion gives that same view immediately. Keep the exported `designs/_motion/entry.mjs` helper alongside the component.
+
 ## Check
 
 Try a portrait replacement in each slot. Check the focus point at every breakpoint. Hide a purely decorative background from screen readers. A short or disabled entrance should produce the same final crop.

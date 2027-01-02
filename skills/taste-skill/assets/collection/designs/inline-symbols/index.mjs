@@ -1,3 +1,5 @@
+import { firstView } from '../_motion/entry.mjs'
+
 export function mount(root, options = {}) {
   const doc = root.ownerDocument, win = doc.defaultView
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n))
@@ -68,17 +70,23 @@ export function mount(root, options = {}) {
   const size=num(options.size,56,8,600), gap=num(options.gap,10,0,240)
   const pixels=Math.round(num(options.pixels,0,0,1024))
   const delay=num(options.stagger,.07,0,.4)
+  const duration=num(options.duration,450,0,3000)
+  const pictures=[]
+  host.style.setProperty('--duration',duration+'ms')
   host.style.backgroundColor=options.background
   host.style.setProperty('--lift',num(options.lift,4,0,30)+'px')
   host.style.justifyContent=({left:'flex-start',right:'flex-end'})[options.align] || 'center'
   host.style.gap='min('+gap+'px,'+100/(count*4)+'cqw)'
   items.forEach((item,i)=>{
-    const {tile}=spriteSource(host,item.src,item.name,pixels)
+    const {tile,img}=spriteSource(host,item.src,item.name,pixels)
+    pictures.push(img)
+    tile.style.setProperty('--stack',(count===1?0:((count-1)/2-i)*Math.min(42,120/count))+'%')
     const width='min('+size+'px,92cqh)'
     tile.style.width=width
     tile.style.height=width
     if(!pixels)tile.style.imageRendering='auto'
-    tile.style.setProperty('--delay',(delay*i)+'s')
+    tile.style.setProperty('--delay',(Math.min(delay*i,i*.65/Math.max(1,count-1)))+'s')
   })
+  if(duration && pictures.length)cleanups.push(firstView(host,pictures))
   return dispose
 }

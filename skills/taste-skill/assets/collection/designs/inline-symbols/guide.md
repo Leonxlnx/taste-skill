@@ -19,6 +19,12 @@ Expose items with name and src, label, size, gap, pixels, align, background, lif
 
 For a field course, use a backpack, compass and binoculars from the same illustration set beside a short itinerary label. Keep the cluster at the height of two text lines with a compact one-sixth-icon gap.
 
+## First view
+
+The icons open from a compact group into their final positions. `lift` is in pixels, `duration` is in milliseconds per icon and `stagger` is in seconds. Longer lists share a maximum delay of 650 ms across the row. Hover lift is reserved for fine pointers.
+
+The entrance waits for the images and the first visible visit. Place the example below a full screen of text to check it. Scroll past it, then return. The second visit should show the settled composition. A zero duration or reduced motion gives that same view immediately. Keep the exported `designs/_motion/entry.mjs` helper alongside the component.
+
 ## Check
 
 Test two assets, an odd group and a nearly full row. If width is limited, scale or wrap the group as a unit. Provide one meaningful combined label when the images repeat the same idea. An idle or reduced-motion state should retain all icons.

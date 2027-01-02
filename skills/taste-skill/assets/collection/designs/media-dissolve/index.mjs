@@ -1,6 +1,7 @@
+import { firstView } from '../_motion/entry.mjs'
+
 export function mount(root, options = {}) {
   const doc = root.ownerDocument, win = doc.defaultView
-  const events = new win.AbortController()
   const number = (input, fallback, min, max) => Number.isFinite(input) ? Math.min(max, Math.max(min, input)) : fallback
   const el = (tag, cls, parent, text) => {
     const node = doc.createElement(tag)
@@ -46,6 +47,7 @@ export function mount(root, options = {}) {
     surface.style.setProperty('--duration', duration + 'ms')
   }
   const supplied = options.content
+  const pictures = []
   let marker = null
   if (supplied?.nodeType === 1 && !supplied.contains(root) && supplied !== shell && !shell.contains(supplied)) {
     if (supplied.parentNode) {
@@ -53,11 +55,13 @@ export function mount(root, options = {}) {
       supplied.before(marker)
     }
     surface.append(supplied)
+    if (supplied.tagName === 'IMG') pictures.push(supplied)
   } else {
-    photo(surface, options.image, 'picture')
+    pictures.push(photo(surface, options.image, 'picture'))
   }
+  const finish = depth && duration ? firstView(shell, pictures) : null
   return () => {
-    events.abort()
+    finish?.()
     if (supplied?.parentNode === surface) {
       if (marker?.parentNode) marker.replaceWith(supplied)
       else supplied.remove()

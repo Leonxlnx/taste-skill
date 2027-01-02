@@ -19,6 +19,12 @@ Pass src, alternate text, x and y focus, edge, depth, paper and duration. For da
 
 Place a landscape over warm paper with the skyline above the center. Fade its lower fifth into the page and keep nearby typography outside the densest detail. For a side-by-side presentation, move the fade to the edge next to the text and reposition the subject.
 
+## First view
+
+The edge arrives from the side named by `edge`. The subject stays put while the alpha mask contracts. Set `depth` to zero for a hard boundary. When passing live `content`, keep its controls outside the faded area. Restoring the original node on cleanup preserves its listeners.
+
+The entrance waits for the image and the first visible visit. Place the example below a full screen of text to check it. Scroll past it, then return. The second visit should show the settled composition. A zero duration or reduced motion gives that same view immediately. Keep the exported `designs/_motion/entry.mjs` helper alongside the component.
+
 ## Check
 
 Check that an enlarged or translated caption does not cross the highest contrast region. Inspect for a one-pixel seam, a visible matte or fading on two edges after the direction changes. Verify reduced motion and meaningful alternative text.

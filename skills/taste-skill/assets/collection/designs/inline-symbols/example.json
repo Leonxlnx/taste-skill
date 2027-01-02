@@ -20,5 +20,6 @@
   "align": "center",
   "background": "#fbf8f2",
   "lift": 5,
-  "stagger": 0.07
+  "stagger": 0.07,
+  "duration": 450
 }

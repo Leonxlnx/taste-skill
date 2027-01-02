@@ -1,5 +1,12 @@
 .inline-symbols{display:flex;position:relative;align-items:center;width:100%;height:100%;overflow:hidden;container-type:size;isolation:isolate}
 .inline-symbols .art-frame{display:block;width:auto;object-fit:contain;opacity:0;image-rendering:pixelated;flex:0 1 auto;min-width:0;max-height:92cqh}
 .inline-symbols .art-original{display:none}
-@keyframes is-arrive-72{from{opacity:0;translate:0 var(--lift)}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:no-preference){.inline-symbols .art-frame{animation:is-arrive-72 .45s cubic-bezier(.15,.83,.26,1) var(--delay) both;transition:transform .28s cubic-bezier(.15,.83,.26,1)}.inline-symbols .art-frame:hover{transform:translateY(calc(-1 * var(--lift)))}}
+@keyframes is-arrive-72{from{translate:var(--stack) min(4cqh,var(--lift))}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .inline-symbols[data-arrival=pending] .art-frame{translate:var(--stack) min(4cqh,var(--lift))}
+ .inline-symbols[data-arrival=playing] .art-frame{animation:is-arrive-72 var(--duration) cubic-bezier(.2,.78,.26,1) var(--delay) backwards}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .inline-symbols .art-frame{transition:transform .28s cubic-bezier(.15,.83,.26,1)}
+ .inline-symbols .art-frame:hover{transform:translateY(calc(-1 * min(var(--lift),max(4cqh,50cqh - 50%))))}
+}

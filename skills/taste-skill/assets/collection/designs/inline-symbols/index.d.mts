@@ -9,7 +9,10 @@ export interface Options {
   align: 'left' | 'center' | 'right'
   background: string
   lift: number
+  /** Seconds between icons. The total delay is capped at .65 seconds. */
   stagger: number
+  /** Entrance in milliseconds per icon. Use 0 for an immediate row. */
+  duration?: number
 }
 
 export declare function mount(root: HTMLElement, options: Options): () => void

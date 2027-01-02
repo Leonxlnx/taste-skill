@@ -1,6 +1,7 @@
+import { firstView } from '../_motion/entry.mjs'
+
 export function mount(root, options = {}) {
   const doc = root.ownerDocument, win = doc.defaultView
-  const events = new win.AbortController()
   const number = (input, fallback, min, max) => Number.isFinite(input) ? Math.min(max, Math.max(min, input)) : fallback
   const el = (tag, cls, parent, text) => {
     const node = doc.createElement(tag)
@@ -37,13 +38,14 @@ export function mount(root, options = {}) {
   }
   shell.style.setProperty('--duration', duration + 'ms')
   shell.style.setProperty('--radius', number(options.radius, 1, 0, 10) + 'cqw')
-  photo(shell, options.background, 'scenery')
+  const pictures = [photo(shell, options.background, 'scenery')]
   for (const key of ['primary', 'inset']) {
     const frame = el('div', 'window ' + key, shell)
-    photo(frame, options[key], 'picture')
+    pictures.push(photo(frame, options[key], 'picture'))
   }
+  const finish = duration ? firstView(shell, pictures) : null
   return () => {
-    events.abort()
+    finish?.()
     shell.remove()
   }
 }
