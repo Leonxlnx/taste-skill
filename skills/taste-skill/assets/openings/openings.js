@@ -26,7 +26,7 @@
                                  so no screen of the opening is without words (clean-8b item 2; r24 Osteria f2: the
                                  ravioli alone on the screen while the intro's words waited for 0.85)
      data-op-landed on the next  the rest of the intro's or the chapter's words come in once its picture has landed
-   Below 768px, with reduced motion, without script and in a still (HeadlessChrome without data-motion="live") nothing
+   Below 768px, with reduced motion, without script and in a still capture nothing
    is held or moved: the hero and the next section stand as a plain stack, each picture in its place.
 
    Load it with defer at the end of the body, after system.js. */
@@ -36,7 +36,7 @@
   if (!hero) return;
   const kind = hero.getAttribute('data-opening');
   const next = hero.parentElement.querySelector(':scope > [data-op-next]') || hero.nextElementSibling;
-  const still = /HeadlessChrome/.test(navigator.userAgent) && d.dataset.motion !== 'live';
+  const still = /HeadlessChrome/.test(navigator.userAgent) && d.dataset.motion !== 'live' && window[Symbol.for('taste.visit.motion')] !== true;
   const mq = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const span = (v, a, b) => clamp((v - a) / (b - a));

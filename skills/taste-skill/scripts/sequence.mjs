@@ -808,7 +808,7 @@ export async function inspectVisits(urls,{tempo=false,driver,selectors,pace,wait
      for(const [width,height] of sizes)for(const reduced of modes){
        const {browserContextId}=await browser.call('Target.createBrowserContext')
        const tab=await openTab(browser,browserContextId)
-       const guard=await watchPage(browser,tab,url)
+       const guard=await watchPage(browser,tab,url,{motion:!reduced})
        const {call,evaluate}=tab
        try{
          await browser.call('Browser.setDownloadBehavior',{behavior:'deny',browserContextId})

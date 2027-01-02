@@ -6,7 +6,7 @@ import {localRequests} from './look-task.mjs'
 const essential=new Set(['Document','Script','Stylesheet','Font','Image','Media','TextTrack','Manifest'])
 const limit=18
 
-export async function watchPage(browser,tab,url) {
+export async function watchPage(browser,tab,url,{motion=false}={}) {
   const policy=await localRequests(browser,tab,url)
   const origin=new URL(url).origin, pending=new Map(), failures=new Set(), cautions=new Set()
   const exceptions=new Map()
@@ -68,6 +68,11 @@ export async function watchPage(browser,tab,url) {
   const stop=()=>{unsubscribe();policy.stop();pending.clear()}
   try {
     await tab.call('Network.enable')
+    // Opt into the same entrances a visitor sees. Only kit assets read
+    // this flag. No UA, markup, clock or user preference is rewritten.
+    if(motion)await tab.call('Page.addScriptToEvaluateOnNewDocument',{
+      source:"if (window === top && location.origin === "+JSON.stringify(origin)+") window[Symbol.for('taste.visit.motion')] = true"
+    })
   }catch(e){stop();throw e}
   return {
     stop,

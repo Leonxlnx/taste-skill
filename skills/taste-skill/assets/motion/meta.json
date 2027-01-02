@@ -362,7 +362,7 @@
   ],
   "reducedMotion": "colours change; nothing moves or scales (a button keeps its colour change, a press shows as a deeper tone); the hero stands; no reveals; loops hold the --m-still frame; numbers show their final text; no pause buttons",
   "phone": "Content is in flow. The menu sheet opens in 280ms.",
-  "screenshot": "a HeadlessChrome page shows the hero at rest, no reveals and final numbers unless <html data-motion=\"live\">",
+  "screenshot": "Plain headless captures show the finished hero, reveals and numbers. Local arrival and sequence checks play on the normal visit. Explicit off and reduced motion stay still.",
   "lint": "node <skill>/scripts/motion-lint.mjs <page.html> (motion-* ids, the copy-lint CLI)",
   "cost": "CSS feedback and optional Web Animations on one or two existing blocks."
 }

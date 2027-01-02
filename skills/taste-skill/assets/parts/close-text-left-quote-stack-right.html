@@ -129,7 +129,9 @@ for (const root of document.querySelectorAll('[data-part="close-text-left-quote-
   const said = root.querySelector('.said'), deck = said.querySelector('.deck'), cards = [...deck.children];
   const pause = said.querySelector('.pause'), PAUSE = pause.innerHTML, dots = [...said.querySelectorAll('[data-go]')];
   // (a still capture never turns the deck either, as motion.js's shot(): the gate read a card mid-fade over the front one)
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (/HeadlessChrome/.test(navigator.userAgent) && document.documentElement.dataset.motion !== 'live');
+  const motion = document.documentElement.dataset.motion;
+  const still = motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (/HeadlessChrome/.test(navigator.userAgent) && motion !== 'live' && window[Symbol.for('taste.visit.motion')] !== true);
   let front = 0, timer = 0, stopped = still, held = false;
   const show = (i) => {
     front = (i + cards.length) % cards.length;

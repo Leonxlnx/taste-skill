@@ -19,7 +19,9 @@
                                 into #id (what follows the choice), the new line fading in over 600ms
 */
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const shot = () => /HeadlessChrome/.test(navigator.userAgent) || new URLSearchParams(location.search).has('shot');
+const shot = () => document.documentElement.dataset.motion === 'off' || new URLSearchParams(location.search).has('shot') ||
+  (/HeadlessChrome/.test(navigator.userAgent) && document.documentElement.dataset.motion !== 'live' &&
+   window[Symbol.for('taste.visit.motion')] !== true);
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
 function turn(el) {

@@ -147,7 +147,7 @@ export async function inspectArrival(urls,opts={}){
    for(const [index,url] of safe.entries())for(const [width,height] of sizes){
      const {browserContextId}=await browser.call('Target.createBrowserContext')
      const tab=await openTab(browser,browserContextId),{call,evaluate}=tab
-     const guard=await watchPage(browser,tab,url)
+     const guard=await watchPage(browser,tab,url,{motion:!reduce})
      const frames=[]
      const mobile=width<600,duration=samples.at(-1)
      let stamp=0
