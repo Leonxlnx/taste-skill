@@ -142,6 +142,7 @@ export type Playback = (() => void) & {
  scrub(progress: number): void
 }
 export declare function mount(root: HTMLElement, settings?: MotionSettings): Playback
+export declare function watchTextView(target: Element, change: (visible: boolean) => void): IntersectionObserver | null
 `
 const tsx=String.raw`'use client'
 import {useEffect, useRef} from 'react'
@@ -212,7 +213,7 @@ const inlineTitles={
  "wordCrest": [0.12, 0.808, 1040, 0.82]
 }
 
-const titleBinding=String.raw`import {mount} from './replay.mjs'
+const titleBinding=String.raw`import {mount,watchTextView} from './replay.mjs'
 const [effect,from,to,ms,amplitude] = __LANDING__
 
 // The page supplies the letters, wrapping and font. At rest the only
@@ -231,7 +232,12 @@ export function bindTitle(host,options={}){
   const fill=win.CSS?.supports('-webkit-text-fill-color','transparent')?'-webkit-text-fill-color':'color'
   const duration=Number.isFinite(options.duration)?Math.max(0,options.duration):ms
   let disposed=false,clock=0,controller=null,io=null,progress=0,style
-  const suppressed=()=>!duration||doc.hidden||contrast.matches||reduce.matches||!host.isConnected
+  let waiting=false,inView=false,controlled=false
+  const disabled=()=>!duration||contrast.matches||reduce.matches||!host.isConnected
+  const suppressed=()=>doc.hidden||disabled()
+  function begin(){
+    if(!disposed&&waiting&&inView&&!suppressed())play()
+  }
   function restore(){
     controller?.()
     controller=null
@@ -268,12 +274,14 @@ export function bindTitle(host,options={}){
   function cancel(){
     if(clock)win.cancelAnimationFrame(clock)
     clock=0
+    waiting=false
     io?.disconnect()
     io=null
   }
   function play(){
     if(disposed)return
     cancel()
+    controlled=false
     if(suppressed()){show(1);if(options.once)dispose();return}
     const start=win.performance.now()
     const frame=now=>{
@@ -289,6 +297,7 @@ export function bindTitle(host,options={}){
   function scrub(t){
     if(disposed)return
     cancel()
+    controlled=true
     show(Number.isFinite(t)?Math.max(0,Math.min(t,1)):1)
   }
   function resize(){
@@ -297,7 +306,10 @@ export function bindTitle(host,options={}){
     show(progress)
   }
   function preference(){
+    if(disposed)return
+    if(!disabled()&&waiting){begin();return}
     if(suppressed()){cancel();restore();if(options.once)dispose()}
+    else if(controlled)show(progress)
   }
   const observer=new win.MutationObserver(resize)
   observer.observe(node,{characterData:true})
@@ -319,14 +331,12 @@ export function bindTitle(host,options={}){
     win.removeEventListener('pageshow',resize)
     restore()
   }
-  if(options.once&&suppressed())dispose()
-  else if(options.autoplay!==false&&!suppressed()){
-    if(win.IntersectionObserver){
-      io=new win.IntersectionObserver(rows=>{
-        if(!disposed&&io&&rows.some(r=>r.isIntersecting))play()
-      })
-      io.observe(host)
-    }else play()
+  if(options.once&&disabled())dispose()
+  else if(options.autoplay!==false&&!disabled()){
+    // An unopened tab is still waiting for its first visit.
+    waiting=true
+    io=watchTextView(host,visible=>{inView=visible;begin()})
+    if(!io){inView=true;begin()}
   }
   return Object.assign(dispose,{scrub,play,resize})
 }
@@ -472,6 +482,7 @@ export function motionFiles(row,settings,engine,guide,license,faces=[]){
   '// stop.scrub(0.5) holds the midpoint. stop.play() resumes. stop() releases the host.',
   '~~~',
   '',
+  'Independent playback waits until a third of the artwork is in view. A tall artwork uses a third of the available window instead. A scrub follows its source even outside the viewport. Keep a paused page, track or video in charge of its own timing.','',
   'Duration uses milliseconds. Tracking uses em. Set font to a CSS family stack and load the face in the host, then call stop.resize() if it arrives later. A newline starts a new row. The variations array holds further phrases when the design cycles between phrases. Provide equivalent HTML heading text if the words are a heading. For purely decorative copies, hide the canvas host from assistive technology.',
   '',
   ...(settings.effect==='bitmap'?[

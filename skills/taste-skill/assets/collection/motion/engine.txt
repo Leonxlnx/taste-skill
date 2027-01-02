@@ -2394,7 +2394,7 @@ export function mount(root,settings={}){
  root.appendChild(canvas)
  const media=win.matchMedia('(prefers-reduced-motion: reduce)')
  const duration=num(s.duration,3600,300,120000)
- let elapsed=0,stamp=null,raf=0,visible=true,active=s.autoplay!==false,disposed=false,pointer=null,env=null,lastDraw=-Infinity
+ let elapsed=0,stamp=null,raf=0,visible=!win.IntersectionObserver,active=s.autoplay!==false,disposed=false,pointer=null,env=null,lastDraw=-Infinity
  const reduce=()=>media.matches||s.reducedMotion===true
  function paint(){if(!env)return;const phase=clamp(elapsed/duration);frame(env,phase,reduce(),pointer);s.onProgress?.(phase)}
  function stop(){if(raf)win.cancelAnimationFrame(raf);raf=0;stamp=null;lastDraw=-Infinity}
@@ -2444,11 +2444,13 @@ export function mount(root,settings={}){
    }
    resize()
  }):null
- const io=win.IntersectionObserver?new win.IntersectionObserver(([entry])=>{
-   if(disposed||visible===entry.isIntersecting)return
-   visible=entry.isIntersecting;update()
- }):null
- ro?.observe(root);io?.observe(canvas)
+ const io=watchTextView(canvas,seen=>{
+   if(disposed)return
+   visible=seen
+   if(visible)update()
+   else stop()
+ })
+ ro?.observe(root)
  if(!ro)win.addEventListener('resize',resize)
  canvas.addEventListener('pointermove',onPointer)
  canvas.addEventListener('pointerleave',leave)
@@ -2472,6 +2474,29 @@ export function mount(root,settings={}){
  dispose.resize=resize
  dispose.fitsTitle=()=>!!env?.layout.registered
  return dispose
+}
+
+// A title is often one line high. Crossing the viewport by a single
+// pixel must not spend its only pass. For a poster taller than the
+// window, measure a third of the area that can actually fit on screen.
+export function watchTextView(target,change){
+ const win=target.ownerDocument.defaultView
+ if(!win.IntersectionObserver)return null
+ let visible=false
+ const io=new win.IntersectionObserver(rows=>{
+   const last=rows[rows.length-1]
+   if(!last)return
+   const {width:w,height:h}=last.boundingClientRect
+   const box=last.rootBounds
+   const cap=box&&w&&h?Math.min(1,box.width/w)*Math.min(1,box.height/h):1
+   const next=last.isIntersecting&&w>0&&h>0&&last.intersectionRatio>0&&
+     (visible||last.intersectionRatio>=cap/3)
+   if(visible===next)return
+   visible=next
+   change(next)
+ },{threshold:[0,.002,.005,.01,.025,.05,.09,.16,.24,1/3]})
+ io.observe(target)
+ return io
 }
 
 // Optional binding for a plain text heading. Keep the semantic copy in place
