@@ -523,6 +523,16 @@
     "check": "Move a reservation across two resources. Reject a partial match. Check adjacency, the end of day, keyboard control and undo."
   },
   {
+    "id": "locations",
+    "kinds": [
+      "dashboard"
+    ],
+    "goal": "Find the location that needs attention and inspect it in the same list and map.",
+    "evidence": "Time-stamped readings, point coordinates, an attributed map with known bounds, a rule for priority, and at least one unavailable reading.",
+    "candidates": [],
+    "check": "Choose a site by name and by marker. Inspect two close sites on a small screen. Verify the priority order and retain the list without the map."
+  },
+  {
     "id": "timesheet",
     "kinds": [
       "dashboard"

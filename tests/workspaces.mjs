@@ -8,6 +8,7 @@ import { register,review,pinTargets } from '../skills/taste-skill/assets/workboo
 import {plan} from '../skills/taste-skill/assets/workbook/plan.mjs'
 import {blueprint} from '../skills/taste-skill/assets/workbook/guide.mjs'
 const distinctions=[
+  ["Bau uns eine Leitstelle für unsere Fahrradstationen in Berlin. Ich will auf der Karte sehen, wo es eng wird und welche Station wir zuerst auffüllen müssen.",'locations','proof',/operational priority/],
   ["Bau mir eine richtig gute Zeiterfassung fürs Designstudio. Ich möchte meine Woche pro Projekt eintragen und am Freitag den Stundenzettel abgeben.",'timesheet','proof',/integer minutes/],
   ["Build a dashboard for our engineering team to monitor API latency and errors.",'monitor','proof',/time interval/],
   ["Build a CRM dashboard for our design studio to manage sales opportunities.",'pipeline','proof',/selected opportunity/],
@@ -44,6 +45,18 @@ assert.deepEqual(pinTargets([{x:.3,y:.1}],80,40),[{x:24,y:4,members:[0]}])
 assert.throws(()=>pinTargets([{x:1.04,y:0}],10,14))
 assert.throws(()=>pinTargets([],20,14,0))
 const cases=[
+  ["Bau uns eine Leitstelle für unsere Fahrradstationen in Berlin. Ich will auf der Karte sehen, wo es eng wird und welche Station wir zuerst auffüllen müssen.",'locations'],
+  ["Internal dashboard with a station map and an alert for old readings",'locations'],
+  ["Dashboard mit Karte für den Füllstand unserer Abholfächer",'locations'],
+  ["Zeige im internen Dashboard die Kapazitäten aller Standorte auf einer Übersichtskarte.",'locations'],
+  ["Build a city operations dashboard with a map and locations for broken bike docks, sorted by reported issues.",'locations'],
+  ["Internal dashboard for charging points. Show locations on a map and monitor outages.",'locations'],
+  ["Dispatch map to check which depot needs a refill first.",'locations'],
+  ["Bau mir eine Standortkarte für unser Filialnetz mit Tabelle und Verfügbarkeit im Backoffice.",'locations'],
+  ["Show the stations that need rebalancing first on the map.",'locations'],
+  ["Interne Übersicht unserer Standorte mit Karte und Status.",'locations'],
+  ["A map and list of warehouse depots with stock for our operations team.",'locations'],
+  ["We need a control room to monitor dock availability across our bike share dispatch network.",'locations'],
   ["Bau mir eine richtig gute Zeiterfassung fürs Designstudio. Ich möchte meine Woche pro Projekt eintragen und am Freitag den Stundenzettel abgeben.",'timesheet'],
   ["I want to log weekly project hours and submit my timesheet.",'timesheet'],
   ["Build a CRM for a studio to manage its sales opportunities.","pipeline"],
@@ -108,11 +121,33 @@ for(const [offer,name] of cases){
   const brief={offer,title:'Desk',reader:'Operations team',proof:offer,action:'Inspect',media:name==='proofing'?'work':'data',views:2,motion:'calm',sections:[['workspace','Inspect the matching item','ui',1]]}
   const picked=studiesFor('dashboard',brief)
   assert.equal(picked.workspace.name,name,offer)
-  if(['queue','inbox','capacity','worksheet','pipeline','timesheet'].includes(name))assert(!picked.board.length)
+  if(['queue','inbox','capacity','worksheet','pipeline','timesheet','locations'].includes(name))assert(!picked.board.length)
   if(name==='cohort')assert(picked.board.includes('R110'))
   assert.equal(recommend(readBrief('dashboard',brief))[0]?.name,name)
   if(name!=='queue')assert.equal(fromRequest(offer,{kind:'portfolio'}).kind,'portfolio')
 }
+for(const text of [
+  "Map the status of our sites in a table for the operations team",
+  "Build a dashboard to map store IDs to region names in a table",
+  "Map the steps in our warehouse maintenance workflow in a dashboard.",
+  "Dashboard. Map our service outages in a timeline for each branch.",
+  "Bau mir ein Dashboard für Terminals. Eine Karte pro Standort mit Belegungswerten.",
+  "Dashboard für die Umsätze, eine Karte für jede Filiale und eine Tabelle darunter",
+  "Ein Dashboard mit Karten für unsere Filialen, die den Status und Umsatz je Filiale zeigen.",
+  "Build a control room for music stations and monitor their stream quality",
+  "Show power station capacity in a data table in the dashboard, only a pin for favorites.",
+  "Build a dashboard with cards for store outages, pin any location to the top of the list",
+  "Landing page for our operations platform with a map of outages by location.",
+  "Find the closest available bike station on the map.",
+  "Interaktive Karte unserer Verleihstationen für Besucher am Bodensee.",
+  "We need a list of the stores that need replenishment first.",
+  "Standorte auf einer Karte, Öffnungszeiten und eine Anfahrt für jede Filiale.",
+  "Auf einer Karte die nächste Ladestation zeigen, mit freien Plätzen.",
+  "A store locator web app with realtime stock, map pins and markers.",
+  "Bau eine interne Liste der Standorte mit freien Plätzen ohne Kartenansicht.",
+  "Internal route planner with several depots, markers and a map of all branches.",
+  "Create a data table of station status for the control room. No map."
+])assert.notEqual(fromRequest(text,{noImagegen:true}).context,'locations',text)
 for(const text of [
   "Landing page for an inventory spreadsheet",
   "Make a portfolio of apps to update stock across locations",

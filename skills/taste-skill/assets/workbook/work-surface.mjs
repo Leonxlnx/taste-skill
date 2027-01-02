@@ -3,6 +3,12 @@
 // The action tied to a workspace state outranks a similarly named shop
 // section. In a planner "booking" is a reservation of shared equipment.
 const guidance={
+  locations:{
+    layout:'Pair a compact list of sites with a map. Show operational priority and last observation in the list. Give the selected site one name, reading and next action across both views.',
+    entry:'State the area, units, priority rule and time. Keep the original map attribution visible. Keep unmapped records in the list. Use verified coordinates or a marked plan.',
+    detail:'Use stable location IDs. Group overlapping targets without dropping records. Make the same choice possible in the list. Separate unknown, stale and unavailable states from zero.',
+    action:'Confirm the selected site and quantities before assigning work. Let the user correct a draft. Keep a proposed change separate from a new observation or confirmed action.'
+  },
   timesheet:{
     layout:'Use one row per project or task and one dated column per workday. Let the totals align with the entries. On a narrow screen keep the project beside a selected day with its date, day total and whole week still available.',
     entry:'Keep the week, person, project and unit visible. Show the accepted duration format. Preserve blank entries, explicit zero and locked days as distinct states.',
@@ -75,6 +81,7 @@ export function workStep(name,role,index) {
 
 export function workSurface(name){
   const instruction={
+    locations:'Mount one map and list. Keep the same stable ID selected in both, even when two sites occupy one point.',
     timesheet:'Mount the dated project table with minute totals, correctable entries and a review before handoff.',
     monitor:'Mount the time series and source rows. Preserve the active timestamp and show the actual sampling interval.',
     pipeline:'Mount a working view of open opportunities and their next activity. Preserve the active deal and current filters.',

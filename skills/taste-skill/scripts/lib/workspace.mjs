@@ -125,7 +125,27 @@ function personalHours(text,working,staff=false){
   return entry&&(byJob||submit&&week||record&&!/\bhours of\b/.test(text))
 }
 
+// An operator inspecting sites on a map has a different task from
+// finding a shop, plotting a route or editing counts in a sheet.
+function mappedSites(text,working){
+  const desk=/\b(?:leitstand|leitstelle\w*|einsatzzentrale|betriebszentrale|control room|control cent(?:re|er)|operations? (?:team|desk|cent(?:re|er))|dispatch\w*|network operations|field ops|fleet ops)\b/.test(text)
+  // A card per branch, mapping IDs and pinning a row aren't spatial tasks.
+  const cards=/\b(?:karte[n]? (?:je|pro|fur jede\w*)|(?:status|info|kpi|umsatz)karten?|karten fur (?:die |unsere |alle )?(?:filialen|stationen|standorte))\b/.test(text)
+  const transform=/\bmap (?:the |our |from |each |all )?\w+\b.*\b(?:workflow|ids?|steps|to an? export|to (?:the |a |an )?\w+ names?|in (?:an? |the )?(?:data )?(?:timeline|table|spreadsheet))\b/.test(text)
+  const explicit=/\b(?:on (?:a |the )?map|maps? (?:of|and|with|view)|auf (?:einer |der )?karte|(?:stadt|land|standort|ubersichts)karte|kartenansicht|coordinates|koordinaten)\b/.test(text)
+  if((cards||transform)&&!explicit)return false
+  const map=/\b(?:maps?|mapped|pins|markers?|geographical|geographic|geospatial|geo ?map|kart(?:e|en|enansicht|enausschnitt)|(?:einsatz|stadt|netz|standort|betriebs|flotten|stations|land|ubersichts)karte[n]?|markierungen?|geografisch\w*)\b/.test(text)
+  const source=/\b(?:stations?|sites|depots?|hubs?|branch(?:es)?|stores?|warehouses?|locations?|outlets?|lockers?|abholfach\w*|kiosks?|docks?|chargers?|charging (?:points?|sites?)|bike share|bikeshare|fleet|vehicles?|vending machines?|standort\w*|filiale\w*|(?:\w+)?station(?:en)?|ladepunkt\w*|ladesaulen?|automaten|fahrzeuge?|verleihstellen?|werke|niederlassungen|schliessfach\w*|flotte\w*)\b/.test(text)
+  if(!source||(!map&&!desk)||/\b(?:store locator|near me|nearest|closest|offnungszeiten|in der nahe|nachstgelegen\w*|besucher\w*|trip planner|route planner|tourist\w*|anschluss|fahrplan\w*|radreise\w*|reiseplan\w*|reiseroute\w*|stations? along|indoor|floor ?plan|hallenplan|sitzplan|heat ?map|mind map|road ?map|site ?map|(?:music|radio|tv) stations?|customer journey|process map|credit card|gift card)\b/.test(text))return false
+  const restock=/\b(?:refill\w*|replenish\w*|restock\w*|rebalanc\w*|auffull\w*|aufzufull\w*|nachfull\w*|befull\w*|umverteil\w*|nachlief\w*|nachschub)\b/.test(text)
+  const readiness=/\b(?:monitor\w*|status\w*|prioriti\w*|conditions?|rank\w*|urgent\w*|outages?|fault\w*|maintenance|operational|offline|open issues|broken|alerts?|readings?|shortages?|remaining|stock|empty|occupancy|capacity|availability|storung\w*|wartung\w*|uberwach\w*|stationsnetz\w*|kapazitat\w*|auslastung\w*|belegung\w*|knapp\w*|fullstand\w*|fullstanden|verfugbarkeit\w*|engpass\w*|engpasse|bestand\w*|bestande\w*|dringend\w*|leer\w*|defekt\w*|ausfall\w*|ausfalle|pruf\w*|priorisier\w*|prioritat\w*)\b/.test(text)
+  const linked=/\b(?:list|rows?|table|side ?bar|markers?|pins?|select\w*|liste[nr]?|tabelle\w*|zeile\w*|auswahl|auswahlen|markierung\w*)\b/.test(text)
+  if(!map && /\b(?:lists?|tables?|rows?|grid|spreadsheet|tabelle\w*|liste\w*|zeile\w*)\b/.test(text))return false
+  return desk&&(map||restock||readiness)||map&&(restock||working&&(readiness||linked))
+}
+
 function deskPattern(text,working){
+  if(mappedSites(text,working))return 'locations'
   if(personalHours(text,working))return 'timesheet'
   if(countingTask(text,working))return 'worksheet'
   if (mail.test(text) && response.test(text) && (!batch.test(text)||composer.test(text))) return 'inbox'
@@ -173,6 +193,12 @@ export function operationalRequest(clean,kind) {
 }
 
 export const workspaces={
+  locations:{
+    focus:'map',
+    subject:'Operating status by physical location',
+    instructions:'Put an attributed map beside a short ranked list with the same IDs and time. State how urgency is measured. Select in either view. Keep the list available without tiles, and distinguish unplaced, old and missing readings from a known zero.',
+    test:'Select two sites at one position by keyboard. Keep the chosen ID during a resize and a refresh. Remove that ID and check the state. Compare the first priority to the source records, including a tie and a stale value.'
+  },
   timesheet:{
     focus:'reconcile',
     subject:'Hours entered by project and work date',

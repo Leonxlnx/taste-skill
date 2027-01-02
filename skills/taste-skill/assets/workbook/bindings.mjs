@@ -6,6 +6,9 @@ import { writeNew } from '../../scripts/lib/files.mjs'
 // it acts on in a single decision. Never introduce a medium or a feature
 // to justify a binding. English and German clues are hints, not copy.
 const options = [
+  ['locations','Select the same operating location on a map and in a list of site readings.',
+    /\b(?:inspect|select|monitor|review|überwach\w*|prüf\w*|auswählen)\b/,
+    /\b(?:station status map|depot map|charging station map|standortkarte|standorte auf der karte)\b/],
   ['timesheet','Keep project hours, dated entries and the week total together for review.',
     /\b(?:log|record|enter|submit|correct|erfass\w*|eintrag\w*|abgeb\w*)\b/,
     /\b(?:time ?sheets?|weekly project hours|zeiterfassung\w*|stundenzettel)\b/],
