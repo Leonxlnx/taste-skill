@@ -1,0 +1,36 @@
+/* The page supplies the typeface, size, weight and color. */
+[data-word-space] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: var(--word-gap, .075em);
+}
+[data-word-space] > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-word-space] > i {
+  display: block;
+  position: relative;
+  flex: 0 0 var(--slot-width, 1.14em);
+  height: var(--slot-height, .82em);
+  max-width: 100%;
+}
+[data-word-space] > i > img {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--slot-focus, 50% 50%);
+}
