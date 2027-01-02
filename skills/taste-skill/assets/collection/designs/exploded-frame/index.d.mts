@@ -13,6 +13,10 @@ export interface Options {
   /** Name of the toggle in press mode, e.g. "Show layers". */
   action?: string
   mode?: 'press' | 'scroll' | 'controlled'
+  /** In scroll mode, the top-sticky panel containing the host. Its parent owns the travel. */
+  pin?: HTMLElement
+  /** Start and end within the pin, e.g. [0.03, 0.82]. Default [0, 1]. */
+  range?: readonly [number, number]
   /** Initial position in [0, 1]. Defaults to the separated view. */
   initial?: number
   /** Time for the full travel, in milliseconds. Use 0 for instant movement. */

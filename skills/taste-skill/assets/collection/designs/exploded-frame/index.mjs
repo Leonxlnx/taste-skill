@@ -14,6 +14,12 @@ export function mount(root,options={}) {
   if(!['press','scroll','controlled'].includes(mode)||!Number.isFinite(ratio)||ratio<=0||
      !unit(initial)||!Number.isFinite(duration)||duration<0)throw Error('Check the assembly options')
   const doc=root.ownerDocument,win=doc.defaultView
+  const {pin,range=[0,1]}=options
+  if(pin!==undefined&&(mode!=='scroll'||pin?.ownerDocument!==doc||!pin?.parentElement||
+      typeof pin.contains!=='function'||!pin.contains(root)))throw Error('Use a containing sticky panel in scroll mode')
+  if(!Array.isArray(range)||range.length!==2||!unit(range[0])||!unit(range[1])||
+      range[1]<=range[0]||(!pin&&options.range!==undefined))throw Error('Use an increasing pinned range within [0, 1]')
+  const track=pin?.parentElement
   const stop=new win.AbortController(),signal=stop.signal
   const quiet=win.matchMedia('(prefers-reduced-motion: reduce)')
   const last=frames.length-1,button=mode==='press'
@@ -138,6 +144,22 @@ export function mount(root,options={}) {
   function measure(){
     follow=0
     if(quiet.matches||signal.aborted)return
+    if(pin){
+      const section=track.getBoundingClientRect()
+      const panel=pin.getBoundingClientRect()
+      const style=win.getComputedStyle(pin)
+      const inset=Number.parseFloat(style.top)
+      const span=section.height-panel.height
+      // The stage can be perfectly stationary throughout the turn. Measure
+      // its parent and the actual sticky panel, including a fixed nav inset.
+      if(style.position!=='sticky'||!Number.isFinite(inset)||panel.height<=0||span<=1){
+        show(initial)
+        return
+      }
+      const raw=(inset-section.top)/span
+      show((raw-range[0])/(range[1]-range[0]))
+      return
+    }
     const rect=stage.getBoundingClientRect()
     const h=win.innerHeight
     if(h>0&&rect.height>0)show((h*.82-rect.top-rect.height*.5)/(.64*h))
@@ -147,6 +169,8 @@ export function mount(root,options={}) {
   }
   function policy(){
     if(mode==='scroll'){
+      if(follow)win.cancelAnimationFrame(follow)
+      follow=0
       if(quiet.matches)show(initial)
       else measure()
     }else if(quiet.matches)show(goal)
@@ -155,7 +179,16 @@ export function mount(root,options={}) {
   if(mode==='scroll'){
     win.addEventListener('scroll',scroll,{passive:true,capture:true,signal})
     win.addEventListener('resize',scroll,{passive:true,signal})
-    if(win.ResizeObserver){observer=new win.ResizeObserver(scroll);observer.observe(stage)}
+    win.addEventListener('pageshow',scroll,{passive:true,signal})
+    if(win.ResizeObserver){
+      observer=new win.ResizeObserver(scroll)
+      observer.observe(stage)
+      if(pin){
+        observer.observe(pin)
+        observer.observe(track)
+        if(doc.body)observer.observe(doc.body)
+      }
+    }
   }
   quiet.addEventListener('change',policy,{signal})
   root.addEventListener('product:seek',e=>show(e.detail),{signal})

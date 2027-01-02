@@ -21,7 +21,52 @@ Use this where seeing the inside answers a question about a product. For an arti
 
 In `press` mode the whole object is one button. Click, Space and Enter reverse the travel. No slider is needed. A second activation during a turn reverses from the current position. Set `initial: 1` to show the parts at rest. The duration is for the full travel in milliseconds.
 
-In `scroll` mode the element's centre passing through the viewport controls progress. Use it in the document flow. In a sticky section, use `controlled` and send a normalized value from the parent section. A reduced-motion user sees the selected resting view with no scroll motion. In a controlled composition the host must also respect reduced motion.
+In `scroll` mode the object's centre passing through the viewport controls progress. A sticky panel stays in one place, so pass the panel as `pin` to measure the travel of its parent instead. In both cases reduced motion shows `initial` with no scroll motion.
+
+### A close view that stays in place
+
+Give the chapter one direct child, the sticky panel. Place its caption and the mounting element inside. Keep the chapter free of padding and borders along the travel axis. The CSS below reserves travel only when the panel fits. Choose the breakpoint from the actual subject, caption and available screen height. A phone held horizontally can benefit from a caption beside the object.
+
+```html
+<section class="unit" aria-label="Switch travel">
+  <div class="detail">
+    <div class="mechanism"></div>
+    <p>The spring pushes the stem back up after each press.</p>
+  </div>
+</section>
+```
+
+```css
+.detail { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(22rem, 80svh, 42rem); }
+.mechanism { min-height: 0; }
+@media (min-height: 32rem) and (prefers-reduced-motion: no-preference) {
+  .unit[data-ready] { height: 185svh; }
+  .unit[data-ready] > .detail { position: sticky; top: 0; height: 100svh; }
+}
+```
+
+```js
+import { mount } from './designs/exploded-frame/index.mjs'
+
+const section = document.querySelector('.unit')
+const pin = section.querySelector('.detail')
+const host = pin.querySelector('.mechanism')
+section.dataset.ready = ''
+const assembly = mount(host, {
+  ...options, mode: 'scroll', pin, initial: 1, range: [0.02, 0.82]
+})
+
+function destroy() {
+  assembly()
+  delete section.dataset.ready
+}
+```
+
+Pass a live element in JavaScript after both nodes are in the document. For React, read the panel ref at mount and return the cleanup from the same effect. Keep images and captions in the instance's data. The optional range gives the first two percent of travel to the closed view and the last eighteen percent to reading the open view. It defaults to `[0, 1]`. The panel may have a fixed top inset. A stationary layout with no travel, or a panel whose sticky positioning has been turned off, shows the resting frame. Use a single native page scrollbar.
+
+### Driven by another action
+
+Use `controlled` if another element owns the timeline. Respect reduced motion in the host. Pass a new destination even if its image is still on screen. It cancels any in-flight move away from that frame.
 
 ```js
 import { mount } from './designs/exploded-frame/index.mjs'

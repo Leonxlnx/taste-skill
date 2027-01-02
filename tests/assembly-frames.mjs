@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { mount } from '../skills/taste-skill/assets/collection/designs/exploded-frame/index.mjs'
 
-function setup(options={}) {
+function setup(options={},pinned=false) {
   const sink=[],seen=[],failures=[],jobs=new Map(),quiet=new EventTarget()
   const pending=new Map(),frames=['0','1','2','3','4']
   let token=0
@@ -33,11 +33,29 @@ function setup(options={}) {
     requestAnimationFrame:cb=>{jobs.set(++token,cb);return token},
     cancelAnimationFrame:n=>jobs.delete(n)
   })
+  let observer,disconnected=false
+  const observed=new Set()
+  win.ResizeObserver=class {
+    constructor(callback){observer=callback}
+    observe(el){observed.add(el)}
+    disconnect(){observed.clear();disconnected=true}
+  }
   const root=Object.assign(new Node(),{ownerDocument:{defaultView:win,createElement:()=>new Node()}})
-  const api=mount(root,{frames,description:'Keyboard assembly',initial:0,duration:100,
+  const layout={height:900,inset:65,top:65,span:800,position:'sticky'}
+  const track={getBoundingClientRect:()=>({height:layout.height+layout.span,top:layout.top})}
+  const pin={contains:x=>x===root,ownerDocument:root.ownerDocument,parentElement:track,
+    getBoundingClientRect:()=>({top:layout.inset,height:layout.height})}
+  win.getComputedStyle=el=>{
+    assert.equal(el,pin)
+    return {position:layout.position,top:layout.inset+'px'}
+  }
+  const api=mount(root,{...(pinned?{mode:'scroll',pin}:{}),frames,description:'Keyboard assembly',initial:0,duration:100,
     onFailure:(_,i)=>failures.push(i),onFrame:(i,n)=>{assert.equal(n,5);seen.push(i)},...options})
   const settle=()=>new Promise(resolve=>setImmediate(resolve))
-  return {api,seen,sink,failures,jobs,pending,settle,
+  return {api,seen,sink,failures,jobs,pending,settle,layout,observed,pin,track,
+    disconnected:()=>disconnected,resize:()=>observer(),
+    event:name=>win.dispatchEvent(new Event(name)),
+    scroll(t){layout.top=layout.inset-t*layout.span;win.dispatchEvent(new Event('scroll'))},
     async finish(index,failed=false) {
       assert.ok(pending.has(index),'expected request '+index)
       const d=pending.get(index)
@@ -48,7 +66,7 @@ function setup(options={}) {
       assert.deepEqual(sink.map(Number),seen)
     },
     tick(time){const work=[...jobs.values()];jobs.clear();work.forEach(cb=>cb(time))},
-    reduce(){quiet.matches=true;quiet.dispatchEvent(new Event('change'))}
+    reduce(enabled=true){quiet.matches=enabled;quiet.dispatchEvent(new Event('change'))}
   }
 }
 
@@ -134,5 +152,69 @@ function setup(options={}) {
   assert.equal(c.pending.size,0)
   assert.deepEqual(c.failures,[0,4])
   c.api()
+}
+{
+  // The object itself never changes its viewport position. The sticky panel
+  // is shorter than the viewport and begins below a pinned navigation bar.
+  const c=setup({initial:1,range:[.1,.9]},true)
+  await c.finish(0)
+  assert.ok(c.observed.has(c.track)&&c.observed.has(c.pin))
+  c.scroll(.1)
+  c.scroll(.3)
+  assert.equal(c.jobs.size,1)
+  c.tick(16)
+  await c.finish(1)
+  c.scroll(.75)
+  c.tick(32)
+  c.scroll(.3)
+  c.tick(48)
+  await c.finish(3)
+  assert.deepEqual(c.seen,[0,1],'skip a late pose when returning to the displayed frame')
+  c.scroll(.9)
+  c.tick(64)
+  await c.finish(4)
+  c.layout.span=1440
+  c.resize()
+  c.tick(80)
+  await c.finish(2)
+  c.scroll(-.5)
+  c.reduce()
+  assert.equal(c.jobs.size,0)
+  await c.settle()
+  assert.deepEqual(c.seen,[0,1,4,2,4])
+  c.scroll(.5)
+  assert.equal(c.jobs.size,0)
+  c.reduce(false)
+  await c.settle()
+  assert.equal(c.seen.at(-1),2)
+  c.layout.position='static'
+  c.event('resize')
+  c.tick(96)
+  await c.settle()
+  assert.equal(c.seen.at(-1),4,'a shorter non-sticky layout uses the resting pose')
+  c.layout.position='sticky'
+  c.layout.span=0
+  c.resize()
+  c.tick(112)
+  await c.settle()
+  assert.equal(c.seen.at(-1),4,'no travel means no pin')
+  c.layout.span=1200
+  c.layout.top=65
+  c.event('pageshow')
+  c.tick(128)
+  await c.settle()
+  assert.equal(c.seen.at(-1),0,'read on history restoration')
+  c.scroll(.75)
+  c.api()
+  c.scroll(1)
+  assert.ok(c.disconnected())
+  assert.equal(c.jobs.size,0)
+}
+assert.throws(()=>setup({mode:'press'},true),/panel/)
+assert.throws(()=>setup({pin:null,mode:'scroll'}),/panel/)
+assert.throws(()=>setup({pin:{},mode:'scroll'}),/panel/)
+assert.throws(()=>setup({mode:'scroll',range:[0,1]}),/range/)
+for(const range of [null,[],[1,0],[.5,.5],[0,2],[0,NaN],[0,1,1]]){
+  assert.throws(()=>setup({range},true),/range/)
 }
 console.log('Assembly frame checks passed')
