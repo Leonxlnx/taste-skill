@@ -42,6 +42,8 @@ export interface Options {
   initial: number
   /** Transition duration in milliseconds. */
   duration: number
+  /** Optional first-view key demonstration in ms. Zero by default. */
+  entrance?: number
   interactive: boolean
   /** Enable direct selection on caps with an unambiguous binding. Defaults to true in interactive mode. */
   keyPress?: boolean
@@ -58,3 +60,6 @@ export interface Options {
  * In command pad mode use {index: null} for rests or {index, pressed} for key travel.
  */
 export declare function mount(root: HTMLElement, options: Options): () => void
+
+/** Normalized press depth of one key at progress 0–1. List modifiers first. */
+export declare function pressDepth(progress:number, index?:number, count?:number):number

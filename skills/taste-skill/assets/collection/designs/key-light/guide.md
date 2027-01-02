@@ -33,6 +33,28 @@ For a small instrument, tool palette or set of macros, use `commandsOnKeys: true
 
 To follow an external timeline, dispatch `new CustomEvent('shortcut:seek', {detail:{index}})` on the mount node. Use an existing zero-based shortcut index. In a command pad layout, add `pressed: true` for contact, repeat with `pressed: false` for the release, then send `index: null` for a rest. Derive these changes from the audio or video position so seeking, repeated beats and pauses stay synchronized. Seeking does not call `onSelect`, so a playback head cannot write back into the score. Do not trap system shortcuts or the user's page scroll. On removal, call the returned cleanup function.
 
+### Show a chord once
+
+A first demonstration can teach the order of a shortcut. Set `entrance` in milliseconds and put the modifiers first in `shortcuts[initial].keys`. With `["Shift", "D"]`, Shift goes down, D follows, then D comes up before Shift. The selected keys stay lit when the gesture ends. The command name remains still. A narrow host zooms out just enough to include both ends, then returns to its normal crop when a nearer command is chosen.
+
+The sample uses 1120 ms. Omit the option or set it to zero for a still start. The gesture waits for the keyboard to enter the viewport. It runs once in the foreground and yields immediately on focus, press, seek or reduced motion. A missing or ambiguous key, zero transition duration or inline command pad always uses the resting view. No application command fires during the demonstration.
+
+For a hardware page, use the same timing on a model or a strip of exposures. Photograph the key in one place from released to fully pressed. Keep the plate and camera still. On each frame, measure the progress of the complete shortcut from zero to one.
+
+```js
+import { pressDepth } from "./designs/key-light/index.mjs"
+
+function showShortcut(progress, caps) {
+  caps.forEach((cap, index) => {
+    const depth = pressDepth(progress, index, caps.length)
+    const pose = Math.round(depth * (cap.frames - 1))
+    cap.strip.style.transform = "translateY(" + (-100 * pose / cap.frames) + "%)"
+  })
+}
+```
+
+Each `strip` is a vertical sheet inside a clipped, single-frame window. Start only after the sheets have decoded. Under reduced motion keep the captions and resting exposures visible. The same depth can drive a stem in millimetres or a key in a product rendering.
+
 ## Verify
 
 1. Confirm row lengths, shifted legends and chord membership in a desktop host and a 390 px container. Check a command on the leftmost and rightmost keys.

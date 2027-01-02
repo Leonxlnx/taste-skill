@@ -19,6 +19,7 @@
   "icon": "media/pixelart/camera.png",
   "initial": 3,
   "duration": 390,
+  "entrance": 1120,
   "interactive": true,
   "shortcuts": [
     {

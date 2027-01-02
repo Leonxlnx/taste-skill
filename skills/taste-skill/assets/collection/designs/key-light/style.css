@@ -20,7 +20,9 @@
   overflow:hidden;
   mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent);
 }
+.key-light .kl-strip {transform:translateY(calc(-1 * var(--kl-trim,0px)))}
 .key-light .kl-bed {
+  transform:translateY(var(--kl-trim,0px));
   mask-image:linear-gradient(180deg,rgba(0,0,0,calc(1 - var(--kl-fade))),#000 65%);
 }
 .key-light .kl-plate {
@@ -30,7 +32,11 @@
   background:var(--kl-case);
   box-shadow:inset 0 0 0 1px #ffffff10, inset 0 -2px 6px #0005, 0 2px 3px #0004;
   border-radius:calc(var(--kl-unit)*.26);
-  transition:transform var(--kl-duration) cubic-bezier(.22,.74,.15,1);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .key-light.kl-shifting :is(.kl-plate,.kl-bed,.kl-strip) {
+    transition:transform var(--kl-duration) cubic-bezier(.22,.74,.15,1);
+  }
 }
 .key-light .kl-key {
   position:absolute;
@@ -41,7 +47,7 @@
   border-radius:var(--kl-radius);
   background:linear-gradient(170deg,transparent 28%,#fff1 109%),var(--kl-cap);
   color:var(--kl-ink);
-  font-size:var(--kl-legend);
+  font-size:calc(var(--kl-legend) * var(--kl-legibility,1));
   font-weight:inherit;
   box-shadow:inset 0 1px 1.5px #ffffff20, inset 0 0 0 1px #ffffff0a,
     inset 0 calc(-1 * var(--kl-depth)) 2px #0002, 0 1px 2px #0006;
@@ -170,6 +176,12 @@
 .key-light.kl-inline .kl-command .kl-glyph {width:52%;height:52%}
 @media (hover:hover) {
   .key-light button.kl-command:hover {border-color:#ffffff30;opacity:1!important}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .key-light .kl-key.kl-playing {
+    transform:translateY(calc(var(--kl-depth) * var(--kl-travel,0)));
+    transition-property:color,box-shadow;
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   .key-light .kl-plate,.key-light .kl-key,.key-light .kl-key::before,.key-light .kl-key::after,.key-light .kl-command {transition:none}

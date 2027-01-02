@@ -185,15 +185,31 @@ export function mount(root, options = {}) {
     }
     stop=win.requestAnimationFrame(render)
   }
+  function selectedKeys(){
+    const chord=silent?[]:shortcuts[current]?.keys||[]
+    return keys.filter(k=>chord.includes(k.key))
+  }
   function expose(animate=false) {
-    const chord = silent ? [] : shortcuts[current]?.keys || []
-    const active = keys.filter(k => chord.includes(k.key))
-    const left = Math.min(...active.map(k => k.x))
-    const right = Math.max(...active.map(k => k.x))
-    const maxShift = Math.max(0, ((span + .32) * unit - width) / 2)
-    const center = active.length ? (left + right) / 2 : span / 2
-    const shift = limit((span / 2 - center) * unit, -maxShift, maxShift)
-    plate.style.transform = 'translate3d(calc(-50% + ' + shift + 'px),-50%,0)'
+    const active=selectedKeys()
+    const left=Math.min(...active.map(k=>k.x-k.u/2))
+    const right=Math.max(...active.map(k=>k.x+k.u/2))
+    const center=active.length?(left+right)/2:span/2
+    // A wide shortcut can cross the phone crop. Keep the two outside
+    // edges on screen without shrinking the ordinary one-key commands.
+    const scale=active.length>1?Math.min(1,width/((right-left+.32)*unit)):1
+    const pitch=unit*scale
+    // Apply the very first transform immediately. A transition from 'none'
+    // would send the right half of the keyboard off stage on first paint.
+    host.classList.toggle('kl-shifting',animate)
+    set('trim',((unit-pitch)*rows.length/4)+'px')
+    set('legibility',Math.min(1.24,1/Math.sqrt(scale)))
+    const maxShift=Math.max(0,((span+.32)*pitch-width)/2)
+    const shift=limit((span/2-center)*pitch,-maxShift,maxShift)
+    plate.style.transform='translate3d(calc(-50% + '+shift+'px),-50%,0) scale('+scale+')'
+    light(preview?preview.parts.slice(0,preview.lit):active)
+    arrange(animate)
+  }
+  function light(active){
     for (const key of keys) {
       const distance = Math.min(...active.map(neighbor => {
         const dx = Math.max(0, Math.abs(neighbor.x - key.x) - (key.u + neighbor.u) / 2 + 1)
@@ -202,9 +218,78 @@ export function mount(root, options = {}) {
       key.cap.classList.toggle('kl-on', active.includes(key))
       key.cap.style.setProperty('--kl-reflection', Math.max(0, 1 - distance / 2.22) * glow)
     }
-    arrange(animate)
+  }
+  // Keep the command selected and the plate stationary while only its
+  // caps move. An external seek or a visitor action always takes priority.
+  let preview=null
+  function finishPreview(){
+    if(!preview)return
+    const {observer,frame,parts}=preview
+    preview=null
+    observer.disconnect()
+    if(frame)win.cancelAnimationFrame(frame)
+    for(const {cap} of parts){
+      cap.classList.remove('kl-playing')
+      cap.style.removeProperty('--kl-travel')
+    }
+    light(selectedKeys())
+  }
+  function perform(){
+    if(!preview||preview.frame||!preview.visible||doc.hidden||!width)return
+    const {parts,ms}=preview
+    let previous,elapsed=0
+    const step=now=>{
+      if(!preview)return
+      if(doc.hidden||motion.matches)return finishPreview()
+      if(previous!=null)elapsed+=Math.min(now-previous,64)
+      previous=now
+      if(elapsed>=ms)return finishPreview()
+      const progress=elapsed/ms
+      let level=0
+      parts.forEach(({cap},i)=>{
+        const travel=pressDepth(progress,i,parts.length)
+        if(travel>=.25||progress>=.5)level=i+1
+        cap.style.setProperty('--kl-travel',travel.toFixed(3))
+      })
+      // Only recompute the light spill at the point of contact.
+      if(level!==preview.lit){
+        preview.lit=level
+        light(parts.slice(0,level))
+      }
+      preview.frame=win.requestAnimationFrame(step)
+    }
+    preview.frame=win.requestAnimationFrame(step)
+  }
+  function prepare(){
+    const ms=num(options.entrance,0,0,2600)
+    if(!ms||!duration||inline||!count||motion.matches||!win.IntersectionObserver)return
+    const ids=shortcuts[current].keys
+    const parts=ids.map(id=>keyIndex.get(id))
+    if(!parts.length||parts.length>5||new Set(parts).size!==parts.length||
+      parts.some(k=>!k)||selectedKeys().length!==parts.length)return
+    const observer=new win.IntersectionObserver(entries=>{
+      if(!preview)return
+      const e=entries[entries.length-1]
+      // A deck inside a very short frame cannot reach the trigger. Keep the
+      // shortcut readable there even if the frame never expands.
+      if(e.isIntersecting&&e.boundingClientRect.height*.48>win.innerHeight)return finishPreview()
+      preview.visible=e.isIntersecting&&e.intersectionRatio>=.48
+      if(!e.isIntersecting&&preview.frame)finishPreview()
+      else perform()
+    },{threshold:[0,.48]})
+    preview={observer,parts,ms:Math.max(400,ms),frame:0,lit:0,visible:false}
+    for(const {cap} of parts)cap.classList.add('kl-playing')
+    light([])
+    observer.observe(bed)
+    listen(host,'focusin',finishPreview)
+    listen(host,'pointerdown',finishPreview)
+    listen(doc,'visibilitychange',()=>{
+      if(doc.hidden&&preview?.frame)finishPreview()
+      else perform()
+    })
   }
   function select(index, focus, notify = true) {
+    finishPreview()
     if (!count) return
     silent=false
     current = wrap(index)
@@ -223,6 +308,7 @@ export function mount(root, options = {}) {
       return
     }
     if (!Number.isInteger(index) || index<0 || index>=count) return
+    finishPreview()
     if(inline){
       if(event.detail?.pressed)hold(index)
       else releaseKeys()
@@ -256,6 +342,7 @@ export function mount(root, options = {}) {
       })
     }
     expose()
+    perform()
   }
   // Project a tap onto an existing command, never onto the application.
   // A direct binding wins over a modified one. Shared modifiers are inert.
@@ -347,6 +434,7 @@ export function mount(root, options = {}) {
     listen(host, 'pointercancel', release)
     listen(host, 'pointerleave', release)
   }
+  prepare()
   const observer = new win.ResizeObserver(layout)
   observer.observe(host)
   // Late fonts and translated labels change chip widths without resizing the host.
@@ -356,9 +444,10 @@ export function mount(root, options = {}) {
   if(!inline)for(const {element} of chips)captions.observe(element)
   layout()
   if (doc.fonts) doc.fonts.ready.then(() => { if (!disposed) arrange() })
-  listen(motion, 'change', () => { if (!disposed) arrange() })
+  listen(motion, 'change', () => { if (!disposed) { finishPreview(); arrange() } })
   return () => {
     disposed = true
+    finishPreview()
     if(stop)win.cancelAnimationFrame(stop)
     releaseKeys()
     if (drag && host.hasPointerCapture(drag.id)) host.releasePointerCapture(drag.id)
@@ -367,4 +456,13 @@ export function mount(root, options = {}) {
     events.abort()
     host.remove()
   }
+}
+
+// One complete gesture, from a resting key through contact and back.
+// The first modifier goes down first and releases last. Sample the same
+// stroke for a CSS key, a 3D model or a strip of product photographs.
+export function pressDepth(progress,index=0,count=1){
+  const rank=count>1?Math.max(0,Math.min(1,index/(count-1))):.5
+  const t=Math.max(0,Math.min(1,(progress-.16*rank)/.14,(1-.18*rank-progress)/.15))
+  return t*t*(3-2*t)
 }
