@@ -84,6 +84,23 @@ if(!process.argv.includes('--no-browser')){
       }
     }
     console.log('PASS visible video pixels, frozen footage, nested markers and a short window without the subject motion')
+    const reel=local.url(path.join(dir,'reel.html'))
+    const {sites:[run]}=await inspectVisits([reel],{sizes:[[660,568]],modes:[false,true],software:true,strict:false,wait:280,pace:710})
+    const [rolling,quiet]=run.views
+    const frames=k=>rolling.result.find(x=>x.code===k)
+    for(const k of ['swap','src']){
+      assert.ok(frames(k)?.photoChanges>=2,k+' changed photographs '+JSON.stringify(frames(k)))
+      assert.ok(rolling.moving.includes(k))
+    }
+    for(const k of ['same','siblings','parent'])assert.equal(frames(k).changed,0,k)
+    assert.deepEqual(quiet.moving,[])
+    const loss=v=>v.notes.filter(s=>s.includes('sticky view'))
+    assert.equal(loss(rolling).length,2,JSON.stringify(loss(rolling)))
+    assert.ok(loss(rolling).some(t=>t.includes('Padding')))
+    assert.ok(loss(rolling).some(t=>t.includes('Overflow')))
+    assert.deepEqual(loss(quiet),[])
+    assert.doesNotMatch(JSON.stringify(rolling),/data:image|base64/)
+    console.log('PASS changing photographs in one slot, identical swaps, neighbours and early sticky exits')
     const source=local.url(path.join(dir,'index.html'))
     const urls=[source+'?missing',source]
     const results=(bad,good,kind,name)=>{

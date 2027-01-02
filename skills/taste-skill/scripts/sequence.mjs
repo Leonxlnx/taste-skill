@@ -263,6 +263,7 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
    return false
  }
  const visits=new Map(),paintedFrames=new WeakMap(),appearance=new WeakMap()
+ const photographSlots=new WeakMap()
  const watch='[data-motion],[data-component]'
  // Sample the owner and a bounded set of the visible elements that it
  // paints. A child can move inside a perfectly still box. Scrolling past a
@@ -323,13 +324,26 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
    const b=rect(node)
    if(!display(node,b))return
    let ink=null,any=false,delta=false,paintedCanvas=false
-   let photo=false
+   let photo=false,photoDelta=false
    const photographs=node.matches('img')?[node]:all('img',node).slice(0,5)
-   for(const img of photographs){
+   const before=photographSlots.get(node)||[],slots=[]
+   for(const [index,img] of photographs.entries()){
      if(img.closest(watch)!==node||!display(img))continue
      photo=true
-     if(img.complete&&img.naturalWidth>1&&painted(img)?.drawn){any=true;break}
+     if(!img.complete||img.naturalWidth<=1)continue
+     const frame=painted(img)
+     if(!frame?.drawn)continue
+     any=true
+     // Some players replace a decoded image, others update its source in
+     // place. Match the same element or a vacated slot under the same owner.
+     // Two photographs entering the viewport in turn are separate objects.
+     const parent=img.parentElement
+     const old=before.find(a=>a.img===img)||
+       before.find(a=>a.parent===parent&&a.index===index&&!a.img.isConnected)
+     if(old&&difference(old.frame,frame))photoDelta=true
+     slots.push({index,img,parent,frame})
    }
+   if(before.length||slots.length)photographSlots.set(node,slots)
    const seq=node.matches('canvas')?[node]:all('canvas',node).slice(0,5)
    for(const canvas of seq){
      if(canvas.closest(watch)!==node||!display(canvas))continue
@@ -365,9 +379,10 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
    rec.samples++
    rec.coverage=Math.max(rec.coverage,+(area/(width*height)*100).toFixed(2))
    rec.last=t
-   if(delta||videoDelta||owner||content){
+   if(delta||photoDelta||videoDelta||owner||content){
      rec.changed++
      if(host)host.changes++
+     if(photoDelta)rec.photoChanges=(rec.photoChanges||0)+1
      if(videoDelta)rec.videoChanges=(rec.videoChanges||0)+1
      if(delta)rec.bitmapChanges=(rec.bitmapChanges||0)+1
      if(owner)rec.hostChanges=(rec.hostChanges||0)+1
@@ -402,10 +417,45 @@ export async function watchVisit({selectors,pace=780,wait=620,strict=true,focuse
    return Number(input.min)===0&&Math.abs(Number(input.max)-media.duration)<.1&&step>0&&step<=1&&
      Math.abs(input.valueAsNumber-media.currentTime)<=Math.max(step,.1)
  }
+ // One sticky panel intended to fill a long chapter can scroll away
+ // completely if an ancestor clips it or the extra height is only padding.
+ // Observe the actual position twice, without seeking, rewriting or counting
+ // a sticky navigation bar, an article with other content or an inner scroller.
+ const pinChecks=new Map()
+ function inspectPin(host,section,box){
+   if(reduced||focused||box.height<height*1.55||box.width<width*.68)return
+   if(!pinChecks.has(host)){
+     if(host.childElementCount>15||(['auto','scroll'].includes(getComputedStyle(host).overflowY)&&host.scrollHeight>host.clientHeight+1)){
+       pinChecks.set(host,null)
+       return
+     }
+     const nodes=Array.from(host.children)
+     const panels=nodes.filter(el=>{
+       const style=getComputedStyle(el)
+       if(style.position==='fixed'||style.position==='absolute'||style.display==='none')return false
+       const b=rect(el)
+       return b.height>height*.12&&b.width>width*.15
+     })
+     const panel=panels.length===1&&panels[0]
+     const css=panel&&getComputedStyle(panel)
+     const top=css&&parseFloat(css.top)
+     const usable=panel&&css.position==='sticky'&&Number.isFinite(top)&&top>=0&&top<=height*.12
+     pinChecks.set(host,usable?{panel,count:0,top}:null)
+   }
+   const test=pinChecks.get(host)
+   if(!test||test.count>1||box.top>-height*.2||box.bottom<height*1.08)return
+   const {panel,top}=test,r=rect(panel)
+   if(!panel.isConnected||r.width<width*.65||r.height<height*.64||r.height>height*1.08)return
+   const style=getComputedStyle(panel)
+   if(style.position!=='sticky'||style.transform!=='none'||style.translate!=='none')return
+   if(r.top>=top-height*.17){test.count=0;return}
+   if(++test.count===2)note(section.name+' lost its sticky view while the chapter still filled the screen. Check the scroll container and the height inside its padding.')
+ }
  function record(t){
     sections.forEach((info,i)=>{
      const n=targets[i],b=rect(n)
      if(b.top>=height||b.bottom<=0)return
+     inspectPin(n,info,b)
      if(info.samples++===0)info.appears=t
      const distance=Math.abs((b.top+b.bottom-height)*.5)
      const prev=readings.get(n)

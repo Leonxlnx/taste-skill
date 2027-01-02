@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion inside a pinned display</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;font:18px/1.3 system-ui}
+.stage{height:225vh}
+.stage>div,.padding>div,.blocked>div,.with-copy>div{position:sticky;top:0;height:100vh;display:grid;place-content:center}
+.stage>div{background:#ffdf8a}
+h1,h2{font-size:23px}
+img{display:block;width:94px;height:76px}
+#row{display:flex;gap:12px}
+#siblings{height:auto;min-height:100vh}
+#siblings img{width:45%;height:90vh}
+.padding{padding-bottom:125vh}
+.blocked{height:225vh;overflow-x:hidden}
+.with-copy{height:225vh;overflow:hidden}
+.with-copy p{height:100vh;margin:0}
+@media (prefers-reduced-motion: reduce){
+  .stage,.blocked,.with-copy{height:auto}
+  .padding{padding-bottom:0}
+  main [data-chapter]>div{position:relative}
+}
+</style>
+<main>
+<section data-chapter="Pinned" class="stage">
+  <div>
+    <h1>One picture at a time</h1>
+    <div id="row" data-component="parent">
+      <span data-component="swap"><img alt="One"></span>
+      <span data-component="same"><img alt="Two"></span>
+      <span data-component="src"><img alt="Three"></span>
+    </div>
+  </div>
+</section>
+<section data-chapter="Neighbours" id="siblings" data-component="siblings">
+  <img alt="Above"><img alt="Below">
+</section>
+<section data-chapter="Padding" class="padding"><div><h2>One view</h2></div></section>
+<section data-chapter="Overflow" class="blocked"><div><h2>Another view</h2></div></section>
+<section data-chapter="Story" class="with-copy">
+ <div><h2>Following text</h2></div>
+ <p>The next block has its own reading space.</p>
+</section>
+</main>
+<script>
+const frame=document.createElement('canvas'),g=frame.getContext('2d')
+frame.width=94;frame.height=76
+const pictures=Array.from({length:18},(_,i)=>{
+  g.fillStyle='#fffeed';g.fillRect(0,0,94,76)
+  g.fillStyle='#241803';g.fillRect(3+i*4,10,14,54)
+  return frame.toDataURL()
+})
+const query=name=>document.querySelector('[data-component="'+name+'"] img')
+const first=query('siblings')
+first.src=pictures[0];first.nextElementSibling.src=pictures[14]
+let step=-1
+function draw(){
+  const index=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.min(17,Math.floor(scrollY/innerHeight*13))
+  if(index===step)return
+  step=index
+  for(const name of ['swap','same','src']){
+    const el=query(name)
+    const photo=name==='src'?el:el.cloneNode()
+    photo.src=pictures[name==='same'?0:index]
+    if(el!==photo)el.replaceWith(photo)
+  }
+}
+draw()
+addEventListener('scroll',draw,{passive:true})
+</script>
+</html>
