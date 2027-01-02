@@ -236,6 +236,7 @@ function pauseButton(loop) {
 }
 function loops() {
   const els = [...document.querySelectorAll('[data-m-loop]')].filter(el => !el.__mLoop);
+  if (!els.length) return;
   for (const el of els.filter(invalidLoop)) {
     el.__mLoop = true;
     el.classList.add('is-m-paused');
@@ -586,16 +587,26 @@ function splitLines(el, open = false) {
   words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines.at(-1).push(w.firstChild); });
   return { lines, restore() { el.replaceChildren(own); el.classList.remove('m-split', 'm-split--open'); if (!label) el.removeAttribute('aria-label'); } };
 }
+// Finish only animations started by this module. The page can have a player
+// or an independent Web Animation on the same element.
+const entrances = new Set();
+function entrance(el, frames, options) {
+  const animation = el.animate(frames, options);
+  entrances.add(animation);
+  const forget = () => entrances.delete(animation);
+  animation.finished.then(forget, forget);
+  return animation;
+}
 // headline lines rise from their masks, one line after the other; resolves when the last has landed
 function riseLines(el, delay = 0) {
   const split = splitLines(el);
-  if (!split) return { end: delay, done: el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' }).finished };
+  if (!split) return { end: delay, done: entrance(el, [{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' }).finished };
   const anims = [];
-  split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }], { duration: 900, delay: delay + i * 90, easing: OUT, fill: 'backwards' }))));
+  split.lines.forEach((words, i) => words.forEach(w => anims.push(entrance(w, [{ translate: '0 105%' }, { translate: '0 0' }], { duration: 900, delay: delay + i * 90, easing: OUT, fill: 'backwards' }))));
   const done = Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
   return { end: delay + split.lines.length * 90, done };
 }
-const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
+const rise = (el, delay) => entrance(el, [{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
 
 /* ---------------------------------------------------------------- the hero entrance (references/motion.md)
    <section class="hero" data-enter="...">, one of a dealt deck. Every dealt one moves the picture or window and the
@@ -618,7 +629,7 @@ const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'settle', 'aperture'
 const FADE = [{ opacity: 0 }, { opacity: 1 }];
 const RISE = px => [{ opacity: 0, translate: `0 ${px}px` }, { opacity: 1, translate: '0 0' }];
 // the id tells the motion audit this is the kit's dealt entrance, which may move a picture or window past a reveal's 16px
-const heroAnim = (el, frames, o) => el.animate(frames, { id: 'kit-hero-entrance', easing: OUT, fill: 'backwards', ...o });
+const heroAnim = (el, frames, o) => entrance(el, frames, { id: 'kit-hero-entrance', easing: OUT, fill: 'backwards', ...o });
 // HERO_RISE: the headline's travel in the entrance (a reveal keeps 16px); the blocks after it rise 20px
 const HERO_RISE = 28, BLOCK_RISE = 20;
 const painted = el => {
@@ -742,13 +753,13 @@ function enterHero(hero) {
       block.setAttribute('aria-hidden', 'true');
       Object.assign(block.style, { left: first.left - box.left + 'px', top: first.top - box.top + 'px', width: last.right - first.left + 'px', height: first.height + 'px' });
       h1.append(block);
-      anims.push(block.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: 300, delay: Math.min(i, 3) * 20, easing: ease(), fill: 'both' }));
+      anims.push(entrance(block, [{ scale: '1 1' }, { scale: '0 1' }], { duration: 300, delay: Math.min(i, 3) * 20, easing: ease(), fill: 'both' }));
     }
     end = 300 + Math.min(split.lines.length - 1, 3) * 20;
   } else {
     // stagger and set-type: the lines rise from their masks, 80ms apart, 800ms each (three lines are in by 1.04s)
     const loud = variant === 'set-type';
-    split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }],
+    split.lines.forEach((words, i) => words.forEach(w => anims.push(entrance(w, [{ translate: '0 105%' }, { translate: '0 0' }],
       { duration: loud ? 300 : 800, delay: after + Math.min(i, 3) * (loud ? 20 : 80), easing: loud ? ease() : OUT, fill: 'backwards' }))));
     end = after + (loud ? 300 + Math.min(split.lines.length - 1, 3) * 20 : Math.min(split.lines.length, 3) * 80 + 40);
   }
@@ -775,7 +786,7 @@ function armCount(el) {
   return { run(delay) {
     const t0 = performance.now() + delay, ms = +el.dataset.mCountMs || 1400;
     const step = now => {
-      const k = Math.max(0, Math.min(1, (now - t0) / ms));
+      const k = !live() ? 1 : Math.max(0, Math.min(1, (now - t0) / ms));
       span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
       if (k < 1) requestAnimationFrame(step);
     };
@@ -806,7 +817,7 @@ function riseWords(el, delay, chars) {
     return cs;
   });
   const step = Math.min(chars ? 22 : 45, 400 / Math.max(1, parts.length - 1));
-  const anims = parts.map((p, i) => p.animate([{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: delay + i * step, easing: OUT, fill: 'backwards' }));
+  const anims = parts.map((p, i) => entrance(p, [{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: delay + i * step, easing: OUT, fill: 'backwards' }));
   Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
 }
 let revealIO = null;
@@ -829,18 +840,18 @@ function revealPicture(el, delay) {
   const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'fade';
   const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
   if (how === 'fade') {
-    el.animate([{ opacity: 0, translate: `${x} calc(${y} + ${QUIET_RISE}px)` }, { opacity: 1, translate: `${x} ${y}` }],
+    entrance(el, [{ opacity: 0, translate: `${x} calc(${y} + ${QUIET_RISE}px)` }, { opacity: 1, translate: `${x} ${y}` }],
       { id: 'kit-picture-reveal', duration: QUIET_MS, delay, easing: QUIET, fill: 'backwards' });
     return;
   }
   if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
-    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    entrance(el, [{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
     const pic = el.matches('img, video') ? null : el.querySelector('img, video');
     const crops = pic && pic.parentElement && getComputedStyle(pic.parentElement).overflowX !== 'visible';
-    if (crops) pic.animate(settleFrames(pic, 1.06), { id: 'kit-picture-reveal', duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    if (crops) entrance(pic, settleFrames(pic, 1.06), { id: 'kit-picture-reveal', duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return;
   }
-  el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
+  entrance(el, [{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
     { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
 }
 const riseOrPicture = (el, delay) => (isPicture(el) ? revealPicture(el, delay) : rise(el, delay));
@@ -848,23 +859,23 @@ function play(el, delay) {
   const kind = kindOf(el);
   el.classList.add('is-in');
   if (kind === 'words' || kind === 'chars') { riseWords(el, delay, kind === 'chars'); return delay + 160; }
-  if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
-  if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
+  if (kind === 'blur') { entrance(el, [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
+  if (kind === 'fade') { entrance(el, RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
   if (kind === 'picture') { revealPicture(el, delay); return delay + STAGGER; }
   if (kind === 'stagger') { [...el.children].forEach((c, i) => riseOrPicture(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
     const pic = el.querySelector('img, video, picture') || el;
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
-    pic.animate([{ scale: 1.12 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    entrance(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
+    entrance(pic, [{ scale: 1.12 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return delay + STAGGER;
   }
   if (kind === 'clip') {
     // a cover in the ground's colour draws up off the picture (transform only) while the picture settles from 1.1
     // (no settle on a frame the scroll already moves: one move on one element)
     const pic = el.hasAttribute('data-scroll') ? null : el.querySelector('img, video, picture');
-    el.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { pseudoElement: '::after', duration: 900, delay, easing: OUT, fill: 'backwards' });
-    pic?.animate([{ scale: 1.1 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    entrance(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { pseudoElement: '::after', duration: 900, delay, easing: OUT, fill: 'backwards' });
+    if (pic) entrance(pic, [{ scale: 1.1 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return delay + STAGGER;
   }
   if (kind === 'count') { el.__mCountRun?.run(delay); if (!el.hasAttribute('data-scroll')) rise(el, delay); return delay + STAGGER; }
@@ -955,13 +966,14 @@ function stackFrame(stack) {
 }
 function scrollTick() {
   scrollFrame = 0;
+  if (!live()) return;
   for (const el of progressParts) {
     if (!el.isConnected) { progressParts.delete(el); continue; }
     if (el.dataset.scroll === 'stack') { stackFrame(el); continue; }
     el.style.setProperty('--m-p', Math.min(1, Math.max(0, rangeOf(el))).toFixed(4));
   }
 }
-const queueScroll = () => { if (!scrollFrame && progressParts.size) scrollFrame = requestAnimationFrame(scrollTick); };
+const queueScroll = () => { if (!scrollFrame && progressParts.size && live()) scrollFrame = requestAnimationFrame(scrollTick); };
 
 function panSize(part) {
   const stage = part.querySelector('[data-pan-stage]'), track = part.querySelector('[data-pan-track]');
@@ -1025,7 +1037,7 @@ function steps(part) {
   };
   const queue = () => { raf ||= requestAnimationFrame(pick); };
   const sync = () => { part.classList.toggle('m-steps-on', live() && desk.matches); queue(); };
-  sync(); desk.addEventListener('change', sync);
+  part.__mSync = sync; desk.addEventListener('change', sync);
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
 }
 
@@ -1036,24 +1048,46 @@ function sequence(part) {
   part.style.setProperty('--n', frames.length);
   frames.forEach((f, i) => f.style.setProperty('--i', i));
   const sync = () => part.classList.toggle('m-seq-on', live() && desk.matches);
-  sync(); desk.addEventListener('change', sync);
+  part.__mSync = sync; desk.addEventListener('change', sync);
 }
 
 function marquee(part) {
   const track = part.querySelector('[data-marquee-track]');
-  if (!track || !live() || track.dataset.mDup) return;
-  track.dataset.mDup = '1';
+  if (!track) return;
+  if (!live()) {
+    // Restore the original row, including its handlers and keyboard focus.
+    for (const copy of track.querySelectorAll(':scope > [data-m-copy]')) copy.remove();
+    part.classList.remove('m-marquee-on');
+    delete track.dataset.mDup;
+    return;
+  }
+  if (track.dataset.mDup) return;
   const items = [...track.children];
-  // copies until one set is at least as wide as the screen, then the set once more for the seam
+  if (!items.length) return;
+  track.dataset.mDup = '1';
+  // Measure the natural, unwrapped strip before deciding how many copies fit.
+  part.classList.add('m-marquee-on');
+  const append = original => {
+    const copy = original.cloneNode(true);
+    copy.dataset.mCopy = '';
+    copy.setAttribute('aria-hidden', 'true');
+    // A passing copy can still be clicked. Only the original is in the tab order.
+    const targets = 'a, button, input, select, textarea, [tabindex], [contenteditable]';
+    if (copy.matches(targets)) copy.tabIndex = -1;
+    copy.querySelectorAll(targets).forEach(n => { n.tabIndex = -1; });
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    track.append(copy);
+  };
+  // Fill the view first, then duplicate exactly that run for the loop.
   let sets = 1;
-  while (track.scrollWidth < innerWidth * 1.2 && sets < 6) { items.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); }); sets++; }
-  [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); });
+  while (track.scrollWidth < innerWidth * 1.2 && sets < 6) { items.forEach(append); sets++; }
+  [...track.children].forEach(append);
   // px a second: one loop of a band one screen wide takes about 25s (the studied marquees: 20 to 45s at the median 25s);
   // display type (over 4vw) moves slower, 40s a screen. data-speed sets it by hand
   const big = parseFloat(getComputedStyle(items[0] || track).fontSize) > innerWidth * .04;
   const speed = +part.dataset.speed || Math.round(Math.min(80, Math.max(24, innerWidth / (big ? 40 : 25))));
   track.style.setProperty('--m-marquee', (track.scrollWidth / 2 / speed).toFixed(1) + 's');
-  part.classList.add('m-marquee-on');
 }
 
 function turn(part) {
@@ -1099,8 +1133,8 @@ function words(part) {
 function indexList(part) {
   const rows = [...part.querySelectorAll('[data-index-row]')];
   const win = part.querySelector('[data-index-window]');
-  if (!rows.length || !win || part.__mIdx) return;
-  part.__mIdx = 1;
+  if (part.__mIdx) { part.__mIdx(); return; }
+  if (!rows.length || !win) return;
   rows.forEach((row, i) => {
     const img = row.querySelector('img');
     if (!img) return;
@@ -1109,9 +1143,15 @@ function indexList(part) {
     win.append(v);
   });
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const sync = () => part.classList.toggle('m-index-on', live() && fine.matches && desk.matches);
-  sync(); desk.addEventListener('change', sync);
+  const sync = () => {
+    const on = live() && fine.matches && desk.matches;
+    part.classList.toggle('m-index-on', on);
+    if (!on) part.classList.remove('is-pointing');
+  };
+  part.__mIdx = sync;
+  sync(); desk.addEventListener('change', sync); fine.addEventListener('change', sync);
   const show = i => {
+    if (!part.classList.contains('m-index-on')) return;
     const row = rows[i];
     win.style.setProperty('--y', `${row.offsetTop + row.offsetHeight / 2 - win.offsetHeight / 2}px`);
     part.classList.add('is-pointing');
@@ -1149,11 +1189,13 @@ function cursorLabels() {
     frame.append(tag);
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
     const step = () => {
+      if (!live()) { raf = 0; return; }
       x += (tx - x) * .2; y += (ty - y) * .2;
       tag.style.setProperty('--cx', x.toFixed(1) + 'px'); tag.style.setProperty('--cy', y.toFixed(1) + 'px');
       raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0;
     };
     frame.addEventListener('pointermove', e => {
+      if (!live()) return;
       const r = frame.getBoundingClientRect();
       tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14;
       if (!frame.classList.contains('is-pointing')) { x = tx; y = ty; frame.classList.add('is-pointing'); }
@@ -1164,28 +1206,48 @@ function cursorLabels() {
 }
 
 const QUIET_SCROLL = ['parallax', 'drift'];
+let progressBound = false;
 function scrollParts() {
   document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
-  const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
-  for (const part of parts) {
-    part.__mSc = 1;
+  for (const part of document.querySelectorAll('[data-scroll]')) {
+    if (part.closest('[data-m-copy]')) continue;
     const kind = part.dataset.scroll;
-    // a picture that travels in its frame only as the dealt move (motion.css holds the rest still)
+    // A picture travels only when it belongs to the selected move.
     if (QUIET_SCROLL.includes(kind) && !named(part)) continue;
     try {
-      // inside a pinned stage: the rAF loop reads the track's pass (pinTrack, above)
-      if (live() && mayPin(part)) { part.classList.add('m-pin-p'); if (kind === 'words') words(part); progressParts.add(part); continue; }
-      if (kind === 'steps') steps(part);
-      else if (kind === 'words') { if (live()) { words(part); if (!nativeScroll) progressParts.add(part); } }
-      else if (kind === 'marquee') marquee(part);
-      else if (kind === 'turn') turn(part);
-      else if (kind === 'pan') { panButtons(part); panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
-      else if (kind === 'stack') { if (live()) progressParts.add(part); }
-      else if (kind === 'sequence') { sequence(part); if (!nativeScroll && live()) progressParts.add(part); }
-      else if (!nativeScroll && live()) progressParts.add(part);
+      // Pan controls also work on the unpinned strip. Install listeners once,
+      // but measure again when motion becomes available without a resize.
+      if (kind === 'marquee') { marquee(part); continue; }
+      if (!part.__mSc) {
+        if (kind === 'steps') steps(part);
+        if (kind === 'sequence') sequence(part);
+        if (kind === 'pan') {
+          panButtons(part);
+          const resize = () => panSize(part);
+          addEventListener('resize', resize);
+          desk.addEventListener('change', resize);
+        }
+        part.__mSc = 1;
+      }
+      if (kind === 'pan') panSize(part);
+      part.__mSync?.();
+      if (!live() || kind === 'steps') continue;
+      if (kind === 'turn') { if (!part.classList.contains('m-turn-on')) turn(part); continue; }
+      if (kind === 'words') words(part);
+      // The script supplies progress on sticky stages, stacks and browsers
+      // without native view timelines. Activation can happen long after load.
+      const pinned = mayPin(part);
+      part.classList.toggle('m-pin-p', pinned);
+      if (pinned || kind === 'stack' || !nativeScroll) progressParts.add(part);
+      else if (progressParts.delete(part)) part.style.removeProperty('--m-p');
     } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }
   }
-  if (progressParts.size) { addEventListener('scroll', queueScroll, { passive: true }); addEventListener('resize', () => { pinCache.clear(); queueScroll(); }); queueScroll(); }
+  if (progressParts.size && !progressBound) {
+    progressBound = true;
+    addEventListener('scroll', queueScroll, { passive: true });
+    addEventListener('resize', () => { pinCache.clear(); queueScroll(); });
+  }
+  queueScroll();
   // a stage pins only once its runtime says so (architecture.js sets html.ar-on after this script ran): read again then
   if (document.querySelector('.m-pin-p') && !html.__mPinWatch) {
     html.__mPinWatch = 1;
@@ -1194,10 +1256,16 @@ function scrollParts() {
   }
 }
 
-function pageMotion() {
+let mounted = false;
+function availability() {
   const on = !reduced() && !shot() && html.dataset.motion !== 'off';
   html.classList.toggle('m-live', on);
   html.classList.toggle('m-sdt', on && nativeScroll);
+  return on;
+}
+function pageMotion() {
+  mounted = true;
+  const on = availability();
   OUT = getComputedStyle(html).getPropertyValue('--m-out-ease').trim() || OUT;
   const hero = document.querySelector('.hero[data-enter]');
   if (hero && !hero.classList.contains('is-entered')) {
@@ -1212,7 +1280,26 @@ function pageMotion() {
   rollLabels();
   cursorLabels();
 }
-reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); document.querySelectorAll('.m-seq-on').forEach(p => p.classList.remove('m-seq-on')); } });
+reducedQ.addEventListener('change', () => {
+  // A preference change is not a new visit. Resume the scroll at its
+  // current position, leaving read headings and the opening in place.
+  if (!mounted) return;
+  const on = availability();
+  pinCache.clear();
+  if (!on) {
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    progressParts.clear();
+    revealAll();
+    for (const a of entrances) {
+      // A host can pause an entrance or set its rate to zero while inspecting it.
+      try { a.finish(); } catch { a.cancel(); }
+    }
+    document.querySelectorAll('[data-cursor].is-pointing').forEach(p => p.classList.remove('is-pointing'));
+  }
+  scrollParts();
+  if (on) { cursorLabels(); loops(); }
+});
 addEventListener('beforeprint', revealAll);
 
 /* ---------------------------------------------------------------- start */
